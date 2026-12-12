@@ -56,6 +56,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:1
 .tabs{display:none}
 .gamesel{padding:6px 8px;background:var(--panel2);font-weight:600}
 .soon{max-width:560px;margin:48px auto;padding:0 16px;text-align:center;color:var(--muted)}
+.armapfig{margin:8px 0;max-width:340px}.armap{width:100%;height:auto;display:block;border-radius:4px}.armapkey{width:200px;color:var(--text)}.tblwrap{overflow-x:auto}.armtbl td,.armtbl th{text-align:center;padding:3px 5px}.armtbl td:first-child,.armtbl th:first-child{text-align:left;white-space:nowrap}
 .soon h2{font-family:var(--head);color:var(--text);letter-spacing:.04em;text-transform:uppercase}
 .dz-fold{margin:10px 0}
 .dz-fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);font-family:var(--head);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
@@ -646,8 +647,9 @@ a.tbtn{text-decoration:none;display:inline-flex;align-items:center;color:inherit
       <option value="ew">Epic Warpath</option>
       <option value="ff">Firefight</option>
       <option value="dz">Deadzone</option>
+      <option value="ar">Armada</option>
     </select>
-    <a class="tbtn" href="wiki.html">📚 Wiki</a>
+    <a class="tbtn" id="wikiLink" href="wiki.html">📚 Warpath Wiki</a>
     <input class="listname" id="listName" aria-label="List name">
     <button class="tbtn" id="btnRules">📖 Rules</button>
     <button class="tbtn" id="btnDice">🎲 Dice</button>
@@ -723,14 +725,18 @@ function store(get, key, val) {
 const GAMES = {
   ew: {name: "Epic Warpath", ready: true, rules: true},
   ff: {name: "Firefight", ready: false, rules: true, ff: true},
-  dz: {name: "Deadzone", ready: false, rules: true, teams: true}
+  dz: {name: "Deadzone", ready: false, rules: true, teams: true},
+  ar: {name: "Armada", ready: false, rules: true, fleet: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"}
 };
 let game = GAMES[store(true, "ewp.game")] ? store(true, "ewp.game") : "ew";
 
 function renderGame() {
   const g = GAMES[game];
-  $("#brand").innerHTML = `${esc(g.name)} <span>Army Builder</span><small class="ver">${esc(APP_VERSION)}</small>`;
-  document.title = `${g.name} Army Builder`;
+  $("#brand").innerHTML = `${esc(g.name)} <span>${esc(g.kind || "Army Builder")}</span><small class="ver">${esc(APP_VERSION)}</small>`;
+  document.title = `${g.name} ${g.kind || "Army Builder"}`;
+  const wl = g.wiki || ["wiki.html", "Warpath Wiki"];
+  $("#wikiLink").href = wl[0];
+  $("#wikiLink").textContent = "📚 " + wl[1];
   $("#gameSel").value = game;
   $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff);
   $("#app").classList.toggle("norules", !g.rules);
@@ -743,7 +749,9 @@ function renderSoon() {
   document.documentElement.style.setProperty("--fac", "#e0a63a");
   const g = GAMES[game];
   $("#bar").innerHTML = "";
-  $("#colList").innerHTML = `<div class="soon"><h2>${esc(g.name)} army builder</h2><p>Unit data and rules for ${esc(g.name)} are not in the app yet.</p><p>Choose Epic Warpath above to build a list.</p></div>`;
+  $("#colList").innerHTML = g.fleet
+    ? `<div class="soon"><h2>${esc(g.name)} fleet builder</h2><p>The ship and fleet lists are not in the app yet. The rules, scenarios and the 18 Map Pack layouts are in 📖 Rules, and the setting is in the Pannithor wiki.</p><p><button class="tbtn" data-openrules="map pack">Open the Map Pack</button> <a class="tbtn" href="pannithor.html">📚 Pannithor wiki</a></p></div>`
+    : `<div class="soon"><h2>${esc(g.name)} army builder</h2><p>Unit data and rules for ${esc(g.name)} are not in the app yet.</p><p>Choose Epic Warpath above to build a list.</p></div>`;
   $("#colAdd").innerHTML = "";
   $("#colInfo").innerHTML = "";
   document.querySelectorAll(".col[data-tab]").forEach(c => c.classList.toggle("on", c.dataset.tab === tab));
@@ -2506,7 +2514,7 @@ $("#btnPrint").onclick = () => game === "dz" ? dzHeaderPrint() : game === "ff" ?
 document.querySelectorAll("#tabs button[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); window.scrollTo(0, 0); });
 document.querySelector("#tabs [data-dice]").onclick = () => openDice();
 $("#btnDice").onclick = () => openDice();
-$("#gameSel").onchange = e => { game = e.target.value; store(false, "ewp.game", game); if (game === "dz") dzNav = dzResumeNav(); if (game === "ff") ffNav = ffResumeNav(); render(); window.scrollTo(0, 0); };
+$("#gameSel").onchange = e => { game = e.target.value; if (!GAMES[game].ready) document.querySelectorAll(".overlay").forEach(o => o.remove()); store(false, "ewp.game", game); if (game === "dz") dzNav = dzResumeNav(); if (game === "ff") ffNav = ffResumeNav(); render(); window.scrollTo(0, 0); };
 $("#closeDice").onclick = () => $("#drawer").classList.remove("open");
 
 
@@ -2911,6 +2919,10 @@ function renderDice() {
   $("#diceBody").innerHTML = h;
 }
 
+$("#colList").addEventListener("click", e => {
+  const ro = e.target.closest(".soon [data-openrules]");
+  if (ro) { e.preventDefault(); openRules(RCH.findIndex(c => c.t.toLowerCase() === ro.dataset.openrules)); }
+});
 $("#diceBody").addEventListener("click", e => {
   const ro = e.target.closest("[data-openrules]");
   if (ro) { e.preventDefault(); const ci = RCH.findIndex(c => c.t.toLowerCase() === ro.dataset.openrules); openRules(ci); return; }
@@ -3718,7 +3730,8 @@ async function play3D(kind, arg) {
 const RULESETS = {
   ew: {rules: __RULES__, ext: true, ref: true, intro: "From the Mantic Companion online rules, with FAQ &amp; Errata v1.2 keyword changes."},
   dz: {rules: __DZRULES__, ext: false, ref: false, intro: "Deadzone rules, summarised with page references. Work in progress: more chapters are added as the rulebook is transcribed."},
-  ff: {rules: __FFRULES__, ext: false, ref: false, intro: "Firefight rules, summarised with page references. Work in progress: only the Missions pages are in so far."}
+  ff: {rules: __FFRULES__, ext: false, ref: false, intro: "Firefight rules, summarised with page references. Work in progress: only the Missions pages are in so far."},
+  ar: {rules: __ARRULES__, ext: false, ref: false, intro: "Armada rules (v1.2) summarised in short form, with the scenario list and the 18 Map Pack layouts redrawn."}
 };
 const NO_RULES = {v: "", c: []};
 let rd = {ch: -1, q: ""};

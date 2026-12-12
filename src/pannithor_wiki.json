@@ -1,0 +1,32 @@
+{
+ "cfg": {
+  "id": "pannithor",
+  "name": "Pannithor",
+  "desc": "A wiki for Pannithor, the fantasy world of Mantic Games: lore, factions and fleets for Armada and the other fantasy games.",
+  "games": [
+   "Armada"
+  ],
+  "home": {
+   "tag": "A wiki for the world of Pannithor",
+   "lead": "Pannithor is the fantasy world shared by Kings of War, Armada and Mantic's other fantasy games. This wiki gathers its lore, factions and fleets, starting with Armada.",
+   "gameNotes": {
+    "Armada": "Naval battles: rules, scenarios and maps"
+   },
+   "facLabel": "Factions"
+  }
+ },
+ "articles": [
+  {
+   "title": "Armada",
+   "slug": "armada",
+   "kind": "game",
+   "ew": null,
+   "dz": null,
+   "text": "Armada is Mantic Games' tabletop game of naval battles in the fantasy world of Pannithor, the setting of Kings of War. Each player commands a fleet of model ships, from swarms of tiny boats to huge flagships, and fights for control of the seas around Pannithor's coasts and islands.\n\n## How it plays\n\nShips act one at a time in initiative order, and the wind decides that order: the line of initiative sweeps across the table from wherever the wind is blowing, so the ships nearest the wind act first. The wind can shift every turn, and with the optional full wind rules it also limits how fast a ship can sail into or across it.\n\nA ship's speed is set as anchored, steady, battle or full, which is how many times it moves its MOVEMENT value in a turn. It turns after each move step using the red or yellow turning angle on its ship card. Ships fire from four weapon positions (both broadsides, the bow and the stern) with heavy, light, close quarter and indirect weapons, rolling D10s to hit. Natural 10s cause critical hits, and a broadside fired down the length of an enemy, a rake, multiplies the damage.\n\nShips that close to within 3\" can grapple and fight boarding actions, rolling a D10 for each point of crew strength. Damage beyond a ship's nerve cripples it, and a crippled ship near the enemy may surrender. Collisions, sandbanks, rocks, fires and explosions add to the danger.\n\n## Fleets\n\nFleets are bought with points from a single faction's fleet list. Every fleet needs at least one main battle ship, may take two support ships for each one, and must field a ship for every full 50 points. Crews can be made veteran or inexperienced for a change in cost, and a fleet may hire one spellcaster who draws spells from a deck of cards.\n\n## Scenarios and maps\n\nThere are ten scenarios, chosen or rolled on a D10: Maritime Patrol, Capture the Kraken, The Vortex, X Marks the Spot, Hunt the Flagship, A Storm is Brewing, Attack Waves, Flotsam and Jetsam, Treaty and Treachery, and Plant the Flag. The Armada Map Pack adds eighteen suggested terrain layouts and rates how well each suits each scenario.\n\n## In this portal\n\nThe rules reader in the builder has the Armada rules in short form, the scenario table and all eighteen Map Pack layouts redrawn. The fleet builder needs ship and fleet list data that is not in the portal yet.",
+   "src": [
+    "Armada rules summary (v1.2)",
+    "Armada Map Pack (v1.0)"
+   ]
+  }
+ ]
+}

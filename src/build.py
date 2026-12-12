@@ -40,6 +40,8 @@ for fid, units in ff_units.items():
         if ff_imgs.get(fid, {}).get(u['name']):
             u['img'] = ff_imgs[fid][u['name']]
 html = html.replace('__FFUNITS__', json.dumps(ff_units, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+from armada_build import armada_rules
+html = html.replace('__ARRULES__', json.dumps(armada_rules(base_dir), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__FFRULES__', json.dumps(ff_rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 dz_teams = json.load(open(os.path.join(base_dir, 'dz_teams.json'), encoding='utf-8'))
 dz_imgs = json.load(open(os.path.join(base_dir, 'dz_images.json'), encoding='utf-8'))
@@ -69,21 +71,30 @@ out = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
 open(out, 'w', encoding='utf-8').write(html)
 print(out, len(html), 'bytes')
 
-# One combined wiki page, built from the articles and the army data.
-wiki = open(os.path.join(base_dir, 'wiki.tpl.html'), encoding='utf-8').read()
-articles = json.load(open(os.path.join(base_dir, 'wiki_articles.json'), encoding='utf-8'))
-entities = json.load(open(os.path.join(base_dir, 'wiki_entities.json'), encoding='utf-8'))
-articles = articles + entities
-missing_src = [x['slug'] for x in articles if not x.get('src')]
-if missing_src:
-    raise SystemExit('wiki pages without src: ' + ', '.join(missing_src))
 def js(v):
     return json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-wiki = wiki.replace('__DATA__', js(data))
-wiki = wiki.replace('__DZTEAMS__', js({'factions': dz_teams['factions'], 'catalogue': dz_teams['catalogue']}))
-wiki = wiki.replace('__DZGLOSS__', js(dz_rules['g']))
-wiki = wiki.replace('__WIKI_ARTICLES__', js(articles))
-wiki = wiki.replace('__WIKI_IMAGES__', js(json.load(open(os.path.join(base_dir, 'wiki_images.json'), encoding='utf-8'))))
-wiki_out = os.path.join(os.path.dirname(os.path.abspath(out)), 'wiki.html')
-open(wiki_out, 'w', encoding='utf-8').write(wiki)
-print(wiki_out, len(wiki), 'bytes')
+def build_wiki(out_name, articles, images, cfg, wdata, wdz, wgloss):
+    missing_src = [x['slug'] for x in articles if not x.get('src')]
+    if missing_src:
+        raise SystemExit(out_name + ' pages without src: ' + ', '.join(missing_src))
+    w = open(os.path.join(base_dir, 'wiki.tpl.html'), encoding='utf-8').read()
+    w = w.replace('__WIKI_NAME__', cfg['name']).replace('__WIKI_DESC__', cfg['desc'])
+    w = w.replace('__WIKI_CFG__', js(cfg))
+    w = w.replace('__DATA__', js(wdata))
+    w = w.replace('__DZTEAMS__', js(wdz))
+    w = w.replace('__DZGLOSS__', js(wgloss))
+    w = w.replace('__WIKI_ARTICLES__', js(articles))
+    w = w.replace('__WIKI_IMAGES__', js(images))
+    path = os.path.join(os.path.dirname(os.path.abspath(out)), out_name)
+    open(path, 'w', encoding='utf-8').write(w)
+    print(path, len(w), 'bytes')
+def load(name):
+    return json.load(open(os.path.join(base_dir, name), encoding='utf-8'))
+wp_articles = load('wiki_articles.json') + load('wiki_entities.json')
+build_wiki('wiki.html', wp_articles, load('wiki_images.json'),
+           {'id': 'warpath', 'name': 'Warpath Wiki', 'desc': 'One wiki for the Warpath universe: lore, factions and rules for Epic Warpath, Deadzone and the other Mantic sci-fi games.',
+            'games': ['Warpath', 'Epic Warpath', 'Deadzone', 'Firefight', 'Star Saga', 'DreadBall']},
+           data, {'factions': dz_teams['factions'], 'catalogue': dz_teams['catalogue']}, dz_rules['g'])
+pn = load('pannithor_wiki.json')
+build_wiki('pannithor.html', pn['articles'], load('pannithor_images.json'),
+           pn['cfg'], {'factions': [], 'glossary': [], 'stratagems': []}, {}, [])

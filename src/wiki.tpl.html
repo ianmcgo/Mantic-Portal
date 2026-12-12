@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Warpath Wiki</title>
-<meta name="description" content="One wiki for the Warpath universe: lore, factions and rules for Epic Warpath, Deadzone and the other Mantic games.">
+<title>__WIKI_NAME__</title>
+<meta name="description" content="__WIKI_DESC__">
 <style>
 :root{
   --bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--line:#2a313b;--line2:#353e4a;
@@ -136,7 +136,7 @@ mark{background:rgba(224,166,58,.35);color:inherit;border-radius:2px;padding:0 1
 <body>
 <header class="top">
   <a class="back" href="index.html">← Army builder</a>
-  <span class="brand">Warpath Wiki</span>
+  <span class="brand">__WIKI_NAME__</span>
   <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="index">Index</button>
   <input id="q" type="search" placeholder="Search the wiki" aria-label="Search the whole wiki">
 </header>
@@ -150,6 +150,7 @@ const DZ = __DZTEAMS__;
 const DZ_GLOSS = __DZGLOSS__;
 const ARTICLES = __WIKI_ARTICLES__;
 const WIMG = __WIKI_IMAGES__;
+const CFG = __WIKI_CFG__;
 const CREDIT = "These games and factions belong to Mantic Games. This is an unofficial fan reference and not an official Mantic publication.";
 
 const $ = s => document.querySelector(s);
@@ -234,7 +235,7 @@ const KINDS = [["person", "People", "Person"], ["place", "Places", "Place"], ["s
 const KIND_LABEL = Object.fromEntries([["faction", "Faction"], ["lore", "Lore"], ["game", "Game"]].concat(KINDS.map(k => [k[0], k[2]])));
 const byTitle = (x, y) => x.title.localeCompare(y.title);
 const NAV = [
-  {label: "Games", fold: true, kind: "game", items: ["Warpath", "Epic Warpath", "Deadzone", "Firefight", "Star Saga", "DreadBall"]},
+  {label: "Games", fold: true, kind: "game", items: CFG.games},
   {label: "Factions", fold: true, kind: "faction", items: ARTICLES.filter(a => a.kind === "faction").map(a => a.title)},
   {label: "Lore", fold: true, kind: "lore", items: ARTICLES.filter(a => a.kind === "lore").map(a => a.title)},
 ].concat(KINDS.map(([k, label]) => ({label, fold: true, kind: k, items: ARTICLES.filter(a => a.kind === k).sort(byTitle).map(a => a.title)}))).filter(g => g.items.length);
@@ -251,6 +252,7 @@ function navHtml(cur) {
     : `<h5>${esc(g.label)}</h5>` + g.items.map(link).join("")).join("");
 }
 function homeHtml() {
+  if (CFG.home) return customHome();
   const ew = DATA.factions.reduce((n, f) => n + f.units.length, 0);
   const dzn = Object.values(DZ.catalogue || {}).reduce((n, c) => n + c.length, 0);
   return `<h1>Warpath Wiki</h1><p class="kind">One wiki for the Warpath universe</p>
@@ -266,6 +268,17 @@ function homeHtml() {
     <h2>Factions</h2><div class="grid">${ARTICLES.filter(a => a.kind === "faction").map(a => `<a class="card" href="#${a.slug}"><b>${esc(a.title)}</b><small>${a.ew || a.dz ? "Army data available" : "Lore only"}</small></a>`).join("")}</div>
     ${ARTICLES.some(a => a.kind === "lore") ? `<h2>Lore</h2><div class="grid">${ARTICLES.filter(a => a.kind === "lore").map(a => `<a class="card" href="#${a.slug}"><b>${esc(a.title)}</b></a>`).join("")}</div>` : ""}
     <h2>Encyclopedia</h2><div class="grid">${KINDS.map(([k, label]) => { const n = ARTICLES.filter(a => a.kind === k).length; return n ? `<a class="card" href="#list-${k}"><b>${esc(label)}</b><small>${n} pages</small></a>` : ""; }).join("")}</div>
+    <p class="credit">${esc(CREDIT)}</p>`;
+}
+function customHome() {
+  const h = CFG.home;
+  const cards = list => `<div class="grid">${list.map(x => `<a class="card" href="#${x.slug}"><b>${esc(x.title)}</b>${x.small ? `<small>${esc(x.small)}</small>` : ""}</a>`).join("")}</div>`;
+  const facs = ARTICLES.filter(a => a.kind === "faction");
+  return `<h1>${esc(CFG.name)}</h1><p class="kind">${esc(h.tag)}</p><p class="lead">${esc(h.lead)}</p>
+    <h2>Games</h2>${cards(CFG.games.map(t => ({slug: slugOf(t), title: t, small: (h.gameNotes || {})[t] || ""})))}
+    ${facs.length ? `<h2>${esc(h.facLabel || "Factions")}</h2>${cards(facs.map(a => ({slug: a.slug, title: a.title, small: a.tag || ""})))}` : ""}
+    ${KINDS.some(([k]) => ARTICLES.some(a => a.kind === k)) ? `<h2>Encyclopedia</h2><div class="grid">${KINDS.map(([k, label]) => { const n = ARTICLES.filter(a => a.kind === k).length; return n ? `<a class="card" href="#list-${k}"><b>${esc(label)}</b><small>${n} pages</small></a>` : ""; }).join("")}</div>` : ""}
+    ${h.other ? `<p class="muted">${esc(h.other)}</p>` : ""}
     <p class="credit">${esc(CREDIT)}</p>`;
 }
 function miniList() {
@@ -514,17 +527,15 @@ function render() {
   const raw = decodeURIComponent(location.hash.replace(/^#/, ""));
   if (raw === "list-lore") { location.replace("#list-event"); return; }
   let a = BY_SLUG[raw];
-  if (!a && ["epic-warpath", "deadzone", "firefight", "star-saga", "dreadball", "warpath"].includes(raw)) {
-    const map = {"epic-warpath": "Epic Warpath", "deadzone": "Deadzone", "firefight": "Firefight", "star-saga": "Star Saga", "dreadball": "DreadBall", "warpath": "Warpath"};
-    a = BY_SLUG[slugOf(map[raw])] || gameOnlyArticle(map[raw]);
-  }
-  if (!raw) { $("#article").innerHTML = homeHtml(); $("#index").innerHTML = navHtml(""); document.title = "Warpath Wiki"; window.scrollTo(0, 0); return; }
-  if (!a && raw.startsWith("list-") && KINDS.some(k => "list-" + k[0] === raw)) { $("#article").innerHTML = listHtml(raw.slice(5)); $("#index").innerHTML = navHtml(raw); document.title = "Warpath Wiki"; window.scrollTo(0, 0); return; }
+  const gameMap = Object.fromEntries(CFG.games.map(t => [slugOf(t), t]));
+  if (!a && gameMap[raw]) a = BY_SLUG[raw] || gameOnlyArticle(gameMap[raw]);
+  if (!raw) { $("#article").innerHTML = homeHtml(); $("#index").innerHTML = navHtml(""); document.title = CFG.name; window.scrollTo(0, 0); return; }
+  if (!a && raw.startsWith("list-") && KINDS.some(k => "list-" + k[0] === raw)) { $("#article").innerHTML = listHtml(raw.slice(5)); $("#index").innerHTML = navHtml(raw); document.title = CFG.name; window.scrollTo(0, 0); return; }
   if (!a) { $("#article").innerHTML = `<h1>Not found</h1><p>There is no wiki article called “${esc(raw)}”.</p><p><a href="#">Back to the wiki home</a></p>`; $("#index").innerHTML = navHtml(""); return; }
   $("#article").innerHTML = articleHtml(a);
   enhance(a);
   $("#index").innerHTML = navHtml(a.slug);
-  document.title = `${a.title} · Warpath Wiki`;
+  document.title = `${a.title} · ${CFG.name}`;
   $("#index").classList.remove("open");
   $("#menuBtn").setAttribute("aria-expanded", "false");
   window.scrollTo(0, 0);
@@ -616,7 +627,7 @@ $("#q").addEventListener("input", e => {
   const q = raw.toLowerCase();
   document.querySelectorAll("#index a").forEach(x => { x.hidden = !!q && !x.dataset.t.includes(q); });
   if (q) document.querySelectorAll("#index details").forEach(d => { d.open = [...d.querySelectorAll("a")].some(x => !x.hidden); });
-  if (q.length >= 2) { $("#article").innerHTML = searchHtml(raw); document.title = "Search · Warpath Wiki"; }
+  if (q.length >= 2) { $("#article").innerHTML = searchHtml(raw); document.title = "Search · " + CFG.name; }
   else if (!q) render();
 });
 $("#article").addEventListener("click", e => {
