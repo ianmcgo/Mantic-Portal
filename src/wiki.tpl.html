@@ -73,7 +73,16 @@ details.sec>summary:hover h2{color:var(--accent)}
 .toc li{margin:2px 0}
 .toc a{color:var(--link);text-decoration:none}
 .toc a:hover{text-decoration:underline}
-@media print{details.sec>summary::before,.toc button{display:none}}
+figure.wimg{float:right;clear:right;width:240px;margin:0 0 12px 18px;background:#0d1014;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+figure.wimg img{display:block;width:100%;max-height:300px;object-fit:contain;background:#0d1014}
+figure figcaption{font-size:.82rem;color:var(--muted);padding:5px 8px;background:var(--panel);border-top:1px solid var(--line)}
+.wgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0 16px}
+.wgal figure{margin:0;background:#0d1014;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.wgal img{display:block;width:100%;height:170px;object-fit:contain;background:#0d1014}
+.wgal figcaption{flex:1}
+details.sec>summary,.toc,.tablewrap,article h2{clear:both}
+@media (max-width:820px){figure.wimg{float:none;width:auto;max-width:320px;margin:0 auto 14px}.wgal{grid-template-columns:repeat(2,minmax(0,1fr))}.wgal img{height:140px}}
+@media print{details.sec>summary::before,.toc button{display:none}figure.wimg,.wgal,figure{display:none!important}}
 nav.index details summary{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-size:.8rem;margin:16px 0 6px;cursor:pointer}
 a.wl{color:var(--link);text-decoration:underline dotted;text-underline-offset:2px}
 .mention{columns:2 200px;padding-left:18px}
@@ -140,6 +149,7 @@ const DATA = __DATA__;
 const DZ = __DZTEAMS__;
 const DZ_GLOSS = __DZGLOSS__;
 const ARTICLES = __WIKI_ARTICLES__;
+const WIMG = __WIKI_IMAGES__;
 const CREDIT = "These games and factions belong to Mantic Games. This is an unofficial fan reference and not an official Mantic publication.";
 
 const $ = s => document.querySelector(s);
@@ -269,7 +279,7 @@ function articleHtml(a) {
   const ent = KINDS.some(k => k[0] === a.kind);
   const body = a.text && a.text.trim() ? linkify(prose(a.text), a.slug) : ent ? `<p>${esc(autoIntro(a))}</p>` : `<p class="empty">No lore text yet.</p>`;
   const extra = (a.kind === "faction" ? factionSections(a) : ent ? entitySections(a) : gameSections(a)) + (a.slug === "miniatures" ? miniList() : "");
-  return `<h1>${esc(a.title)}</h1><div class="kind">${kind}</div>${body}${extra}${refsHtml(a)}<p class="credit">${esc(CREDIT)}</p>`;
+  return `<h1>${esc(a.title)}</h1><div class="kind">${kind}</div>${leadImg(a)}${body}${picturesHtml(a)}${extra}${refsHtml(a)}<p class="credit">${esc(CREDIT)}</p>`;
 }
 const EW_UNIT = {};
 DATA.factions.forEach(f => f.units.forEach(u => { (EW_UNIT[u.n] = EW_UNIT[u.n] || []).push({f, u}); }));
@@ -370,6 +380,15 @@ const REF_NOTE = {
   "Epic Warpath and Deadzone army data": "Epic Warpath and Deadzone army data used by this portal's army builder."
 };
 const DATA_SRC = /army data/i;
+function leadImg(a) {
+  const im = (WIMG[a.slug] || [])[0];
+  return im ? `<figure class="wimg"><img src="${esc(im[0])}" alt="${esc(im[1])} miniature" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(im[1])}</figcaption></figure>` : "";
+}
+function picturesHtml(a) {
+  const ims = WIMG[a.slug] || [];
+  if (ims.length < 2) return "";
+  return `<h2>Pictures</h2><div class="wgal">${ims.map(([s, c]) => `<figure><img src="${esc(s)}" alt="${esc(c)} miniature" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`;
+}
 function refsHtml(a) {
   const src = a.src || [];
   if (!src.length) return "";
@@ -377,7 +396,7 @@ function refsHtml(a) {
 }
 const normH = s => String(s || "").toLowerCase().replace(/[’']/g, "").replace(/^(the|a)\s+/, "").replace(/[^a-z0-9]+/g, " ").trim();
 const htext = h => { const c = h.cloneNode(true); c.querySelectorAll("sup").forEach(x => x.remove()); return c.textContent.trim(); };
-const DATA_HEADS = ["epic warpath", "deadzone", "stats and carriers", "factions", "glossary", "stratagems"];
+const DATA_HEADS = ["epic warpath", "deadzone", "stats and carriers", "factions", "glossary", "stratagems", "pictures"];
 function refTarget(s, secs, intro) {
   const low = s.toLowerCase();
   const find = re => secs.find(x => re.test(x.title));

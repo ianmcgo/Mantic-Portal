@@ -235,6 +235,14 @@ Each game with a rulebook has an entry in `RULESETS` in `src/app.html`. The entr
 - References: the page's `src` list becomes a numbered References list at the bottom (replaces the old Sources line). addRefs puts superscript [n] markers at the end of the last paragraph of the section each source fed: Firefight sourcebook / Firefight rules / Deadzone rulebook / Warpath sourcebook go to their "From the ..." section; Warpath sourcebook chapters also match a section with the chapter's name (Religion, Politics); "army data" sources go to the data sections; Warpath Universe Wiki lore goes to the intro and every other text section. Anything with no matching section is marked at the end of the intro, so pages built from several chapters with no sections (most encyclopedia pages) carry all their markers there: the wiki cannot say which paragraph came from which chapter. REF_NOTE gives a longer plain-text description for the generic sources.
 - Source names never mention who edited a PDF (Ian, 12 Dec 2026): "(Ian's edited PDF)" was removed from the Warpath Firefight sourcebook entries.
 
+### Article pictures (v1.34)
+
+- src/wiki_images.py writes src/wiki_images.json ({slug: [[path, caption], ...]}); build.py injects it as WIMG. Rerun the script after adding pictures or pages. Only local files in images/units and images/ff are used (no store links).
+- Faction pages: every local picture in that faction's dz_images.json and ff_images.json entries, Companion (ff) captions first. Blaine is left out of every faction except Mercs, which gets Blaine, Wrath and The Survivor.
+- Other pages: a picture whose unit name or file name equals the page title, an alias or a listed unit (plurals ignored); if none, a picture whose name contains the title or alias as whole words (4+ letters). Game and Overview pages get none. Left out on purpose: Lancer (the Sphyr Lancer photo is not the vehicle) and the unconfirmed stage-2a.webp (Leapers uses the sourcebook Leapers picture).
+- The first picture is the lead image, floated right on desktop and centred above the text at 820px and below. Pages with 2+ pictures also get a "Pictures" h2 gallery, which folds like other sections and gets no reference marker. Pictures are hidden when printing.
+- v1.34: 82 pages have pictures (13 factions incl. Mercs, plus vehicles, species, people, organisations, weapons and one item). Most of the 562 pages (places, events, most people and organisations, technology) have no matching picture in the project.
+
 ## Version stamp
 
 - `src/version.json` holds the version number (`{"v": "1.1"}`); bump it with every update.
