@@ -1,0 +1,970 @@
+{
+ "asterians": [
+  [
+   "images/units/cypher-prime.webp",
+   "Cypher Prime"
+  ],
+  [
+   "images/units/overseer.webp",
+   "Overseer"
+  ],
+  [
+   "images/ff/ff-narsa.webp",
+   "Narsa"
+  ],
+  [
+   "images/ff/ff-marionettes.webp",
+   "Marionettes"
+  ],
+  [
+   "images/ff/ff-cypher-wardens.webp",
+   "Cypher Wardens"
+  ],
+  [
+   "images/units/cypher.webp",
+   "Cyphers"
+  ],
+  [
+   "images/ff/ff-kalyshi.webp",
+   "Kalyshi"
+  ],
+  [
+   "images/units/black-talon.webp",
+   "Black Talons"
+  ],
+  [
+   "images/ff/ff-weapon-platforms.webp",
+   "Weapon Platforms"
+  ],
+  [
+   "images/units/sky-razor.webp",
+   "Cypher Sky Razors"
+  ],
+  [
+   "images/ff/ff-chroma-force-platform.webp",
+   "Chroma Force Platform"
+  ],
+  [
+   "images/units/nastanza.webp",
+   "Nastanza"
+  ]
+ ],
+ "enforcers": [
+  [
+   "images/units/enforcer-captain.webp",
+   "Enforcer Captain"
+  ],
+  [
+   "images/ff/ff-forward-observer.webp",
+   "Forward Observer"
+  ],
+  [
+   "images/units/pathfinder-sergeant.webp",
+   "Pathfinder Lieutenant"
+  ],
+  [
+   "images/units/peacekeeper-captain.webp",
+   "Peacekeeper Captain"
+  ],
+  [
+   "images/units/enforcer.webp",
+   "Enforcer Operatives"
+  ],
+  [
+   "images/units/pathfinder.webp",
+   "Pathfinders"
+  ],
+  [
+   "images/units/assault-enforcer.webp",
+   "Assault Enforcers"
+  ],
+  [
+   "images/ff/ff-enforcer-defenders.webp",
+   "Enforcer Defenders"
+  ],
+  [
+   "images/units/peacekeeper.webp",
+   "Peacekeepers"
+  ],
+  [
+   "images/units/enforcer-engineer.webp",
+   "Engineer Team"
+  ],
+  [
+   "images/units/enforcer-jet-bike.webp",
+   "Enforcer Jetbikes"
+  ],
+  [
+   "images/ff/ff-peacekeeper-defenders.webp",
+   "Peacekeeper Defenders"
+  ],
+  [
+   "images/ff/ff-enforcer-heavy-support.webp",
+   "Enforcer Heavy Support"
+  ],
+  [
+   "images/units/enforcer-strider.webp",
+   "Strider"
+  ],
+  [
+   "images/ff/ff-accuser-interceptor.webp",
+   "Accuser Interceptor"
+  ],
+  [
+   "images/ff/ff-persecutor-bomber.webp",
+   "Persecutor Bomber"
+  ],
+  [
+   "images/units/sergeant-howlett.webp",
+   "Sergeant Howlett"
+  ],
+  [
+   "images/units/enforcer-sergeant.webp",
+   "Enforcer Sergeant"
+  ],
+  [
+   "images/units/d-o-g-drone.webp",
+   "D.o.g. Drone"
+  ]
+ ],
+ "forge-fathers": [
+  [
+   "images/units/chief-brokkr.webp",
+   "Chief Brokkr"
+  ],
+  [
+   "images/units/forge-guard-huscarl.webp",
+   "Forge Guard Huscarl"
+  ],
+  [
+   "images/units/steel-warrior-huscarl.webp",
+   "Steel Warrior Huscarl"
+  ],
+  [
+   "images/units/freya.webp",
+   "Freya Oerlikon"
+  ],
+  [
+   "images/ff/ff-forge-lord.webp",
+   "Forge Lord"
+  ],
+  [
+   "images/units/brokkr.webp",
+   "Brokkr"
+  ],
+  [
+   "images/units/militia.webp",
+   "Militia"
+  ],
+  [
+   "images/units/steel-warrior.webp",
+   "Steel Warriors"
+  ],
+  [
+   "images/ff/ff-artificers.webp",
+   "Artificers"
+  ],
+  [
+   "images/units/brokkr-bike.webp",
+   "Brokkr Valkyr"
+  ],
+  [
+   "images/ff/ff-hammerfist-drop-troopers.webp",
+   "Hammerfist Drop Troopers"
+  ],
+  [
+   "images/units/steel-warrior-specialist-stormrage-veteran.webp",
+   "Stormrage Veterans"
+  ],
+  [
+   "images/units/forge-guard.webp",
+   "Forge Guard"
+  ],
+  [
+   "images/units/inferno-drill.webp",
+   "Heavy Inferno Drill"
+  ],
+  [
+   "images/ff/ff-jotunn-weapons-platform.webp",
+   "Jotunn Weapons Platform"
+  ],
+  [
+   "images/ff/ff-brandr-urban-assault-vehicle.webp",
+   "Brandr Urban Assault Vehicle"
+  ],
+  [
+   "images/units/iron-ancestor.webp",
+   "Iron Ancestor"
+  ],
+  [
+   "images/ff/ff-sturnhammer-battle-tank.webp",
+   "Sturnhammer Battle Tank"
+  ],
+  [
+   "images/units/the-helfather.webp",
+   "The Helfather"
+  ],
+  [
+   "images/units/bomb-bot.webp",
+   "Bomb Bot"
+  ]
+ ],
+ "gcps": [
+  [
+   "images/ff/ff-marine-major.webp",
+   "Marine Major"
+  ],
+  [
+   "images/ff/ff-mule-transport.webp",
+   "Mule Transport"
+  ],
+  [
+   "images/ff/ff-marine-heavy-weapons-team.webp",
+   "Marine Heavy Weapons Team"
+  ],
+  [
+   "images/ff/ff-marines.webp",
+   "Marines"
+  ],
+  [
+   "images/ff/ff-rangers.webp",
+   "Rangers"
+  ],
+  [
+   "images/ff/ff-gcps-strider.webp",
+   "GCPS Strider"
+  ],
+  [
+   "images/ff/ff-tad-65-hornet-dropship.webp",
+   "TAD-65 Hornet Dropship"
+  ],
+  [
+   "images/units/ogre-terminator.webp",
+   "Ogre Terminator"
+  ]
+ ],
+ "marauders": [
+  [
+   "images/units/commando-captain.webp",
+   "Commando Captain"
+  ],
+  [
+   "images/units/marauder-warlord.webp",
+   "Marauder Warlord"
+  ],
+  [
+   "images/units/mawbeast.webp",
+   "Mawbeasts"
+  ],
+  [
+   "images/units/commando.webp",
+   "Marauder Commandos"
+  ],
+  [
+   "images/units/sky-scraper.webp",
+   "Skyscrapers"
+  ],
+  [
+   "images/units/ripper-mauler.webp",
+   "Ripper Maulers"
+  ],
+  [
+   "images/units/ripper-rainmaker.webp",
+   "Ripper Rainmakers"
+  ],
+  [
+   "images/units/guntrack.webp",
+   "Guntrack"
+  ],
+  [
+   "images/units/hulk.webp",
+   "Hulk"
+  ],
+  [
+   "images/units/stuntbot.webp",
+   "Stuntbot"
+  ],
+  [
+   "images/units/boomer-grenadier.webp",
+   "Boomer"
+  ],
+  [
+   "images/units/commando-sergeant.webp",
+   "Commando Sergeant"
+  ],
+  [
+   "images/units/mawbeast-bomber.webp",
+   "Mawbeast Bomber"
+  ],
+  [
+   "images/units/goblin-sniper.webp",
+   "Goblin Sniper"
+  ]
+ ],
+ "mazon-labs": [
+  [
+   "images/units/aberration.webp",
+   "Aberration Specimen"
+  ],
+  [
+   "images/units/plague-swarm.webp",
+   "Experimental Plague Swarm"
+  ],
+  [
+   "images/units/stage-3z-zombie.webp",
+   "Failed Experiments \"Zombies\""
+  ]
+ ],
+ "mercs": [
+  [
+   "images/units/blaine.webp",
+   "Warmonger Blaine"
+  ],
+  [
+   "images/units/wrath.webp",
+   "Wrath"
+  ],
+  [
+   "images/units/the-survivor.webp",
+   "The Survivor"
+  ]
+ ],
+ "rebs": [
+  [
+   "images/units/rebel-strider.webp",
+   "Rebel Strider"
+  ],
+  [
+   "images/units/rebel-grogan.webp",
+   "Grogan"
+  ],
+  [
+   "images/units/rebel-yndij.webp",
+   "Rebel Yndij"
+  ],
+  [
+   "images/units/rebel-sorak.webp",
+   "Rebel Sorak"
+  ],
+  [
+   "images/units/judwan-medic.webp",
+   "Judwan Medic"
+  ],
+  [
+   "images/units/kraaw-warrior.webp",
+   "Kraaw Warrior"
+  ],
+  [
+   "images/units/zee-scavenger.webp",
+   "Zee Scavenger"
+  ],
+  [
+   "images/units/rebel-teraton.webp",
+   "Rebel Teraton"
+  ],
+  [
+   "images/units/eddak-p-mera.webp",
+   "Eddak P'mera"
+  ],
+  [
+   "images/units/hund-rebel-bounty-hunter.webp",
+   "Rebel Bounty Hunter Hund"
+  ],
+  [
+   "images/units/rebel-trooper.webp",
+   "Rebel Trooper"
+  ],
+  [
+   "images/units/rin-nomad.webp",
+   "Rin Nomad"
+  ],
+  [
+   "images/units/survey-drone.webp",
+   "Survey Drone"
+  ],
+  [
+   "images/units/sphyr-lancer.webp",
+   "Sphyr Lancer"
+  ],
+  [
+   "images/units/teraton-shock-trooper.webp",
+   "Teraton Shock Trooper"
+  ]
+ ],
+ "the-nameless": [
+  [
+   "images/units/project-oberon.webp",
+   "Oberon"
+  ]
+ ],
+ "the-plague": [
+  [
+   "images/ff/ff-stage-3a-lieutenant.webp",
+   "Stage 3A Lieutenant"
+  ],
+  [
+   "images/units/stage-3a-general.webp",
+   "Stage 3A General"
+  ],
+  [
+   "images/units/stage-1a.webp",
+   "Stage 1A \"Plague Lord\""
+  ],
+  [
+   "images/units/stage-3z-zombie.webp",
+   "Stage 3Z \"Zombies\""
+  ],
+  [
+   "images/ff/ff-stage-2a-leapers.webp",
+   "Stage 2A \"Leapers\""
+  ],
+  [
+   "images/units/plague-swarm.webp",
+   "Plague Swarm"
+  ],
+  [
+   "images/units/plague-teraton.webp",
+   "Plague Teraton"
+  ],
+  [
+   "images/ff/ff-stage-2b-bursters.webp",
+   "Stage 2B \"Bursters\""
+  ],
+  [
+   "images/units/aberration.webp",
+   "Aberration"
+  ],
+  [
+   "images/units/plague-strider.webp",
+   "Plague Strider"
+  ],
+  [
+   "images/units/stage-3d-hellhound.webp",
+   "Stage 3d 'hellhound'"
+  ],
+  [
+   "images/units/stage-3a.webp",
+   "Stage 3a 'ghoul'"
+  ]
+ ],
+ "veer-myn": [
+  [
+   "images/units/progenitor.webp",
+   "Progenitor"
+  ],
+  [
+   "images/units/brood-mother.webp",
+   "Brood Mother"
+  ],
+  [
+   "images/units/tangle.webp",
+   "Tangle"
+  ],
+  [
+   "images/units/crawler.webp",
+   "Crawlers"
+  ],
+  [
+   "images/ff/ff-creepers.webp",
+   "Creepers"
+  ],
+  [
+   "images/units/stalker.webp",
+   "Stalkers"
+  ],
+  [
+   "images/ff/ff-maligni.webp",
+   "Maligni"
+  ],
+  [
+   "images/units/nightmare.webp",
+   "Nightmares"
+  ],
+  [
+   "images/ff/ff-tunnel-runner.webp",
+   "Tunnel Runner"
+  ],
+  [
+   "images/units/night-terror-with-scythes.webp",
+   "Night Terrors"
+  ],
+  [
+   "images/units/rumbler-weapon-platform.webp",
+   "Rumbler"
+  ],
+  [
+   "images/ff/ff-tunneller.webp",
+   "Tunneller"
+  ],
+  [
+   "images/units/night-terror-with-spitter.webp",
+   "Night Terror With Spitter"
+  ],
+  [
+   "images/units/malignus-chem-thrower.webp",
+   "Malignus"
+  ]
+ ],
+ "aberration": [
+  [
+   "images/units/aberration.webp",
+   "Aberration"
+  ]
+ ],
+ "accuser-interceptor": [
+  [
+   "images/ff/ff-accuser-interceptor.webp",
+   "Accuser Interceptor"
+  ]
+ ],
+ "brandr-urban-assault-vehicles": [
+  [
+   "images/ff/ff-brandr-urban-assault-vehicle.webp",
+   "Brandr Urban Assault Vehicle"
+  ]
+ ],
+ "chroma-force-platform": [
+  [
+   "images/ff/ff-chroma-force-platform.webp",
+   "Chroma Force Platform"
+  ]
+ ],
+ "heavy-inferno-drills": [
+  [
+   "images/units/inferno-drill.webp",
+   "Heavy Inferno Drill"
+  ]
+ ],
+ "hornet": [
+  [
+   "images/ff/ff-tad-65-hornet-dropship.webp",
+   "TAD-65 Hornet Dropship"
+  ]
+ ],
+ "iron-ancestors": [
+  [
+   "images/units/iron-ancestor.webp",
+   "Iron Ancestor"
+  ]
+ ],
+ "jet-bikes": [
+  [
+   "images/units/enforcer-jet-bike.webp",
+   "Enforcer Jetbikes"
+  ]
+ ],
+ "jotunn-weapon-platform": [
+  [
+   "images/ff/ff-jotunn-weapons-platform.webp",
+   "Jotunn Weapons Platform"
+  ]
+ ],
+ "mule": [
+  [
+   "images/ff/ff-mule-transport.webp",
+   "Mule Transport"
+  ]
+ ],
+ "night-terrors": [
+  [
+   "images/units/night-terror-with-scythes.webp",
+   "Night Terrors"
+  ]
+ ],
+ "persecutor-bomber": [
+  [
+   "images/ff/ff-persecutor-bomber.webp",
+   "Persecutor Bomber"
+  ]
+ ],
+ "rumbler": [
+  [
+   "images/units/rumbler-weapon-platform.webp",
+   "Rumbler"
+  ]
+ ],
+ "sky-razors": [
+  [
+   "images/units/sky-razor.webp",
+   "Cypher Sky Razors"
+  ]
+ ],
+ "strider": [
+  [
+   "images/ff/ff-gcps-strider.webp",
+   "GCPS Strider"
+  ],
+  [
+   "images/units/enforcer-strider.webp",
+   "Strider"
+  ],
+  [
+   "images/units/plague-strider.webp",
+   "Plague Strider"
+  ]
+ ],
+ "stuntbots": [
+  [
+   "images/units/stuntbot.webp",
+   "Stuntbot"
+  ]
+ ],
+ "sturnhammer-battle-tank": [
+  [
+   "images/ff/ff-sturnhammer-battle-tank.webp",
+   "Sturnhammer Battle Tank"
+  ]
+ ],
+ "tunnel-runners": [
+  [
+   "images/ff/ff-tunnel-runner.webp",
+   "Tunnel Runner"
+  ]
+ ],
+ "tunneller": [
+  [
+   "images/ff/ff-tunneller.webp",
+   "Tunneller"
+  ]
+ ],
+ "valkyr": [
+  [
+   "images/units/brokkr-bike.webp",
+   "Brokkr Valkyr"
+  ],
+  [
+   "images/units/freya.webp",
+   "Freya Oerlikon"
+  ]
+ ],
+ "weapon-platforms": [
+  [
+   "images/ff/ff-weapon-platforms.webp",
+   "Weapon Platforms"
+  ]
+ ],
+ "wrath": [
+  [
+   "images/units/wrath.webp",
+   "Wrath"
+  ]
+ ],
+ "orcs": [
+  [
+   "images/units/hulk.webp",
+   "Hulk"
+  ]
+ ],
+ "goblins": [
+  [
+   "images/units/goblin-sniper.webp",
+   "Goblin Sniper"
+  ]
+ ],
+ "teratons": [
+  [
+   "images/units/plague-teraton.webp",
+   "Plague Teraton"
+  ],
+  [
+   "images/units/rebel-teraton.webp",
+   "Rebel Teraton"
+  ],
+  [
+   "images/units/teraton-shock-trooper.webp",
+   "Teraton Shock Trooper"
+  ]
+ ],
+ "yndij": [
+  [
+   "images/units/rebel-yndij.webp",
+   "Rebel Yndij"
+  ]
+ ],
+ "grogan": [
+  [
+   "images/units/rebel-grogan.webp",
+   "Grogan"
+  ]
+ ],
+ "judwan": [
+  [
+   "images/units/judwan-medic.webp",
+   "Judwan Medic"
+  ]
+ ],
+ "chovar": [
+  [
+   "images/units/chovar-psychic.webp",
+   "Chovar Psychic"
+  ]
+ ],
+ "sphyr": [
+  [
+   "images/units/sphyr-lancer.webp",
+   "Sphyr Lancer"
+  ],
+  [
+   "images/units/sphyr-loader.webp",
+   "Sphyr Loader"
+  ]
+ ],
+ "sorak": [
+  [
+   "images/units/rebel-sorak.webp",
+   "Rebel Sorak"
+  ]
+ ],
+ "rin": [
+  [
+   "images/units/rin-nomad.webp",
+   "Rin Nomad"
+  ]
+ ],
+ "kraaw": [
+  [
+   "images/units/kraaw-warrior.webp",
+   "Kraaw Warrior"
+  ]
+ ],
+ "blaine": [
+  [
+   "images/units/blaine.webp",
+   "Warmonger Blaine"
+  ]
+ ],
+ "sergeant-howlett": [
+  [
+   "images/units/sergeant-howlett.webp",
+   "Sergeant Howlett"
+  ]
+ ],
+ "slobodan-chovyek": [
+  [
+   "images/units/the-survivor.webp",
+   "The Survivor"
+  ]
+ ],
+ "aqissiaq": [
+  [
+   "images/units/aqissiaq.webp",
+   "Aqissiaq"
+  ]
+ ],
+ "tangle": [
+  [
+   "images/units/tangle.webp",
+   "Tangle"
+  ]
+ ],
+ "narsa-echo-drone": [
+  [
+   "images/ff/ff-narsa.webp",
+   "Narsa"
+  ]
+ ],
+ "d-o-g-drone": [
+  [
+   "images/units/d-o-g-drone.webp",
+   "D.o.g. Drone"
+  ]
+ ],
+ "spray-guns": [
+  [
+   "images/units/malignus-chem-thrower.webp",
+   "Malignus"
+  ]
+ ],
+ "dragon-s-breath": [
+  [
+   "images/units/steel-warrior-with-dragon-s-breath.webp",
+   "Steel Warrior With Dragon's Breath"
+  ]
+ ],
+ "marine-corps": [
+  [
+   "images/ff/ff-marines.webp",
+   "Marines"
+  ]
+ ],
+ "rangers": [
+  [
+   "images/ff/ff-rangers.webp",
+   "Rangers"
+  ]
+ ],
+ "enforcer-pathfinders": [
+  [
+   "images/units/pathfinder.webp",
+   "Pathfinders"
+  ]
+ ],
+ "enforcer-peacekeepers": [
+  [
+   "images/units/peacekeeper.webp",
+   "Peacekeepers"
+  ]
+ ],
+ "enforcer-defenders": [
+  [
+   "images/ff/ff-enforcer-defenders.webp",
+   "Enforcer Defenders"
+  ]
+ ],
+ "forward-observer-corps": [
+  [
+   "images/ff/ff-forward-observer.webp",
+   "Forward Observer"
+  ]
+ ],
+ "overseers": [
+  [
+   "images/units/overseer.webp",
+   "Overseer"
+  ]
+ ],
+ "kalyshi": [
+  [
+   "images/ff/ff-kalyshi.webp",
+   "Kalyshi"
+  ]
+ ],
+ "brokkrs": [
+  [
+   "images/units/brokkr.webp",
+   "Brokkr"
+  ]
+ ],
+ "steel-warriors": [
+  [
+   "images/units/steel-warrior.webp",
+   "Steel Warriors"
+  ]
+ ],
+ "forge-guard": [
+  [
+   "images/units/forge-guard.webp",
+   "Forge Guard"
+  ]
+ ],
+ "huscarls": [
+  [
+   "images/units/forge-guard-huscarl.webp",
+   "Forge Guard Huscarl"
+  ],
+  [
+   "images/units/steel-warrior-huscarl-strike-team.webp",
+   "Steel Warrior Huscarl Strike Team"
+  ],
+  [
+   "images/units/steel-warrior-huscarl.webp",
+   "Steel Warrior Huscarl"
+  ]
+ ],
+ "hammerfists": [
+  [
+   "images/ff/ff-hammerfist-drop-troopers.webp",
+   "Hammerfist Drop Troopers"
+  ]
+ ],
+ "forge-lords": [
+  [
+   "images/ff/ff-forge-lord.webp",
+   "Forge Lord"
+  ]
+ ],
+ "brood-mothers": [
+  [
+   "images/units/brood-mother.webp",
+   "Brood Mother"
+  ]
+ ],
+ "maligni": [
+  [
+   "images/ff/ff-maligni.webp",
+   "Maligni"
+  ],
+  [
+   "images/units/malignus-chem-thrower.webp",
+   "Malignus"
+  ]
+ ],
+ "progenitors": [
+  [
+   "images/units/progenitor.webp",
+   "Progenitor"
+  ]
+ ],
+ "stalkers": [
+  [
+   "images/units/stalker.webp",
+   "Stalkers"
+  ]
+ ],
+ "creepers": [
+  [
+   "images/ff/ff-creepers.webp",
+   "Creepers"
+  ]
+ ],
+ "plague-lords": [
+  [
+   "images/units/stage-1a.webp",
+   "Stage 1A \"Plague Lord\""
+  ]
+ ],
+ "leapers": [
+  [
+   "images/ff/ff-stage-2a-leapers.webp",
+   "Stage 2A \"Leapers\""
+  ]
+ ],
+ "stage-2b": [
+  [
+   "images/ff/ff-stage-2b-bursters.webp",
+   "Stage 2B \"Bursters\""
+  ]
+ ],
+ "bursters": [
+  [
+   "images/ff/ff-stage-2b-bursters.webp",
+   "Stage 2B \"Bursters\""
+  ]
+ ],
+ "stage-3-ghouls": [
+  [
+   "images/units/stage-3a.webp",
+   "Stage 3a 'ghoul'"
+  ]
+ ],
+ "plague-zombies": [
+  [
+   "images/units/stage-3z-zombie.webp",
+   "Stage 3Z \"Zombies\""
+  ]
+ ],
+ "nightmares": [
+  [
+   "images/units/nightmare.webp",
+   "Nightmares"
+  ]
+ ],
+ "cyphers": [
+  [
+   "images/units/cypher.webp",
+   "Cyphers"
+  ]
+ ],
+ "marionettes": [
+  [
+   "images/ff/ff-marionettes.webp",
+   "Marionettes"
+  ]
+ ],
+ "sky-scraper-jump-pack": [
+  [
+   "images/units/sky-scraper.webp",
+   "Skyscrapers"
+  ]
+ ]
+}
