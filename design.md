@@ -243,6 +243,16 @@ Each game with a rulebook has an entry in `RULESETS` in `src/app.html`. The entr
 - The first picture is the lead image, floated right on desktop and centred above the text at 820px and below. Pages with 2+ pictures also get a "Pictures" h2 gallery, which folds like other sections and gets no reference marker. Pictures are hidden when printing.
 - v1.34: 82 pages have pictures (13 factions incl. Mercs, plus vehicles, species, people, organisations, weapons and one item). Most of the 562 pages (places, events, most people and organisations, technology) have no matching picture in the project.
 
+### Web pictures (v1.35)
+
+- 87 more pages got pictures from Mantic's own site (169 pages, 295 pictures in all). Files are in images/wiki/<slug>.webp (-2 for a second picture), listed in src/wiki_web_images.json as {slug: [[path, caption, original file name]]}. wiki_images.py appends them to pages (it fails if a slug or file is missing) and stores the source text "Mantic Games website (manticgames.com), picture <file>" as the third item.
+- Finding: manticgames.com is WordPress; https://www.manticgames.com/wp-json/wp/v2/media?search=<name>&per_page=40 lists its media library by title. Searches ran on each page's title and aliases, then on short key words (e.g. "hlokk", "rai-mega"), and on "ewp" for the Epic Warpath renders. Picks were made by file title, then checked by eye on a contact sheet. The build network needed www.manticgames.com and manticgames.com allowed (Ian approved 12 Dec 2026).
+- Processing: transparent pictures go on black; white studio backgrounds go through src/blackbg.py; both are trimmed with an 8 px black pad. Photos and art stay as they are. Longest side 640 px, WebP q84. Victor, Juggernaut and Hlokk renders keep their pale background (blackbg left marks on the faded emblem behind them).
+- References: each picture's source joins the page's References list after the text sources, and its caption gets the matching [n] marker. Pictures with a source have alt text of the caption alone (no "miniature", since some are art or book covers). Print still hides every picture; the source lines stay in the printed reference list as text.
+- Guessed or loose matches: Ajax Assault Weapons uses the Ajax Siege Strider photo; Nastanza Sniper Rifle uses the Nastanza model; Recoil Industries weapons uses an Enforcer with thermal rifle; Fission Beamers uses the Spectra with beamer; Polaris weapons uses the GCPS Strider with Polaris cannon; Heat hammers uses an Artificer; Iron Ancestor weapons uses two Iron Ancestor photos; Battle Mech uses the GCPS box and the Plague mech; Assassin uses the Epic Warpath "assassin drone"; Juggernaut uses the Epic Warpath "juggernought" render; Goblin Raptors uses the Epic Warpath Raptor; Gruntbots uses the Deadzone Goblin Gruntbot box; Crystallans, Ada-Lorana, Koris, Z'zor and Trontek use DreadBall team photos; Munchubentu Alpha Simians uses the Alpha Simian model; Forge Star uses Mantic art named "Forge Star"; NaviCorp uses the NaviCorp galactic map; event and place pages use the matching product cover or art (Containment Protocols, Nexus Psi, Operation Heracles, Battle at Nihil Rex, The Eiras Contract, Retake the Blackstar Station, McKinley Drive schematic). Game pages use rulebook or box art.
+- Skipped as shaky: Warpath game page (only a thin banner), Gavriel Mandrake ("mandrake" art shows orcs), Exham IV (file shows the Piper), Perestia (a DreadBall pitch), Mutant Rat Fiends and Death Engines (the hits look like Kings of War Ratkin), Desolator (Rebs weapon photo, page is unclear), Isla McKinley ("Capture"), Solo, Ghost, Vanguard, Wight and Bronco (other games' models), Panther Punisher (looks the same as the APC), Matsudan line art.
+- Not covered: most people, places, events, organisations and technology have no picture on Mantic's site. 2d4chan.org was also allowed but refused the connection; Fandom and other hosts stay blocked.
+
 ## Version stamp
 
 - `src/version.json` holds the version number (`{"v": "1.1"}`); bump it with every update.
@@ -278,3 +288,6 @@ Each game with a rulebook has an entry in `RULESETS` in `src/app.html`. The entr
 - v1.30 (12 Dec 2026): Firefight sourcebook lore in the wiki (see src/design.md, Firefight sourcebook).
 - v1.31 (12 Dec 2026): Firefight classic missions from the sourcebook in the rules reader.
 - v1.32 (12 Dec 2026): Firefight unit pictures (src/ff_images.json, images/ff/).
+- v1.33 (12 Dec 2026): wiki foldable sections, contents box and numbered references.
+- v1.34 (12 Dec 2026): wiki article pictures from local unit photos.
+- v1.35 (12 Dec 2026): wiki pictures from Mantic's website for 87 more pages, with picture sources in References (see Web pictures).

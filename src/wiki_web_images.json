@@ -1,0 +1,646 @@
+{
+ "deadzone": [
+  [
+   "images/wiki/deadzone.webp",
+   "Deadzone Rulebook and Force Lists",
+   "deadzone-rulebook-and-force-lists-1.webp"
+  ]
+ ],
+ "dreadball": [
+  [
+   "images/wiki/dreadball.webp",
+   "DreadBall",
+   "dreadball-header-image2-copy.webp"
+  ]
+ ],
+ "epic-warpath": [
+  [
+   "images/wiki/epic-warpath.webp",
+   "Epic Warpath Rulebook",
+   "mgewm101-epic-warpath-rulebook-en.webp"
+  ]
+ ],
+ "firefight": [
+  [
+   "images/wiki/firefight.webp",
+   "Firefight books",
+   "Firefight-Books.jpg"
+  ]
+ ],
+ "star-saga": [
+  [
+   "images/wiki/star-saga.webp",
+   "Star Saga cover",
+   "Star-Saga-Cover.png"
+  ]
+ ],
+ "matsudan": [
+  [
+   "images/wiki/matsudan.webp",
+   "Matsudan warrior",
+   "Matsudan-warrior-with-rotary-weapon-isolated_CLIPPED.webp"
+  ]
+ ],
+ "nightstalkers": [
+  [
+   "images/wiki/nightstalkers.webp",
+   "Nightstalkers strike force",
+   "firefight-nightstalkers-strike-force-bundle-correct.webp"
+  ]
+ ],
+ "phlogistor": [
+  [
+   "images/wiki/phlogistor.webp",
+   "Marionettes with phlogistors",
+   "ewp-asterian-marionette-phlogistors-correct.webp"
+  ]
+ ],
+ "recoil-industries-weapons": [
+  [
+   "images/wiki/recoil-industries-weapons.webp",
+   "Enforcer with thermal rifle",
+   "enforcer-thermal-rifle.png"
+  ]
+ ],
+ "nastanza-sniper-rifle": [
+  [
+   "images/wiki/nastanza-sniper-rifle.webp",
+   "Nastanza",
+   "Nastanza.jpg"
+  ]
+ ],
+ "iron-ancestor-weapons": [
+  [
+   "images/wiki/iron-ancestor-weapons.webp",
+   "Doomstorm Iron Ancestor",
+   "WP-ForgeFather-DoomStorm-Iron-Ancestor-WEB.jpg"
+  ],
+  [
+   "images/wiki/iron-ancestor-weapons-2.webp",
+   "Thor pattern Iron Ancestor",
+   "WP_Thor-Pattern-Iron-Ancestor_WEB.jpg"
+  ]
+ ],
+ "polaris-weapons": [
+  [
+   "images/wiki/polaris-weapons.webp",
+   "GCPS Strider with Polaris cannon",
+   "WP-GCPS-strider-polaris-cannon.jpg"
+  ]
+ ],
+ "fission-beamers": [
+  [
+   "images/wiki/fission-beamers.webp",
+   "Spectra with fission beamer",
+   "WP-Asterian-Spectra-with-beamer-colour-shot_WEB.jpg"
+  ]
+ ],
+ "heat-hammers": [
+  [
+   "images/wiki/heat-hammers.webp",
+   "Artificer with heat hammer",
+   "Artificer-with-heat-hammer-front.jpg"
+  ]
+ ],
+ "ajax-assault-weapons": [
+  [
+   "images/wiki/ajax-assault-weapons.webp",
+   "Ajax Siege Strider",
+   "Ajax-Siege-Strider.jpeg"
+  ]
+ ],
+ "aedis-clade-warden": [
+  [
+   "images/wiki/aedis-clade-warden.webp",
+   "Aedis Clade Warden",
+   "asterian-aedis-clade-warden.webp"
+  ]
+ ],
+ "ajax-strider": [
+  [
+   "images/wiki/ajax-strider.webp",
+   "Ajax Siege Strider",
+   "Ajax-Siege-Strider.jpeg"
+  ]
+ ],
+ "plague-artillery": [
+  [
+   "images/wiki/plague-artillery.webp",
+   "Plague Artillery",
+   "ewp-plague-artillery.webp"
+  ]
+ ],
+ "assassin": [
+  [
+   "images/wiki/assassin.webp",
+   "Assassin drone",
+   "ewp-asterian-assassin-drone.webp"
+  ]
+ ],
+ "battle-mech": [
+  [
+   "images/wiki/battle-mech.webp",
+   "GCPS Battle Mech",
+   "battle-mech-gcps-web-image.webp"
+  ],
+  [
+   "images/wiki/battle-mech-2.webp",
+   "Plague Battle Mech",
+   "plague-battle-mech.webp"
+  ]
+ ],
+ "chira-transporter": [
+  [
+   "images/wiki/chira-transporter.webp",
+   "Chira",
+   "ewp-asterian-chira.webp"
+  ]
+ ],
+ "daidarabotchi": [
+  [
+   "images/wiki/daidarabotchi.webp",
+   "Daidarabotchi",
+   "Matsudan-Daidarabotchi-In-World-Photo.webp"
+  ]
+ ],
+ "damantor-sniper-platform": [
+  [
+   "images/wiki/damantor-sniper-platform.webp",
+   "Damantor Sniper Platform",
+   "Enforcer-damantor-sniper-platform-left.webp"
+  ]
+ ],
+ "drakkar-apc": [
+  [
+   "images/wiki/drakkar-apc.webp",
+   "Drakkar (Epic Warpath)",
+   "ewp-forge-father-drakkar.webp"
+  ],
+  [
+   "images/wiki/drakkar-apc-2.webp",
+   "Drakkar APC",
+   "WP-Forge-Father-Drakkar-APC-WEB.webp"
+  ]
+ ],
+ "drakon-light-cruiser": [
+  [
+   "images/wiki/drakon-light-cruiser.webp",
+   "Drakon",
+   "ewp-enforcer-drakon.webp"
+  ]
+ ],
+ "goblin-raptors": [
+  [
+   "images/wiki/goblin-raptors.webp",
+   "Raptor",
+   "ewp-marauder-raptor-isolated.webp"
+  ]
+ ],
+ "gruntbots": [
+  [
+   "images/wiki/gruntbots.webp",
+   "Gruntbot",
+   "Marauder-Gruntbot-Bolts-product-shot.png"
+  ]
+ ],
+ "gungnir-artillery": [
+  [
+   "images/wiki/gungnir-artillery.webp",
+   "Gungnir Artillery Tank",
+   "Forge-Father-Gungnir-Artillery-Tank-isolated-web.webp"
+  ]
+ ],
+ "hammer-assault-tanks": [
+  [
+   "images/wiki/hammer-assault-tanks.webp",
+   "Hammer Assault Tank",
+   "ewp-marauder-hammer-assault-tank-isolated.webp"
+  ]
+ ],
+ "hlokk-atmospheric-fighter": [
+  [
+   "images/wiki/hlokk-atmospheric-fighter.webp",
+   "Hlokk",
+   "epic-warpath-forge-fathers-hlokk-render.webp"
+  ]
+ ],
+ "hrungnir-magma-destroyer": [
+  [
+   "images/wiki/hrungnir-magma-destroyer.webp",
+   "Hrungnir Magma Destroyer",
+   "ewp-forge-father-hrungnir-magma-destroyer.webp"
+  ]
+ ],
+ "hultr-halftrack": [
+  [
+   "images/wiki/hultr-halftrack.webp",
+   "Hultr Half Track (Epic Warpath)",
+   "ewp-forge-father-hultr-half-track.webp"
+  ],
+  [
+   "images/wiki/hultr-halftrack-2.webp",
+   "Hultr Halftrack",
+   "WP-ForgeFather-Hultr-HalfTrack-WEB.jpg"
+  ]
+ ],
+ "juggernaut": [
+  [
+   "images/wiki/juggernaut.webp",
+   "Juggernaut",
+   "epic-warpath-forge-fathers-juggernought-render.webp"
+  ]
+ ],
+ "kymera-gunship": [
+  [
+   "images/wiki/kymera-gunship.webp",
+   "Kymera Gunship",
+   "marauder-kymera-gunship.webp"
+  ]
+ ],
+ "lancer": [
+  [
+   "images/wiki/lancer.webp",
+   "Lancer Tank",
+   "gcps-lancer-tank.webp"
+  ],
+  [
+   "images/wiki/lancer-2.webp",
+   "Lancer APC",
+   "gcps-lancer-apc.webp"
+  ]
+ ],
+ "latropod": [
+  [
+   "images/wiki/latropod.webp",
+   "Latropod",
+   "nameless-latropod.webp"
+  ]
+ ],
+ "light-recon-drone": [
+  [
+   "images/wiki/light-recon-drone.webp",
+   "Enforcer recon drones",
+   "Firefight-enforcer-recon-drones-colour-shot-web-copy.webp"
+  ]
+ ],
+ "maul-battleship": [
+  [
+   "images/wiki/maul-battleship.webp",
+   "Maul Battleship",
+   "gcps-maul-battleship.webp"
+  ]
+ ],
+ "onager-artillery-vehicle": [
+  [
+   "images/wiki/onager-artillery-vehicle.webp",
+   "Onager",
+   "onager-paintover-web-large-1.webp"
+  ]
+ ],
+ "panther": [
+  [
+   "images/wiki/panther.webp",
+   "Panther APC",
+   "ewp-enforcer-panther-apc.webp"
+  ]
+ ],
+ "plague-colossus": [
+  [
+   "images/wiki/plague-colossus.webp",
+   "Plague Colossus",
+   "ewp-plague-colossus.webp"
+  ],
+  [
+   "images/wiki/plague-colossus-2.webp",
+   "Plague Colossus art",
+   "plague-colossus-art.webp"
+  ]
+ ],
+ "plague-tankbuster-strider": [
+  [
+   "images/wiki/plague-tankbuster-strider.webp",
+   "Plague Strider tank buster",
+   "ewp-plague-strider-tank-buster.webp"
+  ]
+ ],
+ "shade-escort-gunship": [
+  [
+   "images/wiki/shade-escort-gunship.webp",
+   "Shade escort drone",
+   "ewp-asterian-shade-escort-drone.webp"
+  ]
+ ],
+ "sigrunn-pattern-dropship": [
+  [
+   "images/wiki/sigrunn-pattern-dropship.webp",
+   "Sigrunn dropship",
+   "ewp-forge-father-sigrunn-dropship.webp"
+  ]
+ ],
+ "spectra-blademaster": [
+  [
+   "images/wiki/spectra-blademaster.webp",
+   "Spectra with sword",
+   "WP-Asterian-Spectra-with-sword-colour-shot_WEB.jpg"
+  ]
+ ],
+ "the-great-underminer": [
+  [
+   "images/wiki/the-great-underminer.webp",
+   "Great Underminer",
+   "veer-myn-great-underminer.webp"
+  ],
+  [
+   "images/wiki/the-great-underminer-2.webp",
+   "Great Underminer art",
+   "great-underminer-art.webp"
+  ]
+ ],
+ "the-technonest": [
+  [
+   "images/wiki/the-technonest.webp",
+   "TechnoNest",
+   "veer-myn-technonest-isolated.webp"
+  ]
+ ],
+ "veteran-monocycles": [
+  [
+   "images/wiki/veteran-monocycles.webp",
+   "GCPS Monocycle",
+   "gcps-monocycle.webp"
+  ]
+ ],
+ "victor": [
+  [
+   "images/wiki/victor.webp",
+   "Victor tank",
+   "epic-warpath-enforcers-victor-tank-render.webp"
+  ]
+ ],
+ "wolverine": [
+  [
+   "images/wiki/wolverine.webp",
+   "Wolverine",
+   "Wolverine.webp"
+  ]
+ ],
+ "wraith": [
+  [
+   "images/wiki/wraith.webp",
+   "Wraith",
+   "ewp-asterian-wraith.webp"
+  ]
+ ],
+ "exocites": [
+  [
+   "images/wiki/exocites.webp",
+   "Exocites",
+   "nameless-exocites.webp"
+  ]
+ ],
+ "goliath": [
+  [
+   "images/wiki/goliath.webp",
+   "Goliath",
+   "Goliath-isolated.png"
+  ]
+ ],
+ "phrakatid": [
+  [
+   "images/wiki/phrakatid.webp",
+   "Phrakatids",
+   "nameless-phrakatids.webp"
+  ]
+ ],
+ "psychomolsc": [
+  [
+   "images/wiki/psychomolsc.webp",
+   "Psychomolsc",
+   "nameless-psychomolsc.webp"
+  ]
+ ],
+ "toxomite": [
+  [
+   "images/wiki/toxomite.webp",
+   "Toxomite",
+   "nameless-toxomite.webp"
+  ]
+ ],
+ "slugs": [
+  [
+   "images/wiki/slugs.webp",
+   "Slug",
+   "nameless-slug.webp"
+  ]
+ ],
+ "bathomites": [
+  [
+   "images/wiki/bathomites.webp",
+   "Bathomite",
+   "Nameless-Bathomite.jpeg"
+  ]
+ ],
+ "crystallans": [
+  [
+   "images/wiki/crystallans.webp",
+   "Crystallan DreadBall team",
+   "crystallans-team_rework-2.jpg"
+  ]
+ ],
+ "krastavor": [
+  [
+   "images/wiki/krastavor.webp",
+   "Krastavor",
+   "Krastavor-e1670388615993.jpeg"
+  ]
+ ],
+ "ada-lorana": [
+  [
+   "images/wiki/ada-lorana.webp",
+   "Ada-Lorana DreadBall team",
+   "glambek-ghosts-ada-lorana-team-e1470148012202.jpeg"
+  ]
+ ],
+ "koris": [
+  [
+   "images/wiki/koris.webp",
+   "Koris",
+   "koris-web-iso.jpg"
+  ]
+ ],
+ "zzor": [
+  [
+   "images/wiki/zzor.webp",
+   "Z'zor",
+   "zzor-product-shot-1kx1k.jpg"
+  ]
+ ],
+ "munchubentu-alpha-simians": [
+  [
+   "images/wiki/munchubentu-alpha-simians.webp",
+   "Alpha Simian",
+   "alpha-simian-isolated.jpg"
+  ]
+ ],
+ "plague-hounds": [
+  [
+   "images/wiki/plague-hounds.webp",
+   "Plague Hounds",
+   "wp-plague-hounds.png"
+  ]
+ ],
+ "murderbirds": [
+  [
+   "images/wiki/murderbirds.webp",
+   "Murderbirds",
+   "murderbirds-isolated.webp"
+  ]
+ ],
+ "dr-koyner": [
+  [
+   "images/wiki/dr-koyner.webp",
+   "Dr. Koyner",
+   "dz-Dr-Koyner.webp"
+  ]
+ ],
+ "ingulf-krestursson": [
+  [
+   "images/wiki/ingulf-krestursson.webp",
+   "Forge Lord Ingulf Krestursson",
+   "wp-forge-father-ingulf-krestursson-e1492532491785.jpg"
+  ]
+ ],
+ "toshiyori": [
+  [
+   "images/wiki/toshiyori.webp",
+   "Toshiyori",
+   "DZ-Matsudan-Toshiyori-isolated.png"
+  ]
+ ],
+ "dr-gail-simmonds": [
+  [
+   "images/wiki/dr-gail-simmonds.webp",
+   "Dr Simmonds",
+   "WP-Plague-Dr-Gayle-Simmonds-2022-isolated.jpg"
+  ]
+ ],
+ "subject-901": [
+  [
+   "images/wiki/subject-901.webp",
+   "Subject 901",
+   "WP-plague-subject-901-retail.png"
+  ]
+ ],
+ "the-piper": [
+  [
+   "images/wiki/the-piper.webp",
+   "The Piper",
+   "DZ-piper-rats-e1463664940995.jpg"
+  ]
+ ],
+ "hacker": [
+  [
+   "images/wiki/hacker.webp",
+   "Hacker Half-Tail",
+   "WP-veer-myn-hacker-half-tail.png"
+  ]
+ ],
+ "commander-graves": [
+  [
+   "images/wiki/commander-graves.webp",
+   "Commander Graves",
+   "dz-Guard-Commanrer-Graves.jpg"
+  ]
+ ],
+ "forge-star": [
+  [
+   "images/wiki/forge-star.webp",
+   "Forge Star",
+   "Forge-Star.png"
+  ]
+ ],
+ "trontek": [
+  [
+   "images/wiki/trontek.webp",
+   "Trontek 29ers DreadBall team",
+   "DB-Trontek-29ers.jpg"
+  ]
+ ],
+ "navicorp": [
+  [
+   "images/wiki/navicorp.webp",
+   "NaviCorp galactic map",
+   "NaviCorp-Galactic-Map.jpg"
+  ]
+ ],
+ "kalimarin-ancients": [
+  [
+   "images/wiki/kalimarin-ancients.webp",
+   "Kalimarin Ancients",
+   "Kalimarin-Ancients.jpeg"
+  ]
+ ],
+ "orc-commandos": [
+  [
+   "images/wiki/orc-commandos.webp",
+   "Orc Commando art",
+   "DZ-Orc-Commando-Final-Art.jpg"
+  ]
+ ],
+ "nightcrawlers": [
+  [
+   "images/wiki/nightcrawlers.webp",
+   "Nightcrawler",
+   "nightcrawler-stalker-a.png"
+  ]
+ ],
+ "containment-protocol": [
+  [
+   "images/wiki/containment-protocol.webp",
+   "Containment Protocols cover",
+   "containment-protocols-cover.webp"
+  ]
+ ],
+ "the-mckinley-drive": [
+  [
+   "images/wiki/the-mckinley-drive.webp",
+   "McKinley Drive schematic",
+   "McKinley-Drive-Schematic-e1717504276813.webp"
+  ]
+ ],
+ "operation-heracles": [
+  [
+   "images/wiki/operation-heracles.webp",
+   "Operation Heracles cover",
+   "Operation-Heracles-Cover.jpg"
+  ]
+ ],
+ "battle-for-nihil-rex": [
+  [
+   "images/wiki/battle-for-nihil-rex.webp",
+   "Battle at Nihil Rex",
+   "Battle-at-Nihil-Rex.jpg"
+  ]
+ ],
+ "nexus-psi-outbreak": [
+  [
+   "images/wiki/nexus-psi-outbreak.webp",
+   "Nexus Psi sourcebook",
+   "DZ-Nexus-Psi-Sourcebook.jpeg"
+  ]
+ ],
+ "eiras": [
+  [
+   "images/wiki/eiras.webp",
+   "The Eiras Contract",
+   "SG-The-Eiras-Contract-bundle.jpg"
+  ]
+ ],
+ "blackstar-station": [
+  [
+   "images/wiki/blackstar-station.webp",
+   "Retake the Blackstar Station",
+   "Retake-the-Blackstar-Station.jpg"
+  ]
+ ]
+}

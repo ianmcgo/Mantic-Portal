@@ -65,7 +65,17 @@ for a in arts:
     if pics:
         keys = FAC_KEYS.get(s, [s]) if a['kind'] == 'faction' else []
         out[s] = [[p, next((fcap[(k, p)] for k in keys if (k, p) in fcap), caps[p])] for p in pics]
+web = json.load(open(os.path.join(base, 'wiki_web_images.json'), encoding='utf-8'))
+slugs = {a['slug'] for a in arts}
+for s, ims in web.items():
+    if s not in slugs:
+        raise SystemExit('wiki_web_images.json: no page ' + s)
+    have = out.setdefault(s, [])
+    for path, cap, fn in ims:
+        if not os.path.exists(os.path.join(root, path)):
+            raise SystemExit('missing ' + path)
+        have.append([path, cap, 'Mantic Games website (manticgames.com), picture ' + fn])
 json.dump(out, open(os.path.join(base, 'wiki_images.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(out), 'pages with pictures,', sum(len(v) for v in out.values()), 'pictures')
 for k, v in out.items():
-    print(k, [c for _, c in v])
+    print(k, [x[1] for x in v])
