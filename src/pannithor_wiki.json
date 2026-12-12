@@ -12,7 +12,14 @@
    "gameNotes": {
     "Armada": "Naval battles: rules, scenarios and maps"
    },
-   "facLabel": "Factions"
+   "facLabel": "Factions",
+   "other": "Lore here is summarised from Mantic's Armada pages and blog posts. The Armada rules summary PDF has no lore of its own."
+  },
+  "kinds": {
+   "vehicle": [
+    "Ships",
+    "Ship"
+   ]
   }
  },
  "articles": [
@@ -22,11 +29,694 @@
    "kind": "game",
    "ew": null,
    "dz": null,
-   "text": "Armada is Mantic Games' tabletop game of naval battles in the fantasy world of Pannithor, the setting of Kings of War. Each player commands a fleet of model ships, from swarms of tiny boats to huge flagships, and fights for control of the seas around Pannithor's coasts and islands.\n\n## How it plays\n\nShips act one at a time in initiative order, and the wind decides that order: the line of initiative sweeps across the table from wherever the wind is blowing, so the ships nearest the wind act first. The wind can shift every turn, and with the optional full wind rules it also limits how fast a ship can sail into or across it.\n\nA ship's speed is set as anchored, steady, battle or full, which is how many times it moves its MOVEMENT value in a turn. It turns after each move step using the red or yellow turning angle on its ship card. Ships fire from four weapon positions (both broadsides, the bow and the stern) with heavy, light, close quarter and indirect weapons, rolling D10s to hit. Natural 10s cause critical hits, and a broadside fired down the length of an enemy, a rake, multiplies the damage.\n\nShips that close to within 3\" can grapple and fight boarding actions, rolling a D10 for each point of crew strength. Damage beyond a ship's nerve cripples it, and a crippled ship near the enemy may surrender. Collisions, sandbanks, rocks, fires and explosions add to the danger.\n\n## Fleets\n\nFleets are bought with points from a single faction's fleet list. Every fleet needs at least one main battle ship, may take two support ships for each one, and must field a ship for every full 50 points. Crews can be made veteran or inexperienced for a change in cost, and a fleet may hire one spellcaster who draws spells from a deck of cards.\n\n## Scenarios and maps\n\nThere are ten scenarios, chosen or rolled on a D10: Maritime Patrol, Capture the Kraken, The Vortex, X Marks the Spot, Hunt the Flagship, A Storm is Brewing, Attack Waves, Flotsam and Jetsam, Treaty and Treachery, and Plant the Flag. The Armada Map Pack adds eighteen suggested terrain layouts and rates how well each suits each scenario.\n\n## In this portal\n\nThe rules reader in the builder has the Armada rules in short form, the scenario table and all eighteen Map Pack layouts redrawn. The fleet builder needs ship and fleet list data that is not in the portal yet.",
+   "text": "Armada is Mantic Games' tabletop game of naval battles in the fantasy world of Pannithor, the setting of Kings of War. Each player commands a fleet of model ships, from swarms of tiny boats to huge flagships, and fights for control of the seas around Pannithor's coasts and islands.\n\n## How it plays\n\nShips act one at a time in initiative order, and the wind decides that order: the line of initiative sweeps across the table from wherever the wind is blowing, so the ships nearest the wind act first. The wind can shift every turn, and with the optional full wind rules it also limits how fast a ship can sail into or across it.\n\nA ship's speed is set as anchored, steady, battle or full, which is how many times it moves its MOVEMENT value in a turn. It turns after each move step using the red or yellow turning angle on its ship card. Ships fire from four weapon positions (both broadsides, the bow and the stern) with heavy, light, close quarter and indirect weapons, rolling D10s to hit. Natural 10s cause critical hits, and a broadside fired down the length of an enemy, a rake, multiplies the damage.\n\nShips that close to within 3\" can grapple and fight boarding actions, rolling a D10 for each point of crew strength. Damage beyond a ship's nerve cripples it, and a crippled ship near the enemy may surrender. Collisions, sandbanks, rocks, fires and explosions add to the danger.\n\n## Fleets\n\nFleets are bought with points from a single faction's fleet list. Every fleet needs at least one main battle ship, may take two support ships for each one, and must field a ship for every full 50 points. Crews can be made veteran or inexperienced for a change in cost, and a fleet may hire one spellcaster who draws spells from a deck of cards.\n\n## Scenarios and maps\n\nThere are ten scenarios, chosen or rolled on a D10: Maritime Patrol, Capture the Kraken, The Vortex, X Marks the Spot, Hunt the Flagship, A Storm is Brewing, Attack Waves, Flotsam and Jetsam, Treaty and Treachery, and Plant the Flag. The Armada Map Pack adds eighteen suggested terrain layouts and rates how well each suits each scenario.\n\n## Fleets of Pannithor\n\nThe launch fleets were the Basileans, Orcs, Dwarfs and Empire of Dust. Elves, Twilight Kin and Salamanders followed with the Seas Aflame supplement, then the Northern Alliance and Varangur, the Trident Realm, Ghost and Pirate fleets in Seas of Dread, and the Abyssal Dwarfs. The Forces of the Abyss and the Ratkin are digital fleets for 3D printing. Each has its own page in this wiki.\n\n## In this portal\n\nThe rules reader in the builder has the Armada rules in short form, the scenario table and all eighteen Map Pack layouts redrawn. The fleet builder needs ship and fleet list data that is not in the portal yet.",
    "src": [
     "Armada rules summary (v1.2)",
-    "Armada Map Pack (v1.0)"
+    "Armada Map Pack (v1.0)",
+    "Mantic Games website, \"What is Armada?\""
    ]
+  },
+  {
+   "title": "Pannithor",
+   "slug": "pannithor",
+   "kind": "topic",
+   "ew": null,
+   "dz": null,
+   "text": "Pannithor is the fantasy world of Kings of War, Armada and Mantic's other fantasy games. Its known lands include Mantica, ringed by seas such as the Infant Sea, the Frozen Sea, the Low Sea of Carrog and the Garric Gulf. Humans, dwarfs, elves, orcs, the undead and stranger peoples all fight over its coasts and oceans.\n\n## The world at sea\n\nAlmost every power of Pannithor puts ships on the water. Basilea claims the finest human navy, the dwarfs sail steam-driven ironclads, the elves build graceful multi-hulled ships, and the orcs bolt together whatever floats. Beneath the waves the Trident Realm treats every surface ship as a trespasser.\n\nSince the opening of Halpi's Rift, wild magic has spilled across land and sea. Ghost ships have become common, Abyssal incursions trouble the deep, and naval battles are fought more often than ever.\n\n## The gods\n\nPannithor's peoples look to rival powers. The Shining Ones are worshipped above all by Basilea. The Wicked Ones are served by the Twilight Kin. Older legends tell of the God War, when the Dark Smith twisted living things, including the creatures of the sea who became the Neriticans of the Trident Realm.",
+   "src": [
+    "Mantic Games website, \"What is Armada?\"",
+    "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\"",
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Basileans",
+   "slug": "basileans",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "Basilea is the greatest human nation of Pannithor and is often said to have the best human navy afloat. Its warships carry bright white sails and carved golden prows that announce the fleet's devotion to the Shining Ones.\n\n## The fleet\n\nA Basilean fleet is built around huge ships of the line backed by smaller specialist vessels. Like every human navy it relies on sail, and its captains are masters of bringing a ship alongside an enemy, or across its bow, so the gun decks can fire broadside after broadside. Basilea is credited with inventing the tactic of breaking the enemy's line, and built the Dictator class of warship for exactly that.\n\nReligion runs through the navy. The largest ships are floating temples, every crew sails with priests who bless the shot as it is loaded, and Elohi fly above the fleet singing hymns that stir the faithful and frighten the wicked. Famous ships bear names such as Wrath of Domivar, Kolosu's Glory and Hegemon's Fury. To a Basilean admiral, beating a faithless enemy is not enough; it must be wiped out.\n\n## In Armada\n\nBasilean ships repair damage faster than most. The usual plan is to close quickly, fire point blank broadsides, then patch up while turning for another pass, and only board when the crew clearly outnumbers the enemy. The Basileans were one of the four launch fleets and half of the two-player starter set, facing the orcs.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
+    "Mantic Games website, \"New To Armada – Two Player Set – Learn The Lore\"",
+    "Mantic Games website, \"Kings of War Armada: Faction Guide!\""
+   ],
+   "tag": "Launch fleet",
+   "aliases": [
+    "Basilea",
+    "Basilean"
+   ]
+  },
+  {
+   "title": "Orcs",
+   "slug": "orcs",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "Orcs were never sailors. Legend says that when the orcs first watched two fleets burning and blasting each other at sea, their greatest Krudger simply roared his approval, and the orc navy was born on the spot.\n\n## Goblin shipwrights\n\nThe orcs had two problems: they could never agree on a plan, and none of them could build anything bigger than a raft. Goblins solved both. Goblin Gadjits design every orc ship and crowds of bullied goblin workers build them from whatever is nearby or whatever can be captured. No two look alike. The only rules are that a ship must be faster and nastier than the last.\n\nFrom a distance an orc flotilla looks like drifting wreckage. Then the sails go up, the heaps turn towards their prey, and the closer they come the clearer the spinning saw blades, giant drills and oversized rams on their prows become. Up close, an orc fleet is the most absurd and the most dangerous enemy on the sea.\n\n## In Armada\n\nOrcs care only about wrecking things, and they are good at it whether by gunfire or boarding. Their special upgrades can boost either, so any ship that gets near them comes off worse. They were one of the four launch fleets and the Basileans' opponents in the two-player starter set.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Orcs\"",
+    "Mantic Games website, \"New To Armada – Two Player Set – Learn The Lore\"",
+    "Mantic Games website, \"Kings of War Armada: Faction Guide!\""
+   ],
+   "tag": "Launch fleet",
+   "aliases": [
+    "Orc",
+    "Orc fleet"
+   ]
+  },
+  {
+   "title": "Dwarfs",
+   "slug": "dwarfs",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "The dwarfs are not famous as a sea power only because there are so few of them. Their ironclads rank among the toughest ships anywhere: precision-built by Warsmiths, driven by steam and armed with the most accurate guns on the water.\n\n## Warsmith captains\n\nDwarf ships are usually commanded by Warsmiths who have spent their lives on naval engineering, with apprentice Warsmiths as officers. They learn screw propulsion, steam pressure, rifled cannon, copper hulls and much more. Every dwarf ship is an armoured, smoke-belching paddle-steamer, tended with pride; each fitting carries its Warsmith's mark, and constant tinkering means almost no two ships are the same. The Dreadnought-class ironclad, a floating metal fortress, is the life's work of its commander.\n\nBecause they do not depend on the wind, dwarf battle ships rarely hold a line. They fight as independent machines, taking chances as they come.\n\n## Politics at sea\n\nFor a long time the only real dwarf fleets belonged to Golloch's empire. The Free Dwarfs in exile have since grown bolder: their ironclads rule the Low Sea of Carrog and raid into the Garric Gulf, and treaties with Basilea now let them sail the Infant Sea. That angers Golloch and pushes the dwarfs closer to civil war.\n\n## In Armada\n\nDwarfs are all-rounders, with solid guns, solid boarding and quick repairs. Every ship has advanced engines, which makes them forgiving for new captains. They have no squadron and no standard large ship, but some of the most unusual support ships in the game. The berserker captain Gruffydd Egilax makes them far stronger in boarding actions.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
+    "Mantic Games website, \"Kings of War Armada: Faction Guide!\""
+   ],
+   "tag": "Launch fleet",
+   "aliases": [
+    "Dwarf",
+    "Free Dwarfs",
+    "Ironclad"
+   ]
+  },
+  {
+   "title": "Empire of Dust",
+   "slug": "empire-of-dust",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "The Empire of Dust is the risen undead empire of the ancient Ahmunites. Its High Priests have dragged the old war-barges back up from the sea bed. The hulls are now made from the polished bones of the Mighty Dead, worked by silent crews who never tire, all to restore the glory of Nehkesharr.\n\n## The fleet at war\n\nA full Empire of Dust fleet is a dreadful sight: golden statues glinting on decks of bone, and the Jewels of Shobik crackling with power. Before battle the ships stop dead with oars raised in salute to the fallen. Then the drums start and the galleys surge forward far faster than expected. They move by wind, oar and sorcery, form old-fashioned battle lines, and once fighting begins their oared galleys turn quickly to bring short-ranged guns and magic to bear.\n\nSo far the Empire has been held inside the Infant Sea, mainly by the salamanders and partly by the Imperial Dwarfs, who have beaten back every attempt to force the Straits of Madness into Upper Mantica. But the dead have endless patience, and it is feared that one day they will launch a fleet too big for anyone to stop.\n\n## In Armada\n\nThe Empire of Dust is a shooting fleet. Its large and extra large ships carry heavy broadsides, and Balefire, lightning bolts and fire oil give it many ways to set enemies alight. Crews are a little weaker than most, though the Curse of Undeath can turn a boarding fight; only the Khopeshii should stay grappled for long. It was one of the four launch fleets.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\"",
+    "Mantic Games website, \"Kings of War Armada: Faction Guide!\""
+   ],
+   "tag": "Launch fleet",
+   "aliases": [
+    "Ahmunite Empire",
+    "Ahmunites"
+   ]
+  },
+  {
+   "title": "Elves",
+   "slug": "elves",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "Elves are said to have learned modern shipbuilding from the Celestians, yet they explored much of the world long before other races left their own coasts. At first they sailed for knowledge rather than power, but war was never far behind.\n\n## Elven ships\n\nElven designs have barely changed in thousands of years. In the groves behind Therennia Adar, shipwrights shape living trees into sweeping curves through song and magic, and build sleek twin-hulled ships from them. Each is a work of art with gilded, blade-shaped hulls that cut cleanly through rough water. Lateen sails let them sail fast even in light winds, and elven mages are among the best in Pannithor at bending the weather to their side. No two ships are identical, though the largest share a hull form and armament, along with parapets, arched bridges and even small living groves on deck.\n\nThe greatest is the Valandor, a triple-hulled warship grown from the Stormcaller trimarans that first won the elves half the world's oceans. Only the finest admirals command one. Its stern carries a Hall of Battle, often holding Therennian Sea Guard, plus mage towers and an eyrie for Drakon Riders. The only single-hulled elven warships are the Leafblades, shaped like the leaves of the moonwillow, the sacred tree of Therennia Adar, and crewed by sailors sworn to the Green Lady who live aboard almost like monks.\n\n## In Armada\n\nElves fight at sea as they do on land, with grace. Masters of the Waves lets them outmanoeuvre opponents. They should usually avoid boarding unless their crew is stronger, and instead sail in close, unleash a point blank broadside and slip past. Therennian Sea Guard can be added to a crew to help hold off boarders.",
+   "src": [
+    "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
+    "Mantic Games website, \"A guide to the elf fleet in Kings of War: Armada\"",
+    "Mantic Games website, \"Kings of War Armada: Faction Guide!\""
+   ],
+   "tag": "Seas Aflame fleet",
+   "aliases": [
+    "Elf",
+    "Elven",
+    "Sea Kindred"
+   ]
+  },
+  {
+   "title": "Twilight Kin",
+   "slug": "twilight-kin",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "The Twilight Kin rule the Infant Sea through fear, striking by night, and old sailors avoid even speaking of them. They worship the Wicked Ones and are steeped in the corruption of the Void.\n\n## In Armada\n\nTwilight Kin ships carry little long-range firepower. They prefer to strike up close with close quarter weapons, then send Blade Dancers onto the enemy's decks. Their ships sail under a Shroud that protects them from ranging shots, and a unique upgrade lets them grapple even ships at full speed.\n\nThe Assassin is the backbone of the fleet: light on broadside guns but with a fierce bow armament, ideal just before boarding, and able to cut down an enemy's crew strength in the fight. Their named ship, the Heart Seeker, is a tougher Assassin. Twilight Kin ships are less sturdy than most, so they must be handled carefully. They were the first new fleet added after launch.",
+   "src": [
+    "Mantic Games website, \"What is Armada?\"",
+    "Mantic Games website, \"A guide to the Twilight Kin in Armada\"",
+    "Mantic Games website, \"Kings of War Armada: Faction Guide!\""
+   ],
+   "tag": "Seas Aflame fleet",
+   "aliases": [
+    "Twilight Kin fleet"
+   ]
+  },
+  {
+   "title": "Salamanders",
+   "slug": "salamanders",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "The salamanders keep a small but elite navy. Their crews are born with a natural feel for sailing and naval tactics in their fiery blood, and their ship designs have been refined over thousands of years of sea battles. Along with the Imperial Dwarfs they have kept the Empire of Dust bottled up in the Infant Sea.\n\n## In Armada\n\nSalamander ships have balanced stats, so a fleet can lean towards gunnery, boarding or both. Corsairs add crew strength and help grappling, and the captain Firebrand is especially strong in boarding actions. The Clan Ensign can give a turn of improved shooting. Above all the salamanders are tied to fire, and their Red Hot Shot rule can set enemy ships ablaze.",
+   "src": [
+    "Mantic Games website, \"What is Armada?\"",
+    "Mantic Games website, \"A guide to the Salamander fleet in Kings of War: Armada\"",
+    "Mantic Games website, \"A Fleeting Faction Focus – Kings of War Armada\""
+   ],
+   "tag": "Seas Aflame fleet",
+   "aliases": [
+    "Salamander"
+   ]
+  },
+  {
+   "title": "Northern Alliance",
+   "slug": "northern-alliance",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "The Northern Alliance gathers the clans of Pannithor's far north under the guidance of Talannar. Outsiders often lump them together with the Varangur, since their longships look alike and both fight savagely, but the two are bitter rivals. To the Northern Alliance, the Varangur are savages lost to their spiteful god.\n\n## The fleet\n\nNorthern ships are built to designs that have served the clans for centuries: sleek and nimble, favouring speed and boarding gear over heavy guns. Much of the fighting is done once aboard the enemy, by Icekin, sturdy dwarfs, huge snow trolls and hired ogres. They are not helpless at range either, firing enchanted shot, dwarf-made weapons and great harpoons charged with ice magic.\n\n## In Armada\n\nNorthern Alliance ships can Glide: once per activation, after a skill test, a ship may move further than normal, which can suddenly put it in grappling range or behind an enemy's stern for a rake. The Busse is the standard extra large ship of both northern fleets, with a heavy broadside but no bow gun.",
+   "src": [
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"",
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Games website, \"A Fleeting Faction Focus – Kings of War Armada\""
+   ],
+   "tag": "Northern fleet",
+   "aliases": [
+    "Talannar"
+   ]
+  },
+  {
+   "title": "Varangur",
+   "slug": "varangur",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "The Varangur are the raiders of the north. Survivors tell of dragon-prowed longships appearing off the coast, and of berserkers who burn ports and loot everything in the name of their god, Korgaan. To them the Northern Alliance are pretenders whose softer, Talannar-led ways insult Korgaan, and the two fleets most often clash on the Frozen Sea, a treacherous ocean of drifting ice that has long been the Varangur's hunting ground.\n\n## The fleet\n\nVarangur ships share the northern designs: fast, nimble, more about boarding than guns. Their decks are packed with bloodthirsty warriors. They also carry cannon taken from beaten enemies, each shot cursed by their mystics.\n\n## In Armada\n\nVarangur ships have Retribution: whenever one loses a boarding action, the winners take extra damage straight away, so a long fight tends to go the Varangur's way in the end. Main battle ships can carry Infernal Runes, a short-ranged extra attack each activation that sets the target on fire if it hits.",
+   "src": [
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"",
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Games website, \"A Fleeting Faction Focus – Kings of War Armada\""
+   ],
+   "tag": "Northern fleet",
+   "aliases": [
+    "Korgaan"
+   ]
+  },
+  {
+   "title": "Trident Realm",
+   "slug": "trident-realm",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "Far beneath the seas lies the Trident Realm: three glittering underwater kingdoms ruled by the Neriticans, an aquatic people few land-dwellers understand. They are as changeable as the ocean, gentle in some places and vicious in others.\n\n## Origins\n\nDuring the God War the Dark Smith turned his cruelty on the creatures of the sea, fusing man and beast through dark magic. His brother Kyron, friend to all creatures, rescued what he could, and sent the sea creatures into the deep to escape the curse. Neither of land nor of sea, they hid in fear, not understanding what they had become.\n\n## Masters of the deep\n\nThe Trident Realm sees the whole ocean as its own. In Neritican eyes, any ship that makes it safely home has done so by their leave. Since Halpi's Rift opened, Abyssal incursions have harried them from below while sea battles above grow more common, and the Neriticans now patrol in force and seem to strike at fleets without discrimination. Some scholars suspect the Trident Kings know something the surface peoples do not.\n\nAn attack begins with a swelling sea and crashing waves, then the water seems to boil, and shells the size of islands or tentacled horrors rise from the depths. Facing them feels less like fighting a fleet than fighting the ocean. Land-dwellers rudely call them fishmen.",
+   "src": [
+    "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\"",
+    "Mantic Games website, \"What is Armada?\""
+   ],
+   "tag": "Seas of Dread fleet",
+   "aliases": [
+    "Neriticans",
+    "Neritica",
+    "Trident Kings"
+   ]
+  },
+  {
+   "title": "Abyssal Dwarfs",
+   "slug": "abyssal-dwarfs",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "The Abyssal Dwarfs rule Tragar, whose twin temple-cities of Zarak and Deiw stand at its western and eastern borders, with a third city being raised. These mountain-sized cities of stone, iron and brass keep building upwards and digging downwards until the power of the Abyss seeps into their deepest halls.\n\n## Corrupted by the Abyss\n\nMany scholars think no Abyssal Dwarf is born naturally. Their numbers grow as renegade dwarfs from the southern holds come to Tragar and are corrupted. Some say demonic magic has made them effectively immortal. Each one carries a greed that can never be filled, and they show it off with fine clothes, elaborate armour and jewels. They take slaves for every task, and drive orc hordes into battle ahead of their own troops.\n\n## The fleet\n\nAbyssal Dwarf shipyards are hellish: sprawling factories and forges pouring smoke into the black skies over Tragar, with their heart dug deep into the cliffs to draw on the Abyss. Their ships mix strange machinery with tormented flesh, belch black smoke from tall funnels and fire cursed cannon. They long patrolled the Low Sea of Suan and their own coasts, but the yards have grown and the number of Iron Captains has doubled, and their sea power may no longer be contained.",
+   "src": [
+    "Mantic Games website, \"Who Are The Abyssal Dwarfs?\"",
+    "Mantic Games website, \"The Abyssal Dwarf Fleet Sets Sail\""
+   ],
+   "tag": "Fleet (2023)",
+   "aliases": [
+    "Abyssal Dwarf",
+    "Iron Captains"
+   ]
+  },
+  {
+   "title": "Forces of the Abyss",
+   "slug": "forces-of-the-abyss",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "The Forces of the Abyss are the demonic villains of Kings of War, brought to Armada as a digital fleet in the Mantic Vault, Mantic's 3D printing library, with rules in the Mantic Companion. Their ships were designed to carry the army's themes of fire and demons onto the water, starting from concept art and refined into printable models.",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss – Coming to Armada!\""
+   ],
+   "tag": "Digital fleet",
+   "aliases": []
+  },
+  {
+   "title": "Ratkin",
+   "slug": "ratkin",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "The Ratkin fleet is one of Armada's newer digital fleets, available to print from the Mantic Vault with beta rules in the Mantic Companion. Its rules were driven by Maciej Kulesza, a painter and tournament organiser from Poland's Armada community.",
+   "src": [
+    "Mantic Games website, \"Armada Ratkin!\""
+   ],
+   "tag": "Digital fleet (beta)",
+   "aliases": [
+    "Ratkin fleet"
+   ]
+  },
+  {
+   "title": "Ghost Fleets",
+   "slug": "ghost-fleets",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "Ghost ships were once a rare sight on Pannithor's seas: whole crews cursed by dark arts, sailing by full moon to repeat the duties they had in life. Since Halpi's Rift opened and wild magic flooded the world, the dead no longer rest. Lone ghostly hulks now come with whole flotillas of phantom sloops and brigs, wailing like the damned, and some say the rumoured return of Morgoth is behind it.\n\n## In Armada\n\nGhost fleets come from the Seas of Dread supplement. They are built like any fleet, using profiles and upgrades from that book and models from any other fleet painted to look spectral. They use the generic upgrades plus their own, such as Fury of the Damned.",
+   "src": [
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\""
+   ],
+   "tag": "Seas of Dread fleet",
+   "aliases": [
+    "Ghost Fleet",
+    "Ghost ships"
+   ]
+  },
+  {
+   "title": "Pirate Fleets",
+   "slug": "pirate-fleets",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "Pannithor's oceans are too vast to police. However hard Basilea, Elvenholme, the Three Kings and even Ophidia patrol, any fat merchant ship on the trade routes of Mantica is fair game for the pirates who sail under black flags.\n\n## In Armada\n\nPirate fleets come from the Seas of Dread supplement. Pirates almost always steal their ships, since few can afford to have one built and hardly any shipyard will work for them, so players may use models from any fleet. They get unique upgrades and fitting fleet rules, such as their Jolly Roger.",
+   "src": [
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\""
+   ],
+   "tag": "Seas of Dread fleet",
+   "aliases": [
+    "Pirates",
+    "Pirate fleet"
+   ]
+  },
+  {
+   "title": "Seas Aflame",
+   "slug": "seas-aflame",
+   "kind": "topic",
+   "ew": null,
+   "dz": null,
+   "text": "Seas Aflame is a supplement book for Armada. It adds ten new scenarios, rules for fliers and fortifications, thirteen new ship upgrades (including ogre mercenaries, a crow's nest, the Scrying Gem and the Vial of Sacred Water), more naval background for Pannithor and the next wave of fleets.\n\nIt also has a campaign system. Each player builds a Grand Fleet that changes over a series of linked games: ships are chosen for each scenario, earn gold to spend on upgrades, gain crew experience, and may carry damage into later battles.",
+   "src": [
+    "Mantic Games website, \"What is Armada?\"",
+    "Mantic Games website, \"Expanding Your Horizons – Armada – Mantic Monday\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Seas of Dread",
+   "slug": "seas-of-dread",
+   "kind": "topic",
+   "ew": null,
+   "dz": null,
+   "text": "Seas of Dread is a supplement book for Armada. It brings FAQ and errata, the background of the Trident Realm, sea monsters, interactive terrain, multiplayer games, new game modes and scenarios, and two new fleets built from any models: Ghost Fleets and Pirate Fleets. It also hinted at the next fleet to come.",
+   "src": [
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
+    "Mantic Games website, \"Batten Down The Hatches, An Ocean Of Great Bounty Is Heading To Armada\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Mantica",
+   "slug": "mantica",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "The main continent of Pannithor's known world. Its trade routes are a constant target for pirates, and the Empire of Dust has long tried and failed to break into Upper Mantica through the Straits of Madness.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\"",
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\""
+   ],
+   "tag": "",
+   "aliases": [
+    "Upper Mantica"
+   ]
+  },
+  {
+   "title": "Infant Sea",
+   "slug": "infant-sea",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "A sea that the Twilight Kin terrorise at night and where the Empire of Dust has so far been contained. Treaties with Basilea now let the Free Dwarfs' ironclads sail it too, to Golloch's fury.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\"",
+    "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
+    "Mantic Games website, \"What is Armada?\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Straits of Madness",
+   "slug": "straits-of-madness",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "The passage out of the Infant Sea towards Upper Mantica. Salamanders and Imperial Dwarfs have stopped every Empire of Dust attempt to force it.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Low Sea of Carrog",
+   "slug": "low-sea-of-carrog",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "Waters dominated by the ironclads of the Free Dwarfs.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Dwarfs\""
+   ],
+   "tag": "",
+   "aliases": [
+    "Carrog"
+   ]
+  },
+  {
+   "title": "Garric Gulf",
+   "slug": "garric-gulf",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "A gulf into which Free Dwarf ironclads have begun to raid.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Dwarfs\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Frozen Sea",
+   "slug": "frozen-sea",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "A dangerous northern ocean of drifting ice, long the hunting ground of the Varangur and the usual battleground between their longships and the Northern Alliance.",
+   "src": [
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Therennia Adar",
+   "slug": "therennia-adar",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "The elven homeland whose groves are the shipyards of the elf navy. Its sacred tree, the moonwillow, gives the Leafblade ships their shape.",
+   "src": [
+    "Mantic Games website, \"Thursday Fluff – Armada – The Elves\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Tragar",
+   "slug": "tragar",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "The kingdom of the Abyssal Dwarfs, home of the temple-cities Zarak and Deiw and of hellish shipyards dug into its cliffs.",
+   "src": [
+    "Mantic Games website, \"Who Are The Abyssal Dwarfs?\"",
+    "Mantic Games website, \"The Abyssal Dwarf Fleet Sets Sail\""
+   ],
+   "tag": "",
+   "aliases": [
+    "Zarak",
+    "Deiw"
+   ]
+  },
+  {
+   "title": "Low Sea of Suan",
+   "slug": "low-sea-of-suan",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "Waters patrolled by the Abyssal Dwarf fleet along its coastal holdings.",
+   "src": [
+    "Mantic Games website, \"Who Are The Abyssal Dwarfs?\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Nehkesharr",
+   "slug": "nehkesharr",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "The lost glory of the Ahmunites that the Empire of Dust fights to restore.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Shining Ones",
+   "slug": "shining-ones",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "The gods of light worshipped above all by Basilea. Basilean warships are dedicated to them and carry priests who bless every shot.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Basileans\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Wicked Ones",
+   "slug": "wicked-ones",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Dark gods worshipped by the Twilight Kin.",
+   "src": [
+    "Mantic Games website, \"A guide to the Twilight Kin in Armada\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Dark Smith",
+   "slug": "dark-smith",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "A god whose cruelty in the God War twisted creatures of land, sky and sea. His curse on the sea creatures created the Neriticans of the Trident Realm. He is the brother of Kyron.",
+   "src": [
+    "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Kyron",
+   "slug": "kyron",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "A god and friend to all beasts of land, air and sea. He rescued the creatures his brother the Dark Smith had cursed and sent those of the sea into the depths, where they became the Trident Realm.",
+   "src": [
+    "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Golloch",
+   "slug": "golloch",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Ruler of the dwarf empire whose fleets were once the only true dwarf navy. The Free Dwarfs' growing sea power, and their treaties with Basilea, enrage him.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Dwarfs\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Gruffydd Egilax",
+   "slug": "gruffydd-egilax",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "A dwarf berserker captain. In Armada he greatly strengthens a dwarf fleet in boarding actions.",
+   "src": [
+    "Mantic Games website, \"Kings of War Armada: Faction Guide!\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Firebrand",
+   "slug": "firebrand",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "A salamander captain who excels in boarding actions, bringing swivel guns, grappling hooks and corsairs to his ship.",
+   "src": [
+    "Mantic Games website, \"A guide to the Salamander fleet in Kings of War: Armada\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Morgoth",
+   "slug": "morgoth",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "A dark figure whose rumoured return some sailors blame for the rise of ghost fleets.",
+   "src": [
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Green Lady",
+   "slug": "green-lady",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "A power to whom the crews of the elven Leafblade ships swear their oaths, sharing a bond with the Fey.",
+   "src": [
+    "Mantic Games website, \"Thursday Fluff – Armada – The Elves\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "God War",
+   "slug": "god-war",
+   "kind": "event",
+   "ew": null,
+   "dz": null,
+   "text": "An ancient war of the gods. In it the Dark Smith twisted the beasts of the world, creating among others the sea peoples that became the Trident Realm.",
+   "src": [
+    "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Halpi's Rift",
+   "slug": "halpis-rift",
+   "kind": "event",
+   "ew": null,
+   "dz": null,
+   "text": "The opening of Halpi's Rift flooded Pannithor with wild magic. Since then the dead rest uneasily and ghost fleets have multiplied, and the Trident Realm has suffered Abyssal incursions from below.",
+   "src": [
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
+    "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Dictator",
+   "slug": "dictator",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A Basilean warship class built for breaking the enemy line, the tactic the Basileans invented.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Basileans\""
+   ],
+   "tag": "",
+   "aliases": [
+    "Dictator-class"
+   ]
+  },
+  {
+   "title": "Dreadnought",
+   "slug": "dreadnought",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The largest dwarf ironclad: a smoke-belching, paddle-driven floating fortress and the life's work of its Warsmith commander.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Dwarfs\""
+   ],
+   "tag": "",
+   "aliases": [
+    "Dreadnought-class"
+   ]
+  },
+  {
+   "title": "Valandor",
+   "slug": "valandor",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The largest elven warship, a fast triple-hulled ship descended from the Stormcaller trimarans. It carries a Hall of Battle, mage towers and an eyrie for Drakon Riders, and only the best admirals command one.",
+   "src": [
+    "Mantic Games website, \"Thursday Fluff – Armada – The Elves\""
+   ],
+   "tag": "",
+   "aliases": [
+    "Stormcaller"
+   ]
+  },
+  {
+   "title": "Leafblade",
+   "slug": "leafblade",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The only single-hulled elven warship, shaped like a moonwillow leaf and crewed by sailors sworn to the Green Lady.",
+   "src": [
+    "Mantic Games website, \"Thursday Fluff – Armada – The Elves\""
+   ],
+   "tag": "",
+   "aliases": [
+    "Leafblades"
+   ]
+  },
+  {
+   "title": "Assassin",
+   "slug": "assassin",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The workhorse Twilight Kin ship, with a heavy bow armament used just before boarding. The named Heart Seeker is a tougher version.",
+   "src": [
+    "Mantic Games website, \"A guide to the Twilight Kin in Armada\""
+   ],
+   "tag": "",
+   "aliases": [
+    "Heart Seeker"
+   ]
+  },
+  {
+   "title": "Busse",
+   "slug": "busse",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The standard extra large ship of both the Northern Alliance and the Varangur, with a heavy broadside and no bow gun.",
+   "src": [
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\""
+   ],
+   "tag": "",
+   "aliases": []
+  },
+  {
+   "title": "Khopeshii",
+   "slug": "khopeshii",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "An Empire of Dust ship that, unlike the rest of the fleet, is comfortable staying grappled.",
+   "src": [
+    "Mantic Games website, \"Kings of War Armada: Faction Guide!\""
+   ],
+   "tag": "",
+   "aliases": []
   }
  ]
 }

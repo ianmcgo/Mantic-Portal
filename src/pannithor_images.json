@@ -1,1 +1,171 @@
-{}
+{
+ "armada": [
+  [
+   "images/pannithor/armada.webp",
+   "Armada two-player game set",
+   "Mantic Games website (manticgames.com), picture mantic-armada-fantasy-naval-battles-isolated.webp"
+  ],
+  [
+   "images/pannithor/armada-2.webp",
+   "Orc Smasher against an Empire of Dust Khopeshii",
+   "Mantic Games website (manticgames.com), picture Armada-Smasher-vs-Khopeshii-feature-shot_WEBs.jpg"
+  ]
+ ],
+ "basileans": [
+  [
+   "images/pannithor/basileans.webp",
+   "Basilean Dictator",
+   "Mantic Games website (manticgames.com), picture Basileans-Dictator.jpg"
+  ],
+  [
+   "images/pannithor/basileans-2.webp",
+   "Basilean fleet",
+   "Mantic Games website (manticgames.com), picture Armada-Basilean-Fleet-gallery-shot_WEB.jpg"
+  ]
+ ],
+ "orcs": [
+  [
+   "images/pannithor/orcs.webp",
+   "Orc fleet",
+   "Mantic Games website (manticgames.com), picture Armada-Orc-Fleet-gallery-shot_WEB.jpg"
+  ],
+  [
+   "images/pannithor/orcs-2.webp",
+   "Orc Smasher",
+   "Mantic Games website (manticgames.com), picture Orcs-Smasher-1.jpg"
+  ]
+ ],
+ "dwarfs": [
+  [
+   "images/pannithor/dwarfs.webp",
+   "Dwarf Dreadnought ironclad",
+   "Mantic Games website (manticgames.com), picture Dwarfs-Dreadnought.jpg"
+  ]
+ ],
+ "dreadnought": [
+  [
+   "images/pannithor/dwarfs.webp",
+   "Dwarf Dreadnought ironclad",
+   "Mantic Games website (manticgames.com), picture Dwarfs-Dreadnought.jpg"
+  ]
+ ],
+ "empire-of-dust": [
+  [
+   "images/pannithor/empire-of-dust.webp",
+   "Empire of Dust war galley",
+   "Mantic Games website (manticgames.com), picture Armada-EoD-War-Galley-left-isolated_WEB.png"
+  ]
+ ],
+ "twilight-kin": [
+  [
+   "images/pannithor/twilight-kin.webp",
+   "Twilight Kin Assassin",
+   "Mantic Games website (manticgames.com), picture Armada-TK-Assassin-isolated.png"
+  ]
+ ],
+ "assassin": [
+  [
+   "images/pannithor/twilight-kin.webp",
+   "Twilight Kin Assassin",
+   "Mantic Games website (manticgames.com), picture Armada-TK-Assassin-isolated.png"
+  ]
+ ],
+ "elves": [
+  [
+   "images/pannithor/elves.webp",
+   "Elf Valandor",
+   "Mantic Games website (manticgames.com), picture Valandor.png"
+  ]
+ ],
+ "valandor": [
+  [
+   "images/pannithor/elves.webp",
+   "Elf Valandor",
+   "Mantic Games website (manticgames.com), picture Valandor.png"
+  ]
+ ],
+ "salamanders": [
+  [
+   "images/pannithor/salamanders.webp",
+   "Salamander Tyrant",
+   "Mantic Games website (manticgames.com), picture ar-salamander-tyrant-right.jpg"
+  ]
+ ],
+ "northern-alliance": [
+  [
+   "images/pannithor/northern-alliance.webp",
+   "Northern Alliance Busse",
+   "Mantic Games website (manticgames.com), picture ar-northern-alliance-Busse.jpg"
+  ]
+ ],
+ "busse": [
+  [
+   "images/pannithor/northern-alliance.webp",
+   "Northern Alliance Busse",
+   "Mantic Games website (manticgames.com), picture ar-northern-alliance-Busse.jpg"
+  ]
+ ],
+ "varangur": [
+  [
+   "images/pannithor/varangur.webp",
+   "Varangur Reaper against a dwarf patrol",
+   "Mantic Games website (manticgames.com), picture Armada-Varangur-Reaper-vs-Dwarf-patrol-colour-shot-WEB.webp"
+  ]
+ ],
+ "trident-realm": [
+  [
+   "images/pannithor/trident-realm.webp",
+   "Trident Realm starter fleet",
+   "Mantic Games website (manticgames.com), picture ar-trident-realm-starter-fleet-1.png"
+  ]
+ ],
+ "abyssal-dwarfs": [
+  [
+   "images/pannithor/abyssal-dwarfs.webp",
+   "Abyssal Dwarf Hellfane",
+   "Mantic Games website (manticgames.com), picture Hellfane-isolated_WEB-2.webp"
+  ]
+ ],
+ "forces-of-the-abyss": [
+  [
+   "images/pannithor/forces-of-the-abyss.webp",
+   "Forces of the Abyss ship concept art",
+   "Mantic Games website (manticgames.com), picture fota-xl-768x432.webp"
+  ]
+ ],
+ "ratkin": [
+  [
+   "images/pannithor/ratkin.webp",
+   "Ratkin fleet painted by Scarhandpainting",
+   "Mantic Games website (manticgames.com), picture scarhandpainting-2607-kow-armada-ratkin-fleet-5-1024x768.jpg"
+  ]
+ ],
+ "seas-of-dread": [
+  [
+   "images/pannithor/seas-of-dread.webp",
+   "Seas of Dread book",
+   "Mantic Games website (manticgames.com), picture MGARM113-Seas-of-Dread-book-mockup_1.webp"
+  ]
+ ],
+ "ghost-fleets": [
+  [
+   "images/pannithor/ghost-fleets.webp",
+   "Ghost fleet",
+   "Mantic Games website (manticgames.com), picture ghosts.png"
+  ]
+ ],
+ "pirate-fleets": [
+  [
+   "images/pannithor/pirate-fleets.webp",
+   "Pirate fleet",
+   "Mantic Games website (manticgames.com), picture pirates.png"
+  ]
+ ],
+ "seas-aflame": [
+  [
+   "images/pannithor/seas-aflame.webp",
+   "Seas Aflame book",
+   "Mantic Games website (manticgames.com), picture seas-aflame.webp"
+  ]
+ ]
+}
