@@ -152,3 +152,10 @@
 
 - wiki.tpl.html now takes __WIKI_NAME__, __WIKI_DESC__ and __WIKI_CFG__ ({id, name, desc, games, home}). build.py build_wiki() writes wiki.html (Warpath Wiki, same data as before) and pannithor.html from src/pannithor_wiki.json ({cfg, articles}) and src/pannithor_images.json. Pannithor gets empty Epic Warpath and Deadzone data, so faction/unit/weapon code finds nothing. The two wikis share no articles, search index or links.
 - cfg.games lists the Games group and game routes; cfg.home switches homeHtml() to customHome() (games, faction cards with optional `tag`, encyclopedia lists). Every page still needs `src`.
+
+## Pannithor lore and pictures (v1.37, phase 2)
+
+- The Armada PDF has no lore, so the 46 new pages are summaries in new words of Mantic's own Armada pages and blog posts (fetched with the WordPress API: wp-json/wp/v2/posts?search=armada, then posts/<id>). Each page's `src` names the post title as "Mantic Games website, \"<title>\"".
+- Pages: 15 fleets as kind faction (card subtitle from `tag`), Pannithor, Seas Aflame and Seas of Dread as topic, 10 places, 9 people and gods, 2 events (God War, Halpi's Rift), 7 ship classes as kind vehicle shown as "Ships" (cfg.kinds overrides KINDS labels per wiki).
+- Choices: Forces of the Abyss has no aliases (the word Abyss would mislink the Abyssal Dwarfs text). Ghost and Pirate fleets are faction pages though they use any models. Ratkin and Forces of the Abyss pages are short because Mantic's posts are mostly showcases. Short stories (Deep Water, the Pious novel extract) were not used.
+- Pictures: 21 files in images/pannithor/ from images in those posts, listed in src/pannithor_images.json in the same [path, caption, source] form as wiki_images.json. Transparent PNGs go on black; white studio renders (Basilean Dictator, Dwarf Dreadnought, Orc Smasher, Busse) went through src/blackbg.py. Ship stat cards were rejected as pictures. Ship pages reuse the faction picture where it shows that ship (Dreadnought, Valandor, Assassin, Busse).
