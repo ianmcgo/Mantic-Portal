@@ -49,7 +49,31 @@ nav.index a{display:block;padding:4px 8px;border-radius:5px;color:var(--text);te
 nav.index a:hover{background:var(--panel2)}
 nav.index a.on{background:var(--panel2);color:var(--accent);font-weight:600}
 nav.index a[hidden]{display:none}
-.srcs{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);margin-top:28px;padding-top:10px}
+.refs-h{font-family:var(--head);font-size:1.3rem;margin:32px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+ol.refs{font-size:.9rem;color:var(--muted);margin:0;padding-left:26px}
+ol.refs li{margin:3px 0;scroll-margin-top:80px}
+ol.refs li.hl{color:var(--text);background:rgba(224,166,58,.15);border-radius:4px}
+sup.ref{font-size:.7em;line-height:0;margin-left:1px;white-space:nowrap}
+sup.ref a{color:var(--link);text-decoration:none;padding:0 1px}
+sup.ref a:hover{text-decoration:underline}
+article h2,article h3{scroll-margin-top:80px}
+details.sec>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;margin:22px 0 8px;padding:2px 0 4px;border-bottom:1px solid var(--line)}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"";flex:none;width:0;height:0;border-left:7px solid var(--accent);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+details.sec[open]>summary::before{transform:rotate(90deg)}
+details.sec>summary h2{margin:0;padding:0;border:0;flex:1}
+details.sec>summary:hover h2{color:var(--accent)}
+.toc{display:inline-block;min-width:240px;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:6px 0 10px}
+.toc .toc-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--head);font-weight:700;font-size:1.05rem}
+.toc .toc-h b{margin-right:auto}
+.toc button{font:inherit;font-size:.8rem;font-weight:400;padding:2px 8px;border-radius:5px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);cursor:pointer}
+.toc button:hover{border-color:var(--accent)}
+.toc ol{margin:6px 0 0;padding-left:22px}
+.toc ol ol{margin:0;padding-left:18px;list-style:lower-alpha}
+.toc li{margin:2px 0}
+.toc a{color:var(--link);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media print{details.sec>summary::before,.toc button{display:none}}
 nav.index details summary{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-size:.8rem;margin:16px 0 6px;cursor:pointer}
 a.wl{color:var(--link);text-decoration:underline dotted;text-underline-offset:2px}
 .mention{columns:2 200px;padding-left:18px}
@@ -130,8 +154,8 @@ function inline(s) {
 }
 function prose(text) {
   return String(text || "").split(/\n\n+/).map(p => {
-    if (p.startsWith("### ")) return `<h4>${inline(p.slice(4))}</h4>`;
-    if (p.startsWith("## ")) return `<h3>${inline(p.slice(3))}</h3>`;
+    if (p.startsWith("### ")) return `<h3>${inline(p.slice(4))}</h3>`;
+    if (p.startsWith("## ")) return `<h2>${inline(p.slice(3))}</h2>`;
     const ls = p.split("\n");
     if (ls.some(l => l.startsWith("- "))) return ls.map(l => l.startsWith("- ") ? "" : `<p>${inline(l)}</p>`).join("") + `<ul>${ls.filter(l => l.startsWith("- ")).map(l => `<li>${inline(l.slice(2))}</li>`).join("")}</ul>`;
     return `<p>${inline(p)}</p>`;
@@ -238,14 +262,14 @@ function miniList() {
   const fac = (id, n) => { const art = ARTICLES.find(x => x.ew === id || x.dz === id); return art ? `<a class="wl" href="#${art.slug}">${esc(n)}</a>` : esc(n); };
   const ew = DATA.factions.map(f => `<h4>${fac(f.id, f.n)} (${f.units.length})</h4><p>${f.units.map(u => esc(u.n)).join(", ")}</p>`).join("");
   const dz = Object.entries(DZ.catalogue || {}).map(([id, list]) => { const names = [...new Set(list.map(u => u.name.split(" (")[0]))]; return `<h4>${fac(id, DZ_NAME[id] || id)} (${names.length})</h4><p>${names.map(esc).join(", ")}</p>`; }).join("");
-  return `<h3>Epic Warpath</h3>${ew}<h3>Deadzone</h3>${dz}`;
+  return `<h2>Epic Warpath</h2>${ew}<h2>Deadzone</h2>${dz}`;
 }
 function articleHtml(a) {
   const kind = KIND_LABEL[a.kind] || "Game";
   const ent = KINDS.some(k => k[0] === a.kind);
   const body = a.text && a.text.trim() ? linkify(prose(a.text), a.slug) : ent ? `<p>${esc(autoIntro(a))}</p>` : `<p class="empty">No lore text yet.</p>`;
   const extra = (a.kind === "faction" ? factionSections(a) : ent ? entitySections(a) : gameSections(a)) + (a.slug === "miniatures" ? miniList() : "");
-  return `<h1>${esc(a.title)}</h1><div class="kind">${kind}</div>${body}${extra}<p class="srcs"><b>Sources:</b> ${esc((a.src || []).join("; "))}</p><p class="credit">${esc(CREDIT)}</p>`;
+  return `<h1>${esc(a.title)}</h1><div class="kind">${kind}</div>${body}${extra}${refsHtml(a)}<p class="credit">${esc(CREDIT)}</p>`;
 }
 const EW_UNIT = {};
 DATA.factions.forEach(f => f.units.forEach(u => { (EW_UNIT[u.n] = EW_UNIT[u.n] || []).push({f, u}); }));
@@ -339,6 +363,122 @@ function listHtml(k) {
 function gameOnlyArticle(title) {
   return {title, slug: slugOf(title), kind: "game", text: "", ew: null, dz: null};
 }
+const REF_NOTE = {
+  "Warpath Universe Wiki lore": "Warpath Universe Wiki (Fandom), lore articles, summarised. Text there is CC BY-SA.",
+  "Epic Warpath army data": "Epic Warpath army data used by this portal's army builder (Epic Warpath Rulebook, 1st edition).",
+  "Deadzone army data and rules": "Deadzone army data and rules used by this portal's army builder.",
+  "Epic Warpath and Deadzone army data": "Epic Warpath and Deadzone army data used by this portal's army builder."
+};
+const DATA_SRC = /army data/i;
+function refsHtml(a) {
+  const src = a.src || [];
+  if (!src.length) return "";
+  return `<h2 class="refs-h" id="references">References</h2><ol class="refs">${src.map((s, i) => `<li id="ref-${i + 1}">${esc(REF_NOTE[s] || s)}</li>`).join("")}</ol>`;
+}
+const normH = s => String(s || "").toLowerCase().replace(/[’']/g, "").replace(/^(the|a)\s+/, "").replace(/[^a-z0-9]+/g, " ").trim();
+const htext = h => { const c = h.cloneNode(true); c.querySelectorAll("sup").forEach(x => x.remove()); return c.textContent.trim(); };
+const DATA_HEADS = ["epic warpath", "deadzone", "stats and carriers", "factions", "glossary", "stratagems"];
+function refTarget(s, secs, intro) {
+  const low = s.toLowerCase();
+  const find = re => secs.find(x => re.test(x.title));
+  let hit = null;
+  if (DATA_SRC.test(s)) {
+    const want = /^epic warpath and deadzone/i.test(s) ? ["stats and carriers", "epic warpath", "deadzone"] : /^epic warpath/i.test(s) ? ["epic warpath", "factions", "stats and carriers"] : ["deadzone"];
+    const hits = secs.filter(x => want.includes(normH(x.title)) || (/^all other weapons/i.test(x.title) && want.includes("stats and carriers")));
+    return hits.length ? hits : [intro];
+  }
+  if (low.startsWith("warpath firefight sourcebook")) hit = find(/firefight sourcebook/i);
+  else if (low.startsWith("firefight rules")) hit = find(/firefight rules/i);
+  else if (low.startsWith("deadzone rulebook")) hit = find(/deadzone rulebook/i);
+  else if (low.startsWith("warpath sourcebook")) {
+    hit = find(/warpath sourcebook/i);
+    const ch = (s.match(/,\s*(.+?) chapter/) || [])[1];
+    if (!hit && ch) hit = secs.find(x => normH(x.title) === normH(ch));
+  }
+  if (hit) return [hit];
+  if (low.startsWith("warpath universe wiki")) {
+    const free = secs.filter(x => !x.claimed && !x.data && !/^from the |rules\)$|^mentioned in$/i.test(x.title));
+    return [intro].concat(free);
+  }
+  return [intro];
+}
+function markTarget(sec) {
+  const els = sec.els.filter(e => e.matches && e.matches("p,ul,ol,.rule,.box"));
+  const last = els[els.length - 1];
+  if (!last) return sec.head || null;
+  if (last.matches("ul,ol")) return last.lastElementChild || last;
+  return last;
+}
+function addRefs(art, a) {
+  const src = a.src || [];
+  if (!src.length) return;
+  const kids = [...art.children];
+  const refStart = kids.findIndex(e => e.classList.contains("refs-h"));
+  const body = kids.slice(0, refStart < 0 ? kids.length : refStart).filter(e => !e.matches("h1,.kind,.credit"));
+  const intro = {title: "", els: [], head: null};
+  const secs = [];
+  let cur = intro;
+  body.forEach(e => {
+    if (e.tagName === "H2") { cur = {title: htext(e), els: [], head: e}; cur.data = DATA_HEADS.includes(normH(cur.title)) || /^all other weapons|^mentioned in$/i.test(cur.title); secs.push(cur); }
+    else cur.els.push(e);
+  });
+  if (!intro.els.length && secs.length) intro.head = null;
+  const plan = new Map();
+  src.forEach((s, i) => {
+    let t = refTarget(s, secs, intro);
+    t.forEach(x => { if (x !== intro) x.claimed = true; });
+    t = t.map(x => (x === intro && !intro.els.length) ? (secs.find(y => !y.data) || secs[0] || intro) : x);
+    t.forEach(x => { if (!plan.has(x)) plan.set(x, []); if (!plan.get(x).includes(i + 1)) plan.get(x).push(i + 1); });
+  });
+  plan.forEach((nums, sec) => {
+    const el = markTarget(sec);
+    if (!el) return;
+    el.insertAdjacentHTML("beforeend", nums.sort((x, y) => x - y).map(n => `<sup class="ref"><a href="#ref-${n}" data-ref="${n}">[${n}]</a></sup>`).join(""));
+  });
+}
+const BIG_SECTIONS = 2, BIG_CHARS = 3000;
+function foldArticle(art) {
+  const kids = [...art.children];
+  const heads = kids.filter(e => e.tagName === "H2" && !e.classList.contains("refs-h"));
+  if (heads.length < BIG_SECTIONS || art.textContent.length < BIG_CHARS) return;
+  const toc = [];
+  let n = 0;
+  heads.forEach(h => {
+    const d = document.createElement("details");
+    d.className = "sec";
+    const sm = document.createElement("summary");
+    h.before(d);
+    d.appendChild(sm);
+    const id = "sec-" + (++n);
+    h.id = id;
+    const subs = [];
+    sm.appendChild(h);
+    let nx = d.nextSibling;
+    while (nx && !(nx.nodeType === 1 && (nx.tagName === "H2" || nx.tagName === "DETAILS" || nx.classList.contains("credit")))) {
+      const after = nx.nextSibling;
+      if (nx.nodeType === 1 && nx.tagName === "H3") { nx.id = id + "-" + (subs.length + 1); subs.push({id: nx.id, t: htext(nx)}); }
+      d.appendChild(nx);
+      nx = after;
+    }
+    toc.push({id, t: htext(h), subs});
+  });
+  const refs = art.querySelector(".refs-h");
+  if (refs) toc.push({id: "references", t: "References", subs: []});
+  const box = document.createElement("div");
+  box.className = "toc";
+  box.innerHTML = `<div class="toc-h"><b>Contents</b><button type="button" data-fold="1">Open all</button><button type="button" data-fold="0">Close all</button></div><ol>${toc.map(x => `<li><a href="#" data-sec="${x.id}">${esc(x.t)}</a>${x.subs.length ? `<ol>${x.subs.map(s => `<li><a href="#" data-sec="${s.id}">${esc(s.t)}</a></li>`).join("")}</ol>` : ""}</li>`).join("")}</ol>`;
+  art.querySelector("details.sec").before(box);
+}
+function openTo(el) {
+  let d = el && el.closest("details.sec");
+  while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details.sec"); }
+}
+function enhance(a) {
+  const art = $("#article");
+  addRefs(art, a);
+  foldArticle(art);
+}
+window.addEventListener("beforeprint", () => document.querySelectorAll("details.sec").forEach(d => { d.open = true; }));
 function render() {
   const raw = decodeURIComponent(location.hash.replace(/^#/, ""));
   if (raw === "list-lore") { location.replace("#list-event"); return; }
@@ -351,6 +491,7 @@ function render() {
   if (!a && raw.startsWith("list-") && KINDS.some(k => "list-" + k[0] === raw)) { $("#article").innerHTML = listHtml(raw.slice(5)); $("#index").innerHTML = navHtml(raw); document.title = "Warpath Wiki"; window.scrollTo(0, 0); return; }
   if (!a) { $("#article").innerHTML = `<h1>Not found</h1><p>There is no wiki article called “${esc(raw)}”.</p><p><a href="#">Back to the wiki home</a></p>`; $("#index").innerHTML = navHtml(""); return; }
   $("#article").innerHTML = articleHtml(a);
+  enhance(a);
   $("#index").innerHTML = navHtml(a.slug);
   document.title = `${a.title} · Warpath Wiki`;
   $("#index").classList.remove("open");
@@ -429,11 +570,12 @@ function applyPending() {
   const art = $("#article");
   markTerms(art, terms);
   const marks = [...art.querySelectorAll("mark")];
-  const hd = head ? [...art.querySelectorAll("h2,h3,h4")].find(h => h.textContent.trim().toLowerCase() === head.toLowerCase()) : null;
+  const hd = head ? [...art.querySelectorAll("h2,h3,h4")].find(h => htext(h).toLowerCase() === head.toLowerCase()) : null;
   const inBody = m => !m.closest("h1,h2,h3,h4");
   let target = hd ? marks.find(m => inBody(m) && (hd.compareDocumentPosition(m) & Node.DOCUMENT_POSITION_FOLLOWING)) : null;
   if (!target) target = marks.find(inBody) || marks[0] || hd;
   if (!target) return;
+  openTo(target);
   const block = target.closest("p,h2,h3,h4,tr,.rule") || target;
   target.scrollIntoView({block: "center"});
   block.classList.remove("flash"); void block.offsetWidth; block.classList.add("flash");
@@ -447,6 +589,12 @@ $("#q").addEventListener("input", e => {
   else if (!q) render();
 });
 $("#article").addEventListener("click", e => {
+  const fb = e.target.closest("[data-fold]");
+  if (fb) { document.querySelectorAll("#article details.sec").forEach(d => { d.open = fb.dataset.fold === "1"; }); return; }
+  const sl = e.target.closest("a[data-sec]");
+  if (sl) { e.preventDefault(); const el = document.getElementById(sl.dataset.sec); if (el) { openTo(el); el.scrollIntoView({block: "start"}); } return; }
+  const rf = e.target.closest("a[data-ref]");
+  if (rf) { e.preventDefault(); const li = document.getElementById("ref-" + rf.dataset.ref); if (li) { li.scrollIntoView({block: "center"}); li.classList.remove("hl"); void li.offsetWidth; li.classList.add("hl"); setTimeout(() => li.classList.remove("hl"), 1800); } return; }
   const h = e.target.closest("a.hit");
   if (!h) return;
   e.preventDefault();
