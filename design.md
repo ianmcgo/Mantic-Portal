@@ -228,6 +228,13 @@ Each game with a rulebook has an entry in `RULESETS` in `src/app.html`. The entr
 - The shell cannot reach fandom.com; pages were fetched with Firecrawl. To refresh an article, scrape the page, clean it the same way and replace its `text`.
 - The old in-app wiki view (`__WIKI__` flag inside `app.html`) was removed.
 
+### Folding, contents and references (v1.33)
+
+- Article text: `## ` renders as h2 and `### ` as h3, the same levels as the data sections (Epic Warpath, Deadzone, Stats and carriers), so every top-level section is an h2.
+- Larger article = at least 2 h2 sections (References not counted) and at least 3000 characters of rendered text (BIG_SECTIONS, BIG_CHARS). foldArticle wraps each h2 and everything up to the next h2 in `details.sec`, closed. The intro above the first h2 stays open. h3 subsections do not fold; they appear as lettered sub-items in the Contents box, which sits after the intro with Open all / Close all buttons. Contents links use data-sec (not hashes, since the hash is the page slug); openTo() opens the folded section before scrolling. Search hits and the print dialog open folded sections too. Nightstalkers (no headings in its text) and the Weapons index (one big section) stay unfolded.
+- References: the page's `src` list becomes a numbered References list at the bottom (replaces the old Sources line). addRefs puts superscript [n] markers at the end of the last paragraph of the section each source fed: Firefight sourcebook / Firefight rules / Deadzone rulebook / Warpath sourcebook go to their "From the ..." section; Warpath sourcebook chapters also match a section with the chapter's name (Religion, Politics); "army data" sources go to the data sections; Warpath Universe Wiki lore goes to the intro and every other text section. Anything with no matching section is marked at the end of the intro, so pages built from several chapters with no sections (most encyclopedia pages) carry all their markers there: the wiki cannot say which paragraph came from which chapter. REF_NOTE gives a longer plain-text description for the generic sources.
+- Source names never mention who edited a PDF (Ian, 12 Dec 2026): "(Ian's edited PDF)" was removed from the Warpath Firefight sourcebook entries.
+
 ## Version stamp
 
 - `src/version.json` holds the version number (`{"v": "1.1"}`); bump it with every update.
