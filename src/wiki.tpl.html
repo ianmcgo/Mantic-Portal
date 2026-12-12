@@ -380,17 +380,29 @@ const REF_NOTE = {
   "Epic Warpath and Deadzone army data": "Epic Warpath and Deadzone army data used by this portal's army builder."
 };
 const DATA_SRC = /army data/i;
+function picRefs(a) {
+  const out = [];
+  (WIMG[a.slug] || []).forEach(im => { if (im[2] && !out.includes(im[2])) out.push(im[2]); });
+  return out;
+}
+function picCap(a, im) {
+  const n = im[2] ? (a.src || []).length + picRefs(a).indexOf(im[2]) + 1 : 0;
+  return esc(im[1]) + (n ? `<sup class="ref"><a href="#ref-${n}" data-ref="${n}">[${n}]</a></sup>` : "");
+}
+function picAlt(im) {
+  return esc(im[1]) + (im[2] ? "" : " miniature");
+}
 function leadImg(a) {
   const im = (WIMG[a.slug] || [])[0];
-  return im ? `<figure class="wimg"><img src="${esc(im[0])}" alt="${esc(im[1])} miniature" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(im[1])}</figcaption></figure>` : "";
+  return im ? `<figure class="wimg"><img src="${esc(im[0])}" alt="${picAlt(im)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${picCap(a, im)}</figcaption></figure>` : "";
 }
 function picturesHtml(a) {
   const ims = WIMG[a.slug] || [];
   if (ims.length < 2) return "";
-  return `<h2>Pictures</h2><div class="wgal">${ims.map(([s, c]) => `<figure><img src="${esc(s)}" alt="${esc(c)} miniature" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`;
+  return `<h2>Pictures</h2><div class="wgal">${ims.map(im => `<figure><img src="${esc(im[0])}" alt="${picAlt(im)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${picCap(a, im)}</figcaption></figure>`).join("")}</div>`;
 }
 function refsHtml(a) {
-  const src = a.src || [];
+  const src = (a.src || []).concat(picRefs(a));
   if (!src.length) return "";
   return `<h2 class="refs-h" id="references">References</h2><ol class="refs">${src.map((s, i) => `<li id="ref-${i + 1}">${esc(REF_NOTE[s] || s)}</li>`).join("")}</ol>`;
 }
