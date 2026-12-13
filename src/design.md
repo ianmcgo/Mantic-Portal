@@ -203,3 +203,10 @@
 - Code: src/armada_solo.py solo_chapter() builds the "Solo Play" chapter (l1 sections show in the reader contents, l2 are subsections); armada_build.armada_rules appends it after the Map Pack. Terrain drawing (KEY, shape) moved to src/armada_build_shapes.py so both files share it.
 - Maps: 4 SVG set-up maps redrawn on a 48" board from the PDF pictures; positions approximate. Guesses: re-roll a taken or disallowed D10 deployment position (the PDF does not say).
 - Builder side panel has a Solo Play button (data-openrules="solo play").
+
+## Halo: Flashpoint (v1.43, phase 1 of 3)
+- Source: Ian's "Halo Flashpoint Rulebook (Mantic)" PDF, the first edition 2024 rulebook (48 pages). Ian (13 Dec 2026): always say these are the 2024 rules. Mantic's 1.5 update (Sept 2026) is not used; the reader says so.
+- The rulebook has no unit stats or points (only the Spartan Brawler example card). Fireteam building in the 2024 book is 4 models from one faction, Legends count as 2 and are unique per Fireteam, drafting optional (p. 46). Points (200 standard, 400-500 Big Team Battle) came later with War Games / 1.5.
+- GAMES.hf {halo: true, wiki: false until phase 3, kind "Fireteam Builder"}. wiki: false hides the header wiki button (style.display). renderSoon shows a placeholder with buttons for the Scenarios and Advanced Rules chapters.
+- Rules: src/halo_rules.py halo_rules() builds the reader data (10 chapters, 131 sections), rewritten in new words with every number and table; build.py injects it as __HFRULES__ through embed_maps. Pictures are 21 crops of the PDF (diagrams, the profile card, training arena, 5 scenario maps) in src/maps/hf-*.jpg, cropped at 200 dpi with PyMuPDF clip rendering, max 520 px (card 800), JPEG q72.
+- Plan: phase 2 Fireteam builder; phase 3 separate Halo wiki (halo.html from wiki.tpl.html config, like Pannithor). Details in plans/halo-flashpoint-plan.md.
