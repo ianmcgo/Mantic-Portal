@@ -665,6 +665,7 @@ __ARCARD_CSS__
       <option value="ff">Firefight</option>
       <option value="dz">Deadzone</option>
       <option value="ar">Armada</option>
+      <option value="hf">Halo: Flashpoint</option>
     </select>
     <a class="tbtn" id="wikiLink" href="wiki.html">📚 Warpath Wiki</a>
     <input class="listname" id="listName" aria-label="List name">
@@ -744,7 +745,8 @@ const GAMES = {
   ew: {name: "Epic Warpath", ready: true, rules: true},
   ff: {name: "Firefight", ready: false, rules: true, ff: true},
   dz: {name: "Deadzone", ready: false, rules: true, teams: true},
-  ar: {name: "Armada", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"}
+  ar: {name: "Armada", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
+  hf: {name: "Halo: Flashpoint", ready: false, rules: true, halo: true, wiki: false, kind: "Fireteam Builder"}
 };
 let game = GAMES[store(true, "ewp.game")] ? store(true, "ewp.game") : "ew";
 
@@ -755,6 +757,7 @@ function renderGame() {
   const wl = g.wiki || ["wiki.html", "Warpath Wiki"];
   $("#wikiLink").href = wl[0];
   $("#wikiLink").textContent = "📚 " + wl[1];
+  $("#wikiLink").style.display = g.wiki === false ? "none" : "";
   $("#gameSel").value = game;
   $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
@@ -768,7 +771,9 @@ function renderSoon() {
   document.documentElement.style.setProperty("--fac", "#e0a63a");
   const g = GAMES[game];
   $("#bar").innerHTML = "";
-  $("#colList").innerHTML = g.fleet
+  $("#colList").innerHTML = g.halo
+    ? `<div class="soon"><h2>Halo: Flashpoint Fireteam builder</h2><p>The Fireteam builder is on its way. The 2024 rulebook, the five scenarios and the training game are in 📖 Rules.</p><p><button class="tbtn" data-openrules="scenarios">Open the Scenarios</button> <button class="tbtn" data-openrules="advanced rules">Fireteam building rules</button></p></div>`
+    : g.fleet
     ? `<div class="soon"><h2>${esc(g.name)} fleet builder</h2><p>The ship and fleet lists are not in the app yet. The rules, scenarios and the 18 Map Pack layouts are in 📖 Rules, and the setting is in the Pannithor wiki.</p><p><button class="tbtn" data-openrules="map pack">Open the Map Pack</button> <a class="tbtn" href="pannithor.html">📚 Pannithor wiki</a></p></div>`
     : `<div class="soon"><h2>${esc(g.name)} army builder</h2><p>Unit data and rules for ${esc(g.name)} are not in the app yet.</p><p>Choose Epic Warpath above to build a list.</p></div>`;
   $("#colAdd").innerHTML = "";
@@ -4172,6 +4177,7 @@ const RULESETS = {
   ew: {rules: __RULES__, ext: true, ref: true, intro: "From the Mantic Companion online rules, with FAQ &amp; Errata v1.2 keyword changes."},
   dz: {rules: __DZRULES__, ext: false, ref: false, intro: "Deadzone rules, summarised with page references. Work in progress: more chapters are added as the rulebook is transcribed."},
   ff: {rules: __FFRULES__, ext: false, ref: false, intro: "Firefight rules, summarised with page references. Work in progress: only the Missions pages are in so far."},
+  hf: {rules: __HFRULES__, ext: false, ref: false, intro: "Halo: Flashpoint 2024 rulebook (first edition), rewritten in short form with page references. Every number and table is kept. Mantic's 1.5 update (September 2026) is not included."},
   ar: {rules: __ARRULES__, ext: false, ref: false, intro: "Armada rules (v1.2) summarised in short form, with the scenario list and the 18 Map Pack layouts redrawn."}
 };
 const NO_RULES = {v: "", c: []};

@@ -300,6 +300,7 @@ Each game with a rulebook has an entry in `RULESETS` in `src/app.html`. The entr
 - v1.41 (13 Dec 2026): wiki References link to cited articles, picture files and Mantic store pages for books (see Reference links).
 - v1.42 (13 Dec 2026): Armada Solo Play rules chapter (2 solo scenarios, enemy-ship rules for kill games, 2 kill scenarios, 3 enemy fleets, 4 redrawn set-up maps). See src/design.md, Armada solo play.
 - v1.43 (13 Dec 2026): Pannithor lore from Armada rulebook photos (29 new pages, rulebook sections on 9 pages, Salamander emblem picture) and two Armada rules wording fixes. See src/design.md, Pannithor lore from Armada rulebook photos.
+- v1.44 (13 Dec 2026): Halo: Flashpoint game in the selector and its 2024 rulebook in the Rules reader (10 chapters, 5 scenarios, 21 pictures from the PDF). See src/design.md, Halo: Flashpoint.
 
 ### Reference links (v1.41)
 - src/ref_links.json maps a References entry (the exact `src` string or picture source string) to a URL. wiki.tpl.html refItem() wraps the text in a link (new tab, rel=noopener, color var(--link)); unmapped entries stay plain text. build.py puts the whole map into both wikis as REF_LINK.

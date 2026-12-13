@@ -212,3 +212,9 @@
 - wiki.tpl.html refTarget: an "Armada rulebook" reference attaches to the "From the Armada rulebook" section.
 - Guesses: Keretia spelling (blurry photo); Carrick Gulf = Garric Gulf; Tyris' Gate is not tied to King Tyris; no faction set for Altrisk Blackblood, Dark Harvest, Lorenzo, Geneza, Nala-Zhalar, Amaa-khopet; Pegasus only "Nyssian"; boarding crew order wording inferred from a cut-off photo.
 - Armada rules: Ongoing boarding actions now give crew order when both crews match or more than two ships are grappled; Turning names the 30° yellow angle.
+## Halo: Flashpoint (v1.44, phase 1 of 3)
+- Source: Ian's "Halo Flashpoint Rulebook (Mantic)" PDF, the first edition 2024 rulebook (48 pages). Ian (13 Dec 2026): always say these are the 2024 rules. Mantic's 1.5 update (Sept 2026) is not used; the reader says so.
+- The rulebook has no unit stats or points (only the Spartan Brawler example card). Fireteam building in the 2024 book is 4 models from one faction, Legends count as 2 and are unique per Fireteam, drafting optional (p. 46). Points (200 standard, 400-500 Big Team Battle) came later with War Games / 1.5.
+- GAMES.hf {halo: true, wiki: false until phase 3, kind "Fireteam Builder"}. wiki: false hides the header wiki button (style.display). renderSoon shows a placeholder with buttons for the Scenarios and Advanced Rules chapters.
+- Rules: src/halo_rules.py halo_rules() builds the reader data (10 chapters, 131 sections), rewritten in new words with every number and table; build.py injects it as __HFRULES__ through embed_maps. Pictures are 21 crops of the PDF (diagrams, the profile card, training arena, 5 scenario maps) in src/maps/hf-*.jpg, cropped at 200 dpi with PyMuPDF clip rendering, max 520 px (card 800), JPEG q72.
+- Plan: phase 2 Fireteam builder; phase 3 separate Halo wiki (halo.html from wiki.tpl.html config, like Pannithor). Details in plans/halo-flashpoint-plan.md.
