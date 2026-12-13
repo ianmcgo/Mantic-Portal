@@ -250,6 +250,57 @@ Each game with a rulebook has an entry in `RULESETS` in `src/app.html`. The entr
 - Finding: manticgames.com is WordPress; https://www.manticgames.com/wp-json/wp/v2/media?search=<name>&per_page=40 lists its media library by title. Searches ran on each page's title and aliases, then on short key words (e.g. "hlokk", "rai-mega"), and on "ewp" for the Epic Warpath renders. Picks were made by file title, then checked by eye on a contact sheet. The build network needed www.manticgames.com and manticgames.com allowed (Ian approved 12 Dec 2026).
 - Processing: transparent pictures go on black; white studio backgrounds go through src/blackbg.py; both are trimmed with an 8 px black pad. Photos and art stay as they are. Longest side 640 px, WebP q84. Victor, Juggernaut and Hlokk renders keep their pale background (blackbg left marks on the faded emblem behind them).
 - References: each picture's source joins the page's References list after the text sources, and its caption gets the matching [n] marker. Pictures with a source have alt text of the caption alone (no "miniature", since some are art or book covers). Print still hides every picture; the source lines stay in the printed reference list as text.
+- Guessed or loose matches: Ajax Assault Weapons uses the Ajax Siege Strider photo; Nastanza Sniper Rifle uses the Nastanza model; Recoil Industries weapons uses an Enforcer with thermal rifle; Fission Beamers uses the Spectra with beamer; Polaris weapons uses the GCPS Strider with Polaris cannon; Heat hammers uses an Artificer; Iron Ancestor weapons uses two Iron Ancestor photos; Battle Mech uses the GCPS box and the Plague mech; Assassin uses the Epic Warpath "assassin drone"; Juggernaut uses the Epic Warpath "juggernought" render; Goblin Raptors uses the Epic Warpath Raptor; Gruntbots uses the Deadzone Goblin Gruntbot box; Crystallans, Ada-Lorana, Koris, Z'zor and Trontek use DreadBall team photos; Munchubentu Alpha Simians uses the Alpha Simian model; Forge Star uses Mantic art named "Forge Star"; NaviCorp uses the NaviCorp galactic map; event and place pages use the matching product cover or art (Containment Protocols, Nexus Psi, Operation Heracles, Battle at Nihil Rex, The Eiras Contract, Retake the Blackstar Station, McKinley Drive schematic). Game pages use rulebook or box art.
+- Skipped as shaky: Warpath game page (only a thin banner), Gavriel Mandrake ("mandrake" art shows orcs), Exham IV (file shows the Piper), Perestia (a DreadBall pitch), Mutant Rat Fiends and Death Engines (the hits look like Kings of War Ratkin), Desolator (Rebs weapon photo, page is unclear), Isla McKinley ("Capture"), Solo, Ghost, Vanguard, Wight and Bronco (other games' models), Panther Punisher (looks the same as the APC), Matsudan line art.
+- Not covered: most people, places, events, organisations and technology have no picture on Mantic's site. 2d4chan.org was also allowed but refused the connection; Fandom and other hosts stay blocked.
+
+## Version stamp
+
+- `src/version.json` holds the version number (`{"v": "1.1"}`); bump it with every update.
+- build.py replaces `__VERSION__` in app.html with "v<number> · <build date and time in UTC>". It shows under the title in the header (brand, `.ver`) and at the top of the footer (`.ver-foot`). The header brand is rewritten on game switch, so the JS constant `APP_VERSION` carries the text.
+- v1.1 (11 Dec 2026): first version stamp; Deadzone single-model pictures from Ian's zip (see src/design.md, Deadzone unit pictures).
+- v1.2 (11 Dec 2026): Deadzone faction colors and Deadzone opens to the last list (see src/design.md, Deadzone faction colors and resume).
+- v1.3 (11 Dec 2026): Deadzone list page uses the Epic Warpath panels, headings and tabs (Units, Add Units, Summary); no Back button on the list (see src/design.md, Deadzone list page layout).
+- v1.4 (11 Dec 2026): Deadzone Add Units rows show picture, name, points and a + button like Epic Warpath, grouped by type, and open for loadouts and the full profile (see src/design.md, Deadzone Add Units cards).
+- v1.5 (11 Dec 2026): Deadzone polish: Add Units and Summary tabs hidden until a list is open, picked loadout kept after adding, broken thumbnails show the empty box, printout drops blank keywords (see src/design.md, Deadzone list polish).
+- v1.6 (11 Dec 2026): uploaded Deadzone unit pictures have black backgrounds instead of white; originals kept in images/units-original/ (see src/design.md, Deadzone black picture backgrounds).
+- v1.7 (11 Dec 2026): Deadzone rules gain an "Optional Missions (classic)" chapter from Ian's older-edition rulebook pages (see src/design.md, Deadzone optional missions).
+- v1.8 (11 Dec 2026): wiki search covers all article text, faction rules and unit names, with highlighted snippets (see Wiki).
+- v1.9 (11 Dec 2026): faction lore from Ian's Deadzone rulebook pages added to the wiki (see Wiki).
+- v1.10 (11 Dec 2026): wiki encyclopedia pages for vehicles, creatures and weapons, auto-links between articles, Epic Warpath unit tables on faction pages fixed (see Wiki).
+- v1.11 (11 Dec 2026): wiki pages for 40 named people and 19 historical events, written from the existing lore text (see Wiki).
+- v1.12 (11 Dec 2026): wiki pages for 38 places and 22 more species, finishing the encyclopedia (see Wiki).
+- v1.14 (11 Dec 2026): Warpath sourcebook lore in the wiki (faction sections, three new lore pages, longer Mandrake Rebellion page), new short wiki credit line, dark wiki scrollbars (see Wiki).
+- v1.15 (11 Dec 2026): 104 new wiki pages for people, places, species and events from the Warpath sourcebook, and sourcebook notes on 25 existing pages (see Wiki).
+- v1.16 (11 Dec 2026): Warpath sourcebook vehicles, ships and weapons in the wiki, and all wiki sidebar groups fold and start closed (see Wiki).
+- v1.17 (11 Dec 2026): 49 more history pages from the Warpath sourcebook, a Sources line on every wiki page, and Lore pages moved into the History group (see Wiki).
+- v1.18 (11 Dec 2026): 154 more sourcebook pages, new Organisations and Technology and items groups (see Wiki).
+- v1.19 (11 Dec 2026): Religion and Politics pages in a new Overviews group (see Wiki).
+- v1.20 (11 Dec 2026): Miniatures and Books pages in Overviews, bullet lists in wiki text (see Wiki).
+- v1.21 (12 Dec 2026): Firefight rules intro lore in the wiki, Firefight Missions rules, and the Firefight list builder (see src/design.md, Firefight).
+- v1.22 (12 Dec 2026): Firefight Asterian units from Ian's saved Mantic Companion page, with model and weapon options; Firefight faction list matches the Companion (see src/design.md, Firefight units).
+- v1.23 (12 Dec 2026): Firefight Enforcers, Forge Fathers and GCPS units (see src/design.md, Firefight units, more factions).
+- v1.24 (12 Dec 2026): Firefight Marauders units.
+- v1.25 (12 Dec 2026): Firefight Mazon Labs units.
+- v1.26 (12 Dec 2026): Firefight Nameless units.
+- v1.27 (12 Dec 2026): Firefight Nightstalkers units.
+- v1.28 (12 Dec 2026): Firefight Plague units.
+- v1.29 (12 Dec 2026): Firefight Veer-myn units.
+- v1.30 (12 Dec 2026): Firefight sourcebook lore in the wiki (see src/design.md, Firefight sourcebook).
+- v1.31 (12 Dec 2026): Firefight classic missions from the sourcebook in the rules reader.
+- v1.32 (12 Dec 2026): Firefight unit pictures (src/ff_images.json, images/ff/).
+- v1.33 (12 Dec 2026): wiki foldable sections, contents box and numbered references.
+- v1.34 (12 Dec 2026): wiki article pictures from local unit photos.
+- v1.35 (12 Dec 2026): wiki pictures from Mantic's website for 87 more pages, with picture sources in References (see Web pictures).
+- v1.36 (12 Dec 2026): Armada game, rules reader and Map Pack; Pannithor wiki (see src/design.md, Armada).
+- v1.37 (12 Dec 2026): Pannithor lore pages and pictures.
+- v1.38 (13 Dec 2026): Armada fleet builder with Abyssal Dwarfs, Basileans, Dwarfs and Elves ships, ship pictures, and Pannithor ship pages (see src/design.md, Armada fleet builder).
+- v1.39 (13 Dec 2026): Armada ship options fold (start closed), tappable upgrade/captain/magic/crew/special rule descriptions, ship cards in the builder and on Pannithor ship pages (see src/design.md, Armada ship cards and descriptions).
+- v1.40 (13 Dec 2026): Armada crew level and spellcaster descriptions filled in from the Armada rules summary PDF (the only Armada rules PDF uploaded; it has no upgrade, captain or magic item texts).
+- v1.41 (13 Dec 2026): wiki References link to cited articles, picture files and Mantic store pages for books (see Reference links).
+- v1.42 (13 Dec 2026): Armada Solo Play rules chapter (2 solo scenarios, enemy-ship rules for kill games, 2 kill scenarios, 3 enemy fleets, 4 redrawn set-up maps). See src/design.md, Armada solo play.
+- v1.43 (13 Dec 2026): Pannithor lore from Armada rulebook photos (29 new pages, rulebook sections on 9 pages, Salamander emblem picture) and two Armada rules wording fixes. See src/design.md, Pannithor lore from Armada rulebook photos.
+- v1.44 (13 Dec 2026): Halo: Flashpoint game in the selector and its 2024 rulebook in the Rules reader (10 chapters, 5 scenarios, 21 pictures from the PDF). See src/design.md, Halo: Flashpoint.
 
 ### Reference links (v1.41)
 - src/ref_links.json maps a References entry (the exact `src` string or picture source string) to a URL. wiki.tpl.html refItem() wraps the text in a link (new tab, rel=noopener, color var(--link)); unmapped entries stay plain text. build.py puts the whole map into both wikis as REF_LINK.
