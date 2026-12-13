@@ -56,6 +56,11 @@ html = html.replace('__ARCARD_JS__', arcard_js).replace('__ARCARD_CSS__', arcard
 from armada_build import armada_rules
 html = html.replace('__ARRULES__', json.dumps(armada_rules(base_dir), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from halo_rules import halo_rules
+hf_units = json.load(open(os.path.join(base_dir, 'hf_units.json'), encoding='utf-8'))
+for us in hf_units['units'].values():
+    for u in us:
+        u.pop('shop', None)
+html = html.replace('__HFUNITS__', json.dumps(hf_units, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__HFRULES__', json.dumps(embed_maps(halo_rules()), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__FFRULES__', json.dumps(ff_rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 dz_teams = json.load(open(os.path.join(base_dir, 'dz_teams.json'), encoding='utf-8'))

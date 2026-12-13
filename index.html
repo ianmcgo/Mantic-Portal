@@ -582,6 +582,7 @@ footer a{color:var(--muted)}
   header.top .tbtn{padding:6px 7px;font-size:12px}
   .listname{font-size:16px}
 }
+.hf-pics{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 8px}.hf-pics figure{margin:0;width:118px;text-align:center}.hf-pics img{width:100%;height:150px;object-fit:contain;background:#000;border-radius:6px;display:block}.hf-pics figcaption{font-size:12px;color:var(--dim);margin-top:3px}.hf-unit .uimg img{max-height:200px}.hf-lo{display:flex;align-items:center;gap:8px;margin:6px 0}.hf-lo select{flex:1;min-width:0}
 @media print{
   @page{margin:.2in}
   html,body{height:auto!important;min-height:0!important;overflow:visible!important}
@@ -716,7 +717,7 @@ button.arc-k:hover{border-color:var(--arc)}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.44 · 13 Dec 2026 19:29 UTC</span><br>
+    <span class="ver-foot">v1.45 · 13 Dec 2026 19:34 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -800,7 +801,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.44 · 13 Dec 2026 19:29 UTC";
+const APP_VERSION = "v1.45 · 13 Dec 2026 19:34 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -820,7 +821,7 @@ const GAMES = {
   ff: {name: "Firefight", ready: false, rules: true, ff: true},
   dz: {name: "Deadzone", ready: false, rules: true, teams: true},
   ar: {name: "Armada", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
-  hf: {name: "Halo: Flashpoint", ready: false, rules: true, halo: true, wiki: false, kind: "Fireteam Builder"}
+  hf: {name: "Halo: Flashpoint", ready: false, rules: true, hf: true, wiki: false, kind: "Fireteam Builder"}
 };
 let game = GAMES[store(true, "ewp.game")] ? store(true, "ewp.game") : "ew";
 
@@ -833,7 +834,7 @@ function renderGame() {
   $("#wikiLink").textContent = "📚 " + wl[1];
   $("#wikiLink").style.display = g.wiki === false ? "none" : "";
   $("#gameSel").value = game;
-  $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar);
+  $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
   $("#app").classList.toggle("norules", !g.rules);
   $("#app").classList.remove("dz-nolist");
@@ -845,9 +846,7 @@ function renderSoon() {
   document.documentElement.style.setProperty("--fac", "#e0a63a");
   const g = GAMES[game];
   $("#bar").innerHTML = "";
-  $("#colList").innerHTML = g.halo
-    ? `<div class="soon"><h2>Halo: Flashpoint Fireteam builder</h2><p>The Fireteam builder is on its way. The 2024 rulebook, the five scenarios and the training game are in 📖 Rules.</p><p><button class="tbtn" data-openrules="scenarios">Open the Scenarios</button> <button class="tbtn" data-openrules="advanced rules">Fireteam building rules</button></p></div>`
-    : g.fleet
+  $("#colList").innerHTML = g.fleet
     ? `<div class="soon"><h2>${esc(g.name)} fleet builder</h2><p>The ship and fleet lists are not in the app yet. The rules, scenarios and the 18 Map Pack layouts are in 📖 Rules, and the setting is in the Pannithor wiki.</p><p><button class="tbtn" data-openrules="map pack">Open the Map Pack</button> <a class="tbtn" href="pannithor.html">📚 Pannithor wiki</a></p></div>`
     : `<div class="soon"><h2>${esc(g.name)} army builder</h2><p>Unit data and rules for ${esc(g.name)} are not in the app yet.</p><p>Choose Epic Warpath above to build a list.</p></div>`;
   $("#colAdd").innerHTML = "";
@@ -1217,6 +1216,7 @@ dzNav = dzResumeNav();
 document.querySelector("main").addEventListener("click", e => {
   if (game === "ff") return ffClick(e);
   if (game === "ar") return arClick(e);
+  if (game === "hf") return hfClick(e);
   const hit = k => e.target.closest(`[${k}]`);
   let x;
   if ((x = hit("data-fac"))) return dzGo(dzFacNav(x.dataset.fac));
@@ -1595,6 +1595,252 @@ document.querySelector("main").addEventListener("toggle", e => {
   const d = e.target;
   if (!d.matches || !d.matches(".dz-addunit[data-ffbase]")) return;
   if (d.open) ffOpenAdd.add(+d.dataset.ffbase); else ffOpenAdd.delete(+d.dataset.ffbase);
+}, true);
+
+const HF = {"factions":[{"id":"unsc","name":"UNSC","det":false},{"id":"banished","name":"Banished","det":false},{"id":"jiralhanae-hunting-party","name":"Jiralhanae Hunting Party","det":true},{"id":"odst-corps","name":"ODST Corps","det":true},{"id":"covenant","name":"Covenant","det":false}],"units":{"unsc":[{"id":"master-chief","name":"Master Chief","tag":"Spartan Legend","legend":true,"lo":[{"w":"Energy Sword","img":"images/halo/units/mc.webp"},{"w":"MA5B Assault Rifle","img":"images/halo/units/masterchief-ar-unit.webp"}]},{"id":"captain-veronica-dare-oni","name":"Captain Veronica Dare - ONI","tag":"UNSC Legend","legend":true,"lo":[{"w":"M6C/SOCOM","img":"images/halo/units/dare.webp"}]},{"id":"carter-a259-noble-one","name":"Carter-A259 Noble One","tag":"Spartan Legend","legend":true,"lo":[{"w":"M392 DMR","img":"images/halo/units/carter.webp"}]},{"id":"emile-a239-noble-four","name":"Emile-A239 Noble Four","tag":"Spartan Legend","legend":true,"lo":[{"w":"M45 Shotgun","img":"images/halo/units/emile.webp"}]},{"id":"gunnery-sergeant-edward-buck","name":"Gunnery Sergeant Edward Buck","tag":"ODST Legend","legend":true,"lo":[{"w":"MA5D Assault Rifle","img":"images/halo/units/buck.webp"}]},{"id":"jorge-052-noble-five","name":"Jorge-052 Noble Five","tag":"Spartan Legend","legend":true,"lo":[{"w":"M247H HMG","img":"images/halo/units/jorge.webp"}]},{"id":"jun-a266-noble-three","name":"Jun-A266 Noble Three","tag":"Spartan Legend","legend":true,"lo":[{"w":"SRS-99 Sniper Rifle","img":"images/halo/units/jun.webp"}]},{"id":"kat-b320-noble-two","name":"Kat-B320 Noble Two","tag":"Spartan Legend","legend":true,"lo":[{"w":"M6 Modified","img":"images/halo/units/kat.webp"}]},{"id":"odst-2nd-lieutenant","name":"ODST 2nd Lieutenant","tag":"","legend":false,"lo":[{"w":"MA5K 'Avenger' Carbine","img":"images/halo/units/2nd-lieutenant.webp"}]},{"id":"odst-air-assault-bullfrog","name":"ODST Air Assault 'Bullfrog'","tag":"","legend":false,"lo":[{"w":"MA40 Assault Rifle","img":"images/halo/units/bullfrog.webp"},{"w":"M7S SMG","img":"images/halo/units/bullfrog-smg.webp"}]},{"id":"odst-captain","name":"ODST Captain","tag":"","legend":false,"lo":[{"w":"M6C/SOCOM","img":"images/halo/units/captain.webp"}]},{"id":"odst-firebreak","name":"ODST Firebreak","tag":"","legend":false,"lo":[{"w":"M90 Shotgun","img":"images/halo/units/firebreak-shotgun.webp"},{"w":"M7057 Flamethrower","img":"images/halo/units/firebreak.webp"}]},{"id":"odst-special-purpose-trooper","name":"ODST Special Purpose Trooper","tag":"","legend":false,"lo":[{"w":"M392 DMR","img":"images/halo/units/special-purpose-trooper.webp"},{"w":"BR55 Battle Rifle","img":"images/halo/units/special-purpose-trooper-dmr.webp"},{"w":"Pulse Carbine","img":"images/halo/units/halo-flashpoint-odst-with-pulse-carbine-proper.webp"}]},{"id":"phoenix-brawler","name":"Phoenix Brawler","tag":"","legend":false,"lo":[{"w":"CQS48 Bulldog","img":"images/halo/units/phoenix-brawler.webp"}]},{"id":"phoenix-deadeye","name":"Phoenix Deadeye","tag":"","legend":false,"lo":[{"w":"M392 DMR","img":"images/halo/units/phoenix-deadeye.webp"}]},{"id":"phoenix-mk-vii","name":"Phoenix MK VII","tag":"","legend":false,"lo":[{"w":"MA40 Assault Rifle","img":"images/halo/units/phoenix-mkvii.webp"}]},{"id":"phoenix-zvezda","name":"Phoenix Zvezda","tag":"","legend":false,"lo":[{"w":"VK78 Commando","img":"images/halo/units/phoenix-svezda.webp"}]},{"id":"sergeant-major-avery-johnson","name":"Sergeant Major Avery Johnson","tag":"UNSC, ODST Legend","legend":true,"lo":[{"w":"M6G Magnum","img":"images/halo/units/johnson-unit.webp"}]},{"id":"spartan-brawler","name":"Spartan Brawler","tag":"","legend":false,"lo":[{"w":"CQS48 Bulldog","img":"images/halo/units/brawler.webp"},{"w":"Needler","img":"images/halo/units/brawler_alt.webp"}]},{"id":"spartan-cqb","name":"Spartan CQB","tag":"","legend":false,"lo":[{"w":"Energy Sword","img":"images/halo/units/cqb.webp"},{"w":"Gravity Hammer","img":"images/halo/units/cqb_alt.webp"}]},{"id":"spartan-deadeye","name":"Spartan Deadeye","tag":"","legend":false,"lo":[{"w":"M392 DMR","img":"images/halo/units/deadeye.webp"},{"w":"Stalker Rifle","img":"images/halo/units/deadeye_alt.webp"}]},{"id":"spartan-gungnir","name":"Spartan Gungnir","tag":"","legend":false,"lo":[{"w":"Plasma Launcher","img":"images/halo/units/gungnir.webp"},{"w":"M41 SPNKr","img":"images/halo/units/halo-flashpoint-spartan-gungnir-yellow-with-spnkr-isolated-proper.webp"},{"w":"M319 Grenade Launcher","img":"images/halo/units/gungnir_alt.webp"}]},{"id":"spartan-hazop","name":"Spartan HAZOP","tag":"","legend":false,"lo":[{"w":"M45 Shotgun","img":"images/halo/units/hazop.webp"},{"w":"Needle Rifle","img":"images/halo/units/halo-flashpoint-spartan-hazop-teal-with-jetpack-isolated-proper.webp"},{"w":"Spike Rifle","img":"images/halo/units/hazop_alt.webp"}]},{"id":"spartan-jfo","name":"Spartan JFO","tag":"","legend":false,"lo":[{"w":"Concussion Rifle","img":"images/halo/units/jfo.webp"},{"w":"H-165 Target Locator","img":"images/halo/units/jfo_alt.webp"}]},{"id":"spartan-mk-vii","name":"Spartan MK VII","tag":"","legend":false,"lo":[{"w":"MA40 Assault Rifle","img":"images/halo/units/mkvii.webp"},{"w":"Pulse Carbine","img":"images/halo/units/mkvii_alt.webp"}]},{"id":"spartan-zvezda","name":"Spartan Zvezda","tag":"","legend":false,"lo":[{"w":"VK78 Commando","img":"images/halo/units/zvezda.webp"},{"w":"Cindershot","img":"images/halo/units/zvezda_alt.webp"}]},{"id":"spartan-b312-noble-six","name":"Spartan-B312 Noble Six","tag":"Spartan Legend","legend":true,"lo":[{"w":"M6 Spartan Laser","img":"images/halo/units/lone-wolf.webp"}]},{"id":"tomas-horvath","name":"Tomas Horvath","tag":"Spartan Legend","legend":true,"lo":[{"w":"MA5K 'Avenger' Carbine","img":"images/halo/units/spartan-horvath.webp"}]},{"id":"unsc-comms-marine","name":"UNSC Comms Marine","tag":"","legend":false,"lo":[{"w":"MA5D Assault Rifle","img":"images/halo/units/unsc-marine-comms.webp"}]},{"id":"unsc-marine","name":"UNSC Marine","tag":"","legend":false,"lo":[{"w":"S7 Sniper Rifle","img":"images/halo/units/unsc-marine-s7.webp"},{"w":"Pulse Carbine","img":"images/halo/units/unsc-marine-pulsecarbine.webp"},{"w":"BR55 Battle Rifle","img":"images/halo/units/unsc-marine-br.webp"},{"w":"VK78 Commando","img":"images/halo/units/unsc-marine-commando.webp"},{"w":"M41 SPNKr","img":"images/halo/units/unsc-marine-spnkr.webp"}]},{"id":"unsc-marine-corporal","name":"UNSC Marine Corporal","tag":"","legend":false,"lo":[{"w":"MA5K 'Avenger' Carbine","img":"images/halo/units/unsc-marine-corporal.webp"}]},{"id":"unsc-marine-medic","name":"UNSC Marine Medic","tag":"","legend":false,"lo":[{"w":"M6C/SOCOM","img":"images/halo/units/unsc-marine-medic.webp"}]}],"banished":[{"id":"atriox-jiralhanae-warmaster","name":"Atriox, Jiralhanae Warmaster","tag":"Banished Legend","legend":true,"lo":[{"w":"Power Gauntlet","img":"images/halo/units/atriox.webp"}]},{"id":"hyperius","name":"Hyperius","tag":"Jiralhanae Legend","legend":true,"lo":[{"w":"Hyperius' Ravager","img":"images/halo/units/hyperius.webp"}]},{"id":"jega-rdomnai","name":"Jega 'Rdomnai","tag":"Banished Legend","legend":true,"lo":[{"w":"Bloodblade and Ghostpierce","img":"images/halo/units/jega.webp"}]},{"id":"jiralhanae-berserker","name":"Jiralhanae Berserker","tag":"","legend":false,"lo":[{"w":"Wrist Blades","img":"images/halo/units/jir-berserker.webp","alt":["images/halo/units/defiance-berserker.webp"]}]},{"id":"jiralhanae-captain","name":"Jiralhanae Captain","tag":"","legend":false,"lo":[{"w":"Ravager","img":"images/halo/units/jir-captain.webp"},{"w":"MLRS-2 Hydra","img":"images/halo/units/defiance-captain.webp"}]},{"id":"jiralhanae-chosen-warrior","name":"Jiralhanae Chosen Warrior","tag":"","legend":false,"lo":[{"w":"Sentinel Beam","img":"images/halo/units/jir-chosen.webp"}]},{"id":"jiralhanae-sniper","name":"Jiralhanae Sniper","tag":"","legend":false,"lo":[{"w":"Skewer","img":"images/halo/units/defiance-sniper.webp"},{"w":"Shock Rifle","img":"images/halo/units/jir-sniper.webp"}]},{"id":"jiralhanae-warrior","name":"Jiralhanae Warrior","tag":"","legend":false,"lo":[{"w":"VK78 Commando","img":"images/halo/units/defiance-warrior.webp"}]},{"id":"kig-yar-freebooter","name":"Kig-Yar Freebooter","tag":"","legend":false,"lo":[{"w":"Needler","img":"images/halo/units/jackal-needler.webp"}]},{"id":"kig-yar-sniper","name":"Kig-Yar Sniper","tag":"","legend":false,"lo":[{"w":"Stalker Rifle","img":"images/halo/units/jackal-stalker-rifle.webp"}]},{"id":"sangheili-enforcer","name":"Sangheili Enforcer","tag":"","legend":false,"lo":[{"w":"Shock Rifle","img":"images/halo/units/enforcer-shock-rifle.webp"}]},{"id":"sangheili-mercenary","name":"Sangheili Mercenary","tag":"","legend":false,"lo":[{"w":"Energy Sword","img":"images/halo/units/sang_1.webp"},{"w":"Needler","img":"images/halo/units/sang_3.webp"},{"w":"Plasma Rifle","img":"images/halo/units/sang_2.webp"},{"w":"Pulse Carbine","img":"images/halo/units/sang_4.webp"},{"w":"Concussion Rifle","img":"images/halo/units/halo-flashpoint-sangheili-with-concussion-rifle-proper.webp"}]},{"id":"tovarus","name":"Tovarus","tag":"Jiralhanae Legend","legend":true,"lo":[{"w":"Tovarus' Scrap Cannon","img":"images/halo/units/tovarus.webp"}]},{"id":"unggoy-assault","name":"Unggoy Assault","tag":"","legend":false,"lo":[{"w":"Needler","img":"images/halo/units/unggoy-assault-needler.webp"},{"w":"Disruptor","img":"images/halo/units/unggoy-assault-disruptor.webp"}]},{"id":"unggoy-conscript","name":"Unggoy Conscript","tag":"","legend":false,"lo":[{"w":"Plasma Pistol","img":"images/halo/units/unggoy-plasma-pistol.webp"},{"w":"Needler","img":"images/halo/units/unggoy-needler.webp"}]}],"jiralhanae-hunting-party":[{"id":"atriox-jiralhanae-warmaster","name":"Atriox, Jiralhanae Warmaster","tag":"Banished Legend","legend":true,"lo":[{"w":"Power Gauntlet","img":"images/halo/units/atriox.webp"}]},{"id":"hyperius","name":"Hyperius","tag":"Jiralhanae Legend","legend":true,"lo":[{"w":"Hyperius' Ravager","img":"images/halo/units/hyperius.webp"}]},{"id":"jiralhanae-berserker","name":"Jiralhanae Berserker","tag":"","legend":false,"lo":[{"w":"Wrist Blades","img":"images/halo/units/jir-berserker.webp","alt":["images/halo/units/defiance-berserker.webp"]}]},{"id":"jiralhanae-captain","name":"Jiralhanae Captain","tag":"","legend":false,"lo":[{"w":"Ravager","img":"images/halo/units/jir-captain.webp"},{"w":"MLRS-2 Hydra","img":"images/halo/units/defiance-captain.webp"}]},{"id":"jiralhanae-chosen-warrior","name":"Jiralhanae Chosen Warrior","tag":"","legend":false,"lo":[{"w":"Sentinel Beam","img":"images/halo/units/jir-chosen.webp"}]},{"id":"jiralhanae-sniper","name":"Jiralhanae Sniper","tag":"","legend":false,"lo":[{"w":"Skewer","img":"images/halo/units/defiance-sniper.webp"},{"w":"Shock Rifle","img":"images/halo/units/jir-sniper.webp"}]},{"id":"jiralhanae-warrior","name":"Jiralhanae Warrior","tag":"","legend":false,"lo":[{"w":"VK78 Commando","img":"images/halo/units/defiance-warrior.webp"}]},{"id":"tovarus","name":"Tovarus","tag":"Jiralhanae Legend","legend":true,"lo":[{"w":"Tovarus' Scrap Cannon","img":"images/halo/units/tovarus.webp"}]}],"odst-corps":[{"id":"gunnery-sergeant-edward-buck","name":"Gunnery Sergeant Edward Buck","tag":"ODST Legend","legend":true,"lo":[{"w":"MA5D Assault Rifle","img":"images/halo/units/buck.webp"}]},{"id":"odst-2nd-lieutenant","name":"ODST 2nd Lieutenant","tag":"","legend":false,"lo":[{"w":"MA5K 'Avenger' Carbine","img":"images/halo/units/2nd-lieutenant.webp"}]},{"id":"odst-air-assault-bullfrog","name":"ODST Air Assault 'Bullfrog'","tag":"","legend":false,"lo":[{"w":"MA40 Assault Rifle","img":"images/halo/units/bullfrog.webp"},{"w":"M7S SMG","img":"images/halo/units/bullfrog-smg.webp"}]},{"id":"odst-captain","name":"ODST Captain","tag":"","legend":false,"lo":[{"w":"M6C/SOCOM","img":"images/halo/units/captain.webp"}]},{"id":"odst-firebreak","name":"ODST Firebreak","tag":"","legend":false,"lo":[{"w":"M90 Shotgun","img":"images/halo/units/firebreak-shotgun.webp"},{"w":"M7057 Flamethrower","img":"images/halo/units/firebreak.webp"}]},{"id":"odst-special-purpose-trooper","name":"ODST Special Purpose Trooper","tag":"","legend":false,"lo":[{"w":"M392 DMR","img":"images/halo/units/special-purpose-trooper.webp"},{"w":"Pulse Carbine","img":"images/halo/units/halo-flashpoint-odst-with-pulse-carbine-proper.webp"},{"w":"BR55 Battle Rifle","img":"images/halo/units/special-purpose-trooper-dmr.webp"}]},{"id":"sergeant-major-avery-johnson","name":"Sergeant Major Avery Johnson","tag":"UNSC, ODST Legend","legend":true,"lo":[{"w":"M6G Magnum","img":"images/halo/units/johnson-unit.webp"}]},{"id":"unsc-comms-marine","name":"UNSC Comms Marine","tag":"","legend":false,"lo":[{"w":"MA5D Assault Rifle","img":"images/halo/units/unsc-marine-comms.webp"}]},{"id":"unsc-marine","name":"UNSC Marine","tag":"","legend":false,"lo":[{"w":"VK78 Commando","img":"images/halo/units/unsc-marine-commando.webp"},{"w":"S7 Sniper Rifle","img":"images/halo/units/unsc-marine-s7.webp"},{"w":"Pulse Carbine","img":"images/halo/units/unsc-marine-pulsecarbine.webp"},{"w":"BR55 Battle Rifle","img":"images/halo/units/unsc-marine-br.webp"},{"w":"M41 SPNKr","img":"images/halo/units/unsc-marine-spnkr.webp"}]},{"id":"unsc-marine-corporal","name":"UNSC Marine Corporal","tag":"","legend":false,"lo":[{"w":"MA5K 'Avenger' Carbine","img":"images/halo/units/unsc-marine-corporal.webp"}]},{"id":"unsc-marine-medic","name":"UNSC Marine Medic","tag":"","legend":false,"lo":[{"w":"M6C/SOCOM","img":"images/halo/units/unsc-marine-medic.webp"}]}],"covenant":[{"id":"kig-yar-minor","name":"Kig-Yar Minor","tag":"","legend":false,"lo":[{"w":"Needler","img":"images/halo/units/cov-kigyar-needler-unit.webp"},{"w":"Plasma Pistol","img":"images/halo/units/cov-kigyar-plasmapistol-unit.webp"}]},{"id":"kig-yar-sniper","name":"Kig-Yar Sniper","tag":"","legend":false,"lo":[{"w":"Beam Rifle","img":"images/halo/units/cov-kigyar-sniper-unit.webp"}]},{"id":"mgalekgolo","name":"Mgalekgolo","tag":"","legend":false,"lo":[{"w":"Assault Cannon","img":"images/halo/units/hunter-unit.webp"}]},{"id":"prophet-of-regret","name":"Prophet of Regret","tag":"Covenant Legend","legend":true,"lo":[{"w":"Cannons","img":"images/halo/units/regret-unit.webp"}]},{"id":"san-shyuum","name":"San'Shyuum","tag":"","legend":false,"lo":[{"w":"Cannons","img":"images/halo/units/prophet-unit.webp"}]},{"id":"sangheili-general","name":"Sangheili General","tag":"Covenant Legend","legend":true,"lo":[{"w":"Energy Sword","img":"images/halo/units/sang-general-unit.webp"}]},{"id":"sangheili-honour-guard","name":"Sangheili Honour Guard","tag":"","legend":false,"lo":[{"w":"Energy Sword","img":"images/halo/units/honour-guard-sword-unit.webp"},{"w":"Fuel Rod Gun","img":"images/halo/units/honour-guard-fuelrod-unit.webp"}]},{"id":"sangheili-major","name":"Sangheili Major","tag":"","legend":false,"lo":[{"w":"Pulse Carbine","img":"images/halo/units/sang-major-carbine-unit.webp"}]},{"id":"sangheili-minor","name":"Sangheili Minor","tag":"","legend":false,"lo":[{"w":"Energy Sword","img":"images/halo/units/sang_1.webp"},{"w":"Needler","img":"images/halo/units/sang_3.webp"},{"w":"Plasma Rifle","img":"images/halo/units/sang_2.webp"},{"w":"Pulse Carbine","img":"images/halo/units/sang_4.webp"}]},{"id":"sangheili-ranger","name":"Sangheili Ranger","tag":"","legend":false,"lo":[{"w":"Plasma Repeater","img":"images/halo/units/ranger-plasma-unit.webp"},{"w":"Needle Rifle","img":"images/halo/units/ranger-needlerifle-unit.webp"}]},{"id":"unggoy-major","name":"Unggoy Major","tag":"","legend":false,"lo":[{"w":"Needler","img":"images/halo/units/unggoy-assault-needler.webp"},{"w":"Disruptor","img":"images/halo/units/unggoy-assault-disruptor.webp"}]},{"id":"unggoy-minor","name":"Unggoy Minor","tag":"","legend":false,"lo":[{"w":"Needler","img":"images/halo/units/unggoy-needler.webp"},{"w":"Plasma Pistol","img":"images/halo/units/unggoy-plasma-pistol.webp"}]}]}};
+const HF_FACTIONS = HF.factions;
+const HF_COLORS = {"unsc": "#5fa8e0", "banished": "#d0603a", "jiralhanae-hunting-party": "#c48a3a", "odst-corps": "#9aa8b6", "covenant": "#a882e6"};
+const hfFacColor = fid => HF_COLORS[fid] || "#e0a63a";
+const hfFacName = id => (HF_FACTIONS.find(f => f.id === id) || {name: "Unassigned"}).name;
+const hfCat = fid => HF.units[fid] || [];
+const hfBase = (fid, uid) => hfCat(fid).find(c => c.id === uid) || null;
+const hfLo = (b, i) => (b && b.lo[i]) || (b && b.lo[0]) || {w: "", img: ""};
+const hfSlots = b => b && b.legend ? 2 : 1;
+const HF_SIZE = 4;
+const HF_SIZES = [2, 3, 4, 5, 6, 7, 8];
+const HF_LS = "ewp_hf_lists_v1";
+const HF_CUR = "ewp_hf_current_v1";
+const hfOpenAdd = new Set();
+let hfLists = [];
+try { hfLists = JSON.parse(store(true, HF_LS) || "[]"); } catch (e) { hfLists = []; }
+const hfSaveLists = () => store(false, HF_LS, JSON.stringify(hfLists));
+const hfSizeOf = l => (l && l.size) || HF_SIZE;
+const hfCount = l => (l.units || []).reduce((a, u) => a + hfSlots(hfBase(l.faction, u.u)), 0);
+const hfFindList = id => hfLists.find(l => l.id === id) || null;
+const hfListsOf = fid => hfLists.filter(l => fid === null || (l.faction || null) === fid);
+let hfNav = {screen: "home", fac: null, list: null};
+const hfHomeNav = () => ({screen: "home", fac: null, list: null});
+const hfFacNav = fid => ({screen: "faction", fac: fid, list: null});
+const hfListNav = l => ({screen: "list", fac: l.faction || null, list: l.id});
+const hfResumeNav = () => { const l = hfFindList(store(true, HF_CUR)); return l ? hfListNav(l) : hfHomeNav(); };
+const hfCurList = () => hfNav.screen === "list" ? hfFindList(hfNav.list) : null;
+hfNav = hfResumeNav();
+function hfGo(nav) { hfNav = nav; if (nav.screen === "list") store(false, HF_CUR, nav.list); renderHF(); window.scrollTo(0, 0); }
+
+function hfAddBlock(l, b) {
+  if (!l || !b) return "";
+  if (b.legend && l.units.some(u => u.u === b.id)) return "Only one of each Legend per Fireteam";
+  if (hfCount(l) + hfSlots(b) > hfSizeOf(l)) return `Fireteam is full (${hfSizeOf(l)} models)`;
+  return "";
+}
+function hfIssues(l) {
+  const out = [], n = hfCount(l), sz = hfSizeOf(l);
+  if (n > sz) out.push(`${n - sz} model${n - sz === 1 ? "" : "s"} over the Fireteam size`);
+  const seen = new Set();
+  l.units.forEach(u => { const b = hfBase(l.faction, u.u); if (b && b.legend) { if (seen.has(b.id)) out.push(`${b.name} is in the Fireteam twice`); seen.add(b.id); } });
+  return out;
+}
+function hfStatus(l) {
+  const iss = hfIssues(l), n = hfCount(l), sz = hfSizeOf(l);
+  if (iss.length) return {cls: "bad", txt: iss[0]};
+  if (n < sz) return {cls: "warn", txt: `${sz - n} more model${sz - n === 1 ? "" : "s"} to pick`};
+  return {cls: "ok", txt: "Valid Fireteam"};
+}
+
+function hfListCards(fid) {
+  const ls = hfListsOf(fid);
+  if (!ls.length) return `<p class="dz-note">No saved Fireteams yet.</p>`;
+  return `<div class="dz-grid">${ls.map(l => `<button class="dz-card dz-fac" style="--c:${hfFacColor(l.faction)}" data-hflist="${esc(l.id)}"><b>${esc(l.name)}</b><span>${esc(hfFacName(l.faction || null))}</span><span>${hfCount(l)} / ${hfSizeOf(l)} models</span></button>`).join("")}</div>`;
+}
+const hfFacSub = f => `${f.det ? "Detachment · " : ""}${hfCat(f.id).length} units`;
+function hfHome() {
+  return `<h2>Halo: Flashpoint Fireteam builder</h2>
+    <div class="dz-actions"><button class="dz-btn primary" data-hfnew>New Fireteam</button> <button class="dz-btn" data-openrules="advanced rules">📖 Fireteam rules</button></div>
+    <p class="dz-note">Built with the 2024 rulebook's Fireteam rules: 4 models from one faction, and a Legend takes the place of 2 models (one of each Legend per Fireteam). The unit list and pictures come from Mantic's Halo Index, so it includes units released after the 2024 rulebook.</p>
+    <h3 class="dz-h3">Factions</h3>
+    <div class="dz-grid">${HF_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${hfFacColor(f.id)}" data-hffac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${hfFacSub(f)}</span><span>${hfListsOf(f.id).length} Fireteams</span></button>`).join("")}</div>
+    <h3 class="dz-h3">My Fireteams</h3>${hfListCards(null)}`;
+}
+function hfFactionPage(fid) {
+  const f = HF_FACTIONS.find(x => x.id === fid) || {det: false};
+  return `<button class="dz-back" data-hfback>‹ Factions</button>
+    <h2>${esc(hfFacName(fid))}</h2>
+    ${f.det ? `<p class="dz-note">A Detachment: a themed force that uses units from its parent faction (added by Mantic after the 2024 rulebook).</p>` : ""}
+    <div class="dz-actions"><button class="dz-btn primary" data-hfnew="${esc(fid)}">New Fireteam</button></div>
+    <h3 class="dz-h3">My Fireteams</h3>${hfListCards(fid)}`;
+}
+
+function hfLoSel(b, idx, val) {
+  if (b.lo.length < 2) return `<p><b>Weapon:</b> ${esc(b.lo[0].w)}</p>`;
+  return `<label class="hf-lo"><b>Weapon</b> <select class="dz-input" data-hflo="${idx}" aria-label="Loadout">${b.lo.map((o, k) => `<option value="${k}"${k === val ? " selected" : ""}>${esc(o.w)}</option>`).join("")}</select></label>`;
+}
+function hfUnitHtml(b, u, idx) {
+  const edit = idx !== undefined;
+  const lo = hfLo(b, u ? u.lo : 0);
+  const rm = edit ? `<button class="dz-btn small" data-hfrm="${idx}">Remove</button>` : "";
+  const tag = b.legend ? `${esc(b.tag)} · counts as 2 models` : "1 model";
+  const body = edit ? hfLoSel(b, idx, u.lo || 0) : `<p><b>Weapon options:</b> ${b.lo.map(o => esc(o.w)).join(", ")}</p>`;
+  const pics = !edit && b.lo.length > 1 ? `<div class="hf-pics">${b.lo.map(o => `<figure><img src="${esc(o.img)}" alt="${esc(b.name)} with ${esc(o.w)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(o.w)}</figcaption></figure>`).join("")}</div>` : `<div class="uimg"><img src="${esc(lo.img)}" alt="${esc(b.name)} with ${esc(lo.w)}" loading="lazy" onerror="this.parentNode.remove()"></div>`;
+  return `<article class="dz-unit hf-unit">${pics}<header><h4>${esc(b.name)}</h4><span class="dz-pts">${tag}</span>${rm}</header>${body}</article>`;
+}
+
+function hfListPage(l) {
+  const n = hfCount(l), sz = hfSizeOf(l), st = hfStatus(l);
+  const leg = l.units.map((u, i) => [u, i]).filter(([u]) => (hfBase(l.faction, u.u) || {}).legend);
+  const reg = l.units.map((u, i) => [u, i]).filter(([u]) => !(hfBase(l.faction, u.u) || {}).legend);
+  const grp = (t, v, rows) => rows.length ? `<div class="grp dz-grp"><i class="sw" style="background:var(${v})"></i>${t}</div>${rows.map(([u, i]) => hfUnitHtml(hfBase(l.faction, u.u), u, i)).join("")}` : "";
+  const empty = tab === "list" && window.innerWidth <= 900 ? `No models yet.<br><br><button class="tbtn primary" data-hfgoadd>Add units</button>` : "No models yet. Pick units from the Add Units list on the right.";
+  return `<div class="panel"><div class="ph"><h2>Fireteam</h2><span class="cpts">${n} / ${sz} models</span></div><div class="dz-body">
+    <p class="dz-note">${esc(hfFacName(l.faction || null))} · 2024 Fireteam rules</p>
+    <p class="dz-note${st.cls === "bad" ? " dz-over" : ""}"><b>${n} / ${sz} models</b>, ${l.units.length} profile${l.units.length === 1 ? "" : "s"}. ${esc(st.txt)}.</p>
+    ${l.units.length ? grp("Legends", "--super", leg) + grp("Fireteam members", "--troop", reg) : `<p class="dz-note">${empty}</p>`}
+    <div class="dz-actions"><button class="dz-btn danger" data-hfdel="${esc(l.id)}">Delete Fireteam</button></div></div></div>`;
+}
+
+function hfAddHtml(l) {
+  const cat = hfCat(l.faction);
+  const row = b => {
+    const why = hfAddBlock(l, b);
+    const lo = b.lo[0];
+    const thumb = `<img class="thumb" src="${esc(lo.img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;thumb none&quot;></span>'">`;
+    const sub = `${b.legend ? esc(b.tag) + " · 2 models" : "1 model"} · ${b.lo.length} loadout${b.lo.length === 1 ? "" : "s"}`;
+    const head = `<summary class="prow${why ? " off" : ""}">${thumb}<div class="nm"><b>${esc(b.name)}</b><span class="sub">${sub}</span><span class="why">${esc(why)}</span></div><span class="p">${hfSlots(b)}</span><button class="add" data-hfadd="${esc(b.id)}"${why ? ` disabled title="${esc(why)}"` : ` title="Add to Fireteam"`} aria-label="Add ${esc(b.name)}">+</button></summary>`;
+    return `<details class="dz-addunit" data-hfbase="${esc(b.id)}"${hfOpenAdd.has(b.id) ? " open" : ""}>${head}<div class="dz-addbody">${hfUnitHtml(b)}<button class="dz-btn primary small" data-hfadd="${esc(b.id)}"${why ? ` disabled title="${esc(why)}"` : ""}>Add to Fireteam</button><span class="dz-why">${esc(why)}</span></div></details>`;
+  };
+  const leg = cat.filter(b => b.legend), reg = cat.filter(b => !b.legend);
+  return `<div class="grp dz-grp"><i class="sw" style="background:var(--troop)"></i>Units</div>${reg.map(row).join("")}`
+    + (leg.length ? `<div class="grp dz-grp"><i class="sw" style="background:var(--super)"></i>Legends</div>${leg.map(row).join("")}` : "")
+    + `<p class="hint dz-pickhint">Tap a unit to see its loadouts. + adds it with the first weapon; change the weapon on the Fireteam tab. The number on each row is how many models it counts as.</p>`;
+}
+
+function hfSummaryHtml(l) {
+  const st = hfStatus(l);
+  return `<p class="dz-note">${esc(hfFacName(l.faction || null))} · ${hfCount(l)} / ${hfSizeOf(l)} models</p>
+    <div class="side-sec"><h3>Fireteam rules (2024)</h3><p class="dz-note">Each player fields the same number of models, normally 4, all from one faction. A profile with Legend in its name counts as 2 models and only one of each Legend may be taken. Both players may take the same Legend.</p><button class="tbtn" data-openrules="advanced rules">📖 Advanced Fireteam building</button></div>
+    <div class="side-sec"><h3>Scenarios</h3><p class="dz-note">Slayer, Oddball, Capture the Flag, Strongholds, Stockpile and the training game.</p><button class="tbtn" data-openrules="scenarios">📖 Scenarios</button></div>
+    <div class="side-sec"><h3>Unit stats</h3><p class="dz-note">Stats and weapon profiles are on each unit's profile card. They are not in the app because Mantic only shows them on the Halo Index after signing in.</p></div>
+    <p class="dz-note ${st.cls === "bad" ? "dz-over" : ""}">${esc(st.txt)}.</p>`;
+}
+
+function hfBarHtml(l) {
+  const n = hfCount(l), sz = hfSizeOf(l), st = hfStatus(l), pct = Math.min(100, n / sz * 100);
+  return `<div class="field"><label for="hfSize">Models</label><select id="hfSize">${HF_SIZES.map(v => `<option value="${v}"${v === sz ? " selected" : ""}>${v}</option>`).join("")}</select></div>
+    <div class="pts"><div class="ptsline"><span>${n} / ${sz} models</span><span class="left">${n <= sz ? (sz - n) + " to pick" : (n - sz) + " over"}</span></div>
+    <div class="meter ${n > sz ? "over" : ""}"><i style="width:${pct}%"></i></div></div>
+    <div class="status ${st.cls}"><span class="dot"></span>${esc(st.txt)}</div>`;
+}
+
+function renderHF() {
+  const n = hfNav;
+  const l = hfCurList();
+  document.documentElement.style.setProperty("--fac", hfFacColor(l ? l.faction : n.fac));
+  $("#app").classList.toggle("dz-nolist", !l);
+  if (!l) tab = "list";
+  $("#listName").disabled = !l;
+  $("#listName").value = l ? l.name : "";
+  $("#tabs [data-t=\"list\"]").innerHTML = l ? `Fireteam<small>${hfCount(l)} / ${hfSizeOf(l)}</small>` : "Fireteam";
+  $("#bar").innerHTML = l ? hfBarHtml(l) : "";
+  $("#colAdd").innerHTML = l ? `<div class="panel picker"><div class="ph"><h2>Add Units</h2></div><div class="dz-body">${hfAddHtml(l)}</div></div>` : "";
+  $("#colInfo").innerHTML = l ? `<div class="panel"><div class="ph"><h2>Summary</h2></div><div class="dz-body">${hfSummaryHtml(l)}</div></div>` : "";
+  const h = n.screen === "faction" ? hfFactionPage(n.fac) : l ? hfListPage(l) : hfHome();
+  $("#colList").innerHTML = l ? h : `<div class="dz-wrap">${h}</div>`;
+  document.querySelectorAll(".col[data-tab]").forEach(c => c.classList.toggle("on", c.dataset.tab === tab));
+  document.querySelectorAll("#tabs button[data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
+}
+
+function hfCreateList(fid) {
+  const l = {id: uidGen(), name: `${hfFacName(fid)} Fireteam`, faction: fid, size: HF_SIZE, units: [], updated: Date.now()};
+  hfLists.unshift(l); hfSaveLists();
+  return l;
+}
+function hfNewListDialog() {
+  const facs = HF_FACTIONS.map(f => `<button class="facbtn" style="--c:${hfFacColor(f.id)}" data-f="${esc(f.id)}"><b>${esc(f.name)}</b><small>${hfFacSub(f)}</small></button>`).join("");
+  return modal("New Fireteam", `<div class="dz-wrap"><h3 class="dz-h3">Choose a faction</h3><div class="facgrid">${facs}</div></div>`, o => {
+    o.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { const l = hfCreateList(b.dataset.f); o.remove(); hfGo(hfListNav(l)); });
+  });
+}
+function hfOpenLists() {
+  const rows = hfLists.map(l => `<div class="lrow"><div class="nm" data-open="${esc(l.id)}"><b>${esc(l.name)}</b><small>${esc(hfFacName(l.faction || null))} · ${hfCount(l)} / ${hfSizeOf(l)} models</small></div></div>`).join("");
+  const body = `<button class="tbtn primary" data-new style="margin-bottom:12px">+ New Fireteam</button>${rows || `<p class="hint">No saved Fireteams yet.</p>`}<p class="hint">Fireteams are saved in this browser automatically.</p>`;
+  return modal("Halo: Flashpoint Fireteams", body, o => {
+    o.querySelector("[data-new]").onclick = () => { o.remove(); hfNewListDialog(); };
+    o.querySelectorAll("[data-open]").forEach(b => b.onclick = () => { const l = hfFindList(b.dataset.open); o.remove(); if (l) hfGo(hfListNav(l)); });
+  });
+}
+function hfShareText(l) {
+  const lines = [`${l.name} (${hfFacName(l.faction || null)}, Halo: Flashpoint)`, `${hfCount(l)} / ${hfSizeOf(l)} models, 2024 Fireteam rules`];
+  l.units.forEach(u => { const b = hfBase(l.faction, u.u); if (b) lines.push(`- ${b.name}${b.legend ? ` [${b.tag}, 2 models]` : ""}: ${hfLo(b, u.lo).w}`); });
+  return lines.join("\n");
+}
+function hfHeaderExport() { const l = hfCurList(); if (l) dzExport(l); else toast("Open a Fireteam, then press Export"); }
+function hfHeaderShare() {
+  const l = hfCurList();
+  if (!l) { toast("Open a Fireteam, then press Share"); return; }
+  navigator.clipboard.writeText(hfShareText(l)).then(() => toast("Fireteam text copied"), () => toast("Could not copy the Fireteam"));
+}
+function hfPrint(l) {
+  const w = window.open("", "_blank");
+  if (!w) { toast("Allow pop-ups to print the Fireteam"); return; }
+  const rows = l.units.map(u => { const b = hfBase(l.faction, u.u); return b ? `<tr><td><b>${esc(b.name)}</b>${b.legend ? `<br><small>${esc(b.tag)}</small>` : ""}</td><td>${esc(hfLo(b, u.lo).w)}</td><td>${hfSlots(b)}</td></tr>` : ""; }).join("") || `<tr><td colspan="3">No models added.</td></tr>`;
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(l.name)}</title><style>
+  @page{margin:.4in}
+  body{font:12px/1.4 Arial,Helvetica,sans-serif;color:#111;margin:0}
+  h1{font:700 22px Georgia,serif;text-transform:uppercase;letter-spacing:.04em;margin:0;text-align:center}
+  .fac{text-align:center;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#555;margin:2px 0 10px}
+  table{border-collapse:collapse;width:100%}
+  th,td{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}
+  th{background:#eee;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+  td:last-child,th:last-child{text-align:center;width:60px}
+  .foot{text-align:center;color:#888;font-size:9px;margin-top:14px}
+  </style></head><body>
+  <h1>${esc(l.name)}</h1><div class="fac">${esc(hfFacName(l.faction || null))} · Halo: Flashpoint · ${hfCount(l)} / ${hfSizeOf(l)} models</div>
+  <table><tr><th>Unit</th><th>Weapon</th><th>Models</th></tr>${rows}</table>
+  <div class="foot">Halo: Flashpoint Fireteam Builder · 2024 Fireteam rules · Created by Ian McGonigal · Halo: Flashpoint © Mantic Games and Microsoft</div>
+  </body></html>`);
+  w.document.close();
+  setTimeout(() => { w.focus(); w.print(); }, 300);
+}
+function hfHeaderPrint() { const l = hfCurList(); if (l) hfPrint(l); else toast("Open a Fireteam, then press Print"); }
+
+function hfClick(e) {
+  const hit = k => e.target.closest(`[${k}]`);
+  let x;
+  if ((x = hit("data-openrules"))) return;
+  if ((x = hit("data-hffac"))) return hfGo(hfFacNav(x.dataset.hffac));
+  if (hit("data-hfback")) return hfGo(hfHomeNav());
+  if ((x = hit("data-hfnew"))) { if (x.dataset.hfnew) { const l = hfCreateList(x.dataset.hfnew); return hfGo(hfListNav(l)); } return hfNewListDialog(); }
+  if ((x = hit("data-hflist"))) { const l = hfFindList(x.dataset.hflist); if (l) return hfGo(hfListNav(l)); }
+  if ((x = hit("data-hfadd"))) {
+    e.preventDefault();
+    const l = hfCurList(), b = l && hfBase(l.faction, x.dataset.hfadd);
+    const why = hfAddBlock(l, b);
+    if (why) { toast(why); return; }
+    if (b) { l.units.push({u: b.id, lo: 0}); l.updated = Date.now(); hfSaveLists(); renderHF(); toast(`${b.name} added`); }
+    return;
+  }
+  if ((x = hit("data-hfrm"))) { const l = hfCurList(); if (l) { l.units.splice(+x.dataset.hfrm, 1); l.updated = Date.now(); hfSaveLists(); renderHF(); } return; }
+  if (hit("data-hfgoadd")) { tab = "add"; renderHF(); window.scrollTo(0, 0); return; }
+  if ((x = hit("data-hfdel"))) {
+    if (!confirm("Delete this Fireteam?")) return;
+    hfLists = hfLists.filter(l => l.id !== x.dataset.hfdel); hfSaveLists();
+    return hfGo(hfNav.fac ? hfFacNav(hfNav.fac) : hfHomeNav());
+  }
+}
+$("#bar").addEventListener("change", e => {
+  if (e.target.id !== "hfSize") return;
+  const l = hfCurList();
+  if (l) { l.size = +e.target.value; l.updated = Date.now(); hfSaveLists(); renderHF(); }
+});
+document.querySelector("main").addEventListener("change", e => {
+  if (game !== "hf" || !e.target.matches("[data-hflo]")) return;
+  const l = hfCurList(), u = l && l.units[+e.target.dataset.hflo];
+  if (!u) return;
+  u.lo = +e.target.value; l.updated = Date.now(); hfSaveLists(); renderHF();
+});
+document.querySelector("main").addEventListener("toggle", e => {
+  const d = e.target;
+  if (!d.matches || !d.matches(".dz-addunit[data-hfbase]")) return;
+  if (d.open) hfOpenAdd.add(d.dataset.hfbase); else hfOpenAdd.delete(d.dataset.hfbase);
 }, true);
 
 const AR_FACTIONS = [{id: "abyssal-dwarfs", name: "Abyssal Dwarfs"}, {id: "basileans", name: "Basileans"}, {id: "dwarfs", name: "Dwarfs"}, {id: "elves", name: "Elves"}, {id: "empire-of-dust", name: "Empire of Dust"}, {id: "forces-of-the-abyss", name: "Forces of the Abyss"}, {id: "ghost-fleets", name: "Ghost Fleet"}, {id: "kingdoms-of-men", name: "Kingdoms of Men"}, {id: "northern-alliance", name: "Northern Alliance"}, {id: "orcs", name: "Orcs"}, {id: "pirate-fleets", name: "Pirate Fleet"}, {id: "ratkin", name: "Ratkin (Beta)"}, {id: "salamanders", name: "Salamanders"}, {id: "sea-monsters", name: "Sea Monsters"}, {id: "trident-realm", name: "Trident Realm"}, {id: "twilight-kin", name: "Twilight Kin"}, {id: "undead", name: "Undead"}, {id: "varangur", name: "Varangur"}];
@@ -2179,6 +2425,7 @@ function render() {
   renderGame();
   if (GAMES[game].ff) { renderFF(); return; }
   if (GAMES[game].ar) { renderAR(); return; }
+  if (GAMES[game].hf) { renderHF(); return; }
   if (GAMES[game].teams) { renderTeams(); return; }
   if (!GAMES[game].ready) { renderSoon(); return; }
   setFacColor();
@@ -3025,16 +3272,17 @@ $("#listName").addEventListener("input", e => {
   if (game === "dz") { const l = dzCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); dzSaveLists(); } return; }
   if (game === "ff") { const l = ffCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); ffSaveLists(); } return; }
   if (game === "ar") { const l = arCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); arSaveLists(); } return; }
+  if (game === "hf") { const l = hfCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); hfSaveLists(); } return; }
   cur.name = e.target.value; save();
 });
-$("#btnLists").onclick = () => game === "dz" ? dzOpenLists() : game === "ff" ? ffOpenLists() : game === "ar" ? arOpenLists() : openLists();
-$("#btnExport").onclick = () => game === "dz" ? dzHeaderExport() : game === "ff" ? ffHeaderExport() : game === "ar" ? arHeaderExport() : openExport();
-$("#btnShare").onclick = () => game === "dz" ? dzHeaderShare() : game === "ff" ? ffHeaderShare() : game === "ar" ? arHeaderShare() : openShare();
-$("#btnPrint").onclick = () => game === "dz" ? dzHeaderPrint() : game === "ff" ? ffHeaderPrint() : game === "ar" ? arHeaderPrint() : openPrintDialog();
+$("#btnLists").onclick = () => game === "dz" ? dzOpenLists() : game === "ff" ? ffOpenLists() : game === "ar" ? arOpenLists() : game === "hf" ? hfOpenLists() : openLists();
+$("#btnExport").onclick = () => game === "dz" ? dzHeaderExport() : game === "ff" ? ffHeaderExport() : game === "ar" ? arHeaderExport() : game === "hf" ? hfHeaderExport() : openExport();
+$("#btnShare").onclick = () => game === "dz" ? dzHeaderShare() : game === "ff" ? ffHeaderShare() : game === "ar" ? arHeaderShare() : game === "hf" ? hfHeaderShare() : openShare();
+$("#btnPrint").onclick = () => game === "dz" ? dzHeaderPrint() : game === "ff" ? ffHeaderPrint() : game === "ar" ? arHeaderPrint() : game === "hf" ? hfHeaderPrint() : openPrintDialog();
 document.querySelectorAll("#tabs button[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); window.scrollTo(0, 0); });
 document.querySelector("#tabs [data-dice]").onclick = () => openDice();
 $("#btnDice").onclick = () => openDice();
-$("#gameSel").onchange = e => { game = e.target.value; if (!GAMES[game].ready) document.querySelectorAll(".overlay").forEach(o => o.remove()); store(false, "ewp.game", game); if (game === "dz") dzNav = dzResumeNav(); if (game === "ff") ffNav = ffResumeNav(); if (game === "ar") arNav = arResumeNav(); render(); window.scrollTo(0, 0); };
+$("#gameSel").onchange = e => { game = e.target.value; if (!GAMES[game].ready) document.querySelectorAll(".overlay").forEach(o => o.remove()); store(false, "ewp.game", game); if (game === "dz") dzNav = dzResumeNav(); if (game === "ff") ffNav = ffResumeNav(); if (game === "ar") arNav = arResumeNav(); if (game === "hf") hfNav = hfResumeNav(); render(); window.scrollTo(0, 0); };
 $("#closeDice").onclick = () => $("#drawer").classList.remove("open");
 
 
