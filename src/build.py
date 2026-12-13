@@ -99,6 +99,7 @@ def build_wiki(out_name, articles, images, cfg, wdata, wdz, wgloss):
     w = w.replace('__DZGLOSS__', js(wgloss))
     w = w.replace('__WIKI_ARTICLES__', js(articles))
     w = w.replace('__WIKI_IMAGES__', js(images))
+    w = w.replace('__REF_LINKS__', js(load('ref_links.json')))
     path = os.path.join(os.path.dirname(os.path.abspath(out)), out_name)
     open(path, 'w', encoding='utf-8').write(w)
     print(path, len(w), 'bytes')
