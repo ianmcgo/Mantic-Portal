@@ -1744,7 +1744,7 @@ function arSummaryHtml(l) {
     <p class="dz-note" style="margin-top:10px">Support / flier / fort slots used: ${arSlotUse(l)} of ${mbs * 2} · Minimum units: ${Math.floor(arLimitOf(l) / 50)}</p>
     <div class="side-sec"><h3>Fleet check</h3>${iss.length ? iss.map(t => `<p class="dz-note dz-over">${esc(t)}</p>`).join("") : `<p class="dz-note">No problems found.</p>`}</div>
     <div class="side-sec"><h3>Game size</h3><p class="dz-note">Small games are 100 to 150 points a side, normal games 200 to 250, and large games 500 or more.</p></div>
-    <div class="side-sec"><h3>Rules</h3><button class="tbtn" data-openrules="building a fleet">📖 Building a Fleet</button> <button class="tbtn" data-openrules="map pack">🗺 Map Pack</button></div>`;
+    <div class="side-sec"><h3>Rules</h3><button class="tbtn" data-openrules="building a fleet">📖 Building a Fleet</button> <button class="tbtn" data-openrules="map pack">🗺 Map Pack</button> <button class="tbtn" data-openrules="solo play">🧭 Solo Play</button></div>`;
 }
 
 function arBarHtml(l) {
