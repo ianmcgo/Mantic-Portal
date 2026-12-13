@@ -296,3 +296,4 @@ Each game with a rulebook has an entry in `RULESETS` in `src/app.html`. The entr
 - v1.37 (12 Dec 2026): Pannithor lore pages and pictures.
 - v1.38 (13 Dec 2026): Armada fleet builder with Abyssal Dwarfs, Basileans, Dwarfs and Elves ships, ship pictures, and Pannithor ship pages (see src/design.md, Armada fleet builder).
 - v1.39 (13 Dec 2026): Armada ship options fold (start closed), tappable upgrade/captain/magic/crew/special rule descriptions, ship cards in the builder and on Pannithor ship pages (see src/design.md, Armada ship cards and descriptions).
+- v1.40 (13 Dec 2026): Armada crew level and spellcaster descriptions filled in from the Armada rules summary PDF (the only Armada rules PDF uploaded; it has no upgrade, captain or magic item texts).
