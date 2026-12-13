@@ -120,3 +120,6 @@ build_wiki('wiki.html', wp_articles, load('wiki_images.json'),
 pn = load('pannithor_wiki.json')
 build_wiki('pannithor.html', pn['articles'], load('pannithor_images.json'),
            pn['cfg'], {'factions': [], 'glossary': [], 'stratagems': []}, {}, [])
+hw = load('halo_wiki.json')
+build_wiki('halo.html', hw['articles'], load('halo_images.json'),
+           hw['cfg'], {'factions': [], 'glossary': [], 'stratagems': []}, {}, [])

@@ -302,6 +302,7 @@ Each game with a rulebook has an entry in `RULESETS` in `src/app.html`. The entr
 - v1.43 (13 Dec 2026): Pannithor lore from Armada rulebook photos (29 new pages, rulebook sections on 9 pages, Salamander emblem picture) and two Armada rules wording fixes. See src/design.md, Pannithor lore from Armada rulebook photos.
 - v1.44 (13 Dec 2026): Halo: Flashpoint game in the selector and its 2024 rulebook in the Rules reader (10 chapters, 5 scenarios, 21 pictures from the PDF). See src/design.md, Halo: Flashpoint.
 - v1.45 (13 Dec 2026): Halo: Flashpoint Fireteam builder (5 factions, 78 units, 87 model photos from Mantic's Halo Index page). See src/design.md, Halo: Flashpoint Fireteam builder.
+- v1.46 (13 Dec 2026): Halo Wiki (halo.html), a third wiki just for Halo: Flashpoint (117 pages, 132 pictures). See src/design.md, Halo Wiki.
 
 ### Reference links (v1.41)
 - src/ref_links.json maps a References entry (the exact `src` string or picture source string) to a URL. wiki.tpl.html refItem() wraps the text in a link (new tab, rel=noopener, color var(--link)); unmapped entries stay plain text. build.py puts the whole map into both wikis as REF_LINK.

@@ -17,6 +17,8 @@ FIXED = [
     ('Epic Warpath army data', STORE + 'epic-warpath/getting-started/rulebook-and-token-set/'),
     ('Armada Map Pack', STORE + 'armada/armada-map-pack/'),
     ('Mantic Companion', 'https://companion.manticgames.com/'),
+    ('Halo: Flashpoint Rulebook', STORE + 'halo-flashpoint/getting-started/spartan-edition-updated/'),
+    ('Halo: Flashpoint Index', 'https://haloflashpoint.com/the-app/my-collection/'),
     ('Warpath Universe Wiki lore', 'https://warpath-universe.fandom.com/wiki/Warpath_Universe_Wiki'),
 ]
 def norm(s):
@@ -34,10 +36,10 @@ def walk(x):
     elif isinstance(x, list):
         for v in x:
             walk(v)
-for f in ['wiki_articles.json', 'wiki_entities.json', 'pannithor_wiki.json']:
+for f in ['wiki_articles.json', 'wiki_entities.json', 'pannithor_wiki.json', 'halo_wiki.json']:
     walk(load(f))
 pics = set()
-for f in ['wiki_web_images.json', 'pannithor_images.json']:
+for f in ['wiki_web_images.json', 'pannithor_images.json', 'halo_images.json']:
     for ims in load(f).values():
         for im in ims:
             if len(im) > 2 and im[2]:
@@ -75,7 +77,7 @@ for r in sorted(refs):
     else:
         miss.append(r)
 for p in sorted(pics):
-    if p in out:
+    if p in out or any(p.startswith(pre) for pre, _ in FIXED):
         continue
     fn = p.rsplit(' ', 1)[-1]
     full = re.sub(r'-\d+x\d+(\.\w+)$', r'\1', fn)
@@ -85,7 +87,7 @@ for p in sorted(pics):
         out[p] = hits[0]['source_url']
     else:
         miss.append(p)
-for r in sorted(refs):
+for r in sorted(refs | pics):
     for pre, url in FIXED:
         if r.startswith(pre):
             out[r] = url
