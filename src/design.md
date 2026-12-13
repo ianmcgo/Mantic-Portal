@@ -218,3 +218,11 @@
 - GAMES.hf {halo: true, wiki: false until phase 3, kind "Fireteam Builder"}. wiki: false hides the header wiki button (style.display). renderSoon shows a placeholder with buttons for the Scenarios and Advanced Rules chapters.
 - Rules: src/halo_rules.py halo_rules() builds the reader data (10 chapters, 131 sections), rewritten in new words with every number and table; build.py injects it as __HFRULES__ through embed_maps. Pictures are 21 crops of the PDF (diagrams, the profile card, training arena, 5 scenario maps) in src/maps/hf-*.jpg, cropped at 200 dpi with PyMuPDF clip rendering, max 520 px (card 800), JPEG q72.
 - Plan: phase 2 Fireteam builder; phase 3 separate Halo wiki (halo.html from wiki.tpl.html config, like Pannithor). Details in plans/halo-flashpoint-plan.md.
+
+## Halo: Flashpoint Fireteam builder (v1.45, phase 2 of 3)
+- Data: src/hf_parse.py reads a saved copy of haloflashpoint.com/the-app/my-collection/ (public Index page) and writes src/hf_units.json {factions:[{id,name,det}], units:{fid:[{id,name,tag,legend,lo:[{w,img,alt?}],shop}]}}. build.py drops shop and injects it as __HFUNITS__. Rerun the parser on a newer save to update; no app code needed.
+- Factions: UNSC, Banished, Covenant, and two Detachments (det true): Jiralhanae Hunting Party, ODST Corps. Legend = name has "Legend" in brackets; "Noble three" fixed to "Noble Three". A repeated weapon name for a unit keeps the second picture as alt.
+- Pictures: images/halo/units/*.webp, 87 single-model photos from the Index (transparent PNG flattened on black, trimmed, max 480 px tall, WebP q86). Never in printouts.
+- App: hf* block (HF, hfCount, hfStatus, renderHF, hfClick). Lists in localStorage ewp_hf_lists_v1, current in ewp_hf_current_v1, list {id,name,faction,size,units:[{u,lo}]}. Size select 2-8 (default 4, book standard). Legends count 2 and are unique; + is disabled when the Fireteam is full. Weapon pick per model (lo index) on the Fireteam tab. Export/Share/Print are text only.
+- No stats or points: the 2024 book has none and the Index hides them behind a My Mantic sign-in. If Ian uploads saved signed-in Index pages, add stats to hf_units.json.
+- Guesses: Detachments are shown as their own factions (the 2024 book does not mention them); size choices other than 4 are "agreed by players" (p. 46).

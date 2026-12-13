@@ -1,0 +1,1241 @@
+{
+ "factions": [
+  {
+   "id": "unsc",
+   "name": "UNSC",
+   "det": false
+  },
+  {
+   "id": "banished",
+   "name": "Banished",
+   "det": false
+  },
+  {
+   "id": "jiralhanae-hunting-party",
+   "name": "Jiralhanae Hunting Party",
+   "det": true
+  },
+  {
+   "id": "odst-corps",
+   "name": "ODST Corps",
+   "det": true
+  },
+  {
+   "id": "covenant",
+   "name": "Covenant",
+   "det": false
+  }
+ ],
+ "units": {
+  "unsc": [
+   {
+    "id": "master-chief",
+    "name": "Master Chief",
+    "tag": "Spartan Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "Energy Sword",
+      "img": "images/halo/units/mc.webp"
+     },
+     {
+      "w": "MA5B Assault Rifle",
+      "img": "images/halo/units/masterchief-ar-unit.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/paint-set"
+   },
+   {
+    "id": "captain-veronica-dare-oni",
+    "name": "Captain Veronica Dare - ONI",
+    "tag": "UNSC Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "M6C/SOCOM",
+      "img": "images/halo/units/dare.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/feet-first-into-hell"
+   },
+   {
+    "id": "carter-a259-noble-one",
+    "name": "Carter-A259 Noble One",
+    "tag": "Spartan Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "M392 DMR",
+      "img": "images/halo/units/carter.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "emile-a239-noble-four",
+    "name": "Emile-A239 Noble Four",
+    "tag": "Spartan Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "M45 Shotgun",
+      "img": "images/halo/units/emile.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "gunnery-sergeant-edward-buck",
+    "name": "Gunnery Sergeant Edward Buck",
+    "tag": "ODST Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "MA5D Assault Rifle",
+      "img": "images/halo/units/buck.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/feet-first-into-hell"
+   },
+   {
+    "id": "jorge-052-noble-five",
+    "name": "Jorge-052 Noble Five",
+    "tag": "Spartan Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "M247H HMG",
+      "img": "images/halo/units/jorge.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "jun-a266-noble-three",
+    "name": "Jun-A266 Noble Three",
+    "tag": "Spartan Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "SRS-99 Sniper Rifle",
+      "img": "images/halo/units/jun.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "kat-b320-noble-two",
+    "name": "Kat-B320 Noble Two",
+    "tag": "Spartan Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "M6 Modified",
+      "img": "images/halo/units/kat.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "odst-2nd-lieutenant",
+    "name": "ODST 2nd Lieutenant",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "MA5K 'Avenger' Carbine",
+      "img": "images/halo/units/2nd-lieutenant.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/feet-first-into-hell"
+   },
+   {
+    "id": "odst-air-assault-bullfrog",
+    "name": "ODST Air Assault 'Bullfrog'",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "MA40 Assault Rifle",
+      "img": "images/halo/units/bullfrog.webp"
+     },
+     {
+      "w": "M7S SMG",
+      "img": "images/halo/units/bullfrog-smg.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/feet-first-into-hell"
+   },
+   {
+    "id": "odst-captain",
+    "name": "ODST Captain",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "M6C/SOCOM",
+      "img": "images/halo/units/captain.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/feet-first-into-hell"
+   },
+   {
+    "id": "odst-firebreak",
+    "name": "ODST Firebreak",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "M90 Shotgun",
+      "img": "images/halo/units/firebreak-shotgun.webp"
+     },
+     {
+      "w": "M7057 Flamethrower",
+      "img": "images/halo/units/firebreak.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/feet-first-into-hell"
+   },
+   {
+    "id": "odst-special-purpose-trooper",
+    "name": "ODST Special Purpose Trooper",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "M392 DMR",
+      "img": "images/halo/units/special-purpose-trooper.webp"
+     },
+     {
+      "w": "BR55 Battle Rifle",
+      "img": "images/halo/units/special-purpose-trooper-dmr.webp"
+     },
+     {
+      "w": "Pulse Carbine",
+      "img": "images/halo/units/halo-flashpoint-odst-with-pulse-carbine-proper.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/feet-first-into-hell"
+   },
+   {
+    "id": "phoenix-brawler",
+    "name": "Phoenix Brawler",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "CQS48 Bulldog",
+      "img": "images/halo/units/phoenix-brawler.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/fireteam-phoenix-show-special-spartans-pack"
+   },
+   {
+    "id": "phoenix-deadeye",
+    "name": "Phoenix Deadeye",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "M392 DMR",
+      "img": "images/halo/units/phoenix-deadeye.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/fireteam-phoenix-show-special-spartans-pack"
+   },
+   {
+    "id": "phoenix-mk-vii",
+    "name": "Phoenix MK VII",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "MA40 Assault Rifle",
+      "img": "images/halo/units/phoenix-mkvii.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/fireteam-phoenix-show-special-spartans-pack"
+   },
+   {
+    "id": "phoenix-zvezda",
+    "name": "Phoenix Zvezda",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "VK78 Commando",
+      "img": "images/halo/units/phoenix-svezda.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/fireteam-phoenix-show-special-spartans-pack"
+   },
+   {
+    "id": "sergeant-major-avery-johnson",
+    "name": "Sergeant Major Avery Johnson",
+    "tag": "UNSC, ODST Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "M6G Magnum",
+      "img": "images/halo/units/johnson-unit.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "spartan-brawler",
+    "name": "Spartan Brawler",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "CQS48 Bulldog",
+      "img": "images/halo/units/brawler.webp"
+     },
+     {
+      "w": "Needler",
+      "img": "images/halo/units/brawler_alt.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/spartan-edition"
+   },
+   {
+    "id": "spartan-cqb",
+    "name": "Spartan CQB",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Energy Sword",
+      "img": "images/halo/units/cqb.webp"
+     },
+     {
+      "w": "Gravity Hammer",
+      "img": "images/halo/units/cqb_alt.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/wargames-expansion-pack"
+   },
+   {
+    "id": "spartan-deadeye",
+    "name": "Spartan Deadeye",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "M392 DMR",
+      "img": "images/halo/units/deadeye.webp"
+     },
+     {
+      "w": "Stalker Rifle",
+      "img": "images/halo/units/deadeye_alt.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/spartan-edition"
+   },
+   {
+    "id": "spartan-gungnir",
+    "name": "Spartan Gungnir",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Plasma Launcher",
+      "img": "images/halo/units/gungnir.webp"
+     },
+     {
+      "w": "M41 SPNKr",
+      "img": "images/halo/units/halo-flashpoint-spartan-gungnir-yellow-with-spnkr-isolated-proper.webp"
+     },
+     {
+      "w": "M319 Grenade Launcher",
+      "img": "images/halo/units/gungnir_alt.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/wargames-expansion-pack"
+   },
+   {
+    "id": "spartan-hazop",
+    "name": "Spartan HAZOP",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "M45 Shotgun",
+      "img": "images/halo/units/hazop.webp"
+     },
+     {
+      "w": "Needle Rifle",
+      "img": "images/halo/units/halo-flashpoint-spartan-hazop-teal-with-jetpack-isolated-proper.webp"
+     },
+     {
+      "w": "Spike Rifle",
+      "img": "images/halo/units/hazop_alt.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/wargames-expansion-pack"
+   },
+   {
+    "id": "spartan-jfo",
+    "name": "Spartan JFO",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Concussion Rifle",
+      "img": "images/halo/units/jfo.webp"
+     },
+     {
+      "w": "H-165 Target Locator",
+      "img": "images/halo/units/jfo_alt.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/wargames-expansion-pack"
+   },
+   {
+    "id": "spartan-mk-vii",
+    "name": "Spartan MK VII",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "MA40 Assault Rifle",
+      "img": "images/halo/units/mkvii.webp"
+     },
+     {
+      "w": "Pulse Carbine",
+      "img": "images/halo/units/mkvii_alt.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/spartan-edition"
+   },
+   {
+    "id": "spartan-zvezda",
+    "name": "Spartan Zvezda",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "VK78 Commando",
+      "img": "images/halo/units/zvezda.webp"
+     },
+     {
+      "w": "Cindershot",
+      "img": "images/halo/units/zvezda_alt.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/spartan-edition"
+   },
+   {
+    "id": "spartan-b312-noble-six",
+    "name": "Spartan-B312 Noble Six",
+    "tag": "Spartan Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "M6 Spartan Laser",
+      "img": "images/halo/units/lone-wolf.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "tomas-horvath",
+    "name": "Tomas Horvath",
+    "tag": "Spartan Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "MA5K 'Avenger' Carbine",
+      "img": "images/halo/units/spartan-horvath.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "unsc-comms-marine",
+    "name": "UNSC Comms Marine",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "MA5D Assault Rifle",
+      "img": "images/halo/units/unsc-marine-comms.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "unsc-marine",
+    "name": "UNSC Marine",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "S7 Sniper Rifle",
+      "img": "images/halo/units/unsc-marine-s7.webp"
+     },
+     {
+      "w": "Pulse Carbine",
+      "img": "images/halo/units/unsc-marine-pulsecarbine.webp"
+     },
+     {
+      "w": "BR55 Battle Rifle",
+      "img": "images/halo/units/unsc-marine-br.webp"
+     },
+     {
+      "w": "VK78 Commando",
+      "img": "images/halo/units/unsc-marine-commando.webp"
+     },
+     {
+      "w": "M41 SPNKr",
+      "img": "images/halo/units/unsc-marine-spnkr.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "unsc-marine-corporal",
+    "name": "UNSC Marine Corporal",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "MA5K 'Avenger' Carbine",
+      "img": "images/halo/units/unsc-marine-corporal.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "unsc-marine-medic",
+    "name": "UNSC Marine Medic",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "M6C/SOCOM",
+      "img": "images/halo/units/unsc-marine-medic.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   }
+  ],
+  "banished": [
+   {
+    "id": "atriox-jiralhanae-warmaster",
+    "name": "Atriox, Jiralhanae Warmaster",
+    "tag": "Banished Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "Power Gauntlet",
+      "img": "images/halo/units/atriox.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/rise-of-the-banished-boxed-set"
+   },
+   {
+    "id": "hyperius",
+    "name": "Hyperius",
+    "tag": "Jiralhanae Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "Hyperius' Ravager",
+      "img": "images/halo/units/hyperius.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "jega-rdomnai",
+    "name": "Jega 'Rdomnai",
+    "tag": "Banished Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "Bloodblade and Ghostpierce",
+      "img": "images/halo/units/jega.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "jiralhanae-berserker",
+    "name": "Jiralhanae Berserker",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Wrist Blades",
+      "img": "images/halo/units/jir-berserker.webp",
+      "alt": [
+       "images/halo/units/defiance-berserker.webp"
+      ]
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/halo-flashpoint-banished/jiralhanae-fireteam"
+   },
+   {
+    "id": "jiralhanae-captain",
+    "name": "Jiralhanae Captain",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Ravager",
+      "img": "images/halo/units/jir-captain.webp"
+     },
+     {
+      "w": "MLRS-2 Hydra",
+      "img": "images/halo/units/defiance-captain.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/halo-flashpoint-banished/jiralhanae-fireteam"
+   },
+   {
+    "id": "jiralhanae-chosen-warrior",
+    "name": "Jiralhanae Chosen Warrior",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Sentinel Beam",
+      "img": "images/halo/units/jir-chosen.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/halo-flashpoint-banished/jiralhanae-fireteam"
+   },
+   {
+    "id": "jiralhanae-sniper",
+    "name": "Jiralhanae Sniper",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Skewer",
+      "img": "images/halo/units/defiance-sniper.webp"
+     },
+     {
+      "w": "Shock Rifle",
+      "img": "images/halo/units/jir-sniper.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/halo-flashpoint-banished/jiralhanae-fireteam"
+   },
+   {
+    "id": "jiralhanae-warrior",
+    "name": "Jiralhanae Warrior",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "VK78 Commando",
+      "img": "images/halo/units/defiance-warrior.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/defiance-expansion-pack"
+   },
+   {
+    "id": "kig-yar-freebooter",
+    "name": "Kig-Yar Freebooter",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Needler",
+      "img": "images/halo/units/jackal-needler.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "kig-yar-sniper",
+    "name": "Kig-Yar Sniper",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Stalker Rifle",
+      "img": "images/halo/units/jackal-stalker-rifle.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "sangheili-enforcer",
+    "name": "Sangheili Enforcer",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Shock Rifle",
+      "img": "images/halo/units/enforcer-shock-rifle.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "sangheili-mercenary",
+    "name": "Sangheili Mercenary",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Energy Sword",
+      "img": "images/halo/units/sang_1.webp"
+     },
+     {
+      "w": "Needler",
+      "img": "images/halo/units/sang_3.webp"
+     },
+     {
+      "w": "Plasma Rifle",
+      "img": "images/halo/units/sang_2.webp"
+     },
+     {
+      "w": "Pulse Carbine",
+      "img": "images/halo/units/sang_4.webp"
+     },
+     {
+      "w": "Concussion Rifle",
+      "img": "images/halo/units/halo-flashpoint-sangheili-with-concussion-rifle-proper.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/sangheili-mercenaries"
+   },
+   {
+    "id": "tovarus",
+    "name": "Tovarus",
+    "tag": "Jiralhanae Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "Tovarus' Scrap Cannon",
+      "img": "images/halo/units/tovarus.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "unggoy-assault",
+    "name": "Unggoy Assault",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Needler",
+      "img": "images/halo/units/unggoy-assault-needler.webp"
+     },
+     {
+      "w": "Disruptor",
+      "img": "images/halo/units/unggoy-assault-disruptor.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "unggoy-conscript",
+    "name": "Unggoy Conscript",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Plasma Pistol",
+      "img": "images/halo/units/unggoy-plasma-pistol.webp"
+     },
+     {
+      "w": "Needler",
+      "img": "images/halo/units/unggoy-needler.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   }
+  ],
+  "jiralhanae-hunting-party": [
+   {
+    "id": "atriox-jiralhanae-warmaster",
+    "name": "Atriox, Jiralhanae Warmaster",
+    "tag": "Banished Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "Power Gauntlet",
+      "img": "images/halo/units/atriox.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/rise-of-the-banished-boxed-set"
+   },
+   {
+    "id": "hyperius",
+    "name": "Hyperius",
+    "tag": "Jiralhanae Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "Hyperius' Ravager",
+      "img": "images/halo/units/hyperius.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "jiralhanae-berserker",
+    "name": "Jiralhanae Berserker",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Wrist Blades",
+      "img": "images/halo/units/jir-berserker.webp",
+      "alt": [
+       "images/halo/units/defiance-berserker.webp"
+      ]
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/halo-flashpoint-banished/jiralhanae-fireteam"
+   },
+   {
+    "id": "jiralhanae-captain",
+    "name": "Jiralhanae Captain",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Ravager",
+      "img": "images/halo/units/jir-captain.webp"
+     },
+     {
+      "w": "MLRS-2 Hydra",
+      "img": "images/halo/units/defiance-captain.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/halo-flashpoint-banished/jiralhanae-fireteam"
+   },
+   {
+    "id": "jiralhanae-chosen-warrior",
+    "name": "Jiralhanae Chosen Warrior",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Sentinel Beam",
+      "img": "images/halo/units/jir-chosen.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/halo-flashpoint-banished/jiralhanae-fireteam"
+   },
+   {
+    "id": "jiralhanae-sniper",
+    "name": "Jiralhanae Sniper",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Skewer",
+      "img": "images/halo/units/defiance-sniper.webp"
+     },
+     {
+      "w": "Shock Rifle",
+      "img": "images/halo/units/jir-sniper.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/halo-flashpoint-banished/jiralhanae-fireteam"
+   },
+   {
+    "id": "jiralhanae-warrior",
+    "name": "Jiralhanae Warrior",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "VK78 Commando",
+      "img": "images/halo/units/defiance-warrior.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/defiance-expansion-pack"
+   },
+   {
+    "id": "tovarus",
+    "name": "Tovarus",
+    "tag": "Jiralhanae Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "Tovarus' Scrap Cannon",
+      "img": "images/halo/units/tovarus.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   }
+  ],
+  "odst-corps": [
+   {
+    "id": "gunnery-sergeant-edward-buck",
+    "name": "Gunnery Sergeant Edward Buck",
+    "tag": "ODST Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "MA5D Assault Rifle",
+      "img": "images/halo/units/buck.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/feet-first-into-hell"
+   },
+   {
+    "id": "odst-2nd-lieutenant",
+    "name": "ODST 2nd Lieutenant",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "MA5K 'Avenger' Carbine",
+      "img": "images/halo/units/2nd-lieutenant.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/feet-first-into-hell"
+   },
+   {
+    "id": "odst-air-assault-bullfrog",
+    "name": "ODST Air Assault 'Bullfrog'",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "MA40 Assault Rifle",
+      "img": "images/halo/units/bullfrog.webp"
+     },
+     {
+      "w": "M7S SMG",
+      "img": "images/halo/units/bullfrog-smg.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/feet-first-into-hell"
+   },
+   {
+    "id": "odst-captain",
+    "name": "ODST Captain",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "M6C/SOCOM",
+      "img": "images/halo/units/captain.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/feet-first-into-hell"
+   },
+   {
+    "id": "odst-firebreak",
+    "name": "ODST Firebreak",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "M90 Shotgun",
+      "img": "images/halo/units/firebreak-shotgun.webp"
+     },
+     {
+      "w": "M7057 Flamethrower",
+      "img": "images/halo/units/firebreak.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/feet-first-into-hell"
+   },
+   {
+    "id": "odst-special-purpose-trooper",
+    "name": "ODST Special Purpose Trooper",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "M392 DMR",
+      "img": "images/halo/units/special-purpose-trooper.webp"
+     },
+     {
+      "w": "Pulse Carbine",
+      "img": "images/halo/units/halo-flashpoint-odst-with-pulse-carbine-proper.webp"
+     },
+     {
+      "w": "BR55 Battle Rifle",
+      "img": "images/halo/units/special-purpose-trooper-dmr.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/feet-first-into-hell"
+   },
+   {
+    "id": "sergeant-major-avery-johnson",
+    "name": "Sergeant Major Avery Johnson",
+    "tag": "UNSC, ODST Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "M6G Magnum",
+      "img": "images/halo/units/johnson-unit.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "unsc-comms-marine",
+    "name": "UNSC Comms Marine",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "MA5D Assault Rifle",
+      "img": "images/halo/units/unsc-marine-comms.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "unsc-marine",
+    "name": "UNSC Marine",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "VK78 Commando",
+      "img": "images/halo/units/unsc-marine-commando.webp"
+     },
+     {
+      "w": "S7 Sniper Rifle",
+      "img": "images/halo/units/unsc-marine-s7.webp"
+     },
+     {
+      "w": "Pulse Carbine",
+      "img": "images/halo/units/unsc-marine-pulsecarbine.webp"
+     },
+     {
+      "w": "BR55 Battle Rifle",
+      "img": "images/halo/units/unsc-marine-br.webp"
+     },
+     {
+      "w": "M41 SPNKr",
+      "img": "images/halo/units/unsc-marine-spnkr.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "unsc-marine-corporal",
+    "name": "UNSC Marine Corporal",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "MA5K 'Avenger' Carbine",
+      "img": "images/halo/units/unsc-marine-corporal.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "unsc-marine-medic",
+    "name": "UNSC Marine Medic",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "M6C/SOCOM",
+      "img": "images/halo/units/unsc-marine-medic.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   }
+  ],
+  "covenant": [
+   {
+    "id": "kig-yar-minor",
+    "name": "Kig-Yar Minor",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Needler",
+      "img": "images/halo/units/cov-kigyar-needler-unit.webp"
+     },
+     {
+      "w": "Plasma Pistol",
+      "img": "images/halo/units/cov-kigyar-plasmapistol-unit.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "kig-yar-sniper",
+    "name": "Kig-Yar Sniper",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Beam Rifle",
+      "img": "images/halo/units/cov-kigyar-sniper-unit.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "mgalekgolo",
+    "name": "Mgalekgolo",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Assault Cannon",
+      "img": "images/halo/units/hunter-unit.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "prophet-of-regret",
+    "name": "Prophet of Regret",
+    "tag": "Covenant Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "Cannons",
+      "img": "images/halo/units/regret-unit.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "san-shyuum",
+    "name": "San'Shyuum",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Cannons",
+      "img": "images/halo/units/prophet-unit.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "sangheili-general",
+    "name": "Sangheili General",
+    "tag": "Covenant Legend",
+    "legend": true,
+    "lo": [
+     {
+      "w": "Energy Sword",
+      "img": "images/halo/units/sang-general-unit.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "sangheili-honour-guard",
+    "name": "Sangheili Honour Guard",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Energy Sword",
+      "img": "images/halo/units/honour-guard-sword-unit.webp"
+     },
+     {
+      "w": "Fuel Rod Gun",
+      "img": "images/halo/units/honour-guard-fuelrod-unit.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "sangheili-major",
+    "name": "Sangheili Major",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Pulse Carbine",
+      "img": "images/halo/units/sang-major-carbine-unit.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "sangheili-minor",
+    "name": "Sangheili Minor",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Energy Sword",
+      "img": "images/halo/units/sang_1.webp"
+     },
+     {
+      "w": "Needler",
+      "img": "images/halo/units/sang_3.webp"
+     },
+     {
+      "w": "Plasma Rifle",
+      "img": "images/halo/units/sang_2.webp"
+     },
+     {
+      "w": "Pulse Carbine",
+      "img": "images/halo/units/sang_4.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/sangheili-mercenaries"
+   },
+   {
+    "id": "sangheili-ranger",
+    "name": "Sangheili Ranger",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Plasma Repeater",
+      "img": "images/halo/units/ranger-plasma-unit.webp"
+     },
+     {
+      "w": "Needle Rifle",
+      "img": "images/halo/units/ranger-needlerifle-unit.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "unggoy-major",
+    "name": "Unggoy Major",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Needler",
+      "img": "images/halo/units/unggoy-assault-needler.webp"
+     },
+     {
+      "w": "Disruptor",
+      "img": "images/halo/units/unggoy-assault-disruptor.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   },
+   {
+    "id": "unggoy-minor",
+    "name": "Unggoy Minor",
+    "tag": "",
+    "legend": false,
+    "lo": [
+     {
+      "w": "Needler",
+      "img": "images/halo/units/unggoy-needler.webp"
+     },
+     {
+      "w": "Plasma Pistol",
+      "img": "images/halo/units/unggoy-plasma-pistol.webp"
+     }
+    ],
+    "shop": "https://www.manticgames.com/halo-flashpoint/"
+   }
+  ]
+ }
+}
