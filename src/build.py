@@ -49,6 +49,10 @@ for fid, units in ar_units.items():
         if ar_imgs.get(fid, {}).get(u['name']):
             u['img'] = ar_imgs[fid][u['name']][0]
 html = html.replace('__ARUNITS__', json.dumps(ar_units, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+ar_desc = json.load(open(os.path.join(base_dir, 'ar_desc.json'), encoding='utf-8'))
+arcard_js = open(os.path.join(base_dir, 'ar_card.js'), encoding='utf-8').read().replace('__ARDESC__', json.dumps(ar_desc, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+arcard_css = open(os.path.join(base_dir, 'ar_card.css'), encoding='utf-8').read()
+html = html.replace('__ARCARD_JS__', arcard_js).replace('__ARCARD_CSS__', arcard_css)
 from armada_build import armada_rules
 html = html.replace('__ARRULES__', json.dumps(armada_rules(base_dir), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__FFRULES__', json.dumps(ff_rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
@@ -89,6 +93,7 @@ def build_wiki(out_name, articles, images, cfg, wdata, wdz, wgloss):
     w = open(os.path.join(base_dir, 'wiki.tpl.html'), encoding='utf-8').read()
     w = w.replace('__WIKI_NAME__', cfg['name']).replace('__WIKI_DESC__', cfg['desc'])
     w = w.replace('__WIKI_CFG__', js(cfg))
+    w = w.replace('__ARCARD_JS__', arcard_js).replace('__ARCARD_CSS__', arcard_css)
     w = w.replace('__DATA__', js(wdata))
     w = w.replace('__DZTEAMS__', js(wdz))
     w = w.replace('__DZGLOSS__', js(wgloss))

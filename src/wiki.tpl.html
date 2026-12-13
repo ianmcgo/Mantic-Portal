@@ -131,6 +131,7 @@ mark{background:rgba(224,166,58,.35);color:inherit;border-radius:2px;padding:0 1
   article h1{font-size:1.8rem}
   #q{max-width:none;flex-basis:100%}
 }
+__ARCARD_CSS__
 </style>
 </head>
 <body>
@@ -145,6 +146,7 @@ mark{background:rgba(224,166,58,.35);color:inherit;border-radius:2px;padding:0 1
   <main><article id="article"></article></main>
 </div>
 <script>
+__ARCARD_JS__
 const DATA = __DATA__;
 const DZ = __DZTEAMS__;
 const DZ_GLOSS = __DZGLOSS__;
@@ -291,7 +293,8 @@ function miniList() {
 function articleHtml(a) {
   const kind = KIND_LABEL[a.kind] || "Game";
   const ent = KINDS.some(k => k[0] === a.kind);
-  const body = a.text && a.text.trim() ? linkify(prose(a.text), a.slug) : ent ? `<p>${esc(autoIntro(a))}</p>` : `<p class="empty">No lore text yet.</p>`;
+  let body = a.text && a.text.trim() ? linkify(prose(a.text), a.slug) : ent ? `<p>${esc(autoIntro(a))}</p>` : `<p class="empty">No lore text yet.</p>`;
+  body = body.replace("<p>[[shipcard]]</p>", () => a.card ? arCardHtml(a.card, {fac: a.card.fac, c: a.card.c}) + (a.card.special && a.card.special.length ? `<div class="arc-rules">${arDescList(a.card.special)}</div>` : "") : "");
   const extra = (a.kind === "faction" ? factionSections(a) : ent ? entitySections(a) : gameSections(a)) + (a.slug === "miniatures" ? miniList() : "");
   return `<h1>${esc(a.title)}</h1><div class="kind">${kind}</div>${leadImg(a)}${body}${picturesHtml(a)}${extra}${refsHtml(a)}<p class="credit">${esc(CREDIT)}</p>`;
 }
@@ -556,6 +559,7 @@ function buildIndex() {
   ARTICLES.forEach(a => {
     let head = "", buf = [];
     String(a.text || "").split(/\n\n+/).forEach(p => {
+      if (p === "[[shipcard]]") return;
       const m = p.match(/^#{2,3} (.*)/);
       if (m) { add(a, head, buf.join(" ")); head = plain(m[1]); buf = []; } else buf.push(p);
     });

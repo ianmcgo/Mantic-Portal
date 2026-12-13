@@ -81,19 +81,12 @@ def wtxt(ws):
     return ', '.join('%s %s' % (w.split()[0], WPN.get(w.split()[1], w.split()[1])) for w in ws)
 
 
+CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e'}
+
+
 def card(u):
-    lines = ['## Ship card', '- **Type:** %s%s, %s · **Points:** %d%s' % (u['type'], ' squadron' if u.get('sq') else '', SIZE.get(u['size'], u['size']), u['pts'], ' · **Limit:** %d per fleet' % u['max'] if u.get('max') else '')]
-    lines[1:] = [lines[1], '- **Stats:** ' + ' · '.join('%s %s' % kv for kv in u['stats'].items())]
-    arcs = [(t, u['arcs'][k]) for k, t in ARC if u['arcs'].get(k)]
-    if arcs:
-        lines.append('- **Weapons:** ' + '; '.join('%s %s' % (t, wtxt(ws)) for t, ws in arcs))
-    if u['special']:
-        lines.append('- **Special rules:** ' + ', '.join(u['special']))
-    if u.get('limit'):
-        lines.append('- **Upgrades:** up to %d' % u['limit'])
-    if u.get('turn'):
-        lines.append('- **Turn template:** ' + u['turn'])
-    return lines[0] + '\n\n' + '\n'.join(lines[1:])
+    return "## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]"
 
 
 def fleet_section(fid, units, titles):
@@ -145,6 +138,7 @@ def main():
             if spec is None:
                 a = by[EXISTING[(fid, u['name'])]]
                 a['text'] = re.sub(r'\n\n## Ship card.*$', '', a['text'], flags=re.S)
+                a.pop('card', None)
                 extra = {'dictator': (BAS, "\n\nThe Dictator is the largest and most powerful kind of ship in any human navy, and very rare. It has four masts but is heavy and slow; its inverted bow, copied from Ophidian river ships, protects it from raking fire and helps it through rough water. Commanders signal the fleet from towers on its high aftcastle. With three and a half gun decks it fires broadsides of more than 30 cannon in a rolling sequence, and its crews are among the most disciplined in the fleet. The kit also builds the named ship Hegemon's Fury."),
                          'dreadnought': (DWF, "\n\nA Dreadnought is a clan hold afloat, home to engineers, gunners and apprentice Warsmiths with their families and belongings. It can stay at sea for months, resupplied by smaller ships, repaired by its own crew and ready for any war. In battle it steams straight at the enemy line while shot rings off its armour and its turrets turn on the foe; the first ones were mistaken for sea monsters."),
                          'valandor': (ELG, "\n\nIt is crewed by the Legends of Adar, so a veteran crew is included in its cost, and it is the only extra large elven ship."),
@@ -166,6 +160,7 @@ def main():
                     by[slug] = a
                     arts.append(a)
             a['text'] = a['text'] + '\n\n' + card(u)
+            a['card'] = dict({k: u[k] for k in CARD_KEYS if k in u}, fac=FAC_NAME[fid], c=COLORS[fid])
             if comp(fid) not in a['src']:
                 a['src'].append(comp(fid))
             pe = arimg.get(fid, {}).get(u['name'])

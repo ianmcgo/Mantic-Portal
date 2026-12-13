@@ -131,9 +131,17 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:1
 .ar-w-H{color:#e0804f}.ar-w-L{color:#6aa5e0}.ar-w-C{color:#d9b44a}.ar-w-IDW{color:#b07fe0}
 .ar-opts{flex-wrap:wrap}
 .ar-ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 10px;font-size:13px;margin:4px 0}
-.ar-up{display:flex;align-items:center;gap:6px;cursor:pointer}
+.ar-up{display:flex;align-items:center;gap:6px}
 .ar-up small{color:var(--muted);margin-left:auto}
-.ar-up.off{opacity:.45;cursor:default}
+.ar-up.off{opacity:.45}
+.ar-optfold{margin:8px 0 4px;border:1px solid var(--line,#2c3139);border-radius:8px;padding:0 10px}
+.ar-optfold>summary{cursor:pointer;padding:8px 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ar-optfold>summary span{color:var(--muted);font-size:12px}
+.ar-optfold[open]>summary{border-bottom:1px solid var(--line,#2c3139);margin-bottom:6px}
+.ar-info{background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:3px}
+.ar-iq{width:22px;height:22px;border-radius:50%;border:1px solid var(--accent);background:none;color:var(--accent);font-weight:700;cursor:pointer;flex:none;align-self:flex-end;margin-bottom:6px}
+.ar-selw{display:inline-flex;align-items:flex-end;gap:4px}
+.ar-dlist .arc-dl.cur{border-left:3px solid var(--accent);padding-left:8px}
 .app.nogame .listname,.app.nogame #btnLists,.app.nogame #btnExport,.app.nogame #btnShare,.app.nogame #btnPrint,.app.nogame #bar,.app.nogame [data-t]{display:none!important}
 .app.dz-nolist #bar,.app.dz-nolist #tabs [data-t="add"],.app.dz-nolist #tabs [data-t="info"]{display:none!important}
 .app.norules #btnRules,.app.norules [data-rules]{display:none!important}
@@ -645,6 +653,7 @@ footer a{color:var(--muted)}
   .pr-foot{text-align:center;color:#888;font-size:8px;margin-top:8px}
 }
 a.tbtn{text-decoration:none;display:inline-flex;align-items:center;color:inherit}
+__ARCARD_CSS__
 </style>
 </head>
 <body>
@@ -696,6 +705,7 @@ a.tbtn{text-decoration:none;display:inline-flex;align-items:center;color:inherit
   <div class="printonly" id="printArea"></div>
 </div>
 <script>
+__ARCARD_JS__
 const DATA = __DATA__;
 const RULES_URL = "https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf";
 const COMPANION_URL = "https://companion.manticgames.com/epic-warpath-rules/";
@@ -1625,35 +1635,68 @@ function arArcsHtml(b) {
 function arSelHtml(idx, key, label, list, val, none) {
   return `<label class="dz-field">${label} <select class="dz-input" data-arsel="${idx}:${key}">${none !== null ? `<option value="0">${esc(none)}</option>` : ""}${list.map(o => `<option value="${o.v}"${o.v === val ? " selected" : ""}>${esc(o.n)}${o.p ? ` · +${o.p} pts` : ""}</option>`).join("")}</select></label>`;
 }
+const arOpenOpt = new WeakSet();
+const arInfo = n => `<button type="button" class="ar-info" data-ardesc="${esc(n)}">${esc(n)}</button>`;
+const arInfoL = (key, idx) => `<button type="button" class="ar-iq" data-ardescl="${key}:${idx}" title="What do these do?" aria-label="What do these do?">?</button>`;
 function arOptionsHtml(b, u, idx) {
   if (idx === undefined) {
     const bits = [];
     if (b.limit) bits.push(`Up to ${b.limit} upgrade${b.limit === 1 ? "" : "s"}`);
     if (b.ups && b.ups.length) bits.push(`${b.ups.length} upgrades to choose from`);
-    if (b.cap && b.cap.length) bits.push(`captains: ${b.cap.map(o => `${o.n} +${o.p}`).join(", ")}`);
     if (b.mag && b.mag.length) bits.push(`${b.mag.length} magical upgrades`);
     if (b.wiz && b.wiz.length) bits.push("may carry the fleet's spellcaster");
     if (b.crew) bits.push("crew level can change");
     const fac = (b.ups || []).filter(x => x.fac);
-    return (bits.length ? `<p class="dz-note">${esc(bits.join(" · "))}</p>` : "") + (fac.length ? `<p class="dz-note">Fleet upgrades: ${fac.map(x => `${esc(x.n)} +${x.p}`).join(", ")}</p>` : "");
+    const lists = [["ups", "Upgrades", b.ups], ["cap", "Captains", b.cap], ["mag", "Magical upgrades", b.mag], ["wiz", "Spellcasters", b.wiz], ["crew", "Crew levels", b.crew]].filter(x => x[2] && (x[2] === true || x[2].length));
+    return (bits.length ? `<p class="dz-note">${esc(bits.join(" · "))}</p>` : "")
+      + (b.cap && b.cap.length ? `<p class="dz-note">Captains: ${b.cap.map(o => `${arInfo(o.n)} +${o.p}`).join(", ")}</p>` : "")
+      + (fac.length ? `<p class="dz-note">Fleet upgrades: ${fac.map(x => `${arInfo(x.n)} +${x.p}`).join(", ")}</p>` : "")
+      + (lists.length ? `<p class="dz-note">What they do: ${lists.map(([k, t]) => `<button type="button" class="ar-info" data-ardescl="${k}:b${b.id}">${t}</button>`).join(" · ")}</p>` : "");
   }
   const lim = arUpLimit(u), cnt = arUpCount(u), full = cnt >= lim;
   let h = "";
-  if (b.crew) h += `<label class="dz-field">Crew <select class="dz-input" data-arsel="${idx}:crew">${AR_CREW.map((t, k) => `<option value="${k}"${k === (u.crew || 0) ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
-  if (b.cap && b.cap.length) h += arSelHtml(idx, "cap", "Captain", b.cap, u.cap || 0, "No captain");
-  if (b.mag && b.mag.length) h += arSelHtml(idx, "mag", "Magical upgrade", b.mag, u.mag || 0, "None");
-  if (b.wiz && b.wiz.length) h += arSelHtml(idx, "wiz", "Spellcaster", b.wiz, u.wiz || 0, "None");
-  const ups = (b.ups || []).map(x => { const on = (u.ups || []).includes(x.k); return `<label class="ar-up${!on && full ? " off" : ""}"><input type="checkbox" data-arup="${idx}:${esc(x.k)}"${on ? " checked" : ""}${!on && full ? " disabled" : ""}> ${esc(x.n)}${x.fac ? " ★" : ""} <small>+${x.p}</small></label>`; }).join("");
-  return `<div class="dz-equip ar-opts">${h}<label class="dz-field">Ship name <input class="dz-input" data-arname="${idx}" value="${esc(u.cn || "")}" placeholder="Optional custom name" maxlength="40"></label></div>
-    ${b.ups && b.ups.length ? `<p class="dz-note${cnt > lim ? " dz-over" : ""}"><b>Upgrades ${cnt} / ${lim}</b> (captain and magical upgrade count; ★ = fleet upgrade)</p><div class="ar-ups">${ups}</div>` : ""}`;
+  if (b.crew) h += `<span class="ar-selw"><label class="dz-field">Crew <select class="dz-input" data-arsel="${idx}:crew">${AR_CREW.map((t, k) => `<option value="${k}"${k === (u.crew || 0) ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>${arInfoL("crew", idx)}</span>`;
+  if (b.cap && b.cap.length) h += `<span class="ar-selw">${arSelHtml(idx, "cap", "Captain", b.cap, u.cap || 0, "No captain")}${arInfoL("cap", idx)}</span>`;
+  if (b.mag && b.mag.length) h += `<span class="ar-selw">${arSelHtml(idx, "mag", "Magical upgrade", b.mag, u.mag || 0, "None")}${arInfoL("mag", idx)}</span>`;
+  if (b.wiz && b.wiz.length) h += `<span class="ar-selw">${arSelHtml(idx, "wiz", "Spellcaster", b.wiz, u.wiz || 0, "None")}${arInfoL("wiz", idx)}</span>`;
+  const ups = (b.ups || []).map(x => { const on = (u.ups || []).includes(x.k), off = !on && full; return `<div class="ar-up${off ? " off" : ""}"><input type="checkbox" data-arup="${idx}:${esc(x.k)}" aria-label="Take ${esc(x.n)}"${on ? " checked" : ""}${off ? " disabled" : ""}>${arInfo(x.n)}${x.fac ? " ★" : ""}<small>+${x.p}</small></div>`; }).join("");
+  const sum = [];
+  if (b.ups && b.ups.length) sum.push(`${cnt} / ${lim} upgrades`);
+  if (b.crew && u.crew) sum.push(AR_CREW[u.crew].replace(/ \(.*\)/, ""));
+  const cap = arOpt(b.cap, u.cap), mag = arOpt(b.mag, u.mag), wiz = arOpt(b.wiz, u.wiz);
+  [cap, mag, wiz].forEach(o => { if (o) sum.push(o.n); });
+  return `<details class="ar-optfold" data-aropt="${idx}"${arOpenOpt.has(u) ? " open" : ""}><summary><b>Options and upgrades</b>${sum.length ? `<span>${esc(sum.join(" · "))}</span>` : ""}</summary>
+    <div class="dz-equip ar-opts">${h}<label class="dz-field">Ship name <input class="dz-input" data-arname="${idx}" value="${esc(u.cn || "")}" placeholder="Optional custom name" maxlength="40"></label></div>
+    ${b.ups && b.ups.length ? `<p class="dz-note${cnt > lim ? " dz-over" : ""}"><b>Upgrades ${cnt} / ${lim}</b> (captain and magical upgrade count; ★ = fleet upgrade). Tap a name to see what it does.</p><div class="ar-ups">${ups}</div>` : ""}</details>`;
+}
+function arDescModal(name) {
+  const d = arDesc(name);
+  modal(name, `<p${d.known ? "" : ` class="hint"`}>${esc(d.t)}</p>${d.s ? `<p class="hint">Source: ${esc(d.s)}</p>` : ""}`);
+}
+function arDescListModal(key, b, u) {
+  const T = {ups: "Upgrades", cap: "Captains", mag: "Magical upgrades", wiz: "Spellcasters", crew: "Crew levels"};
+  const names = key === "crew" ? AR_CREW.slice() : (b[key] || []).map(o => o.n);
+  const cur = !u ? [] : key === "crew" ? [AR_CREW[u.crew || 0]] : key === "ups" ? (b.ups || []).filter(x => (u.ups || []).includes(x.k)).map(x => x.n) : [(arOpt(b[key], u[key]) || {}).n];
+  modal(`${T[key]}: ${b.name}`, `<div class="ar-dlist">${arDescList(names)}</div>`, o => o.querySelectorAll(".arc-dl").forEach((el, i) => { if (cur.includes(names[i])) el.classList.add("cur"); }));
+}
+function arShowCard(b, u, fid) {
+  const o = {btn: true, img: true, c: arFacColor(fid), fac: arFacName(fid)};
+  if (u) {
+    o.cost = arUnitCost(u);
+    o.cn = u.cn;
+    const ups = (b.ups || []).filter(x => (u.ups || []).includes(x.k)).map(x => x.n);
+    const cap = arOpt(b.cap, u.cap), mag = arOpt(b.mag, u.mag), wiz = arOpt(b.wiz, u.wiz);
+    o.extras = [["Crew", b.crew ? AR_CREW[u.crew || 0] : ""], ["Captain", cap && cap.n], ["Magical upgrade", mag && mag.n], ["Spellcaster", wiz && wiz.n], ["Upgrades", ups.length ? ups : ""]];
+  }
+  modal("Ship card", arCardHtml(b, o));
 }
 function arUnitHtml(b, u, idx) {
-  const rm = idx === undefined ? "" : `<button class="dz-btn small" data-arrm="${idx}">Remove</button>`;
+  const rm = `<button class="dz-btn small" data-arcard="${idx === undefined ? "b" + b.id : idx}">Card</button>` + (idx === undefined ? "" : `<button class="dz-btn small" data-arrm="${idx}">Remove</button>`);
   const cost = u ? arUnitCost(u) : b.pts;
   const stats = Object.entries(b.stats);
   return `<article class="dz-unit">${b.img ? `<div class="uimg"><img src="${esc(b.img)}" alt="${esc(b.name)} model" loading="lazy" onerror="this.parentNode.remove()"></div>` : ""}<header><h4>${u && u.cn ? `${esc(u.cn)} <small class="ff-x">(${esc(b.name)})</small>` : esc(b.name)}</h4><span class="dz-pts">${esc(b.type)}${b.sq ? " squadron" : ""} · ${esc(AR_SIZE[b.size] || b.size)}</span><span class="dz-pts">[${cost}${u ? "" : "+"}]</span>${rm}</header>
     <div class="dz-stats ar-stats" style="grid-template-columns:repeat(${stats.length},minmax(0,1fr))">${stats.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>
-    ${b.special.length ? `<p><b>Special:</b> ${b.special.map(esc).join(", ")}</p>` : ""}
+    ${b.special.length ? `<p><b>Special:</b> ${b.special.map(arInfo).join(", ")}</p>` : ""}
     ${b.turn ? `<p class="dz-note">Turn template: ${b.turn === "yellow" ? "yellow" : "red"}</p>` : ""}
     ${b.max ? `<p class="dz-note">Limited to ${b.max} per fleet.</p>` : ""}
     ${arArcsHtml(b)}${arOptionsHtml(b, u, idx)}</article>`;
@@ -1831,6 +1874,20 @@ function arClick(e) {
     if (b) { l.units.push({cid: b.id, fac: l.faction, ups: [], cap: 0, mag: 0, wiz: 0, crew: 0, cn: ""}); l.updated = Date.now(); arSaveLists(); renderAR(); toast(`${b.name} added`); }
     return;
   }
+  if ((x = hit("data-arcard"))) {
+    const l = arCurList(), v = x.dataset.arcard;
+    if (!l) return;
+    if (v[0] === "b") { const b = arCat(l.faction).find(c => c.id === +v.slice(1)); if (b) arShowCard(b, null, l.faction); }
+    else { const u = l.units[+v], b = u && arBase(u); if (b) arShowCard(b, u, l.faction); }
+    return;
+  }
+  if ((x = hit("data-ardescl"))) {
+    const l = arCurList(), [k, v] = x.dataset.ardescl.split(":");
+    if (!l) return;
+    if (v[0] === "b") { const b = arCat(l.faction).find(c => c.id === +v.slice(1)); if (b) arDescListModal(k, b, null); }
+    else { const u = l.units[+v], b = u && arBase(u); if (b) arDescListModal(k, b, u); }
+    return;
+  }
   if ((x = hit("data-arrm"))) { const l = arCurList(); if (l) { l.units.splice(+x.dataset.arrm, 1); l.updated = Date.now(); arSaveLists(); renderAR(); } return; }
   if (hit("data-argoadd")) { tab = "add"; renderAR(); window.scrollTo(0, 0); return; }
   if ((x = hit("data-ardel"))) {
@@ -1867,8 +1924,15 @@ document.querySelector("main").addEventListener("change", e => {
   else if (arPts(l) > arLimitOf(l)) { Object.assign(u, JSON.parse(old)); toast(`Over the ${arLimitOf(l)} point limit`); }
   l.updated = Date.now(); arSaveLists(); renderAR();
 });
+document.addEventListener("click", e => {
+  const x = e.target.closest && e.target.closest("[data-ardesc]");
+  if (!x) return;
+  e.preventDefault();
+  arDescModal(x.dataset.ardesc);
+});
 document.querySelector("main").addEventListener("toggle", e => {
   const d = e.target;
+  if (d.matches && d.matches(".ar-optfold[data-aropt]")) { const l = arCurList(), u = l && l.units[+d.dataset.aropt]; if (u) { if (d.open) arOpenOpt.add(u); else arOpenOpt.delete(u); } return; }
   if (!d.matches || !d.matches(".dz-addunit[data-arbase]")) return;
   if (d.open) arOpenAdd.add(+d.dataset.arbase); else arOpenAdd.delete(+d.dataset.arbase);
 }, true);
