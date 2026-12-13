@@ -203,3 +203,12 @@
 - Code: src/armada_solo.py solo_chapter() builds the "Solo Play" chapter (l1 sections show in the reader contents, l2 are subsections); armada_build.armada_rules appends it after the Map Pack. Terrain drawing (KEY, shape) moved to src/armada_build_shapes.py so both files share it.
 - Maps: 4 SVG set-up maps redrawn on a 48" board from the PDF pictures; positions approximate. Guesses: re-roll a taken or disallowed D10 deployment position (the PDF does not say).
 - Builder side panel has a Solo Play button (data-openrules="solo play").
+
+## Pannithor lore from Armada rulebook photos (v1.43)
+- src/pn_rulebook.py edits pannithor_wiki.json and pannithor_images.json; run it from src/ then build.py. It is safe to rerun: pages are replaced by slug, and an old "## From the Armada rulebook" section is stripped before it is added again.
+- Source: 9 photos Ian took of Armada rulebook pages. Sources are "Armada rulebook (Mantic Games)" plus "p. 3" or "p. 18" where the page number was visible, otherwise the chapter name.
+- 29 new pages (10 people, 3 groups, 10 ships, 1 item, 4 places, 1 event). New pages get their title as an alias so other text links to them. Rulebook sections added to 9 existing pages. Aliases: Carrick Gulf on Garric Gulf, Imperial Dwarf Navy on Abercarri Empire.
+- Salamander pirate emblem picture: images/pannithor/salamander-pirate-emblem.webp, cropped from a photo.
+- wiki.tpl.html refTarget: an "Armada rulebook" reference attaches to the "From the Armada rulebook" section.
+- Guesses: Keretia spelling (blurry photo); Carrick Gulf = Garric Gulf; Tyris' Gate is not tied to King Tyris; no faction set for Altrisk Blackblood, Dark Harvest, Lorenzo, Geneza, Nala-Zhalar, Amaa-khopet; Pegasus only "Nyssian"; boarding crew order wording inferred from a cut-off photo.
+- Armada rules: Ongoing boarding actions now give crew order when both crews match or more than two ships are grappled; Turning names the 30° yellow angle.
