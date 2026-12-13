@@ -12,3 +12,8 @@ Ian's ask: Halo: Flashpoint army builder, a separate Halo Flashpoint wiki, the r
 1. v1.43: game selector entry, Rules reader with all rules, scenarios and 21 pictures from the PDF.
 2. Fireteam builder: factions and units from the Index roster, one picture per loadout, 2024 rules (4 models, Legend = 2 and unique, any agreed size with equal counts). Stats and points added if Ian uploads saved Index pages.
 3. Halo Flashpoint wiki (halo.html): game, factions, units, weapons (with the 9 weapon pictures from the PDF), species, people (Legends), places/events from the timeline, using rulebook text and Mantic posts. Model photos and game art from the PDF.
+
+## Status (13 Dec 2026)
+- Phase 1 done: v1.44 (PR #44).
+- Phase 2 done: v1.45 (PR #45).
+- Phase 3 done: v1.46, Halo Wiki in halo.html.

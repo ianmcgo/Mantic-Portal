@@ -1,0 +1,818 @@
+{
+ "master-chief": [
+  [
+   "images/halo/units/mc.webp",
+   "Master Chief with Energy Sword",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/masterchief-ar-unit.webp",
+   "Master Chief with MA5B Assault Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "veronica-dare": [
+  [
+   "images/halo/units/dare.webp",
+   "Captain Veronica Dare - ONI with M6C/SOCOM",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "carter-a259": [
+  [
+   "images/halo/units/carter.webp",
+   "Carter-A259 Noble One with M392 DMR",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "emile-a239": [
+  [
+   "images/halo/units/emile.webp",
+   "Emile-A239 Noble Four with M45 Shotgun",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "edward-buck": [
+  [
+   "images/halo/units/buck.webp",
+   "Gunnery Sergeant Edward Buck with MA5D Assault Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "jorge-052": [
+  [
+   "images/halo/units/jorge.webp",
+   "Jorge-052 Noble Five with M247H HMG",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "jun-a266": [
+  [
+   "images/halo/units/jun.webp",
+   "Jun-A266 Noble Three with SRS-99 Sniper Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "kat-b320": [
+  [
+   "images/halo/units/kat.webp",
+   "Kat-B320 Noble Two with M6 Modified",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "odst-2nd-lieutenant": [
+  [
+   "images/halo/units/2nd-lieutenant.webp",
+   "ODST 2nd Lieutenant with MA5K 'Avenger' Carbine",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "odst-air-assault-bullfrog": [
+  [
+   "images/halo/units/bullfrog.webp",
+   "ODST Air Assault 'Bullfrog' with MA40 Assault Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/bullfrog-smg.webp",
+   "ODST Air Assault 'Bullfrog' with M7S SMG",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "odst-captain": [
+  [
+   "images/halo/units/captain.webp",
+   "ODST Captain with M6C/SOCOM",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "odst-firebreak": [
+  [
+   "images/halo/units/firebreak-shotgun.webp",
+   "ODST Firebreak with M90 Shotgun",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/firebreak.webp",
+   "ODST Firebreak with M7057 Flamethrower",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "odst-special-purpose-trooper": [
+  [
+   "images/halo/units/special-purpose-trooper.webp",
+   "ODST Special Purpose Trooper with M392 DMR",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/special-purpose-trooper-dmr.webp",
+   "ODST Special Purpose Trooper with BR55 Battle Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/halo-flashpoint-odst-with-pulse-carbine-proper.webp",
+   "ODST Special Purpose Trooper with Pulse Carbine",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "phoenix-brawler": [
+  [
+   "images/halo/units/phoenix-brawler.webp",
+   "Phoenix Brawler with CQS48 Bulldog",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "phoenix-deadeye": [
+  [
+   "images/halo/units/phoenix-deadeye.webp",
+   "Phoenix Deadeye with M392 DMR",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "phoenix-mk-vii": [
+  [
+   "images/halo/units/phoenix-mkvii.webp",
+   "Phoenix MK VII with MA40 Assault Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "phoenix-zvezda": [
+  [
+   "images/halo/units/phoenix-svezda.webp",
+   "Phoenix Zvezda with VK78 Commando",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "avery-johnson": [
+  [
+   "images/halo/units/johnson-unit.webp",
+   "Sergeant Major Avery Johnson with M6G Magnum",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "spartan-brawler": [
+  [
+   "images/halo/units/brawler.webp",
+   "Spartan Brawler with CQS48 Bulldog",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/brawler_alt.webp",
+   "Spartan Brawler with Needler",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "spartan-cqb": [
+  [
+   "images/halo/units/cqb.webp",
+   "Spartan CQB with Energy Sword",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/cqb_alt.webp",
+   "Spartan CQB with Gravity Hammer",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "spartan-deadeye": [
+  [
+   "images/halo/units/deadeye.webp",
+   "Spartan Deadeye with M392 DMR",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/deadeye_alt.webp",
+   "Spartan Deadeye with Stalker Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "spartan-gungnir": [
+  [
+   "images/halo/units/gungnir.webp",
+   "Spartan Gungnir with Plasma Launcher",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/halo-flashpoint-spartan-gungnir-yellow-with-spnkr-isolated-proper.webp",
+   "Spartan Gungnir with M41 SPNKr",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/gungnir_alt.webp",
+   "Spartan Gungnir with M319 Grenade Launcher",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "spartan-hazop": [
+  [
+   "images/halo/units/hazop.webp",
+   "Spartan HAZOP with M45 Shotgun",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/halo-flashpoint-spartan-hazop-teal-with-jetpack-isolated-proper.webp",
+   "Spartan HAZOP with Needle Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/hazop_alt.webp",
+   "Spartan HAZOP with Spike Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "spartan-jfo": [
+  [
+   "images/halo/units/jfo.webp",
+   "Spartan JFO with Concussion Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/jfo_alt.webp",
+   "Spartan JFO with H-165 Target Locator",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "spartan-mk-vii": [
+  [
+   "images/halo/units/mkvii.webp",
+   "Spartan MK VII with MA40 Assault Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/mkvii_alt.webp",
+   "Spartan MK VII with Pulse Carbine",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "spartan-zvezda": [
+  [
+   "images/halo/units/zvezda.webp",
+   "Spartan Zvezda with VK78 Commando",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/zvezda_alt.webp",
+   "Spartan Zvezda with Cindershot",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "noble-six": [
+  [
+   "images/halo/units/lone-wolf.webp",
+   "Spartan-B312 Noble Six with M6 Spartan Laser",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "tomas-horvath": [
+  [
+   "images/halo/units/spartan-horvath.webp",
+   "Tomas Horvath with MA5K 'Avenger' Carbine",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "unsc-comms-marine": [
+  [
+   "images/halo/units/unsc-marine-comms.webp",
+   "UNSC Comms Marine with MA5D Assault Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "unsc-marine": [
+  [
+   "images/halo/units/unsc-marine-s7.webp",
+   "UNSC Marine with S7 Sniper Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/unsc-marine-pulsecarbine.webp",
+   "UNSC Marine with Pulse Carbine",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/unsc-marine-br.webp",
+   "UNSC Marine with BR55 Battle Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/unsc-marine-commando.webp",
+   "UNSC Marine with VK78 Commando",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/unsc-marine-spnkr.webp",
+   "UNSC Marine with M41 SPNKr",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "unsc-marine-corporal": [
+  [
+   "images/halo/units/unsc-marine-corporal.webp",
+   "UNSC Marine Corporal with MA5K 'Avenger' Carbine",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "unsc-marine-medic": [
+  [
+   "images/halo/units/unsc-marine-medic.webp",
+   "UNSC Marine Medic with M6C/SOCOM",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "atriox": [
+  [
+   "images/halo/units/atriox.webp",
+   "Atriox, Jiralhanae Warmaster with Power Gauntlet",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "hyperius": [
+  [
+   "images/halo/units/hyperius.webp",
+   "Hyperius with Hyperius' Ravager",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "jega-rdomnai": [
+  [
+   "images/halo/units/jega.webp",
+   "Jega 'Rdomnai with Bloodblade and Ghostpierce",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "jiralhanae-berserker": [
+  [
+   "images/halo/units/jir-berserker.webp",
+   "Jiralhanae Berserker with Wrist Blades",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   [
+    "images/halo/units/defiance-berserker.webp"
+   ],
+   "Jiralhanae Berserker with Wrist Blades (second model)",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "jiralhanae-captain": [
+  [
+   "images/halo/units/jir-captain.webp",
+   "Jiralhanae Captain with Ravager",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/defiance-captain.webp",
+   "Jiralhanae Captain with MLRS-2 Hydra",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "jiralhanae-chosen-warrior": [
+  [
+   "images/halo/units/jir-chosen.webp",
+   "Jiralhanae Chosen Warrior with Sentinel Beam",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "jiralhanae-sniper": [
+  [
+   "images/halo/units/defiance-sniper.webp",
+   "Jiralhanae Sniper with Skewer",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/jir-sniper.webp",
+   "Jiralhanae Sniper with Shock Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "jiralhanae-warrior": [
+  [
+   "images/halo/units/defiance-warrior.webp",
+   "Jiralhanae Warrior with VK78 Commando",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "kig-yar-freebooter": [
+  [
+   "images/halo/units/jackal-needler.webp",
+   "Kig-Yar Freebooter with Needler",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "kig-yar-sniper": [
+  [
+   "images/halo/units/jackal-stalker-rifle.webp",
+   "Kig-Yar Sniper with Stalker Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/cov-kigyar-sniper-unit.webp",
+   "Kig-Yar Sniper with Beam Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "sangheili-enforcer": [
+  [
+   "images/halo/units/enforcer-shock-rifle.webp",
+   "Sangheili Enforcer with Shock Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "sangheili-mercenary": [
+  [
+   "images/halo/units/sang_1.webp",
+   "Sangheili Mercenary with Energy Sword",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/sang_3.webp",
+   "Sangheili Mercenary with Needler",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/sang_2.webp",
+   "Sangheili Mercenary with Plasma Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/sang_4.webp",
+   "Sangheili Mercenary with Pulse Carbine",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/halo-flashpoint-sangheili-with-concussion-rifle-proper.webp",
+   "Sangheili Mercenary with Concussion Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "tovarus": [
+  [
+   "images/halo/units/tovarus.webp",
+   "Tovarus with Tovarus' Scrap Cannon",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "unggoy-assault": [
+  [
+   "images/halo/units/unggoy-assault-needler.webp",
+   "Unggoy Assault with Needler",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/unggoy-assault-disruptor.webp",
+   "Unggoy Assault with Disruptor",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "unggoy-conscript": [
+  [
+   "images/halo/units/unggoy-plasma-pistol.webp",
+   "Unggoy Conscript with Plasma Pistol",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/unggoy-needler.webp",
+   "Unggoy Conscript with Needler",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "kig-yar-minor": [
+  [
+   "images/halo/units/cov-kigyar-needler-unit.webp",
+   "Kig-Yar Minor with Needler",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/cov-kigyar-plasmapistol-unit.webp",
+   "Kig-Yar Minor with Plasma Pistol",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "mgalekgolo": [
+  [
+   "images/halo/units/hunter-unit.webp",
+   "Mgalekgolo with Assault Cannon",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "prophet-of-regret": [
+  [
+   "images/halo/units/regret-unit.webp",
+   "Prophet of Regret with Cannons",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "san-shyuum-prophet": [
+  [
+   "images/halo/units/prophet-unit.webp",
+   "San'Shyuum with Cannons",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "sangheili-general": [
+  [
+   "images/halo/units/sang-general-unit.webp",
+   "Sangheili General with Energy Sword",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "sangheili-honour-guard": [
+  [
+   "images/halo/units/honour-guard-sword-unit.webp",
+   "Sangheili Honour Guard with Energy Sword",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/honour-guard-fuelrod-unit.webp",
+   "Sangheili Honour Guard with Fuel Rod Gun",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "sangheili-major": [
+  [
+   "images/halo/units/sang-major-carbine-unit.webp",
+   "Sangheili Major with Pulse Carbine",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "sangheili-minor": [
+  [
+   "images/halo/units/sang_1.webp",
+   "Sangheili Minor with Energy Sword",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/sang_3.webp",
+   "Sangheili Minor with Needler",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/sang_2.webp",
+   "Sangheili Minor with Plasma Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/sang_4.webp",
+   "Sangheili Minor with Pulse Carbine",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "sangheili-ranger": [
+  [
+   "images/halo/units/ranger-plasma-unit.webp",
+   "Sangheili Ranger with Plasma Repeater",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/ranger-needlerifle-unit.webp",
+   "Sangheili Ranger with Needle Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "unggoy-major": [
+  [
+   "images/halo/units/unggoy-assault-needler.webp",
+   "Unggoy Major with Needler",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/unggoy-assault-disruptor.webp",
+   "Unggoy Major with Disruptor",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "unggoy-minor": [
+  [
+   "images/halo/units/unggoy-needler.webp",
+   "Unggoy Minor with Needler",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/unggoy-plasma-pistol.webp",
+   "Unggoy Minor with Plasma Pistol",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "halo-flashpoint": [
+  [
+   "images/halo/wiki/rulebook-cover.webp",
+   "Cover of the 2024 rulebook",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 1"
+  ],
+  [
+   "images/halo/wiki/art-p44.webp",
+   "Spartans fighting in the arena",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 44"
+  ],
+  [
+   "images/halo/wiki/art-p46.webp",
+   "A Spartan Fireteam",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 46"
+  ],
+  [
+   "images/halo/wiki/terrain-p8.webp",
+   "A UNSC training building",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 8"
+  ],
+  [
+   "images/halo/wiki/minis-p4.webp",
+   "Painted Spartan miniatures on 32 mm bases",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 4"
+  ]
+ ],
+ "unsc": [
+  [
+   "images/halo/wiki/art-p22.webp",
+   "A Spartan on patrol",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 22"
+  ]
+ ],
+ "sangheili": [
+  [
+   "images/halo/units/sang_1.webp",
+   "Sangheili Mercenary with Energy Sword",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "jiralhanae": [
+  [
+   "images/halo/units/defiance-warrior.webp",
+   "Jiralhanae Warrior with VK78 Commando",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "unggoy": [
+  [
+   "images/halo/units/unggoy-plasma-pistol.webp",
+   "Unggoy Conscript with Plasma Pistol",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "kig-yar": [
+  [
+   "images/halo/units/jackal-needler.webp",
+   "Kig-Yar Freebooter with Needler",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "lekgolo": [
+  [
+   "images/halo/units/hunter-unit.webp",
+   "Mgalekgolo with Assault Cannon",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "spartan-program": [
+  [
+   "images/halo/wiki/art-p36.webp",
+   "A Spartan in the arena",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 36"
+  ],
+  [
+   "images/halo/wiki/art-p47.webp",
+   "Spartans of a War Games team",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 47"
+  ],
+  [
+   "images/halo/wiki/art-p14.webp",
+   "A Spartan advancing",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 14"
+  ],
+  [
+   "images/halo/wiki/mini-p7.webp",
+   "Painted Spartan miniature",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 7"
+  ],
+  [
+   "images/halo/wiki/mini-p13.webp",
+   "Painted Spartan miniature",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 13"
+  ],
+  [
+   "images/halo/wiki/mini-p21.webp",
+   "Painted Spartan miniature",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 21"
+  ],
+  [
+   "images/halo/wiki/mini-p23.webp",
+   "Painted Spartan miniature",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 23"
+  ],
+  [
+   "images/halo/wiki/mini-p28.webp",
+   "Painted Spartan miniature",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 28"
+  ]
+ ],
+ "noble-team": [
+  [
+   "images/halo/units/carter.webp",
+   "Carter-A259 Noble One with M392 DMR",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/kat.webp",
+   "Kat-B320 Noble Two with M6 Modified",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/jun.webp",
+   "Jun-A266 Noble Three with SRS-99 Sniper Rifle",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/emile.webp",
+   "Emile-A239 Noble Four with M45 Shotgun",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/jorge.webp",
+   "Jorge-052 Noble Five with M247H HMG",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ],
+  [
+   "images/halo/units/lone-wolf.webp",
+   "Spartan-B312 Noble Six with M6 Spartan Laser",
+   "Halo: Flashpoint Index, \"My Collection\" page (haloflashpoint.com)"
+  ]
+ ],
+ "war-games-arena": [
+  [
+   "images/halo/wiki/art-p25.webp",
+   "An arena building",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 25"
+  ],
+  [
+   "images/halo/wiki/art-p35.webp",
+   "A Spartan with the Oddball skull",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 35"
+  ],
+  [
+   "images/halo/wiki/art-p7.webp",
+   "Spartans clash in a training exercise",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 7"
+  ]
+ ],
+ "cqs48-bulldog": [
+  [
+   "images/halo/wiki/weapon-bulldog.webp",
+   "CQS48 Bulldog",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 6"
+  ]
+ ],
+ "needler": [
+  [
+   "images/halo/wiki/weapon-needler.webp",
+   "Needler",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 9"
+  ]
+ ],
+ "stalker-rifle": [
+  [
+   "images/halo/wiki/weapon-stalker.webp",
+   "Stalker Rifle",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 16"
+  ]
+ ],
+ "pulse-carbine": [
+  [
+   "images/halo/wiki/weapon-pulse.webp",
+   "Pulse Carbine",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 17"
+  ]
+ ],
+ "ma40-assault-rifle": [
+  [
+   "images/halo/wiki/weapon-ma40.webp",
+   "MA40 Assault Rifle",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 20"
+  ]
+ ],
+ "covenant-carbine": [
+  [
+   "images/halo/wiki/weapon-carbine.webp",
+   "Covenant Carbine",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 24"
+  ]
+ ],
+ "cindershot": [
+  [
+   "images/halo/wiki/weapon-cindershot.webp",
+   "Cindershot",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 27"
+  ]
+ ],
+ "m392-dmr": [
+  [
+   "images/halo/wiki/weapon-dmr.webp",
+   "M392 DMR",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 34"
+  ]
+ ],
+ "vk78-commando": [
+  [
+   "images/halo/wiki/weapon-vk78.webp",
+   "VK78 Commando",
+   "Halo: Flashpoint Rulebook (2024 first edition), p. 45"
+  ]
+ ]
+}

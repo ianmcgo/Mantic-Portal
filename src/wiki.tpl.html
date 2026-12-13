@@ -101,6 +101,7 @@ article p{margin:0 0 12px;max-width:78ch}
 .card:hover{border-color:var(--line2);background:var(--panel2)}
 .card b{display:block;font-family:var(--head);font-size:1.05rem}
 .card small{color:var(--muted)}
+.rcard{display:flex;gap:10px;align-items:center;padding:6px 10px 6px 6px}.rcard img{width:56px;height:72px;object-fit:contain;background:#000;border-radius:6px;flex:none}.rcard span{min-width:0}
 .rule{border-top:1px solid var(--line);padding:8px 0}
 .rule b{display:inline-block;margin-right:6px}
 .tablewrap{overflow-x:auto;margin:8px 0 16px;border:1px solid var(--line);border-radius:8px}
@@ -198,8 +199,12 @@ function dzUnitsTable(fid) {
     [...seen.values()].map(u => `<tr><td>${esc(u.name)}</td><td class="num">${esc(u.vp ?? "")}</td><td class="num">${u.count}</td></tr>`).join("")
   }</tbody></table></div>`;
 }
+function rosterHtml(a) {
+  if (!a.roster || !a.roster.length) return "";
+  return `<h2>Units</h2><div class="grid">${a.roster.map(([t, sub, img]) => `<a class="card rcard" href="#${TITLE_SLUG[t] || slugOf(t)}"><img src="${esc(img)}" alt="${esc(t)} miniature" loading="lazy" onerror="this.remove()"><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></a>`).join("")}</div>`;
+}
 function factionSections(a) {
-  let h = "";
+  let h = rosterHtml(a);
   if (a.ew && FAC[a.ew]) {
     const f = FAC[a.ew];
     h += `<h2>Epic Warpath</h2>`;
@@ -232,6 +237,7 @@ function gameSections(a) {
       + `<h2>Army builder</h2><p><a class="btn" href="index.html">Build a Deadzone army</a></p>`
       + glossarySection("Glossary", DZ_GLOSS);
   }
+  if (CFG.builder) return `<h2>${esc(CFG.builder[1])}</h2><p><a class="btn" href="${esc(CFG.builder[0])}">${esc(CFG.builder[1])}</a></p>`;
   return "";
 }
 
@@ -402,11 +408,12 @@ const REF_NOTE = {
 const DATA_SRC = /army data/i;
 function picRefs(a) {
   const out = [];
-  (WIMG[a.slug] || []).forEach(im => { if (im[2] && !out.includes(im[2])) out.push(im[2]); });
+  (WIMG[a.slug] || []).forEach(im => { if (im[2] && !out.includes(im[2]) && !(a.src || []).includes(im[2])) out.push(im[2]); });
   return out;
 }
 function picCap(a, im) {
-  const n = im[2] ? (a.src || []).length + picRefs(a).indexOf(im[2]) + 1 : 0;
+  const i = (a.src || []).indexOf(im[2]);
+  const n = !im[2] ? 0 : i >= 0 ? i + 1 : (a.src || []).length + picRefs(a).indexOf(im[2]) + 1;
   return esc(im[1]) + (n ? `<sup class="ref"><a href="#ref-${n}" data-ref="${n}">[${n}]</a></sup>` : "");
 }
 function picAlt(im) {
@@ -444,6 +451,7 @@ function refTarget(s, secs, intro) {
   }
   if (low.startsWith("armada rulebook")) hit = find(/^from the armada rulebook$/i);
   else if (low.startsWith("mantic companion")) hit = find(/^(ship card|fleet list)$/i);
+  else if (low.startsWith("halo: flashpoint index")) hit = find(/^(loadouts|units|carried by)$/i) || find(/^in halo: flashpoint$/i);
   else if (low.startsWith("warpath firefight sourcebook")) hit = find(/firefight sourcebook/i);
   else if (low.startsWith("firefight rules")) hit = find(/firefight rules/i);
   else if (low.startsWith("deadzone rulebook")) hit = find(/deadzone rulebook/i);
