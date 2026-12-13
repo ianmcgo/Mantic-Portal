@@ -40,6 +40,15 @@ for fid, units in ff_units.items():
         if ff_imgs.get(fid, {}).get(u['name']):
             u['img'] = ff_imgs[fid][u['name']]
 html = html.replace('__FFUNITS__', json.dumps(ff_units, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+ar_units = json.load(open(os.path.join(base_dir, 'ar_units.json'), encoding='utf-8'))
+ar_imgs = json.load(open(os.path.join(base_dir, 'ar_images.json'), encoding='utf-8'))
+for fid, units in ar_units.items():
+    for u in units:
+        u.pop('pic', None)
+        u.pop('shop', None)
+        if ar_imgs.get(fid, {}).get(u['name']):
+            u['img'] = ar_imgs[fid][u['name']][0]
+html = html.replace('__ARUNITS__', json.dumps(ar_units, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from armada_build import armada_rules
 html = html.replace('__ARRULES__', json.dumps(armada_rules(base_dir), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__FFRULES__', json.dumps(ff_rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))

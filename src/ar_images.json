@@ -1,0 +1,154 @@
+{
+ "abyssal-dwarfs": {
+  "Arbiter of Pain": [
+   "images/armada/abyssal-dwarfs-arbiter-of-pain.webp",
+   "Arbiter-of-pain-isolated_WEB.webp"
+  ],
+  "Hellfane": [
+   "images/armada/abyssal-dwarfs-hellfane.webp",
+   "Hellfane-isolated_WEB.webp"
+  ],
+  "Angkor": [
+   "images/armada/abyssal-dwarfs-angkor.webp",
+   "Angkor-isolated_WEB.webp"
+  ],
+  "Infernox": [
+   "images/armada/abyssal-dwarfs-infernox.webp",
+   "Infernox-isolated_WEB.webp"
+  ],
+  "Decimator": [
+   "images/armada/abyssal-dwarfs-decimator.webp",
+   "Decimator-isolated_WEB.webp"
+  ],
+  "Katsuchan": [
+   "images/armada/abyssal-dwarfs-katsuchan.webp",
+   "katsuchan-isolated_WEB.webp"
+  ],
+  "Blacksoul": [
+   "images/armada/abyssal-dwarfs-blacksoul.webp",
+   "Blacksoul-isolated_WEB.webp"
+  ],
+  "Caged Gun Worm": [
+   "images/armada/abyssal-dwarfs-caged-gun-worm.webp",
+   "gun-worm-isolated_WEB.webp"
+  ],
+  "Gargoyle Swarm": [
+   "images/armada/abyssal-dwarfs-gargoyle-swarm.webp",
+   "Armada-TK-Gargoyle-Swarm-isolated-CLIPPED.webp"
+  ]
+ },
+ "basileans": {
+  "Hegemon's Fury": [
+   "images/armada/basileans-hegemon-s-fury.webp",
+   "Armada-Basilean-Dictator-Hegemons-Fury-isolated_WEB.png"
+  ],
+  "Dictator": [
+   "images/armada/basileans-dictator.webp",
+   "Armada-Basilean-Dictator-isolated_WEB.png"
+  ],
+  "Abbess": [
+   "images/armada/basileans-abbess.webp",
+   "Armada-Basilean-Abbess-left-isolated_WEB.png"
+  ],
+  "Elohi": [
+   "images/armada/basileans-elohi.webp",
+   "Armada-Basilean-Elohi-left-isolated.jpg"
+  ],
+  "Gur Panther": [
+   "images/armada/basileans-gur-panther.webp",
+   "Armada-Basilean-Gur-Panther-left-isolated_WEB.png"
+  ],
+  "Gunbrig": [
+   "images/armada/basileans-gunbrig.webp",
+   "Armada-Basilean-Gunbrig-left-isolated.jpg"
+  ],
+  "Sloop Squadron": [
+   "images/armada/basileans-sloop-squadron.webp",
+   "Armada-Basilean-Sloops-left-isolated_WEB.png"
+  ],
+  "Sky Altar": [
+   "images/armada/basileans-sky-altar.webp",
+   "Armada-Basilean-Sky-Altar-isolated.jpg"
+  ],
+  "Phoenix": [
+   "images/armada/basileans-phoenix.webp",
+   "Armada-Basilean-Phoenix-isolated.jpg"
+  ]
+ },
+ "dwarfs": {
+  "Orcs' Bane": [
+   "images/armada/dwarfs-orcs-bane.webp",
+   "runeaxe-a-small.jpg"
+  ],
+  "Dreadnought": [
+   "images/armada/dwarfs-dreadnought.webp",
+   "Armada-Dwarf-Dreadnought-isolated_WEB.png"
+  ],
+  "GrimmStone": [
+   "images/armada/dwarfs-grimmstone.webp",
+   "grimmstone-small.jpg"
+  ],
+  "RuneAxe": [
+   "images/armada/dwarfs-runeaxe.webp",
+   "runeaxe-b-small.jpg"
+  ],
+  "Fury": [
+   "images/armada/dwarfs-fury.webp",
+   "fury-small.jpg"
+  ],
+  "Thunderer": [
+   "images/armada/dwarfs-thunderer.webp",
+   "thunderer-small.jpg"
+  ],
+  "Hunter": [
+   "images/armada/dwarfs-hunter.webp",
+   "hunter-small.jpg"
+  ],
+  "Giant Mountain Raven": [
+   "images/armada/dwarfs-giant-mountain-raven.webp",
+   "ar-dwarf-flier-bird-right.jpg"
+  ],
+  "Airship": [
+   "images/armada/dwarfs-airship.webp",
+   "ar-dwarf-flier-blimp-right.jpg"
+  ]
+ },
+ "elves": {
+  "Pride of Adar": [
+   "images/armada/elves-pride-of-adar.webp",
+   "Pride-of-Adar.png"
+  ],
+  "Valandor": [
+   "images/armada/elves-valandor.webp",
+   "Valandor.png"
+  ],
+  "Leafblade": [
+   "images/armada/elves-leafblade.webp",
+   "Leafblade.png"
+  ],
+  "Drakon's Fury": [
+   "images/armada/elves-drakon-s-fury.webp",
+   "Drakons-Fury.png"
+  ],
+  "Wave Dancer": [
+   "images/armada/elves-wave-dancer.webp",
+   "Wave-dancer.png"
+  ],
+  "Storm Chaser": [
+   "images/armada/elves-storm-chaser.webp",
+   "Storm-Chaser.png"
+  ],
+  "Argus Squadron": [
+   "images/armada/elves-argus-squadron.webp",
+   "Argus.png"
+  ],
+  "Drakon Riders": [
+   "images/armada/elves-drakon-riders.webp",
+   "Drakon-Rider.png"
+  ],
+  "Cloudrunner": [
+   "images/armada/elves-cloudrunner.webp",
+   "Cloud-Chaser.png"
+  ]
+ }
+}

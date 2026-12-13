@@ -291,3 +291,6 @@ Each game with a rulebook has an entry in `RULESETS` in `src/app.html`. The entr
 - v1.33 (12 Dec 2026): wiki foldable sections, contents box and numbered references.
 - v1.34 (12 Dec 2026): wiki article pictures from local unit photos.
 - v1.35 (12 Dec 2026): wiki pictures from Mantic's website for 87 more pages, with picture sources in References (see Web pictures).
+- v1.36 (12 Dec 2026): Armada game, rules reader and Map Pack; Pannithor wiki (see src/design.md, Armada).
+- v1.37 (12 Dec 2026): Pannithor lore pages and pictures.
+- v1.38 (13 Dec 2026): Armada fleet builder with Abyssal Dwarfs, Basileans, Dwarfs and Elves ships, ship pictures, and Pannithor ship pages (see src/design.md, Armada fleet builder).

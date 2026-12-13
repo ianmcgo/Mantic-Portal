@@ -432,7 +432,8 @@ function refTarget(s, secs, intro) {
     const hits = secs.filter(x => want.includes(normH(x.title)) || (/^all other weapons/i.test(x.title) && want.includes("stats and carriers")));
     return hits.length ? hits : [intro];
   }
-  if (low.startsWith("warpath firefight sourcebook")) hit = find(/firefight sourcebook/i);
+  if (low.startsWith("mantic companion")) hit = find(/^(ship card|fleet list)$/i);
+  else if (low.startsWith("warpath firefight sourcebook")) hit = find(/firefight sourcebook/i);
   else if (low.startsWith("firefight rules")) hit = find(/firefight rules/i);
   else if (low.startsWith("deadzone rulebook")) hit = find(/deadzone rulebook/i);
   else if (low.startsWith("warpath sourcebook")) {
