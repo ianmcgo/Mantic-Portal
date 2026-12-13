@@ -237,11 +237,12 @@ const KINDS = [["person", "People", "Person"], ["place", "Places", "Place"], ["s
 KINDS.forEach(k => { const o = (CFG.kinds || {})[k[0]]; if (o) { k[1] = o[0]; k[2] = o[1]; } });
 const KIND_LABEL = Object.fromEntries([["faction", "Faction"], ["lore", "Lore"], ["game", "Game"]].concat(KINDS.map(k => [k[0], k[2]])));
 const byTitle = (x, y) => x.title.localeCompare(y.title);
+const inKind = (a, k) => a.kind === k || ((CFG.also || {})[k] || []).includes(a.title);
 const NAV = [
   {label: "Games", fold: true, kind: "game", items: CFG.games},
   {label: "Factions", fold: true, kind: "faction", items: ARTICLES.filter(a => a.kind === "faction").map(a => a.title)},
   {label: "Lore", fold: true, kind: "lore", items: ARTICLES.filter(a => a.kind === "lore").map(a => a.title)},
-].concat(KINDS.map(([k, label]) => ({label, fold: true, kind: k, items: ARTICLES.filter(a => a.kind === k).sort(byTitle).map(a => a.title)}))).filter(g => g.items.length);
+].concat(KINDS.map(([k, label]) => ({label, fold: true, kind: k, items: ARTICLES.filter(a => inKind(a, k)).sort(byTitle).map(a => a.title)}))).filter(g => g.items.length);
 const BY_SLUG = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
 const TITLE_SLUG = Object.fromEntries(ARTICLES.map(a => [a.title, a.slug]));
 
@@ -270,7 +271,7 @@ function homeHtml() {
     </div>
     <h2>Factions</h2><div class="grid">${ARTICLES.filter(a => a.kind === "faction").map(a => `<a class="card" href="#${a.slug}"><b>${esc(a.title)}</b><small>${a.ew || a.dz ? "Army data available" : "Lore only"}</small></a>`).join("")}</div>
     ${ARTICLES.some(a => a.kind === "lore") ? `<h2>Lore</h2><div class="grid">${ARTICLES.filter(a => a.kind === "lore").map(a => `<a class="card" href="#${a.slug}"><b>${esc(a.title)}</b></a>`).join("")}</div>` : ""}
-    <h2>Encyclopedia</h2><div class="grid">${KINDS.map(([k, label]) => { const n = ARTICLES.filter(a => a.kind === k).length; return n ? `<a class="card" href="#list-${k}"><b>${esc(label)}</b><small>${n} pages</small></a>` : ""; }).join("")}</div>
+    <h2>Encyclopedia</h2><div class="grid">${KINDS.map(([k, label]) => { const n = ARTICLES.filter(a => inKind(a, k)).length; return n ? `<a class="card" href="#list-${k}"><b>${esc(label)}</b><small>${n} pages</small></a>` : ""; }).join("")}</div>
     <p class="credit">${esc(CREDIT)}</p>`;
 }
 function customHome() {
@@ -280,7 +281,7 @@ function customHome() {
   return `<h1>${esc(CFG.name)}</h1><p class="kind">${esc(h.tag)}</p><p class="lead">${esc(h.lead)}</p>
     <h2>Games</h2>${cards(CFG.games.map(t => ({slug: slugOf(t), title: t, small: (h.gameNotes || {})[t] || ""})))}
     ${facs.length ? `<h2>${esc(h.facLabel || "Factions")}</h2>${cards(facs.map(a => ({slug: a.slug, title: a.title, small: a.tag || ""})))}` : ""}
-    ${KINDS.some(([k]) => ARTICLES.some(a => a.kind === k)) ? `<h2>Encyclopedia</h2><div class="grid">${KINDS.map(([k, label]) => { const n = ARTICLES.filter(a => a.kind === k).length; return n ? `<a class="card" href="#list-${k}"><b>${esc(label)}</b><small>${n} pages</small></a>` : ""; }).join("")}</div>` : ""}
+    ${KINDS.some(([k]) => ARTICLES.some(a => a.kind === k)) ? `<h2>Encyclopedia</h2><div class="grid">${KINDS.map(([k, label]) => { const n = ARTICLES.filter(a => inKind(a, k)).length; return n ? `<a class="card" href="#list-${k}"><b>${esc(label)}</b><small>${n} pages</small></a>` : ""; }).join("")}</div>` : ""}
     ${h.other ? `<p class="muted">${esc(h.other)}</p>` : ""}
     <p class="credit">${esc(CREDIT)}</p>`;
 }
@@ -384,7 +385,7 @@ function entitySections(a) {
 }
 function listHtml(k) {
   const [, label] = KINDS.find(x => x[0] === k);
-  const items = ARTICLES.filter(a => a.kind === k).sort(byTitle);
+  const items = ARTICLES.filter(a => inKind(a, k)).sort(byTitle);
   return `<h1>${esc(label)}</h1><div class="kind">Encyclopedia</div><div class="grid">${items.map(a => `<a class="card" href="#${a.slug}"><b>${esc(a.title)}</b></a>`).join("")}</div><p class="credit">${esc(CREDIT)}</p>`;
 }
 function gameOnlyArticle(title) {
@@ -474,7 +475,8 @@ function addRefs(art, a) {
   if (!intro.els.length && secs.length) intro.head = null;
   const plan = new Map();
   src.forEach((s, i) => {
-    let t = refTarget(s, secs, intro);
+    const hint = [].concat((a.srcsec || {})[s] || []).map(h => secs.find(x => normH(x.title) === normH(h))).filter(Boolean);
+    let t = hint.length ? hint : refTarget(s, secs, intro);
     t.forEach(x => { if (x !== intro) x.claimed = true; });
     t = t.map(x => (x === intro && !intro.els.length) ? (secs.find(y => !y.data) || secs[0] || intro) : x);
     t.forEach(x => { if (!plan.has(x)) plan.set(x, []); if (!plan.get(x).includes(i + 1)) plan.get(x).push(i + 1); });

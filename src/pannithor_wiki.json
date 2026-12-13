@@ -13,12 +13,23 @@
     "Armada": "Naval battles: rules, scenarios and maps"
    },
    "facLabel": "Factions",
-   "other": "Lore here is summarised from Mantic's Armada pages and blog posts. The Armada rules summary PDF has no lore of its own."
+   "other": "Lore here is summarised from Mantic's own Armada and Kings of War pages and blog posts. The Armada rules summary PDF has no lore of its own."
   },
   "kinds": {
    "vehicle": [
     "Ships",
     "Ship"
+   ]
+  },
+  "also": {
+   "species": [
+    "Dwarfs",
+    "Elves",
+    "Orcs",
+    "Salamanders",
+    "Abyssal Dwarfs",
+    "Ratkin",
+    "Trident Realm"
    ]
   }
  },
@@ -76,11 +87,13 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "Orcs were never sailors. Legend says that when the orcs first watched two fleets burning and blasting each other at sea, their greatest Krudger simply roared his approval, and the orc navy was born on the spot.\n\n## Goblin shipwrights\n\nThe orcs had two problems: they could never agree on a plan, and none of them could build anything bigger than a raft. Goblins solved both. Goblin Gadjits design every orc ship and crowds of bullied goblin workers build them from whatever is nearby or whatever can be captured. No two look alike. The only rules are that a ship must be faster and nastier than the last.\n\nFrom a distance an orc flotilla looks like drifting wreckage. Then the sails go up, the heaps turn towards their prey, and the closer they come the clearer the spinning saw blades, giant drills and oversized rams on their prows become. Up close, an orc fleet is the most absurd and the most dangerous enemy on the sea.\n\n## In Armada\n\nOrcs care only about wrecking things, and they are good at it whether by gunfire or boarding. Their special upgrades can boost either, so any ship that gets near them comes off worse. They were one of the four launch fleets and the Basileans' opponents in the two-player starter set.",
+   "text": "Orcs were never sailors. Legend says that when the orcs first watched two fleets burning and blasting each other at sea, their greatest Krudger simply roared his approval, and the orc navy was born on the spot.\n\n## Goblin shipwrights\n\nThe orcs had two problems: they could never agree on a plan, and none of them could build anything bigger than a raft. Goblins solved both. Goblin Gadjits design every orc ship and crowds of bullied goblin workers build them from whatever is nearby or whatever can be captured. No two look alike. The only rules are that a ship must be faster and nastier than the last.\n\nFrom a distance an orc flotilla looks like drifting wreckage. Then the sails go up, the heaps turn towards their prey, and the closer they come the clearer the spinning saw blades, giant drills and oversized rams on their prows become. Up close, an orc fleet is the most absurd and the most dangerous enemy on the sea.\n\n## Origins\n\nOrcs and goblins were made by Garkan, a power of the Abyss, and the orcs pressed on Basilea's borders from its very founding. Garkan's newest creation is the Riftforged orcs.\n\n## In Armada\n\nOrcs care only about wrecking things, and they are good at it whether by gunfire or boarding. Their special upgrades can boost either, so any ship that gets near them comes off worse. They were one of the four launch fleets and the Basileans' opponents in the two-player starter set.",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Orcs\"",
     "Mantic Games website, \"New To Armada – Two Player Set – Learn The Lore\"",
-    "Mantic Games website, \"Kings of War Armada: Faction Guide!\""
+    "Mantic Games website, \"Kings of War Armada: Faction Guide!\"",
+    "Mantic Games website, \"Who are the Riftforged orcs?\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\""
    ],
    "tag": "Launch fleet",
    "aliases": [
@@ -94,16 +107,17 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The dwarfs are not famous as a sea power only because there are so few of them. Their ironclads rank among the toughest ships anywhere: precision-built by Warsmiths, driven by steam and armed with the most accurate guns on the water.\n\n## Warsmith captains\n\nDwarf ships are usually commanded by Warsmiths who have spent their lives on naval engineering, with apprentice Warsmiths as officers. They learn screw propulsion, steam pressure, rifled cannon, copper hulls and much more. Every dwarf ship is an armoured, smoke-belching paddle-steamer, tended with pride; each fitting carries its Warsmith's mark, and constant tinkering means almost no two ships are the same. The Dreadnought-class ironclad, a floating metal fortress, is the life's work of its commander.\n\nBecause they do not depend on the wind, dwarf battle ships rarely hold a line. They fight as independent machines, taking chances as they come.\n\n## Politics at sea\n\nFor a long time the only real dwarf fleets belonged to Golloch's empire. The Free Dwarfs in exile have since grown bolder: their ironclads rule the Low Sea of Carrog and raid into the Garric Gulf, and treaties with Basilea now let them sail the Infant Sea. That angers Golloch and pushes the dwarfs closer to civil war.\n\n## In Armada\n\nDwarfs are all-rounders, with solid guns, solid boarding and quick repairs. Every ship has advanced engines, which makes them forgiving for new captains. They have no squadron and no standard large ship, but some of the most unusual support ships in the game. The berserker captain Gruffydd Egilax makes them far stronger in boarding actions.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Orcs' Bane** (Medium): 45 pts, limit 1\n- **Dreadnought** (Extra Large): 95 pts\n- **GrimmStone** (Medium): 60 pts\n- **RuneAxe** (Medium): 40 pts\n\n### Support Ships\n\n- **Dwarf Fury** (Medium): 28 pts\n- **Dwarf Thunderer** (Small): 20 pts\n- **Dwarf Hunter** (Small): 10 pts\n\n### Fliers\n\n- **Giant Mountain Raven** (Tiny): 17 pts\n- **Dwarf Airship** (Tiny): 15 pts\n\n### Captains\n\n- **Gruffydd Egilax, Berserker Lord**: +5 pts\n- **'Stonedog' Flinteye**: +3 pts\n\nGruffydd Egilax, Berserker Lord, makes a dwarf fleet much stronger in boarding actions.\n\n### Fleet upgrades\n\n- **Ironwatch Marines**: +2 pts\n- **Master Engineer**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Accurate Ordnance, Advanced Construction, Advanced Engines, Assault vessel, Engines, Flame Belchers, Headstrong, Privateer. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "The dwarfs are not famous as a sea power only because there are so few of them. Their ironclads rank among the toughest ships anywhere: precision-built by Warsmiths, driven by steam and armed with the most accurate guns on the water.\n\n## Warsmith captains\n\nDwarf ships are usually commanded by Warsmiths who have spent their lives on naval engineering, with apprentice Warsmiths as officers. They learn screw propulsion, steam pressure, rifled cannon, copper hulls and much more. Every dwarf ship is an armoured, smoke-belching paddle-steamer, tended with pride; each fitting carries its Warsmith's mark, and constant tinkering means almost no two ships are the same. The Dreadnought-class ironclad, a floating metal fortress, is the life's work of its commander.\n\nBecause they do not depend on the wind, dwarf battle ships rarely hold a line. They fight as independent machines, taking chances as they come.\n\n## Politics at sea\n\nFor a long time the only real dwarf fleets belonged to Golloch's empire. The Free Dwarfs in exile have since grown bolder: their ironclads rule the Low Sea of Carrog and raid into the Garric Gulf, and treaties with Basilea now let them sail the Infant Sea. That angers Golloch and pushes the dwarfs closer to civil war.\n\n## The dwarf people\n\nDwarfs stand about chest high to a human and are happiest underground. They say the first dwarf formed from the tears of the goddess of the underworld, who wept because she would have no children. Valandor the Great persuaded them to join the war against Winter, and the flood that followed drowned thousands in their holds, so they sealed their gates for ages. They have the longest memories of any people and expect oaths made a thousand years ago, drunk or sober, to be kept.\n\nToday they are split three ways: King Golloch's Abercarri Empire, the Free Dwarfs of the Halpi Mountains, and the Abyssal Dwarfs, who fell to goldlust, a curse the Father of Lies planted in all dwarfs.\n\n## In Armada\n\nDwarfs are all-rounders, with solid guns, solid boarding and quick repairs. Every ship has advanced engines, which makes them forgiving for new captains. They have no squadron and no standard large ship, but some of the most unusual support ships in the game. The berserker captain Gruffydd Egilax makes them far stronger in boarding actions.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Orcs' Bane** (Medium): 45 pts, limit 1\n- **Dreadnought** (Extra Large): 95 pts\n- **GrimmStone** (Medium): 60 pts\n- **RuneAxe** (Medium): 40 pts\n\n### Support Ships\n\n- **Dwarf Fury** (Medium): 28 pts\n- **Dwarf Thunderer** (Small): 20 pts\n- **Dwarf Hunter** (Small): 10 pts\n\n### Fliers\n\n- **Giant Mountain Raven** (Tiny): 17 pts\n- **Dwarf Airship** (Tiny): 15 pts\n\n### Captains\n\n- **Gruffydd Egilax, Berserker Lord**: +5 pts\n- **'Stonedog' Flinteye**: +3 pts\n\nGruffydd Egilax, Berserker Lord, makes a dwarf fleet much stronger in boarding actions.\n\n### Fleet upgrades\n\n- **Ironwatch Marines**: +2 pts\n- **Master Engineer**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Accurate Ordnance, Advanced Construction, Advanced Engines, Assault vessel, Engines, Flame Belchers, Headstrong, Privateer. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
     "Mantic Games website, \"Kings of War Armada: Faction Guide!\"",
-    "Mantic Companion, Armada list builder (Dwarfs)"
+    "Mantic Companion, Armada list builder (Dwarfs)",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Dwarfs\"",
+    "Mantic Games website, \"Abyssal Dwarfs Background\""
    ],
    "tag": "Launch fleet",
    "aliases": [
     "Dwarf",
-    "Free Dwarfs",
     "Ironclad"
    ]
   },
@@ -113,10 +127,12 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The Empire of Dust is the risen undead empire of the ancient Ahmunites. Its High Priests have dragged the old war-barges back up from the sea bed. The hulls are now made from the polished bones of the Mighty Dead, worked by silent crews who never tire, all to restore the glory of Nehkesharr.\n\n## The fleet at war\n\nA full Empire of Dust fleet is a dreadful sight: golden statues glinting on decks of bone, and the Jewels of Shobik crackling with power. Before battle the ships stop dead with oars raised in salute to the fallen. Then the drums start and the galleys surge forward far faster than expected. They move by wind, oar and sorcery, form old-fashioned battle lines, and once fighting begins their oared galleys turn quickly to bring short-ranged guns and magic to bear.\n\nSo far the Empire has been held inside the Infant Sea, mainly by the salamanders and partly by the Imperial Dwarfs, who have beaten back every attempt to force the Straits of Madness into Upper Mantica. But the dead have endless patience, and it is feared that one day they will launch a fleet too big for anyone to stop.\n\n## In Armada\n\nThe Empire of Dust is a shooting fleet. Its large and extra large ships carry heavy broadsides, and Balefire, lightning bolts and fire oil give it many ways to set enemies alight. Crews are a little weaker than most, though the Curse of Undeath can turn a boarding fight; only the Khopeshii should stay grappled for long. It was one of the four launch fleets.",
+   "text": "The Empire of Dust is the risen undead empire of the ancient Ahmunites. Its High Priests have dragged the old war-barges back up from the sea bed. The hulls are now made from the polished bones of the Mighty Dead, worked by silent crews who never tire, all to restore the glory of Nehkesharr.\n\n## The fall of Ahmun\n\nThe Ahmunites were once one of the mightiest empires of Pannithor until their reckless use of necromancy ruined them. In revenge, the god-kings of Ophidia and the djinn raised a sandstorm that stripped the flesh from the Ahmunite armies. No living soul remains in the empire, whose broken cities lie beyond Ophidia, between its wastes and the lands further south. Its skeletal legions are led by bitter, fading lords in the name of their god Shobik.\n\n## The fleet at war\n\nA full Empire of Dust fleet is a dreadful sight: golden statues glinting on decks of bone, and the Jewels of Shobik crackling with power. Before battle the ships stop dead with oars raised in salute to the fallen. Then the drums start and the galleys surge forward far faster than expected. They move by wind, oar and sorcery, form old-fashioned battle lines, and once fighting begins their oared galleys turn quickly to bring short-ranged guns and magic to bear.\n\nSo far the Empire has been held inside the Infant Sea, mainly by the salamanders and partly by the Imperial Dwarfs, who have beaten back every attempt to force the Straits of Madness into Upper Mantica. But the dead have endless patience, and it is feared that one day they will launch a fleet too big for anyone to stop.\n\n## In Armada\n\nThe Empire of Dust is a shooting fleet. Its large and extra large ships carry heavy broadsides, and Balefire, lightning bolts and fire oil give it many ways to set enemies alight. Crews are a little weaker than most, though the Curse of Undeath can turn a boarding fight; only the Khopeshii should stay grappled for long. It was one of the four launch fleets.",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\"",
-    "Mantic Games website, \"Kings of War Armada: Faction Guide!\""
+    "Mantic Games website, \"Kings of War Armada: Faction Guide!\"",
+    "Mantic Games website, \"Kings Of War – Empire Of Dust – Who do you Sphinx they are?\"",
+    "Mantic Games website, \"Shobik And Tell, A Closer Look At The Idol – Mantic Monday – Empire Of Dust\""
    ],
    "tag": "Launch fleet",
    "aliases": [
@@ -130,12 +146,14 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "Elves are said to have learned modern shipbuilding from the Celestians, yet they explored much of the world long before other races left their own coasts. At first they sailed for knowledge rather than power, but war was never far behind.\n\n## Elven ships\n\nElven designs have barely changed in thousands of years. In the groves behind Therennia Adar, shipwrights shape living trees into sweeping curves through song and magic, and build sleek twin-hulled ships from them. Each is a work of art with gilded, blade-shaped hulls that cut cleanly through rough water. Lateen sails let them sail fast even in light winds, and elven mages are among the best in Pannithor at bending the weather to their side. No two ships are identical, though the largest share a hull form and armament, along with parapets, arched bridges and even small living groves on deck.\n\nThe greatest is the Valandor, a triple-hulled warship grown from the Stormcaller trimarans that first won the elves half the world's oceans. Only the finest admirals command one. Its stern carries a Hall of Battle, often holding Therennian Sea Guard, plus mage towers and an eyrie for Drakon Riders. The only single-hulled elven warships are the Leafblades, shaped like the leaves of the moonwillow, the sacred tree of Therennia Adar, and crewed by sailors sworn to the Green Lady who live aboard almost like monks.\n\n## In Armada\n\nElves fight at sea as they do on land, with grace. Masters of the Waves lets them outmanoeuvre opponents. They should usually avoid boarding unless their crew is stronger, and instead sail in close, unleash a point blank broadside and slip past. Therennian Sea Guard can be added to a crew to help hold off boarders.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Pride of Adar** (Large): 66 pts, limit 1\n- **Valandor** (Extra Large): 100 pts\n- **Leafblade** (Large): 62 pts\n- **Drakon's Fury** (Medium): 32 pts\n\n### Support Ships\n\n- **Wave Dancer** (Medium): 16 pts\n- **Storm Chaser** (Small): 13 pts\n- **Argus Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Drakon Riders** (Tiny): 17 pts\n- **Cloudrunner** (Tiny): 14 pts\n\n### Captains\n\n- **Madriga**: +5 pts\n- **Stormwind Captain**: +6 pts\n\nMadriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.\n\n### Fleet upgrades\n\n- **Therennian Sea Guard**: +3 pts\n- **Green Lady's Blessing**: +3 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Elven Eyes, Fire of Retribution, Kindred Bond, Legends of Adar, Mage-sight, Masters of the waves. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "Elves are said to have learned modern shipbuilding from the Celestians, yet they explored much of the world long before other races left their own coasts. At first they sailed for knowledge rather than power, but war was never far behind.\n\n## The elven people\n\nElves were once the envy of every mortal race, but they have fallen far. Their greatest mage, Calisor Fenulian, made the Fenulian Mirror whose breaking split the Celestians, and later they unknowingly trained the necromancer Mhorgoth. Winter's flood killed half their race, and the survivors split into the Elven Kindreds. The navy belongs to the Sea Kindred, who broke from the Western Kindred when the flood took their lands and turned Therennia Adar, saved by Valandor the Great's wall, into the world's great sea power.\n\n## Elven ships\n\nElven designs have barely changed in thousands of years. In the groves behind Therennia Adar, shipwrights shape living trees into sweeping curves through song and magic, and build sleek twin-hulled ships from them. Each is a work of art with gilded, blade-shaped hulls that cut cleanly through rough water. Lateen sails let them sail fast even in light winds, and elven mages are among the best in Pannithor at bending the weather to their side. No two ships are identical, though the largest share a hull form and armament, along with parapets, arched bridges and even small living groves on deck.\n\nThe greatest is the Valandor, a triple-hulled warship grown from the Stormcaller trimarans that first won the elves half the world's oceans. Only the finest admirals command one. Its stern carries a Hall of Battle, often holding Therennian Sea Guard, plus mage towers and an eyrie for Drakon Riders. The only single-hulled elven warships are the Leafblades, shaped like the leaves of the moonwillow, the sacred tree of Therennia Adar, and crewed by sailors sworn to the Green Lady who live aboard almost like monks.\n\n## In Armada\n\nElves fight at sea as they do on land, with grace. Masters of the Waves lets them outmanoeuvre opponents. They should usually avoid boarding unless their crew is stronger, and instead sail in close, unleash a point blank broadside and slip past. Therennian Sea Guard can be added to a crew to help hold off boarders.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Pride of Adar** (Large): 66 pts, limit 1\n- **Valandor** (Extra Large): 100 pts\n- **Leafblade** (Large): 62 pts\n- **Drakon's Fury** (Medium): 32 pts\n\n### Support Ships\n\n- **Wave Dancer** (Medium): 16 pts\n- **Storm Chaser** (Small): 13 pts\n- **Argus Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Drakon Riders** (Tiny): 17 pts\n- **Cloudrunner** (Tiny): 14 pts\n\n### Captains\n\n- **Madriga**: +5 pts\n- **Stormwind Captain**: +6 pts\n\nMadriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.\n\n### Fleet upgrades\n\n- **Therennian Sea Guard**: +3 pts\n- **Green Lady's Blessing**: +3 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Elven Eyes, Fire of Retribution, Kindred Bond, Legends of Adar, Mage-sight, Masters of the waves. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
     "Mantic Games website, \"A guide to the elf fleet in Kings of War: Armada\"",
     "Mantic Games website, \"Kings of War Armada: Faction Guide!\"",
-    "Mantic Companion, Armada list builder (Elves)"
+    "Mantic Companion, Armada list builder (Elves)",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Elves\"",
+    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part One)\""
    ],
    "tag": "Seas Aflame fleet",
    "aliases": [
@@ -150,11 +168,12 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The Twilight Kin rule the Infant Sea through fear, striking by night, and old sailors avoid even speaking of them. They worship the Wicked Ones and are steeped in the corruption of the Void.\n\n## In Armada\n\nTwilight Kin ships carry little long-range firepower. They prefer to strike up close with close quarter weapons, then send Blade Dancers onto the enemy's decks. Their ships sail under a Shroud that protects them from ranging shots, and a unique upgrade lets them grapple even ships at full speed.\n\nThe Assassin is the backbone of the fleet: light on broadside guns but with a fierce bow armament, ideal just before boarding, and able to cut down an enemy's crew strength in the fight. Their named ship, the Heart Seeker, is a tougher Assassin. Twilight Kin ships are less sturdy than most, so they must be handled carefully. They were the first new fleet added after launch.",
+   "text": "The Twilight Kin rule the Infant Sea through fear, striking by night, and old sailors avoid even speaking of them. They worship the Wicked Ones and are steeped in the corruption of the Void.\n\n## The Twilight Kindred\n\nThe Twilight Kin are the Twilight Kindred of the elves, who live in the Mouth of Leith. They favour assassination and poison and dream of one day returning from the dark to conquer all elvenkind. Their war with the Eastern Kindred has turned those once-joyful nomads grim.\n\n## In Armada\n\nTwilight Kin ships carry little long-range firepower. They prefer to strike up close with close quarter weapons, then send Blade Dancers onto the enemy's decks. Their ships sail under a Shroud that protects them from ranging shots, and a unique upgrade lets them grapple even ships at full speed.\n\nThe Assassin is the backbone of the fleet: light on broadside guns but with a fierce bow armament, ideal just before boarding, and able to cut down an enemy's crew strength in the fight. Their named ship, the Heart Seeker, is a tougher Assassin. Twilight Kin ships are less sturdy than most, so they must be handled carefully. They were the first new fleet added after launch.",
    "src": [
     "Mantic Games website, \"What is Armada?\"",
     "Mantic Games website, \"A guide to the Twilight Kin in Armada\"",
-    "Mantic Games website, \"Kings of War Armada: Faction Guide!\""
+    "Mantic Games website, \"Kings of War Armada: Faction Guide!\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Elves\""
    ],
    "tag": "Seas Aflame fleet",
    "aliases": [
@@ -208,9 +227,7 @@
     "Mantic Games website, \"A Fleeting Faction Focus – Kings of War Armada\""
    ],
    "tag": "Northern fleet",
-   "aliases": [
-    "Korgaan"
-   ]
+   "aliases": []
   },
   {
    "title": "Trident Realm",
@@ -267,9 +284,13 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The Ratkin fleet is one of Armada's newer digital fleets, available to print from the Mantic Vault with beta rules in the Mantic Companion. Its rules were driven by Maciej Kulesza, a painter and tournament organiser from Poland's Armada community.",
+   "text": "The Ratkin fleet is one of Armada's newer digital fleets, available to print from the Mantic Vault with beta rules in the Mantic Companion. Its rules were driven by Maciej Kulesza, a painter and tournament organiser from Poland's Armada community.\n\n## Origins\n\nThe Ratkin, or Gnorr, were created by the Abyssal Dwarf Bharzak the Grim in Zarak, a mix of rat, dwarf, elf and goblin bred as slaves and sacrifices. The experiment ended with half of Zarak dead and hundreds of Ratkin escaping through tunnels they had dug in secret. A slave called Zruleek claimed a Wicked One spoke to him, and the Ratkin came to worship the Abyss itself. Each nest is dug seven levels deep to mirror the seven circles of the Abyss, and each clan is ruled by a Brood Mother hidden in the deepest level. They have spread to every dark corner of Pannithor, and fought a long war with the goblins in the caverns under the Halpi Mountains.",
    "src": [
-    "Mantic Games website, \"Armada Ratkin!\""
+    "Mantic Games website, \"Armada Ratkin!\"",
+    "Mantic Games website, \"Introducing Hard Plastic Ratkin from Mantic!\"",
+    "Mantic Games website, \"Ratkin Lore: After the Escape\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Abyssal Dwarfs\"",
+    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part Two)\""
    ],
    "tag": "Digital fleet (beta)",
    "aliases": [
@@ -365,7 +386,9 @@
     "Mantic Games website, \"What is Armada?\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Infant Sea"
+   ]
   },
   {
    "title": "Straits of Madness",
@@ -378,7 +401,9 @@
     "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Straits of Madness"
+   ]
   },
   {
    "title": "Low Sea of Carrog",
@@ -406,7 +431,9 @@
     "Mantic Games website, \"Armada Fleet Focus: Dwarfs\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Garric Gulf"
+   ]
   },
   {
    "title": "Frozen Sea",
@@ -419,7 +446,9 @@
     "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Frozen Sea"
+   ]
   },
   {
    "title": "Therennia Adar",
@@ -432,7 +461,9 @@
     "Mantic Games website, \"Thursday Fluff – Armada – The Elves\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Therennia Adar"
+   ]
   },
   {
    "title": "Tragar",
@@ -462,7 +493,9 @@
     "Mantic Games website, \"Who Are The Abyssal Dwarfs?\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Low Sea of Suan"
+   ]
   },
   {
    "title": "Nehkesharr",
@@ -475,7 +508,9 @@
     "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Nehkesharr"
+   ]
   },
   {
    "title": "Shining Ones",
@@ -488,7 +523,9 @@
     "Mantic Games website, \"Armada Fleet Focus: Basileans\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Shining Ones"
+   ]
   },
   {
    "title": "Wicked Ones",
@@ -501,7 +538,9 @@
     "Mantic Games website, \"A guide to the Twilight Kin in Armada\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Wicked Ones"
+   ]
   },
   {
    "title": "Dark Smith",
@@ -514,7 +553,9 @@
     "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Dark Smith"
+   ]
   },
   {
    "title": "Kyron",
@@ -527,7 +568,9 @@
     "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Kyron"
+   ]
   },
   {
    "title": "Golloch",
@@ -540,7 +583,9 @@
     "Mantic Games website, \"Armada Fleet Focus: Dwarfs\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Golloch"
+   ]
   },
   {
    "title": "Gruffydd Egilax",
@@ -553,7 +598,9 @@
     "Mantic Games website, \"Kings of War Armada: Faction Guide!\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Gruffydd Egilax"
+   ]
   },
   {
    "title": "Firebrand",
@@ -566,7 +613,9 @@
     "Mantic Games website, \"A guide to the Salamander fleet in Kings of War: Armada\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Firebrand"
+   ]
   },
   {
    "title": "Morgoth",
@@ -574,12 +623,18 @@
    "kind": "person",
    "ew": null,
    "dz": null,
-   "text": "A dark figure whose rumoured return some sailors blame for the rise of ghost fleets.",
+   "text": "Mhorgoth the Faceless is the greatest necromancer of all time, usually called Morgoth by sailors. He was a human trained in magic by the elves in the Twilight Glade, though nobody knows who taught him necromancy. When his masters found out, they hunted him across the world. About to be executed, he drained all life within a mile, his face melted away, and he vanished. Two hundred years later he has returned, raising armies of tormented souls, and some sailors blame his return for the rise of ghost fleets.",
    "src": [
-    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\""
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Undead\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Elves\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Mhorgoth",
+    "Mhorgoth the Faceless",
+    "Mhgorth"
+   ]
   },
   {
    "title": "Green Lady",
@@ -587,12 +642,15 @@
    "kind": "person",
    "ew": null,
    "dz": null,
-   "text": "A power to whom the crews of the elven Leafblade ships swear their oaths, sharing a bond with the Fey.",
+   "text": "The Green Lady is the Celestian who tried to stay whole when the Fenulian Mirror shattered. She bound herself to the spirits of trees and earth, then merged with both halves of another Celestian, Liliana, to become a threefold being, part Shining, part Wicked and part Celestian. She seeks balance: when evil rises her Shining side leads the forces of nature against it, and when good grows too strong her Wicked side turns on the noble races. She cannot see into cities or the Abyss, so she relies on the Druids. Her favourite avatar lives in the Forest of Galahir.\n\nAt sea, the crews of the elven Leafblade ships swear their oaths to her, sharing a bond with the Fey, and elf ships can carry the Green Lady's Blessing.",
    "src": [
-    "Mantic Games website, \"Thursday Fluff – Armada – The Elves\""
+    "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Forces of Nature\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Green Lady"
+   ]
   },
   {
    "title": "God War",
@@ -605,7 +663,9 @@
     "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "God War"
+   ]
   },
   {
    "title": "Halpi's Rift",
@@ -619,7 +679,9 @@
     "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\""
    ],
    "tag": "",
-   "aliases": []
+   "aliases": [
+    "Halpi's Rift"
+   ]
   },
   {
    "title": "Dictator",
@@ -2272,6 +2334,1306 @@
     "arcs": {},
     "fac": "Elves",
     "c": "#6fcf8e"
+   }
+  },
+  {
+   "title": "Humans",
+   "slug": "humans",
+   "kind": "species",
+   "aliases": [
+    "Humans",
+    "Human"
+   ],
+   "text": "Humans are the most widespread people of Pannithor, though their greatest age is long past. The old Republic of Primovantor was the great realm of men until Winter's flood at the end of the Age of Ice created the Infant Sea and drowned most of it. Its survivors and heirs now live in many separate realms that rarely agree with one another.\n\n## Kingdoms of men\n\nBasilea grew from the City of the Golden Horn and the eastern provinces of Primovantor, which survived the flood. It insists it is Primovantor's only true heir and is the largest human nation in the world, with the biggest cities, the richest princes and the most magical colleges anywhere. To its west and north lie the Successor Kingdoms and the Young Kingdoms, which resent Basilea's attempts to bend them to its will. Further away is the League of Rhordia, whose people trade with the halfling Shires.\n\nSouth of the Infant Sea, Ophidia was founded by refugees fleeing the Ahmunite Empire. It is the only civilised land where necromancy is openly practised, ruled by god-like kings who claim to use the art only on the willing and only when they must. The Ahmunites were themselves a human empire before their own meddling with necromancy destroyed them and raised them again as the Empire of Dust.\n\n## In the old stories\n\nHumans are at the heart of several of Pannithor's oldest tales. Elinathora, the woman whose death shattered the Fenulian Mirror, was the daughter of a human envoy to the elves. The necromancer Mhorgoth the Faceless was a human pupil of the elves who turned on his teachers.",
+   "src": [
+    "Mantic Games website, \"Who are the Basileans?\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Undead\"",
+    "Mantic Games website, \"Kings Of War – Empire Of Dust – Who do you Sphinx they are?\"",
+    "Mantic Games website, \"Kings of War – Halfling lore and background\"",
+    "Mantic Games website, \"Thursday Fluff – Kings Of War – The Fenulian Mirror\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Elohi",
+   "slug": "elohi",
+   "kind": "species",
+   "aliases": [
+    "Elohi",
+    "Ur-Elohi"
+   ],
+   "text": "The Elohi are angelic beings who serve the Shining Ones. They appear as beautiful winged humans clad in golden armour. In war they are close to unstoppable, each worth many dozens of men, yet away from battle they are merciful and kind.\n\nThe Shining Ones rarely show themselves, so they send the Elohi to help Basilea when the need is great. Elohi fly above the Hegemony's armies, singing battle hymns alongside the holy warriors below, and the greater Ur-Elohi both advise and fight beside Basilean commanders. Named Elohi such as Jullius lead their kind in Kings of War, and Samacris is called the Mother of Phoenixes.\n\n## At sea\n\nElohi also fly above Basilean fleets, their hymns stirring the faithful and frightening the wicked. One of Basilea's medium warships, the Basilean Elohi, is named after them.",
+   "src": [
+    "Mantic Games website, \"Who are the Basileans?\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"",
+    "Mantic Games website, \"Fracture Army Focus: Basilea\"",
+    "Mantic Games website, \"Armada Fleet Focus: Basileans\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Ogres",
+   "slug": "ogres",
+   "kind": "species",
+   "aliases": [
+    "Ogres",
+    "Ogre"
+   ],
+   "text": "Nobody knows where the ogres came from, and the ogres themselves do not care. Their size and strength recall the orcs, but their speech and culture are as sophisticated as any of the noble races. They keep their history in spoken stories rather than books, and value what is useful now, such as how to fight, hunt or find work, over old legends or the doings of gods. If they believe in any god, they keep it to themselves.\n\n## The steppe tribes\n\nOgres live in tribes on the frozen Mammoth Steppe, from small family groups to hordes of several hundred. They have no cities, no capital and no overall leader. Tribes wander the plains on their own paths, meeting rarely except at their yearly gathering, called the Thing. Day to day they are calm, family-minded and slow to anger, and they only fight each other for pay or for sport.\n\n## Mercenaries\n\nOgres are the mercenary race of every civilised land. They will listen to any side and fight for whoever pays, including orcs, Abyssal Dwarfs and even the Abyss, and may face last week's employer next week. Their captains often speak dozens of languages, from the musical tongue of Therennia Adar to the blunt speech of Golloch's dwarfs, and they seem to have a born feel for tactics. In battle they swing two-handed weapons a man could barely lift, and some carry crossbows or cannon the size of artillery, built for them by dwarf craftsmen.\n\nThe Northern Alliance hires ogre mercenaries, who helped defend the building of Chill. In Armada, every fleet can take Ogre Mercenaries as a ship upgrade.",
+   "src": [
+    "Mantic Games website, \"Ogre background and lore in Kings of War\"",
+    "Mantic Games website, \"Winterlands and Chill – Northern Alliance Lore\"",
+    "Mantic Companion, Armada list builder (Abyssal Dwarfs, Basileans, Dwarfs, Elves)"
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Halflings",
+   "slug": "halflings",
+   "kind": "species",
+   "aliases": [
+    "Halflings",
+    "Halfling",
+    "Shirefolk"
+   ],
+   "text": "Halflings are shorter than humans, elves or even dwarfs, though not usually by half. They do not use the name themselves: in their eyes they are the right size and everyone else is too big. They call themselves the People, those in the Shires call themselves Shirefolk, and those who settled in and around the elven city of Ej call themselves the People of Ej.\n\n## Wanderers\n\nThe first detailed record of halflings comes from a dwarf chronicler, Naprastor, who wrote in the year 927 of odd folk camped at the edge of a hold's grazing land in the Mountains of Abkhazla. Halflings usually avoided trouble, but fought so fiercely when cornered that one human record called them the Wolverine People. In the second millennium after the God War they took up the wheel and writing, learned from the elves, and earned a name as quick learners and tinkerers, though their wandering life meant they traded for most of their metal.\n\n## The Shires\n\nIn 2180 the clan leader Bron Abbet gathered many families on the Ardovikian Plain, north and west of the young League of Rhordia, and declared his clan would stop wandering. Abbetshire was founded, with its chief town Yangmere, meaning Laketown in tinker-tongue. After a dozen years without disaster many more halflings came, and four more shires followed: Tanshire, Daleshire, Southshire and Hoddingshire, together about sixty miles across. The halflings were ruthless in pushing out the humans and creatures already living there.\n\nThe Shires are farmland above all, with mild seasons and harvests so good that scholars suspect sorcery, though even the arch-mages of the Euhedral Library cannot explain it. The surplus is traded to neighbouring humans, especially the League of Rhordia. Once settled, the halflings could no longer simply flee from danger, so they built defences and armies. Archery has always been a favourite halfling pastime.",
+   "src": [
+    "Mantic Games website, \"Kings of War – Halfling lore and background\"",
+    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part Two)\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Goblins",
+   "slug": "goblins",
+   "kind": "species",
+   "aliases": [
+    "Goblins",
+    "Goblin",
+    "Goblin Gadjits"
+   ],
+   "text": "Goblins, like orcs, were made by Garkan, and he is said to count them among his best work.\n\n## Shipwrights of the orcs\n\nThe orc navy exists only because of goblins. Goblin Gadjits design every orc ship, and crowds of bullied goblin workers build them from whatever can be found or captured, so no two are alike.\n\n## Wars and slavery\n\nThe Abyssal Dwarfs use goblins as slaves alongside orcs. Deep beneath the Halpi Mountains, in caverns the dwarfs had long forgotten, goblins fought a huge war with the Ratkin for control of the tunnels, a war nobody above knew about until Dravak Dalken's diggers broke into it. Orcs and goblins of Iceblood Fjord also raided the Northern Alliance for years while Chill was being built.",
+   "src": [
+    "Mantic Games website, \"Who are the Riftforged orcs?\"",
+    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part Two)\"",
+    "Mantic Games website, \"Get ready for the Halpi’s Rift Kings of War Campaign\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Abyssal Dwarfs\"",
+    "Mantic Games website, \"Winterlands and Chill – Northern Alliance Lore\"",
+    "Mantic Games website, \"Armada Fleet Focus: Orcs\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Riftforged orcs",
+   "slug": "riftforged-orcs",
+   "kind": "species",
+   "aliases": [
+    "Riftforged orcs",
+    "Riftforged Orcs",
+    "Riftforged"
+   ],
+   "text": "The Riftforged orcs are a new breed of orc made in the Abyss. When Dravak Dalken opened the rift beneath the Halpi Mountains, the Southern Rift and the Abyss were for a moment joined. Oskan saw his chance and called on Garkan, maker of the orcs and goblins, who harnessed the unnatural storms raging above to power the flesh forges of the Abyss's Fourth Circle.\n\nFrom the fallen of the battle for Halpi's Rift Garkan made orcs animated by storm and soaked in the energy of the Nexus. They have cracked green-grey skin, are broader and more muscular than other orcs, and are far more cunning and disciplined. Crackling energy plays around them and grows stronger the more of them gather, fed by their battle rage.\n\nFor a year and a day Garkan worked his forges, raising legions of heavily armoured warriors led by the Stormbringers. They carry heavy hammers and spiked shields fitted with lightning devices. Their first wars were fought inside the Abyss itself against demons who saw them as intruders. There death is not final, so each fallen orc rose again, stronger and more skilled. After many such campaigns they are ready to march out into Pannithor.",
+   "src": [
+    "Mantic Games website, \"Who are the Riftforged orcs?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Celestians",
+   "slug": "celestians",
+   "kind": "species",
+   "aliases": [
+    "Celestians",
+    "Celestian"
+   ],
+   "text": "The Celestians were beings of enormous power who were not born of Pannithor. Little is known of their origin. Some think they were the last of an ancient civilisation from a distant star, some that they came from another dimension, and some that the elves' meddling with forces they did not understand pulled them back from the future.\n\nThey first shared the realm of the elves, then spread their attention across the world, drawing in humans and, last of all, the suspicious dwarfs. The elves are said to have learned shipbuilding from them.\n\n## The Sundering\n\nThe Fenulian Mirror, made by Calisor Fenulian at the prompting of the young Celestian Oskan, was secretly tied to the Celestians' own power. When it was shattered, many Celestians were destroyed outright and most of the rest were torn into two beings: a noble aspect and a wicked one. These became the Shining Ones and the Wicked Ones, and their struggle was the God War. The Green Lady alone tried to stay whole.\n\n## Remembered today\n\nBasilea still keeps seventy-five monuments to the old Celestians, though they are more tombs than temples.",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss: First Teaser and Lore\"",
+    "Mantic Games website, \"Thursday Fluff – Kings Of War – The Fenulian Mirror\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Forces of Nature\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"",
+    "Mantic Games website, \"Who are the Basileans?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Abyssals",
+   "slug": "abyssals",
+   "kind": "species",
+   "aliases": [
+    "Abyssals",
+    "Archfiends",
+    "Lord of Lies"
+   ],
+   "text": "The Abyssals are the demons of the Abyss, immortal servants of Oskan, the Father of Lies. They are evil made flesh, emanations of their lord's mind, and they live deep in the smoke-filled chasm, lit by red fires.\n\nThey are ranked in a strict hierarchy that twists the order of the Shining Ones' heavenly hosts. Each is tied to one of the circles of the Abyss. The deeper circles are bigger and more crowded but weaker, being further from the gaze of the Wicked Ones. Highest are the Archfiends, and greatest of them is the Lord of Lies, an avatar through which Oskan can walk the mortal world for a time as a vast winged demon of fire in soul-forged armour.\n\nWhen the stars align and the Wicked Ones grow strong, Abyssals march out as the Forces of the Abyss: cackling devils beside muscled brutes. Since Halpi's Rift opened, Abyssal incursions have also come up from below the sea.",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss: First Teaser and Lore\"",
+    "Mantic Games website, \"Who are the Riftforged orcs?\"",
+    "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Nightstalkers",
+   "slug": "nightstalkers",
+   "kind": "species",
+   "aliases": [
+    "Nightstalkers",
+    "Nightstalker",
+    "Conclave of Heaven"
+   ],
+   "text": "The Nightstalkers were once elves of a group called the Conclave of Heaven. The Celestian Oskan taught them to travel the paths between worlds, and they became obsessed with drifting through the cosmic ether. When the Fenulian Mirror was shattered, the souls of those out travelling the ways were trapped there and twisted into monsters.\n\nNightstalkers feed on nightmares and on emotions such as fear, hatred and pride. Different peoples see them in different shapes depending on their own fears. Among their kinds are Banshees, the shattered spirits of an elven mage-queen; Shades, made of Phantoms fused together; Phantoms themselves, hooded floating bodies with screaming skulls; the scythe-armed Reapers; zombie-like Scarecrows that are always right behind the dreamer; Butchers, part ogre, golem and squid; the psychic Mind Screech; and Horrors, once a delegation of dwarf Stone Priests visiting the elven magic schools when disaster struck.",
+   "src": [
+    "Mantic Games website, \"Kings of War: Vanguard – Who are the Nightstalkers?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Undead",
+   "slug": "undead",
+   "kind": "species",
+   "aliases": [
+    "Undead"
+   ],
+   "text": "The undead are souls dragged back into dead bodies by necromancy. Nobody knows where the art began. Some mages say a Wicked One made it during the God War, others that it is older than the Celestians, though saying so earns hard looks.\n\nNecromancy pulls a soul out of the aether and forces it into an empty body, where it must watch everything the body does for the necromancer. Even when the body is destroyed, the soul often cannot go back to the aether and stays trapped in torment. Many questing paladins have made it their task to put such souls to rest.\n\n## Undead peoples\n\nOphidia is the only civilised land that allows necromancy openly. Vampires may have begun there, and some sages believe ghouls did too. The Ahmunite Empire destroyed itself with necromancy and now marches again as the Empire of Dust, its skeletal legions led by fading lords. Mhorgoth the Faceless, the greatest necromancer of all, has returned after two centuries in hiding, and armies of tormented souls rise at his command.\n\n## At sea\n\nGhost ships were once rare, but since Halpi's Rift opened the dead no longer rest easily, and whole ghost fleets now sail. The Empire of Dust has raised its ancient war-barges from the sea bed, rebuilt from the bones of the dead and crewed by tireless dead sailors.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Undead\"",
+    "Mantic Games website, \"Kings Of War – Empire Of Dust – Who do you Sphinx they are?\"",
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Vampires",
+   "slug": "vampires",
+   "kind": "species",
+   "aliases": [
+    "Vampires",
+    "Vampire"
+   ],
+   "text": "Vampires are undead with an endless thirst for blood. They may first have been made in Ophidia during experiments in eternal life, but they are now found among every race and in every land, and their powers vary as much as their homelands. Some can be destroyed simply by burning the body; others survive and move into a nearby corpse. Some cannot cross running water and others flee from sunlight. Over the centuries their thirst drives most of them mad, but those who stay sane nearly always become powerful necromancers.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Undead\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Hemicyons",
+   "slug": "hemicyons",
+   "kind": "species",
+   "aliases": [
+    "Hemicyons",
+    "Hemicyon"
+   ],
+   "text": "The hemicyons are dog-headed humanoids made by dark magic, and they now rule the Xirkaali Empire in the far east of Pannithor. They were first bred as slaves by the serpentine uraeus in the deserts of Ophidia.\n\nWhen the uraeus tried to trick the Ahmunite Empire into war with the elves, elven spies stirred up the hemicyons, and their revolt came at the same time as a human invasion that crushed the uraeus. The hemicyons fled north to Lake Mirkaali and founded Kaali, a land of open cities, animist magic and rule by vote. The Celestian Kyron found Kaali and kept it secret, but after the Mirror shattered his dark aspect betrayed it to Ba'el, whose demons fed on the hemicyons' own magic. The survivors were enslaved by the Dark Smith and made to breed monstrous war-beasts until Kyron's brave aspect, helped by the twins Arlan and Indra, freed them in the caverns of Feralyss.\n\nThe hemicyons then went east, were betrayed by King Shang-lo of Yao, and rebuilt themselves into tribes, clans and hordes under a Khatun. Over centuries they conquered the five kingdoms of Xiryan and founded the Xirkaali Empire.",
+   "src": [
+    "Mantic Games website, \"Xirkaali Empire: Introduction and Pre-Orders\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Uraeus",
+   "slug": "uraeus",
+   "kind": "species",
+   "aliases": [
+    "Uraeus"
+   ],
+   "text": "The uraeus are a serpentine people of the Ophidian deserts. They created the hemicyons as slaves and once tried to manipulate the Ahmunite Empire into war with the elves. That plot led to the hemicyon revolt, and a human invasion crushed the uraeus. Long afterwards a disguised uraeus slipped into a diplomatic mission to the Xirkaali Empire and was publicly executed by Khatun Temulun.",
+   "src": [
+    "Mantic Games website, \"Xirkaali Empire: Introduction and Pre-Orders\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Naiads",
+   "slug": "naiads",
+   "kind": "species",
+   "aliases": [
+    "Naiads",
+    "Naiad"
+   ],
+   "text": "Naiads are water spirits of Pannithor's seas, lakes and streams. Most live in Ilythish, the smallest and most beautiful of the Trident Realm's kingdoms, full of bright reefs and glowing sea life. They are often thought vain, and they live long, gentle lives full of light and laughter.\n\nThey also have a dark secret: a taste for killing and cruelty beyond that of their placoderm kin. Parties of naiads go to the surface to lure sailors, fishermen and coast-dwellers down to Ilythish, and their coral grows over heaps of treasure, wrecked ships and picked-clean bones. Naiads also slip from their streams to fight for the Green Lady when she calls.",
+   "src": [
+    "Mantic Games website, \"Who are the Trident Realm?\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Forces of Nature\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Thuul",
+   "slug": "thuul",
+   "kind": "species",
+   "aliases": [
+    "Thuul"
+   ],
+   "text": "The thuul are the sorcerer-priests of the Trident Realm. Their elders live in Myrr'Uulis, capital of Myrrhimm, and their priests learn the mysteries of the Great Deep from the moment they hatch. In battle their chanting calls up storms and draws monsters from the surf.",
+   "src": [
+    "Mantic Games website, \"Who are the Trident Realm?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Gigas",
+   "slug": "gigas",
+   "kind": "species",
+   "aliases": [
+    "Gigas"
+   ],
+   "text": "The gigas are large, powerful crustaceans who guard Myrr'Uulis, the temple-city of the Trident Realm, scuttling endlessly over the sea bed on watch for intruders.",
+   "src": [
+    "Mantic Games website, \"Who are the Trident Realm?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Placoderms",
+   "slug": "placoderms",
+   "kind": "species",
+   "aliases": [
+    "Placoderms",
+    "Placoderm"
+   ],
+   "text": "Placoderms are the armoured warriors of the Trident Realm. The living forts of the placoderm army and their constant patrols guard the great city of Yth'Medu in Medu'Syth.",
+   "src": [
+    "Mantic Games website, \"Who are the Trident Realm?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Snow trolls",
+   "slug": "snow-trolls",
+   "kind": "species",
+   "aliases": [
+    "Snow trolls",
+    "Snow troll",
+    "snow trolls"
+   ],
+   "text": "Snow trolls are huge trolls of the frozen north who fight for the Northern Alliance. They did most of the heavy building work on the Alliance's first settlements until orc and goblin raids forced them to join the ogre mercenaries on the defences. During the great retreat to Chill, scores of trolls died holding back a goblin attack in the night. At sea, snow trolls are among the boarders who do much of a northern ship's fighting.",
+   "src": [
+    "Mantic Games website, \"Winterlands and Chill – Northern Alliance Lore\"",
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Elementals",
+   "slug": "elementals",
+   "kind": "species",
+   "aliases": [
+    "Elementals"
+   ],
+   "text": "Elementals are spirits of fire, earth, air and water that answer the Green Lady. When the Abyss grows strong her Shining aspect sends them out to strike at the threat, alongside naiads, centaurs, hydras, salamanders and even walking trees.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Forces of Nature\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Phoenixes",
+   "slug": "phoenixes",
+   "kind": "species",
+   "aliases": [
+    "Phoenixes"
+   ],
+   "text": "The phoenixes are fiery birds that serve Basilea. Seventeen of them patrol the Hegemony's skies, and they fight beside its armies. Samacris is known as the Mother of Phoenixes. A Basilean fleet can also send a phoenix into the air as a flier, the Basilean Phoenix.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"",
+    "Mantic Games website, \"Fracture Army Focus: Basilea\"",
+    "Mantic Companion, Armada list builder (Basileans)"
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Obsidian Golems",
+   "slug": "obsidian-golems",
+   "kind": "species",
+   "aliases": [
+    "Obsidian Golems",
+    "Golems",
+    "Infernok"
+   ],
+   "text": "Obsidian golems are magical constructs that the Abyssal Dwarfs conjure to fight beside them, standing in unbreakable lines. In any Abyssal Dwarf army, the dwarfs are outnumbered by their slaves and constructs. The experiment that created the Ratkin ended with one crazed ironcaster sharing the body of a golem. The most famous golem today is Infernok, the alter ego of the ironcaster Dravak Dalken, whose divided soul is the source of his power. Infernok led the charge that won the war in the deep tunnels beneath the Halpi Mountains.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Abyssal Dwarfs\"",
+    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part Two)\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Djinn",
+   "slug": "djinn",
+   "kind": "species",
+   "aliases": [
+    "Djinn"
+   ],
+   "text": "The djinn are spiteful demonic spirits. In revenge for the Ahmunites' necromancy, the god-kings of Ophidia summoned the most powerful of them, and together they raised a sandstorm that flayed the Ahmunite armies to the bone and drove them back into the wastes.",
+   "src": [
+    "Mantic Games website, \"Kings Of War – Empire Of Dust – Who do you Sphinx they are?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Beastmen",
+   "slug": "beastmen",
+   "kind": "species",
+   "aliases": [
+    "Beastmen",
+    "Herd"
+   ],
+   "text": "Beastmen are among the creatures twisted during the God War, when Kyron's dark aspect, the Dark Smith, reshaped the beasts of land and sky. The Neriticans of the Trident Realm, who suffered the same fate at sea, feel closest to them of all the land races, and the Herd is one of the Trident Realm's main allies.",
+   "src": [
+    "Mantic Games website, \"Who are the Trident Realm?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Free Dwarfs",
+   "slug": "free-dwarfs",
+   "kind": "group",
+   "aliases": [
+    "Free Dwarfs",
+    "Freeholds",
+    "Freehold Dwarfs"
+   ],
+   "text": "The Free Dwarfs are the dwarfs who owe nothing to King Golloch. Their Freeholds lay under the Halpi Mountains, between the Abyss to the north and Golloch's Abercarri Empire to the south, and they spent long ages at war with the Abyssal Dwarfs.\n\nThey meet the Imperial Dwarfs only at Culloch Mor, a tree-covered rock in the middle of the Great Cataract, reached by ferries hauled on a great chain, with an altar of unknown origin at its heart. They always feared that Golloch would one day turn north towards them.\n\nDuring the Edge of the Abyss campaign the Abyssal Dwarfs drove them out of the Halpi Mountains, and they had to ask Golloch for help. At sea they have grown bolder: their ironclads rule the Low Sea of Carrog, raid into the Garric Gulf and, by treaty with Basilea, sail the Infant Sea, which brings the dwarfs closer to civil war.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Dwarfs\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Abyssal Dwarfs\"",
+    "Mantic Games website, \"Get ready for the Halpi’s Rift Kings of War Campaign\"",
+    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part Two)\"",
+    "Mantic Games website, \"Armada Fleet Focus: Dwarfs\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Abercarri Empire",
+   "slug": "abercarri-empire",
+   "kind": "group",
+   "aliases": [
+    "Abercarri Empire",
+    "Abercarr",
+    "Abercarri",
+    "Imperial Dwarfs"
+   ],
+   "text": "The Abercarri Empire is the realm of King Golloch's Imperial Dwarfs. After Winter's flood drowned thousands in their holds, the dwarfs sealed their gates and turned their backs on the world. Under Golloch's long rule they have come out again, with ironclad warriors marching in step and Warsmiths leading fire-breathing iron machines, and have taken large lands from the surface peoples, forcing their states to submit.\n\nThat ambition set the empire against Basilea, its northern neighbour. Dwarf masons once built Basilea's southern cities, but now the two quarrel over Difetth, the old dwarf capital that Basilea holds, and over Basilea's ports, which are the dwarfs' only trade route to the rest of the world. Golloch is said to have sworn, drunk, to take the City of the Golden Horn and tear down its gods, and to a dwarf an oath is an oath. The druids of the Green Lady also watch his conquests with worry.\n\n## At sea\n\nFor a long time Golloch's fleets were the only true dwarf navy. With the salamanders, the Imperial Dwarfs have stopped every attempt by the Empire of Dust to force the Straits of Madness.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Dwarfs\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Forces of Nature\"",
+    "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Sisterhood",
+   "slug": "sisterhood",
+   "kind": "group",
+   "aliases": [
+    "Sisterhood",
+    "Basilean Sisterhood"
+   ],
+   "text": "The Sisterhood is Basilea's order of warrior nuns. Many orders of the Sisterhood guard the Hegemony's borders, and purity, courage and strength are their watchwords. Sisters fight on foot, or ride as fast light cavalry on war panthers and in panther-drawn chariots. Sisterhood warriors, paladin orders, common soldiers and priests all fight to defend the light, but they do not always agree on how.",
+   "src": [
+    "Mantic Games website, \"Who are the Basileans?\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"",
+    "Mantic Games website, \"Fracture Army Focus: Basilea\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Paladins",
+   "slug": "paladins",
+   "kind": "group",
+   "aliases": [
+    "Paladins",
+    "Paladin orders"
+   ],
+   "text": "The Paladins are Basilea's holy knights. They give their whole lives to battle and prayer and take on hard quests to prove their purity to the Shining Ones. They fight on foot or on great warhorses as the elite of Basilean armies, led by High Paladins, and many go questing to put to rest the trapped souls left behind by necromancy.",
+   "src": [
+    "Mantic Games website, \"Who are the Basileans?\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Undead\"",
+    "Mantic Games website, \"Fracture Army Focus: Basilea\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Druids",
+   "slug": "druids",
+   "kind": "group",
+   "aliases": [
+    "Druids",
+    "Druid Elders"
+   ],
+   "text": "The Druids are the mortal servants of the Green Lady. She once ensnared a man, taught him the secrets of the shrouded wood and made him swear to give up violence; others followed, and the order was born. Druids roam the land looking for threats to the balance of the world, going where the Green Lady cannot see, such as into cities. A conclave of Druid Elders in the Forest of Galahir decides whether a threat is worth acting on, and lately they have watched the spread of Golloch's Abercarri Empire with alarm.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Forces of Nature\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Warsmiths",
+   "slug": "warsmiths",
+   "kind": "group",
+   "aliases": [
+    "Warsmiths",
+    "Warsmith"
+   ],
+   "text": "Warsmiths are the master engineers of the dwarfs. On land they lead iron machines that belch fire and spit shot. At sea most dwarf ships are commanded by Warsmiths who have spent their lives on naval engineering, with apprentice Warsmiths as officers. They learn screw propulsion, steam pressure, rifled cannon, copper hulls and more, and every fitting on a dwarf ship carries its maker's mark.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Dwarfs\"",
+    "Mantic Games website, \"Armada Fleet Focus: Dwarfs\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Ironcasters",
+   "slug": "ironcasters",
+   "kind": "group",
+   "aliases": [
+    "Ironcasters",
+    "Ironcaster",
+    "Iron-casters"
+   ],
+   "text": "Ironcasters are the sorcerers of the Abyssal Dwarfs and the backbone of their armies. A cabal of ironcasters was given the task of clearing the last Free Dwarfs from the Halpi Mountains, and the greatest of them, Dravak Dalken, dug deeper still, found the Nexus of Power and opened Halpi's Rift. In Armada, an Abyssal Dwarf ship can carry an Ironcaster as an upgrade.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Abyssal Dwarfs\"",
+    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part Two)\"",
+    "Mantic Games website, \"Get ready for the Halpi’s Rift Kings of War Campaign\"",
+    "Mantic Companion, Armada list builder (Abyssal Dwarfs)"
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Ironwatch",
+   "slug": "ironwatch",
+   "kind": "group",
+   "aliases": [
+    "Ironwatch",
+    "Ironwatch Marines"
+   ],
+   "text": "The Ironwatch are dwarf soldiers armed with crossbows and rifles, who cover the slow advance of a dwarf army or hold its defensive line. At sea, a dwarf ship can take Ironwatch Marines as an upgrade.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Dwarfs\"",
+    "Mantic Companion, Armada list builder (Dwarfs)"
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Immortal Guard",
+   "slug": "immortal-guard",
+   "kind": "group",
+   "aliases": [
+    "Immortal Guard"
+   ],
+   "text": "The Immortal Guard are among the core troops of an Abyssal Dwarf army, alongside Blacksouls and Decimators, forming the stubborn battle line typical of dwarfs. At sea, an Abyssal Dwarf ship can take the Immortal Guard as an upgrade.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Abyssal Dwarfs\"",
+    "Mantic Companion, Armada list builder (Abyssal Dwarfs)"
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Therennian Sea Guard",
+   "slug": "therennian-sea-guard",
+   "kind": "group",
+   "aliases": [
+    "Therennian Sea Guard",
+    "Sea Guard"
+   ],
+   "text": "The Therennian Sea Guard are elite elven marines from Therennia Adar. They are often stationed in the Hall of Battle at the stern of a Valandor, and an elf ship can add them to its crew to help hold off boarders.",
+   "src": [
+    "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
+    "Mantic Games website, \"A guide to the elf fleet in Kings of War: Armada\"",
+    "Mantic Companion, Armada list builder (Elves)"
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Elven Kindreds",
+   "slug": "elven-kindreds",
+   "kind": "group",
+   "aliases": [
+    "Kindreds",
+    "Northern Kindred",
+    "Dragon Kindred",
+    "Eastern Kindred",
+    "Southern Kindred",
+    "Ice Kindred",
+    "Western Kindred",
+    "Sylvan Kindred",
+    "Twilight Kindred"
+   ],
+   "text": "Winter's flood killed half of all elves in an instant. The survivors split into several Kindreds, each with its own customs and grudges. Only in their sacred city of Ileuthar do they meet as one: every Kindred is welcome there, no blade may be drawn and no spell cast.\n\n## The Kindreds\n\n- **Northern Kindred**: claims to be the strongest. Mage-Queen Laraentha, figurehead of all elves, is one of them, and their lands hold the Twilight Glades and the capital Ileuthar.\n- **Sea Kindred**: broke from the Western Kindred when the flood took their lands. They now have the finest navy in Mantica and carry elven trade around the world. Therennia Adar, saved from the flood behind Valandor's wall, became the great sea power of the old Western Kindred.\n- **Dragon Kindred**: keep the last gift of Calisor Fenulian, friendship with dragons. Only they may bond with a dragon, which gives them power far beyond their numbers.\n- **Twilight Kindred**: the cruel elves of the Mouth of Leith, who favour assassination and poison and hope one day to conquer all elvenkind. At sea they are the Twilight Kin.\n- **Eastern Kindred**: nomads of the eastern savannas, once the finest artists and musicians in Mantica, now hardened by war with the Twilight Kindred.\n- **Southern Kindred**: hold out in crumbling towers against the spreading Ophidian desert, guarding great libraries they will share with no one.\n- **Ice Kindred**: hide in the Bitter Lands behind a frozen gate that only their King Tyris can open. His exiled son Talannar founded Chill and leads the Northern Alliance.\n- **Sylvan Kindred**: not a true Kindred, but elves sworn to the Green Lady in her Shining aspect, who believe elves first came from the forests. Many are close to Mage-Queen Laraentha.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Elves\"",
+    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part One)\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Forces of Nature\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "League of Rhordia",
+   "slug": "league-of-rhordia",
+   "kind": "group",
+   "aliases": [
+    "League of Rhordia",
+    "Rhordia"
+   ],
+   "text": "The League of Rhordia is a human realm. It was newly founded in 2180, when the halflings settled the Ardovikian Plain to its north and west, and it became the Shires' main trading partner for their surplus food.",
+   "src": [
+    "Mantic Games website, \"Kings of War – Halfling lore and background\"",
+    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part Two)\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Xirkaali Empire",
+   "slug": "xirkaali-empire",
+   "kind": "group",
+   "aliases": [
+    "Xirkaali Empire",
+    "Xirkaali"
+   ],
+   "text": "The Xirkaali Empire lies in the far east of Pannithor, ruled by the dog-headed hemicyons. It formed when the hemicyons, organised into tribes, clans and hordes under a Khatun, conquered the five Yan kingdoms of Xiryan after the oni of Blight weakened them. Its people revere stone, bone, wood and above all steel, and their gods, Sidurgu and Sokhatai, the Four-Who-Are-Two, forbid magic. Sorcerers are hunted and turned into arcane dampeners and controlled weapons.\n\nThe empire grew through alliances with dwarfs, vanaras, ogres and even some orc tribes, and survived Winter's War untouched. When Halpi's Rift sent magical shockwaves east, Khatun Temulun asked the gods, who ruled that only the Xirkaali had the discipline to contain such power. Four great armies, each named after a divine beast, marched west, not to conquer but, as they see it, to protect the world.",
+   "src": [
+    "Mantic Games website, \"Xirkaali Empire: Introduction and Pre-Orders\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Stormbringers",
+   "slug": "stormbringers",
+   "kind": "group",
+   "aliases": [
+    "Stormbringers"
+   ],
+   "text": "The Stormbringers are the warmongering commanders of the Riftforged orcs. Garkan gave them leave to take revenge on the demons who attacked his new orcs inside the Abyss, and they led the Riftforged through campaign after campaign there.",
+   "src": [
+    "Mantic Games website, \"Who are the Riftforged orcs?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Fenulian Mirror",
+   "slug": "fenulian-mirror",
+   "kind": "item",
+   "aliases": [
+    "Fenulian Mirror",
+    "the Mirror"
+   ],
+   "text": "The Fenulian Mirror was the artefact whose breaking split the Celestians and began the God War. Its tale is told differently by every race. To elves it is a tragic love story; to humans it shows elven arrogance, a man trying to override a woman's will with sorcery.\n\n## Calisor and Elinathora\n\nCalisor Fenulian was the most brilliant elf who ever lived, gifted at magic, war and poetry alike. He fell in love with Elinathora, the daughter of a human envoy at the court of Therennia Adar, but she politely refused him. Sunk in misery, he wandered the glades and there met the young Celestian Oskan, who suggested a way to win her: a mirror that would change her heart if she looked into it.\n\nScholars disagree whether it was a real mirror or a vast spell that could only be described as one. Calisor spent a fleet and much of the High King's treasury gathering its parts, and the world shook with each stage of the work. Its last step was to capture the light of the Star of Heaven to power it. The Mirror was also secretly bound to the power of the Celestians themselves.\n\n## The breaking\n\nWhen Elinathora at last looked into it, she saw a wonderful life with Calisor, then its end: her tomb, his madness and betrayal, and their son killing him. Screaming, she smashed the glass, and a shard pierced her heart. Whether from the stolen starlight or the breaking, the Celestians were sundered. Its fragments are called GodSplinters.",
+   "src": [
+    "Mantic Games website, \"Thursday Fluff – Kings Of War – The Fenulian Mirror\"",
+    "Mantic Games website, \"Forces of the Abyss: First Teaser and Lore\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Forces of Nature\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Elves\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "GodSplinters",
+   "slug": "godsplinters",
+   "kind": "item",
+   "aliases": [
+    "GodSplinters",
+    "GodSplinter"
+   ],
+   "text": "GodSplinters are said to be shards of the Fenulian Mirror. The most terrible was the one that killed Elinathora. Oskan's dark aspect took it as his weapon, soaked as it was in sorrow, and used it to kill his own noble half, the first murder of a god, which made it stronger still. A tiny sliver of that shard, hidden in Domivar's sword, later turned the tide against Oskan and helped create the Abyss.",
+   "src": [
+    "Mantic Games website, \"Thursday Fluff – Kings Of War – The Fenulian Mirror\"",
+    "Mantic Games website, \"Forces of the Abyss: First Teaser and Lore\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Star-Iron",
+   "slug": "star-iron",
+   "kind": "item",
+   "aliases": [
+    "Star-Iron"
+   ],
+   "text": "Star-Iron is a metal of the Celestians. Domivar's sword, inherited from his father, was forged from Star-Iron and woven with enchantments of strength and power.",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss: First Teaser and Lore\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Nexus of Power",
+   "slug": "nexus-of-power",
+   "kind": "item",
+   "aliases": [
+    "Nexus of Power",
+    "the Nexus"
+   ],
+   "text": "The Nexus is a web of powerful magical ley lines running beneath the Halpi Mountains and across all of Pannithor, thought to be the same ancient energy that powers the Elven Ways. The ironcaster Dravak Dalken dug down to it hoping to become as powerful as a god. When he broke its seal, the blast was felt as far away as Ophidia and beyond, and it split reality around the mountains into material, abyssal, empyrean, ethereal and astral planes. This was the opening of Halpi's Rift. The Nexus's energy also went into the making of the Riftforged orcs.",
+   "src": [
+    "Mantic Games website, \"Get ready for the Halpi’s Rift Kings of War Campaign\"",
+    "Mantic Games website, \"Who are the Riftforged orcs?\"",
+    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part Two)\"",
+    "Mantic Games website, \"Xirkaali Empire: Introduction and Pre-Orders\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Elven Ways",
+   "slug": "elven-ways",
+   "kind": "item",
+   "aliases": [
+    "Elven Ways"
+   ],
+   "text": "The Elven Ways are paths of magical energy that elves use to travel between places and even between worlds. The Celestian Oskan taught the Conclave of Heaven to walk them, and those elves were caught on the Ways when the Fenulian Mirror shattered and became the Nightstalkers. The Nexus beneath the Halpi Mountains is thought to draw on the same primordial energy.",
+   "src": [
+    "Mantic Games website, \"Get ready for the Halpi’s Rift Kings of War Campaign\"",
+    "Mantic Games website, \"Kings of War: Vanguard – Who are the Nightstalkers?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Idol of Shobik",
+   "slug": "idol-of-shobik",
+   "kind": "item",
+   "aliases": [
+    "Idol of Shobik"
+   ],
+   "text": "The Ahmunites raised great stone statues of their god Shobik at the doors of temples, palaces and tombs, where they served as lodestones for magic and worship. The idols still hold that power, and high priests of the Empire of Dust can bring them to life by chanting forbidden texts. An idol is a jackal-headed figure in a carved collar and metal plates, armed with two short axes, moving slowly with stone cracking at every joint.",
+   "src": [
+    "Mantic Games website, \"Shobik And Tell, A Closer Look At The Idol – Mantic Monday – Empire Of Dust\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Jewels of Shobik",
+   "slug": "jewels-of-shobik",
+   "kind": "item",
+   "aliases": [
+    "Jewels of Shobik"
+   ],
+   "text": "The Jewels of Shobik crackle with power on the decks of Empire of Dust warships, among the golden statues and bones of their fleets.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Casket of the Damned",
+   "slug": "casket-of-the-damned",
+   "kind": "item",
+   "aliases": [
+    "Casket of the Damned"
+   ],
+   "text": "The Casket of the Damned is a shrine full of necromantic energy carried with the skeleton regiments of the Empire of Dust. Once in a battle it can greatly strengthen a Surge spell cast on its unit.",
+   "src": [
+    "Mantic Games website, \"Kings Of War – Empire Of Dust – Who do you Sphinx they are?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Flesh forges",
+   "slug": "flesh-forges",
+   "kind": "item",
+   "aliases": [
+    "Flesh forges",
+    "flesh forges"
+   ],
+   "text": "The flesh forges of the Fourth Circle of the Abyss are where Garkan makes his creations. When the Southern Rift joined the Abyss, storm power woke them as never before, and there he built the Riftforged orcs from the best of the fallen of Halpi's Rift, while lesser demons drove shackled souls to forge their weapons and armour.",
+   "src": [
+    "Mantic Games website, \"Who are the Riftforged orcs?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Steam engines",
+   "slug": "steam-engines",
+   "kind": "item",
+   "aliases": [
+    "steam engines"
+   ],
+   "text": "Dwarfs are the masters of steam at sea. Every dwarf warship is an armoured paddle-steamer belching smoke, designed by Warsmiths who study screw propulsion, steam pressure, rifled cannon and copper hulls. Because they do not need the wind, dwarf captains rarely keep to a battle line and instead fight as independent machines. In Armada every dwarf ship has advanced engines, and the Dwarf Airship is an iron dirigible.\n\nThe Abyssal Dwarfs build steam ships too, mixing machinery with tormented flesh. Their hulls belch black smoke from tall funnels, and some carry Hellforged Engines.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
+    "Mantic Games website, \"The Abyssal Dwarf Fleet Sets Sail\"",
+    "Mantic Companion, Armada list builder (Abyssal Dwarfs, Basileans, Dwarfs, Elves)"
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Elven shipbuilding",
+   "slug": "elven-shipbuilding",
+   "kind": "item",
+   "aliases": [],
+   "text": "Elves are said to have learned shipbuilding from the Celestians, and their designs have barely changed in thousands of years. In the groves behind Therennia Adar, shipwrights sing and work magic to shape living trees into sweeping curves, building twin-hulled ships with gilded, blade-shaped hulls that cut through rough water. Lateen sails let them move fast even in light winds, and elven mages are among the best at bending the weather. No two ships are the same, though the largest share a hull form and weapons, with parapets, arched bridges and even small living groves on deck.\n\nThe Valandor is triple-hulled, grown from the Stormcaller trimarans. The Leafblades are the only single-hulled elven warships, shaped like the leaves of the moonwillow.",
+   "src": [
+    "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
+    "Mantic Games website, \"A guide to the elf fleet in Kings of War: Armada\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Ship upgrades",
+   "slug": "ship-upgrades",
+   "kind": "item",
+   "aliases": [
+    "Crow's Nest",
+    "Kedge Anchor",
+    "Boarding Nets",
+    "Boarding Axes",
+    "Grappling Hooks",
+    "Master Gunner",
+    "Master Carpenter",
+    "Repair Dock",
+    "Lucky Crew",
+    "Artillery Master",
+    "Captain of the Guard",
+    "Increased Storage",
+    "Reinforced Walls",
+    "Sturdy Construction",
+    "Ogre Mercenaries",
+    "Aegis Shield",
+    "Blessed Hull",
+    "Green Lady's Blessing",
+    "Master Engineer"
+   ],
+   "text": "Every fleet can buy upgrades for its ships. These are the ones in the Mantic Companion list builder, with their points. The Companion only shows the rules for each upgrade to subscribers, so only names and costs are given here. A ship can only take as many upgrades as its upgrade limit allows.\n\n## Generic upgrades\n\nOpen to all four fleets in the portal: Additional Weaponry (Broadside) 6, Additional Weaponry (Front / Rear) 6, Artillery Master 3, Boarding Axes 2, Boarding Nets 1, Captain of the Guard 2, Chain Shot 3, Crow's Nest 1, Grappling Hooks 0 to 2, Hand Cannons 3, Increased Storage 4 (two more upgrade slots), Kedge Anchor 2, Lightweight Weaponry 4, Lucky Crew 3, Mangonel 5, Master Carpenter 1, Master Gunner 3, Ogre Mercenaries 3, Reinforced Walls 5, Repair Dock 3, Sturdy Construction 4, Swivel Guns 2 and Witch-fire 4.\n\n## Fleet upgrades\n\nEach fleet also has two upgrades of its own:\n\n- **Abyssal Dwarfs**: Immortal Guard 4, Ironcaster 3.\n- **Basileans**: Aegis Shield 3, Blessed Hull 2.\n- **Dwarfs**: Ironwatch Marines 1 to 2, Master Engineer 2.\n- **Elves**: Therennian Sea Guard 3, Green Lady's Blessing 3.\n\nThe Seas Aflame supplement added thirteen ship upgrades, among them ogre mercenaries and a crow's nest.",
+   "src": [
+    "Mantic Companion, Armada list builder (Abyssal Dwarfs, Basileans, Dwarfs, Elves)",
+    "Mantic Games website, \"Expanding Your Horizons – Armada – Mantic Monday\"",
+    "Mantic Games website, \"What is Armada?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Magical upgrades",
+   "slug": "magical-upgrades",
+   "kind": "item",
+   "aliases": [
+    "The Scrying Gem",
+    "Scrying Gem",
+    "Vial of Sacred Water",
+    "Sails of Honeymaze",
+    "Ocarina of Korgaan",
+    "Brew of Strength",
+    "Crystal Keel of Retribution",
+    "Light of Ekhos",
+    "Dwarfen Ale",
+    "Sacred Horn of Zarak",
+    "Enchanted Bolt Thrower",
+    "Magical Rudder",
+    "Arcane Library",
+    "Dispelling Beacon",
+    "Power Dome"
+   ],
+   "text": "Magical upgrades are enchanted items a fleet can buy for its ships. Each one may only be taken once per fleet, and it counts towards a ship's upgrade limit. The Companion only shows their rules to subscribers, so only names and points are given here.\n\n## Shared by every fleet\n\nArcane Library 5, Brew of Strength 2, Crystal Keel of Retribution 4, Dispelling Beacon 5, Enthral Scroll 4, Fire-oil 2, Hex Scroll 2, Magical Bane 5, Magical Rudder 5, Mind Fog Scroll 3, Ocarina of Korgaan 4, Power Dome 5, Sails of Honeymaze 5, Spellcaster's Apprentice 5, The Scrying Gem 6, Unstable Magic Powder 4 and Vial of Sacred Water 2.\n\n## Fleet items\n\n- **Abyssal Dwarfs**: Sacred Horn of Zarak 5.\n- **Basileans**: Light of Ekhos 4.\n- **Dwarfs**: Dwarfen Ale 3.\n- **Elves**: Enchanted Bolt Thrower 5.\n\n## Where the names come from\n\nSeveral items borrow names from Pannithor's lore. Korgaan is the god of the Varangur, Zarak is one of the two great temple-cities of Tragar, and the Glades of Honeymaze were a land lost when Winter's flood formed the Infant Sea. Brew of Strength is also a warming drink in Northern Alliance tales. The Scrying Gem and the Vial of Sacred Water were among the upgrades added by the Seas Aflame supplement.\n\n## Spellcasters\n\nA fleet may also hire one spellcaster of tier 1, 2 or 3 for 15, 20 or 25 points, who casts spells from a deck of cards.",
+   "src": [
+    "Mantic Companion, Armada list builder (Abyssal Dwarfs, Basileans, Dwarfs, Elves)",
+    "Armada rules summary (v1.2)",
+    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part One)\"",
+    "Mantic Games website, \"Winterlands and Chill – Northern Alliance Lore\"",
+    "Mantic Games website, \"Expanding Your Horizons – Armada – Mantic Monday\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Ship weapons",
+   "slug": "ship-weapons",
+   "kind": "weapon",
+   "aliases": [],
+   "text": "Armada ships carry four kinds of weapon. Each ship card shows how many of each sit in each of its four weapon positions: the left and right broadsides, the bow and the stern. Each position can fire once per turn, rolling a D10 for every weapon of the right kind that is in range. A modified 6 or more hits, and natural 10s cause critical hits.\n\n## Weapon kinds\n\n- **Heavy (H)**: the big guns. 2 damage per hit.\n- **Light (L)**: smaller guns. 1 damage per hit.\n- **Close quarter (C)**: short-ranged weapons that hit hardest. 3 damage per hit.\n- **Indirect (IDW)**: fire at -2 to hit but ignore the penalty for long range. D6 damage per hit, and never doubled at point blank range.\n\nAll damage except indirect is doubled at point blank range, within 3\". A broadside fired down the length of an enemy ship, a rake, multiplies the damage further. Crippled ships halve the number of each weapon kind in each position.\n\n## Weapons of the fleets\n\nEach fleet arms its ships its own way: Basilean gun decks firing broadside after broadside, accurate rifled dwarf cannon, Empire of Dust Balefire and Fire-oil, salamander Red Hot Shot, Varangur Infernal Runes, cursed cannon, northern harpoons, and orc Rams. See the Weapons index for every weapon page.",
+   "src": [
+    "Armada rules summary (v1.2)",
+    "Mantic Games website, \"What is Armada?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Rams",
+   "slug": "rams",
+   "kind": "weapon",
+   "aliases": [
+    "Rams",
+    "Ram"
+   ],
+   "text": "Orc ships carry spinning saw blades, giant drills and huge rams on their prows, and the closer an orc ship gets the more of them can be seen. In the Armada rules, players should never ram ships or terrain on purpose unless a rule allows it. Some ships have such a rule: in the Companion, the Abyssal Dwarf Arbiter of Pain has Ram (4), and the generic Trireme available to every fleet has Ram (3).",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Orcs\"",
+    "Armada rules summary (v1.2)",
+    "Mantic Companion, Armada list builder (Abyssal Dwarfs, Basileans, Dwarfs, Elves)"
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Flame belchers",
+   "slug": "flame-belchers",
+   "kind": "weapon",
+   "aliases": [
+    "Flame Belchers",
+    "Flame belchers",
+    "Flame Belcher",
+    "flame belcher",
+    "flamebelcher"
+   ],
+   "text": "The flame belcher is a dwarf war machine that, unlike the cannon, does its work close up, spraying fire at the enemy. At sea, the Dwarf Fury carries Flame Belchers as a special rule.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Dwarfs\"",
+    "Mantic Companion, Armada list builder (Dwarfs)"
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Hellmortar",
+   "slug": "hellmortar",
+   "kind": "weapon",
+   "aliases": [
+    "Hellmortar",
+    "Hellmortars"
+   ],
+   "text": "Abyssal Dwarfs prefer mortars and blast weapons to direct cannon fire, and their generals can choose from three kinds of mortar and a flame-thrower. At sea, the Angkor carries a Hellmortar as a special rule.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Abyssal Dwarfs\"",
+    "Mantic Companion, Armada list builder (Abyssal Dwarfs)"
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Thunderpipes",
+   "slug": "thunderpipes",
+   "kind": "weapon",
+   "aliases": [
+    "Thunderpipes"
+   ],
+   "text": "Thunderpipes are the short-ranged guns of the Abyssal Dwarf Decimators, deadly if the Decimators can get close enough to use them.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Abyssal Dwarfs\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Red Hot Shot",
+   "slug": "red-hot-shot",
+   "kind": "weapon",
+   "aliases": [
+    "Red Hot Shot"
+   ],
+   "text": "Red Hot Shot is the salamanders' fleet rule, firing heated shot that can set enemy ships ablaze. It reflects the salamanders' close tie to fire.",
+   "src": [
+    "Mantic Games website, \"A guide to the Salamander fleet in Kings of War: Armada\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Balefire",
+   "slug": "balefire",
+   "kind": "weapon",
+   "aliases": [
+    "Balefire"
+   ],
+   "text": "Balefire is the sorcerous fire of the undead. Undead armies on land field balefire catapults, and Empire of Dust ships use Balefire to set enemy ships alight, along with lightning bolts and Fire-oil.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Undead\"",
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Fire-oil",
+   "slug": "fire-oil",
+   "kind": "weapon",
+   "aliases": [
+    "Fire-oil",
+    "fire oil"
+   ],
+   "text": "Fire-oil is one of the Empire of Dust's ways of setting enemies alight at sea. It is also a cheap magical upgrade, at 2 points, that any fleet in the Companion can buy for one ship.",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\"",
+    "Mantic Companion, Armada list builder (Abyssal Dwarfs, Basileans, Dwarfs, Elves)"
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Infernal Runes",
+   "slug": "infernal-runes",
+   "kind": "weapon",
+   "aliases": [
+    "Infernal Runes"
+   ],
+   "text": "Infernal Runes are carried by Varangur main battle ships. They give a short-ranged extra attack each activation that sets the target on fire if it hits.",
+   "src": [
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Cursed cannon",
+   "slug": "cursed-cannon",
+   "kind": "weapon",
+   "aliases": [
+    "cursed cannon"
+   ],
+   "text": "Cursed cannon are carried by two very different fleets. The Varangur arm their longships with cannon taken from beaten enemies, and their mystics curse each shot. The Abyssal Dwarfs also fire cursed cannon from their smoke-belching ships.",
+   "src": [
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"",
+    "Mantic Games website, \"The Abyssal Dwarf Fleet Sets Sail\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Harpoons",
+   "slug": "harpoons",
+   "kind": "weapon",
+   "aliases": [
+    "harpoons"
+   ],
+   "text": "Northern Alliance ships fire great harpoons charged with ice magic, along with enchanted shot and dwarf-made weapons, though their crews prefer to fight by boarding.",
+   "src": [
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"",
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Oskan's axe",
+   "slug": "oskans-axe",
+   "kind": "weapon",
+   "aliases": [],
+   "text": "During the God War, Oskan's dagger, the shard of the Fenulian Mirror that had killed Elinathora, was reborn as part of a mighty axe of the same name. It seemed to cut through reality itself. When it shattered Domivar's sword, a hidden splinter of the same shard weakened Oskan, and Domivar took the axe and drove it into the ground. The poison stored in the blade split the earth open and formed the Abyss.",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss: First Teaser and Lore\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Domivar's sword",
+   "slug": "domivars-sword",
+   "kind": "weapon",
+   "aliases": [],
+   "text": "Domivar fought Oskan with his father's sword, forged from Star-Iron and enchanted for strength and power. It had beaten every mortal foe, but it could not cut Oskan's hide and broke on his axe. Hidden inside it was a sliver of the shard that had killed Elinathora; it lodged in Oskan's flesh, sapped his strength and let Domivar win.",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss: First Teaser and Lore\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Weapons index",
+   "slug": "weapons-index",
+   "kind": "weapon",
+   "aliases": [],
+   "text": "Every weapon page in this wiki, plus the weapon upgrades from the Armada fleet lists.\n\n## Armada rules\n\n- Ship weapons: heavy, light, close quarter and indirect weapons, and how they fire.\n\n## Fleet weapons\n\n- Balefire (Empire of Dust)\n- Cursed cannon (Varangur, Abyssal Dwarfs)\n- Fire-oil (Empire of Dust, magical upgrade)\n- Flame belchers (Dwarfs)\n- Harpoons (Northern Alliance)\n- Hellmortar (Abyssal Dwarfs)\n- Infernal Runes (Varangur)\n- Rams (Orcs, Abyssal Dwarfs, generic Trireme)\n- Red Hot Shot (Salamanders)\n- Thunderpipes (Abyssal Dwarfs)\n\n## Weapon upgrades\n\nFrom the Companion: Additional Weaponry, Chain Shot, Hand Cannons, Lightweight Weaponry, Mangonel, Swivel Guns and Witch-fire (see Ship upgrades), and the elves' Enchanted Bolt Thrower (see Magical upgrades). Ship special rules with weapon names include Dragon Fire Team (Decimator), Overcharging Guns (Katsuchan) and Bombs Away (Dwarf Airship).\n\n## Legendary weapons\n\n- Domivar's sword\n- Oskan's axe",
+   "src": [
+    "Armada rules summary (v1.2)",
+    "Mantic Companion, Armada list builder (Abyssal Dwarfs, Basileans, Dwarfs, Elves)"
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Oskan",
+   "slug": "oskan",
+   "kind": "person",
+   "aliases": [
+    "Oskan",
+    "Father of Lies"
+   ],
+   "text": "Oskan, the Father of Lies, is the leader of the Wicked Ones. He is said to have been the youngest Celestian, perhaps the child of an unhappy union, bitter and tolerated by his own kind. He feared death above everything and wanted to be rid of his own better nature.\n\nHe found his tool in Calisor Fenulian and led him to build the Fenulian Mirror. When it shattered, Oskan alone was ready: his dark half seized the shard that had killed Elinathora and murdered his noble twin. He then won the trust of Shining Ones by pretending to be as lost as they were, and killed two dozen of them, after which the Wicked Ones followed him. He lost the God War to Domivar and was dragged into the Abyss.\n\nFrom there he still schemes. He planted the curse of goldlust in the dwarfs, taught the elves of the Conclave of Heaven to walk between worlds, and with Garkan made the Riftforged orcs. His avatar, the Lord of Lies, leads the Abyssals in battle.",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss: First Teaser and Lore\"",
+    "Mantic Games website, \"Thursday Fluff – Kings Of War – The Fenulian Mirror\"",
+    "Mantic Games website, \"Abyssal Dwarfs Background\"",
+    "Mantic Games website, \"Who are the Riftforged orcs?\"",
+    "Mantic Games website, \"Kings of War: Vanguard – Who are the Nightstalkers?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Domivar",
+   "slug": "domivar",
+   "kind": "person",
+   "aliases": [
+    "Domivar",
+    "Domivar the Unyielding"
+   ],
+   "text": "Domivar the Unyielding is the Shining One who ended the God War. He faced Oskan over the great Northeastern Plains; when his Star-Iron sword shattered, a hidden splinter of the Mirror shard weakened Oskan, and Domivar seized Oskan's axe and drove it into the earth. The ground split open, forming the Abyss, and sealed away Oskan and the twenty-seven Wicked Ones. A Basilean warship is named Wrath of Domivar.",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss: First Teaser and Lore\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Abyssal Dwarfs\"",
+    "Mantic Games website, \"Armada Fleet Focus: Basileans\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Mescator",
+   "slug": "mescator",
+   "kind": "person",
+   "aliases": [
+    "Mescator"
+   ],
+   "text": "Mescator is the Shining One of justice. When Winter's flood had drowned Primovantor and orcs were overrunning its eastern lands, he appeared to Bolisean and made him swear that his people would worship the Shining Ones forever. The gods then destroyed the orcs and raised Mount Kolosu, and Bolisean became the first Hegemon of Basilea.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Garkan",
+   "slug": "garkan",
+   "kind": "person",
+   "aliases": [
+    "Garkan"
+   ],
+   "text": "Garkan is the Abyssal power who first created the orcs and goblins, and he still works the flesh forges of the Abyss's Fourth Circle. When Halpi's Rift joined the Southern Rift to the Abyss, Oskan summoned him, and Garkan used the storm energy to make the Riftforged orcs.",
+   "src": [
+    "Mantic Games website, \"Who are the Riftforged orcs?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Shobik",
+   "slug": "shobik",
+   "kind": "person",
+   "aliases": [
+    "Shobik"
+   ],
+   "text": "Shobik is the everlasting god of the Ahmunites and of the Empire of Dust, a god of death shown with a jackal's head. Great statues of Shobik guard Ahmunite temples, palaces and tombs, and the Empire's priests can wake them as the Idol of Shobik. Empire of Dust ships carry the Jewels of Shobik.",
+   "src": [
+    "Mantic Games website, \"Shobik And Tell, A Closer Look At The Idol – Mantic Monday – Empire Of Dust\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Korgaan",
+   "slug": "korgaan",
+   "kind": "person",
+   "aliases": [
+    "Korgaan"
+   ],
+   "text": "Korgaan is the god of the Varangur. Their berserkers burn and loot in his name, and they see the softer ways of the Talannar-led Northern Alliance as an insult to him. In Armada, the Ocarina of Korgaan is a magical upgrade any fleet can buy.",
+   "src": [
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\""
+   ],
+   "ew": null,
+   "dz": null
+  },
+  {
+   "title": "Religion",
+   "slug": "religion",
+   "kind": "topic",
+   "aliases": [],
+   "text": "Faith and the gods shape almost every people of Pannithor, because the gods once walked the world and some still do. This page gathers what Mantic's published lore says about each people's beliefs.\n\n## The Celestians and the God War\n\nThe Celestians were immensely powerful beings from beyond Pannithor who came to share the world with elves, humans and dwarfs. When the Fenulian Mirror was shattered, most of them were split in two. Their noble halves became the Shining Ones and their dark halves the Wicked Ones, and the war between them, the God War, drowned the land in blood and sent the oceans over whole continents. It ended when Domivar defeated Oskan and the Abyss opened, imprisoning Oskan and the twenty-seven surviving Wicked Ones.\n\n## The Shining Ones and Basilea\n\nBasilea worships the Shining Ones above all. After Winter's flood, the god of justice Mescator appeared to Bolisean and made him swear that his people would worship the gods forever. The gods raised the impossible mountain of Kolosu, and there they live in a radiant city no human may enter, watching over Basilea and seldom speaking.\n\nThe Hegemon is both king and high priest and can appeal straight to the Shining Ones. The City of the Golden Horn holds temples to the twenty-three Shining Ones it worships, plus seventy-five monuments to the old Celestians that serve more as tombs than places of worship. Priestly sects for each god argue theology and grow rich, and after the Hegemon and the five provincial governors the priests hold the most power in the land. Paladins and the warrior nuns of the Sisterhood fight for the faith, and the angelic Elohi and the phoenixes serve the gods directly.\n\nBasilean faith has a dark side. Free thinking is not welcome, and panics about agents of the Wicked Ones end with the innocent and guilty alike drowned in the Cleansing Pools. Even at sea, priests bless every shot as it is loaded.\n\n## The Wicked Ones and the Abyss\n\nThe Wicked Ones, led by Oskan, the Father of Lies, are imprisoned in the Abyss, but their dark magic seeps out and twists everything near it. The Abyssals, their demon servants, are ranked in circles that mock the order of the heavenly hosts. The Twilight Kin worship the Wicked Ones, and Basilea constantly fears their agents.\n\nThe Ratkin turned to the Abyss while still slaves of the Abyssal Dwarfs, when a slave called Zruleek claimed a Wicked One spoke to him. Ratkin nests are dug seven levels deep to mirror the seven circles of the Abyss.\n\n## The Green Lady\n\nThe Green Lady was the one Celestian who tried to stay whole, binding herself to the spirits of trees and earth. To steady herself she merged with both halves of another Celestian, Liliana, and became a threefold being, part Shining, part Wicked and part true Celestian. When evil grows strong her Shining side leads the forces of nature against it; when good gains the upper hand her Wicked side turns them on the noble races. Above all she wants balance. The Druids serve her, the Sylvan elves are sworn to her, and the crews of the elven Leafblades swear their oaths to her.\n\n## The dwarfs\n\nThe dwarfs say they were born from the tears of the goddess of the underworld, who wept because she would never have children. They also carry goldlust, a curse the Father of Lies planted in them during the God War. A dwarf who gives in to it will covet others' wealth and even murder, and is lost to the Abyss. Those who lived nearest the Abyss fell completely and became the Abyssal Dwarfs.\n\n## The north\n\nThe Varangur raid in the name of their god Korgaan. The Northern Alliance, led by the elf Talannar, rejects him, and the Varangur in turn see the Alliance's ways as an insult to their god.\n\n## The Trident Realm\n\nThe Neriticans were made during the God War when the Dark Smith fused men and sea beasts, and were saved by his noble brother Kyron. They watch the Great Hunt in the sky, Kyron chasing his wicked self across the stars, and feel it in the tides. They revere the Great Deep, an impossibly deep trench, and their thuul sorcerer-priests are taught its mysteries from the moment they hatch.\n\n## The dead\n\nThe Ahmunites worshipped Shobik, a jackal-headed god of death, and the Empire of Dust still raises his statues to fight. Ophidia is ruled by god-like kings and allows necromancy.\n\n## Peoples without gods\n\nOgres do not talk about gods at all; if they have any beliefs, they keep them to themselves. The Xirkaali gods, Sidurgu and Sokhatai, the Four-Who-Are-Two, forbid magic entirely.",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss: First Teaser and Lore\"",
+    "Mantic Games website, \"Thursday Fluff – Kings Of War – The Fenulian Mirror\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"",
+    "Mantic Games website, \"Who are the Basileans?\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Forces of Nature\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Dwarfs\"",
+    "Mantic Games website, \"Abyssal Dwarfs Background\"",
+    "Mantic Games website, \"Ratkin Lore: After the Escape\"",
+    "Mantic Games website, \"Who are the Trident Realm?\"",
+    "Mantic Games website, \"Shobik And Tell, A Closer Look At The Idol – Mantic Monday – Empire Of Dust\"",
+    "Mantic Games website, \"Ogre background and lore in Kings of War\"",
+    "Mantic Games website, \"Xirkaali Empire: Introduction and Pre-Orders\"",
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"",
+    "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
+    "Mantic Games website, \"Thursday Fluff – Armada – The Elves\""
+   ],
+   "ew": null,
+   "dz": null,
+   "srcsec": {
+    "Mantic Games website, \"Forces of the Abyss: First Teaser and Lore\"": [
+     "The Celestians and the God War",
+     "The Wicked Ones and the Abyss"
+    ],
+    "Mantic Games website, \"Thursday Fluff – Kings Of War – The Fenulian Mirror\"": [
+     "The Celestians and the God War"
+    ],
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"": [
+     "The Shining Ones and Basilea"
+    ],
+    "Mantic Games website, \"Who are the Basileans?\"": [
+     "The Shining Ones and Basilea"
+    ],
+    "Mantic Games website, \"Armada Fleet Focus: Basileans\"": [
+     "The Shining Ones and Basilea"
+    ],
+    "Mantic Games website, \"Ratkin Lore: After the Escape\"": [
+     "The Wicked Ones and the Abyss"
+    ],
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Forces of Nature\"": [
+     "The Green Lady"
+    ],
+    "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"": [
+     "The Green Lady"
+    ],
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Dwarfs\"": [
+     "The dwarfs"
+    ],
+    "Mantic Games website, \"Abyssal Dwarfs Background\"": [
+     "The dwarfs"
+    ],
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"": [
+     "The north"
+    ],
+    "Mantic Games website, \"Who are the Trident Realm?\"": [
+     "The Trident Realm"
+    ],
+    "Mantic Games website, \"Shobik And Tell, A Closer Look At The Idol – Mantic Monday – Empire Of Dust\"": [
+     "The dead"
+    ],
+    "Mantic Games website, \"Ogre background and lore in Kings of War\"": [
+     "Peoples without gods"
+    ],
+    "Mantic Games website, \"Xirkaali Empire: Introduction and Pre-Orders\"": [
+     "Peoples without gods"
+    ]
+   }
+  },
+  {
+   "title": "Politics",
+   "slug": "politics",
+   "kind": "topic",
+   "aliases": [],
+   "text": "How power works among the peoples of Pannithor, gathered from Mantic's published lore. The world is full of splintered nations, old grudges and uneasy treaties.\n\n## Basilea\n\nThe Basilean Hegemony is the largest human nation in the world, stretching from the edge of the Abyss to the Dragon Teeth Mountains and from the Forest of Galahir to the Ruins of Difetth. The Hegemon is both emperor and high priest, an office begun by Bolisean. Beside him rule five provincial governors, and the priestly sects of the Shining Ones hold the most power after them. The Hegemon does not rule unchallenged: blood feuds, driven by honour and religious zeal, are common.\n\nAbroad, Basilea is proud and certain of its faith, which its neighbours resent. Orcs press on it from the north, the Successor and Young Kingdoms to the west and north resist its pressure, and it stands guard against the Abyss. Its relations with the dwarfs are at their lowest ebb.\n\n## The dwarfs\n\nKing Golloch's Abercarri Empire has broken out of its long isolation and forced many surface peoples to submit. It quarrels with Basilea over the old capital Difetth, which Basilea holds, and over Basilea's ports, the only outlet for dwarf trade. Golloch has even sworn to take the City of the Golden Horn.\n\nThe Free Dwarfs owe him nothing and meet the Imperial Dwarfs only at Culloch Mor in the Great Cataract. Driven out of the Halpi Mountains by the Abyssal Dwarfs, they had to ask Golloch for help, yet at sea their ironclads now sail the Infant Sea under a treaty with Basilea, which infuriates him and pushes the dwarfs towards civil war.\n\n## The Abyssal Dwarfs\n\nTragar is ruled from the temple-cities of Deiw and Zarak, whose names mean power and pain in dwarfish, at either end of the Abyss. Other holds rise and fall as their lords' fortunes change. Constant backstabbing and distrust keep the Abyssal Dwarfs from uniting; if one leader ever brought them together, the world would tremble. Their society runs on slaves: orcs, goblins and once the Ratkin.\n\n## The elves\n\nThe elves are split into Kindreds with their own customs and grudges. The Mage-Queen Laraentha of the Northern Kindred is the figurehead of all elves. Only in the sacred city of Ileuthar do all Kindreds meet in peace, and tensions are rising even there. The Twilight Kindred hope to conquer the rest.\n\n## The north\n\nTalannar, exiled son of the Ice Kindred's King Tyris, gathered clans, elves, dwarfs, snow trolls and hired ogres into the Northern Alliance, with its capital at the ice city of Chill. The Varangur see the Alliance as pretenders and fight it across the Frozen Sea.\n\n## The Trident Realm\n\nBeneath the sea, three kingdoms each ruled by a near-mythical Trident King form a loose union, the Trident Realm. They split from one larger empire after Winter's War. Medu'Syth is the largest and most open, Myrrhimm guards the Great Deep and is said to deal with the Northern Alliance, and Ilythish is the home of the naiads. The three bicker, but stand together against outsiders.\n\n## Ogres\n\nOgres have no state at all: no cities, no capital and no overall leader. Their tribes wander the Mammoth Steppe and meet once a year at the Thing. They sell their swords to any side.\n\n## Halflings\n\nThe halflings of the Shires govern their own farmland of five shires and trade their surplus with the League of Rhordia and other human neighbours.\n\n## Ophidia and the south\n\nOphidia is ruled by god-like kings and openly practises necromancy. Its god-kings destroyed the Ahmunite armies with the help of the djinn, and the Empire of Dust still tries to restore Ahmunite glory.\n\n## The Ratkin\n\nEach Ratkin clan is ruled by a Brood Mother hidden in the deepest level of its nest. She sends orders through her birthing-daughters, and her war chiefs often bend those orders in their own favour.\n\n## The Xirkaali Empire\n\nThe hemicyons first built Kaali as a land of open cities ruled by vote. Their Xirkaali Empire is now ruled by a Khatun, and it has marched west to contain the magic it blames on the western peoples.\n\n## At sea\n\nFleets carry these rivalries onto the water. Basilea claims the best human navy, the Free Dwarfs challenge Golloch's ships, the salamanders and Imperial Dwarfs keep the Empire of Dust bottled up in the Infant Sea, the Twilight Kin rule that sea by night, and pirates prey on everyone's merchants.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"",
+    "Mantic Games website, \"Who are the Basileans?\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Dwarfs\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Abyssal Dwarfs\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Elves\"",
+    "Mantic Games website, \"Winterlands and Chill – Northern Alliance Lore\"",
+    "Mantic Games website, \"Who are the Trident Realm?\"",
+    "Mantic Games website, \"Ogre background and lore in Kings of War\"",
+    "Mantic Games website, \"Kings of War – Halfling lore and background\"",
+    "Mantic Games website, \"Kings Of War – Empire Of Dust – Who do you Sphinx they are?\"",
+    "Mantic Games website, \"Ratkin Lore: After the Escape\"",
+    "Mantic Games website, \"Xirkaali Empire: Introduction and Pre-Orders\"",
+    "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\"",
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"",
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\""
+   ],
+   "ew": null,
+   "dz": null,
+   "srcsec": {
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"": [
+     "Basilea"
+    ],
+    "Mantic Games website, \"Who are the Basileans?\"": [
+     "Basilea"
+    ],
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Dwarfs\"": [
+     "The dwarfs"
+    ],
+    "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"": [
+     "The dwarfs",
+     "At sea"
+    ],
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Abyssal Dwarfs\"": [
+     "The Abyssal Dwarfs"
+    ],
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Elves\"": [
+     "The elves"
+    ],
+    "Mantic Games website, \"Winterlands and Chill – Northern Alliance Lore\"": [
+     "The north"
+    ],
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"": [
+     "The north"
+    ],
+    "Mantic Games website, \"Who are the Trident Realm?\"": [
+     "The Trident Realm"
+    ],
+    "Mantic Games website, \"Ogre background and lore in Kings of War\"": [
+     "Ogres"
+    ],
+    "Mantic Games website, \"Kings of War – Halfling lore and background\"": [
+     "Halflings"
+    ],
+    "Mantic Games website, \"Kings Of War – Empire Of Dust – Who do you Sphinx they are?\"": [
+     "Ophidia and the south"
+    ],
+    "Mantic Games website, \"Ratkin Lore: After the Escape\"": [
+     "The Ratkin"
+    ],
+    "Mantic Games website, \"Xirkaali Empire: Introduction and Pre-Orders\"": [
+     "The Xirkaali Empire"
+    ],
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\"": [
+     "At sea"
+    ],
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"": [
+     "At sea"
+    ]
    }
   }
  ]
