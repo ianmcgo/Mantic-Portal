@@ -126,6 +126,14 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:1
 .ff-x{color:var(--muted);font-size:12px}
 .ff-wp tr.ff-off td{opacity:.45}
 @media (max-width:600px){.dz-stats.ff-stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ar-wp td:first-child{width:34%;color:var(--muted)}
+.ar-w{display:inline-block;margin:0 6px 2px 0;white-space:nowrap}
+.ar-w-H{color:#e0804f}.ar-w-L{color:#6aa5e0}.ar-w-C{color:#d9b44a}.ar-w-IDW{color:#b07fe0}
+.ar-opts{flex-wrap:wrap}
+.ar-ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 10px;font-size:13px;margin:4px 0}
+.ar-up{display:flex;align-items:center;gap:6px;cursor:pointer}
+.ar-up small{color:var(--muted);margin-left:auto}
+.ar-up.off{opacity:.45;cursor:default}
 .app.nogame .listname,.app.nogame #btnLists,.app.nogame #btnExport,.app.nogame #btnShare,.app.nogame #btnPrint,.app.nogame #bar,.app.nogame [data-t]{display:none!important}
 .app.dz-nolist #bar,.app.dz-nolist #tabs [data-t="add"],.app.dz-nolist #tabs [data-t="info"]{display:none!important}
 .app.norules #btnRules,.app.norules [data-rules]{display:none!important}
@@ -726,7 +734,7 @@ const GAMES = {
   ew: {name: "Epic Warpath", ready: true, rules: true},
   ff: {name: "Firefight", ready: false, rules: true, ff: true},
   dz: {name: "Deadzone", ready: false, rules: true, teams: true},
-  ar: {name: "Armada", ready: false, rules: true, fleet: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"}
+  ar: {name: "Armada", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"}
 };
 let game = GAMES[store(true, "ewp.game")] ? store(true, "ewp.game") : "ew";
 
@@ -738,7 +746,8 @@ function renderGame() {
   $("#wikiLink").href = wl[0];
   $("#wikiLink").textContent = "📚 " + wl[1];
   $("#gameSel").value = game;
-  $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff);
+  $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar);
+  $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
   $("#app").classList.toggle("norules", !g.rules);
   $("#app").classList.remove("dz-nolist");
   loadRules();
@@ -1118,6 +1127,7 @@ dzNav = dzResumeNav();
 
 document.querySelector("main").addEventListener("click", e => {
   if (game === "ff") return ffClick(e);
+  if (game === "ar") return arClick(e);
   const hit = k => e.target.closest(`[${k}]`);
   let x;
   if ((x = hit("data-fac"))) return dzGo(dzFacNav(x.dataset.fac));
@@ -1498,6 +1508,371 @@ document.querySelector("main").addEventListener("toggle", e => {
   if (d.open) ffOpenAdd.add(+d.dataset.ffbase); else ffOpenAdd.delete(+d.dataset.ffbase);
 }, true);
 
+const AR_FACTIONS = [{id: "abyssal-dwarfs", name: "Abyssal Dwarfs"}, {id: "basileans", name: "Basileans"}, {id: "dwarfs", name: "Dwarfs"}, {id: "elves", name: "Elves"}, {id: "empire-of-dust", name: "Empire of Dust"}, {id: "forces-of-the-abyss", name: "Forces of the Abyss"}, {id: "ghost-fleets", name: "Ghost Fleet"}, {id: "kingdoms-of-men", name: "Kingdoms of Men"}, {id: "northern-alliance", name: "Northern Alliance"}, {id: "orcs", name: "Orcs"}, {id: "pirate-fleets", name: "Pirate Fleet"}, {id: "ratkin", name: "Ratkin (Beta)"}, {id: "salamanders", name: "Salamanders"}, {id: "sea-monsters", name: "Sea Monsters"}, {id: "trident-realm", name: "Trident Realm"}, {id: "twilight-kin", name: "Twilight Kin"}, {id: "undead", name: "Undead"}, {id: "varangur", name: "Varangur"}];
+const AR_COLORS = {"abyssal-dwarfs": "#e2603c", "basileans": "#e8d08a", "dwarfs": "#d6a23c", "elves": "#6fcf8e", "empire-of-dust": "#d9c27a", "forces-of-the-abyss": "#d6463a", "ghost-fleets": "#8fd6c8", "kingdoms-of-men": "#7aa6e0", "northern-alliance": "#9cc8ea", "orcs": "#8fc04a", "pirate-fleets": "#c9a06a", "ratkin": "#b39a6e", "salamanders": "#f08a3c", "sea-monsters": "#4fb0c6", "trident-realm": "#4fc6b0", "twilight-kin": "#a77fe0", "undead": "#9aa5b5", "varangur": "#c06a8a"};
+const arFacColor = fid => AR_COLORS[fid] || "#e0a63a";
+const AR_UNITS = __ARUNITS__;
+const arCat = fid => AR_UNITS[fid] || [];
+const arBase = u => arCat(u.fac).find(c => c.id === u.cid) || null;
+const arFacName = id => (AR_FACTIONS.find(f => f.id === id) || {name: "Unassigned"}).name;
+const AR_TYPES = ["Main Battle Ship", "Support Ship", "Flier", "Fortification", "Generic Ship"];
+const AR_TYPE_LABEL = {"Main Battle Ship": "Main Battle Ships", "Support Ship": "Support Ships", "Flier": "Fliers", "Fortification": "Fortifications", "Generic Ship": "Generic Ships"};
+const AR_TYPE_VAR = {"Main Battle Ship": "--hq", "Support Ship": "--troop", "Flier": "--spec", "Fortification": "--sup", "Generic Ship": "--trans"};
+const AR_SIZE = {T: "Tiny", S: "Small", M: "Medium", L: "Large", XL: "Extra Large"};
+const AR_WPN = {H: "Heavy", L: "Light", C: "Close", IDW: "Indirect"};
+const AR_ARCS = [["front", "Front"], ["broadside", "Broadside"], ["broadside2", "Other broadside"], ["rear", "Rear"], ["all", "Weapons"]];
+const AR_CREW = ["Regular Crew", "Inexperienced Crew (-20%)", "Veteran Crew (+20%)"];
+const AR_LIMIT = 250;
+const AR_LIMITS = [100, 150, 200, 250, 300, 400, 500, 750, 1000];
+const AR_LS = "ewp_ar_lists_v1";
+const AR_CUR = "ewp_ar_current_v1";
+const arOpenAdd = new Set();
+let arLists = [];
+try { arLists = JSON.parse(store(true, AR_LS) || "[]"); } catch (e) { arLists = []; }
+const arSaveLists = () => store(false, AR_LS, JSON.stringify(arLists));
+const arLimitOf = l => (l && l.limit) || AR_LIMIT;
+const arOpt = (list, v) => (list || []).find(o => o.v === v) || null;
+const arUpOf = (b, k) => (b.ups || []).find(x => x.k === k) || null;
+function arUnitCost(u) {
+  const b = arBase(u);
+  if (!b) return 0;
+  let p = b.pts;
+  (u.ups || []).forEach(k => { const x = arUpOf(b, k); if (x) p += x.p; });
+  p += (arOpt(b.cap, u.cap) || {p: 0}).p + (arOpt(b.mag, u.mag) || {p: 0}).p;
+  if (u.crew === 1) p = Math.ceil(p * 0.8);
+  if (u.crew === 2) p = Math.ceil(+(p * 1.2).toFixed(2));
+  return p + (arOpt(b.wiz, u.wiz) || {p: 0}).p;
+}
+const arUpCount = u => (u.ups || []).length + (u.cap ? 1 : 0) + (u.mag ? 1 : 0);
+function arUpLimit(u) {
+  const b = arBase(u);
+  if (!b) return 0;
+  return (b.limit || 0) + (u.ups || []).reduce((a, k) => a + ((arUpOf(b, k) || {}).plus || 0), 0);
+}
+const arPts = l => (l.units || []).reduce((a, u) => a + arUnitCost(u), 0);
+const arCountOf = (l, cid) => l.units.filter(u => u.cid === cid).length;
+const arOfType = (l, t) => l.units.filter(u => (arBase(u) || {}).type === t).length;
+const arSlotUse = l => l.units.filter(u => { const b = arBase(u); return b && b.type !== "Main Battle Ship"; }).length;
+function arIssues(l) {
+  const out = [], lim = arLimitOf(l), pts = arPts(l);
+  if (pts > lim) out.push(`Over the ${lim} point limit`);
+  if (!l.units.length) return out;
+  const mbs = arOfType(l, "Main Battle Ship");
+  if (!mbs) out.push("Needs at least one Main Battle Ship");
+  if (arSlotUse(l) > mbs * 2) out.push(`Support, flier, fortification and generic slots: ${arSlotUse(l)} of ${mbs * 2} (two per Main Battle Ship)`);
+  const need = Math.floor(lim / 50);
+  if (l.units.length < need) out.push(`Needs at least ${need} ships, fliers or fortifications (one per full 50 points), has ${l.units.length}`);
+  arCat(l.faction).filter(b => b.max && arCountOf(l, b.id) > b.max).forEach(b => out.push(`${b.name} is limited to ${b.max}`));
+  const once = (key, list, label) => {
+    const seen = {};
+    l.units.forEach(u => { const b = arBase(u), o = b && arOpt(b[list], u[key]); if (o) seen[o.n] = (seen[o.n] || 0) + 1; });
+    return seen;
+  };
+  const caps = Object.values(once("cap", "cap")).reduce((a, n) => a + n, 0);
+  if (caps > 1) out.push("Only one captain upgrade per fleet");
+  Object.entries(once("mag", "mag")).filter(([, n]) => n > 1).forEach(([n]) => out.push(`${n} can only be taken once per fleet`));
+  const wiz = Object.values(once("wiz", "wiz")).reduce((a, n) => a + n, 0);
+  if (wiz > 1) out.push("Only one spellcaster per fleet");
+  l.units.forEach(u => { const b = arBase(u); if (b && arUpCount(u) > arUpLimit(u)) out.push(`${u.cn || b.name} has too many upgrades`); });
+  return out;
+}
+function arAddBlock(l, b) {
+  if (!l || !b) return "";
+  if (arPts(l) + b.pts > arLimitOf(l)) return `Over the ${arLimitOf(l)} point limit`;
+  if (b.max && arCountOf(l, b.id) >= b.max) return `Limited to ${b.max} per fleet`;
+  return "";
+}
+const arFindList = id => arLists.find(l => l.id === id) || null;
+const arListsOf = fid => arLists.filter(l => fid === null || (l.faction || null) === fid);
+let arNav = {screen: "home", fac: null, list: null};
+const arHomeNav = () => ({screen: "home", fac: null, list: null});
+const arFacNav = fid => ({screen: "faction", fac: fid, list: null});
+const arListNav = l => ({screen: "list", fac: l.faction || null, list: l.id});
+const arResumeNav = () => { const l = arFindList(store(true, AR_CUR)); return l ? arListNav(l) : arHomeNav(); };
+const arCurList = () => arNav.screen === "list" ? arFindList(arNav.list) : null;
+arNav = arResumeNav();
+const arNoData = fid => `${arFacName(fid)} ships are not in the app yet. Fleets with ship data: ${AR_FACTIONS.filter(f => arCat(f.id).length).map(f => f.name).join(", ")}.`;
+
+function arGo(nav) { arNav = nav; if (nav.screen === "list") store(false, AR_CUR, nav.list); renderAR(); window.scrollTo(0, 0); }
+
+function arListCards(fid) {
+  const ls = arListsOf(fid);
+  if (!ls.length) return `<p class="dz-note">No saved fleets yet.</p>`;
+  return `<div class="dz-grid">${ls.map(l => `<button class="dz-card dz-fac" style="--c:${arFacColor(l.faction)}" data-arlist="${esc(l.id)}"><b>${esc(l.name)}</b><span>${esc(arFacName(l.faction || null))}</span><span>${arPts(l)} / ${arLimitOf(l)} pts</span></button>`).join("")}</div>`;
+}
+
+function arHome() {
+  return `<h2>Armada fleet builder</h2>
+    <div class="dz-actions"><button class="dz-btn primary" data-arnew>New fleet</button> <button class="dz-btn" data-openrules="building a fleet">📖 Fleet rules</button> <a class="dz-btn" href="pannithor.html">📚 Pannithor wiki</a></div>
+    <p class="dz-note">Choose a faction to build a fleet. Factions marked "No ships yet" are waiting on ship data.</p>
+    <h3 class="dz-h3">Factions</h3>
+    <div class="dz-grid">${AR_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${arFacColor(f.id)}" data-arfac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${arCat(f.id).length ? `${arCat(f.id).filter(b => !/Fortification|Generic/.test(b.type)).length} ships and fliers` : "No ships yet"} · ${arListsOf(f.id).length} fleets</span></button>`).join("")}</div>
+    <h3 class="dz-h3">My fleets</h3>${arListCards(null)}`;
+}
+
+function arFactionPage(fid) {
+  return `<button class="dz-back" data-arback>‹ Factions</button>
+    <h2>${esc(arFacName(fid))}</h2>
+    <div class="dz-actions"><button class="dz-btn primary" data-arnew="${esc(fid)}">New fleet</button> <a class="dz-btn" href="pannithor.html#${esc(fid)}">📚 ${esc(arFacName(fid))} in the wiki</a></div>
+    ${arCat(fid).length ? "" : `<p class="dz-note">${esc(arNoData(fid))}</p>`}
+    <h3 class="dz-h3">My fleets</h3>${arListCards(fid)}`;
+}
+
+function arArcsHtml(b) {
+  const rows = AR_ARCS.filter(([k]) => b.arcs && b.arcs[k] && b.arcs[k].length).map(([k, t]) => `<tr><td>${t}</td><td>${b.arcs[k].map(w => { const [n, c] = w.split(" "); return `<span class="ar-w ar-w-${esc(c)}" title="${esc(AR_WPN[c] || c)}">${esc(n)} ${esc(AR_WPN[c] || c)}</span>`; }).join(" ")}</td></tr>`).join("");
+  return rows ? `<table class="dz-wp ar-wp"><thead><tr><th>Arc</th><th>Dice</th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="dz-note">No ship weapons.</p>`;
+}
+function arSelHtml(idx, key, label, list, val, none) {
+  return `<label class="dz-field">${label} <select class="dz-input" data-arsel="${idx}:${key}">${none !== null ? `<option value="0">${esc(none)}</option>` : ""}${list.map(o => `<option value="${o.v}"${o.v === val ? " selected" : ""}>${esc(o.n)}${o.p ? ` · +${o.p} pts` : ""}</option>`).join("")}</select></label>`;
+}
+function arOptionsHtml(b, u, idx) {
+  if (idx === undefined) {
+    const bits = [];
+    if (b.limit) bits.push(`Up to ${b.limit} upgrade${b.limit === 1 ? "" : "s"}`);
+    if (b.ups && b.ups.length) bits.push(`${b.ups.length} upgrades to choose from`);
+    if (b.cap && b.cap.length) bits.push(`captains: ${b.cap.map(o => `${o.n} +${o.p}`).join(", ")}`);
+    if (b.mag && b.mag.length) bits.push(`${b.mag.length} magical upgrades`);
+    if (b.wiz && b.wiz.length) bits.push("may carry the fleet's spellcaster");
+    if (b.crew) bits.push("crew level can change");
+    const fac = (b.ups || []).filter(x => x.fac);
+    return (bits.length ? `<p class="dz-note">${esc(bits.join(" · "))}</p>` : "") + (fac.length ? `<p class="dz-note">Fleet upgrades: ${fac.map(x => `${esc(x.n)} +${x.p}`).join(", ")}</p>` : "");
+  }
+  const lim = arUpLimit(u), cnt = arUpCount(u), full = cnt >= lim;
+  let h = "";
+  if (b.crew) h += `<label class="dz-field">Crew <select class="dz-input" data-arsel="${idx}:crew">${AR_CREW.map((t, k) => `<option value="${k}"${k === (u.crew || 0) ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+  if (b.cap && b.cap.length) h += arSelHtml(idx, "cap", "Captain", b.cap, u.cap || 0, "No captain");
+  if (b.mag && b.mag.length) h += arSelHtml(idx, "mag", "Magical upgrade", b.mag, u.mag || 0, "None");
+  if (b.wiz && b.wiz.length) h += arSelHtml(idx, "wiz", "Spellcaster", b.wiz, u.wiz || 0, "None");
+  const ups = (b.ups || []).map(x => { const on = (u.ups || []).includes(x.k); return `<label class="ar-up${!on && full ? " off" : ""}"><input type="checkbox" data-arup="${idx}:${esc(x.k)}"${on ? " checked" : ""}${!on && full ? " disabled" : ""}> ${esc(x.n)}${x.fac ? " ★" : ""} <small>+${x.p}</small></label>`; }).join("");
+  return `<div class="dz-equip ar-opts">${h}<label class="dz-field">Ship name <input class="dz-input" data-arname="${idx}" value="${esc(u.cn || "")}" placeholder="Optional custom name" maxlength="40"></label></div>
+    ${b.ups && b.ups.length ? `<p class="dz-note${cnt > lim ? " dz-over" : ""}"><b>Upgrades ${cnt} / ${lim}</b> (captain and magical upgrade count; ★ = fleet upgrade)</p><div class="ar-ups">${ups}</div>` : ""}`;
+}
+function arUnitHtml(b, u, idx) {
+  const rm = idx === undefined ? "" : `<button class="dz-btn small" data-arrm="${idx}">Remove</button>`;
+  const cost = u ? arUnitCost(u) : b.pts;
+  const stats = Object.entries(b.stats);
+  return `<article class="dz-unit">${b.img ? `<div class="uimg"><img src="${esc(b.img)}" alt="${esc(b.name)} model" loading="lazy" onerror="this.parentNode.remove()"></div>` : ""}<header><h4>${u && u.cn ? `${esc(u.cn)} <small class="ff-x">(${esc(b.name)})</small>` : esc(b.name)}</h4><span class="dz-pts">${esc(b.type)}${b.sq ? " squadron" : ""} · ${esc(AR_SIZE[b.size] || b.size)}</span><span class="dz-pts">[${cost}${u ? "" : "+"}]</span>${rm}</header>
+    <div class="dz-stats ar-stats" style="grid-template-columns:repeat(${stats.length},minmax(0,1fr))">${stats.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>
+    ${b.special.length ? `<p><b>Special:</b> ${b.special.map(esc).join(", ")}</p>` : ""}
+    ${b.turn ? `<p class="dz-note">Turn template: ${b.turn === "yellow" ? "yellow" : "red"}</p>` : ""}
+    ${b.max ? `<p class="dz-note">Limited to ${b.max} per fleet.</p>` : ""}
+    ${arArcsHtml(b)}${arOptionsHtml(b, u, idx)}</article>`;
+}
+
+function arListPage(l) {
+  const pts = arPts(l), lim = arLimitOf(l);
+  const has = arCat(l.faction).length > 0;
+  const groups = AR_TYPES.map(t => {
+    const rows = l.units.map((u, i) => [u, i]).filter(([u]) => (arBase(u) || {}).type === t);
+    if (!rows.length) return "";
+    return `<div class="grp dz-grp"><i class="sw" style="background:var(${AR_TYPE_VAR[t]})"></i>${AR_TYPE_LABEL[t]}</div>${rows.map(([u, i]) => arUnitHtml(arBase(u), u, i)).join("")}`;
+  }).join("");
+  const empty = has ? (tab === "list" && window.innerWidth <= 900 ? `No ships yet.<br><br><button class="tbtn primary" data-argoadd>Add ships</button>` : "No ships yet. Pick ships from the Add Ships list on the right.") : `No ships yet. ${esc(arNoData(l.faction))}`;
+  const iss = arIssues(l);
+  return `<div class="panel"><div class="ph"><h2>Fleet</h2><span class="cpts">${pts} / ${lim} pts</span></div><div class="dz-body">
+    <p class="dz-note">${esc(arFacName(l.faction || null))} · Armada fleet</p>
+    <p class="dz-note${pts > lim ? " dz-over" : ""}"><b>${pts} / ${lim} pts</b>, ${l.units.length} units</p>
+    ${iss.length ? `<div class="issues">${iss.map(t => `<div>${esc(t)}</div>`).join("")}</div>` : ""}
+    ${l.units.length ? groups : `<p class="dz-note">${empty}</p>`}
+    <div class="dz-actions"><button class="dz-btn danger" data-ardel="${esc(l.id)}">Delete fleet</button></div></div></div>`;
+}
+
+function arAddHtml(l) {
+  const cat = arCat(l.faction);
+  if (!cat.length) return `<p class="hint dz-pickhint">${esc(arNoData(l.faction))}</p>`;
+  return AR_TYPES.map(t => {
+    const us = cat.filter(b => b.type === t);
+    if (!us.length) return "";
+    return `<div class="grp dz-grp"><i class="sw" style="background:var(${AR_TYPE_VAR[t]})"></i>${AR_TYPE_LABEL[t]}</div>${us.map(b => {
+      const why = arAddBlock(l, b);
+      const thumb = b.img ? `<img class="thumb" src="${esc(b.img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;thumb none&quot;></span>'">` : `<span class="thumb none"></span>`;
+      const head = `<summary class="prow${why ? " off" : ""}">${thumb}<div class="nm"><b>${esc(b.name)}</b><span class="sub">${esc(AR_SIZE[b.size] || b.size)}${b.sq ? " squadron" : ""}${b.max ? " · limit " + b.max : ""}</span><span class="why">${esc(why)}</span></div><span class="p">${b.pts}+</span><button class="add" data-aradd="${b.id}"${why ? ` disabled title="${esc(why)}"` : ` title="Add to fleet"`} aria-label="Add ${esc(b.name)}">+</button></summary>`;
+      return `<details class="dz-addunit" data-arbase="${b.id}"${arOpenAdd.has(b.id) ? " open" : ""}>${head}<div class="dz-addbody">${arUnitHtml(b)}<button class="dz-btn primary small" data-aradd="${b.id}"${why ? ` disabled title="${esc(why)}"` : ""}>Add to fleet</button><span class="dz-why">${esc(why)}</span></div></details>`;
+    }).join("")}`;
+  }).join("") + `<p class="hint dz-pickhint">Tap a ship to see its card. + adds it with a regular crew and no upgrades; choose upgrades, captain, magic, spellcaster and crew on the Fleet tab.</p>`;
+}
+
+function arSummaryHtml(l) {
+  const mbs = arOfType(l, "Main Battle Ship");
+  const rows = AR_TYPES.map(t => `<tr><td>${AR_TYPE_LABEL[t]}</td><td>${arOfType(l, t)}</td></tr>`).join("");
+  const iss = arIssues(l);
+  return `<p class="dz-note">${esc(arFacName(l.faction || null))} · ${arPts(l)} / ${arLimitOf(l)} pts · ${l.units.length} units</p>
+    <table class="dz-wp"><thead><tr><th>Type</th><th>Units</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="dz-note" style="margin-top:10px">Support / flier / fort slots used: ${arSlotUse(l)} of ${mbs * 2} · Minimum units: ${Math.floor(arLimitOf(l) / 50)}</p>
+    <div class="side-sec"><h3>Fleet check</h3>${iss.length ? iss.map(t => `<p class="dz-note dz-over">${esc(t)}</p>`).join("") : `<p class="dz-note">No problems found.</p>`}</div>
+    <div class="side-sec"><h3>Game size</h3><p class="dz-note">Small games are 100 to 150 points a side, normal games 200 to 250, and large games 500 or more.</p></div>
+    <div class="side-sec"><h3>Rules</h3><button class="tbtn" data-openrules="building a fleet">📖 Building a Fleet</button> <button class="tbtn" data-openrules="map pack">🗺 Map Pack</button></div>`;
+}
+
+function arBarHtml(l) {
+  const pts = arPts(l), lim = arLimitOf(l), left = lim - pts, pct = Math.min(100, lim ? pts / lim * 100 : 0);
+  const iss = arIssues(l);
+  const opts = AR_LIMITS.includes(lim) ? AR_LIMITS : [...AR_LIMITS, lim].sort((a, b) => a - b);
+  return `<div class="field"><label for="arLimit">Points</label><select id="arLimit">${opts.map(v => `<option value="${v}"${v === lim ? " selected" : ""}>${v}</option>`).join("")}</select></div>
+    <div class="pts"><div class="ptsline"><span>${pts} / ${lim} pts</span><span class="left">${left >= 0 ? left + " to spend" : (-left) + " over"}</span></div>
+    <div class="meter ${pts > lim ? "over" : ""}"><i style="width:${pct}%"></i></div></div>
+    <div class="status ${iss.length ? "bad" : "ok"}"><span class="dot"></span>${iss.length ? esc(iss[0]) : "Valid fleet"}</div>`;
+}
+
+function renderAR() {
+  const n = arNav;
+  const l = arCurList();
+  document.documentElement.style.setProperty("--fac", arFacColor(l ? l.faction : n.fac));
+  $("#app").classList.toggle("dz-nolist", !l);
+  if (!l) tab = "list";
+  $("#listName").disabled = !l;
+  $("#listName").value = l ? l.name : "";
+  $("#tabs [data-t=\"list\"]").innerHTML = l ? `Fleet<small>${arPts(l)} / ${arLimitOf(l)}</small>` : "Fleet";
+  $("#bar").innerHTML = l ? arBarHtml(l) : "";
+  $("#colAdd").innerHTML = l ? `<div class="panel picker"><div class="ph"><h2>Add Ships</h2></div><div class="dz-body">${arAddHtml(l)}</div></div>` : "";
+  $("#colInfo").innerHTML = l ? `<div class="panel"><div class="ph"><h2>Summary</h2></div><div class="dz-body">${arSummaryHtml(l)}</div></div>` : "";
+  const h = n.screen === "faction" ? arFactionPage(n.fac) : l ? arListPage(l) : arHome();
+  $("#colList").innerHTML = l ? h : `<div class="dz-wrap">${h}</div>`;
+  document.querySelectorAll(".col[data-tab]").forEach(c => c.classList.toggle("on", c.dataset.tab === tab));
+  document.querySelectorAll("#tabs button[data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
+}
+
+function arCreateList(fid) {
+  const l = {id: uidGen(), name: `${arFacName(fid)} Fleet`, faction: fid, limit: AR_LIMIT, units: [], updated: Date.now()};
+  arLists.unshift(l); arSaveLists();
+  return l;
+}
+
+function arNewListDialog() {
+  const facs = AR_FACTIONS.map(f => `<button class="facbtn" style="--c:${arFacColor(f.id)}" data-f="${esc(f.id)}"><b>${esc(f.name)}</b><small>${arCat(f.id).length ? arListsOf(f.id).length + " fleets" : "No ships yet"}</small></button>`).join("");
+  return modal("New Armada fleet", `<div class="dz-wrap"><h3 class="dz-h3">Choose a faction</h3><div class="facgrid">${facs}</div></div>`, o => {
+    o.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { const l = arCreateList(b.dataset.f); o.remove(); arGo(arListNav(l)); });
+  });
+}
+
+function arOpenLists() {
+  const rows = arLists.map(l => `<div class="lrow"><div class="nm" data-open="${esc(l.id)}"><b>${esc(l.name)}</b><small>${esc(arFacName(l.faction || null))} · ${arPts(l)} / ${arLimitOf(l)} pts</small></div></div>`).join("");
+  const body = `<button class="tbtn primary" data-new style="margin-bottom:12px">+ New fleet</button>
+    ${rows || `<p class="hint">No saved fleets yet.</p>`}
+    <p class="hint">Fleets are saved in this browser automatically.</p>`;
+  return modal("Armada Fleets", body, o => {
+    o.querySelector("[data-new]").onclick = () => { o.remove(); arNewListDialog(); };
+    o.querySelectorAll("[data-open]").forEach(b => b.onclick = () => { const l = arFindList(b.dataset.open); o.remove(); if (l) arGo(arListNav(l)); });
+  });
+}
+
+function arChosen(b, u) {
+  const o = [];
+  if (u.crew) o.push(AR_CREW[u.crew]);
+  const cap = arOpt(b.cap, u.cap), mag = arOpt(b.mag, u.mag), wiz = arOpt(b.wiz, u.wiz);
+  if (cap) o.push(`Captain: ${cap.n}`);
+  (u.ups || []).forEach(k => { const x = arUpOf(b, k); if (x) o.push(x.n); });
+  if (mag) o.push(mag.n);
+  if (wiz) o.push(wiz.n);
+  return o;
+}
+function arShareText(l) {
+  const lines = [`${l.name} (${arFacName(l.faction || null)}, Armada)`, `${arPts(l)} / ${arLimitOf(l)} pts`];
+  l.units.forEach(u => { const b = arBase(u); if (!b) return; const o = arChosen(b, u); lines.push(`- ${u.cn ? `${u.cn} (${b.name})` : b.name} [${b.type}] ${arUnitCost(u)} pts${o.length ? ` (${o.join("; ")})` : ""}`); });
+  return lines.join("\n");
+}
+function arHeaderExport() { const l = arCurList(); if (l) dzExport(l); else toast("Open a fleet, then press Export"); }
+function arHeaderShare() {
+  const l = arCurList();
+  if (!l) { toast("Open a fleet, then press Share"); return; }
+  navigator.clipboard.writeText(arShareText(l)).then(() => toast("Fleet text copied"), () => toast("Could not copy the fleet"));
+}
+
+function arPrint(l) {
+  const w = window.open("", "_blank");
+  if (!w) { toast("Allow pop-ups to print the fleet"); return; }
+  const rows = AR_TYPES.map(t => { const us = l.units.filter(u => (arBase(u) || {}).type === t); return us.length ? `<h2>${AR_TYPE_LABEL[t]}</h2>${us.map(u => { const b = arBase(u), st = Object.entries(b.stats), o = arChosen(b, u), arcs = AR_ARCS.filter(([k]) => b.arcs && b.arcs[k] && b.arcs[k].length); return `<div class="pu"><div class="t"><b>${esc(u.cn || b.name)}</b><span>${u.cn ? esc(b.name) + " · " : ""}${esc(b.type)} · ${esc(AR_SIZE[b.size] || b.size)}</span><em>${arUnitCost(u)} pts</em></div><table><tr>${st.map(([k]) => `<th>${esc(k)}</th>`).join("")}${arcs.map(([, t]) => `<th>${t}</th>`).join("")}</tr><tr>${st.map(([, v]) => `<td>${esc(v)}</td>`).join("")}${arcs.map(([k]) => `<td>${esc(b.arcs[k].join(", "))}</td>`).join("")}</tr></table><div class="kw">${esc(b.special.join(", "))}${o.length ? `${b.special.length ? " · " : ""}${esc(o.join(", "))}` : ""}</div></div>`; }).join("")}` : ""; }).join("") || "<p>No ships added.</p>";
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(l.name)}</title><style>
+  @page{margin:.3in}
+  body{font:11px/1.35 Arial,Helvetica,sans-serif;color:#111;margin:0}
+  .head{text-align:center;padding-bottom:6px;border-bottom:2px solid #111;margin-bottom:8px}
+  .head h1{font:700 22px Georgia,serif;letter-spacing:.04em;text-transform:uppercase;margin:0}
+  .head .fac{font:700 13px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#555;margin:2px 0 6px}
+  .strip{display:flex;justify-content:center;width:max-content;margin:0 auto;border:1px solid #bbb;border-radius:6px;overflow:hidden}
+  .strip div{padding:3px 12px;text-align:center;border-right:1px solid #bbb}
+  .strip div:last-child{border-right:0}
+  .strip small{display:block;font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:#666;font-weight:700}
+  .strip b{font-size:15px}
+  h2{font:700 14px Georgia,serif;letter-spacing:.1em;text-transform:uppercase;margin:10px 0 4px}
+  .pu{break-inside:avoid;border:1px solid #999;border-radius:5px;overflow:hidden;margin-bottom:6px}
+  .pu .t{display:flex;align-items:baseline;gap:8px;background:#222;color:#fff;padding:3px 6px}
+  .pu .t b{font:700 13px Georgia,serif}
+  .pu .t span{font-size:9px;color:#ccc}
+  .pu .t em{font-style:normal;font-weight:700;margin-left:auto}
+  table{border-collapse:collapse;width:100%}
+  th,td{border:1px solid #ddd;padding:1.5px 4px;text-align:center;vertical-align:middle;font-size:9.5px}
+  th{background:#ececec;font-size:7.5px;letter-spacing:.06em;text-transform:uppercase}
+  .kw{text-align:center;font-style:italic;padding:2px 6px;font-size:9px}
+  .foot{text-align:center;color:#888;font-size:8px;margin-top:12px}
+  </style></head><body>
+  <div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(arFacName(l.faction || null))} · Armada</div>
+    <div class="strip"><div><small>Points</small><b>${arPts(l)} / ${arLimitOf(l)}</b></div><div><small>Units</small><b>${l.units.length}</b></div><div><small>Main Battle Ships</small><b>${arOfType(l, "Main Battle Ship")}</b></div></div></div>
+  ${rows}
+  <div class="foot">Weapon dice: H Heavy, L Light, C Close, IDW Indirect · Armada Fleet Builder · Created by Ian McGonigal · Rules © Mantic Games</div>
+  </body></html>`);
+  w.document.close();
+  setTimeout(() => { w.focus(); w.print(); }, 300);
+}
+function arHeaderPrint() { const l = arCurList(); if (l) arPrint(l); else toast("Open a fleet, then press Print"); }
+
+function arClick(e) {
+  const hit = k => e.target.closest(`[${k}]`);
+  let x;
+  if ((x = hit("data-openrules"))) return;
+  if ((x = hit("data-arfac"))) return arGo(arFacNav(x.dataset.arfac));
+  if (hit("data-arback")) return arGo(arHomeNav());
+  if ((x = hit("data-arnew"))) { if (x.dataset.arnew) { const l = arCreateList(x.dataset.arnew); return arGo(arListNav(l)); } return arNewListDialog(); }
+  if ((x = hit("data-arlist"))) { const l = arFindList(x.dataset.arlist); if (l) return arGo(arListNav(l)); }
+  if ((x = hit("data-aradd"))) {
+    e.preventDefault();
+    const l = arCurList(), b = l && arCat(l.faction).find(c => c.id === +x.dataset.aradd);
+    const why = arAddBlock(l, b);
+    if (why) { toast(why); return; }
+    if (b) { l.units.push({cid: b.id, fac: l.faction, ups: [], cap: 0, mag: 0, wiz: 0, crew: 0, cn: ""}); l.updated = Date.now(); arSaveLists(); renderAR(); toast(`${b.name} added`); }
+    return;
+  }
+  if ((x = hit("data-arrm"))) { const l = arCurList(); if (l) { l.units.splice(+x.dataset.arrm, 1); l.updated = Date.now(); arSaveLists(); renderAR(); } return; }
+  if (hit("data-argoadd")) { tab = "add"; renderAR(); window.scrollTo(0, 0); return; }
+  if ((x = hit("data-ardel"))) {
+    if (!confirm("Delete this fleet?")) return;
+    arLists = arLists.filter(l => l.id !== x.dataset.ardel); arSaveLists();
+    return arGo(arNav.fac ? arFacNav(arNav.fac) : arHomeNav());
+  }
+}
+$("#bar").addEventListener("change", e => {
+  if (e.target.id !== "arLimit") return;
+  const l = arCurList();
+  if (l) { l.limit = +e.target.value; l.updated = Date.now(); arSaveLists(); renderAR(); }
+});
+document.querySelector("main").addEventListener("change", e => {
+  if (game !== "ar") return;
+  const t = e.target;
+  const l = arCurList();
+  if (!l) return;
+  if (t.matches("[data-arname]")) { const u = l.units[+t.dataset.arname]; if (u) { u.cn = t.value.trim(); l.updated = Date.now(); arSaveLists(); renderAR(); } return; }
+  if (!t.matches("[data-arsel],[data-arup]")) return;
+  const [idx, key] = (t.dataset.arsel || t.dataset.arup).split(/:(.*)/s);
+  const u = l.units[+idx], b = u && arBase(u);
+  if (!b) return;
+  const old = JSON.stringify(u);
+  if (t.dataset.arup) {
+    u.ups = (u.ups || []).filter(k => k !== key);
+    if (t.checked) u.ups.push(key);
+  } else {
+    u[key] = +t.value;
+    if (key === "cap") { const c = arOpt(b.cap, u.cap); if (c && c.x) u.ups = (u.ups || []).filter(k => !c.x.includes(k)); }
+  }
+  if (t.dataset.arup && t.checked) { const c = arOpt(b.cap, u.cap); if (c && c.x && c.x.includes(key)) { Object.assign(u, JSON.parse(old)); toast(`Not allowed with ${c.n}`); renderAR(); return; } }
+  if (arUpCount(u) > arUpLimit(u)) { Object.assign(u, JSON.parse(old)); toast(`${b.name} can take ${arUpLimit(u)} upgrades`); }
+  else if (arPts(l) > arLimitOf(l)) { Object.assign(u, JSON.parse(old)); toast(`Over the ${arLimitOf(l)} point limit`); }
+  l.updated = Date.now(); arSaveLists(); renderAR();
+});
+document.querySelector("main").addEventListener("toggle", e => {
+  const d = e.target;
+  if (!d.matches || !d.matches(".dz-addunit[data-arbase]")) return;
+  if (d.open) arOpenAdd.add(+d.dataset.arbase); else arOpenAdd.delete(+d.dataset.arbase);
+}, true);
+
 function newList(fid) {
   return {id: uidGen(), name: (FAC[fid] ? FAC[fid].n : "New") + " Army", faction: fid, limit: 2000,
     companies: [{id: uidGen(), units: []}], strat: {quick: 0, hold: 0, bombard: 0, intel: 0, recon: {Black: 0, Orange: 0, Green: 0}}, updated: Date.now()};
@@ -1660,6 +2035,7 @@ function setFacColor() {
 function render() {
   renderGame();
   if (GAMES[game].ff) { renderFF(); return; }
+  if (GAMES[game].ar) { renderAR(); return; }
   if (GAMES[game].teams) { renderTeams(); return; }
   if (!GAMES[game].ready) { renderSoon(); return; }
   setFacColor();
@@ -2505,16 +2881,17 @@ function start() {
 $("#listName").addEventListener("input", e => {
   if (game === "dz") { const l = dzCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); dzSaveLists(); } return; }
   if (game === "ff") { const l = ffCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); ffSaveLists(); } return; }
+  if (game === "ar") { const l = arCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); arSaveLists(); } return; }
   cur.name = e.target.value; save();
 });
-$("#btnLists").onclick = () => game === "dz" ? dzOpenLists() : game === "ff" ? ffOpenLists() : openLists();
-$("#btnExport").onclick = () => game === "dz" ? dzHeaderExport() : game === "ff" ? ffHeaderExport() : openExport();
-$("#btnShare").onclick = () => game === "dz" ? dzHeaderShare() : game === "ff" ? ffHeaderShare() : openShare();
-$("#btnPrint").onclick = () => game === "dz" ? dzHeaderPrint() : game === "ff" ? ffHeaderPrint() : openPrintDialog();
+$("#btnLists").onclick = () => game === "dz" ? dzOpenLists() : game === "ff" ? ffOpenLists() : game === "ar" ? arOpenLists() : openLists();
+$("#btnExport").onclick = () => game === "dz" ? dzHeaderExport() : game === "ff" ? ffHeaderExport() : game === "ar" ? arHeaderExport() : openExport();
+$("#btnShare").onclick = () => game === "dz" ? dzHeaderShare() : game === "ff" ? ffHeaderShare() : game === "ar" ? arHeaderShare() : openShare();
+$("#btnPrint").onclick = () => game === "dz" ? dzHeaderPrint() : game === "ff" ? ffHeaderPrint() : game === "ar" ? arHeaderPrint() : openPrintDialog();
 document.querySelectorAll("#tabs button[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); window.scrollTo(0, 0); });
 document.querySelector("#tabs [data-dice]").onclick = () => openDice();
 $("#btnDice").onclick = () => openDice();
-$("#gameSel").onchange = e => { game = e.target.value; if (!GAMES[game].ready) document.querySelectorAll(".overlay").forEach(o => o.remove()); store(false, "ewp.game", game); if (game === "dz") dzNav = dzResumeNav(); if (game === "ff") ffNav = ffResumeNav(); render(); window.scrollTo(0, 0); };
+$("#gameSel").onchange = e => { game = e.target.value; if (!GAMES[game].ready) document.querySelectorAll(".overlay").forEach(o => o.remove()); store(false, "ewp.game", game); if (game === "dz") dzNav = dzResumeNav(); if (game === "ff") ffNav = ffResumeNav(); if (game === "ar") arNav = arResumeNav(); render(); window.scrollTo(0, 0); };
 $("#closeDice").onclick = () => $("#drawer").classList.remove("open");
 
 

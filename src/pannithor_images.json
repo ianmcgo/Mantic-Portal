@@ -47,6 +47,11 @@
    "images/pannithor/dwarfs.webp",
    "Dwarf Dreadnought ironclad",
    "Mantic Games website (manticgames.com), picture Dwarfs-Dreadnought.jpg"
+  ],
+  [
+   "images/armada/dwarfs-dreadnought.webp",
+   "Dreadnought (Dwarfs)",
+   "Mantic Games website (manticgames.com), picture Armada-Dwarf-Dreadnought-isolated_WEB.png"
   ]
  ],
  "empire-of-dust": [
@@ -81,6 +86,11 @@
   [
    "images/pannithor/elves.webp",
    "Elf Valandor",
+   "Mantic Games website (manticgames.com), picture Valandor.png"
+  ],
+  [
+   "images/armada/elves-valandor.webp",
+   "Valandor (Elves)",
    "Mantic Games website (manticgames.com), picture Valandor.png"
   ]
  ],
@@ -166,6 +176,244 @@
    "images/pannithor/seas-aflame.webp",
    "Seas Aflame book",
    "Mantic Games website (manticgames.com), picture seas-aflame.webp"
+  ]
+ ],
+ "arbiter-of-pain": [
+  [
+   "images/armada/abyssal-dwarfs-arbiter-of-pain.webp",
+   "Arbiter of Pain (Abyssal Dwarfs)",
+   "Mantic Games website (manticgames.com), picture Arbiter-of-pain-isolated_WEB.webp"
+  ]
+ ],
+ "hellfane": [
+  [
+   "images/armada/abyssal-dwarfs-hellfane.webp",
+   "Hellfane (Abyssal Dwarfs)",
+   "Mantic Games website (manticgames.com), picture Hellfane-isolated_WEB.webp"
+  ]
+ ],
+ "angkor": [
+  [
+   "images/armada/abyssal-dwarfs-angkor.webp",
+   "Angkor (Abyssal Dwarfs)",
+   "Mantic Games website (manticgames.com), picture Angkor-isolated_WEB.webp"
+  ]
+ ],
+ "infernox": [
+  [
+   "images/armada/abyssal-dwarfs-infernox.webp",
+   "Infernox (Abyssal Dwarfs)",
+   "Mantic Games website (manticgames.com), picture Infernox-isolated_WEB.webp"
+  ]
+ ],
+ "decimator": [
+  [
+   "images/armada/abyssal-dwarfs-decimator.webp",
+   "Decimator (Abyssal Dwarfs)",
+   "Mantic Games website (manticgames.com), picture Decimator-isolated_WEB.webp"
+  ]
+ ],
+ "katsuchan": [
+  [
+   "images/armada/abyssal-dwarfs-katsuchan.webp",
+   "Katsuchan (Abyssal Dwarfs)",
+   "Mantic Games website (manticgames.com), picture katsuchan-isolated_WEB.webp"
+  ]
+ ],
+ "blacksoul": [
+  [
+   "images/armada/abyssal-dwarfs-blacksoul.webp",
+   "Blacksoul (Abyssal Dwarfs)",
+   "Mantic Games website (manticgames.com), picture Blacksoul-isolated_WEB.webp"
+  ]
+ ],
+ "caged-gun-worm": [
+  [
+   "images/armada/abyssal-dwarfs-caged-gun-worm.webp",
+   "Caged Gun Worm (Abyssal Dwarfs)",
+   "Mantic Games website (manticgames.com), picture gun-worm-isolated_WEB.webp"
+  ]
+ ],
+ "gargoyle-swarm": [
+  [
+   "images/armada/abyssal-dwarfs-gargoyle-swarm.webp",
+   "Gargoyle Swarm (Abyssal Dwarfs)",
+   "Mantic Games website (manticgames.com), picture Armada-TK-Gargoyle-Swarm-isolated-CLIPPED.webp"
+  ]
+ ],
+ "hegemon-s-fury": [
+  [
+   "images/armada/basileans-hegemon-s-fury.webp",
+   "Hegemon's Fury (Basileans)",
+   "Mantic Games website (manticgames.com), picture Armada-Basilean-Dictator-Hegemons-Fury-isolated_WEB.png"
+  ]
+ ],
+ "dictator": [
+  [
+   "images/armada/basileans-dictator.webp",
+   "Dictator (Basileans)",
+   "Mantic Games website (manticgames.com), picture Armada-Basilean-Dictator-isolated_WEB.png"
+  ]
+ ],
+ "basilean-abbess": [
+  [
+   "images/armada/basileans-abbess.webp",
+   "Basilean Abbess (Basileans)",
+   "Mantic Games website (manticgames.com), picture Armada-Basilean-Abbess-left-isolated_WEB.png"
+  ]
+ ],
+ "basilean-elohi": [
+  [
+   "images/armada/basileans-elohi.webp",
+   "Basilean Elohi (Basileans)",
+   "Mantic Games website (manticgames.com), picture Armada-Basilean-Elohi-left-isolated.jpg"
+  ]
+ ],
+ "gur-panther": [
+  [
+   "images/armada/basileans-gur-panther.webp",
+   "Gur Panther (Basileans)",
+   "Mantic Games website (manticgames.com), picture Armada-Basilean-Gur-Panther-left-isolated_WEB.png"
+  ]
+ ],
+ "gunbrig": [
+  [
+   "images/armada/basileans-gunbrig.webp",
+   "Gunbrig (Basileans)",
+   "Mantic Games website (manticgames.com), picture Armada-Basilean-Gunbrig-left-isolated.jpg"
+  ]
+ ],
+ "basilean-sloop-squadron": [
+  [
+   "images/armada/basileans-sloop-squadron.webp",
+   "Basilean Sloop Squadron (Basileans)",
+   "Mantic Games website (manticgames.com), picture Armada-Basilean-Sloops-left-isolated_WEB.png"
+  ]
+ ],
+ "sky-altar": [
+  [
+   "images/armada/basileans-sky-altar.webp",
+   "Sky Altar (Basileans)",
+   "Mantic Games website (manticgames.com), picture Armada-Basilean-Sky-Altar-isolated.jpg"
+  ]
+ ],
+ "basilean-phoenix": [
+  [
+   "images/armada/basileans-phoenix.webp",
+   "Basilean Phoenix (Basileans)",
+   "Mantic Games website (manticgames.com), picture Armada-Basilean-Phoenix-isolated.jpg"
+  ]
+ ],
+ "orcs-bane": [
+  [
+   "images/armada/dwarfs-orcs-bane.webp",
+   "Orcs' Bane (Dwarfs)",
+   "Mantic Games website (manticgames.com), picture runeaxe-a-small.jpg"
+  ]
+ ],
+ "grimmstone": [
+  [
+   "images/armada/dwarfs-grimmstone.webp",
+   "GrimmStone (Dwarfs)",
+   "Mantic Games website (manticgames.com), picture grimmstone-small.jpg"
+  ]
+ ],
+ "runeaxe": [
+  [
+   "images/armada/dwarfs-runeaxe.webp",
+   "RuneAxe (Dwarfs)",
+   "Mantic Games website (manticgames.com), picture runeaxe-b-small.jpg"
+  ]
+ ],
+ "dwarf-fury": [
+  [
+   "images/armada/dwarfs-fury.webp",
+   "Dwarf Fury (Dwarfs)",
+   "Mantic Games website (manticgames.com), picture fury-small.jpg"
+  ]
+ ],
+ "dwarf-thunderer": [
+  [
+   "images/armada/dwarfs-thunderer.webp",
+   "Dwarf Thunderer (Dwarfs)",
+   "Mantic Games website (manticgames.com), picture thunderer-small.jpg"
+  ]
+ ],
+ "dwarf-hunter": [
+  [
+   "images/armada/dwarfs-hunter.webp",
+   "Dwarf Hunter (Dwarfs)",
+   "Mantic Games website (manticgames.com), picture hunter-small.jpg"
+  ]
+ ],
+ "giant-mountain-raven": [
+  [
+   "images/armada/dwarfs-giant-mountain-raven.webp",
+   "Giant Mountain Raven (Dwarfs)",
+   "Mantic Games website (manticgames.com), picture ar-dwarf-flier-bird-right.jpg"
+  ]
+ ],
+ "dwarf-airship": [
+  [
+   "images/armada/dwarfs-airship.webp",
+   "Dwarf Airship (Dwarfs)",
+   "Mantic Games website (manticgames.com), picture ar-dwarf-flier-blimp-right.jpg"
+  ]
+ ],
+ "pride-of-adar": [
+  [
+   "images/armada/elves-pride-of-adar.webp",
+   "Pride of Adar (Elves)",
+   "Mantic Games website (manticgames.com), picture Pride-of-Adar.png"
+  ]
+ ],
+ "leafblade": [
+  [
+   "images/armada/elves-leafblade.webp",
+   "Leafblade (Elves)",
+   "Mantic Games website (manticgames.com), picture Leafblade.png"
+  ]
+ ],
+ "drakon-s-fury": [
+  [
+   "images/armada/elves-drakon-s-fury.webp",
+   "Drakon's Fury (Elves)",
+   "Mantic Games website (manticgames.com), picture Drakons-Fury.png"
+  ]
+ ],
+ "wave-dancer": [
+  [
+   "images/armada/elves-wave-dancer.webp",
+   "Wave Dancer (Elves)",
+   "Mantic Games website (manticgames.com), picture Wave-dancer.png"
+  ]
+ ],
+ "storm-chaser": [
+  [
+   "images/armada/elves-storm-chaser.webp",
+   "Storm Chaser (Elves)",
+   "Mantic Games website (manticgames.com), picture Storm-Chaser.png"
+  ]
+ ],
+ "argus-squadron": [
+  [
+   "images/armada/elves-argus-squadron.webp",
+   "Argus Squadron (Elves)",
+   "Mantic Games website (manticgames.com), picture Argus.png"
+  ]
+ ],
+ "drakon-riders": [
+  [
+   "images/armada/elves-drakon-riders.webp",
+   "Drakon Riders (Elves)",
+   "Mantic Games website (manticgames.com), picture Drakon-Rider.png"
+  ]
+ ],
+ "cloudrunner": [
+  [
+   "images/armada/elves-cloudrunner.webp",
+   "Cloudrunner (Elves)",
+   "Mantic Games website (manticgames.com), picture Cloud-Chaser.png"
   ]
  ]
 }
