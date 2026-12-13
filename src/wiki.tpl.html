@@ -52,6 +52,7 @@ nav.index a[hidden]{display:none}
 .refs-h{font-family:var(--head);font-size:1.3rem;margin:32px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
 ol.refs{font-size:.9rem;color:var(--muted);margin:0;padding-left:26px}
 ol.refs li{margin:3px 0;scroll-margin-top:80px}
+ol.refs a.ref-link{color:var(--link);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 ol.refs li.hl{color:var(--text);background:rgba(224,166,58,.15);border-radius:4px}
 sup.ref{font-size:.7em;line-height:0;margin-left:1px;white-space:nowrap}
 sup.ref a{color:var(--link);text-decoration:none;padding:0 1px}
@@ -152,6 +153,7 @@ const DZ = __DZTEAMS__;
 const DZ_GLOSS = __DZGLOSS__;
 const ARTICLES = __WIKI_ARTICLES__;
 const WIMG = __WIKI_IMAGES__;
+const REF_LINK = __REF_LINKS__;
 const CFG = __WIKI_CFG__;
 const CREDIT = "These games and factions belong to Mantic Games. This is an unofficial fan reference and not an official Mantic publication.";
 
@@ -419,10 +421,14 @@ function picturesHtml(a) {
   if (ims.length < 2) return "";
   return `<h2>Pictures</h2><div class="wgal">${ims.map(im => `<figure><img src="${esc(im[0])}" alt="${picAlt(im)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${picCap(a, im)}</figcaption></figure>`).join("")}</div>`;
 }
+function refItem(s) {
+  const t = esc(REF_NOTE[s] || s), u = REF_LINK[s];
+  return u ? `<a class="ref-link" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : t;
+}
 function refsHtml(a) {
   const src = (a.src || []).concat(picRefs(a));
   if (!src.length) return "";
-  return `<h2 class="refs-h" id="references">References</h2><ol class="refs">${src.map((s, i) => `<li id="ref-${i + 1}">${esc(REF_NOTE[s] || s)}</li>`).join("")}</ol>`;
+  return `<h2 class="refs-h" id="references">References</h2><ol class="refs">${src.map((s, i) => `<li id="ref-${i + 1}">${refItem(s)}</li>`).join("")}</ol>`;
 }
 const normH = s => String(s || "").toLowerCase().replace(/[’']/g, "").replace(/^(the|a)\s+/, "").replace(/[^a-z0-9]+/g, " ").trim();
 const htext = h => { const c = h.cloneNode(true); c.querySelectorAll("sup").forEach(x => x.remove()); return c.textContent.trim(); };
