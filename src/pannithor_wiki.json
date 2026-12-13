@@ -627,7 +627,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A Basilean warship class built for breaking the enemy line, the tactic the Basileans invented.\n\nThe Dictator is the largest and most powerful kind of ship in any human navy, and very rare. It has four masts but is heavy and slow; its inverted bow, copied from Ophidian river ships, protects it from raking fire and helps it through rough water. Commanders signal the fleet from towers on its high aftcastle. With three and a half gun decks it fires broadsides of more than 30 cannon in a rolling sequence, and its crews are among the most disciplined in the fleet. The kit also builds the named ship Hegemon's Fury.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Extra Large · **Points:** 90\n- **Stats:** M 3 · Nv 78 · SP 104 · CS 9\n- **Weapons:** Front 2 Heavy; Broadside 4 Heavy, 3 Light, 3 Close; Rear 1 Heavy\n- **Special rules:** Iron Resolve\n- **Upgrades:** up to 4\n- **Turn template:** yellow",
+   "text": "A Basilean warship class built for breaking the enemy line, the tactic the Basileans invented.\n\nThe Dictator is the largest and most powerful kind of ship in any human navy, and very rare. It has four masts but is heavy and slow; its inverted bow, copied from Ophidian river ships, protects it from raking fire and helps it through rough water. Commanders signal the fleet from towers on its high aftcastle. With three and a half gun decks it fires broadsides of more than 30 cannon in a rolling sequence, and its crews are among the most disciplined in the fleet. The kit also builds the named ship Hegemon's Fury.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
     "Mantic Companion, Armada list builder (Basileans)"
@@ -635,7 +635,39 @@
    "tag": "",
    "aliases": [
     "Dictator-class"
-   ]
+   ],
+   "card": {
+    "name": "Dictator",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 90,
+    "stats": {
+     "M": "3",
+     "Nv": "78",
+     "SP": "104",
+     "CS": "9"
+    },
+    "special": [
+     "Iron Resolve"
+    ],
+    "turn": "yellow",
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "4 H",
+      "3 L",
+      "3 C"
+     ],
+     "rear": [
+      "1 H"
+     ],
+     "front": [
+      "2 H"
+     ]
+    },
+    "fac": "Basileans",
+    "c": "#e8d08a"
+   }
   },
   {
    "title": "Dreadnought",
@@ -643,7 +675,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The largest dwarf ironclad: a smoke-belching, paddle-driven floating fortress and the life's work of its Warsmith commander.\n\nA Dreadnought is a clan hold afloat, home to engineers, gunners and apprentice Warsmiths with their families and belongings. It can stay at sea for months, resupplied by smaller ships, repaired by its own crew and ready for any war. In battle it steams straight at the enemy line while shot rings off its armour and its turrets turn on the foe; the first ones were mistaken for sea monsters.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Extra Large · **Points:** 95\n- **Stats:** M 3 · Nv 84 · SP 112 · CS 10\n- **Weapons:** Front 1 Heavy, 2 Light; Broadside 4 Heavy, 4 Light, 2 Close; Rear 2 Light\n- **Special rules:** Advanced Construction, Advanced Engines, Engines, Headstrong\n- **Upgrades:** up to 4\n- **Turn template:** yellow",
+   "text": "The largest dwarf ironclad: a smoke-belching, paddle-driven floating fortress and the life's work of its Warsmith commander.\n\nA Dreadnought is a clan hold afloat, home to engineers, gunners and apprentice Warsmiths with their families and belongings. It can stay at sea for months, resupplied by smaller ships, repaired by its own crew and ready for any war. In battle it steams straight at the enemy line while shot rings off its armour and its turrets turn on the foe; the first ones were mistaken for sea monsters.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
     "Mantic Companion, Armada list builder (Dwarfs)"
@@ -651,7 +683,43 @@
    "tag": "",
    "aliases": [
     "Dreadnought-class"
-   ]
+   ],
+   "card": {
+    "name": "Dreadnought",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 95,
+    "stats": {
+     "M": "3",
+     "Nv": "84",
+     "SP": "112",
+     "CS": "10"
+    },
+    "special": [
+     "Advanced Construction",
+     "Advanced Engines",
+     "Engines",
+     "Headstrong"
+    ],
+    "turn": "yellow",
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "4 H",
+      "4 L",
+      "2 C"
+     ],
+     "rear": [
+      "2 L"
+     ],
+     "front": [
+      "1 H",
+      "2 L"
+     ]
+    },
+    "fac": "Dwarfs",
+    "c": "#d6a23c"
+   }
   },
   {
    "title": "Valandor",
@@ -659,7 +727,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The largest elven warship, a fast triple-hulled ship descended from the Stormcaller trimarans. It carries a Hall of Battle, mage towers and an eyrie for Drakon Riders, and only the best admirals command one.\n\nIt is crewed by the Legends of Adar, so a veteran crew is included in its cost, and it is the only extra large elven ship.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Extra Large · **Points:** 100\n- **Stats:** M 4 · Nv 75 · SP 94 · CS 9\n- **Weapons:** Front 1 Heavy, 1 Light; Broadside 4 Heavy, 6 Light; Rear 2 Light\n- **Special rules:** Elven Eyes, Legends of Adar, Masters of the waves\n- **Upgrades:** up to 4\n- **Turn template:** yellow",
+   "text": "The largest elven warship, a fast triple-hulled ship descended from the Stormcaller trimarans. It carries a Hall of Battle, mage towers and an eyrie for Drakon Riders, and only the best admirals command one.\n\nIt is crewed by the Legends of Adar, so a veteran crew is included in its cost, and it is the only extra large elven ship.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
     "Mantic Games website, \"A guide to the elf fleet in Kings of War: Armada\"",
@@ -668,7 +736,41 @@
    "tag": "",
    "aliases": [
     "Stormcaller"
-   ]
+   ],
+   "card": {
+    "name": "Valandor",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 100,
+    "stats": {
+     "M": "4",
+     "Nv": "75",
+     "SP": "94",
+     "CS": "9"
+    },
+    "special": [
+     "Elven Eyes",
+     "Legends of Adar",
+     "Masters of the waves"
+    ],
+    "turn": "yellow",
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "4 H",
+      "6 L"
+     ],
+     "rear": [
+      "2 L"
+     ],
+     "front": [
+      "1 H",
+      "1 L"
+     ]
+    },
+    "fac": "Elves",
+    "c": "#6fcf8e"
+   }
   },
   {
    "title": "Leafblade",
@@ -676,7 +778,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The only single-hulled elven warship, shaped like a moonwillow leaf and crewed by sailors sworn to the Green Lady. If the elves have a workhorse, it is the Leafblade: it can outrun human and orc ships or trade broadsides with dwarf ironclads, and its crews often live aboard for months or years. The same kit builds the named ship Pride of Adar.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Large · **Points:** 62\n- **Stats:** M 5 · Nv 53 · SP 67 · CS 7\n- **Weapons:** Front 1 Close; Broadside 3 Heavy, 4 Light; Rear 1 Close\n- **Special rules:** Elven Eyes, Kindred Bond, Masters of the waves\n- **Upgrades:** up to 3\n- **Turn template:** red",
+   "text": "The only single-hulled elven warship, shaped like a moonwillow leaf and crewed by sailors sworn to the Green Lady. If the elves have a workhorse, it is the Leafblade: it can outrun human and orc ships or trade broadsides with dwarf ironclads, and its crews often live aboard for months or years. The same kit builds the named ship Pride of Adar.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
     "Mantic Companion, Armada list builder (Elves)"
@@ -684,7 +786,40 @@
    "tag": "",
    "aliases": [
     "Leafblades"
-   ]
+   ],
+   "card": {
+    "name": "Leafblade",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 62,
+    "stats": {
+     "M": "5",
+     "Nv": "53",
+     "SP": "67",
+     "CS": "7"
+    },
+    "special": [
+     "Elven Eyes",
+     "Kindred Bond",
+     "Masters of the waves"
+    ],
+    "turn": "red",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "3 H",
+      "4 L"
+     ],
+     "rear": [
+      "1 C"
+     ],
+     "front": [
+      "1 C"
+     ]
+    },
+    "fac": "Elves",
+    "c": "#6fcf8e"
+   }
   },
   {
    "title": "Assassin",
@@ -733,7 +868,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A named, one-of-a-kind variant of the Hellfane battleship, built from the same kit with different parts. Mantic's preview presented it as the choice for players who want their nautical doom served with a full ziggurat broadside. A fleet may only include one.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Large · **Points:** 94 · **Limit:** 1 per fleet\n- **Stats:** M 3 · Nv 84 · SP 112 · CS 10\n- **Weapons:** Front 4 Close; Broadside 2 Heavy, 2 Light, 4 Close; Rear 1 Light\n- **Special rules:** Ariagful’s Flame, Engines, Hellforged Engines, Ram(4)\n- **Upgrades:** up to 3\n- **Turn template:** yellow",
+   "text": "A named, one-of-a-kind variant of the Hellfane battleship, built from the same kit with different parts. Mantic's preview presented it as the choice for players who want their nautical doom served with a full ziggurat broadside. A fleet may only include one.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Tuesday Pre-Orders – Abyssal Dwarf Fleet & Fliers\"",
     "Mantic Games web store, \"Abyssal Dwarf Hellfane Battleship\"",
@@ -742,7 +877,43 @@
    "tag": "Abyssal Dwarfs",
    "aliases": [
     "The Arbiter of Pain"
-   ]
+   ],
+   "card": {
+    "name": "Arbiter of Pain",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 94,
+    "stats": {
+     "M": "3",
+     "Nv": "84",
+     "SP": "112",
+     "CS": "10"
+    },
+    "special": [
+     "Ariagful’s Flame",
+     "Engines",
+     "Hellforged Engines",
+     "Ram(4)"
+    ],
+    "turn": "yellow",
+    "max": 1,
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "2 L",
+      "4 C"
+     ],
+     "rear": [
+      "1 L"
+     ],
+     "front": [
+      "4 C"
+     ]
+    },
+    "fac": "Abyssal Dwarfs",
+    "c": "#e2603c"
+   }
   },
   {
    "title": "Hellfane",
@@ -750,7 +921,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The Abyssal Dwarfs built the Hellfane to match the Dreadnoughts of their dwarf cousins in the Imperial fleet. Mantic calls it a floating blasphemy against the Shining Ones: a battleship driven by the suffering of captured souls and meant to terrify every crew that sees it.\n\nThe Hellfane kit also builds the Arbiter of Pain, a named variant of the same hull.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Large · **Points:** 94\n- **Stats:** M 3 · Nv 84 · SP 112 · CS 9\n- **Weapons:** Front 3 Close; Broadside 2 Heavy, 2 Light, 4 Close; Rear 1 Light\n- **Special rules:** Ariagful’s Flame, Engines, Hellforged Engines, Infernal Inspiration\n- **Upgrades:** up to 3\n- **Turn template:** yellow",
+   "text": "The Abyssal Dwarfs built the Hellfane to match the Dreadnoughts of their dwarf cousins in the Imperial fleet. Mantic calls it a floating blasphemy against the Shining Ones: a battleship driven by the suffering of captured souls and meant to terrify every crew that sees it.\n\nThe Hellfane kit also builds the Arbiter of Pain, a named variant of the same hull.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Abyssal Dwarf Hellfane Battleship\"",
     "Mantic Games website, \"The Abyssal Dwarf Fleet Sets Sail\"",
@@ -759,7 +930,42 @@
    "tag": "Abyssal Dwarfs",
    "aliases": [
     "Hellfane-class"
-   ]
+   ],
+   "card": {
+    "name": "Hellfane",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 94,
+    "stats": {
+     "M": "3",
+     "Nv": "84",
+     "SP": "112",
+     "CS": "9"
+    },
+    "special": [
+     "Ariagful’s Flame",
+     "Engines",
+     "Hellforged Engines",
+     "Infernal Inspiration"
+    ],
+    "turn": "yellow",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "2 L",
+      "4 C"
+     ],
+     "rear": [
+      "1 L"
+     ],
+     "front": [
+      "3 C"
+     ]
+    },
+    "fac": "Abyssal Dwarfs",
+    "c": "#e2603c"
+   }
   },
   {
    "title": "Angkor",
@@ -767,7 +973,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A medium battleship of the Abyssal Dwarf fleet, part of both the starter and booster fleets. Like the rest of the fleet it is a steam-driven hull of steel and brass, covered in leering faces and armed with infernal weapons. It carries the fleet's Hellmortar, giving it an indirect gun at the bow.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Medium · **Points:** 60\n- **Stats:** M 4 · Nv 56 · SP 75 · CS 4\n- **Weapons:** Front 1 Indirect; Broadside 1 Heavy, 1 Light, 2 Close; Rear 1 Close\n- **Special rules:** Ariagful’s Flame, Engines, Hellforged Engines, Hellmortar\n- **Upgrades:** up to 2\n- **Turn template:** yellow",
+   "text": "A medium battleship of the Abyssal Dwarf fleet, part of both the starter and booster fleets. Like the rest of the fleet it is a steam-driven hull of steel and brass, covered in leering faces and armed with infernal weapons. It carries the fleet's Hellmortar, giving it an indirect gun at the bow.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Abyssal Dwarf Starter Fleet\"",
     "Mantic Games web store, \"Abyssal Dwarf Booster Fleet\"",
@@ -776,7 +982,42 @@
    "tag": "Abyssal Dwarfs",
    "aliases": [
     "Angkor-class"
-   ]
+   ],
+   "card": {
+    "name": "Angkor",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 60,
+    "stats": {
+     "M": "4",
+     "Nv": "56",
+     "SP": "75",
+     "CS": "4"
+    },
+    "special": [
+     "Ariagful’s Flame",
+     "Engines",
+     "Hellforged Engines",
+     "Hellmortar"
+    ],
+    "turn": "yellow",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "1 H",
+      "1 L",
+      "2 C"
+     ],
+     "rear": [
+      "1 C"
+     ],
+     "front": [
+      "1 IDW"
+     ]
+    },
+    "fac": "Abyssal Dwarfs",
+    "c": "#e2603c"
+   }
   },
   {
    "title": "Infernox",
@@ -784,7 +1025,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A medium battleship of the Abyssal Dwarf starter fleet, built for close fighting: its Boarding Chains rule and short-ranged guns suit a captain who wants to drag the enemy alongside. Its hull follows the fleet's style of brass, iron and black smoke from tall funnels.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Medium · **Points:** 42\n- **Stats:** M 4 · Nv 37 · SP 50 · CS 7\n- **Weapons:** Front 2 Close; Broadside 3 Light\n- **Special rules:** Ariagful’s Flame, Boarding Chains, Engines, Hellforged Engines\n- **Upgrades:** up to 2\n- **Turn template:** yellow",
+   "text": "A medium battleship of the Abyssal Dwarf starter fleet, built for close fighting: its Boarding Chains rule and short-ranged guns suit a captain who wants to drag the enemy alongside. Its hull follows the fleet's style of brass, iron and black smoke from tall funnels.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Abyssal Dwarf Starter Fleet\"",
     "Mantic Games website, \"The Abyssal Dwarf Fleet Sets Sail\"",
@@ -793,7 +1034,37 @@
    "tag": "Abyssal Dwarfs",
    "aliases": [
     "Infernox-class"
-   ]
+   ],
+   "card": {
+    "name": "Infernox",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 42,
+    "stats": {
+     "M": "4",
+     "Nv": "37",
+     "SP": "50",
+     "CS": "7"
+    },
+    "special": [
+     "Ariagful’s Flame",
+     "Boarding Chains",
+     "Engines",
+     "Hellforged Engines"
+    ],
+    "turn": "yellow",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "3 L"
+     ],
+     "front": [
+      "2 C"
+     ]
+    },
+    "fac": "Abyssal Dwarfs",
+    "c": "#e2603c"
+   }
   },
   {
    "title": "Decimator",
@@ -801,7 +1072,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A medium support ship from the Abyssal Dwarf booster fleet. It carries a Dragon Fire Team and is crewed by slaves, like the other Abyssal Dwarf support ships, with close-range guns on every side.\n\n## Ship card\n\n- **Type:** Support Ship, Medium · **Points:** 28\n- **Stats:** M 4 · Nv 22 · SP 30 · CS 5\n- **Weapons:** Front 1 Close; Broadside 1 Close; Rear 1 Close\n- **Special rules:** Ariagful’s Flame, Dragon Fire Team, Engines, Hellforged Engines, Slave Crew\n- **Upgrades:** up to 2\n- **Turn template:** yellow",
+   "text": "A medium support ship from the Abyssal Dwarf booster fleet. It carries a Dragon Fire Team and is crewed by slaves, like the other Abyssal Dwarf support ships, with close-range guns on every side.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Abyssal Dwarf Booster Fleet\"",
     "Mantic Companion, Armada list builder (Abyssal Dwarfs)"
@@ -809,7 +1080,41 @@
    "tag": "Abyssal Dwarfs",
    "aliases": [
     "Decimator-class"
-   ]
+   ],
+   "card": {
+    "name": "Decimator",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 28,
+    "stats": {
+     "M": "4",
+     "Nv": "22",
+     "SP": "30",
+     "CS": "5"
+    },
+    "special": [
+     "Ariagful’s Flame",
+     "Dragon Fire Team",
+     "Engines",
+     "Hellforged Engines",
+     "Slave Crew"
+    ],
+    "turn": "yellow",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "1 C"
+     ],
+     "rear": [
+      "1 C"
+     ],
+     "front": [
+      "1 C"
+     ]
+    },
+    "fac": "Abyssal Dwarfs",
+    "c": "#e2603c"
+   }
   },
   {
    "title": "Katsuchan",
@@ -817,7 +1122,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A small support ship of the Abyssal Dwarf starter fleet. Its only weapons are two indirect guns at the bow, and its Overcharging Guns rule lets the crew push them harder. It is slave-crewed and steam-driven.\n\n## Ship card\n\n- **Type:** Support Ship, Small · **Points:** 21\n- **Stats:** M 4 · Nv 15 · SP 20 · CS 2\n- **Weapons:** Front 2 Indirect\n- **Special rules:** Engines, Hellforged Engines, Overcharging Guns, Slave Crew\n- **Upgrades:** up to 1\n- **Turn template:** red",
+   "text": "A small support ship of the Abyssal Dwarf starter fleet. Its only weapons are two indirect guns at the bow, and its Overcharging Guns rule lets the crew push them harder. It is slave-crewed and steam-driven.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Abyssal Dwarf Starter Fleet\"",
     "Mantic Companion, Armada list builder (Abyssal Dwarfs)"
@@ -825,7 +1130,34 @@
    "tag": "Abyssal Dwarfs",
    "aliases": [
     "Katsuchan-class"
-   ]
+   ],
+   "card": {
+    "name": "Katsuchan",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 21,
+    "stats": {
+     "M": "4",
+     "Nv": "15",
+     "SP": "20",
+     "CS": "2"
+    },
+    "special": [
+     "Engines",
+     "Hellforged Engines",
+     "Overcharging Guns",
+     "Slave Crew"
+    ],
+    "turn": "red",
+    "limit": 1,
+    "arcs": {
+     "front": [
+      "2 IDW"
+     ]
+    },
+    "fac": "Abyssal Dwarfs",
+    "c": "#e2603c"
+   }
   },
   {
    "title": "Blacksoul",
@@ -833,7 +1165,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The smallest and cheapest Abyssal Dwarf ship, sold in pairs in the booster fleet. It is a fast, slave-crewed support ship with a single close-range broadside.\n\n## Ship card\n\n- **Type:** Support Ship, Small · **Points:** 10\n- **Stats:** M 6 · Nv 11 · SP 15 · CS 2\n- **Weapons:** Broadside 1 Close\n- **Special rules:** Ariagful’s Flame, Engines, Hellforged Engines, Slave Crew\n- **Upgrades:** up to 1\n- **Turn template:** red",
+   "text": "The smallest and cheapest Abyssal Dwarf ship, sold in pairs in the booster fleet. It is a fast, slave-crewed support ship with a single close-range broadside.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Abyssal Dwarf Booster Fleet\"",
     "Mantic Companion, Armada list builder (Abyssal Dwarfs)"
@@ -841,7 +1173,34 @@
    "tag": "Abyssal Dwarfs",
    "aliases": [
     "Blacksoul-class"
-   ]
+   ],
+   "card": {
+    "name": "Blacksoul",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 10,
+    "stats": {
+     "M": "6",
+     "Nv": "11",
+     "SP": "15",
+     "CS": "2"
+    },
+    "special": [
+     "Ariagful’s Flame",
+     "Engines",
+     "Hellforged Engines",
+     "Slave Crew"
+    ],
+    "turn": "red",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "1 C"
+     ]
+    },
+    "fac": "Abyssal Dwarfs",
+    "c": "#e2603c"
+   }
   },
   {
    "title": "Caged Gun Worm",
@@ -849,7 +1208,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A strange fusion of a giant winged maggot and infernal machinery, flying above the steam-driven Abyssal Dwarf ships. Mantic first planned it as a dwarf flier, but the community asked for it to be saved for the Abyssal Dwarfs, and Mantic agreed.\n\n## Ship card\n\n- **Type:** Flier, Tiny · **Points:** 14\n- **Stats:** M 14 · Nv 12 · SP 16 · Att 3\n- **Special rules:** Hover, Strafing Run\n- **Turn template:** yellow",
+   "text": "A strange fusion of a giant winged maggot and infernal machinery, flying above the steam-driven Abyssal Dwarf ships. Mantic first planned it as a dwarf flier, but the community asked for it to be saved for the Abyssal Dwarfs, and Mantic agreed.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Abyssal Dwarf Fliers (DISCONTINUED)\"",
     "Mantic Games website, \"Tuesday Pre-Orders – Abyssal Dwarf Fleet & Fliers\"",
@@ -860,7 +1219,27 @@
     "Caged Gun Worms",
     "Gun Worm",
     "Gun-Worm"
-   ]
+   ],
+   "card": {
+    "name": "Caged Gun Worm",
+    "type": "Flier",
+    "size": "T",
+    "pts": 14,
+    "stats": {
+     "M": "14",
+     "Nv": "12",
+     "SP": "16",
+     "Att": "3"
+    },
+    "special": [
+     "Hover",
+     "Strafing Run"
+    ],
+    "turn": "yellow",
+    "arcs": {},
+    "fac": "Abyssal Dwarfs",
+    "c": "#e2603c"
+   }
   },
   {
    "title": "Gargoyle Swarm",
@@ -868,7 +1247,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "Swarms of gargoyles follow Abyssal Dwarf fleets, waiting to snatch sailors from the water or straight off the decks. In Armada the Abyssal Dwarfs use the same gargoyle model as the Twilight Kin.\n\n## Ship card\n\n- **Type:** Flier, Tiny · **Points:** 12\n- **Stats:** M 18 · Nv 10 · SP 14 · Att 3\n- **Turn template:** red",
+   "text": "Swarms of gargoyles follow Abyssal Dwarf fleets, waiting to snatch sailors from the water or straight off the decks. In Armada the Abyssal Dwarfs use the same gargoyle model as the Twilight Kin.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Abyssal Dwarf Fliers (DISCONTINUED)\"",
     "Mantic Games web store, \"Twilight Kin Fliers Pack\"",
@@ -877,7 +1256,24 @@
    "tag": "Abyssal Dwarfs",
    "aliases": [
     "Gargoyle Swarms"
-   ]
+   ],
+   "card": {
+    "name": "Gargoyle Swarm",
+    "type": "Flier",
+    "size": "T",
+    "pts": 12,
+    "stats": {
+     "M": "18",
+     "Nv": "10",
+     "SP": "14",
+     "Att": "3"
+    },
+    "special": [],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Abyssal Dwarfs",
+    "c": "#e2603c"
+   }
   },
   {
    "title": "Hegemon's Fury",
@@ -885,7 +1281,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A famous named Dictator-class warship of the Basilean navy. Basilean crews take solemn pride in ship names such as Wrath of Domivar, Kolosu's Glory and Hegemon's Fury, and would rather fight to the last sailor than give such a ship up. The Dictator kit includes the parts and ship card for it.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Extra Large · **Points:** 105 · **Limit:** 1 per fleet\n- **Stats:** M 3 · Nv 80 · SP 100 · CS 9\n- **Weapons:** Front 2 Heavy; Broadside 4 Heavy, 3 Light, 3 Close; Rear 1 Heavy\n- **Special rules:** Iron Resolve, Well Drilled\n- **Upgrades:** up to 4\n- **Turn template:** yellow",
+   "text": "A famous named Dictator-class warship of the Basilean navy. Basilean crews take solemn pride in ship names such as Wrath of Domivar, Kolosu's Glory and Hegemon's Fury, and would rather fight to the last sailor than give such a ship up. The Dictator kit includes the parts and ship card for it.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
     "Mantic Games web store, \"Basilean Dictator DISCONTINUED\"",
@@ -894,7 +1290,41 @@
    "tag": "Basileans",
    "aliases": [
     "Hegemon’s Fury"
-   ]
+   ],
+   "card": {
+    "name": "Hegemon's Fury",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 105,
+    "stats": {
+     "M": "3",
+     "Nv": "80",
+     "SP": "100",
+     "CS": "9"
+    },
+    "special": [
+     "Iron Resolve",
+     "Well Drilled"
+    ],
+    "turn": "yellow",
+    "max": 1,
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "4 H",
+      "3 L",
+      "3 C"
+     ],
+     "rear": [
+      "1 H"
+     ],
+     "front": [
+      "2 H"
+     ]
+    },
+    "fac": "Basileans",
+    "c": "#e8d08a"
+   }
   },
   {
    "title": "Basilean Abbess",
@@ -902,7 +1332,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The warship of the Sisterhood: less a floating temple than a floating convent. Huge brass pipes in its aft chapels play hymns that drive everyone nearby to greater deeds. The Sisters are fine sailors and feared marines, armed with flails, glaives and bows, so an Abbess will often board an enemy rather than trade broadsides. Sometimes whole Sisterhood fleets of Abbess and Gur Panther ships sail to war on their own.\n\nOne experienced player picks the Abbess as the best ship in the Basilean navy: fast, tough, nimble thanks to its red turn template, and cheap for a large ship.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Large · **Points:** 62\n- **Stats:** M 4 · Nv 55 · SP 74 · CS 7\n- **Weapons:** Front 1 Heavy; Broadside 3 Heavy, 2 Light, 2 Close; Rear 1 Light\n- **Special rules:** Iron Resolve\n- **Upgrades:** up to 3\n- **Turn template:** red",
+   "text": "The warship of the Sisterhood: less a floating temple than a floating convent. Huge brass pipes in its aft chapels play hymns that drive everyone nearby to greater deeds. The Sisters are fine sailors and feared marines, armed with flails, glaives and bows, so an Abbess will often board an enemy rather than trade broadsides. Sometimes whole Sisterhood fleets of Abbess and Gur Panther ships sail to war on their own.\n\nOne experienced player picks the Abbess as the best ship in the Basilean navy: fast, tough, nimble thanks to its red turn template, and cheap for a large ship.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
     "Mantic Games web store, \"Basilean Abbess\"",
@@ -912,7 +1342,39 @@
    "tag": "Basileans",
    "aliases": [
     "Abbess-class"
-   ]
+   ],
+   "card": {
+    "name": "Abbess",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 62,
+    "stats": {
+     "M": "4",
+     "Nv": "55",
+     "SP": "74",
+     "CS": "7"
+    },
+    "special": [
+     "Iron Resolve"
+    ],
+    "turn": "red",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "3 H",
+      "2 L",
+      "2 C"
+     ],
+     "rear": [
+      "1 L"
+     ],
+     "front": [
+      "1 H"
+     ]
+    },
+    "fac": "Basileans",
+    "c": "#e8d08a"
+   }
   },
   {
    "title": "Basilean Elohi",
@@ -920,7 +1382,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A swift, twin-masted ship named after the winged Elohi. A blue flame burns in a beacon on its prow for as long as Elohi fight with the fleet, and only goes out when the last of them falls. Some Elohi ships are doubly blessed: their gold fittings hum with the power of the aegis and turn aside cannonballs and even spells.\n\nThe Elohi frigate is the subject of the Armada novel Pious.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Medium · **Points:** 30\n- **Stats:** M 5 · Nv 27 · SP 36 · CS 4\n- **Weapons:** Front 1 Light; Broadside 2 Heavy, 1 Light, 1 Close\n- **Special rules:** Halo of Light, Iron Resolve\n- **Upgrades:** up to 2\n- **Turn template:** red",
+   "text": "A swift, twin-masted ship named after the winged Elohi. A blue flame burns in a beacon on its prow for as long as Elohi fight with the fleet, and only goes out when the last of them falls. Some Elohi ships are doubly blessed: their gold fittings hum with the power of the aegis and turn aside cannonballs and even spells.\n\nThe Elohi frigate is the subject of the Armada novel Pious.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
     "Mantic Games web store, \"Basilean Elohi (DISCONTINUED)\"",
@@ -929,7 +1391,37 @@
    "tag": "Basileans",
    "aliases": [
     "Elohi-class"
-   ]
+   ],
+   "card": {
+    "name": "Elohi",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 30,
+    "stats": {
+     "M": "5",
+     "Nv": "27",
+     "SP": "36",
+     "CS": "4"
+    },
+    "special": [
+     "Halo of Light",
+     "Iron Resolve"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "1 L",
+      "1 C"
+     ],
+     "front": [
+      "1 L"
+     ]
+    },
+    "fac": "Basileans",
+    "c": "#e8d08a"
+   }
   },
   {
    "title": "Gur Panther",
@@ -937,7 +1429,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A fast Sisterhood ship, between a frigate and a brig in size. Like the big cats it is named after, it harries larger prey with hit-and-run attacks until an Abbess can come alongside, fire a crippling broadside and send its Sisters across.\n\n## Ship card\n\n- **Type:** Support Ship, Medium · **Points:** 12\n- **Stats:** M 5 · Nv 21 · SP 28 · CS 3\n- **Weapons:** Broadside 1 Heavy, 1 Light\n- **Special rules:** Iron Resolve\n- **Upgrades:** up to 2\n- **Turn template:** yellow",
+   "text": "A fast Sisterhood ship, between a frigate and a brig in size. Like the big cats it is named after, it harries larger prey with hit-and-run attacks until an Abbess can come alongside, fire a crippling broadside and send its Sisters across.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Basilean Gur Panther (DISCONTINUED)\"",
     "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
@@ -946,7 +1438,32 @@
    "tag": "Basileans",
    "aliases": [
     "Gur Panthers"
-   ]
+   ],
+   "card": {
+    "name": "Gur Panther",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 12,
+    "stats": {
+     "M": "5",
+     "Nv": "21",
+     "SP": "28",
+     "CS": "3"
+    },
+    "special": [
+     "Iron Resolve"
+    ],
+    "turn": "yellow",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "1 H",
+      "1 L"
+     ]
+    },
+    "fac": "Basileans",
+    "c": "#e8d08a"
+   }
   },
   {
    "title": "Gunbrig",
@@ -954,7 +1471,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A small merchant ship refitted to carry a large forward-firing mortar, cheap and quick to convert. Gunbrigs mainly lob explosive shells over coastal forts, but the mortars also trouble large warships. During Golloch's siege of the Golden Horn, Gunbrigs pounded the dwarfs, and the dwarf Thunderer was built as the answer.\n\n## Ship card\n\n- **Type:** Support Ship, Small · **Points:** 16\n- **Stats:** M 4 · Nv 15 · SP 20 · CS 2\n- **Weapons:** Front 1 Indirect; Broadside 2 Light\n- **Special rules:** Iron Resolve\n- **Upgrades:** up to 1\n- **Turn template:** red",
+   "text": "A small merchant ship refitted to carry a large forward-firing mortar, cheap and quick to convert. Gunbrigs mainly lob explosive shells over coastal forts, but the mortars also trouble large warships. During Golloch's siege of the Golden Horn, Gunbrigs pounded the dwarfs, and the dwarf Thunderer was built as the answer.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Basilean Gunbrig (DISCONTINUED)\"",
     "Mantic Games web store, \"Dwarf Thunderer\"",
@@ -963,7 +1480,34 @@
    "tag": "Basileans",
    "aliases": [
     "Gunbrigs"
-   ]
+   ],
+   "card": {
+    "name": "Gunbrig",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 16,
+    "stats": {
+     "M": "4",
+     "Nv": "15",
+     "SP": "20",
+     "CS": "2"
+    },
+    "special": [
+     "Iron Resolve"
+    ],
+    "turn": "red",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "2 L"
+     ],
+     "front": [
+      "1 IDW"
+     ]
+    },
+    "fac": "Basileans",
+    "c": "#e8d08a"
+   }
   },
   {
    "title": "Basilean Sloop Squadron",
@@ -971,7 +1515,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "Small lateen-rigged ships with a single gun deck and narrow hulls. Sloops mostly guard the great port of the Golden Horn and hunt pirates along the Hegemony's coasts. With a larger fleet they scout and escort. In Armada a squadron counts as one support ship.\n\n## Ship card\n\n- **Type:** Support Ship squadron, Tiny · **Points:** 6\n- **Stats:** M 7 · Nv 9 · SP 12 · CS 1\n- **Weapons:** Weapons 1 Light\n- **Special rules:** Helping Hand, Iron Resolve",
+   "text": "Small lateen-rigged ships with a single gun deck and narrow hulls. Sloops mostly guard the great port of the Golden Horn and hunt pirates along the Hegemony's coasts. With a larger fleet they scout and escort. In Armada a squadron counts as one support ship.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Basilean Sloop Squadrons\"",
     "Mantic Companion, Armada list builder (Basileans)"
@@ -979,7 +1523,32 @@
    "tag": "Basileans",
    "aliases": [
     "Basilean sloops"
-   ]
+   ],
+   "card": {
+    "name": "Sloop Squadron",
+    "type": "Support Ship",
+    "sq": 1,
+    "size": "T",
+    "pts": 6,
+    "stats": {
+     "M": "7",
+     "Nv": "9",
+     "SP": "12",
+     "CS": "1"
+    },
+    "special": [
+     "Helping Hand",
+     "Iron Resolve"
+    ],
+    "limit": 0,
+    "arcs": {
+     "all": [
+      "1 L"
+     ]
+    },
+    "fac": "Basileans",
+    "c": "#e8d08a"
+   }
   },
   {
    "title": "Sky Altar",
@@ -987,7 +1556,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A blessed flying altar that joins the Basilean fleet to spread the teachings of the Hegemony. In Armada it carries the Symbol of Hope rule.\n\n## Ship card\n\n- **Type:** Flier, Tiny · **Points:** 17\n- **Stats:** M 14 · Nv 15 · SP 20 · Att 3\n- **Special rules:** Symbol of Hope\n- **Turn template:** yellow",
+   "text": "A blessed flying altar that joins the Basilean fleet to spread the teachings of the Hegemony. In Armada it carries the Symbol of Hope rule.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Basilean Fliers Pack\"",
     "Mantic Companion, Armada list builder (Basileans)"
@@ -995,7 +1564,26 @@
    "tag": "Basileans",
    "aliases": [
     "Sky Altars"
-   ]
+   ],
+   "card": {
+    "name": "Sky Altar",
+    "type": "Flier",
+    "size": "T",
+    "pts": 17,
+    "stats": {
+     "M": "14",
+     "Nv": "15",
+     "SP": "20",
+     "Att": "3"
+    },
+    "special": [
+     "Symbol of Hope"
+    ],
+    "turn": "yellow",
+    "arcs": {},
+    "fac": "Basileans",
+    "c": "#e8d08a"
+   }
   },
   {
    "title": "Basilean Phoenix",
@@ -1003,14 +1591,34 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The fiery Phoenix flies with Basilean fleets as an eternal flame of the Hegemony's faith. The same flier also serves the Salamanders.\n\n## Ship card\n\n- **Type:** Flier, Tiny · **Points:** 15\n- **Stats:** M 16 · Nv 13 · SP 18 · Att 3\n- **Special rules:** Eternal Flame, Hover\n- **Turn template:** red",
+   "text": "The fiery Phoenix flies with Basilean fleets as an eternal flame of the Hegemony's faith. The same flier also serves the Salamanders.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Basilean Fliers Pack\"",
     "Mantic Games web store, \"Salamander Fliers Pack (DISCONTINUED)\"",
     "Mantic Companion, Armada list builder (Basileans)"
    ],
    "tag": "Basileans",
-   "aliases": []
+   "aliases": [],
+   "card": {
+    "name": "Phoenix",
+    "type": "Flier",
+    "size": "T",
+    "pts": 15,
+    "stats": {
+     "M": "16",
+     "Nv": "13",
+     "SP": "18",
+     "Att": "3"
+    },
+    "special": [
+     "Eternal Flame",
+     "Hover"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Basileans",
+    "c": "#e8d08a"
+   }
   },
   {
    "title": "Orcs' Bane",
@@ -1018,7 +1626,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A unique named dwarf ironclad built from the RuneAxe kit (the kit instructions cover both). Unlike the RuneAxe it carries the Privateer rule, and only one may join a fleet.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Medium · **Points:** 45 · **Limit:** 1 per fleet\n- **Stats:** M 4 · Nv 37 · SP 50 · CS 6\n- **Weapons:** Front 2 Light; Broadside 1 Heavy, 3 Light, 2 Close\n- **Special rules:** Advanced Engines, Engines, Headstrong, Privateer\n- **Upgrades:** up to 2\n- **Turn template:** red",
+   "text": "A unique named dwarf ironclad built from the RuneAxe kit (the kit instructions cover both). Unlike the RuneAxe it carries the Privateer rule, and only one may join a fleet.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Dwarf Starter Fleet\"",
     "Mantic Games web store, \"Dwarf RuneAxe\"",
@@ -1027,7 +1635,40 @@
    "tag": "Dwarfs",
    "aliases": [
     "Orcsbane"
-   ]
+   ],
+   "card": {
+    "name": "Orcs' Bane",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 45,
+    "stats": {
+     "M": "4",
+     "Nv": "37",
+     "SP": "50",
+     "CS": "6"
+    },
+    "special": [
+     "Advanced Engines",
+     "Engines",
+     "Headstrong",
+     "Privateer"
+    ],
+    "turn": "red",
+    "max": 1,
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "1 H",
+      "3 L",
+      "2 C"
+     ],
+     "front": [
+      "2 L"
+     ]
+    },
+    "fac": "Dwarfs",
+    "c": "#d6a23c"
+   }
   },
   {
    "title": "GrimmStone",
@@ -1035,7 +1676,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The backbone of the dwarf fleet and its most standard design, simple enough for a newly promoted Warsmith to build and command. Inexperienced captains often mistake one for a frigate and regret it. It has few guns, but their rate of fire and the accuracy of its broadside sponsons let it match larger ships, and its enclosed, rune-sealed gun decks make it hard to board.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Medium · **Points:** 60\n- **Stats:** M 4 · Nv 56 · SP 75 · CS 6\n- **Weapons:** Front 2 Heavy; Broadside 4 Heavy; Rear 2 Close\n- **Special rules:** Advanced Engines, Engines, Headstrong\n- **Upgrades:** up to 2\n- **Turn template:** yellow",
+   "text": "The backbone of the dwarf fleet and its most standard design, simple enough for a newly promoted Warsmith to build and command. Inexperienced captains often mistake one for a frigate and regret it. It has few guns, but their rate of fire and the accuracy of its broadside sponsons let it match larger ships, and its enclosed, rune-sealed gun decks make it hard to board.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
     "Mantic Games web store, \"Dwarf GrimmStone\"",
@@ -1045,7 +1686,39 @@
    "aliases": [
     "GrimmStone-class",
     "Grimmstone"
-   ]
+   ],
+   "card": {
+    "name": "GrimmStone",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 60,
+    "stats": {
+     "M": "4",
+     "Nv": "56",
+     "SP": "75",
+     "CS": "6"
+    },
+    "special": [
+     "Advanced Engines",
+     "Engines",
+     "Headstrong"
+    ],
+    "turn": "yellow",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "4 H"
+     ],
+     "rear": [
+      "2 C"
+     ],
+     "front": [
+      "2 H"
+     ]
+    },
+    "fac": "Dwarfs",
+    "c": "#d6a23c"
+   }
   },
   {
    "title": "RuneAxe",
@@ -1053,7 +1726,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A boarding ship built on the GrimmStone hull, trading the upper gun deck for huge grapple launchers and room for more crew. It steams into the enemy, grapples it close, then drops ramps that look like gunport covers. Ironwatch Marines, the dwarfs' elite boarders, pour out of an armoured compartment, clear the deck with rifle fire and finish the job with axes.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Medium · **Points:** 40\n- **Stats:** M 4 · Nv 31 · SP 42 · CS 4\n- **Weapons:** Front 2 Light; Broadside 1 Heavy, 1 Light, 1 Close; Rear 2 Light\n- **Special rules:** Advanced Engines, Assault vessel, Engines, Headstrong\n- **Upgrades:** up to 2\n- **Turn template:** red",
+   "text": "A boarding ship built on the GrimmStone hull, trading the upper gun deck for huge grapple launchers and room for more crew. It steams into the enemy, grapples it close, then drops ramps that look like gunport covers. Ironwatch Marines, the dwarfs' elite boarders, pour out of an armoured compartment, clear the deck with rifle fire and finish the job with axes.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
     "Mantic Games web store, \"Dwarf RuneAxe\"",
@@ -1063,7 +1736,42 @@
    "aliases": [
     "RuneAxe-class",
     "RuneAx"
-   ]
+   ],
+   "card": {
+    "name": "RuneAxe",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 40,
+    "stats": {
+     "M": "4",
+     "Nv": "31",
+     "SP": "42",
+     "CS": "4"
+    },
+    "special": [
+     "Advanced Engines",
+     "Assault vessel",
+     "Engines",
+     "Headstrong"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "1 H",
+      "1 L",
+      "1 C"
+     ],
+     "rear": [
+      "2 L"
+     ],
+     "front": [
+      "2 L"
+     ]
+    },
+    "fac": "Dwarfs",
+    "c": "#d6a23c"
+   }
   },
   {
    "title": "Dwarf Fury",
@@ -1071,7 +1779,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "One of the most feared ships of its size, because it plays on every sailor's worst fear: fire. Most of its upper deck is a giant flame belcher, with the fuel held below in triple-armoured tanks.\n\n## Ship card\n\n- **Type:** Support Ship, Medium · **Points:** 28\n- **Stats:** M 4 · Nv 22 · SP 30 · CS 3\n- **Weapons:** Front 1 Close; Broadside 2 Heavy; Rear 1 Close\n- **Special rules:** Advanced Engines, Engines, Flame Belchers, Headstrong\n- **Upgrades:** up to 2\n- **Turn template:** red",
+   "text": "One of the most feared ships of its size, because it plays on every sailor's worst fear: fire. Most of its upper deck is a giant flame belcher, with the fuel held below in triple-armoured tanks.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Dwarf Fury\"",
     "Mantic Companion, Armada list builder (Dwarfs)"
@@ -1079,7 +1787,40 @@
    "tag": "Dwarfs",
    "aliases": [
     "Fury-class"
-   ]
+   ],
+   "card": {
+    "name": "Fury",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 28,
+    "stats": {
+     "M": "4",
+     "Nv": "22",
+     "SP": "30",
+     "CS": "3"
+    },
+    "special": [
+     "Advanced Engines",
+     "Engines",
+     "Flame Belchers",
+     "Headstrong"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 H"
+     ],
+     "rear": [
+      "1 C"
+     ],
+     "front": [
+      "1 C"
+     ]
+    },
+    "fac": "Dwarfs",
+    "c": "#d6a23c"
+   }
   },
   {
    "title": "Dwarf Thunderer",
@@ -1087,7 +1828,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The dwarf answer to the Basilean Gunbrig, and about as close as dwarfs come to admitting a mistake. During Golloch's siege of the Golden Horn, Gunbrigs shelled the dwarfs and they had nothing to reply with. Warsmiths took the human design, improved it and produced the Thunderer, which carries a large mortar at the bow.\n\n## Ship card\n\n- **Type:** Support Ship, Small · **Points:** 20\n- **Stats:** M 4 · Nv 15 · SP 20 · CS 2\n- **Weapons:** Front 1 Indirect; Broadside 1 Heavy\n- **Special rules:** Accurate Ordnance, Advanced Engines, Engines, Headstrong\n- **Upgrades:** up to 1\n- **Turn template:** red",
+   "text": "The dwarf answer to the Basilean Gunbrig, and about as close as dwarfs come to admitting a mistake. During Golloch's siege of the Golden Horn, Gunbrigs shelled the dwarfs and they had nothing to reply with. Warsmiths took the human design, improved it and produced the Thunderer, which carries a large mortar at the bow.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Dwarf Thunderer\"",
     "Mantic Companion, Armada list builder (Dwarfs)"
@@ -1095,7 +1836,37 @@
    "tag": "Dwarfs",
    "aliases": [
     "Thunderer-class"
-   ]
+   ],
+   "card": {
+    "name": "Thunderer",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 20,
+    "stats": {
+     "M": "4",
+     "Nv": "15",
+     "SP": "20",
+     "CS": "2"
+    },
+    "special": [
+     "Accurate Ordnance",
+     "Advanced Engines",
+     "Engines",
+     "Headstrong"
+    ],
+    "turn": "red",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "1 H"
+     ],
+     "front": [
+      "1 IDW"
+     ]
+    },
+    "fac": "Dwarfs",
+    "c": "#d6a23c"
+   }
   },
   {
    "title": "Dwarf Hunter",
@@ -1103,7 +1874,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The lightest and fastest dwarf ship, named for coastal patrols that chase down pirates and raiders. Without heavy guns it is only a nuisance to battleships, so in battle it more often carries urgent messages and cargo between larger ships, where its speed and armour make it a very safe courier.\n\n## Ship card\n\n- **Type:** Support Ship, Small · **Points:** 10\n- **Stats:** M 5 · Nv 11 · SP 15 · CS 2\n- **Weapons:** Broadside 3 Light\n- **Special rules:** Advanced Engines, Engines, Headstrong\n- **Upgrades:** up to 1\n- **Turn template:** red",
+   "text": "The lightest and fastest dwarf ship, named for coastal patrols that chase down pirates and raiders. Without heavy guns it is only a nuisance to battleships, so in battle it more often carries urgent messages and cargo between larger ships, where its speed and armour make it a very safe courier.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Dwarf Hunter\"",
     "Mantic Companion, Armada list builder (Dwarfs)"
@@ -1111,7 +1882,33 @@
    "tag": "Dwarfs",
    "aliases": [
     "Hunter-class"
-   ]
+   ],
+   "card": {
+    "name": "Hunter",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 10,
+    "stats": {
+     "M": "5",
+     "Nv": "11",
+     "SP": "15",
+     "CS": "2"
+    },
+    "special": [
+     "Advanced Engines",
+     "Engines",
+     "Headstrong"
+    ],
+    "turn": "red",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "3 L"
+     ]
+    },
+    "fac": "Dwarfs",
+    "c": "#d6a23c"
+   }
   },
   {
    "title": "Giant Mountain Raven",
@@ -1119,7 +1916,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "Both Free and Imperial dwarf fleets have begun to field the giant ravens of Abkhazla and Halpi. Dwarfs raise them from hatchlings, or rangers catch and tame the best wild birds, and take them to war beside their gunships.\n\n## Ship card\n\n- **Type:** Flier, Tiny · **Points:** 17\n- **Stats:** M 16 · Nv 15 · SP 20 · Att 4\n- **Special rules:** Corvid's Curse, Hover\n- **Turn template:** red",
+   "text": "Both Free and Imperial dwarf fleets have begun to field the giant ravens of Abkhazla and Halpi. Dwarfs raise them from hatchlings, or rangers catch and tame the best wild birds, and take them to war beside their gunships.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Dwarf Fliers Pack (DISCONTINUED)\"",
     "Mantic Companion, Armada list builder (Dwarfs)"
@@ -1128,7 +1925,27 @@
    "aliases": [
     "Giant Mountain Ravens",
     "Noble Raven"
-   ]
+   ],
+   "card": {
+    "name": "Giant Mountain Raven",
+    "type": "Flier",
+    "size": "T",
+    "pts": 17,
+    "stats": {
+     "M": "16",
+     "Nv": "15",
+     "SP": "20",
+     "Att": "4"
+    },
+    "special": [
+     "Corvid's Curse",
+     "Hover"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Dwarfs",
+    "c": "#d6a23c"
+   }
   },
   {
    "title": "Dwarf Airship",
@@ -1136,7 +1953,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The old airships of the Imperial dwarf navy, still flown by admirals who are fond of them. The model is sold as the Iron Dirigible.\n\n## Ship card\n\n- **Type:** Flier, Tiny · **Points:** 15\n- **Stats:** M 14 · Nv 10 · SP 14 · Att 3\n- **Special rules:** Bombs Away, Slow and Steady\n- **Turn template:** yellow",
+   "text": "The old airships of the Imperial dwarf navy, still flown by admirals who are fond of them. The model is sold as the Iron Dirigible.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Dwarf Fliers Pack (DISCONTINUED)\"",
     "Mantic Companion, Armada list builder (Dwarfs)"
@@ -1144,7 +1961,27 @@
    "tag": "Dwarfs",
    "aliases": [
     "Iron Dirigible"
-   ]
+   ],
+   "card": {
+    "name": "Airship",
+    "type": "Flier",
+    "size": "T",
+    "pts": 15,
+    "stats": {
+     "M": "14",
+     "Nv": "10",
+     "SP": "14",
+     "Att": "3"
+    },
+    "special": [
+     "Bombs Away",
+     "Slow and Steady"
+    ],
+    "turn": "yellow",
+    "arcs": {},
+    "fac": "Dwarfs",
+    "c": "#d6a23c"
+   }
   },
   {
    "title": "Pride of Adar",
@@ -1152,14 +1989,45 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A unique named Leafblade, built from the Leafblade kit with extra parts. Only one may sail in a fleet.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Large · **Points:** 66 · **Limit:** 1 per fleet\n- **Stats:** M 4 · Nv 60 · SP 75 · CS 7\n- **Weapons:** Front 2 Close; Broadside 3 Heavy, 4 Light\n- **Special rules:** Elven Eyes, Kindred Bond, Masters of the waves\n- **Upgrades:** up to 3\n- **Turn template:** red",
+   "text": "A unique named Leafblade, built from the Leafblade kit with extra parts. Only one may sail in a fleet.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Elf Starter Fleet DISCONTINUED\"",
     "Mantic Games website, \"A guide to the elf fleet in Kings of War: Armada\"",
     "Mantic Companion, Armada list builder (Elves)"
    ],
    "tag": "Elves",
-   "aliases": []
+   "aliases": [],
+   "card": {
+    "name": "Pride of Adar",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 66,
+    "stats": {
+     "M": "4",
+     "Nv": "60",
+     "SP": "75",
+     "CS": "7"
+    },
+    "special": [
+     "Elven Eyes",
+     "Kindred Bond",
+     "Masters of the waves"
+    ],
+    "turn": "red",
+    "max": 1,
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "3 H",
+      "4 L"
+     ],
+     "front": [
+      "2 C"
+     ]
+    },
+    "fac": "Elves",
+    "c": "#6fcf8e"
+   }
   },
   {
    "title": "Drakon's Fury",
@@ -1167,7 +2035,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A much-feared triple-hulled warship that fights like the drakons it is named after. Its crew steer straight into the enemy line while oversized bolt throwers fire huge quarrels charged with fire spells. Elves who serve aboard too long are said to grow almost wild, lost in the thrill of the hunt. In Armada its Fire of Retribution rule can set badly damaged targets ablaze.\n\n## Ship card\n\n- **Type:** Main Battle Ship, Medium · **Points:** 32\n- **Stats:** M 6 · Nv 25 · SP 32 · CS 4\n- **Weapons:** Front 1 Indirect; Broadside 1 Heavy, 4 Light\n- **Special rules:** Elven Eyes, Fire of Retribution, Masters of the waves\n- **Upgrades:** up to 2\n- **Turn template:** red",
+   "text": "A much-feared triple-hulled warship that fights like the drakons it is named after. Its crew steer straight into the enemy line while oversized bolt throwers fire huge quarrels charged with fire spells. Elves who serve aboard too long are said to grow almost wild, lost in the thrill of the hunt. In Armada its Fire of Retribution rule can set badly damaged targets ablaze.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
     "Mantic Games website, \"A guide to the elf fleet in Kings of War: Armada\"",
@@ -1176,7 +2044,37 @@
    "tag": "Elves",
    "aliases": [
     "Drakon’s Fury"
-   ]
+   ],
+   "card": {
+    "name": "Drakon's Fury",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 32,
+    "stats": {
+     "M": "6",
+     "Nv": "25",
+     "SP": "32",
+     "CS": "4"
+    },
+    "special": [
+     "Elven Eyes",
+     "Fire of Retribution",
+     "Masters of the waves"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "1 H",
+      "4 L"
+     ],
+     "front": [
+      "1 IDW"
+     ]
+    },
+    "fac": "Elves",
+    "c": "#6fcf8e"
+   }
   },
   {
    "title": "Wave Dancer",
@@ -1184,7 +2082,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "An elegant twin-hulled frigate, said to be the favourite ship of Madriga, High Warden of the Seas. Captains compete to command one and often turn down promotion to keep it. It balances speed and strength like a well-made duelling blade.\n\n## Ship card\n\n- **Type:** Support Ship, Medium · **Points:** 16\n- **Stats:** M 6 · Nv 20 · SP 25 · CS 3\n- **Weapons:** Broadside 4 Light\n- **Special rules:** Elven Eyes, Masters of the waves\n- **Upgrades:** up to 2\n- **Turn template:** red",
+   "text": "An elegant twin-hulled frigate, said to be the favourite ship of Madriga, High Warden of the Seas. Captains compete to command one and often turn down promotion to keep it. It balances speed and strength like a well-made duelling blade.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
     "Mantic Companion, Armada list builder (Elves)"
@@ -1192,7 +2090,32 @@
    "tag": "Elves",
    "aliases": [
     "Wave Dancers"
-   ]
+   ],
+   "card": {
+    "name": "Wave Dancer",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 16,
+    "stats": {
+     "M": "6",
+     "Nv": "20",
+     "SP": "25",
+     "CS": "3"
+    },
+    "special": [
+     "Elven Eyes",
+     "Masters of the waves"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "4 L"
+     ]
+    },
+    "fac": "Elves",
+    "c": "#6fcf8e"
+   }
   },
   {
    "title": "Storm Chaser",
@@ -1200,7 +2123,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A lightly armed catamaran where Sea Kindred captains prove themselves. Storm Chasers dart into battle like a sudden squall, circle the enemy and slip back out of range.\n\n## Ship card\n\n- **Type:** Support Ship, Small · **Points:** 13\n- **Stats:** M 7 · Nv 11 · SP 14 · CS 2\n- **Weapons:** Broadside 2 Heavy\n- **Special rules:** Elven Eyes, Kindred Bond, Masters of the waves\n- **Upgrades:** up to 1\n- **Turn template:** red",
+   "text": "A lightly armed catamaran where Sea Kindred captains prove themselves. Storm Chasers dart into battle like a sudden squall, circle the enemy and slip back out of range.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
     "Mantic Companion, Armada list builder (Elves)"
@@ -1208,7 +2131,33 @@
    "tag": "Elves",
    "aliases": [
     "Storm Chasers"
-   ]
+   ],
+   "card": {
+    "name": "Storm Chaser",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 13,
+    "stats": {
+     "M": "7",
+     "Nv": "11",
+     "SP": "14",
+     "CS": "2"
+    },
+    "special": [
+     "Elven Eyes",
+     "Kindred Bond",
+     "Masters of the waves"
+    ],
+    "turn": "red",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "2 H"
+     ]
+    },
+    "fac": "Elves",
+    "c": "#6fcf8e"
+   }
   },
   {
    "title": "Argus Squadron",
@@ -1216,7 +2165,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The smallest elven ships and the best scouts in Pannithor. Their slim prows channel power from glowing magestones. Once in position, elven mages on bigger ships link minds with each Argus and give nearby gun crews uncanny farsight. In Armada a squadron counts as one support ship and can shift a nearby ship's critical hit rolls.\n\n## Ship card\n\n- **Type:** Support Ship squadron, Tiny · **Points:** 6\n- **Stats:** M 7 · Nv 8 · SP 10 · CS 1\n- **Weapons:** Weapons 1 Light\n- **Special rules:** Elven Eyes, Mage-sight",
+   "text": "The smallest elven ships and the best scouts in Pannithor. Their slim prows channel power from glowing magestones. Once in position, elven mages on bigger ships link minds with each Argus and give nearby gun crews uncanny farsight. In Armada a squadron counts as one support ship and can shift a nearby ship's critical hit rolls.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
     "Mantic Games website, \"A guide to the elf fleet in Kings of War: Armada\"",
@@ -1225,7 +2174,32 @@
    "tag": "Elves",
    "aliases": [
     "Argus"
-   ]
+   ],
+   "card": {
+    "name": "Argus Squadron",
+    "type": "Support Ship",
+    "sq": 1,
+    "size": "T",
+    "pts": 6,
+    "stats": {
+     "M": "7",
+     "Nv": "8",
+     "SP": "10",
+     "CS": "1"
+    },
+    "special": [
+     "Elven Eyes",
+     "Mage-sight"
+    ],
+    "limit": 0,
+    "arcs": {
+     "all": [
+      "1 L"
+     ]
+    },
+    "fac": "Elves",
+    "c": "#6fcf8e"
+   }
   },
   {
    "title": "Drakon Riders",
@@ -1233,7 +2207,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "Elven nobles who ride drakons, smaller cousins of the great dragons, bound to their riders by deep trust. Aethmar, the Prince of Fathoms, first loosed drakon riders on an unsuspecting dwarf fleet. Valandors carry eyries for them.\n\n## Ship card\n\n- **Type:** Flier, Tiny · **Points:** 17\n- **Stats:** M 16 · Nv 13 · SP 18 · Att 4\n- **Special rules:** Hover, Masters of Hit and Run\n- **Turn template:** red",
+   "text": "Elven nobles who ride drakons, smaller cousins of the great dragons, bound to their riders by deep trust. Aethmar, the Prince of Fathoms, first loosed drakon riders on an unsuspecting dwarf fleet. Valandors carry eyries for them.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Elf Fliers Pack\"",
     "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
@@ -1242,7 +2216,27 @@
    "tag": "Elves",
    "aliases": [
     "Drakon Rider"
-   ]
+   ],
+   "card": {
+    "name": "Drakon Riders",
+    "type": "Flier",
+    "size": "T",
+    "pts": 17,
+    "stats": {
+     "M": "16",
+     "Nv": "13",
+     "SP": "18",
+     "Att": "4"
+    },
+    "special": [
+     "Hover",
+     "Masters of Hit and Run"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Elves",
+    "c": "#6fcf8e"
+   }
   },
   {
    "title": "Cloudrunner",
@@ -1250,7 +2244,7 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A rare elven flying craft that skims the air using magic and technology given to the elves by the Celestians. The elves seem unable to build new ones, so they use them sparingly. In Armada it is fast and nimble, turning after a short move.\n\n## Ship card\n\n- **Type:** Flier, Tiny · **Points:** 14\n- **Stats:** M 18 · Nv 12 · SP 16 · Att 3\n- **Special rules:** Nimble\n- **Turn template:** red",
+   "text": "A rare elven flying craft that skims the air using magic and technology given to the elves by the Celestians. The elves seem unable to build new ones, so they use them sparingly. In Armada it is fast and nimble, turning after a short move.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Elf Fliers Pack\"",
     "Mantic Games website, \"A guide to the elf fleet in Kings of War: Armada\"",
@@ -1259,7 +2253,26 @@
    "tag": "Elves",
    "aliases": [
     "Cloudrunners"
-   ]
+   ],
+   "card": {
+    "name": "Cloudrunner",
+    "type": "Flier",
+    "size": "T",
+    "pts": 14,
+    "stats": {
+     "M": "18",
+     "Nv": "12",
+     "SP": "16",
+     "Att": "3"
+    },
+    "special": [
+     "Nimble"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Elves",
+    "c": "#6fcf8e"
+   }
   }
  ]
 }
