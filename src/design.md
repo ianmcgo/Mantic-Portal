@@ -197,3 +197,9 @@
 - Person, place and event pages with empty aliases now alias their own title so they auto-link (Forces of the Abyss still has none).
 - Pictures: 21 more in images/pannithor/ from Mantic posts and media search, same pipeline (transparent onto black, white backgrounds through blackbg.py, trimmed, max 720 px, WebP q86). Hemicyons reuses the Xirkaali picture.
 - Reference markers: an article may carry srcsec {source: [section headings]} to put that source's [n] on those sections instead of the intro. Religion and Politics use it.
+
+## Armada solo play (v1.42)
+- Source: Ian's "Armada-solo-rules" PDF, a fan-written "Armada – Guide to Solo Gaming" (February 2021). Rewritten in new words; all numbers and tables kept.
+- Code: src/armada_solo.py solo_chapter() builds the "Solo Play" chapter (l1 sections show in the reader contents, l2 are subsections); armada_build.armada_rules appends it after the Map Pack. Terrain drawing (KEY, shape) moved to src/armada_build_shapes.py so both files share it.
+- Maps: 4 SVG set-up maps redrawn on a 48" board from the PDF pictures; positions approximate. Guesses: re-roll a taken or disallowed D10 deployment position (the PDF does not say).
+- Builder side panel has a Solo Play button (data-openrules="solo play").
