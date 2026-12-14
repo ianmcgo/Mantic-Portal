@@ -277,3 +277,15 @@
 - "Ranged combat skipped": ranged combat works. Deployment zones are 30" apart (rulebook: at least 15" from the centre line), so in Round 1 only about 1 in 13 units with a Combat order has a target in range and sight (16-game check). The Shooting panel offers "Pass with all" when no unit has a target (g.autopass, skAutoPass).
 - Rules fix: any unit that holds fire on Overwatch now keeps a Combat order, Command units included (v1.47-1.50 gave Command units none; the rules make no exception).
 - 3D dice caption: each roll's label reads "<unit> using <weapon> to hit <target> on N+" (also damage, saves, Fight On! re-rolls, assaults). In app.html the banner gets class skb for kind "sk": it stays on screen (no fade), smaller, not uppercase. Class name sk collides with the .sk overlay CSS, so it is skb.
+
+## Play against the AI: rulebook check (v1.52)
+- Deployment: skRecon rolls 3 Black dice plus Command units' Tactician dice per side (ties re-rolled); the winner deploys first. Units alternate one at a time; HQ units (p.c === "HQ", m.hq, Command Transports inherit) are placed last, all in one turn (skDeployable, skAIDeployTurn, skPlaced, skDeployAll). Zones are fixed: player bottom, AI top.
+- Fliers: only indirect Blast is barred against fliers; direct Blast can target them. Weapons of 15" or less still can't.
+- g.mixed ("Rulebook Combat Phase" in Options): the shoot phase is named Combat Phase (skPhN), engaged Combat-token units are eligible and fight (skFightsNow), AI fights engaged units first, then unfought engagements resolve and the round goes to the End Phase. Default stays Ian's split order.
+- skToolMain puts the phase's main button (Place the rest / Start / Reveal and roll Initiative / Go first-second / Start Round / Pass with all) in .sk-tools above the board.
+- Dice colours: SK.rq waves carry side; skPending gives each die col from SK_DCOL (blue player, red AI); app.html d8MatsCol caches a material set per colour.
+- Range circles use clipPath #skClip (board rect); labels are collected in labs, drawn after circles, moved below the unit or clamped when the top would be off the board.
+- Base badge: small numbered circle at the unit's top-right (.sk-bcnt / .sk-bcntt), placed outside the name pill.
+- rules.json fixes from the book: Line of Sight duplicate sentence; Hover Deployment stray fragment, and continuing to Hover gives a Combat token (book p. fliers), not Overwatch.
+- Keywords chapter deliberately follows FAQ & Errata v1.2 where it differs from the 2025 book.
+- Sprint and shooting (Ian's "skipped shooting" report, reproduced): the rulebook removes a Sprint token once the Sprint is done (Movement Phase text), so a unit that Sprints, or holds still with a Sprint token, cannot shoot that round. Code was already right; v1.52 makes it visible: u.sprR marks the round, the move log, move panel warning, Sprint token help, shooting-phase log and roster chip ("Sprinted: no order left") all say so.

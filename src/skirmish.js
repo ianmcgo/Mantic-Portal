@@ -1,16 +1,17 @@
 const SK_LS = "ewp_skirmish_v1";
 const SK_W = 72, SK_H = 48, SK_DZ = 9;
+const SK_DCOL = [["#1f5fbf", "#ffffff"], ["#b3261e", "#ffffff"]];
 const SK_TER = {wood: {h: 4, n: "Woods"}, ruin: {h: 4, n: "Ruins"}, crater: {h: 0, n: "Craters"}, block: {h: 6, n: "Building"}};
 const SK_CDIE = {Black: [0, 0, 1, 1, 1, 2], Orange: [0, 1, 1, 1, 2, 2], Green: [1, 1, 2, 2, 2, 3]};
 const SK_TOKN = {S: "Sprint", A: "Advance", O: "Overwatch", C: "Combat", C1: "Combat (-1)"};
-const SK_PH = {deploy: "Deployment", tokens: "Orders (Command Phase)", move: "Movement Phase", overwatch: "Overwatch Phase", shoot: "Shooting Phase", fight: "Close Combat Phase", end: "Scoring (End Phase)", over: "Game over"};
+const SK_PH0 = {deploy: "Deployment", tokens: "Orders (Command Phase)", move: "Movement Phase", overwatch: "Overwatch Phase", shoot: "Shooting Phase", fight: "Close Combat Phase", end: "Scoring (End Phase)", over: "Game over"};
 const SK_SIDE = ["You", "AI"];
 const SK_NONE = {move: "Only units with a Sprint or Advance order move.", overwatch: "Only units with an Overwatch order fire now.", shoot: "Only units with a Combat order that are not in an assault shoot now. Units that Sprinted, or fired on Overwatch, are done for the round.", fight: "Only units in an assault fight now."};
-const SK_TOKH = {S: "move up to double speed, no shooting this round", A: "move, then shoot in the Combat Phase", O: "stay put and shoot in the Overwatch Phase, or at a unit that assaults it; hold fire to keep a Combat token"};
+const SK_TOKH = {S: "move up to double speed or assault; the token is removed after the move, so the unit can NOT shoot this round", A: "move, then shoot in the Combat Phase", O: "stay put and shoot in the Overwatch Phase, or at a unit that assaults it; hold fire to keep a Combat token"};
 const SK_SCOL = ["#4da3ff", "#ff5a4a"];
 const SK_OKKW = /^(Anti-Aircraft|Anti-Grav|APC|Heavy Armour|Ignores Cover|Indirect|Pinning|Resilience|Stealthy|Strider|Sustained Attack|Tactician|Targeting Systems|To the Death|Unflinching|Vicious|AP\d)/;
 const SK_PARTKW = {"Fly": "fliers get -2 to hit, ignore terrain, can't assault or be assaulted and can't be hit by 15\" or shorter weapons; front arc and minimum move are not checked", "Blast": "templates are counted, not placed: each template covers about 3 small, 2 medium or 1 large base of the target only", "Command Radius": "used for pin removal only, since Strategic Orders are not in this mode"};
-const SK_GENERAL = ["Strategic Orders and faction army rules", "Battlefield Stratagems, Covert Intel and Advanced Recon", "Reserves, Scout moves and Orbital or Subterranean Deployment", "Transports carrying units (Capacity, embarking, Drop-troop, Hover Deployment): transports fight as their own units", "Entering buildings and Demolisher: buildings are solid blocks", "Primary Weapon split fire: each unit shoots one target", "Quick-fix, Aura, Corrosive and Cunning", "Unit special rules text (the named rules on a unit profile)", "Random scenarios: every game uses one fixed scenario"];
+const SK_GENERAL = ["Strategic Orders and faction army rules", "Battlefield Stratagems, Covert Intel and Advanced Recon", "Reserves, Scout moves and Orbital or Subterranean Deployment", "Transports carrying units (Capacity, embarking, Drop-troop, Hover Deployment): transports fight as their own units", "Entering buildings and Demolisher: buildings are solid blocks (in the rulebook infantry, heavy infantry and walkers treat them as Open terrain)", "Primary Weapon split fire: each unit shoots one target", "Quick-fix, Aura, Corrosive and Cunning", "Unit special rules text (the named rules on a unit profile)", "Random scenarios: every game uses one fixed scenario (deployment, 3 fixed objectives across the middle, no Dynamic objectives, standard scoring)", "Choosing deployment zones: the Recon Roll decides who deploys first, but you always use the bottom zone", "Pile-in moves in assaults are simplified: bases do not move into contact one by one", "Unit coherency is simplified: units move and are placed as one group", "Hover Deployment and Hovering fliers"];
 const SK = {meas: null, rq: [], rqSum: null, g: null, sel: null, pv: null, info: null, zoom: false, timer: 0, cache: {}, setup: {p: "", o: ""}, logAll: false};
 
 function skD(n) { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n + 1; }
@@ -44,8 +45,10 @@ function skArmy(l, side) {
   l.companies.forEach(co => co.units.forEach(e => {
     const p = UNIT[l.faction + ":" + e.key];
     if (!p) return;
-    out.push(skMk(p, side, l.faction));
-    if (e.ct && p.ct) { const t = skCT(f, p); if (t) out.push(skMk(t, side, l.faction)); }
+    const m = skMk(p, side, l.faction);
+    m.hq = p.c === "HQ";
+    out.push(m);
+    if (e.ct && p.ct) { const t = skCT(f, p); if (t) { const tm = skMk(t, side, l.faction); tm.hq = m.hq; out.push(tm); } }
   }));
   const seen = {};
   out.forEach(u => {
@@ -288,12 +291,13 @@ function skPlan(a, t, o = {}) {
   for (const w of qa.w) {
     if (w.a || w.d <= 0) continue;
     if (o.reaction && (w.blast || w.mn)) continue;
-    if (qt.fly && ((!qa.fly && w.mx <= 15) || w.blast)) continue;
+    if (qt.fly && !qa.fly && w.mx <= 15) continue;
     if (!o.reaction && (dist > w.mx + 0.001 || dist < w.mn)) continue;
     let ind = false;
     if (w.indOnly) { if (!canInd) continue; ind = true; }
     else if (w.ind && canInd && (los.vis === 0 || los.cover)) ind = true;
     if (!ind && los.vis === 0) continue;
+    if (qt.fly && w.blast && ind) continue;
     let mod = 0;
     if (los.cover && !w.ic && !ind) mod -= 1;
     if (qt.fly && !w.aa) mod -= qt.sh ? 1 : 2;
@@ -333,7 +337,7 @@ function skPlan(a, t, o = {}) {
   return {ok: true, lines: keep, los, dist, cap, ev: kills, raw, groups};
 }
 
-function skRoll(n, need, explode, nat8, lab) {
+function skRoll(n, need, explode, nat8, lab, side) {
   const r = [], vals = [];
   let s = 0, q = n;
   while (q > 0 && r.length < 300) {
@@ -344,7 +348,7 @@ function skRoll(n, need, explode, nat8, lab) {
     vals.push([v, ok]);
     if (ok) { s++; if (v === 8 && explode) q++; }
   }
-  if (lab && vals.length) SK.rq.push({lab: `${lab} on ${need > 8 ? "a natural 8" : need + "+"}`, vals});
+  if (lab && vals.length) SK.rq.push({lab: `${lab} on ${need > 8 ? "a natural 8" : need + "+"}`, vals, side});
   return {s, r};
 }
 
@@ -404,13 +408,13 @@ function skShoot(a, t, o = {}) {
       }
       blastCap = Math.max(blastCap, Math.ceil(dice / Math.max(1, w.d)));
     } else nonBlast = true;
-    let hr = skRoll(dice, l.need, w.sus, l.nat8, `${a.p.n} using ${w.n} to hit ${t.p.n}`);
+    let hr = skRoll(dice, l.need, w.sus, l.nat8, `${a.p.n} using ${w.n} to hit ${t.p.n}`, a.side);
     let txt = `${w.n}${l.ind ? " (indirect)" : ""}:${note} ${dice} dice, ${l.need > 8 ? "8" : l.need + "+"} to hit [${hr.r.join(" ")}]`;
     let hits = hr.s;
     const fails = hr.r.filter(x => x[0] === "·").length;
     if (!foHit && skFO(a.side, fails, hits < t.bases + t.res * 2)) {
       foHit = true;
-      const rr = skRoll(Math.min(2, fails), l.need, w.sus, l.nat8, `Fight On! re-roll: ${a.p.n} using ${w.n} to hit ${t.p.n}`);
+      const rr = skRoll(Math.min(2, fails), l.need, w.sus, l.nat8, `Fight On! re-roll: ${a.p.n} using ${w.n} to hit ${t.p.n}`, a.side);
       hits += rr.s;
       txt += ` Fight On! [${rr.r.join(" ")}]`;
     }
@@ -420,13 +424,13 @@ function skShoot(a, t, o = {}) {
     let dd = l.halve ? Math.ceil(hits / 2) : hits;
     if (hits && l.dneed > 8) { txt += `; can't damage AR ${qt.AR}+`; parts.push(txt); continue; }
     if (dd) {
-      const dr = skRoll(dd, l.dneed, w.vic, false, `${a.p.n} using ${w.n} to damage ${t.p.n}`);
+      const dr = skRoll(dd, l.dneed, w.vic, false, `${a.p.n} using ${w.n} to damage ${t.p.n}`, a.side);
       let ds = dr.s;
       txt += `; ${l.halve ? "Heavy Armour halves to " + dd + ", " : ""}${l.dneed}+ to damage [${dr.r.join(" ")}]`;
       const df = dr.r.filter(x => x[0] === "·").length;
       if (!foDmg && skFO(a.side, df, ds < t.bases + t.res * 2)) {
         foDmg = true;
-        const rr = skRoll(Math.min(2, df), l.dneed, w.vic, false, `Fight On! re-roll: ${a.p.n} using ${w.n} to damage ${t.p.n}`);
+        const rr = skRoll(Math.min(2, df), l.dneed, w.vic, false, `Fight On! re-roll: ${a.p.n} using ${w.n} to damage ${t.p.n}`, a.side);
         ds += rr.s;
         txt += ` Fight On! [${rr.r.join(" ")}]`;
       }
@@ -436,7 +440,7 @@ function skShoot(a, t, o = {}) {
     parts.push(txt);
   }
   let saved = 0;
-  if (dmg && qt.SV) { const sr = skRoll(dmg, qt.SV, false, false, `${t.p.n} saving against ${a.p.n}`); saved = sr.s; parts.push(`Saves ${qt.SV}+ [${sr.r.join(" ")}] = ${saved} saved`); }
+  if (dmg && qt.SV) { const sr = skRoll(dmg, qt.SV, false, false, `${t.p.n} saving against ${a.p.n}`, t.side); saved = sr.s; parts.push(`Saves ${qt.SV}+ [${sr.r.join(" ")}] = ${saved} saved`); }
   let left = dmg - saved;
   if (left && t.res) { const use = Math.min(t.res, Math.ceil(left / 2)); t.res -= use; left = Math.max(0, left - use * 2); parts.push(`${use} Resilience token${use > 1 ? "s" : ""} spent`); }
   const cap = nonBlast ? Math.max(plan.cap, blastCap) : t.bases;
@@ -494,18 +498,18 @@ function skFight(starter) {
     let foH = false, foD = false, tot = 0;
     const bits = [];
     ls.forEach(l => {
-      const hr = skRoll(l.dice, l.need, l.w.sus, true, `${u.p.n} using ${l.w.n} to hit ${t.p.n} in the assault`);
+      const hr = skRoll(l.dice, l.need, l.w.sus, true, `${u.p.n} using ${l.w.n} to hit ${t.p.n} in the assault`, u.side);
       let hits = hr.s;
       let txt = `${l.w.n} ${l.dice} dice, ${l.need > 8 ? "8" : l.need + "+"} [${hr.r.join(" ")}]`;
       const fails = hr.r.filter(x => x[0] === "·").length;
-      if (!foH && skFO(u.side, fails, hits < t.bases + t.res * 2)) { foH = true; const rr = skRoll(Math.min(2, fails), l.need, l.w.sus, true, `Fight On! re-roll: ${u.p.n} using ${l.w.n} to hit ${t.p.n}`); hits += rr.s; txt += ` Fight On! [${rr.r.join(" ")}]`; }
+      if (!foH && skFO(u.side, fails, hits < t.bases + t.res * 2)) { foH = true; const rr = skRoll(Math.min(2, fails), l.need, l.w.sus, true, `Fight On! re-roll: ${u.p.n} using ${l.w.n} to hit ${t.p.n}`, u.side); hits += rr.s; txt += ` Fight On! [${rr.r.join(" ")}]`; }
       txt += ` = ${hits} hit${hits === 1 ? "" : "s"}`;
       if (hits && l.dneed <= 8) {
-        const dr = skRoll(hits, l.dneed, l.w.vic, false, `${u.p.n} using ${l.w.n} to damage ${t.p.n}`);
+        const dr = skRoll(hits, l.dneed, l.w.vic, false, `${u.p.n} using ${l.w.n} to damage ${t.p.n}`, u.side);
         let ds = dr.s;
         txt += `; ${l.dneed}+ [${dr.r.join(" ")}]`;
         const df = dr.r.filter(x => x[0] === "·").length;
-        if (!foD && skFO(u.side, df, ds < t.bases + t.res * 2)) { foD = true; const rr = skRoll(Math.min(2, df), l.dneed, l.w.vic, false, `Fight On! re-roll: ${u.p.n} using ${l.w.n} to damage ${t.p.n}`); ds += rr.s; txt += ` Fight On! [${rr.r.join(" ")}]`; }
+        if (!foD && skFO(u.side, df, ds < t.bases + t.res * 2)) { foD = true; const rr = skRoll(Math.min(2, df), l.dneed, l.w.vic, false, `Fight On! re-roll: ${u.p.n} using ${l.w.n} to damage ${t.p.n}`, u.side); ds += rr.s; txt += ` Fight On! [${rr.r.join(" ")}]`; }
         txt += ` = ${ds}`;
         tot += ds;
       } else if (hits) txt += `; can't damage AR ${skQ(t).AR}+`;
@@ -518,7 +522,7 @@ function skFight(starter) {
   Object.keys(dmg).forEach(id => {
     const t = skUnit(id), qt = skQ(t);
     let d = dmg[id];
-    if (d && qt.SV) { const sr = skRoll(d, qt.SV, false, false, `${t.p.n} saving in the assault`); d -= sr.s; parts.push(`${t.lbl} saves ${qt.SV}+ [${sr.r.join(" ")}]`); }
+    if (d && qt.SV) { const sr = skRoll(d, qt.SV, false, false, `${t.p.n} saving in the assault`, t.side); d -= sr.s; parts.push(`${t.lbl} saves ${qt.SV}+ [${sr.r.join(" ")}]`); }
     if (d && t.res) { const use = Math.min(t.res, Math.ceil(d / 2)); t.res -= use; d = Math.max(0, d - use * 2); parts.push(`${t.lbl} spends ${use} Resilience`); }
     dmg[id] = d;
   });
@@ -645,22 +649,29 @@ function skDeployOne(u) {
 
 const skOff = s => SK.g.units.filter(u => u.side === s && u.x < 0);
 
-function skAIDeployNext() {
-  const ai = skOff(1);
-  if (!ai.length) return;
+function skDeployable(side) {
+  const off = skOff(side), non = off.filter(u => !u.hq);
+  return non.length ? non : off;
+}
+
+function skAIDeployTurn() {
+  const g = SK.g, av = skDeployable(1);
+  if (!av.length) return;
   const q = u => skQ(u).ranged && skQ(u).maxR >= 18 ? 1 : 0;
-  const u = ai.sort((a, b) => q(a) - q(b))[0];
-  skDeployOne(u);
-  skLog(`The AI deploys ${u.lbl} ${u.p.n}.`, 1);
+  const list = av[0].hq ? av : [av.slice().sort((x, y) => q(x) - q(y))[0]];
+  list.forEach(u => { skDeployOne(u); skLog(`The AI deploys ${u.lbl} ${u.p.n}${u.hq ? " (HQ, deployed last)" : ""}.`, 1); });
 }
 
 function skPlaced(u) {
   const g = SK.g;
   g.dlast = u.id;
-  skLog(`You deploy ${u.lbl} ${u.p.n}.`, 0);
-  if (skOff(0).length) skAIDeployNext();
-  else while (skOff(1).length) skAIDeployNext();
-  SK.sel = (skOff(0)[0] || {}).id || null;
+  skLog(`You deploy ${u.lbl} ${u.p.n}${u.hq ? " (HQ)" : ""}.`, 0);
+  const more = skOff(0);
+  if (!(u.hq && more.some(x => x.hq) && !more.some(x => !x.hq))) {
+    if (more.length) skAIDeployTurn();
+    else while (skOff(1).length) skAIDeployTurn();
+  }
+  SK.sel = (skDeployable(0)[0] || {}).id || null;
   SK.pv = null;
   skSave();
   skRender();
@@ -669,10 +680,16 @@ function skPlaced(u) {
 function skDeployAll() {
   const g = SK.g;
   while (skOff(0).length || skOff(1).length) {
-    const u = skOff(0)[0];
-    if (u) { skDeployOne(u); g.dlast = u.id; skLog(`${u.lbl} ${u.p.n} is placed for you.`, 0); }
-    skAIDeployNext();
+    const av = skDeployable(0);
+    (av.length && av[0].hq ? av : av.slice(0, 1)).forEach(u => { skDeployOne(u); g.dlast = u.id; skLog(`${u.lbl} ${u.p.n} is placed for you.`, 0); });
+    skAIDeployTurn();
   }
+}
+
+function skRecon(side) {
+  const dice = ["Black", "Black", "Black"];
+  SK.g.units.forEach(u => { if (u.side === side && skQ(u).cmd) dice.push(...skQ(u).tac); });
+  return dice.map(c => SK_CDIE[c][skD(6) - 1]).reduce((x, y) => x + y, 0);
 }
 
 function skNew(pl, ol) {
@@ -684,8 +701,13 @@ function skNew(pl, ol) {
   g.obj = [{x: 24, y: 24}, {x: 36, y: 24}, {x: 48, y: 24}];
   g.ter = skTerrain();
   g.units = skArmy(pl, 0).concat(skArmy(ol, 1));
-  skLog(`Battle set up: ${pl.name} (${FAC[pl.faction].n}) against the AI's ${ol.name} (${FAC[ol.faction].n}). Three Static Objectives on the centre line. All units start off the table. You and the AI take turns placing one unit at a time, you first.`);
-  SK.sel = (skOff(0)[0] || {}).id || null; SK.pv = null; SK.info = null;
+  let r0, r1;
+  do { r0 = skRecon(0); r1 = skRecon(1); } while (r0 === r1);
+  g.recon = [r0, r1];
+  g.dfirst = r0 > r1 ? 0 : 1;
+  skLog(`Battle set up: ${pl.name} (${FAC[pl.faction].n}) against the AI's ${ol.name} (${FAC[ol.faction].n}). Three Static Objectives on the centre line. Recon Roll (Command dice): you ${r0}, AI ${r1}. ${g.dfirst === 0 ? "You win and deploy" : "The AI wins and deploys"} first. Players alternate placing one unit at a time; HQ units go last, all together.`);
+  if (g.dfirst === 1) skAIDeployTurn();
+  SK.sel = (skDeployable(0)[0] || {}).id || null; SK.pv = null; SK.info = null;
   skSave();
 }
 
@@ -748,7 +770,7 @@ function skReveal() {
   g.iroll = [a, b];
   const itxt = `${g.init === 0 ? "You have" : "The AI has"} the Initiative${a === b ? " (tie: it passes to the other side)" : ""}`;
   skLog(`Tokens revealed. You: ${cnt(0) || "none"}. AI: ${cnt(1) || "none"}. Initiative roll: you ${a}, AI ${b}. ${itxt}.`);
-  SK.rq = [{lab: "Initiative roll: you", vals: [[a, a >= b]]}, {lab: "Initiative roll: the AI", vals: [[b, b >= a]]}];
+  SK.rq = [{lab: "Initiative roll: you", vals: [[a, a >= b]], side: 0}, {lab: "Initiative roll: the AI", vals: [[b, b >= a]], side: 1}];
   SK.rqSum = {t: itxt, s: `You rolled ${a}, the AI rolled ${b}`};
   if (skPending(0, () => skBeginPhase("move"))) return;
   SK.rq = []; SK.rqSum = null;
@@ -756,12 +778,16 @@ function skReveal() {
   skBeginPhase("move");
 }
 
+function skPhN(ph) { return SK.g && SK.g.mixed && ph === "shoot" ? "Combat Phase" : SK_PH0[ph]; }
+
+function skFightsNow(u) { const g = SK.g; return g.phase === "fight" || (g.mixed && g.phase === "shoot" && u.eng.length > 0); }
+
 function skElig(side) {
   const g = SK.g, ph = g.phase;
   return g.units.filter(u => u.side === side && skAlive(u) && (
     ph === "move" ? u.tok.some(t => t === "S" || t === "A") :
     ph === "overwatch" ? u.tok.includes("O") && !u.eng.length :
-    ph === "shoot" ? u.tok.some(t => t === "C" || t === "C1") && !u.eng.length :
+    ph === "shoot" ? u.tok.some(t => t === "C" || t === "C1") && (!u.eng.length || g.mixed) :
     ph === "fight" ? u.tok.some(t => t === "C" || t === "C1") && u.eng.length > 0 : false));
 }
 
@@ -769,8 +795,9 @@ function skBeginPhase(ph) {
   const g = SK.g;
   g.phase = ph; g.acts = [0, 0]; g.kgArm = false; g.kgUsed = false; g.step = "";
   SK.sel = null; SK.pv = null;
-  if (!skElig(0).length && !skElig(1).length) { skLog(`${SK_PH[ph]}: no units to activate.`); skPhaseDone(); return; }
-  if (!skElig(0).length) skLog(`${SK_PH[ph]}: none of your units can act. ${SK_NONE[ph]}`, 0);
+  const sp = ph === "shoot" ? g.units.filter(u => u.side === 0 && skAlive(u) && u.sprR === g.round && !u.eng.length).map(u => u.lbl) : [], spt = sp.length ? ` Your units that Sprinted this round can't shoot: ${sp.join(", ")}.` : "";
+  if (!skElig(0).length && !skElig(1).length) { skLog(`${skPhN(ph)}: no units to activate.${spt}`); skPhaseDone(); return; }
+  if (!skElig(0).length) skLog(`${skPhN(ph)}: none of your units can act. ${SK_NONE[ph]}${spt}`, 0);
   if (g.init === 0) { g.step = "order"; skSave(); skRender(); return; }
   skSetFirst(ph === "move" ? 0 : 1);
 }
@@ -778,7 +805,7 @@ function skBeginPhase(ph) {
 function skSetFirst(side) {
   const g = SK.g;
   g.first = side; g.step = "";
-  skLog(`${SK_PH[g.phase]}: ${side === 0 ? "you go" : "the AI goes"} first.`);
+  skLog(`${skPhN(g.phase)}: ${side === 0 ? "you go" : "the AI goes"} first.`);
   g.turn = skElig(side).length ? side : 1 - side;
   skKick();
 }
@@ -787,8 +814,8 @@ function skPhaseDone() {
   const g = SK.g;
   if (g.phase === "move") return skBeginPhase("overwatch");
   if (g.phase === "overwatch") return skBeginPhase("shoot");
-  if (g.phase === "shoot") return skBeginPhase("fight");
-  if (g.phase === "fight") {
+  if (g.phase === "shoot" && !g.mixed) return skBeginPhase("fight");
+  if (g.phase === "fight" || g.phase === "shoot") {
     let u;
     while ((u = g.units.find(x => skAlive(x) && x.eng.length && !g.fought.includes(x.id)))) {
       const c = skFight(u);
@@ -810,7 +837,7 @@ function skPending(side, cb) {
   if (!show[side] || typeof play3D !== "function" || !dice.anim3d || reduce || R3.busy || g.auto) return false;
   skSave(); skRender();
   const build = () => ({
-    waves: rq.map(x => ({label: x.lab, dice: x.vals.map(([v, ok]) => ({kind: "d8", face: R3.geo.d8vals.indexOf(v), v, hit: ok, dim: !ok})).sort((a, b) => b.v - a.v)})),
+    waves: rq.map(x => ({label: x.lab, dice: x.vals.map(([v, ok]) => ({kind: "d8", face: R3.geo.d8vals.indexOf(v), v, hit: ok, dim: !ok, col: SK_DCOL[x.side === 1 ? 1 : 0]})).sort((a, b) => b.v - a.v)})),
     good: true,
     sum: `<b>${esc(sum.t)}</b><small>${esc(sum.s)}</small>`
   });
@@ -858,7 +885,7 @@ function skAutoPass() {
   const g = SK.g;
   if (g.autopass !== g.round + ":" + g.phase || g.turn !== 0 || g.step) return false;
   const el = skElig(0);
-  if (!el.length || el.some(u => g.units.some(e => e.side === 1 && skAlive(e) && skPlan(u, e).ok))) { g.autopass = null; return false; }
+  if (!el.length || el.some(u => u.eng.length || g.units.some(e => e.side === 1 && skAlive(e) && skPlan(u, e).ok))) { g.autopass = null; return false; }
   skHoldFire(el[0]);
   return true;
 }
@@ -882,7 +909,8 @@ function skDoMove(u, x, y, chk) {
   const wasS = u.tok.includes("S");
   if (skQ(u).cmd) u.tok = u.tok.filter(t => t !== "S" && t !== "A");
   else u.tok = wasS ? [] : ["C"];
-  skLog(`${u.lbl} ${wasS ? "sprints" : "advances"} ${(chk ? chk.d : Math.hypot(x - ox, y - oy)).toFixed(1)}".`, u.side);
+  if (wasS) u.sprR = g.round;
+  skLog(`${u.lbl} ${wasS ? "sprints" : "advances"} ${(chk ? chk.d : Math.hypot(x - ox, y - oy)).toFixed(1)}".${wasS && !u.tok.length ? " Its Sprint token is removed, so it can't shoot this round." : ""}`, u.side);
   g.fx = [{k: "move", x1: ox, y1: oy, x2: x, y2: y, s: u.side}];
   skAfter(u.side);
 }
@@ -890,8 +918,8 @@ function skDoMove(u, x, y, chk) {
 function skHoldMove(u) {
   if (u.eng.length) u.tok = ["C"];
   else if (skQ(u).cmd) u.tok = u.tok.filter(t => t !== "S" && t !== "A");
-  else u.tok = u.tok.includes("S") ? [] : ["C"];
-  skLog(`${u.lbl} stays where it is.`, u.side);
+  else { if (u.tok.includes("S")) u.sprR = SK.g.round; u.tok = u.tok.includes("S") ? [] : ["C"]; }
+  skLog(`${u.lbl} stays where it is.${u.sprR === SK.g.round && !u.tok.length ? " Its Sprint token is used up, so it can't shoot this round." : ""}`, u.side);
   SK.g.fx = [];
   skAfter(u.side);
 }
@@ -1141,7 +1169,8 @@ function skAIStep(side = 1) {
     else skHoldMove(u);
     return;
   }
-  if (g.phase === "fight") { skDoFight(el[0]); return; }
+  const fe = el.find(u => u.eng.length);
+  if (g.phase === "fight" || (g.mixed && fe)) { skDoFight(fe || el[0]); return; }
   let best = null, bv = 0;
   el.forEach(u => g.units.forEach(e => {
     if (e.side === side || !skAlive(e)) return;
@@ -1219,7 +1248,7 @@ function skSetupHtml() {
   const sv = SK.saved;
   return `<div class="sk-setup">
     <h2>Play against the AI <small>Phase 1</small></h2>
-    <p class="sk-muted">Test a list in a solo skirmish. Each round runs Orders, Movement, Overwatch, Shooting, Close Combat and Scoring, with you and the AI taking turns to activate units. The rulebook puts shooting and assaults together in one Combat Phase; this mode runs them as two phases, shooting first. The AI moves, shoots and charges using the core rules.</p>
+    <p class="sk-muted">Test a list in a solo skirmish. Each round runs Orders, Movement, Overwatch, Shooting, Close Combat and Scoring, with you and the AI taking turns to activate units. The rulebook puts shooting and assaults together in one Combat Phase, in any order; this mode runs them as two phases, shooting first, unless you switch on "Rulebook Combat Phase" in Options during the game. Who deploys first is decided by a Recon Roll, and HQ units are placed last. The AI moves, shoots and charges using the core rules.</p>
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: Round ${sv.round || 0}, ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-sk="resume">Resume</button> <button class="tbtn" data-sk="discard">Discard</button></div>` : ""}
     <div class="sk-pick"><label>Your list<select id="skP">${opt(SK.setup.p)}</select></label><label>AI opponent's list<select id="skO">${opt(SK.setup.o)}</select></label></div>
     <p class="sk-muted">You can pick the same list for both sides for a mirror match.</p>
@@ -1265,6 +1294,21 @@ function skPlanHtml(plan, u, t) {
     <p class="sk-muted">${plan.dist.toFixed(1)}" away${plan.los.cover ? " · target in cover (-1)" : ""}${plan.los.vis < 3 ? " · partly out of sight" : ""}${skQ(t).SV ? ` · save ${skQ(t).SV}+` : ""}. Expected: about ${plan.raw.toFixed(1)} unsaved damage${t.res ? `, and ${t.res} Resilience token${t.res > 1 ? "s" : ""} can stop up to ${t.res * 2} of it` : ""}, so about ${plan.ev.toFixed(1)} base${plan.ev >= 0.95 && plan.ev < 1.05 ? "" : "s"} removed.</p>`;
 }
 
+function skToolMain() {
+  const g = SK.g;
+  if (!g) return "";
+  const b = (a, t, p) => `<button class="tbtn${p ? " primary" : ""} sk-tmain" data-sk="${a}">${t}</button>`;
+  if (g.phase === "deploy") return skOff(0).length ? b("autodep", "Place the rest for me") : b("begin", "▶ Start the battle", 1);
+  if (g.phase === "tokens") return b("reveal", "▶ Reveal tokens and roll Initiative", 1);
+  if (g.phase === "end") return b("next", `▶ Start Round ${g.round + 1}`, 1);
+  if (g.step === "order") return b("first", "Go first", 1) + b("second", "Go second");
+  if (g.phase === "shoot" && g.turn === 0 && g.step !== "consol") {
+    const el = skElig(0);
+    if (el.length && el.every(u => !u.eng.length && !g.units.some(e => e.side === 1 && skAlive(e) && skPlan(u, e).ok))) return b("passall", `Pass with all ${el.length}`);
+  }
+  return "";
+}
+
 function skPanelHtml() {
   const g = SK.g;
   if (!g) return skSetupHtml();
@@ -1273,8 +1317,9 @@ function skPanelHtml() {
   const sel = SK.sel ? skUnit(SK.sel) : null;
   if (g.phase === "deploy") {
     const off = skOff(0), aoff = skOff(1).length;
-    body = off.length ? `<h3>Deployment</h3><p>All units start off the table. You and the AI take turns placing one unit each, you first. Pick a unit, then tap the board inside the blue zone at the bottom and press ✓ Place here.</p>
-      <div class="sk-elig">${off.map(u => `<button class="sk-eb ${SK.sel === u.id ? "on" : ""}" data-sksel="${u.id}"><span class="sk-ulbl">${esc(u.lbl)}</span> ${esc(u.p.n)} <small>${u.bases} base${u.bases > 1 ? "s" : ""}</small></button>`).join("")}</div>
+    const av = skDeployable(0);
+    body = off.length ? `<h3>Deployment</h3><p>Recon Roll: you ${(g.recon || ["?"])[0]}, AI ${(g.recon || ["", "?"])[1]}, so ${g.dfirst === 1 ? "the AI" : "you"} deployed first. You take turns placing one unit at a time. HQ units are placed last, all in the same turn. Pick a unit, tap the board inside the blue zone at the bottom and press ✓ Place here.</p>
+      <div class="sk-elig">${off.map(u => `<button class="sk-eb ${SK.sel === u.id ? "on" : ""}" data-sksel="${u.id}" ${av.includes(u) ? "" : "disabled"}><span class="sk-ulbl">${esc(u.lbl)}</span> ${esc(u.p.n)} <small>${u.bases} base${u.bases > 1 ? "s" : ""}${u.hq ? " · HQ, placed last" : ""}</small></button>`).join("")}</div>
       <p class="sk-muted">${off.length} of your units and ${aoff} of the AI's still to place. Placed units stay where they are.</p>
       ${SK.pv && SK.pv.x != null && !SK.pv.ok ? `<p class="sk-why">${esc(SK.pv.why)}</p>` : ""}
       ${sel && sel.x < 0 ? skUnitCard(sel) : ""}<p><button class="tbtn" data-sk="autodep">Place the rest for me</button></p>`
@@ -1296,7 +1341,7 @@ function skPanelHtml() {
       body = `<h3>Game over: ${w}</h3>${sum}<p class="sk-big2">You ${g.vp[0]} VP · AI ${g.vp[1]} VP</p><p class="sk-muted">Points destroyed: you lost ${Math.round(g.lost[0])}, the AI lost ${Math.round(g.lost[1])}.</p><p><button class="tbtn primary" data-sk="again">Play again (same lists)</button> <button class="tbtn" data-sk="new">New setup</button></p>`;
     } else body = `<h3>End of Round ${g.round}</h3>${sum}<p><button class="tbtn primary sk-big" data-sk="next">Start Round ${g.round + 1}</button></p>`;
   } else {
-    const ph = SK_PH[g.phase];
+    const ph = skPhN(g.phase);
     if (g.step === "order") {
       body = `<h3>${ph}</h3><p>You have the Initiative. Do you want to activate first or second in this phase?</p><p><button class="tbtn primary" data-sk="first">Go first</button> <button class="tbtn" data-sk="second">Go second</button></p>`;
     } else if (g.step === "consol") {
@@ -1306,10 +1351,10 @@ function skPanelHtml() {
       body = `<h3>${ph}</h3><p class="sk-ai">The AI is activating a unit…</p>${skElig(0).length ? "" : `<p class="sk-muted">None of your units can act in this phase. ${SK_NONE[g.phase] || ""}</p>`}`;
     } else {
       const el = skElig(0);
-      const hint = g.phase === "move" ? "Pick a unit with a Sprint or Advance token." : g.phase === "overwatch" ? "Pick a unit with an Overwatch token to fire." : g.phase === "shoot" ? "Pick a unit with a Combat order, then tap an enemy to shoot it." : "Pick a unit in an assault to fight.";
+      const hint = g.phase === "move" ? "Pick a unit with a Sprint or Advance token." : g.phase === "overwatch" ? "Pick a unit with an Overwatch token to fire." : g.phase === "shoot" ? (g.mixed ? "Pick a unit with a Combat order: shoot with a free unit, or fight with a unit in an assault." : "Pick a unit with a Combat order, then tap an enemy to shoot it.") : "Pick a unit in an assault to fight.";
       body = `<h3>${ph}: your turn</h3><p>${hint}</p><div class="sk-elig">${el.map(u => `<button class="sk-eb ${SK.sel === u.id ? "on" : ""}" data-sksel="${u.id}"><span class="sk-ulbl">${esc(u.lbl)}</span> ${esc(u.p.n)} <small>${u.tok.map(t => SK_TOKN[t]).join(" + ")}${u.eng.length ? " · engaged" : g.phase !== "move" && !g.units.some(e => e.side === 1 && skAlive(e) && skPlan(u, e).ok) ? " · nothing in range" : ""}</small></button>`).join("")}</div>`;
       const noT = u => !g.units.some(e => e.side === 1 && skAlive(e) && skPlan(u, e).ok);
-      if (g.phase === "shoot" && el.length && el.every(noT)) body += `<p class="sk-why">None of your units has an enemy in range and in sight.</p><p><button class="tbtn" data-sk="passall">Pass with all ${el.length} (nothing to shoot)</button></p>`;
+      if (g.phase === "shoot" && el.length && el.every(u => !u.eng.length && noT(u))) body += `<p class="sk-why">None of your units has an enemy in range and in sight.</p><p><button class="tbtn" data-sk="passall">Pass with all ${el.length} (nothing to shoot)</button></p>`;
       if (skKGAllowed()) body += `<label class="sk-kg"><input type="checkbox" data-sk="kg" ${g.kgArm ? "checked" : ""}> Keep Going! (1 CP): activate another unit after this one</label>`;
       if (sel && sel.side === 0 && el.includes(sel)) body += skActionHtml(sel);
     }
@@ -1319,7 +1364,7 @@ function skPanelHtml() {
   const infoH = info && info.id !== SK.sel && skAlive(info) ? `<h3>Unit details</h3>${skUnitCard(info)}` : "";
   const logs = g.log.slice(SK.logAll ? 0 : -12).reverse();
   const logH = `<details class="sk-log" open><summary>Battle log</summary><ol>${logs.map(l => `<li class="ls${l.s}">${l.r ? `<small>R${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol>${g.log.length > 12 ? `<button class="tbtn" data-sk="logall">${SK.logAll ? "Show recent" : "Show all " + g.log.length}</button>` : ""}</details>`;
-  const opts = `<details class="sk-opts"><summary>Options and rules</summary><label><input type="checkbox" data-sk="fo" ${g.fo[0] ? "checked" : ""}> Use Fight On! automatically when 2 or more dice fail</label><label><input type="checkbox" data-sk="fast" ${g.fast ? "checked" : ""}> Fast AI turns</label><label><input type="checkbox" data-sk="show0" ${(g.show || [1, 1])[0] ? "checked" : ""}> Show 3D dice for my rolls</label><label><input type="checkbox" data-sk="show1" ${(g.show || [1, 1])[1] ? "checked" : ""}> Show 3D dice for the AI's rolls</label><p class="sk-muted">3D dice also follow the 3D dice switch in the Dice roller. Tap the dice to skip the throw.</p><p class="sk-warnline">⚠ Not in this mode yet: ${SK_GENERAL.map(esc).join("; ")}. The AI does not use Keep Going! yet.</p><p><button class="tbtn" data-sk="quit">End this game</button></p></details>`;
+  const opts = `<details class="sk-opts"><summary>Options and rules</summary><label><input type="checkbox" data-sk="fo" ${g.fo[0] ? "checked" : ""}> Use Fight On! automatically when 2 or more dice fail</label><label><input type="checkbox" data-sk="mixed" ${g.mixed ? "checked" : ""}> Rulebook Combat Phase: shooting and assaults in one phase, in any order (off = your order, Shooting then Close Combat)</label><label><input type="checkbox" data-sk="fast" ${g.fast ? "checked" : ""}> Fast AI turns</label><label><input type="checkbox" data-sk="show0" ${(g.show || [1, 1])[0] ? "checked" : ""}> Show 3D dice for my rolls</label><label><input type="checkbox" data-sk="show1" ${(g.show || [1, 1])[1] ? "checked" : ""}> Show 3D dice for the AI's rolls</label><p class="sk-muted">3D dice also follow the 3D dice switch in the Dice roller. Tap the dice to skip the throw.</p><p class="sk-warnline">⚠ Not in this mode yet: ${SK_GENERAL.map(esc).join("; ")}. The AI does not use Keep Going! yet.</p><p><button class="tbtn" data-sk="quit">End this game</button></p></details>`;
   return head + body + roster + infoH + logH + opts;
 }
 
@@ -1329,7 +1374,7 @@ function skRosterHtml() {
   const what = {move: "can move now", overwatch: "can fire now", shoot: "can shoot now", fight: "can fight now"};
   const side = s => g.units.filter(u => u.side === s && skAlive(u)).map(u => {
     const st = skStat(u, el);
-    const chips = st.t.map(t => t === "?" ? `<span class="sk-tok tN">Hidden</span>` : `<span class="sk-tok t${t[0]}">${SK_TOKN[t]}</span>`).join("") || `<span class="sk-tok tN">No order left</span>`;
+    const chips = st.t.map(t => t === "?" ? `<span class="sk-tok tN">Hidden</span>` : `<span class="sk-tok t${t[0]}">${SK_TOKN[t]}</span>`).join("") || `<span class="sk-tok tN">${u.sprR === g.round && g.phase !== "tokens" ? "Sprinted: no order left" : "No order left"}</span>`;
     const txt = g.phase === "tokens" ? (s === 1 ? "order hidden until revealed" : "") : st.s === "act" ? what[g.phase] + (u.eng.length ? " (in an assault)" : st.nor ? ", but nothing in range" : "") : st.s === "done" ? "done this round" : act ? "waiting for a later phase" : "";
     return `<li class="st-${st.s}"><span class="sk-ulbl">${esc(u.lbl)}</span> ${esc(u.p.n)}${u.pin ? ' <span class="sk-pin">Pinned</span>' : ""} ${chips}${txt ? ` <small>${esc(txt)}</small>` : ""}</li>`;
   }).join("");
@@ -1342,14 +1387,14 @@ function skActionHtml(u) {
   let h = skUnitCard(u);
   if (g.phase === "move") {
     const max = u.tok.includes("S") ? q.spr : q.adv;
-    h += `<p>${u.tok.includes("S") ? `Sprint up to ${q.spr}" (Advance ${q.adv}" through difficult terrain). Tap the board to move, or tap an enemy unit to assault it.` : `Advance up to ${max}". Tap the board to move.`}${u.eng.length ? " This unit can pull out of its assault." : ""}${q.fly ? " Fliers should move at least their Advance speed (not checked)." : ""}</p>`;
+    h += `<p>${u.tok.includes("S") ? `Sprint up to ${q.spr}" (Advance ${q.adv}" through difficult terrain). Tap the board to move, or tap an enemy unit to assault it.</p><p class="sk-why">Rulebook: a Sprint token is removed once the Sprint is done, so this unit won't shoot this round unless it assaults.${skQ(u).cmd ? " A Command unit keeps its Overwatch token." : ""}` : `Advance up to ${max}". Tap the board to move.`}${u.eng.length ? " This unit can pull out of its assault." : ""}${q.fly ? " Fliers should move at least their Advance speed (not checked)." : ""}</p>`;
     if (pv) {
       if (pv.ok && pv.assault) h += `<p>Assault ${esc(skUnit(pv.assault).lbl)}: ${pv.d.toFixed(1)}" move${pv.diff ? ", hindered (Combat -1)" : ""}. ${skUnit(pv.assault).tok.includes("O") ? "It is on Overwatch and will fire first." : ""}</p>`;
       else if (pv.ok) h += `<p>Move ${pv.d.toFixed(1)}" of ${pv.max}".</p>`;
       else h += `<p class="sk-why">${esc(pv.why)}</p>`;
     }
     h += `<p>${pv && pv.ok ? `<button class="tbtn primary" data-sk="domove">${pv.assault ? "Assault" : "Move here"}</button> ` : ""}<button class="tbtn" data-sk="stay">${u.eng.length ? "Stay in the assault" : "Don't move"}</button> <button class="tbtn" data-sk="unsel">Cancel</button></p>`;
-  } else if (g.phase === "fight") {
+  } else if (skFightsNow(u)) {
     const foes = u.eng.map(skUnit).filter(Boolean);
     h += `<p>Fight the assault against ${foes.map(e => esc(e.lbl)).join(", ")}. Expected: you remove about ${foes.map(e => skMeleeEV(u, e).toFixed(1)).join("/")}, they remove about ${foes.map(e => skMeleeEV(e, u).toFixed(1)).join("/")}.</p><p><button class="tbtn primary" data-sk="fight">Fight</button> <button class="tbtn" data-sk="unsel">Cancel</button></p>`;
   } else {
@@ -1404,13 +1449,15 @@ function skSvg() {
   const sel = SK.sel ? skUnit(SK.sel) : null;
   const rngFor = (u, cls) => {
     if (!u || !skAlive(u) || u.x < 0 || g.phase === "deploy") return;
-    const q = skQ(u), R = skR(u), lab = (r, t, c) => out.push(`<text x="${u.x}" y="${(u.y - r - 0.25).toFixed(2)}" class="sk-rlbl ${c}">${t}</text>`);
-    if (q.maxR) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.maxR + R}" class="sk-rng fire ${cls}"/>`); lab(q.maxR + R, `Range ${q.maxR}"`, "fire"); }
-    if (q.spr) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.spr + R}" class="sk-rng sp ${cls}"/>`); lab(q.spr + R, `Sprint ${q.spr}"`, "sp"); }
-    if (q.adv) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.adv + R}" class="sk-rng ${cls}"/>`); lab(q.adv + R, `Advance ${q.adv}"`, ""); }
+    const q = skQ(u), R = skR(u), lab = (r, t, c) => { let y = u.y - r - 0.25; if (y < 1.2) y = u.y + r + 1.4 <= SK_H - 0.3 ? u.y + r + 1.4 : 1.2 + labs.length * 1.6; labs.push(`<text x="${Math.max(5, Math.min(SK_W - 5, u.x)).toFixed(2)}" y="${y.toFixed(2)}" class="sk-rlbl ${c}">${t}</text>`); };
+    if (q.maxR) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.maxR + R}" class="sk-rng fire ${cls}" clip-path="url(#skClip)"/>`); lab(q.maxR + R, `Range ${q.maxR}"`, "fire"); }
+    if (q.spr) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.spr + R}" class="sk-rng sp ${cls}" clip-path="url(#skClip)"/>`); lab(q.spr + R, `Sprint ${q.spr}"`, "sp"); }
+    if (q.adv) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.adv + R}" class="sk-rng ${cls}" clip-path="url(#skClip)"/>`); lab(q.adv + R, `Advance ${q.adv}"`, ""); }
   };
+  const labs = [];
   rngFor(sel, "");
   if (SK.info && SK.info !== SK.sel) rngFor(skUnit(SK.info), "inf");
+  out.push(...labs);
   (g.fx || []).forEach(f => {
     if (f.k === "move") out.push(`<line x1="${f.x1}" y1="${f.y1}" x2="${f.x2}" y2="${f.y2}" class="sk-fxm s${f.s}"/>`);
     if (f.k === "shot") out.push(`<line x1="${f.x1}" y1="${f.y1}" x2="${f.x2}" y2="${f.y2}" class="sk-fxs s${f.s}"/>`);
@@ -1448,6 +1495,8 @@ function skSvg() {
     out.push(`<rect x="${(u.x - w / 2).toFixed(2)}" y="${(u.y - h / 2).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="${(f * 0.35).toFixed(2)}" class="sk-pill"/>`);
     out.push(`<text x="${u.x}" y="${(u.y - h / 2 + f * 0.98).toFixed(2)}" class="sk-lbl" style="font-size:${f.toFixed(2)}px">${esc(u.lbl)}</text>`);
     if (sub) out.push(`<text x="${u.x}" y="${(u.y - h / 2 + f * 1.72).toFixed(2)}" class="sk-tk" style="font-size:${(f * 0.72).toFixed(2)}px">${esc(sub)}</text>`);
+    const bf = Math.max(0.75, Math.min(1, R * 0.5)), bx = u.x + Math.max((R + 0.2) * 0.72, w / 2 + bf * 0.55), by = u.y - Math.max((R + 0.2) * 0.72, h / 2 + bf * 0.3);
+    out.push(`<circle cx="${bx.toFixed(2)}" cy="${by.toFixed(2)}" r="${(bf * 0.78).toFixed(2)}" class="sk-bcnt"/><text x="${bx.toFixed(2)}" y="${(by + bf * 0.36).toFixed(2)}" class="sk-bcntt" style="font-size:${bf.toFixed(2)}px">${u.bases}</text>`);
     if (isInfo && !isSel) out.push(`<circle cx="${u.x}" cy="${u.y}" r="${(R + 0.3 + rings.length * 0.42).toFixed(2)}" class="sk-info"/>`);
     out.push(`</g>`);
   });
@@ -1459,17 +1508,17 @@ function skSvg() {
       out.push(`<circle cx="${b.x}" cy="${b.y}" r=".45" class="sk-mpt"/><text x="${((meas.a.x + b.x) / 2).toFixed(2)}" y="${((meas.a.y + b.y) / 2 - 0.6).toFixed(2)}" class="sk-mlbl">${esc(m)}</text>`);
     }
   }
-  return `<svg id="skSvg" viewBox="-0.5 -0.5 ${SK_W + 1} ${SK_H + 1}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Battlefield">${out.join("")}</svg>`;
+  return `<svg id="skSvg" viewBox="-0.5 -0.5 ${SK_W + 1} ${SK_H + 1}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Battlefield"><defs><clipPath id="skClip"><rect x="0" y="0" width="${SK_W}" height="${SK_H}"/></clipPath></defs>${out.join("")}</svg>`;
 }
 
 function skRender() {
   const el = document.getElementById("sk");
   if (!el || !el.classList.contains("open")) return;
   const g = SK.g;
-  const title = g ? (g.phase === "deploy" ? "Deployment" : g.phase === "over" ? "Game over" : `Round ${g.round} · ${SK_PH[g.phase]}`) : "Play against the AI";
+  const title = g ? (g.phase === "deploy" ? "Deployment" : g.phase === "over" ? "Game over" : `Round ${g.round} · ${skPhN(g.phase)}`) : "Play against the AI";
   const scroll = el.querySelector(".sk-panel") ? el.querySelector(".sk-panel").scrollTop : 0;
   el.innerHTML = `<div class="sk-top"><b class="sk-title">⚔ ${esc(title)}</b>${g ? `<span class="sk-vs"><i class="s0">${esc(g.names[0])}</i> vs <i class="s1">${esc(g.names[1])}</i></span><button class="tbtn sk-zoom" data-sk="zoom">${SK.zoom ? "Fit board" : "Zoom board"}</button>` : ""}<button class="ibtn" data-sk="close" aria-label="Close">✕</button></div>
-    ${g ? `<div class="sk-body${SK.zoom ? " zoom" : ""}"><div class="sk-board"><div class="sk-tools"><button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Measure again" : SK.meas.a ? "Tap the end point" : "Tap the start point") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}</div>${skSvg()}<div class="sk-legend"><span><i class="lg0"></i>You</span><span><i class="lg1"></i>AI</span><span><i class="lgS"></i>Sprint</span><span><i class="lgA"></i>Advance</span><span><i class="lgO"></i>Overwatch</span><span><i class="lgC"></i>Combat</span><span><i class="lgN"></i>No order left</span><span>P Pinned</span><span><i class="lgw"></i>Woods</span><span><i class="lgr"></i>Ruins</span><span><i class="lgc"></i>Craters</span><span><i class="lgb"></i>Building</span></div></div><div class="sk-panel">${skPanelHtml()}</div></div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`}`;
+    ${g ? `<div class="sk-body${SK.zoom ? " zoom" : ""}"><div class="sk-board"><div class="sk-tools">${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Measure again" : SK.meas.a ? "Tap the end point" : "Tap the start point") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}</div>${skSvg()}<div class="sk-legend"><span><i class="lg0"></i>You</span><span><i class="lg1"></i>AI</span><span><i class="lgS"></i>Sprint</span><span><i class="lgA"></i>Advance</span><span><i class="lgO"></i>Overwatch</span><span><i class="lgC"></i>Combat</span><span><i class="lgN"></i>No order left</span><span>P Pinned</span><span><i class="lgw"></i>Woods</span><span><i class="lgr"></i>Ruins</span><span><i class="lgc"></i>Craters</span><span><i class="lgb"></i>Building</span></div></div><div class="sk-panel">${skPanelHtml()}</div></div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`}`;
   const p = el.querySelector(".sk-panel");
   if (p) p.scrollTop = scroll;
   const svg = el.querySelector("#skSvg");
@@ -1489,7 +1538,7 @@ function skFloatSpec() {
   }
   if (g.step || g.turn !== 0 || !sel || !skAlive(sel) || !["move", "overwatch", "shoot", "fight"].includes(g.phase)) return null;
   if (g.phase === "move" && pv && pv.x != null) return {x: pv.x, y: pv.y, r: skR(sel), h: pv.ok ? `<button class="tbtn primary" data-sk="domove">✓ ${pv.assault ? "Assault" : "Move here"}</button><button class="tbtn" data-sk="unpv">✕</button>` : `<span class="sk-fwhy">${esc(pv.why)}</span><button class="tbtn" data-sk="unpv">✕</button>`};
-  if (g.phase === "fight") return {x: sel.x, y: sel.y, r: skR(sel), h: `<button class="tbtn primary" data-sk="fight">⚔ Fight</button>`};
+  if (skFightsNow(sel)) return {x: sel.x, y: sel.y, r: skR(sel), h: `<button class="tbtn primary" data-sk="fight">⚔ Fight</button>`};
   if (pv && pv.target) {
     const t = skUnit(pv.target), plan = skPlan(sel, t, {modes: pv.modes});
     return {x: t.x, y: t.y, r: skR(t), h: plan.ok ? `<button class="tbtn primary" data-sk="fire">🎯 Fire <small>≈${plan.ev.toFixed(1)}</small></button><button class="tbtn" data-sk="unpv">✕</button>` : `<span class="sk-fwhy">${esc(plan.why || "Can't shoot that unit")}</span><button class="tbtn" data-sk="unpv">✕</button>`};
@@ -1660,6 +1709,7 @@ function skChange(ev) {
   if (!g) return;
   if (t.dataset.sk === "kg") { g.kgArm = t.checked; skSave(); return; }
   if (t.dataset.sk === "fo") { g.fo[0] = t.checked; skSave(); return; }
+  if (t.dataset.sk === "mixed") { g.mixed = t.checked; skLog(g.mixed ? "Rulebook Combat Phase on: shooting and assaults share one Combat Phase from the next phase on." : "Separate Shooting and Close Combat Phases.", 0); skSave(); skRender(); return; }
   if (t.dataset.sk === "fast") { g.fast = t.checked; skSave(); return; }
   if (t.dataset.sk === "show0" || t.dataset.sk === "show1") { g.show = (g.show || [true, true]).slice(); g.show[+t.dataset.sk.slice(-1)] = t.checked; skSave(); return; }
 }
