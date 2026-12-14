@@ -194,6 +194,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.52: Play AI rules check (Recon roll, HQ last, direct Blast vs fliers, optional rulebook Combat Phase), on-map phase buttons, blue/red dice per side, clipped range circles, base-count badges; Rules reader LOS and Hover Deployment text fixed. Details in src/design.md.
 - v1.53: Play AI "Go first / Go second" choice is a popup on the map (skFloatSpec, g.step "order"); removed from the toolbar.
 - v1.54: Play AI roll-offs (Recon Roll, Initiative) throw both sides together in one wave, player row on top. Details in src/design.md.
+- v1.55: Play AI Fight On! and Courage! are player choices from map popups (no auto option); Start Round popup on the map. Details in src/design.md.
 
 ## Game switcher
 
