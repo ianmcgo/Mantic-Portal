@@ -319,6 +319,8 @@ textarea.out{width:100%;min-height:260px;background:#0d1014;border:1px solid var
 .roll3d::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6))}
 .r3-banner{position:absolute;top:22px;left:0;right:0;text-align:center;font-family:var(--head);font-size:28px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fac);text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0;z-index:2;pointer-events:none}
 .r3-banner.on{animation:bann 1.8s ease forwards}
+.r3-banner.skb.on{animation:none;opacity:1}
+.r3-banner.skb{font-size:22px;letter-spacing:.02em;text-transform:none;padding:0 16px;line-height:1.25}
 @keyframes bann{0%{opacity:0;transform:translateY(-12px) scale(.96)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:.85}}
 .r3-hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--muted);font-size:13px;z-index:2;pointer-events:none}
 .r3-hint.top{bottom:auto;top:72px;color:#fff;font-size:15px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.9)}
@@ -329,7 +331,7 @@ textarea.out{width:100%;min-height:260px;background:#0d1014;border:1px solid var
 .r3-sum small{display:block;font-family:var(--body);font-size:13px;font-weight:400;color:var(--muted)}
 .r3-ok{font-size:20px;padding:11px 26px;flex:none}
 .r3-again,.r3-x{flex:none;padding:11px 16px;font-size:15px}
-@media (max-width:600px){.r3-bar{left:12px;right:12px;transform:translateY(30px);max-width:none;gap:10px;padding:10px 10px 10px 14px}.r3-bar.on{transform:none}.r3-bar{flex-wrap:wrap}.r3-sum{font-size:22px;flex:1 1 100%;min-width:0;text-align:center}.r3-sum small{font-size:12px}.r3-ok{font-size:17px;padding:10px 14px;flex:1}.r3-again,.r3-x{padding:10px;font-size:14px;flex:1}.r3-banner{font-size:21px;padding:0 12px}}
+@media (max-width:600px){.r3-bar{left:12px;right:12px;transform:translateY(30px);max-width:none;gap:10px;padding:10px 10px 10px 14px}.r3-bar.on{transform:none}.r3-bar{flex-wrap:wrap}.r3-sum{font-size:22px;flex:1 1 100%;min-width:0;text-align:center}.r3-sum small{font-size:12px}.r3-ok{font-size:17px;padding:10px 14px;flex:1}.r3-again,.r3-x{padding:10px;font-size:14px;flex:1}.r3-banner{font-size:21px;padding:0 12px}.r3-banner.skb{font-size:16px}}
 .rlinks{display:flex;gap:8px;flex-wrap:wrap}
 .rlinks a{text-decoration:none;color:var(--text)}
 .reader{position:fixed;inset:0;z-index:97;background:var(--bg);display:none;flex-direction:column}
@@ -4396,6 +4398,7 @@ async function play3D(kind, arg) {
   refreshCmdMats();
   if (kind === "dzcmd" || kind === "dzre") refreshDzMats();
   setupScene();
+  R3.el.querySelector(".r3-banner").classList.toggle("skb", kind === "sk");
   R3.resize();
   const spec = rollSpecs(kind, arg);
   const total = spec.waves.reduce((a, w) => a + w.dice.length, 0);
