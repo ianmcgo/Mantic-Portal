@@ -145,6 +145,48 @@ const skAlive = u => u.bases > 0;
 const skUnit = id => SK.g.units.find(u => u.id === id);
 const skVal = u => u.p.p * Math.max(0, u.bases) / Math.max(1, u.max);
 const skPPB = u => u.p.p / Math.max(1, u.max);
+const skTac = (side, f) => ((SK.g && SK.g.ai) || [1, 1])[side] === 1 && !(f && SK.off && SK.off.includes(f));
+function skOnObj(u) { return skUS(u) > 0 && SK.g.obj.some(o => Math.hypot(u.x - o.x, u.y - o.y) - skR(u) <= 3); }
+function skThreat(e) {
+  const g = SK.g;
+  if (SK.thr && SK.thr.k === g.log.length && SK.thr.v[e.id] != null) return SK.thr.v[e.id];
+  if (!SK.thr || SK.thr.k !== g.log.length) SK.thr = {k: g.log.length, v: {}};
+  let best = 0;
+  if (!e.eng.length) g.units.forEach(u => { if (u.side !== e.side && skAlive(u)) best = Math.max(best, skPlan(e, u, {phase: "shoot"}).ev * skPPB(u), skQ(e).AS != null && Math.hypot(u.x - e.x, u.y - e.y) - skR(u) - skR(e) <= skQ(e).spr ? skMeleeEV(e, u) * skPPB(u) * 0.7 : 0); });
+  return SK.thr.v[e.id] = best;
+}
+function skObjUS() {
+  const g = SK.g, res = g.obj.map(() => [0, 0]), at = {};
+  g.units.forEach(u => {
+    if (!skAlive(u)) return;
+    let bi = -1, bd = 1e9;
+    g.obj.forEach((o, i) => { const d = Math.hypot(u.x - o.x, u.y - o.y) - skR(u); if (d <= 3 && d < bd) { bd = d; bi = i; } });
+    if (bi >= 0) { res[bi][u.side] += skUS(u); at[u.id] = bi; }
+  });
+  return {res, at};
+}
+function skSwing(e, ev) {
+  const {res, at} = skObjUS(), i = at[e.id];
+  if (i == null) return 0;
+  const left = Math.max(0, Math.round(e.bases - ev)), q = skQ(e);
+  const usAfter = left <= 0 ? 0 : (e.max - left) * 2 >= e.max ? (q.us[1] ?? q.us[0]) : q.us[0];
+  const theirs = res[i][e.side], mine = res[i][1 - e.side], after = theirs - skUS(e) + Math.min(skUS(e), usAfter);
+  const owner = t => t > mine ? -1 : t < mine ? 1 : 0;
+  return (owner(after) - owner(theirs)) / 2;
+}
+function skShotVal(u, e, p) {
+  let v = p.ev * skPPB(e);
+  if (p.ev >= e.bases - 0.2) v += skVal(e) * 0.3;
+  if (skQ(e).cmd) v *= 1.2;
+  if (!skTac(u.side, 1)) return v;
+  const frac = Math.min(1, p.ev / Math.max(1, e.bases));
+  v += skThreat(e) * frac * 0.6;
+  if (skOnObj(e)) v += 12 * frac * skUS(e);
+  if (skTac(u.side, 7)) v += skSwing(e, p.ev) * (SK.g.round >= 3 ? 5 : 3) * 6;
+  if (e.bases < e.max) v *= 1.1;
+  if (p.ev >= e.bases - 0.2) v += skVal(e) * 0.2;
+  return v;
+}
 function skUS(u) {
   const q = skQ(u);
   if (q.fly || q.apc || !skAlive(u)) return 0;
@@ -743,7 +785,7 @@ function skNew(pl, ol) {
   SK.cache = {};
   const g = {v: 1, round: 0, phase: "deploy", step: "", turn: 0, init: 0, prevInit: -1, first: 0, cp: [0, 0], vp: [0, 0], lost: [0, 0],
     fids: [pl.faction, ol.faction], names: [pl.name, ol.name], units: [], ter: [], obj: [], log: [], fx: [], fought: [], acts: [0, 0], kgArm: false, kgUsed: false,
-    fo: [true, true], wiped: null, consol: [], after: -1, endInfo: null, ptok: {}, last6: null, fast: false};
+    fo: [true, true], ai: [1, SK.setup && SK.setup.lvl === 0 ? 0 : 1], wiped: null, consol: [], after: -1, endInfo: null, ptok: {}, last6: null, fast: false};
   SK.g = g;
   g.obj = [{x: 24, y: 24}, {x: 36, y: 24}, {x: 48, y: 24}];
   g.ter = skTerrain();
@@ -1066,7 +1108,7 @@ function skEndPhase() {
   g.phase = "end"; g.step = ""; SK.sel = null; SK.pv = null; g.fx = [];
   g.einfo = []; g.cour = [];
   (g.auto ? [0, 1] : [1]).forEach(s => {
-    const pinned = g.units.filter(u => u.side === s && skAlive(u) && u.pin).sort((a, b) => skVal(b) - skVal(a));
+    const pinned = g.units.filter(u => u.side === s && skAlive(u) && u.pin).sort((a, b) => (skTac(s) ? (skOnObj(b) ? 50 : 0) - (skOnObj(a) ? 50 : 0) : 0) + skVal(b) - skVal(a));
     let n = 0;
     while (g.cp[s] > 0 && pinned[n]) { pinned[n].pin = false; g.cp[s]--; n++; }
     if (n) g.einfo.push(`${SK_SIDE[s]}: Courage! clears ${n} pin${n > 1 ? "s" : ""} (${pinned.slice(0, n).map(u => u.lbl).join(", ")})`);
@@ -1146,6 +1188,14 @@ function skAIToken(u) {
   });
   if (q.fly) return q.ranged ? "A" : "S";
   if (mel > 0 && mel > Math.max(now, adv) * 1.1) return "S";
+  if (skTac(u.side, 2)) {
+    const danger = foes.some(e => skQ(e).AS != null && !skQ(e).fly && Math.hypot(e.x - u.x, e.y - u.y) - skR(u) - skR(e) <= skQ(e).spr + 0.5 && skMeleeEV(e, u) * skPPB(u) > skMeleeEV(u, e) * skPPB(e));
+    if (danger && now > 0) return "O";
+    if (!onObj && skUS(u) > 0 && g.round >= 2 && !(now > 0 || adv > 0)) {
+      const dObj = Math.min(...g.obj.map(o => Math.hypot(u.x - o.x, u.y - o.y) - skR(u) - 3));
+      if (dObj > q.adv && dObj <= q.spr) return "S";
+    }
+  }
   if (onObj) return now > 0 ? "O" : "A";
   if (now > 0 && now >= adv * 0.85) return "O";
   if (adv > 0) return "A";
@@ -1155,6 +1205,7 @@ function skAIToken(u) {
 
 function skScorePos(u, pos, after) {
   const g = SK.g, q = skQ(u), val = skVal(u);
+  const tob = skTac(u.side, 4);
   const ghost = Object.assign({}, u, {x: pos.x, y: pos.y});
   const foes = g.units.filter(e => e.side !== u.side && skAlive(e));
   let s = 0;
@@ -1173,12 +1224,20 @@ function skScorePos(u, pos, after) {
       const mine = g.units.filter(f => f.side === u.side && f.id !== u.id && skAlive(f) && Math.hypot(f.x - o.x, f.y - o.y) - skR(f) <= 3).reduce((a, f) => a + skUS(f), 0);
       const theirs = foes.filter(f => Math.hypot(f.x - o.x, f.y - o.y) - skR(f) <= 3).reduce((a, f) => a + skUS(f), 0);
       const want = mine <= theirs ? 1 : 0.25;
-      if (d <= 3) s += (g.round >= 3 ? 70 : 45) * want * Math.min(1, us / 2);
+      if (d <= 3) s += (tob ? (g.round >= 3 ? 90 : 50) : (g.round >= 3 ? 70 : 45)) * want * Math.min(1, us / 2);
       else bd = Math.min(bd, d * want);
     });
     if (bd < 1e9) s -= Math.min(bd, 40) * 0.6;
   }
   if (skCoverTer(u, pos.x, pos.y)) s += 0.1 * val;
+  if (skTac(u.side, 6)) foes.forEach(e => {
+    const qe = skQ(e);
+    if (qe.AS == null || qe.fly || e.eng.length) return;
+    const reach = Math.hypot(pos.x - e.x, pos.y - e.y) - skR(u) - skR(e);
+    if (reach > qe.spr + 0.5) return;
+    const net = skMeleeEV(e, ghost) * skPPB(u) - skMeleeEV(ghost, e) * skPPB(e);
+    if (net > 0) s -= net * 0.5;
+  });
   let thr = 0;
   foes.forEach(e => { if (!e.eng.length && skQ(e).ranged) thr += skPlan(e, ghost, {phase: "shoot", tpos: pos}).ev * skPPB(u); });
   s -= thr * 0.3;
@@ -1201,6 +1260,7 @@ function skAIMovePlan(u, onlyAssault) {
       if (e.tok.includes("O")) v -= skPlan(e, u, {reaction: true}).ev * skPPB(u);
       if (g.obj.some(o => Math.hypot(e.x - o.x, e.y - o.y) - skR(e) <= 3)) v += 15;
       if (q.cmd) v -= 20;
+      if (skTac(u.side, 8)) { v += skSwing(e, skMeleeEV(u, e)) * (g.round >= 3 ? 5 : 3) * 6; if (v < skVal(u) * 0.15) return; }
       if (v > bv) { bv = v; best = {k: "assault", t: e, spot}; }
     });
     if (best) return best;
@@ -1257,9 +1317,7 @@ function skAIStep0(side) {
     if (e.side === side || !skAlive(e)) return;
     const p = skPlan(u, e);
     if (!p.ok) return;
-    let v = p.ev * skPPB(e);
-    if (p.ev >= e.bases - 0.2) v += skVal(e) * 0.3;
-    if (skQ(e).cmd) v *= 1.2;
+    const v = skShotVal(u, e, p);
     if (v > bv) { bv = v; best = {u, e}; }
   }));
   if (best) skDoShoot(best.u, best.e);
@@ -1328,10 +1386,10 @@ function skSetupHtml() {
   const pl = ls.find(l => l.id === SK.setup.p), ol = ls.find(l => l.id === SK.setup.o);
   const sv = SK.saved;
   return `<div class="sk-setup">
-    <h2>Play against the AI <small>Phase 1</small></h2>
-    <p class="sk-muted">Test a list in a solo skirmish. Each round runs Orders, Movement, Overwatch, Shooting, Close Combat and Scoring, with you and the AI taking turns to activate units. The rulebook puts shooting and assaults together in one Combat Phase, in any order; this mode runs them as two phases, shooting first, unless you switch on "Rulebook Combat Phase" in Options during the game. Who deploys first is decided by a Recon Roll, and HQ units are placed last. The AI moves, shoots and charges using the core rules.</p>
+    <h2>Play against the AI <small>Phase 2</small></h2>
+    <p class="sk-muted">Test a list in a solo skirmish. Each round runs Orders, Movement, Overwatch, Shooting, Close Combat and Scoring, with you and the AI taking turns to activate units. The rulebook puts shooting and assaults together in one Combat Phase, in any order; this mode runs them as two phases, shooting first, unless you switch on "Rulebook Combat Phase" in Options during the game. Who deploys first is decided by a Recon Roll, and HQ units are placed last. The AI moves, shoots and charges using the core rules. Tactical AI aims at the units that threaten it most and at units holding objectives, picks shots and assaults that swing an objective, avoids fights it would lose, and uses Overwatch when it may be charged; Basic is the Phase 1 AI.</p>
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: Round ${sv.round || 0}, ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-sk="resume">Resume</button> <button class="tbtn" data-sk="discard">Discard</button></div>` : ""}
-    <div class="sk-pick"><label>Your list<select id="skP">${opt(SK.setup.p)}</select></label><label>AI opponent's list<select id="skO">${opt(SK.setup.o)}</select></label></div>
+    <div class="sk-pick"><label>Your list<select id="skP">${opt(SK.setup.p)}</select></label><label>AI opponent's list<select id="skO">${opt(SK.setup.o)}</select></label><label>AI skill<select id="skL"><option value="1" ${SK.setup.lvl === 0 ? "" : "selected"}>Tactical (smarter)</option><option value="0" ${SK.setup.lvl === 0 ? "selected" : ""}>Basic</option></select></label></div>
     <p class="sk-muted">You can pick the same list for both sides for a mirror match.</p>
     <p><button class="tbtn primary sk-big" data-sk="start">Set up the battle</button> <button class="tbtn" data-sk="close">Back to the builder</button></p>
     <h3>Scenario</h3>
@@ -1801,6 +1859,7 @@ function skChange(ev) {
   const g = SK.g;
   if (t.id === "skP") { SK.setup.p = t.value; skRender(); return; }
   if (t.id === "skO") { SK.setup.o = t.value; skRender(); return; }
+  if (t.id === "skL") { SK.setup.lvl = +t.value; skRender(); return; }
   if (t.dataset.skmode != null && SK.pv) { SK.pv.modes = SK.pv.modes || {}; SK.pv.modes[t.dataset.skmode] = +t.value; skRender(); return; }
   if (!g) return;
   if (t.dataset.sk === "kg") { g.kgArm = t.checked; skSave(); return; }
