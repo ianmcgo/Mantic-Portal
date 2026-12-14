@@ -166,3 +166,11 @@ body.sk-on{overflow:hidden}
 .sk-sobar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
 .sk-float .sk-flbl{flex-basis:100%;text-align:center}
 .sk-fhint{color:var(--text);font-size:13px;padding:0 4px;max-width:340px}
+.sk-pax{font:700 .8px var(--head);text-anchor:middle;fill:#ffd166;paint-order:stroke;stroke:#000;stroke-width:.25px;pointer-events:none}
+.sk-edge{stroke:#4da3ff;stroke-width:.6;stroke-dasharray:1.2 .6;opacity:.9;pointer-events:none}
+.sk-disr{fill:rgba(77,163,255,.08);stroke:#4da3ff;stroke-width:.15;stroke-dasharray:.6 .4;pointer-events:none}
+.sk-held{color:#ffd166}
+.sk-held-l{margin:.5rem 0;padding:.4rem .6rem;border:1px solid var(--line2);border-radius:6px}
+.sk-held-l>div{margin:.2rem 0}
+.sk-tb.tH,.sk-tb.tR{border-style:dashed}
+.sk-tb.tH.on,.sk-tok.tH{background:#5fc9a8}.sk-tb.tR.on{background:#9aa3ad}
