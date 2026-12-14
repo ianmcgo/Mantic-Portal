@@ -263,3 +263,11 @@
 - Command Phase: tapping one of your units on the map opens a float with Sprint/Advance/Overwatch (data-sktok), which closes after a pick. Chosen tokens show under your units during the phase. Player tokens now default to Advance (v1.47-1.48 used the AI's suggestion, which was mostly Sprint early on).
 - "Never got to shoot" cause: the old default Sprint tokens leave no Combat token, so the Combat Phase skipped the player. Not a turn-order bug (checked with a scripted player over 4 rounds). Now the log and panel say when none of your units can act in a phase and why (SK_NONE), and the eligible list marks units with "nothing in range".
 - Soak test must call skDeployAll() before skStartRound().
+
+## Play against the AI: board readability (v1.50)
+- Initiative: skReveal stores g.iroll [you, AI] and shows both d8 through the 3D dice (skPending side 0, so "Hide my rolls" also hides it); toast if 3D is off. Header shows "Initiative: X (you a · AI b)". Before v1.50 the roll was only a battle-log line.
+- Unit look (skStat): one ring per order still held, coloured S #e0a63a, A #6aa5e0, O #b07fe0, C #e0804f; grey = no order left or hidden (AI orders in the Command Phase). Units that can act in the current phase pulse; dashed ring = can act but nothing in range; units with no order left are dimmed. Side is the name pill colour (blue you, red AI); names and order letters sit inside the unit.
+- Guess on Ian's "not activated = grey": read as grey = nothing left to do, coloured = order still to carry out, since an order is spent (or turns into Combat) when the unit activates.
+- Range circles (Advance, Sprint, max weapon range, with labels) show on the selected unit in every phase and, fainter, on a unit tapped for info (enemy too).
+- "Units and orders" roster in the panel lists both sides with order chips and status (can act now, waiting for a later phase, done this round).
+- 📏 Measure button above the board: two taps; tapping a unit snaps to it and gives the edge-to-edge distance (as the rules measure), else point to point. Done or Escape leaves measure mode; floats are hidden while measuring.
