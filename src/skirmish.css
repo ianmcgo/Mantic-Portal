@@ -10,10 +10,14 @@ body.sk-on{overflow:hidden}
 .sk-top .ibtn{margin-left:auto}
 .sk-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px}
 .sk-body.setup{display:block;overflow:auto}
-.sk-board{min-width:0;min-height:0;overflow:auto;padding:10px;display:flex;flex-direction:column;align-items:center}
+.sk-board{position:relative;min-width:0;min-height:0;overflow:auto;padding:10px;display:flex;flex-direction:column;align-items:center}
 .sk-board svg{width:100%;height:auto;max-height:calc(100vh - 120px);display:block;touch-action:manipulation;user-select:none}
 .sk-body.zoom .sk-board{align-items:flex-start}
 .sk-body.zoom .sk-board svg{width:200%;max-height:none;flex:none}
+.sk-float{position:absolute;z-index:4;display:flex;gap:6px;align-items:center;background:rgba(11,14,18,.92);border:1px solid var(--line2);border-radius:10px;padding:5px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:calc(100% - 8px)}
+.sk-float .tbtn{padding:8px 12px;font-size:14px}
+.sk-float .tbtn small{font-weight:600;opacity:.8}
+.sk-fwhy{color:#ff8a7a;font-size:13px;font-weight:600;padding:0 4px;max-width:220px}
 .sk-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px;align-self:stretch;justify-content:center}
 .sk-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 .sk-legend .lg0{border:2px solid #4da3ff}.sk-legend .lg1{border:2px solid #ff5a4a}
@@ -115,7 +119,7 @@ body.sk-on{overflow:hidden}
 @media (max-width:900px){
   .sk-body{display:block;overflow:auto}
   .sk-board{padding:6px;overflow-x:auto;position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
-  .sk-body.zoom .sk-board{position:static}
+  .sk-body.zoom .sk-board{position:relative}
   .sk-board svg{max-height:none}
   .sk-panel{border-left:0;border-top:1px solid var(--line);overflow:visible;padding-bottom:60px}
   .sk-top{padding:6px 10px;gap:6px}
@@ -124,4 +128,6 @@ body.sk-on{overflow:hidden}
   .sk-top .ibtn{margin-left:0}
   .sk-pick{grid-template-columns:1fr}
   .sk-legend{font-size:11px;gap:3px 10px}
+  .sk-float{padding:3px;gap:4px}
+  .sk-float .tbtn{padding:6px 9px;font-size:13px}
 }
