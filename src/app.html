@@ -3675,20 +3675,28 @@ function diceStyleId() {
   if (game === "dz") { const l = dzOpenList(), f = l && l.faction === "the-plague" ? "plague" : l && l.faction; return f && DICE_STYLES[f] ? f : "default"; }
   return cur && DICE_STYLES[cur.faction] ? cur.faction : "default";
 }
+function d8MatsCol(col) {
+  const k = col.join("/");
+  R3.mats.d8col = R3.mats.d8col || {};
+  if (!R3.mats.d8col[k]) R3.mats.d8col[k] = d8MatsMake({bg: col[0], fg: col[1]});
+  return R3.mats.d8col[k];
+}
 function refreshD8Mats() {
   const id = diceStyleId();
   if (R3.mats.d8sig === id) return;
-  const st = DICE_STYLES[id];
+  R3.mats.d8 = d8MatsMake(DICE_STYLES[id]);
+  R3.mats.d8sig = id;
+}
+function d8MatsMake(st) {
   const accent = getComputedStyle(document.documentElement).getPropertyValue("--fac").trim() || "#e0a63a";
   const std = tx => new THREE.MeshStandardMaterial({map: tx, roughness: 0.42, metalness: 0.05});
-  R3.mats.d8 = R3.geo.d8vals.map(v => std(faceCanvas(st.bg, st.fg, x => {
+  return R3.geo.d8vals.map(v => std(faceCanvas(st.bg, st.fg, x => {
     x.font = "bold 92px Barlow Condensed, Arial Narrow, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
     x.lineJoin = "round"; x.strokeStyle = "#000000"; x.lineWidth = 16; x.strokeText(String(v), 128, 150);
     x.fillStyle = "#ffffff"; x.fillText(String(v), 128, 150);
     if (v === 6) { x.fillStyle = "#000000"; x.fillRect(104, 196, 48, 8); }
     x.strokeStyle = accent; x.lineWidth = 6; x.beginPath(); x.moveTo(128, 18); x.lineTo(18, 225); x.lineTo(238, 225); x.closePath(); x.globalAlpha = 0.5; x.stroke();
   })));
-  R3.mats.d8sig = id;
 }
 const R3 = {three: null, ready: null, ctx: null, scene: null, cam: null, ren: null, el: null, dice: [], tweens: [], raf: 0, skip: false, busy: false, mats: {}, geo: {}};
 const SWORD_PATH = "M20.5 2.5 13 4l-8.2 8.2-1.6-1.6-1.4 1.4 2.4 2.4-2.7 2.7 1.4 1.4 2.7-2.7 2.4 2.4 1.4-1.4-1.6-1.6L20 7z";
@@ -4003,7 +4011,7 @@ function makeDie(spec) {
   let mesh, frames, rest;
   if (spec.kind === "d8" || spec.kind === "tgt") {
     if (spec.kind === "d8") refreshD8Mats();
-    mesh = new THREE.Mesh(R3.geo.octa, spec.kind === "d8" ? R3.mats.d8 : R3.mats.tgt);
+    mesh = new THREE.Mesh(R3.geo.octa, spec.kind === "d8" ? (spec.col ? d8MatsCol(spec.col) : R3.mats.d8) : R3.mats.tgt);
     frames = R3.geo.octaF; rest = 0.577;
   } else {
     mesh = new THREE.Mesh(R3.geo.box, R3.mats["cmd" + spec.color]);
