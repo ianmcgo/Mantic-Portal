@@ -271,3 +271,9 @@
 - Range circles (Advance, Sprint, max weapon range, with labels) show on the selected unit in every phase and, fainter, on a unit tapped for info (enemy too).
 - "Units and orders" roster in the panel lists both sides with order chips and status (can act now, waiting for a later phase, done this round).
 - 📏 Measure button above the board: two taps; tapping a unit snaps to it and gives the edge-to-edge distance (as the rules measure), else point to point. Done or Escape leaves measure mode; floats are hidden while measuring.
+
+## Play against the AI: separate Shooting and Close Combat, rules check (v1.51)
+- Round order (Ian, 14 Dec 2026): Orders (Command Phase), Movement, Overwatch, Shooting, Close Combat, Scoring (End Phase). Phase ids: tokens, move, overwatch, shoot, fight, end. The rulebook (rules.json "Combat Phase") mixes shooting and assaults in one Combat Phase; this mode splits them on Ian's request, shooting first. shoot = Combat order and not engaged; fight = Combat order and engaged; unfought assaults still resolve at the end of Close Combat. Old saves in "combat" resume as "shoot".
+- "Ranged combat skipped": ranged combat works. Deployment zones are 30" apart (rulebook: at least 15" from the centre line), so in Round 1 only about 1 in 13 units with a Combat order has a target in range and sight (16-game check). The Shooting panel offers "Pass with all" when no unit has a target (g.autopass, skAutoPass).
+- Rules fix: any unit that holds fire on Overwatch now keeps a Combat order, Command units included (v1.47-1.50 gave Command units none; the rules make no exception).
+- 3D dice caption: each roll's label reads "<unit> using <weapon> to hit <target> on N+" (also damage, saves, Fight On! re-rolls, assaults). In app.html the banner gets class skb for kind "sk": it stays on screen (no fade), smaller, not uppercase. Class name sk collides with the .sk overlay CSS, so it is skb.
