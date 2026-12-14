@@ -174,3 +174,6 @@ body.sk-on{overflow:hidden}
 .sk-held-l>div{margin:.2rem 0}
 .sk-tb.tH,.sk-tb.tR{border-style:dashed}
 .sk-tb.tH.on,.sk-tok.tH{background:#5fc9a8}.sk-tb.tR.on{background:#9aa3ad}
+.sk-objn{font-size:1.5px;fill:#e9d27a;text-anchor:middle;font-weight:700;paint-order:stroke;stroke:#111;stroke-width:.3px}
+.sk-obj.off,.sk-objr.off{opacity:.45}.sk-objr.dyn{stroke:#6fe08a}.sk-obj.dyn{fill:#6fe08a}
+.sk-objr.pvok{stroke:#6fe08a;stroke-width:.2}.sk-objr.pvno{stroke:#ff5a4a;stroke-width:.2}

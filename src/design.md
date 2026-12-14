@@ -357,3 +357,12 @@
 - The Spawning (skSpawn, 1 CP, D8 5+): new Crawlers unit (FAC veer-myn "Crawlers") embarked, can't leave that round. The Great Tunnel (skTunnel): a Reserve unit enters straight into the Great Underminer. Alpha Strike adds dice while hovering (skQ). AI hovers when carrying passengers or with Alpha Strike targets in range.
 - Guesses: Targeting Die faces (1-3 hit) reuse the Indirect fire table; footprint placement for passengers (no base-by-base); AI disembarks when the scored spot beats staying aboard.
 - Tests: /tmp/skt/soak9.js (transport/reserve lists, counts per event), /tmp/skt6/ui7.js (deploy buttons, free disembark, Reserve arrival, Orbital landing, both widths), /tmp/skt6/fx4.js (Spawning, Great Tunnel, boarding, deadline, transport kill).
+
+## Play AI v1.61: scenarios (rules phase 5a)
+- Setup selects data-skscn dz/ob/sc/rs, value "r" = roll D8 (1-2 -> 1 ... 7-8 -> 4). skScenario writes g.scn, g.scnTxt, g.zones (skZones), g.rsvMode = rs-1, places fixed statics and queues g.oq ({side, dyn, own}); first placer random.
+- Zones are rects or triangles (skPoly). dz3 triangle reading is a guess (corner to 42" along long edge, 30" along short edge); dz3/dz4 randomly mirrored. dz4: each side has two 24x12 corners and must deploy into the zone with fewer of its units (skDeployZoneOK).
+- Phase "objs": skObjNext lets the AI place its own items (all of them when g.auto), then the player taps (skObjCheck, float objgo, toolbar autoobj). skBeginDeploy holds the old Recon Roll code. skAIObj relaxes the 9" gap to 6 then 3 if nothing fits.
+- Scoring skScoreRound: sc1 3/5 VP; sc2 most Pin markers tests Nerve or -1 VP (tie: no test, guess); sc3 +3 VP per deployment zone for most Unit Strength wholly inside; sc4 kill points via u.deadR (skDead in every removal path) and objectives from Round 3 (inactive 1 VP). Dynamic objectives flip in skEndPhase2. skWinner breaks VP ties on Unit Strength (g.tb).
+- AI: skScorePos weights inactive Dynamic objectives 0.35 and sc4 objectives 0.4 before Round 3.
+- Tests: soak7/8/9 handle phase "objs"; /tmp/skt6/fx5.js checks every dz x ob combo (units wholly in zone, 5 objectives, gaps); /tmp/skt7/ui8.js places an objective by tapping and deploys in each zone type at 1400px and 390px.
+
