@@ -199,6 +199,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.57: Play AI rules phase 1: all faction Strategic Orders, Keep Going! for the AI, Overwhelm. Details in src/design.md.
 - v1.58: Play AI rules phase 2: faction army rules and Scout moves (The Sight). Details in src/design.md.
 - v1.59: Play AI rules phase 3: unit keywords and unit special rules (Aura, Quick-fix, Corrosive, Cunning, Primary Weapon, Weapon Master, Battlemancer, Displacement, Damage Control and more). Details in src/design.md.
+- v1.60: Play AI rules phase 4: Reserves (setup limit, edge arrival, Orbital/Subterranean landing with scatter, Round 4 deadline), transports (boarding, disembarking, free disembark, hits on passengers, emergency disembarkation), Hover Deployment, Alpha Strike, The Spawning, The Great Tunnel. Details in src/design.md.
 
 ## Game switcher
 
