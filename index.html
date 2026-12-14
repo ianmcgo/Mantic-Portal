@@ -707,7 +707,7 @@ body.sk-on{overflow:hidden}
 .sk-board svg{width:100%;height:auto;max-height:calc(100vh - 120px);display:block;touch-action:manipulation;user-select:none}
 .sk-body.zoom .sk-board{align-items:flex-start}
 .sk-body.zoom .sk-board svg{width:200%;max-height:none;flex:none}
-.sk-float{position:absolute;z-index:4;display:flex;gap:6px;align-items:center;background:rgba(11,14,18,.92);border:1px solid var(--line2);border-radius:10px;padding:5px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:calc(100% - 8px)}
+.sk-float{position:absolute;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;background:rgba(11,14,18,.92);border:1px solid var(--line2);border-radius:10px;padding:5px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:calc(100% - 8px)}
 .sk-float .tbtn{padding:8px 12px;font-size:14px}
 .sk-float .tbtn small{font-weight:600;opacity:.8}
 .sk-fwhy{color:#ff8a7a;font-size:13px;font-weight:600;padding:0 4px;max-width:220px}
@@ -885,7 +885,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.52 · 14 Dec 2026 03:34 UTC</span><br>
+    <span class="ver-foot">v1.53 · 14 Dec 2026 03:46 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -969,7 +969,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.52 · 14 Dec 2026 03:34 UTC";
+const APP_VERSION = "v1.53 · 14 Dec 2026 03:46 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -6095,7 +6095,6 @@ function skToolMain() {
   if (g.phase === "deploy") return skOff(0).length ? b("autodep", "Place the rest for me") : b("begin", "▶ Start the battle", 1);
   if (g.phase === "tokens") return b("reveal", "▶ Reveal tokens and roll Initiative", 1);
   if (g.phase === "end") return b("next", `▶ Start Round ${g.round + 1}`, 1);
-  if (g.step === "order") return b("first", "Go first", 1) + b("second", "Go second");
   if (g.phase === "shoot" && g.turn === 0 && g.step !== "consol") {
     const el = skElig(0);
     if (el.length && el.every(u => !u.eng.length && !g.units.some(e => e.side === 1 && skAlive(e) && skPlan(u, e).ok))) return b("passall", `Pass with all ${el.length}`);
@@ -6324,6 +6323,7 @@ function skFloatSpec() {
   if (!g) return null;
   const sel = SK.sel ? skUnit(SK.sel) : null, pv = SK.pv;
   if (SK.meas) return null;
+  if (g.step === "order") return {x: SK_W / 2, y: SK_H / 2 - 3, r: 0, h: `<b class="sk-flbl">You have the Initiative in the ${esc(skPhN(g.phase))}</b><button class="tbtn primary" data-sk="first">Go first</button><button class="tbtn" data-sk="second">Go second</button>`};
   if (g.step === "consol" && pv && pv.x != null) return {x: pv.x, y: pv.y, r: skR(skUnit(g.consol[0])), h: pv.ok ? `<button class="tbtn primary" data-sk="consolgo">✓ Move here</button><button class="tbtn" data-sk="unpv">✕</button>` : `<span class="sk-fwhy">${esc(pv.why)}</span><button class="tbtn" data-sk="unpv">✕</button>`};
   if (g.phase === "deploy" && sel && pv && pv.x != null) return {x: pv.x, y: pv.y, r: skR(sel), h: pv.ok ? `<button class="tbtn primary" data-sk="place">✓ Place ${esc(sel.lbl)} here</button><button class="tbtn" data-sk="unpv">✕</button>` : `<span class="sk-fwhy">${esc(pv.why)}</span><button class="tbtn" data-sk="unpv">✕</button>`};
   if (g.phase === "tokens" && sel && sel.side === 0 && skAlive(sel)) {

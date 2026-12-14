@@ -14,7 +14,7 @@ body.sk-on{overflow:hidden}
 .sk-board svg{width:100%;height:auto;max-height:calc(100vh - 120px);display:block;touch-action:manipulation;user-select:none}
 .sk-body.zoom .sk-board{align-items:flex-start}
 .sk-body.zoom .sk-board svg{width:200%;max-height:none;flex:none}
-.sk-float{position:absolute;z-index:4;display:flex;gap:6px;align-items:center;background:rgba(11,14,18,.92);border:1px solid var(--line2);border-radius:10px;padding:5px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:calc(100% - 8px)}
+.sk-float{position:absolute;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;background:rgba(11,14,18,.92);border:1px solid var(--line2);border-radius:10px;padding:5px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:calc(100% - 8px)}
 .sk-float .tbtn{padding:8px 12px;font-size:14px}
 .sk-float .tbtn small{font-weight:600;opacity:.8}
 .sk-fwhy{color:#ff8a7a;font-size:13px;font-weight:600;padding:0 4px;max-width:220px}

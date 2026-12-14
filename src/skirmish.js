@@ -1301,7 +1301,6 @@ function skToolMain() {
   if (g.phase === "deploy") return skOff(0).length ? b("autodep", "Place the rest for me") : b("begin", "▶ Start the battle", 1);
   if (g.phase === "tokens") return b("reveal", "▶ Reveal tokens and roll Initiative", 1);
   if (g.phase === "end") return b("next", `▶ Start Round ${g.round + 1}`, 1);
-  if (g.step === "order") return b("first", "Go first", 1) + b("second", "Go second");
   if (g.phase === "shoot" && g.turn === 0 && g.step !== "consol") {
     const el = skElig(0);
     if (el.length && el.every(u => !u.eng.length && !g.units.some(e => e.side === 1 && skAlive(e) && skPlan(u, e).ok))) return b("passall", `Pass with all ${el.length}`);
@@ -1530,6 +1529,7 @@ function skFloatSpec() {
   if (!g) return null;
   const sel = SK.sel ? skUnit(SK.sel) : null, pv = SK.pv;
   if (SK.meas) return null;
+  if (g.step === "order") return {x: SK_W / 2, y: SK_H / 2 - 3, r: 0, h: `<b class="sk-flbl">You have the Initiative in the ${esc(skPhN(g.phase))}</b><button class="tbtn primary" data-sk="first">Go first</button><button class="tbtn" data-sk="second">Go second</button>`};
   if (g.step === "consol" && pv && pv.x != null) return {x: pv.x, y: pv.y, r: skR(skUnit(g.consol[0])), h: pv.ok ? `<button class="tbtn primary" data-sk="consolgo">✓ Move here</button><button class="tbtn" data-sk="unpv">✕</button>` : `<span class="sk-fwhy">${esc(pv.why)}</span><button class="tbtn" data-sk="unpv">✕</button>`};
   if (g.phase === "deploy" && sel && pv && pv.x != null) return {x: pv.x, y: pv.y, r: skR(sel), h: pv.ok ? `<button class="tbtn primary" data-sk="place">✓ Place ${esc(sel.lbl)} here</button><button class="tbtn" data-sk="unpv">✕</button>` : `<span class="sk-fwhy">${esc(pv.why)}</span><button class="tbtn" data-sk="unpv">✕</button>`};
   if (g.phase === "tokens" && sel && sel.side === 0 && skAlive(sel)) {
