@@ -7,7 +7,7 @@ const SK_TOKN = {S: "Sprint", A: "Advance", O: "Overwatch", C: "Combat", C1: "Co
 const SK_PH0 = {deploy: "Deployment", tokens: "Orders (Command Phase)", move: "Movement Phase", overwatch: "Overwatch Phase", shoot: "Shooting Phase", fight: "Close Combat Phase", end: "Scoring (End Phase)", over: "Game over"};
 const SK_SIDE = ["You", "AI"];
 const SK_NONE = {move: "Only units with a Sprint or Advance order move.", overwatch: "Only units with an Overwatch order fire now.", shoot: "Only units with a Combat order that are not in an assault shoot now. Units that Sprinted, or fired on Overwatch, are done for the round.", fight: "Only units in an assault fight now."};
-const SK_TOKH = {S: "move up to double speed, no shooting this round", A: "move, then shoot in the Combat Phase", O: "stay put and shoot in the Overwatch Phase, or at a unit that assaults it; hold fire to keep a Combat token"};
+const SK_TOKH = {S: "move up to double speed or assault; the token is removed after the move, so the unit can NOT shoot this round", A: "move, then shoot in the Combat Phase", O: "stay put and shoot in the Overwatch Phase, or at a unit that assaults it; hold fire to keep a Combat token"};
 const SK_SCOL = ["#4da3ff", "#ff5a4a"];
 const SK_OKKW = /^(Anti-Aircraft|Anti-Grav|APC|Heavy Armour|Ignores Cover|Indirect|Pinning|Resilience|Stealthy|Strider|Sustained Attack|Tactician|Targeting Systems|To the Death|Unflinching|Vicious|AP\d)/;
 const SK_PARTKW = {"Fly": "fliers get -2 to hit, ignore terrain, can't assault or be assaulted and can't be hit by 15\" or shorter weapons; front arc and minimum move are not checked", "Blast": "templates are counted, not placed: each template covers about 3 small, 2 medium or 1 large base of the target only", "Command Radius": "used for pin removal only, since Strategic Orders are not in this mode"};
@@ -795,8 +795,9 @@ function skBeginPhase(ph) {
   const g = SK.g;
   g.phase = ph; g.acts = [0, 0]; g.kgArm = false; g.kgUsed = false; g.step = "";
   SK.sel = null; SK.pv = null;
-  if (!skElig(0).length && !skElig(1).length) { skLog(`${skPhN(ph)}: no units to activate.`); skPhaseDone(); return; }
-  if (!skElig(0).length) skLog(`${skPhN(ph)}: none of your units can act. ${SK_NONE[ph]}`, 0);
+  const sp = ph === "shoot" ? g.units.filter(u => u.side === 0 && skAlive(u) && u.sprR === g.round && !u.eng.length).map(u => u.lbl) : [], spt = sp.length ? ` Your units that Sprinted this round can't shoot: ${sp.join(", ")}.` : "";
+  if (!skElig(0).length && !skElig(1).length) { skLog(`${skPhN(ph)}: no units to activate.${spt}`); skPhaseDone(); return; }
+  if (!skElig(0).length) skLog(`${skPhN(ph)}: none of your units can act. ${SK_NONE[ph]}${spt}`, 0);
   if (g.init === 0) { g.step = "order"; skSave(); skRender(); return; }
   skSetFirst(ph === "move" ? 0 : 1);
 }
@@ -908,7 +909,8 @@ function skDoMove(u, x, y, chk) {
   const wasS = u.tok.includes("S");
   if (skQ(u).cmd) u.tok = u.tok.filter(t => t !== "S" && t !== "A");
   else u.tok = wasS ? [] : ["C"];
-  skLog(`${u.lbl} ${wasS ? "sprints" : "advances"} ${(chk ? chk.d : Math.hypot(x - ox, y - oy)).toFixed(1)}".`, u.side);
+  if (wasS) u.sprR = g.round;
+  skLog(`${u.lbl} ${wasS ? "sprints" : "advances"} ${(chk ? chk.d : Math.hypot(x - ox, y - oy)).toFixed(1)}".${wasS && !u.tok.length ? " Its Sprint token is removed, so it can't shoot this round." : ""}`, u.side);
   g.fx = [{k: "move", x1: ox, y1: oy, x2: x, y2: y, s: u.side}];
   skAfter(u.side);
 }
@@ -916,8 +918,8 @@ function skDoMove(u, x, y, chk) {
 function skHoldMove(u) {
   if (u.eng.length) u.tok = ["C"];
   else if (skQ(u).cmd) u.tok = u.tok.filter(t => t !== "S" && t !== "A");
-  else u.tok = u.tok.includes("S") ? [] : ["C"];
-  skLog(`${u.lbl} stays where it is.`, u.side);
+  else { if (u.tok.includes("S")) u.sprR = SK.g.round; u.tok = u.tok.includes("S") ? [] : ["C"]; }
+  skLog(`${u.lbl} stays where it is.${u.sprR === SK.g.round && !u.tok.length ? " Its Sprint token is used up, so it can't shoot this round." : ""}`, u.side);
   SK.g.fx = [];
   skAfter(u.side);
 }
@@ -1372,7 +1374,7 @@ function skRosterHtml() {
   const what = {move: "can move now", overwatch: "can fire now", shoot: "can shoot now", fight: "can fight now"};
   const side = s => g.units.filter(u => u.side === s && skAlive(u)).map(u => {
     const st = skStat(u, el);
-    const chips = st.t.map(t => t === "?" ? `<span class="sk-tok tN">Hidden</span>` : `<span class="sk-tok t${t[0]}">${SK_TOKN[t]}</span>`).join("") || `<span class="sk-tok tN">No order left</span>`;
+    const chips = st.t.map(t => t === "?" ? `<span class="sk-tok tN">Hidden</span>` : `<span class="sk-tok t${t[0]}">${SK_TOKN[t]}</span>`).join("") || `<span class="sk-tok tN">${u.sprR === g.round && g.phase !== "tokens" ? "Sprinted: no order left" : "No order left"}</span>`;
     const txt = g.phase === "tokens" ? (s === 1 ? "order hidden until revealed" : "") : st.s === "act" ? what[g.phase] + (u.eng.length ? " (in an assault)" : st.nor ? ", but nothing in range" : "") : st.s === "done" ? "done this round" : act ? "waiting for a later phase" : "";
     return `<li class="st-${st.s}"><span class="sk-ulbl">${esc(u.lbl)}</span> ${esc(u.p.n)}${u.pin ? ' <span class="sk-pin">Pinned</span>' : ""} ${chips}${txt ? ` <small>${esc(txt)}</small>` : ""}</li>`;
   }).join("");
@@ -1385,7 +1387,7 @@ function skActionHtml(u) {
   let h = skUnitCard(u);
   if (g.phase === "move") {
     const max = u.tok.includes("S") ? q.spr : q.adv;
-    h += `<p>${u.tok.includes("S") ? `Sprint up to ${q.spr}" (Advance ${q.adv}" through difficult terrain). Tap the board to move, or tap an enemy unit to assault it.` : `Advance up to ${max}". Tap the board to move.`}${u.eng.length ? " This unit can pull out of its assault." : ""}${q.fly ? " Fliers should move at least their Advance speed (not checked)." : ""}</p>`;
+    h += `<p>${u.tok.includes("S") ? `Sprint up to ${q.spr}" (Advance ${q.adv}" through difficult terrain). Tap the board to move, or tap an enemy unit to assault it.</p><p class="sk-why">Rulebook: a Sprint token is removed once the Sprint is done, so this unit won't shoot this round unless it assaults.${skQ(u).cmd ? " A Command unit keeps its Overwatch token." : ""}` : `Advance up to ${max}". Tap the board to move.`}${u.eng.length ? " This unit can pull out of its assault." : ""}${q.fly ? " Fliers should move at least their Advance speed (not checked)." : ""}</p>`;
     if (pv) {
       if (pv.ok && pv.assault) h += `<p>Assault ${esc(skUnit(pv.assault).lbl)}: ${pv.d.toFixed(1)}" move${pv.diff ? ", hindered (Combat -1)" : ""}. ${skUnit(pv.assault).tok.includes("O") ? "It is on Overwatch and will fire first." : ""}</p>`;
       else if (pv.ok) h += `<p>Move ${pv.d.toFixed(1)}" of ${pv.max}".</p>`;

@@ -288,3 +288,4 @@
 - Base badge: small numbered circle at the unit's top-right (.sk-bcnt / .sk-bcntt), placed outside the name pill.
 - rules.json fixes from the book: Line of Sight duplicate sentence; Hover Deployment stray fragment, and continuing to Hover gives a Combat token (book p. fliers), not Overwatch.
 - Keywords chapter deliberately follows FAQ & Errata v1.2 where it differs from the 2025 book.
+- Sprint and shooting (Ian's "skipped shooting" report, reproduced): the rulebook removes a Sprint token once the Sprint is done (Movement Phase text), so a unit that Sprints, or holds still with a Sprint token, cannot shoot that round. Code was already right; v1.52 makes it visible: u.sprR marks the round, the move log, move panel warning, Sprint token help, shooting-phase log and roster chip ("Sprinted: no order left") all say so.
