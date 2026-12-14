@@ -315,3 +315,14 @@
 - Keep Going! for the AI (skAIWantKG: a shot worth 45+ on a unit that still has tokens, or an assault in Movement; needs 2 CP). Overwhelm: player checkbox during a Keep Going! activation, AI same test. Rule check kept: not on the first player's first activation; only when the opponent still has units to activate.
 - AI Strategic Orders only at Tactical level (skTac(side, 9)); Basic uses none, like Phase 1. Shooting orders when value gain > 12 per CP and 1 CP spare; movement buffs when exposed; assault orders (Burrowing if hindered or into Overwatch, else Aura of Terror); Sprinters/Narcotic Frenzy only to reach an assault; Triclinic Shards on the most valuable enemy in CR; Move it Soldier!/One Step Ahead when the position score gains enough; Maximise Profits only to win or flip an objective. The AI does not use Quick Thinking.
 - Tests: /tmp/skt/soak6.js (AI vs AI with order counts), /tmp/skt3/ui5.js <playerFaction,aiFaction> (popups, orders, End Phase step at 1400px and 390px).
+
+## Play against the AI: rules phase 2, army rules (v1.58)
+- Ian approved phases 2-5 in one go (14 Dec 2026): push and merge after each.
+- Scout moves (keyword Scout) after deployment, before Round 1: phase "scout", g.sc {st 0 Scout units / 1 The Sight, left, sight, moved, turn}. Alternate one move at a time starting with the Recon winner (g.dfirst); up to Sprint speed, difficult terrain caps at Advance (dcap), 1" rule. Skip forfeits the rest of that stage. AI: skAIMovePlan gain > 2. skScoutStart replaces skStartRound on "begin".
+- The Sight: one extra Scout move per Asterian Command unit, any unit not yet scouted; +1 to the Round 1 Initiative roll (dice show the raw roll).
+- Farangir Overcomes: skPinOn rolls a D8, 5+ discards the pin (logged).
+- Hold the Line!: skHTL, GCPS Infantry (not Heavy Infantry) within 3" of an objective (edge) get SH +1 in skPlan (not for indirect fire, which uses a fixed 5+; guess).
+- Deadly Crossfire: g.lastT {s, t, n: actN} set by every non-reaction shot; skDC is true for a Marauder Keep Going! activation (g.kgRun) shooting the same target as the previous activation: +1 to hit and -1 to the damage target number.
+- Unnerving Presence / Safety in Numbers: skNerveMod(u), used for pin tests and assault Nerve tests (pin tests are Nerve tests in the rulebook). Assault losers use the best modifier among their units (simplified).
+- Contagion: after an assault, one D8 per enemy base lost (damage and Nerve), 7+ adds a base to a Plague Infantry/Heavy Infantry unit in that assault, up to its starting bases; no placement check.
+- Advanced Training was already used in v1.57 for Strategic Order costs.
