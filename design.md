@@ -198,6 +198,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.56: Play AI Phase 2, Tactical AI level (default) with Basic kept as an option. Details in src/design.md.
 - v1.57: Play AI rules phase 1: all faction Strategic Orders, Keep Going! for the AI, Overwhelm. Details in src/design.md.
 - v1.58: Play AI rules phase 2: faction army rules and Scout moves (The Sight). Details in src/design.md.
+- v1.59: Play AI rules phase 3: unit keywords and unit special rules (Aura, Quick-fix, Corrosive, Cunning, Primary Weapon, Weapon Master, Battlemancer, Displacement, Damage Control and more). Details in src/design.md.
 
 ## Game switcher
 
