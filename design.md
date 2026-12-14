@@ -196,6 +196,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.54: Play AI roll-offs (Recon Roll, Initiative) throw both sides together in one wave, player row on top. Details in src/design.md.
 - v1.55: Play AI Fight On! and Courage! are player choices from map popups (no auto option); Start Round popup on the map. Details in src/design.md.
 - v1.56: Play AI Phase 2, Tactical AI level (default) with Basic kept as an option. Details in src/design.md.
+- v1.57: Play AI rules phase 1: all faction Strategic Orders, Keep Going! for the AI, Overwhelm. Details in src/design.md.
 
 ## Game switcher
 

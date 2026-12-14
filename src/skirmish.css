@@ -161,3 +161,8 @@ body.sk-on{overflow:hidden}
 .sk-tokhelp .sk-tok{color:#111}
 @media (max-width:900px){.sk-float .sk-tb{padding:7px 8px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.sk-u.st-act .sk-halo{animation:none}}
+.sk-float .tbtn.sk-so,.sk-sobar .sk-so{padding:5px 9px;font-size:12.5px;border-color:#7a6bd0}
+.sk-so.on{background:#7a6bd0;color:#fff;border-color:#7a6bd0}
+.sk-sobar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.sk-float .sk-flbl{flex-basis:100%;text-align:center}
+.sk-fhint{color:var(--text);font-size:13px;padding:0 4px;max-width:340px}
