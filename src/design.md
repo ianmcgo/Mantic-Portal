@@ -250,3 +250,9 @@
 - Not supported (flagged in setup, options panel and unit cards): Strategic Orders, army rules, stratagems, reserves/scout/deep strike, embarking, buildings entry, Primary Weapon split fire, Quick-fix, Aura, Corrosive, Cunning, unit special rules text, flier front arc and minimum move. `SK_OKKW` lists supported keywords; `SK_PARTKW` the simplified ones.
 - Test: an AI-vs-AI soak calls `skNew`, then loops `skStartRound`/`skReveal`/`skSetFirst`/`skAIStep(g.turn)` until `phase === "over"` (40 games ran with no errors).
 - Phase 2 (smarter AI) and phase 3 (quick-sim win rate) wait for Ian's go-ahead.
+
+## Play against the AI: dice and on-board buttons (v1.48)
+- 3D dice: `skRoll` takes a label and queues each roll in `SK.rq`; `skShoot`/`skFight` set `SK.rqSum` (title and result). `skAfter(side)` calls `skPending`, which shows the queue as one 3D session (each roll is a wave) through the dice roller's `play3D("sk", {build, extra})`, and continues the game from `R3.onClose` when Confirm is pressed. Rolls belong to the side whose activation it is (an Overwatch reaction shows with the assault). Auto-resolved fights at the end of the Combat phase also play.
+- app.html hooks for this: `rollSpecs` returns `arg.build()` for kind "sk", `rollAgain` ignores "sk", the Roll Again button hides for "sk", a new `.r3-x` button runs `R3.extra.fn` ("Hide AI rolls" / "Hide my rolls"), and `closeRoll3D` calls `R3.onClose` once.
+- Skipping: tap during the throw skips the animation; options "Show 3D dice for my rolls" / "for the AI's rolls" (`g.show`, default on); the Dice roller's 3D switch and reduced motion also turn it off. `g.auto` (tests only) never shows dice.
+- On-board buttons: `skFloat` puts a `.sk-float` box under the move ghost (Move here / Assault), the aimed target (Fire with expected kills, or the reason it can't), an engaged unit in Combat (Fight) and the consolidation spot; it flips above when there's no room below. The panel buttons still work.

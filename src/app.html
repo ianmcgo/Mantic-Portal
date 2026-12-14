@@ -328,8 +328,8 @@ textarea.out{width:100%;min-height:260px;background:#0d1014;border:1px solid var
 .r3-sum b{color:var(--fac)}
 .r3-sum small{display:block;font-family:var(--body);font-size:13px;font-weight:400;color:var(--muted)}
 .r3-ok{font-size:20px;padding:11px 26px;flex:none}
-.r3-again{flex:none;padding:11px 16px;font-size:15px}
-@media (max-width:600px){.r3-bar{left:12px;right:12px;transform:translateY(30px);max-width:none;gap:10px;padding:10px 10px 10px 14px}.r3-bar.on{transform:none}.r3-bar{flex-wrap:wrap}.r3-sum{font-size:22px;flex:1 1 100%;min-width:0;text-align:center}.r3-sum small{font-size:12px}.r3-ok{font-size:17px;padding:10px 14px;flex:1}.r3-again{padding:10px;font-size:14px;flex:1}.r3-banner{font-size:21px;padding:0 12px}}
+.r3-again,.r3-x{flex:none;padding:11px 16px;font-size:15px}
+@media (max-width:600px){.r3-bar{left:12px;right:12px;transform:translateY(30px);max-width:none;gap:10px;padding:10px 10px 10px 14px}.r3-bar.on{transform:none}.r3-bar{flex-wrap:wrap}.r3-sum{font-size:22px;flex:1 1 100%;min-width:0;text-align:center}.r3-sum small{font-size:12px}.r3-ok{font-size:17px;padding:10px 14px;flex:1}.r3-again,.r3-x{padding:10px;font-size:14px;flex:1}.r3-banner{font-size:21px;padding:0 12px}}
 .rlinks{display:flex;gap:8px;flex-wrap:wrap}
 .rlinks a{text-decoration:none;color:var(--text)}
 .reader{position:fixed;inset:0;z-index:97;background:var(--bg);display:none;flex-direction:column}
@@ -3501,6 +3501,7 @@ function doRoll(kind, arg) {
 }
 
 function rollAgain(kind) {
+  if (kind === "sk") return;
   doRoll(kind === "refail" || kind === "re1" ? "d8" : kind === "cmdOne" ? "cmd" : kind === "dzre" ? "dzcmd" : kind);
 }
 
@@ -3930,7 +3931,7 @@ function setupScene() {
   if (R3.el) return;
   const el = document.createElement("div");
   el.className = "roll3d";
-  el.innerHTML = `<canvas></canvas><div class="r3-banner"></div><div class="r3-hint">Tap to skip</div><div class="r3-bar"><div class="r3-sum"></div><button class="tbtn r3-again">↻ Roll Again</button><button class="rollbtn r3-ok">Confirm</button></div>`;
+  el.innerHTML = `<canvas></canvas><div class="r3-banner"></div><div class="r3-hint">Tap to skip</div><div class="r3-bar"><div class="r3-sum"></div><button class="tbtn r3-again">↻ Roll Again</button><button class="tbtn r3-x"></button><button class="rollbtn r3-ok">Confirm</button></div>`;
   document.body.appendChild(el);
   R3.el = el;
   const canvas = el.querySelector("canvas");
@@ -3974,6 +3975,7 @@ function setupScene() {
     R3.skip = true;
   });
   el.querySelector(".r3-ok").onclick = closeRoll3D;
+  el.querySelector(".r3-x").onclick = () => { const f = R3.extra && R3.extra.fn; if (f) f(); closeRoll3D(); };
   el.querySelector(".r3-again").onclick = () => { const k = R3.kind, a = R3.arg; closeRoll3D(); rollAgain(k, a); };
 }
 
@@ -4323,9 +4325,11 @@ function closeRoll3D() {
   clearDice();
   R3.busy = false;
   renderDice();
+  if (R3.onClose) { const f = R3.onClose; R3.onClose = null; f(); }
 }
 
 function rollSpecs(kind, arg) {
+  if (kind === "sk") return arg.build();
   const d8face = v => R3.geo.d8vals.indexOf(v);
   if (kind === "d8" || kind === "refail") {
     const L = dice.last;
@@ -4420,6 +4424,10 @@ async function play3D(kind, arg) {
   playChime(spec.good);
   setHint();
   R3.el.querySelector(".r3-sum").innerHTML = spec.sum;
+  R3.el.querySelector(".r3-again").style.display = kind === "sk" ? "none" : "";
+  R3.extra = kind === "sk" ? arg.extra : null;
+  R3.el.querySelector(".r3-x").style.display = R3.extra ? "" : "none";
+  if (R3.extra) R3.el.querySelector(".r3-x").textContent = R3.extra.txt;
   R3.el.querySelector(".r3-again").textContent = kind === "cmdOne" ? "↻ Roll all again" : kind === "refail" ? "↻ Roll new pool" : "↻ Roll Again";
   R3.el.querySelector(".r3-bar").classList.add("on");
   R3.el.querySelector(".r3-ok").focus();
