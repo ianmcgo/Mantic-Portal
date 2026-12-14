@@ -131,3 +131,9 @@ body.sk-on{overflow:hidden}
   .sk-float{padding:3px;gap:4px}
   .sk-float .tbtn{padding:6px 9px;font-size:13px}
 }
+.sk-float .sk-tb{flex:none;padding:8px 10px;font-size:14px}
+.sk-flbl{font-size:13px;padding:0 4px;color:var(--muted)}
+.sk-tokhelp{margin:4px 0 10px;padding-left:0;list-style:none;font-size:13px;color:var(--muted)}
+.sk-tokhelp li{margin:3px 0}
+.sk-tokhelp .sk-tok{color:#111}
+@media (max-width:900px){.sk-float .sk-tb{padding:7px 8px;font-size:13px}}
