@@ -4428,7 +4428,7 @@ async function play3D(kind, arg) {
     const before = R3.dice.length;
     await throwWave(w.dice, w.label, s);
     if (!R3.skip) await new Promise(r => setTimeout(r, 280));
-    rows.push(R3.dice.slice(before));
+    if (w.split) rows.push(R3.dice.slice(before, before + w.split), R3.dice.slice(before + w.split)); else rows.push(R3.dice.slice(before));
     await lineUp(s, rows);
   }
   lightRings();

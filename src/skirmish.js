@@ -689,7 +689,8 @@ function skDeployAll() {
 function skRecon(side) {
   const dice = ["Black", "Black", "Black"];
   SK.g.units.forEach(u => { if (u.side === side && skQ(u).cmd) dice.push(...skQ(u).tac); });
-  return dice.map(c => SK_CDIE[c][skD(6) - 1]).reduce((x, y) => x + y, 0);
+  const r = dice.map(c => { const i = skD(6) - 1; return {c, i, v: SK_CDIE[c][i]}; });
+  return {t: r.reduce((x, y) => x + y.v, 0), r};
 }
 
 function skNew(pl, ol) {
@@ -702,7 +703,10 @@ function skNew(pl, ol) {
   g.ter = skTerrain();
   g.units = skArmy(pl, 0).concat(skArmy(ol, 1));
   let r0, r1;
-  do { r0 = skRecon(0); r1 = skRecon(1); } while (r0 === r1);
+  let rr;
+  do { rr = [skRecon(0), skRecon(1)]; r0 = rr[0].t; r1 = rr[1].t; } while (r0 === r1);
+  SK.rq = [{lab: `Recon Roll: you (top row) ${r0}, the AI (bottom row) ${r1}`, split: rr[0].r.length, dice: rr.flatMap((x, sd) => x.r.map(d => ({kind: "cmd", color: d.c, face: d.i, v: d.v, hit: (sd === 0) === (r0 > r1)})))}];
+  SK.rqSum = {t: r0 > r1 ? "You win the Recon Roll" : "The AI wins the Recon Roll", s: `You ${r0}, the AI ${r1}. The winner deploys first.`};
   g.recon = [r0, r1];
   g.dfirst = r0 > r1 ? 0 : 1;
   skLog(`Battle set up: ${pl.name} (${FAC[pl.faction].n}) against the AI's ${ol.name} (${FAC[ol.faction].n}). Three Static Objectives on the centre line. Recon Roll (Command dice): you ${r0}, AI ${r1}. ${g.dfirst === 0 ? "You win and deploy" : "The AI wins and deploys"} first. Players alternate placing one unit at a time; HQ units go last, all together.`);
@@ -770,7 +774,7 @@ function skReveal() {
   g.iroll = [a, b];
   const itxt = `${g.init === 0 ? "You have" : "The AI has"} the Initiative${a === b ? " (tie: it passes to the other side)" : ""}`;
   skLog(`Tokens revealed. You: ${cnt(0) || "none"}. AI: ${cnt(1) || "none"}. Initiative roll: you ${a}, AI ${b}. ${itxt}.`);
-  SK.rq = [{lab: "Initiative roll: you", vals: [[a, a >= b]], side: 0}, {lab: "Initiative roll: the AI", vals: [[b, b >= a]], side: 1}];
+  SK.rq = [{lab: "Initiative roll: you (blue) and the AI (red)", split: 1, pair: [[a, a >= b, 0], [b, b >= a, 1]]}];
   SK.rqSum = {t: itxt, s: `You rolled ${a}, the AI rolled ${b}`};
   if (skPending(0, () => skBeginPhase("move"))) return;
   SK.rq = []; SK.rqSum = null;
@@ -837,7 +841,7 @@ function skPending(side, cb) {
   if (!show[side] || typeof play3D !== "function" || !dice.anim3d || reduce || R3.busy || g.auto) return false;
   skSave(); skRender();
   const build = () => ({
-    waves: rq.map(x => ({label: x.lab, dice: x.vals.map(([v, ok]) => ({kind: "d8", face: R3.geo.d8vals.indexOf(v), v, hit: ok, dim: !ok, col: SK_DCOL[x.side === 1 ? 1 : 0]})).sort((a, b) => b.v - a.v)})),
+    waves: rq.map(x => x.pair ? {label: x.lab, split: 1, dice: x.pair.map(([v, ok, sd]) => ({kind: "d8", face: R3.geo.d8vals.indexOf(v), v, hit: ok, dim: !ok, col: SK_DCOL[sd]}))} : x.dice ? {label: x.lab, split: x.split, dice: x.dice} : ({label: x.lab, dice: x.vals.map(([v, ok]) => ({kind: "d8", face: R3.geo.d8vals.indexOf(v), v, hit: ok, dim: !ok, col: SK_DCOL[x.side === 1 ? 1 : 0]})).sort((a, b) => b.v - a.v)})),
     good: true,
     sum: `<b>${esc(sum.t)}</b><small>${esc(sum.s)}</small>`
   });
@@ -1657,7 +1661,7 @@ function skClick(ev) {
     if (!pl || !ol) return;
     SK.saved = null;
     skNew(pl, ol);
-    skRender();
+    if (!skPending(0, () => { skSave(); skRender(); })) { SK.rq = []; SK.rqSum = null; skRender(); }
     return;
   }
   if (a === "resume") { if (SK.saved.phase === "combat") SK.saved.phase = "shoot"; SK.g = SK.saved; SK.saved = null; SK.cache = {}; skKick(); return; }
