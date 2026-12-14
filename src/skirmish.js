@@ -11,7 +11,7 @@ const SK_SCOL = ["#4da3ff", "#ff5a4a"];
 const SK_OKKW = /^(Anti-Aircraft|Anti-Grav|APC|Heavy Armour|Ignores Cover|Indirect|Pinning|Resilience|Stealthy|Strider|Sustained Attack|Tactician|Targeting Systems|To the Death|Unflinching|Vicious|AP\d)/;
 const SK_PARTKW = {"Fly": "fliers get -2 to hit, ignore terrain, can't assault or be assaulted and can't be hit by 15\" or shorter weapons; front arc and minimum move are not checked", "Blast": "templates are counted, not placed: each template covers about 3 small, 2 medium or 1 large base of the target only", "Command Radius": "used for pin removal only, since Strategic Orders are not in this mode"};
 const SK_GENERAL = ["Strategic Orders and faction army rules", "Battlefield Stratagems, Covert Intel and Advanced Recon", "Reserves, Scout moves and Orbital or Subterranean Deployment", "Transports carrying units (Capacity, embarking, Drop-troop, Hover Deployment): transports fight as their own units", "Entering buildings and Demolisher: buildings are solid blocks", "Primary Weapon split fire: each unit shoots one target", "Quick-fix, Aura, Corrosive and Cunning", "Unit special rules text (the named rules on a unit profile)", "Random scenarios: every game uses one fixed scenario"];
-const SK = {rq: [], rqSum: null, g: null, sel: null, pv: null, info: null, zoom: false, timer: 0, cache: {}, setup: {p: "", o: ""}, logAll: false};
+const SK = {meas: null, rq: [], rqSum: null, g: null, sel: null, pv: null, info: null, zoom: false, timer: 0, cache: {}, setup: {p: "", o: ""}, logAll: false};
 
 function skD(n) { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n + 1; }
 const skD8 = () => skD(8);
@@ -745,7 +745,14 @@ function skReveal() {
   do { a = skD8(); b = skD8(); } while (a === b && g.round === 1);
   const prev = g.init;
   g.init = a > b ? 0 : b > a ? 1 : 1 - prev;
-  skLog(`Tokens revealed. You: ${cnt(0) || "none"}. AI: ${cnt(1) || "none"}. Initiative roll ${a}–${b}: ${g.init === 0 ? "you have" : "the AI has"} the Initiative.`);
+  g.iroll = [a, b];
+  const itxt = `${g.init === 0 ? "You have" : "The AI has"} the Initiative${a === b ? " (tie: it passes to the other side)" : ""}`;
+  skLog(`Tokens revealed. You: ${cnt(0) || "none"}. AI: ${cnt(1) || "none"}. Initiative roll: you ${a}, AI ${b}. ${itxt}.`);
+  SK.rq = [{lab: "Initiative: you", vals: [[a, a >= b]]}, {lab: "Initiative: AI", vals: [[b, b >= a]]}];
+  SK.rqSum = {t: itxt, s: `You rolled ${a}, the AI rolled ${b}`};
+  if (skPending(0, () => skBeginPhase("move"))) return;
+  SK.rq = []; SK.rqSum = null;
+  toast(`Initiative: you ${a}, AI ${b}. ${itxt}.`);
   skBeginPhase("move");
 }
 
@@ -1252,7 +1259,7 @@ function skPlanHtml(plan, u, t) {
 function skPanelHtml() {
   const g = SK.g;
   if (!g) return skSetupHtml();
-  const head = `<div class="sk-score"><span class="s0">You ${g.vp[0]} VP</span><span class="s1">AI ${g.vp[1]} VP</span><span>CP <b class="c0">${g.cp[0]}</b> / <b class="c1">${g.cp[1]}</b></span>${g.round && g.phase !== "tokens" ? `<span>Initiative: ${SK_SIDE[g.init]}</span>` : ""}</div>`;
+  const head = `<div class="sk-score"><span class="s0">You ${g.vp[0]} VP</span><span class="s1">AI ${g.vp[1]} VP</span><span>CP <b class="c0">${g.cp[0]}</b> / <b class="c1">${g.cp[1]}</b></span>${g.round && g.phase !== "tokens" ? `<span>Initiative: ${SK_SIDE[g.init]}${g.iroll ? ` <small>(you ${g.iroll[0]} · AI ${g.iroll[1]})</small>` : ""}</span>` : ""}</div>`;
   let body = "";
   const sel = SK.sel ? skUnit(SK.sel) : null;
   if (g.phase === "deploy") {
@@ -1296,12 +1303,26 @@ function skPanelHtml() {
       if (sel && sel.side === 0 && el.includes(sel)) body += skActionHtml(sel);
     }
   }
+  const roster = g.round && g.phase !== "over" ? skRosterHtml() : "";
   const info = SK.info ? skUnit(SK.info) : null;
   const infoH = info && info.id !== SK.sel && skAlive(info) ? `<h3>Unit details</h3>${skUnitCard(info)}` : "";
   const logs = g.log.slice(SK.logAll ? 0 : -12).reverse();
   const logH = `<details class="sk-log" open><summary>Battle log</summary><ol>${logs.map(l => `<li class="ls${l.s}">${l.r ? `<small>R${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol>${g.log.length > 12 ? `<button class="tbtn" data-sk="logall">${SK.logAll ? "Show recent" : "Show all " + g.log.length}</button>` : ""}</details>`;
   const opts = `<details class="sk-opts"><summary>Options and rules</summary><label><input type="checkbox" data-sk="fo" ${g.fo[0] ? "checked" : ""}> Use Fight On! automatically when 2 or more dice fail</label><label><input type="checkbox" data-sk="fast" ${g.fast ? "checked" : ""}> Fast AI turns</label><label><input type="checkbox" data-sk="show0" ${(g.show || [1, 1])[0] ? "checked" : ""}> Show 3D dice for my rolls</label><label><input type="checkbox" data-sk="show1" ${(g.show || [1, 1])[1] ? "checked" : ""}> Show 3D dice for the AI's rolls</label><p class="sk-muted">3D dice also follow the 3D dice switch in the Dice roller. Tap the dice to skip the throw.</p><p class="sk-warnline">⚠ Not in this mode yet: ${SK_GENERAL.map(esc).join("; ")}. The AI does not use Keep Going! yet.</p><p><button class="tbtn" data-sk="quit">End this game</button></p></details>`;
-  return head + body + infoH + logH + opts;
+  return head + body + roster + infoH + logH + opts;
+}
+
+function skRosterHtml() {
+  const g = SK.g, act = ["move", "overwatch", "combat"].includes(g.phase);
+  const el = act ? [skElig(0), skElig(1)] : [[], []];
+  const what = {move: "can move now", overwatch: "can fire now", combat: "can shoot or fight now"};
+  const side = s => g.units.filter(u => u.side === s && skAlive(u)).map(u => {
+    const st = skStat(u, el);
+    const chips = st.t.map(t => t === "?" ? `<span class="sk-tok tN">Hidden</span>` : `<span class="sk-tok t${t[0]}">${SK_TOKN[t]}</span>`).join("") || `<span class="sk-tok tN">No order left</span>`;
+    const txt = g.phase === "tokens" ? (s === 1 ? "order hidden until revealed" : "") : st.s === "act" ? what[g.phase] + (u.eng.length ? " (in an assault)" : st.nor ? ", but nothing in range" : "") : st.s === "done" ? "done this round" : act ? "waiting for a later phase" : "";
+    return `<li class="st-${st.s}"><span class="sk-ulbl">${esc(u.lbl)}</span> ${esc(u.p.n)}${u.pin ? ' <span class="sk-pin">Pinned</span>' : ""} ${chips}${txt ? ` <small>${esc(txt)}</small>` : ""}</li>`;
+  }).join("");
+  return `<details class="sk-roster" open><summary>Units and orders</summary><h4 class="s0">You</h4><ul>${side(0)}</ul><h4 class="s1">AI</h4><ul>${side(1)}</ul></details>`;
 }
 
 function skActionHtml(u) {
@@ -1333,6 +1354,23 @@ function skActionHtml(u) {
   return h;
 }
 
+function skStat(u, el) {
+  const g = SK.g;
+  if (g.phase === "tokens") return {t: u.side === 0 ? (skMandatory(u) || [g.ptok[u.id] || "A"]) : ["?"], s: "wait"};
+  if (!["move", "overwatch", "combat"].includes(g.phase)) return {t: u.tok, s: "wait"};
+  const t = u.tok.slice();
+  if (el[u.side].includes(u)) return {t, s: "act", nor: g.phase !== "move" && !u.eng.length && !g.units.some(e => e.side !== u.side && skAlive(e) && skPlan(u, e).ok)};
+  return {t, s: t.length ? "wait" : "done"};
+}
+
+function skMeasure(m) {
+  const ua = m.ua && skUnit(m.ua), ub = m.ub && skUnit(m.ub);
+  const pa = ua || m.a, pb = ub || m.b;
+  const d = Math.hypot(pa.x - pb.x, pa.y - pb.y);
+  if (ua || ub) return `${Math.max(0, d - (ua ? skR(ua) : 0) - (ub ? skR(ub) : 0)).toFixed(1)}" ${ua && ub ? "between units" : "to the unit"}`;
+  return `${d.toFixed(1)}"`;
+}
+
 function skSvg() {
   const g = SK.g;
   const out = [];
@@ -1353,12 +1391,15 @@ function skSvg() {
   const claims = g.round ? skClaims() : [-1, -1, -1];
   g.obj.forEach((o, i) => out.push(`<circle cx="${o.x}" cy="${o.y}" r="3" class="sk-objr c${claims[i]}"/><circle cx="${o.x}" cy="${o.y}" r="0.7" class="sk-obj c${claims[i]}"/>`));
   const sel = SK.sel ? skUnit(SK.sel) : null;
-  if (sel && skAlive(sel) && g.phase === "move" && sel.side === 0) {
-    const q = skQ(sel), R = skR(sel);
-    out.push(`<circle cx="${sel.x}" cy="${sel.y}" r="${q.adv + R}" class="sk-rng"/>`);
-    if (sel.tok.includes("S")) out.push(`<circle cx="${sel.x}" cy="${sel.y}" r="${q.spr + R}" class="sk-rng sp"/>`);
-  }
-  if (sel && skAlive(sel) && (g.phase === "overwatch" || g.phase === "combat") && skQ(sel).maxR) out.push(`<circle cx="${sel.x}" cy="${sel.y}" r="${skQ(sel).maxR + skR(sel)}" class="sk-rng fire"/>`);
+  const rngFor = (u, cls) => {
+    if (!u || !skAlive(u) || u.x < 0 || g.phase === "deploy") return;
+    const q = skQ(u), R = skR(u), lab = (r, t, c) => out.push(`<text x="${u.x}" y="${(u.y - r - 0.25).toFixed(2)}" class="sk-rlbl ${c}">${t}</text>`);
+    if (q.maxR) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.maxR + R}" class="sk-rng fire ${cls}"/>`); lab(q.maxR + R, `Range ${q.maxR}"`, "fire"); }
+    if (q.spr) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.spr + R}" class="sk-rng sp ${cls}"/>`); lab(q.spr + R, `Sprint ${q.spr}"`, "sp"); }
+    if (q.adv) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.adv + R}" class="sk-rng ${cls}"/>`); lab(q.adv + R, `Advance ${q.adv}"`, ""); }
+  };
+  rngFor(sel, "");
+  if (SK.info && SK.info !== SK.sel) rngFor(skUnit(SK.info), "inf");
   (g.fx || []).forEach(f => {
     if (f.k === "move") out.push(`<line x1="${f.x1}" y1="${f.y1}" x2="${f.x2}" y2="${f.y2}" class="sk-fxm s${f.s}"/>`);
     if (f.k === "shot") out.push(`<line x1="${f.x1}" y1="${f.y1}" x2="${f.x2}" y2="${f.y2}" class="sk-fxs s${f.s}"/>`);
@@ -1373,25 +1414,40 @@ function skSvg() {
     out.push(`<circle cx="${pv.x}" cy="${pv.y}" r="${skR(sel)}" class="sk-ghost ${pv.ok ? "ok" : "bad"}"/>`);
   }
   if (sel && pv && pv.target) { const t = skUnit(pv.target); out.push(`<line x1="${sel.x}" y1="${sel.y}" x2="${t.x}" y2="${t.y}" class="sk-aim"/>`); }
+  const act = ["move", "overwatch", "combat"].includes(g.phase);
+  const el = act ? [skElig(0), skElig(1)] : [[], []];
+  const meas = SK.meas;
   g.units.forEach(u => {
     if (!skAlive(u) || u.x < 0) return;
     const q = skQ(u), n = u.bases, R = skR(u), br = q.d / 2 * 0.92;
     const fc = FAC_COLORS[u.fid] || "#888";
+    const st = skStat(u, el);
     const isSel = SK.sel === u.id, isInfo = SK.info === u.id;
-    const elig = (g.phase === "tokens" && u.side === 0 && !skMandatory(u)) || (g.turn === 0 && !g.step && u.side === 0 && ["move", "overwatch", "combat"].includes(g.phase) && skElig(0).includes(u));
-    out.push(`<g class="sk-u s${u.side}${isSel ? " sel" : ""}${elig ? " elig" : ""}${q.fly ? " fly" : ""}">`);
-    out.push(`<circle cx="${u.x}" cy="${u.y}" r="${R + 0.25}" class="sk-halo"/>`);
+    out.push(`<g class="sk-u s${u.side} st-${st.s}${isSel ? " sel" : ""}${st.nor ? " nor" : ""}${q.fly ? " fly" : ""}">`);
     for (let i = 0; i < n; i++) {
       const rr = n <= 1 ? 0 : (R - br) * Math.sqrt((i + 0.5) / n), a = i * 2.39996;
       out.push(`<circle cx="${(u.x + Math.cos(a) * rr).toFixed(2)}" cy="${(u.y + Math.sin(a) * rr).toFixed(2)}" r="${br}" fill="${fc}" class="sk-base"/>`);
     }
-    out.push(`<text x="${u.x}" y="${u.y - R - 0.45}" class="sk-lbl">${esc(u.lbl)}</text>`);
-    const tl = g.phase === "tokens" && u.side === 0 ? (skMandatory(u) || [g.ptok[u.id] || "A"]) : u.tok;
-    const tk = tl.map(t => t === "C1" ? "C-" : t).join("") + (u.pin ? "P" : "");
-    if (tk) out.push(`<text x="${u.x}" y="${u.y + R + 1.25}" class="sk-tk">${esc(tk)}</text>`);
-    if (isInfo && !isSel) out.push(`<circle cx="${u.x}" cy="${u.y}" r="${R + 0.7}" class="sk-info"/>`);
+    const rings = st.t.length ? st.t : [""];
+    rings.forEach((t, i) => out.push(`<circle cx="${u.x}" cy="${u.y}" r="${(R + 0.3 + i * 0.42).toFixed(2)}" class="sk-halo k${t ? t[0] : "N"}"/>`));
+    if (isSel) out.push(`<circle cx="${u.x}" cy="${u.y}" r="${(R + 0.3 + rings.length * 0.42).toFixed(2)}" class="sk-selr"/>`);
+    const f = Math.max(0.7, Math.min(1.05, (2 * R + 1) / (u.lbl.length * 0.68)));
+    const sub = st.t.filter(t => t !== "?").map(t => t === "C1" ? "C-" : t).join("") + (u.pin ? "P" : "");
+    const w = u.lbl.length * f * 0.68 + 0.5, h = f * (sub ? 1.95 : 1.25);
+    out.push(`<rect x="${(u.x - w / 2).toFixed(2)}" y="${(u.y - h / 2).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="${(f * 0.35).toFixed(2)}" class="sk-pill"/>`);
+    out.push(`<text x="${u.x}" y="${(u.y - h / 2 + f * 0.98).toFixed(2)}" class="sk-lbl" style="font-size:${f.toFixed(2)}px">${esc(u.lbl)}</text>`);
+    if (sub) out.push(`<text x="${u.x}" y="${(u.y - h / 2 + f * 1.72).toFixed(2)}" class="sk-tk" style="font-size:${(f * 0.72).toFixed(2)}px">${esc(sub)}</text>`);
+    if (isInfo && !isSel) out.push(`<circle cx="${u.x}" cy="${u.y}" r="${(R + 0.3 + rings.length * 0.42).toFixed(2)}" class="sk-info"/>`);
     out.push(`</g>`);
   });
+  if (meas && meas.a) {
+    const b = meas.b || meas.a;
+    out.push(`<line x1="${meas.a.x}" y1="${meas.a.y}" x2="${b.x}" y2="${b.y}" class="sk-mline"/><circle cx="${meas.a.x}" cy="${meas.a.y}" r=".45" class="sk-mpt"/>`);
+    if (meas.b) {
+      const m = skMeasure(meas);
+      out.push(`<circle cx="${b.x}" cy="${b.y}" r=".45" class="sk-mpt"/><text x="${((meas.a.x + b.x) / 2).toFixed(2)}" y="${((meas.a.y + b.y) / 2 - 0.6).toFixed(2)}" class="sk-mlbl">${esc(m)}</text>`);
+    }
+  }
   return `<svg id="skSvg" viewBox="-0.5 -0.5 ${SK_W + 1} ${SK_H + 1}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Battlefield">${out.join("")}</svg>`;
 }
 
@@ -1402,7 +1458,7 @@ function skRender() {
   const title = g ? (g.phase === "deploy" ? "Deployment" : g.phase === "over" ? "Game over" : `Round ${g.round} · ${SK_PH[g.phase]}`) : "Play against the AI";
   const scroll = el.querySelector(".sk-panel") ? el.querySelector(".sk-panel").scrollTop : 0;
   el.innerHTML = `<div class="sk-top"><b class="sk-title">⚔ ${esc(title)}</b>${g ? `<span class="sk-vs"><i class="s0">${esc(g.names[0])}</i> vs <i class="s1">${esc(g.names[1])}</i></span><button class="tbtn sk-zoom" data-sk="zoom">${SK.zoom ? "Fit board" : "Zoom board"}</button>` : ""}<button class="ibtn" data-sk="close" aria-label="Close">✕</button></div>
-    ${g ? `<div class="sk-body${SK.zoom ? " zoom" : ""}"><div class="sk-board">${skSvg()}<div class="sk-legend"><span><i class="lg0"></i>You</span><span><i class="lg1"></i>AI</span><span>S Sprint · A Advance · O Overwatch · C Combat · P Pinned</span><span><i class="lgw"></i>Woods</span><span><i class="lgr"></i>Ruins</span><span><i class="lgc"></i>Craters</span><span><i class="lgb"></i>Building</span></div></div><div class="sk-panel">${skPanelHtml()}</div></div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`}`;
+    ${g ? `<div class="sk-body${SK.zoom ? " zoom" : ""}"><div class="sk-board"><div class="sk-tools"><button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Measure again" : SK.meas.a ? "Tap the end point" : "Tap the start point") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}</div>${skSvg()}<div class="sk-legend"><span><i class="lg0"></i>You</span><span><i class="lg1"></i>AI</span><span><i class="lgS"></i>Sprint</span><span><i class="lgA"></i>Advance</span><span><i class="lgO"></i>Overwatch</span><span><i class="lgC"></i>Combat</span><span><i class="lgN"></i>No order left</span><span>P Pinned</span><span><i class="lgw"></i>Woods</span><span><i class="lgr"></i>Ruins</span><span><i class="lgc"></i>Craters</span><span><i class="lgb"></i>Building</span></div></div><div class="sk-panel">${skPanelHtml()}</div></div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`}`;
   const p = el.querySelector(".sk-panel");
   if (p) p.scrollTop = scroll;
   const svg = el.querySelector("#skSvg");
@@ -1413,6 +1469,7 @@ function skFloatSpec() {
   const g = SK.g;
   if (!g) return null;
   const sel = SK.sel ? skUnit(SK.sel) : null, pv = SK.pv;
+  if (SK.meas) return null;
   if (g.step === "consol" && pv && pv.x != null) return {x: pv.x, y: pv.y, r: skR(skUnit(g.consol[0])), h: pv.ok ? `<button class="tbtn primary" data-sk="consolgo">✓ Move here</button><button class="tbtn" data-sk="unpv">✕</button>` : `<span class="sk-fwhy">${esc(pv.why)}</span><button class="tbtn" data-sk="unpv">✕</button>`};
   if (g.phase === "deploy" && sel && pv && pv.x != null) return {x: pv.x, y: pv.y, r: skR(sel), h: pv.ok ? `<button class="tbtn primary" data-sk="place">✓ Place ${esc(sel.lbl)} here</button><button class="tbtn" data-sk="unpv">✕</button>` : `<span class="sk-fwhy">${esc(pv.why)}</span><button class="tbtn" data-sk="unpv">✕</button>`};
   if (g.phase === "tokens" && sel && sel.side === 0 && skAlive(sel)) {
@@ -1471,6 +1528,13 @@ function skBoardClick(ev) {
   const p = skPt(ev);
   const hit = skHit(p);
   const sel = SK.sel ? skUnit(SK.sel) : null;
+  if (SK.meas) {
+    const pt = hit ? {x: hit.x, y: hit.y} : p;
+    if (!SK.meas.a || SK.meas.b) SK.meas = {a: pt, ua: hit ? hit.id : null};
+    else { SK.meas.b = pt; SK.meas.ub = hit ? hit.id : null; }
+    skRender();
+    return;
+  }
   if (g.phase === "deploy") {
     if (hit) { SK.info = hit.id; skRender(); return; }
     if (sel && sel.x < 0) { SK.pv = Object.assign({x: p.x, y: p.y}, skMoveCheck(sel, p.x, p.y, {deploy: true})); skRender(); }
@@ -1538,6 +1602,8 @@ function skClick(ev) {
   }
   if (a === "resume") { SK.g = SK.saved; SK.saved = null; SK.cache = {}; skKick(); return; }
   if (a === "discard") { SK.saved = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); return; }
+  if (a === "meas") { SK.meas = {}; skRender(); return; }
+  if (a === "measoff") { SK.meas = null; skRender(); return; }
   if (a === "zoom") { SK.zoom = !SK.zoom; skRender(); return; }
   if (a === "logall") { SK.logAll = !SK.logAll; skRender(); return; }
   if (a === "quit") { if (confirm("End this game?")) { SK.g = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); } return; }
@@ -1585,4 +1651,4 @@ function skChange(ev) {
   if (t.dataset.sk === "show0" || t.dataset.sk === "show1") { g.show = (g.show || [true, true]).slice(); g.show[+t.dataset.sk.slice(-1)] = t.checked; skSave(); return; }
 }
 
-window.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("sk") && document.getElementById("sk").classList.contains("open")) { if (SK.sel) { SK.sel = null; SK.pv = null; skRender(); } else skClose(); } });
+window.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("sk") && document.getElementById("sk").classList.contains("open")) { if (SK.meas) { SK.meas = null; skRender(); } else if (SK.sel) { SK.sel = null; SK.pv = null; skRender(); } else skClose(); } });

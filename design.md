@@ -189,6 +189,7 @@ Unofficial fan tool. Epic Warpath, its rules text and its product images are © 
 
 The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against an AI opponent using two saved lists. Details, guesses and unsupported rules are in src/design.md, "Play against the AI".
 - v1.49: Play AI deployment from off the table, token popups on the map, Advance as default token. Details in src/design.md.
+- v1.50: Play AI initiative dice, order-coloured unit rings, roster, range circles, measure tool. Details in src/design.md.
 
 ## Game switcher
 

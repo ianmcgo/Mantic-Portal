@@ -20,7 +20,7 @@ body.sk-on{overflow:hidden}
 .sk-fwhy{color:#ff8a7a;font-size:13px;font-weight:600;padding:0 4px;max-width:220px}
 .sk-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px;align-self:stretch;justify-content:center}
 .sk-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
-.sk-legend .lg0{border:2px solid #4da3ff}.sk-legend .lg1{border:2px solid #ff5a4a}
+.sk-legend .lg0{background:rgba(22,70,130,.95);border-radius:3px}.sk-legend .lg1{background:rgba(130,30,24,.95);border-radius:3px}
 .sk-legend .lgw{background:#2f5a2b;border-radius:2px}.sk-legend .lgr{background:#5b5a55;border-radius:2px}.sk-legend .lgc{background:#5a4330;border-radius:2px}.sk-legend .lgb{background:#2a2d33;border:1px solid #8a8f99;border-radius:2px}
 .sk-panel{overflow:auto;border-left:1px solid var(--line);padding:12px 14px 40px;background:var(--panel)}
 .sk-panel h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.04em;font-size:17px;margin:12px 0 6px}
@@ -100,14 +100,35 @@ body.sk-on{overflow:hidden}
 .sk-rng{fill:rgba(77,163,255,.08);stroke:#4da3ff;stroke-width:.12}
 .sk-rng.sp{fill:none;stroke-dasharray:.6 .4}
 .sk-rng.fire{fill:none;stroke:#e0a63a;stroke-dasharray:.4 .4}
-.sk-halo{fill:none;stroke-width:.22}
-.sk-u.s0 .sk-halo{stroke:#4da3ff}.sk-u.s1 .sk-halo{stroke:#ff5a4a}
+.sk-halo{fill:none;stroke-width:.3;stroke:#6b7079}
+.sk-halo.kS{stroke:#e0a63a}.sk-halo.kA{stroke:#6aa5e0}.sk-halo.kO{stroke:#b07fe0}.sk-halo.kC{stroke:#e0804f}.sk-halo.k\?,.sk-halo.kN{stroke:#6b7079}
+.sk-u.st-done{opacity:.5}
+.sk-u.st-act .sk-halo{stroke-width:.42;animation:skPulse 1.4s ease-in-out infinite}
+.sk-u.st-act.nor .sk-halo{stroke-dasharray:.5 .35;animation:none}
+@keyframes skPulse{50%{stroke-opacity:.45}}
+.sk-selr{fill:none;stroke:#fff;stroke-width:.3}
+.sk-pill{stroke:#000;stroke-width:.08}
+.sk-u.s0 .sk-pill{fill:rgba(22,70,130,.88)}.sk-u.s1 .sk-pill{fill:rgba(130,30,24,.88)}
+.sk-rlbl{font:600 .9px var(--body);text-anchor:middle;fill:#9fc9ff;paint-order:stroke;stroke:#000;stroke-width:.22px}.sk-rlbl.sp{fill:#9fc9ff}.sk-rlbl.fire{fill:#f0c46a}
+.sk-rng.inf{fill:none;stroke-opacity:.6}
+.sk-mline{stroke:#fff;stroke-width:.18;stroke-dasharray:.6 .3}.sk-mpt{fill:#fff}
+.sk-mlbl{font:700 2px var(--head);text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:.45px}
+.sk-tools{align-self:flex-start;display:flex;gap:6px;margin-bottom:6px}
+.sk-tools .tbtn.on{background:#e9d27a;color:#111}
+.sk-roster{margin:10px 0;border-top:1px solid var(--line);padding-top:6px}
+.sk-roster summary{font-family:var(--head);font-weight:700;cursor:pointer}
+.sk-roster h4{margin:8px 0 2px;font-size:13px}.sk-roster h4.s0{color:#4da3ff}.sk-roster h4.s1{color:#ff5a4a}
+.sk-roster ul{list-style:none;margin:0;padding:0;font-size:13px}
+.sk-roster li{padding:3px 0;border-bottom:1px solid var(--line)}
+.sk-roster li.st-done{opacity:.55}
+.sk-roster li.st-act{font-weight:600}
+.sk-roster small{color:var(--muted);font-weight:400}
+.sk-tok.tN{background:#6b7079}
+.sk-legend .lgS{background:none;border:2px solid #e0a63a}.sk-legend .lgA{background:none;border:2px solid #6aa5e0}.sk-legend .lgO{background:none;border:2px solid #b07fe0}.sk-legend .lgC{background:none;border:2px solid #e0804f}.sk-legend .lgN{background:none;border:2px solid #6b7079}
 .sk-u.fly .sk-halo{stroke-dasharray:.5 .3}
-.sk-u.elig .sk-halo{stroke-width:.4}
-.sk-u.sel .sk-halo{stroke:#fff;stroke-width:.45}
 .sk-base{stroke:#111;stroke-width:.1}
 .sk-u.s1 .sk-base{stroke:#3a0d08;stroke-width:.16}
-.sk-lbl{font:700 1.2px var(--head);text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:.3px}
+.sk-lbl{font:700 1.05px var(--head);text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:.3px}
 .sk-tk{font:700 1px var(--body);text-anchor:middle;fill:#ffe39a;paint-order:stroke;stroke:#000;stroke-width:.25px}
 .sk-info{fill:none;stroke:#e9d27a;stroke-width:.18;stroke-dasharray:.4 .3}
 .sk-englink{stroke:#fff;stroke-width:.18;stroke-dasharray:.3 .3}
@@ -137,3 +158,4 @@ body.sk-on{overflow:hidden}
 .sk-tokhelp li{margin:3px 0}
 .sk-tokhelp .sk-tok{color:#111}
 @media (max-width:900px){.sk-float .sk-tb{padding:7px 8px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.sk-u.st-act .sk-halo{animation:none}}
