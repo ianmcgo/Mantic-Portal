@@ -53,6 +53,7 @@ ar_desc = json.load(open(os.path.join(base_dir, 'ar_desc.json'), encoding='utf-8
 arcard_js = open(os.path.join(base_dir, 'ar_card.js'), encoding='utf-8').read().replace('__ARDESC__', json.dumps(ar_desc, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 arcard_css = open(os.path.join(base_dir, 'ar_card.css'), encoding='utf-8').read()
 html = html.replace('__ARCARD_JS__', arcard_js).replace('__ARCARD_CSS__', arcard_css)
+html = html.replace('__SKIRMISH_CSS__', open(os.path.join(base_dir, 'skirmish.css'), encoding='utf-8').read()).replace('__SKIRMISH_JS__', open(os.path.join(base_dir, 'skirmish.js'), encoding='utf-8').read())
 from armada_build import armada_rules
 html = html.replace('__ARRULES__', json.dumps(armada_rules(base_dir), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from halo_rules import halo_rules

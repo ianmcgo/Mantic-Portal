@@ -563,6 +563,7 @@ footer a{color:var(--muted)}
   .col[data-tab].on{display:block}
   .bar{padding:8px 12px;gap:10px;position:static}
   #btnRules,#btnDice{display:none}
+  #btnSkirm{order:1}
   header.top{gap:6px}
   header.top .brand{flex:1 1 100%}
   .listname{flex:1 1 0;min-width:0;font-size:18px;padding:5px 4px;text-overflow:ellipsis}
@@ -655,6 +656,7 @@ footer a{color:var(--muted)}
 }
 a.tbtn{text-decoration:none;display:inline-flex;align-items:center;color:inherit}
 __ARCARD_CSS__
+__SKIRMISH_CSS__
 </style>
 </head>
 <body>
@@ -672,6 +674,7 @@ __ARCARD_CSS__
     <input class="listname" id="listName" aria-label="List name">
     <button class="tbtn" id="btnRules">📖 Rules</button>
     <button class="tbtn" id="btnDice">🎲 Dice</button>
+    <button class="tbtn" id="btnSkirm">⚔ Play AI</button>
     <button class="tbtn" id="btnLists"><span class="my">My </span>Lists</button>
     <button class="tbtn" id="btnExport">Export</button>
     <button class="tbtn" id="btnShare">Share</button>
@@ -760,6 +763,7 @@ function renderGame() {
   $("#wikiLink").textContent = "📚 " + wl[1];
   $("#wikiLink").style.display = g.wiki === false ? "none" : "";
   $("#gameSel").value = game;
+  $("#btnSkirm").style.display = game === "ew" ? "" : "none";
   $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
   $("#app").classList.toggle("norules", !g.rules);
@@ -4531,6 +4535,9 @@ $("#btnRules").onclick = () => openRules();
 document.querySelector("#tabs [data-rules]").onclick = () => openRules();
 
 window.addEventListener("keydown", e => { if (R3.el && R3.el.classList.contains("open") && (e.key === "r" || e.key === "R") && R3.el.querySelector(".r3-bar.on")) { e.preventDefault(); R3.el.querySelector(".r3-again").click(); return; } if (R3.el && R3.el.classList.contains("open") && (e.key === "Enter" || e.key === "Escape") && R3.el.querySelector(".r3-bar.on")) { e.preventDefault(); closeRoll3D(); return; } if (R3.el && R3.el.classList.contains("open") && e.key === " ") { R3.skip = true; e.preventDefault(); return; } if (e.key === "Escape" && $("#reader").classList.contains("open")) { closeRules(); return; } if (e.key === "Escape") { hidePop(); document.querySelectorAll(".overlay").forEach(o => o.remove()); } });
+
+__SKIRMISH_JS__
+$("#btnSkirm").onclick = () => skOpen();
 
 load();
 if (cur) render(); else { cur = newList("asterians"); render(); start(); }
