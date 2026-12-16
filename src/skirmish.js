@@ -3228,6 +3228,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.85", "16 Dec 2026", "Map Legend in Settings: a popup that explains every colour, ring, line, objective and terrain piece on the map. The legend strip in the bottom bar is gone."],
   ["1.84", "16 Dec 2026", "Shooting Phase: units with no ranged weapon skip it, and units with no target are skipped for you once they are the only ones left to act, so you can still shoot with the others first. Overwatch works the same way."],
   ["1.83", "16 Dec 2026", "Units with no ranged weapon are skipped in the Overwatch Phase (their Overwatch order becomes a Combat order), so you never wait on them."],
   ["1.82", "16 Dec 2026", "Tapping a unit in Still to act shows its choices right there (move, stay, orders, fire, fight...). The Unit info drawer no longer repeats the battle log and unit details."],
@@ -3273,8 +3274,27 @@ function skMenuHtml() {
   const ck = (k, on, t) => `<label class="sk-mck"><input type="checkbox" data-sk="${k}" ${on ? "checked" : ""}><span>${t}</span></label>`;
   return `<div class="sk-menu" role="menu">${canFs ? `<button class="sk-mi" role="menuitem" data-sk="fs">${fs ? "⤡ Exit full screen" : "⛶ Full screen"}</button>` : ""}<button class="sk-mi" role="menuitem" data-sk="msave">💾 Save match</button><button class="sk-mi" role="menuitem" data-sk="mload">📂 Load match</button>
     <div class="sk-msec">Options</div>${ck("mixed", g.mixed, "Rulebook Combat Phase: shooting and assaults in one phase, in any order <small>(off = your order, Shooting then Close Combat)</small>")}${ck("fast", g.fast, "Fast AI turns")}${ck("show0", (g.show || [1, 1])[0], "Show 3D dice for my rolls")}${ck("show1", (g.show || [1, 1])[1], "Show 3D dice for the AI's rolls")}<p class="sk-mnote">3D dice also follow the 3D dice switch in the Dice roller. Tap the dice to skip the throw.</p>
-    <div class="sk-msec">Info</div><button class="sk-mi" role="menuitem" data-sk="mupd">🆕 Updates</button>
+    <div class="sk-msec">Info</div><button class="sk-mi" role="menuitem" data-sk="mleg">🗺 Map Legend</button><button class="sk-mi" role="menuitem" data-sk="mupd">🆕 Updates</button>
     <button class="sk-mi exit" role="menuitem" data-sk="close">⏏ Exit to builder</button><p class="sk-mnote">The match is kept in this browser, also after a refresh. Save match downloads it as a .json file.</p></div>`;
+}
+
+function skLegendHtml() {
+  const sw = (inner, vb = "-2 -2 4 4") => `<svg class="sk-legsw" viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+  const ring = k => sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo k${k}"/>`);
+  const row = (svg, t, d) => `<li>${svg}<span><b>${t}</b>${d ? ` ${d}` : ""}</span></li>`;
+  const sec = (h, rows) => `<h5>${h}</h5><ul>${rows.join("")}</ul>`;
+  const ter = (cls, ex = "") => sw(`<rect x="-1.6" y="-1.2" width="3.2" height="2.4" rx="${cls === "sk-crater" ? 1.2 : cls === "sk-wood" ? .5 : 0}" class="${cls}"/>${ex}`);
+  const obj = c => sw(`<circle r="1.8" class="sk-objr ${c}"/><circle r=".75" class="sk-objg ${c}"/><circle r=".4" class="sk-obj ${c}"/>`);
+  const ln = c => sw(`<line x1="-1.7" y1="1.2" x2="1.7" y2="-1.2" class="${c}"/>`);
+  const circ = c => sw(`<circle r="1.6" class="${c}"/>`);
+  return `<div class="sk-legmod" role="dialog" aria-modal="true" aria-label="Map Legend"><div class="sk-legbox"><div class="sk-leghd"><h4>Map Legend</h4><button class="tbtn" data-sk="legx" aria-label="Close">✕</button></div><div class="sk-legbody">
+${sec("Sides", [row(sw(`<rect x="-1.6" y="-1.6" width="3.2" height="3.2" class="sk-z0"/>`), "Blue", "is you: your units, your deployment zone (dashed outline), your moves and shots."), row(sw(`<rect x="-1.6" y="-1.6" width="3.2" height="3.2" class="sk-z1"/>`), "Red", "is the AI: its units, deployment zone, moves and shots.")])}
+${sec("Units", [row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kN"/><circle cx="1.2" cy="-1.2" r=".7" class="sk-bcnt"/><text x="1.2" y="-.92" class="sk-bcntt" style="font-size:.85px">6</text>`), "Round token", "= one unit. The small number is how many bases it has left; the tag under it shows its short name and its order letter."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.75" class="sk-selr"/>`), "White ring", "= the unit you have selected."), row(sw(`<text x="0" y=".7" class="sk-legtx sk-pin">P</text>`), "P", "next to a name = Pinned.")])}
+${sec("Order rings (outline colour)", [row(ring("S"), "Orange-gold", "= Sprint (S)."), row(ring("A"), "Light blue", "= Advance (A)."), row(ring("O"), "Purple", "= Overwatch (O)."), row(ring("C"), "Orange", "= Combat (C)."), row(ring("N"), "Grey", "= no order left this round."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kA" stroke-width=".5"/>`), "Thick pulsing ring", "= this unit can act now."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kO" stroke-dasharray=".5 .35"/>`), "Dashed ring", "= can act now but has no target in range and sight (it is skipped for you), or the unit is an aircraft.")])}
+${sec("Move and fire marks", [row(circ("sk-rng"), "Solid circle", "= Advance range of the selected unit."), row(circ("sk-rng sp"), "Dashed circle", "= Sprint range."), row(circ("sk-rng fire"), "Gold dashed circle", "= longest weapon range."), row(sw(`<circle r="1.3" class="sk-ghost ok"/>`), "Green / red outline", "= where the unit would go: green is allowed, red is not (the reason is shown)."), row(ln("sk-aim"), "Gold dashed line", "= the target you are aiming at."), row(ln("sk-fxm s1"), "Dashed blue or red line", "= the last move (blue yours, red the AI's)."), row(ln("sk-fxs s0"), "Solid line", "= the last shot."), row(sw(`<circle r="1.3" class="sk-tpl"/>`), "Orange circle", "= a Blast or Bombardment template."), row(ln("sk-edge"), "Thick blue dashes", "= the table edge your Reserves can arrive from.")])}
+${sec("Objectives", [row(obj(""), "Hex marker with a number", "= an objective. The dashed circle around it is its 3\" control range."), row(obj("c0"), "Blue", "= you control it."), row(obj("c1"), "Red", "= the AI controls it."), row(obj("dyn"), "Green, with D", "= a Dynamic objective that is active and scores."), row(obj("off"), "Faded, D off", "= a Dynamic objective that is not active.")])}
+${sec("Terrain", [row(ter("sk-wood"), "Woods", "= cover; difficult ground except for infantry; sight is blocked past 2\" of wood."), row(ter("sk-ruin", `<path d="M-1.6 -.2h1.4v-1M1.6 .5h-1v.7" class="sk-wall"/>`), "Ruins", "= cover for most units; difficult ground except for infantry and walkers."), row(ter("sk-crater"), "Craters", "= cover except for vehicles; difficult ground for bikes and vehicles; they do not block sight."), row(ter("sk-block", `<path d="M-1.6 -1.2L1.6 1.2M1.6 -1.2L-1.6 1.2" class="sk-blockx"/>`), "Building", "= impassable except by entering it; cover for the unit inside. Cap is how many bases fit inside.")])}
+</div></div></div>`;
 }
 
 function skBarPhase() {
@@ -4050,11 +4070,10 @@ function skRender() {
   const scroll = el.querySelector(".sk-panel") ? el.querySelector(".sk-panel").scrollTop : 0;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-sk="close">⏏ Exit to builder</button></div></div>`;
   const fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen;
-  const legend = `<div class="sk-legend"><span><i class="lg0"></i>You</span><span><i class="lg1"></i>AI</span><span><i class="lgS"></i>Sprint</span><span><i class="lgA"></i>Advance</span><span><i class="lgO"></i>Overwatch</span><span><i class="lgC"></i>Combat</span><span><i class="lgN"></i>No order left</span><span>P Pinned</span><span><i class="lgw"></i>Woods</span><span><i class="lgr"></i>Ruins</span><span><i class="lgc"></i>Craters</span><span><i class="lgb"></i>Building</span></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> VP</span><span class="sk-tvp" title="Command Points: you · AI">CP <i class="s0">${g.cp[0]}</i> · <i class="s1">${g.cp[1]}</i></span>${g.round && g.phase !== "tokens" ? `<span class="sk-tini s${g.init}" title="${g.iroll ? `Initiative roll: you ${g.iroll[0]}, AI ${g.iroll[1]}` : ""}">⚑ Initiative: ${g.init === 0 ? "You" : "AI"}</span>` : ""}${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Again" : SK.meas.a ? "Tap end" : "Tap start") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}<span class="sk-tsp"></span><button class="tbtn${SK.side ? " on" : ""}" data-sk="side">☰ Unit info</button><button class="tbtn${SK.menu ? " on" : ""}" data-sk="menu" aria-haspopup="menu" aria-expanded="${SK.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const menu = g && SK.menu ? skMenuHtml() : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}` : "Setup"}</span><span class="sk-bphase">${esc(skBarPhase())}</span><span class="sk-bturn ${skTurnCls()}">${esc(skTurnTxt())}</span><span class="sk-tsp"></span>${legend}</div>` : "";
-  el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.side ? " side" : ""}">${skLeftHtml()}<div class="sk-board">${skSvg()}<button class="tbtn sk-vreset" data-sk="vreset" ${SK.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div><div class="sk-panel">${skPanelHtml()}</div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}` : "Setup"}</span><span class="sk-bphase">${esc(skBarPhase())}</span><span class="sk-bturn ${skTurnCls()}">${esc(skTurnTxt())}</span><span class="sk-tsp"></span></div>` : "";
+  el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.side ? " side" : ""}">${skLeftHtml()}<div class="sk-board">${skSvg()}<button class="tbtn sk-vreset" data-sk="vreset" ${SK.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div><div class="sk-panel">${skPanelHtml()}</div></div>${bot}${menu}${SK.legend ? skLegendHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
   const p = el.querySelector(".sk-panel");
   if (p) p.scrollTop = scroll;
   const svg = el.querySelector("#skSvg");
@@ -4366,9 +4385,10 @@ function skBoardClick(ev) {
 
 function skClick(ev) {
   const b = ev.target.closest("[data-sk],[data-sksel],[data-sktok],[data-skcour],[data-skso],[data-skmp],[data-skcun],[data-skur]");
-  if (!b) { if (SK.menu && !ev.target.closest(".sk-menu")) { SK.menu = false; skRender(); } return; }
+  if (!b) { if (SK.menu && !ev.target.closest(".sk-menu")) { SK.menu = false; skRender(); } else if (SK.legend && !ev.target.closest(".sk-legbox")) { SK.legend = false; skRender(); } return; }
   const g = SK.g, ma = b.dataset.sk;
   if (ma === "menu") { SK.menu = !SK.menu; skRender(); return; }
+  if (ma === "legx") { SK.legend = false; skRender(); return; }
   if (SK.menu) {
     const keep = SK.menu;
     if (b.tagName === "INPUT" && ev.target.closest(".sk-menu")) return;
@@ -4379,6 +4399,7 @@ function skClick(ev) {
     if (ma === "mload") { const f = document.getElementById("skFile"); if (f) { f.value = ""; f.click(); } const m = document.querySelector("#sk .sk-menu"), mb = document.querySelector('#sk [data-sk="menu"]'); if (m) m.remove(); if (mb) { mb.classList.remove("on"); mb.setAttribute("aria-expanded", "false"); } return; }
     if (ma === "close") { SK.sim && (SK.sim.stop = true); skClose(); return; }
     if (ma === "mupd") { SK.menu = "updates"; skRender(); return; }
+    if (ma === "mleg") { SK.legend = true; skRender(); return; }
     if (ma === "menuback") { SK.menu = true; skRender(); return; }
     if (b.tagName === "INPUT" && ev.target.closest(".sk-menu")) { SK.menu = SK.menu || true; return; }
     skRender(); return;

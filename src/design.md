@@ -517,3 +517,6 @@
 - skHasTgt(u): ranged and any skPlan ok, or (shoot) an empty building skBldShotCheck ok; overwatch also skBombOK. skOWIdle covers overwatch and shoot (excludes engaged, pwl, BAP).
 - skKick auto-skips (skOWSkip, logs "no target"/"no ranged weapons" then skHoldFire) only when every skElig(0) unit is idle, so idle units never burn turns before a unit that can shoot; skBeginPhase skips the go-first popup in the same case.
 - No command option moves a unit before it shoots in the Shooting Phase (Move It Soldier! comes after a shot), so none is checked. Tests: /tmp/sk14/sh.js, sh2.js.
+
+## v1.85 Map Legend
+- Settings Info "🗺 Map Legend" (data-sk mleg) sets SK.legend; skLegendHtml renders .sk-legmod over .sk-game with mini SVG swatches that reuse the map classes (sk-halo kX, sk-rng, sk-objr, sk-wood...), so colours stay in sync. Close: ✕ (legx) or a tap outside .sk-legbox. Terrain wording follows skTerFor/skCoverTer/skLOS. Old .sk-legend strip and CSS removed. Test /tmp/sk14/leg.js.
