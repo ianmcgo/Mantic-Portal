@@ -208,6 +208,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.66: Play AI full-screen layout (no top banner, Map only toggle, Exit to builder in the sidebar, landscape-only on phones). Details in src/design.md.
 - v1.67: Play AI save match to a .json file and load match. Details in src/design.md.
 - v1.68: Play AI pinned / destroyed notifications on the map. Details in src/design.md.
+- v1.69: Play AI map graphics: painted terrain, miniature-style unit tokens, objective markers. Details in src/design.md.
 
 ## Game switcher
 

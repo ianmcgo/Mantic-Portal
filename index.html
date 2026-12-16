@@ -910,6 +910,28 @@ body.sk-on{overflow:hidden}
 @media (orientation:landscape) and (max-height:560px){.sk-notes{top:34px}.sk-note{font-size:13px;padding:5px 10px}}
 @media (prefers-reduced-motion:reduce){.sk-note{animation:skNoteR 4.5s step-end forwards}.sk-ping{animation:none;opacity:0}}
 @keyframes skNoteR{0%{opacity:1}100%{opacity:0}}
+.sk-mat{fill:#46552f}
+.sk-grid{stroke:rgba(255,255,255,.05);stroke-width:.06}
+.sk-z0{fill:rgba(77,163,255,.1);stroke:rgba(77,163,255,.55);stroke-width:.12;stroke-dasharray:.6 .4}
+.sk-z1{fill:rgba(255,90,74,.1);stroke:rgba(255,90,74,.55);stroke-width:.12;stroke-dasharray:.6 .4}
+.sk-bsh{fill:rgba(0,0,0,.42)}
+.sk-base{stroke:#0d2a4d;stroke-width:.12}
+.sk-u.s1 .sk-base{stroke:#4d0f0a;stroke-width:.14}
+.sk-shine{fill:url(#skShineG);pointer-events:none}
+.sk-gl{fill:#141414;color:#141414;opacity:.74;pointer-events:none}
+.sk-gl .hl,#skGInf .hl{fill:#2c2c2c}
+.sk-objsh{fill:rgba(0,0,0,.45)}
+.sk-objp{fill:#2b2d31;stroke:#c9a94a;stroke-width:.14}
+.sk-objp2{fill:#3c3f45;stroke:#151618;stroke-width:.08}
+.sk-objg{fill:url(#skGlowG);color:#e9d27a;stroke:none!important;pointer-events:none}
+.sk-objg.c0{color:#4da3ff}.sk-objg.c1{color:#ff5a4a}.sk-objg.dyn{color:#6fe08a}.sk-objg.off{opacity:.3}
+.sk-bcap{font:700 1.1px var(--head);fill:#e8e2c8;text-anchor:middle;paint-order:stroke;stroke:#111;stroke-width:.25px}
+.sk-legend .lgw{background:#3f6e2a}.sk-legend .lgr{background:#77726a}.sk-legend .lgc{background:#3b2a1b}.sk-legend .lgb{background:#5b6068;border:1px solid #9da2aa}
+.sk-foot{fill:rgba(0,0,0,.2);stroke:rgba(255,255,255,.08);stroke-width:.08}
+.sk-halo{stroke-width:.22;opacity:.9}
+.sk-u.s0 .sk-pill{fill:rgba(16,52,100,.92)}.sk-u.s1 .sk-pill{fill:rgba(110,24,18,.92)}
+.sk-pill{stroke:rgba(255,255,255,.35);stroke-width:.06}
+.sk-lbl tspan.sk-tk{fill:#ffd166;stroke:#000;stroke-width:.22px}
 
 </style>
 </head>
@@ -941,7 +963,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.68 · 16 Dec 2026 16:39 UTC</span><br>
+    <span class="ver-foot">v1.69 · 16 Dec 2026 16:44 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1025,7 +1047,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.68 · 16 Dec 2026 16:39 UTC";
+const APP_VERSION = "v1.69 · 16 Dec 2026 16:44 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -8143,14 +8165,144 @@ function skMeasure(m) {
   return `${d.toFixed(1)}"`;
 }
 
+function skRng(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+function skHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+function skTerImg() {
+  const g = SK.g, sig = g.ter.map(t => [t.t, t.x.toFixed(2), t.y.toFixed(2), t.w, t.h].join(",")).join(";") + "|" + (g.seed || g.names.join());
+  if (SK.terImg && SK.terImg.sig === sig) return SK.terImg.url;
+  let url = "";
+  try { url = skPaintTer(g.ter, skHash(sig)); } catch (e) { url = ""; }
+  SK.terImg = {sig, url};
+  return url;
+}
+
+function skPaintTer(ter, seed) {
+  const S = 20, W = SK_W * S, H = SK_H * S, cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const c = cv.getContext("2d");
+  if (!c) return "";
+  const R = skRng(seed), rn = (a, b) => a + R() * (b - a);
+  const blob = (x, y, r, col, a) => { const gr = c.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col.replace("A", a)); gr.addColorStop(1, col.replace("A", 0)); c.fillStyle = gr; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+  c.fillStyle = "#46552f"; c.fillRect(0, 0, W, H);
+  for (let i = 0; i < 90; i++) blob(rn(0, W), rn(0, H), rn(60, 220), R() < .5 ? "rgba(92,104,52,A)" : "rgba(52,66,34,A)", rn(.25, .55));
+  for (let i = 0; i < 26; i++) blob(rn(0, W), rn(0, H), rn(40, 140), "rgba(118,98,62,A)", rn(.25, .5));
+  for (let i = 0; i < 9000; i++) { c.fillStyle = `rgba(${R() < .5 ? "30,40,18" : "120,135,70"},${rn(.08, .22).toFixed(2)})`; c.fillRect(rn(0, W), rn(0, H), rn(1, 3), rn(1, 3)); }
+  c.lineCap = "round";
+  for (let i = 0; i < 1400; i++) { const x = rn(0, W), y = rn(0, H); c.strokeStyle = `rgba(${R() < .6 ? "130,150,72" : "40,56,24"},${rn(.25, .5).toFixed(2)})`; c.lineWidth = rn(.8, 1.6); c.beginPath(); for (let k = 0; k < 3; k++) { c.moveTo(x + k * 2, y); c.lineTo(x + k * 2 + rn(-3, 3), y - rn(4, 8)); } c.stroke(); }
+  const rock = (x, y, r) => {
+    c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); for (let k = 0; k < 7; k++) { const a = k / 7 * 6.283, rr = r * rn(.7, 1.1); c.lineTo(x + 3 + Math.cos(a) * rr, y + 4 + Math.sin(a) * rr); } c.fill();
+    const gr = c.createLinearGradient(x - r, y - r, x + r, y + r); gr.addColorStop(0, "#9a978d"); gr.addColorStop(1, "#4f4c46");
+    c.fillStyle = gr; c.beginPath(); for (let k = 0; k < 7; k++) { const a = k / 7 * 6.283, rr = r * rn(.7, 1.1); c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); c.fill();
+  };
+  for (let i = 0; i < 40; i++) rock(rn(0, W), rn(0, H), rn(3, 9));
+  const blobPath = (t, pad, jit) => {
+    const cx = (t.x + t.w / 2) * S, cy = (t.y + t.h / 2) * S, rx = (t.w / 2 + pad) * S, ry = (t.h / 2 + pad) * S, n = 28;
+    c.beginPath();
+    for (let k = 0; k < n; k++) { const a = k / n * 6.283, co = Math.cos(a), si = Math.sin(a), sq = Math.pow(Math.abs(co), .55) * Math.sign(co), sq2 = Math.pow(Math.abs(si), .55) * Math.sign(si), j = 1 + rn(-jit, jit); c.lineTo(cx + sq * rx * j, cy + sq2 * ry * j); }
+    c.closePath();
+  };
+  ter.forEach(t => {
+    const x = t.x * S, y = t.y * S, w = t.w * S, h = t.h * S;
+    if (t.t === "wood") {
+      c.save(); blobPath(t, .2, .06); c.fillStyle = "#2b3a1e"; c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = 14; c.fill(); c.restore();
+      c.save(); blobPath(t, .1, .05); c.clip();
+      for (let i = 0; i < w * h / 60; i++) { c.fillStyle = `rgba(${R() < .5 ? "70,52,30" : "40,60,24"},${rn(.3, .6).toFixed(2)})`; c.beginPath(); c.arc(rn(x, x + w), rn(y, y + h), rn(1.5, 4), 0, 7); c.fill(); }
+      const trees = [];
+      for (let ty = y + 14; ty < y + h - 8; ty += rn(20, 26)) for (let tx = x + 14 + rn(-4, 6); tx < x + w - 8; tx += rn(20, 27)) trees.push([tx + rn(-5, 5), ty + rn(-5, 5), rn(11, 17)]);
+      trees.forEach(([tx, ty, r]) => { c.fillStyle = "rgba(0,0,0,.45)"; c.beginPath(); c.ellipse(tx + r * .35, ty + r * .45, r, r * .9, 0, 0, 7); c.fill(); });
+      trees.forEach(([tx, ty, r]) => {
+        for (let k = 0; k < 6; k++) {
+          const a = k / 6 * 6.283 + rn(0, 1), px = tx + Math.cos(a) * r * .45, py = ty + Math.sin(a) * r * .45, rr = r * rn(.5, .7);
+          const gr = c.createRadialGradient(px - rr * .35, py - rr * .4, rr * .1, px, py, rr);
+          gr.addColorStop(0, "#7fae4a"); gr.addColorStop(.55, "#3f6e2a"); gr.addColorStop(1, "#1d3614");
+          c.fillStyle = gr; c.beginPath(); c.arc(px, py, rr, 0, 7); c.fill();
+        }
+        const gr = c.createRadialGradient(tx - r * .3, ty - r * .35, 1, tx, ty, r * .6); gr.addColorStop(0, "#9cc760"); gr.addColorStop(1, "rgba(60,100,40,0)");
+        c.fillStyle = gr; c.beginPath(); c.arc(tx, ty, r * .6, 0, 7); c.fill();
+      });
+      c.restore();
+    } else if (t.t === "crater") {
+      const cx = x + w / 2, cy = y + h / 2;
+      for (let i = 0; i < 40; i++) { const a = rn(0, 6.283), d = rn(.55, .8); c.fillStyle = `rgba(${R() < .5 ? "60,44,28" : "105,84,58"},.7)`; c.beginPath(); c.arc(cx + Math.cos(a) * w * d, cy + Math.sin(a) * h * d, rn(1.5, 4), 0, 7); c.fill(); }
+      c.save(); c.translate(cx, cy); c.scale(w / 2, h / 2);
+      let gr = c.createRadialGradient(-.15, -.15, .1, 0, 0, 1.08); gr.addColorStop(0, "#1c140d"); gr.addColorStop(.5, "#3b2a1b"); gr.addColorStop(.8, "#7a6045"); gr.addColorStop(.92, "#8d7253"); gr.addColorStop(1, "rgba(70,55,35,0)");
+      c.fillStyle = gr; c.beginPath(); c.arc(0, 0, 1.08, 0, 7); c.fill();
+      gr = c.createLinearGradient(-1, -1, 1, 1); gr.addColorStop(0, "rgba(0,0,0,.45)"); gr.addColorStop(.5, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(255,230,190,.15)");
+      c.fillStyle = gr; c.beginPath(); c.arc(0, 0, .78, 0, 7); c.fill();
+      c.restore();
+      for (let i = 0; i < 4; i++) rock(cx + rn(-w * .3, w * .3), cy + rn(-h * .3, h * .3), rn(2, 5));
+    } else if (t.t === "ruin") {
+      c.save(); c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = 10; c.fillStyle = "#5c5850"; c.fillRect(x, y, w, h); c.restore();
+      for (let i = 0; i < w * h / 25; i++) { c.fillStyle = `rgba(${R() < .5 ? "40,38,34" : "140,134,122"},${rn(.25, .6).toFixed(2)})`; c.fillRect(rn(x, x + w), rn(y, y + h), rn(1, 5), rn(1, 4)); }
+      c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 1;
+      for (let gx = x + 20; gx < x + w; gx += 20) { c.beginPath(); c.moveTo(gx, y); c.lineTo(gx, y + h); c.stroke(); }
+      for (let gy = y + 20; gy < y + h; gy += 20) { c.beginPath(); c.moveTo(x, gy); c.lineTo(x + w, gy); c.stroke(); }
+      const wall = (x1, y1, x2, y2) => {
+        const th = 9, len = Math.hypot(x2 - x1, y2 - y1), ang = Math.atan2(y2 - y1, x2 - x1);
+        c.save(); c.translate(x1, y1); c.rotate(ang);
+        c.fillStyle = "rgba(0,0,0,.45)"; c.fillRect(4, 2, len, th + 4);
+        const gr = c.createLinearGradient(0, -th / 2, 0, th / 2); gr.addColorStop(0, "#bdb7a8"); gr.addColorStop(1, "#77726a");
+        c.fillStyle = gr; c.beginPath(); c.moveTo(0, -th / 2); let px = 0;
+        while (px < len) { px = Math.min(len, px + rn(6, 14)); c.lineTo(px, -th / 2 + (px > len * .7 ? rn(-1, 2) : 0)); }
+        c.lineTo(len, th / 2); c.lineTo(0, th / 2); c.closePath(); c.fill();
+        c.strokeStyle = "rgba(60,55,50,.6)"; c.lineWidth = 1;
+        for (let bx = 0; bx < len; bx += 8) { c.beginPath(); c.moveTo(bx, -th / 2); c.lineTo(bx, th / 2); c.stroke(); }
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(len, 0); c.stroke();
+        c.restore();
+        for (let i = 0; i < 6; i++) { c.fillStyle = R() < .5 ? "#8e8879" : "#6a655c"; c.save(); c.translate(x2 + rn(-10, 10), y2 + rn(-10, 10)); c.rotate(rn(0, 3)); c.fillRect(-3, -2, rn(4, 8), rn(3, 6)); c.restore(); }
+      };
+      wall(x + 3, y + h * .45, x + 3, y + 3); wall(x + 3, y + 3, x + w * .55, y + 3);
+      wall(x + w - 3, y + h * .6, x + w - 3, y + h - 3); wall(x + w - 3, y + h - 3, x + w * .5, y + h - 3);
+      for (let i = 0; i < 6; i++) rock(rn(x + 8, x + w - 8), rn(y + 8, y + h - 8), rn(3, 7));
+    } else {
+      c.save(); c.shadowColor = "rgba(0,0,0,.65)"; c.shadowBlur = 18; c.shadowOffsetX = 10; c.shadowOffsetY = 12; c.fillStyle = "#2e3138"; c.fillRect(x, y, w, h); c.restore();
+      let gr = c.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, "#6b707a"); gr.addColorStop(1, "#3c4048");
+      c.fillStyle = gr; c.fillRect(x, y, w, h);
+      c.fillStyle = "#4a4f58"; c.fillRect(x + 7, y + 7, w - 14, h - 14);
+      gr = c.createLinearGradient(x, y, x, y + h); gr.addColorStop(0, "rgba(255,255,255,.08)"); gr.addColorStop(1, "rgba(0,0,0,.15)"); c.fillStyle = gr; c.fillRect(x + 7, y + 7, w - 14, h - 14);
+      c.strokeStyle = "rgba(0,0,0,.3)"; c.lineWidth = 1;
+      for (let gx = x + 7 + 24; gx < x + w - 7; gx += 24) { c.beginPath(); c.moveTo(gx, y + 7); c.lineTo(gx, y + h - 7); c.stroke(); }
+      for (let i = 0; i < 400; i++) { c.fillStyle = `rgba(0,0,0,${rn(.05, .15).toFixed(2)})`; c.fillRect(rn(x + 7, x + w - 7), rn(y + 7, y + h - 7), 2, 2); }
+      const box = (bx, by, bw, bh, col) => { c.fillStyle = "rgba(0,0,0,.45)"; c.fillRect(bx + 3, by + 3, bw, bh); c.fillStyle = col; c.fillRect(bx, by, bw, bh); c.fillStyle = "rgba(255,255,255,.18)"; c.fillRect(bx, by, bw, 2); c.strokeStyle = "rgba(0,0,0,.5)"; c.strokeRect(bx, by, bw, bh); };
+      box(x + w * .18, y + h * .2, 16, 12, "#7d828b");
+      c.fillStyle = "#2a2d33"; c.beginPath(); c.arc(x + w * .18 + 8, y + h * .2 + 6, 4, 0, 7); c.fill();
+      box(x + w * .62, y + h * .58, 12, 12, "#8a8e95");
+      box(x + w * .65, y + h * .2, 10, 6, "#5b6068");
+      c.strokeStyle = "#9da2aa"; c.lineWidth = 2; c.strokeRect(x + 2, y + 2, w - 4, h - 4);
+      c.strokeStyle = "#202329"; c.lineWidth = 1.5; c.strokeRect(x + 6.5, y + 6.5, w - 13, h - 13);
+    }
+  });
+  const vg = c.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, W * .65); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.35)");
+  c.fillStyle = vg; c.fillRect(0, 0, W, H);
+  return cv.toDataURL("image/jpeg", .85);
+}
+
+const SK_GLYPH = `<g id="skGInf">${[[-.4, .16], [.4, .16], [0, -.32]].map(([x, y]) => `<ellipse cx="${x}" cy="${y + .05}" rx=".22" ry=".13"/><circle cx="${x}" cy="${y - .02}" r=".11" class="hl"/><rect x="${x + .1}" y="${y - .33}" width=".06" height=".32"/>`).join("")}</g>
+<g id="skGHvy"><circle cx="-.4" cy=".05" r=".24"/><circle cx=".4" cy=".05" r=".24"/><ellipse cx="0" cy=".1" rx=".38" ry=".3"/><circle cx="0" cy="-.02" r=".17" class="hl"/><rect x=".24" y="-.78" width=".14" height=".62"/></g>
+<g id="skGBike"><rect x="-.16" y="-.82" width=".32" height=".36" rx=".1"/><rect x="-.16" y=".46" width=".32" height=".36" rx=".1"/><rect x="-.22" y="-.5" width=".44" height="1" rx=".18"/><rect x="-.42" y="-.42" width=".84" height=".08" rx=".04"/><circle cx="0" cy=".05" r=".15" class="hl"/></g>
+<g id="skGVeh"><rect x="-.74" y="-.64" width=".26" height="1.28" rx=".06"/><rect x=".48" y="-.64" width=".26" height="1.28" rx=".06"/><rect x="-.5" y="-.56" width="1" height="1.12" rx=".14"/><circle cx="0" cy=".08" r=".3" class="hl"/><rect x="-.06" y="-.9" width=".12" height=".72"/></g>
+<g id="skGWalk"><path d="M-.18 .1L-.62 .66M.18 .1L.62 .66" stroke-width=".18" stroke="currentColor" fill="none"/><rect x="-.76" y=".56" width=".3" height=".16" rx=".05"/><rect x=".46" y=".56" width=".3" height=".16" rx=".05"/><circle cx="0" cy="0" r=".38"/><rect x="-.72" y="-.56" width=".2" height=".6" rx=".06"/><rect x=".52" y="-.56" width=".2" height=".6" rx=".06"/><circle cx="0" cy="-.06" r=".16" class="hl"/></g>
+<g id="skGSH"><rect x="-.8" y="-.72" width=".2" height="1.44" rx=".05"/><rect x=".6" y="-.72" width=".2" height="1.44" rx=".05"/><rect x="-.6" y="-.7" width="1.2" height="1.4" rx=".14"/><circle cx="-.24" cy=".22" r=".2" class="hl"/><circle cx=".24" cy=".22" r=".2" class="hl"/><circle cx="0" cy="-.2" r=".26" class="hl"/><rect x="-.05" y="-.95" width=".1" height=".6"/><rect x="-.28" y="-.25" width=".08" height=".45"/><rect x=".2" y="-.25" width=".08" height=".45"/></g>
+<g id="skGFly"><path d="M0 -.88L.82 .5L.26 .34L0 .64L-.26 .34L-.82 .5Z"/><path d="M0 -.6L.12 .1L0 .3L-.12 .1Z" class="hl"/></g>`;
+
+function skGlyph(q) { return q.fly ? "skGFly" : q.sh ? "skGSH" : q.type === "Vehicle" ? "skGVeh" : q.type === "Walker" ? "skGWalk" : q.type === "Bike" ? "skGBike" : q.type === "Heavy Infantry" ? "skGHvy" : "skGInf"; }
+
 function skSvg() {
   const g = SK.g;
   const out = [];
+  const timg = skTerImg();
   out.push(`<rect x="0" y="0" width="${SK_W}" height="${SK_H}" class="sk-mat"/>`);
+  if (timg) out.push(`<image href="${timg}" x="0" y="0" width="${SK_W}" height="${SK_H}" preserveAspectRatio="none"/>`);
   for (let x = 12; x < SK_W; x += 12) out.push(`<line x1="${x}" y1="0" x2="${x}" y2="${SK_H}" class="sk-grid"/>`);
   for (let y = 12; y < SK_H; y += 12) out.push(`<line x1="0" y1="${y}" x2="${SK_W}" y2="${y}" class="sk-grid"/>`);
   (g.zones || [[{k: "rect", x: 0, y: SK_H - SK_DZ, w: SK_W, h: SK_DZ}], [{k: "rect", x: 0, y: 0, w: SK_W, h: SK_DZ}]]).forEach((zs, s) => zs.forEach(z => out.push(`<polygon points="${skPoly(z).map(p => p.join(",")).join(" ")}" class="sk-z${s}"/>`)));
-  g.ter.forEach(t => {
+  if (timg) g.ter.forEach(t => { if (t.t === "block") out.push(`<text x="${t.x + t.w / 2}" y="${t.y + t.h - 0.5}" class="sk-bcap">Cap ${skBCap(t)}</text>`); });
+  else g.ter.forEach(t => {
     if (t.t === "wood") {
       out.push(`<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="1.2" class="sk-wood"/>`);
       for (let ty = t.y + 1; ty < t.y + t.h - 0.6; ty += 1.6) for (let tx = t.x + 1 + ((ty - t.y) % 3.2 > 1 ? 0.8 : 0); tx < t.x + t.w - 0.6; tx += 1.7) out.push(`<circle cx="${tx.toFixed(2)}" cy="${ty.toFixed(2)}" r="0.65" class="sk-tree"/>`);
@@ -8161,7 +8313,8 @@ function skSvg() {
     } else out.push(`<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" class="sk-block"/><path d="M${t.x} ${t.y}L${t.x + t.w} ${t.y + t.h}M${t.x + t.w} ${t.y}L${t.x} ${t.y + t.h}" class="sk-blockx"/><text x="${t.x + t.w / 2}" y="${t.y + t.h - 0.4}" class="sk-bcap">Cap ${skBCap(t)}</text>`);
   });
   const claims = g.round ? skClaims() : g.obj.map(() => -1);
-  g.obj.forEach((o, i) => out.push(`<circle cx="${o.x}" cy="${o.y}" r="3" class="sk-objr c${claims[i]}${o.dyn ? (o.act ? " dyn" : " off") : ""}"/><circle cx="${o.x}" cy="${o.y}" r="0.7" class="sk-obj c${claims[i]}${o.dyn ? (o.act ? " dyn" : " off") : ""}"/><text x="${o.x}" y="${o.y - 3.4}" class="sk-objn">${o.n}${o.dyn ? (o.act ? " D" : " D off") : ""}</text>`));
+  const hex = (x, y, r) => [0, 1, 2, 3, 4, 5].map(k => `${(x + r * Math.cos(k * Math.PI / 3 + Math.PI / 6)).toFixed(2)},${(y + r * Math.sin(k * Math.PI / 3 + Math.PI / 6)).toFixed(2)}`).join(" ");
+  g.obj.forEach((o, i) => out.push(`<circle cx="${o.x}" cy="${o.y}" r="3" class="sk-objr c${claims[i]}${o.dyn ? (o.act ? " dyn" : " off") : ""}"/><circle cx="${o.x + .15}" cy="${o.y + .2}" r="1.05" class="sk-objsh"/><polygon points="${hex(o.x, o.y, 1.05)}" class="sk-objp"/><polygon points="${hex(o.x, o.y, .78)}" class="sk-objp2"/><circle cx="${o.x}" cy="${o.y}" r="1.4" class="sk-objg c${claims[i]}${o.dyn ? (o.act ? " dyn" : " off") : ""}"/><circle cx="${o.x}" cy="${o.y}" r="0.5" class="sk-obj c${claims[i]}${o.dyn ? (o.act ? " dyn" : " off") : ""}"/><text x="${o.x}" y="${o.y - 3.4}" class="sk-objn">${o.n}${o.dyn ? (o.act ? " D" : " D off") : ""}</text>`));
   if (g.phase === "objs" && SK.pv && SK.pv.x != null) out.push(`<circle cx="${SK.pv.x}" cy="${SK.pv.y}" r="3" class="sk-objr ${SK.pv.ok ? "pvok" : "pvno"}"/>`);
   const sel = SK.sel ? skUnit(SK.sel) : null;
   const rngFor = (u, cls) => {
@@ -8206,22 +8359,25 @@ function skSvg() {
     const st = skStat(u, el);
     const isSel = SK.sel === u.id, isInfo = SK.info === u.id;
     out.push(`<g class="sk-u s${u.side} st-${st.s}${isSel ? " sel" : ""}${st.nor ? " nor" : ""}${q.fly ? " fly" : ""}">`);
-    for (let i = 0; i < n; i++) {
-      const rr = n <= 1 ? 0 : (R - br) * Math.sqrt((i + 0.5) / n), a = i * 2.39996;
-      out.push(`<circle cx="${(u.x + Math.cos(a) * rr).toFixed(2)}" cy="${(u.y + Math.sin(a) * rr).toFixed(2)}" r="${br}" fill="${fc}" class="sk-base"/>`);
-    }
+    const gl = skGlyph(q), rot = u.side ? 180 : 0, pos = [];
+    if (n > 1) out.push(`<circle cx="${u.x}" cy="${u.y}" r="${R.toFixed(2)}" class="sk-foot"/>`);
+    for (let i = 0; i < n; i++) { const rr = n <= 1 ? 0 : (R - br) * Math.sqrt((i + 0.5) / n), a = i * 2.39996; pos.push([(u.x + Math.cos(a) * rr).toFixed(2), (u.y + Math.sin(a) * rr).toFixed(2)]); }
+    pos.forEach(([x, y]) => out.push(`<circle cx="${(+x + br * .18).toFixed(2)}" cy="${(+y + br * .24).toFixed(2)}" r="${br}" class="sk-bsh"/>`));
+    pos.forEach(([x, y]) => out.push(`<circle cx="${x}" cy="${y}" r="${br}" fill="${fc}" class="sk-base"/><circle cx="${x}" cy="${y}" r="${br}" class="sk-shine"/><use href="#${gl}" class="sk-gl" transform="translate(${x} ${y}) scale(${(br * .86).toFixed(3)}) rotate(${rot})"/>`));
     const rings = st.t.length ? st.t : [""];
     rings.forEach((t, i) => out.push(`<circle cx="${u.x}" cy="${u.y}" r="${(R + 0.3 + i * 0.42).toFixed(2)}" class="sk-halo k${t ? t[0] : "N"}"/>`));
     if (isSel) out.push(`<circle cx="${u.x}" cy="${u.y}" r="${(R + 0.3 + rings.length * 0.42).toFixed(2)}" class="sk-selr"/>`);
-    const f = Math.max(0.7, Math.min(1.05, (2 * R + 1) / (u.lbl.length * 0.68)));
+    const f = 0.82;
     const sub = st.t.filter(t => t !== "?").map(t => t === "C1" ? "C-" : t).join("") + (u.pin ? "P" : "") + (skHov(u) ? "H" : "");
-    const w = u.lbl.length * f * 0.68 + 0.5, h = f * (sub ? 1.95 : 1.25);
-    out.push(`<rect x="${(u.x - w / 2).toFixed(2)}" y="${(u.y - h / 2).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="${(f * 0.35).toFixed(2)}" class="sk-pill"/>`);
-    out.push(`<text x="${u.x}" y="${(u.y - h / 2 + f * 0.98).toFixed(2)}" class="sk-lbl" style="font-size:${f.toFixed(2)}px">${esc(u.lbl)}</text>`);
-    if (sub) out.push(`<text x="${u.x}" y="${(u.y - h / 2 + f * 1.72).toFixed(2)}" class="sk-tk" style="font-size:${(f * 0.72).toFixed(2)}px">${esc(sub)}</text>`);
-    const bf = Math.max(0.75, Math.min(1, R * 0.5)), bx = u.x + Math.max((R + 0.2) * 0.72, w / 2 + bf * 0.55), by = u.y - Math.max((R + 0.2) * 0.72, h / 2 + bf * 0.3);
-    out.push(`<circle cx="${bx.toFixed(2)}" cy="${by.toFixed(2)}" r="${(bf * 0.78).toFixed(2)}" class="sk-bcnt"/><text x="${bx.toFixed(2)}" y="${(by + bf * 0.36).toFixed(2)}" class="sk-bcntt" style="font-size:${bf.toFixed(2)}px">${u.bases}</text>`);
-    if (skPax(u).length) out.push(`<text x="${u.x}" y="${(u.y + R + 1.1).toFixed(2)}" class="sk-pax">▣ ${esc(skPax(u).map(x => x.lbl).join(" "))}</text>`);
+    const w = (u.lbl.length + (sub ? sub.length * 0.78 + 0.9 : 0)) * f * 0.66 + 0.7, h = f * 1.3;
+    let cy = u.y + R + 0.4 + h / 2;
+    if (cy + h / 2 > SK_H + 0.4) cy = u.y - R - 0.4 - h / 2;
+    const cx = Math.max(w / 2 - 0.4, Math.min(SK_W + 0.4 - w / 2, u.x));
+    out.push(`<rect x="${(cx - w / 2).toFixed(2)}" y="${(cy - h / 2).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="${(f * 0.3).toFixed(2)}" class="sk-pill"/>`);
+    out.push(`<text x="${cx.toFixed(2)}" y="${(cy + f * 0.36).toFixed(2)}" class="sk-lbl" style="font-size:${f.toFixed(2)}px">${esc(u.lbl)}${sub ? `<tspan class="sk-tk" dx="${(f * 0.35).toFixed(2)}" style="font-size:${(f * 0.78).toFixed(2)}px">${esc(sub)}</tspan>` : ""}</text>`);
+    const bf = Math.max(0.7, Math.min(0.9, R * 0.45)), bx = u.x + (R + 0.15) * 0.74, by = u.y - (R + 0.15) * 0.74;
+    out.push(`<circle cx="${bx.toFixed(2)}" cy="${by.toFixed(2)}" r="${(bf * 0.74).toFixed(2)}" class="sk-bcnt"/><text x="${bx.toFixed(2)}" y="${(by + bf * 0.34).toFixed(2)}" class="sk-bcntt" style="font-size:${(bf * 0.95).toFixed(2)}px">${u.bases}</text>`);
+    if (skPax(u).length) out.push(`<text x="${u.x}" y="${(cy > u.y ? cy + h / 2 + 0.9 : u.y + R + 1.1).toFixed(2)}" class="sk-pax">▣ ${esc(skPax(u).map(x => x.lbl).join(" "))}</text>`);
     if (isInfo && !isSel) out.push(`<circle cx="${u.x}" cy="${u.y}" r="${(R + 0.3 + rings.length * 0.42).toFixed(2)}" class="sk-info"/>`);
     out.push(`</g>`);
   });
@@ -8233,7 +8389,7 @@ function skSvg() {
       out.push(`<circle cx="${b.x}" cy="${b.y}" r=".45" class="sk-mpt"/><text x="${((meas.a.x + b.x) / 2).toFixed(2)}" y="${((meas.a.y + b.y) / 2 - 0.6).toFixed(2)}" class="sk-mlbl">${esc(m)}</text>`);
     }
   }
-  return `<svg id="skSvg" viewBox="-0.5 -0.5 ${SK_W + 1} ${SK_H + 1}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Battlefield"><defs><clipPath id="skClip"><rect x="0" y="0" width="${SK_W}" height="${SK_H}"/></clipPath></defs>${out.join("")}</svg>`;
+  return `<svg id="skSvg" viewBox="-0.5 -0.5 ${SK_W + 1} ${SK_H + 1}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Battlefield"><defs><clipPath id="skClip"><rect x="0" y="0" width="${SK_W}" height="${SK_H}"/></clipPath><radialGradient id="skShineG" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><radialGradient id="skGlowG"><stop offset=".3" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>${SK_GLYPH}</defs>${out.join("")}</svg>`;
 }
 
 function skRender() {
