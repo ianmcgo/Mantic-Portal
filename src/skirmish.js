@@ -3575,13 +3575,13 @@ function skRender() {
   const g = SK.g;
   const title = g ? (g.phase === "deploy" ? "Deployment" : g.phase === "objs" ? "Objectives" : g.phase === "scout" ? "Scout moves" : g.phase === "over" ? "Game over" : `Round ${g.round} · ${skPhN(g.phase)}`) : "Play against the AI";
   const scroll = el.querySelector(".sk-panel") ? el.querySelector(".sk-panel").scrollTop : 0;
-  const foot = `<div class="sk-pfoot"><button class="tbtn" data-sk="msave">💾 Save match</button><button class="tbtn" data-sk="mload">📂 Load match</button><button class="tbtn sk-exit" data-sk="close">⏏ Exit to builder</button><span class="sk-muted">Save match downloads the game as a .json file; Load match opens one and carries on. The game in progress is also kept in this browser: Resume it from Play AI.</span></div>`;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-sk="close">⏏ Exit to builder</button></div></div>`;
   const fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen;
   const legend = `<div class="sk-legend"><span><i class="lg0"></i>You</span><span><i class="lg1"></i>AI</span><span><i class="lgS"></i>Sprint</span><span><i class="lgA"></i>Advance</span><span><i class="lgO"></i>Overwatch</span><span><i class="lgC"></i>Combat</span><span><i class="lgN"></i>No order left</span><span>P Pinned</span><span><i class="lgw"></i>Woods</span><span><i class="lgr"></i>Ruins</span><span><i class="lgc"></i>Craters</span><span><i class="lgb"></i>Building</span></div>`;
-  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> VP</span>${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Again" : SK.meas.a ? "Tap end" : "Tap start") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}<span class="sk-tsp"></span><button class="tbtn" data-sk="zoom">${SK.zoom ? "Fit" : "Zoom"}</button>${canFs ? `<button class="tbtn" data-sk="fs">${fs ? "⤡ Exit full screen" : "⛶ Full screen"}</button>` : ""}<button class="tbtn${SK.side ? " on" : ""}" data-sk="side">☰ Unit info</button><button class="tbtn sk-exit" data-sk="close">⏏ Exit</button></div>` : "";
+  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> VP</span>${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Again" : SK.meas.a ? "Tap end" : "Tap start") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}<span class="sk-tsp"></span><button class="tbtn${SK.side ? " on" : ""}" data-sk="side">☰ Unit info</button><button class="tbtn${SK.menu ? " on" : ""}" data-sk="menu" aria-haspopup="menu" aria-expanded="${SK.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
+  const menu = g && SK.menu ? `<div class="sk-menu" role="menu">${canFs ? `<button class="sk-mi" role="menuitem" data-sk="fs">${fs ? "⤡ Exit full screen" : "⛶ Full screen"}</button>` : ""}<button class="sk-mi" role="menuitem" data-sk="msave">💾 Save match</button><button class="sk-mi" role="menuitem" data-sk="mload">📂 Load match</button><button class="sk-mi exit" role="menuitem" data-sk="close">⏏ Exit to builder</button><p class="sk-mnote">Save match downloads the game as a .json file. The game in progress is also kept in this browser: Resume it from Play AI.</p></div>` : "";
   const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}` : "Setup"}</span><span class="sk-bphase">${esc(skBarPhase())}</span><span class="sk-bturn ${skTurnCls()}">${esc(skTurnTxt())}</span><span class="sk-tsp"></span>${legend}</div>` : "";
-  el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.zoom ? " zoom" : ""}${SK.side ? " side" : ""}"><div class="sk-board">${skSvg()}</div><div class="sk-panel">${skPanelHtml()}${foot}</div></div>${bot}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
+  el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.zoom ? " zoom" : ""}${SK.side ? " side" : ""}"><div class="sk-board">${skSvg()}</div><div class="sk-panel">${skPanelHtml()}</div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
   const p = el.querySelector(".sk-panel");
   if (p) p.scrollTop = scroll;
   const svg = el.querySelector("#skSvg");
@@ -3729,6 +3729,7 @@ function skHit(p) {
 }
 
 function skBoardClick(ev) {
+  if (SK.menu) { SK.menu = false; skRender(); return; }
   if (SK.run && SK.run.ask) return;
   const g = SK.g;
   if (!g) return;
@@ -3833,8 +3834,17 @@ function skBoardClick(ev) {
 
 function skClick(ev) {
   const b = ev.target.closest("[data-sk],[data-sksel],[data-sktok],[data-skcour],[data-skso],[data-skmp],[data-skcun],[data-skur]");
-  if (!b) return;
-  const g = SK.g;
+  if (!b) { if (SK.menu && !ev.target.closest(".sk-menu")) { SK.menu = false; skRender(); } return; }
+  const g = SK.g, ma = b.dataset.sk;
+  if (ma === "menu") { SK.menu = !SK.menu; skRender(); return; }
+  if (SK.menu) {
+    SK.menu = false;
+    if (ma === "fs") { skFull(!document.fullscreenElement); skRender(); return; }
+    if (ma === "msave") { skExport(); return; }
+    if (ma === "mload") { const f = document.getElementById("skFile"); if (f) { f.value = ""; f.click(); } const m = document.querySelector("#sk .sk-menu"), mb = document.querySelector('#sk [data-sk="menu"]'); if (m) m.remove(); if (mb) { mb.classList.remove("on"); mb.setAttribute("aria-expanded", "false"); } return; }
+    if (ma === "close") { SK.sim && (SK.sim.stop = true); skClose(); return; }
+    skRender(); return;
+  }
   if (SK.run && SK.run.ask) { if (b.dataset.sk === "foyes" || b.dataset.sk === "fono") skFOAnswer(b.dataset.sk === "foyes"); return; }
   if (b.dataset.skcour) { if (g.step === "courage") skCourage(b.dataset.skcour); return; }
   if (b.dataset.skso) { skSOClick(b.dataset.skso); return; }
@@ -3865,7 +3875,7 @@ function skClick(ev) {
     SK.sel = (skDeployable(0)[0] || {}).id || null; SK.pv = null; skSave(); skRender(); return;
   }
   const sel = SK.sel && g ? skUnit(SK.sel) : null;
-  if (a === "close") { SK.sim && (SK.sim.stop = true); skClose(); return; }
+  if (a === "close") { SK.menu = false; SK.sim && (SK.sim.stop = true); skClose(); return; }
   if (a === "sim") { if (!g && !(SK.sim && SK.sim.run)) skSimStart(); return; }
   if (a === "simstop") { if (SK.sim) SK.sim.stop = true; return; }
   if (a === "start") {
@@ -3885,7 +3895,7 @@ function skClick(ev) {
   if (a === "measoff") { SK.meas = null; skRender(); return; }
   if (a === "zoom") { SK.zoom = !SK.zoom; skRender(); return; }
   if (a === "side") { SK.side = !SK.side; try { localStorage.setItem(SK_LS + ":side", SK.side ? "1" : ""); } catch (e) {} skRender(); return; }
-  if (a === "fs") { skFull(!document.fullscreenElement); return; }
+  if (a === "fs") { skFull(!document.fullscreenElement); skRender(); return; }
   if (a === "logall") { SK.logAll = !SK.logAll; skRender(); return; }
   if (a === "quit") { if (confirm("End this game?")) { SK.g = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); } return; }
   if (a === "new") { SK.g = null; SK.sel = null; SK.pv = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); return; }
@@ -3958,4 +3968,4 @@ function skChange(ev) {
   if (t.dataset.sk === "show0" || t.dataset.sk === "show1") { g.show = (g.show || [true, true]).slice(); g.show[+t.dataset.sk.slice(-1)] = t.checked; skSave(); return; }
 }
 
-window.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("sk") && document.getElementById("sk").classList.contains("open")) { if (SK.meas) { SK.meas = null; skRender(); } else if (SK.sel) { SK.sel = null; SK.pv = null; skRender(); } else skClose(); } });
+window.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("sk") && document.getElementById("sk").classList.contains("open")) { if (SK.menu) { SK.menu = false; skRender(); } else if (SK.meas) { SK.meas = null; skRender(); } else if (SK.sel) { SK.sel = null; SK.pv = null; skRender(); } else skClose(); } });
