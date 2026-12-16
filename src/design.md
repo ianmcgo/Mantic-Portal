@@ -366,3 +366,13 @@
 - AI: skScorePos weights inactive Dynamic objectives 0.35 and sc4 objectives 0.4 before Round 3.
 - Tests: soak7/8/9 handle phase "objs"; /tmp/skt6/fx5.js checks every dz x ob combo (units wholly in zone, 5 objectives, gaps); /tmp/skt7/ui8.js places an objective by tapping and deploys in each zone type at 1400px and 390px.
 
+## Play AI v1.62: buildings (rules phase 5b)
+- Occupancy is by position: skBld(u) = index of the "block" terrain containing the unit centre (cached on u._bx/_by/_bv, g.terV bumps on a collapse). Occupants sit at the building centre; skR returns the building half-diagonal, skR0 the normal footprint, skHt the building Height (6).
+- Entering: skMoveCheck sends any target inside a building to skEnterCheck (Infantry/Heavy Infantry/Walker, not Super-Heavy or Fly; empty; bases <= skBCap = 3 per 2"x2" part rounded; farthest base reaches: rect distance + R <= move; not within 1" of enemies; not the building it left this round). Leaving: needs a later round than u.bldR; move distance measured from the building wall (skRectD). skDoMove logs enter/leave and sets bldR / bldOut / bldOR.
+- LOS: skLine ignores a building (or ruin) that contains either end point. Shooting: skPlan tinB gives +1 to the damage roll and full visibility; skCoverTer counts buildings.
+- Demolisher (w.dem): for each weapon line that hits an occupant, one D8 needing 9-AP; success turns the terrain into ruin with h0 = 3 and removes the whole unit with no saves.
+- Assault: skCanAssault blocks vehicles vs occupants; skDoAssault always hindered vs occupants; skMeleeLines Bike -1; loser Nerve +2 when a loser is inside.
+- AI: building centres are move candidates for Infantry/Walkers within reach; skScorePos +0.12 x value inside.
+- Guesses/simplifications flagged in SK_GENERAL "Buildings, partly" and SK_PARTKW Demolisher. Super-Heavy walkers can't enter (guess). Thunderstomp still flagged.
+- Tests: /tmp/skt8/fx6.js (enter, leave rules, Demolisher collapse), /tmp/skt8/ui9.js (enter from the map at 1400px and 390px), soak9 counts enter/leave/collapse.
+

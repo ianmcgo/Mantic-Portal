@@ -177,3 +177,4 @@ body.sk-on{overflow:hidden}
 .sk-objn{font-size:1.5px;fill:#e9d27a;text-anchor:middle;font-weight:700;paint-order:stroke;stroke:#111;stroke-width:.3px}
 .sk-obj.off,.sk-objr.off{opacity:.45}.sk-objr.dyn{stroke:#6fe08a}.sk-obj.dyn{fill:#6fe08a}
 .sk-objr.pvok{stroke:#6fe08a;stroke-width:.2}.sk-objr.pvno{stroke:#ff5a4a;stroke-width:.2}
+.sk-bcap{font-size:1.1px;fill:#ddd;text-anchor:middle;opacity:.75;pointer-events:none}
