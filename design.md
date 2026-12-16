@@ -217,6 +217,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.75: Play AI rules phase 3b, buildings: real building outlines for distances, empty-building assaults in Close Combat, AI attacks empty buildings, consolidation into cleared buildings, deploying inside buildings, optional large-building sections. Details in src/design.md.
 - v1.76: Play AI rules phase 4 (Rules B): Contagion placement, per-unit Nerve modifiers, Quick Thinking stratagem toggle, End Phase order choice, point Bombardment with templates, AI Battlemancer/Quick Thinking, Weapon Master target choice, Corrosive beats Armour. Details in src/design.md.
 - v1.77: Play AI Overwatch Phase skips your units with no target automatically (Ian). Details in src/design.md.
+- v1.78: Play AI Rules C: Recon Roll winner chooses the deployment zone (map popup; the map is flipped so the player stays blue), Reserves must all arrive the round after a side has no units in play (from Round 2). Details in src/design.md.
 
 ## Game switcher
 

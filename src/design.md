@@ -486,3 +486,10 @@
 
 ## Play AI v1.77: Overwatch auto-skip
 - Ian (16 Dec 2026): in the Overwatch Phase, units with no shot should not wait for "Do nothing". skOWIdle() lists your eligible units that are not engaged, can't call Bombardment and have no enemy skPlan can hit. skKick schedules skOWSkip (250 ms) on your turn, which logs the skip and calls skHoldFire (O becomes C for the Shooting Phase). With the Initiative, the Go first / second popup is skipped when all your Overwatch units are idle (the AI goes first). Not in AI-vs-AI (g.auto). Test /tmp/sk13/t7.js.
+
+## Play AI v1.78: Rules C (zones, Reserves when no units in play)
+- Recon Roll winner chooses the zone (rulebook p.57). Player wins: g.step "zone", map popup zkeep/zswap (skZonePick). AI wins: skAIZoneSwap scores objectives nearer its own zone plus cover terrain (woods, ruins, buildings) within 8" of the zone.
+- Swapping zones is done by moving the table, not the zones, because a lot of code assumes side 0 at the bottom: skZoneSwap rotates terrain and objectives 180 degrees, or mirrors left-right for Deployment 4 (corner squares, whose zone 0 is already point-symmetric). skDeployAll picks "keep" if a test skips the popup. Clicks, rsv/aboard, place and autodep are blocked during the popup.
+- skRsvForce (end phase): at the end of Round 2 or 3 a side with no alive units and Reserves left gets g.rsvMust[side] = next round; Reserves still held at the end of that round are destroyed (skRsvDeadline(side)), then skWipeCheck. Round 4 deadline unchanged.
+- Checked against the rulebook, now confirmed: Opposite corners triangle 42"/30"; odd objective placer is rolled (even counts: who starts is not stated, kept random); Pin-marker scoring has no test on a tie.
+- Tests: /tmp/sk14/t8.js (popup, swap, AI choice), t9.js (Reserves rule). /tmp/sk13/t5.js can flake on phone when the Bombardment popup covers the test's tap point.
