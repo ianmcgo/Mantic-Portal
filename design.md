@@ -215,6 +215,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.73: Play AI Settings gets options, Updates and Rules-not-in-yet panels; top bar shows CP and Initiative; Unit info loses score, options and End this game. Details in src/design.md.
 - v1.74: Play AI rules phase 3a: counter-assault from an assaulted transport, Command units board transports, Orbital and emergency disembark lose only unplaceable bases; Initiative rolls removed from the top bar. Details in src/design.md.
 - v1.75: Play AI rules phase 3b, buildings: real building outlines for distances, empty-building assaults in Close Combat, AI attacks empty buildings, consolidation into cleared buildings, deploying inside buildings, optional large-building sections. Details in src/design.md.
+- v1.76: Play AI rules phase 4 (Rules B): Contagion placement, per-unit Nerve modifiers, Quick Thinking stratagem toggle, End Phase order choice, point Bombardment with templates, AI Battlemancer/Quick Thinking, Weapon Master target choice, Corrosive beats Armour. Details in src/design.md.
 
 ## Game switcher
 

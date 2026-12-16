@@ -297,3 +297,4 @@ body.sk-on{overflow:hidden}
 .sk-tini small{color:var(--muted);font-weight:600}
 @media (orientation:landscape) and (max-height:560px){.sk-tini{font-size:12px;padding:1px 6px}.sk-tini small{display:none}}
 .sk-mck small{display:block}
+.sk-tpl{fill:rgba(255,130,30,.28);stroke:#ff8a1e;stroke-width:.12;stroke-dasharray:.4 .25;pointer-events:none}
