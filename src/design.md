@@ -426,3 +426,11 @@
 - Objectives: hex plate with a glow coloured by who holds it (blue, red, green dynamic, dim when off).
 - Deployment zones have a dashed edge in the side colour. Grid lines are fainter.
 - Tests: /tmp/sk11/ui16.js (every glyph type, desktop, zoom, 844x390 at 2x). /tmp/skt8/ui9.js fails on main too (its lists have no strat field since v1.64), not this change.
+
+## v1.70 Full-width map with top and bottom bars (replaces the v1.66 sidebar layout)
+- Ian (16 Dec 2026): the map fills the screen left to right, with a banner on top and one at the bottom; the bottom one shows the round, the phase and whose turn it is. On a computer it should not go browser full screen by itself, but have a button for it.
+- Game layout: .sk-game = .sk-tbar (names, VP, main action from skToolMain, Measure, Zoom/Fit, Full screen, Unit info, Exit) + .sk-body (the board fills it; the SVG is 100% x 100% with meet) + .sk-bbar (Round, skBarPhase, skTurnTxt coloured by skTurnSide, legend on wide screens).
+- The space around the 6x4 table is filled with a tiled grass texture (skTile canvas, pattern #skSurrP, a rect from -120 to +120 around the board) and a dark frame, so the map reads as filling the screen without cropping the table.
+- The unit info panel is now a drawer that slides over the right of the map (SK.side, localStorage SK_LS+":side", closed by default); Save match, Load match and Exit to builder are at its bottom.
+- Browser full screen: only automatic on touch devices (pointer:coarse, with the landscape lock); desktop uses the top-bar button (data-sk fs). fullscreenchange re-renders the label.
+- Tests: /tmp/sk11/ui17.js (1400x900, 1920x1080, 844x390: bar and board sizes, bottom bar text, drawer, full screen button).
