@@ -334,3 +334,18 @@ body.sk-on{overflow:hidden}
 .sk-rpic .sk-pic{width:min(110px,10vw);height:min(110px,10vw);border-width:3px}
 .sk-rpic b{font-size:15px}.sk-rpic small{color:#c9d1dc}
 @media (max-height:520px){.sk-left{gap:4px;padding:4px;font-size:12px}.sk-lb{padding:5px 7px}.sk-pic{width:30px;height:30px}.sk-pic.big{width:44px;height:44px}.sk-lb1{max-height:50%}.sk-stats.sm{font-size:10px}.sk-stats.sm b{font-size:12px}.sk-rpic{padding:6px 4px;font-size:10px}.sk-rpic b{font-size:12px}.sk-rpic .sk-pic{width:min(56px,8vw);height:min(56px,8vw)}}
+.sk-lb1 .sk-card{border:0;background:none;padding:0;margin:6px 0 0;box-shadow:none}
+.sk-lb1 .sk-card-h{display:none}
+.sk-lb1 .sk-card-l{font-size:11.5px;color:var(--muted)}
+.sk-lb1 .sk-wp{font-size:11.5px}
+.sk-lb1 .sk-wp th,.sk-lb1 .sk-wp td{padding:2px 4px}
+.sk-lb1 .sk-kw .sk-chip{font-size:11px}
+.sk-lb1{max-height:52%}
+#sk,#sk *,.r3 *{scrollbar-width:thin;scrollbar-color:#3a4554 #11151b}
+#sk ::-webkit-scrollbar{width:9px;height:9px}
+#sk ::-webkit-scrollbar-track{background:#11151b}
+#sk ::-webkit-scrollbar-thumb{background:#3a4554;border-radius:6px;border:2px solid #11151b}
+#sk ::-webkit-scrollbar-thumb:hover{background:#4da3ff}
+#sk ::-webkit-scrollbar-corner{background:#11151b}
+#sk .sk-tbar,#sk .sk-bbar{scrollbar-width:none}
+#sk .sk-tbar::-webkit-scrollbar,#sk .sk-bbar::-webkit-scrollbar{display:none}
