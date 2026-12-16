@@ -407,3 +407,9 @@
 - skFull(on): Fullscreen API on open (from the Play AI button click) and exit on close; on touch devices it also tries screen.orientation.lock("landscape"). Failures are ignored (iPhone Safari has no fullscreen for pages).
 - Phones: .sk-rot covers the overlay in portrait up to 600px wide ("Turn your phone sideways"). Landscape with height up to 560px: sidebar 300px, compact tools, legend hidden. The stacked layout (max-width 900px) now only applies in portrait (tablets).
 - Tests: /tmp/sk10/ui13.js (1400x900, 844x390 landscape, 390x844 portrait prompt).
+
+## v1.67 Save and load match (phase B)
+- skExport downloads {kind:"mantic-portal-play-ai", savedAt, game: SK.g} as warpath-match-<you>-vs-<ai>-round-N.json (Blob + a.download). Buttons: sidebar footer "Save match" (data-sk msave), "Load match" and setup "Load a saved match" (data-sk mload) open the hidden #skFile input.
+- skImport accepts the wrapper or a bare game object; checks v 1, units, names and known faction ids, else toast "not a saved Play AI match". Clears SK.run/rq/sel/pv, runs skFixLoaded (same fix-ups as Resume), then skKick (saves to localStorage and lets the AI carry on).
+- The game is self-contained (unit profiles are inside g.units), so a match loads even if the lists were changed or deleted.
+- Tests: /tmp/sk10/ui14.js (save at Round 2, bad file refused, load, play to the end, desktop and 844x390).

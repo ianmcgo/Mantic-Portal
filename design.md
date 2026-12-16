@@ -206,6 +206,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.64: Play AI Battlefield Stratagems from the list (Quick Thinking, Take and Hold, Bombardment Fire, Covert Intel, Advanced Reconnaissance). Details in src/design.md.
 - v1.65: Play AI win-rate simulator on the setup screen (AI plays both lists N games, lists swap sides each game). Details in src/design.md.
 - v1.66: Play AI full-screen layout (no top banner, Map only toggle, Exit to builder in the sidebar, landscape-only on phones). Details in src/design.md.
+- v1.67: Play AI save match to a .json file and load match. Details in src/design.md.
 
 ## Game switcher
 
