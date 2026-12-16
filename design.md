@@ -228,6 +228,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.86: Play AI real bases part 1 (base positions u.bp, Group/Line/Column formations, per-base move checks and casualties). See src/design.md "v1.86 Real bases 1".
 - v1.87: Play AI CP questions (skAsk) shown inside the 3D dice roller; Scout options need a unit on the table and not held.
 - v1.88: Play AI real bases part 2: per-base LOS, cover, firing bases, eligible casualties, Blast templates on real bases. See src/design.md "v1.88 Real bases 2".
+- v1.89: Play AI real bases part 3: base-by-base assault placement, contact/support from real bases, player assault placement and pile-in steps with zoom. See src/design.md "v1.89 Real bases 3".
 
 ## Game switcher
 

@@ -1063,6 +1063,7 @@ body.sk-on{overflow:hidden}
 .sk-fmb.on{background:#e9d27a;color:#111;border-color:#e9d27a}
 >>>>>>> Stashed changes
 .sk-tgtb{fill:none;stroke-width:.18;pointer-events:none}.sk-tgtb.ok{stroke:#7de38f}.sk-tgtb.no{stroke:#ff6a5a;stroke-dasharray:.3 .25;opacity:.8}
+.sk-pileb{fill:none;stroke:#ffd34d;stroke-width:.2;stroke-dasharray:.35 .25;pointer-events:none}.sk-pileb.in{stroke:#7de38f;stroke-dasharray:none;opacity:.75}.sk-pileb.mv{stroke:#ffd34d;stroke-dasharray:none;opacity:.7}.sk-pileb.on{stroke:#fff;stroke-width:.32;stroke-dasharray:none}
 
 </style>
 </head>
@@ -1094,7 +1095,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.88 · 16 Dec 2026 19:41 UTC</span><br>
+    <span class="ver-foot">v1.89 · 16 Dec 2026 23:10 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1178,7 +1179,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.88 · 16 Dec 2026 19:41 UTC";
+const APP_VERSION = "v1.89 · 16 Dec 2026 23:10 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -5231,9 +5232,131 @@ function skFormRevert() {
   u.fm = f.fm; u.fa = f.fa; u.bp = f.bp; u.bp0 = null;
 }
 function skBaseR(u) { return skQ(u).d / 2; }
+function skPileAuto(u, foes, budget, orig, keep) {
+  const g = SK.g, q = skQ(u), P = orig ? orig.map(o => Object.assign({}, o)) : skBasesAt(u, u.x, u.y), r = skBaseR(u);
+  const E = foes.filter(e => e && skAlive(e) && skBld(e) < 0).flatMap(e => skBasesAt(e, e.x, e.y));
+  if (!E.length || P.length < 1) return 0;
+  const O = g.units.filter(e => e.id !== u.id && skAlive(e) && e.x >= 0 && !foes.includes(e) && skBld(e) < 0).flatMap(e => skBasesAt(e, e.x, e.y));
+  const imp = (x, y) => x < r || y < r || x > SK_W - r || y > SK_H - r || (!q.fly && g.ter.some(t => skTerFor(q, t) === "imp" && skIn(x, y, t)));
+  const touch = p => E.some(e => Math.hypot(p.x - e.x, p.y - e.y) - p.r - e.r <= 0.12);
+  const placed = [], fixed = P.map(p => keep && touch(p));
+  P.forEach((p, i) => { if (fixed[i]) placed.push(p); });
+  const free = (x, y, skip) => !imp(x, y) && E.every(e => Math.hypot(x - e.x, y - e.y) - r - e.r >= -0.02) && O.every(e => Math.hypot(x - e.x, y - e.y) - r - e.r >= -0.02) && placed.every(o => o === skip || Math.hypot(x - o.x, y - o.y) - r - o.r >= -0.02);
+  const eng = E.map(e => placed.filter(o => Math.hypot(o.x - e.x, o.y - e.y) - o.r - e.r <= 0.12).length);
+  const order = P.map((p, i) => i).filter(i => !fixed[i]).sort((i, j) => Math.min(...E.map(e => Math.hypot(P[i].x - e.x, P[i].y - e.y))) - Math.min(...E.map(e => Math.hypot(P[j].x - e.x, P[j].y - e.y))));
+  let moved = 0;
+  for (const i of order) {
+    const p = P[i];
+    let best = null, bs = 1e9;
+    E.forEach((e, k) => {
+      const d0 = r + e.r + 0.02;
+      for (let s2 = 0; s2 < 24; s2++) {
+        const an = s2 / 24 * Math.PI * 2, x = e.x + Math.cos(an) * d0, y = e.y + Math.sin(an) * d0, d = Math.hypot(x - p.x, y - p.y);
+        if (d > budget + 0.001 || !free(x, y)) continue;
+        const sc = (eng[k] ? 100 * eng[k] : 0) + d;
+        if (sc < bs) { bs = sc; best = {x, y, k}; }
+      }
+    });
+    if (!best) {
+      const cs = placed.filter(touch);
+      cs.forEach(o => { for (const dd of [0.3, 0.7, 1]) for (let s2 = 0; s2 < 16; s2++) { const an = s2 / 16 * Math.PI * 2, x = o.x + Math.cos(an) * (2 * r + dd), y = o.y + Math.sin(an) * (2 * r + dd), d = Math.hypot(x - p.x, y - p.y); if (d > budget + 0.001 || !free(x, y)) continue; if (d < bs) { bs = d; best = {x, y, k: -1}; } } });
+    }
+    if (!best) {
+      const tgt = E.reduce((m, e) => Math.hypot(e.x - p.x, e.y - p.y) < Math.hypot(m.x - p.x, m.y - p.y) ? e : m, E[0]), L = Math.hypot(tgt.x - p.x, tgt.y - p.y) || 1;
+      for (let st = Math.min(budget, L); st > 0.05; st -= 0.25) { const x = p.x + (tgt.x - p.x) / L * st, y = p.y + (tgt.y - p.y) / L * st; if (free(x, y)) { best = {x, y, k: -1}; break; } }
+    }
+    if (best) { if (Math.hypot(best.x - p.x, best.y - p.y) > 0.05) moved++; p.x = best.x; p.y = best.y; if (best.k >= 0) eng[best.k]++; }
+    placed.push(p);
+  }
+  skSetBases(u, P);
+  return moved;
+}
+function skPileOK(u) { return skBld(u) < 0 && !skBAP(u) && u.eng.every(id => { const e = skUnit(id); return !e || skBld(e) < 0; }); }
+function skPileAI(u) {
+  if (!skAlive(u) || !u.eng.length || !skPileOK(u)) return;
+  const n = skPileAuto(u, u.eng.map(skUnit).filter(Boolean), Infinity, null, true);
+  if (n) skLog(`${u.lbl} piles in: ${n} base${n > 1 ? "s" : ""} move${n > 1 ? "" : "s"} into contact or support.`, u.side);
+}
+function skPileFoes(u) { return u.eng.map(skUnit).filter(e => e && skAlive(e) && skBld(e) < 0); }
+function skPileSpot(u, i, p) {
+  const g = SK.g, q = skQ(u), B = skBasesAt(u, u.x, u.y), r = B[i].r, E = skPileFoes(u).flatMap(e => skBasesAt(e, e.x, e.y));
+  const O = g.units.filter(e => e.id !== u.id && skAlive(e) && e.x >= 0 && skBld(e) < 0).flatMap(e => skBasesAt(e, e.x, e.y));
+  const M = g.pileM && g.pileM.id === u.id ? g.pileM : null;
+  const imp = (x, y) => x < r || y < r || x > SK_W - r || y > SK_H - r || (!q.fly && g.ter.some(t => skTerFor(q, t) === "imp" && skIn(x, y, t)));
+  const free = (x, y) => !imp(x, y) && O.every(e => Math.hypot(x - e.x, y - e.y) - r - e.r >= -0.02) && B.every((o, j) => j === i || Math.hypot(x - o.x, y - o.y) - r - o.r >= -0.02);
+  const far = (x, y) => M ? Math.min(...M.ob.map(o => Math.hypot(x - o.x, y - o.y))) > M.bud + 0.01 : false;
+  let best = null, bd = 1e9, why = "No room for a base there: tap next to an enemy base";
+  E.forEach(e => {
+    const a0 = Math.atan2(p.y - e.y, p.x - e.x), d0 = r + e.r + 0.02;
+    for (let k = 0; k <= 16; k++) {
+      const an = a0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 24, x = e.x + Math.cos(an) * d0, y = e.y + Math.sin(an) * d0, d = Math.hypot(x - p.x, y - p.y);
+      if (d > 1.6 || d >= bd || !free(x, y)) continue;
+      if (far(x, y)) { why = `Too far: each base can move up to ${M.bud}" from where the unit started its Sprint`; continue; }
+      best = {x, y}; bd = d;
+    }
+  });
+  if (best) return Object.assign({ok: true}, best);
+  const ct = B.filter((o, j) => j !== i && E.some(e => Math.hypot(o.x - e.x, o.y - e.y) - o.r - e.r <= 0.12));
+  if (free(p.x, p.y) && E.every(e => Math.hypot(p.x - e.x, p.y - e.y) - r - e.r >= -0.02) && ct.some(o => Math.hypot(p.x - o.x, p.y - o.y) - r - o.r <= 1.01)) {
+    if (far(p.x, p.y)) return {ok: false, why: `Too far: each base can move up to ${M.bud}" from where the unit started its Sprint`};
+    return {ok: true, x: p.x, y: p.y, sup: true};
+  }
+  return {ok: false, why};
+}
+function skPileView(off) {
+  const g = SK.g;
+  if (off) { SK.view = SK.pileV0 || null; SK.pileV0 = undefined; return; }
+  const u = skUnit(g.pile[0]);
+  if (!u) return;
+  if (SK.pileV0 === undefined) SK.pileV0 = SK.view;
+  const P = [u, ...skPileFoes(u)].flatMap(e => skBasesAt(e, e.x, e.y)), W0 = SK_W + 1, H0 = SK_H + 1;
+  const x0 = Math.min(...P.map(b => b.x - b.r)) - 4, x1 = Math.max(...P.map(b => b.x + b.r)) + 4, y0 = Math.min(...P.map(b => b.y - b.r)) - 4, y1 = Math.max(...P.map(b => b.y + b.r)) + 4;
+  const w = Math.min(W0, Math.max(16, x1 - x0, (y1 - y0) * W0 / H0)), h = w * H0 / W0;
+  SK.view = w >= W0 - 0.01 ? null : skClampView({x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h});
+  g.pileS = {id: u.id, x: u.x, y: u.y, bp: skBp(u).map(o => o.slice()), fm: u.fm};
+}
+function skPileDone() {
+  const g = SK.g, u = skUnit(g.pile[0]), M = g.pileM;
+  if (u && M && M.id === u.id && skAlive(u)) {
+    const t = skUnit(M.t), T = t ? skBasesAt(t, t.x, t.y) : [];
+    if (t && skAlive(t) && !skBasesAt(u, u.x, u.y).some(b => T.some(e => Math.hypot(b.x - e.x, b.y - e.y) - b.r - e.r <= 0.12))) { toast(`At least one base must stay in contact with ${t.lbl}`); return; }
+  }
+  if (u && skAlive(u)) skLog(M && M.id === u.id ? `${u.lbl} places its assaulting bases.` : `${u.lbl} piles in.`, 0);
+  g.pile.shift(); SK.pb = null; SK.pv = null; g.pileS = null;
+  if (M && (!u || M.id === u.id)) g.pileM = null;
+  if (g.pile.length) { skPileView(); skSave(); skRender(); return; }
+  (g.pileAI || []).forEach(id => skPileAI(skUnit(id))); g.pileAI = [];
+  skPileView(true);
+  if ((g.consol || []).length) { g.step = "consol"; skSave(); skRender(); return; }
+  skConsolDone();
+}
+function skPileAutoBtn() {
+  const g = SK.g, u = skUnit(g.pile[0]), M = g.pileM && g.pileM.id === u.id ? g.pileM : null;
+  if (M) { const t = skUnit(M.t); if (t && skAlive(t)) skPileAuto(u, [t], M.bud, M.ob.slice(0, u.bases).concat(skBasesAt(u, u.x, u.y).slice(M.ob.length)), false); }
+  else skPileAuto(u, skPileFoes(u), Infinity, null, true);
+  SK.pb = null; skSave(); skRender();
+}
+function skPileReset() {
+  const g = SK.g, s0 = g.pileS, u = s0 && skUnit(s0.id);
+  if (!u) return;
+  u.x = s0.x; u.y = s0.y; u.bp = s0.bp.map(o => o.slice()); u.fm = s0.fm; SK.pb = null; skRender();
+}
+function skPileHtml(panel) {
+  const g = SK.g, u = skUnit(g.pile[0]);
+  if (!u) return "";
+  const M = g.pileM && g.pileM.id === u.id, inb = skInB(u), out = inb.filter(v => v < 2).length;
+  const t = M ? skUnit(g.pileM.t) : null;
+  const msg = M ? `${esc(u.lbl)} has assaulted ${esc(t ? t.lbl : "the enemy")}. Its bases were placed by the rulebook (unengaged enemy bases first). Tap a base, then tap next to an enemy base to move it (it snaps into contact), up to ${g.pileM.bud}" from where it started.` : `Pile in: ${esc(u.lbl)} has ${out} base${out === 1 ? "" : "s"} not touching the enemy (yellow rings). Tap one, then tap next to an enemy base and it snaps into contact. No distance limit. A base with no room can go within 1" of a friendly base in contact (support).`;
+  const btn = `<button class="tbtn" data-sk="pileauto">Auto ${M ? "place" : "pile-in"}</button><button class="tbtn" data-sk="pilereset">Undo</button><button class="tbtn primary" data-sk="pilego">✓ Done</button>`;
+  return panel ? `<h3>${M ? "Place your assault" : "Pile in"}</h3><p>${msg}</p>${skUnitCard(u)}<p>${btn}</p>` : `<b class="sk-flbl">${M ? "Place your assault" : "Pile in"}: ${SK.pb != null ? "now tap where the base goes" : "tap a base to move"}</b>${btn}`;
+}
+function skSetBases(u, P) {
+  const cx = P.reduce((a, p) => a + p.x, 0) / P.length, cy = P.reduce((a, p) => a + p.y, 0) / P.length;
+  u.x = cx; u.y = cy; u.bp = P.map(p => [p.x - cx, p.y - cy]); u.fm = P.length > 1 ? "free" : u.fm; u.bp0 = null;
+}
 function skBasesAt(u, x, y) { const r = skBaseR(u); return skBp(u).map(o => ({x: x + o[0], y: y + o[1], r})); }
 function skR0(u) { const r = skBaseR(u); return r + Math.max(0, ...skBp(u).map(o => Math.hypot(o[0], o[1]))); }
-function skExact(u) { return u.fm === "line" || u.fm === "col"; }
+function skExact(u) { return u.fm === "line" || u.fm === "col" || u.fm === "free"; }
 function skBBD(A, ax, ay, B, bx, by) {
   const a = skBasesAt(A, ax, ay), b = skBasesAt(B, bx, by);
   let m = 1e9;
@@ -6226,7 +6349,13 @@ function skComponent(u) {
   return out;
 }
 
+function skInB(u) {
+  const g = SK.g, P = skBasesAt(u, u.x, u.y), E = u.eng.map(skUnit).filter(e => e && skAlive(e) && skBld(e) < 0).flatMap(e => skBasesAt(e, e.x, e.y));
+  const c = P.map(p => E.some(e => Math.hypot(p.x - e.x, p.y - e.y) - p.r - e.r <= 0.12));
+  return P.map((p, i) => c[i] ? 2 : P.some((o, j) => c[j] && Math.hypot(p.x - o.x, p.y - o.y) - p.r - o.r <= 1.01) ? 1 : 0);
+}
 function skFightB(a, t) {
+  if (a.eng.includes(t.id) && skBld(a) < 0 && skBld(t) < 0 && !skBAP(a)) { const n = skInB(a).filter(v => v > 0).length; if (n) return n; }
   const da = skQ(a).d, slots = Math.max(1, Math.floor(2 * Math.PI * (skR(t) + da / 2) / da));
   return Math.min(a.bases, slots * 2);
 }
@@ -6401,7 +6530,7 @@ function skFight(starter) {
   });
   SK.rqSum = {t: `Assault: ${comp.filter(u => u.side === starter.side).map(u => u.lbl).join(", ")} vs ${comp.filter(u => u.side !== starter.side).map(u => u.lbl).join(", ")}`, s: res.split(". ")[0]};
   skLog(`Assault: ${parts.join(". ")}. ${res}.`, starter.side);
-  const consol = [];
+  const consol = [], pl = [];
   comp.forEach(u => {
     if (!skAlive(u)) return;
     u.eng.slice().forEach(id => {
@@ -6425,7 +6554,8 @@ function skFight(starter) {
     if (!skAlive(u)) return;
     u.tok = u.tok.filter(x => x !== "C" && x !== "C1");
     if (!g.fought.includes(u.id)) g.fought.push(u.id);
-    if (u.eng.length) {
+    if (u.eng.length && skPileOK(u)) { if (skInB(u).some(v => v < 2)) pl.push(u); }
+    else if (u.eng.length) {
       u.eng.forEach(id => {
         const e = skUnit(id);
         const gap = Math.hypot(u.x - e.x, u.y - e.y) - skR(u) - skR(e);
@@ -6451,6 +6581,10 @@ function skFight(starter) {
       if (sum) SK.rqSum = sum;
     }
   });
+  const mineP = pl.filter(u => u.side === 0 && !g.auto && skAlive(u) && u.eng.length), aiP = pl.filter(u => !mineP.includes(u));
+  g.pile = mineP.map(u => u.id); g.pileM = null; g.pileAI = [];
+  if (mineP.length && g.init === 0) g.pileAI = aiP.map(u => u.id);
+  else aiP.forEach(skPileAI);
   g.fx = [{k: "melee", x1: starter.x, y1: starter.y, s: starter.side}];
   skWipeCheck();
   return consol;
@@ -6785,7 +6919,7 @@ function skNew(pl, ol) {
   SK.cache = {}; SK.seen = null; SK.view = null;
   const g = {v: 1, round: 0, phase: "deploy", step: "", turn: 0, init: 0, prevInit: -1, first: 0, cp: [0, 0], vp: [0, 0], lost: [0, 0],
     fids: [pl.faction, ol.faction], names: [pl.name, ol.name], units: [], ter: [], obj: [], log: [], fx: [], fought: [], acts: [0, 0], kgArm: false, kgUsed: false,
-    fo: [true, true], ai: [1, SK.setup && SK.setup.lvl === 0 ? 0 : 1], actN: 0, soAt: [-1, -1], soArm: null, wiped: null, consol: [], after: -1, endInfo: null, ptok: {}, last6: null, fast: false};
+    fo: [true, true], ai: [1, SK.setup && SK.setup.lvl === 0 ? 0 : 1], actN: 0, soAt: [-1, -1], soArm: null, wiped: null, consol: [], pile: [], pileAI: [], pileM: null, after: -1, endInfo: null, ptok: {}, last6: null, fast: false};
   g.strat = [JSON.parse(JSON.stringify(pl.strat || {})), JSON.parse(JSON.stringify(ol.strat || {}))]; g.stU = [{}, {}];
   SK.g = g;
   skScenario();
@@ -7063,7 +7197,7 @@ function skPhaseDone0() {
     while ((u = g.units.find(x => skAlive(x) && x.eng.length && !g.fought.includes(x.id)))) {
       const c = skFight(u);
       c.filter(x => x.side === 1).forEach(skAIConsol);
-      if (c.some(x => x.side === 0)) { g.consol = c.filter(x => x.side === 0).map(x => x.id); g.step = "consol"; g.after = -2; skSave(); skRender(); SK.rq = []; return; }
+      if (c.some(x => x.side === 0) || (g.pile || []).length) { g.consol = c.filter(x => x.side === 0).map(x => x.id); g.step = (g.pile || []).length ? "pile" : "consol"; if (g.step === "pile") skPileView(); g.after = -2; skSave(); skRender(); SK.rq = []; return; }
       if (skPending(u.side, () => skPhaseDone())) return;
     }
     return skEndPhase();
@@ -7119,7 +7253,7 @@ function skAfter2(side) {
   const g = SK.g;
   g.acts[side]++;
   SK.sel = null; SK.pv = null;
-  if (g.step === "consol" || g.step === "msold" || g.step === "disemb") { g.after = side; if (g.step === "msold") SK.sel = g.msId; if (g.step === "disemb") SK.sel = (skPax(skUnit(g.disT)).find(skPaxReady) || {}).id || null; skSave(); skRender(); return; }
+  if (g.step === "consol" || g.step === "pile" || g.step === "msold" || g.step === "disemb") { g.after = side; if (g.step === "msold") SK.sel = g.msId; if (g.step === "disemb") SK.sel = (skPax(skUnit(g.disT)).find(skPaxReady) || {}).id || null; skSave(); skRender(); return; }
   g.actN = (g.actN || 0) + 1; g.actU = null; g.soArm = null;
   const other = 1 - side;
   const es = skElig(side).length, eo = skElig(other).length;
@@ -7695,7 +7829,9 @@ function skDoAssault(u, t, spot, o = {}) {
   g.soArm = null;
   const used = arm && ["unnaturalsprinters", "auraofterror", "burrowingattack", "narcoticfrenzy"].includes(arm) && skSOPay(u.side, arm, u) ? arm : null;
   if (!t.pin && !t.eng.length && skSOAsk(t.side, "vibroshield", t, `${u.p.n} declares a Sprint to assault ${t.p.n}`, skMeleeEV(u, t) >= 1)) (u.so = u.so || {})["vib:" + t.id] = g.round;
+  const ob = skBasesAt(u, ox, oy);
   u.x = spot.x; u.y = spot.y;
+  if (skBld(t) < 0 && skBld(u) < 0 && !spot.c.sec && u.bases > 1) skPileAuto(u, [t], (qu.spr || qu.adv || 6) + (used === "unnaturalsprinters" ? 3 : 0) + (used === "narcoticfrenzy" ? qu.adv : 0), ob, false);
   const tB = skBld(t) >= 0, hind = (spot.c.diff && used !== "burrowingattack") || tB;
   u.tok = [hind ? "C1" : "C"];
   if (tB && skDemAL(u).length && skAsk(u.side, {t: "Attack the building?", q: `${u.lbl} can put all its assault attacks into the building ${t.lbl} occupies instead of the unit (+1 to hit; if a Demolisher attack hits, one die needing ${9 - Math.max(...skDemAL(u).map(l => l.ap))}+ collapses it and destroys ${t.lbl})`, cost: 0, yes: "Attack the building", ai: Math.max(...skDemAL(u).map(l => l.ap)) >= 2})) { u.atkB = skBld(t); skLog(`${u.lbl} will attack the building instead of ${t.lbl}.`, u.side); }
@@ -7718,6 +7854,10 @@ function skDoAssault(u, t, spot, o = {}) {
   else {
     const keep = qt.sh ? !qu.sh : (qt.vws && !qu.vws);
     if (!keep) t.tok = t.tok.map(x => (x === "S" || x === "A") ? "C" : x).filter((x, i, a) => a.indexOf(x) === i);
+  }
+  if (!o.free && u.side === 0 && !g.auto && skAlive(u) && skAlive(t) && u.eng.includes(t.id) && skPileOK(u) && u.bases > 1 && !spot.c.sec) {
+    g.pile = [u.id]; g.pileAI = []; g.pileM = {id: u.id, t: t.id, ob: ob.map(b => ({x: b.x, y: b.y})), bud: (qu.spr || qu.adv || 6) + (used === "unnaturalsprinters" ? 3 : 0) + (used === "narcoticfrenzy" ? qu.adv : 0)};
+    g.step = "pile"; skPileView();
   }
   if (!o.free) skAfter(u.side);
 }
@@ -7825,6 +7965,7 @@ function skDoFight(u) {
   c.filter(x => x.side === 1).forEach(skAIConsol);
   const mine = c.filter(x => x.side === 0);
   if (mine.length) { g.consol = mine.map(x => x.id); g.step = "consol"; }
+  if ((g.pile || []).length) { g.step = "pile"; skPileView(); }
   skAfter(u.side);
 }
 
@@ -8420,6 +8561,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.89", "16 Dec 2026", "Real bases, part 3: assaults. Charging bases move one by one into contact (unengaged enemy bases first), and contact and support are worked out from where the bases really are. After your charge the map zooms in so you can move any base (tap it, then tap next to an enemy base and it snaps into contact), or Auto place. After each fight still going, the map zooms in again for the pile-in: tap each base with a yellow ring and put it in contact, or use Auto pile-in. The AI piles in by itself, after you when you have the Initiative."],
   ["1.88", "16 Dec 2026", "Real bases, part 2: line of sight is checked base by base. Only your bases that can see and reach the target fire, only target bases in sight and range can be removed (green rings on the map when you aim, red dashed when they can't be hit), cover follows the rulebook majority rule, and Blast templates land on the real bases (extra templates edge to edge, scattering with the Targeting Die)."],
   ["1.87", "16 Dec 2026", "Fight On! and other Command Point questions now pop up inside the dice roller, with your CP left and how many dice you can re-roll. The Scout step only waits for you when one of your units on the table can make a Scout move."],
   ["1.86", "16 Dec 2026", "Real bases, part 1: every base sits at its real size and place on the map. Units can take a Group, Line or Column formation (and turn it) when deploying or moving; no base may move further than the unit's move. Bases in a line or column measure ranges, the 1\" rule and objectives from each base. Casualties are taken from the outside of the unit so it stays in coherency."],
@@ -8458,7 +8600,7 @@ const SK_UPDATES = [
   ["1.47", "14 Dec 2026", "Play against the AI: first version with a basic AI."]
 ];
 const SK_PLANNED = [
-  "Real bases 3: assaults zoom in and you pile in base by base; contact and support from real base positions."
+  "Nothing queued: tell me what to add next."
 ];
 
 function skMenuHtml() {
@@ -8614,6 +8756,7 @@ function skSimGame(pl, ol, lvl) {
     if (g.phase === "end") { skStartRound(); tok(); continue; }
     if (g.phase === "tokens") { skReveal(); continue; }
     if (g.step === "order") { skSetFirst(Math.random() < .5 ? 0 : 1); continue; }
+    if (g.step === "pile") { g.pile.forEach(id => skPileAI(skUnit(id))); g.pile = [g.pile[0]]; g.pileM = null; skPileDone(); continue; }
     if (g.step === "consol") { g.consol = []; skConsolDone(); continue; }
     skAIStep(g.turn);
   }
@@ -8915,6 +9058,8 @@ function skPanelHtml() {
     } else if (g.step === "disemb") {
       const pu = sel && skHeld(sel) ? sel : null;
       body = `<h3>Free disembark</h3><p>${skDisHtml()}</p>${pu ? skUnitCard(pu) : ""}${SK.pv && SK.pv.x != null ? (SK.pv.ok ? `<p><button class="tbtn primary" data-sk="disgo">${skGoLbl(pu, SK.pv)}</button></p>` : `<p class="sk-why">${esc(SK.pv.why)}</p>`) : ""}<p class="sk-muted">Rulebook: after its transport moves, the unit inside may disembark at once for free, using its Action token. If it stays aboard it keeps the token and can still disembark in a later activation this round.</p>`;
+    } else if (g.step === "pile") {
+      body = skPileHtml(true);
     } else if (g.step === "consol") {
       const cu = skUnit(g.consol[0]);
       body = `<h3>Consolidate</h3><p>${esc(cu.lbl)} won its fight and is free. Tap the board to move it up to 3", or skip.</p>${skUnitCard(cu)}<p>${SK.pv && SK.pv.ok ? `<button class="tbtn primary" data-sk="consolgo">Move here</button> ` : ""}<button class="tbtn" data-sk="consolskip">Stay</button></p>${SK.pv && !SK.pv.ok ? `<p class="sk-why">${esc(SK.pv.why)}</p>` : ""}`;
@@ -9182,7 +9327,7 @@ function skSvg() {
   if (g.phase === "objs" && SK.pv && SK.pv.x != null) out.push(`<circle cx="${SK.pv.x}" cy="${SK.pv.y}" r="3" class="sk-objr ${SK.pv.ok ? "pvok" : "pvno"}"/>`);
   const sel = SK.sel ? skUnit(SK.sel) : null;
   const rngFor = (u, cls) => {
-    if (!u || !skAlive(u) || u.x < 0 || g.phase === "deploy") return;
+    if (!u || !skAlive(u) || u.x < 0 || g.phase === "deploy" || g.step === "pile") return;
     const q = skQ(u), R = skR(u), lab = (r, t, c) => { let y = u.y - r - 0.25; if (y < 1.2) y = u.y + r + 1.4 <= SK_H - 0.3 ? u.y + r + 1.4 : 1.2 + labs.length * 1.6; labs.push(`<text x="${Math.max(5, Math.min(SK_W - 5, u.x)).toFixed(2)}" y="${y.toFixed(2)}" class="sk-rlbl ${c}">${t}</text>`); };
     if (q.maxR) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.maxR + R}" class="sk-rng fire ${cls}" clip-path="url(#skClip)"/>`); lab(q.maxR + R, `Range ${q.maxR}"`, "fire"); }
     if (q.spr) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.spr + R}" class="sk-rng sp ${cls}" clip-path="url(#skClip)"/>`); lab(q.spr + R, `Sprint ${q.spr}"`, "sp"); }
@@ -9236,7 +9381,9 @@ function skSvg() {
     pos.forEach(([x, y]) => out.push(`<circle cx="${(+x + br * .18).toFixed(2)}" cy="${(+y + br * .24).toFixed(2)}" r="${br}" class="sk-bsh"/>`));
     pos.forEach(([x, y]) => out.push(`<circle cx="${x}" cy="${y}" r="${br}" fill="${fc}" class="sk-base"/><circle cx="${x}" cy="${y}" r="${br}" class="sk-shine"/><use href="#${gl}" class="sk-gl" transform="translate(${x} ${y}) scale(${(br * .86).toFixed(3)}) rotate(${rot})"/>`));
     const rings = st.t.length ? st.t : [""];
-    if (skExact(u) && skBld(u) < 0) pos.forEach(([x, y]) => out.push(`<circle cx="${x}" cy="${y}" r="${(q.d / 2 + 0.22).toFixed(2)}" class="sk-halo k${rings[0] ? rings[0][0] : "N"}"/>`));
+    const pz = g.step === "pile" && (g.pile[0] === u.id || (skUnit(g.pile[0]) || {eng: []}).eng.includes(u.id));
+    if (pz && g.pile[0] === u.id) {}
+    else if (skExact(u) && skBld(u) < 0) pos.forEach(([x, y]) => out.push(`<circle cx="${x}" cy="${y}" r="${(q.d / 2 + 0.22).toFixed(2)}" class="sk-halo k${rings[0] ? rings[0][0] : "N"}"/>`));
     else rings.forEach((t, i) => out.push(`<circle cx="${u.x}" cy="${u.y}" r="${(R + 0.3 + i * 0.42).toFixed(2)}" class="sk-halo k${t ? t[0] : "N"}"/>`));
     const exd = skExact(u) && skBld(u) < 0, hr = q.d / 2 + 0.22, bb = exd ? [Math.min(...pos.map(p => +p[0])) - hr, Math.min(...pos.map(p => +p[1])) - hr, Math.max(...pos.map(p => +p[0])) + hr, Math.max(...pos.map(p => +p[1])) + hr] : null;
     if (isSel && exd) {
@@ -9256,8 +9403,9 @@ function skSvg() {
     out.push(`<rect x="${(cx - w / 2).toFixed(2)}" y="${(cy - h / 2).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="${(f * 0.3).toFixed(2)}" class="sk-pill"/>`);
     out.push(`<text x="${cx.toFixed(2)}" y="${(cy + f * 0.36).toFixed(2)}" class="sk-lbl" style="font-size:${f.toFixed(2)}px">${esc(u.lbl)}${sub ? `<tspan class="sk-tk" dx="${(f * 0.35).toFixed(2)}" style="font-size:${(f * 0.78).toFixed(2)}px">${esc(sub)}</tspan>` : ""}</text>`);
     const bf = Math.max(0.7, Math.min(0.9, R * 0.45)), tp = exd ? pos.reduce((m, p) => (+p[1] - +p[0] * 0.3 < +m[1] - +m[0] * 0.3 ? p : m)) : null, bx = exd ? +tp[0] + hr * 0.8 : u.x + (R + 0.15) * 0.74, by = exd ? +tp[1] - hr * 0.8 : u.y - (R + 0.15) * 0.74;
-    out.push(`<circle cx="${bx.toFixed(2)}" cy="${by.toFixed(2)}" r="${(bf * 0.74).toFixed(2)}" class="sk-bcnt"/><text x="${bx.toFixed(2)}" y="${(by + bf * 0.34).toFixed(2)}" class="sk-bcntt" style="font-size:${(bf * 0.95).toFixed(2)}px">${u.bases}</text>`);
+    if (!pz) out.push(`<circle cx="${bx.toFixed(2)}" cy="${by.toFixed(2)}" r="${(bf * 0.74).toFixed(2)}" class="sk-bcnt"/><text x="${bx.toFixed(2)}" y="${(by + bf * 0.34).toFixed(2)}" class="sk-bcntt" style="font-size:${(bf * 0.95).toFixed(2)}px">${u.bases}</text>`);
     if (skPax(u).length) out.push(`<text x="${u.x}" y="${(cy > u.y ? cy + h / 2 + 0.9 : yB + 1.1).toFixed(2)}" class="sk-pax">▣ ${esc(skPax(u).map(x => x.lbl).join(" "))}</text>`);
+    if (g.step === "pile" && g.pile[0] === u.id) { const inb = skInB(u), asl = g.pileM && g.pileM.id === u.id; pos.forEach(([x, y], j) => out.push(`<circle cx="${x}" cy="${y}" r="${(q.d / 2 + 0.2).toFixed(2)}" class="sk-pileb${SK.pb === j ? " on" : inb[j] === 2 ? " in" : asl ? " mv" : ""}"/>`)); }
     if (isInfo && !isSel) out.push(`<circle cx="${u.x}" cy="${u.y}" r="${(R + 0.3 + rings.length * 0.42).toFixed(2)}" class="sk-info"/>`);
     out.push(`</g>`);
   });
@@ -9375,6 +9523,7 @@ function skFloatSpec() {
   if (g.step === "cunning") return {x: sel ? sel.x : SK_W / 2, y: sel ? sel.y : SK_H / 2 - 4, r: sel ? skR(sel) : 0, h: skCunHtml()};
   if (g.step === "order") return {x: SK_W / 2, y: SK_H / 2 - 3, r: 0, h: `<b class="sk-flbl">You have the Initiative in the ${esc(skPhN(g.phase))}</b><button class="tbtn primary" data-sk="first">Go first</button><button class="tbtn" data-sk="second">Go second</button>`};
   if (g.step === "msold") { const mu = skUnit(g.msId); return pv && pv.x != null ? {x: pv.x, y: pv.y, r: skR(mu), h: pv.ok ? `<button class="tbtn primary" data-sk="msgo">✓ Advance here (1 CP)</button><button class="tbtn" data-sk="msno">No</button><button class="tbtn" data-sk="unpv">✕</button>` : `<span class="sk-fwhy">${esc(pv.why)}</span><button class="tbtn" data-sk="unpv">✕</button>`} : {x: mu.x, y: mu.y > SK_H / 2 ? SK_H - 0.5 : 0.5, r: 0, h: skMSHtml()}; }
+  if (g.step === "pile") { const pu = skUnit(g.pile[0]); if (pu) { const B = skBasesAt(pu, pu.x, pu.y), y0 = Math.min(...B.map(b => b.y - b.r)) - 0.3, y1 = Math.max(...B.map(b => b.y + b.r)) + 2; return {x: pu.x, y: (y0 + y1) / 2, r: (y1 - y0) / 2, edge: 1, h: skPileHtml(false)}; } }
   if (g.step === "consol" && pv && pv.x != null) return {x: pv.x, y: pv.y, r: skR(skUnit(g.consol[0])), h: pv.ok ? `<button class="tbtn primary" data-sk="consolgo">✓ Move here</button><button class="tbtn" data-sk="unpv">✕</button>` : `<span class="sk-fwhy">${esc(pv.why)}</span><button class="tbtn" data-sk="unpv">✕</button>`};
   if (g.phase === "deploy" && sel && pv && pv.x != null) return {x: pv.x, y: pv.y, r: skR(sel), h: pv.ok ? `${skFormBtns(sel)}<button class="tbtn primary" data-sk="place">✓ Place ${esc(sel.lbl)} here</button><button class="tbtn" data-sk="unpv">✕</button>` : `<span class="sk-fwhy">${esc(pv.why)}</span><button class="tbtn" data-sk="unpv">✕</button>`};
   if (g.phase === "tokens" && sel && sel.side === 0 && skAlive(sel)) {
@@ -9466,8 +9615,9 @@ function skFloat() {
   const w = d.offsetWidth, h = d.offsetHeight;
   let left = Math.max(board.scrollLeft + 4, Math.min(px - w / 2, board.scrollLeft + board.clientWidth - w - 4));
   let top = py + 6;
-  const svgBottom = m.d * 48.5 + m.f - br.top + board.scrollTop;
-  if (top + h > svgBottom) top = m.d * (f.y - f.r) + m.f - br.top + board.scrollTop - h - 6;
+  const svgBottom = Math.min(m.d * 48.5 + m.f - br.top + board.scrollTop, board.scrollTop + board.clientHeight);
+  if (f.edge) { const pyc = m.d * f.y + m.f - br.top + board.scrollTop; top = pyc > board.scrollTop + board.clientHeight / 2 ? board.scrollTop + 8 : svgBottom - h - 8; }
+  else if (top + h > svgBottom) top = m.d * (f.y - f.r) + m.f - br.top + board.scrollTop - h - 6;
   d.style.left = left + "px";
   d.style.top = Math.max(board.scrollTop + 2, top) + "px";
 }
@@ -9555,6 +9705,19 @@ function skBoardClick(ev) {
     if (sel && skHeld(sel) && sel.in === g.disT) SK.pv = skHeldPV(sel, hit && hit.side !== sel.side ? hit : null, p);
     else if (hit) SK.info = hit.id;
     skRender();
+    return;
+  }
+  if (g.step === "pile") {
+    const u = skUnit(g.pile[0]);
+    if (!u) return;
+    SK.sel = u.id;
+    const B = skBasesAt(u, u.x, u.y), inb = skInB(u), asl = g.pileM && g.pileM.id === u.id;
+    const bi = B.findIndex(b => Math.hypot(p.x - b.x, p.y - b.y) <= b.r + 0.15);
+    if (bi >= 0) { if (!asl && inb[bi] === 2) toast("That base is already in contact: pick one with a yellow ring"); else SK.pb = SK.pb === bi ? null : bi; skRender(); return; }
+    if (SK.pb == null) { if (hit) SK.info = hit.id; toast("Tap one of your bases first"); skRender(); return; }
+    const r = skPileSpot(u, SK.pb, p);
+    if (!r.ok) { toast(r.why); return; }
+    B[SK.pb].x = r.x; B[SK.pb].y = r.y; skSetBases(u, B); SK.pb = null; skRender();
     return;
   }
   if (g.step === "consol") {
@@ -9702,6 +9865,9 @@ function skClick(ev) {
   if (a === "bompt" && SK.pv && SK.pv.bombPt && sel && skBombOK(sel)) { const id = sel.id, x = SK.pv.x, y = SK.pv.y; SK.pv = null; SK.bombAim = null; skRun(() => skBombPt(skUnit(id), x, y)); return; }
   if (a === "unpv") { SK.pv = null; skRender(); return; }
   if (a === "consolgo" && SK.pv && SK.pv.ok) { const cu = skUnit(g.consol[0]); skLog(SK.pv.enter != null ? `${cu.lbl} consolidates into the building.` : `${cu.lbl} consolidates ${SK.pv.d.toFixed(1)}".`, 0); cu.x = SK.pv.x; cu.y = SK.pv.y; }
+  if (a === "pileauto") { skPileAutoBtn(); return; }
+  if (a === "pilereset") { skPileReset(); return; }
+  if (a === "pilego") { skPileDone(); return; }
   if (a === "consolgo" || a === "consolskip") { g.consol.shift(); SK.pv = null; SK.sel = null; if (!g.consol.length) skConsolDone(); else { skSave(); skRender(); } return; }
   if (a === "passall" && g.turn === 0 && g.phase === "shoot") { g.autopass = g.round + ":shoot"; skAutoPass(); return; }
   if (!sel || g.turn !== 0) return;
@@ -9758,7 +9924,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.88", shown = false, last = 0;
+  var cur = "1.89", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
