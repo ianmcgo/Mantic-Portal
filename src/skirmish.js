@@ -1482,6 +1482,45 @@ function skNew(pl, ol) {
 function skSave() { if (SK.nosave) return; try { localStorage.setItem(SK_LS, JSON.stringify(SK.g)); } catch (e) {} }
 function skLoadSaved() { try { const g = JSON.parse(localStorage.getItem(SK_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
+function skFixLoaded(g) {
+  if (g.phase === "combat") g.phase = "shoot";
+  if (!g.soAt) { g.soAt = [-1, -1]; g.actN = 0; }
+  return g;
+}
+
+function skExport() {
+  const g = SK.g;
+  if (!g) return;
+  const data = {kind: "mantic-portal-play-ai", savedAt: new Date().toISOString(), game: g};
+  const slug = t => String(t).replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(0, 30);
+  const name = `warpath-match-${slug(g.names[0])}-vs-${slug(g.names[1])}-${g.phase === "over" ? "final" : "round-" + g.round}.json`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: "application/json"}));
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  skLog(`Match saved to ${name}.`, 0);
+  skSave(); skRender();
+  toast("Match saved as " + name);
+}
+
+function skImport(file) {
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    let g = null;
+    try { const d = JSON.parse(rd.result); g = d && d.kind === "mantic-portal-play-ai" ? d.game : d; } catch (e) {}
+    if (!g || g.v !== 1 || !Array.isArray(g.units) || !Array.isArray(g.names) || !g.fids || g.fids.some(f => !FAC[f])) { toast("That file is not a saved Play AI match"); return; }
+    clearTimeout(SK.timer);
+    SK.run = null; SK.rq = []; SK.rqSum = null; SK.sel = null; SK.pv = null; SK.meas = null; SK.saved = null;
+    SK.g = skFixLoaded(g); SK.cache = {};
+    skLog(`Match loaded from ${file.name}.`, 0);
+    toast("Match loaded");
+    skKick();
+  };
+  rd.readAsText(file);
+}
+
 function skCmdDice(side) {
   const g = SK.g;
   const dice = ["Black", "Black", "Black"];
@@ -2821,7 +2860,7 @@ function skFlagHtml(l, who) {
 
 function skSetupHtml() {
   const ls = skLists();
-  if (!ls.length) return `<div class="sk-setup"><h2>Play against the AI</h2><p>Build and save an Epic Warpath list first. Then come back here to pick it and an opponent list.</p><p><button class="tbtn" data-sk="close">Back to the builder</button></p></div>`;
+  if (!ls.length) return `<div class="sk-setup"><h2>Play against the AI</h2><p>Build and save an Epic Warpath list first. Then come back here to pick it and an opponent list.</p><p><button class="tbtn" data-sk="mload">📂 Load a saved match</button> <button class="tbtn" data-sk="close">Back to the builder</button></p></div>`;
   if (!ls.some(l => l.id === SK.setup.p)) SK.setup.p = (typeof cur !== "undefined" && cur && ls.some(l => l.id === cur.id)) ? cur.id : ls[0].id;
   if (!ls.some(l => l.id === SK.setup.o)) SK.setup.o = (ls.find(l => l.id !== SK.setup.p) || ls[0]).id;
   const opt = id => ls.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(FAC[l.faction].n)} · ${skListPts(l)} pts</option>`).join("");
@@ -2833,7 +2872,7 @@ function skSetupHtml() {
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: Round ${sv.round || 0}, ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-sk="resume">Resume</button> <button class="tbtn" data-sk="discard">Discard</button></div>` : ""}
     <div class="sk-pick"><label>Your list<select id="skP">${opt(SK.setup.p)}</select></label><label>AI opponent's list<select id="skO">${opt(SK.setup.o)}</select></label>${[["dz", "Deployment"], ["ob", "Objectives"], ["sc", "Scoring"], ["rs", "Reserves"]].map(([k, lab]) => `<label>${lab}<select data-skscn="${k}"><option value="r" ${SK.setup[k] == null || SK.setup[k] === "r" ? "selected" : ""}>Roll a D8</option>${SK_SCN[k].map((t, i) => `<option value="${i + 1}" ${String(SK.setup[k]) === String(i + 1) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`).join("")}<label>AI skill<select id="skL"><option value="1" ${SK.setup.lvl === 0 ? "" : "selected"}>Tactical (smarter)</option><option value="0" ${SK.setup.lvl === 0 ? "selected" : ""}>Basic</option></select></label></div>
     <p class="sk-muted">You can pick the same list for both sides for a mirror match.</p>
-    <p><button class="tbtn primary sk-big" data-sk="start">Set up the battle</button> <button class="tbtn" data-sk="close">Back to the builder</button></p>
+    <p><button class="tbtn primary sk-big" data-sk="start">Set up the battle</button> <button class="tbtn" data-sk="mload">📂 Load a saved match</button> <button class="tbtn" data-sk="close">Back to the builder</button></p>
     <h3>Win-rate simulator</h3>
     <p class="sk-muted">Plays many quick games with the AI running both lists, using the scenario and AI skill picked above (a table on "Roll a D8" is rolled again for every game). The lists swap sides every game, so neither gets the same side every time. Nothing is shown on the board and your saved game is not touched.</p>
     <div class="sk-pick"><label>Games<select id="skSimN">${[20, 50, 100, 200].map(n => `<option value="${n}" ${(SK.simN || 50) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
@@ -3354,9 +3393,9 @@ function skRender() {
   const title = g ? (g.phase === "deploy" ? "Deployment" : g.phase === "objs" ? "Objectives" : g.phase === "scout" ? "Scout moves" : g.phase === "over" ? "Game over" : `Round ${g.round} · ${skPhN(g.phase)}`) : "Play against the AI";
   const scroll = el.querySelector(".sk-panel") ? el.querySelector(".sk-panel").scrollTop : 0;
   const head = g ? `<div class="sk-phead"><b class="sk-title">⚔ ${esc(title)}</b><span class="sk-vs"><i class="s0">${esc(g.names[0])}</i> vs <i class="s1">${esc(g.names[1])}</i></span></div>` : "";
-  const foot = `<div class="sk-pfoot"><button class="tbtn sk-exit" data-sk="close">⏏ Exit to builder</button>${g ? `<span class="sk-muted">The game is saved: Resume it from Play AI.</span>` : ""}</div>`;
+  const foot = `<div class="sk-pfoot"><button class="tbtn" data-sk="msave">💾 Save match</button><button class="tbtn" data-sk="mload">📂 Load match</button><button class="tbtn sk-exit" data-sk="close">⏏ Exit to builder</button><span class="sk-muted">Save match downloads the game as a .json file; Load match opens one and carries on. The game in progress is also kept in this browser: Resume it from Play AI.</span></div>`;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-sk="close">⏏ Exit to builder</button></div></div>`;
-  el.innerHTML = (g ? `<div class="sk-body${SK.zoom ? " zoom" : ""}${SK.hide ? " noside" : ""}"><div class="sk-board"><div class="sk-tools">${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Measure again" : SK.meas.a ? "Tap the end point" : "Tap the start point") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}<span class="sk-tsp"></span><button class="tbtn sk-zoom" data-sk="zoom">${SK.zoom ? "Fit board" : "Zoom board"}</button><button class="tbtn sk-side" data-sk="side" title="${SK.hide ? "Show the unit info panel" : "Hide the unit info panel and show only the map"}">${SK.hide ? "◧ Show info" : "⛶ Map only"}</button></div>${skSvg()}<div class="sk-legend"><span><i class="lg0"></i>You</span><span><i class="lg1"></i>AI</span><span><i class="lgS"></i>Sprint</span><span><i class="lgA"></i>Advance</span><span><i class="lgO"></i>Overwatch</span><span><i class="lgC"></i>Combat</span><span><i class="lgN"></i>No order left</span><span>P Pinned</span><span><i class="lgw"></i>Woods</span><span><i class="lgr"></i>Ruins</span><span><i class="lgc"></i>Craters</span><span><i class="lgb"></i>Building</span></div></div><div class="sk-panel">${head}${skPanelHtml()}${foot}</div></div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
+  el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-body${SK.zoom ? " zoom" : ""}${SK.hide ? " noside" : ""}"><div class="sk-board"><div class="sk-tools">${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Measure again" : SK.meas.a ? "Tap the end point" : "Tap the start point") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}<span class="sk-tsp"></span><button class="tbtn sk-zoom" data-sk="zoom">${SK.zoom ? "Fit board" : "Zoom board"}</button><button class="tbtn sk-side" data-sk="side" title="${SK.hide ? "Show the unit info panel" : "Hide the unit info panel and show only the map"}">${SK.hide ? "◧ Show info" : "⛶ Map only"}</button></div>${skSvg()}<div class="sk-legend"><span><i class="lg0"></i>You</span><span><i class="lg1"></i>AI</span><span><i class="lgS"></i>Sprint</span><span><i class="lgA"></i>Advance</span><span><i class="lgO"></i>Overwatch</span><span><i class="lgC"></i>Combat</span><span><i class="lgN"></i>No order left</span><span>P Pinned</span><span><i class="lgw"></i>Woods</span><span><i class="lgr"></i>Ruins</span><span><i class="lgc"></i>Craters</span><span><i class="lgb"></i>Building</span></div></div><div class="sk-panel">${head}${skPanelHtml()}${foot}</div></div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
   const p = el.querySelector(".sk-panel");
   if (p) p.scrollTop = scroll;
   const svg = el.querySelector("#skSvg");
@@ -3612,7 +3651,9 @@ function skClick(ev) {
     if (!skPending(0, () => { skSave(); skRender(); })) { SK.rq = []; SK.rqSum = null; skRender(); }
     return;
   }
-  if (a === "resume") { if (SK.saved.phase === "combat") SK.saved.phase = "shoot"; if (!SK.saved.soAt) { SK.saved.soAt = [-1, -1]; SK.saved.actN = 0; } SK.g = SK.saved; SK.saved = null; SK.cache = {}; skKick(); return; }
+  if (a === "msave") { skExport(); return; }
+  if (a === "mload") { const f = document.getElementById("skFile"); if (f) { f.value = ""; f.click(); } return; }
+  if (a === "resume") { skFixLoaded(SK.saved); SK.g = SK.saved; SK.saved = null; SK.cache = {}; skKick(); return; }
   if (a === "discard") { SK.saved = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); return; }
   if (a === "meas") { SK.meas = {}; skRender(); return; }
   if (a === "measoff") { SK.meas = null; skRender(); return; }
@@ -3677,6 +3718,7 @@ function skChange(ev) {
   const g = SK.g;
   if (t.id === "skP") { SK.setup.p = t.value; skRender(); return; }
   if (t.id === "skO") { SK.setup.o = t.value; skRender(); return; }
+  if (t.id === "skFile") { skImport(t.files && t.files[0]); return; }
   if (t.id === "skSimN") { SK.simN = +t.value; return; }
   if (t.id === "skL") { SK.setup.lvl = +t.value; skRender(); return; }
   if (t.dataset && t.dataset.skscn) { SK.setup[t.dataset.skscn] = t.value; skRender(); return; }
