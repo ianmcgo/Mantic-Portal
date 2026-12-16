@@ -560,3 +560,13 @@
 - skErr(side, kind, key): deterministic hash of eSeed/round/phase/actN/side/kind/key, so skRun replays give the same answer. Never for the player's side unless g.auto.
 - Mistakes: tok (skAITokenE picks another allowed token; used for AI token setting and the simulator, not for Cunning evaluation), asl (skip the best charge or charge a random worthwhile target), mv (random legal move candidate instead of the best), sh (random valid unit/target pair), so (skTac flag 9 false = forgets Strategic Orders that activation).
 - Measured (16 games each, sides swapped): Hard vs Easy 12-4 (VP 473-207), Normal vs Easy 12-4, Hard vs Normal 8-7-1. Test: /tmp/skt/dif.js.
+
+## v1.91 Coherency and terrain on charges and pile-in
+- Rulebook Coherency (P17): each base within 1" (edge gap) of another in one chain, all within 6" of all others; Fliers 3" chain (Fly keyword). skCoh(P, link) -> {ok, why, main, comps, far}; skCohL(u).
+- skFormOff Line/Column fold into ranks of per = floor((6+d)/sp)+1; falls back to Group if still not coherent. Checked every unit in the data: all formations coherent.
+- skCohFix(u, P, S, lim, free, seed): moves bases outside the main component (component with a contact base when seed given) to a free spot 0.25-0.95x link from a main base, inside 6" of the rest, path not blocked, within lim. Called at the end of skPileAuto.
+- skPathBlk: straight path of a base crosses impassable terrain (skSegRect, pad r*0.9). skPathDiff: start, end or path in difficult terrain. skPileAuto(..., bdiff): a base whose path crosses difficult terrain is limited to bdiff (Advance, +3 Unnatural Sprinters; none for Burrowing Attack). Pile-in has no distance limit so difficult terrain only matters for charges. Guess: paths are straight lines (the rulebook allows curved moves).
+- Player placement: skPileSpot rejects blocked paths and uses the difficult limit (g.pileM.bdf, measured from the nearest start base). skPileDone warns once if the unit is out of coherency (SK.cohW), second Done accepts (for when no legal spot is left).
+- skBaseRemove picks, among eligible bases farthest-first, the first whose removal keeps coherency.
+- skDoMove: a "free" unit out of coherency regroups to Group as it moves.
+- Tests: /tmp/sk15/coh.js, maxb.js.

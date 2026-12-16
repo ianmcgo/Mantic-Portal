@@ -153,8 +153,10 @@ function skFormOff(n, d, fm, fa) {
   if (n <= 1) return [[0, 0]];
   if (fm === "line" || fm === "col") {
     const ang = (fa || 0) + (fm === "line" ? Math.PI / 2 : 0), cx = Math.cos(ang), cy = Math.sin(ang);
-    for (let i = 0; i < n; i++) { const k = i - (n - 1) / 2; out.push([cx * k * sp, cy * k * sp]); }
-    return out;
+    const per = Math.max(1, Math.min(n, Math.floor((6 + d) / sp) + 1)), rk = Math.ceil(n / per);
+    for (let i = 0; i < n; i++) { const row = Math.floor(i / per), m = Math.min(per, n - row * per), k = i % per - (m - 1) / 2, b = (row - (rk - 1) / 2) * sp; out.push([cx * k * sp - cy * b, cy * k * sp + cx * b]); }
+    if (skCoh(out.map(o => ({x: o[0], y: o[1], r: d / 2})), 1).ok) return out;
+    out.length = 0;
   }
   const pts = [[0, 0]];
   for (let ring = 1; pts.length < n + 6; ring++) for (let s = 0; s < 6; s++) for (let j = 0; j < ring; j++) {
@@ -211,8 +213,10 @@ function skFormRevert() {
   u.fm = f.fm; u.fa = f.fa; u.bp = f.bp; u.bp0 = null;
 }
 function skBaseR(u) { return skQ(u).d / 2; }
-function skPileAuto(u, foes, budget, orig, keep) {
-  const g = SK.g, q = skQ(u), P = orig ? orig.map(o => Object.assign({}, o)) : skBasesAt(u, u.x, u.y), r = skBaseR(u);
+function skPileAuto(u, foes, budget, orig, keep, bdiff) {
+  const g = SK.g, q = skQ(u), P = orig ? orig.map(o => Object.assign({}, o)) : skBasesAt(u, u.x, u.y), r = skBaseR(u), S = P.map(p => ({x: p.x, y: p.y}));
+  const lim = (i, x, y) => bdiff != null && bdiff < budget && skPathDiff(u, S[i].x, S[i].y, x, y) ? bdiff : budget;
+  const pathOK = (i, x, y) => !skPathBlk(u, S[i].x, S[i].y, x, y, r) && Math.hypot(x - S[i].x, y - S[i].y) <= lim(i, x, y) + 0.001;
   const E = foes.filter(e => e && skAlive(e) && skBld(e) < 0).flatMap(e => skBasesAt(e, e.x, e.y));
   if (!E.length || P.length < 1) return 0;
   const O = g.units.filter(e => e.id !== u.id && skAlive(e) && e.x >= 0 && !foes.includes(e) && skBld(e) < 0).flatMap(e => skBasesAt(e, e.x, e.y));
@@ -231,24 +235,78 @@ function skPileAuto(u, foes, budget, orig, keep) {
       const d0 = r + e.r + 0.02;
       for (let s2 = 0; s2 < 24; s2++) {
         const an = s2 / 24 * Math.PI * 2, x = e.x + Math.cos(an) * d0, y = e.y + Math.sin(an) * d0, d = Math.hypot(x - p.x, y - p.y);
-        if (d > budget + 0.001 || !free(x, y)) continue;
+        if (!pathOK(i, x, y) || !free(x, y)) continue;
         const sc = (eng[k] ? 100 * eng[k] : 0) + d;
         if (sc < bs) { bs = sc; best = {x, y, k}; }
       }
     });
     if (!best) {
       const cs = placed.filter(touch);
-      cs.forEach(o => { for (const dd of [0.3, 0.7, 1]) for (let s2 = 0; s2 < 16; s2++) { const an = s2 / 16 * Math.PI * 2, x = o.x + Math.cos(an) * (2 * r + dd), y = o.y + Math.sin(an) * (2 * r + dd), d = Math.hypot(x - p.x, y - p.y); if (d > budget + 0.001 || !free(x, y)) continue; if (d < bs) { bs = d; best = {x, y, k: -1}; } } });
+      cs.forEach(o => { for (const dd of [0.3, 0.7, 1]) for (let s2 = 0; s2 < 16; s2++) { const an = s2 / 16 * Math.PI * 2, x = o.x + Math.cos(an) * (2 * r + dd), y = o.y + Math.sin(an) * (2 * r + dd), d = Math.hypot(x - p.x, y - p.y); if (!pathOK(i, x, y) || !free(x, y)) continue; if (d < bs) { bs = d; best = {x, y, k: -1}; } } });
     }
     if (!best) {
       const tgt = E.reduce((m, e) => Math.hypot(e.x - p.x, e.y - p.y) < Math.hypot(m.x - p.x, m.y - p.y) ? e : m, E[0]), L = Math.hypot(tgt.x - p.x, tgt.y - p.y) || 1;
-      for (let st = Math.min(budget, L); st > 0.05; st -= 0.25) { const x = p.x + (tgt.x - p.x) / L * st, y = p.y + (tgt.y - p.y) / L * st; if (free(x, y)) { best = {x, y, k: -1}; break; } }
+      for (let st = Math.min(budget, L); st > 0.05; st -= 0.25) { const x = p.x + (tgt.x - p.x) / L * st, y = p.y + (tgt.y - p.y) / L * st; if (pathOK(i, x, y) && free(x, y)) { best = {x, y, k: -1}; break; } }
     }
     if (best) { if (Math.hypot(best.x - p.x, best.y - p.y) > 0.05) moved++; p.x = best.x; p.y = best.y; if (best.k >= 0) eng[best.k]++; }
     placed.push(p);
   }
+  const freeC = (x, y, j) => !imp(x, y) && E.every(e => Math.hypot(x - e.x, y - e.y) - r - e.r >= -0.02) && O.every(e => Math.hypot(x - e.x, y - e.y) - r - e.r >= -0.02) && P.every((o, k) => k === j || Math.hypot(x - o.x, y - o.y) - 2 * r >= -0.02);
+  skCohFix(u, P, S, lim, freeC, j => touch(P[j]));
   skSetBases(u, P);
   return moved;
+}
+function skCohL(u) { return skQ(u).fly ? 3 : 1; }
+function skCoh(P, link) {
+  const n = P.length;
+  if (n <= 1) return {ok: true, main: P.map((_, i) => i)};
+  const gap = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) - a.r - b.r;
+  const comps = [], seen = new Array(n).fill(false);
+  for (let i = 0; i < n; i++) {
+    if (seen[i]) continue;
+    const c = [i], st = [i]; seen[i] = true;
+    while (st.length) { const k = st.pop(); for (let j = 0; j < n; j++) if (!seen[j] && gap(P[k], P[j]) <= link + 0.01) { seen[j] = true; c.push(j); st.push(j); } }
+    comps.push(c);
+  }
+  comps.sort((a, b) => b.length - a.length);
+  if (comps.length > 1) return {ok: false, why: `Out of coherency: every base must be within ${link}" of another base, in one unbroken chain`, main: comps[0], comps};
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (gap(P[i], P[j]) > 6.01) return {ok: false, why: `Out of coherency: all bases must be within 6" of each other`, main: comps[0], comps, far: [i, j]};
+  return {ok: true, main: comps[0]};
+}
+function skPathBlk(u, x1, y1, x2, y2, r) {
+  const g = SK.g, q = skQ(u);
+  if (q.fly) return false;
+  return g.ter.some(t => skTerFor(q, t) === "imp" && skSegRect(x1, y1, x2, y2, t, r * 0.9));
+}
+function skPathDiff(u, x1, y1, x2, y2) {
+  const g = SK.g, q = skQ(u);
+  if (q.fly || q.ag) return false;
+  return g.ter.some(t => skTerFor(q, t) === "diff" && (skIn(x1, y1, t, 0) || skIn(x2, y2, t, 0) || skSegRect(x1, y1, x2, y2, t, 0)));
+}
+function skCohFix(u, P, S, lim, free, seed) {
+  const link = skCohL(u), r = P[0].r, gap = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) - a.r - b.r;
+  for (let pass = 0; pass < P.length; pass++) {
+    const c = skCoh(P, link);
+    if (c.ok) return true;
+    let main = c.main;
+    if (seed) { const cs = c.comps || [c.main]; main = cs.find(cc => cc.some(i => seed(i))) || c.main; }
+    const out = P.map((_, i) => i).filter(i => !main.includes(i)).sort((i, j) => Math.min(...main.map(m => gap(P[i], P[m]))) - Math.min(...main.map(m => gap(P[j], P[m]))));
+    const i = out.length ? out[0] : (c.far ? c.far[1] : -1);
+    if (i < 0) return false;
+    let best = null, bd = 1e9;
+    main.filter(m => m !== i).forEach(m => {
+      for (const dd of [0.25, link * 0.6, link * 0.95]) for (let k = 0; k < 16; k++) {
+        const an = k / 16 * Math.PI * 2, x = P[m].x + Math.cos(an) * (2 * r + dd), y = P[m].y + Math.sin(an) * (2 * r + dd), d = Math.hypot(x - P[i].x, y - P[i].y);
+        if (d >= bd || !free(x, y, i)) continue;
+        if (main.some(o => o !== i && Math.hypot(x - P[o].x, y - P[o].y) - 2 * r > 6)) continue;
+        if (S && (skPathBlk(u, S[i].x, S[i].y, x, y, r) || Math.hypot(x - S[i].x, y - S[i].y) > lim(i, x, y) + 0.01)) continue;
+        best = {x, y}; bd = d;
+      }
+    });
+    if (!best) return false;
+    P[i].x = best.x; P[i].y = best.y;
+  }
+  return skCoh(P, link).ok;
 }
 function skPileOK(u) { return skBld(u) < 0 && !skBAP(u) && u.eng.every(id => { const e = skUnit(id); return !e || skBld(e) < 0; }); }
 function skPileAI(u) {
@@ -263,21 +321,26 @@ function skPileSpot(u, i, p) {
   const M = g.pileM && g.pileM.id === u.id ? g.pileM : null;
   const imp = (x, y) => x < r || y < r || x > SK_W - r || y > SK_H - r || (!q.fly && g.ter.some(t => skTerFor(q, t) === "imp" && skIn(x, y, t)));
   const free = (x, y) => !imp(x, y) && O.every(e => Math.hypot(x - e.x, y - e.y) - r - e.r >= -0.02) && B.every((o, j) => j === i || Math.hypot(x - o.x, y - o.y) - r - o.r >= -0.02);
-  const far = (x, y) => M ? Math.min(...M.ob.map(o => Math.hypot(x - o.x, y - o.y))) > M.bud + 0.01 : false;
+  const bx = B[i].x, by = B[i].y, ob0 = M ? M.ob.reduce((m, o) => Math.hypot(bx - o.x, by - o.y) < Math.hypot(bx - m.x, by - m.y) ? o : m, M.ob[0]) : null;
+  const mx = (x, y) => M && M.bdf != null && skPathDiff(u, ob0.x, ob0.y, x, y) ? Math.min(M.bud, M.bdf) : M ? M.bud : 1e9;
+  const far = (x, y) => M ? Math.min(...M.ob.map(o => Math.hypot(x - o.x, y - o.y))) > mx(x, y) + 0.01 : false;
+  const blk = (x, y) => skPathBlk(u, bx, by, x, y, r);
   let best = null, bd = 1e9, why = "No room for a base there: tap next to an enemy base";
   E.forEach(e => {
     const a0 = Math.atan2(p.y - e.y, p.x - e.x), d0 = r + e.r + 0.02;
     for (let k = 0; k <= 16; k++) {
       const an = a0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 24, x = e.x + Math.cos(an) * d0, y = e.y + Math.sin(an) * d0, d = Math.hypot(x - p.x, y - p.y);
       if (d > 1.6 || d >= bd || !free(x, y)) continue;
-      if (far(x, y)) { why = `Too far: each base can move up to ${M.bud}" from where the unit started its Sprint`; continue; }
+      if (blk(x, y)) { why = "Blocked by impassable terrain on the way"; continue; }
+      if (far(x, y)) { why = `Too far: each base can move up to ${mx(x, y)}" from where the unit started its Sprint${mx(x, y) < M.bud ? " (difficult terrain)" : ""}`; continue; }
       best = {x, y}; bd = d;
     }
   });
   if (best) return Object.assign({ok: true}, best);
   const ct = B.filter((o, j) => j !== i && E.some(e => Math.hypot(o.x - e.x, o.y - e.y) - o.r - e.r <= 0.12));
   if (free(p.x, p.y) && E.every(e => Math.hypot(p.x - e.x, p.y - e.y) - r - e.r >= -0.02) && ct.some(o => Math.hypot(p.x - o.x, p.y - o.y) - r - o.r <= 1.01)) {
-    if (far(p.x, p.y)) return {ok: false, why: `Too far: each base can move up to ${M.bud}" from where the unit started its Sprint`};
+    if (blk(p.x, p.y)) return {ok: false, why: "Blocked by impassable terrain on the way"};
+    if (far(p.x, p.y)) return {ok: false, why: `Too far: each base can move up to ${mx(p.x, p.y)}" from where the unit started its Sprint${mx(p.x, p.y) < M.bud ? " (difficult terrain)" : ""}`};
     return {ok: true, x: p.x, y: p.y, sup: true};
   }
   return {ok: false, why};
@@ -300,6 +363,11 @@ function skPileDone() {
     const t = skUnit(M.t), T = t ? skBasesAt(t, t.x, t.y) : [];
     if (t && skAlive(t) && !skBasesAt(u, u.x, u.y).some(b => T.some(e => Math.hypot(b.x - e.x, b.y - e.y) - b.r - e.r <= 0.12))) { toast(`At least one base must stay in contact with ${t.lbl}`); return; }
   }
+  if (u && skAlive(u) && u.bases > 1) {
+    const c = skCoh(skBasesAt(u, u.x, u.y), skCohL(u));
+    if (!c.ok && SK.cohW !== u.id + ":" + u.x.toFixed(2) + u.y.toFixed(2)) { SK.cohW = u.id + ":" + u.x.toFixed(2) + u.y.toFixed(2); toast(c.why + ". Fix it, or press Done again if no legal spot is left."); skRender(); return; }
+  }
+  SK.cohW = null;
   if (u && skAlive(u)) skLog(M && M.id === u.id ? `${u.lbl} places its assaulting bases.` : `${u.lbl} piles in.`, 0);
   g.pile.shift(); SK.pb = null; SK.pv = null; g.pileS = null;
   if (M && (!u || M.id === u.id)) g.pileM = null;
@@ -311,7 +379,7 @@ function skPileDone() {
 }
 function skPileAutoBtn() {
   const g = SK.g, u = skUnit(g.pile[0]), M = g.pileM && g.pileM.id === u.id ? g.pileM : null;
-  if (M) { const t = skUnit(M.t); if (t && skAlive(t)) skPileAuto(u, [t], M.bud, M.ob.slice(0, u.bases).concat(skBasesAt(u, u.x, u.y).slice(M.ob.length)), false); }
+  if (M) { const t = skUnit(M.t); if (t && skAlive(t)) skPileAuto(u, [t], M.bud, M.ob.slice(0, u.bases).concat(skBasesAt(u, u.x, u.y).slice(M.ob.length)), false, M.bdf); }
   else skPileAuto(u, skPileFoes(u), Infinity, null, true);
   SK.pb = null; skSave(); skRender();
 }
@@ -350,7 +418,9 @@ function skBaseRemove(u, k, el) {
     const cx = u.bp.reduce((a, o) => a + o[0], 0) / u.bp.length, cy = u.bp.reduce((a, o) => a + o[1], 0) / u.bp.length;
     let bi = 0, bd = -1;
     const pool = ok && u.bp.some(o => ok.has(o)) ? o => ok.has(o) : () => true;
-    u.bp.forEach((o, j) => { if (!pool(o)) return; const d = Math.hypot(o[0] - cx, o[1] - cy); if (d > bd + 1e-6) { bd = d; bi = j; } });
+    const rr = skBaseR(u), lk = skCohL(u), cand = u.bp.map((o, j) => j).filter(j => pool(u.bp[j])).sort((a, b) => Math.hypot(u.bp[b][0] - cx, u.bp[b][1] - cy) - Math.hypot(u.bp[a][0] - cx, u.bp[a][1] - cy));
+    bi = cand.find(j => skCoh(u.bp.filter((_, k) => k !== j).map(o => ({x: o[0], y: o[1], r: rr})), lk).ok);
+    if (bi == null) bi = cand.length ? cand[0] : 0;
     u.bp.splice(bi, 1);
   }
   if (u.bp.length) { const cx = u.bp.reduce((a, o) => a + o[0], 0) / u.bp.length, cy = u.bp.reduce((a, o) => a + o[1], 0) / u.bp.length; if (u.x >= 0) { u.x += cx; u.y += cy; } u.bp = u.bp.map(o => [o[0] - cx, o[1] - cy]); }
@@ -2338,6 +2408,7 @@ function skDoMove(u, x, y, chk, o = {}) {
     u.eng = [];
   }
   const ob = skBld(u);
+  if (u.fm === "free" && u.bases > 1 && !skCoh(skBasesAt(u, u.x, u.y), skCohL(u)).ok) { u.fm = null; u.bp = null; skLog(`${u.lbl} was out of coherency, so it regroups as it moves (rulebook: it must get back in coherency the first time it moves).`, u.side); }
   u.x = x; u.y = y;
   const nb = skBld(u);
   let bt = "";
@@ -2819,7 +2890,7 @@ function skDoAssault(u, t, spot, o = {}) {
   if (!t.pin && !t.eng.length && skSOAsk(t.side, "vibroshield", t, `${u.p.n} declares a Sprint to assault ${t.p.n}`, skMeleeEV(u, t) >= 1)) (u.so = u.so || {})["vib:" + t.id] = g.round;
   const ob = skBasesAt(u, ox, oy);
   u.x = spot.x; u.y = spot.y;
-  if (skBld(t) < 0 && skBld(u) < 0 && !spot.c.sec && u.bases > 1) skPileAuto(u, [t], (qu.spr || qu.adv || 6) + (used === "unnaturalsprinters" ? 3 : 0) + (used === "narcoticfrenzy" ? qu.adv : 0), ob, false);
+  if (skBld(t) < 0 && skBld(u) < 0 && !spot.c.sec && u.bases > 1) skPileAuto(u, [t], (qu.spr || qu.adv || 6) + (used === "unnaturalsprinters" ? 3 : 0) + (used === "narcoticfrenzy" ? qu.adv : 0), ob, false, used === "burrowingattack" ? null : (qu.adv || 0) + (used === "unnaturalsprinters" ? 3 : 0));
   const tB = skBld(t) >= 0, hind = (spot.c.diff && used !== "burrowingattack") || tB;
   u.tok = [hind ? "C1" : "C"];
   if (tB && skDemAL(u).length && skAsk(u.side, {t: "Attack the building?", q: `${u.lbl} can put all its assault attacks into the building ${t.lbl} occupies instead of the unit (+1 to hit; if a Demolisher attack hits, one die needing ${9 - Math.max(...skDemAL(u).map(l => l.ap))}+ collapses it and destroys ${t.lbl})`, cost: 0, yes: "Attack the building", ai: Math.max(...skDemAL(u).map(l => l.ap)) >= 2})) { u.atkB = skBld(t); skLog(`${u.lbl} will attack the building instead of ${t.lbl}.`, u.side); }
@@ -2844,7 +2915,7 @@ function skDoAssault(u, t, spot, o = {}) {
     if (!keep) t.tok = t.tok.map(x => (x === "S" || x === "A") ? "C" : x).filter((x, i, a) => a.indexOf(x) === i);
   }
   if (!o.free && u.side === 0 && !g.auto && skAlive(u) && skAlive(t) && u.eng.includes(t.id) && skPileOK(u) && u.bases > 1 && !spot.c.sec) {
-    g.pile = [u.id]; g.pileAI = []; g.pileM = {id: u.id, t: t.id, ob: ob.map(b => ({x: b.x, y: b.y})), bud: (qu.spr || qu.adv || 6) + (used === "unnaturalsprinters" ? 3 : 0) + (used === "narcoticfrenzy" ? qu.adv : 0)};
+    g.pile = [u.id]; g.pileAI = []; g.pileM = {id: u.id, t: t.id, ob: ob.map(b => ({x: b.x, y: b.y})), bud: (qu.spr || qu.adv || 6) + (used === "unnaturalsprinters" ? 3 : 0) + (used === "narcoticfrenzy" ? qu.adv : 0), bdf: used === "burrowingattack" ? null : (qu.adv || 0) + (used === "unnaturalsprinters" ? 3 : 0)};
     g.step = "pile"; skPileView();
   }
   if (!o.free) skAfter(u.side);
@@ -3566,6 +3637,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.91", "16 Dec 2026", "Coherency from the rulebook: every base within 1\" of another base in one unbroken chain (3\" for Fliers) and all bases within 6\" of each other. Charges and pile-ins keep units in coherency, casualties are taken so the unit stays in coherency where possible, long Lines and Columns fold into extra ranks to stay within 6\", and a unit left out of coherency regroups the next time it moves. Done warns you if your placed bases break coherency. Bases charging or piling in can't pass through impassable terrain, and a charging base whose path crosses difficult terrain only reaches its Advance distance."],
   ["1.90", "16 Dec 2026", "AI difficulty on the setup screen: Easy (simple plans, makes mistakes often), Normal (makes a mistake now and then) and Hard (rarely makes mistakes, never perfect). Mistakes are things like a worse move, a weaker target, the wrong order token, a missed charge or a forgotten Strategic Order. The win-rate simulator uses the same setting."],
   ["1.89", "16 Dec 2026", "Real bases, part 3: assaults. Charging bases move one by one into contact (unengaged enemy bases first), and contact and support are worked out from where the bases really are. After your charge the map zooms in so you can move any base (tap it, then tap next to an enemy base and it snaps into contact), or Auto place. After each fight still going, the map zooms in again for the pile-in: tap each base with a yellow ring and put it in contact, or use Auto pile-in. The AI piles in by itself, after you when you have the Initiative."],
   ["1.88", "16 Dec 2026", "Real bases, part 2: line of sight is checked base by base. Only your bases that can see and reach the target fire, only target bases in sight and range can be removed (green rings on the map when you aim, red dashed when they can't be hit), cover follows the rulebook majority rule, and Blast templates land on the real bases (extra templates edge to edge, scattering with the Targeting Die)."],
@@ -3606,7 +3678,6 @@ const SK_UPDATES = [
   ["1.47", "14 Dec 2026", "Play against the AI: first version with a basic AI."]
 ];
 const SK_PLANNED = [
-  "Coherency (1\" chain, 6\" spread, 3\" for Fliers) on every move, assault, pile-in and casualty; terrain blocks and slows bases piling in or charging.",
   "Free formation: place each base yourself when deploying and moving.",
   "Drag to move: press on your unit and drag, with the distance shown live."
 ];
