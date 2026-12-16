@@ -44,7 +44,7 @@ function skRunGo() {
     SK.dq = null; SK.rec = null;
     SK.g = JSON.parse(R.snap); SK.cache = {};
     SK.rq = show; SK.rqSum = {t: e.t + "?", s: e.q};
-    if (!skPending(0, () => skRender())) { SK.rq = []; SK.rqSum = null; skRender(); }
+    if (!skPending(0, () => skRender(), e)) { SK.rq = []; SK.rqSum = null; skRender(); }
     return {fired: true, asked: true};
   }
 }
@@ -883,7 +883,7 @@ function skAsk(side, o) {
 function skFO(side, fails, useful, what) {
   if (fails < 1) return false;
   const n = Math.min(2, fails);
-  return skAsk(side, {t: "Fight On!", q: `${what}. Re-roll up to ${n} failed ${n > 1 ? "dice" : "die"} for 1 Command Point?`, cost: 1, yes: "Re-roll (1 CP)", ai: fails >= 2 && useful});
+  return skAsk(side, {t: "Fight On!", q: `${what}. Re-roll up to ${n} failed ${n > 1 ? "dice" : "die"} for 1 Command Point?`, cost: 1, yes: "Re-roll (1 CP)", n, ai: fails >= 2 && useful});
 }
 
 const SK_SOK = n => n.toLowerCase().replace(/[^a-z]/g, "");
@@ -1775,9 +1775,9 @@ function skScoutStart() {
 function skScoutOpts(s) {
   const g = SK.g, c = g.sc;
   if (!c) return [];
-  if (c.st === 0) return c.left[s].map(skUnit).filter(u => u && skAlive(u) && !c.moved.includes(u.id));
+  if (c.st === 0) return c.left[s].map(skUnit).filter(u => u && skAlive(u) && u.x >= 0 && !skHeld(u) && !c.moved.includes(u.id));
   if (c.sight[s] < 1) return [];
-  return g.units.filter(u => u.side === s && skAlive(u) && u.x >= 0 && !c.moved.includes(u.id) && skQ(u).spr > 0);
+  return g.units.filter(u => u.side === s && skAlive(u) && u.x >= 0 && !skHeld(u) && !c.moved.includes(u.id) && skQ(u).spr > 0);
 }
 
 function skScoutNext() {
@@ -1987,7 +1987,7 @@ function skRollPics(pr) {
   const one = (id, k) => { const u = id && skUnit(id); return u ? `<div class="sk-rpic ${k}">${skPic(u, "roll")}<b class="s${u.side}">${esc(u.lbl)}</b><small>${esc(u.p.n)}</small></div>` : ""; };
   return [one(pr[0], "att"), one(pr[1], "def")];
 }
-function skPending(side, cb) {
+function skPending(side, cb, ask) {
   const g = SK.g;
   if (!SK.rq.length) return false;
   const rq = SK.rq, sum = SK.rqSum || {t: "Dice", s: ""};
@@ -2003,9 +2003,10 @@ function skPending(side, cb) {
   });
   const extra = {txt: side === 1 ? "Hide AI rolls" : "Hide my rolls", fn: () => { g.show = (g.show || [true, true]).slice(); g.show[side] = false; skSave(); }};
   let done = false;
-  const go = () => { if (done) return; done = true; cb(); };
-  R3.onClose = go;
-  Promise.resolve(play3D("sk", {build, extra})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
+  const go = () => { if (done) return; done = true; const a = R3.askAns; R3.askAns = null; if (ask && a != null && SK.run && SK.run.ask) skFOAnswer(a); else cb(); };
+  R3.onClose = go; R3.askAns = null;
+  const ak = ask ? {t: ask.t, q: ask.q, yes: ask.yes, cp: ask.cost ? `You have ${ask.cp} CP left${ask.n ? `. You can re-roll up to ${ask.n} ${ask.n > 1 ? "dice" : "die"}` : ""}.` : ""} : null;
+  Promise.resolve(play3D("sk", {build, extra, ask: ak})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
   return true;
 }
 
@@ -3319,6 +3320,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.87", "16 Dec 2026", "Fight On! and other Command Point questions now pop up inside the dice roller, with your CP left and how many dice you can re-roll. The Scout step only waits for you when one of your units on the table can make a Scout move."],
   ["1.86", "16 Dec 2026", "Real bases, part 1: every base sits at its real size and place on the map. Units can take a Group, Line or Column formation (and turn it) when deploying or moving; no base may move further than the unit's move. Bases in a line or column measure ranges, the 1\" rule and objectives from each base. Casualties are taken from the outside of the unit so it stays in coherency."],
   ["1.85", "16 Dec 2026", "Map Legend in Settings: a popup that explains every colour, ring, line, objective and terrain piece on the map. The legend strip in the bottom bar is gone."],
   ["1.84", "16 Dec 2026", "Shooting Phase: units with no ranged weapon skip it, and units with no target are skipped for you once they are the only ones left to act, so you can still shoot with the others first. Overwatch works the same way."],
