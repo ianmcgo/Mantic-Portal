@@ -1840,15 +1840,15 @@ function skBeginPhase(ph) {
   const g = SK.g;
   g.phase = ph; g.acts = [0, 0]; g.kgArm = false; g.kgUsed = false; g.step = "";
   SK.sel = null; SK.pv = null;
-  if (ph === "overwatch") [0, 1].forEach(sd => {
-    const nr = g.units.filter(u => u.side === sd && skAlive(u) && u.tok.includes("O") && !u.eng.length && !skQ(u).ranged && !skBombOK(u));
-    nr.forEach(u => { u.tok = u.tok.filter(x => x !== "O"); if (!u.tok.includes("C")) u.tok.push("C"); });
-    if (nr.length) skLog(`${nr.map(u => u.lbl).join(", ")} ${nr.length > 1 ? "have" : "has"} no ranged weapons, so ${nr.length > 1 ? "they skip" : "it skips"} the Overwatch Phase.`, sd);
+  if (ph === "overwatch" || ph === "shoot") [0, 1].forEach(sd => {
+    const ow = ph === "overwatch", nr = g.units.filter(u => u.side === sd && skAlive(u) && !u.eng.length && !skQ(u).ranged && (ow ? u.tok.includes("O") && !skBombOK(u) : u.tok.some(x => x === "C" || x === "C1") && !skBAP(u)));
+    nr.forEach(u => { if (ow) { u.tok = u.tok.filter(x => x !== "O"); if (!u.tok.includes("C")) u.tok.push("C"); } else u.tok = u.tok.filter(x => x !== "C" && x !== "C1"); });
+    if (nr.length) skLog(`${nr.map(u => u.lbl).join(", ")} ${nr.length > 1 ? "have" : "has"} no ranged weapons, so ${nr.length > 1 ? "they skip" : "it skips"} the ${SK_PH0[ph]}.`, sd);
   });
   const sp = ph === "shoot" ? g.units.filter(u => u.side === 0 && skAlive(u) && u.sprR === g.round && !u.eng.length).map(u => u.lbl) : [], spt = sp.length ? ` Your units that Sprinted this round can't shoot: ${sp.join(", ")}.` : "";
   if (!skElig(0).length && !skElig(1).length) { skLog(`${skPhN(ph)}: no units to activate.${spt}`); skPhaseDone(); return; }
   if (!skElig(0).length) skLog(`${skPhN(ph)}: none of your units can act. ${SK_NONE[ph]}${spt}`, 0);
-  if (g.init === 0 && !(ph === "overwatch" && !g.auto && skOWIdle().length === skElig(0).length)) { g.step = "order"; skSave(); skRender(); return; }
+  if (g.init === 0 && !((ph === "overwatch" || ph === "shoot") && !g.auto && skOWIdle().length === skElig(0).length)) { g.step = "order"; skSave(); skRender(); return; }
   skSetFirst(ph === "move" ? 0 : 1);
 }
 
@@ -1968,7 +1968,7 @@ function skKick() {
   clearTimeout(SK.timer);
   if (g.phase === "over" || g.step) return;
   if (g.turn === 0 && g.autopass) { SK.timer = setTimeout(skAutoPass, 250); return; }
-  if (g.turn === 0 && g.phase === "overwatch" && !g.auto && skOWIdle().length) { SK.timer = setTimeout(skOWSkip, 250); return; }
+  if (g.turn === 0 && (g.phase === "overwatch" || g.phase === "shoot") && !g.auto && skOWIdle().length && skOWIdle().length === skElig(0).length) { SK.timer = setTimeout(skOWSkip, 250); return; }
   if (["move", "overwatch", "shoot", "fight"].includes(g.phase) && g.turn === 1) SK.timer = setTimeout(() => skAIStep(1), g.fast ? 60 : 700);
 }
 
@@ -1981,16 +1981,23 @@ function skAutoPass() {
   return true;
 }
 
+function skHasTgt(u) {
+  const g = SK.g;
+  if (g.phase === "overwatch" && skBombOK(u)) return true;
+  if (!skQ(u).ranged) return false;
+  return g.units.some(e => e.side !== u.side && skAlive(e) && skPlan(u, e).ok) || (g.phase === "shoot" && (g.ter || []).some((t, bi) => t.t === "block" && skBldShotCheck(u, bi).ok));
+}
 function skOWIdle() {
   const g = SK.g;
-  return skElig(0).filter(u => !u.eng.length && !skBombOK(u) && !g.units.some(e => e.side === 1 && skAlive(e) && skPlan(u, e).ok));
+  if (g.phase !== "overwatch" && g.phase !== "shoot") return [];
+  return skElig(0).filter(u => !u.eng.length && !u.pwl && !(g.phase === "shoot" && skBAP(u)) && !skHasTgt(u));
 }
 function skOWSkip() {
   const g = SK.g;
-  if (g.turn !== 0 || g.phase !== "overwatch" || g.step || g.actU) return;
+  if (g.turn !== 0 || (g.phase !== "overwatch" && g.phase !== "shoot") || g.step || g.actU) return;
   const u = skOWIdle()[0];
   if (!u) return;
-  skLog(`${u.lbl} has no target in the Overwatch Phase, so it is skipped.`, 0);
+  skLog(`${u.lbl} ${skQ(u).ranged ? "has no target" : "has no ranged weapons"} in the ${skPhN(g.phase)}, so it is skipped.`, 0);
   skHoldFire(u);
 }
 function skKGAllowed() {
@@ -3221,6 +3228,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.84", "16 Dec 2026", "Shooting Phase: units with no ranged weapon skip it, and units with no target are skipped for you once they are the only ones left to act, so you can still shoot with the others first. Overwatch works the same way."],
   ["1.83", "16 Dec 2026", "Units with no ranged weapon are skipped in the Overwatch Phase (their Overwatch order becomes a Combat order), so you never wait on them."],
   ["1.82", "16 Dec 2026", "Tapping a unit in Still to act shows its choices right there (move, stay, orders, fire, fight...). The Unit info drawer no longer repeats the battle log and unit details."],
   ["1.81", "16 Dec 2026", "The selected unit box now shows the full unit card (weapons, keywords, rules not applied) and the Full card link is gone. Scroll bars match the dark interface."],
