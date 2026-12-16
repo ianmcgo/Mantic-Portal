@@ -476,7 +476,16 @@ const skAlive = u => u.bases > 0;
 const skUnit = id => SK.g.units.find(u => u.id === id);
 const skVal = u => u.p.p * Math.max(0, u.bases) / Math.max(1, u.max);
 const skPPB = u => u.p.p / Math.max(1, u.max);
-const skTac = (side, f) => ((SK.g && SK.g.ai) || [1, 1])[side] === 1 && !(f && SK.off && SK.off.includes(f));
+const skTac = (side, f) => ((SK.g && SK.g.ai) || [1, 1])[side] === 1 && !(f && SK.off && SK.off.includes(f)) && !(f === 9 && skErr(side, "so", ""));
+const SK_DIF = {e: ["Easy", 0.4, "simple plans, makes mistakes often", 0], n: ["Normal", 0.2, "makes a mistake now and then", 1], h: ["Hard", 0.05, "rarely makes mistakes, never perfect", 1]};
+function skDifKey() { const d = SK.setup && SK.setup.dif; return SK_DIF[d] ? d : "n"; }
+function skErrH(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h / 4294967296; }
+function skErr(side, kind, key) {
+  const g = SK.g;
+  if (!g || !g.err || !(g.err[side] > 0) || (side === 0 && !g.auto)) return false;
+  return skErrH(`${g.eSeed}|${g.round}|${g.phase}|${g.actN}|${side}|${kind}|${key}`) < g.err[side];
+}
+function skErrPick(side, kind, key, n) { return Math.floor(skErrH(`${SK.g.eSeed}|${SK.g.round}|${SK.g.actN}|pick|${side}|${kind}|${key}`) * n); }
 function skOnObj(u) { return skUS(u) > 0 && SK.g.obj.some(o => Math.hypot(u.x - o.x, u.y - o.y) - skR(u) <= 3); }
 function skThreat(e) {
   const g = SK.g;
@@ -1898,7 +1907,7 @@ function skNew(pl, ol) {
   SK.cache = {}; SK.seen = null; SK.view = null;
   const g = {v: 1, round: 0, phase: "deploy", step: "", turn: 0, init: 0, prevInit: -1, first: 0, cp: [0, 0], vp: [0, 0], lost: [0, 0],
     fids: [pl.faction, ol.faction], names: [pl.name, ol.name], units: [], ter: [], obj: [], log: [], fx: [], fought: [], acts: [0, 0], kgArm: false, kgUsed: false,
-    fo: [true, true], ai: [1, SK.setup && SK.setup.lvl === 0 ? 0 : 1], actN: 0, soAt: [-1, -1], soArm: null, wiped: null, consol: [], pile: [], pileAI: [], pileM: null, after: -1, endInfo: null, ptok: {}, last6: null, fast: false};
+    fo: [true, true], ai: [1, SK_DIF[skDifKey()][3]], err: [0, SK_DIF[skDifKey()][1]], dif: skDifKey(), eSeed: Math.floor(Math.random() * 1e9), actN: 0, soAt: [-1, -1], soArm: null, wiped: null, consol: [], pile: [], pileAI: [], pileM: null, after: -1, endInfo: null, ptok: {}, last6: null, fast: false};
   g.strat = [JSON.parse(JSON.stringify(pl.strat || {})), JSON.parse(JSON.stringify(ol.strat || {}))]; g.stU = [{}, {}];
   SK.g = g;
   skScenario();
@@ -2040,7 +2049,7 @@ function skStartRound() {
   g.units.forEach(u => { u.tok = []; u.pwl = null; });
   g.units.filter(u => u.side === 0 && ((skAlive(u) && !skMandatory(u)) || skRsvTok(u))).forEach(u => { g.ptok[u.id] = "A"; });
   g.aitok = {};
-  g.units.filter(u => u.side === 1 && ((skAlive(u) && !skMandatory(u)) || skRsvTok(u))).forEach(u => { g.aitok[u.id] = skAIToken(u); });
+  g.units.filter(u => u.side === 1 && ((skAlive(u) && !skMandatory(u)) || skRsvTok(u))).forEach(u => { g.aitok[u.id] = skAITokenE(u); });
   skSave();
   skRender();
 }
@@ -3190,6 +3199,12 @@ function skEndPhase2() {
   skRender();
 }
 
+function skAITokenE(u) {
+  const t = skAIToken(u);
+  if (skHeld(u) || !skErr(u.side, "tok", u.id)) return t;
+  const o = skTokOpts(u).filter(x => x !== t && x !== "R" && x !== "H");
+  return o.length ? o[skErrPick(u.side, "tok", u.id, o.length)] : t;
+}
 function skAIToken(u) {
   const g = SK.g, q = skQ(u);
   if (skHeld(u)) return q.ranged && !(q.AS != null && q.AS <= 4) ? "A" : "S";
@@ -3281,6 +3296,7 @@ function skAIMovePlan(u, onlyAssault, o = {}) {
   const g = SK.g, q = skQ(u);
   if (o.max == null && u.tok.includes("S") && !u.eng.length) {
     let best = null, bv = 0;
+    const acand = [];
     const reach = skTac(u.side, 9) ? ["unnaturalsprinters", "narcoticfrenzy"].filter(k => (k === "narcoticfrenzy" ? q.inf : q.inf || q.type === "Walker") && skSOAvail(u.side, k, u) && g.cp[u.side] >= 2) : [];
     g.units.forEach(e => {
       if (e.side === u.side || !skAlive(e) || skCanAssault(u, e)) return;
@@ -3293,8 +3309,10 @@ function skAIMovePlan(u, onlyAssault, o = {}) {
       if (g.obj.some(o => Math.hypot(e.x - o.x, e.y - o.y) - skR(e) <= 3)) v += 15;
       if (q.cmd) v -= 20;
       if (skTac(u.side, 8)) { v += skSwing(e, skMeleeEV(u, e)) * (g.round >= 3 ? 5 : 3) * 6; if (v < skVal(u) * 0.15) return; }
+      if (v > 0) acand.push({k: "assault", t: e, spot, so});
       if (v > bv) { bv = v; best = {k: "assault", t: e, spot, so}; }
     });
+    if (best && skErr(u.side, "asl", u.id)) best = skErrPick(u.side, "asl", u.id, 2) ? acand[skErrPick(u.side, "asl2", u.id, acand.length)] : null;
     if (best) return best;
   }
   if (onlyAssault) return null;
@@ -3310,6 +3328,7 @@ function skAIMovePlan(u, onlyAssault, o = {}) {
   if (q.inf || q.type === "Walker") g.ter.forEach(t => { if (t.t === "block" && skRectD(t, u.x, u.y) < max) cands.push({x: t.x + t.w / 2, y: t.y + t.h / 2}); });
   const s0 = u.eng.length ? -1e9 : skScorePos(u, u, after) + 0.5;
   let best = null, bs = s0;
+  const legal = [];
   cands.forEach(c => {
     const chk = skMoveCheck(u, c.x, c.y, mo);
     if (!chk.ok) {
@@ -3319,8 +3338,10 @@ function skAIMovePlan(u, onlyAssault, o = {}) {
       if (!skMoveCheck(u, c.x, c.y, mo).ok) return;
     }
     const s = skScorePos(u, c, after);
+    legal.push({c, s});
     if (s > bs) { bs = s; best = c; }
   });
+  if (legal.length > 1 && skErr(u.side, "mv", u.id)) { const alt = legal.filter(l => l.c !== best); const l = alt[skErrPick(u.side, "mv", u.id, alt.length)]; best = l.c; bs = l.s; }
   if (q.fly && !best) {
     for (let i = 0; i < 24 && !best; i++) { const a = i / 24 * Math.PI * 2, c = {x: u.x + Math.cos(a) * q.adv, y: u.y + Math.sin(a) * q.adv}; if (skMoveCheck(u, c.x, c.y).ok) best = c; }
   }
@@ -3380,6 +3401,11 @@ function skAIStep0(side) {
       if (v2 > bv) { bv = v2; best = {u, e, so: k}; }
     });
   }));
+  if (best && skErr(side, "sh", best.u.id)) {
+    const alt = [];
+    el.forEach(u => g.units.forEach(e => { if (e.side !== side && skAlive(e) && !(u === best.u && e === best.e) && skPlan(u, e).ok) alt.push({u, e, so: null}); }));
+    if (alt.length) best = alt[skErrPick(side, "sh", best.u.id, alt.length)];
+  }
   if (best && best.bomb) skBombPt(best.u, best.e.x, best.e.y);
   else if (best) skDoShoot(best.u, best.e, {so: best.so});
   else { const bb = g.ai[side] ? skAIBldPick(el, (u, bi) => skBldShotCheck(u, bi).ok) : null; if (bb) skShootBld(bb.u, bb.bi); else skHoldFire(el[0]); }
@@ -3540,6 +3566,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.90", "16 Dec 2026", "AI difficulty on the setup screen: Easy (simple plans, makes mistakes often), Normal (makes a mistake now and then) and Hard (rarely makes mistakes, never perfect). Mistakes are things like a worse move, a weaker target, the wrong order token, a missed charge or a forgotten Strategic Order. The win-rate simulator uses the same setting."],
   ["1.89", "16 Dec 2026", "Real bases, part 3: assaults. Charging bases move one by one into contact (unengaged enemy bases first), and contact and support are worked out from where the bases really are. After your charge the map zooms in so you can move any base (tap it, then tap next to an enemy base and it snaps into contact), or Auto place. After each fight still going, the map zooms in again for the pile-in: tap each base with a yellow ring and put it in contact, or use Auto pile-in. The AI piles in by itself, after you when you have the Initiative."],
   ["1.88", "16 Dec 2026", "Real bases, part 2: line of sight is checked base by base. Only your bases that can see and reach the target fire, only target bases in sight and range can be removed (green rings on the map when you aim, red dashed when they can't be hit), cover follows the rulebook majority rule, and Blast templates land on the real bases (extra templates edge to edge, scattering with the Targeting Die)."],
   ["1.87", "16 Dec 2026", "Fight On! and other Command Point questions now pop up inside the dice roller, with your CP left and how many dice you can re-roll. The Scout step only waits for you when one of your units on the table can make a Scout move."],
@@ -3579,7 +3606,9 @@ const SK_UPDATES = [
   ["1.47", "14 Dec 2026", "Play against the AI: first version with a basic AI."]
 ];
 const SK_PLANNED = [
-  "Nothing queued: tell me what to add next."
+  "Coherency (1\" chain, 6\" spread, 3\" for Fliers) on every move, assault, pile-in and casualty; terrain blocks and slows bases piling in or charging.",
+  "Free formation: place each base yourself when deploying and moving.",
+  "Drag to move: press on your unit and drag, with the distance shown live."
 ];
 
 function skMenuHtml() {
@@ -3704,7 +3733,7 @@ function skSetupHtml() {
     <h2>Play against the AI <small>Phase 2</small></h2>
     <p class="sk-muted">Test a list in a solo skirmish. Each round runs Orders, Movement, Overwatch, Shooting, Close Combat and Scoring, with you and the AI taking turns to activate units. The rulebook puts shooting and assaults together in one Combat Phase, in any order; this mode runs them as two phases, shooting first, unless you switch on "Rulebook Combat Phase" in Options during the game. Who deploys first is decided by a Recon Roll, and HQ units are placed last. The AI moves, shoots and charges using the core rules. Tactical AI aims at the units that threaten it most and at units holding objectives, picks shots and assaults that swing an objective, avoids fights it would lose, and uses Overwatch when it may be charged; Basic is the Phase 1 AI.</p>
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: Round ${sv.round || 0}, ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-sk="resume">Resume</button> <button class="tbtn" data-sk="discard">Discard</button></div>` : ""}
-    <div class="sk-pick"><label>Your list<select id="skP">${opt(SK.setup.p)}</select></label><label>AI opponent's list<select id="skO">${opt(SK.setup.o)}</select></label><label>Large buildings<select data-skscn="sec"><option value="0" ${String(SK.setup.sec) === "1" ? "" : "selected"}>One building each</option><option value="1" ${String(SK.setup.sec) === "1" ? "selected" : ""}>Split into sections (optional rule)</option></select></label>${[["dz", "Deployment"], ["ob", "Objectives"], ["sc", "Scoring"], ["rs", "Reserves"]].map(([k, lab]) => `<label>${lab}<select data-skscn="${k}"><option value="r" ${SK.setup[k] == null || SK.setup[k] === "r" ? "selected" : ""}>Roll a D8</option>${SK_SCN[k].map((t, i) => `<option value="${i + 1}" ${String(SK.setup[k]) === String(i + 1) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`).join("")}<label>AI skill<select id="skL"><option value="1" ${SK.setup.lvl === 0 ? "" : "selected"}>Tactical (smarter)</option><option value="0" ${SK.setup.lvl === 0 ? "selected" : ""}>Basic</option></select></label></div>
+    <div class="sk-pick"><label>Your list<select id="skP">${opt(SK.setup.p)}</select></label><label>AI opponent's list<select id="skO">${opt(SK.setup.o)}</select></label><label>Large buildings<select data-skscn="sec"><option value="0" ${String(SK.setup.sec) === "1" ? "" : "selected"}>One building each</option><option value="1" ${String(SK.setup.sec) === "1" ? "selected" : ""}>Split into sections (optional rule)</option></select></label>${[["dz", "Deployment"], ["ob", "Objectives"], ["sc", "Scoring"], ["rs", "Reserves"]].map(([k, lab]) => `<label>${lab}<select data-skscn="${k}"><option value="r" ${SK.setup[k] == null || SK.setup[k] === "r" ? "selected" : ""}>Roll a D8</option>${SK_SCN[k].map((t, i) => `<option value="${i + 1}" ${String(SK.setup[k]) === String(i + 1) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`).join("")}<label>AI difficulty<select id="skL">${Object.entries(SK_DIF).map(([k, d]) => `<option value="${k}" ${skDifKey() === k ? "selected" : ""}>${d[0]}: ${d[2]}</option>`).join("")}</select></label></div>
     <p class="sk-muted">You can pick the same list for both sides for a mirror match.</p>
     <p><button class="tbtn primary sk-big" data-sk="start">Set up the battle</button> <button class="tbtn" data-sk="mload">📂 Load a saved match</button> <button class="tbtn" data-sk="close">Back to the builder</button></p>
     <h3>Win-rate simulator</h3>
@@ -3724,8 +3753,8 @@ function skSetupHtml() {
 function skSimGame(pl, ol, lvl) {
   skNew(pl, ol);
   let g = SK.g;
-  g.fast = true; g.auto = true; g.ai = [lvl, lvl];
-  const tok = () => Object.keys(g.ptok).forEach(id => { g.ptok[id] = skAIToken(skUnit(id)); });
+  g.fast = true; g.auto = true; g.ai = [SK_DIF[lvl][3], SK_DIF[lvl][3]]; g.err = [SK_DIF[lvl][1], SK_DIF[lvl][1]]; g.dif = lvl;
+  const tok = () => Object.keys(g.ptok).forEach(id => { g.ptok[id] = skAITokenE(skUnit(id)); });
   let n = 0;
   while (SK.g.phase !== "over" && n++ < 6000) {
     clearTimeout(SK.timer);
@@ -3749,7 +3778,7 @@ function skSimStart() {
   const ls = skLists();
   const pl = ls.find(l => l.id === SK.setup.p), ol = ls.find(l => l.id === SK.setup.o);
   if (!pl || !ol) return;
-  const lvl = SK.setup.lvl === 0 ? 0 : 1;
+  const lvl = skDifKey();
   SK.sim = {run: true, stop: false, n: SK.simN || 50, k: 0, w: 0, d: 0, l: 0, vp: [0, 0], lost: [0, 0], r: 0, err: 0, names: [pl.name, ol.name], pts: [skListPts(pl), skListPts(ol)], lvl, scn: [["dz", "Deployment"], ["ob", "Objectives"], ["sc", "Scoring"], ["rs", "Reserves"]].map(([k, lab]) => lab + " " + (SK.setup[k] == null || SK.setup[k] === "r" ? "rolled each game" : SK_SCN[k][+SK.setup[k] - 1])).join("; ")};
   skRender();
   const step = () => {
@@ -3778,7 +3807,7 @@ function skSimHtml() {
   const S = SK.sim;
   if (!S) return "";
   const n = S.k - S.err;
-  const head = `<p class="sk-muted">${esc(S.names[0])} (${S.pts[0]} pts) against ${esc(S.names[1])} (${S.pts[1]} pts) · ${S.lvl ? "Tactical" : "Basic"} AI on both sides · Scenario: ${esc(S.scn)}.</p>`;
+  const head = `<p class="sk-muted">${esc(S.names[0])} (${S.pts[0]} pts) against ${esc(S.names[1])} (${S.pts[1]} pts) · ${esc((SK_DIF[S.lvl] || SK_DIF.n)[0])} AI on both sides · Scenario: ${esc(S.scn)}.</p>`;
   const prog = S.run ? `<p><b>Playing game ${Math.min(S.k + 1, S.n)} of ${S.n}…</b></p>` : `<p><b>${S.stop && S.k < S.n ? `Stopped after ${S.k} of ${S.n} games.` : `Finished ${S.k} games.`}</b></p>`;
   if (!n) return head + prog + (S.err ? `<p class="sk-why">${S.err} game${S.err > 1 ? "s" : ""} hit an error and were left out.</p>` : "");
   const pc = x => Math.round(100 * x / n), moe = x => { const p = x / n; return Math.round(196 * Math.sqrt(p * (1 - p) / n)); };
@@ -4877,7 +4906,7 @@ function skChange(ev) {
   if (t.id === "skO") { SK.setup.o = t.value; skRender(); return; }
   if (t.id === "skFile") { skImport(t.files && t.files[0]); return; }
   if (t.id === "skSimN") { SK.simN = +t.value; return; }
-  if (t.id === "skL") { SK.setup.lvl = +t.value; skRender(); return; }
+  if (t.id === "skL") { SK.setup.dif = t.value; skRender(); return; }
   if (t.dataset && t.dataset.skscn) { SK.setup[t.dataset.skscn] = t.value; skRender(); return; }
   if (t.dataset.skmode != null && SK.pv) { SK.pv.modes = SK.pv.modes || {}; SK.pv.modes[t.dataset.skmode] = +t.value; skRender(); return; }
   if (!g) return;
