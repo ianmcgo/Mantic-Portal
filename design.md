@@ -223,6 +223,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.81: Play AI selected unit box shows the full unit card (skUnitCard, header hidden by CSS), Full card link removed; dark scroll bars across #sk (top and bottom bars stay hidden).
 - v1.82: Play AI Still to act list expands the selected unit with skActionHtml(u, true) (options without the card); drawer drops the Unit details and Battle log sections.
 - v1.83: Play AI Overwatch Phase skips units with no ranged weapon (and no Bombardment) at phase start, both sides, O becomes C, one log line.
+- v1.84: Play AI Shooting Phase skips no-ranged units at phase start (C dropped) and auto-skips no-target units; idle auto-skip (both phases) now waits until all your eligible units are idle.
 
 ## Game switcher
 

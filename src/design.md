@@ -511,3 +511,9 @@
 
 ## v1.83 Overwatch skip for no-ranged units
 - skBeginPhase("overwatch"): for each side, units with an O token, not engaged, !skQ(u).ranged and !skBombOK(u) swap O for C before skElig runs, so they are never waited on or offered. Same token result as holding fire. Test: /tmp/sk14/ow2.js.
+
+## v1.84 Shooting skip
+- skBeginPhase("shoot"): units not engaged, not in a building assault (skBAP), with C/C1 and !ranged lose the token (both sides), one log line.
+- skHasTgt(u): ranged and any skPlan ok, or (shoot) an empty building skBldShotCheck ok; overwatch also skBombOK. skOWIdle covers overwatch and shoot (excludes engaged, pwl, BAP).
+- skKick auto-skips (skOWSkip, logs "no target"/"no ranged weapons" then skHoldFire) only when every skElig(0) unit is idle, so idle units never burn turns before a unit that can shoot; skBeginPhase skips the go-first popup in the same case.
+- No command option moves a unit before it shoots in the Shooting Phase (Move It Soldier! comes after a shot), so none is checked. Tests: /tmp/sk14/sh.js, sh2.js.
