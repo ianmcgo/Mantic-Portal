@@ -319,6 +319,11 @@ textarea.out{width:100%;min-height:260px;background:#0d1014;border:1px solid var
 .roll3d::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6))}
 .r3-banner{position:absolute;top:22px;left:0;right:0;text-align:center;font-family:var(--head);font-size:28px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fac);text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0;z-index:2;pointer-events:none}
 .r3-banner.on{animation:bann 1.8s ease forwards}
+.r3-pic{position:absolute;top:64px;z-index:2;pointer-events:none;display:none;width:min(170px,16vw);text-align:center}
+@media (max-height:520px){.r3-pic{top:auto;bottom:8px;width:min(110px,14vw)}}
+.r3-pic.on{display:block}
+.r3-pic.att{left:16px}
+.r3-pic.def{right:16px}
 .r3-banner.skb.on{animation:none;opacity:1}
 .r3-banner.skb{font-size:22px;letter-spacing:.02em;text-transform:none;padding:0 16px;line-height:1.25}
 @keyframes bann{0%{opacity:0;transform:translateY(-12px) scale(.96)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:.85}}
@@ -4258,6 +4263,14 @@ async function lineUp(s, rowsOf) {
   await Promise.all([camP, ...moves]);
 }
 
+function showPics(p) {
+  ["att", "def"].forEach((k, i) => {
+    let e = R3.el.querySelector(".r3-pic." + k);
+    if (!e) { e = document.createElement("div"); e.className = "r3-pic " + k; R3.el.appendChild(e); }
+    e.innerHTML = p && p[i] ? p[i] : "";
+    e.classList.toggle("on", !!(p && p[i]));
+  });
+}
 function showBanner(txt) {
   const b = R3.el.querySelector(".r3-banner");
   b.textContent = txt;
@@ -4426,6 +4439,7 @@ async function play3D(kind, arg) {
   for (const w of spec.waves) {
     if (rows.length) { R3.skip = false; await new Promise(r => setTimeout(r, 350)); }
     const before = R3.dice.length;
+    showPics(w.pics);
     await throwWave(w.dice, w.label, s);
     if (!R3.skip) await new Promise(r => setTimeout(r, 280));
     if (w.split) rows.push(R3.dice.slice(before, before + w.split), R3.dice.slice(before + w.split)); else rows.push(R3.dice.slice(before));

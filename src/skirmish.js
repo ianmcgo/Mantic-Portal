@@ -199,14 +199,14 @@ function skBldAtk(u, bi, ls, need, how) {
   const bits = [];
   let ap = -1;
   ls.forEach(l => {
-    const hr = skRoll(u.bases * l.d, need, false, true, `${u.p.n} using ${l.n} against the building`, u.side);
+    const hr = skRoll(u.bases * l.d, need, false, true, `${u.p.n} using ${l.n} against the building`, u.side, [u, null]);
     bits.push(`${l.n} ${u.bases * l.d} dice, ${need > 8 ? "8" : need + "+"} [${hr.r.join(" ")}] = ${hr.s} hit${hr.s === 1 ? "" : "s"}`);
     if (hr.s) ap = Math.max(ap, l.ap);
   });
   let col = false;
   if (ap < 0) bits.push("no hits on the building");
   else if (9 - ap > 8) bits.push("Demolisher can't damage the building (AR 9+)");
-  else { const dr = skRoll(1, 9 - ap, false, false, `${u.p.n} damaging the building (AR 9+, AP${ap})`, u.side); col = dr.s > 0; bits.push(`Demolisher vs building ${9 - ap}+ [${dr.r.join(" ")}]${col ? ": the building collapses into Ruins" : ": it holds"}`); }
+  else { const dr = skRoll(1, 9 - ap, false, false, `${u.p.n} damaging the building (AR 9+, AP${ap})`, u.side, [u, null]); col = dr.s > 0; bits.push(`Demolisher vs building ${9 - ap}+ [${dr.r.join(" ")}]${col ? ": the building collapses into Ruins" : ": it holds"}`); }
   return {col, txt: `${u.lbl} ${how}: ${bits.join("; ")}`};
 }
 function skCollapse(bi) {
@@ -482,10 +482,10 @@ function skPaxHit(tr, lost) {
   if (!pax.length || lost <= 0) return;
   pax.forEach(p => {
     const qp = skQ(p), hits = Math.min(p.hb, lost * q.cap);
-    const dr = skRoll(hits, qp.AR, false, false, `${p.p.n} hit inside the destroyed ${tr.p.n}`, 1 - p.side);
+    const dr = skRoll(hits, qp.AR, false, false, `${p.p.n} hit inside the destroyed ${tr.p.n}`, 1 - p.side, [null, p]);
     let d = dr.s, txt = `${p.lbl} inside takes ${hits} hit${hits > 1 ? "s" : ""}, ${qp.AR > 8 ? "can't be damaged" : qp.AR + "+ to damage"} [${dr.r.join(" ")}]`;
     const sv = qp.SV;
-    if (d && sv) { const sr = skRoll(d, sv, false, false, `${p.p.n} saving inside ${tr.p.n}`, p.side); d -= sr.s; txt += `, saves ${sv}+ [${sr.r.join(" ")}]`; }
+    if (d && sv) { const sr = skRoll(d, sv, false, false, `${p.p.n} saving inside ${tr.p.n}`, p.side, [null, p]); d -= sr.s; txt += `, saves ${sv}+ [${sr.r.join(" ")}]`; }
     if (d && p.res) { const use = Math.min(p.res, Math.ceil(d / 2)); p.res -= use; d = Math.max(0, d - use * 2); txt += `, ${use} Resilience`; }
     d = Math.min(d, p.hb); p.hb -= d; g.lost[p.side] += d * skPPB(p);
     parts.push(`${txt}: ${d} base${d === 1 ? "" : "s"} lost${p.hb ? "" : ", unit destroyed"}`);
@@ -762,7 +762,7 @@ function skPlan(a, t, o = {}) {
   return {ok: true, lines: keep, los, dist, cap, ev: kills, raw, groups, cov: tcov, htl, dc, inB: tinB};
 }
 
-function skRoll(n, need, explode, nat8, lab, side) {
+function skRoll(n, need, explode, nat8, lab, side, pr) {
   const r = [], vals = [];
   let s = 0, q = n;
   while (q > 0 && r.length < 300) {
@@ -773,7 +773,7 @@ function skRoll(n, need, explode, nat8, lab, side) {
     vals.push([v, ok]);
     if (ok) { s++; if (v === 8 && explode) q++; }
   }
-  if (lab && vals.length && !(SK.run && SK.rqN++ < SK.run.skip)) SK.rq.push({lab: `${lab} on ${need > 8 ? "a natural 8" : need + "+"}`, vals, side});
+  if (lab && vals.length && !(SK.run && SK.rqN++ < SK.run.skip)) SK.rq.push({lab: `${lab} on ${need > 8 ? "a natural 8" : need + "+"}`, vals, side, pr: pr ? pr.map(x => x ? x.id : null) : null});
   return {s, r};
 }
 
@@ -897,6 +897,7 @@ function skShoot(a, t, o = {}) {
   const g = SK.g;
   let plan = skPlan(a, t, o);
   if (!plan.ok) return {fired: false, why: plan.why};
+  a.shR = g.round;
   if (o.so && !skSOPay(a.side, o.so, a)) { o = Object.assign({}, o, {so: null}); plan = skPlan(a, t, o); if (!plan.ok) return {fired: false, why: plan.why}; }
   const qt = skQ(t);
   const start = t.bases;
@@ -922,13 +923,13 @@ function skShoot(a, t, o = {}) {
       }
       blastCap = Math.max(blastCap, Math.ceil(dice / Math.max(1, w.d)));
     } else nonBlast = true;
-    let hr = skRoll(dice, l.need, l.sus, l.nat8, `${a.p.n} using ${w.n} to hit ${t.p.n}`, a.side);
+    let hr = skRoll(dice, l.need, l.sus, l.nat8, `${a.p.n} using ${w.n} to hit ${t.p.n}`, a.side, [a, t]);
     let txt = `${w.n}${l.ind ? " (indirect)" : ""}:${note} ${dice} dice, ${l.need > 8 ? "8" : l.need + "+"} to hit [${hr.r.join(" ")}]`;
     let hits = hr.s;
     const fails = hr.r.filter(x => x[0] === "·").length;
     if (!foHit && skFO(a.side, fails, hits < t.bases + t.res * 2, `${a.p.n} using ${w.n} to hit ${t.p.n}: ${fails} of ${dice} dice missed (${hits} hit${hits === 1 ? "" : "s"})`)) {
       foHit = true;
-      const rr = skRoll(Math.min(2, fails), l.need, l.sus, l.nat8, `Fight On! re-roll: ${a.p.n} using ${w.n} to hit ${t.p.n}`, a.side);
+      const rr = skRoll(Math.min(2, fails), l.need, l.sus, l.nat8, `Fight On! re-roll: ${a.p.n} using ${w.n} to hit ${t.p.n}`, a.side, [a, t]);
       hits += rr.s;
       txt += ` Fight On! [${rr.r.join(" ")}]`;
     }
@@ -950,7 +951,7 @@ function skShoot(a, t, o = {}) {
     if (!h.hits || !h.l.w.dem || gone) continue;
     const need = 9 - h.l.ap;
     if (need > 8) { h.txt += "; Demolisher: can't damage the building (AR 9+)"; continue; }
-    const br = skRoll(1, need, false, false, `${a.p.n} using ${h.l.w.n} (Demolisher) against the building ${t.p.n} occupies`, a.side);
+    const br = skRoll(1, need, false, false, `${a.p.n} using ${h.l.w.n} (Demolisher) against the building ${t.p.n} occupies`, a.side, [a, t]);
     h.txt += `; Demolisher vs building ${need}+ [${br.r.join(" ")}]`;
     if (br.s) { gone = true; h.txt += ": the building collapses"; }
   }
@@ -974,13 +975,13 @@ function skShoot(a, t, o = {}) {
     if (hits && dneed > 8) { txt += `; can't damage AR ${qt.AR}+`; parts.push(txt); continue; }
     const dd = halve ? Math.ceil(hits / 2) : hits;
     if (dd) {
-      const dr = skRoll(dd, dneed, w.vic, false, `${a.p.n} using ${w.n} to damage ${t.p.n}`, a.side);
+      const dr = skRoll(dd, dneed, w.vic, false, `${a.p.n} using ${w.n} to damage ${t.p.n}`, a.side, [a, t]);
       let ds = dr.s;
       txt += `; ${halve ? "Heavy Armour halves to " + dd + ", " : ""}${dneed}+ to damage [${dr.r.join(" ")}]`;
       const df = dr.r.filter(x => x[0] === "·").length;
       if (!foDmg && skFO(a.side, df, ds < t.bases + t.res * 2, `${a.p.n} using ${w.n} to damage ${t.p.n}: ${df} of ${dd} dice failed (${ds} damage)`)) {
         foDmg = true;
-        const rr = skRoll(Math.min(2, df), dneed, w.vic, false, `Fight On! re-roll: ${a.p.n} using ${w.n} to damage ${t.p.n}`, a.side);
+        const rr = skRoll(Math.min(2, df), dneed, w.vic, false, `Fight On! re-roll: ${a.p.n} using ${w.n} to damage ${t.p.n}`, a.side, [a, t]);
         ds += rr.s;
         txt += ` Fight On! [${rr.r.join(" ")}]`;
       }
@@ -993,10 +994,10 @@ function skShoot(a, t, o = {}) {
   }
   let saved = 0;
   if (dmg && sv) {
-    const sr = skRoll(dmg, sv, false, false, `${t.p.n} saving against ${a.p.n}`, t.side);
+    const sr = skRoll(dmg, sv, false, false, `${t.p.n} saving against ${a.p.n}`, t.side, [a, t]);
     saved = sr.s;
     let st = `Saves ${sv}+ [${sr.r.join(" ")}]`;
-    if (tbas && skSV(t) && dmg > saved) { const rr = skRoll(dmg - saved, sv, false, false, `‘Tis but a Scratch: ${t.p.n} re-rolls failed saves`, t.side); saved += rr.s; st += ` re-rolled [${rr.r.join(" ")}]`; }
+    if (tbas && skSV(t) && dmg > saved) { const rr = skRoll(dmg - saved, sv, false, false, `‘Tis but a Scratch: ${t.p.n} re-rolls failed saves`, t.side, [null, t]); saved += rr.s; st += ` re-rolled [${rr.r.join(" ")}]`; }
     parts.push(`${st} = ${saved} saved`);
   }
   let left = dmg - saved;
@@ -1106,11 +1107,11 @@ function skFight(starter) {
     let foH = false;
     const bits = [];
     ls.forEach(l => {
-      const hr = skRoll(l.dice, l.need, l.sus, true, `${u.p.n} using ${l.w.n} to hit ${t.p.n} in the assault`, u.side);
+      const hr = skRoll(l.dice, l.need, l.sus, true, `${u.p.n} using ${l.w.n} to hit ${t.p.n} in the assault`, u.side, [u, t]);
       let hits = hr.s;
       let txt = `${l.w.n} ${l.dice} dice${l.nb < u.bases ? ` (${l.nb} of ${u.bases} bases fit in contact or support)` : ""}${l.vib ? " (Vibroshield: half)" : ""}, ${l.need > 8 ? "8" : l.need + "+"} [${hr.r.join(" ")}]`;
       const fails = hr.r.filter(x => x[0] === "·").length;
-      if (!foH && skFO(u.side, fails, hits < t.bases + t.res * 2, `${u.p.n} using ${l.w.n} to hit ${t.p.n} in the assault: ${fails} of ${l.dice} dice missed (${hits} hit${hits === 1 ? "" : "s"})`)) { foH = true; const rr = skRoll(Math.min(2, fails), l.need, l.sus, true, `Fight On! re-roll: ${u.p.n} using ${l.w.n} to hit ${t.p.n}`, u.side); hits += rr.s; txt += ` Fight On! [${rr.r.join(" ")}]`; }
+      if (!foH && skFO(u.side, fails, hits < t.bases + t.res * 2, `${u.p.n} using ${l.w.n} to hit ${t.p.n} in the assault: ${fails} of ${l.dice} dice missed (${hits} hit${hits === 1 ? "" : "s"})`)) { foH = true; const rr = skRoll(Math.min(2, fails), l.need, l.sus, true, `Fight On! re-roll: ${u.p.n} using ${l.w.n} to hit ${t.p.n}`, u.side, [u, t]); hits += rr.s; txt += ` Fight On! [${rr.r.join(" ")}]`; }
       txt += ` = ${hits} hit${hits === 1 ? "" : "s"}`;
       hitsOn[t.id] = (hitsOn[t.id] || 0) + hits;
       bits.push({l, hits, txt});
@@ -1126,11 +1127,11 @@ function skFight(starter) {
     let foD = false, tot = 0;
     const out = bits.map(({l, hits, txt}) => {
       if (hits && l.dneed <= 8) {
-        const dr = skRoll(hits, l.dneed, l.vic, false, `${u.p.n} using ${l.w.n} to damage ${t.p.n}`, u.side);
+        const dr = skRoll(hits, l.dneed, l.vic, false, `${u.p.n} using ${l.w.n} to damage ${t.p.n}`, u.side, [u, t]);
         let ds = dr.s;
         txt += `; ${l.dneed}+ [${dr.r.join(" ")}]`;
         const df = dr.r.filter(x => x[0] === "·").length;
-        if (!foD && skFO(u.side, df, ds < t.bases + t.res * 2, `${u.p.n} using ${l.w.n} to damage ${t.p.n} in the assault: ${df} of ${hits} dice failed (${ds} damage)`)) { foD = true; const rr = skRoll(Math.min(2, df), l.dneed, l.vic, false, `Fight On! re-roll: ${u.p.n} using ${l.w.n} to damage ${t.p.n}`, u.side); ds += rr.s; txt += ` Fight On! [${rr.r.join(" ")}]`; }
+        if (!foD && skFO(u.side, df, ds < t.bases + t.res * 2, `${u.p.n} using ${l.w.n} to damage ${t.p.n} in the assault: ${df} of ${hits} dice failed (${ds} damage)`)) { foD = true; const rr = skRoll(Math.min(2, df), l.dneed, l.vic, false, `Fight On! re-roll: ${u.p.n} using ${l.w.n} to damage ${t.p.n}`, u.side, [u, t]); ds += rr.s; txt += ` Fight On! [${rr.r.join(" ")}]`; }
         txt += ` = ${ds}`;
         tot += ds;
         if (ds && l.w.cor) corT[t.id] = 1;
@@ -1147,9 +1148,9 @@ function skFight(starter) {
     if (ener[id] && sv) sv--;
     if (tbas[id] && !sv) sv = 6;
     if (d && sv) {
-      const sr = skRoll(d, sv, false, false, `${t.p.n} saving in the assault`, t.side);
+      const sr = skRoll(d, sv, false, false, `${t.p.n} saving in the assault`, t.side, [null, t]);
       let ok = sr.s, st = `${t.lbl} saves ${sv}+ [${sr.r.join(" ")}]`;
-      if (tbas[id] && skSV(t) && d > ok) { const rr = skRoll(d - ok, sv, false, false, `‘Tis but a Scratch: ${t.p.n} re-rolls failed saves`, t.side); ok += rr.s; st += ` re-rolled [${rr.r.join(" ")}]`; }
+      if (tbas[id] && skSV(t) && d > ok) { const rr = skRoll(d - ok, sv, false, false, `‘Tis but a Scratch: ${t.p.n} re-rolls failed saves`, t.side, [null, t]); ok += rr.s; st += ` re-rolled [${rr.r.join(" ")}]`; }
       d -= ok; parts.push(st);
     }
     if (d && t.res) { const use = Math.min(t.res, Math.ceil(d / 2)); t.res -= use; d = Math.max(0, d - use * 2); parts.push(`${t.lbl} spends ${use} Resilience`); }
@@ -1873,6 +1874,23 @@ function skPhaseDone0() {
   }
 }
 
+function skImg(u) {
+  if (u.p.img !== undefined) return u.p.img;
+  const f = FAC[u.fid], m = f && (f.units.find(x => x.n === u.p.n) || f.units.find(x => u.p.n.startsWith(x.n) || x.n.startsWith(u.p.n)));
+  u.p.img = m && m.img || "";
+  return u.p.img;
+}
+function skPic(u, cls) {
+  const q = skQ(u), img = skImg(u);
+  const ico = `<svg class="sk-gico" viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><use href="#${skGlyph(q)}"/></svg>`;
+  const sm = img && !/big|roll/.test(cls || "") ? img.replace(/-(944x944|500x500)(\.\w+)$/, "-150x150$2") : img;
+  return `<span class="sk-pic s${u.side}${cls ? " " + cls : ""}">${ico}${img ? `<img src="${esc(sm)}" data-full="${esc(img)}" alt="" loading="lazy" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.src=this.dataset.full}else{this.remove()}">` : ""}</span>`;
+}
+function skRollPics(pr) {
+  if (!pr) return null;
+  const one = (id, k) => { const u = id && skUnit(id); return u ? `<div class="sk-rpic ${k}">${skPic(u, "roll")}<b class="s${u.side}">${esc(u.lbl)}</b><small>${esc(u.p.n)}</small></div>` : ""; };
+  return [one(pr[0], "att"), one(pr[1], "def")];
+}
 function skPending(side, cb) {
   const g = SK.g;
   if (!SK.rq.length) return false;
@@ -1883,7 +1901,7 @@ function skPending(side, cb) {
   if (!show[side] || typeof play3D !== "function" || !dice.anim3d || reduce || R3.busy || g.auto) return false;
   skSave(); skRender();
   const build = () => ({
-    waves: rq.map(x => x.pair ? {label: x.lab, split: 1, dice: x.pair.map(([v, ok, sd]) => ({kind: "d8", face: R3.geo.d8vals.indexOf(v), v, hit: ok, dim: !ok, col: SK_DCOL[sd]}))} : x.dice ? {label: x.lab, split: x.split, dice: x.dice} : ({label: x.lab, dice: x.vals.map(([v, ok]) => ({kind: "d8", face: R3.geo.d8vals.indexOf(v), v, hit: ok, dim: !ok, col: SK_DCOL[x.side === 1 ? 1 : 0]})).sort((a, b) => b.v - a.v)})),
+    waves: rq.map(x => x.pair ? {label: x.lab, split: 1, dice: x.pair.map(([v, ok, sd]) => ({kind: "d8", face: R3.geo.d8vals.indexOf(v), v, hit: ok, dim: !ok, col: SK_DCOL[sd]}))} : x.dice ? {label: x.lab, split: x.split, dice: x.dice} : ({label: x.lab, dice: x.vals.map(([v, ok]) => ({kind: "d8", face: R3.geo.d8vals.indexOf(v), v, hit: ok, dim: !ok, col: SK_DCOL[x.side === 1 ? 1 : 0]})).sort((a, b) => b.v - a.v), pics: skRollPics(x.pr)})),
     good: true,
     sum: `<b>${esc(sum.t)}</b><small>${esc(sum.s)}</small>`
   });
@@ -2402,7 +2420,7 @@ function skDCtrl(u) {
   const g = SK.g, s = u.side;
   if (g.cp[s] < 1) return;
   g.cp[s]--; u.dcA = g.actN; g.actU = u.id;
-  const r = skRoll(1, 3, false, false, `Damage Control: ${u.p.n} repair roll`, s), ok = r.s > 0;
+  const r = skRoll(1, 3, false, false, `Damage Control: ${u.p.n} repair roll`, s, [u, null]), ok = r.s > 0;
   if (ok && u.res < 3) u.res++;
   u.tok = ok ? ["A"] : ["C"];
   skLog(`Damage Control (1 CP): ${u.lbl} rolls [${r.r.join(" ")}]: ${ok ? `repaired (${u.res} Resilience), it may Advance and then gets a Combat token` : "no repair and no move, it gets a Combat token"}.`, s);
@@ -3198,6 +3216,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.80", "16 Dec 2026", "Layout: the map sits on the right and a left column fills the space with the selected unit (picture, stats, orders and conditions such as pinned, moved, shot, fought), the units you still have to use this phase (tap to select), and the battle log. Dice rolls show the attacker's picture on the left and the target's on the right; units without a picture get an icon for their type."],
   ["1.79", "16 Dec 2026", "Rules D: only bases that fit in base contact or in support (within 1\" of a base in contact) roll assault dice. With Epic Warpath unit sizes (up to 6 bases) every base still fits, so results don't change. Coherency can't be broken because each unit moves and is placed as one group. The \"Rules not in yet\" list is gone: every general rule is now in. Rules a unit has that this mode can't play are still flagged on the setup screen."],
   ["1.78", "16 Dec 2026", "Rules C: the Recon Roll winner chooses the deployment zone (a map popup for you; the table turns round so your zone stays blue at the bottom). A side with no units in play from the end of Round 2 must bring all its Reserves in next round or lose them. Checked against the rulebook: Opposite corners zone size, the roll for the odd objective, and no Pin test on a tie."],
   ["1.77", "16 Dec 2026", "Overwatch Phase: your units with no target are skipped for you (they keep a Combat token for the Shooting Phase)."],
@@ -3227,7 +3246,9 @@ const SK_UPDATES = [
   ["1.47", "14 Dec 2026", "Play against the AI: first version with a basic AI."]
 ];
 const SK_PLANNED = [
-  "Layout: the map moves right; a left column shows the selected unit (picture, stats, conditions), the units still to act this phase, and the match log; dice rolls show the attacker's picture on the left and the defender's on the right; units with no picture get a generic icon for their type (infantry, vehicle, aircraft, monster...)."
+  "Real bases 1: every base drawn on the map, coherency, placing and moving bases, casualties removed base by base.",
+  "Real bases 2: line of sight and cover per base (only bases you can see can be targeted, bases partly behind cover, Blast on real bases).",
+  "Real bases 3: assaults zoom in and you pile in base by base; contact and support from real base positions."
 ];
 
 function skMenuHtml() {
@@ -4021,12 +4042,66 @@ function skRender() {
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> VP</span><span class="sk-tvp" title="Command Points: you · AI">CP <i class="s0">${g.cp[0]}</i> · <i class="s1">${g.cp[1]}</i></span>${g.round && g.phase !== "tokens" ? `<span class="sk-tini s${g.init}" title="${g.iroll ? `Initiative roll: you ${g.iroll[0]}, AI ${g.iroll[1]}` : ""}">⚑ Initiative: ${g.init === 0 ? "You" : "AI"}</span>` : ""}${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Again" : SK.meas.a ? "Tap end" : "Tap start") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}<span class="sk-tsp"></span><button class="tbtn${SK.side ? " on" : ""}" data-sk="side">☰ Unit info</button><button class="tbtn${SK.menu ? " on" : ""}" data-sk="menu" aria-haspopup="menu" aria-expanded="${SK.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const menu = g && SK.menu ? skMenuHtml() : "";
   const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}` : "Setup"}</span><span class="sk-bphase">${esc(skBarPhase())}</span><span class="sk-bturn ${skTurnCls()}">${esc(skTurnTxt())}</span><span class="sk-tsp"></span>${legend}</div>` : "";
-  el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.side ? " side" : ""}"><div class="sk-board">${skSvg()}<button class="tbtn sk-vreset" data-sk="vreset" ${SK.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div><div class="sk-panel">${skPanelHtml()}</div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
+  el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.side ? " side" : ""}">${skLeftHtml()}<div class="sk-board">${skSvg()}<button class="tbtn sk-vreset" data-sk="vreset" ${SK.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div><div class="sk-panel">${skPanelHtml()}</div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
   const p = el.querySelector(".sk-panel");
   if (p) p.scrollTop = scroll;
   const svg = el.querySelector("#skSvg");
+  skLeftFit();
+  const ll = el.querySelector(".sk-llog");
+  if (ll) ll.scrollTop = 0;
   if (svg) { svg.addEventListener("click", skBoardClick); skZoomBind(svg); skFloat(); }
   if (g) skNotes();
+}
+
+function skConds(u) {
+  const g = SK.g, c = [], ph = g.phase;
+  if (!skAlive(u) && !skHeld(u)) return [["Destroyed", "bad"]];
+  if (skHeld(u)) c.push([skWhere(u), ""]);
+  if (u.side === 0 || g.phase !== "tokens") u.tok.forEach(t => c.push([`${SK_TOKN[t] || t} order`, "t" + t[0]]));
+  if (u.side === 1 && g.phase === "tokens" && !skHeld(u)) c.push(["Order hidden", ""]);
+  if (g.round && ["move", "overwatch", "shoot", "fight", "end"].includes(ph) && !u.tok.length && !skHeld(u)) c.push(["No order left", ""]);
+  if (u.pin) c.push(["Pinned", "bad"]);
+  if (u.eng.length) c.push([`In an assault with ${u.eng.map(id => (skUnit(id) || {}).lbl).filter(Boolean).join(", ")}`, "bad"]);
+  if (u.mvR === g.round && g.round) c.push([u.sprR === g.round ? "Sprinted this round" : "Moved this round", ""]);
+  if (u.shR === g.round && g.round) c.push(["Shot this round", ""]);
+  if ((u.asR === g.round || g.fought.includes(u.id)) && g.round) c.push(["Fought this round", ""]);
+  if (skBld(u) >= 0) c.push(["In a building", ""]);
+  if (skHov(u)) c.push(["Hovering", ""]);
+  if (u.res) c.push([`${u.res} Resilience`, ""]);
+  const bs = u.bases || u.hb;
+  if (bs < u.max) c.push([`${u.max - bs} base${u.max - bs > 1 ? "s" : ""} lost`, "bad"]);
+  return c;
+}
+function skToAct() {
+  const g = SK.g;
+  if (g.phase === "deploy" && g.step !== "zone") return {t: "Still to deploy", us: skOff(0), ok: skDeployable(0)};
+  if (["move", "overwatch", "shoot", "fight"].includes(g.phase)) { const el = skElig(0); return {t: `Still to act: ${skPhN(g.phase)}`, us: el, ok: skTurnSide() === 0 && !g.step ? el : []}; }
+  if (g.phase === "scout") return {t: "Scout moves", us: [], ok: []};
+  if (g.phase === "tokens" && !g.step) { const us = g.units.filter(u => u.side === 0 && (skAlive(u) || skHeld(u))); return {t: "Your units: choose orders", us, ok: us}; }
+  return {t: "Still to act", us: [], ok: []};
+}
+function skLeftHtml() {
+  const g = SK.g, u = (SK.info && skUnit(SK.info)) || (SK.sel && skUnit(SK.sel));
+  let a = `<div class="sk-lh">Selected unit${u ? `<button class="sk-lmore" data-sk="side">Full card</button>` : ""}</div>`;
+  if (u) {
+    const p = u.p, q = skQ(u);
+    a += `<div class="sk-lsu">${skPic(u, "big")}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(p.n)}<small>${u.side ? "AI" : "Yours"} · ${esc(q.type)}${q.cmd ? " · Command" : ""} · ${u.bases || u.hb}/${u.max} bases</small></div></div>
+      <div class="sk-stats sm"><span>SP<b>${esc(p.s[0])}</b></span><span>SH<b>${esc(p.s[1])}</b></span><span>AS<b>${esc(p.s[2])}</b></span><span>AR<b>${esc(p.s[3])}</b></span><span>SV<b>${esc(p.s[4])}</b></span><span>HT<b>${esc(p.ht)}</b></span></div>
+      <div class="sk-conds">${skConds(u).map(([t, k]) => `<span class="sk-cond ${k}">${esc(t)}</span>`).join("")}</div>
+`;
+  } else a += `<p class="sk-muted">Tap a unit on the map to see it here.</p>`;
+  const ta = skToAct();
+  const b = `<div class="sk-lh">${esc(ta.t)}${ta.us.length ? ` <small>${ta.us.length}</small>` : ""}</div>${ta.us.length ? `<div class="sk-lact">${ta.us.map(x => `<button class="sk-lu ${SK.sel === x.id ? "on" : ""}" data-sksel="${x.id}" ${ta.ok.includes(x) ? "" : "disabled"}>${skPic(x)}<span><b>${esc(x.lbl)}</b> ${esc(x.p.n)}<small>${esc(skConds(x).filter(c => /order|Pinned|assault/.test(c[0])).map(c => c[0]).join(" · "))}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">${g.phase === "tokens" ? "Waiting for the next step." : g.phase === "over" ? "The game is over." : "Nothing left for you to do in this phase."}</p>`}`;
+  const logs = g.log.slice(-150).reverse();
+  const c = `<div class="sk-lh">Battle log</div><ol class="sk-llog">${logs.map(l => `<li class="ls${l.s}">${l.r ? `<small>R${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol>`;
+  return `<aside class="sk-left"><section class="sk-lb sk-lb1">${a}</section><section class="sk-lb sk-lb2">${b}</section><section class="sk-lb sk-lb3">${c}</section></aside>`;
+}
+function skLeftFit() {
+  const body = document.querySelector("#sk .sk-game .sk-body");
+  if (!body) return;
+  const W = body.clientWidth, H = body.clientHeight, small = H < 520;
+  const L = Math.round(Math.max(small ? 170 : 240, Math.min(small ? 300 : 440, W - H * (SK_W + 1) / (SK_H + 1))));
+  body.style.setProperty("--skl", L + "px");
 }
 
 function skObjHint(it) {
@@ -4308,7 +4383,7 @@ function skClick(ev) {
     const [id, t] = b.dataset.sktok.split(":");
     g.ptok[id] = t; SK.sel = null; skSave(); skRender(); return;
   }
-  if (b.dataset.sksel) { if (g && g.actU && g.actU !== b.dataset.sksel && ["move", "overwatch", "shoot", "fight"].includes(g.phase)) { toast(`${skUnit(g.actU).lbl} has started its activation: finish it first`); return; } SK.sel = b.dataset.sksel; SK.pv = null; skRender(); return; }
+  if (b.dataset.sksel) { if (g && g.actU && g.actU !== b.dataset.sksel && ["move", "overwatch", "shoot", "fight"].includes(g.phase)) { toast(`${skUnit(g.actU).lbl} has started its activation: finish it first`); return; } SK.sel = b.dataset.sksel; SK.info = null; SK.pv = null; skRender(); return; }
   const a = b.dataset.sk;
   if (b.tagName === "INPUT") return;
   if (a === "courdone" && g.step === "courage") { skEndPhase2(); return; }
@@ -4427,3 +4502,4 @@ function skChange(ev) {
 }
 
 window.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("sk") && document.getElementById("sk").classList.contains("open")) { if (SK.menu) { SK.menu = false; skRender(); } else if (SK.meas) { SK.meas = null; skRender(); } else if (SK.sel) { SK.sel = null; SK.pv = null; skRender(); } else skClose(); } });
+window.addEventListener("resize", () => { skLeftFit(); clearTimeout(SK.rzT); SK.rzT = setTimeout(() => { const el = document.getElementById("sk"); if (SK.g && el && el.classList.contains("open") && !(typeof R3 !== "undefined" && R3.busy)) skRender(); }, 200); });

@@ -298,3 +298,39 @@ body.sk-on{overflow:hidden}
 @media (orientation:landscape) and (max-height:560px){.sk-tini{font-size:12px;padding:1px 6px}.sk-tini small{display:none}}
 .sk-mck small{display:block}
 .sk-tpl{fill:rgba(255,130,30,.28);stroke:#ff8a1e;stroke-width:.12;stroke-dasharray:.4 .25;pointer-events:none}
+.sk-game .sk-body{display:flex}
+.sk-game .sk-board{position:relative;inset:auto;flex:1;min-width:0;height:100%}
+.sk-left{width:var(--skl,260px);flex:none;display:flex;flex-direction:column;gap:6px;padding:6px;min-height:0;background:#0d1015;border-right:1px solid var(--line2);font-size:13px}
+.sk-lb{background:rgba(23,28,36,.92);border:1px solid var(--line2);border-radius:8px;padding:7px 9px;min-height:0;overflow:auto;scrollbar-width:thin}
+.sk-lb1{flex:0 1 auto;max-height:46%}
+.sk-lb2{flex:1 1 0;min-height:70px}
+.sk-lb3{flex:1.3 1 0;min-height:70px;display:flex;flex-direction:column;overflow:hidden}
+.sk-lh{font-family:var(--head);text-transform:uppercase;letter-spacing:.05em;font-weight:700;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.sk-lh small{background:#2a3240;color:var(--text);border-radius:9px;padding:0 6px;margin-left:4px;font-size:11px}
+.sk-lsu{display:flex;gap:8px;align-items:center;line-height:1.25}
+.sk-lsu small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.sk-lsu b.s0,.sk-lu b,.sk-rpic b.s0{color:#7cc0ff}.sk-lsu b.s1,.sk-rpic b.s1{color:#ff8a7a}
+.sk-stats.sm{margin:6px 0 4px}.sk-stats.sm b{font-size:13px}
+.sk-conds{display:flex;flex-wrap:wrap;gap:4px}
+.sk-cond{font-size:11.5px;padding:2px 7px;border-radius:10px;background:#252c38;border:1px solid var(--line2)}
+.sk-cond.bad{background:#3a1f1f;border-color:#6b2c2c;color:#ffb3a8}
+.sk-cond.tS{border-color:#e8c040}.sk-cond.tA{border-color:#4da3ff}.sk-cond.tO{border-color:#b47cff}.sk-cond.tC{border-color:#ff8c3a}
+.sk-lh{display:flex;align-items:center;gap:4px}.sk-lmore{margin-left:auto;background:none;border:1px solid var(--line2);border-radius:6px;color:var(--text);font:inherit;font-size:11px;text-transform:none;letter-spacing:0;padding:1px 7px;cursor:pointer}.sk-lmore:hover{border-color:#4da3ff}
+.sk-lact{display:flex;flex-direction:column;gap:4px}
+.sk-lu{display:flex;gap:7px;align-items:center;text-align:left;background:#1b212b;border:1px solid var(--line2);border-radius:7px;padding:4px 6px;color:var(--text);cursor:pointer;font:inherit;line-height:1.2}
+.sk-lu:hover:not(:disabled){border-color:#4da3ff}.sk-lu.on{border-color:#e9d27a;background:#2a2a1c}
+.sk-lu:disabled{opacity:.5;cursor:default}
+.sk-lu small{display:block;color:var(--muted);font-size:11px}
+.sk-llog{list-style:none;padding:0;margin:0;overflow:auto;flex:1;min-height:0;font-size:12px;line-height:1.4;scrollbar-width:thin}
+.sk-llog li{padding:4px 0 4px 7px;border-bottom:1px solid var(--line);border-left:3px solid var(--line2);overflow-wrap:anywhere}
+.sk-llog li.ls0{border-left-color:#4da3ff}.sk-llog li.ls1{border-left-color:#ff5a4a}.sk-llog li small{color:var(--dim)}
+.sk-pic{position:relative;flex:none;width:38px;height:38px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 35%,#2b3646,#141920);border:2px solid #4da3ff;display:inline-flex;align-items:center;justify-content:center}
+.sk-pic.s1{border-color:#ff5a4a}
+.sk-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;transform:scale(1.45)}
+.sk-pic .sk-gico{width:86%;height:86%;color:#8fb8ea;fill:#8fb8ea}.sk-pic.s1 .sk-gico{color:#f0a090;fill:#f0a090}
+.sk-pic .sk-gico .hl{fill:#f4f7fb}
+.sk-pic.big{width:64px;height:64px}
+.sk-rpic{display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(10,13,18,.72);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 8px;color:#fff;font-size:12px;line-height:1.2}
+.sk-rpic .sk-pic{width:min(110px,10vw);height:min(110px,10vw);border-width:3px}
+.sk-rpic b{font-size:15px}.sk-rpic small{color:#c9d1dc}
+@media (max-height:520px){.sk-left{gap:4px;padding:4px;font-size:12px}.sk-lb{padding:5px 7px}.sk-pic{width:30px;height:30px}.sk-pic.big{width:44px;height:44px}.sk-lb1{max-height:50%}.sk-stats.sm{font-size:10px}.sk-stats.sm b{font-size:12px}.sk-rpic{padding:6px 4px;font-size:10px}.sk-rpic b{font-size:12px}.sk-rpic .sk-pic{width:min(56px,8vw);height:min(56px,8vw)}}
