@@ -897,6 +897,19 @@ body.sk-on{overflow:hidden}
   .sk-float .tbtn{padding:5px 8px;font-size:12.5px}
   .sk-pick{grid-template-columns:1fr 1fr}
 }
+.sk-notes{position:absolute;top:46px;left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100% - 16px)}
+.sk-note{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;font-weight:700;font-size:15px;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);animation:skNote 4.5s ease forwards}
+.sk-note.d{background:linear-gradient(180deg,#8c1d17,#5a0f0b)}
+.sk-note.p{background:linear-gradient(180deg,#8a6a12,#5c4508)}
+.sk-note.s0{border-left:5px solid #4da3ff}.sk-note.s1{border-left:5px solid #ff7a6c}
+.sk-note-i{font-size:18px}
+@keyframes skNote{0%{opacity:0;transform:translateY(-10px) scale(.96)}8%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.sk-ping{fill:none;stroke-width:.45;pointer-events:none;animation:skPing 1.5s ease-out 3}
+.sk-ping.d{stroke:#ff4a3a}.sk-ping.p{stroke:#ffc23a}
+@keyframes skPing{0%{r:1.2px;opacity:1}100%{r:5px;opacity:0}}
+@media (orientation:landscape) and (max-height:560px){.sk-notes{top:34px}.sk-note{font-size:13px;padding:5px 10px}}
+@media (prefers-reduced-motion:reduce){.sk-note{animation:skNoteR 4.5s step-end forwards}.sk-ping{animation:none;opacity:0}}
+@keyframes skNoteR{0%{opacity:1}100%{opacity:0}}
 
 </style>
 </head>
@@ -928,7 +941,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.67 · 16 Dec 2026 16:35 UTC</span><br>
+    <span class="ver-foot">v1.68 · 16 Dec 2026 16:39 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1012,7 +1025,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.67 · 16 Dec 2026 16:35 UTC";
+const APP_VERSION = "v1.68 · 16 Dec 2026 16:39 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -6303,7 +6316,7 @@ function skRecon(side) {
 }
 
 function skNew(pl, ol) {
-  SK.cache = {};
+  SK.cache = {}; SK.seen = null;
   const g = {v: 1, round: 0, phase: "deploy", step: "", turn: 0, init: 0, prevInit: -1, first: 0, cp: [0, 0], vp: [0, 0], lost: [0, 0],
     fids: [pl.faction, ol.faction], names: [pl.name, ol.name], units: [], ter: [], obj: [], log: [], fx: [], fought: [], acts: [0, 0], kgArm: false, kgUsed: false,
     fo: [true, true], ai: [1, SK.setup && SK.setup.lvl === 0 ? 0 : 1], actN: 0, soAt: [-1, -1], soArm: null, wiped: null, consol: [], after: -1, endInfo: null, ptok: {}, last6: null, fast: false};
@@ -6350,7 +6363,7 @@ function skImport(file) {
     if (!g || g.v !== 1 || !Array.isArray(g.units) || !Array.isArray(g.names) || !g.fids || g.fids.some(f => !FAC[f])) { toast("That file is not a saved Play AI match"); return; }
     clearTimeout(SK.timer);
     SK.run = null; SK.rq = []; SK.rqSum = null; SK.sel = null; SK.pv = null; SK.meas = null; SK.saved = null;
-    SK.g = skFixLoaded(g); SK.cache = {};
+    SK.g = skFixLoaded(g); SK.cache = {}; SK.seen = null;
     skLog(`Match loaded from ${file.name}.`, 0);
     toast("Match loaded");
     skKick();
@@ -8237,6 +8250,7 @@ function skRender() {
   if (p) p.scrollTop = scroll;
   const svg = el.querySelector("#skSvg");
   if (svg) { svg.addEventListener("click", skBoardClick); skFloat(); }
+  if (g) skNotes();
 }
 
 function skObjHint(it) {
@@ -8301,6 +8315,45 @@ function skFloatSpec() {
     return {x: t.x, y: t.y, r: skR(t), h: plan.ok ? `${pwn ? `<span class="sk-fhint">${esc(pwn)}</span>` : ""}${bomb}${skSOBtns(sel, "shoot", t)}<button class="tbtn primary" data-sk="fire">🎯 Fire <small>≈${plan.ev.toFixed(1)}</small></button><button class="tbtn" data-sk="unpv">✕</button>` : `${bomb}${skSOBtns(sel, "shoot", t)}<span class="sk-fwhy">${esc(plan.why || "Can't shoot that unit")}</span><button class="tbtn" data-sk="unpv">✕</button>`};
   }
   return null;
+}
+
+function skNotes() {
+  const g = SK.g, now = Date.now(), key = g.names.join("|") + "|" + g.fids.join("|");
+  const st = {};
+  g.units.forEach(u => { st[u.id] = u.deadR != null ? "d" : u.pin ? "p" : ""; });
+  if (!SK.seen || SK.seenK !== key) { SK.seen = st; SK.seenK = key; SK.notes = []; }
+  else {
+    g.units.forEach(u => {
+      const was = SK.seen[u.id] || "", is = st[u.id];
+      if (is === was || !is) return;
+      if (is === "p" && was === "d") return;
+      const who = u.side === 0 ? "Your" : "AI's", pos = u.x >= 0 ? {x: u.x, y: u.y} : null;
+      SK.notes = (SK.notes || []).filter(n => n.id !== u.id);
+      SK.notes.push({id: u.id, k: is, s: u.side, t: now, x: pos && pos.x, y: pos && pos.y, txt: is === "d" ? `${who} ${u.lbl} ${u.p.n} destroyed` : `${who} ${u.lbl} ${u.p.n} is pinned`});
+    });
+    SK.seen = st;
+  }
+  SK.notes = (SK.notes || []).filter(n => now - n.t < 4500).slice(-5);
+  const el = document.getElementById("sk"), board = el && el.querySelector(".sk-board"), svg = document.getElementById("skSvg");
+  if (!board) return;
+  const old = board.querySelector(".sk-notes");
+  if (old) old.remove();
+  clearTimeout(SK.noteT);
+  if (!SK.notes.length) return;
+  const box = document.createElement("div");
+  box.className = "sk-notes";
+  box.setAttribute("role", "status");
+  box.innerHTML = SK.notes.map(n => `<div class="sk-note ${n.k} s${n.s}" style="animation-delay:-${(now - n.t) / 1000}s"><span class="sk-note-i">${n.k === "d" ? "💀" : "📌"}</span>${esc(n.txt)}</div>`).join("");
+  board.appendChild(box);
+  if (svg) SK.notes.forEach(n => {
+    if (n.x == null) return;
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", n.x); c.setAttribute("cy", n.y); c.setAttribute("r", 3);
+    c.setAttribute("class", "sk-ping " + n.k);
+    c.style.animationDelay = `-${(now - n.t) / 1000}s`;
+    svg.appendChild(c);
+  });
+  SK.noteT = setTimeout(() => { if (SK.g && !SK.nosave) skNotes(); }, 4600 - (now - SK.notes[0].t));
 }
 
 function skFloat() {
@@ -8490,7 +8543,7 @@ function skClick(ev) {
   }
   if (a === "msave") { skExport(); return; }
   if (a === "mload") { const f = document.getElementById("skFile"); if (f) { f.value = ""; f.click(); } return; }
-  if (a === "resume") { skFixLoaded(SK.saved); SK.g = SK.saved; SK.saved = null; SK.cache = {}; skKick(); return; }
+  if (a === "resume") { skFixLoaded(SK.saved); SK.seen = null; SK.g = SK.saved; SK.saved = null; SK.cache = {}; skKick(); return; }
   if (a === "discard") { SK.saved = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); return; }
   if (a === "meas") { SK.meas = {}; skRender(); return; }
   if (a === "measoff") { SK.meas = null; skRender(); return; }
