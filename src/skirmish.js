@@ -2764,9 +2764,23 @@ function skOpen() {
     el.addEventListener("change", skChange);
   }
   if (!SK.g) { const s = skLoadSaved(); if (s && s.phase !== "over") { SK.saved = s; } }
+  try { SK.hide = localStorage.getItem(SK_LS + ":hide") === "1"; } catch (e) {}
   el.classList.add("open");
   document.body.classList.add("sk-on");
+  skFull(true);
   skRender();
+}
+
+function skFull(on) {
+  const d = document;
+  try {
+    if (on && !d.fullscreenElement && d.documentElement.requestFullscreen) {
+      d.documentElement.requestFullscreen({navigationUI: "hide"}).then(() => { if (matchMedia("(pointer:coarse)").matches && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); }).catch(() => {});
+    } else if (!on && d.fullscreenElement && d.exitFullscreen) {
+      if (screen.orientation && screen.orientation.unlock) try { screen.orientation.unlock(); } catch (e) {}
+      d.exitFullscreen().catch(() => {});
+    }
+  } catch (e) {}
 }
 
 function skClose() {
@@ -2774,6 +2788,7 @@ function skClose() {
   const el = document.getElementById("sk");
   if (el) el.classList.remove("open");
   document.body.classList.remove("sk-on");
+  skFull(false);
 }
 
 function skFlags(l) {
@@ -3338,8 +3353,10 @@ function skRender() {
   const g = SK.g;
   const title = g ? (g.phase === "deploy" ? "Deployment" : g.phase === "objs" ? "Objectives" : g.phase === "scout" ? "Scout moves" : g.phase === "over" ? "Game over" : `Round ${g.round} · ${skPhN(g.phase)}`) : "Play against the AI";
   const scroll = el.querySelector(".sk-panel") ? el.querySelector(".sk-panel").scrollTop : 0;
-  el.innerHTML = `<div class="sk-top"><b class="sk-title">⚔ ${esc(title)}</b>${g ? `<span class="sk-vs"><i class="s0">${esc(g.names[0])}</i> vs <i class="s1">${esc(g.names[1])}</i></span><button class="tbtn sk-zoom" data-sk="zoom">${SK.zoom ? "Fit board" : "Zoom board"}</button>` : ""}<button class="ibtn" data-sk="close" aria-label="Close">✕</button></div>
-    ${g ? `<div class="sk-body${SK.zoom ? " zoom" : ""}"><div class="sk-board"><div class="sk-tools">${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Measure again" : SK.meas.a ? "Tap the end point" : "Tap the start point") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}</div>${skSvg()}<div class="sk-legend"><span><i class="lg0"></i>You</span><span><i class="lg1"></i>AI</span><span><i class="lgS"></i>Sprint</span><span><i class="lgA"></i>Advance</span><span><i class="lgO"></i>Overwatch</span><span><i class="lgC"></i>Combat</span><span><i class="lgN"></i>No order left</span><span>P Pinned</span><span><i class="lgw"></i>Woods</span><span><i class="lgr"></i>Ruins</span><span><i class="lgc"></i>Craters</span><span><i class="lgb"></i>Building</span></div></div><div class="sk-panel">${skPanelHtml()}</div></div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`}`;
+  const head = g ? `<div class="sk-phead"><b class="sk-title">⚔ ${esc(title)}</b><span class="sk-vs"><i class="s0">${esc(g.names[0])}</i> vs <i class="s1">${esc(g.names[1])}</i></span></div>` : "";
+  const foot = `<div class="sk-pfoot"><button class="tbtn sk-exit" data-sk="close">⏏ Exit to builder</button>${g ? `<span class="sk-muted">The game is saved: Resume it from Play AI.</span>` : ""}</div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-sk="close">⏏ Exit to builder</button></div></div>`;
+  el.innerHTML = (g ? `<div class="sk-body${SK.zoom ? " zoom" : ""}${SK.hide ? " noside" : ""}"><div class="sk-board"><div class="sk-tools">${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Measure again" : SK.meas.a ? "Tap the end point" : "Tap the start point") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}<span class="sk-tsp"></span><button class="tbtn sk-zoom" data-sk="zoom">${SK.zoom ? "Fit board" : "Zoom board"}</button><button class="tbtn sk-side" data-sk="side" title="${SK.hide ? "Show the unit info panel" : "Hide the unit info panel and show only the map"}">${SK.hide ? "◧ Show info" : "⛶ Map only"}</button></div>${skSvg()}<div class="sk-legend"><span><i class="lg0"></i>You</span><span><i class="lg1"></i>AI</span><span><i class="lgS"></i>Sprint</span><span><i class="lgA"></i>Advance</span><span><i class="lgO"></i>Overwatch</span><span><i class="lgC"></i>Combat</span><span><i class="lgN"></i>No order left</span><span>P Pinned</span><span><i class="lgw"></i>Woods</span><span><i class="lgr"></i>Ruins</span><span><i class="lgc"></i>Craters</span><span><i class="lgb"></i>Building</span></div></div><div class="sk-panel">${head}${skPanelHtml()}${foot}</div></div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
   const p = el.querySelector(".sk-panel");
   if (p) p.scrollTop = scroll;
   const svg = el.querySelector("#skSvg");
@@ -3600,6 +3617,7 @@ function skClick(ev) {
   if (a === "meas") { SK.meas = {}; skRender(); return; }
   if (a === "measoff") { SK.meas = null; skRender(); return; }
   if (a === "zoom") { SK.zoom = !SK.zoom; skRender(); return; }
+  if (a === "side") { SK.hide = !SK.hide; try { localStorage.setItem(SK_LS + ":hide", SK.hide ? "1" : ""); } catch (e) {} skRender(); return; }
   if (a === "logall") { SK.logAll = !SK.logAll; skRender(); return; }
   if (a === "quit") { if (confirm("End this game?")) { SK.g = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); } return; }
   if (a === "new") { SK.g = null; SK.sel = null; SK.pv = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); return; }
