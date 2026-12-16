@@ -384,3 +384,10 @@
 - Separation with a Super-Heavy: the unit outside the building moves, never the occupant (guess).
 - AI never attacks empty buildings (flagged). Tests: /tmp/skt8/fx7.js, /tmp/skt8/ui10.js.
 
+## Play AI v1.64: Battlefield Stratagems
+- g.strat = copies of both lists' strat; g.stU[side] marks single-use ones spent. skStr(side) reads them.
+- Covert Intel: skBeginDeploy rolls 1 D8 per chance before the Recon Roll, 5+ = 1 VP. Advanced Reconnaissance: skRecon adds the bought dice; g.advR; the Recon winner who used it gets +1 Initiative in Round 1 (skInitB). Quick Thinking: +2 Initiative in Round 1, applied automatically (guess: no reason to decline).
+- Take and Hold: skScoreRound records g.tahC (dynamic objectives claimed and scored); after the flip the player gets map buttons (tah:i) on the end-of-round popup for ones now inactive; AI uses it on the first one. skTahUse rolls 5+.
+- Bombardment Fire: skBombOK (Command unit, Overwatch token, Overwatch Phase, Round 2+, unused). skPlan o.bomb swaps in the profile (999", 1 AD, AP1, Blast (4), Indirect only, Pinning); float button "bomb"; AI compares it with its normal shots. Simplification: centred on an enemy unit.
+- Tests: /tmp/skt/soak10.js (all stratagems bought, counts per stratagem), /tmp/skt8/ui11.js.
+
