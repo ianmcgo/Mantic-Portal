@@ -277,3 +277,6 @@ body.sk-on{overflow:hidden}
 .sk-mi.exit{color:#ff8a7a;border-top:1px solid var(--line);border-radius:0 0 7px 7px;margin-top:2px}
 .sk-mnote{margin:4px 8px 4px;font-size:12px;color:var(--muted);max-width:240px}
 @media (orientation:landscape) and (max-height:560px){.sk-menu{top:36px;max-height:calc(100% - 44px);overflow:auto}.sk-mi{padding:7px 10px;font-size:13px}}
+.sk-game .sk-board svg{touch-action:none}
+.sk-vreset{position:absolute;left:10px;bottom:10px;z-index:7;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.sk-vreset[hidden]{display:none}

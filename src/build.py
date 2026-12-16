@@ -88,6 +88,8 @@ import datetime
 ver = json.load(open(os.path.join(base_dir, 'version.json')))
 stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%d %b %Y %H:%M UTC')
 html = html.replace('__VERSION__', 'v' + ver['v'] + ' · ' + stamp)
+vcheck = open(os.path.join(base_dir, 'vcheck.html'), encoding='utf-8').read().replace('__VNUM__', ver['v'])
+html = html.replace('</body>\n</html>', vcheck + '</body>\n</html>')
 out = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
 open(out, 'w', encoding='utf-8').write(html)
 print(out, len(html), 'bytes')
@@ -109,6 +111,7 @@ def build_wiki(out_name, articles, images, cfg, wdata, wdz, wgloss):
     w = w.replace('__WIKI_IMAGES__', js(images))
     w = w.replace('__REF_LINKS__', js(load('ref_links.json')))
     path = os.path.join(os.path.dirname(os.path.abspath(out)), out_name)
+    w = w.replace('</body>', vcheck + '</body>', 1) if w.count('</body>') == 1 else w
     open(path, 'w', encoding='utf-8').write(w)
     print(path, len(w), 'bytes')
 def load(name):
