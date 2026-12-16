@@ -1466,7 +1466,7 @@ function skRecon(side) {
 }
 
 function skNew(pl, ol) {
-  SK.cache = {}; SK.seen = null;
+  SK.cache = {}; SK.seen = null; SK.view = null;
   const g = {v: 1, round: 0, phase: "deploy", step: "", turn: 0, init: 0, prevInit: -1, first: 0, cp: [0, 0], vp: [0, 0], lost: [0, 0],
     fids: [pl.faction, ol.faction], names: [pl.name, ol.name], units: [], ter: [], obj: [], log: [], fx: [], fought: [], acts: [0, 0], kgArm: false, kgUsed: false,
     fo: [true, true], ai: [1, SK.setup && SK.setup.lvl === 0 ? 0 : 1], actN: 0, soAt: [-1, -1], soArm: null, wiped: null, consol: [], after: -1, endInfo: null, ptok: {}, last6: null, fast: false};
@@ -1513,7 +1513,7 @@ function skImport(file) {
     if (!g || g.v !== 1 || !Array.isArray(g.units) || !Array.isArray(g.names) || !g.fids || g.fids.some(f => !FAC[f])) { toast("That file is not a saved Play AI match"); return; }
     clearTimeout(SK.timer);
     SK.run = null; SK.rq = []; SK.rqSum = null; SK.sel = null; SK.pv = null; SK.meas = null; SK.saved = null;
-    SK.g = skFixLoaded(g); SK.cache = {}; SK.seen = null;
+    SK.g = skFixLoaded(g); SK.cache = {}; SK.seen = null; SK.view = null;
     skLog(`Match loaded from ${file.name}.`, 0);
     toast("Match loaded");
     skKick();
@@ -2806,9 +2806,99 @@ function skOpen() {
   try { const v = localStorage.getItem(SK_LS + ":side"); SK.side = v === "1"; } catch (e) {}
   el.classList.add("open");
   document.body.classList.add("sk-on");
+  try { localStorage.setItem(SK_LS + ":open", "1"); } catch (e) {}
   if (matchMedia("(pointer:coarse)").matches) skFull(true);
   if (!SK.fsL) { SK.fsL = true; document.addEventListener("fullscreenchange", () => { if (document.getElementById("sk") && document.getElementById("sk").classList.contains("open")) skRender(); }); }
   skRender();
+}
+
+function skResume() {
+  if (!SK.saved) return;
+  skFixLoaded(SK.saved); SK.seen = null; SK.g = SK.saved; SK.saved = null; SK.cache = {}; SK.view = null;
+  skKick();
+}
+
+window.addEventListener("load", () => {
+  let re = false;
+  try { re = localStorage.getItem(SK_LS + ":open") === "1"; } catch (e) {}
+  if (!re || typeof FAC === "undefined") return;
+  setTimeout(() => {
+    try {
+      const btn = document.getElementById("btnSkirm");
+      if (btn && btn.style.display === "none") return;
+      skOpen();
+      if (SK.saved) skResume();
+    } catch (e) {}
+  }, 50);
+});
+
+function skVB() { const v = SK.view; return v ? `${v.x.toFixed(3)} ${v.y.toFixed(3)} ${v.w.toFixed(3)} ${v.h.toFixed(3)}` : `-0.5 -0.5 ${SK_W + 1} ${SK_H + 1}`; }
+
+function skZoomAt(cx, cy, f) {
+  const svg = document.getElementById("skSvg");
+  if (!svg || !svg.getScreenCTM()) return;
+  const W0 = SK_W + 1, H0 = SK_H + 1, v = SK.view || {x: -0.5, y: -0.5, w: W0, h: H0};
+  const pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const w = Math.max(10, Math.min(W0, v.w / f)), k = w / v.w, h = w * H0 / W0;
+  let x = p.x - (p.x - v.x) * k, y = p.y - (p.y - v.y) * k;
+  SK.view = w >= W0 - 0.01 ? null : skClampView({x, y, w, h});
+  skApplyView();
+}
+
+function skClampView(v) {
+  v.x = Math.max(-0.5, Math.min(SK_W + 0.5 - v.w, v.x));
+  v.y = Math.max(-0.5, Math.min(SK_H + 0.5 - v.h, v.y));
+  return v;
+}
+
+function skApplyView() {
+  if (SK.vRaf) return;
+  SK.vRaf = requestAnimationFrame(() => {
+    SK.vRaf = 0;
+    const svg = document.getElementById("skSvg");
+    if (!svg) return;
+    svg.setAttribute("viewBox", skVB());
+    document.querySelectorAll("#sk .sk-float").forEach(x => x.remove());
+    skFloat();
+    const r = document.querySelector("#sk .sk-vreset");
+    if (r) r.hidden = !SK.view;
+  });
+}
+
+function skZoomBind(svg) {
+  const pts = new Map();
+  let pinch = null, pan = null;
+  svg.addEventListener("wheel", ev => { ev.preventDefault(); skZoomAt(ev.clientX, ev.clientY, Math.exp(-Math.max(-120, Math.min(120, ev.deltaY)) * 0.0022)); }, {passive: false});
+  svg.addEventListener("pointerdown", ev => {
+    pts.set(ev.pointerId, {x: ev.clientX, y: ev.clientY});
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a.x - b.x, a.y - b.y) || 1}; pan = null; }
+    else if (pts.size === 1) pan = {x: ev.clientX, y: ev.clientY, moved: false};
+  });
+  svg.addEventListener("pointermove", ev => {
+    if (!pts.has(ev.pointerId)) return;
+    pts.set(ev.pointerId, {x: ev.clientX, y: ev.clientY});
+    if (pinch && pts.size >= 2) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      skZoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, d / pinch.d);
+      pinch.d = d; SK.dragT = Date.now();
+      return;
+    }
+    if (pan && SK.view) {
+      const dx = ev.clientX - pan.x, dy = ev.clientY - pan.y;
+      if (!pan.moved && Math.hypot(dx, dy) < 7) return;
+      pan.moved = true; SK.dragT = Date.now();
+      const m = svg.getScreenCTM();
+      if (!m) return;
+      SK.view = skClampView({x: SK.view.x - dx / m.a, y: SK.view.y - dy / m.d, w: SK.view.w, h: SK.view.h});
+      pan.x = ev.clientX; pan.y = ev.clientY;
+      skApplyView();
+    }
+  });
+  const up = ev => { pts.delete(ev.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null; };
+  svg.addEventListener("pointerup", up);
+  svg.addEventListener("pointercancel", up);
+  svg.addEventListener("pointerleave", up);
 }
 
 function skBarPhase() {
@@ -2860,6 +2950,7 @@ function skClose() {
   const el = document.getElementById("sk");
   if (el) el.classList.remove("open");
   document.body.classList.remove("sk-on");
+  try { localStorage.removeItem(SK_LS + ":open"); } catch (e) {}
   skFull(false);
 }
 
@@ -3566,7 +3657,7 @@ function skSvg() {
       out.push(`<circle cx="${b.x}" cy="${b.y}" r=".45" class="sk-mpt"/><text x="${((meas.a.x + b.x) / 2).toFixed(2)}" y="${((meas.a.y + b.y) / 2 - 0.6).toFixed(2)}" class="sk-mlbl">${esc(m)}</text>`);
     }
   }
-  return `<svg id="skSvg" viewBox="-0.5 -0.5 ${SK_W + 1} ${SK_H + 1}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Battlefield"><defs>${skTile() ? `<pattern id="skSurrP" patternUnits="userSpaceOnUse" width="10" height="10"><image href="${skTile()}" width="10" height="10"/></pattern>` : ""}<clipPath id="skClip"><rect x="0" y="0" width="${SK_W}" height="${SK_H}"/></clipPath><radialGradient id="skShineG" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><radialGradient id="skGlowG"><stop offset=".3" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>${SK_GLYPH}</defs>${out.join("")}</svg>`;
+  return `<svg id="skSvg" viewBox="${skVB()}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Battlefield"><defs>${skTile() ? `<pattern id="skSurrP" patternUnits="userSpaceOnUse" width="10" height="10"><image href="${skTile()}" width="10" height="10"/></pattern>` : ""}<clipPath id="skClip"><rect x="0" y="0" width="${SK_W}" height="${SK_H}"/></clipPath><radialGradient id="skShineG" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><radialGradient id="skGlowG"><stop offset=".3" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>${SK_GLYPH}</defs>${out.join("")}</svg>`;
 }
 
 function skRender() {
@@ -3581,11 +3672,11 @@ function skRender() {
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> VP</span>${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Again" : SK.meas.a ? "Tap end" : "Tap start") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}<span class="sk-tsp"></span><button class="tbtn${SK.side ? " on" : ""}" data-sk="side">☰ Unit info</button><button class="tbtn${SK.menu ? " on" : ""}" data-sk="menu" aria-haspopup="menu" aria-expanded="${SK.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const menu = g && SK.menu ? `<div class="sk-menu" role="menu">${canFs ? `<button class="sk-mi" role="menuitem" data-sk="fs">${fs ? "⤡ Exit full screen" : "⛶ Full screen"}</button>` : ""}<button class="sk-mi" role="menuitem" data-sk="msave">💾 Save match</button><button class="sk-mi" role="menuitem" data-sk="mload">📂 Load match</button><button class="sk-mi exit" role="menuitem" data-sk="close">⏏ Exit to builder</button><p class="sk-mnote">Save match downloads the game as a .json file. The game in progress is also kept in this browser: Resume it from Play AI.</p></div>` : "";
   const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}` : "Setup"}</span><span class="sk-bphase">${esc(skBarPhase())}</span><span class="sk-bturn ${skTurnCls()}">${esc(skTurnTxt())}</span><span class="sk-tsp"></span>${legend}</div>` : "";
-  el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.zoom ? " zoom" : ""}${SK.side ? " side" : ""}"><div class="sk-board">${skSvg()}</div><div class="sk-panel">${skPanelHtml()}</div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
+  el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.side ? " side" : ""}"><div class="sk-board">${skSvg()}<button class="tbtn sk-vreset" data-sk="vreset" ${SK.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div><div class="sk-panel">${skPanelHtml()}</div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
   const p = el.querySelector(".sk-panel");
   if (p) p.scrollTop = scroll;
   const svg = el.querySelector("#skSvg");
-  if (svg) { svg.addEventListener("click", skBoardClick); skFloat(); }
+  if (svg) { svg.addEventListener("click", skBoardClick); skZoomBind(svg); skFloat(); }
   if (g) skNotes();
 }
 
@@ -3729,6 +3820,7 @@ function skHit(p) {
 }
 
 function skBoardClick(ev) {
+  if (SK.dragT && Date.now() - SK.dragT < 300) return;
   if (SK.menu) { SK.menu = false; skRender(); return; }
   if (SK.run && SK.run.ask) return;
   const g = SK.g;
@@ -3889,11 +3981,11 @@ function skClick(ev) {
   }
   if (a === "msave") { skExport(); return; }
   if (a === "mload") { const f = document.getElementById("skFile"); if (f) { f.value = ""; f.click(); } return; }
-  if (a === "resume") { skFixLoaded(SK.saved); SK.seen = null; SK.g = SK.saved; SK.saved = null; SK.cache = {}; skKick(); return; }
+  if (a === "resume") { skResume(); return; }
   if (a === "discard") { SK.saved = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); return; }
   if (a === "meas") { SK.meas = {}; skRender(); return; }
   if (a === "measoff") { SK.meas = null; skRender(); return; }
-  if (a === "zoom") { SK.zoom = !SK.zoom; skRender(); return; }
+  if (a === "vreset") { SK.view = null; skApplyView(); return; }
   if (a === "side") { SK.side = !SK.side; try { localStorage.setItem(SK_LS + ":side", SK.side ? "1" : ""); } catch (e) {} skRender(); return; }
   if (a === "fs") { skFull(!document.fullscreenElement); skRender(); return; }
   if (a === "logall") { SK.logAll = !SK.logAll; skRender(); return; }

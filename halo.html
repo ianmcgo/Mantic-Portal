@@ -747,5 +747,36 @@ $("#article").addEventListener("click", e => {
 window.addEventListener("hashchange", render);
 render();
 </script>
+<style>
+.vnote{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 20px);padding:10px 14px;border-radius:12px;background:#1d2633;color:#f2f4f7;border:1px solid #e9d27a;box-shadow:0 10px 30px rgba(0,0,0,.55);font:600 14px/1.3 system-ui,sans-serif}
+.vnote button{font:700 14px system-ui,sans-serif;padding:7px 12px;border-radius:8px;border:0;cursor:pointer;background:#e9d27a;color:#111}
+.vnote button.x{background:transparent;color:#aab;border:1px solid #445}
+</style>
+<script>
+(function () {
+  var cur = "1.72", shown = false, last = 0;
+  function check() {
+    if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
+    last = Date.now();
+    var url = (location.pathname.indexOf("/src/") >= 0 ? "" : "src/") + "version.json?t=" + Date.now();
+    fetch(url, {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.v || j.v === cur || shown) return;
+      var a = j.v.split(".").map(Number), b = cur.split(".").map(Number);
+      if (a[0] < b[0] || (a[0] === b[0] && (a[1] || 0) <= (b[1] || 0))) return;
+      shown = true;
+      var d = document.createElement("div");
+      d.className = "vnote";
+      d.setAttribute("role", "status");
+      d.innerHTML = "<span>A new version (v" + j.v + ") is out. Refresh the page to update. Your lists and any Play AI match are kept.</span><button type=\"button\">Refresh</button><button type=\"button\" class=\"x\">Later</button>";
+      d.querySelector("button").onclick = function () { location.reload(); };
+      d.querySelector(".x").onclick = function () { d.remove(); };
+      document.body.appendChild(d);
+    }).catch(function () {});
+  }
+  window.addEventListener("load", function () { setTimeout(check, 4000); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+  setInterval(check, 300000);
+})();
+</script>
 </body>
 </html>
