@@ -13,7 +13,6 @@ const SK_OKKW = /^(Capacity|Orbital Deployment|Subterranean Deployment|Hover Dep
 const SK_PARTKW = {"Fly": "fliers get -2 to hit, ignore terrain, can't assault or be assaulted and can't be hit by 15\" or shorter weapons; front arc and minimum move are not checked", "Blast": "templates are counted, not placed: each template covers about 3 small, 2 medium or 1 large base of the target only", "Command Radius": "used for pin tests and Strategic Orders; measured from the edge of the unit's footprint", "Primary Weapon": "each Primary Weapon group picks its own target, but one group at a time: main weapons first, then each Primary Weapon (the rulebook declares every target before any attack)"}
 const SK_OKRULE = ["Thunderstomp", "Troop Transport", "Assault Ship", "Homing Beacon", "Armoured Fist", "Alpha Strike", "The Great Tunnel", "The Spawning", "Weapon Master", "Battlemancer", "Command and Conquer", "Rolling Firepower", "Damage Control", "Mind Wipe", "Neurocrine Surge", "Tower of Terror", "Asset Mining"];
 const SK_PARTRULE = {"Displacement": "teleporting works; moving the unit into Reserve is not offered"};
-const SK_GENERAL = ["Pile-in moves in assaults are simplified: bases do not move into contact one by one", "Unit coherency is simplified: units move and are placed as one group (passengers getting out too)"];
 const SK = {meas: null, rq: [], rqSum: null, g: null, sel: null, pv: null, info: null, zoom: false, timer: 0, cache: {}, setup: {p: "", o: ""}, logAll: false};
 
 function skD(n) {
@@ -1035,6 +1034,10 @@ function skComponent(u) {
   return out;
 }
 
+function skFightB(a, t) {
+  const da = skQ(a).d, slots = Math.max(1, Math.floor(2 * Math.PI * (skR(t) + da / 2) / da));
+  return Math.min(a.bases, slots * 2);
+}
 function skMeleeLines(a, t, x = {}) {
   const qa = skQ(a), qt = skQ(t);
   if (qa.AS == null) return [];
@@ -1056,8 +1059,8 @@ function skMeleeLines(a, t, x = {}) {
     const ph = skP(need, true) * (sus ? 8 / 7 : 1);
     const pd = dneed > 8 ? 0 : skP(dneed, false) * (vic ? 8 / 7 : 1);
     const ps = sv ? skP(sv, false) : 0;
-    const dice = vib ? Math.floor(a.bases * w.d / 2) : a.bases * w.d;
-    return {w, need, dneed, dice, sus, vic, vib, ev: dice * ph * pd * (1 - ps)};
+    const nb = skFightB(a, t), dice = vib ? Math.floor(nb * w.d / 2) : nb * w.d;
+    return {w, need, dneed, dice, nb, sus, vic, vib, ev: dice * ph * pd * (1 - ps)};
   });
 }
 const skMeleeEV = (a, t) => Math.min(t.bases, Math.max(0, skMeleeLines(a, t).reduce((s, l) => s + l.ev, 0) - 2 * t.res));
@@ -1105,7 +1108,7 @@ function skFight(starter) {
     ls.forEach(l => {
       const hr = skRoll(l.dice, l.need, l.sus, true, `${u.p.n} using ${l.w.n} to hit ${t.p.n} in the assault`, u.side);
       let hits = hr.s;
-      let txt = `${l.w.n} ${l.dice} dice${l.vib ? " (Vibroshield: half)" : ""}, ${l.need > 8 ? "8" : l.need + "+"} [${hr.r.join(" ")}]`;
+      let txt = `${l.w.n} ${l.dice} dice${l.nb < u.bases ? ` (${l.nb} of ${u.bases} bases fit in contact or support)` : ""}${l.vib ? " (Vibroshield: half)" : ""}, ${l.need > 8 ? "8" : l.need + "+"} [${hr.r.join(" ")}]`;
       const fails = hr.r.filter(x => x[0] === "·").length;
       if (!foH && skFO(u.side, fails, hits < t.bases + t.res * 2, `${u.p.n} using ${l.w.n} to hit ${t.p.n} in the assault: ${fails} of ${l.dice} dice missed (${hits} hit${hits === 1 ? "" : "s"})`)) { foH = true; const rr = skRoll(Math.min(2, fails), l.need, l.sus, true, `Fight On! re-roll: ${u.p.n} using ${l.w.n} to hit ${t.p.n}`, u.side); hits += rr.s; txt += ` Fight On! [${rr.r.join(" ")}]`; }
       txt += ` = ${hits} hit${hits === 1 ? "" : "s"}`;
@@ -3195,6 +3198,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.79", "16 Dec 2026", "Rules D: only bases that fit in base contact or in support (within 1\" of a base in contact) roll assault dice. With Epic Warpath unit sizes (up to 6 bases) every base still fits, so results don't change. Coherency can't be broken because each unit moves and is placed as one group. The \"Rules not in yet\" list is gone: every general rule is now in. Rules a unit has that this mode can't play are still flagged on the setup screen."],
   ["1.78", "16 Dec 2026", "Rules C: the Recon Roll winner chooses the deployment zone (a map popup for you; the table turns round so your zone stays blue at the bottom). A side with no units in play from the end of Round 2 must bring all its Reserves in next round or lose them. Checked against the rulebook: Opposite corners zone size, the roll for the odd objective, and no Pin test on a tie."],
   ["1.77", "16 Dec 2026", "Overwatch Phase: your units with no target are skipped for you (they keep a Combat token for the Shooting Phase)."],
   ["1.76", "16 Dec 2026", "Rules B: Contagion only adds bases that fit; Nerve tests use the best single unit's modifiers; Quick Thinking stratagem is your choice; End Phase order chosen by the Initiative holder; Bombardment on any point with real templates; the AI uses Battlemancer and Quick Thinking; you pick the Weapon Master target; Corrosive must beat Armour."],
@@ -3223,19 +3227,16 @@ const SK_UPDATES = [
   ["1.47", "14 Dec 2026", "Play against the AI: first version with a basic AI."]
 ];
 const SK_PLANNED = [
-  "Rules D: pile-in base by base and unit coherency.",
-  "Then the \"Rules not in yet\" list is removed.",
   "Layout: the map moves right; a left column shows the selected unit (picture, stats, conditions), the units still to act this phase, and the match log; dice rolls show the attacker's picture on the left and the defender's on the right; units with no picture get a generic icon for their type (infantry, vehicle, aircraft, monster...)."
 ];
 
 function skMenuHtml() {
   const g = SK.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen;
   if (SK.menu === "updates") return `<div class="sk-menu wide" role="menu"><button class="sk-mi" data-sk="menuback">‹ Settings</button><h4>Updates</h4><div class="sk-upd"><b>Coming next</b><ul>${SK_PLANNED.map(t => `<li>${esc(t)}</li>`).join("")}</ul><b>Recent changes</b><ul>${SK_UPDATES.map(u => `<li><span class="sk-uv">v${esc(u[0])}</span> <small>${esc(u[1])}</small><br>${esc(u[2])}</li>`).join("")}</ul></div></div>`;
-  if (SK.menu === "rules") return `<div class="sk-menu wide" role="menu"><button class="sk-mi" data-sk="menuback">‹ Settings</button><h4>Rules not in yet</h4><div class="sk-upd"><p class="sk-muted">These rules are simplified or missing in this mode. They are being added in the next updates.</p><ul>${SK_GENERAL.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>`;
   const ck = (k, on, t) => `<label class="sk-mck"><input type="checkbox" data-sk="${k}" ${on ? "checked" : ""}><span>${t}</span></label>`;
   return `<div class="sk-menu" role="menu">${canFs ? `<button class="sk-mi" role="menuitem" data-sk="fs">${fs ? "⤡ Exit full screen" : "⛶ Full screen"}</button>` : ""}<button class="sk-mi" role="menuitem" data-sk="msave">💾 Save match</button><button class="sk-mi" role="menuitem" data-sk="mload">📂 Load match</button>
     <div class="sk-msec">Options</div>${ck("mixed", g.mixed, "Rulebook Combat Phase: shooting and assaults in one phase, in any order <small>(off = your order, Shooting then Close Combat)</small>")}${ck("fast", g.fast, "Fast AI turns")}${ck("show0", (g.show || [1, 1])[0], "Show 3D dice for my rolls")}${ck("show1", (g.show || [1, 1])[1], "Show 3D dice for the AI's rolls")}<p class="sk-mnote">3D dice also follow the 3D dice switch in the Dice roller. Tap the dice to skip the throw.</p>
-    <div class="sk-msec">Info</div><button class="sk-mi" role="menuitem" data-sk="mupd">🆕 Updates</button><button class="sk-mi" role="menuitem" data-sk="mrules">⚠ Rules not in yet <small>(${SK_GENERAL.length})</small></button>
+    <div class="sk-msec">Info</div><button class="sk-mi" role="menuitem" data-sk="mupd">🆕 Updates</button>
     <button class="sk-mi exit" role="menuitem" data-sk="close">⏏ Exit to builder</button><p class="sk-mnote">The match is kept in this browser, also after a refresh. Save match downloads it as a .json file.</p></div>`;
 }
 
@@ -3345,7 +3346,7 @@ function skSetupHtml() {
     <h3>Rules in this mode</h3>
     <p class="sk-muted">Used: Action tokens (mandatory and hidden), Command dice with Tactician and Command Unit re-rolls, Initiative, Keep Going! (both sides), Fight On! (you choose each time from a popup; the AI decides for itself), Courage! (you choose in the End Phase), Scout moves, Cunning (you choose from a popup after the Initiative roll), every faction's army rule, every faction's Strategic Orders (only on units inside a Command unit's Command Radius, one per side per activation; tap a unit on the map for the orders it can use, and orders that react to the enemy pop up when they can be used), Advance and Sprint moves, difficult and impassable terrain, the 1" rule, assaults with Overwatch reactions, line of sight and cover, Command unit targeting, shooting and assault modifiers, AP, Aura, Quick-fix, Corrosive, Primary Weapon split fire, Reserves (choose the limit in setup; arrival from your table edge, Orbital and Subterranean Deployment with scatter, the Round 4 deadline), transports (boarding, disembarking before or after the transport moves, free disembarking, hits on passengers, emergency disembarkation, Capacity, Drop-troop), Hover Deployment, unit special rules (Troop Transport, Assault Ship, Homing Beacon, Armoured Fist, Alpha Strike, The Great Tunnel, The Spawning, Weapon Master, Battlemancer, Displacement, Command and Conquer, Rolling Firepower, Damage Control, Mind Wipe, Tower of Terror), Sustained Attack, Vicious, Heavy Armour, Saves, Resilience, pinning and pin tests, Nerve tests, To the Death, Unflinching, Stealthy, Anti-Aircraft, Ignores Cover, Indirect fire with the Targeting Die, vehicles leaving assaults, consolidation, objectives and Unit Strength.</p>
     <p class="sk-muted">Simplified: each unit moves as one group of bases (its footprint), line of sight uses three sight lines between footprints, every base in an assault fights, and Blast templates are counted instead of placed.</p>
-    <div class="sk-flags"><p class="sk-warnline">⚠ Not in this mode yet: ${SK_GENERAL.map(esc).join("; ")}.</p>${pl ? skFlagHtml(pl, "Your list") : ""}${ol ? skFlagHtml(ol, "AI list") : ""}</div>
+    <div class="sk-flags">${pl ? skFlagHtml(pl, "Your list") : ""}${ol ? skFlagHtml(ol, "AI list") : ""}</div>
   </div>`;
 }
 
@@ -4287,13 +4288,12 @@ function skClick(ev) {
     const keep = SK.menu;
     if (b.tagName === "INPUT" && ev.target.closest(".sk-menu")) return;
     SK.menu = false;
-    if (["mupd", "mrules", "menuback"].includes(ma)) SK.menu = keep;
+    if (["mupd", "menuback"].includes(ma)) SK.menu = keep;
     if (ma === "fs") { skFull(!document.fullscreenElement); skRender(); return; }
     if (ma === "msave") { skExport(); return; }
     if (ma === "mload") { const f = document.getElementById("skFile"); if (f) { f.value = ""; f.click(); } const m = document.querySelector("#sk .sk-menu"), mb = document.querySelector('#sk [data-sk="menu"]'); if (m) m.remove(); if (mb) { mb.classList.remove("on"); mb.setAttribute("aria-expanded", "false"); } return; }
     if (ma === "close") { SK.sim && (SK.sim.stop = true); skClose(); return; }
     if (ma === "mupd") { SK.menu = "updates"; skRender(); return; }
-    if (ma === "mrules") { SK.menu = "rules"; skRender(); return; }
     if (ma === "menuback") { SK.menu = true; skRender(); return; }
     if (b.tagName === "INPUT" && ev.target.closest(".sk-menu")) { SK.menu = SK.menu || true; return; }
     skRender(); return;

@@ -493,3 +493,9 @@
 - skRsvForce (end phase): at the end of Round 2 or 3 a side with no alive units and Reserves left gets g.rsvMust[side] = next round; Reserves still held at the end of that round are destroyed (skRsvDeadline(side)), then skWipeCheck. Round 4 deadline unchanged.
 - Checked against the rulebook, now confirmed: Opposite corners triangle 42"/30"; odd objective placer is rolled (even counts: who starts is not stated, kept random); Pin-marker scoring has no test on a tie.
 - Tests: /tmp/sk14/t8.js (popup, swap, AI choice), t9.js (Reserves rule). /tmp/sk13/t5.js can flake on phone when the Bombardment popup covers the test's tap point.
+
+## Play AI v1.79: Rules D, list removed
+- Rulebook p.31: only bases in base contact, or within 1" of a friendly base in contact (support), roll assault dice; pile-in fills the free spots. Units are one token, so skFightB(a, t) caps fighting bases at 2 x the number of a's bases that fit around t's edge (2*pi*(skR(t)+d/2)/d). skMeleeLines uses it; the log notes it when bases are left out. Probe (/tmp/sk14/fb.js): with Epic unit sizes (max 6 bases) the cap never triggers, which matches the table (6 bases fit round one infantry base).
+- Coherency holds by construction: every unit is placed and moved as one group (skR0 footprint), passengers too.
+- Ian was offered a decision card: count fighting bases (done), full base-by-base model (big rebuild of movement, drawing, LOS, AI), or leave as is. If he picks base-by-base, that is a new multi-phase plan.
+- SK_GENERAL, the Settings "Rules not in yet" panel and the setup-screen warning line are removed. Per-unit flags (skFlagHtml: keywords and special rules not applied, simplified ones) stay.
