@@ -1840,6 +1840,11 @@ function skBeginPhase(ph) {
   const g = SK.g;
   g.phase = ph; g.acts = [0, 0]; g.kgArm = false; g.kgUsed = false; g.step = "";
   SK.sel = null; SK.pv = null;
+  if (ph === "overwatch") [0, 1].forEach(sd => {
+    const nr = g.units.filter(u => u.side === sd && skAlive(u) && u.tok.includes("O") && !u.eng.length && !skQ(u).ranged && !skBombOK(u));
+    nr.forEach(u => { u.tok = u.tok.filter(x => x !== "O"); if (!u.tok.includes("C")) u.tok.push("C"); });
+    if (nr.length) skLog(`${nr.map(u => u.lbl).join(", ")} ${nr.length > 1 ? "have" : "has"} no ranged weapons, so ${nr.length > 1 ? "they skip" : "it skips"} the Overwatch Phase.`, sd);
+  });
   const sp = ph === "shoot" ? g.units.filter(u => u.side === 0 && skAlive(u) && u.sprR === g.round && !u.eng.length).map(u => u.lbl) : [], spt = sp.length ? ` Your units that Sprinted this round can't shoot: ${sp.join(", ")}.` : "";
   if (!skElig(0).length && !skElig(1).length) { skLog(`${skPhN(ph)}: no units to activate.${spt}`); skPhaseDone(); return; }
   if (!skElig(0).length) skLog(`${skPhN(ph)}: none of your units can act. ${SK_NONE[ph]}${spt}`, 0);
@@ -3216,6 +3221,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.83", "16 Dec 2026", "Units with no ranged weapon are skipped in the Overwatch Phase (their Overwatch order becomes a Combat order), so you never wait on them."],
   ["1.82", "16 Dec 2026", "Tapping a unit in Still to act shows its choices right there (move, stay, orders, fire, fight...). The Unit info drawer no longer repeats the battle log and unit details."],
   ["1.81", "16 Dec 2026", "The selected unit box now shows the full unit card (weapons, keywords, rules not applied) and the Full card link is gone. Scroll bars match the dark interface."],
   ["1.80", "16 Dec 2026", "Layout: the map sits on the right and a left column fills the space with the selected unit (picture, stats, orders and conditions such as pinned, moved, shot, fought), the units you still have to use this phase (tap to select), and the battle log. Dice rolls show the attacker's picture on the left and the target's on the right; units without a picture get an icon for their type."],
