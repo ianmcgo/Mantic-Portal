@@ -508,3 +508,6 @@
 - Pictures: skImg(u) looks up FAC unit img by name (cached in u.p.img, also for old saves); skPic uses the -150x150 thumbnail with full-size fallback, scaled 1.45 since Mantic photos are small in frame; with no picture the type glyph from SK_GLYPH (svg use of the board's defs) shows. Monsters use the glyph of their unit type (Walker/Super-heavy).
 - Dice: skRoll takes pr = [attacker, defender] (either may be null); rq items keep ids; skRollPics builds the html; app.html play3D calls showPics(w.pics) per wave (.r3-pic.att/.def; top corners on desktop, bottom corners on phones so the dice rows stay clear).
 - Tests: /tmp/sk14/shot2.js, shot3.js (layout screenshots), dice.js (routes three.js from the npm package to test 3D dice offline).
+
+## v1.83 Overwatch skip for no-ranged units
+- skBeginPhase("overwatch"): for each side, units with an O token, not engaged, !skQ(u).ranged and !skBombOK(u) swap O for C before skElig runs, so they are never waited on or offered. Same token result as holding fire. Test: /tmp/sk14/ow2.js.
