@@ -554,3 +554,9 @@
 - Map: .sk-pileb rings (yellow dashed = must move, green = in contact, white = picked); order halos, range circles and base-count badges hidden for the units in the pile-in.
 - Guesses: coherency not enforced; pile-in paths not checked against terrain (only the end spot); the AI always uses Group formation; Overwatch fires before you adjust your charging bases.
 - Tests: /tmp/sk15/as.js, ui.js.
+
+## v1.90 AI difficulty
+- SK_DIF {e,n,h}: [name, mistake rate, blurb, brain]. Easy = Basic brain (g.ai 0) + 40%; Normal = Tactical + 20%; Hard = Tactical + 5%. SK.setup.dif (default n); g.err[side], g.dif, g.eSeed. Old saves without g.err make no mistakes.
+- skErr(side, kind, key): deterministic hash of eSeed/round/phase/actN/side/kind/key, so skRun replays give the same answer. Never for the player's side unless g.auto.
+- Mistakes: tok (skAITokenE picks another allowed token; used for AI token setting and the simulator, not for Cunning evaluation), asl (skip the best charge or charge a random worthwhile target), mv (random legal move candidate instead of the best), sh (random valid unit/target pair), so (skTac flag 9 false = forgets Strategic Orders that activation).
+- Measured (16 games each, sides swapped): Hard vs Easy 12-4 (VP 473-207), Normal vs Easy 12-4, Hard vs Normal 8-7-1. Test: /tmp/skt/dif.js.
