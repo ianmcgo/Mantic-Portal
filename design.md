@@ -220,6 +220,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.78: Play AI Rules C: Recon Roll winner chooses the deployment zone (map popup; the map is flipped so the player stays blue), Reserves must all arrive the round after a side has no units in play (from Round 2). Details in src/design.md.
 - v1.79: Play AI Rules D (assault dice only from bases that fit in contact or support) and the "Rules not in yet" list removed. Details in src/design.md.
 - v1.80: Play AI layout: left column (selected unit, units still to act, battle log), unit pictures beside 3D dice rolls. Details in src/design.md.
+- v1.81: Play AI selected unit box shows the full unit card (skUnitCard, header hidden by CSS), Full card link removed; dark scroll bars across #sk (top and bottom bars stay hidden).
 
 ## Game switcher
 

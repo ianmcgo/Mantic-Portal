@@ -3216,6 +3216,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.81", "16 Dec 2026", "The selected unit box now shows the full unit card (weapons, keywords, rules not applied) and the Full card link is gone. Scroll bars match the dark interface."],
   ["1.80", "16 Dec 2026", "Layout: the map sits on the right and a left column fills the space with the selected unit (picture, stats, orders and conditions such as pinned, moved, shot, fought), the units you still have to use this phase (tap to select), and the battle log. Dice rolls show the attacker's picture on the left and the target's on the right; units without a picture get an icon for their type."],
   ["1.79", "16 Dec 2026", "Rules D: only bases that fit in base contact or in support (within 1\" of a base in contact) roll assault dice. With Epic Warpath unit sizes (up to 6 bases) every base still fits, so results don't change. Coherency can't be broken because each unit moves and is placed as one group. The \"Rules not in yet\" list is gone: every general rule is now in. Rules a unit has that this mode can't play are still flagged on the setup screen."],
   ["1.78", "16 Dec 2026", "Rules C: the Recon Roll winner chooses the deployment zone (a map popup for you; the table turns round so your zone stays blue at the bottom). A side with no units in play from the end of Round 2 must bring all its Reserves in next round or lose them. Checked against the rulebook: Opposite corners zone size, the roll for the odd objective, and no Pin test on a tie."],
@@ -4067,7 +4068,6 @@ function skConds(u) {
   if ((u.asR === g.round || g.fought.includes(u.id)) && g.round) c.push(["Fought this round", ""]);
   if (skBld(u) >= 0) c.push(["In a building", ""]);
   if (skHov(u)) c.push(["Hovering", ""]);
-  if (u.res) c.push([`${u.res} Resilience`, ""]);
   const bs = u.bases || u.hb;
   if (bs < u.max) c.push([`${u.max - bs} base${u.max - bs > 1 ? "s" : ""} lost`, "bad"]);
   return c;
@@ -4082,13 +4082,12 @@ function skToAct() {
 }
 function skLeftHtml() {
   const g = SK.g, u = (SK.info && skUnit(SK.info)) || (SK.sel && skUnit(SK.sel));
-  let a = `<div class="sk-lh">Selected unit${u ? `<button class="sk-lmore" data-sk="side">Full card</button>` : ""}</div>`;
+  let a = `<div class="sk-lh">Selected unit</div>`;
   if (u) {
     const p = u.p, q = skQ(u);
     a += `<div class="sk-lsu">${skPic(u, "big")}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(p.n)}<small>${u.side ? "AI" : "Yours"} · ${esc(q.type)}${q.cmd ? " · Command" : ""} · ${u.bases || u.hb}/${u.max} bases</small></div></div>
-      <div class="sk-stats sm"><span>SP<b>${esc(p.s[0])}</b></span><span>SH<b>${esc(p.s[1])}</b></span><span>AS<b>${esc(p.s[2])}</b></span><span>AR<b>${esc(p.s[3])}</b></span><span>SV<b>${esc(p.s[4])}</b></span><span>HT<b>${esc(p.ht)}</b></span></div>
       <div class="sk-conds">${skConds(u).map(([t, k]) => `<span class="sk-cond ${k}">${esc(t)}</span>`).join("")}</div>
-`;
+      ${skUnitCard(u)}`;
   } else a += `<p class="sk-muted">Tap a unit on the map to see it here.</p>`;
   const ta = skToAct();
   const b = `<div class="sk-lh">${esc(ta.t)}${ta.us.length ? ` <small>${ta.us.length}</small>` : ""}</div>${ta.us.length ? `<div class="sk-lact">${ta.us.map(x => `<button class="sk-lu ${SK.sel === x.id ? "on" : ""}" data-sksel="${x.id}" ${ta.ok.includes(x) ? "" : "disabled"}>${skPic(x)}<span><b>${esc(x.lbl)}</b> ${esc(x.p.n)}<small>${esc(skConds(x).filter(c => /order|Pinned|assault/.test(c[0])).map(c => c[0]).join(" · "))}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">${g.phase === "tokens" ? "Waiting for the next step." : g.phase === "over" ? "The game is over." : "Nothing left for you to do in this phase."}</p>`}`;
