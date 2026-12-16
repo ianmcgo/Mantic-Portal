@@ -499,3 +499,12 @@
 - Coherency holds by construction: every unit is placed and moved as one group (skR0 footprint), passengers too.
 - Ian was offered a decision card: count fighting bases (done), full base-by-base model (big rebuild of movement, drawing, LOS, AI), or leave as is. If he picks base-by-base, that is a new multi-phase plan.
 - SK_GENERAL, the Settings "Rules not in yet" panel and the setup-screen warning line are removed. Per-unit flags (skFlagHtml: keywords and special rules not applied, simplified ones) stay.
+
+## Play AI v1.80: layout (Ian 16 Dec 2026)
+- .sk-game .sk-body is a flex row: aside.sk-left (skLeftHtml) + .sk-board (flex 1, svg meet). skLeftFit() sets --skl = clamp(240..440px desktop, 170..300px when height < 520) of the width left over after the table at full height; called on every render and on window resize (resize also re-renders, debounced, unless 3D dice are open).
+- Box 1: SK.info else SK.sel unit: skPic, stats, skConds (orders, pinned, assault, moved/sprinted mvR/sprR, shot shR (new, set in skShoot), fought asR/g.fought, building, hover, resilience, bases lost). "Full card" opens the drawer.
+- Box 2: skToAct: deploy = skOff(0) (tap enabled for skDeployable), tokens = all your units, move/overwatch/shoot/fight = skElig(0) (enabled only on your turn). Buttons use data-sksel (now also clears SK.info).
+- Box 3: last 150 log lines, newest first. The drawer keeps its own log too.
+- Pictures: skImg(u) looks up FAC unit img by name (cached in u.p.img, also for old saves); skPic uses the -150x150 thumbnail with full-size fallback, scaled 1.45 since Mantic photos are small in frame; with no picture the type glyph from SK_GLYPH (svg use of the board's defs) shows. Monsters use the glyph of their unit type (Walker/Super-heavy).
+- Dice: skRoll takes pr = [attacker, defender] (either may be null); rq items keep ids; skRollPics builds the html; app.html play3D calls showPics(w.pics) per wave (.r3-pic.att/.def; top corners on desktop, bottom corners on phones so the dice rows stay clear).
+- Tests: /tmp/sk14/shot2.js, shot3.js (layout screenshots), dice.js (routes three.js from the npm package to test 3D dice offline).
