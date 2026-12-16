@@ -178,3 +178,7 @@ body.sk-on{overflow:hidden}
 .sk-obj.off,.sk-objr.off{opacity:.45}.sk-objr.dyn{stroke:#6fe08a}.sk-obj.dyn{fill:#6fe08a}
 .sk-objr.pvok{stroke:#6fe08a;stroke-width:.2}.sk-objr.pvno{stroke:#ff5a4a;stroke-width:.2}
 .sk-bcap{font-size:1.1px;fill:#ddd;text-anchor:middle;opacity:.75;pointer-events:none}
+.sk-simres{margin:8px 0}
+.sk-simbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line2);margin:6px 0 10px}
+.sk-simbar i{display:block;height:100%}
+.sk-simbar .w{background:#3b82f6}.sk-simbar .d{background:#888}.sk-simbar .l{background:#dc2626}

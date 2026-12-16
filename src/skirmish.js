@@ -1479,7 +1479,7 @@ function skNew(pl, ol) {
   skObjNext();
 }
 
-function skSave() { try { localStorage.setItem(SK_LS, JSON.stringify(SK.g)); } catch (e) {} }
+function skSave() { if (SK.nosave) return; try { localStorage.setItem(SK_LS, JSON.stringify(SK.g)); } catch (e) {} }
 function skLoadSaved() { try { const g = JSON.parse(localStorage.getItem(SK_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
 function skCmdDice(side) {
@@ -2819,6 +2819,11 @@ function skSetupHtml() {
     <div class="sk-pick"><label>Your list<select id="skP">${opt(SK.setup.p)}</select></label><label>AI opponent's list<select id="skO">${opt(SK.setup.o)}</select></label>${[["dz", "Deployment"], ["ob", "Objectives"], ["sc", "Scoring"], ["rs", "Reserves"]].map(([k, lab]) => `<label>${lab}<select data-skscn="${k}"><option value="r" ${SK.setup[k] == null || SK.setup[k] === "r" ? "selected" : ""}>Roll a D8</option>${SK_SCN[k].map((t, i) => `<option value="${i + 1}" ${String(SK.setup[k]) === String(i + 1) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`).join("")}<label>AI skill<select id="skL"><option value="1" ${SK.setup.lvl === 0 ? "" : "selected"}>Tactical (smarter)</option><option value="0" ${SK.setup.lvl === 0 ? "selected" : ""}>Basic</option></select></label></div>
     <p class="sk-muted">You can pick the same list for both sides for a mirror match.</p>
     <p><button class="tbtn primary sk-big" data-sk="start">Set up the battle</button> <button class="tbtn" data-sk="close">Back to the builder</button></p>
+    <h3>Win-rate simulator</h3>
+    <p class="sk-muted">Plays many quick games with the AI running both lists, using the scenario and AI skill picked above (a table on "Roll a D8" is rolled again for every game). The lists swap sides every game, so neither gets the same side every time. Nothing is shown on the board and your saved game is not touched.</p>
+    <div class="sk-pick"><label>Games<select id="skSimN">${[20, 50, 100, 200].map(n => `<option value="${n}" ${(SK.simN || 50) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+    <p>${SK.sim && SK.sim.run ? `<button class="tbtn" data-sk="simstop">Stop</button>` : `<button class="tbtn primary" data-sk="sim">▶ Simulate</button>`}</p>
+    <div id="skSimOut">${skSimHtml()}</div>
     <h3>Scenario</h3>
     <p class="sk-muted">6' × 4' table with mirrored terrain (woods, ruins, craters and solid buildings). The rulebook's four tables pick the deployment zones, the objectives, the scoring and the Reserves; leave a table on "Roll a D8" to roll it like the rulebook (1-2, 3-4, 5-6, 7-8). Players take turns placing their objectives, then deploy. The game lasts 5 rounds, with a 5+ roll for Round 6. A tied score goes to the side with more Unit Strength left on the table.</p>
     <h3>Rules in this mode</h3>
@@ -2826,6 +2831,73 @@ function skSetupHtml() {
     <p class="sk-muted">Simplified: each unit moves as one group of bases (its footprint), line of sight uses three sight lines between footprints, every base in an assault fights, and Blast templates are counted instead of placed.</p>
     <div class="sk-flags"><p class="sk-warnline">⚠ Not in this mode yet: ${SK_GENERAL.map(esc).join("; ")}.</p>${pl ? skFlagHtml(pl, "Your list") : ""}${ol ? skFlagHtml(ol, "AI list") : ""}</div>
   </div>`;
+}
+
+function skSimGame(pl, ol, lvl) {
+  skNew(pl, ol);
+  let g = SK.g;
+  g.fast = true; g.auto = true; g.ai = [lvl, lvl];
+  const tok = () => Object.keys(g.ptok).forEach(id => { g.ptok[id] = skAIToken(skUnit(id)); });
+  let n = 0;
+  while (SK.g.phase !== "over" && n++ < 6000) {
+    clearTimeout(SK.timer);
+    g = SK.g;
+    if (g.phase === "objs") { while (g.oq.length) skAIObj(g.oq.shift()); skObjNext(); continue; }
+    if (g.phase === "deploy") { skDeployAll(); skScoutStart(); tok(); continue; }
+    if (g.phase === "end") { skStartRound(); tok(); continue; }
+    if (g.phase === "tokens") { skReveal(); continue; }
+    if (g.step === "order") { skSetFirst(Math.random() < .5 ? 0 : 1); continue; }
+    if (g.step === "consol") { g.consol = []; skConsolDone(); continue; }
+    skAIStep(g.turn);
+  }
+  clearTimeout(SK.timer);
+  g = SK.g;
+  if (g.phase !== "over") throw new Error("game did not finish");
+  return {w: skWinner(), vp: g.vp.slice(), lost: g.lost.slice(), r: g.round};
+}
+
+function skSimStart() {
+  const ls = skLists();
+  const pl = ls.find(l => l.id === SK.setup.p), ol = ls.find(l => l.id === SK.setup.o);
+  if (!pl || !ol) return;
+  const lvl = SK.setup.lvl === 0 ? 0 : 1;
+  SK.sim = {run: true, stop: false, n: SK.simN || 50, k: 0, w: 0, d: 0, l: 0, vp: [0, 0], lost: [0, 0], r: 0, err: 0, names: [pl.name, ol.name], pts: [skListPts(pl), skListPts(ol)], lvl, scn: [["dz", "Deployment"], ["ob", "Objectives"], ["sc", "Scoring"], ["rs", "Reserves"]].map(([k, lab]) => lab + " " + (SK.setup[k] == null || SK.setup[k] === "r" ? "rolled each game" : SK_SCN[k][+SK.setup[k] - 1])).join("; ")};
+  skRender();
+  const step = () => {
+    const S = SK.sim;
+    if (!S || !S.run) return;
+    if (S.stop || S.k >= S.n || !document.getElementById("skSimOut")) { S.run = false; skRender(); return; }
+    const keep = SK.g, tst = window.toast;
+    SK.nosave = true; window.toast = () => {};
+    try {
+      const sw = S.k % 2, o = sw ? skSimGame(ol, pl, S.lvl) : skSimGame(pl, ol, S.lvl), me = sw, op = 1 - sw;
+      if (o.w === me) S.w++; else if (o.w === op) S.l++; else S.d++;
+      S.vp[0] += o.vp[me]; S.vp[1] += o.vp[op]; S.lost[0] += o.lost[me]; S.lost[1] += o.lost[op]; S.r += o.r;
+    } catch (e) { S.err++; }
+    clearTimeout(SK.timer);
+    SK.run = null; SK.dq = null; SK.rec = null; SK.rq = []; SK.rqSum = null;
+    SK.nosave = false; window.toast = tst; SK.g = keep; SK.cache = {}; SK.sel = null; SK.pv = null;
+    S.k++;
+    const out = document.getElementById("skSimOut");
+    if (out) out.innerHTML = skSimHtml();
+    setTimeout(step, 0);
+  };
+  setTimeout(step, 30);
+}
+
+function skSimHtml() {
+  const S = SK.sim;
+  if (!S) return "";
+  const n = S.k - S.err;
+  const head = `<p class="sk-muted">${esc(S.names[0])} (${S.pts[0]} pts) against ${esc(S.names[1])} (${S.pts[1]} pts) · ${S.lvl ? "Tactical" : "Basic"} AI on both sides · Scenario: ${esc(S.scn)}.</p>`;
+  const prog = S.run ? `<p><b>Playing game ${Math.min(S.k + 1, S.n)} of ${S.n}…</b></p>` : `<p><b>${S.stop && S.k < S.n ? `Stopped after ${S.k} of ${S.n} games.` : `Finished ${S.k} games.`}</b></p>`;
+  if (!n) return head + prog + (S.err ? `<p class="sk-why">${S.err} game${S.err > 1 ? "s" : ""} hit an error and were left out.</p>` : "");
+  const pc = x => Math.round(100 * x / n), moe = x => { const p = x / n; return Math.round(196 * Math.sqrt(p * (1 - p) / n)); };
+  const av = x => (x / n).toFixed(1), avp = x => Math.round(x / n);
+  return head + prog + `<div class="sk-simres"><div class="sk-simbar"><i class="w" style="width:${100 * S.w / n}%"></i><i class="d" style="width:${100 * S.d / n}%"></i><i class="l" style="width:${100 * S.l / n}%"></i></div>
+    <table class="sk-wp"><tbody><tr><td>Your list wins</td><td><b>${pc(S.w)}%</b> ± ${moe(S.w)}% <small>(${S.w})</small></td></tr><tr><td>Draws</td><td>${pc(S.d)}% <small>(${S.d})</small></td></tr><tr><td>AI list wins</td><td>${pc(S.l)}% ± ${moe(S.l)}% <small>(${S.l})</small></td></tr>
+    <tr><td>Average Victory Points</td><td>${av(S.vp[0])} to ${av(S.vp[1])}</td></tr><tr><td>Average points destroyed</td><td>you destroy ${avp(S.lost[1])}, you lose ${avp(S.lost[0])}</td></tr><tr><td>Average game length</td><td>${av(S.r)} rounds</td></tr></tbody></table>
+    <p class="sk-muted">The ± is the 95% margin from the number of games played: more games give a tighter number. The AI plays both lists the same way, so this shows how the lists match up under these rules, not how a human player would do.${S.err ? ` ${S.err} game${S.err > 1 ? "s" : ""} hit an error and ${S.err > 1 ? "were" : "was"} left out.` : ""}</p></div>`;
 }
 
 function skUnitWarn(u) {
@@ -3262,7 +3334,7 @@ function skSvg() {
 
 function skRender() {
   const el = document.getElementById("sk");
-  if (!el || !el.classList.contains("open")) return;
+  if (!el || !el.classList.contains("open") || SK.nosave) return;
   const g = SK.g;
   const title = g ? (g.phase === "deploy" ? "Deployment" : g.phase === "objs" ? "Objectives" : g.phase === "scout" ? "Scout moves" : g.phase === "over" ? "Game over" : `Round ${g.round} · ${skPhN(g.phase)}`) : "Play against the AI";
   const scroll = el.querySelector(".sk-panel") ? el.querySelector(".sk-panel").scrollTop : 0;
@@ -3511,7 +3583,9 @@ function skClick(ev) {
     SK.sel = (skDeployable(0)[0] || {}).id || null; SK.pv = null; skSave(); skRender(); return;
   }
   const sel = SK.sel && g ? skUnit(SK.sel) : null;
-  if (a === "close") { skClose(); return; }
+  if (a === "close") { SK.sim && (SK.sim.stop = true); skClose(); return; }
+  if (a === "sim") { if (!g && !(SK.sim && SK.sim.run)) skSimStart(); return; }
+  if (a === "simstop") { if (SK.sim) SK.sim.stop = true; return; }
   if (a === "start") {
     const ls = skLists();
     const pl = ls.find(l => l.id === SK.setup.p), ol = ls.find(l => l.id === SK.setup.o);
@@ -3585,6 +3659,7 @@ function skChange(ev) {
   const g = SK.g;
   if (t.id === "skP") { SK.setup.p = t.value; skRender(); return; }
   if (t.id === "skO") { SK.setup.o = t.value; skRender(); return; }
+  if (t.id === "skSimN") { SK.simN = +t.value; return; }
   if (t.id === "skL") { SK.setup.lvl = +t.value; skRender(); return; }
   if (t.dataset && t.dataset.skscn) { SK.setup[t.dataset.skscn] = t.value; skRender(); return; }
   if (t.dataset.skmode != null && SK.pv) { SK.pv.modes = SK.pv.modes || {}; SK.pv.modes[t.dataset.skmode] = +t.value; skRender(); return; }
