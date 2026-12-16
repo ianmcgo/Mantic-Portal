@@ -483,3 +483,6 @@
 - Corrosive: the End Phase die must beat (be higher than) the Armour value.
 - Checked, no change: Energise already uses skSV, which includes Save Auras. Quick-fix bases removed in the End Phase cause no pin test (pins come from losing half in a single shooting attack, and the End Phase removal is not one); a Quick-fix unit still covers itself when its type is listed ("a friendly Unit" read as including itself; guess).
 - Tests: /tmp/sk13/t5.js, t6.js (Quick Thinking toggle, point Bombardment flow, End Phase order popup), soak /tmp/skt/soak14.js (stratagems on).
+
+## Play AI v1.77: Overwatch auto-skip
+- Ian (16 Dec 2026): in the Overwatch Phase, units with no shot should not wait for "Do nothing". skOWIdle() lists your eligible units that are not engaged, can't call Bombardment and have no enemy skPlan can hit. skKick schedules skOWSkip (250 ms) on your turn, which logs the skip and calls skHoldFire (O becomes C for the Shooting Phase). With the Initiative, the Go first / second popup is skipped when all your Overwatch units are idle (the AI goes first). Not in AI-vs-AI (g.auto). Test /tmp/sk13/t7.js.
