@@ -714,10 +714,6 @@ body.sk-on{overflow:hidden}
 .sk-float .tbtn{padding:8px 12px;font-size:14px}
 .sk-float .tbtn small{font-weight:600;opacity:.8}
 .sk-fwhy{color:#ff8a7a;font-size:13px;font-weight:600;padding:0 4px;max-width:220px}
-.sk-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px;align-self:stretch;justify-content:center}
-.sk-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
-.sk-legend .lg0{background:rgba(22,70,130,.95);border-radius:3px}.sk-legend .lg1{background:rgba(130,30,24,.95);border-radius:3px}
-.sk-legend .lgw{background:#2f5a2b;border-radius:2px}.sk-legend .lgr{background:#5b5a55;border-radius:2px}.sk-legend .lgc{background:#5a4330;border-radius:2px}.sk-legend .lgb{background:#2a2d33;border:1px solid #8a8f99;border-radius:2px}
 .sk-panel{overflow:auto;border-left:1px solid var(--line);padding:12px 14px 40px;background:var(--panel)}
 .sk-panel h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.04em;font-size:17px;margin:12px 0 6px}
 .sk-panel h4{margin:10px 0 4px;font-size:15px}
@@ -822,7 +818,6 @@ body.sk-on{overflow:hidden}
 .sk-roster li.st-act{font-weight:600}
 .sk-roster small{color:var(--muted);font-weight:400}
 .sk-tok.tN{background:#6b7079}
-.sk-legend .lgS{background:none;border:2px solid #e0a63a}.sk-legend .lgA{background:none;border:2px solid #6aa5e0}.sk-legend .lgO{background:none;border:2px solid #b07fe0}.sk-legend .lgC{background:none;border:2px solid #e0804f}.sk-legend .lgN{background:none;border:2px solid #6b7079}
 .sk-u.fly .sk-halo{stroke-dasharray:.5 .3}
 .sk-base{stroke:#111;stroke-width:.1}
 .sk-u.s1 .sk-base{stroke:#3a0d08;stroke-width:.16}
@@ -842,7 +837,6 @@ body.sk-on{overflow:hidden}
   .sk-board svg{max-height:none}
   .sk-panel{border-left:0;border-top:1px solid var(--line);overflow:visible;padding-bottom:60px}
   .sk-pick{grid-template-columns:1fr}
-  .sk-legend{font-size:11px;gap:3px 10px}
   .sk-float{padding:3px;gap:4px}
   .sk-float .tbtn{padding:6px 9px;font-size:13px}
 }
@@ -889,7 +883,6 @@ body.sk-on{overflow:hidden}
   .sk-board svg{max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px)}
   .sk-tools{margin-bottom:3px;gap:4px}
   .sk-tools .tbtn{padding:4px 8px;font-size:12.5px}
-  .sk-legend{display:none}
   .sk-panel{padding:8px 10px 30px;font-size:13.5px}
   .sk-panel h3{font-size:15px}
   .sk-muted{font-size:12.5px}
@@ -926,7 +919,6 @@ body.sk-on{overflow:hidden}
 .sk-objg{fill:url(#skGlowG);color:#e9d27a;stroke:none!important;pointer-events:none}
 .sk-objg.c0{color:#4da3ff}.sk-objg.c1{color:#ff5a4a}.sk-objg.dyn{color:#6fe08a}.sk-objg.off{opacity:.3}
 .sk-bcap{font:700 1.1px var(--head);fill:#e8e2c8;text-anchor:middle;paint-order:stroke;stroke:#111;stroke-width:.25px}
-.sk-legend .lgw{background:#3f6e2a}.sk-legend .lgr{background:#77726a}.sk-legend .lgc{background:#3b2a1b}.sk-legend .lgb{background:#5b6068;border:1px solid #9da2aa}
 .sk-foot{fill:rgba(0,0,0,.2);stroke:rgba(255,255,255,.08);stroke-width:.08}
 .sk-halo{stroke-width:.22;opacity:.9}
 .sk-u.s0 .sk-pill{fill:rgba(16,52,100,.92)}.sk-u.s1 .sk-pill{fill:rgba(110,24,18,.92)}
@@ -953,11 +945,9 @@ body.sk-on{overflow:hidden}
 .sk-bround{color:#e9d27a}
 .sk-bphase{padding-left:10px;border-left:1px solid var(--line2)}
 .sk-bturn{padding-left:10px;border-left:1px solid var(--line2)}
-.sk-bbar .sk-legend{margin:0;flex-wrap:nowrap;white-space:nowrap;justify-content:flex-end;align-self:center}
 .sk-surr{fill:url(#skSurrP)}
 .sk-frame{fill:none;stroke:#0b0d08;stroke-width:.7}
 .sk-game .sk-notes{top:12px}
-@media (max-width:1100px){.sk-bbar .sk-legend{display:none}}
 @media (orientation:landscape) and (max-height:560px){
   .sk-tbar{min-height:34px;padding:3px 6px;gap:4px}
   .sk-bbar{min-height:28px;padding:2px 8px}
@@ -1049,6 +1039,18 @@ body.sk-on{overflow:hidden}
 #sk .sk-tbar::-webkit-scrollbar,#sk .sk-bbar::-webkit-scrollbar{display:none}
 .sk-lopt{margin:2px 0 6px;padding:6px 8px;border-left:3px solid #e9d27a;background:#141922;border-radius:0 6px 6px 0;font-size:12px}
 .sk-lopt p{margin:4px 0}.sk-lopt .tbtn{padding:4px 9px;font-size:12px;margin:2px 2px 2px 0}
+.sk-legmod{position:absolute;inset:0;z-index:60;background:rgba(5,8,12,.6);display:flex;align-items:center;justify-content:center;padding:12px}
+.sk-legbox{background:var(--panel,#161a20);border:1px solid #3a414c;border-radius:12px;width:min(620px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.sk-leghd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #2a3038}
+.sk-leghd h4{margin:0;font-size:17px}
+.sk-legbody{overflow:auto;padding:4px 14px 12px;font-size:13.5px}
+.sk-legbody h5{margin:12px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sk-legbody ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.sk-legbody li{display:flex;align-items:center;gap:10px;line-height:1.3}
+.sk-legsw{flex:0 0 34px;width:34px;height:34px;background:#3d4a2e;border-radius:6px}
+.sk-legsw .sk-base.s0{fill:#2b5d96}
+.sk-legtx{font-size:2.4px;text-anchor:middle;font-weight:700;fill:#ff8a7a}
+@media (max-width:700px),(max-height:520px){.sk-legbody ul{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -1080,7 +1082,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.84 · 16 Dec 2026 19:16 UTC</span><br>
+    <span class="ver-foot">v1.85 · 16 Dec 2026 19:19 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1164,7 +1166,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.84 · 16 Dec 2026 19:16 UTC";
+const APP_VERSION = "v1.85 · 16 Dec 2026 19:19 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -8226,6 +8228,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.85", "16 Dec 2026", "Map Legend in Settings: a popup that explains every colour, ring, line, objective and terrain piece on the map. The legend strip in the bottom bar is gone."],
   ["1.84", "16 Dec 2026", "Shooting Phase: units with no ranged weapon skip it, and units with no target are skipped for you once they are the only ones left to act, so you can still shoot with the others first. Overwatch works the same way."],
   ["1.83", "16 Dec 2026", "Units with no ranged weapon are skipped in the Overwatch Phase (their Overwatch order becomes a Combat order), so you never wait on them."],
   ["1.82", "16 Dec 2026", "Tapping a unit in Still to act shows its choices right there (move, stay, orders, fire, fight...). The Unit info drawer no longer repeats the battle log and unit details."],
@@ -8271,8 +8274,27 @@ function skMenuHtml() {
   const ck = (k, on, t) => `<label class="sk-mck"><input type="checkbox" data-sk="${k}" ${on ? "checked" : ""}><span>${t}</span></label>`;
   return `<div class="sk-menu" role="menu">${canFs ? `<button class="sk-mi" role="menuitem" data-sk="fs">${fs ? "⤡ Exit full screen" : "⛶ Full screen"}</button>` : ""}<button class="sk-mi" role="menuitem" data-sk="msave">💾 Save match</button><button class="sk-mi" role="menuitem" data-sk="mload">📂 Load match</button>
     <div class="sk-msec">Options</div>${ck("mixed", g.mixed, "Rulebook Combat Phase: shooting and assaults in one phase, in any order <small>(off = your order, Shooting then Close Combat)</small>")}${ck("fast", g.fast, "Fast AI turns")}${ck("show0", (g.show || [1, 1])[0], "Show 3D dice for my rolls")}${ck("show1", (g.show || [1, 1])[1], "Show 3D dice for the AI's rolls")}<p class="sk-mnote">3D dice also follow the 3D dice switch in the Dice roller. Tap the dice to skip the throw.</p>
-    <div class="sk-msec">Info</div><button class="sk-mi" role="menuitem" data-sk="mupd">🆕 Updates</button>
+    <div class="sk-msec">Info</div><button class="sk-mi" role="menuitem" data-sk="mleg">🗺 Map Legend</button><button class="sk-mi" role="menuitem" data-sk="mupd">🆕 Updates</button>
     <button class="sk-mi exit" role="menuitem" data-sk="close">⏏ Exit to builder</button><p class="sk-mnote">The match is kept in this browser, also after a refresh. Save match downloads it as a .json file.</p></div>`;
+}
+
+function skLegendHtml() {
+  const sw = (inner, vb = "-2 -2 4 4") => `<svg class="sk-legsw" viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+  const ring = k => sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo k${k}"/>`);
+  const row = (svg, t, d) => `<li>${svg}<span><b>${t}</b>${d ? ` ${d}` : ""}</span></li>`;
+  const sec = (h, rows) => `<h5>${h}</h5><ul>${rows.join("")}</ul>`;
+  const ter = (cls, ex = "") => sw(`<rect x="-1.6" y="-1.2" width="3.2" height="2.4" rx="${cls === "sk-crater" ? 1.2 : cls === "sk-wood" ? .5 : 0}" class="${cls}"/>${ex}`);
+  const obj = c => sw(`<circle r="1.8" class="sk-objr ${c}"/><circle r=".75" class="sk-objg ${c}"/><circle r=".4" class="sk-obj ${c}"/>`);
+  const ln = c => sw(`<line x1="-1.7" y1="1.2" x2="1.7" y2="-1.2" class="${c}"/>`);
+  const circ = c => sw(`<circle r="1.6" class="${c}"/>`);
+  return `<div class="sk-legmod" role="dialog" aria-modal="true" aria-label="Map Legend"><div class="sk-legbox"><div class="sk-leghd"><h4>Map Legend</h4><button class="tbtn" data-sk="legx" aria-label="Close">✕</button></div><div class="sk-legbody">
+${sec("Sides", [row(sw(`<rect x="-1.6" y="-1.6" width="3.2" height="3.2" class="sk-z0"/>`), "Blue", "is you: your units, your deployment zone (dashed outline), your moves and shots."), row(sw(`<rect x="-1.6" y="-1.6" width="3.2" height="3.2" class="sk-z1"/>`), "Red", "is the AI: its units, deployment zone, moves and shots.")])}
+${sec("Units", [row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kN"/><circle cx="1.2" cy="-1.2" r=".7" class="sk-bcnt"/><text x="1.2" y="-.92" class="sk-bcntt" style="font-size:.85px">6</text>`), "Round token", "= one unit. The small number is how many bases it has left; the tag under it shows its short name and its order letter."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.75" class="sk-selr"/>`), "White ring", "= the unit you have selected."), row(sw(`<text x="0" y=".7" class="sk-legtx sk-pin">P</text>`), "P", "next to a name = Pinned.")])}
+${sec("Order rings (outline colour)", [row(ring("S"), "Orange-gold", "= Sprint (S)."), row(ring("A"), "Light blue", "= Advance (A)."), row(ring("O"), "Purple", "= Overwatch (O)."), row(ring("C"), "Orange", "= Combat (C)."), row(ring("N"), "Grey", "= no order left this round."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kA" stroke-width=".5"/>`), "Thick pulsing ring", "= this unit can act now."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kO" stroke-dasharray=".5 .35"/>`), "Dashed ring", "= can act now but has no target in range and sight (it is skipped for you), or the unit is an aircraft.")])}
+${sec("Move and fire marks", [row(circ("sk-rng"), "Solid circle", "= Advance range of the selected unit."), row(circ("sk-rng sp"), "Dashed circle", "= Sprint range."), row(circ("sk-rng fire"), "Gold dashed circle", "= longest weapon range."), row(sw(`<circle r="1.3" class="sk-ghost ok"/>`), "Green / red outline", "= where the unit would go: green is allowed, red is not (the reason is shown)."), row(ln("sk-aim"), "Gold dashed line", "= the target you are aiming at."), row(ln("sk-fxm s1"), "Dashed blue or red line", "= the last move (blue yours, red the AI's)."), row(ln("sk-fxs s0"), "Solid line", "= the last shot."), row(sw(`<circle r="1.3" class="sk-tpl"/>`), "Orange circle", "= a Blast or Bombardment template."), row(ln("sk-edge"), "Thick blue dashes", "= the table edge your Reserves can arrive from.")])}
+${sec("Objectives", [row(obj(""), "Hex marker with a number", "= an objective. The dashed circle around it is its 3\" control range."), row(obj("c0"), "Blue", "= you control it."), row(obj("c1"), "Red", "= the AI controls it."), row(obj("dyn"), "Green, with D", "= a Dynamic objective that is active and scores."), row(obj("off"), "Faded, D off", "= a Dynamic objective that is not active.")])}
+${sec("Terrain", [row(ter("sk-wood"), "Woods", "= cover; difficult ground except for infantry; sight is blocked past 2\" of wood."), row(ter("sk-ruin", `<path d="M-1.6 -.2h1.4v-1M1.6 .5h-1v.7" class="sk-wall"/>`), "Ruins", "= cover for most units; difficult ground except for infantry and walkers."), row(ter("sk-crater"), "Craters", "= cover except for vehicles; difficult ground for bikes and vehicles; they do not block sight."), row(ter("sk-block", `<path d="M-1.6 -1.2L1.6 1.2M1.6 -1.2L-1.6 1.2" class="sk-blockx"/>`), "Building", "= impassable except by entering it; cover for the unit inside. Cap is how many bases fit inside.")])}
+</div></div></div>`;
 }
 
 function skBarPhase() {
@@ -9048,11 +9070,10 @@ function skRender() {
   const scroll = el.querySelector(".sk-panel") ? el.querySelector(".sk-panel").scrollTop : 0;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-sk="close">⏏ Exit to builder</button></div></div>`;
   const fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen;
-  const legend = `<div class="sk-legend"><span><i class="lg0"></i>You</span><span><i class="lg1"></i>AI</span><span><i class="lgS"></i>Sprint</span><span><i class="lgA"></i>Advance</span><span><i class="lgO"></i>Overwatch</span><span><i class="lgC"></i>Combat</span><span><i class="lgN"></i>No order left</span><span>P Pinned</span><span><i class="lgw"></i>Woods</span><span><i class="lgr"></i>Ruins</span><span><i class="lgc"></i>Craters</span><span><i class="lgb"></i>Building</span></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> VP</span><span class="sk-tvp" title="Command Points: you · AI">CP <i class="s0">${g.cp[0]}</i> · <i class="s1">${g.cp[1]}</i></span>${g.round && g.phase !== "tokens" ? `<span class="sk-tini s${g.init}" title="${g.iroll ? `Initiative roll: you ${g.iroll[0]}, AI ${g.iroll[1]}` : ""}">⚑ Initiative: ${g.init === 0 ? "You" : "AI"}</span>` : ""}${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Again" : SK.meas.a ? "Tap end" : "Tap start") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}<span class="sk-tsp"></span><button class="tbtn${SK.side ? " on" : ""}" data-sk="side">☰ Unit info</button><button class="tbtn${SK.menu ? " on" : ""}" data-sk="menu" aria-haspopup="menu" aria-expanded="${SK.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const menu = g && SK.menu ? skMenuHtml() : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}` : "Setup"}</span><span class="sk-bphase">${esc(skBarPhase())}</span><span class="sk-bturn ${skTurnCls()}">${esc(skTurnTxt())}</span><span class="sk-tsp"></span>${legend}</div>` : "";
-  el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.side ? " side" : ""}">${skLeftHtml()}<div class="sk-board">${skSvg()}<button class="tbtn sk-vreset" data-sk="vreset" ${SK.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div><div class="sk-panel">${skPanelHtml()}</div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}` : "Setup"}</span><span class="sk-bphase">${esc(skBarPhase())}</span><span class="sk-bturn ${skTurnCls()}">${esc(skTurnTxt())}</span><span class="sk-tsp"></span></div>` : "";
+  el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.side ? " side" : ""}">${skLeftHtml()}<div class="sk-board">${skSvg()}<button class="tbtn sk-vreset" data-sk="vreset" ${SK.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div><div class="sk-panel">${skPanelHtml()}</div></div>${bot}${menu}${SK.legend ? skLegendHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
   const p = el.querySelector(".sk-panel");
   if (p) p.scrollTop = scroll;
   const svg = el.querySelector("#skSvg");
@@ -9364,9 +9385,10 @@ function skBoardClick(ev) {
 
 function skClick(ev) {
   const b = ev.target.closest("[data-sk],[data-sksel],[data-sktok],[data-skcour],[data-skso],[data-skmp],[data-skcun],[data-skur]");
-  if (!b) { if (SK.menu && !ev.target.closest(".sk-menu")) { SK.menu = false; skRender(); } return; }
+  if (!b) { if (SK.menu && !ev.target.closest(".sk-menu")) { SK.menu = false; skRender(); } else if (SK.legend && !ev.target.closest(".sk-legbox")) { SK.legend = false; skRender(); } return; }
   const g = SK.g, ma = b.dataset.sk;
   if (ma === "menu") { SK.menu = !SK.menu; skRender(); return; }
+  if (ma === "legx") { SK.legend = false; skRender(); return; }
   if (SK.menu) {
     const keep = SK.menu;
     if (b.tagName === "INPUT" && ev.target.closest(".sk-menu")) return;
@@ -9377,6 +9399,7 @@ function skClick(ev) {
     if (ma === "mload") { const f = document.getElementById("skFile"); if (f) { f.value = ""; f.click(); } const m = document.querySelector("#sk .sk-menu"), mb = document.querySelector('#sk [data-sk="menu"]'); if (m) m.remove(); if (mb) { mb.classList.remove("on"); mb.setAttribute("aria-expanded", "false"); } return; }
     if (ma === "close") { SK.sim && (SK.sim.stop = true); skClose(); return; }
     if (ma === "mupd") { SK.menu = "updates"; skRender(); return; }
+    if (ma === "mleg") { SK.legend = true; skRender(); return; }
     if (ma === "menuback") { SK.menu = true; skRender(); return; }
     if (b.tagName === "INPUT" && ev.target.closest(".sk-menu")) { SK.menu = SK.menu || true; return; }
     skRender(); return;
@@ -9524,7 +9547,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.84", shown = false, last = 0;
+  var cur = "1.85", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
