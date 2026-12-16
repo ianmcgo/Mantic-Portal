@@ -391,3 +391,12 @@
 - Bombardment Fire: skBombOK (Command unit, Overwatch token, Overwatch Phase, Round 2+, unused). skPlan o.bomb swaps in the profile (999", 1 AD, AP1, Blast (4), Indirect only, Pinning); float button "bomb"; AI compares it with its normal shots. Simplification: centred on an enemy unit.
 - Tests: /tmp/skt/soak10.js (all stratagems bought, counts per stratagem), /tmp/skt8/ui11.js.
 
+
+## v1.65 Win-rate simulator (AI Phase 3)
+- Setup screen section "Win-rate simulator": select #skSimN (20/50/100/200, SK.simN), buttons data-sk "sim" / "simstop". Results in #skSimOut from skSimHtml(SK.sim).
+- skSimStart runs one game per setTimeout tick; skSimGame(pl, ol, lvl) is the soak-harness loop (skNew, g.auto, g.ai=[lvl,lvl], phase stepping, guard 6000) and returns winner, VP, points lost, rounds.
+- Lists swap sides every game (odd games run skSimGame(ol, pl)). A 200-game mirror match without swapping gave side 1 about 60%, so some side bias remains in the AI or setup; swapping cancels it. Not yet tracked down.
+- During a game SK.nosave is set: skSave and skRender return early, window.toast is a no-op. SK.g is restored after each game, SK.run/rq cleared, so a real game is never touched. Stops if the setup panel closes.
+- Uses the setup scenario selects (Roll re-rolls each game) and the AI skill select for both sides. Margin shown = 1.96·sqrt(p(1-p)/n).
+- Speed: about 0.2 s per game at 1085 pts (200 games ≈ 45 s on the test box).
+- Tests: /tmp/skt9/ui12.js (both widths, localStorage unchanged, stop, real game after), /tmp/skt9/mir.js (200-game mirror ≈ 50/50).
