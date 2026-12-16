@@ -376,3 +376,11 @@
 - Guesses/simplifications flagged in SK_GENERAL "Buildings, partly" and SK_PARTKW Demolisher. Super-Heavy walkers can't enter (guess). Thunderstomp still flagged.
 - Tests: /tmp/skt8/fx6.js (enter, leave rules, Demolisher collapse), /tmp/skt8/ui9.js (enter from the map at 1400px and 390px), soak9 counts enter/leave/collapse.
 
+## Play AI v1.63: building attacks
+- skDemAL(u): assault Demolisher lines (Thunderstomp replaces them with 1 AD AP3). skDemRL(u, bi): ranged Demolisher weapons in range of the building wall. skBldAtk rolls every line, then one D8 at 9 minus the best AP among lines that hit; skCollapse turns the block into ruin (h0 3) and removes any occupant.
+- Shooting an empty building: shoot phase, tap the building (pv.bldT, float bldfire) -> skShootBld (SH, pinned -1, needs LOS to the centre via skLine, skElig). Assaulting an empty building: move phase, Sprint token, tap it (pv.ba from skBldAslCheck, float bldasl) -> skBldAssault, resolved at once (+1 to hit, ends with a Combat token). Guess: resolved in the Movement Phase, not the Close Combat Phase.
+- Occupied: skDoAssault asks (skAsk, cost 0, AI yes when AP >= 2) to set u.atkB; skFight resolves it first, collapse losses count to caused (colB).
+- Blast: an occupant counts every base covered when on target; scattered off: one base per template (a.bases x blast), capped.
+- Separation with a Super-Heavy: the unit outside the building moves, never the occupant (guess).
+- AI never attacks empty buildings (flagged). Tests: /tmp/skt8/fx7.js, /tmp/skt8/ui10.js.
+

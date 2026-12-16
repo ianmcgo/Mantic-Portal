@@ -202,6 +202,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.60: Play AI rules phase 4: Reserves (setup limit, edge arrival, Orbital/Subterranean landing with scatter, Round 4 deadline), transports (boarding, disembarking, free disembark, hits on passengers, emergency disembarkation), Hover Deployment, Alpha Strike, The Spawning, The Great Tunnel. Details in src/design.md.
 - v1.61: Play AI rules phase 5a: rulebook scenario tables (deployment zones, objective placement with Static/Dynamic objectives, four scoring types, Reserves) chosen or rolled at setup; players place objectives on the map. Details in src/design.md.
 - v1.62: Play AI rules phase 5b: buildings. Infantry, Heavy Infantry and Walkers enter and leave buildings; occupants are In Cover with +1 Armour and building Height; Demolisher hits can collapse the building into Ruins; assaults on occupants are hindered, vehicles can't, bikes -1, defenders +2 Nerve. Details in src/design.md.
+- v1.63: Play AI building attacks: shoot empty buildings with Demolisher weapons, assault empty buildings (assault Demolisher, Thunderstomp), attack the building in an assault on its occupant, Blast templates on buildings. Details in src/design.md.
 
 ## Game switcher
 
