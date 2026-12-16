@@ -1062,6 +1062,7 @@ body.sk-on{overflow:hidden}
 .sk-fmb{padding:3px 8px;font-size:12px}
 .sk-fmb.on{background:#e9d27a;color:#111;border-color:#e9d27a}
 >>>>>>> Stashed changes
+.sk-tgtb{fill:none;stroke-width:.18;pointer-events:none}.sk-tgtb.ok{stroke:#7de38f}.sk-tgtb.no{stroke:#ff6a5a;stroke-dasharray:.3 .25;opacity:.8}
 
 </style>
 </head>
@@ -1093,7 +1094,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.87 · 16 Dec 2026 19:36 UTC</span><br>
+    <span class="ver-foot">v1.88 · 16 Dec 2026 19:41 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1177,7 +1178,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.87 · 16 Dec 2026 19:36 UTC";
+const APP_VERSION = "v1.88 · 16 Dec 2026 19:41 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -5240,12 +5241,14 @@ function skBBD(A, ax, ay, B, bx, by) {
   return m;
 }
 function skPtD(B, x, y, R) { let m = 1e9; for (const q of skBasesAt(B, B.x, B.y)) { const d = Math.hypot(x - q.x, y - q.y) - R - q.r; if (d < m) m = d; } return m; }
-function skBaseRemove(u, k) {
+function skBaseRemove(u, k, el) {
   if (!u.bp || k <= 0) return;
+  const ok = el ? new Set(el.map(j => u.bp[j]).filter(Boolean)) : null;
   for (let i = 0; i < k && u.bp.length > 1; i++) {
     const cx = u.bp.reduce((a, o) => a + o[0], 0) / u.bp.length, cy = u.bp.reduce((a, o) => a + o[1], 0) / u.bp.length;
     let bi = 0, bd = -1;
-    u.bp.forEach((o, j) => { const d = Math.hypot(o[0] - cx, o[1] - cy); if (d > bd + 1e-6) { bd = d; bi = j; } });
+    const pool = ok && u.bp.some(o => ok.has(o)) ? o => ok.has(o) : () => true;
+    u.bp.forEach((o, j) => { if (!pool(o)) return; const d = Math.hypot(o[0] - cx, o[1] - cy); if (d > bd + 1e-6) { bd = d; bi = j; } });
     u.bp.splice(bi, 1);
   }
   if (u.bp.length) { const cx = u.bp.reduce((a, o) => a + o[0], 0) / u.bp.length, cy = u.bp.reduce((a, o) => a + o[1], 0) / u.bp.length; if (u.x >= 0) { u.x += cx; u.y += cy; } u.bp = u.bp.map(o => [o[0] - cx, o[1] - cy]); }
@@ -5655,7 +5658,8 @@ function skLine(ax, ay, bx, by, a, b, ha, hb) {
     if (u.id === a.id || u.id === b.id || !skAlive(u) || skQ(u).fly) continue;
     const h = skHt(u);
     if (ign(h)) continue;
-    if (skSegPt(ax, ay, bx, by, u.x, u.y) < skR(u) * 0.85) { if (h >= big) return 2; res = 1; }
+    const hit = skExact(u) && skBld(u) < 0 ? skBasesAt(u, u.x, u.y).some(q => skSegPt(ax, ay, bx, by, q.x, q.y) < q.r + 0.15) : skSegPt(ax, ay, bx, by, u.x, u.y) < skR(u) * 0.85;
+    if (hit) { if (h >= big) return 2; res = 1; }
   }
   return res;
 }
@@ -5667,6 +5671,69 @@ function skCoverTer(u, x, y) {
 }
 
 function skLOS(a, b, pa, pb) {
+  const ax = pa ? pa.x : a.x, ay = pa ? pa.y : a.y, bx = pb ? pb.x : b.x, by = pb ? pb.y : b.y;
+  const A = pa ? Object.assign({}, a, {x: ax, y: ay}) : a, B = pb ? Object.assign({}, b, {x: bx, y: by}) : b;
+  if (skBld(A) >= 0 || skBld(B) >= 0) return skLOS3(a, b, pa, pb);
+  const g = SK.g, sig = g.units.reduce((s2, u, i) => skAlive(u) && u.x >= 0 ? s2 + (u.x * 31.7 + u.y * 17.3 + u.bases * 7.1 + (u.fa || 0) * 3.3 + (u.fm ? u.fm.length : 0)) * (i + 1) : s2, 0) + (g.terV || 0) * 1e5;
+  const key = `${a.id}|${b.id}|${ax.toFixed(3)}|${ay.toFixed(3)}|${bx.toFixed(3)}|${by.toFixed(3)}|${a.bases}|${b.bases}|${a.fm || ""}${(a.fa || 0).toFixed(2)}|${b.fm || ""}${(b.fa || 0).toFixed(2)}`;
+  if (!SK.losC || SK.losC.sig !== sig) SK.losC = {sig, m: new Map()};
+  const hit0 = SK.losC.m.get(key);
+  if (hit0) return hit0;
+  const res = skLOSB(A, B);
+  if (SK.losC.m.size > 4000) SK.losC.m.clear();
+  SK.losC.m.set(key, res);
+  return res;
+}
+function skLOSB(A, B) {
+  const fd = skFootD(A, B), PA = skBasesAt(A, A.x, A.y), PB = skBasesAt(B, B.x, B.y), ha = skHt(A), hb = skHt(B);
+  const covT = PB.map(q => skCoverTer(B, q.x, q.y));
+  if (fd <= 0.05) return {vis: 3, cover: false, d: 0, pb: {st: PA.map(() => PB.map(() => 0)), dd: PA.map(() => PB.map(() => 0)), covT: PB.map(() => false), nA: PA.length, nB: PB.length}};
+  const st = [], dd = [];
+  PA.forEach(p => {
+    const rs = [], ds = [];
+    PB.forEach(q => {
+      const dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy) || 0.001, px = -dy / L * q.r * 0.8, py = dx / L * q.r * 0.8;
+      const sa = {id: A.id, x: p.x, y: p.y}, sb = {id: B.id, x: q.x, y: q.y};
+      let mn = 2, mx = 0;
+      for (const [ox, oy] of [[0, 0], [px, py], [-px, -py]]) { const r = skLine(p.x, p.y, q.x + ox, q.y + oy, sa, sb, ha, hb); mn = Math.min(mn, r); mx = Math.max(mx, r); if (mn === 0 && mx === 2) break; }
+      rs.push(mx === 0 ? 0 : mn === 2 ? 2 : 1);
+      ds.push(Math.max(0, L - p.r - q.r));
+    });
+    st.push(rs); dd.push(ds);
+  });
+  const seen = PB.map((q, j) => st.some(r => r[j] < 2)), nv = seen.filter(Boolean).length;
+  const vis = nv === 0 ? 0 : nv === PB.length ? 3 : nv * 4 >= PB.length * 3 ? 2 : 1;
+  const pb = {st, dd, covT, nA: PA.length, nB: PB.length};
+  return {vis, cover: skCovB(pb, 1e9), d: fd, pb};
+}
+function skCovB(pb, mx, mn = 0) {
+  const el = [];
+  for (let i = 0; i < pb.nA; i++) if (pb.st[i].some((v, j) => v < 2 && pb.dd[i][j] <= mx + 0.001 && pb.dd[i][j] >= mn)) el.push(i);
+  if (!el.length) return false;
+  const cv = el.filter(i => pb.st[i].filter((v, j) => v > 0 || pb.covT[j]).length * 2 > pb.nB).length;
+  return cv * 2 > el.length;
+}
+function skFireB(pb, mx, mn, ind) { let n = 0; for (let i = 0; i < pb.nA; i++) if (pb.st[i].some((v, j) => (ind || v < 2) && pb.dd[i][j] <= mx + 0.001 && pb.dd[i][j] >= mn)) n++; return n; }
+function skEligB(pb, mx, mn) { const e = []; for (let j = 0; j < pb.nB; j++) if (pb.st.some((r, i) => r[j] < 2 && pb.dd[i][j] <= mx + 0.001 && pb.dd[i][j] >= mn)) e.push(j); return e; }
+function skBlastB(a, t, T, rnd, pb) {
+  const g = SK.g, TR = 1.18, PB = skBasesAt(t, t.x, t.y), edge = (x, y) => x - TR <= 0 || x + TR >= SK_W || y - TR <= 0 || y + TR >= SK_H;
+  const cov = (x, y) => PB.map((q, j) => Math.hypot(q.x - x, q.y - y) <= TR + q.r ? j : -1).filter(j => j >= 0);
+  const cand = PB.map((q, j) => j).filter(j => !pb || pb.st.some(r => r[j] < 2));
+  let first = null, fb = -1;
+  for (const j of cand) { const q = PB[j]; if (edge(q.x, q.y)) continue; const c = cov(q.x, q.y).length; if (c > fb) { fb = c; first = q; } }
+  if (!first) return {n: 0, idx: [], tpl: []};
+  const set = new Set(cov(first.x, first.y)), tpl = [{x: first.x, y: first.y}];
+  for (let k = 1; k < T; k++) {
+    const face = rnd ? skD8() : 1;
+    let best = null;
+    if (face <= 3) { let bv = -1; for (let s2 = 0; s2 < 12; s2++) { const an = s2 / 12 * Math.PI * 2, x = first.x + Math.cos(an) * TR * 2, y = first.y + Math.sin(an) * TR * 2; if (edge(x, y)) continue; const v = cov(x, y).filter(j => !set.has(j)).length; if (v > bv) { bv = v; best = {x, y}; } } }
+    else { const an = Math.floor(Math.random() * 8) / 8 * Math.PI * 2, x = first.x + Math.cos(an) * TR * 2, y = first.y + Math.sin(an) * TR * 2; if (!edge(x, y)) best = {x, y}; }
+    if (!best) continue;
+    tpl.push(best); cov(best.x, best.y).forEach(j => set.add(j));
+  }
+  return {n: set.size, idx: [...set], tpl};
+}
+function skLOS3(a, b, pa, pb) {
   const ax = pa ? pa.x : a.x, ay = pa ? pa.y : a.y, bx = pb ? pb.x : b.x, by = pb ? pb.y : b.y;
   const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 0.001;
   const ra = skR(a), rb = skR(b);
@@ -5811,7 +5878,8 @@ function skPlan(a, t, o = {}) {
   if (o.so === "nohcharger") ws = ws.map(w => /Noh/i.test(w.n) && !w.a ? Object.assign({}, w, {ap: w.ap + 1}) : w);
   if (o.so === "highvelocityammo" && qt.vws) ws = ws.map(w => w.a ? w : Object.assign({}, w, {ap: w.ap + 1}));
   if (o.so === "blazeaway") ws = ws.map(w => /Laser Rifle/i.test(w.n) && !w.a ? Object.assign({}, w, {mx: Math.floor(w.mx / 2), d: w.d + 1}) : w);
-  const tcov = los.cover || skSt(t, "hunkerdown") || skSt(t, "inkmist"), tinB = skBld(o.tpos ? Object.assign({}, t, o.tpos) : t) >= 0;
+  const pbm = !o.reaction && los.pb ? los.pb : null;
+  const tcov = (pbm ? skCovB(pbm, Math.max(0, ...ws.filter(w => !w.a && w.d > 0).map(w => w.mx)), 0) : los.cover) || skSt(t, "hunkerdown") || skSt(t, "inkmist"), tinB = skBld(o.tpos ? Object.assign({}, t, o.tpos) : t) >= 0;
   const htl = skHTL(a, o.pos), dc = skDC(a, t, o);
   const only = o.so === "bornoffire" || o.reaction || o.bomb ? null : o.only !== undefined ? o.only : a.pwl ? skPWIdx(a) : null;
   const rf = !o.reaction && a.rfR === g.round && phase === "shoot", tstl = skKw(t, "Stealthy"), asus = skAuraHas(a, "Sustained Attack"), sv = skSV(t);
@@ -5827,6 +5895,8 @@ function skPlan(a, t, o = {}) {
     else if (w.ind && canInd && (los.vis === 0 || tcov)) ind = true;
     if (!ind && los.vis === 0) continue;
     if (qt.fly && w.blast && ind) continue;
+    const nf = pbm ? skFireB(pbm, w.mx, w.mn, ind) : a.bases;
+    if (!nf) continue;
     let mod = 0;
     if (tcov && !w.ic && !ind) mod -= 1;
     if (skSt(t, "triclinicshards")) mod += 1;
@@ -5839,7 +5909,9 @@ function skPlan(a, t, o = {}) {
     if (dc) mod += 1;
     const need = (ind ? 5 : qa.SH - (htl ? 1 : 0)) - mod;
     const nat8 = !(qt.fly && !qa.fly && need > 8 && !w.aa);
-    const dice = w.blast ? (tinB ? t.bases : skCovered(a, t, w)) * w.d : a.bases * w.d;
+    const bc = w.blast && !tinB && pbm ? skBlastB(a, t, nf * w.blast, false, ind ? null : pbm) : null;
+    const dice = w.blast ? (tinB ? t.bases : bc ? bc.n : skCovered(a, t, w)) * w.d : nf * w.d;
+    if (!dice) continue;
     const dneed = qt.AR - w.ap - (dc ? 1 : 0) + (tinB ? 1 : 0);
     const halve = qt.hvy && w.ap === 0;
     const sus = w.sus || asus;
@@ -5850,7 +5922,7 @@ function skPlan(a, t, o = {}) {
     const ps = sv ? skP(sv, false) : 0;
     let ev = eh * pd * (1 - ps);
     if (ind && w.blast) ev *= 3 / 8 + 5 / 8 * (skR(t) > 3 ? 0.85 : 0.6);
-    lines.push({w, ind, need, nat8, dice, dneed, halve, ev, mod, ap: w.ap, sus});
+    lines.push({w, ind, need, nat8, dice, dneed, halve, ev, mod, ap: w.ap, sus, nf, bc});
   }
   const groups = {};
   lines.forEach(l => { if (l.w.alt) (groups[l.w.g] = groups[l.w.g] || []).push(l); });
@@ -5862,13 +5934,15 @@ function skPlan(a, t, o = {}) {
     keep.push(pick);
   });
   keep.sort((x, y) => x.w.i - y.w.i);
-  const cap = los.vis >= 3 || (tinB && los.vis > 0) ? t.bases : los.vis === 2 ? Math.ceil(t.bases * 0.75) : Math.ceil(t.bases * 0.5);
+  let elig = null;
+  if (pbm && !tinB) { const es = new Set(); keep.forEach(l => { if (!l.w.blast) (l.ind ? [...Array(pbm.nB).keys()].filter(j => pbm.dd.some(r => r[j] <= l.w.mx + 0.001 && r[j] >= l.w.mn)) : skEligB(pbm, l.w.mx, l.w.mn)).forEach(j => es.add(j)); }); elig = [...es]; }
+  const cap = elig ? elig.length : los.vis >= 3 || (tinB && los.vis > 0) ? t.bases : los.vis === 2 ? Math.ceil(t.bases * 0.75) : Math.ceil(t.bases * 0.5);
   const raw = keep.reduce((s, l) => s + l.ev, 0);
   const ev = Math.max(0, raw - 2 * t.res);
   const onlyBlast = keep.length && keep.every(l => l.w.blast);
   const kills = Math.min(onlyBlast ? t.bases : cap, ev);
   if (!keep.length) return {ok: false, why: los.vis === 0 ? "No line of sight" : "Out of range of every weapon", lines: [], ev: 0, los, dist};
-  return {ok: true, lines: keep, los, dist, cap, ev: kills, raw, groups, cov: tcov, htl, dc, inB: tinB};
+  return {ok: true, lines: keep, los, dist, cap, elig, ev: kills, raw, groups, cov: tcov, htl, dc, inB: tinB};
 }
 
 function skRoll(n, need, explode, nat8, lab, side, pr) {
@@ -5987,10 +6061,10 @@ function skPinOn(u, why) {
   return " " + u.lbl + " is pinned" + (why ? " (" + why + ")" : "") + ".";
 }
 
-function skRemove(u, n) {
+function skRemove(u, n, el) {
   const k = Math.min(u.bases, n);
   u.bases -= k;
-  if (u.bases > 0) skBaseRemove(u, k);
+  if (u.bases > 0) skBaseRemove(u, k, el);
   SK.g.lost[u.side] += k * skPPB(u);
   if (u.qf > u.bases) u.qf = u.bases;
   if (u.bases <= 0) {
@@ -6016,12 +6090,18 @@ function skShoot(a, t, o = {}) {
   const tbas = skSOAsk(t.side, "tisbutascratch", t, `${a.p.n} is about to shoot ${t.p.n} (about ${plan.ev.toFixed(1)} bases expected)`, plan.ev >= 1);
   let dmg = 0, hitAny = false, pin = false, foHit = false, foDmg = false, corD = false, mwD = false;
   const parts = [], hl = [];
-  let blastCap = 0, nonBlast = false;
+  let blastCap = 0, nonBlast = false, bIdx = null, bTpl = [];
   for (const l of plan.lines) {
     const w = l.w;
     let dice = l.dice, note = "";
     if (w.blast) {
       if (o.bombPt) { dice = o.bombDice * w.d; note = ` ${o.bombDice} base${o.bombDice > 1 ? "s" : ""} under the templates;`; }
+      else if (l.bc && !l.ind && !plan.inB) {
+        const bb = skBlastB(a, t, l.nf * w.blast, true, plan.los.pb);
+        dice = bb.n * w.d; bIdx = (bIdx || []).concat(bb.idx); bTpl = bTpl.concat(bb.tpl);
+        note = ` ${bb.tpl.length} template${bb.tpl.length > 1 ? "s" : ""} cover ${bb.n} base${bb.n === 1 ? "" : "s"};`;
+        if (!dice) { hl.push({l, hits: 0, txt: `${w.n}:${note} no dice`}); continue; }
+      }
       else if (l.ind) {
         let face = skD8();
         if (face > 3 && w.ts) face = skD8();
@@ -6034,7 +6114,7 @@ function skShoot(a, t, o = {}) {
       blastCap = Math.max(blastCap, Math.ceil(dice / Math.max(1, w.d)));
     } else nonBlast = true;
     let hr = skRoll(dice, l.need, l.sus, l.nat8, `${a.p.n} using ${w.n} to hit ${t.p.n}`, a.side, [a, t]);
-    let txt = `${w.n}${l.ind ? " (indirect)" : ""}:${note} ${dice} dice, ${l.need > 8 ? "8" : l.need + "+"} to hit [${hr.r.join(" ")}]`;
+    let txt = `${w.n}${l.ind ? " (indirect)" : ""}:${note}${l.nf != null && l.nf < a.bases && !w.blast ? ` ${l.nf} of ${a.bases} bases can fire,` : ""} ${dice} dice, ${l.need > 8 ? "8" : l.need + "+"} to hit [${hr.r.join(" ")}]`;
     let hits = hr.s;
     const fails = hr.r.filter(x => x[0] === "·").length;
     if (!foHit && skFO(a.side, fails, hits < t.bases + t.res * 2, `${a.p.n} using ${w.n} to hit ${t.p.n}: ${fails} of ${dice} dice missed (${hits} hit${hits === 1 ? "" : "s"})`)) {
@@ -6112,15 +6192,16 @@ function skShoot(a, t, o = {}) {
   }
   let left = dmg - saved;
   if (left && t.res) { const use = Math.min(t.res, Math.ceil(left / 2)); t.res -= use; left = Math.max(0, left - use * 2); parts.push(`${use} Resilience token${use > 1 ? "s" : ""} spent`); }
-  const cap = nonBlast ? Math.max(plan.cap, blastCap) : t.bases;
+  const eli = plan.elig && !plan.inB ? (bIdx ? [...new Set((nonBlast ? plan.elig : []).concat(bIdx))] : plan.lines.some(l => l.w.blast) ? null : plan.elig) : null;
+  const cap = eli ? eli.length : nonBlast ? Math.max(plan.cap, blastCap) : t.bases;
   let want = Math.min(left, cap), qfn = 0, qfs = null;
   if (want && (qfs = skQFOn(t))) {
     const m = t.qf || 0, free = t.bases - m;
     if (want <= free) { qfn = want; t.qf = m + want; want = 0; }
     else { const ex = want - free; qfn = free; want = ex; t.qf = Math.max(0, t.bases - ex); }
   }
-  const removed = skRemove(t, want);
-  let tail = ` ${removed} base${removed === 1 ? "" : "s"} removed.`;
+  const removed = skRemove(t, want, eli);
+  let tail = ` ${removed} base${removed === 1 ? "" : "s"} removed${eli && eli.length < start && left > removed ? ` (only ${eli.length} base${eli.length === 1 ? " was" : "s were"} in sight and range${bIdx ? " or under a template" : ""})` : ""}.`;
   if (qfn && skAlive(t)) tail += ` Quick-fix (${qfs.lbl}): ${qfn} more base${qfn > 1 ? "s" : ""} stay${qfn > 1 ? "" : "s"} in play until the End Phase (${t.qf} marked).`;
   if (corD && (removed || qfn) && skAlive(t)) { t.cor = 1; tail += ` Corrosive: ${t.lbl} takes a Corrosive roll in the End Phase.`; }
   if (mwD && left > 0 && skAlive(t) && t.tok.length) { t.tok = []; tail += ` Mind Wipe: ${t.lbl} loses its tokens.`; }
@@ -6131,7 +6212,7 @@ function skShoot(a, t, o = {}) {
   if (!o.reaction) g.lastT = {s: a.side, t: t.id, n: g.actN || 0};
   SK.rqSum = {t: `${a.lbl} ${o.reaction ? "fires Overwatch at" : "shoots"} ${t.lbl}`, s: `${removed} base${removed === 1 ? "" : "s"} removed${skAlive(t) ? "" : ", unit destroyed"}`};
   skLog(`${a.lbl} ${o.reaction ? "fires Overwatch at" : "shoots"} ${t.lbl}${plan.inB ? " (in a building: In Cover, +1 Armour)" : plan.cov && !o.reaction ? " (in cover)" : ""}${plan.htl ? " (Hold the Line!: SH +1)" : ""}${plan.dc ? " (Deadly Crossfire: +1 to hit and damage)" : ""}. ${parts.join(". ")}.${tail}`, a.side);
-  g.fx = [{k: "shot", x1: a.x, y1: a.y, x2: t.x, y2: t.y, s: a.side}];
+  g.fx = [{k: "shot", x1: a.x, y1: a.y, x2: t.x, y2: t.y, s: a.side}].concat(bTpl.map(c => ({k: "tpl", x: c.x, y: c.y})));
   skWipeCheck();
   return {fired: true, removed};
 }
@@ -8339,6 +8420,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.88", "16 Dec 2026", "Real bases, part 2: line of sight is checked base by base. Only your bases that can see and reach the target fire, only target bases in sight and range can be removed (green rings on the map when you aim, red dashed when they can't be hit), cover follows the rulebook majority rule, and Blast templates land on the real bases (extra templates edge to edge, scattering with the Targeting Die)."],
   ["1.87", "16 Dec 2026", "Fight On! and other Command Point questions now pop up inside the dice roller, with your CP left and how many dice you can re-roll. The Scout step only waits for you when one of your units on the table can make a Scout move."],
   ["1.86", "16 Dec 2026", "Real bases, part 1: every base sits at its real size and place on the map. Units can take a Group, Line or Column formation (and turn it) when deploying or moving; no base may move further than the unit's move. Bases in a line or column measure ranges, the 1\" rule and objectives from each base. Casualties are taken from the outside of the unit so it stays in coherency."],
   ["1.85", "16 Dec 2026", "Map Legend in Settings: a popup that explains every colour, ring, line, objective and terrain piece on the map. The legend strip in the bottom bar is gone."],
@@ -8376,7 +8458,6 @@ const SK_UPDATES = [
   ["1.47", "14 Dec 2026", "Play against the AI: first version with a basic AI."]
 ];
 const SK_PLANNED = [
-  "Real bases 2: line of sight and cover per base (only bases you can see can be targeted, bases partly behind cover, Blast on real bases).",
   "Real bases 3: assaults zoom in and you pile in base by base; contact and support from real base positions."
 ];
 
@@ -8403,7 +8484,7 @@ function skLegendHtml() {
 ${sec("Sides", [row(sw(`<rect x="-1.6" y="-1.6" width="3.2" height="3.2" class="sk-z0"/>`), "Blue", "is you: your units, your deployment zone (dashed outline), your moves and shots."), row(sw(`<rect x="-1.6" y="-1.6" width="3.2" height="3.2" class="sk-z1"/>`), "Red", "is the AI: its units, deployment zone, moves and shots.")])}
 ${sec("Units", [row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kN"/><circle cx="1.2" cy="-1.2" r=".7" class="sk-bcnt"/><text x="1.2" y="-.92" class="sk-bcntt" style="font-size:.85px">6</text>`), "Round token", "= one unit. The small number is how many bases it has left; the tag under it shows its short name and its order letter."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.75" class="sk-selr"/>`), "White ring", "= the unit you have selected."), row(sw(`<text x="0" y=".7" class="sk-legtx sk-pin">P</text>`), "P", "next to a name = Pinned.")])}
 ${sec("Order rings (outline colour)", [row(ring("S"), "Orange-gold", "= Sprint (S)."), row(ring("A"), "Light blue", "= Advance (A)."), row(ring("O"), "Purple", "= Overwatch (O)."), row(ring("C"), "Orange", "= Combat (C)."), row(ring("N"), "Grey", "= no order left this round."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kA" stroke-width=".5"/>`), "Thick pulsing ring", "= this unit can act now."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kO" stroke-dasharray=".5 .35"/>`), "Dashed ring", "= can act now but has no target in range and sight (it is skipped for you), or the unit is an aircraft.")])}
-${sec("Move and fire marks", [row(circ("sk-rng"), "Solid circle", "= Advance range of the selected unit."), row(circ("sk-rng sp"), "Dashed circle", "= Sprint range."), row(circ("sk-rng fire"), "Gold dashed circle", "= longest weapon range."), row(sw(`<circle r="1.3" class="sk-ghost ok"/>`), "Green / red outline", "= where the unit would go: green is allowed, red is not (the reason is shown)."), row(ln("sk-aim"), "Gold dashed line", "= the target you are aiming at."), row(ln("sk-fxm s1"), "Dashed blue or red line", "= the last move (blue yours, red the AI's)."), row(ln("sk-fxs s0"), "Solid line", "= the last shot."), row(sw(`<circle r="1.3" class="sk-tpl"/>`), "Orange circle", "= a Blast or Bombardment template."), row(ln("sk-edge"), "Thick blue dashes", "= the table edge your Reserves can arrive from.")])}
+${sec("Move and fire marks", [row(circ("sk-rng"), "Solid circle", "= Advance range of the selected unit."), row(circ("sk-rng sp"), "Dashed circle", "= Sprint range."), row(circ("sk-rng fire"), "Gold dashed circle", "= longest weapon range."), row(sw(`<circle r="1.3" class="sk-ghost ok"/>`), "Green / red outline", "= where the unit would go: green is allowed, red is not (the reason is shown)."), row(ln("sk-aim"), "Gold dashed line", "= the target you are aiming at."), row(sw(`<circle r="1" class="sk-base s0"/><circle r="1.4" class="sk-tgtb ok"/>`), "Green ring on a target base", "= that base is in sight and range and can be hit."), row(sw(`<circle r="1" class="sk-base s0"/><circle r="1.4" class="sk-tgtb no"/>`), "Red dashed ring", "= that base is out of sight or range and can't be removed."), row(ln("sk-fxm s1"), "Dashed blue or red line", "= the last move (blue yours, red the AI's)."), row(ln("sk-fxs s0"), "Solid line", "= the last shot."), row(sw(`<circle r="1.3" class="sk-tpl"/>`), "Orange circle", "= a Blast or Bombardment template."), row(ln("sk-edge"), "Thick blue dashes", "= the table edge your Reserves can arrive from.")])}
 ${sec("Objectives", [row(obj(""), "Hex marker with a number", "= an objective. The dashed circle around it is its 3\" control range."), row(obj("c0"), "Blue", "= you control it."), row(obj("c1"), "Red", "= the AI controls it."), row(obj("dyn"), "Green, with D", "= a Dynamic objective that is active and scores."), row(obj("off"), "Faded, D off", "= a Dynamic objective that is not active.")])}
 ${sec("Terrain", [row(ter("sk-wood"), "Woods", "= cover; difficult ground except for infantry; sight is blocked past 2\" of wood."), row(ter("sk-ruin", `<path d="M-1.6 -.2h1.4v-1M1.6 .5h-1v.7" class="sk-wall"/>`), "Ruins", "= cover for most units; difficult ground except for infantry and walkers."), row(ter("sk-crater"), "Craters", "= cover except for vehicles; difficult ground for bikes and vehicles; they do not block sight."), row(ter("sk-block", `<path d="M-1.6 -1.2L1.6 1.2M1.6 -1.2L-1.6 1.2" class="sk-blockx"/>`), "Building", "= impassable except by entering it; cover for the unit inside. Cap is how many bases fit inside.")])}
 </div></div></div>`;
@@ -8615,7 +8696,7 @@ function skPlanHtml(plan, u, t) {
     return `<tr><td>${modes}${l.ind ? " <small>indirect</small>" : ""}</td><td>${l.dice}</td><td>${l.need > 8 ? "8" : l.need + "+"}</td><td>${l.dneed > 8 ? "–" : l.dneed + "+"}${l.halve ? " ½" : ""}</td><td>${l.ev.toFixed(1)}</td></tr>`;
   }).join("");
   return `<div class="tblwrap"><table class="sk-wp"><thead><tr><th>Weapon</th><th>Dice</th><th>Hit</th><th>Dmg</th><th>≈Kills</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="sk-muted">${plan.dist.toFixed(1)}" away${plan.cov ? " · target in cover (-1)" : ""}${skSt(t, "triclinicshards") ? " · Triclinic Shards (+1)" : ""}${plan.htl ? " · Hold the Line! (SH +1)" : ""}${plan.dc ? " · Deadly Crossfire (+1 to hit and damage)" : ""}${plan.los.vis < 3 ? " · partly out of sight" : ""}${skSV(t) ? ` · save ${skSV(t)}+` : ""}. Expected: about ${plan.raw.toFixed(1)} unsaved damage${t.res ? `, and ${t.res} Resilience token${t.res > 1 ? "s" : ""} can stop up to ${t.res * 2} of it` : ""}, so about ${plan.ev.toFixed(1)} base${plan.ev >= 0.95 && plan.ev < 1.05 ? "" : "s"} removed.</p>`;
+    <p class="sk-muted">${plan.dist.toFixed(1)}" away${plan.cov ? " · target in cover (-1)" : ""}${skSt(t, "triclinicshards") ? " · Triclinic Shards (+1)" : ""}${plan.htl ? " · Hold the Line! (SH +1)" : ""}${plan.dc ? " · Deadly Crossfire (+1 to hit and damage)" : ""}${plan.elig ? (plan.elig.length < t.bases ? ` · only ${plan.elig.length} of ${t.bases} bases in sight and range` : "") : plan.los.vis < 3 ? " · partly out of sight" : ""}${plan.lines.some(l => l.nf != null && l.nf < u.bases && !l.w.blast) ? ` · ${Math.max(...plan.lines.map(l => l.nf || 0))} of ${u.bases} of your bases can fire` : ""}${skSV(t) ? ` · save ${skSV(t)}+` : ""}. Expected: about ${plan.raw.toFixed(1)} unsaved damage${t.res ? `, and ${t.res} Resilience token${t.res > 1 ? "s" : ""} can stop up to ${t.res * 2} of it` : ""}, so about ${plan.ev.toFixed(1)} base${plan.ev >= 0.95 && plan.ev < 1.05 ? "" : "s"} removed.</p>`;
 }
 
 function skToolMain() {
@@ -9126,7 +9207,12 @@ function skSvg() {
     if (fr) out.push(`<line x1="${fr.x}" y1="${fr.y}" x2="${pv.x}" y2="${pv.y}" class="sk-pvl ${pv.ok ? "ok" : "bad"}"/>`);
     out.push(`<circle cx="${pv.x}" cy="${pv.y}" r="${pv.board ? 0.6 : skR(skHeld(sel) ? Object.assign({}, sel, {bases: sel.hb}) : sel)}" class="sk-ghost ${pv.ok ? "ok" : "bad"}"/>`);
   }
-  if (sel && pv && pv.target) { const t = skUnit(pv.target); out.push(`<line x1="${sel.x}" y1="${sel.y}" x2="${t.x}" y2="${t.y}" class="sk-aim"/>`); }
+  if (sel && pv && pv.target) {
+    const t = skUnit(pv.target);
+    out.push(`<line x1="${sel.x}" y1="${sel.y}" x2="${t.x}" y2="${t.y}" class="sk-aim"/>`);
+    const pl = t && t.side !== sel.side ? skPlan(sel, t) : null;
+    if (pl && pl.ok && pl.elig && !pl.inB) { const es = new Set(pl.elig); skBasesAt(t, t.x, t.y).forEach((q, j) => out.push(`<circle cx="${q.x.toFixed(2)}" cy="${q.y.toFixed(2)}" r="${(q.r + 0.32).toFixed(2)}" class="sk-tgtb ${es.has(j) ? "ok" : "no"}"/>`)); }
+  }
   const act = ["move", "overwatch", "shoot", "fight"].includes(g.phase);
   const el = act ? [skElig(0), skElig(1)] : [[], []];
   const meas = SK.meas;
@@ -9672,7 +9758,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.87", shown = false, last = 0;
+  var cur = "1.88", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
