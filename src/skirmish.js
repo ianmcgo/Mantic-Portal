@@ -3216,6 +3216,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.82", "16 Dec 2026", "Tapping a unit in Still to act shows its choices right there (move, stay, orders, fire, fight...). The Unit info drawer no longer repeats the battle log and unit details."],
   ["1.81", "16 Dec 2026", "The selected unit box now shows the full unit card (weapons, keywords, rules not applied) and the Full card link is gone. Scroll bars match the dark interface."],
   ["1.80", "16 Dec 2026", "Layout: the map sits on the right and a left column fills the space with the selected unit (picture, stats, orders and conditions such as pinned, moved, shot, fought), the units you still have to use this phase (tap to select), and the battle log. Dice rolls show the attacker's picture on the left and the target's on the right; units without a picture get an icon for their type."],
   ["1.79", "16 Dec 2026", "Rules D: only bases that fit in base contact or in support (within 1\" of a base in contact) roll assault dice. With Epic Warpath unit sizes (up to 6 bases) every base still fits, so results don't change. Coherency can't be broken because each unit moves and is placed as one group. The \"Rules not in yet\" list is gone: every general rule is now in. Rules a unit has that this mode can't play are still flagged on the setup screen."],
@@ -3700,16 +3701,12 @@ function skPanelHtml() {
       if (g.phase === "shoot" && el.length && el.every(u => !u.eng.length && noT(u))) body += `<p class="sk-why">None of your units has an enemy in range and in sight.</p><p><button class="tbtn" data-sk="passall">Pass with all ${el.length} (nothing to shoot)</button></p>`;
       if (skKGAllowed()) body += `<label class="sk-kg"><input type="checkbox" data-sk="kg" ${g.kgArm ? "checked" : ""}> Keep Going! (1 CP): activate another unit after this one</label>`;
       if (g.kgRun && skSO(0, "overwhelm") && g.cp[0] >= 1 && el.length > 1 && skElig(1).length) body += `<label class="sk-kg"><input type="checkbox" data-sk="ow" ${g.owArm ? "checked" : ""}> Overwhelm (1 CP): activate a third unit after this one</label>`;
-      if (sel && sel.side === 0 && el.includes(sel)) body += skActionHtml(sel);
+      if (sel && sel.side === 0 && el.includes(sel)) body += skActionHtml(sel, true);
     }
   }
   const roster = g.round && g.phase !== "over" ? skRosterHtml() : "";
-  const info = SK.info ? skUnit(SK.info) : null;
-  const infoH = info && info.id !== SK.sel && skAlive(info) ? `<h3>Unit details</h3>${skUnitCard(info)}` : "";
-  const logs = g.log.slice(SK.logAll ? 0 : -12).reverse();
-  const logH = `<details class="sk-log" open><summary>Battle log</summary><ol>${logs.map(l => `<li class="ls${l.s}">${l.r ? `<small>R${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol>${g.log.length > 12 ? `<button class="tbtn" data-sk="logall">${SK.logAll ? "Show recent" : "Show all " + g.log.length}</button>` : ""}</details>`;
   const opts = "";
-  return head + body + roster + infoH + logH + opts;
+  return head + body + roster + opts;
 }
 
 function skRosterHtml() {
@@ -3725,10 +3722,10 @@ function skRosterHtml() {
   return `<details class="sk-roster" open><summary>Units and orders</summary><h4 class="s0">You</h4><ul>${side(0)}</ul><h4 class="s1">AI</h4><ul>${side(1)}</ul></details>`;
 }
 
-function skActionHtml(u) {
+function skActionHtml(u, noCard) {
   const g = SK.g, q = skQ(u);
   const pv = SK.pv;
-  let h = skUnitCard(u);
+  let h = noCard ? "" : skUnitCard(u);
   if (g.phase === "move" && skHeld(u)) {
     h += `<p>${esc(skHeldHint(u))}</p>`;
     if (pv) h += pv.ok ? `<p>${pv.assault ? `Assault ${esc(skUnit(pv.assault).lbl)}: ${pv.d.toFixed(1)}" move.` : pv.mode === "orb" ? "Land here: the Targeting Die may scatter it." : `Move ${pv.d.toFixed(1)}" of ${pv.max}".`}</p>` : `<p class="sk-why">${esc(pv.why)}</p>`;
@@ -4090,7 +4087,7 @@ function skLeftHtml() {
       ${skUnitCard(u)}`;
   } else a += `<p class="sk-muted">Tap a unit on the map to see it here.</p>`;
   const ta = skToAct();
-  const b = `<div class="sk-lh">${esc(ta.t)}${ta.us.length ? ` <small>${ta.us.length}</small>` : ""}</div>${ta.us.length ? `<div class="sk-lact">${ta.us.map(x => `<button class="sk-lu ${SK.sel === x.id ? "on" : ""}" data-sksel="${x.id}" ${ta.ok.includes(x) ? "" : "disabled"}>${skPic(x)}<span><b>${esc(x.lbl)}</b> ${esc(x.p.n)}<small>${esc(skConds(x).filter(c => /order|Pinned|assault/.test(c[0])).map(c => c[0]).join(" · "))}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">${g.phase === "tokens" ? "Waiting for the next step." : g.phase === "over" ? "The game is over." : "Nothing left for you to do in this phase."}</p>`}`;
+  const b = `<div class="sk-lh">${esc(ta.t)}${ta.us.length ? ` <small>${ta.us.length}</small>` : ""}</div>${ta.us.length ? `<div class="sk-lact">${ta.us.map(x => `<button class="sk-lu ${SK.sel === x.id ? "on" : ""}" data-sksel="${x.id}" ${ta.ok.includes(x) ? "" : "disabled"}>${skPic(x)}<span><b>${esc(x.lbl)}</b> ${esc(x.p.n)}<small>${esc(skConds(x).filter(c => /order|Pinned|assault/.test(c[0])).map(c => c[0]).join(" · "))}</small></span></button>${SK.sel === x.id && ta.ok.includes(x) && ["move", "overwatch", "shoot", "fight"].includes(g.phase) ? `<div class="sk-lopt">${skActionHtml(x, true)}</div>` : ""}`).join("")}</div>` : `<p class="sk-muted">${g.phase === "tokens" ? "Waiting for the next step." : g.phase === "over" ? "The game is over." : "Nothing left for you to do in this phase."}</p>`}`;
   const logs = g.log.slice(-150).reverse();
   const c = `<div class="sk-lh">Battle log</div><ol class="sk-llog">${logs.map(l => `<li class="ls${l.s}">${l.r ? `<small>R${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol>`;
   return `<aside class="sk-left"><section class="sk-lb sk-lb1">${a}</section><section class="sk-lb sk-lb2">${b}</section><section class="sk-lb sk-lb3">${c}</section></aside>`;

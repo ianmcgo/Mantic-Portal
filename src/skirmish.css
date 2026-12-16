@@ -349,3 +349,5 @@ body.sk-on{overflow:hidden}
 #sk ::-webkit-scrollbar-corner{background:#11151b}
 #sk .sk-tbar,#sk .sk-bbar{scrollbar-width:none}
 #sk .sk-tbar::-webkit-scrollbar,#sk .sk-bbar::-webkit-scrollbar{display:none}
+.sk-lopt{margin:2px 0 6px;padding:6px 8px;border-left:3px solid #e9d27a;background:#141922;border-radius:0 6px 6px 0;font-size:12px}
+.sk-lopt p{margin:4px 0}.sk-lopt .tbtn{padding:4px 9px;font-size:12px;margin:2px 2px 2px 0}
