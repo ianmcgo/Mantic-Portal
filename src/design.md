@@ -413,3 +413,8 @@
 - skImport accepts the wrapper or a bare game object; checks v 1, units, names and known faction ids, else toast "not a saved Play AI match". Clears SK.run/rq/sel/pv, runs skFixLoaded (same fix-ups as Resume), then skKick (saves to localStorage and lets the AI carry on).
 - The game is self-contained (unit profiles are inside g.units), so a match loads even if the lists were changed or deleted.
 - Tests: /tmp/sk10/ui14.js (save at Round 2, bad file refused, load, play to the end, desktop and 844x390).
+
+## v1.68 Pinned and destroyed notifications (phase C)
+- skNotes() runs at the end of every skRender with a game. It compares each unit's state (deadR set = "d", pin = "p") with SK.seen and, for each new pin or death, adds a note to SK.notes (kept 4.5 s, at most 5). Detecting on render means skRun replays and rollbacks never double up. SK.seen is reset in skNew, skImport and Resume, and the first render of a game only records the state.
+- Notes show as .sk-notes banners at the top of the board (red 💀 destroyed, amber 📌 pinned, left stripe in the side colour) plus a .sk-ping ring pulsing on the unit. Re-renders keep each note's place in its fade with a negative animation-delay; SK.noteT clears them when they expire. Nothing shows during win-rate sims (skRender returns early).
+- Tests: /tmp/sk10/ui15.js (forced pin and kill, re-render keeps them, gone after 4.8 s, a full AI game lists real pins and kills).
