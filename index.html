@@ -1022,7 +1022,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.77 · 16 Dec 2026 18:32 UTC</span><br>
+    <span class="ver-foot">v1.78 · 16 Dec 2026 18:43 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1106,7 +1106,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.77 · 16 Dec 2026 18:32 UTC";
+const APP_VERSION = "v1.78 · 16 Dec 2026 18:43 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -4944,7 +4944,7 @@ const SK_OKKW = /^(Capacity|Orbital Deployment|Subterranean Deployment|Hover Dep
 const SK_PARTKW = {"Fly": "fliers get -2 to hit, ignore terrain, can't assault or be assaulted and can't be hit by 15\" or shorter weapons; front arc and minimum move are not checked", "Blast": "templates are counted, not placed: each template covers about 3 small, 2 medium or 1 large base of the target only", "Command Radius": "used for pin tests and Strategic Orders; measured from the edge of the unit's footprint", "Primary Weapon": "each Primary Weapon group picks its own target, but one group at a time: main weapons first, then each Primary Weapon (the rulebook declares every target before any attack)"}
 const SK_OKRULE = ["Thunderstomp", "Troop Transport", "Assault Ship", "Homing Beacon", "Armoured Fist", "Alpha Strike", "The Great Tunnel", "The Spawning", "Weapon Master", "Battlemancer", "Command and Conquer", "Rolling Firepower", "Damage Control", "Mind Wipe", "Neurocrine Surge", "Tower of Terror", "Asset Mining"];
 const SK_PARTRULE = {"Displacement": "teleporting works; moving the unit into Reserve is not offered"};
-const SK_GENERAL = ["Scenarios, guesses: Opposite corners zones are triangles from a corner to 42\" along the long edge and 30\" along the short edge; who places the first objective is a random roll; a tie on Pin markers means no Nerve test; the 10 VP for wiping out an army still applies when its Reserves have not arrived", "Choosing deployment zones: the Recon Roll decides who deploys first, but you always get the blue zone", "Pile-in moves in assaults are simplified: bases do not move into contact one by one", "Unit coherency is simplified: units move and are placed as one group (passengers getting out too)"];
+const SK_GENERAL = ["Pile-in moves in assaults are simplified: bases do not move into contact one by one", "Unit coherency is simplified: units move and are placed as one group (passengers getting out too)"];
 const SK = {meas: null, rq: [], rqSum: null, g: null, sel: null, pv: null, info: null, zoom: false, timer: 0, cache: {}, setup: {p: "", o: ""}, logAll: false};
 
 function skD(n) {
@@ -6347,7 +6347,28 @@ function skBeginDeploy() {
   SK.rqSum = {t: r0 > r1 ? "You win the Recon Roll" : "The AI wins the Recon Roll", s: `You ${r0}, the AI ${r1}. The winner deploys first.`};
   g.recon = [r0, r1];
   g.dfirst = r0 > r1 ? 0 : 1;
-  skLog(`Recon Roll (Command dice): you ${r0}, AI ${r1}. ${g.dfirst === 0 ? "You win and deploy" : "The AI wins and deploys"} first. Players alternate placing one unit at a time; HQ units go last, all together.${g.zones[0].length > 1 ? " Each side alternates between its two zones." : ""}`);
+  skLog(`Recon Roll (Command dice): you ${r0}, AI ${r1}. ${g.dfirst === 0 ? "You win, choose" : "The AI wins, chooses"} the deployment zone and deploy${g.dfirst === 0 ? "" : "s"} first. Players alternate placing one unit at a time; HQ units go last, all together.${g.zones[0].length > 1 ? " Each side alternates between its two zones." : ""}`);
+  if (g.dfirst === 0 && !g.auto) { g.step = "zone"; SK.sel = null; SK.pv = null; SK.info = null; skSave(); return; }
+  skZonePick(g.dfirst, skAIZoneSwap(g.dfirst));
+}
+function skZoneFlip(x, y) { return SK.g.scn.dz === 4 ? [SK_W - x, y] : [SK_W - x, SK_H - y]; }
+function skZoneSwap() {
+  const g = SK.g, fx = g.scn.dz === 4;
+  g.ter.forEach(t => { t.x = SK_W - t.x - t.w; if (!fx) t.y = SK_H - t.y - t.h; });
+  g.obj.forEach(o => { [o.x, o.y] = skZoneFlip(o.x, o.y); });
+}
+function skAIZoneSwap(side) {
+  const g = SK.g, me = g.zones[side], op = g.zones[1 - side], d = (zs, x, y) => Math.min(...zs.map(z => skZoneD(z, x, y)));
+  let s = 0;
+  g.obj.forEach(o => { s += d(op, o.x, o.y) - d(me, o.x, o.y); });
+  g.ter.forEach(t => { if (t.t === "crater") return; const cx = t.x + t.w / 2, cy = t.y + t.h / 2, [fx, fy] = skZoneFlip(cx, cy); s += (d(me, cx, cy) < 8 ? 1 : 0) - (d(me, fx, fy) < 8 ? 1 : 0); });
+  return s + (Math.random() - 0.5) < 0;
+}
+function skZonePick(side, swap) {
+  const g = SK.g;
+  g.step = "";
+  if (swap) skZoneSwap();
+  skLog(side === 0 ? (swap ? "You take the other deployment zone: the map is flipped, so your zone is still shown in blue." : "You keep the blue deployment zone.") : (swap ? "The AI takes the other deployment zone: the map is flipped, so your zone is still shown in blue." : "The AI keeps its red deployment zone."), side);
   skAIReserve(1);
   if (g.dfirst === 1) skAIDeployTurn();
   SK.sel = (skDeployable(0)[0] || {}).id || null; SK.pv = null; SK.info = null;
@@ -6456,6 +6477,7 @@ function skPlaced(u) {
 
 function skDeployAll() {
   const g = SK.g;
+  if (g.step === "zone") skZonePick(0, false);
   if (g.auto && !g.rsv0) { g.rsv0 = true; skAIReserve(0); }
   while (skOff(0).length || skOff(1).length) {
     const av = skDeployable(0);
@@ -7252,12 +7274,22 @@ function skAIReserve(side) {
   const n = g.units.filter(u => u.side === side && skHeld(u)).length;
   if (n) skLog(`The AI holds back ${n} unit${n > 1 ? "s" : ""} (in Reserve or aboard transports).`, side);
 }
-function skRsvDeadline() {
+function skRsvDeadline(side) {
   const g = SK.g, out = [];
   g.units.forEach(u => {
-    if (!u.rsv || !skHeld(u)) return;
+    if (!u.rsv || !skHeld(u) || u.side !== side) return;
     g.lost[u.side] += u.hb * skPPB(u); u.hb = 0; u.rsv = false; skDead(u); out.push(`${u.lbl} never arrived from Reserve and counts as destroyed`);
     skPax(u).forEach(p => { g.lost[p.side] += p.hb * skPPB(p); p.hb = 0; p.in = null; skDead(p); out.push(`${p.lbl} is lost with it`); });
+  });
+  return out;
+}
+function skRsvForce() {
+  const g = SK.g, out = [];
+  g.rsvMust = g.rsvMust || [0, 0];
+  [0, 1].forEach(s => {
+    if (g.round >= 4 || g.rsvMust[s] === g.round) out.push(...skRsvDeadline(s));
+    const inPlay = g.units.some(u => u.side === s && skAlive(u)), held = g.units.some(u => u.side === s && u.rsv && skHeld(u));
+    if (g.round >= 2 && g.round < 4 && !inPlay && held && !g.rsvMust[s]) { g.rsvMust[s] = g.round + 1; out.push(`${s === 0 ? "You have" : "The AI has"} no units in play, so all ${s === 0 ? "your" : "its"} Reserves must arrive in Round ${g.round + 1} or count as destroyed`); }
   });
   return out;
 }
@@ -7722,7 +7754,8 @@ function skEndPhase2() {
     if (ok) u.pin = false;
     info.push(`${u.lbl} pin test ${nerve}+${nm.t ? " (" + nm.t + ")" : ""} [${r.join(" ")}]${tw}: ${ok ? "cleared" : "stays pinned"}`);
   });
-  if (g.round === 4) info.push(...skRsvDeadline());
+  info.push(...skRsvForce());
+  skWipeCheck();
   g.cp = [0, 0];
   skScoreRound(info);
   let over = g.wiped != null;
@@ -8093,6 +8126,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.78", "16 Dec 2026", "Rules C: the Recon Roll winner chooses the deployment zone (a map popup for you; the table turns round so your zone stays blue at the bottom). A side with no units in play from the end of Round 2 must bring all its Reserves in next round or lose them. Checked against the rulebook: Opposite corners zone size, the roll for the odd objective, and no Pin test on a tie."],
   ["1.77", "16 Dec 2026", "Overwatch Phase: your units with no target are skipped for you (they keep a Combat token for the Shooting Phase)."],
   ["1.76", "16 Dec 2026", "Rules B: Contagion only adds bases that fit; Nerve tests use the best single unit's modifiers; Quick Thinking stratagem is your choice; End Phase order chosen by the Initiative holder; Bombardment on any point with real templates; the AI uses Battlemancer and Quick Thinking; you pick the Weapon Master target; Corrosive must beat Armour."],
   ["1.75", "16 Dec 2026", "Buildings: ranges, line of sight, Command Radius and the 1\" rule use the building's real outline; assaults on empty buildings are fought in the Close Combat Phase; the AI shoots and assaults empty buildings near your units; units can consolidate into a building they cleared; infantry can deploy inside buildings in their zone; optional large-building sections in setup."],
@@ -8120,9 +8154,9 @@ const SK_UPDATES = [
   ["1.47", "14 Dec 2026", "Play against the AI: first version with a basic AI."]
 ];
 const SK_PLANNED = [
-  "Rules C: scenario guesses checked against the rulebook, Recon Roll winner chooses the deployment zone.",
   "Rules D: pile-in base by base and unit coherency.",
-  "Then the \"Rules not in yet\" list is removed."
+  "Then the \"Rules not in yet\" list is removed.",
+  "Layout: the map moves right; a left column shows the selected unit (picture, stats, conditions), the units still to act this phase, and the match log; dice rolls show the attacker's picture on the left and the defender's on the right; units with no picture get a generic icon for their type (infantry, vehicle, aircraft, monster...)."
 ];
 
 function skMenuHtml() {
@@ -8350,6 +8384,7 @@ function skToolMain() {
   if (!g) return "";
   const b = (a, t, p) => `<button class="tbtn${p ? " primary" : ""} sk-tmain" data-sk="${a}">${t}</button>`;
   if (g.phase === "objs") return b("autoobj", "Place them for me");
+  if (g.phase === "deploy" && g.step === "zone") return "";
   if (g.phase === "deploy") return skOff(0).length ? b("autodep", "Place the rest for me") : b("begin", "▶ Start the battle", 1);
   if (g.phase === "tokens" && !g.step) return (g.round === 1 && skStr(0).quick && !g.auto ? `<button class="tbtn${g.qt0 ? " on" : ""} sk-tmain" data-sk="qtog">${g.qt0 ? "✓ " : ""}Quick Thinking +2</button>` : "") + b("reveal", "▶ Reveal tokens and roll Initiative", 1);
   if (g.phase === "shoot" && g.turn === 0 && g.step !== "consol") {
@@ -8458,7 +8493,7 @@ function skHoldHtml(u) {
 function skHeldListHtml() {
   const g = SK.g, hl = g.units.filter(u => u.side === 0 && skHeld(u));
   if (!hl.length) return "";
-  return `<div class="sk-held-l"><b>Held back</b>${hl.map(u => `<div><span class="sk-ulbl">${esc(u.lbl)}</span> ${esc(u.p.n)} <small>${esc(skWhere(u))}${u.rsv ? `, arrives from Round ${skHeldRound(u)}${skQ(u).orb ? " by " + ((u.p.k || []).some(k => /^Subterranean/.test(k)) ? "Subterranean" : "Orbital") + " Deployment" : ""}` : ""}</small>${g.phase === "deploy" ? ` <button class="tbtn" data-sk="unhold:${u.id}">Undo</button>` : ""}</div>`).join("")}<p class="sk-muted">Units in Reserve must arrive by the end of Round 4 or count as destroyed.</p></div>`;
+  return `<div class="sk-held-l"><b>Held back</b>${hl.map(u => `<div><span class="sk-ulbl">${esc(u.lbl)}</span> ${esc(u.p.n)} <small>${esc(skWhere(u))}${u.rsv ? `, arrives from Round ${skHeldRound(u)}${skQ(u).orb ? " by " + ((u.p.k || []).some(k => /^Subterranean/.test(k)) ? "Subterranean" : "Orbital") + " Deployment" : ""}` : ""}</small>${g.phase === "deploy" ? ` <button class="tbtn" data-sk="unhold:${u.id}">Undo</button>` : ""}</div>`).join("")}<p class="sk-muted">Units in Reserve must arrive by the end of Round 4 or count as destroyed.${(g.rsvMust || [0, 0])[0] ? ` You have no units in play: all your Reserves must arrive in Round ${g.rsvMust[0]}.` : ""}</p></div>`;
 }
 function skDisHtml() {
   const g = SK.g, tr = skUnit(g.disT), p = SK.sel ? skUnit(SK.sel) : null;
@@ -8523,6 +8558,8 @@ function skPanelHtml() {
   } else if (g.phase === "objs") {
     const it = g.oq[0];
     body = `<h3>Place objectives</h3><p>${esc(g.scnTxt.join(". "))}.</p><p>${skObjHint(it)}</p>${SK.pv && SK.pv.x != null && !SK.pv.ok ? `<p class="sk-why">${esc(SK.pv.why)}</p>` : ""}<p class="sk-muted">Still to place: ${g.oq.map(q => `${q.side === 0 ? "you" : "AI"} ${q.dyn ? "Dynamic" : "Static"}${q.own ? " (own zone)" : ""}`).join(", ")}. Dynamic objectives roll a D8 when placed: 1-4 active, 5-8 inactive. They flip at the end of each round.</p><p><button class="tbtn" data-sk="autoobj">Place them for me</button></p>`;
+  } else if (g.phase === "deploy" && g.step === "zone") {
+    body = `<h3>Choose your deployment zone</h3><p>Recon Roll: you ${(g.recon || ["?"])[0]}, AI ${(g.recon || ["", "?"])[1]}. You won, so you choose which deployment zone to take, then you deploy first. Use the buttons on the map. If you take the red zone, the map is flipped so your zone stays blue.</p>`;
   } else if (g.phase === "deploy") {
     const off = skOff(0), aoff = skOff(1).length;
     const av = skDeployable(0);
@@ -8937,6 +8974,7 @@ function skFloatSpec() {
     if (sel && pv && pv.x != null) return {x: pv.x, y: pv.y, r: skR(sel), h: pv.ok ? `<button class="tbtn primary" data-sk="scgo">✓ Scout move here</button><button class="tbtn" data-sk="unpv">✕</button>` : `<span class="sk-fwhy">${esc(pv.why)}</span><button class="tbtn" data-sk="unpv">✕</button>`};
     return {x: sel ? sel.x : SK_W / 2, y: sel ? (sel.y > SK_H / 2 ? 0.5 : SK_H - 0.5) : SK_H / 2 - 4, r: 0, h: skScoutHtml()};
   }
+  if (g.phase === "deploy" && g.step === "zone") return {x: SK_W / 2, y: SK_H / 2 - 3, r: 0, h: `<b class="sk-flbl">You won the Recon Roll: choose your deployment zone</b><button class="tbtn primary" data-sk="zkeep">Keep the blue zone</button><button class="tbtn" data-sk="zswap">Take the red zone</button>`};
   if (g.phase === "end" && g.step === "endord") return {x: SK_W / 2, y: SK_H / 2 - 3, r: 0, h: `<b class="sk-flbl">You have the Initiative: who declares End Phase orders first?</b><button class="tbtn primary" data-sk="eofirst">I go first</button><button class="tbtn" data-sk="eosecond">The AI goes first</button>`};
   if (g.phase === "end" && g.step === "endso") {
     const sel = SK.sel ? skUnit(SK.sel) : null;
@@ -9082,6 +9120,7 @@ function skBoardClick(ev) {
   }
   if (g.phase === "objs") { SK.pv = Object.assign({x: p.x, y: p.y}, skObjCheck(p.x, p.y, g.oq[0])); skRender(); return; }
   if (g.phase === "deploy") {
+    if (g.step === "zone") return;
     if (hit) { SK.info = hit.id; skRender(); return; }
     if (sel && sel.x < 0) { SK.pv = Object.assign({x: p.x, y: p.y}, skMoveCheck(sel, p.x, p.y, {deploy: true})); skRender(); }
     return;
@@ -9205,13 +9244,14 @@ function skClick(ev) {
   if (b.tagName === "INPUT") return;
   if (a === "courdone" && g.step === "courage") { skEndPhase2(); return; }
   if (a === "endsodone" && g.step === "endso") { skEndSODone(); return; }
+  if ((a === "zkeep" || a === "zswap") && g.phase === "deploy" && g.step === "zone") { skZonePick(0, a === "zswap"); skSave(); skRender(); return; }
   if ((a === "eofirst" || a === "eosecond") && g.step === "endord") { skEndOrd(a === "eofirst" ? 0 : 1); return; }
   if (a === "osago" && g.step === "endso" && SK.pv && SK.pv.ok && SK.sel) { skOSA(skUnit(SK.sel), SK.pv.x, SK.pv.y, SK.pv.d); SK.sel = null; SK.pv = null; if (!skEndSOOpen()) skEndSODone(); else { skSave(); skRender(); } return; }
   if (a === "msgo" && g.step === "msold" && SK.pv && SK.pv.ok) { const mu = skUnit(g.msId); if (skSOPay(0, "moveitsoldier", mu, `advances ${SK.pv.d.toFixed(1)}" after shooting`)) { g.fx = [{k: "move", x1: mu.x, y1: mu.y, x2: SK.pv.x, y2: SK.pv.y, s: 0}]; mu.x = SK.pv.x; mu.y = SK.pv.y; } SK.pv = null; SK.sel = null; skConsolDone(); return; }
   if (a === "msno" && g.step === "msold") { SK.pv = null; SK.sel = null; skConsolDone(); return; }
   if (a === "disgo" && g.step === "disemb" && SK.pv && SK.pv.ok && SK.sel) { const id = SK.sel, pv = SK.pv; skRun(() => { skHeldGo(skUnit(id), pv, {free: true}); skDisNext(); }); return; }
   if (a === "disno" && g.step === "disemb") { const tr = skUnit(g.disT); g.disSkip = (g.disSkip || []).concat(SK.sel ? [SK.sel] : skPax(tr).map(x => x.id)); skDisNext(); return; }
-  if (a && g && g.phase === "deploy" && (a === "rsv" || a.startsWith("aboard:") || a.startsWith("unhold:"))) {
+  if (a && g && g.phase === "deploy" && g.step !== "zone" && (a === "rsv" || a.startsWith("aboard:") || a.startsWith("unhold:"))) {
     const su = SK.sel ? skUnit(SK.sel) : null;
     if (a.startsWith("unhold:")) { const u = skUnit(a.slice(7)); if (u && skHeld(u)) { skUnhold(u, -50, -50); skLog(`You take ${u.lbl} back to deploy it.`, 0); SK.sel = u.id; SK.pv = null; skSave(); skRender(); } return; }
     if (!su || skHeld(su) || su.x >= 0) return;
@@ -9262,8 +9302,8 @@ function skClick(ev) {
   if (a === "begin") { if (skOff(0).length || skOff(1).length) return; SK.sel = null; SK.pv = null; skScoutStart(); return; }
   if (a === "scgo" && g.phase === "scout" && sel && SK.pv && SK.pv.ok) { skScoutDo(sel, SK.pv.x, SK.pv.y); g.sc.turn = 1; skScoutNext(); return; }
   if (a === "scskip" && g.phase === "scout") { if (g.sc.st === 0) g.sc.left[0] = []; else g.sc.sight[0] = 0; g.sc.turn = 1; skScoutNext(); return; }
-  if (a === "place" && g.phase === "deploy" && sel && sel.x < 0 && SK.pv && SK.pv.ok) { sel.x = SK.pv.x; sel.y = SK.pv.y; skPlaced(sel); return; }
-  if (a === "autodep" && g.phase === "deploy") { skDeployAll(); SK.sel = null; SK.pv = null; skSave(); skRender(); return; }
+  if (a === "place" && g.phase === "deploy" && g.step !== "zone" && sel && sel.x < 0 && SK.pv && SK.pv.ok) { sel.x = SK.pv.x; sel.y = SK.pv.y; skPlaced(sel); return; }
+  if (a === "autodep" && g.phase === "deploy" && g.step !== "zone") { skDeployAll(); SK.sel = null; SK.pv = null; skSave(); skRender(); return; }
   if (a === "qtog" && g.phase === "tokens") { g.qt0 = !g.qt0; skSave(); skRender(); return; }
   if (a === "reveal" && !g.step) { skReveal(); return; }
   if (a === "cunskip" && g.step === "cunning") { g.step = ""; g.cun.pass[0] = true; g.cun.turn = 1; SK.sel = null; skCunNext(); return; }
@@ -9331,7 +9371,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.77", shown = false, last = 0;
+  var cur = "1.78", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
