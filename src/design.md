@@ -434,3 +434,9 @@
 - The unit info panel is now a drawer that slides over the right of the map (SK.side, localStorage SK_LS+":side", closed by default); Save match, Load match and Exit to builder are at its bottom.
 - Browser full screen: only automatic on touch devices (pointer:coarse, with the landscape lock); desktop uses the top-bar button (data-sk fs). fullscreenchange re-renders the label.
 - Tests: /tmp/sk11/ui17.js (1400x900, 1920x1080, 844x390: bar and board sizes, bottom bar text, drawer, full screen button).
+
+## v1.71 Settings menu
+- Ian: no Zoom button; Full screen, Exit, Save match and Load match live in a "Settings" dropdown at the top right; Save/Load are no longer in the Unit info drawer.
+- Top bar: names, VP, main action, Measure, spacer, Unit info, ⚙ Settings (data-sk menu, SK.menu). .sk-menu is rendered inside .sk-game (not the scrolling top bar) at top right.
+- skClick handles the menu first, before the pending-popup check, so it works while a choice popup is up. Any click outside the menu (board, float, other button) only closes it. Load match removes the menu node instead of re-rendering, because re-rendering would replace #skFile before its change event fires.
+- Tests: /tmp/sk11/ui18.js (no Zoom, no Save/Load in drawer, menu items, save, load, full screen, exit, outside click closes; desktop and 844x390).

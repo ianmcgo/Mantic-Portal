@@ -270,3 +270,10 @@ body.sk-on{overflow:hidden}
   .sk-game .sk-panel{width:300px}
   .sk-game .sk-notes{top:6px}
 }
+.sk-game{position:relative}
+.sk-menu{position:absolute;top:46px;right:8px;z-index:30;min-width:230px;background:#151a22;border:1px solid var(--line2);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.6);padding:6px;display:flex;flex-direction:column;gap:2px}
+.sk-mi{all:unset;cursor:pointer;padding:10px 12px;border-radius:7px;font-weight:600;font-size:14.5px;color:var(--text)}
+.sk-mi:hover,.sk-mi:focus-visible{background:rgba(255,255,255,.08)}
+.sk-mi.exit{color:#ff8a7a;border-top:1px solid var(--line);border-radius:0 0 7px 7px;margin-top:2px}
+.sk-mnote{margin:4px 8px 4px;font-size:12px;color:var(--muted);max-width:240px}
+@media (orientation:landscape) and (max-height:560px){.sk-menu{top:36px;max-height:calc(100% - 44px);overflow:auto}.sk-mi{padding:7px 10px;font-size:13px}}
