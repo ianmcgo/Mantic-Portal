@@ -335,6 +335,10 @@ textarea.out{width:100%;min-height:260px;background:#0d1014;border:1px solid var
 .r3-sum b{color:var(--fac)}
 .r3-sum small{display:block;font-family:var(--body);font-size:13px;font-weight:400;color:var(--muted)}
 .r3-ok{font-size:20px;padding:11px 26px;flex:none}
+.r3-ask{display:flex;flex-direction:column;gap:4px;max-width:420px;font-size:14px;line-height:1.35}
+.r3-ask b{font-size:17px;color:#ffd36a}.r3-ask em{font-style:normal;font-weight:700;color:#cfe3ff}
+.r3-ask div{display:flex;gap:10px;margin-top:6px}.r3-ask .rollbtn{font-size:17px;padding:9px 18px}.r3-ask .tbtn{padding:9px 18px;font-size:15px}
+.r3-bar.asking{flex-wrap:wrap}
 .r3-again,.r3-x{flex:none;padding:11px 16px;font-size:15px}
 @media (max-width:600px){.r3-bar{left:12px;right:12px;transform:translateY(30px);max-width:none;gap:10px;padding:10px 10px 10px 14px}.r3-bar.on{transform:none}.r3-bar{flex-wrap:wrap}.r3-sum{font-size:22px;flex:1 1 100%;min-width:0;text-align:center}.r3-sum small{font-size:12px}.r3-ok{font-size:17px;padding:10px 14px;flex:1}.r3-again,.r3-x{padding:10px;font-size:14px;flex:1}.r3-banner{font-size:21px;padding:0 12px}.r3-banner.skb{font-size:16px}}
 .rlinks{display:flex;gap:8px;flex-wrap:wrap}
@@ -1089,7 +1093,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.86 · 16 Dec 2026 19:23 UTC</span><br>
+    <span class="ver-foot">v1.87 · 16 Dec 2026 19:36 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1173,7 +1177,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.86 · 16 Dec 2026 19:23 UTC";
+const APP_VERSION = "v1.87 · 16 Dec 2026 19:36 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -4382,7 +4386,7 @@ function setupScene() {
   if (R3.el) return;
   const el = document.createElement("div");
   el.className = "roll3d";
-  el.innerHTML = `<canvas></canvas><div class="r3-banner"></div><div class="r3-hint">Tap to skip</div><div class="r3-bar"><div class="r3-sum"></div><button class="tbtn r3-again">↻ Roll Again</button><button class="tbtn r3-x"></button><button class="rollbtn r3-ok">Confirm</button></div>`;
+  el.innerHTML = `<canvas></canvas><div class="r3-banner"></div><div class="r3-hint">Tap to skip</div><div class="r3-bar"><div class="r3-sum"></div><div class="r3-ask"></div><button class="tbtn r3-again">↻ Roll Again</button><button class="tbtn r3-x"></button><button class="rollbtn r3-ok">Confirm</button></div>`;
   document.body.appendChild(el);
   R3.el = el;
   const canvas = el.querySelector("canvas");
@@ -4426,6 +4430,7 @@ function setupScene() {
     R3.skip = true;
   });
   el.querySelector(".r3-ok").onclick = closeRoll3D;
+  el.querySelector(".r3-ask").onclick = ev => { const b = ev.target.closest("[data-r3a]"); if (!b) return; R3.askAns = b.dataset.r3a === "y"; closeRoll3D(); };
   el.querySelector(".r3-x").onclick = () => { const f = R3.extra && R3.extra.fn; if (f) f(); closeRoll3D(); };
   el.querySelector(".r3-again").onclick = () => { const k = R3.kind, a = R3.arg; closeRoll3D(); rollAgain(k, a); };
 }
@@ -4890,8 +4895,15 @@ async function play3D(kind, arg) {
   R3.el.querySelector(".r3-x").style.display = R3.extra ? "" : "none";
   if (R3.extra) R3.el.querySelector(".r3-x").textContent = R3.extra.txt;
   R3.el.querySelector(".r3-again").textContent = kind === "cmdOne" ? "↻ Roll all again" : kind === "refail" ? "↻ Roll new pool" : "↻ Roll Again";
+  const ask = kind === "sk" && arg.ask, ae = R3.el.querySelector(".r3-ask");
+  ae.innerHTML = ask ? `<b>${esc(ask.t)}</b><span>${esc(ask.q)}</span>${ask.cp ? `<em>${esc(ask.cp)}</em>` : ""}<div><button class="rollbtn" data-r3a="y">${esc(ask.yes)}</button><button class="tbtn" data-r3a="n">No</button></div>` : "";
+  ae.style.display = ask ? "" : "none";
+  R3.el.querySelector(".r3-sum").style.display = ask ? "none" : "";
+  R3.el.querySelector(".r3-bar").classList.toggle("asking", !!ask);
+  R3.el.querySelector(".r3-ok").style.display = ask ? "none" : "";
+  if (ask) R3.el.querySelector(".r3-x").style.display = "none";
   R3.el.querySelector(".r3-bar").classList.add("on");
-  R3.el.querySelector(".r3-ok").focus();
+  (ask ? ae.querySelector("[data-r3a=y]") : R3.el.querySelector(".r3-ok")).focus();
 }
 
 const RULESETS = {
@@ -5051,7 +5063,7 @@ function skRunGo() {
     SK.dq = null; SK.rec = null;
     SK.g = JSON.parse(R.snap); SK.cache = {};
     SK.rq = show; SK.rqSum = {t: e.t + "?", s: e.q};
-    if (!skPending(0, () => skRender())) { SK.rq = []; SK.rqSum = null; skRender(); }
+    if (!skPending(0, () => skRender(), e)) { SK.rq = []; SK.rqSum = null; skRender(); }
     return {fired: true, asked: true};
   }
 }
@@ -5890,7 +5902,7 @@ function skAsk(side, o) {
 function skFO(side, fails, useful, what) {
   if (fails < 1) return false;
   const n = Math.min(2, fails);
-  return skAsk(side, {t: "Fight On!", q: `${what}. Re-roll up to ${n} failed ${n > 1 ? "dice" : "die"} for 1 Command Point?`, cost: 1, yes: "Re-roll (1 CP)", ai: fails >= 2 && useful});
+  return skAsk(side, {t: "Fight On!", q: `${what}. Re-roll up to ${n} failed ${n > 1 ? "dice" : "die"} for 1 Command Point?`, cost: 1, yes: "Re-roll (1 CP)", n, ai: fails >= 2 && useful});
 }
 
 const SK_SOK = n => n.toLowerCase().replace(/[^a-z]/g, "");
@@ -6782,9 +6794,9 @@ function skScoutStart() {
 function skScoutOpts(s) {
   const g = SK.g, c = g.sc;
   if (!c) return [];
-  if (c.st === 0) return c.left[s].map(skUnit).filter(u => u && skAlive(u) && !c.moved.includes(u.id));
+  if (c.st === 0) return c.left[s].map(skUnit).filter(u => u && skAlive(u) && u.x >= 0 && !skHeld(u) && !c.moved.includes(u.id));
   if (c.sight[s] < 1) return [];
-  return g.units.filter(u => u.side === s && skAlive(u) && u.x >= 0 && !c.moved.includes(u.id) && skQ(u).spr > 0);
+  return g.units.filter(u => u.side === s && skAlive(u) && u.x >= 0 && !skHeld(u) && !c.moved.includes(u.id) && skQ(u).spr > 0);
 }
 
 function skScoutNext() {
@@ -6994,7 +7006,7 @@ function skRollPics(pr) {
   const one = (id, k) => { const u = id && skUnit(id); return u ? `<div class="sk-rpic ${k}">${skPic(u, "roll")}<b class="s${u.side}">${esc(u.lbl)}</b><small>${esc(u.p.n)}</small></div>` : ""; };
   return [one(pr[0], "att"), one(pr[1], "def")];
 }
-function skPending(side, cb) {
+function skPending(side, cb, ask) {
   const g = SK.g;
   if (!SK.rq.length) return false;
   const rq = SK.rq, sum = SK.rqSum || {t: "Dice", s: ""};
@@ -7010,9 +7022,10 @@ function skPending(side, cb) {
   });
   const extra = {txt: side === 1 ? "Hide AI rolls" : "Hide my rolls", fn: () => { g.show = (g.show || [true, true]).slice(); g.show[side] = false; skSave(); }};
   let done = false;
-  const go = () => { if (done) return; done = true; cb(); };
-  R3.onClose = go;
-  Promise.resolve(play3D("sk", {build, extra})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
+  const go = () => { if (done) return; done = true; const a = R3.askAns; R3.askAns = null; if (ask && a != null && SK.run && SK.run.ask) skFOAnswer(a); else cb(); };
+  R3.onClose = go; R3.askAns = null;
+  const ak = ask ? {t: ask.t, q: ask.q, yes: ask.yes, cp: ask.cost ? `You have ${ask.cp} CP left${ask.n ? `. You can re-roll up to ${ask.n} ${ask.n > 1 ? "dice" : "die"}` : ""}.` : ""} : null;
+  Promise.resolve(play3D("sk", {build, extra, ask: ak})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
   return true;
 }
 
@@ -8326,6 +8339,7 @@ function skZoomBind(svg) {
 }
 
 const SK_UPDATES = [
+  ["1.87", "16 Dec 2026", "Fight On! and other Command Point questions now pop up inside the dice roller, with your CP left and how many dice you can re-roll. The Scout step only waits for you when one of your units on the table can make a Scout move."],
   ["1.86", "16 Dec 2026", "Real bases, part 1: every base sits at its real size and place on the map. Units can take a Group, Line or Column formation (and turn it) when deploying or moving; no base may move further than the unit's move. Bases in a line or column measure ranges, the 1\" rule and objectives from each base. Casualties are taken from the outside of the unit so it stays in coherency."],
   ["1.85", "16 Dec 2026", "Map Legend in Settings: a popup that explains every colour, ring, line, objective and terrain piece on the map. The legend strip in the bottom bar is gone."],
   ["1.84", "16 Dec 2026", "Shooting Phase: units with no ranged weapon skip it, and units with no target are skipped for you once they are the only ones left to act, so you can still shoot with the others first. Overwatch works the same way."],
@@ -9658,7 +9672,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.86", shown = false, last = 0;
+  var cur = "1.87", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();

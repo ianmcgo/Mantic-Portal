@@ -529,3 +529,8 @@
 - Drawing: exact formations get per-base order rims; selection is a capsule path around the farthest base pair; base count badge sits by the top base; name tag under the lowest base.
 - Guesses (flagged to Ian): AI always uses Group; Group distances still use the envelope circle (within about 0.3"); path checks within 1" use the envelope; Quick-fix rebuilds the formation; changing formation counts as movement for the base that moves furthest.
 - Tests: /tmp/sk14/t10.js, form2.js (screens in /mnt/project-files/screens/bases-*.png).
+
+## v1.87 CP questions in the dice roller
+- skRunGo passes the thrown ask to skPending(side, cb, ask); play3D("sk", {ask}) fills .r3-ask (title, question, "You have N CP left. You can re-roll up to M dice.", Yes/No buttons data-r3a) and hides Confirm, Hide rolls and the summary. A button sets R3.askAns and closes; skPending's go() calls skFOAnswer(ans). Closing any other way (Enter, Esc) falls back to the map popup. skFO passes n (dice re-rollable) in the ask. If no dice are shown (3D off, rolls hidden), the map popup is used as before.
+- Scout: skScoutOpts requires u.x >= 0 and !skHeld(u) for both Scout and The Sight. Ian's "asked to skip with no Scout moves" was not reproduced (player with no Scout units is already skipped); guess was units off the table.
+- Tests: /tmp/sk14/fo.js (3D dice via local three.js), sc.js, sc3.js.
