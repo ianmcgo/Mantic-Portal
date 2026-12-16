@@ -225,6 +225,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.83: Play AI Overwatch Phase skips units with no ranged weapon (and no Bombardment) at phase start, both sides, O becomes C, one log line.
 - v1.84: Play AI Shooting Phase skips no-ranged units at phase start (C dropped) and auto-skips no-target units; idle auto-skip (both phases) now waits until all your eligible units are idle.
 - v1.85: Play AI Map Legend popup (Settings > Info), bottom-bar legend removed.
+- v1.86: Play AI real bases part 1 (base positions u.bp, Group/Line/Column formations, per-base move checks and casualties). See src/design.md "v1.86 Real bases 1".
 
 ## Game switcher
 

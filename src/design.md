@@ -520,3 +520,12 @@
 
 ## v1.85 Map Legend
 - Settings Info "🗺 Map Legend" (data-sk mleg) sets SK.legend; skLegendHtml renders .sk-legmod over .sk-game with mini SVG swatches that reuse the map classes (sk-halo kX, sk-rng, sk-objr, sk-wood...), so colours stay in sync. Close: ✕ (legx) or a tap outside .sk-legbox. Terrain wording follows skTerFor/skCoverTer/skLOS. Old .sk-legend strip and CSS removed. Test /tmp/sk14/leg.js.
+
+## v1.86 Real bases 1
+- u.fm ("group" default, "line", "col"), u.fa facing angle, u.bp = base offsets from the unit centre. skFormOff(n, d, fm, fa) builds them (hex blob for group; spacing d + 0.25"). skBp(u) regenerates when the count differs. skBasesAt(u, x, y) gives absolute bases; skR0 envelope radius from offsets.
+- skExact(u) = line or col: distances use base pairs (skBBD, skPtD, skGapU), skFootD/skGapC exact; move and place checks test every base (skMoveCheck/skPlaceCheck, skDeployZoneOKB). Formation change: skFormMoveD = biggest single-base displacement from u.bp0 must fit the move allowance.
+- UI: skFormBtns (Group, Line, Column, Turn) in the move float, action list, deploy list and place float. skFormSet keeps SK.fmP pending until the move is done; skFormRevert on stay/unselect/other unit. Line faces the enemy (perpendicular), Column points at it.
+- Casualties: skBaseRemove takes the base farthest from the centroid and recentres.
+- Drawing: exact formations get per-base order rims; selection is a capsule path around the farthest base pair; base count badge sits by the top base; name tag under the lowest base.
+- Guesses (flagged to Ian): AI always uses Group; Group distances still use the envelope circle (within about 0.3"); path checks within 1" use the envelope; Quick-fix rebuilds the formation; changing formation counts as movement for the base that moves furthest.
+- Tests: /tmp/sk14/t10.js, form2.js (screens in /mnt/project-files/screens/bases-*.png).
