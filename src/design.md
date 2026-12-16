@@ -400,3 +400,10 @@
 - Uses the setup scenario selects (Roll re-rolls each game) and the AI skill select for both sides. Margin shown = 1.96·sqrt(p(1-p)/n).
 - Speed: about 0.2 s per game at 1085 pts (200 games ≈ 45 s on the test box).
 - Tests: /tmp/skt9/ui12.js (both widths, localStorage unchanged, stop, real game after), /tmp/skt9/mir.js (200-game mirror ≈ 50/50).
+
+## v1.66 Full-screen layout (Ian's plan, phase A of A-D)
+- No .sk-top banner. Title and "X vs Y" are .sk-phead at the top of the sidebar; .sk-pfoot at the bottom has "Exit to builder" (data-sk close; the game stays saved for Resume). Setup screen has no banner and keeps its own Back to the builder buttons.
+- Tools row on the board: main action, Measure, spacer, Zoom board, "Map only"/"Show info" (data-sk side, SK.hide, saved in localStorage SK_LS+":hide"). .sk-body.noside hides the panel and gives the map the whole width.
+- skFull(on): Fullscreen API on open (from the Play AI button click) and exit on close; on touch devices it also tries screen.orientation.lock("landscape"). Failures are ignored (iPhone Safari has no fullscreen for pages).
+- Phones: .sk-rot covers the overlay in portrait up to 600px wide ("Turn your phone sideways"). Landscape with height up to 560px: sidebar 300px, compact tools, legend hidden. The stacked layout (max-width 900px) now only applies in portrait (tablets).
+- Tests: /tmp/sk10/ui13.js (1400x900, 844x390 landscape, 390x844 portrait prompt).
