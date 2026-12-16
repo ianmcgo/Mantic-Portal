@@ -2901,6 +2901,48 @@ function skZoomBind(svg) {
   svg.addEventListener("pointerleave", up);
 }
 
+const SK_UPDATES = [
+  ["1.73", "16 Dec 2026", "Updates list in Settings. Combat Phase, Fast AI and 3D dice options moved to Settings. Top bar shows CP and who has the Initiative."],
+  ["1.72", "16 Dec 2026", "Refreshing the page keeps the match. New-version notice with a Refresh button. Pinch and mouse-wheel zoom, drag to pan."],
+  ["1.71", "16 Dec 2026", "Settings menu with Full screen, Save, Load and Exit. Zoom button removed."],
+  ["1.70", "16 Dec 2026", "Map fills the screen between a top bar and a bottom bar (round, phase, whose turn). Unit info slides over the map."],
+  ["1.69", "16 Dec 2026", "New map graphics: painted battlefield, trees, craters, ruins, rooftops, miniature-style bases with unit-type icons, hex objectives."],
+  ["1.68", "16 Dec 2026", "Popup when a unit is pinned or destroyed."],
+  ["1.67", "16 Dec 2026", "Save a match to a file and load it later."],
+  ["1.66", "16 Dec 2026", "Full-screen layout, landscape only on phones."],
+  ["1.65", "16 Dec 2026", "Win-rate simulator on the setup screen."],
+  ["1.64", "16 Dec 2026", "Battlefield Stratagems: Quick Thinking, Take and Hold, Bombardment Fire, Covert Intel, Advanced Reconnaissance."],
+  ["1.63", "16 Dec 2026", "Thunderstomp, assault Demolisher, shooting and assaulting empty buildings, Blast against units in buildings."],
+  ["1.62", "16 Dec 2026", "Buildings: enter and leave, cover, Demolisher collapse, assault limits."],
+  ["1.61", "15 Dec 2026", "Rulebook scenarios: deployment zones, objective placement, four scoring types, Reserves."],
+  ["1.60", "15 Dec 2026", "Reserves, transports, Orbital and Subterranean landings, Hover, The Spawning, The Great Tunnel."],
+  ["1.59", "15 Dec 2026", "Unit rules: Aura, Quick-fix, Corrosive, Cunning, Primary Weapon, Weapon Master, Battlemancer and more."],
+  ["1.58", "15 Dec 2026", "Faction army rules and Scout moves."],
+  ["1.57", "14 Dec 2026", "All Strategic Orders; the AI uses Keep Going! and Overwhelm."],
+  ["1.56", "14 Dec 2026", "Tactical AI (default), Basic kept as an option."],
+  ["1.52-1.55", "14 Dec 2026", "Rulebook check: Recon Roll, HQ deploy last, Go first / Go second, Fight On! and Courage! popups, blue and red dice, base counts."],
+  ["1.49-1.51", "14 Dec 2026", "Deploy from off the table, order tokens on the map, Initiative dice, roster, range circles, measure tool, separate Shooting and Close Combat Phases."],
+  ["1.47", "14 Dec 2026", "Play against the AI: first version with a basic AI."]
+];
+const SK_PLANNED = [
+  "Rules A: transports, reserves and buildings (counter-assault from a transport, Command units boarding, fliers, Orbital base losses, building sections, deploying in buildings, the AI attacking empty buildings).",
+  "Rules B: Contagion, Nerve modifiers, Quick Thinking for the AI, Energise, End Phase order choice, Bombardment on any point, Battlemancer for the AI, Weapon Master target choice, Quick-fix and Corrosive.",
+  "Rules C: scenario guesses checked against the rulebook, Recon Roll winner chooses the deployment zone.",
+  "Rules D: pile-in base by base and unit coherency.",
+  "Then the \"Rules not in yet\" list is removed."
+];
+
+function skMenuHtml() {
+  const g = SK.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen;
+  if (SK.menu === "updates") return `<div class="sk-menu wide" role="menu"><button class="sk-mi" data-sk="menuback">‹ Settings</button><h4>Updates</h4><div class="sk-upd"><b>Coming next</b><ul>${SK_PLANNED.map(t => `<li>${esc(t)}</li>`).join("")}</ul><b>Recent changes</b><ul>${SK_UPDATES.map(u => `<li><span class="sk-uv">v${esc(u[0])}</span> <small>${esc(u[1])}</small><br>${esc(u[2])}</li>`).join("")}</ul></div></div>`;
+  if (SK.menu === "rules") return `<div class="sk-menu wide" role="menu"><button class="sk-mi" data-sk="menuback">‹ Settings</button><h4>Rules not in yet</h4><div class="sk-upd"><p class="sk-muted">These rules are simplified or missing in this mode. They are being added in the next updates.</p><ul>${SK_GENERAL.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>`;
+  const ck = (k, on, t) => `<label class="sk-mck"><input type="checkbox" data-sk="${k}" ${on ? "checked" : ""}><span>${t}</span></label>`;
+  return `<div class="sk-menu" role="menu">${canFs ? `<button class="sk-mi" role="menuitem" data-sk="fs">${fs ? "⤡ Exit full screen" : "⛶ Full screen"}</button>` : ""}<button class="sk-mi" role="menuitem" data-sk="msave">💾 Save match</button><button class="sk-mi" role="menuitem" data-sk="mload">📂 Load match</button>
+    <div class="sk-msec">Options</div>${ck("mixed", g.mixed, "Rulebook Combat Phase: shooting and assaults in one phase, in any order <small>(off = your order, Shooting then Close Combat)</small>")}${ck("fast", g.fast, "Fast AI turns")}${ck("show0", (g.show || [1, 1])[0], "Show 3D dice for my rolls")}${ck("show1", (g.show || [1, 1])[1], "Show 3D dice for the AI's rolls")}<p class="sk-mnote">3D dice also follow the 3D dice switch in the Dice roller. Tap the dice to skip the throw.</p>
+    <div class="sk-msec">Info</div><button class="sk-mi" role="menuitem" data-sk="mupd">🆕 Updates</button><button class="sk-mi" role="menuitem" data-sk="mrules">⚠ Rules not in yet <small>(${SK_GENERAL.length})</small></button>
+    <button class="sk-mi exit" role="menuitem" data-sk="close">⏏ Exit to builder</button><p class="sk-mnote">The match is kept in this browser, also after a refresh. Save match downloads it as a .json file.</p></div>`;
+}
+
 function skBarPhase() {
   const g = SK.g;
   if (g.phase === "objs") return "Placing objectives";
@@ -3268,7 +3310,7 @@ function skFOAsk() {
 function skPanelHtml() {
   const g = SK.g;
   if (!g) return skSetupHtml();
-  const head = `<div class="sk-score"><span class="s0">You ${g.vp[0]} VP</span><span class="s1">AI ${g.vp[1]} VP</span><span>CP <b class="c0">${g.cp[0]}</b> / <b class="c1">${g.cp[1]}</b></span>${g.round && g.phase !== "tokens" ? `<span>Initiative: ${SK_SIDE[g.init]}${g.iroll ? ` <small>(you ${g.iroll[0]} · AI ${g.iroll[1]})</small>` : ""}</span>` : ""}</div>`;
+  const head = "";
   let body = "";
   const sel = SK.sel ? skUnit(SK.sel) : null;
   if (SK.run && SK.run.ask) {
@@ -3340,7 +3382,7 @@ function skPanelHtml() {
   const infoH = info && info.id !== SK.sel && skAlive(info) ? `<h3>Unit details</h3>${skUnitCard(info)}` : "";
   const logs = g.log.slice(SK.logAll ? 0 : -12).reverse();
   const logH = `<details class="sk-log" open><summary>Battle log</summary><ol>${logs.map(l => `<li class="ls${l.s}">${l.r ? `<small>R${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol>${g.log.length > 12 ? `<button class="tbtn" data-sk="logall">${SK.logAll ? "Show recent" : "Show all " + g.log.length}</button>` : ""}</details>`;
-  const opts = `<details class="sk-opts"><summary>Options and rules</summary><label><input type="checkbox" data-sk="mixed" ${g.mixed ? "checked" : ""}> Rulebook Combat Phase: shooting and assaults in one phase, in any order (off = your order, Shooting then Close Combat)</label><label><input type="checkbox" data-sk="fast" ${g.fast ? "checked" : ""}> Fast AI turns</label><label><input type="checkbox" data-sk="show0" ${(g.show || [1, 1])[0] ? "checked" : ""}> Show 3D dice for my rolls</label><label><input type="checkbox" data-sk="show1" ${(g.show || [1, 1])[1] ? "checked" : ""}> Show 3D dice for the AI's rolls</label><p class="sk-muted">3D dice also follow the 3D dice switch in the Dice roller. Tap the dice to skip the throw.</p><p class="sk-warnline">⚠ Not in this mode yet: ${SK_GENERAL.map(esc).join("; ")}.</p><p><button class="tbtn" data-sk="quit">End this game</button></p></details>`;
+  const opts = "";
   return head + body + roster + infoH + logH + opts;
 }
 
@@ -3669,8 +3711,8 @@ function skRender() {
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-sk="close">⏏ Exit to builder</button></div></div>`;
   const fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen;
   const legend = `<div class="sk-legend"><span><i class="lg0"></i>You</span><span><i class="lg1"></i>AI</span><span><i class="lgS"></i>Sprint</span><span><i class="lgA"></i>Advance</span><span><i class="lgO"></i>Overwatch</span><span><i class="lgC"></i>Combat</span><span><i class="lgN"></i>No order left</span><span>P Pinned</span><span><i class="lgw"></i>Woods</span><span><i class="lgr"></i>Ruins</span><span><i class="lgc"></i>Craters</span><span><i class="lgb"></i>Building</span></div>`;
-  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> VP</span>${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Again" : SK.meas.a ? "Tap end" : "Tap start") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}<span class="sk-tsp"></span><button class="tbtn${SK.side ? " on" : ""}" data-sk="side">☰ Unit info</button><button class="tbtn${SK.menu ? " on" : ""}" data-sk="menu" aria-haspopup="menu" aria-expanded="${SK.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const menu = g && SK.menu ? `<div class="sk-menu" role="menu">${canFs ? `<button class="sk-mi" role="menuitem" data-sk="fs">${fs ? "⤡ Exit full screen" : "⛶ Full screen"}</button>` : ""}<button class="sk-mi" role="menuitem" data-sk="msave">💾 Save match</button><button class="sk-mi" role="menuitem" data-sk="mload">📂 Load match</button><button class="sk-mi exit" role="menuitem" data-sk="close">⏏ Exit to builder</button><p class="sk-mnote">Save match downloads the game as a .json file. The game in progress is also kept in this browser: Resume it from Play AI.</p></div>` : "";
+  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> VP</span><span class="sk-tvp" title="Command Points: you · AI">CP <i class="s0">${g.cp[0]}</i> · <i class="s1">${g.cp[1]}</i></span>${g.round && g.phase !== "tokens" ? `<span class="sk-tini s${g.init}" title="${g.iroll ? `Initiative roll: you ${g.iroll[0]}, AI ${g.iroll[1]}` : ""}">⚑ Initiative: ${g.init === 0 ? "You" : "AI"}${g.iroll ? ` <small>(${g.iroll[0]}·${g.iroll[1]})</small>` : ""}</span>` : ""}${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Again" : SK.meas.a ? "Tap end" : "Tap start") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}<span class="sk-tsp"></span><button class="tbtn${SK.side ? " on" : ""}" data-sk="side">☰ Unit info</button><button class="tbtn${SK.menu ? " on" : ""}" data-sk="menu" aria-haspopup="menu" aria-expanded="${SK.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
+  const menu = g && SK.menu ? skMenuHtml() : "";
   const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}` : "Setup"}</span><span class="sk-bphase">${esc(skBarPhase())}</span><span class="sk-bturn ${skTurnCls()}">${esc(skTurnTxt())}</span><span class="sk-tsp"></span>${legend}</div>` : "";
   el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.side ? " side" : ""}"><div class="sk-board">${skSvg()}<button class="tbtn sk-vreset" data-sk="vreset" ${SK.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div><div class="sk-panel">${skPanelHtml()}</div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
   const p = el.querySelector(".sk-panel");
@@ -3930,11 +3972,18 @@ function skClick(ev) {
   const g = SK.g, ma = b.dataset.sk;
   if (ma === "menu") { SK.menu = !SK.menu; skRender(); return; }
   if (SK.menu) {
+    const keep = SK.menu;
+    if (b.tagName === "INPUT" && ev.target.closest(".sk-menu")) return;
     SK.menu = false;
+    if (["mupd", "mrules", "menuback"].includes(ma)) SK.menu = keep;
     if (ma === "fs") { skFull(!document.fullscreenElement); skRender(); return; }
     if (ma === "msave") { skExport(); return; }
     if (ma === "mload") { const f = document.getElementById("skFile"); if (f) { f.value = ""; f.click(); } const m = document.querySelector("#sk .sk-menu"), mb = document.querySelector('#sk [data-sk="menu"]'); if (m) m.remove(); if (mb) { mb.classList.remove("on"); mb.setAttribute("aria-expanded", "false"); } return; }
     if (ma === "close") { SK.sim && (SK.sim.stop = true); skClose(); return; }
+    if (ma === "mupd") { SK.menu = "updates"; skRender(); return; }
+    if (ma === "mrules") { SK.menu = "rules"; skRender(); return; }
+    if (ma === "menuback") { SK.menu = true; skRender(); return; }
+    if (b.tagName === "INPUT" && ev.target.closest(".sk-menu")) { SK.menu = SK.menu || true; return; }
     skRender(); return;
   }
   if (SK.run && SK.run.ask) { if (b.dataset.sk === "foyes" || b.dataset.sk === "fono") skFOAnswer(b.dataset.sk === "foyes"); return; }
@@ -3989,7 +4038,6 @@ function skClick(ev) {
   if (a === "side") { SK.side = !SK.side; try { localStorage.setItem(SK_LS + ":side", SK.side ? "1" : ""); } catch (e) {} skRender(); return; }
   if (a === "fs") { skFull(!document.fullscreenElement); skRender(); return; }
   if (a === "logall") { SK.logAll = !SK.logAll; skRender(); return; }
-  if (a === "quit") { if (confirm("End this game?")) { SK.g = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); } return; }
   if (a === "new") { SK.g = null; SK.sel = null; SK.pv = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); return; }
   if (a === "again") {
     const ls = skLists();
