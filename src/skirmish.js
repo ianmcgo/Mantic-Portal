@@ -500,6 +500,18 @@ function skBld(u) {
   u._bx = u.x; u._by = u.y; u._bv = tv; u._bi = i;
   return i;
 }
+function skBldPos(t, n, br) {
+  let s = br * 2 + 0.08, cols = Math.max(1, Math.floor((t.w - 0.1) / s)), rows = Math.max(1, Math.floor((t.h - 0.1) / s));
+  if (cols * rows < n) { cols = Math.max(1, Math.round(Math.sqrt(n * t.w / t.h))); rows = Math.ceil(n / cols); s = Math.min((t.w - br * 2 - 0.1) / Math.max(1, cols - 1), (t.h - br * 2 - 0.1) / Math.max(1, rows - 1)); }
+  const nr = Math.ceil(n / cols), out = [];
+  for (let i = 0; i < n; i++) { const r = Math.floor(i / cols), c = i % cols, nc = r === nr - 1 ? n - r * cols : cols; out.push({x: t.x + t.w / 2 + (c - (nc - 1) / 2) * s, y: t.y + t.h / 2 + (r - (nr - 1) / 2) * s, r: br}); }
+  return out;
+}
+function skRRect(t, r) {
+  const f = v => v.toFixed(2), x0 = t.x, y0 = t.y, x1 = t.x + t.w, y1 = t.y + t.h;
+  if (r <= 0.001) return `M${f(x0)} ${f(y0)}H${f(x1)}V${f(y1)}H${f(x0)}Z`;
+  return `M${f(x0)} ${f(y0 - r)}H${f(x1)}A${f(r)} ${f(r)} 0 0 1 ${f(x1 + r)} ${f(y0)}V${f(y1)}A${f(r)} ${f(r)} 0 0 1 ${f(x1)} ${f(y1 + r)}H${f(x0)}A${f(r)} ${f(r)} 0 0 1 ${f(x0 - r)} ${f(y1)}V${f(y0)}A${f(r)} ${f(r)} 0 0 1 ${f(x0)} ${f(y0 - r)}Z`;
+}
 function skR(u) { const b = skBld(u); if (b >= 0) { const t = SK.g.ter[b]; return Math.hypot(t.w, t.h) / 2; } return skR0(u); }
 const skHt = u => skBld(u) >= 0 ? SK_TER.block.h : skQ(u).ht;
 const skBCap = t => 3 * Math.max(1, Math.round(t.w * t.h / 4));
@@ -599,8 +611,9 @@ function skEnterCheck(u, bi, o = {}) {
   const occ = g.units.find(e => e.id !== u.id && skAlive(e) && skBld(e) === bi);
   if (occ) return Object.assign(base, {why: `${occ.lbl} already occupies this building${occ.side !== u.side ? " (assault it from outside)" : ""}`});
   if (u.bases > skBCap(t)) return Object.assign(base, {why: `Too many bases: the building holds ${skBCap(t)}`});
+  if (skBld(u) >= 0 && u.bldR === g.round) return Object.assign(base, {why: "A unit can't leave a building in the round it entered"});
   if (u.bldOut === bi && u.bldOR === g.round) return Object.assign(base, {why: "Can't enter and leave the same building in one round"});
-  const max = o.max != null ? o.max : u.tok.includes("S") ? q.spr : q.adv, d = skRectD(t, u.x, u.y) + R;
+  const max = o.max != null ? o.max : u.tok.includes("S") ? q.spr : q.adv, d = Math.max(...skBasesAt(u, u.x, u.y).map(b => skRectD(t, b.x, b.y) + b.r));
   if (d > max + 0.01) return Object.assign(base, {why: `Too far: every base must reach the building (${d.toFixed(1)}" of ${max}")`, d, max});
   for (const e of g.units) {
     if (e.id === u.id || !skAlive(e) || e.x < 0 || e.side === u.side) continue;
@@ -920,13 +933,12 @@ function skCoverTer(u, x, y) {
 function skLOS(a, b, pa, pb) {
   const ax = pa ? pa.x : a.x, ay = pa ? pa.y : a.y, bx = pb ? pb.x : b.x, by = pb ? pb.y : b.y;
   const A = pa ? Object.assign({}, a, {x: ax, y: ay}) : a, B = pb ? Object.assign({}, b, {x: bx, y: by}) : b;
-  if (skBld(A) >= 0 || skBld(B) >= 0) return skLOS3(a, b, pa, pb);
   const g = SK.g, sig = g.units.reduce((s2, u, i) => skAlive(u) && u.x >= 0 ? s2 + (u.x * 31.7 + u.y * 17.3 + u.bases * 7.1 + (u.fa || 0) * 3.3 + (u.fm ? u.fm.length : 0)) * (i + 1) : s2, 0) + (g.terV || 0) * 1e5;
   const key = `${a.id}|${b.id}|${ax.toFixed(3)}|${ay.toFixed(3)}|${bx.toFixed(3)}|${by.toFixed(3)}|${a.bases}|${b.bases}|${a.fm || ""}${(a.fa || 0).toFixed(2)}|${b.fm || ""}${(b.fa || 0).toFixed(2)}`;
   if (!SK.losC || SK.losC.sig !== sig) SK.losC = {sig, m: new Map()};
   const hit0 = SK.losC.m.get(key);
   if (hit0) return hit0;
-  const res = skLOSB(A, B);
+  const res = skBld(A) >= 0 || skBld(B) >= 0 ? skLOS3(a, b, pa, pb) : skLOSB(A, B);
   if (SK.losC.m.size > 4000) SK.losC.m.clear();
   SK.losC.m.set(key, res);
   return res;
@@ -982,18 +994,19 @@ function skBlastB(a, t, T, rnd, pb) {
 }
 function skLOS3(a, b, pa, pb) {
   const ax = pa ? pa.x : a.x, ay = pa ? pa.y : a.y, bx = pb ? pb.x : b.x, by = pb ? pb.y : b.y;
-  const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 0.001;
-  const ra = skR(a), rb = skR(b);
   const A = pa ? Object.assign({}, a, {x: ax, y: ay}) : a, B = pb ? Object.assign({}, b, {x: bx, y: by}) : b, fd = skFootD(A, B);
-  if (fd <= 0.05) return {vis: 3, cover: false, d: 0};
-  const ux = dx / L, uy = dy / L, px = -uy, py = ux;
-  let vis = 0, nc = 0;
-  for (const o of [0, 0.7, -0.7]) {
-    const r = skLine(ax + px * o * ra + ux * ra * 0.6, ay + py * o * ra + uy * ra * 0.6, bx + px * o * rb - ux * rb * 0.6, by + py * o * rb - uy * rb * 0.6, A, B, skHt(A), skHt(B));
-    if (r < 2) vis++;
-    if (r > 0) nc++;
-  }
-  return {vis, cover: nc >= 2 || skCoverTer(b, bx, by), d: fd};
+  if (fd <= 0.05) return {vis: 3, cover: skBld(B) >= 0, d: 0};
+  const pts = U => { const bi = skBld(U); if (bi < 0) return skBasesAt(U, U.x, U.y); const t = SK.g.ter[bi], e = 0.08, xs = [t.x + e, t.x + t.w / 2, t.x + t.w - e], ys = [t.y + e, t.y + t.h / 2, t.y + t.h - e]; return xs.flatMap(x => ys.map(y => ({x, y}))); };
+  const PA = pts(A), PB = pts(B), ha = skHt(A), hb = skHt(B);
+  let seen = 0, part = 0;
+  PB.forEach(q => {
+    let best = 2;
+    for (const p of PA) { const r = skLine(p.x, p.y, q.x, q.y, {id: A.id, x: p.x, y: p.y}, {id: B.id, x: q.x, y: q.y}, ha, hb); if (r < best) best = r; if (!best) break; }
+    if (best < 2) seen++;
+    if (best > 0) part++;
+  });
+  const n = PB.length, vis = !seen ? 0 : seen === n ? 3 : seen * 4 >= n * 3 ? 2 : 1;
+  return {vis, cover: skBld(B) >= 0 || part * 2 > n || skCoverTer(b, bx, by), d: fd};
 }
 
 function skTerFor(q, t) {
@@ -1011,7 +1024,7 @@ function skMoveCheck(u, x, y, o = {}) {
   if (!o.deploy && !o.assault && !q.fly) { const bi = g.ter.findIndex(t => t.t === "block" && skIn(x, y, t)); if (bi >= 0 && bi !== ob) return skEnterCheck(u, bi, o); }
   if (ob >= 0 && g.round === u.bldR && (x !== u.x || y !== u.y)) return {ok: false, why: "A unit can't leave a building in the round it entered"};
   const R = ob >= 0 ? skR0(u) : skR(u), ex = skExact(u) && ob < 0, nb = ex ? skBasesAt(u, x, y) : null;
-  const d = ob >= 0 ? skRectD(g.ter[ob], x, y) : ex ? skFormMoveD(u, nb) : Math.hypot(x - u.x, y - u.y);
+  const d = ob >= 0 ? Math.max(...skBasesAt(u, x, y).map(b => skRectD(g.ter[ob], b.x, b.y) + b.r)) : ex ? skFormMoveD(u, nb) : Math.hypot(x - u.x, y - u.y);
   if (ex ? nb.some(b => b.x - b.r < -0.01 || b.x + b.r > SK_W + 0.01 || b.y - b.r < -0.01 || b.y + b.r > SK_H + 0.01) : (x - R < -0.01 || x + R > SK_W + 0.01 || y - R < -0.01 || y + R > SK_H + 0.01)) return {ok: false, why: "Off the table"};
   if (o.deploy && !(ex ? skDeployZoneOKB(u, nb) : skDeployZoneOK(u, x, y, R))) return {ok: false, why: g.zones[u.side].length > 1 ? "Deploy wholly inside the zone with fewer of your units (you alternate between your two zones)" : "Deploy wholly inside your zone"};
   let diff = false;
@@ -3141,7 +3154,7 @@ function skAIConsol(u) {
       if (s > bs) { bs = s; best = {x, y}; }
     }
   }
-  if (best && bs > skScorePos(u, u, "none") + 1) { skLog(best.enter ? `${u.lbl} consolidates into the building.` : `${u.lbl} consolidates ${Math.hypot(best.x - u.x, best.y - u.y).toFixed(1)}".`, u.side); u.x = best.x; u.y = best.y; }
+  if (best && bs > skScorePos(u, u, "none") + 1) { skLog(best.enter ? `${u.lbl} consolidates into the building.` : `${u.lbl} consolidates ${Math.hypot(best.x - u.x, best.y - u.y).toFixed(1)}".`, u.side); u.x = best.x; u.y = best.y; if (best.enter) u.bldR = g.round; }
 }
 
 function skClaims() {
@@ -3761,6 +3774,7 @@ function skDragEnd(svg, drop) {
 }
 
 const SK_UPDATES = [
+  ["1.94", "17 Dec 2026", "Buildings checked against Chapter 10. A unit in a building now has all its bases drawn inside it, and its range, move and selection rings are measured from the building's edges. Line of sight is checked from any point of the building, so all bases see out and can be seen. To enter, every base must be able to reach the building. Moves out of a building are measured from its edge. A unit can't enter and leave in the same round, including after consolidating into a building. The unit card shows Height 6 and +1 Armour while in a building."],
   ["1.93", "17 Dec 2026", "Drag to move: in the Movement phase, press on one of your units and drag it. A ghost of its bases follows your finger or mouse with the distance shown live (green when the move is allowed, red with the reason when it isn't). Let go and the usual confirm popup appears. Drag onto an enemy unit to plan an assault. Tapping still works as before, and dragging empty ground still pans the zoomed map."],
   ["1.92", "17 Dec 2026", "Free formation: pick ✥ Free on a unit to place each base yourself, when deploying and when moving. Tap a base, then tap where it goes; tap open ground to shift the whole unit. Done checks coherency and each base's move distance. Surrender is in the Settings menu: it asks to confirm, then ends the match as an AI win."],
   ["1.91", "16 Dec 2026", "Coherency from the rulebook: every base within 1\" of another base in one unbroken chain (3\" for Fliers) and all bases within 6\" of each other. Charges and pile-ins keep units in coherency, casualties are taken so the unit stays in coherency where possible, long Lines and Columns fold into extra ranks to stay within 6\", and a unit left out of coherency regroups the next time it moves. Done warns you if your placed bases break coherency. Bases charging or piling in can't pass through impassable terrain, and a charging base whose path crosses difficult terrain only reaches its Advance distance."],
@@ -3803,7 +3817,10 @@ const SK_UPDATES = [
   ["1.49-1.51", "14 Dec 2026", "Deploy from off the table, order tokens on the map, Initiative dice, roster, range circles, measure tool, separate Shooting and Close Combat Phases."],
   ["1.47", "14 Dec 2026", "Play against the AI: first version with a basic AI."]
 ];
-const SK_PLANNED = [];
+const SK_PLANNED = [
+  "Advance and Sprint areas that stop at terrain, buildings and units instead of full circles.",
+  "Fire range area that leaves out ground hidden by terrain or taller units."
+];
 
 function skMenuHtml() {
   const g = SK.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen;
@@ -4027,7 +4044,7 @@ function skUnitCard(u, extra) {
   const wp = (p.w || []).map(w => `<tr><td>${esc(w[1])}${w[5] ? " <small>(mode)</small>" : ""}</td><td>${esc(w[2])}</td><td>${esc(w[3])}</td><td>${esc(w[4] || "")}</td></tr>`).join("");
   return `<div class="sk-card s${u.side}"><div class="sk-card-h"><b>${esc(u.lbl)}</b> ${esc(p.n)} <small>${esc(q.type)}${q.cmd ? " · Command" : ""}</small></div>
     <div class="sk-card-l">${skHeld(u) ? `<b>${esc(skWhere(u))}</b> · ` : ""}${skPax(u).length ? `Carrying ${esc(skPax(u).map(p => p.lbl + " " + p.p.n).join(", "))} · ` : ""}${skHov(u) ? "Hovering · " : ""}${u.bases || u.hb}/${u.max} bases${u.res ? ` · ${u.res} Resilience` : ""}${u.qf ? ` · ${u.qf} kept going by Quick-fix` : ""}${u.cor ? " · Corrosive" : ""}${skAuras(u).length ? ` · Aura: ${skAuras(u).map(x => esc((x.k === "Save" ? `Save ${x.sv}+` : x.k + (x.ao ? " (assault)" : "")) + " from " + x.src)).join(", ")}` : ""}${u.pin ? ` · <span class="sk-pin">Pinned</span>` : ""}${u.eng.length ? ` · Engaged with ${u.eng.map(id => esc((skUnit(id) || {}).lbl || "?")).join(", ")}` : ""} · US ${skUS(u)} ${toks}</div>
-    <div class="sk-stats"><span>SP<b>${esc(p.s[0])}</b></span><span>SH<b>${esc(p.s[1])}</b></span><span>AS<b>${esc(p.s[2])}</b></span><span>AR<b>${esc(p.s[3])}</b></span><span>SV<b>${esc(p.s[4])}</b></span><span>HT<b>${esc(p.ht)}</b></span></div>
+    <div class="sk-stats"><span>SP<b>${esc(p.s[0])}</b></span><span>SH<b>${esc(p.s[1])}</b></span><span>AS<b>${esc(p.s[2])}</b></span><span>AR<b>${skBld(u) >= 0 && /^\d+\+?$/.test(String(p.s[3])) ? `${parseInt(p.s[3]) + 1}+<i class="sk-bldst">bldg</i>` : esc(p.s[3])}</b></span><span>SV<b>${esc(p.s[4])}</b></span><span>HT<b>${skBld(u) >= 0 ? `${SK_TER.block.h}<i class="sk-bldst">bldg</i>` : esc(p.ht)}</b></span></div>
     <div class="tblwrap"><table class="sk-wp"><thead><tr><th>Weapon</th><th>Rng</th><th>AD</th><th>Keywords</th></tr></thead><tbody>${wp}</tbody></table></div>
     ${(p.k || []).length ? `<div class="sk-kw">${p.k.map(k => `<span class="sk-chip ${warn.includes(k) ? "bad" : ""}">${esc(k)}</span>`).join(" ")}</div>` : ""}
     ${warn.length ? `<div class="sk-warnline">⚠ Not applied here: ${warn.map(esc).join(", ")}</div>` : ""}
@@ -4530,10 +4547,10 @@ function skSvg() {
   const sel = SK.sel ? skUnit(SK.sel) : null;
   const rngFor = (u, cls) => {
     if (!u || !skAlive(u) || u.x < 0 || g.phase === "deploy" || g.step === "pile" || SK.fe) return;
-    const q = skQ(u), R = skR(u), lab = (r, t, c) => { let y = u.y - r - 0.25; if (y < 1.2) y = u.y + r + 1.4 <= SK_H - 0.3 ? u.y + r + 1.4 : 1.2 + labs.length * 1.6; labs.push(`<text x="${Math.max(5, Math.min(SK_W - 5, u.x)).toFixed(2)}" y="${y.toFixed(2)}" class="sk-rlbl ${c}">${t}</text>`); };
-    if (q.maxR) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.maxR + R}" class="sk-rng fire ${cls}" clip-path="url(#skClip)"/>`); lab(q.maxR + R, `Range ${q.maxR}"`, "fire"); }
-    if (q.spr) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.spr + R}" class="sk-rng sp ${cls}" clip-path="url(#skClip)"/>`); lab(q.spr + R, `Sprint ${q.spr}"`, "sp"); }
-    if (q.adv) { out.push(`<circle cx="${u.x}" cy="${u.y}" r="${q.adv + R}" class="sk-rng ${cls}" clip-path="url(#skClip)"/>`); lab(q.adv + R, `Advance ${q.adv}"`, ""); }
+    const q = skQ(u), bt = skBld(u) >= 0 ? g.ter[skBld(u)] : null, R = bt ? bt.h / 2 : skR(u), ring = (r, c) => bt ? `<path d="${skRRect(bt, r - R)}" class="sk-rng ${c}" clip-path="url(#skClip)"/>` : `<circle cx="${u.x}" cy="${u.y}" r="${r}" class="sk-rng ${c}" clip-path="url(#skClip)"/>`, stay = bt && u.bldR === g.round, lab = (r, t, c) => { let y = u.y - r - 0.25; if (y < 1.2) y = u.y + r + 1.4 <= SK_H - 0.3 ? u.y + r + 1.4 : 1.2 + labs.length * 1.6; labs.push(`<text x="${Math.max(5, Math.min(SK_W - 5, u.x)).toFixed(2)}" y="${y.toFixed(2)}" class="sk-rlbl ${c}">${t}</text>`); };
+    if (q.maxR) { out.push(ring(q.maxR + R, `fire ${cls}`)); lab(q.maxR + R, `Range ${q.maxR}"`, "fire"); }
+    if (q.spr && !stay) { out.push(ring(q.spr + R, `sp ${cls}`)); lab(q.spr + R, `Sprint ${q.spr}"`, "sp"); }
+    if (q.adv && !stay) { out.push(ring(q.adv + R, cls)); lab(q.adv + R, `Advance ${q.adv}"`, ""); }
   };
   const labs = [];
   rngFor(sel, "");
@@ -4577,8 +4594,8 @@ function skSvg() {
     const isSel = SK.sel === u.id, isInfo = SK.info === u.id;
     out.push(`<g class="sk-u s${u.side} st-${st.s}${isSel ? " sel" : ""}${st.nor ? " nor" : ""}${q.fly ? " fly" : ""}">`);
     const gl = skGlyph(q), rot = u.side ? 180 : 0, pos = [];
-    if (n > 1 && !skExact(u)) out.push(`<circle cx="${u.x}" cy="${u.y}" r="${R.toFixed(2)}" class="sk-foot"/>`);
-    if (skBld(u) >= 0) { for (let i = 0; i < n; i++) { const rr = n <= 1 ? 0 : (R - br) * Math.sqrt((i + 0.5) / n), a = i * 2.39996; pos.push([(u.x + Math.cos(a) * rr).toFixed(2), (u.y + Math.sin(a) * rr).toFixed(2)]); } }
+    if (n > 1 && !skExact(u) && skBld(u) < 0) out.push(`<circle cx="${u.x}" cy="${u.y}" r="${R.toFixed(2)}" class="sk-foot"/>`);
+    if (skBld(u) >= 0) skBldPos(g.ter[skBld(u)], n, br).forEach(b => pos.push([b.x.toFixed(2), b.y.toFixed(2)]));
     else skBasesAt(u, u.x, u.y).forEach(b => pos.push([b.x.toFixed(2), b.y.toFixed(2)]));
     pos.forEach(([x, y]) => out.push(`<circle cx="${(+x + br * .18).toFixed(2)}" cy="${(+y + br * .24).toFixed(2)}" r="${br}" class="sk-bsh"/>`));
     pos.forEach(([x, y]) => out.push(`<circle cx="${x}" cy="${y}" r="${br}" fill="${fc}" class="sk-base"/><circle cx="${x}" cy="${y}" r="${br}" class="sk-shine"/><use href="#${gl}" class="sk-gl" transform="translate(${x} ${y}) scale(${(br * .86).toFixed(3)}) rotate(${rot})"/>`));
@@ -4587,6 +4604,7 @@ function skSvg() {
     if (fe) { (u.bp0 || []).forEach((o, j) => { const b = pos[j]; if (b) out.push(`<circle cx="${o.x.toFixed(2)}" cy="${o.y.toFixed(2)}" r="${(q.d / 2).toFixed(2)}" class="sk-fstart"/><line x1="${o.x.toFixed(2)}" y1="${o.y.toFixed(2)}" x2="${b[0]}" y2="${b[1]}" class="sk-fline"/>`); }); pos.forEach(([x, y], j) => out.push(`<circle cx="${x}" cy="${y}" r="${(q.d / 2 + 0.2).toFixed(2)}" class="sk-pileb mv${SK.fe.pb === j ? " on" : ""}"/>`)); }
     else if (pz && g.pile[0] === u.id) {}
     else if (skExact(u) && skBld(u) < 0) pos.forEach(([x, y]) => out.push(`<circle cx="${x}" cy="${y}" r="${(q.d / 2 + 0.22).toFixed(2)}" class="sk-halo k${rings[0] ? rings[0][0] : "N"}"/>`));
+    else if (skBld(u) >= 0) rings.forEach((t, i) => out.push(`<path d="${skRRect(g.ter[skBld(u)], 0.3 + i * 0.42)}" class="sk-halo k${t ? t[0] : "N"}"/>`));
     else rings.forEach((t, i) => out.push(`<circle cx="${u.x}" cy="${u.y}" r="${(R + 0.3 + i * 0.42).toFixed(2)}" class="sk-halo k${t ? t[0] : "N"}"/>`));
     const exd = skExact(u) && skBld(u) < 0, hr = q.d / 2 + 0.22, bb = exd ? [Math.min(...pos.map(p => +p[0])) - hr, Math.min(...pos.map(p => +p[1])) - hr, Math.max(...pos.map(p => +p[0])) + hr, Math.max(...pos.map(p => +p[1])) + hr] : null;
     if (isSel && exd) {
@@ -4595,6 +4613,7 @@ function skSvg() {
       const r = hr + 0.3, L = Math.max(dm, 1e-6), nx = -(p2[1] - p1[1]) / L * r, ny = (p2[0] - p1[0]) / L * r, P = (x, y) => `${(+x).toFixed(2)} ${(+y).toFixed(2)}`;
       out.push(`<path d="M${P(+p1[0] + nx, +p1[1] + ny)}L${P(+p2[0] + nx, +p2[1] + ny)}A${r.toFixed(2)} ${r.toFixed(2)} 0 0 0 ${P(+p2[0] - nx, +p2[1] - ny)}L${P(+p1[0] - nx, +p1[1] - ny)}A${r.toFixed(2)} ${r.toFixed(2)} 0 0 0 ${P(+p1[0] + nx, +p1[1] + ny)}Z" class="sk-selr"/>`);
     }
+    else if (isSel && skBld(u) >= 0) out.push(`<path d="${skRRect(g.ter[skBld(u)], 0.3 + rings.length * 0.42)}" class="sk-selr"/>`);
     else if (isSel) out.push(`<circle cx="${u.x}" cy="${u.y}" r="${(R + 0.3 + rings.length * 0.42).toFixed(2)}" class="sk-selr"/>`);
     const f = 0.82;
     const sub = st.t.filter(t => t !== "?").map(t => t === "C1" ? "C-" : t).join("") + (u.pin ? "P" : "") + (skHov(u) ? "H" : "");
@@ -5076,7 +5095,7 @@ function skClick(ev) {
   if (a === "bomoff") { SK.bombAim = null; SK.pv = null; skRender(); return; }
   if (a === "bompt" && SK.pv && SK.pv.bombPt && sel && skBombOK(sel)) { const id = sel.id, x = SK.pv.x, y = SK.pv.y; SK.pv = null; SK.bombAim = null; skRun(() => skBombPt(skUnit(id), x, y)); return; }
   if (a === "unpv") { SK.pv = null; skRender(); return; }
-  if (a === "consolgo" && SK.pv && SK.pv.ok) { const cu = skUnit(g.consol[0]); skLog(SK.pv.enter != null ? `${cu.lbl} consolidates into the building.` : `${cu.lbl} consolidates ${SK.pv.d.toFixed(1)}".`, 0); cu.x = SK.pv.x; cu.y = SK.pv.y; }
+  if (a === "consolgo" && SK.pv && SK.pv.ok) { const cu = skUnit(g.consol[0]); skLog(SK.pv.enter != null ? `${cu.lbl} consolidates into the building.` : `${cu.lbl} consolidates ${SK.pv.d.toFixed(1)}".`, 0); cu.x = SK.pv.x; cu.y = SK.pv.y; if (SK.pv.enter != null) cu.bldR = g.round; }
   if (a === "pileauto") { skPileAutoBtn(); return; }
   if (a === "pilereset") { skPileReset(); return; }
   if (a === "pilego") { skPileDone(); return; }

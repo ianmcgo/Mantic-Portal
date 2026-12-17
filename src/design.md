@@ -585,3 +585,13 @@
 - skDragEnd(drop): removes the overlay, sets SK.dragT so the click is ignored, sets SK.sel and SK.pv (plus building-assault ba like a tap) and renders; the normal confirm popup follows.
 - SK_PLANNED empty shows "Nothing planned right now."
 - Test: /tmp/sk15/drag.js (desktop and phone).
+
+## v1.94 Buildings (Chapter 10 check)
+- skBldPos(t, n, br): grid of base positions inside the building rect (squeezes and overlaps if they don't fit; rulebook puts extras off table, we keep them on the roof visually).
+- skRRect(t, r): rounded-rect path offset r from a rect. Used for range/move rings, status halos and selection ring of an occupant (rngFor ring(), R = t.h/2 so labels sit above the rect). Move rings hidden when u.bldR === round.
+- skEnterCheck: every base must reach: max over bases rectD(t, base)+r. Also refuses entering another building in the round it entered one.
+- skMoveCheck leaving: d = max over new bases rectD(old building, base)+r (guess: base starts touching the inside edge).
+- skLOS3 (any side in a building) now samples 9 points of the building (corners, edge mids, centre) or the unit's real bases, best line per target point; vis 0..3 by fraction seen; cover always when the target is in a building. Now cached through skLOS.
+- Consolidating into a building sets bldR (player consolgo and skAIConsol).
+- Card AR shows +1 and HT shows 6 with a "bldg" tag (sk-bldst).
+- Test: /tmp/sk16/b1.js, b2.js.
