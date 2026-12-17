@@ -235,6 +235,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.93: Play AI drag to move. See src/design.md "v1.93 Drag to move".
 - v1.94: Play AI buildings per Chapter 10. See src/design.md "v1.94 Buildings".
 - v1.95: Play AI blocked move areas. See src/design.md "v1.95 Move areas".
+- v1.96: Play AI line-of-sight fire area. See src/design.md "v1.96 Fire area".
 
 ## Game switcher
 

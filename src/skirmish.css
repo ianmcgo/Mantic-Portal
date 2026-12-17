@@ -367,3 +367,5 @@ body.sk-on{overflow:hidden}
 .sk-dragt{text-anchor:middle;font-weight:700;paint-order:stroke;stroke:#000;stroke-width:.18;pointer-events:none}.sk-dragt.ok{fill:#7de38f}.sk-dragt.bad{fill:#ff8a7a}
 #skDragG{pointer-events:none}
 .sk-bldst{font-style:normal;font-size:.6em;margin-left:2px;opacity:.75;color:#e8c46a}
+.sk-fira{fill:rgba(224,166,58,.15);stroke:none}.sk-fira.inf{fill:rgba(224,166,58,.05)}
+.sk-firl{fill:none;stroke:#e0a63a;stroke-width:.14;stroke-linecap:round}.sk-firl.inf{stroke-opacity:.6}
