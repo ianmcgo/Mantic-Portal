@@ -570,3 +570,11 @@
 - skBaseRemove picks, among eligible bases farthest-first, the first whose removal keeps coherency.
 - skDoMove: a "free" unit out of coherency regroups to Group as it moves.
 - Tests: /tmp/sk15/coh.js, maxb.js.
+
+## v1.92 Free placement and Surrender
+- Formation button "✥ Free" (u.fm "free"); Turn hidden for free. skFreeStart(u) sets SK.fe {id, dep, s0, pb}, zooms (skFreeZoom, SK.feV0 restore). Move phase stores bp0 as start bases.
+- skFreeTap: tap base picks it (SK.fe.pb), tap ground moves picked base or shifts whole unit. skFreeTry checks overlaps, skMoveCheck (deploy zone or per-base move), skPathBlk from bp0. Invalid gives a toast.
+- skFreeDone: coherency (skCoh) plus skMoveCheck; deploy calls skPlaced; move restores u.x/y to s0 then skRun(skDoMove(u,tx,ty,{d})). Popup via skFloatSpec edge:1 (Cancel fex, Place/Move fego). Rendering: .sk-fstart start circles, .sk-fline paths, pileb rings. Range rings hidden while SK.fe.
+- Guesses: Free mode can't enter buildings directly (use normal move); coherency only checked at Done.
+- Surrender: Settings "🏳 Surrender" (msurr) when phase not over, confirm float (surrno/surryes). skSurrender sets g.surr=0, phase over, log line; skWinner returns 1 when g.surr===0.
+- Tests: /tmp/sk15/free.js (desktop), free2.js (phone).
