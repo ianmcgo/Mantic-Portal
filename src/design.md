@@ -607,3 +607,8 @@
 - skFireArea(u): 144 wedges, 0.5" steps out to q.maxR (from footprint edge; from the building rect for occupants). A point is visible if skLine from any source point (unit bases, or 9 points of its building) to the point gives < 2, with target height 2 (guess: infantry). Visible runs per wedge become annular-sector polygons (fill path .sk-fira) plus outer/inner edge segments (.sk-firl). Cached in SK.faC by unit, terV and unit-position signature.
 - Returns null (full dashed circle) when the longest weapon is Indirect. Label adds "(line of sight)" when anything is hidden.
 - Legend row updated. SK_PLANNED empty.
+
+## v1.97 Fire area from the rulebook
+- Rulebook (Overwatch, Blast Weapons / Place First Template): Indirect fire ignores LOS but only with an Overwatch token in the Overwatch Phase. skFireArea returns null (full circle) for indOnly longest weapons, or ind with an O token; cache key includes tokens.
+- Rulebook (Terrain Height): man-sized unit = Height 2, vehicles 3, medium building 6. So the Height 2 target in skFireArea is the rulebook's infantry, not a guess. LOS block rule (height >= both) and 3-level elevation match skLine.
+- Leaving a building: rulebook Moving Units "no part of any base has moved more than the maximum" plus Buildings "footprint of the building as the footprint of the unit" gives rectD(base)+r, as coded in v1.94.
