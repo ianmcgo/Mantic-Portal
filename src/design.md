@@ -602,3 +602,8 @@
 - Cached in SK.maC by unit, mx, round, terV, unit-position signature and building flags. rngFor draws a path (class sk-rng, sp for Sprint) and puts the label at the top point; falls back to circles if null.
 - Legend rows updated.
 - Test: /tmp/sk16/m1.js, m2.js.
+
+## v1.96 Fire area
+- skFireArea(u): 144 wedges, 0.5" steps out to q.maxR (from footprint edge; from the building rect for occupants). A point is visible if skLine from any source point (unit bases, or 9 points of its building) to the point gives < 2, with target height 2 (guess: infantry). Visible runs per wedge become annular-sector polygons (fill path .sk-fira) plus outer/inner edge segments (.sk-firl). Cached in SK.faC by unit, terV and unit-position signature.
+- Returns null (full dashed circle) when the longest weapon is Indirect. Label adds "(line of sight)" when anything is hidden.
+- Legend row updated. SK_PLANNED empty.
