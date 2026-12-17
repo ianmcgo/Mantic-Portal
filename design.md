@@ -237,6 +237,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.95: Play AI blocked move areas. See src/design.md "v1.95 Move areas".
 - v1.96: Play AI line-of-sight fire area. See src/design.md "v1.96 Fire area".
 - v1.97: Fire area Indirect rule from rulebook. See src/design.md "v1.97".
+- v1.98: Continuous solid move/fire outlines. See src/design.md "v1.98".
 
 ## Game switcher
 
