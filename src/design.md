@@ -616,3 +616,8 @@
 ## v1.98 Continuous outlines
 - Ian: no broken/dashed lines; one continuous outline warped by obstructions. skFireArea now builds one polygon from 240 rays: radius = first point that is out of range or not visible (visibility polygon; ground visible again behind a shadow is not shown). fill and line are the same path.
 - skMoveArea uses 180 rays. CSS: .sk-rng.sp solid pale blue, .sk-rng.fire solid gold with light fill (Indirect full circle). Legend text updated.
+
+## v1.99 Chapter 5 per-base shooting check
+- Verified (test /tmp/sk16/pb.js): skPlan per weapon counts firing bases (skFireB: base with a visible target base in range), eligible target bases (skEligB union over weapons), and skShoot removes only from those (skRemove el). Rulebook 7. Remove Casualties: union over all weapons is correct.
+- Fixed: reaction fire (Movement Phase "Assaulting a Unit on Overwatch" says resolve the Overwatch fire as normal) used vis 3, no range check and all bases. Now uses skLOS/pb and the range check; Blast and min-range weapons still excluded.
+- skLOSB no longer short-cuts when footprints touch (all distances 0, all visible); it computes real per-base pairs.
