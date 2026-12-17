@@ -500,6 +500,36 @@ function skBld(u) {
   u._bx = u.x; u._by = u.y; u._bv = tv; u._bi = i;
   return i;
 }
+function skMoveArea(u, mx) {
+  const g = SK.g;
+  if (!g || u.x < 0 || skHeld(u)) return null;
+  const sig = g.units.reduce((s2, e, i) => skAlive(e) && e.x >= 0 ? s2 + (e.x * 31.7 + e.y * 17.3 + e.bases * 7.1 + (e.fa || 0) * 3.3 + (e.fm ? e.fm.length : 0) + (e.eng.length ? 5 : 0)) * (i + 1) : s2, 0);
+  const key = `${u.id}|${mx}|${g.round}|${g.terV || 0}|${sig.toFixed(3)}|${u.bldR}|${u.bldOR}|${u.bldOut}`;
+  if (!SK.maC || SK.maC.size > 60) SK.maC = new Map();
+  if (SK.maC.has(key)) return SK.maC.get(key);
+  const bi = skBld(u), t = bi >= 0 ? g.ter[bi] : null, R = bi >= 0 ? skR0(u) : skR(u), N = 120, st = 0.25, out = [];
+  const stop = /Too far|Blocked|passes within|Off the table|can't leave|Can't enter and leave/;
+  let cut = false;
+  for (let i = 0; i < N; i++) {
+    const a = i / N * Math.PI * 2, cx = Math.cos(a), cy = Math.sin(a);
+    let d0 = 0;
+    if (t) { while (d0 < 60 && skIn(u.x + cx * d0, u.y + cy * d0, t, 0)) d0 += st; }
+    let reach = d0, ok = false;
+    for (let d = d0 + st; d <= d0 + mx + R + 0.01; d += st) {
+      const c = skMoveCheck(u, u.x + cx * d, u.y + cy * d, {max: mx, dcap: true});
+      if (c.ok) { reach = d; ok = true; continue; }
+      if (stop.test(c.why || "") && !(t && skIn(u.x + cx * d, u.y + cy * d, t, R * 0.9 + 0.3) && /Blocked by a building/.test(c.why))) break;
+      reach = d;
+    }
+    const full = d0 + mx;
+    if (reach < full - 0.4) cut = true;
+    const rr = t && reach <= d0 ? d0 : reach + R;
+    out.push({x: u.x + cx * rr, y: u.y + cy * rr});
+  }
+  out.cut = cut;
+  SK.maC.set(key, out);
+  return out;
+}
 function skBldPos(t, n, br) {
   let s = br * 2 + 0.08, cols = Math.max(1, Math.floor((t.w - 0.1) / s)), rows = Math.max(1, Math.floor((t.h - 0.1) / s));
   if (cols * rows < n) { cols = Math.max(1, Math.round(Math.sqrt(n * t.w / t.h))); rows = Math.ceil(n / cols); s = Math.min((t.w - br * 2 - 0.1) / Math.max(1, cols - 1), (t.h - br * 2 - 0.1) / Math.max(1, rows - 1)); }
@@ -3774,6 +3804,7 @@ function skDragEnd(svg, drop) {
 }
 
 const SK_UPDATES = [
+  ["1.95", "17 Dec 2026", "Advance and Sprint areas now show where the unit can really go. The outline stops short where a building, impassable terrain, the table edge or an enemy unit (the 1\" rule) blocks the move, and the Sprint area shrinks to the Advance distance past difficult terrain. A unit in a building shows its areas from the building's edges, and none at all in the round it entered."],
   ["1.94", "17 Dec 2026", "Buildings checked against Chapter 10. A unit in a building now has all its bases drawn inside it, and its range, move and selection rings are measured from the building's edges. Line of sight is checked from any point of the building, so all bases see out and can be seen. To enter, every base must be able to reach the building. Moves out of a building are measured from its edge. A unit can't enter and leave in the same round, including after consolidating into a building. The unit card shows Height 6 and +1 Armour while in a building."],
   ["1.93", "17 Dec 2026", "Drag to move: in the Movement phase, press on one of your units and drag it. A ghost of its bases follows your finger or mouse with the distance shown live (green when the move is allowed, red with the reason when it isn't). Let go and the usual confirm popup appears. Drag onto an enemy unit to plan an assault. Tapping still works as before, and dragging empty ground still pans the zoomed map."],
   ["1.92", "17 Dec 2026", "Free formation: pick ✥ Free on a unit to place each base yourself, when deploying and when moving. Tap a base, then tap where it goes; tap open ground to shift the whole unit. Done checks coherency and each base's move distance. Surrender is in the Settings menu: it asks to confirm, then ends the match as an AI win."],
@@ -3818,7 +3849,6 @@ const SK_UPDATES = [
   ["1.47", "14 Dec 2026", "Play against the AI: first version with a basic AI."]
 ];
 const SK_PLANNED = [
-  "Advance and Sprint areas that stop at terrain, buildings and units instead of full circles.",
   "Fire range area that leaves out ground hidden by terrain or taller units."
 ];
 
@@ -3845,7 +3875,7 @@ function skLegendHtml() {
 ${sec("Sides", [row(sw(`<rect x="-1.6" y="-1.6" width="3.2" height="3.2" class="sk-z0"/>`), "Blue", "is you: your units, your deployment zone (dashed outline), your moves and shots."), row(sw(`<rect x="-1.6" y="-1.6" width="3.2" height="3.2" class="sk-z1"/>`), "Red", "is the AI: its units, deployment zone, moves and shots.")])}
 ${sec("Units", [row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kN"/><circle cx="1.2" cy="-1.2" r=".7" class="sk-bcnt"/><text x="1.2" y="-.92" class="sk-bcntt" style="font-size:.85px">6</text>`), "Round token", "= one unit. The small number is how many bases it has left; the tag under it shows its short name and its order letter."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.75" class="sk-selr"/>`), "White ring", "= the unit you have selected."), row(sw(`<text x="0" y=".7" class="sk-legtx sk-pin">P</text>`), "P", "next to a name = Pinned.")])}
 ${sec("Order rings (outline colour)", [row(ring("S"), "Orange-gold", "= Sprint (S)."), row(ring("A"), "Light blue", "= Advance (A)."), row(ring("O"), "Purple", "= Overwatch (O)."), row(ring("C"), "Orange", "= Combat (C)."), row(ring("N"), "Grey", "= no order left this round."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kA" stroke-width=".5"/>`), "Thick pulsing ring", "= this unit can act now."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kO" stroke-dasharray=".5 .35"/>`), "Dashed ring", "= can act now but has no target in range and sight (it is skipped for you), or the unit is an aircraft.")])}
-${sec("Move and fire marks", [row(circ("sk-rng"), "Solid circle", "= Advance range of the selected unit."), row(circ("sk-rng sp"), "Dashed circle", "= Sprint range."), row(circ("sk-rng fire"), "Gold dashed circle", "= longest weapon range."), row(sw(`<circle r="1.3" class="sk-ghost ok"/>`), "Green / red outline", "= where the unit would go: green is allowed, red is not (the reason is shown)."), row(ln("sk-aim"), "Gold dashed line", "= the target you are aiming at."), row(sw(`<circle r="1" class="sk-base s0"/><circle r="1.4" class="sk-tgtb ok"/>`), "Green ring on a target base", "= that base is in sight and range and can be hit."), row(sw(`<circle r="1" class="sk-base s0"/><circle r="1.4" class="sk-tgtb no"/>`), "Red dashed ring", "= that base is out of sight or range and can't be removed."), row(ln("sk-fxm s1"), "Dashed blue or red line", "= the last move (blue yours, red the AI's)."), row(ln("sk-fxs s0"), "Solid line", "= the last shot."), row(sw(`<circle r="1.3" class="sk-tpl"/>`), "Orange circle", "= a Blast or Bombardment template."), row(ln("sk-edge"), "Thick blue dashes", "= the table edge your Reserves can arrive from.")])}
+${sec("Move and fire marks", [row(circ("sk-rng"), "Solid outline", "= where the selected unit can Advance. It stops short where terrain, buildings or units block the move."), row(circ("sk-rng sp"), "Dashed outline", "= where it can Sprint, cut short the same way."), row(circ("sk-rng fire"), "Gold dashed circle", "= longest weapon range."), row(sw(`<circle r="1.3" class="sk-ghost ok"/>`), "Green / red outline", "= where the unit would go: green is allowed, red is not (the reason is shown)."), row(ln("sk-aim"), "Gold dashed line", "= the target you are aiming at."), row(sw(`<circle r="1" class="sk-base s0"/><circle r="1.4" class="sk-tgtb ok"/>`), "Green ring on a target base", "= that base is in sight and range and can be hit."), row(sw(`<circle r="1" class="sk-base s0"/><circle r="1.4" class="sk-tgtb no"/>`), "Red dashed ring", "= that base is out of sight or range and can't be removed."), row(ln("sk-fxm s1"), "Dashed blue or red line", "= the last move (blue yours, red the AI's)."), row(ln("sk-fxs s0"), "Solid line", "= the last shot."), row(sw(`<circle r="1.3" class="sk-tpl"/>`), "Orange circle", "= a Blast or Bombardment template."), row(ln("sk-edge"), "Thick blue dashes", "= the table edge your Reserves can arrive from.")])}
 ${sec("Objectives", [row(obj(""), "Hex marker with a number", "= an objective. The dashed circle around it is its 3\" control range."), row(obj("c0"), "Blue", "= you control it."), row(obj("c1"), "Red", "= the AI controls it."), row(obj("dyn"), "Green, with D", "= a Dynamic objective that is active and scores."), row(obj("off"), "Faded, D off", "= a Dynamic objective that is not active.")])}
 ${sec("Terrain", [row(ter("sk-wood"), "Woods", "= cover; difficult ground except for infantry; sight is blocked past 2\" of wood."), row(ter("sk-ruin", `<path d="M-1.6 -.2h1.4v-1M1.6 .5h-1v.7" class="sk-wall"/>`), "Ruins", "= cover for most units; difficult ground except for infantry and walkers."), row(ter("sk-crater"), "Craters", "= cover except for vehicles; difficult ground for bikes and vehicles; they do not block sight."), row(ter("sk-block", `<path d="M-1.6 -1.2L1.6 1.2M1.6 -1.2L-1.6 1.2" class="sk-blockx"/>`), "Building", "= impassable except by entering it; cover for the unit inside. Cap is how many bases fit inside.")])}
 </div></div></div>`;
@@ -4549,8 +4579,9 @@ function skSvg() {
     if (!u || !skAlive(u) || u.x < 0 || g.phase === "deploy" || g.step === "pile" || SK.fe) return;
     const q = skQ(u), bt = skBld(u) >= 0 ? g.ter[skBld(u)] : null, R = bt ? bt.h / 2 : skR(u), ring = (r, c) => bt ? `<path d="${skRRect(bt, r - R)}" class="sk-rng ${c}" clip-path="url(#skClip)"/>` : `<circle cx="${u.x}" cy="${u.y}" r="${r}" class="sk-rng ${c}" clip-path="url(#skClip)"/>`, stay = bt && u.bldR === g.round, lab = (r, t, c) => { let y = u.y - r - 0.25; if (y < 1.2) y = u.y + r + 1.4 <= SK_H - 0.3 ? u.y + r + 1.4 : 1.2 + labs.length * 1.6; labs.push(`<text x="${Math.max(5, Math.min(SK_W - 5, u.x)).toFixed(2)}" y="${y.toFixed(2)}" class="sk-rlbl ${c}">${t}</text>`); };
     if (q.maxR) { out.push(ring(q.maxR + R, `fire ${cls}`)); lab(q.maxR + R, `Range ${q.maxR}"`, "fire"); }
-    if (q.spr && !stay) { out.push(ring(q.spr + R, `sp ${cls}`)); lab(q.spr + R, `Sprint ${q.spr}"`, "sp"); }
-    if (q.adv && !stay) { out.push(ring(q.adv + R, cls)); lab(q.adv + R, `Advance ${q.adv}"`, ""); }
+    const area = (mx, c, t) => { const A = skMoveArea(u, mx); if (!A) { out.push(ring(mx + R, c)); lab(mx + R, t, c.split(" ")[0] === "sp" ? "sp" : ""); return; } out.push(`<path d="M${A.map(p => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join("L")}Z" class="sk-rng ${c}${A.cut ? " cut" : ""}" clip-path="url(#skClip)"/>`); const top = A.reduce((m, p) => p.y < m.y ? p : m, A[0]); let y = top.y - 0.25; if (y < 1.2) y = 1.2 + labs.length * 1.6; labs.push(`<text x="${Math.max(5, Math.min(SK_W - 5, top.x)).toFixed(2)}" y="${y.toFixed(2)}" class="sk-rlbl ${c.split(" ")[0] === "sp" ? "sp" : ""}">${t}</text>`); };
+    if (q.spr && !stay) area(q.spr, `sp ${cls}`, `Sprint ${q.spr}"`);
+    if (q.adv && !stay) area(q.adv, cls, `Advance ${q.adv}"`);
   };
   const labs = [];
   rngFor(sel, "");
