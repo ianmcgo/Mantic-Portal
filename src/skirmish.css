@@ -363,3 +363,6 @@ body.sk-on{overflow:hidden}
 .sk-tgtb{fill:none;stroke-width:.18;pointer-events:none}.sk-tgtb.ok{stroke:#7de38f}.sk-tgtb.no{stroke:#ff6a5a;stroke-dasharray:.3 .25;opacity:.8}
 .sk-pileb{fill:none;stroke:#ffd34d;stroke-width:.2;stroke-dasharray:.35 .25;pointer-events:none}.sk-pileb.in{stroke:#7de38f;stroke-dasharray:none;opacity:.75}.sk-pileb.mv{stroke:#ffd34d;stroke-dasharray:none;opacity:.7}.sk-pileb.on{stroke:#fff;stroke-width:.32;stroke-dasharray:none}
 .sk-fstart{fill:none;stroke:#fff;stroke-width:.1;stroke-dasharray:.2 .2;opacity:.55;pointer-events:none}.sk-fline{stroke:#fff;stroke-width:.08;stroke-dasharray:.25 .2;opacity:.5;pointer-events:none}
+.sk-dragb{fill:rgba(125,227,143,.18);stroke-width:.1}.sk-dragb.ok{stroke:#7de38f}.sk-dragb.bad{fill:rgba(255,106,90,.18);stroke:#ff6a5a}
+.sk-dragt{text-anchor:middle;font-weight:700;paint-order:stroke;stroke:#000;stroke-width:.18;pointer-events:none}.sk-dragt.ok{fill:#7de38f}.sk-dragt.bad{fill:#ff8a7a}
+#skDragG{pointer-events:none}
