@@ -1010,7 +1010,6 @@ function skLOS(a, b, pa, pb) {
 function skLOSB(A, B) {
   const fd = skFootD(A, B), PA = skBasesAt(A, A.x, A.y), PB = skBasesAt(B, B.x, B.y), ha = skHt(A), hb = skHt(B);
   const covT = PB.map(q => skCoverTer(B, q.x, q.y));
-  if (fd <= 0.05) return {vis: 3, cover: false, d: 0, pb: {st: PA.map(() => PB.map(() => 0)), dd: PA.map(() => PB.map(() => 0)), covT: PB.map(() => false), nA: PA.length, nB: PB.length}};
   const st = [], dd = [];
   PA.forEach(p => {
     const rs = [], ds = [];
@@ -1189,7 +1188,7 @@ function skPlan(a, t, o = {}) {
   if (!o.reaction && a.eng.length) return {ok: false, why: "Engaged units can't shoot", lines: [], ev: 0};
   const tEng = t.eng.length > 0;
   if (tEng && !qt.sh && !o.reaction && !o.bombPt) return {ok: false, why: "Units engaged in an assault can't be shot", lines: [], ev: 0};
-  const los = o.reaction ? {vis: 3, cover: false, d: 0} : skLOS(a, t, o.pos, o.tpos);
+  const los = skLOS(a, t, o.pos, o.tpos);
   const dist = Math.max(0, los.d);
   const phase = o.phase || g.phase;
   const canInd = phase === "overwatch" && (a.tok.includes("O") || o.assumeO);
@@ -1202,7 +1201,7 @@ function skPlan(a, t, o = {}) {
   if (o.so === "nohcharger") ws = ws.map(w => /Noh/i.test(w.n) && !w.a ? Object.assign({}, w, {ap: w.ap + 1}) : w);
   if (o.so === "highvelocityammo" && qt.vws) ws = ws.map(w => w.a ? w : Object.assign({}, w, {ap: w.ap + 1}));
   if (o.so === "blazeaway") ws = ws.map(w => /Laser Rifle/i.test(w.n) && !w.a ? Object.assign({}, w, {mx: Math.floor(w.mx / 2), d: w.d + 1}) : w);
-  const pbm = !o.reaction && los.pb ? los.pb : null;
+  const pbm = los.pb ? los.pb : null;
   const tcov = (pbm ? skCovB(pbm, Math.max(0, ...ws.filter(w => !w.a && w.d > 0).map(w => w.mx)), 0) : los.cover) || skSt(t, "hunkerdown") || skSt(t, "inkmist"), tinB = skBld(o.tpos ? Object.assign({}, t, o.tpos) : t) >= 0;
   const htl = skHTL(a, o.pos), dc = skDC(a, t, o);
   const only = o.so === "bornoffire" || o.reaction || o.bomb ? null : o.only !== undefined ? o.only : a.pwl ? skPWIdx(a) : null;
@@ -1213,7 +1212,7 @@ function skPlan(a, t, o = {}) {
     if (rf && !/Hailstorm/i.test(w.n)) continue;
     if (o.reaction && (w.blast || w.mn)) continue;
     if (qt.fly && !qa.fly && w.mx <= 15) continue;
-    if (!o.reaction && (dist > w.mx + 0.001 || dist < w.mn)) continue;
+    if (dist > w.mx + 0.001 || dist < w.mn) continue;
     let ind = false;
     if (w.indOnly) { if (!canInd) continue; ind = true; }
     else if (w.ind && canInd && (los.vis === 0 || tcov)) ind = true;
@@ -1535,7 +1534,7 @@ function skShoot(a, t, o = {}) {
   }
   if (!o.reaction) g.lastT = {s: a.side, t: t.id, n: g.actN || 0};
   SK.rqSum = {t: `${a.lbl} ${o.reaction ? "fires Overwatch at" : "shoots"} ${t.lbl}`, s: `${removed} base${removed === 1 ? "" : "s"} removed${skAlive(t) ? "" : ", unit destroyed"}`};
-  skLog(`${a.lbl} ${o.reaction ? "fires Overwatch at" : "shoots"} ${t.lbl}${plan.inB ? " (in a building: In Cover, +1 Armour)" : plan.cov && !o.reaction ? " (in cover)" : ""}${plan.htl ? " (Hold the Line!: SH +1)" : ""}${plan.dc ? " (Deadly Crossfire: +1 to hit and damage)" : ""}. ${parts.join(". ")}.${tail}`, a.side);
+  skLog(`${a.lbl} ${o.reaction ? "fires Overwatch at" : "shoots"} ${t.lbl}${plan.inB ? " (in a building: In Cover, +1 Armour)" : plan.cov ? " (in cover)" : ""}${plan.htl ? " (Hold the Line!: SH +1)" : ""}${plan.dc ? " (Deadly Crossfire: +1 to hit and damage)" : ""}. ${parts.join(". ")}.${tail}`, a.side);
   g.fx = [{k: "shot", x1: a.x, y1: a.y, x2: t.x, y2: t.y, s: a.side}].concat(bTpl.map(c => ({k: "tpl", x: c.x, y: c.y})));
   skWipeCheck();
   return {fired: true, removed};
@@ -3838,6 +3837,7 @@ function skDragEnd(svg, drop) {
 }
 
 const SK_UPDATES = [
+  ["1.99", "17 Dec 2026", "Shooting checked against Chapter 5. Range and line of sight already went base by base in the Overwatch and Shooting Phases: only firing bases with a target base in range and in sight roll dice, and only target bases that some firing base can see and reach can be removed (for example, 3 bases hidden behind a building can't be removed). Fixed: Overwatch fire at an assaulting unit skipped these checks and used every base. It now uses the same base-by-base range and sight as any other shot, as the rulebook says. Bases in base contact are also checked one by one now."],
   ["1.98", "17 Dec 2026", "Move and fire areas are now one continuous solid outline each. The fire area bends in at the first thing that blocks line of sight in each direction, and the Advance and Sprint outlines bend around what blocks the move. Sprint is a paler blue line instead of a dashed one."],
   ["1.97", "17 Dec 2026", "Fire area checked against the rulebook. Indirect fire ignores line of sight but only with an Overwatch token in the Overwatch Phase, so a unit with an Indirect weapon now shows the full circle only when it has an Overwatch token (Indirect (only) weapons always do). Otherwise it shows the line-of-sight area. The area is worked out for a Height 2 target, which the rulebook gives as man-sized."],
   ["1.96", "17 Dec 2026", "The fire range is now a shaded area instead of a full circle. It leaves out ground the unit can't see because of terrain or taller units (worked out for an infantry-sized, Height 2 target), so you can see at a glance where it can shoot. A unit in a building sees from the whole building at Height 6, so it looks over most terrain. Units whose longest weapon is Indirect keep the full circle, because they can fire without line of sight."],
