@@ -232,6 +232,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.90: Play AI difficulty Easy/Normal/Hard (mistake rates). See src/design.md "v1.90 AI difficulty".
 - v1.91: Play AI coherency and terrain on charges and pile-in. See src/design.md "v1.91 Coherency".
 - v1.92: Play AI free base placement and Surrender. See src/design.md "v1.92 Free placement and Surrender".
+- v1.93: Play AI drag to move. See src/design.md "v1.93 Drag to move".
 
 ## Game switcher
 

@@ -578,3 +578,10 @@
 - Guesses: Free mode can't enter buildings directly (use normal move); coherency only checked at Done.
 - Surrender: Settings "🏳 Surrender" (msurr) when phase not over, confirm float (surrno/surryes). skSurrender sets g.surr=0, phase over, log line; skWinner returns 1 when g.surr===0.
 - Tests: /tmp/sk15/free.js (desktop), free2.js (phone).
+
+## v1.93 Drag to move
+- skZoomBind pointerdown: skDragUnit(ev) returns an own eligible unit under the pointer (move phase, my turn, no step, no SK.fe/meas/run/menu, not held, not teleporting, actU respected). Then SK.drag {id, pid, x, y, moved, pv} with pointer capture, no pan. A second pointer cancels it.
+- skDragMove: after 7px, pv = skMovePV(u, enemy hit or null, p); draws #skDragG straight into the live svg (no skRender while dragging): path line, ghost bases (.sk-dragb), footprint ghost, label "d / max" (.sk-dragt), red reason line when not ok. Font size 15 screen px via getScreenCTM. Label goes below the ghost when moving down, above when moving up.
+- skDragEnd(drop): removes the overlay, sets SK.dragT so the click is ignored, sets SK.sel and SK.pv (plus building-assault ba like a tap) and renders; the normal confirm popup follows.
+- SK_PLANNED empty shows "Nothing planned right now."
+- Test: /tmp/sk15/drag.js (desktop and phone).

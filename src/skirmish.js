@@ -3684,12 +3684,17 @@ function skZoomBind(svg) {
   svg.addEventListener("wheel", ev => { ev.preventDefault(); skZoomAt(ev.clientX, ev.clientY, Math.exp(-Math.max(-120, Math.min(120, ev.deltaY)) * 0.0022)); }, {passive: false});
   svg.addEventListener("pointerdown", ev => {
     pts.set(ev.pointerId, {x: ev.clientX, y: ev.clientY});
-    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a.x - b.x, a.y - b.y) || 1}; pan = null; }
-    else if (pts.size === 1) pan = {x: ev.clientX, y: ev.clientY, moved: false};
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a.x - b.x, a.y - b.y) || 1}; pan = null; skDragEnd(svg, false); }
+    else if (pts.size === 1) {
+      const du = skDragUnit(ev);
+      if (du) { SK.drag = {id: du.id, pid: ev.pointerId, x: ev.clientX, y: ev.clientY, moved: false, pv: null}; pan = null; try { svg.setPointerCapture(ev.pointerId); } catch (e) {} }
+      else pan = {x: ev.clientX, y: ev.clientY, moved: false};
+    }
   });
   svg.addEventListener("pointermove", ev => {
     if (!pts.has(ev.pointerId)) return;
     pts.set(ev.pointerId, {x: ev.clientX, y: ev.clientY});
+    if (SK.drag && SK.drag.pid === ev.pointerId && !pinch) { skDragMove(svg, ev); return; }
     if (pinch && pts.size >= 2) {
       const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
       skZoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, d / pinch.d);
@@ -3707,13 +3712,56 @@ function skZoomBind(svg) {
       skApplyView();
     }
   });
-  const up = ev => { pts.delete(ev.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null; };
+  const up = ev => { if (SK.drag && SK.drag.pid === ev.pointerId) skDragEnd(svg, ev.type === "pointerup"); pts.delete(ev.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null; };
   svg.addEventListener("pointerup", up);
   svg.addEventListener("pointercancel", up);
-  svg.addEventListener("pointerleave", up);
+  svg.addEventListener("pointerleave", ev => { if (!SK.drag) up(ev); });
+}
+
+function skDragUnit(ev) {
+  const g = SK.g;
+  if (!g || SK.fe || SK.meas || SK.run || SK.menu || g.turn !== 0 || g.step || g.phase !== "move") return null;
+  const hit = skHit(skPt(ev));
+  if (!hit || hit.side !== 0 || !skElig(0).includes(hit) || skHeld(hit) || SK.tele === hit.id) return null;
+  if (g.actU && g.actU !== hit.id) return null;
+  return hit;
+}
+
+function skDragMove(svg, ev) {
+  const D = SK.drag, u = skUnit(D.id);
+  if (!u) { SK.drag = null; return; }
+  if (!D.moved && Math.hypot(ev.clientX - D.x, ev.clientY - D.y) < 7) return;
+  D.moved = true; SK.dragT = Date.now();
+  const p = skPt(ev), h = skHit(p);
+  const pv = skMovePV(u, h && h.side !== u.side ? h : null, p);
+  D.pv = pv;
+  let G = svg.querySelector("#skDragG");
+  if (!G) { G = document.createElementNS("http://www.w3.org/2000/svg", "g"); G.id = "skDragG"; svg.appendChild(G); }
+  const d = pv.d != null ? pv.d : Math.hypot(pv.x - u.x, pv.y - u.y), ok = pv.ok ? "ok" : "bad";
+  const m = svg.getScreenCTM(), fs = Math.max(0.5, Math.min(2.2, 15 / ((m && m.a) || 20)));
+  const B = pv.assault ? [] : skBasesAt(u, pv.x, pv.y);
+  const lim = pv.max != null ? ` / ${pv.max}"` : "";
+  const lab = pv.assault && pv.ok ? `Assault ${skUnit(pv.assault).lbl}: ${d.toFixed(1)}"` : `${d.toFixed(1)}"${lim}`;
+  const dn = pv.y >= u.y, ly = dn ? pv.y + skR(u) + fs * (pv.ok ? 1.1 : 2.1) : pv.y - skR(u) - fs * 0.6;
+  G.innerHTML = `<line x1="${u.x}" y1="${u.y}" x2="${pv.x}" y2="${pv.y}" class="sk-pvl ${ok}"/>${B.map(b => `<circle cx="${b.x}" cy="${b.y}" r="${b.r}" class="sk-dragb ${ok}"/>`).join("")}<circle cx="${pv.x}" cy="${pv.y}" r="${skR(u)}" class="sk-ghost ${ok}"/><text x="${pv.x}" y="${ly}" font-size="${fs}" class="sk-dragt ${ok}">${esc(lab)}</text>${pv.ok ? "" : `<text x="${pv.x}" y="${ly - fs * 1.1}" font-size="${fs * 0.7}" class="sk-dragt bad">${esc(pv.why || "")}</text>`}`;
+}
+
+function skDragEnd(svg, drop) {
+  const D = SK.drag;
+  SK.drag = null;
+  const G = svg.querySelector("#skDragG");
+  if (G) G.remove();
+  if (!D || !D.moved) return;
+  SK.dragT = Date.now();
+  if (!drop || !D.pv) return;
+  if (SK.fmP && SK.fmP.id !== D.id) skFormRevert();
+  SK.sel = D.id; SK.info = null; SK.pv = D.pv;
+  if (D.pv.x != null && !D.pv.assault) { const g = SK.g, tapB = g.ter.findIndex(t => t.t === "block" && skIn(D.pv.x, D.pv.y, t)), u = skUnit(D.id); if (tapB >= 0 && skDemAL(u).length && !skBldOcc(tapB)) SK.pv.ba = skBldAslCheck(u, tapB); }
+  skRender();
 }
 
 const SK_UPDATES = [
+  ["1.93", "17 Dec 2026", "Drag to move: in the Movement phase, press on one of your units and drag it. A ghost of its bases follows your finger or mouse with the distance shown live (green when the move is allowed, red with the reason when it isn't). Let go and the usual confirm popup appears. Drag onto an enemy unit to plan an assault. Tapping still works as before, and dragging empty ground still pans the zoomed map."],
   ["1.92", "17 Dec 2026", "Free formation: pick ✥ Free on a unit to place each base yourself, when deploying and when moving. Tap a base, then tap where it goes; tap open ground to shift the whole unit. Done checks coherency and each base's move distance. Surrender is in the Settings menu: it asks to confirm, then ends the match as an AI win."],
   ["1.91", "16 Dec 2026", "Coherency from the rulebook: every base within 1\" of another base in one unbroken chain (3\" for Fliers) and all bases within 6\" of each other. Charges and pile-ins keep units in coherency, casualties are taken so the unit stays in coherency where possible, long Lines and Columns fold into extra ranks to stay within 6\", and a unit left out of coherency regroups the next time it moves. Done warns you if your placed bases break coherency. Bases charging or piling in can't pass through impassable terrain, and a charging base whose path crosses difficult terrain only reaches its Advance distance."],
   ["1.90", "16 Dec 2026", "AI difficulty on the setup screen: Easy (simple plans, makes mistakes often), Normal (makes a mistake now and then) and Hard (rarely makes mistakes, never perfect). Mistakes are things like a worse move, a weaker target, the wrong order token, a missed charge or a forgotten Strategic Order. The win-rate simulator uses the same setting."],
@@ -3755,13 +3803,11 @@ const SK_UPDATES = [
   ["1.49-1.51", "14 Dec 2026", "Deploy from off the table, order tokens on the map, Initiative dice, roster, range circles, measure tool, separate Shooting and Close Combat Phases."],
   ["1.47", "14 Dec 2026", "Play against the AI: first version with a basic AI."]
 ];
-const SK_PLANNED = [
-  "Drag to move: press on your unit and drag, with the distance shown live."
-];
+const SK_PLANNED = [];
 
 function skMenuHtml() {
   const g = SK.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen;
-  if (SK.menu === "updates") return `<div class="sk-menu wide" role="menu"><button class="sk-mi" data-sk="menuback">‹ Settings</button><h4>Updates</h4><div class="sk-upd"><b>Coming next</b><ul>${SK_PLANNED.map(t => `<li>${esc(t)}</li>`).join("")}</ul><b>Recent changes</b><ul>${SK_UPDATES.map(u => `<li><span class="sk-uv">v${esc(u[0])}</span> <small>${esc(u[1])}</small><br>${esc(u[2])}</li>`).join("")}</ul></div></div>`;
+  if (SK.menu === "updates") return `<div class="sk-menu wide" role="menu"><button class="sk-mi" data-sk="menuback">‹ Settings</button><h4>Updates</h4><div class="sk-upd"><b>Coming next</b><ul>${SK_PLANNED.length ? SK_PLANNED.map(t => `<li>${esc(t)}</li>`).join("") : "<li>Nothing planned right now.</li>"}</ul><b>Recent changes</b><ul>${SK_UPDATES.map(u => `<li><span class="sk-uv">v${esc(u[0])}</span> <small>${esc(u[1])}</small><br>${esc(u[2])}</li>`).join("")}</ul></div></div>`;
   const ck = (k, on, t) => `<label class="sk-mck"><input type="checkbox" data-sk="${k}" ${on ? "checked" : ""}><span>${t}</span></label>`;
   return `<div class="sk-menu" role="menu">${canFs ? `<button class="sk-mi" role="menuitem" data-sk="fs">${fs ? "⤡ Exit full screen" : "⛶ Full screen"}</button>` : ""}<button class="sk-mi" role="menuitem" data-sk="msave">💾 Save match</button><button class="sk-mi" role="menuitem" data-sk="mload">📂 Load match</button>
     <div class="sk-msec">Options</div>${ck("mixed", g.mixed, "Rulebook Combat Phase: shooting and assaults in one phase, in any order <small>(off = your order, Shooting then Close Combat)</small>")}${ck("fast", g.fast, "Fast AI turns")}${ck("show0", (g.show || [1, 1])[0], "Show 3D dice for my rolls")}${ck("show1", (g.show || [1, 1])[1], "Show 3D dice for the AI's rolls")}<p class="sk-mnote">3D dice also follow the 3D dice switch in the Dice roller. Tap the dice to skip the throw.</p>
