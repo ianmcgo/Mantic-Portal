@@ -595,3 +595,10 @@
 - Consolidating into a building sets bldR (player consolgo and skAIConsol).
 - Card AR shows +1 and HT shows 6 with a "bldg" tag (sk-bldst).
 - Test: /tmp/sk16/b1.js, b2.js.
+
+## v1.95 Move areas
+- skMoveArea(u, mx): 120 rays, 0.25" steps, skMoveCheck(u, point, {max: mx, dcap: true}). A ray stops at reasons matching /Too far|Blocked|passes within|Off the table|can't leave|Can't enter and leave/; end-only failures (friendly too close, enemy 1" at the end, occupied building) let it continue. Outline point = farthest step before the stop + R (unit footprint).
+- Unit in a building: rays start where they leave the rect; "Blocked by a building" for its own building is ignored while within skIn(t, R*0.9+0.3).
+- Cached in SK.maC by unit, mx, round, terV, unit-position signature and building flags. rngFor draws a path (class sk-rng, sp for Sprint) and puts the label at the top point; falls back to circles if null.
+- Legend rows updated.
+- Test: /tmp/sk16/m1.js, m2.js.
