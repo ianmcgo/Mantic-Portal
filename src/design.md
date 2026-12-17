@@ -612,3 +612,7 @@
 - Rulebook (Overwatch, Blast Weapons / Place First Template): Indirect fire ignores LOS but only with an Overwatch token in the Overwatch Phase. skFireArea returns null (full circle) for indOnly longest weapons, or ind with an O token; cache key includes tokens.
 - Rulebook (Terrain Height): man-sized unit = Height 2, vehicles 3, medium building 6. So the Height 2 target in skFireArea is the rulebook's infantry, not a guess. LOS block rule (height >= both) and 3-level elevation match skLine.
 - Leaving a building: rulebook Moving Units "no part of any base has moved more than the maximum" plus Buildings "footprint of the building as the footprint of the unit" gives rectD(base)+r, as coded in v1.94.
+
+## v1.98 Continuous outlines
+- Ian: no broken/dashed lines; one continuous outline warped by obstructions. skFireArea now builds one polygon from 240 rays: radius = first point that is out of range or not visible (visibility polygon; ground visible again behind a shadow is not shown). fill and line are the same path.
+- skMoveArea uses 180 rays. CSS: .sk-rng.sp solid pale blue, .sk-rng.fire solid gold with light fill (Indirect full circle). Legend text updated.

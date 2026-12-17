@@ -92,8 +92,8 @@ body.sk-on{overflow:hidden}
 .sk-obj.c1,.sk-objr.c1{fill:#ff5a4a;stroke:#ff5a4a}.sk-objr.c1{fill:rgba(255,90,74,.1)}
 .sk-obj.c0,.sk-obj.c1{stroke:#111}
 .sk-rng{fill:rgba(77,163,255,.08);stroke:#4da3ff;stroke-width:.12}
-.sk-rng.sp{fill:none;stroke-dasharray:.6 .4}
-.sk-rng.fire{fill:none;stroke:#e0a63a;stroke-dasharray:.4 .4}
+.sk-rng.sp{fill:none;stroke:#a9d4ff;stroke-width:.1}
+.sk-rng.fire{fill:rgba(224,166,58,.08);stroke:#e0a63a}
 .sk-halo{fill:none;stroke-width:.3;stroke:#6b7079}
 .sk-halo.kS{stroke:#e0a63a}.sk-halo.kA{stroke:#6aa5e0}.sk-halo.kO{stroke:#b07fe0}.sk-halo.kC{stroke:#e0804f}.sk-halo.k\?,.sk-halo.kN{stroke:#6b7079}
 .sk-u.st-done{opacity:.5}
@@ -368,4 +368,4 @@ body.sk-on{overflow:hidden}
 #skDragG{pointer-events:none}
 .sk-bldst{font-style:normal;font-size:.6em;margin-left:2px;opacity:.75;color:#e8c46a}
 .sk-fira{fill:rgba(224,166,58,.15);stroke:none}.sk-fira.inf{fill:rgba(224,166,58,.05)}
-.sk-firl{fill:none;stroke:#e0a63a;stroke-width:.14;stroke-linecap:round}.sk-firl.inf{stroke-opacity:.6}
+.sk-firl{fill:none;stroke:#e0a63a;stroke-width:.14;stroke-linejoin:round}.sk-firl.inf{stroke-opacity:.6}
