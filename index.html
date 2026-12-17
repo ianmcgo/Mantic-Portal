@@ -1102,7 +1102,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.96 · 17 Dec 2026 00:53 UTC</span><br>
+    <span class="ver-foot">v1.97 · 17 Dec 2026 01:04 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1186,7 +1186,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.96 · 17 Dec 2026 00:53 UTC";
+const APP_VERSION = "v1.97 · 17 Dec 2026 01:04 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -5530,9 +5530,9 @@ function skBld(u) {
 }
 function skFireArea(u) {
   const g = SK.g, q = skQ(u);
-  if (!g || u.x < 0 || skHeld(u) || !q.maxR || q.w.some(w => !w.a && w.mx >= q.maxR && (w.ind || w.indOnly))) return null;
+  if (!g || u.x < 0 || skHeld(u) || !q.maxR || q.w.some(w => !w.a && w.mx >= q.maxR && (w.indOnly || (w.ind && u.tok.includes("O"))))) return null;
   const sig = g.units.reduce((s2, e, i) => skAlive(e) && e.x >= 0 ? s2 + (e.x * 31.7 + e.y * 17.3 + e.bases * 7.1 + (e.fa || 0) * 3.3 + (e.fm ? e.fm.length : 0)) * (i + 1) : s2, 0);
-  const key = `F|${u.id}|${g.terV || 0}|${sig.toFixed(3)}`;
+  const key = `F|${u.id}|${g.terV || 0}|${sig.toFixed(3)}|${u.tok.join("")}`;
   if (!SK.faC || SK.faC.size > 40) SK.faC = new Map();
   if (SK.faC.has(key)) return SK.faC.get(key);
   const bi = skBld(u), bt = bi >= 0 ? g.ter[bi] : null, R = bt ? 0 : skR(u), ha = skHt(u), mx = q.maxR;
@@ -8873,6 +8873,7 @@ function skDragEnd(svg, drop) {
 }
 
 const SK_UPDATES = [
+  ["1.97", "17 Dec 2026", "Fire area checked against the rulebook. Indirect fire ignores line of sight but only with an Overwatch token in the Overwatch Phase, so a unit with an Indirect weapon now shows the full circle only when it has an Overwatch token (Indirect (only) weapons always do). Otherwise it shows the line-of-sight area. The area is worked out for a Height 2 target, which the rulebook gives as man-sized."],
   ["1.96", "17 Dec 2026", "The fire range is now a shaded area instead of a full circle. It leaves out ground the unit can't see because of terrain or taller units (worked out for an infantry-sized, Height 2 target), so you can see at a glance where it can shoot. A unit in a building sees from the whole building at Height 6, so it looks over most terrain. Units whose longest weapon is Indirect keep the full circle, because they can fire without line of sight."],
   ["1.95", "17 Dec 2026", "Advance and Sprint areas now show where the unit can really go. The outline stops short where a building, impassable terrain, the table edge or an enemy unit (the 1\" rule) blocks the move, and the Sprint area shrinks to the Advance distance past difficult terrain. A unit in a building shows its areas from the building's edges, and none at all in the round it entered."],
   ["1.94", "17 Dec 2026", "Buildings checked against Chapter 10. A unit in a building now has all its bases drawn inside it, and its range, move and selection rings are measured from the building's edges. Line of sight is checked from any point of the building, so all bases see out and can be seen. To enter, every base must be able to reach the building. Moves out of a building are measured from its edge. A unit can't enter and leave in the same round, including after consolidating into a building. The unit card shows Height 6 and +1 Armour while in a building."],
@@ -8943,7 +8944,7 @@ function skLegendHtml() {
 ${sec("Sides", [row(sw(`<rect x="-1.6" y="-1.6" width="3.2" height="3.2" class="sk-z0"/>`), "Blue", "is you: your units, your deployment zone (dashed outline), your moves and shots."), row(sw(`<rect x="-1.6" y="-1.6" width="3.2" height="3.2" class="sk-z1"/>`), "Red", "is the AI: its units, deployment zone, moves and shots.")])}
 ${sec("Units", [row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kN"/><circle cx="1.2" cy="-1.2" r=".7" class="sk-bcnt"/><text x="1.2" y="-.92" class="sk-bcntt" style="font-size:.85px">6</text>`), "Round token", "= one unit. The small number is how many bases it has left; the tag under it shows its short name and its order letter."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.75" class="sk-selr"/>`), "White ring", "= the unit you have selected."), row(sw(`<text x="0" y=".7" class="sk-legtx sk-pin">P</text>`), "P", "next to a name = Pinned.")])}
 ${sec("Order rings (outline colour)", [row(ring("S"), "Orange-gold", "= Sprint (S)."), row(ring("A"), "Light blue", "= Advance (A)."), row(ring("O"), "Purple", "= Overwatch (O)."), row(ring("C"), "Orange", "= Combat (C)."), row(ring("N"), "Grey", "= no order left this round."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kA" stroke-width=".5"/>`), "Thick pulsing ring", "= this unit can act now."), row(sw(`<circle r="1.25" class="sk-base s0"/><circle r="1.6" class="sk-halo kO" stroke-dasharray=".5 .35"/>`), "Dashed ring", "= can act now but has no target in range and sight (it is skipped for you), or the unit is an aircraft.")])}
-${sec("Move and fire marks", [row(circ("sk-rng"), "Solid outline", "= where the selected unit can Advance. It stops short where terrain, buildings or units block the move."), row(circ("sk-rng sp"), "Dashed outline", "= where it can Sprint, cut short the same way."), row(circ("sk-fira"), "Gold shaded area", "= where the selected unit could see and shoot an infantry-sized (Height 2) target with its longest-range weapon. Gaps are ground hidden by terrain or taller units. A unit whose longest weapon is Indirect keeps a full dashed circle."), row(sw(`<circle r="1.3" class="sk-ghost ok"/>`), "Green / red outline", "= where the unit would go: green is allowed, red is not (the reason is shown)."), row(ln("sk-aim"), "Gold dashed line", "= the target you are aiming at."), row(sw(`<circle r="1" class="sk-base s0"/><circle r="1.4" class="sk-tgtb ok"/>`), "Green ring on a target base", "= that base is in sight and range and can be hit."), row(sw(`<circle r="1" class="sk-base s0"/><circle r="1.4" class="sk-tgtb no"/>`), "Red dashed ring", "= that base is out of sight or range and can't be removed."), row(ln("sk-fxm s1"), "Dashed blue or red line", "= the last move (blue yours, red the AI's)."), row(ln("sk-fxs s0"), "Solid line", "= the last shot."), row(sw(`<circle r="1.3" class="sk-tpl"/>`), "Orange circle", "= a Blast or Bombardment template."), row(ln("sk-edge"), "Thick blue dashes", "= the table edge your Reserves can arrive from.")])}
+${sec("Move and fire marks", [row(circ("sk-rng"), "Solid outline", "= where the selected unit can Advance. It stops short where terrain, buildings or units block the move."), row(circ("sk-rng sp"), "Dashed outline", "= where it can Sprint, cut short the same way."), row(circ("sk-fira"), "Gold shaded area", "= where the selected unit could see and shoot an infantry-sized (Height 2) target with its longest-range weapon. Gaps are ground hidden by terrain or taller units. A unit whose longest weapon is Indirect (only), or Indirect with an Overwatch token, keeps a full dashed circle: Indirect fire needs no line of sight, but only in the Overwatch Phase (rulebook)."), row(sw(`<circle r="1.3" class="sk-ghost ok"/>`), "Green / red outline", "= where the unit would go: green is allowed, red is not (the reason is shown)."), row(ln("sk-aim"), "Gold dashed line", "= the target you are aiming at."), row(sw(`<circle r="1" class="sk-base s0"/><circle r="1.4" class="sk-tgtb ok"/>`), "Green ring on a target base", "= that base is in sight and range and can be hit."), row(sw(`<circle r="1" class="sk-base s0"/><circle r="1.4" class="sk-tgtb no"/>`), "Red dashed ring", "= that base is out of sight or range and can't be removed."), row(ln("sk-fxm s1"), "Dashed blue or red line", "= the last move (blue yours, red the AI's)."), row(ln("sk-fxs s0"), "Solid line", "= the last shot."), row(sw(`<circle r="1.3" class="sk-tpl"/>`), "Orange circle", "= a Blast or Bombardment template."), row(ln("sk-edge"), "Thick blue dashes", "= the table edge your Reserves can arrive from.")])}
 ${sec("Objectives", [row(obj(""), "Hex marker with a number", "= an objective. The dashed circle around it is its 3\" control range."), row(obj("c0"), "Blue", "= you control it."), row(obj("c1"), "Red", "= the AI controls it."), row(obj("dyn"), "Green, with D", "= a Dynamic objective that is active and scores."), row(obj("off"), "Faded, D off", "= a Dynamic objective that is not active.")])}
 ${sec("Terrain", [row(ter("sk-wood"), "Woods", "= cover; difficult ground except for infantry; sight is blocked past 2\" of wood."), row(ter("sk-ruin", `<path d="M-1.6 -.2h1.4v-1M1.6 .5h-1v.7" class="sk-wall"/>`), "Ruins", "= cover for most units; difficult ground except for infantry and walkers."), row(ter("sk-crater"), "Craters", "= cover except for vehicles; difficult ground for bikes and vehicles; they do not block sight."), row(ter("sk-block", `<path d="M-1.6 -1.2L1.6 1.2M1.6 -1.2L-1.6 1.2" class="sk-blockx"/>`), "Building", "= impassable except by entering it; cover for the unit inside. Cap is how many bases fit inside.")])}
 </div></div></div>`;
@@ -10254,7 +10255,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.96", shown = false, last = 0;
+  var cur = "1.97", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
