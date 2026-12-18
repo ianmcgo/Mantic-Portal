@@ -436,5 +436,43 @@
    "images/armada/trident-realm-wyrm-drawn-sloop-squadron.webp",
    "Armada-TR-Wyrm-Drawn-Sloop-Squadron-isolated.png"
   ]
+ },
+ "salamanders": {
+  "Kthorlaq's Shield": [
+   "images/armada/salamanders-kthorlaq-s-shield.webp",
+   "ar-salamander-kthorlaqs-shield-right.png"
+  ],
+  "Drake": [
+   "images/armada/salamanders-drake.webp",
+   "ar-salamander-drake-right.jpg"
+  ],
+  "Tyrant": [
+   "images/armada/salamanders-tyrant.webp",
+   "ar-salamander-tyrant-right.jpg"
+  ],
+  "J'Koor'uk": [
+   "images/armada/salamanders-j-koor-uk.webp",
+   "ar-salamander-j-koor-uk-right.jpg"
+  ],
+  "Herald": [
+   "images/armada/salamanders-herald.webp",
+   "ar-salamander-herald-right.jpg"
+  ],
+  "Komodon": [
+   "images/armada/salamanders-komodon.webp",
+   "ar-salamander-komodon-right.jpg"
+  ],
+  "Warden Squadron": [
+   "images/armada/salamanders-warden-squadron.webp",
+   "ar-salamander-warden-right.jpg"
+  ],
+  "Scorchwing Flight": [
+   "images/armada/salamanders-scorchwing-flight.webp",
+   "AR-Salamander-Scorchwing.jpg"
+  ],
+  "Phoenix": [
+   "images/armada/basileans-phoenix.webp",
+   "Armada-Basilean-Phoenix-isolated.jpg"
+  ]
  }
 }
