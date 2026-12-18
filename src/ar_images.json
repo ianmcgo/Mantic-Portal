@@ -346,5 +346,92 @@
    "images/armada/orcs-winggit.webp",
    "Armada-Orc-Winggit-Flight-isolated_WEB.jpg"
   ]
+ },
+ "pirate-fleets": {
+  "Drake": [
+   "images/armada/pirate-fleets-drake.webp",
+   "drake.webp",
+   "Mantic Companion"
+  ],
+  "Leviathan": [
+   "images/armada/pirate-fleets-leviathan.webp",
+   "leviathan.webp",
+   "Mantic Companion"
+  ],
+  "Butcher": [
+   "images/armada/pirate-fleets-butcher.webp",
+   "butcher.webp",
+   "Mantic Companion"
+  ],
+  "Giant Squid": [
+   "images/armada/pirate-fleets-giant-squid.webp",
+   "giant-squid.webp",
+   "Mantic Companion"
+  ],
+  "Soulbane": [
+   "images/armada/pirate-fleets-soulbane.webp",
+   "soulbane.webp",
+   "Mantic Companion"
+  ],
+  "Tyrant": [
+   "images/armada/pirate-fleets-tyrant.webp",
+   "tyrant.webp",
+   "Mantic Companion"
+  ],
+  "Gun Turtle": [
+   "images/armada/pirate-fleets-gun-turtle.webp",
+   "gun-turtle.webp",
+   "Mantic Companion"
+  ],
+  "Assassin": [
+   "images/armada/pirate-fleets-assassin.webp",
+   "assassin.webp",
+   "Mantic Companion"
+  ],
+  "J'Koor'uk": [
+   "images/armada/pirate-fleets-j-koor-uk.webp",
+   "jkooruk.webp",
+   "Mantic Companion"
+  ],
+  "Herald": [
+   "images/armada/pirate-fleets-herald.webp",
+   "hearald.webp",
+   "Mantic Companion"
+  ],
+  "Kyr-Angler": [
+   "images/armada/pirate-fleets-kyr-angler.webp",
+   "angler.webp",
+   "Mantic Companion"
+  ],
+  "Impaler": [
+   "images/armada/pirate-fleets-impaler.webp",
+   "impaler.webp",
+   "Mantic Companion"
+  ],
+  "Komodon": [
+   "images/armada/pirate-fleets-komodon.webp",
+   "komodon.webp",
+   "Mantic Companion"
+  ],
+  "Banshee": [
+   "images/armada/pirate-fleets-banshee.webp",
+   "banshee.webp",
+   "Mantic Companion"
+  ],
+  "Knucker Chariot": [
+   "images/armada/pirate-fleets-knucker-chariot.webp",
+   "knucker-chariot.webp",
+   "Mantic Companion"
+  ],
+  "Giant Giga": [
+   "images/armada/pirate-fleets-giant-giga.webp",
+   "giga.webp",
+   "Mantic Companion"
+  ],
+  "Greater Water Elemental": [
+   "images/armada/pirate-fleets-greater-water-elemental.webp",
+   "water-elemental.webp",
+   "Mantic Companion"
+  ]
  }
 }

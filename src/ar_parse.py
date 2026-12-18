@@ -3,6 +3,7 @@ import re
 import sys
 
 from bs4 import BeautifulSoup
+from bs4.element import NavigableString, TemplateString
 
 
 CAP_EXCL = {149: ['upgrade_147'], 150: ['upgrade_2', 'upgrade_7', 'upgrade_148'], 167: ['upgrade_2'], 175: ['upgrade_174']}
@@ -11,13 +12,13 @@ PLUS_UNIT = {'upgrade_2': (6, (90, 26, 35))}
 
 
 def txt(el):
-    return re.sub(r'\s+', ' ', el.get_text(' ')).strip()
+    return re.sub(r'\s+', ' ', el.get_text(' ', types=(NavigableString, TemplateString))).strip()
 
 
 def weapons(el):
     out = []
     for b in el.find_all('b'):
-        t = re.sub(r'\s+', ' ', b.get_text()).strip()
+        t = re.sub(r'\s+', ' ', b.get_text(types=(NavigableString, TemplateString))).strip()
         if re.match(r'^\d+ [A-Z]+$', t):
             out.append(t)
     return out
