@@ -20,8 +20,13 @@ ORC = W % 'Armada Fleet Focus: Orcs'
 ORT = W % 'Armada: Top tips for creating an orc fleet'
 RB3 = 'Armada rulebook (Mantic Games), p. 3'
 GHO = W % 'Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement'
+KOM = W % 'Kings of War Summer Campaign: Introduction to the Kingdoms of Men'
+KFP = S % 'Armada: Kingdoms of Men Fleet Pack'
 RB18 = 'Armada rulebook (Mantic Games), p. 18'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'orcs': 'Orcs'}
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs'}
+NAP = W % 'Northern Alliance and Varangur fleet preview'
+NAS = W % 'Armada – Northern Alliance And Varangur – Same Same But Different?'
+NAF = W % 'Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders'
 
 
 def comp(fid):
@@ -113,11 +118,35 @@ SHIPS = {
         'Wight': ('Ghost Wight', ['Wight-class'], "A small support ship of the Ghost Fleet that fires an indirect weapon from the bow as well as light broadsides. Alongside the shared ghost rules it has Hellfire and Brimstone.", [GHO]),
         'Shadow': ('Ghost Shadow', ['Shadow-class'], "The tiny ships of the Ghost Fleet, which sail as a squadron with a single close-range weapon and no room for upgrades. Alongside the shared ghost rules they have Soul Transference. Mantic's Seas of Dread preview speaks of flotillas of spectral sloops and brigs wailing with the cries of the damned around the bigger ghost ships.", [GHO]),
     },
+    'kingdoms-of-men': {
+        'The Royal Vanquisher': ('The Royal Vanquisher', ['Royal Vanquisher'], "The flagship of the Kingdoms of Men fleet: an extra large main battle ship, limited to one per fleet, with the slow yellow turn template. Its card has heavy, light and close guns on each broadside and heavy bow guns, and the Squadron Carrier rule. Mantic sells Kingdoms of Men ships only as 3D print files in the Mantic Vault.", [KFP]),
+        'Conqueror': ('Kingdoms of Men Conqueror', ['Conqueror-class'], "The other extra large main battle ship of the Kingdoms of Men, with the strongest broadsides and the most structure points in the fleet, guns at bow and stern, the yellow turn template and the Solid Command rule. Mantic sells Kingdoms of Men ships only as 3D print files in the Mantic Vault.", [KFP]),
+        'War Monger': ('Kingdoms of Men War Monger', ['War Monger-class'], "A large main battle ship of the Kingdoms of Men with full broadsides of heavy, light and close guns, a heavy bow gun and a light stern gun. It turns on the faster red template and has Solid Command.", [KFP]),
+        'Instigator': ('Kingdoms of Men Instigator', ['Instigator-class'], "The smallest main battle ship of the Kingdoms of Men: a medium hull with mixed broadsides, a light bow gun, the red turn template and Solid Command. Human kingdoms field everything from pirates to merchant escorts, and a ship this size is the cheapest way to meet the fleet's need for a main battle ship.", [KFP, KOM]),
+        'Frigate': ('Kingdoms of Men Frigate', ['Frigate-class'], "A medium support ship of the Kingdoms of Men with heavy and light broadsides and the yellow turn template. It has no special rules of its own.", [KFP]),
+        'Brig': ('Kingdoms of Men Brig', ['Brig-class'], "A small support ship of the Kingdoms of Men with one heavy and one light gun on each broadside and the red turn template. It has no special rules of its own.", [KFP]),
+        'Gunboat Squadron': ('Kingdoms of Men Gunboat Squadron', ['Gunboat Squadron', 'Gunboats'], "Tiny gunboats that sail as a squadron, each with a single light gun and no room for upgrades. They have the Spotter rule. The Successor Kingdoms learned gunpowder from their dwarf trading partners, and gunboats are the cheapest way to put it on the water.", [KFP, KOM]),
+        'Gryphon (Beta)': ('Kingdoms of Men Gryphon', ['Gryphon (Beta)'], "A Beta flier for the Kingdoms of Men with the Ferocious Beast and Hover rules, shown in the Companion as Gyphon (Beta). In Kings of War the generals of the human kingdoms can ride flying beasts into battle.", [KFP, KOM]),
+        'Air Balloon (Beta)': ('Kingdoms of Men Air Balloon', ['Air Balloon (Beta)', 'Air Balloon'], "A Beta flier for the Kingdoms of Men with the Bombs and Hover rules and the slow yellow turn template.", [KFP]),
+    },
+    'northern-alliance': {
+        'Busse Warship': ('Busse', ['Busse Warship', 'Busse-class'], "The great longship of the northern clans, used by both the Northern Alliance and the Varangur. Legend says a mystic designed the first Busse after a dream sent by Korgaan, foreseeing a day when the clans would unite and need a ship big enough to carry a whole army across the Frozen Sea to conquer the south. That conquest never quite happened, but the promise of it kept the feuding clans at peace long enough to build the ship as the mystic described.\n\nIn Armada it is the standard extra large ship of both northern fleets. It carries a heavy broadside of heavy, close and indirect guns but no bow gun, so its captain has to work the ship side-on to the enemy. One experienced player said this ship alone made him start a Northern Alliance fleet. The Busse kit also builds the Valellion and the Varangur Reaper's Mask.", [S % 'Northern Alliance Busse', NAP, NAF, TOP]),
+        'Valellion': ('Valellion', ['Vallelion', 'Vallellion'], "The Northern Alliance's own unique variant of the Busse, built from the same kit. Its indirect guns are moved to the bow, and it carries a detachment of Ice Kin Berserkers who make three more attacks when the ship wins a boarding action. Only one may join a fleet.", [NAP, S % 'Northern Alliance Busse', NAF]),
+        'Serpent': ('Northern Alliance Serpent', ['Serpent-class'], "The large ship of the Northern Alliance starter fleet. Like the other big northern ships it has a broad open deck packed with warriors and a huge figurehead carved like a dragon or sea creature to frighten its enemies. In Armada it carries the Ice Blast rule.", [NAF, S % 'Northern Alliance Starter Fleet (DISCONTINUED)']),
+        'Draakar': ('Draakar', ['Draakar-class', 'Drakkar'], "A medium battleship built for speed, with oars and a ram. It will not survive many broadsides, but once it grapples an enemy its warriors can beat other medium ships and sometimes even large ones.", [NAP, S % 'Northern Alliance Starter Fleet (DISCONTINUED)']),
+        'Icebreaker': ('Northern Alliance Icebreaker', ['Icebreaker-class'], "A medium battleship from the Northern Alliance booster fleet, more heavily gunned than the Draakar with three heavy guns on each broadside, which makes it better at getting into raking positions. When things look desperate it can try to ram, using the skull-headed prow seen on the model.", [NAP, S % 'Northern Alliance Booster Fleet']),
+        'Skeid': ('Skeid', ['Skeid-class', 'Skejd'], "A medium support ship from the booster fleet, of the same class as the Basilean Gur Panther. With oars and a navigator it can weave between terrain, even rocks, and outrun pursuers, then turn back towards the objectives while it makes repairs.", [TOP, S % 'Northern Alliance Booster Fleet']),
+        'Snekkja': ('Snekkja', ['Snekkja-class'], "The small support ship of the Northern Alliance starter fleet: a light, single-masted longship with light oars.", [NAF, S % 'Northern Alliance Starter Fleet (DISCONTINUED)']),
+        'Karvi Squadron': ('Karvi Squadron', ['Karvi', 'Karvi Squadrons'], "Squadrons of tiny longships that both northern fleets can field. Their close-range gun makes enemy ships keen to keep away, and their Trapper rule lets any friendly ship nearby grapple as if it had Grappling Hooks. A squadron counts as one support ship.", [NAP, S % 'Northern Alliance Booster Fleet']),
+        'Chimera': ('Northern Alliance Chimera', ['Chimera', 'Chimeras'], "A spectacular monster made of dragon, goat and Frostfang, flying with the fleets of the Frozen Sea and the Iceblood Coast as a warning to anyone who sails there. In Armada its attacks are more likely than usual to cause extra damage.", [NAF, S % 'Northern Alliance Fliers Pack (DISCONTINUED)', NAP]),
+        'Ice Elemental': ('Northern Alliance Ice Elemental', ['Ice Elementals'], "A majestic flier of living ice that joins Northern Alliance and Varangur fleets. It is sold with the Chimera in the Northern Alliance fliers pack.", [S % 'Northern Alliance Fliers Pack (DISCONTINUED)', NAF]),
+    },
 }
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
 CAPTAIN_NOTE = {
     'orcs': "Mantic's orc fleet tips pair Yinn Greythunder with the Maul.",
     'elves': "Madriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.",
+    'northern-alliance': "Skadi can call up icebergs around an enemy ship, which pairs well with the Busse's raking broadsides.",
     'dwarfs': "Gruffydd Egilax, Berserker Lord, makes a dwarf fleet much stronger in boarding actions.",
 }
 WPN = {'H': 'Heavy', 'L': 'Light', 'C': 'Close', 'IDW': 'Indirect'}
@@ -130,7 +159,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'orcs': '#8fc04a'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a'}
 
 
 def card(u):

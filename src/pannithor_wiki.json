@@ -213,11 +213,12 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The Northern Alliance gathers the clans of Pannithor's far north under the guidance of Talannar. Outsiders often lump them together with the Varangur, since their longships look alike and both fight savagely, but the two are bitter rivals. To the Northern Alliance, the Varangur are savages lost to their spiteful god.\n\n## The fleet\n\nNorthern ships are built to designs that have served the clans for centuries: sleek and nimble, favouring speed and boarding gear over heavy guns. Much of the fighting is done once aboard the enemy, by Icekin, sturdy dwarfs, huge snow trolls and hired ogres. They are not helpless at range either, firing enchanted shot, dwarf-made weapons and great harpoons charged with ice magic.\n\n## In Armada\n\nNorthern Alliance ships can Glide: once per activation, after a skill test, a ship may move further than normal, which can suddenly put it in grappling range or behind an enemy's stern for a rake. The Busse is the standard extra large ship of both northern fleets, with a heavy broadside but no bow gun.",
+   "text": "The Northern Alliance gathers the clans of Pannithor's far north under the guidance of Talannar. Outsiders often lump them together with the Varangur, since their longships look alike and both fight savagely, but the two are bitter rivals. To the Northern Alliance, the Varangur are savages lost to their spiteful god.\n\n## The fleet\n\nNorthern ships are built to designs that have served the clans for centuries: sleek and nimble, favouring speed and boarding gear over heavy guns. Much of the fighting is done once aboard the enemy, by Icekin, sturdy dwarfs, huge snow trolls and hired ogres. They are not helpless at range either, firing enchanted shot, dwarf-made weapons and great harpoons charged with ice magic.\n\n## In Armada\n\nNorthern Alliance ships can Glide: once per activation, after a skill test, a ship may move further than normal, which can suddenly put it in grappling range or behind an enemy's stern for a rake. The Busse is the standard extra large ship of both northern fleets, with a heavy broadside but no bow gun.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Valellion** (Extra Large): 105 pts, limit 1\n- **Busse** (Extra Large): 95 pts\n- **Northern Alliance Serpent** (Large): 58 pts\n- **Draakar** (Medium): 36 pts\n- **Northern Alliance Icebreaker** (Medium): 36 pts\n\n### Support Ships\n\n- **Skeid** (Medium): 14 pts\n- **Snekkja** (Small): 16 pts\n- **Karvi Squadron** (Tiny squadron): 8 pts\n\n### Fliers\n\n- **Northern Alliance Chimera** (Tiny): 17 pts\n- **Northern Alliance Ice Elemental** (Tiny): 14 pts\n\n### Captains\n\n- **Skadi**: +8 pts\n- **Aelfred**: +5 pts\n\nSkadi can call up icebergs around an enemy ship, which pairs well with the Busse's raking broadsides.\n\n### Fleet upgrades\n\n- **Ice Naiad Ensnarers**: +5 pts\n- **Dwarfen Clan Beer**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Glide, Ice Blast, Ice Kin Assault, Light Oars, Navigator, Oars, Ram, Trapper. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"",
     "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
-    "Mantic Games website, \"A Fleeting Faction Focus – Kings of War Armada\""
+    "Mantic Games website, \"A Fleeting Faction Focus – Kings of War Armada\"",
+    "Mantic Companion, Armada list builder (Northern Alliance)"
    ],
    "tag": "Northern fleet",
    "aliases": [
@@ -273,6 +274,25 @@
    "aliases": [
     "Abyssal Dwarf",
     "Iron Captains"
+   ]
+  },
+  {
+   "title": "Kingdoms of Men",
+   "slug": "kingdoms-of-men",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "For thousands of years the Grand Republic of Primovantor was the greatest human realm, ruling a third of the known world. It lived through the God War and the Age of Ice, but Winter's flood created the Infant Sea, drowned much of its land and left its capital in ruins. After the last High Consul died the Republic broke into warring states. Basilea in the east kept the most of its old glory; the rest became the Kingdoms of Men.\n\nWest of the Infant Sea lie the Successor Kingdoms, a patchwork of very different states that range from a single walled city to lands a hundred miles across. Valentica is the largest and most stable, and the only one with a real claim to be a kingdom. They trade a lot with the dwarfs and have learned to make simple gunpowder weapons. North of the Dragon Teeth Mountains are the Young Kingdoms on the Ardovikian Plain: new states with little tradition, mostly ruled by men but a few by elves, dwarfs and, it is said, vampires. Life there is so fluid that a peasant has been known to become king and found a dynasty.\n\nThe kingdoms are rarely united and are surrounded by enemies: Basilea wants to bring them under its gods and has already taken land near them, orc hordes roam, necromancers try to carve out realms, the Varangur raid from the north and goblins strike from hiding.\n\n## In Armada\n\nThe Kingdoms of Men fleet pack gives the many human kingdoms their own fleet: 16 ship cards and 7 tokens covering everything from tyrannical pirates to smugglers and merchant escorts. There is no boxed ship range in the web store; Mantic sells the ship models as 3D print files in the Mantic Vault. In the Mantic Companion list builder the fleet has six ships, two Beta fliers (a Gryphon and an Air Balloon) and two captains of its own, Captain Kraiga and Dead-eye McHardy.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **The Royal Vanquisher** (Extra Large): 90 pts, limit 1\n- **Kingdoms of Men Conqueror** (Extra Large): 90 pts\n- **Kingdoms of Men War Monger** (Large): 62 pts\n- **Kingdoms of Men Instigator** (Medium): 30 pts\n\n### Support Ships\n\n- **Kingdoms of Men Frigate** (Medium): 16 pts\n- **Kingdoms of Men Brig** (Small): 12 pts\n- **Kingdoms of Men Gunboat Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Kingdoms of Men Gryphon** (Tiny): 12 pts\n- **Kingdoms of Men Air Balloon** (Tiny): 11 pts\n\n### Captains\n\n- **Captain Kraiga**: +2 pts\n- **Dead-eye McHardy**: +8 pts\n\n### Fleet upgrades\n\n- **Motley Crew**: +0 pts\n- **War Wizard**: +5 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Solid Command, Spotter, Squadron Carrier. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Kingdoms of Men\"",
+    "Mantic Games web store, \"Armada: Kingdoms of Men Fleet Pack\"",
+    "Mantic Companion, Armada list builder (Kingdoms of Men)"
+   ],
+   "tag": "Human kingdoms' fleet",
+   "aliases": [
+    "Kingdoms of Men fleet",
+    "Successor Kingdoms",
+    "Young Kingdoms"
    ]
   },
   {
@@ -919,12 +939,48 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The standard extra large ship of both the Northern Alliance and the Varangur, with a heavy broadside and no bow gun.",
+   "text": "The great longship of the northern clans, used by both the Northern Alliance and the Varangur. Legend says a mystic designed the first Busse after a dream sent by Korgaan, foreseeing a day when the clans would unite and need a ship big enough to carry a whole army across the Frozen Sea to conquer the south. That conquest never quite happened, but the promise of it kept the feuding clans at peace long enough to build the ship as the mystic described.\n\nIn Armada it is the standard extra large ship of both northern fleets. It carries a heavy broadside of heavy, close and indirect guns but no bow gun, so its captain has to work the ship side-on to the enemy. One experienced player said this ship alone made him start a Northern Alliance fleet. The Busse kit also builds the Valellion and the Varangur Reaper's Mask.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
-    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\""
+    "Mantic Games web store, \"Northern Alliance Busse\"",
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Games website, \"Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders\"",
+    "Mantic Games website, \"Top Ten Ships No Captain Should Leave Port Without – Mantic Monday – Armada\"",
+    "Mantic Companion, Armada list builder (Northern Alliance)"
    ],
-   "tag": "",
-   "aliases": []
+   "tag": "Northern Alliance",
+   "aliases": [
+    "Busse Warship",
+    "Busse-class"
+   ],
+   "card": {
+    "name": "Busse Warship",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 95,
+    "stats": {
+     "M": "3",
+     "Nv": "72",
+     "SP": "96",
+     "CS": "8"
+    },
+    "special": [
+     "Glide"
+    ],
+    "turn": "yellow",
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "3 H",
+      "4 C",
+      "2 IDW"
+     ],
+     "rear": [
+      "3 C"
+     ]
+    },
+    "fac": "Northern Alliance",
+    "c": "#9cc8ea"
+   }
   },
   {
    "title": "Khopeshii",
@@ -5164,6 +5220,786 @@
     },
     "fac": "Ghost Fleet",
     "c": "#8fd6c8"
+   }
+  },
+  {
+   "title": "The Royal Vanquisher",
+   "slug": "the-royal-vanquisher",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The flagship of the Kingdoms of Men fleet: an extra large main battle ship, limited to one per fleet, with the slow yellow turn template. Its card has heavy, light and close guns on each broadside and heavy bow guns, and the Squadron Carrier rule. Mantic sells Kingdoms of Men ships only as 3D print files in the Mantic Vault.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Armada: Kingdoms of Men Fleet Pack\"",
+    "Mantic Companion, Armada list builder (Kingdoms of Men)"
+   ],
+   "tag": "Kingdoms of Men",
+   "aliases": [
+    "Royal Vanquisher"
+   ],
+   "card": {
+    "name": "The Royal Vanquisher",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 90,
+    "stats": {
+     "M": "3",
+     "Nv": "74",
+     "SP": "98",
+     "CS": "9"
+    },
+    "special": [
+     "Squadron Carrier"
+    ],
+    "turn": "yellow",
+    "max": 1,
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "3 H",
+      "3 L",
+      "3 C"
+     ],
+     "front": [
+      "2 H"
+     ]
+    },
+    "fac": "Kingdoms of Men",
+    "c": "#7aa6e0"
+   }
+  },
+  {
+   "title": "Kingdoms of Men Conqueror",
+   "slug": "kingdoms-of-men-conqueror",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The other extra large main battle ship of the Kingdoms of Men, with the strongest broadsides and the most structure points in the fleet, guns at bow and stern, the yellow turn template and the Solid Command rule. Mantic sells Kingdoms of Men ships only as 3D print files in the Mantic Vault.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Armada: Kingdoms of Men Fleet Pack\"",
+    "Mantic Companion, Armada list builder (Kingdoms of Men)"
+   ],
+   "tag": "Kingdoms of Men",
+   "aliases": [
+    "Conqueror-class"
+   ],
+   "card": {
+    "name": "Conqueror",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 90,
+    "stats": {
+     "M": "3",
+     "Nv": "78",
+     "SP": "104",
+     "CS": "9"
+    },
+    "special": [
+     "Solid Command"
+    ],
+    "turn": "yellow",
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "4 H",
+      "3 L",
+      "3 C"
+     ],
+     "rear": [
+      "1 H"
+     ],
+     "front": [
+      "2 H"
+     ]
+    },
+    "fac": "Kingdoms of Men",
+    "c": "#7aa6e0"
+   }
+  },
+  {
+   "title": "Kingdoms of Men War Monger",
+   "slug": "kingdoms-of-men-war-monger",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A large main battle ship of the Kingdoms of Men with full broadsides of heavy, light and close guns, a heavy bow gun and a light stern gun. It turns on the faster red template and has Solid Command.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Armada: Kingdoms of Men Fleet Pack\"",
+    "Mantic Companion, Armada list builder (Kingdoms of Men)"
+   ],
+   "tag": "Kingdoms of Men",
+   "aliases": [
+    "War Monger-class"
+   ],
+   "card": {
+    "name": "War Monger",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 62,
+    "stats": {
+     "M": "4",
+     "Nv": "55",
+     "SP": "74",
+     "CS": "7"
+    },
+    "special": [
+     "Solid Command"
+    ],
+    "turn": "red",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "3 H",
+      "2 L",
+      "2 C"
+     ],
+     "rear": [
+      "1 L"
+     ],
+     "front": [
+      "1 H"
+     ]
+    },
+    "fac": "Kingdoms of Men",
+    "c": "#7aa6e0"
+   }
+  },
+  {
+   "title": "Kingdoms of Men Instigator",
+   "slug": "kingdoms-of-men-instigator",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The smallest main battle ship of the Kingdoms of Men: a medium hull with mixed broadsides, a light bow gun, the red turn template and Solid Command. Human kingdoms field everything from pirates to merchant escorts, and a ship this size is the cheapest way to meet the fleet's need for a main battle ship.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Armada: Kingdoms of Men Fleet Pack\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Kingdoms of Men\"",
+    "Mantic Companion, Armada list builder (Kingdoms of Men)"
+   ],
+   "tag": "Kingdoms of Men",
+   "aliases": [
+    "Instigator-class"
+   ],
+   "card": {
+    "name": "Instigator",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 30,
+    "stats": {
+     "M": "5",
+     "Nv": "27",
+     "SP": "36",
+     "CS": "4"
+    },
+    "special": [
+     "Solid Command"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "1 L",
+      "1 C"
+     ],
+     "front": [
+      "1 L"
+     ]
+    },
+    "fac": "Kingdoms of Men",
+    "c": "#7aa6e0"
+   }
+  },
+  {
+   "title": "Kingdoms of Men Frigate",
+   "slug": "kingdoms-of-men-frigate",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A medium support ship of the Kingdoms of Men with heavy and light broadsides and the yellow turn template. It has no special rules of its own.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Armada: Kingdoms of Men Fleet Pack\"",
+    "Mantic Companion, Armada list builder (Kingdoms of Men)"
+   ],
+   "tag": "Kingdoms of Men",
+   "aliases": [
+    "Frigate-class"
+   ],
+   "card": {
+    "name": "Frigate",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 16,
+    "stats": {
+     "M": "5",
+     "Nv": "21",
+     "SP": "28",
+     "CS": "3"
+    },
+    "special": [],
+    "turn": "yellow",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "1 L"
+     ]
+    },
+    "fac": "Kingdoms of Men",
+    "c": "#7aa6e0"
+   }
+  },
+  {
+   "title": "Kingdoms of Men Brig",
+   "slug": "kingdoms-of-men-brig",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A small support ship of the Kingdoms of Men with one heavy and one light gun on each broadside and the red turn template. It has no special rules of its own.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Armada: Kingdoms of Men Fleet Pack\"",
+    "Mantic Companion, Armada list builder (Kingdoms of Men)"
+   ],
+   "tag": "Kingdoms of Men",
+   "aliases": [
+    "Brig-class"
+   ],
+   "card": {
+    "name": "Brig",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 12,
+    "stats": {
+     "M": "6",
+     "Nv": "12",
+     "SP": "16",
+     "CS": "2"
+    },
+    "special": [],
+    "turn": "red",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "1 H",
+      "1 L"
+     ]
+    },
+    "fac": "Kingdoms of Men",
+    "c": "#7aa6e0"
+   }
+  },
+  {
+   "title": "Kingdoms of Men Gunboat Squadron",
+   "slug": "kingdoms-of-men-gunboat-squadron",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "Tiny gunboats that sail as a squadron, each with a single light gun and no room for upgrades. They have the Spotter rule. The Successor Kingdoms learned gunpowder from their dwarf trading partners, and gunboats are the cheapest way to put it on the water.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Armada: Kingdoms of Men Fleet Pack\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Kingdoms of Men\"",
+    "Mantic Companion, Armada list builder (Kingdoms of Men)"
+   ],
+   "tag": "Kingdoms of Men",
+   "aliases": [
+    "Gunboat Squadron",
+    "Gunboats"
+   ],
+   "card": {
+    "name": "Gunboat Squadron",
+    "type": "Support Ship",
+    "sq": 1,
+    "size": "T",
+    "pts": 6,
+    "stats": {
+     "M": "7",
+     "Nv": "9",
+     "SP": "12",
+     "CS": "1"
+    },
+    "special": [
+     "Spotter"
+    ],
+    "limit": 0,
+    "arcs": {
+     "all": [
+      "1 L"
+     ]
+    },
+    "fac": "Kingdoms of Men",
+    "c": "#7aa6e0"
+   }
+  },
+  {
+   "title": "Kingdoms of Men Gryphon",
+   "slug": "kingdoms-of-men-gryphon",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A Beta flier for the Kingdoms of Men with the Ferocious Beast and Hover rules, shown in the Companion as Gyphon (Beta). In Kings of War the generals of the human kingdoms can ride flying beasts into battle.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Armada: Kingdoms of Men Fleet Pack\"",
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Kingdoms of Men\"",
+    "Mantic Companion, Armada list builder (Kingdoms of Men)"
+   ],
+   "tag": "Kingdoms of Men",
+   "aliases": [
+    "Gryphon (Beta)"
+   ],
+   "card": {
+    "name": "Gryphon (Beta)",
+    "type": "Flier",
+    "size": "T",
+    "pts": 12,
+    "stats": {
+     "M": "16",
+     "Nv": "13",
+     "SP": "18",
+     "Att": "3"
+    },
+    "special": [
+     "Ferocious Beast",
+     "Hover"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Kingdoms of Men",
+    "c": "#7aa6e0"
+   }
+  },
+  {
+   "title": "Kingdoms of Men Air Balloon",
+   "slug": "kingdoms-of-men-air-balloon",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A Beta flier for the Kingdoms of Men with the Bombs and Hover rules and the slow yellow turn template.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Armada: Kingdoms of Men Fleet Pack\"",
+    "Mantic Companion, Armada list builder (Kingdoms of Men)"
+   ],
+   "tag": "Kingdoms of Men",
+   "aliases": [
+    "Air Balloon (Beta)",
+    "Air Balloon"
+   ],
+   "card": {
+    "name": "Air Balloon (Beta)",
+    "type": "Flier",
+    "size": "T",
+    "pts": 11,
+    "stats": {
+     "M": "12",
+     "Nv": "12",
+     "SP": "16",
+     "Att": "3"
+    },
+    "special": [
+     "Bombs",
+     "Hover"
+    ],
+    "turn": "yellow",
+    "arcs": {},
+    "fac": "Kingdoms of Men",
+    "c": "#7aa6e0"
+   }
+  },
+  {
+   "title": "Valellion",
+   "slug": "valellion",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The Northern Alliance's own unique variant of the Busse, built from the same kit. Its indirect guns are moved to the bow, and it carries a detachment of Ice Kin Berserkers who make three more attacks when the ship wins a boarding action. Only one may join a fleet.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Games web store, \"Northern Alliance Busse\"",
+    "Mantic Games website, \"Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders\"",
+    "Mantic Companion, Armada list builder (Northern Alliance)"
+   ],
+   "tag": "Northern Alliance",
+   "aliases": [
+    "Vallelion",
+    "Vallellion"
+   ],
+   "card": {
+    "name": "Valellion",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 105,
+    "stats": {
+     "M": "3",
+     "Nv": "72",
+     "SP": "96",
+     "CS": "8"
+    },
+    "special": [
+     "Glide",
+     "Ice Kin Assault"
+    ],
+    "turn": "yellow",
+    "max": 1,
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "4 H",
+      "4 C"
+     ],
+     "rear": [
+      "3 C"
+     ],
+     "front": [
+      "2 IDW"
+     ]
+    },
+    "fac": "Northern Alliance",
+    "c": "#9cc8ea"
+   }
+  },
+  {
+   "title": "Northern Alliance Serpent",
+   "slug": "northern-alliance-serpent",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The large ship of the Northern Alliance starter fleet. Like the other big northern ships it has a broad open deck packed with warriors and a huge figurehead carved like a dragon or sea creature to frighten its enemies. In Armada it carries the Ice Blast rule.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders\"",
+    "Mantic Games web store, \"Northern Alliance Starter Fleet (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Northern Alliance)"
+   ],
+   "tag": "Northern Alliance",
+   "aliases": [
+    "Serpent-class"
+   ],
+   "card": {
+    "name": "Serpent",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 58,
+    "stats": {
+     "M": "4",
+     "Nv": "52",
+     "SP": "70",
+     "CS": "6"
+    },
+    "special": [
+     "Glide",
+     "Ice Blast"
+    ],
+    "turn": "red",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "3 L",
+      "2 C"
+     ],
+     "rear": [
+      "1 L"
+     ],
+     "front": [
+      "1 H"
+     ]
+    },
+    "fac": "Northern Alliance",
+    "c": "#9cc8ea"
+   }
+  },
+  {
+   "title": "Draakar",
+   "slug": "draakar",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A medium battleship built for speed, with oars and a ram. It will not survive many broadsides, but once it grapples an enemy its warriors can beat other medium ships and sometimes even large ones.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Games web store, \"Northern Alliance Starter Fleet (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Northern Alliance)"
+   ],
+   "tag": "Northern Alliance",
+   "aliases": [
+    "Draakar-class",
+    "Drakkar"
+   ],
+   "card": {
+    "name": "Draakar",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 36,
+    "stats": {
+     "M": "6",
+     "Nv": "25",
+     "SP": "34",
+     "CS": "7"
+    },
+    "special": [
+     "Glide",
+     "Oars",
+     "Ram(1)"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "3 L"
+     ]
+    },
+    "fac": "Northern Alliance",
+    "c": "#9cc8ea"
+   }
+  },
+  {
+   "title": "Northern Alliance Icebreaker",
+   "slug": "northern-alliance-icebreaker",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A medium battleship from the Northern Alliance booster fleet, more heavily gunned than the Draakar with three heavy guns on each broadside, which makes it better at getting into raking positions. When things look desperate it can try to ram, using the skull-headed prow seen on the model.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Games web store, \"Northern Alliance Booster Fleet\"",
+    "Mantic Companion, Armada list builder (Northern Alliance)"
+   ],
+   "tag": "Northern Alliance",
+   "aliases": [
+    "Icebreaker-class"
+   ],
+   "card": {
+    "name": "Icebreaker",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 36,
+    "stats": {
+     "M": "5",
+     "Nv": "31",
+     "SP": "42",
+     "CS": "5"
+    },
+    "special": [
+     "Glide",
+     "Ram(2)"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "3 H"
+     ],
+     "front": [
+      "2 L"
+     ]
+    },
+    "fac": "Northern Alliance",
+    "c": "#9cc8ea"
+   }
+  },
+  {
+   "title": "Skeid",
+   "slug": "skeid",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A medium support ship from the booster fleet, of the same class as the Basilean Gur Panther. With oars and a navigator it can weave between terrain, even rocks, and outrun pursuers, then turn back towards the objectives while it makes repairs.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Top Ten Ships No Captain Should Leave Port Without – Mantic Monday – Armada\"",
+    "Mantic Games web store, \"Northern Alliance Booster Fleet\"",
+    "Mantic Companion, Armada list builder (Northern Alliance)"
+   ],
+   "tag": "Northern Alliance",
+   "aliases": [
+    "Skeid-class",
+    "Skejd"
+   ],
+   "card": {
+    "name": "Skeid",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 14,
+    "stats": {
+     "M": "5",
+     "Nv": "21",
+     "SP": "28",
+     "CS": "2"
+    },
+    "special": [
+     "Glide",
+     "Navigator",
+     "Oars"
+    ],
+    "turn": "yellow",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "1 H",
+      "1 L"
+     ]
+    },
+    "fac": "Northern Alliance",
+    "c": "#9cc8ea"
+   }
+  },
+  {
+   "title": "Snekkja",
+   "slug": "snekkja",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The small support ship of the Northern Alliance starter fleet: a light, single-masted longship with light oars.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders\"",
+    "Mantic Games web store, \"Northern Alliance Starter Fleet (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Northern Alliance)"
+   ],
+   "tag": "Northern Alliance",
+   "aliases": [
+    "Snekkja-class"
+   ],
+   "card": {
+    "name": "Snekkja",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 16,
+    "stats": {
+     "M": "4",
+     "Nv": "15",
+     "SP": "20",
+     "CS": "2"
+    },
+    "special": [
+     "Glide",
+     "Light Oars"
+    ],
+    "turn": "yellow",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "2 L"
+     ],
+     "front": [
+      "1 IDW"
+     ]
+    },
+    "fac": "Northern Alliance",
+    "c": "#9cc8ea"
+   }
+  },
+  {
+   "title": "Karvi Squadron",
+   "slug": "karvi-squadron",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "Squadrons of tiny longships that both northern fleets can field. Their close-range gun makes enemy ships keen to keep away, and their Trapper rule lets any friendly ship nearby grapple as if it had Grappling Hooks. A squadron counts as one support ship.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Games web store, \"Northern Alliance Booster Fleet\"",
+    "Mantic Companion, Armada list builder (Northern Alliance)"
+   ],
+   "tag": "Northern Alliance",
+   "aliases": [
+    "Karvi",
+    "Karvi Squadrons"
+   ],
+   "card": {
+    "name": "Karvi Squadron",
+    "type": "Support Ship",
+    "sq": 1,
+    "size": "T",
+    "pts": 8,
+    "stats": {
+     "M": "7",
+     "Nv": "9",
+     "SP": "12",
+     "CS": "1"
+    },
+    "special": [
+     "Trapper"
+    ],
+    "limit": 0,
+    "arcs": {
+     "all": [
+      "1 C"
+     ]
+    },
+    "fac": "Northern Alliance",
+    "c": "#9cc8ea"
+   }
+  },
+  {
+   "title": "Northern Alliance Chimera",
+   "slug": "northern-alliance-chimera",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A spectacular monster made of dragon, goat and Frostfang, flying with the fleets of the Frozen Sea and the Iceblood Coast as a warning to anyone who sails there. In Armada its attacks are more likely than usual to cause extra damage.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders\"",
+    "Mantic Games web store, \"Northern Alliance Fliers Pack (DISCONTINUED)\"",
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Companion, Armada list builder (Northern Alliance)"
+   ],
+   "tag": "Northern Alliance",
+   "aliases": [
+    "Chimera",
+    "Chimeras"
+   ],
+   "card": {
+    "name": "Chimera",
+    "type": "Flier",
+    "size": "T",
+    "pts": 17,
+    "stats": {
+     "M": "16",
+     "Nv": "16",
+     "SP": "22",
+     "Att": "4"
+    },
+    "special": [
+     "Hover",
+     "Ice Cold Fury"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Northern Alliance",
+    "c": "#9cc8ea"
+   }
+  },
+  {
+   "title": "Northern Alliance Ice Elemental",
+   "slug": "northern-alliance-ice-elemental",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A majestic flier of living ice that joins Northern Alliance and Varangur fleets. It is sold with the Chimera in the Northern Alliance fliers pack.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Northern Alliance Fliers Pack (DISCONTINUED)\"",
+    "Mantic Games website, \"Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders\"",
+    "Mantic Companion, Armada list builder (Northern Alliance)"
+   ],
+   "tag": "Northern Alliance",
+   "aliases": [
+    "Ice Elementals"
+   ],
+   "card": {
+    "name": "Ice Elemental",
+    "type": "Flier",
+    "size": "T",
+    "pts": 14,
+    "stats": {
+     "M": "12",
+     "Nv": "12",
+     "SP": "16",
+     "Att": "3"
+    },
+    "special": [
+     "Icy Breath"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Northern Alliance",
+    "c": "#9cc8ea"
    }
   },
   {
