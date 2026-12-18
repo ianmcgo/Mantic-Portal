@@ -1945,9 +1945,11 @@ function arDescListModal(key, b, u) {
   const cur = !u ? [] : key === "crew" ? [AR_CREW[u.crew || 0]] : key === "ups" ? (b.ups || []).filter(x => (u.ups || []).includes(x.k)).map(x => x.n) : [(arOpt(b[key], u[key]) || {}).n];
   modal(`${T[key]}: ${b.name}`, `<div class="ar-dlist">${arDescList(names)}</div>`, o => o.querySelectorAll(".arc-dl").forEach((el, i) => { if (cur.includes(names[i])) el.classList.add("cur"); }));
 }
-function arShowCard(b, u, fid) {
-  const o = {btn: true, img: true, c: arFacColor(fid), fac: arFacName(fid)};
+function arShowCard(b, u, fid, idx) {
+  const o = {btn: true, fac: arFacName(fid)};
+  if (!u) o.add = b.id;
   if (u) {
+    if (b.ups && b.ups.length || b.cap && b.cap.length || b.mag && b.mag.length || b.wiz && b.wiz.length || b.crew) o.upg = idx;
     o.cost = arUnitCost(u);
     o.cn = u.cn;
     const ups = (b.ups || []).filter(x => (u.ups || []).includes(x.k)).map(x => x.n);
@@ -2144,7 +2146,7 @@ function arClick(e) {
     const l = arCurList(), v = x.dataset.arcard;
     if (!l) return;
     if (v[0] === "b") { const b = arCat(l.faction).find(c => c.id === +v.slice(1)); if (b) arShowCard(b, null, l.faction); }
-    else { const u = l.units[+v], b = u && arBase(u); if (b) arShowCard(b, u, l.faction); }
+    else { const u = l.units[+v], b = u && arBase(u); if (b) arShowCard(b, u, l.faction, +v); }
     return;
   }
   if ((x = hit("data-ardescl"))) {
@@ -2189,6 +2191,21 @@ document.querySelector("main").addEventListener("change", e => {
   if (arUpCount(u) > arUpLimit(u)) { Object.assign(u, JSON.parse(old)); toast(`${b.name} can take ${arUpLimit(u)} upgrades`); }
   else if (arPts(l) > arLimitOf(l)) { Object.assign(u, JSON.parse(old)); toast(`Over the ${arLimitOf(l)} point limit`); }
   l.updated = Date.now(); arSaveLists(); renderAR();
+});
+document.addEventListener("click", e => {
+  const x = e.target.closest && e.target.closest("[data-arupg],[data-arcadd]");
+  if (!x) return;
+  e.preventDefault();
+  const ov = x.closest(".overlay");
+  if (ov) ov.remove();
+  if (x.dataset.arcadd) { const btn = document.querySelector(`main [data-aradd="${x.dataset.arcadd}"]`); if (btn && !btn.disabled) btn.click(); else toast(btn && btn.title || "Can't add this ship here"); return; }
+  const l = arCurList(), u = l && l.units[+x.dataset.arupg];
+  if (!u) return;
+  arOpenOpt.add(u);
+  tab = "list";
+  renderAR();
+  const d = document.querySelector(`.ar-optfold[data-aropt="${x.dataset.arupg}"]`);
+  if (d) { d.open = true; d.scrollIntoView({behavior: "smooth", block: "center"}); }
 });
 document.addEventListener("click", e => {
   const x = e.target.closest && e.target.closest("[data-ardesc]");
