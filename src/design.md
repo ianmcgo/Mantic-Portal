@@ -749,3 +749,6 @@
 - wiki.tpl.html refTarget sends "Armada rulebook" references to the "From the Armada rulebook" or "Armada rulebook lore" section.
 - src/pn_manual_img.py <a1f7 pdf> <9bd7 pdf> <f0da pdf> crops 9 pictures from page renders (150 dpi, spreads joined, max 960 px, 720 for single pages) into images/pannithor/ and appends them to pannithor_images.json. PDF page to book page offsets: a1f7 +70, 9bd7 +45, f0da +0.
 - Choices: painted fleet photos for Basileans, Empire of Dust, Dwarfs; orc plans sketch for Orcs; battle art for Line of Battle, harbour for Naval History, boarding for Life at Sea, Elf city attack for Assault on Therennia Adar (guess the art shows that city), the "Smash!" photo for Black Tusk. The book's per-ship pictures are grey unpainted renders, so ship pages keep their painted store photos.
+
+## Armada Play AI (planned, 18 Dec 2026)
+- Plan in plans/armada-play-ai-plan.md: shared shell pulled out of skirmish.js into play_core.js, Armada rules in a new armada_play.js (prefix ap), nine phases. Nothing built yet.
