@@ -29,7 +29,8 @@
     "Salamanders",
     "Abyssal Dwarfs",
     "Ratkin",
-    "Trident Realm"
+    "Trident Realm",
+    "Undead"
    ]
   }
  },
@@ -2629,19 +2630,26 @@
   {
    "title": "Undead",
    "slug": "undead",
-   "kind": "species",
+   "kind": "faction",
    "aliases": [
-    "Undead"
+    "Undead",
+    "Undead fleet"
    ],
-   "text": "The undead are souls dragged back into dead bodies by necromancy. Nobody knows where the art began. Some mages say a Wicked One made it during the God War, others that it is older than the Celestians, though saying so earns hard looks.\n\nNecromancy pulls a soul out of the aether and forces it into an empty body, where it must watch everything the body does for the necromancer. Even when the body is destroyed, the soul often cannot go back to the aether and stays trapped in torment. Many questing paladins have made it their task to put such souls to rest.\n\n## Undead peoples\n\nOphidia is the only civilised land that allows necromancy openly. Vampires may have begun there, and some sages believe ghouls did too. The Ahmunite Empire destroyed itself with necromancy and now marches again as the Empire of Dust, its skeletal legions led by fading lords. Mhorgoth the Faceless, the greatest necromancer of all, has returned after two centuries in hiding, and armies of tormented souls rise at his command.\n\n## At sea\n\nGhost ships were once rare, but since Halpi's Rift opened the dead no longer rest easily, and whole ghost fleets now sail. The Empire of Dust has raised its ancient war-barges from the sea bed, rebuilt from the bones of the dead and crewed by tireless dead sailors.",
+   "text": "The undead are souls dragged back into dead bodies by necromancy. Nobody knows where the art began. Some mages say a Wicked One made it during the God War, others that it is older than the Celestians, though saying so earns hard looks.\n\nNecromancy pulls a soul out of the aether and forces it into an empty body, where it must watch everything the body does for the necromancer. Even when the body is destroyed, the soul often cannot go back to the aether and stays trapped in torment. Many questing paladins have made it their task to put such souls to rest.\n\n## Undead peoples\n\nOphidia is the only civilised land that allows necromancy openly. Vampires may have begun there, and some sages believe ghouls did too. The Ahmunite Empire destroyed itself with necromancy and now marches again as the Empire of Dust, its skeletal legions led by fading lords. Mhorgoth the Faceless, the greatest necromancer of all, has returned after two centuries in hiding, and armies of tormented souls rise at his command.\n\n## At sea\n\nGhost ships were once rare, but since Halpi's Rift opened the dead no longer rest easily, and whole ghost fleets now sail. The Empire of Dust has raised its ancient war-barges from the sea bed, rebuilt from the bones of the dead and crewed by tireless dead sailors.\n\n## In Armada\n\nMantic released an Undead fleet for Armada in 2025 through the Mantic Vault, as 3D print files rather than boxed models; Ronnie's mid-year update that summer said Vault ranges such as this fleet would also be sold printed to order from the Mantic store. In the Mantic Companion list builder the fleet has seven ships led by the unique Baron of Bones, two fliers (the Bone Dragon and the Ghost Swarm) and three captains of its own: a Vampire, a Necromancer and a Wight. Every Undead ship has the Unbreakable rule, and several are Bloated.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Baron of Bones** (Extra Large): 96 pts, limit 1\n- **Giant Wreck** (Extra Large): 90 pts\n- **Corpse Vessel** (Large): 64 pts\n- **Revenant Assault Ship** (Medium): 30 pts\n\n### Support Ships\n\n- **Zombie Ship** (Medium): 12 pts\n- **Ghoul Ship** (Small): 18 pts\n- **Giant Zombie Crab** (Tiny): 14 pts\n\n### Fliers\n\n- **Bone Dragon** (Tiny): 15 pts\n- **Ghost Swarm** (Tiny): 12 pts\n\n### Captains\n\n- **Vampire**: +8 pts\n- **Necromancer**: +4 pts\n- **Wight**: +5 pts\n\nThe Vampire is the most expensive captain. In Kings of War the most powerful vampires become lords of the undead who lead Soul Reavers into battle, which the Soul Reavers Elite Guard fleet upgrade echoes; necromancers raise the dead from ancient tomes.\n\n### Fleet upgrades\n\n- **Undead Vigour**: +1 pts\n- **Soul Reavers Elite Guard**: +3 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Bloated, Cadaverous Cargo, Nightmare Visions, Overrun, Partially Submerged*, Ram, Tidal Terror, Unbreakable. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Undead\"",
     "Mantic Games website, \"Kings Of War – Empire Of Dust – Who do you Sphinx they are?\"",
     "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
-    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\""
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\"",
+    "Mantic Games website, \"The Year in Pannithor\"",
+    "Mantic Games website, \"Ronnie’s Mid-Year Mantic Update!\"",
+    "Mantic Games web store, \"Undead Vampire on Undead Pegasus DISCONTINUED\"",
+    "Mantic Games web store, \"Undead Necromancer DISCONTINUED\"",
+    "Mantic Companion, Armada list builder (Undead)"
    ],
    "ew": null,
-   "dz": null
+   "dz": null,
+   "tag": "Digital fleet"
   },
   {
    "title": "Vampires",
@@ -4539,9 +4547,10 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A skeletal dragon on dry, leathery wings that flies with Empire of Dust fleets out of the scorched Wastes. Old sailors know the creak of its ancient bones as a warning that the curse of undeath is coming. In Armada it can hover and has the Lifeleech rule.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A skeletal dragon on dry, leathery wings that flies with Empire of Dust fleets out of the scorched Wastes. Old sailors know the creak of its ancient bones as a warning that the curse of undeath is coming. In Armada it can hover and has the Lifeleech rule. The Undead fleet fields the same flier for the same points but without Lifeleech.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Empire of Dust Fliers Pack (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Undead)",
     "Mantic Companion, Armada list builder (Empire of Dust)"
    ],
    "tag": "Empire of Dust",
@@ -8301,6 +8310,358 @@
     },
     "fac": "Varangur",
     "c": "#c06a8a"
+   }
+  },
+  {
+   "title": "Baron of Bones",
+   "slug": "baron-of-bones",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The flagship of the Undead fleet, limited to one per fleet: an extra large main battle ship on the slow yellow turn template. Its broadsides carry heavy, light and close guns, with three close guns at the bow and one at the stern. Besides Ram (3) and Overrun it has Nightmare Visions, and like every Undead ship it is Unbreakable. Mantic released the Undead fleet in 2025 as 3D print files in the Mantic Vault rather than as boxed models.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"The Year in Pannithor\"",
+    "Mantic Games website, \"Ronnie’s Mid-Year Mantic Update!\"",
+    "Mantic Companion, Armada list builder (Undead)"
+   ],
+   "tag": "Undead",
+   "aliases": [],
+   "card": {
+    "name": "Baron of Bones",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 96,
+    "stats": {
+     "M": "3",
+     "Nv": "75",
+     "SP": "100",
+     "CS": "9"
+    },
+    "special": [
+     "Nightmare Visions",
+     "Overrun",
+     "Ram(3)",
+     "Unbreakable"
+    ],
+    "turn": "yellow",
+    "max": 1,
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "4 H",
+      "3 L",
+      "3 C"
+     ],
+     "rear": [
+      "1 C"
+     ],
+     "front": [
+      "3 C"
+     ]
+    },
+    "fac": "Undead",
+    "c": "#9aa5b5"
+   }
+  },
+  {
+   "title": "Giant Wreck",
+   "slug": "giant-wreck",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "An extra large Undead main battle ship on the yellow turn template, with the same broadsides and stern gun as the Baron of Bones but only a heavy and a light gun at the bow, and Ram (2). It has the most Structure Points in the fleet. The Companion gives it no rules beyond Ram and Unbreakable.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"The Year in Pannithor\"",
+    "Mantic Companion, Armada list builder (Undead)"
+   ],
+   "tag": "Undead",
+   "aliases": [
+    "Giant Wrecks"
+   ],
+   "card": {
+    "name": "Giant Wreck",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 90,
+    "stats": {
+     "M": "3",
+     "Nv": "83",
+     "SP": "110",
+     "CS": "9"
+    },
+    "special": [
+     "Ram(2)",
+     "Unbreakable"
+    ],
+    "turn": "yellow",
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "4 H",
+      "3 L",
+      "3 C"
+     ],
+     "rear": [
+      "1 C"
+     ],
+     "front": [
+      "1 H",
+      "1 L"
+     ]
+    },
+    "fac": "Undead",
+    "c": "#9aa5b5"
+   }
+  },
+  {
+   "title": "Corpse Vessel",
+   "slug": "corpse-vessel",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A large Undead main battle ship that pairs heavy, light and close broadsides with an indirect gun at the bow and a light stern gun. It has Bloated and Cadaverous Cargo (3) as well as Unbreakable. In Kings of War, zombies are the rotting corpses of the recently dead, raised by necromancy and driven only by the need to feed.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Undead Zombies Horde\"",
+    "Mantic Companion, Armada list builder (Undead)"
+   ],
+   "tag": "Undead",
+   "aliases": [
+    "Corpse Vessels"
+   ],
+   "card": {
+    "name": "Corpse Vessel",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 64,
+    "stats": {
+     "M": "4",
+     "Nv": "60",
+     "SP": "80",
+     "CS": "6"
+    },
+    "special": [
+     "Bloated",
+     "Cadaverous Cargo(3)",
+     "Unbreakable"
+    ],
+    "turn": "yellow",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "3 L",
+      "2 C"
+     ],
+     "rear": [
+      "1 L"
+     ],
+     "front": [
+      "1 IDW"
+     ]
+    },
+    "fac": "Undead",
+    "c": "#9aa5b5"
+   }
+  },
+  {
+   "title": "Revenant Assault Ship",
+   "slug": "revenant-assault-ship",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The smallest Undead main battle ship: a medium hull on the faster red turn template with heavy, light and close broadside guns and a light bow gun. On land, Revenants are ancient heroes raised by a necromancer's power, the armoured elite of an undead army.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Undead Revenants\"",
+    "Mantic Companion, Armada list builder (Undead)"
+   ],
+   "tag": "Undead",
+   "aliases": [
+    "Revenant Assault Ships"
+   ],
+   "card": {
+    "name": "Revenant Assault Ship",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 30,
+    "stats": {
+     "M": "5",
+     "Nv": "30",
+     "SP": "36",
+     "CS": "5"
+    },
+    "special": [
+     "Unbreakable"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "1 L",
+      "1 C"
+     ],
+     "front": [
+      "1 L"
+     ]
+    },
+    "fac": "Undead",
+    "c": "#9aa5b5"
+   }
+  },
+  {
+   "title": "Zombie Ship",
+   "slug": "zombie-ship",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A slow medium Undead support ship on the yellow turn template with a heavy and a light gun on each broadside and the Bloated rule. It is the cheapest ship in the fleet that can take upgrades.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Undead Zombies Horde\"",
+    "Mantic Companion, Armada list builder (Undead)"
+   ],
+   "tag": "Undead",
+   "aliases": [
+    "Zombie Ships"
+   ],
+   "card": {
+    "name": "Zombie Ship",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 12,
+    "stats": {
+     "M": "3",
+     "Nv": "23",
+     "SP": "30",
+     "CS": "2"
+    },
+    "special": [
+     "Bloated",
+     "Unbreakable"
+    ],
+    "turn": "yellow",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "1 H",
+      "1 L"
+     ]
+    },
+    "fac": "Undead",
+    "c": "#9aa5b5"
+   }
+  },
+  {
+   "title": "Ghoul Ship",
+   "slug": "ghoul-ship",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A small, fast Undead support ship on the red turn template with only close guns on its broadsides and the Overrun rule, built to get alongside. In Kings of War, ghouls are deranged cannibals and eaters of the dead who fight more like a pack of animals than a regiment.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Undead Ghouls Horde\"",
+    "Mantic Companion, Armada list builder (Undead)"
+   ],
+   "tag": "Undead",
+   "aliases": [
+    "Ghoul Ships"
+   ],
+   "card": {
+    "name": "Ghoul Ship",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 18,
+    "stats": {
+     "M": "5",
+     "Nv": "15",
+     "SP": "20",
+     "CS": "3"
+    },
+    "special": [
+     "Overrun",
+     "Unbreakable"
+    ],
+    "turn": "red",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "2 C"
+     ]
+    },
+    "fac": "Undead",
+    "c": "#9aa5b5"
+   }
+  },
+  {
+   "title": "Giant Zombie Crab",
+   "slug": "giant-zombie-crab",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A tiny Undead support unit with no guns and no room for upgrades, on the red turn template. It is Bloated and Unbreakable and has Partially Submerged and Tidal Terror.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Companion, Armada list builder (Undead)"
+   ],
+   "tag": "Undead",
+   "aliases": [
+    "Giant Zombie Crabs",
+    "Zombie Crab"
+   ],
+   "card": {
+    "name": "Giant Zombie Crab",
+    "type": "Support Ship",
+    "size": "T",
+    "pts": 14,
+    "stats": {
+     "M": "7",
+     "Nv": "15",
+     "SP": "22",
+     "CS": "4"
+    },
+    "special": [
+     "Bloated",
+     "Partially Submerged*",
+     "Tidal Terror",
+     "Unbreakable"
+    ],
+    "turn": "red",
+    "limit": 0,
+    "arcs": {},
+    "fac": "Undead",
+    "c": "#9aa5b5"
+   }
+  },
+  {
+   "title": "Ghost Swarm",
+   "slug": "ghost-swarm",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The faster of the two Undead fliers, on the red turn template, with two attacks and the Soul Funnelling rule. The fleet's other flier is the Bone Dragon, the same flier the Empire of Dust uses.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Companion, Armada list builder (Undead)"
+   ],
+   "tag": "Undead",
+   "aliases": [
+    "Ghost Swarms"
+   ],
+   "card": {
+    "name": "Ghost Swarm",
+    "type": "Flier",
+    "size": "T",
+    "pts": 12,
+    "stats": {
+     "M": "16",
+     "Nv": "10",
+     "SP": "14",
+     "Att": "2"
+    },
+    "special": [
+     "Soul Funnelling"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Undead",
+    "c": "#9aa5b5"
    }
   }
  ]

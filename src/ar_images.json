@@ -534,5 +534,11 @@
    "images/armada/northern-alliance-ice-elemental.webp",
    "ar-northern-alliance-ice-elemental.jpg"
   ]
+ },
+ "undead": {
+  "Bone Dragon": [
+   "images/armada/empire-of-dust-bone-dragon.webp",
+   "Armada-EoD-Bone-Dragon-isolated_WEB.jpg"
+  ]
  }
 }
