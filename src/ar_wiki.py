@@ -23,11 +23,13 @@ GHO = W % 'Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supp
 KOM = W % 'Kings of War Summer Campaign: Introduction to the Kingdoms of Men'
 KFP = S % 'Armada: Kingdoms of Men Fleet Pack'
 RB18 = 'Armada rulebook (Mantic Games), p. 18'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet'}
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin'}
 NAP = W % 'Northern Alliance and Varangur fleet preview'
 NAS = W % 'Armada – Northern Alliance And Varangur – Same Same But Different?'
 NAF = W % 'Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders'
 SOD = W % 'Friday Pre-Orders Coming Home To Port'
+RAT = W % 'Armada Ratkin!'
+RS = lambda n: S % ('Ratkin ' + n)
 
 
 def comp(fid):
@@ -142,6 +144,20 @@ SHIPS = {
         'Chimera': ('Northern Alliance Chimera', ['Chimera', 'Chimeras'], "A spectacular monster made of dragon, goat and Frostfang, flying with the fleets of the Frozen Sea and the Iceblood Coast as a warning to anyone who sails there. In Armada its attacks are more likely than usual to cause extra damage.", [NAF, S % 'Northern Alliance Fliers Pack (DISCONTINUED)', NAP]),
         'Ice Elemental': ('Northern Alliance Ice Elemental', ['Ice Elementals'], "A majestic flier of living ice that joins Northern Alliance and Varangur fleets. It is sold with the Chimera in the Northern Alliance fliers pack.", [S % 'Northern Alliance Fliers Pack (DISCONTINUED)', NAF]),
     },
+    'ratkin': {
+        'The Tangle Nest': ('The Tangle Nest', ['Tangle Nest'], "One of the two great nest ships of the Ratkin fleet, limited to one per fleet: an extra large main battle ship on the slow yellow turn template. Its broadsides mix heavy, light and close guns with an indirect gun, and it carries a light stern battery and a close bow gun. Its Breeding Pits (2) and Swarm Crier rules echo the Ratkin warren on land, where new kin are bred in the pits and blind, bloated Swarm-Criers march with the pack preaching hate. Mantic sells Ratkin ships only as 3D print files in the Mantic Vault, with beta rules in the Companion.", [RAT, RS('Swarm Crier'), RS('Mutant Ratfiend')]),
+        'The Burrows Nest': ('The Burrows Nest', ['Burrows Nest'], "The other extra large Ratkin nest ship, also limited to one per fleet and also on the yellow turn template. It trades the Tangle Nest's indirect gun and Swarm Crier for more close guns, two heavy bow guns and Ram (2), and has Breeding Pits (1).", [RAT]),
+        'Furnace Breaker': ('Furnace Breaker', ['Furnace Breaker-class'], "A large Ratkin main battle ship built to close in: its only guns are close-range ones, three to each broadside and one at bow and stern. It has Engines and Volatile Alchemy, which fits the Ratkin habit of crewing half-understood war machines with crackpot engineers and \"volunteers\".", [RAT, RS('Death Engine')]),
+        'Plague-Tide Hulk': ('Plague-Tide Hulk', ['Plague-Tide', 'Plague Tide Hulk'], "A large Ratkin main battle ship with the heaviest broadsides of the large hulls (heavy, light and close guns), close guns at bow and stern, the yellow turn template, Ram (1) and Vicious.", [RAT]),
+        'Gnawclad Reaver': ('Gnawclad Reaver', ['Gnawclad Reavers'], "The smallest Ratkin main battle ship: a medium hull on the faster red template with a light and a close gun on each broadside and two light bow guns, plus Ram (1) and Vicious. It is the cheapest way to give a Ratkin fleet its main battle ships.", [RAT]),
+        'Scrap Skirmisher': ('Scrap Skirmisher', ['Scrap Skirmishers'], "A medium Ratkin support ship on the red turn template, with heavy and light guns to the bow and sides, light stern guns, Engines and Blight Spewers. On land the Blight Spewer is a war engine that sprays a cloud of poison-coated blades.", [RAT, RS('Shredder / Blight Spewer')]),
+        'Smoke Gnawer': ('Smoke Gnawer', ['Smoke Gnawers'], "A small Ratkin support ship with two light guns on each broadside, the yellow turn template and the Chemical Fumes rule.", [RAT]),
+        'Swarm Runner': ('Swarm Runner', ['Swarm Runners'], "A small, fast Ratkin support ship on the red turn template, with light guns to the sides and bow and the Rat Pack rule.", [RAT]),
+        'Boarding Skiff': ('Ratkin Boarding Skiff', ['Ratkin Boarding Skiffs'], "Tiny Ratkin boats that sail as a squadron with no guns and no room for upgrades, built only to swarm enemy ships. They have Unworthy, Vicious and Vermintide; on land the Vermintide is the swarm of starving rats that comes before a Ratkin raid.", [RAT, RS('Vermintide')]),
+        'Gnawclad Skiff': ('Gnawclad Skiff', ['Gnawclad Skiffs'], "Tiny Ratkin boats that sail as a squadron, each with a single light gun firing in every direction and the Bloated and Unworthy rules. The Companion only allows them when the fleet's captain is a Ratkin Warlock, one of the sorcerers who draw their power from the Abyss.", [RAT, RS('Warlock')]),
+        'Mutant Rat Spawn': ('Mutant Rat Spawn', ['Mutant Rat Spawns'], "A Ratkin flier with Hover and Marked for Death on the red turn template. Its name points to the mutant creatures bred in the Ratkin breeding pits, unstable experiments that are let loose on the enemy.", [RAT, RS('Mutant Ratfiend')]),
+        'Ratkin Bomber Balloon': ('Ratkin Bomber Balloon', ['Bomber Balloon'], "A Ratkin flier with the Bombs rule and the slow yellow turn template.", [RAT]),
+    },
     'pirate-fleets': {
         'Vicious Cutthroat Squadron': ('Vicious Cutthroat Squadron', ['Vicious Cutthroats', 'Cutthroat Squadron'], "One of the few units only a Pirate Fleet can take: a squadron of tiny boats, each with a single light gun that fires in every direction and no room for upgrades. Its rules are Vicious Cutthroats and the Disharmony rule every pirate ship has. Mantic's Seas of Dread preview says pirates steal their ships from every nation, so any small boat model can stand in.", [GHO, SOD]),
         'Spotter Squadron': ('Pirate Spotter Squadron', ['Spotter Squadron', 'Spotter Squadrons'], "A Pirate Fleet squadron of tiny lookout boats with the same profile and single light gun as the Vicious Cutthroats, but the Spotters rule in place of Vicious Cutthroats. Like every pirate unit it has Disharmony.", [GHO]),
@@ -156,6 +172,7 @@ CAPTAIN_NOTE = {
     'pirate-fleets': "The Crimson Buccaneer cannot take Grappling Hooks. A pirate ship keeps its own guns and most of its own rules but loses its nation's fleet-wide rules and gains Disharmony.",
     'elves': "Madriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.",
     'northern-alliance': "Skadi can call up icebergs around an enemy ship, which pairs well with the Busse's raking broadsides.",
+    'ratkin': "The Birthing Daughter carries the will of the Brood Mother through the nest. Choosing the Ratkin Warlock also opens up Gnawclad Skiffs.",
     'dwarfs': "Gruffydd Egilax, Berserker Lord, makes a dwarf fleet much stronger in boarding actions.",
 }
 WPN = {'H': 'Heavy', 'L': 'Light', 'C': 'Close', 'IDW': 'Indirect'}
@@ -168,7 +185,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e'}
 
 
 def card(u):

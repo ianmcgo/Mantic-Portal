@@ -241,6 +241,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.99: Overwatch reaction fire uses per-base LOS and range. See src/design.md "v1.99".
 - v1.103: Armada ship cards restyled like the Mantic Companion card (parchment map, weapon icons by arc, turn marker, points badge, Upgrade button), cutout ship pictures. See src/design.md "Ship card restyle (v1.103)".
 - v1.105: Armada Northern Alliance fleet (10 ships and fliers, captains Skadi and Aelfred, fleet upgrades, store pictures, Pannithor ship pages). See src/design.md "Northern Alliance fleet (v1.105)".
+- v1.108: Armada Ratkin (Beta) fleet (12 ships and fliers, captains, fleet upgrades, Gnawclad Skiff needs the Ratkin Warlock captain, no pictures, Pannithor ship pages). See src/design.md "Ratkin fleet (v1.108)".
 
 ## Game switcher
 
