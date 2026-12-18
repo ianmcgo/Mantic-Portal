@@ -30,13 +30,15 @@ def direct_cells(tr):
 def parse_unit(div):
     uid = int(re.search(r'arm_unit_listing_(\d+)', ' '.join(div['class'])).group(1))
     title = div.find(class_='arm_unit_title')
-    name = txt(title.find('h4'))
+    h4 = title.find('h4')
+    name = txt(h4 if h4 else title.find(class_='arm_unit_name'))
     mx = None
     m = re.search(r'\s*\[(\d+)\]$', name)
     if m:
         mx = int(m.group(1))
         name = name[:m.start()].strip()
-    head = txt(title.find_all('td')[1])
+    tds = title.find_all('td')
+    head = txt(tds[1] if len(tds) > 1 else title.find(class_='arm_unit_type'))
     m = re.match(r'(.*?)\s*\((\w+)\)\s*\[(\d+)\+\]', head)
     utype, size, pts = m.group(1), m.group(2), int(m.group(3))
     form = div.find('form')
