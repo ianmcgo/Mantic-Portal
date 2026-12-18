@@ -162,7 +162,7 @@
 
 ## Armada fleet builder (v1.38)
 
-- Source: Ian's saved Mantic Companion "Free Armada Army List Builder" pages (.html, one per fleet). src/ar_parse.py <page.html> src/ar_units.json <faction id> reads the left-hand ship listing (19 entries per fleet, including the 6 shared fortifications and 4 shared generic ships). Fleets so far: abyssal-dwarfs, basileans, dwarfs, elves, empire-of-dust (v1.100), forces-of-the-abyss (v1.101). Adding a fleet is data only: parse its page under the AR_FACTIONS id, add pictures to src/ar_images.json, add lore to SHIPS in src/ar_wiki.py.
+- Source: Ian's saved Mantic Companion "Free Armada Army List Builder" pages (.html, one per fleet). src/ar_parse.py <page.html> src/ar_units.json <faction id> reads the left-hand ship listing (19 entries per fleet, including the 6 shared fortifications and 4 shared generic ships). Fleets so far: abyssal-dwarfs, basileans, dwarfs, elves, empire-of-dust (v1.100), forces-of-the-abyss (v1.101), ghost-fleets (v1.102). Adding a fleet is data only: parse its page under the AR_FACTIONS id, add pictures to src/ar_images.json, add lore to SHIPS in src/ar_wiki.py.
 - Ship shape: id, name, type (Main Battle Ship, Support Ship, Flier, Fortification, Generic Ship), size (T S M L XL), pts, stats (M Nv SP CS, fliers Att, forts SP CS), special, turn (yellow/red template), arcs {front, broadside, rear | all}, max ("[1]"), sq (squadron, from "Sq" in the type), limit (upgrade slots), ups [{k, n, p, fac (★ fleet upgrade), plus (extra slots)}], cap/mag/wiz [{v, n, p, x (upgrades a captain forbids)}], crew (crew level can change).
 - Arc layout read from the Companion card: top and bottom rows are the broadsides, left column rear, right column front (confirmed by the Companion list view, which labels them). Forts and squadrons list weapons in one column, shown as "Weapons".
 - Points follow the Companion's own page script (onTheFlyPoints): base + upgrades + captain + magic, then inexperienced ceil(x0.8) or veteran ceil(x1.2), then the spellcaster cost on top. Upgrade count = checked upgrades + captain + magical upgrade; limit = ship limit + plus (Increased Storage gives +2, as in the script). A captain's x list removes those upgrades (Dravak Dalken removes Ironcaster).
@@ -187,6 +187,14 @@
 - Gargoyle Swarm is the shared Abyssal Dwarf/Twilight Kin model and reuses the Abyssal Dwarf picture and wiki page (no second page).
 - Lore: only one Mantic post covers the fleet ("Forces of the Abyss – Coming to Armada!", Archfiend concept). Other ship pages say what the Companion shows plus one line from the Kings of War store text for the unit the ship is named after. Abyssal Berserker and Abyssal Guard have no Mantic text, so Companion facts only.
 - Captains Kai'Bu'Ta'Slek and The Avatar of Ariagful: no upgrade exclusions found in the page, so none in CAP_EXCL (a guess).
+
+## Ghost Fleet (v1.102)
+- Source: Ian's saved Companion page (.mht, list 28751, Ghost Fleet selected in the army select). Split on raw bytes as for Forces of the Abyss, then ar_parse.py ... ghost-fleets.
+- 16 entries: 6 ghost ships (Wraith [1] XL, Spectre L, Phantom M, Spirit M, Wight S, Shadow T squadron with no upgrades) plus the 10 shared forts and generic ships, which match the Elves and Forces of the Abyss data exactly. No fliers.
+- Captains: The Ferryman (+8), Kali - The Dark One (+4). No exclusions in the page (the Companion's script is external), so none in CAP_EXCL, a guess. Fleet upgrades: Wards of Binding (5), Fury of the Damned (4). Magic and spellcasters are the usual 18 items and 3 wizard tiers. Rule texts are subscriber-only, so new names show the _none text.
+- Pictures: the Companion's own pale green top-down renders from the .mht, put on black, trimmed, max 720 px, WebP q86, third item "Mantic Companion". Mantic's Seas of Dread post says ghost fleets use models from other fleets; whether Mantic sells ghost models is not known.
+- Wiki: ship pages are titled Ghost Wraith, Ghost Spectre, Ghost Phantom, Ghost Spirit, Ghost Wight, Ghost Shadow (plain words like Shadow or Spirit would mislink). Lore is only the Seas of Dread post plus Companion facts. The Ghost Fleets faction page got one sentence on the Companion profiles and captains.
+- New fleet names: arCreateList skips the added "Fleet" when the faction name already ends in Fleet (Ghost Fleet, Pirate Fleet).
 
 ## Pannithor ship pages (v1.38)
 

@@ -686,5 +686,47 @@
    "Well of Souls (Forces of the Abyss)",
    "Mantic Companion (companion.manticgames.com), picture Abyss-wellofsouls-TOPDOWN.webp"
   ]
+ ],
+ "ghost-wraith": [
+  [
+   "images/armada/ghost-fleets-wraith.webp",
+   "Ghost Wraith (Ghost Fleet)",
+   "Mantic Companion (companion.manticgames.com), picture wraith.webp"
+  ]
+ ],
+ "ghost-spectre": [
+  [
+   "images/armada/ghost-fleets-spectre.webp",
+   "Ghost Spectre (Ghost Fleet)",
+   "Mantic Companion (companion.manticgames.com), picture spectre.webp"
+  ]
+ ],
+ "ghost-phantom": [
+  [
+   "images/armada/ghost-fleets-phantom.webp",
+   "Ghost Phantom (Ghost Fleet)",
+   "Mantic Companion (companion.manticgames.com), picture phantom.webp"
+  ]
+ ],
+ "ghost-spirit": [
+  [
+   "images/armada/ghost-fleets-spirit.webp",
+   "Ghost Spirit (Ghost Fleet)",
+   "Mantic Companion (companion.manticgames.com), picture spirity.webp"
+  ]
+ ],
+ "ghost-wight": [
+  [
+   "images/armada/ghost-fleets-wight.webp",
+   "Ghost Wight (Ghost Fleet)",
+   "Mantic Companion (companion.manticgames.com), picture wight.webp"
+  ]
+ ],
+ "ghost-shadow": [
+  [
+   "images/armada/ghost-fleets-shadow.webp",
+   "Ghost Shadow (Ghost Fleet)",
+   "Mantic Companion (companion.manticgames.com), picture shadow.webp"
+  ]
  ]
 }

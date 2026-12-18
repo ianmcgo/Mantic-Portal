@@ -313,9 +313,10 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "Ghost ships were once a rare sight on Pannithor's seas: whole crews cursed by dark arts, sailing by full moon to repeat the duties they had in life. Since Halpi's Rift opened and wild magic flooded the world, the dead no longer rest. Lone ghostly hulks now come with whole flotillas of phantom sloops and brigs, wailing like the damned, and some say the rumoured return of Morgoth is behind it.\n\n## In Armada\n\nGhost fleets come from the Seas of Dread supplement. They are built like any fleet, using profiles and upgrades from that book and models from any other fleet painted to look spectral. They use the generic upgrades plus their own, such as Fury of the Damned.",
+   "text": "Ghost ships were once a rare sight on Pannithor's seas: whole crews cursed by dark arts, sailing by full moon to repeat the duties they had in life. Since Halpi's Rift opened and wild magic flooded the world, the dead no longer rest. Lone ghostly hulks now come with whole flotillas of phantom sloops and brigs, wailing like the damned, and some say the rumoured return of Morgoth is behind it.\n\n## In Armada\n\nGhost fleets come from the Seas of Dread supplement. They are built like any fleet, using profiles and upgrades from that book and models from any other fleet painted to look spectral. They use the generic upgrades plus their own, such as Fury of the Damned. The Mantic Companion list builder now gives the Ghost Fleet six ship profiles of its own, the Wraith, Spectre, Phantom, Spirit, Wight and Shadow, each pictured there as a pale green spectral ship, and two captains of its own, The Ferryman and Kali, the Dark One.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Ghost Wraith** (Extra Large): 95 pts, limit 1\n- **Ghost Spectre** (Large): 60 pts\n- **Ghost Phantom** (Medium): 40 pts\n\n### Support Ships\n\n- **Ghost Spirit** (Medium): 25 pts\n- **Ghost Wight** (Small): 18 pts\n- **Ghost Shadow** (Tiny squadron): 9 pts\n\n### Captains\n\n- **The Ferryman**: +8 pts\n- **Kali - The Dark One**: +4 pts\n\n### Fleet upgrades\n\n- **Wards of Binding**: +5 pts\n- **Fury of the Damned**: +4 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Ethereal, Hellfire and Brimstone, Nightmare Visions, Soul Drain, Soul Transference, Spectral Fire, Spectral Form, Tormented Souls. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
-    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\""
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
+    "Mantic Companion, Armada list builder (Ghost Fleet)"
    ],
    "tag": "Seas of Dread fleet",
    "aliases": [
@@ -4809,6 +4810,289 @@
     "arcs": {},
     "fac": "Forces of the Abyss",
     "c": "#d6463a"
+   }
+  },
+  {
+   "title": "Ghost Wraith",
+   "slug": "ghost-wraith",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The flagship of the Ghost Fleet list: an extra large ghost ship, limited to one per fleet, with the slow yellow turn template. Besides the Ethereal, Spectral Fire and Spectral Form rules that every ghost ship has, it carries Nightmare Visions. Mantic describes the ghost fleets as cursed crews that once sailed only by the light of a full moon, but since Halpi's Rift opened they come in whole flotillas led by great ghostly hulks like this one.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
+    "Mantic Companion, Armada list builder (Ghost Fleet)"
+   ],
+   "tag": "Ghost Fleet",
+   "aliases": [
+    "Wraith-class"
+   ],
+   "card": {
+    "name": "Wraith",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 95,
+    "stats": {
+     "M": "3",
+     "Nv": "81",
+     "SP": "90",
+     "CS": "8"
+    },
+    "special": [
+     "Ethereal",
+     "Nightmare Visions",
+     "Spectral Fire",
+     "Spectral Form"
+    ],
+    "turn": "yellow",
+    "max": 1,
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "4 H",
+      "4 L",
+      "3 C"
+     ],
+     "rear": [
+      "1 H"
+     ],
+     "front": [
+      "2 H"
+     ]
+    },
+    "fac": "Ghost Fleet",
+    "c": "#8fd6c8"
+   }
+  },
+  {
+   "title": "Ghost Spectre",
+   "slug": "ghost-spectre",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A large main battle ship of the Ghost Fleet, with heavy, light and close guns along its broadsides and the faster red turn template. It has the three rules shared by all ghost ships: Ethereal, Spectral Fire and Spectral Form.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
+    "Mantic Companion, Armada list builder (Ghost Fleet)"
+   ],
+   "tag": "Ghost Fleet",
+   "aliases": [
+    "Spectre-class"
+   ],
+   "card": {
+    "name": "Spectre",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 60,
+    "stats": {
+     "M": "4",
+     "Nv": "63",
+     "SP": "70",
+     "CS": "6"
+    },
+    "special": [
+     "Ethereal",
+     "Spectral Fire",
+     "Spectral Form"
+    ],
+    "turn": "red",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "3 L",
+      "3 C"
+     ],
+     "rear": [
+      "1 L"
+     ],
+     "front": [
+      "1 H"
+     ]
+    },
+    "fac": "Ghost Fleet",
+    "c": "#8fd6c8"
+   }
+  },
+  {
+   "title": "Ghost Phantom",
+   "slug": "ghost-phantom",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The smallest main battle ship of the Ghost Fleet: a medium hull with light broadsides and a heavy bow gun. Alongside the shared ghost rules it has Soul Drain.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
+    "Mantic Companion, Armada list builder (Ghost Fleet)"
+   ],
+   "tag": "Ghost Fleet",
+   "aliases": [
+    "Phantom-class"
+   ],
+   "card": {
+    "name": "Phantom",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 40,
+    "stats": {
+     "M": "5",
+     "Nv": "36",
+     "SP": "40",
+     "CS": "4"
+    },
+    "special": [
+     "Ethereal",
+     "Soul Drain",
+     "Spectral Fire",
+     "Spectral Form"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "3 L"
+     ],
+     "front": [
+      "1 H"
+     ]
+    },
+    "fac": "Ghost Fleet",
+    "c": "#8fd6c8"
+   }
+  },
+  {
+   "title": "Ghost Spirit",
+   "slug": "ghost-spirit",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A medium support ship of the Ghost Fleet with heavy broadsides and a light bow gun. Alongside the shared ghost rules it has Tormented Souls.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
+    "Mantic Companion, Armada list builder (Ghost Fleet)"
+   ],
+   "tag": "Ghost Fleet",
+   "aliases": [
+    "Spirit-class"
+   ],
+   "card": {
+    "name": "Spirit",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 25,
+    "stats": {
+     "M": "6",
+     "Nv": "22",
+     "SP": "24",
+     "CS": "5"
+    },
+    "special": [
+     "Ethereal",
+     "Spectral Fire",
+     "Spectral Form",
+     "Tormented Souls"
+    ],
+    "turn": "yellow",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 H"
+     ],
+     "front": [
+      "1 L"
+     ]
+    },
+    "fac": "Ghost Fleet",
+    "c": "#8fd6c8"
+   }
+  },
+  {
+   "title": "Ghost Wight",
+   "slug": "ghost-wight",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A small support ship of the Ghost Fleet that fires an indirect weapon from the bow as well as light broadsides. Alongside the shared ghost rules it has Hellfire and Brimstone.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
+    "Mantic Companion, Armada list builder (Ghost Fleet)"
+   ],
+   "tag": "Ghost Fleet",
+   "aliases": [
+    "Wight-class"
+   ],
+   "card": {
+    "name": "Wight",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 18,
+    "stats": {
+     "M": "5",
+     "Nv": "17",
+     "SP": "18",
+     "CS": "2"
+    },
+    "special": [
+     "Ethereal",
+     "Hellfire and Brimstone",
+     "Spectral Fire",
+     "Spectral Form"
+    ],
+    "turn": "red",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "1 L"
+     ],
+     "front": [
+      "1 IDW"
+     ]
+    },
+    "fac": "Ghost Fleet",
+    "c": "#8fd6c8"
+   }
+  },
+  {
+   "title": "Ghost Shadow",
+   "slug": "ghost-shadow",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The tiny ships of the Ghost Fleet, which sail as a squadron with a single close-range weapon and no room for upgrades. Alongside the shared ghost rules they have Soul Transference. Mantic's Seas of Dread preview speaks of flotillas of spectral sloops and brigs wailing with the cries of the damned around the bigger ghost ships.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
+    "Mantic Companion, Armada list builder (Ghost Fleet)"
+   ],
+   "tag": "Ghost Fleet",
+   "aliases": [
+    "Shadow-class"
+   ],
+   "card": {
+    "name": "Shadow",
+    "type": "Support Ship",
+    "sq": 1,
+    "size": "T",
+    "pts": 9,
+    "stats": {
+     "M": "7",
+     "Nv": "9",
+     "SP": "12",
+     "CS": "1"
+    },
+    "special": [
+     "Ethereal",
+     "Soul Transference",
+     "Spectral Fire",
+     "Spectral Form"
+    ],
+    "limit": 0,
+    "arcs": {
+     "all": [
+      "1 C"
+     ]
+    },
+    "fac": "Ghost Fleet",
+    "c": "#8fd6c8"
    }
   }
  ]

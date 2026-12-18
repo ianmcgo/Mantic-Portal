@@ -16,8 +16,9 @@ GUIDE = W % 'Kings of War Armada: Faction Guide!'
 FOA = W % 'Forces of the Abyss – Coming to Armada!'
 TOP = W % 'Top Ten Ships No Captain Should Leave Port Without – Mantic Monday – Armada'
 EOD = W % 'Armada Fleet Focus: Empire of Dust'
+GHO = W % 'Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement'
 RB18 = 'Armada rulebook (Mantic Games), p. 18'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss'}
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet'}
 
 
 def comp(fid):
@@ -90,6 +91,14 @@ SHIPS = {
         'Nagarri Serpent': ('Nagarri Serpent', ['Nagarri Serpents'], "A tiny support unit of the Forces of the Abyss fleet with no guns and no turn template, and no room for upgrades. Its rules are Abyssal Regeneration, Oathbound Terrors and Reconstructing Wards. In Kings of War the Nagarri are part demon and part snake, thought to be fallen Archfiends scheming to regain their power.", [FOA, S % 'Forces of the Abyss Nagarri Regiment']),
         'Well of Souls': ('Well of Souls', [], "The flier of the Forces of the Abyss fleet, with the Hover and Soul Drain rules. In Kings of War the Well of Souls is a screaming void given form that tears across the battlefield as a wailing vortex, ripping out the souls of those in its path.", [FOA, S % 'Well of Souls / Soulsnare / Portal of Despair']),
     },
+    'ghost-fleets': {
+        'Wraith': ('Ghost Wraith', ['Wraith-class'], "The flagship of the Ghost Fleet list: an extra large ghost ship, limited to one per fleet, with the slow yellow turn template. Besides the Ethereal, Spectral Fire and Spectral Form rules that every ghost ship has, it carries Nightmare Visions. Mantic describes the ghost fleets as cursed crews that once sailed only by the light of a full moon, but since Halpi's Rift opened they come in whole flotillas led by great ghostly hulks like this one.", [GHO]),
+        'Spectre': ('Ghost Spectre', ['Spectre-class'], "A large main battle ship of the Ghost Fleet, with heavy, light and close guns along its broadsides and the faster red turn template. It has the three rules shared by all ghost ships: Ethereal, Spectral Fire and Spectral Form.", [GHO]),
+        'Phantom': ('Ghost Phantom', ['Phantom-class'], "The smallest main battle ship of the Ghost Fleet: a medium hull with light broadsides and a heavy bow gun. Alongside the shared ghost rules it has Soul Drain.", [GHO]),
+        'Spirit': ('Ghost Spirit', ['Spirit-class'], "A medium support ship of the Ghost Fleet with heavy broadsides and a light bow gun. Alongside the shared ghost rules it has Tormented Souls.", [GHO]),
+        'Wight': ('Ghost Wight', ['Wight-class'], "A small support ship of the Ghost Fleet that fires an indirect weapon from the bow as well as light broadsides. Alongside the shared ghost rules it has Hellfire and Brimstone.", [GHO]),
+        'Shadow': ('Ghost Shadow', ['Shadow-class'], "The tiny ships of the Ghost Fleet, which sail as a squadron with a single close-range weapon and no room for upgrades. Alongside the shared ghost rules they have Soul Transference. Mantic's Seas of Dread preview speaks of flotillas of spectral sloops and brigs wailing with the cries of the damned around the bigger ghost ships.", [GHO]),
+    },
 }
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
 CAPTAIN_NOTE = {
@@ -106,7 +115,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8'}
 
 
 def card(u):
