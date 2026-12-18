@@ -433,5 +433,47 @@
    "water-elemental.webp",
    "Mantic Companion"
   ]
+ },
+ "varangur": {
+  "Reaper's Mask": [
+   "images/armada/varangur-reapers-mask.webp",
+   "ar-varangur-Reapers-Mask.jpg"
+  ],
+  "Busse Warship": [
+   "images/armada/northern-alliance-busse-warship.webp",
+   "ar-northern-alliance-Busse.jpg"
+  ],
+  "Serpent": [
+   "images/armada/northern-alliance-serpent.webp",
+   "ar-northern-alliance-Serpent.jpg"
+  ],
+  "Draakar": [
+   "images/armada/northern-alliance-draakar.webp",
+   "ar-northern-alliance-Draakar.jpg"
+  ],
+  "Icebreaker": [
+   "images/armada/northern-alliance-icebreaker.webp",
+   "ar-northern-alliance-Icebreaker.jpg"
+  ],
+  "Skeid": [
+   "images/armada/northern-alliance-skeid.webp",
+   "ar-northern-alliance-Skeid.jpg"
+  ],
+  "Snekkja": [
+   "images/armada/northern-alliance-snekkja.webp",
+   "ar-northern-alliance-Snekkja.jpg"
+  ],
+  "Karvi Squadron": [
+   "images/armada/northern-alliance-karvi-squadron.webp",
+   "ar-northern-alliance-Karvi.jpg"
+  ],
+  "Chimera": [
+   "images/armada/northern-alliance-chimera.webp",
+   "ar-northern-alliance-chimera.jpg"
+  ],
+  "Ice Elemental": [
+   "images/armada/northern-alliance-ice-elemental.webp",
+   "ar-northern-alliance-ice-elemental.jpg"
+  ]
  }
 }

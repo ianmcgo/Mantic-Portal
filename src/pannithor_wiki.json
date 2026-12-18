@@ -231,11 +231,12 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The Varangur are the raiders of the north. Survivors tell of dragon-prowed longships appearing off the coast, and of berserkers who burn ports and loot everything in the name of their god, Korgaan. To them the Northern Alliance are pretenders whose softer, Talannar-led ways insult Korgaan, and the two fleets most often clash on the Frozen Sea, a treacherous ocean of drifting ice that has long been the Varangur's hunting ground.\n\n## The fleet\n\nVarangur ships share the northern designs: fast, nimble, more about boarding than guns. Their decks are packed with bloodthirsty warriors. They also carry cannon taken from beaten enemies, each shot cursed by their mystics.\n\n## In Armada\n\nVarangur ships have Retribution: whenever one loses a boarding action, the winners take extra damage straight away, so a long fight tends to go the Varangur's way in the end. Main battle ships can carry Infernal Runes, a short-ranged extra attack each activation that sets the target on fire if it hits.",
+   "text": "The Varangur are the raiders of the north. Survivors tell of dragon-prowed longships appearing off the coast, and of berserkers who burn ports and loot everything in the name of their god, Korgaan. To them the Northern Alliance are pretenders whose softer, Talannar-led ways insult Korgaan, and the two fleets most often clash on the Frozen Sea, a treacherous ocean of drifting ice that has long been the Varangur's hunting ground.\n\n## The fleet\n\nVarangur ships share the northern designs: fast, nimble, more about boarding than guns. Their decks are packed with bloodthirsty warriors. They also carry cannon taken from beaten enemies, each shot cursed by their mystics.\n\n## In Armada\n\nVarangur ships have Retribution: whenever one loses a boarding action, the winners take extra damage straight away, so a long fight tends to go the Varangur's way in the end. Main battle ships can carry Infernal Runes, a short-ranged extra attack each activation that sets the target on fire if it hits.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Reaper's Mask** (Extra Large): 105 pts, limit 1\n- **Varangur Busse** (Extra Large): 95 pts\n- **Varangur Serpent** (Large): 58 pts\n- **Varangur Draakar** (Medium): 36 pts\n- **Varangur Icebreaker** (Medium): 36 pts\n\n### Support Ships\n\n- **Varangur Skeid** (Medium): 14 pts\n- **Varangur Snekkja** (Small): 16 pts\n- **Varangur Karvi Squadron** (Tiny squadron): 8 pts\n\n### Fliers\n\n- **Northern Alliance Chimera** (Tiny): 17 pts\n- **Northern Alliance Ice Elemental** (Tiny): 14 pts\n\n### Captains\n\n- **Var'Kyr Gloamspryte**: +4 pts\n- **Ohthere Bloodhair**: +6 pts\n\nThe Reaper's Mask is the Varangur's own extra large ship; their fliers are the same Chimera and Ice Elemental the Northern Alliance use.\n\n### Fleet upgrades\n\n- **Infernal Runes**: +4 pts\n- **Sons of Korgaan**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Gaze of Korgaan, Ice Blast, Light Oars, Navigator, Oars, Ram, Retribution, Trapper. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"",
     "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
-    "Mantic Games website, \"A Fleeting Faction Focus – Kings of War Armada\""
+    "Mantic Games website, \"A Fleeting Faction Focus – Kings of War Armada\"",
+    "Mantic Companion, Armada list builder (Varangur)"
    ],
    "tag": "Northern fleet",
    "aliases": []
@@ -7009,6 +7010,368 @@
     "arcs": {},
     "fac": "Ratkin",
     "c": "#b39a6e"
+   }
+  },
+  {
+   "title": "Reaper's Mask",
+   "slug": "reaper-s-mask",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The Varangur's own take on the Busse, built from the same kit with the Varangur upgrade parts, and limited to one per fleet. Its bow carries three close-range guns where the plain Busse has none, and it has a larger crew. Its Gaze of Korgaan rule makes life harder for any enemy ship that tries to Fire as she Bears at it, and like every Varangur ship it has Retribution.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Games website, \"Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders\"",
+    "Mantic Games web store, \"Northern Alliance Busse\"",
+    "Mantic Companion, Armada list builder (Varangur)"
+   ],
+   "tag": "Varangur",
+   "aliases": [
+    "Reapers Mask",
+    "Varangur Reaper",
+    "Reaper's Mask-class"
+   ],
+   "card": {
+    "name": "Reaper's Mask",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 105,
+    "stats": {
+     "M": "3",
+     "Nv": "72",
+     "SP": "96",
+     "CS": "9"
+    },
+    "special": [
+     "Gaze of Korgaan",
+     "Retribution"
+    ],
+    "turn": "yellow",
+    "max": 1,
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "3 H",
+      "4 C",
+      "2 IDW"
+     ],
+     "front": [
+      "3 C"
+     ]
+    },
+    "fac": "Varangur",
+    "c": "#c06a8a"
+   }
+  },
+  {
+   "title": "Varangur Busse",
+   "slug": "varangur-busse",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The Busse is the standard extra large ship of both northern fleets; the Varangur version has the same guns, speed and points as the Northern Alliance one, but swaps Glide for the Varangur rule Retribution. Legend says the first Busse was designed by a mystic after a dream sent by Korgaan, the Varangur's own god. Its heavy broadside and lack of a bow gun mean it fights side-on.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Games website, \"Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders\"",
+    "Mantic Games web store, \"Northern Alliance Busse\"",
+    "Mantic Companion, Armada list builder (Varangur)"
+   ],
+   "tag": "Varangur",
+   "aliases": [
+    "Varangur Busse Warship"
+   ],
+   "card": {
+    "name": "Busse Warship",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 95,
+    "stats": {
+     "M": "3",
+     "Nv": "72",
+     "SP": "96",
+     "CS": "8"
+    },
+    "special": [
+     "Retribution"
+    ],
+    "turn": "yellow",
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "3 H",
+      "4 C",
+      "2 IDW"
+     ],
+     "rear": [
+      "3 C"
+     ]
+    },
+    "fac": "Varangur",
+    "c": "#c06a8a"
+   }
+  },
+  {
+   "title": "Varangur Serpent",
+   "slug": "varangur-serpent",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The large Varangur longship, the same kit and profile as the Northern Alliance Serpent but with Retribution in place of Glide. It keeps Ice Blast, and its broad open deck is where the Varangur pack their bloodthirsty warriors for boarding.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"",
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Games web store, \"Northern Alliance Starter Fleet (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Varangur)"
+   ],
+   "tag": "Varangur",
+   "aliases": [
+    "Varangur Serpent-class"
+   ],
+   "card": {
+    "name": "Serpent",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 58,
+    "stats": {
+     "M": "4",
+     "Nv": "52",
+     "SP": "70",
+     "CS": "6"
+    },
+    "special": [
+     "Ice Blast",
+     "Retribution"
+    ],
+    "turn": "red",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "3 L",
+      "2 C"
+     ],
+     "rear": [
+      "1 L"
+     ],
+     "front": [
+      "1 H"
+     ]
+    },
+    "fac": "Varangur",
+    "c": "#c06a8a"
+   }
+  },
+  {
+   "title": "Varangur Draakar",
+   "slug": "varangur-draakar",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A fast medium Varangur battleship with oars and a ram, the same profile as the Northern Alliance Draakar but with Retribution. It is fragile under fire, but once grappled its raiders can beat other medium ships, and Retribution punishes anyone who does beat them.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"",
+    "Mantic Companion, Armada list builder (Varangur)"
+   ],
+   "tag": "Varangur",
+   "aliases": [
+    "Varangur Drakkar"
+   ],
+   "card": {
+    "name": "Draakar",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 36,
+    "stats": {
+     "M": "6",
+     "Nv": "25",
+     "SP": "34",
+     "CS": "7"
+    },
+    "special": [
+     "Oars",
+     "Ram(1)",
+     "Retribution"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "3 L"
+     ]
+    },
+    "fac": "Varangur",
+    "c": "#c06a8a"
+   }
+  },
+  {
+   "title": "Varangur Icebreaker",
+   "slug": "varangur-icebreaker",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A medium Varangur battleship with three heavy guns on each broadside and a skull-headed ramming prow (Ram 2). It matches the Northern Alliance Icebreaker except for Retribution in place of Glide.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Games web store, \"Northern Alliance Booster Fleet\"",
+    "Mantic Companion, Armada list builder (Varangur)"
+   ],
+   "tag": "Varangur",
+   "aliases": [],
+   "card": {
+    "name": "Icebreaker",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 36,
+    "stats": {
+     "M": "5",
+     "Nv": "31",
+     "SP": "42",
+     "CS": "5"
+    },
+    "special": [
+     "Ram(2)",
+     "Retribution"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "3 H"
+     ],
+     "front": [
+      "2 L"
+     ]
+    },
+    "fac": "Varangur",
+    "c": "#c06a8a"
+   }
+  },
+  {
+   "title": "Varangur Skeid",
+   "slug": "varangur-skeid",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A medium Varangur support ship with oars and a navigator, so it can weave through terrain and outrun pursuers. Same profile as the Northern Alliance Skeid, with Retribution in place of Glide.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Top Ten Ships No Captain Should Leave Port Without – Mantic Monday – Armada\"",
+    "Mantic Games web store, \"Northern Alliance Booster Fleet\"",
+    "Mantic Companion, Armada list builder (Varangur)"
+   ],
+   "tag": "Varangur",
+   "aliases": [],
+   "card": {
+    "name": "Skeid",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 14,
+    "stats": {
+     "M": "5",
+     "Nv": "21",
+     "SP": "28",
+     "CS": "2"
+    },
+    "special": [
+     "Navigator",
+     "Oars",
+     "Retribution"
+    ],
+    "turn": "yellow",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "1 H",
+      "1 L"
+     ]
+    },
+    "fac": "Varangur",
+    "c": "#c06a8a"
+   }
+  },
+  {
+   "title": "Varangur Snekkja",
+   "slug": "varangur-snekkja",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A small, single-masted Varangur longship with light oars, matching the Northern Alliance Snekkja except for Retribution in place of Glide.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders\"",
+    "Mantic Games web store, \"Northern Alliance Starter Fleet (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Varangur)"
+   ],
+   "tag": "Varangur",
+   "aliases": [],
+   "card": {
+    "name": "Snekkja",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 16,
+    "stats": {
+     "M": "4",
+     "Nv": "15",
+     "SP": "20",
+     "CS": "2"
+    },
+    "special": [
+     "Light Oars",
+     "Retribution"
+    ],
+    "turn": "yellow",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "2 L"
+     ],
+     "front": [
+      "1 IDW"
+     ]
+    },
+    "fac": "Varangur",
+    "c": "#c06a8a"
+   }
+  },
+  {
+   "title": "Varangur Karvi Squadron",
+   "slug": "varangur-karvi-squadron",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A squadron of tiny Varangur longboats with a close-range gun. Trapper lets any friendly ship nearby grapple as if it had Grappling Hooks, and unlike the Northern Alliance squadron these also have Retribution. A squadron counts as one support ship.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
+    "Mantic Games web store, \"Northern Alliance Booster Fleet\"",
+    "Mantic Companion, Armada list builder (Varangur)"
+   ],
+   "tag": "Varangur",
+   "aliases": [
+    "Varangur Karvi"
+   ],
+   "card": {
+    "name": "Karvi Squadron",
+    "type": "Support Ship",
+    "sq": 1,
+    "size": "T",
+    "pts": 8,
+    "stats": {
+     "M": "7",
+     "Nv": "9",
+     "SP": "12",
+     "CS": "1"
+    },
+    "special": [
+     "Retribution",
+     "Trapper"
+    ],
+    "limit": 0,
+    "arcs": {
+     "all": [
+      "1 C"
+     ]
+    },
+    "fac": "Varangur",
+    "c": "#c06a8a"
    }
   }
  ]

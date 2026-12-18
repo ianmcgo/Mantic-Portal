@@ -23,7 +23,7 @@ GHO = W % 'Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supp
 KOM = W % 'Kings of War Summer Campaign: Introduction to the Kingdoms of Men'
 KFP = S % 'Armada: Kingdoms of Men Fleet Pack'
 RB18 = 'Armada rulebook (Mantic Games), p. 18'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin'}
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin', 'varangur': 'Varangur'}
 NAP = W % 'Northern Alliance and Varangur fleet preview'
 NAS = W % 'Armada – Northern Alliance And Varangur – Same Same But Different?'
 NAF = W % 'Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders'
@@ -158,6 +158,16 @@ SHIPS = {
         'Mutant Rat Spawn': ('Mutant Rat Spawn', ['Mutant Rat Spawns'], "A Ratkin flier with Hover and Marked for Death on the red turn template. Its name points to the mutant creatures bred in the Ratkin breeding pits, unstable experiments that are let loose on the enemy.", [RAT, RS('Mutant Ratfiend')]),
         'Ratkin Bomber Balloon': ('Ratkin Bomber Balloon', ['Bomber Balloon'], "A Ratkin flier with the Bombs rule and the slow yellow turn template.", [RAT]),
     },
+    'varangur': {
+        "Reaper's Mask": ("Reaper's Mask", ["Reapers Mask", "Varangur Reaper", "Reaper's Mask-class"], "The Varangur's own take on the Busse, built from the same kit with the Varangur upgrade parts, and limited to one per fleet. Its bow carries three close-range guns where the plain Busse has none, and it has a larger crew. Its Gaze of Korgaan rule makes life harder for any enemy ship that tries to Fire as she Bears at it, and like every Varangur ship it has Retribution.", [NAP, NAF, S % 'Northern Alliance Busse']),
+        'Busse Warship': ('Varangur Busse', ['Varangur Busse Warship'], "The Busse is the standard extra large ship of both northern fleets; the Varangur version has the same guns, speed and points as the Northern Alliance one, but swaps Glide for the Varangur rule Retribution. Legend says the first Busse was designed by a mystic after a dream sent by Korgaan, the Varangur's own god. Its heavy broadside and lack of a bow gun mean it fights side-on.", [NAP, NAF, S % 'Northern Alliance Busse']),
+        'Serpent': ('Varangur Serpent', ['Varangur Serpent-class'], "The large Varangur longship, the same kit and profile as the Northern Alliance Serpent but with Retribution in place of Glide. It keeps Ice Blast, and its broad open deck is where the Varangur pack their bloodthirsty warriors for boarding.", [NAS, NAP, S % 'Northern Alliance Starter Fleet (DISCONTINUED)']),
+        'Draakar': ('Varangur Draakar', ['Varangur Drakkar'], "A fast medium Varangur battleship with oars and a ram, the same profile as the Northern Alliance Draakar but with Retribution. It is fragile under fire, but once grappled its raiders can beat other medium ships, and Retribution punishes anyone who does beat them.", [NAP, NAS]),
+        'Icebreaker': ('Varangur Icebreaker', [], "A medium Varangur battleship with three heavy guns on each broadside and a skull-headed ramming prow (Ram 2). It matches the Northern Alliance Icebreaker except for Retribution in place of Glide.", [NAP, S % 'Northern Alliance Booster Fleet']),
+        'Skeid': ('Varangur Skeid', [], "A medium Varangur support ship with oars and a navigator, so it can weave through terrain and outrun pursuers. Same profile as the Northern Alliance Skeid, with Retribution in place of Glide.", [TOP, S % 'Northern Alliance Booster Fleet']),
+        'Snekkja': ('Varangur Snekkja', [], "A small, single-masted Varangur longship with light oars, matching the Northern Alliance Snekkja except for Retribution in place of Glide.", [NAF, S % 'Northern Alliance Starter Fleet (DISCONTINUED)']),
+        'Karvi Squadron': ('Varangur Karvi Squadron', ['Varangur Karvi'], "A squadron of tiny Varangur longboats with a close-range gun. Trapper lets any friendly ship nearby grapple as if it had Grappling Hooks, and unlike the Northern Alliance squadron these also have Retribution. A squadron counts as one support ship.", [NAP, S % 'Northern Alliance Booster Fleet']),
+    },
     'pirate-fleets': {
         'Vicious Cutthroat Squadron': ('Vicious Cutthroat Squadron', ['Vicious Cutthroats', 'Cutthroat Squadron'], "One of the few units only a Pirate Fleet can take: a squadron of tiny boats, each with a single light gun that fires in every direction and no room for upgrades. Its rules are Vicious Cutthroats and the Disharmony rule every pirate ship has. Mantic's Seas of Dread preview says pirates steal their ships from every nation, so any small boat model can stand in.", [GHO, SOD]),
         'Spotter Squadron': ('Pirate Spotter Squadron', ['Spotter Squadron', 'Spotter Squadrons'], "A Pirate Fleet squadron of tiny lookout boats with the same profile and single light gun as the Vicious Cutthroats, but the Spotters rule in place of Vicious Cutthroats. Like every pirate unit it has Disharmony.", [GHO]),
@@ -165,6 +175,7 @@ SHIPS = {
         'Flock of Giant Parrots': ('Flock of Giant Parrots', ['Giant Parrots', 'Pirate parrots'], "The cheapest pirate flier: a flock of giant parrots with one attack and the Pirate's Confidante rule, plus Disharmony.", [GHO]),
     },
 }
+SHARED = {'varangur': {'Chimera': 'Northern Alliance Chimera', 'Ice Elemental': 'Northern Alliance Ice Elemental'}}
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
 PIRATE_HOME = {'Orcs': ['Ripper Hulk', 'Smasher', 'Hammerfist', 'Blood Runner', 'Bombboat'], 'Twilight Kin': ['Butcher', 'Soulbane', 'Assassin', 'Impaler', 'Banshee'], 'Salamanders': ['Drake', 'Tyrant', "J'Koor'uk", 'Herald', 'Komodon'], 'Trident Realm': ['Leviathan', 'Giant Squid', 'Gun Turtle', 'Kyr-Angler', 'Knucker Chariot', 'Giant Giga', 'Greater Water Elemental'], 'Undead': ['Giant Wreck', 'Corpse Vessel', 'Revenant Assault Ship', 'Zombie Ship', 'Ghoul Ship', 'Giant Zombie Crab'], 'Ratkin': ['Furnace Breaker', 'Plague-Tide Hulk', 'Gnawclad Reaver', 'Scrap Skirmisher', 'Smoke Gnawer', 'Swarm Runner']}
 CAPTAIN_NOTE = {
@@ -173,6 +184,7 @@ CAPTAIN_NOTE = {
     'elves': "Madriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.",
     'northern-alliance': "Skadi can call up icebergs around an enemy ship, which pairs well with the Busse's raking broadsides.",
     'ratkin': "The Birthing Daughter carries the will of the Brood Mother through the nest. Choosing the Ratkin Warlock also opens up Gnawclad Skiffs.",
+    'varangur': "The Reaper's Mask is the Varangur's own extra large ship; their fliers are the same Chimera and Ice Elemental the Northern Alliance use.",
     'dwarfs': "Gruffydd Egilax, Berserker Lord, makes a dwarf fleet much stronger in boarding actions.",
 }
 WPN = {'H': 'Heavy', 'L': 'Light', 'C': 'Close', 'IDW': 'Indirect'}
@@ -185,7 +197,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e', 'varangur': '#c06a8a'}
 
 
 def card(u):
@@ -245,6 +257,7 @@ def main():
         titles = {}
         for name, spec in ships.items():
             titles[name] = by[EXISTING[(fid, name)]]['title'] if spec is None else spec[0]
+        titles.update(SHARED.get(fid, {}))
         hm = None
         if fid == 'pirate-fleets':
             titles = dict(alltitles, **titles)

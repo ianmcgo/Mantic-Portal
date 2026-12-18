@@ -181,6 +181,18 @@
     "Skadi": [
       "Can conjure icebergs around an enemy ship.",
       "m"
+    ],
+    "Retribution": [
+      "Whenever a Varangur ship loses a boarding action, the winning ship or ships take extra damage straight away.",
+      "m"
+    ],
+    "Gaze of Korgaan": [
+      "Hinders any enemy ship that tries to Fire as she Bears against this ship.",
+      "m"
+    ],
+    "Infernal Runes": [
+      "Varangur main battle ships only. Once per activation, one weapon position makes one extra short-ranged attack that ignores the usual modifiers; if it hits, the target is set ablaze.",
+      "m"
     ]
   }
 }
