@@ -17,8 +17,11 @@ FOA = W % 'Forces of the Abyss – Coming to Armada!'
 TOP = W % 'Top Ten Ships No Captain Should Leave Port Without – Mantic Monday – Armada'
 EOD = W % 'Armada Fleet Focus: Empire of Dust'
 GHO = W % 'Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement'
+NAP = W % 'Northern Alliance and Varangur fleet preview'
+NAS = W % 'Armada – Northern Alliance And Varangur – Same Same But Different?'
+NAF = W % 'Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders'
 RB18 = 'Armada rulebook (Mantic Games), p. 18'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet'}
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'northern-alliance': 'Northern Alliance'}
 
 
 def comp(fid):
@@ -99,10 +102,23 @@ SHIPS = {
         'Wight': ('Ghost Wight', ['Wight-class'], "A small support ship of the Ghost Fleet that fires an indirect weapon from the bow as well as light broadsides. Alongside the shared ghost rules it has Hellfire and Brimstone.", [GHO]),
         'Shadow': ('Ghost Shadow', ['Shadow-class'], "The tiny ships of the Ghost Fleet, which sail as a squadron with a single close-range weapon and no room for upgrades. Alongside the shared ghost rules they have Soul Transference. Mantic's Seas of Dread preview speaks of flotillas of spectral sloops and brigs wailing with the cries of the damned around the bigger ghost ships.", [GHO]),
     },
+    'northern-alliance': {
+        'Busse Warship': ('Busse', ['Busse Warship', 'Busse-class'], "The great longship of the northern clans, used by both the Northern Alliance and the Varangur. Legend says a mystic designed the first Busse after a dream sent by Korgaan, foreseeing a day when the clans would unite and need a ship big enough to carry a whole army across the Frozen Sea to conquer the south. That conquest never quite happened, but the promise of it kept the feuding clans at peace long enough to build the ship as the mystic described.\n\nIn Armada it is the standard extra large ship of both northern fleets. It carries a heavy broadside of heavy, close and indirect guns but no bow gun, so its captain has to work the ship side-on to the enemy. One experienced player said this ship alone made him start a Northern Alliance fleet. The Busse kit also builds the Valellion and the Varangur Reaper's Mask.", [S % 'Northern Alliance Busse', NAP, NAF, TOP]),
+        'Valellion': ('Valellion', ['Vallelion', 'Vallellion'], "The Northern Alliance's own unique variant of the Busse, built from the same kit. Its indirect guns are moved to the bow, and it carries a detachment of Ice Kin Berserkers who make three more attacks when the ship wins a boarding action. Only one may join a fleet.", [NAP, S % 'Northern Alliance Busse', NAF]),
+        'Serpent': ('Northern Alliance Serpent', ['Serpent-class'], "The large ship of the Northern Alliance starter fleet. Like the other big northern ships it has a broad open deck packed with warriors and a huge figurehead carved like a dragon or sea creature to frighten its enemies. In Armada it carries the Ice Blast rule.", [NAF, S % 'Northern Alliance Starter Fleet (DISCONTINUED)']),
+        'Draakar': ('Draakar', ['Draakar-class', 'Drakkar'], "A medium battleship built for speed, with oars and a ram. It will not survive many broadsides, but once it grapples an enemy its warriors can beat other medium ships and sometimes even large ones.", [NAP, S % 'Northern Alliance Starter Fleet (DISCONTINUED)']),
+        'Icebreaker': ('Northern Alliance Icebreaker', ['Icebreaker-class'], "A medium battleship from the Northern Alliance booster fleet, more heavily gunned than the Draakar with three heavy guns on each broadside, which makes it better at getting into raking positions. When things look desperate it can try to ram, using the skull-headed prow seen on the model.", [NAP, S % 'Northern Alliance Booster Fleet']),
+        'Skeid': ('Skeid', ['Skeid-class', 'Skejd'], "A medium support ship from the booster fleet, of the same class as the Basilean Gur Panther. With oars and a navigator it can weave between terrain, even rocks, and outrun pursuers, then turn back towards the objectives while it makes repairs.", [TOP, S % 'Northern Alliance Booster Fleet']),
+        'Snekkja': ('Snekkja', ['Snekkja-class'], "The small support ship of the Northern Alliance starter fleet: a light, single-masted longship with light oars.", [NAF, S % 'Northern Alliance Starter Fleet (DISCONTINUED)']),
+        'Karvi Squadron': ('Karvi Squadron', ['Karvi', 'Karvi Squadrons'], "Squadrons of tiny longships that both northern fleets can field. Their close-range gun makes enemy ships keen to keep away, and their Trapper rule lets any friendly ship nearby grapple as if it had Grappling Hooks. A squadron counts as one support ship.", [NAP, S % 'Northern Alliance Booster Fleet']),
+        'Chimera': ('Northern Alliance Chimera', ['Chimera', 'Chimeras'], "A spectacular monster made of dragon, goat and Frostfang, flying with the fleets of the Frozen Sea and the Iceblood Coast as a warning to anyone who sails there. In Armada its attacks are more likely than usual to cause extra damage.", [NAF, S % 'Northern Alliance Fliers Pack (DISCONTINUED)', NAP]),
+        'Ice Elemental': ('Northern Alliance Ice Elemental', ['Ice Elementals'], "A majestic flier of living ice that joins Northern Alliance and Varangur fleets. It is sold with the Chimera in the Northern Alliance fliers pack.", [S % 'Northern Alliance Fliers Pack (DISCONTINUED)', NAF]),
+    },
 }
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
 CAPTAIN_NOTE = {
     'elves': "Madriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.",
+    'northern-alliance': "Skadi can call up icebergs around an enemy ship, which pairs well with the Busse's raking broadsides.",
     'dwarfs': "Gruffydd Egilax, Berserker Lord, makes a dwarf fleet much stronger in boarding actions.",
 }
 WPN = {'H': 'Heavy', 'L': 'Light', 'C': 'Close', 'IDW': 'Indirect'}
@@ -115,7 +131,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'northern-alliance': '#9cc8ea'}
 
 
 def card(u):

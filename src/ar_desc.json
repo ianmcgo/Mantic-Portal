@@ -157,6 +157,30 @@
     "Flame Belchers": [
       "Short-ranged flame weapons that can set enemy ships ablaze.",
       "m"
+    ],
+    "Glide": [
+      "Once per activation, after passing a skill test, the ship may move further than it normally could, for example to reach grappling range or swing round behind an enemy for a rake.",
+      "m"
+    ],
+    "Ice Kin Assault": [
+      "The Ice Kin Berserkers aboard fight on: if the ship wins a boarding action, they make three more attacks.",
+      "m"
+    ],
+    "Trapper": [
+      "Any friendly ship within 6\" counts as having the Grappling Hooks upgrade.",
+      "m"
+    ],
+    "Ice Naiad Ensnarers": [
+      "In a boarding action, each successful hit from this ship reduces the damage the enemy ship deals by 1.",
+      "m"
+    ],
+    "Ice Cold Fury": [
+      "The Chimera's attacks have a better chance than usual of causing extra damage.",
+      "m"
+    ],
+    "Skadi": [
+      "Can conjure icebergs around an enemy ship.",
+      "m"
     ]
   }
 }
