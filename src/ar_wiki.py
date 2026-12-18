@@ -29,7 +29,7 @@ SBO = S % 'Salamander Booster Fleet'
 SDR = S % 'Salamander Drake (DISCONTINUED)'
 SFL = S % 'Salamander Fliers Pack (DISCONTINUED)'
 SCB = S % 'Salamander Complete Fleet Bundle (DISCONTINUED)'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin', 'salamanders': 'Salamanders', 'sea-monsters': 'Sea Monsters', 'trident-realm': 'Trident Realm', 'varangur': 'Varangur', 'twilight-kin': 'Twilight Kin'}
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin', 'salamanders': 'Salamanders', 'sea-monsters': 'Sea Monsters', 'trident-realm': 'Trident Realm', 'varangur': 'Varangur', 'undead': 'Undead', 'twilight-kin': 'Twilight Kin'}
 NAP = W % 'Northern Alliance and Varangur fleet preview'
 NAS = W % 'Armada – Northern Alliance And Varangur – Same Same But Different?'
 NAF = W % 'Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders'
@@ -38,6 +38,9 @@ RAT = W % 'Armada Ratkin!'
 RS = lambda n: S % ('Ratkin ' + n)
 TKG = W % 'A guide to the Twilight Kin in Armada'
 TS = lambda n: S % ('Twilight Kin ' + n)
+US = lambda n: S % ('Undead ' + n)
+YIP = W % 'The Year in Pannithor'
+RMY = W % 'Ronnie’s Mid-Year Mantic Update!'
 TRD = W % 'Not So Ship Shape – Trident Realm – Designer Notes'
 TRC = W % 'Catch Of The Day – Trident Realm Pre-Orders'
 TRS = lambda n: S % ('Trident Realm ' + n)
@@ -102,7 +105,7 @@ SHIPS = {
         'Dust Chaser': ('Dust Chaser', ['Dust Chasers'], "A single-masted galley and the workhorse of the Ahmunite fleet. Dust Chasers are built in large numbers and carry a heavy armament for their size: quick, nimble and reliable ships that do best adding their guns to the fire of the main battle ships.", [S % 'Empire of Dust Dust Chaser', S % 'Empire of Dust Booster Fleet (DSICONTINUED)']),
         'Soul Hunter': ('Soul Hunter', ['Soul Hunters'], "Perhaps the strangest ships of the Ahmunite fleet. They are small enough to ignore, except for the energy crackling around them from Jewels of Shobik mounted in a spinning armillary. That device imprisons a furious djinn who wants souls to ease its torment. Its field of power ages everything nearby: planks rot, cannon rust and sailors grow weak and wrinkled. The souls of those who give in are torn out to fuel the High Priests' spells, so the Soul Hunters pass the curse of the dead Ahmunites on to the living. In Armada this is its Soul Thirst rule.", [S % 'Empire of Dust Soul Hunter', S % 'Empire of Dust Starter Fleet (DISCONTINUED)']),
         'Slave Squadron': ('Empire of Dust Slave Squadron', ['Slave Squadrons', 'slave-galleys', 'slave galleys'], "Flotillas of slave galleys lead the Empire of Dust fleet, their crews still labouring under Ahmunite whips even in death. The High Priests' rites let these slave guardians be sacrificed in place of others: a cannonball meant for a War Galley sinks a slave boat instead, or a fallen Revenant rises again while a guardian beside it drops dead. The guardians accept this willingly, since it finally lets them rest with their own gods. In Armada this is the Expendable rule.\n\nThe pack holds two squadrons of two boats each, and a squadron counts as one support ship.", [S % 'Empire of Dust Slave Squadrons', S % 'Empire of Dust Booster Fleet (DSICONTINUED)']),
-        'Bone Dragon': ('Bone Dragon', ['Bone Dragons'], "A skeletal dragon on dry, leathery wings that flies with Empire of Dust fleets out of the scorched Wastes. Old sailors know the creak of its ancient bones as a warning that the curse of undeath is coming. In Armada it can hover and has the Lifeleech rule.", [S % 'Empire of Dust Fliers Pack (DISCONTINUED)']),
+        'Bone Dragon': ('Bone Dragon', ['Bone Dragons'], "A skeletal dragon on dry, leathery wings that flies with Empire of Dust fleets out of the scorched Wastes. Old sailors know the creak of its ancient bones as a warning that the curse of undeath is coming. In Armada it can hover and has the Lifeleech rule. The Undead fleet fields the same flier for the same points but without Lifeleech.", [S % 'Empire of Dust Fliers Pack (DISCONTINUED)', comp('undead')]),
         'Scavenger Flock': ('Scavenger Flock', ['Scavenger Flocks', 'Scavengers'], "A flock of carrion birds that follows the Empire of Dust out of the Wastes, the second model in the Empire of Dust fliers pack. In Armada it is a fast swarm.", [S % 'Empire of Dust Fliers Pack (DISCONTINUED)']),
     },
     'forces-of-the-abyss': {
@@ -171,6 +174,16 @@ SHIPS = {
         'Mutant Rat Spawn': ('Mutant Rat Spawn', ['Mutant Rat Spawns'], "A Ratkin flier with Hover and Marked for Death on the red turn template. Its name points to the mutant creatures bred in the Ratkin breeding pits, unstable experiments that are let loose on the enemy.", [RAT, RS('Mutant Ratfiend')]),
         'Ratkin Bomber Balloon': ('Ratkin Bomber Balloon', ['Bomber Balloon'], "A Ratkin flier with the Bombs rule and the slow yellow turn template.", [RAT]),
     },
+    'undead': {
+        'Baron of Bones': ('Baron of Bones', [], "The flagship of the Undead fleet, limited to one per fleet: an extra large main battle ship on the slow yellow turn template. Its broadsides carry heavy, light and close guns, with three close guns at the bow and one at the stern. Besides Ram (3) and Overrun it has Nightmare Visions, and like every Undead ship it is Unbreakable. Mantic released the Undead fleet in 2025 as 3D print files in the Mantic Vault rather than as boxed models.", [YIP, RMY]),
+        'Giant Wreck': ('Giant Wreck', ['Giant Wrecks'], "An extra large Undead main battle ship on the yellow turn template, with the same broadsides and stern gun as the Baron of Bones but only a heavy and a light gun at the bow, and Ram (2). It has the most Structure Points in the fleet. The Companion gives it no rules beyond Ram and Unbreakable.", [YIP]),
+        'Corpse Vessel': ('Corpse Vessel', ['Corpse Vessels'], "A large Undead main battle ship that pairs heavy, light and close broadsides with an indirect gun at the bow and a light stern gun. It has Bloated and Cadaverous Cargo (3) as well as Unbreakable. In Kings of War, zombies are the rotting corpses of the recently dead, raised by necromancy and driven only by the need to feed.", [US('Zombies Horde')]),
+        'Revenant Assault Ship': ('Revenant Assault Ship', ['Revenant Assault Ships'], "The smallest Undead main battle ship: a medium hull on the faster red turn template with heavy, light and close broadside guns and a light bow gun. On land, Revenants are ancient heroes raised by a necromancer's power, the armoured elite of an undead army.", [US('Revenants')]),
+        'Zombie Ship': ('Zombie Ship', ['Zombie Ships'], "A slow medium Undead support ship on the yellow turn template with a heavy and a light gun on each broadside and the Bloated rule. It is the cheapest ship in the fleet that can take upgrades.", [US('Zombies Horde')]),
+        'Ghoul Ship': ('Ghoul Ship', ['Ghoul Ships'], "A small, fast Undead support ship on the red turn template with only close guns on its broadsides and the Overrun rule, built to get alongside. In Kings of War, ghouls are deranged cannibals and eaters of the dead who fight more like a pack of animals than a regiment.", [US('Ghouls Horde')]),
+        'Giant Zombie Crab': ('Giant Zombie Crab', ['Giant Zombie Crabs', 'Zombie Crab'], "A tiny Undead support unit with no guns and no room for upgrades, on the red turn template. It is Bloated and Unbreakable and has Partially Submerged and Tidal Terror.", []),
+        'Ghost Swarm': ('Ghost Swarm', ['Ghost Swarms'], "The faster of the two Undead fliers, on the red turn template, with two attacks and the Soul Funnelling rule. The fleet's other flier is the Bone Dragon, the same flier the Empire of Dust uses.", []),
+    },
     'sea-monsters': {
         'Enraged Narwhal': ('Enraged Narwhal', ['Enraged Narwhals'], "The biggest creature in Mantic's Sea Monsters set: a huge narwhal with a gaping, tooth-lined mouth and a long spiral horn, and a temper to match its name. The model sits on a 125 mm base, longer than most warships. The Companion makes it an extra large sea monster with the Monstrous Horn and Ram (4) rules, so it is at its most dangerous when it drives that horn into a hull.", [SMS, SOD, comp('sea-monsters')]),
         'Sea Serpent': ('Sea Serpent', ['Sea Serpents'], "A long, armoured serpent that rises from the waves in great coils, with a crested, fanged head and a spined back. It is one of the four creatures in Mantic's Sea Monsters set. On its Companion profile it is a large sea monster with the Crushing Coils rule, fitting a beast that wraps itself around its prey.", [SMS, SOD, comp('sea-monsters')]),
@@ -227,13 +240,14 @@ SHIPS = {
 }
 SHARED = {'varangur': {'Chimera': 'Northern Alliance Chimera', 'Ice Elemental': 'Northern Alliance Ice Elemental'}}
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
-PIRATE_HOME = {'Orcs': ['Ripper Hulk', 'Smasher', 'Hammerfist', 'Blood Runner', 'Bombboat'], 'Salamanders': ['Drake', 'Tyrant', "J'Koor'uk", 'Herald', 'Komodon'], 'Undead': ['Giant Wreck', 'Corpse Vessel', 'Revenant Assault Ship', 'Zombie Ship', 'Ghoul Ship', 'Giant Zombie Crab'], 'Ratkin': ['Furnace Breaker', 'Plague-Tide Hulk', 'Gnawclad Reaver', 'Scrap Skirmisher', 'Smoke Gnawer', 'Swarm Runner']}
+PIRATE_HOME = {'Orcs': ['Ripper Hulk', 'Smasher', 'Hammerfist', 'Blood Runner', 'Bombboat'], 'Salamanders': ['Drake', 'Tyrant', "J'Koor'uk", 'Herald', 'Komodon'], 'Ratkin': ['Furnace Breaker', 'Plague-Tide Hulk', 'Gnawclad Reaver', 'Scrap Skirmisher', 'Smoke Gnawer', 'Swarm Runner']}
 CAPTAIN_NOTE = {
     'salamanders': "Mantic's fleet guide calls Firebrand a strong boarding captain, bringing Swivel Guns, Grappling Hooks and Corsairs to his ship free and outside its upgrade limit, and Arhkblash Deelezo a fire specialist, with Red Hot Shot free and a second Blaze marker on any ship his shots set alight.",
     'orcs': "Mantic's orc fleet tips pair Yinn Greythunder with the Maul.",
     'pirate-fleets': "The Crimson Buccaneer cannot take Grappling Hooks. A pirate ship keeps its own guns and most of its own rules but loses its nation's fleet-wide rules and gains Disharmony.",
     'elves': "Madriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.",
     'northern-alliance': "Skadi can call up icebergs around an enemy ship, which pairs well with the Busse's raking broadsides.",
+    'undead': "The Vampire is the most expensive captain. In Kings of War the most powerful vampires become lords of the undead who lead Soul Reavers into battle, which the Soul Reavers Elite Guard fleet upgrade echoes; necromancers raise the dead from ancient tomes.",
     'ratkin': "The Birthing Daughter carries the will of the Brood Mother through the nest. Choosing the Ratkin Warlock also opens up Gnawclad Skiffs.",
     'trident-realm': "Eckter is also a Trident Realm hero in Kings of War, and Mantic's designers modelled the armour plates of the whole fleet on his, the naiads' and the wyrms'.",
     'varangur': "The Reaper's Mask is the Varangur's own extra large ship; their fliers are the same Chimera and Ice Elemental the Northern Alliance use.",
@@ -249,7 +263,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e', 'salamanders': '#f08a3c', 'sea-monsters': '#4fb0c6', 'trident-realm': '#4fc6b0', 'varangur': '#c06a8a', 'twilight-kin': '#a77fe0'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e', 'salamanders': '#f08a3c', 'sea-monsters': '#4fb0c6', 'trident-realm': '#4fc6b0', 'varangur': '#c06a8a', 'undead': '#9aa5b5', 'twilight-kin': '#a77fe0'}
 
 
 def card(u):
