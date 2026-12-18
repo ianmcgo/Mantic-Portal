@@ -162,7 +162,7 @@
 
 ## Armada fleet builder (v1.38)
 
-- Source: Ian's saved Mantic Companion "Free Armada Army List Builder" pages (.html, one per fleet). src/ar_parse.py <page.html> src/ar_units.json <faction id> reads the left-hand ship listing (19 entries per fleet, including the 6 shared fortifications and 4 shared generic ships). Fleets so far: abyssal-dwarfs, basileans, dwarfs, elves, empire-of-dust (v1.100). Adding a fleet is data only: parse its page under the AR_FACTIONS id, add pictures to src/ar_images.json, add lore to SHIPS in src/ar_wiki.py.
+- Source: Ian's saved Mantic Companion "Free Armada Army List Builder" pages (.html, one per fleet). src/ar_parse.py <page.html> src/ar_units.json <faction id> reads the left-hand ship listing (19 entries per fleet, including the 6 shared fortifications and 4 shared generic ships). Fleets so far: abyssal-dwarfs, basileans, dwarfs, elves, empire-of-dust (v1.100), forces-of-the-abyss (v1.101). Adding a fleet is data only: parse its page under the AR_FACTIONS id, add pictures to src/ar_images.json, add lore to SHIPS in src/ar_wiki.py.
 - Ship shape: id, name, type (Main Battle Ship, Support Ship, Flier, Fortification, Generic Ship), size (T S M L XL), pts, stats (M Nv SP CS, fliers Att, forts SP CS), special, turn (yellow/red template), arcs {front, broadside, rear | all}, max ("[1]"), sq (squadron, from "Sq" in the type), limit (upgrade slots), ups [{k, n, p, fac (★ fleet upgrade), plus (extra slots)}], cap/mag/wiz [{v, n, p, x (upgrades a captain forbids)}], crew (crew level can change).
 - Arc layout read from the Companion card: top and bottom rows are the broadsides, left column rear, right column front (confirmed by the Companion list view, which labels them). Forts and squadrons list weapons in one column, shown as "Weapons".
 - Points follow the Companion's own page script (onTheFlyPoints): base + upgrades + captain + magic, then inexperienced ceil(x0.8) or veteran ceil(x1.2), then the spellcaster cost on top. Upgrade count = checked upgrades + captain + magical upgrade; limit = ship limit + plus (Increased Storage gives +2, as in the script). A captain's x list removes those upgrades (Dravak Dalken removes Ironcaster).
@@ -179,6 +179,14 @@
 - Pictures: 9 store photos (wc/store/v1/products?search=empire of dust). Bone Dragon, Scavenger Flock and the 2022 Monolith photo were white and went through blackbg.py; the rest were transparent PNGs put on black. Guess: Monolith uses Armada-EoD-Monolith-isolated.webp and Shobik's Wrath uses the Monolith-Shobiks-Wrath photo (the one with the pyramid part).
 - Wiki: the old Monolith, Shobik's Wrath and Khopeshii pages are rewritten by ar_wiki.py (rulebook text kept, store text added). New pages: Empire of Dust War Galley, Dust Chaser, Soul Hunter, Empire of Dust Slave Squadron, Bone Dragon, Scavenger Flock. War Galley and Slave Squadron carry the faction name because other fleets could use those names.
 - Version went from 1.99 to 1.100 (the number after the dot keeps counting).
+
+## Forces of the Abyss fleet (v1.101)
+- Source: Ian's saved Companion page (.mht, list 28750; a second upload was the same page saved again). The .mht must be split by its MIME boundary on raw bytes: Python's email parser turns CRLF into LF inside the binary image parts and breaks them.
+- The newer Companion layout has b.arm_unit_name, span.arm_unit_type and img.arm_unit_image with full URLs; ar_parse.py reads both layouts and keeps only the file name for pic.
+- It is a digital-only fleet (Mantic Vault 3D print files), so the store has no ship photos. Pictures are the Companion's own top-down renders taken from the .mht, put on black, trimmed, max 720 px, WebP q86. ar_images.json entries may carry a third item naming the picture's site; ar_wiki.py uses it in the wiki source line.
+- Gargoyle Swarm is the shared Abyssal Dwarf/Twilight Kin model and reuses the Abyssal Dwarf picture and wiki page (no second page).
+- Lore: only one Mantic post covers the fleet ("Forces of the Abyss – Coming to Armada!", Archfiend concept). Other ship pages say what the Companion shows plus one line from the Kings of War store text for the unit the ship is named after. Abyssal Berserker and Abyssal Guard have no Mantic text, so Companion facts only.
+- Captains Kai'Bu'Ta'Slek and The Avatar of Ariagful: no upgrade exclusions found in the page, so none in CAP_EXCL (a guess).
 
 ## Pannithor ship pages (v1.38)
 

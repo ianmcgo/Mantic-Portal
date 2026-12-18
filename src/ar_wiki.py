@@ -13,10 +13,11 @@ DWF = W % 'Armada Fleet Focus: Dwarfs'
 ELF = W % 'Thursday Fluff – Armada – The Elves'
 ELG = W % 'A guide to the elf fleet in Kings of War: Armada'
 GUIDE = W % 'Kings of War Armada: Faction Guide!'
+FOA = W % 'Forces of the Abyss – Coming to Armada!'
 TOP = W % 'Top Ten Ships No Captain Should Leave Port Without – Mantic Monday – Armada'
 EOD = W % 'Armada Fleet Focus: Empire of Dust'
 RB18 = 'Armada rulebook (Mantic Games), p. 18'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust'}
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss'}
 
 
 def comp(fid):
@@ -33,7 +34,7 @@ SHIPS = {
         'Katsuchan': ('Katsuchan', ['Katsuchan-class'], "A small support ship of the Abyssal Dwarf starter fleet. Its only weapons are two indirect guns at the bow, and its Overcharging Guns rule lets the crew push them harder. It is slave-crewed and steam-driven.", [S % 'Abyssal Dwarf Starter Fleet']),
         'Blacksoul': ('Blacksoul', ['Blacksoul-class'], "The smallest and cheapest Abyssal Dwarf ship, sold in pairs in the booster fleet. It is a fast, slave-crewed support ship with a single close-range broadside.", [S % 'Abyssal Dwarf Booster Fleet']),
         'Caged Gun Worm': ('Caged Gun Worm', ['Caged Gun Worms', 'Gun Worm', 'Gun-Worm'], "A strange fusion of a giant winged maggot and infernal machinery, flying above the steam-driven Abyssal Dwarf ships. Mantic first planned it as a dwarf flier, but the community asked for it to be saved for the Abyssal Dwarfs, and Mantic agreed.", [S % 'Abyssal Dwarf Fliers (DISCONTINUED)', AD_PRE]),
-        'Gargoyle Swarm': ('Gargoyle Swarm', ['Gargoyle Swarms'], "Swarms of gargoyles follow Abyssal Dwarf fleets, waiting to snatch sailors from the water or straight off the decks. In Armada the Abyssal Dwarfs use the same gargoyle model as the Twilight Kin.", [S % 'Abyssal Dwarf Fliers (DISCONTINUED)', S % 'Twilight Kin Fliers Pack']),
+        'Gargoyle Swarm': ('Gargoyle Swarm', ['Gargoyle Swarms'], "Swarms of gargoyles follow Abyssal Dwarf fleets, waiting to snatch sailors from the water or straight off the decks. In Armada the Abyssal Dwarfs use the same gargoyle model as the Twilight Kin, and the Forces of the Abyss fleet can field the same swarm.", [S % 'Abyssal Dwarf Fliers (DISCONTINUED)', S % 'Twilight Kin Fliers Pack', comp('forces-of-the-abyss')]),
     },
     'basileans': {
         "Hegemon's Fury": ("Hegemon's Fury", ['Hegemon’s Fury'], "A famous named Dictator-class warship of the Basilean navy. Basilean crews take solemn pride in ship names such as Wrath of Domivar, Kolosu's Glory and Hegemon's Fury, and would rather fight to the last sailor than give such a ship up. The Dictator kit includes the parts and ship card for it.", [BAS, S % 'Basilean Dictator DISCONTINUED']),
@@ -79,6 +80,16 @@ SHIPS = {
         'Bone Dragon': ('Bone Dragon', ['Bone Dragons'], "A skeletal dragon on dry, leathery wings that flies with Empire of Dust fleets out of the scorched Wastes. Old sailors know the creak of its ancient bones as a warning that the curse of undeath is coming. In Armada it can hover and has the Lifeleech rule.", [S % 'Empire of Dust Fliers Pack (DISCONTINUED)']),
         'Scavenger Flock': ('Scavenger Flock', ['Scavenger Flocks', 'Scavengers'], "A flock of carrion birds that follows the Empire of Dust out of the Wastes, the second model in the Empire of Dust fliers pack. In Armada it is a fast swarm.", [S % 'Empire of Dust Fliers Pack (DISCONTINUED)']),
     },
+    'forces-of-the-abyss': {
+        'Archfiend Throne Ship': ('Archfiend Throne Ship', ['Archfiend barge'], "The flagship of the Forces of the Abyss fleet: an extra large barge built around a throne for the Archfiend who rides it. Mantic's concept artist Noemi sketched the fleet first, and the Archfiend began as one of those early concepts before being refined into a finished design. Crew are usually too small to show on Armada models, but the Archfiend is plainly visible on its throne, axe in hand. In the Kings of War army, Archfiends are the favoured servants of the Wicked Ones and the only Abyssals able to speak with them directly.\n\nLike the rest of the fleet it is a digital model, released as a 3D printing file in the Mantic Vault.", [FOA, S % 'Forces of the Abyss Archfiend / Abyssal Fiend']),
+        'Abyssal Hellhound': ('Abyssal Hellhound', ['Hellhound-class'], "A large battleship of the Forces of the Abyss fleet, and the only ship of the fleet limited to one per fleet. It shares its name with the Hellhounds of the Kings of War army, beasts that hunt the souls fallen into the Abyss and whose howls make the living fear for their souls. Its Red Mist rule is shared with the Abyssal Berserker.", [FOA, S % 'Forces of the Abyss Hellhounds Troop']),
+        'Abyssal Berserker': ('Abyssal Berserker', ['Berserker-class'], "A large battleship of the Forces of the Abyss fleet, faster to turn than the other big Abyssal hulls (it uses the red turn template). It carries heavy guns on every side and, like the Hellhound, the Red Mist rule.", [FOA]),
+        'Abyssal Guard': ('Abyssal Guard', ['Guard-class'], "The smallest main battle ship of the Forces of the Abyss fleet: a medium hull with a ram and heavy guns at the bow and broadsides.", [FOA]),
+        'Tortured Souls': ('Tortured Souls', ['Tortured Souls ship'], "A medium support ship of the Forces of the Abyss fleet, driven by oars. In Kings of War, Tortured Souls are the damned who once thought they could bend the Abyss to their will; they march to war in unbreakable chains and die again and again for their Abyssal masters.", [FOA, S % 'Tortured Souls Troop']),
+        'Abyssal Flamebearer': ('Abyssal Flamebearer', ['Flamebearer-class'], "A small support ship of the Forces of the Abyss fleet with close-range broadsides and the Acolytes of Ariagful rule. Flamebearers are the fire-throwing Lower Abyssals of Kings of War, the weakest creatures of the Abyss but still wicked, fast and vicious.", [FOA, S % 'Forces of the Abyss Lower Abyssals / Flamebearers Regiment']),
+        'Nagarri Serpent': ('Nagarri Serpent', ['Nagarri Serpents'], "A tiny support unit of the Forces of the Abyss fleet with no guns and no turn template, and no room for upgrades. Its rules are Abyssal Regeneration, Oathbound Terrors and Reconstructing Wards. In Kings of War the Nagarri are part demon and part snake, thought to be fallen Archfiends scheming to regain their power.", [FOA, S % 'Forces of the Abyss Nagarri Regiment']),
+        'Well of Souls': ('Well of Souls', [], "The flier of the Forces of the Abyss fleet, with the Hover and Soul Drain rules. In Kings of War the Well of Souls is a screaming void given form that tears across the battlefield as a wailing vortex, ripping out the souls of those in its path.", [FOA, S % 'Well of Souls / Soulsnare / Portal of Despair']),
+    },
 }
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
 CAPTAIN_NOTE = {
@@ -95,7 +106,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a'}
 
 
 def card(u):
@@ -180,7 +191,7 @@ def main():
             if pe:
                 p = pe[0]
                 cap = '%s (%s)' % (a['title'], FAC_NAME[fid])
-                entry = [p, cap, 'Mantic Games website (manticgames.com), picture ' + pe[1]]
+                entry = [p, cap, (pe[2] if len(pe) > 2 else 'Mantic Games website (manticgames.com)') + ', picture ' + pe[1]]
                 cur = [e for e in imgs.get(a['slug'], []) if e[0] != p]
                 imgs[a['slug']] = cur + [entry] if cur else [entry]
     json.dump(wiki, open(os.path.join(base, 'pannithor_wiki.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
