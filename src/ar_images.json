@@ -150,5 +150,43 @@
    "images/armada/elves-cloudrunner.webp",
    "Cloud-Chaser.png"
   ]
+ },
+ "empire-of-dust": {
+  "War Galley": [
+   "images/armada/empire-of-dust-war-galley.webp",
+   "Armada-EoD-War-Galley-left-isolated_WEB.png"
+  ],
+  "Khopeshii": [
+   "images/armada/empire-of-dust-khopeshii.webp",
+   "Armada-EoD-Khopeshii-left-isolated_WEB.png"
+  ],
+  "Dust Chaser": [
+   "images/armada/empire-of-dust-dust-chaser.webp",
+   "Armada-EoD-Dust-Chaser-left-isolated_WEB.png"
+  ],
+  "Soul Hunter": [
+   "images/armada/empire-of-dust-soul-hunter.webp",
+   "Armada-EoD-Soul-Hunter-left-isolated_WEB.png"
+  ],
+  "Slave Squadron": [
+   "images/armada/empire-of-dust-slave-squadron.webp",
+   "Armada-EoD-Slave-Galleys-left-isolated_WEB.png"
+  ],
+  "Shobik's Wrath": [
+   "images/armada/empire-of-dust-shobik-s-wrath.webp",
+   "Armada-EoD-Monolith-Shobiks-Wrath-isolated_WEB.png"
+  ],
+  "Monolith": [
+   "images/armada/empire-of-dust-monolith.webp",
+   "Armada-EoD-Monolith-isolated.webp"
+  ],
+  "Bone Dragon": [
+   "images/armada/empire-of-dust-bone-dragon.webp",
+   "Armada-EoD-Bone-Dragon-isolated_WEB.jpg"
+  ],
+  "Scavenger Flock": [
+   "images/armada/empire-of-dust-scavenger-flock.webp",
+   "Armada-EoD-Scavenger-Flock-isolated_WEB.jpg"
+  ]
  }
 }

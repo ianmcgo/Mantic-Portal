@@ -14,7 +14,9 @@ ELF = W % 'Thursday Fluff – Armada – The Elves'
 ELG = W % 'A guide to the elf fleet in Kings of War: Armada'
 GUIDE = W % 'Kings of War Armada: Faction Guide!'
 TOP = W % 'Top Ten Ships No Captain Should Leave Port Without – Mantic Monday – Armada'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves'}
+EOD = W % 'Armada Fleet Focus: Empire of Dust'
+RB18 = 'Armada rulebook (Mantic Games), p. 18'
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust'}
 
 
 def comp(fid):
@@ -66,6 +68,17 @@ SHIPS = {
         'Drakon Riders': ('Drakon Riders', ['Drakon Rider'], "Elven nobles who ride drakons, smaller cousins of the great dragons, bound to their riders by deep trust. Aethmar, the Prince of Fathoms, first loosed drakon riders on an unsuspecting dwarf fleet. Valandors carry eyries for them.", [S % 'Elf Fliers Pack', ELF]),
         'Cloudrunner': ('Cloudrunner', ['Cloudrunners'], "A rare elven flying craft that skims the air using magic and technology given to the elves by the Celestians. The elves seem unable to build new ones, so they use them sparingly. In Armada it is fast and nimble, turning after a short move.", [S % 'Elf Fliers Pack', ELG]),
     },
+    'empire-of-dust': {
+        "Shobik's Wrath": ("Shobik's Wrath", ["Shobik's Wrath"], "A notorious Empire of Dust Monolith, scourge of the Carrick Gulf, commanded by Sarib-Tia the Infinite. It has at least 50 pairs of huge oars and a giant statue on its deck in gold and jade, with the skull face of a dagger-toothed creature of legend; great jewels are set in the idol's eyes. Its High Priests can work the Ritual of the Elements, calling lightning onto the Jewels of Shobik to blast boarders. Barrihon Ironmantle's attempt to capture it with three RuneAxes ended with their crews reduced to skeletons.\n\nThe Monolith kit comes with an extra part and a second ship card to build it. Only one may join a fleet, and its Lightning Bolt reaches further than an ordinary Monolith's.", [RB18, S % 'Empire of Dust Monolith (DISCONTINUED)']),
+        'Monolith': ('Monolith', ['Monoliths', 'bone-hulk', 'bone-hulks'], "An Ahmunite bone-hulk, the name old dwarf sailors give the great flagships of the Empire of Dust. Monoliths are the largest Ahmunite warships, and each carries a share of the power of Nehkesharr through the temple of Shobik raised on its stern and the Jewels of Shobik set into its hull. Mantic's own words are that wherever a Monolith sails, the necropolis-city lives on. An Ahmunite prince commands it, with a whole cabal of priests aboard.\n\nA Monolith hangs back from the fighting, driven by many pairs of huge oars, with a giant idol on its deck. The most famous is Shobik's Wrath.", [RB18, S % 'Empire of Dust Monolith (DISCONTINUED)']),
+        'War Galley': ('Empire of Dust War Galley', ['War Galleys', 'War Galley'], "The War Galley crosses open water under square sails, then lowers its oars when battle starts so it can out-turn the enemy. Foes often take its crew for mindless revenants raised by some clumsy necromancer, and they are wrong: Ahmunite galley captains are as skilled and disciplined in death as they were in life, and their crews obey without question and never tire. The enemy usually learns this when the lines close and ballistae punch through their hulls as if they were papyrus.\n\nIt came in the Empire of Dust starter fleet and was later sold on its own.", [S % 'Empire of Dust War Galley', S % 'Empire of Dust Starter Fleet (DISCONTINUED)']),
+        'Khopeshii': ('Khopeshii', [], "A fast sailing ship named for its curved, blade-like shape, after the khopesh sword. Its job is to tangle up enemy ships and hold them until the War Galleys can come up in support. A cohort of Revenants, the elite troops of the Empire of Dust, stands on deck, and once the ships meet the Khopeshii's prow becomes a boarding ramp for them to storm across.\n\nUnlike the rest of the fleet it is happy to stay grappled, and the Companion gives it Grappling Hooks for free. It came in both the starter and booster fleets.", [S % 'Empire of Dust Khopeshii', GUIDE, S % 'Empire of Dust Booster Fleet (DSICONTINUED)']),
+        'Dust Chaser': ('Dust Chaser', ['Dust Chasers'], "A single-masted galley and the workhorse of the Ahmunite fleet. Dust Chasers are built in large numbers and carry a heavy armament for their size: quick, nimble and reliable ships that do best adding their guns to the fire of the main battle ships.", [S % 'Empire of Dust Dust Chaser', S % 'Empire of Dust Booster Fleet (DSICONTINUED)']),
+        'Soul Hunter': ('Soul Hunter', ['Soul Hunters'], "Perhaps the strangest ships of the Ahmunite fleet. They are small enough to ignore, except for the energy crackling around them from Jewels of Shobik mounted in a spinning armillary. That device imprisons a furious djinn who wants souls to ease its torment. Its field of power ages everything nearby: planks rot, cannon rust and sailors grow weak and wrinkled. The souls of those who give in are torn out to fuel the High Priests' spells, so the Soul Hunters pass the curse of the dead Ahmunites on to the living. In Armada this is its Soul Thirst rule.", [S % 'Empire of Dust Soul Hunter', S % 'Empire of Dust Starter Fleet (DISCONTINUED)']),
+        'Slave Squadron': ('Empire of Dust Slave Squadron', ['Slave Squadrons', 'slave-galleys', 'slave galleys'], "Flotillas of slave galleys lead the Empire of Dust fleet, their crews still labouring under Ahmunite whips even in death. The High Priests' rites let these slave guardians be sacrificed in place of others: a cannonball meant for a War Galley sinks a slave boat instead, or a fallen Revenant rises again while a guardian beside it drops dead. The guardians accept this willingly, since it finally lets them rest with their own gods. In Armada this is the Expendable rule.\n\nThe pack holds two squadrons of two boats each, and a squadron counts as one support ship.", [S % 'Empire of Dust Slave Squadrons', S % 'Empire of Dust Booster Fleet (DSICONTINUED)']),
+        'Bone Dragon': ('Bone Dragon', ['Bone Dragons'], "A skeletal dragon on dry, leathery wings that flies with Empire of Dust fleets out of the scorched Wastes. Old sailors know the creak of its ancient bones as a warning that the curse of undeath is coming. In Armada it can hover and has the Lifeleech rule.", [S % 'Empire of Dust Fliers Pack (DISCONTINUED)']),
+        'Scavenger Flock': ('Scavenger Flock', ['Scavenger Flocks', 'Scavengers'], "A flock of carrion birds that follows the Empire of Dust out of the Wastes, the second model in the Empire of Dust fliers pack. In Armada it is a fast swarm.", [S % 'Empire of Dust Fliers Pack (DISCONTINUED)']),
+    },
 }
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
 CAPTAIN_NOTE = {
@@ -82,7 +95,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a'}
 
 
 def card(u):
