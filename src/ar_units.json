@@ -12184,5 +12184,1764 @@
     ]
    }
   }
+ ],
+ "orcs": [
+  {
+   "id": 4,
+   "name": "Maul",
+   "type": "Main Battle Ship",
+   "size": "XL",
+   "pts": 110,
+   "stats": {
+    "M": "3",
+    "Nv": "82",
+    "SP": "110",
+    "CS": "10"
+   },
+   "special": [
+    "Grappling Arm",
+    "Ensnared",
+    "Let's get them!"
+   ],
+   "max": 1,
+   "pic": "maul.webp",
+   "turn": "yellow",
+   "arcs": {
+    "broadside": [
+     "6 C"
+    ],
+    "rear": [
+     "4 C"
+    ],
+    "front": [
+     "4 C"
+    ]
+   },
+   "crew": true,
+   "cap": [
+    {
+     "v": 19,
+     "n": "Gorfang BlueJaw",
+     "p": 8
+    },
+    {
+     "v": 20,
+     "n": "Yinn Greythunder",
+     "p": 4
+    }
+   ],
+   "mag": [
+    {
+     "v": 22,
+     "n": "Arcane Library",
+     "p": 5
+    },
+    {
+     "v": 2,
+     "n": "Brew of Strength",
+     "p": 2
+    },
+    {
+     "v": 4,
+     "n": "Crystal Keel of Retribution",
+     "p": 4
+    },
+    {
+     "v": 25,
+     "n": "Dispelling Beacon",
+     "p": 5
+    },
+    {
+     "v": 7,
+     "n": "Enthral Scroll",
+     "p": 4
+    },
+    {
+     "v": 1,
+     "n": "Fire-oil",
+     "p": 2
+    },
+    {
+     "v": 8,
+     "n": "Hex Scroll",
+     "p": 2
+    },
+    {
+     "v": 26,
+     "n": "Magical Bane",
+     "p": 5
+    },
+    {
+     "v": 11,
+     "n": "Magical Rudder",
+     "p": 5
+    },
+    {
+     "v": 6,
+     "n": "Mind Fog Scroll",
+     "p": 3
+    },
+    {
+     "v": 3,
+     "n": "Ocarina of Korgaan",
+     "p": 4
+    },
+    {
+     "v": 23,
+     "n": "Power Dome",
+     "p": 5
+    },
+    {
+     "v": 5,
+     "n": "Sails of Honeymaze",
+     "p": 5
+    },
+    {
+     "v": 24,
+     "n": "Spellcaster’s Apprentice",
+     "p": 5
+    },
+    {
+     "v": 9,
+     "n": "The Scrying Gem",
+     "p": 6
+    },
+    {
+     "v": 12,
+     "n": "Unstable Magic Powder",
+     "p": 4
+    },
+    {
+     "v": 10,
+     "n": "Vial of Sacred Water",
+     "p": 2
+    },
+    {
+     "v": 13,
+     "n": "War Drum of Spite",
+     "p": 4
+    }
+   ],
+   "wiz": [
+    {
+     "v": 1,
+     "n": "Tier 1 Wizard",
+     "p": 15
+    },
+    {
+     "v": 2,
+     "n": "Tier 2 Wizard",
+     "p": 20
+    },
+    {
+     "v": 3,
+     "n": "Tier 3 Wizard",
+     "p": 25
+    }
+   ],
+   "ups": [
+    {
+     "k": "upgrade_1",
+     "n": "Boarding Nets",
+     "p": 1
+    },
+    {
+     "k": "upgrade_2",
+     "n": "Grappling Hooks",
+     "p": 1,
+     "plus": 1
+    },
+    {
+     "k": "upgrade_3",
+     "n": "Lucky Crew",
+     "p": 3
+    },
+    {
+     "k": "upgrade_4",
+     "n": "Master Carpenter",
+     "p": 1
+    },
+    {
+     "k": "upgrade_5",
+     "n": "Master Gunner",
+     "p": 3
+    },
+    {
+     "k": "upgrade_6",
+     "n": "Sturdy Construction",
+     "p": 4
+    },
+    {
+     "k": "upgrade_7",
+     "n": "Swivel Guns",
+     "p": 2
+    },
+    {
+     "k": "upgrade_8",
+     "n": "Ogre Mercenaries",
+     "p": 3
+    },
+    {
+     "k": "upgrade_9",
+     "n": "Boarding Axes",
+     "p": 2
+    },
+    {
+     "k": "upgrade_10",
+     "n": "Increased Storage",
+     "p": 4,
+     "plus": 2
+    },
+    {
+     "k": "upgrade_11",
+     "n": "Lightweight Weaponry",
+     "p": 4
+    },
+    {
+     "k": "upgrade_12",
+     "n": "Additional Weaponry (Broadside)",
+     "p": 6
+    },
+    {
+     "k": "upgrade_13",
+     "n": "Additional Weaponry (Front / Rear)",
+     "p": 6
+    },
+    {
+     "k": "upgrade_14",
+     "n": "Chain Shot",
+     "p": 3
+    },
+    {
+     "k": "upgrade_15",
+     "n": "Kedge Anchor",
+     "p": 2
+    },
+    {
+     "k": "upgrade_16",
+     "n": "Crow's Nest",
+     "p": 1
+    },
+    {
+     "k": "upgrade_17",
+     "n": "Morax",
+     "p": 4,
+     "fac": 1
+    },
+    {
+     "k": "upgrade_18",
+     "n": "Morguns",
+     "p": 4,
+     "fac": 1
+    }
+   ],
+   "limit": 4,
+   "shop": "https://manticgames.com/games/armada/orc-ripper-hulk/"
+  },
+  {
+   "id": 3,
+   "name": "Ripper Hulk",
+   "type": "Main Battle Ship",
+   "size": "XL",
+   "pts": 90,
+   "stats": {
+    "M": "3",
+    "Nv": "82",
+    "SP": "110",
+    "CS": "10"
+   },
+   "special": [
+    "Grappling Arm",
+    "Let's get them!"
+   ],
+   "pic": "ripper-hulk.webp",
+   "turn": "yellow",
+   "arcs": {
+    "broadside": [
+     "6 C"
+    ],
+    "rear": [
+     "3 C"
+    ],
+    "front": [
+     "1 L",
+     "1 IDW"
+    ]
+   },
+   "crew": true,
+   "cap": [
+    {
+     "v": 19,
+     "n": "Gorfang BlueJaw",
+     "p": 8
+    },
+    {
+     "v": 20,
+     "n": "Yinn Greythunder",
+     "p": 4
+    }
+   ],
+   "mag": [
+    {
+     "v": 22,
+     "n": "Arcane Library",
+     "p": 5
+    },
+    {
+     "v": 2,
+     "n": "Brew of Strength",
+     "p": 2
+    },
+    {
+     "v": 4,
+     "n": "Crystal Keel of Retribution",
+     "p": 4
+    },
+    {
+     "v": 25,
+     "n": "Dispelling Beacon",
+     "p": 5
+    },
+    {
+     "v": 7,
+     "n": "Enthral Scroll",
+     "p": 4
+    },
+    {
+     "v": 1,
+     "n": "Fire-oil",
+     "p": 2
+    },
+    {
+     "v": 8,
+     "n": "Hex Scroll",
+     "p": 2
+    },
+    {
+     "v": 26,
+     "n": "Magical Bane",
+     "p": 5
+    },
+    {
+     "v": 11,
+     "n": "Magical Rudder",
+     "p": 5
+    },
+    {
+     "v": 6,
+     "n": "Mind Fog Scroll",
+     "p": 3
+    },
+    {
+     "v": 3,
+     "n": "Ocarina of Korgaan",
+     "p": 4
+    },
+    {
+     "v": 23,
+     "n": "Power Dome",
+     "p": 5
+    },
+    {
+     "v": 5,
+     "n": "Sails of Honeymaze",
+     "p": 5
+    },
+    {
+     "v": 24,
+     "n": "Spellcaster’s Apprentice",
+     "p": 5
+    },
+    {
+     "v": 9,
+     "n": "The Scrying Gem",
+     "p": 6
+    },
+    {
+     "v": 12,
+     "n": "Unstable Magic Powder",
+     "p": 4
+    },
+    {
+     "v": 10,
+     "n": "Vial of Sacred Water",
+     "p": 2
+    },
+    {
+     "v": 13,
+     "n": "War Drum of Spite",
+     "p": 4
+    }
+   ],
+   "wiz": [
+    {
+     "v": 1,
+     "n": "Tier 1 Wizard",
+     "p": 15
+    },
+    {
+     "v": 2,
+     "n": "Tier 2 Wizard",
+     "p": 20
+    },
+    {
+     "v": 3,
+     "n": "Tier 3 Wizard",
+     "p": 25
+    }
+   ],
+   "ups": [
+    {
+     "k": "upgrade_1",
+     "n": "Boarding Nets",
+     "p": 1
+    },
+    {
+     "k": "upgrade_2",
+     "n": "Grappling Hooks",
+     "p": 1,
+     "plus": 1
+    },
+    {
+     "k": "upgrade_3",
+     "n": "Lucky Crew",
+     "p": 3
+    },
+    {
+     "k": "upgrade_4",
+     "n": "Master Carpenter",
+     "p": 1
+    },
+    {
+     "k": "upgrade_5",
+     "n": "Master Gunner",
+     "p": 3
+    },
+    {
+     "k": "upgrade_6",
+     "n": "Sturdy Construction",
+     "p": 4
+    },
+    {
+     "k": "upgrade_7",
+     "n": "Swivel Guns",
+     "p": 2
+    },
+    {
+     "k": "upgrade_8",
+     "n": "Ogre Mercenaries",
+     "p": 3
+    },
+    {
+     "k": "upgrade_9",
+     "n": "Boarding Axes",
+     "p": 2
+    },
+    {
+     "k": "upgrade_10",
+     "n": "Increased Storage",
+     "p": 4,
+     "plus": 2
+    },
+    {
+     "k": "upgrade_11",
+     "n": "Lightweight Weaponry",
+     "p": 4
+    },
+    {
+     "k": "upgrade_12",
+     "n": "Additional Weaponry (Broadside)",
+     "p": 6
+    },
+    {
+     "k": "upgrade_13",
+     "n": "Additional Weaponry (Front / Rear)",
+     "p": 6
+    },
+    {
+     "k": "upgrade_14",
+     "n": "Chain Shot",
+     "p": 3
+    },
+    {
+     "k": "upgrade_15",
+     "n": "Kedge Anchor",
+     "p": 2
+    },
+    {
+     "k": "upgrade_16",
+     "n": "Crow's Nest",
+     "p": 1
+    },
+    {
+     "k": "upgrade_17",
+     "n": "Morax",
+     "p": 4,
+     "fac": 1
+    },
+    {
+     "k": "upgrade_18",
+     "n": "Morguns",
+     "p": 4,
+     "fac": 1
+    }
+   ],
+   "limit": 4,
+   "shop": "https://manticgames.com/games/armada/orc-ripper-hulk/"
+  },
+  {
+   "id": 1,
+   "name": "Smasher",
+   "type": "Main Battle Ship",
+   "size": "L",
+   "pts": 60,
+   "stats": {
+    "M": "4",
+    "Nv": "55",
+    "SP": "74",
+    "CS": "7"
+   },
+   "special": [
+    "Ram(3)",
+    "Let's get them!"
+   ],
+   "pic": "smasher.webp",
+   "turn": "red",
+   "arcs": {
+    "broadside": [
+     "3 H",
+     "2 C"
+    ],
+    "rear": [
+     "1 L"
+    ],
+    "front": [
+     "1 H"
+    ]
+   },
+   "crew": true,
+   "cap": [
+    {
+     "v": 19,
+     "n": "Gorfang BlueJaw",
+     "p": 8
+    },
+    {
+     "v": 20,
+     "n": "Yinn Greythunder",
+     "p": 4
+    }
+   ],
+   "mag": [
+    {
+     "v": 22,
+     "n": "Arcane Library",
+     "p": 5
+    },
+    {
+     "v": 2,
+     "n": "Brew of Strength",
+     "p": 2
+    },
+    {
+     "v": 4,
+     "n": "Crystal Keel of Retribution",
+     "p": 4
+    },
+    {
+     "v": 25,
+     "n": "Dispelling Beacon",
+     "p": 5
+    },
+    {
+     "v": 7,
+     "n": "Enthral Scroll",
+     "p": 4
+    },
+    {
+     "v": 1,
+     "n": "Fire-oil",
+     "p": 2
+    },
+    {
+     "v": 8,
+     "n": "Hex Scroll",
+     "p": 2
+    },
+    {
+     "v": 26,
+     "n": "Magical Bane",
+     "p": 5
+    },
+    {
+     "v": 11,
+     "n": "Magical Rudder",
+     "p": 5
+    },
+    {
+     "v": 6,
+     "n": "Mind Fog Scroll",
+     "p": 3
+    },
+    {
+     "v": 3,
+     "n": "Ocarina of Korgaan",
+     "p": 4
+    },
+    {
+     "v": 23,
+     "n": "Power Dome",
+     "p": 5
+    },
+    {
+     "v": 5,
+     "n": "Sails of Honeymaze",
+     "p": 5
+    },
+    {
+     "v": 24,
+     "n": "Spellcaster’s Apprentice",
+     "p": 5
+    },
+    {
+     "v": 9,
+     "n": "The Scrying Gem",
+     "p": 6
+    },
+    {
+     "v": 12,
+     "n": "Unstable Magic Powder",
+     "p": 4
+    },
+    {
+     "v": 10,
+     "n": "Vial of Sacred Water",
+     "p": 2
+    },
+    {
+     "v": 13,
+     "n": "War Drum of Spite",
+     "p": 4
+    }
+   ],
+   "wiz": [
+    {
+     "v": 1,
+     "n": "Tier 1 Wizard",
+     "p": 15
+    },
+    {
+     "v": 2,
+     "n": "Tier 2 Wizard",
+     "p": 20
+    },
+    {
+     "v": 3,
+     "n": "Tier 3 Wizard",
+     "p": 25
+    }
+   ],
+   "ups": [
+    {
+     "k": "upgrade_1",
+     "n": "Boarding Nets",
+     "p": 1
+    },
+    {
+     "k": "upgrade_2",
+     "n": "Grappling Hooks",
+     "p": 1,
+     "plus": 1
+    },
+    {
+     "k": "upgrade_3",
+     "n": "Lucky Crew",
+     "p": 3
+    },
+    {
+     "k": "upgrade_4",
+     "n": "Master Carpenter",
+     "p": 1
+    },
+    {
+     "k": "upgrade_5",
+     "n": "Master Gunner",
+     "p": 3
+    },
+    {
+     "k": "upgrade_6",
+     "n": "Sturdy Construction",
+     "p": 4
+    },
+    {
+     "k": "upgrade_7",
+     "n": "Swivel Guns",
+     "p": 2
+    },
+    {
+     "k": "upgrade_8",
+     "n": "Ogre Mercenaries",
+     "p": 3
+    },
+    {
+     "k": "upgrade_9",
+     "n": "Boarding Axes",
+     "p": 2
+    },
+    {
+     "k": "upgrade_10",
+     "n": "Increased Storage",
+     "p": 4,
+     "plus": 2
+    },
+    {
+     "k": "upgrade_11",
+     "n": "Lightweight Weaponry",
+     "p": 4
+    },
+    {
+     "k": "upgrade_12",
+     "n": "Additional Weaponry (Broadside)",
+     "p": 6
+    },
+    {
+     "k": "upgrade_13",
+     "n": "Additional Weaponry (Front / Rear)",
+     "p": 6
+    },
+    {
+     "k": "upgrade_14",
+     "n": "Chain Shot",
+     "p": 3
+    },
+    {
+     "k": "upgrade_15",
+     "n": "Kedge Anchor",
+     "p": 2
+    },
+    {
+     "k": "upgrade_16",
+     "n": "Crow's Nest",
+     "p": 1
+    },
+    {
+     "k": "upgrade_17",
+     "n": "Morax",
+     "p": 4,
+     "fac": 1
+    },
+    {
+     "k": "upgrade_18",
+     "n": "Morguns",
+     "p": 4,
+     "fac": 1
+    }
+   ],
+   "limit": 3,
+   "shop": "https://manticgames.com/games/armada/orcs-armada/orc-smasher/"
+  },
+  {
+   "id": 2,
+   "name": "Hammerfist",
+   "type": "Main Battle Ship",
+   "size": "M",
+   "pts": 32,
+   "stats": {
+    "M": "5",
+    "Nv": "28",
+    "SP": "38",
+    "CS": "4"
+   },
+   "special": [
+    "Ram(2)",
+    "Let's get them!"
+   ],
+   "pic": "hammerfist.webp",
+   "turn": "red",
+   "arcs": {
+    "broadside": [
+     "2 L",
+     "2 C"
+    ],
+    "front": [
+     "1 L"
+    ]
+   },
+   "crew": true,
+   "cap": [
+    {
+     "v": 19,
+     "n": "Gorfang BlueJaw",
+     "p": 8
+    },
+    {
+     "v": 20,
+     "n": "Yinn Greythunder",
+     "p": 4
+    }
+   ],
+   "mag": [
+    {
+     "v": 22,
+     "n": "Arcane Library",
+     "p": 5
+    },
+    {
+     "v": 2,
+     "n": "Brew of Strength",
+     "p": 2
+    },
+    {
+     "v": 4,
+     "n": "Crystal Keel of Retribution",
+     "p": 4
+    },
+    {
+     "v": 25,
+     "n": "Dispelling Beacon",
+     "p": 5
+    },
+    {
+     "v": 7,
+     "n": "Enthral Scroll",
+     "p": 4
+    },
+    {
+     "v": 1,
+     "n": "Fire-oil",
+     "p": 2
+    },
+    {
+     "v": 8,
+     "n": "Hex Scroll",
+     "p": 2
+    },
+    {
+     "v": 26,
+     "n": "Magical Bane",
+     "p": 5
+    },
+    {
+     "v": 11,
+     "n": "Magical Rudder",
+     "p": 5
+    },
+    {
+     "v": 6,
+     "n": "Mind Fog Scroll",
+     "p": 3
+    },
+    {
+     "v": 3,
+     "n": "Ocarina of Korgaan",
+     "p": 4
+    },
+    {
+     "v": 23,
+     "n": "Power Dome",
+     "p": 5
+    },
+    {
+     "v": 5,
+     "n": "Sails of Honeymaze",
+     "p": 5
+    },
+    {
+     "v": 24,
+     "n": "Spellcaster’s Apprentice",
+     "p": 5
+    },
+    {
+     "v": 9,
+     "n": "The Scrying Gem",
+     "p": 6
+    },
+    {
+     "v": 12,
+     "n": "Unstable Magic Powder",
+     "p": 4
+    },
+    {
+     "v": 10,
+     "n": "Vial of Sacred Water",
+     "p": 2
+    },
+    {
+     "v": 13,
+     "n": "War Drum of Spite",
+     "p": 4
+    }
+   ],
+   "wiz": [
+    {
+     "v": 1,
+     "n": "Tier 1 Wizard",
+     "p": 15
+    },
+    {
+     "v": 2,
+     "n": "Tier 2 Wizard",
+     "p": 20
+    },
+    {
+     "v": 3,
+     "n": "Tier 3 Wizard",
+     "p": 25
+    }
+   ],
+   "ups": [
+    {
+     "k": "upgrade_1",
+     "n": "Boarding Nets",
+     "p": 1
+    },
+    {
+     "k": "upgrade_2",
+     "n": "Grappling Hooks",
+     "p": 1,
+     "plus": 1
+    },
+    {
+     "k": "upgrade_3",
+     "n": "Lucky Crew",
+     "p": 3
+    },
+    {
+     "k": "upgrade_4",
+     "n": "Master Carpenter",
+     "p": 1
+    },
+    {
+     "k": "upgrade_5",
+     "n": "Master Gunner",
+     "p": 3
+    },
+    {
+     "k": "upgrade_6",
+     "n": "Sturdy Construction",
+     "p": 4
+    },
+    {
+     "k": "upgrade_7",
+     "n": "Swivel Guns",
+     "p": 2
+    },
+    {
+     "k": "upgrade_8",
+     "n": "Ogre Mercenaries",
+     "p": 3
+    },
+    {
+     "k": "upgrade_9",
+     "n": "Boarding Axes",
+     "p": 2
+    },
+    {
+     "k": "upgrade_10",
+     "n": "Increased Storage",
+     "p": 4,
+     "plus": 2
+    },
+    {
+     "k": "upgrade_11",
+     "n": "Lightweight Weaponry",
+     "p": 4
+    },
+    {
+     "k": "upgrade_12",
+     "n": "Additional Weaponry (Broadside)",
+     "p": 6
+    },
+    {
+     "k": "upgrade_13",
+     "n": "Additional Weaponry (Front / Rear)",
+     "p": 6
+    },
+    {
+     "k": "upgrade_14",
+     "n": "Chain Shot",
+     "p": 3
+    },
+    {
+     "k": "upgrade_15",
+     "n": "Kedge Anchor",
+     "p": 2
+    },
+    {
+     "k": "upgrade_16",
+     "n": "Crow's Nest",
+     "p": 1
+    },
+    {
+     "k": "upgrade_17",
+     "n": "Morax",
+     "p": 4,
+     "fac": 1
+    },
+    {
+     "k": "upgrade_18",
+     "n": "Morguns",
+     "p": 4,
+     "fac": 1
+    }
+   ],
+   "limit": 2,
+   "shop": "https://manticgames.com/games/armada/armada-factions/orcs-armada/orc-hammerfist/"
+  },
+  {
+   "id": 6,
+   "name": "Blood Runner",
+   "type": "Support Ship",
+   "size": "M",
+   "pts": 16,
+   "stats": {
+    "M": "4",
+    "Nv": "19",
+    "SP": "26",
+    "CS": "3"
+   },
+   "special": [
+    "Ram(1)",
+    "Let's get them!"
+   ],
+   "pic": "blood-runner.webp",
+   "turn": "red",
+   "arcs": {
+    "broadside": [
+     "2 H"
+    ],
+    "rear": [
+     "1 C"
+    ],
+    "front": [
+     "1 C"
+    ]
+   },
+   "crew": true,
+   "ups": [
+    {
+     "k": "upgrade_1",
+     "n": "Boarding Nets",
+     "p": 1
+    },
+    {
+     "k": "upgrade_2",
+     "n": "Grappling Hooks",
+     "p": 1,
+     "plus": 1
+    },
+    {
+     "k": "upgrade_3",
+     "n": "Lucky Crew",
+     "p": 3
+    },
+    {
+     "k": "upgrade_4",
+     "n": "Master Carpenter",
+     "p": 1
+    },
+    {
+     "k": "upgrade_5",
+     "n": "Master Gunner",
+     "p": 3
+    },
+    {
+     "k": "upgrade_6",
+     "n": "Sturdy Construction",
+     "p": 4
+    },
+    {
+     "k": "upgrade_7",
+     "n": "Swivel Guns",
+     "p": 2
+    },
+    {
+     "k": "upgrade_8",
+     "n": "Ogre Mercenaries",
+     "p": 3
+    },
+    {
+     "k": "upgrade_9",
+     "n": "Boarding Axes",
+     "p": 2
+    },
+    {
+     "k": "upgrade_10",
+     "n": "Increased Storage",
+     "p": 4,
+     "plus": 2
+    },
+    {
+     "k": "upgrade_11",
+     "n": "Lightweight Weaponry",
+     "p": 4
+    },
+    {
+     "k": "upgrade_12",
+     "n": "Additional Weaponry (Broadside)",
+     "p": 6
+    },
+    {
+     "k": "upgrade_13",
+     "n": "Additional Weaponry (Front / Rear)",
+     "p": 6
+    },
+    {
+     "k": "upgrade_14",
+     "n": "Chain Shot",
+     "p": 3
+    },
+    {
+     "k": "upgrade_15",
+     "n": "Kedge Anchor",
+     "p": 2
+    },
+    {
+     "k": "upgrade_16",
+     "n": "Crow's Nest",
+     "p": 1
+    },
+    {
+     "k": "upgrade_17",
+     "n": "Morax",
+     "p": 4,
+     "fac": 1
+    },
+    {
+     "k": "upgrade_18",
+     "n": "Morguns",
+     "p": 4,
+     "fac": 1
+    }
+   ],
+   "limit": 2,
+   "shop": "https://manticgames.com/games/armada/armada-factions/orcs-armada/orc-blood-runner/"
+  },
+  {
+   "id": 5,
+   "name": "Bombboat",
+   "type": "Support Ship",
+   "size": "S",
+   "pts": 18,
+   "stats": {
+    "M": "3",
+    "Nv": "13",
+    "SP": "18",
+    "CS": "2"
+   },
+   "special": [
+    "Let's get them!"
+   ],
+   "pic": "bombboat.webp",
+   "turn": "yellow",
+   "arcs": {
+    "broadside": [
+     "3 C"
+    ],
+    "rear": [
+     "1 IDW"
+    ],
+    "front": [
+     "1 IDW"
+    ]
+   },
+   "crew": true,
+   "ups": [
+    {
+     "k": "upgrade_1",
+     "n": "Boarding Nets",
+     "p": 1
+    },
+    {
+     "k": "upgrade_2",
+     "n": "Grappling Hooks",
+     "p": 1,
+     "plus": 1
+    },
+    {
+     "k": "upgrade_3",
+     "n": "Lucky Crew",
+     "p": 3
+    },
+    {
+     "k": "upgrade_4",
+     "n": "Master Carpenter",
+     "p": 1
+    },
+    {
+     "k": "upgrade_5",
+     "n": "Master Gunner",
+     "p": 3
+    },
+    {
+     "k": "upgrade_6",
+     "n": "Sturdy Construction",
+     "p": 4
+    },
+    {
+     "k": "upgrade_7",
+     "n": "Swivel Guns",
+     "p": 2
+    },
+    {
+     "k": "upgrade_8",
+     "n": "Ogre Mercenaries",
+     "p": 3
+    },
+    {
+     "k": "upgrade_9",
+     "n": "Boarding Axes",
+     "p": 2
+    },
+    {
+     "k": "upgrade_10",
+     "n": "Increased Storage",
+     "p": 4,
+     "plus": 2
+    },
+    {
+     "k": "upgrade_11",
+     "n": "Lightweight Weaponry",
+     "p": 4
+    },
+    {
+     "k": "upgrade_12",
+     "n": "Additional Weaponry (Broadside)",
+     "p": 6
+    },
+    {
+     "k": "upgrade_13",
+     "n": "Additional Weaponry (Front / Rear)",
+     "p": 6
+    },
+    {
+     "k": "upgrade_14",
+     "n": "Chain Shot",
+     "p": 3
+    },
+    {
+     "k": "upgrade_15",
+     "n": "Kedge Anchor",
+     "p": 2
+    },
+    {
+     "k": "upgrade_16",
+     "n": "Crow's Nest",
+     "p": 1
+    },
+    {
+     "k": "upgrade_17",
+     "n": "Morax",
+     "p": 4,
+     "fac": 1
+    },
+    {
+     "k": "upgrade_18",
+     "n": "Morguns",
+     "p": 4,
+     "fac": 1
+    }
+   ],
+   "limit": 1,
+   "shop": "https://manticgames.com/armada/orcs/starter-fleet/"
+  },
+  {
+   "id": 7,
+   "name": "Rabble Squadron",
+   "type": "Support Ship",
+   "size": "T",
+   "pts": 6,
+   "stats": {
+    "M": "7",
+    "Nv": "7",
+    "SP": "10",
+    "CS": "1"
+   },
+   "special": [
+    "Rabble Rousing"
+   ],
+   "sq": 1,
+   "pic": "rabble.webp",
+   "arcs": {
+    "all": [
+     "1 L"
+    ]
+   },
+   "crew": true,
+   "limit": 0,
+   "shop": "https://manticgames.com/games/armada/armada-factions/orcs-armada/orc-rabble-squadrons/"
+  },
+  {
+   "id": 9,
+   "name": "Assault Slasher",
+   "type": "Flier",
+   "size": "T",
+   "pts": 17,
+   "stats": {
+    "M": "16",
+    "Nv": "16",
+    "SP": "22",
+    "Att": "4"
+   },
+   "special": [
+    "Unbound Fury"
+   ],
+   "pic": "slasher_flier.webp",
+   "turn": "red",
+   "arcs": {}
+  },
+  {
+   "id": 8,
+   "name": "Winggit",
+   "type": "Flier",
+   "size": "T",
+   "pts": 12,
+   "stats": {
+    "M": "14",
+    "Nv": "10",
+    "SP": "14",
+    "Att": "2"
+   },
+   "special": [
+    "Bombs",
+    "Eye in the Sky"
+   ],
+   "pic": "winggit.webp",
+   "turn": "red",
+   "arcs": {}
+  },
+  {
+   "id": 10,
+   "name": "Fortress",
+   "type": "Fortification",
+   "size": "XL",
+   "pts": 100,
+   "stats": {
+    "SP": "100",
+    "CS": "7"
+   },
+   "special": [],
+   "arcs": {
+    "all": [
+     "4 H",
+     "5 L"
+    ]
+   },
+   "ups": [
+    {
+     "k": "fort_upgrade_1",
+     "n": "Captain of the Guard",
+     "p": 2
+    },
+    {
+     "k": "fort_upgrade_2",
+     "n": "Artillery Master",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_3",
+     "n": "Reinforced Walls",
+     "p": 5
+    },
+    {
+     "k": "fort_upgrade_4",
+     "n": "Mangonel",
+     "p": 5
+    },
+    {
+     "k": "fort_upgrade_5",
+     "n": "Hand Cannons",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_6",
+     "n": "Repair Dock",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_7",
+     "n": "Witch-fire",
+     "p": 4
+    }
+   ],
+   "limit": 4
+  },
+  {
+   "id": 11,
+   "name": "Sea Fort",
+   "type": "Fortification",
+   "size": "L",
+   "pts": 65,
+   "stats": {
+    "SP": "80",
+    "CS": "5"
+   },
+   "special": [],
+   "arcs": {
+    "all": [
+     "3 H",
+     "4 L"
+    ]
+   },
+   "ups": [
+    {
+     "k": "fort_upgrade_1",
+     "n": "Captain of the Guard",
+     "p": 2
+    },
+    {
+     "k": "fort_upgrade_2",
+     "n": "Artillery Master",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_3",
+     "n": "Reinforced Walls",
+     "p": 5
+    },
+    {
+     "k": "fort_upgrade_4",
+     "n": "Mangonel",
+     "p": 5
+    },
+    {
+     "k": "fort_upgrade_5",
+     "n": "Hand Cannons",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_6",
+     "n": "Repair Dock",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_7",
+     "n": "Witch-fire",
+     "p": 4
+    }
+   ],
+   "limit": 3
+  },
+  {
+   "id": 12,
+   "name": "Land Fort",
+   "type": "Fortification",
+   "size": "L",
+   "pts": 60,
+   "stats": {
+    "SP": "80",
+    "CS": "5"
+   },
+   "special": [],
+   "arcs": {
+    "all": [
+     "3 H",
+     "4 L"
+    ]
+   },
+   "ups": [
+    {
+     "k": "fort_upgrade_1",
+     "n": "Captain of the Guard",
+     "p": 2
+    },
+    {
+     "k": "fort_upgrade_2",
+     "n": "Artillery Master",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_3",
+     "n": "Reinforced Walls",
+     "p": 5
+    },
+    {
+     "k": "fort_upgrade_4",
+     "n": "Mangonel",
+     "p": 5
+    },
+    {
+     "k": "fort_upgrade_5",
+     "n": "Hand Cannons",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_6",
+     "n": "Repair Dock",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_7",
+     "n": "Witch-fire",
+     "p": 4
+    }
+   ],
+   "limit": 3
+  },
+  {
+   "id": 13,
+   "name": "Watchtower",
+   "type": "Fortification",
+   "size": "L",
+   "pts": 30,
+   "stats": {
+    "SP": "60",
+    "CS": "3"
+   },
+   "special": [],
+   "arcs": {
+    "all": [
+     "2 H",
+     "3 L"
+    ]
+   },
+   "ups": [
+    {
+     "k": "fort_upgrade_1",
+     "n": "Captain of the Guard",
+     "p": 2
+    },
+    {
+     "k": "fort_upgrade_2",
+     "n": "Artillery Master",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_3",
+     "n": "Reinforced Walls",
+     "p": 5
+    },
+    {
+     "k": "fort_upgrade_4",
+     "n": "Mangonel",
+     "p": 5
+    },
+    {
+     "k": "fort_upgrade_5",
+     "n": "Hand Cannons",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_6",
+     "n": "Repair Dock",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_7",
+     "n": "Witch-fire",
+     "p": 4
+    }
+   ],
+   "limit": 3
+  },
+  {
+   "id": 15,
+   "name": "Shore Mortar Emplacement",
+   "type": "Fortification",
+   "size": "M",
+   "pts": 13,
+   "stats": {
+    "SP": "10",
+    "CS": "1"
+   },
+   "special": [],
+   "arcs": {
+    "all": [
+     "1 IDW"
+    ]
+   },
+   "ups": [
+    {
+     "k": "fort_upgrade_1",
+     "n": "Captain of the Guard",
+     "p": 2
+    },
+    {
+     "k": "fort_upgrade_2",
+     "n": "Artillery Master",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_3",
+     "n": "Reinforced Walls",
+     "p": 5
+    },
+    {
+     "k": "fort_upgrade_4",
+     "n": "Mangonel",
+     "p": 5
+    },
+    {
+     "k": "fort_upgrade_5",
+     "n": "Hand Cannons",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_6",
+     "n": "Repair Dock",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_7",
+     "n": "Witch-fire",
+     "p": 4
+    }
+   ],
+   "limit": 2
+  },
+  {
+   "id": 14,
+   "name": "Shore Gun Emplacement",
+   "type": "Fortification",
+   "size": "M",
+   "pts": 10,
+   "stats": {
+    "SP": "10",
+    "CS": "1"
+   },
+   "special": [],
+   "arcs": {
+    "all": [
+     "1 H"
+    ]
+   },
+   "ups": [
+    {
+     "k": "fort_upgrade_1",
+     "n": "Captain of the Guard",
+     "p": 2
+    },
+    {
+     "k": "fort_upgrade_2",
+     "n": "Artillery Master",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_3",
+     "n": "Reinforced Walls",
+     "p": 5
+    },
+    {
+     "k": "fort_upgrade_4",
+     "n": "Mangonel",
+     "p": 5
+    },
+    {
+     "k": "fort_upgrade_5",
+     "n": "Hand Cannons",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_6",
+     "n": "Repair Dock",
+     "p": 3
+    },
+    {
+     "k": "fort_upgrade_7",
+     "n": "Witch-fire",
+     "p": 4
+    }
+   ],
+   "limit": 2
+  },
+  {
+   "id": 104,
+   "name": "Prison/Slave Ship",
+   "type": "Generic Ship",
+   "size": "M",
+   "pts": 34,
+   "stats": {
+    "M": "5",
+    "Nv": "19",
+    "SP": "32",
+    "CS": "12"
+   },
+   "special": [
+    "Volatile Crew"
+   ],
+   "max": 1,
+   "pic": "abbess.webp",
+   "turn": "red",
+   "arcs": {
+    "broadside": [
+     "2 H"
+    ]
+   }
+  },
+  {
+   "id": 105,
+   "name": "Cargo Ship",
+   "type": "Generic Ship",
+   "size": "M",
+   "pts": 32,
+   "stats": {
+    "M": "4",
+    "Nv": "21",
+    "SP": "28",
+    "CS": "4"
+   },
+   "special": [
+    "Merchant’s Barter"
+   ],
+   "max": 1,
+   "pic": "abbess.webp",
+   "turn": "yellow",
+   "arcs": {
+    "broadside": [
+     "2 L"
+    ],
+    "front": [
+     "1 L"
+    ]
+   }
+  },
+  {
+   "id": 103,
+   "name": "Fire Ship",
+   "type": "Generic Ship",
+   "size": "M",
+   "pts": 30,
+   "stats": {
+    "M": "5",
+    "Nv": "21",
+    "SP": "28",
+    "CS": "4"
+   },
+   "special": [
+    "The Last Service"
+   ],
+   "max": 1,
+   "pic": "abbess.webp",
+   "turn": "red",
+   "arcs": {}
+  },
+  {
+   "id": 106,
+   "name": "Trireme",
+   "type": "Generic Ship",
+   "size": "M",
+   "pts": 30,
+   "stats": {
+    "M": "5",
+    "Nv": "24",
+    "SP": "32",
+    "CS": "6"
+   },
+   "special": [
+    "Oars",
+    "Ram(3)"
+   ],
+   "max": 1,
+   "pic": "abbess.webp",
+   "turn": "red",
+   "arcs": {
+    "broadside": [
+     "2 L"
+    ],
+    "front": [
+     "1 L"
+    ]
+   }
+  }
  ]
 }

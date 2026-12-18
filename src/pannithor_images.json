@@ -728,5 +728,68 @@
    "Ghost Shadow (Ghost Fleet)",
    "Mantic Companion (companion.manticgames.com), picture shadow.webp"
   ]
+ ],
+ "orc-maul": [
+  [
+   "images/armada/orcs-maul.webp",
+   "Orc Maul (Orcs)",
+   "Mantic Games website (manticgames.com), picture Armada-Orc-Ripper-Hulk-Maul-isolated_WEB.png"
+  ]
+ ],
+ "ripper-hulk": [
+  [
+   "images/armada/orcs-ripper-hulk.webp",
+   "Ripper Hulk (Orcs)",
+   "Mantic Games website (manticgames.com), picture Armada-Orc-Ripper-Hulk-isolated_WEB.png"
+  ]
+ ],
+ "smasher": [
+  [
+   "images/armada/orcs-smasher.webp",
+   "Smasher (Orcs)",
+   "Mantic Games website (manticgames.com), picture Armada-Orc-Smasher-left-isolated_WEB.png"
+  ]
+ ],
+ "orc-hammerfist": [
+  [
+   "images/armada/orcs-hammerfist.webp",
+   "Orc Hammerfist (Orcs)",
+   "Mantic Games website (manticgames.com), picture hammerfist-web.jpg"
+  ]
+ ],
+ "blood-runner": [
+  [
+   "images/armada/orcs-blood-runner.webp",
+   "Blood Runner (Orcs)",
+   "Mantic Games website (manticgames.com), picture bloodrunner-web.jpg"
+  ]
+ ],
+ "bombboat": [
+  [
+   "images/armada/orcs-bombboat.webp",
+   "Bombboat (Orcs)",
+   "Mantic Games website (manticgames.com), picture web-bombboat.jpg"
+  ]
+ ],
+ "orc-rabble-squadron": [
+  [
+   "images/armada/orcs-rabble-squadron.webp",
+   "Orc Rabble Squadron (Orcs)",
+   "Mantic Games website (manticgames.com), picture Armada-orc-rabble-squadron.png"
+  ]
+ ],
+ "assault-slasher": [
+  [
+   "images/armada/orcs-assault-slasher.webp",
+   "Assault Slasher (Orcs)",
+   "Mantic Games website (manticgames.com), picture Armada-Orc-Assault-Slasher-isolated_WEB.jpg"
+  ]
+ ],
+ "winggit": [
+  [
+   "images/armada/orcs-winggit.webp",
+   "Winggit (Orcs)",
+   "Mantic Games website (manticgames.com), picture Armada-Orc-Winggit-Flight-isolated_WEB.jpg"
+  ]
  ]
 }

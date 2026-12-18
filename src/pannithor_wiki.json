@@ -88,7 +88,7 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "Orcs were never sailors. Legend says that when the orcs first watched two fleets burning and blasting each other at sea, their greatest Krudger simply roared his approval, and the orc navy was born on the spot.\n\n## Goblin shipwrights\n\nThe orcs had two problems: they could never agree on a plan, and none of them could build anything bigger than a raft. Goblins solved both. Goblin Gadjits design every orc ship and crowds of bullied goblin workers build them from whatever is nearby or whatever can be captured. No two look alike. The only rules are that a ship must be faster and nastier than the last.\n\nFrom a distance an orc flotilla looks like drifting wreckage. Then the sails go up, the heaps turn towards their prey, and the closer they come the clearer the spinning saw blades, giant drills and oversized rams on their prows become. Up close, an orc fleet is the most absurd and the most dangerous enemy on the sea.\n\n## Origins\n\nOrcs and goblins were made by Garkan, a power of the Abyss, and the orcs pressed on Basilea's borders from its very founding. Garkan's newest creation is the Riftforged orcs.\n\n## In Armada\n\nOrcs care only about wrecking things, and they are good at it whether by gunfire or boarding. Their special upgrades can boost either, so any ship that gets near them comes off worse. They were one of the four launch fleets and the Basileans' opponents in the two-player starter set.\n\n## From the Armada rulebook\n\nOrcs driven from the foothills of Abkhazla by Golloch's dwarfs turned pirate, among them Uggikh of the Swift Skulls with his Smashers, smaller ships with prows of flails, drills and whirling blades, and Goblin Spitters loosing bows from the aftcastles. Uggikh's new flagship is a Ripper Hulk, a black mountain of a ship with fire in its two great eyes.\n\nKullbag the Berserk, Krudger-Captain of the Gore, sums up orc boarding tactics: \"Jump aboard! Cut 'em to pieces! If they kill you, kill 'em back!\"",
+   "text": "Orcs were never sailors. Legend says that when the orcs first watched two fleets burning and blasting each other at sea, their greatest Krudger simply roared his approval, and the orc navy was born on the spot.\n\n## Goblin shipwrights\n\nThe orcs had two problems: they could never agree on a plan, and none of them could build anything bigger than a raft. Goblins solved both. Goblin Gadjits design every orc ship and crowds of bullied goblin workers build them from whatever is nearby or whatever can be captured. No two look alike. The only rules are that a ship must be faster and nastier than the last.\n\nFrom a distance an orc flotilla looks like drifting wreckage. Then the sails go up, the heaps turn towards their prey, and the closer they come the clearer the spinning saw blades, giant drills and oversized rams on their prows become. Up close, an orc fleet is the most absurd and the most dangerous enemy on the sea.\n\n## Origins\n\nOrcs and goblins were made by Garkan, a power of the Abyss, and the orcs pressed on Basilea's borders from its very founding. Garkan's newest creation is the Riftforged orcs.\n\n## In Armada\n\nOrcs care only about wrecking things, and they are good at it whether by gunfire or boarding. Their special upgrades can boost either, so any ship that gets near them comes off worse. They were one of the four launch fleets and the Basileans' opponents in the two-player starter set.\n\n## From the Armada rulebook\n\nOrcs driven from the foothills of Abkhazla by Golloch's dwarfs turned pirate, among them Uggikh of the Swift Skulls with his Smashers, smaller ships with prows of flails, drills and whirling blades, and Goblin Spitters loosing bows from the aftcastles. Uggikh's new flagship is a Ripper Hulk, a black mountain of a ship with fire in its two great eyes.\n\nKullbag the Berserk, Krudger-Captain of the Gore, sums up orc boarding tactics: \"Jump aboard! Cut 'em to pieces! If they kill you, kill 'em back!\"\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Orc Maul** (Extra Large): 110 pts, limit 1\n- **Ripper Hulk** (Extra Large): 90 pts\n- **Smasher** (Large): 60 pts\n- **Orc Hammerfist** (Medium): 32 pts\n\n### Support Ships\n\n- **Blood Runner** (Medium): 16 pts\n- **Bombboat** (Small): 18 pts\n- **Orc Rabble Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Assault Slasher** (Tiny): 17 pts\n- **Winggit** (Tiny): 12 pts\n\n### Captains\n\n- **Gorfang BlueJaw**: +8 pts\n- **Yinn Greythunder**: +4 pts\n\nMantic's orc fleet tips pair Yinn Greythunder with the Maul.\n\n### Fleet upgrades\n\n- **Morax**: +4 pts\n- **Morguns**: +4 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Ensnared, Grappling Arm, Let's get them!, Rabble Rousing, Ram. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Orcs\"",
     "Mantic Games website, \"New To Armada – Two Player Set – Learn The Lore\"",
@@ -96,7 +96,8 @@
     "Mantic Games website, \"Who are the Riftforged orcs?\"",
     "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"",
     "Armada rulebook (Mantic Games), p. 3",
-    "Armada rulebook (Mantic Games), Boarding Actions chapter"
+    "Armada rulebook (Mantic Games), Boarding Actions chapter",
+    "Mantic Companion, Armada list builder (Orcs)"
    ],
    "tag": "Launch fleet",
    "aliases": [
@@ -3766,15 +3767,50 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A big orc warship. Seen from a Basilean deck, Smashers are ugly piles of towers, siege engines, fighting platforms and sails, an insult to seafaring and far more dangerous than the sum of their parts. Uggikh of the Swift Skulls brought two to raid the coast of Keretia.",
+   "text": "A large orc warship with one job: catch every breath of wind and ram full speed into the first enemy ship it reaches. Its bows are plated in thick armour and spikes, beaten into the face of some bad-tempered beast such as a gore or a slasher. Fragile ships are smashed to flotsam; sturdier ones end up impaled on the ram and facing a horde of Morax at close quarters.\n\nSeen from a Basilean deck, Smashers are ugly piles of towers, siege engines, fighting platforms and sails, far more dangerous than they look. Uggikh of the Swift Skulls brought two to raid the coast of Keretia.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
-    "Armada rulebook (Mantic Games), p. 3"
+    "Mantic Games website, \"Armada Fleet Focus: Orcs\"",
+    "Mantic Games web store, \"Orc Smasher\"",
+    "Armada rulebook (Mantic Games), p. 3",
+    "Mantic Companion, Armada list builder (Orcs)"
    ],
    "tag": "Orcs",
    "aliases": [
     "Smashers",
     "Orc Smasher"
-   ]
+   ],
+   "card": {
+    "name": "Smasher",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 60,
+    "stats": {
+     "M": "4",
+     "Nv": "55",
+     "SP": "74",
+     "CS": "7"
+    },
+    "special": [
+     "Ram(3)",
+     "Let's get them!"
+    ],
+    "turn": "red",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "3 H",
+      "2 C"
+     ],
+     "rear": [
+      "1 L"
+     ],
+     "front": [
+      "1 H"
+     ]
+    },
+    "fac": "Orcs",
+    "c": "#8fc04a"
+   }
   },
   {
    "title": "Ripper Hulk",
@@ -3782,14 +3818,49 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A huge black orc ship that looms like the shadow of a mountain, with fire blazing from two great eyes, tattered sails and hundreds of orcs aboard. A Basilean abbess judged that not even twenty ships could beat one. Uggikh of the Swift Skulls took one as his new flagship; none had been seen in those waters for many years.",
+   "text": "The largest and most improbable orc ship, towering higher than most land fortresses and afloat, it seems, only through force of will. It moves under far too many tattered sails to a constant clanking of gears whose purpose nobody has worked out. The highest-ranking Krudger in the fleet commands it. In battle it heads slowly for the biggest, best-armoured enemy it can reach and sets to work with siege machinery: huge saws driven by goblin crank-wheels that can cut a three-decker in half, mechanical rams that dent even a dwarf ironclad, and a grappling arm that holds the prey while the crew board.\n\nSeen from a Basilean deck it looms like the shadow of a mountain, with fire blazing from two great eyes and hundreds of orcs aboard; a Basilean abbess judged that not even twenty ships could beat one. Uggikh of the Swift Skulls took one as his new flagship, the first seen in those waters for many years.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
-    "Armada rulebook (Mantic Games), p. 3"
+    "Mantic Games website, \"Armada Fleet Focus: Orcs\"",
+    "Mantic Games web store, \"Orc Ripper Hulk\"",
+    "Armada rulebook (Mantic Games), p. 3",
+    "Mantic Companion, Armada list builder (Orcs)"
    ],
    "tag": "Orcs",
    "aliases": [
     "Ripper Hulks"
-   ]
+   ],
+   "card": {
+    "name": "Ripper Hulk",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 90,
+    "stats": {
+     "M": "3",
+     "Nv": "82",
+     "SP": "110",
+     "CS": "10"
+    },
+    "special": [
+     "Grappling Arm",
+     "Let's get them!"
+    ],
+    "turn": "yellow",
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "6 C"
+     ],
+     "rear": [
+      "3 C"
+     ],
+     "front": [
+      "1 L",
+      "1 IDW"
+     ]
+    },
+    "fac": "Orcs",
+    "c": "#8fc04a"
+   }
   },
   {
    "title": "Barrihon Ironmantle",
@@ -5093,6 +5164,315 @@
     },
     "fac": "Ghost Fleet",
     "c": "#8fd6c8"
+   }
+  },
+  {
+   "title": "Orc Maul",
+   "slug": "orc-maul",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A unique extra large orc battleship, limited to one per fleet. It shares its hull with the Ripper Hulk (Mantic's photo of the kit is titled Ripper Hulk / Maul) but carries a giant Grappling Arm and the Ensnared rule, so any ship it grabs is in deep trouble. Mantic's fleet tips call it a ship the enemy knows means a hard fight: with close-range broadsides and a huge Crew Strength it can cripple a ship in a single activation, and the tips pair it with the captain Yinn Greythunder.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada: Top tips for creating an orc fleet\"",
+    "Mantic Games web store, \"Orc Ripper Hulk\"",
+    "Mantic Companion, Armada list builder (Orcs)"
+   ],
+   "tag": "Orcs",
+   "aliases": [
+    "Maul-class",
+    "Orc Mauls"
+   ],
+   "card": {
+    "name": "Maul",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 110,
+    "stats": {
+     "M": "3",
+     "Nv": "82",
+     "SP": "110",
+     "CS": "10"
+    },
+    "special": [
+     "Grappling Arm",
+     "Ensnared",
+     "Let's get them!"
+    ],
+    "turn": "yellow",
+    "max": 1,
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "6 C"
+     ],
+     "rear": [
+      "4 C"
+     ],
+     "front": [
+      "4 C"
+     ]
+    },
+    "fac": "Orcs",
+    "c": "#8fc04a"
+   }
+  },
+  {
+   "title": "Orc Hammerfist",
+   "slug": "orc-hammerfist",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The smallest orc battleship. It lacks the bulk to ram big warships properly, which does not stop the goblin Gadjits: they fit it with huge mechanical flails and pneumatic battering rams that do through ingenuity what a Smasher does with size and a fair wind. It is the ship for the true thrill-seeking orc, and Mantic's fleet tips call it a terror in boarding actions, able to take on even large enemy ships.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada Fleet Focus: Orcs\"",
+    "Mantic Games web store, \"Orc Hammerfist\"",
+    "Mantic Games website, \"Armada: Top tips for creating an orc fleet\"",
+    "Mantic Companion, Armada list builder (Orcs)"
+   ],
+   "tag": "Orcs",
+   "aliases": [
+    "Hammerfist",
+    "Hammerfists"
+   ],
+   "card": {
+    "name": "Hammerfist",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 32,
+    "stats": {
+     "M": "5",
+     "Nv": "28",
+     "SP": "38",
+     "CS": "4"
+    },
+    "special": [
+     "Ram(2)",
+     "Let's get them!"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 L",
+      "2 C"
+     ],
+     "front": [
+      "1 L"
+     ]
+    },
+    "fac": "Orcs",
+    "c": "#8fc04a"
+   }
+  },
+  {
+   "title": "Blood Runner",
+   "slug": "blood-runner",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "One of the most versatile orc ships, with heavy broadsides and a huge drill on the prow for holing enemy hulls. Old orcs who have outlived their prime captain them, with mostly goblin crews. Other orcs sneer because Blood Runners do not stay to finish what they start, but without them the lumbering orc battleships would reach the enemy far less often.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Orc Blood Runner\"",
+    "Mantic Games web store, \"Orc Booster Fleet (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Orcs)"
+   ],
+   "tag": "Orcs",
+   "aliases": [
+    "Blood Runners",
+    "Bloodrunner"
+   ],
+   "card": {
+    "name": "Blood Runner",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 16,
+    "stats": {
+     "M": "4",
+     "Nv": "19",
+     "SP": "26",
+     "CS": "3"
+    },
+    "special": [
+     "Ram(1)",
+     "Let's get them!"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 H"
+     ],
+     "rear": [
+      "1 C"
+     ],
+     "front": [
+      "1 C"
+     ]
+    },
+    "fac": "Orcs",
+    "c": "#8fc04a"
+   }
+  },
+  {
+   "title": "Bombboat",
+   "slug": "bombboat",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A small ship designed by goblin Banggits around a huge and very dangerous mortar, whose only job is to fire at the biggest target in sight. Orcs who love things that go boom volunteer for it, and after a battle or two most of them are deaf. Mantic's fleet tips note it also carries close-range broadsides, so it can sail in rather than hang back.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Orc Bombboat (DISCONTINUED)\"",
+    "Mantic Games website, \"Armada: Top tips for creating an orc fleet\"",
+    "Mantic Companion, Armada list builder (Orcs)"
+   ],
+   "tag": "Orcs",
+   "aliases": [
+    "Bombboats",
+    "Bomb boat"
+   ],
+   "card": {
+    "name": "Bombboat",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 18,
+    "stats": {
+     "M": "3",
+     "Nv": "13",
+     "SP": "18",
+     "CS": "2"
+    },
+    "special": [
+     "Let's get them!"
+    ],
+    "turn": "yellow",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "3 C"
+     ],
+     "rear": [
+      "1 IDW"
+     ],
+     "front": [
+      "1 IDW"
+     ]
+    },
+    "fac": "Orcs",
+    "c": "#8fc04a"
+   }
+  },
+  {
+   "title": "Orc Rabble Squadron",
+   "slug": "orc-rabble-squadron",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A squadron of small goblin-crewed boats, each a single sail over a spiked prow, from the orc booster fleet. In Armada a squadron counts as one support ship, has no room for upgrades and carries the Rabble Rousing rule. Mantic's fleet tips have them helping out the bigger ships wherever they can.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Orc Booster Fleet (DISCONTINUED)\"",
+    "Mantic Games website, \"Armada: Top tips for creating an orc fleet\"",
+    "Mantic Companion, Armada list builder (Orcs)"
+   ],
+   "tag": "Orcs",
+   "aliases": [
+    "Rabble Squadrons",
+    "Rabble Sqn"
+   ],
+   "card": {
+    "name": "Rabble Squadron",
+    "type": "Support Ship",
+    "sq": 1,
+    "size": "T",
+    "pts": 6,
+    "stats": {
+     "M": "7",
+     "Nv": "7",
+     "SP": "10",
+     "CS": "1"
+    },
+    "special": [
+     "Rabble Rousing"
+    ],
+    "limit": 0,
+    "arcs": {
+     "all": [
+      "1 L"
+     ]
+    },
+    "fac": "Orcs",
+    "c": "#8fc04a"
+   }
+  },
+  {
+   "title": "Assault Slasher",
+   "slug": "assault-slasher",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "Orc brute force in flying form: a winged slasher beast carrying a spiked crate full of Morax Commandos, which it simply drops onto an enemy deck. In Armada it has the Unbound Fury rule.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Orc Fliers Pack (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Orcs)"
+   ],
+   "tag": "Orcs",
+   "aliases": [
+    "Assault Slashers"
+   ],
+   "card": {
+    "name": "Assault Slasher",
+    "type": "Flier",
+    "size": "T",
+    "pts": 17,
+    "stats": {
+     "M": "16",
+     "Nv": "16",
+     "SP": "22",
+     "Att": "4"
+    },
+    "special": [
+     "Unbound Fury"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Orcs",
+    "c": "#8fc04a"
+   }
+  },
+  {
+   "title": "Winggit",
+   "slug": "winggit",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A goblin flying machine from the orc fliers pack. Goblins love to swoop and dive in them, and they are surprisingly graceful. In Armada it carries Bombs and the Eye in the Sky rule.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Orc Fliers Pack (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Orcs)"
+   ],
+   "tag": "Orcs",
+   "aliases": [
+    "Winggits"
+   ],
+   "card": {
+    "name": "Winggit",
+    "type": "Flier",
+    "size": "T",
+    "pts": 12,
+    "stats": {
+     "M": "14",
+     "Nv": "10",
+     "SP": "14",
+     "Att": "2"
+    },
+    "special": [
+     "Bombs",
+     "Eye in the Sky"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Orcs",
+    "c": "#8fc04a"
    }
   }
  ]
