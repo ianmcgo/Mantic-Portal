@@ -280,9 +280,10 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The Forces of the Abyss are the demonic villains of Kings of War, brought to Armada as a digital fleet in the Mantic Vault, Mantic's 3D printing library, with rules in the Mantic Companion. Their ships were designed to carry the army's themes of fire and demons onto the water, starting from concept art and refined into printable models.",
+   "text": "The Forces of the Abyss are the demonic villains of Kings of War, brought to Armada as a digital fleet in the Mantic Vault, Mantic's 3D printing library, with rules in the Mantic Companion. Their ships were designed to carry the army's themes of fire and demons onto the water, starting from concept art and refined into printable models.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Abyssal Hellhound** (Large): 70 pts, limit 1\n- **Archfiend Throne Ship** (Extra Large): 95 pts\n- **Abyssal Berserker** (Large): 62 pts\n- **Abyssal Guard** (Medium): 32 pts\n\n### Support Ships\n\n- **Tortured Souls** (Medium): 20 pts\n- **Abyssal Flamebearer** (Small): 22 pts\n- **Nagarri Serpent** (Tiny): 16 pts\n\n### Fliers\n\n- **Well of Souls** (Tiny): 16 pts\n- **Gargoyle Swarm** (Tiny): 12 pts\n\n### Captains\n\n- **Kai'Bu'Ta'Slek, Abyssal Seductress**: +6 pts\n- **The Avatar of Ariagful**: +8 pts\n\n### Fleet upgrades\n\n- **Sacrificial Imps**: +2 pts\n- **Hellequin Blood-Masque**: +5 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Abyssal Hellfire, Abyssal Regeneration, Acolytes of Ariagful, Ancient Evil, Bow to Me, Denizens of the Sixth Circle, Oars, Oathbound Terrors, Ram, Reconstructing Wards, Red Mist. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
-    "Mantic Games website, \"Forces of the Abyss – Coming to Armada!\""
+    "Mantic Games website, \"Forces of the Abyss – Coming to Armada!\"",
+    "Mantic Companion, Armada list builder (Forces of the Abyss)"
    ],
    "tag": "Digital fleet",
    "aliases": []
@@ -1353,10 +1354,11 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "Swarms of gargoyles follow Abyssal Dwarf fleets, waiting to snatch sailors from the water or straight off the decks. In Armada the Abyssal Dwarfs use the same gargoyle model as the Twilight Kin.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "Swarms of gargoyles follow Abyssal Dwarf fleets, waiting to snatch sailors from the water or straight off the decks. In Armada the Abyssal Dwarfs use the same gargoyle model as the Twilight Kin, and the Forces of the Abyss fleet can field the same swarm.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Abyssal Dwarf Fliers (DISCONTINUED)\"",
     "Mantic Games web store, \"Twilight Kin Fliers Pack\"",
+    "Mantic Companion, Armada list builder (Forces of the Abyss)",
     "Mantic Companion, Armada list builder (Abyssal Dwarfs)"
    ],
    "tag": "Abyssal Dwarfs",
@@ -4450,6 +4452,363 @@
     "arcs": {},
     "fac": "Empire of Dust",
     "c": "#d9c27a"
+   }
+  },
+  {
+   "title": "Abyssal Hellhound",
+   "slug": "abyssal-hellhound",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A large battleship of the Forces of the Abyss fleet, and the only ship of the fleet limited to one per fleet. It shares its name with the Hellhounds of the Kings of War army, beasts that hunt the souls fallen into the Abyss and whose howls make the living fear for their souls. Its Red Mist rule is shared with the Abyssal Berserker.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss – Coming to Armada!\"",
+    "Mantic Games web store, \"Forces of the Abyss Hellhounds Troop\"",
+    "Mantic Companion, Armada list builder (Forces of the Abyss)"
+   ],
+   "tag": "Forces of the Abyss",
+   "aliases": [
+    "Hellhound-class"
+   ],
+   "card": {
+    "name": "Abyssal Hellhound",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 70,
+    "stats": {
+     "M": "4",
+     "Nv": "59",
+     "SP": "70",
+     "CS": "8"
+    },
+    "special": [
+     "Abyssal Hellfire",
+     "Ancient Evil",
+     "Red Mist"
+    ],
+    "turn": "yellow",
+    "max": 1,
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "3 C"
+     ],
+     "rear": [
+      "1 C"
+     ],
+     "front": [
+      "1 C"
+     ]
+    },
+    "fac": "Forces of the Abyss",
+    "c": "#d6463a"
+   }
+  },
+  {
+   "title": "Archfiend Throne Ship",
+   "slug": "archfiend-throne-ship",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The flagship of the Forces of the Abyss fleet: an extra large barge built around a throne for the Archfiend who rides it. Mantic's concept artist Noemi sketched the fleet first, and the Archfiend began as one of those early concepts before being refined into a finished design. Crew are usually too small to show on Armada models, but the Archfiend is plainly visible on its throne, axe in hand. In the Kings of War army, Archfiends are the favoured servants of the Wicked Ones and the only Abyssals able to speak with them directly.\n\nLike the rest of the fleet it is a digital model, released as a 3D printing file in the Mantic Vault.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss – Coming to Armada!\"",
+    "Mantic Games web store, \"Forces of the Abyss Archfiend / Abyssal Fiend\"",
+    "Mantic Companion, Armada list builder (Forces of the Abyss)"
+   ],
+   "tag": "Forces of the Abyss",
+   "aliases": [
+    "Archfiend barge"
+   ],
+   "card": {
+    "name": "Archfiend Throne Ship",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 95,
+    "stats": {
+     "M": "3",
+     "Nv": "80",
+     "SP": "95",
+     "CS": "7"
+    },
+    "special": [
+     "Abyssal Hellfire",
+     "Bow to Me",
+     "Denizens of the Sixth Circle"
+    ],
+    "turn": "yellow",
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "4 C"
+     ],
+     "front": [
+      "1 C"
+     ]
+    },
+    "fac": "Forces of the Abyss",
+    "c": "#d6463a"
+   }
+  },
+  {
+   "title": "Abyssal Berserker",
+   "slug": "abyssal-berserker",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A large battleship of the Forces of the Abyss fleet, faster to turn than the other big Abyssal hulls (it uses the red turn template). It carries heavy guns on every side and, like the Hellhound, the Red Mist rule.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss – Coming to Armada!\"",
+    "Mantic Companion, Armada list builder (Forces of the Abyss)"
+   ],
+   "tag": "Forces of the Abyss",
+   "aliases": [
+    "Berserker-class"
+   ],
+   "card": {
+    "name": "Abyssal Berserker",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 62,
+    "stats": {
+     "M": "4",
+     "Nv": "54",
+     "SP": "64",
+     "CS": "7"
+    },
+    "special": [
+     "Abyssal Hellfire",
+     "Red Mist"
+    ],
+    "turn": "red",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "1 H",
+      "3 L",
+      "2 C"
+     ],
+     "rear": [
+      "1 H"
+     ],
+     "front": [
+      "2 H"
+     ]
+    },
+    "fac": "Forces of the Abyss",
+    "c": "#d6463a"
+   }
+  },
+  {
+   "title": "Abyssal Guard",
+   "slug": "abyssal-guard",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The smallest main battle ship of the Forces of the Abyss fleet: a medium hull with a ram and heavy guns at the bow and broadsides.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss – Coming to Armada!\"",
+    "Mantic Companion, Armada list builder (Forces of the Abyss)"
+   ],
+   "tag": "Forces of the Abyss",
+   "aliases": [
+    "Guard-class"
+   ],
+   "card": {
+    "name": "Abyssal Guard",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 32,
+    "stats": {
+     "M": "5",
+     "Nv": "28",
+     "SP": "34",
+     "CS": "5"
+    },
+    "special": [
+     "Abyssal Hellfire",
+     "Ram(2)"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "1 C"
+     ],
+     "front": [
+      "1 H"
+     ]
+    },
+    "fac": "Forces of the Abyss",
+    "c": "#d6463a"
+   }
+  },
+  {
+   "title": "Tortured Souls",
+   "slug": "tortured-souls",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A medium support ship of the Forces of the Abyss fleet, driven by oars. In Kings of War, Tortured Souls are the damned who once thought they could bend the Abyss to their will; they march to war in unbreakable chains and die again and again for their Abyssal masters.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss – Coming to Armada!\"",
+    "Mantic Games web store, \"Tortured Souls Troop\"",
+    "Mantic Companion, Armada list builder (Forces of the Abyss)"
+   ],
+   "tag": "Forces of the Abyss",
+   "aliases": [
+    "Tortured Souls ship"
+   ],
+   "card": {
+    "name": "Tortured Souls",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 20,
+    "stats": {
+     "M": "4",
+     "Nv": "18",
+     "SP": "22",
+     "CS": "3"
+    },
+    "special": [
+     "Abyssal Hellfire",
+     "Oars"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 H"
+     ],
+     "rear": [
+      "1 C"
+     ],
+     "front": [
+      "1 C"
+     ]
+    },
+    "fac": "Forces of the Abyss",
+    "c": "#d6463a"
+   }
+  },
+  {
+   "title": "Abyssal Flamebearer",
+   "slug": "abyssal-flamebearer",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A small support ship of the Forces of the Abyss fleet with close-range broadsides and the Acolytes of Ariagful rule. Flamebearers are the fire-throwing Lower Abyssals of Kings of War, the weakest creatures of the Abyss but still wicked, fast and vicious.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss – Coming to Armada!\"",
+    "Mantic Games web store, \"Forces of the Abyss Lower Abyssals / Flamebearers Regiment\"",
+    "Mantic Companion, Armada list builder (Forces of the Abyss)"
+   ],
+   "tag": "Forces of the Abyss",
+   "aliases": [
+    "Flamebearer-class"
+   ],
+   "card": {
+    "name": "Abyssal Flamebearer",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 22,
+    "stats": {
+     "M": "4",
+     "Nv": "17",
+     "SP": "20",
+     "CS": "2"
+    },
+    "special": [
+     "Abyssal Hellfire",
+     "Acolytes of Ariagful"
+    ],
+    "turn": "yellow",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "2 C"
+     ]
+    },
+    "fac": "Forces of the Abyss",
+    "c": "#d6463a"
+   }
+  },
+  {
+   "title": "Nagarri Serpent",
+   "slug": "nagarri-serpent",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A tiny support unit of the Forces of the Abyss fleet with no guns and no turn template, and no room for upgrades. Its rules are Abyssal Regeneration, Oathbound Terrors and Reconstructing Wards. In Kings of War the Nagarri are part demon and part snake, thought to be fallen Archfiends scheming to regain their power.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss – Coming to Armada!\"",
+    "Mantic Games web store, \"Forces of the Abyss Nagarri Regiment\"",
+    "Mantic Companion, Armada list builder (Forces of the Abyss)"
+   ],
+   "tag": "Forces of the Abyss",
+   "aliases": [
+    "Nagarri Serpents"
+   ],
+   "card": {
+    "name": "Nagarri Serpent",
+    "type": "Support Ship",
+    "size": "T",
+    "pts": 16,
+    "stats": {
+     "M": "12",
+     "Nv": "11",
+     "SP": "14",
+     "CS": "4"
+    },
+    "special": [
+     "Abyssal Hellfire",
+     "Abyssal Regeneration",
+     "Oathbound Terrors",
+     "Reconstructing Wards"
+    ],
+    "limit": 0,
+    "arcs": {},
+    "fac": "Forces of the Abyss",
+    "c": "#d6463a"
+   }
+  },
+  {
+   "title": "Well of Souls",
+   "slug": "well-of-souls",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The flier of the Forces of the Abyss fleet, with the Hover and Soul Drain rules. In Kings of War the Well of Souls is a screaming void given form that tears across the battlefield as a wailing vortex, ripping out the souls of those in its path.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss – Coming to Armada!\"",
+    "Mantic Games web store, \"Well of Souls / Soulsnare / Portal of Despair\"",
+    "Mantic Companion, Armada list builder (Forces of the Abyss)"
+   ],
+   "tag": "Forces of the Abyss",
+   "aliases": [],
+   "card": {
+    "name": "Well of Souls",
+    "type": "Flier",
+    "size": "T",
+    "pts": 16,
+    "stats": {
+     "M": "14",
+     "Nv": "13",
+     "SP": "18",
+     "Att": "4"
+    },
+    "special": [
+     "Abyssal Hellfire",
+     "Hover",
+     "Soul Drain"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Forces of the Abyss",
+    "c": "#d6463a"
    }
   }
  ]

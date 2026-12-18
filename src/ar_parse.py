@@ -63,8 +63,10 @@ def parse_unit(div):
     grid = form.find('table', class_='width-100')
     rows = grid.find_all('tr', recursive=False) or grid.find('tbody').find_all('tr', recursive=False)
     img = grid.find('img', src=re.compile(r'_files/(?!armada-|heavy|light|close|indirect)'))
+    if not img:
+        img = grid.find('img', class_='arm_unit_image')
     if img:
-        u['pic'] = img['src'].split('_files/')[-1]
+        u['pic'] = img['src'].split('_files/')[-1].rsplit('/', 1)[-1]
     turn = grid.find('img', src=re.compile('armada-turn-'))
     if turn:
         u['turn'] = re.search(r'armada-turn-(\w+)', turn['src']).group(1)

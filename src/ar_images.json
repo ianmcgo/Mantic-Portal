@@ -188,5 +188,51 @@
    "images/armada/empire-of-dust-scavenger-flock.webp",
    "Armada-EoD-Scavenger-Flock-isolated_WEB.jpg"
   ]
+ },
+ "forces-of-the-abyss": {
+  "Abyssal Hellhound": [
+   "images/armada/forces-of-the-abyss-abyssal-hellhound.webp",
+   "Abyss-L-Hellhound-TOPDOWN.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ],
+  "Archfiend Throne Ship": [
+   "images/armada/forces-of-the-abyss-archfiend-throne-ship.webp",
+   "Abyss-XL-TOPDOWN.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ],
+  "Abyssal Berserker": [
+   "images/armada/forces-of-the-abyss-abyssal-berserker.webp",
+   "Abyss-berserker-TOPDOWN.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ],
+  "Abyssal Guard": [
+   "images/armada/forces-of-the-abyss-abyssal-guard.webp",
+   "Abyss-guard-TOPDOWN.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ],
+  "Tortured Souls": [
+   "images/armada/forces-of-the-abyss-tortured-souls.webp",
+   "Abyss-M-TorturedSouls-TOPDOWN.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ],
+  "Abyssal Flamebearer": [
+   "images/armada/forces-of-the-abyss-abyssal-flamebearer.webp",
+   "Abyss-flamebearer-TOPDOWN.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ],
+  "Nagarri Serpent": [
+   "images/armada/forces-of-the-abyss-nagarri-serpent.webp",
+   "Abyss-nagari-TOPDOWN.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ],
+  "Well of Souls": [
+   "images/armada/forces-of-the-abyss-well-of-souls.webp",
+   "Abyss-wellofsouls-TOPDOWN.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ],
+  "Gargoyle Swarm": [
+   "images/armada/abyssal-dwarfs-gargoyle-swarm.webp",
+   "Armada-TK-Gargoyle-Swarm-isolated-CLIPPED.webp"
+  ]
  }
 }
