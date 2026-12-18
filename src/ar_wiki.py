@@ -29,17 +29,20 @@ SBO = S % 'Salamander Booster Fleet'
 SDR = S % 'Salamander Drake (DISCONTINUED)'
 SFL = S % 'Salamander Fliers Pack (DISCONTINUED)'
 SCB = S % 'Salamander Complete Fleet Bundle (DISCONTINUED)'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin', 'salamanders': 'Salamanders', 'sea-monsters': 'Sea Monsters', 'twilight-kin': 'Twilight Kin'}
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin', 'salamanders': 'Salamanders', 'sea-monsters': 'Sea Monsters', 'trident-realm': 'Trident Realm', 'varangur': 'Varangur', 'twilight-kin': 'Twilight Kin'}
 NAP = W % 'Northern Alliance and Varangur fleet preview'
 NAS = W % 'Armada – Northern Alliance And Varangur – Same Same But Different?'
 NAF = W % 'Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders'
 SOD = W % 'Friday Pre-Orders Coming Home To Port'
 RAT = W % 'Armada Ratkin!'
 RS = lambda n: S % ('Ratkin ' + n)
-SMS = S % 'Armada Sea Monsters'
-MORE = W % 'Even More New Ways To Play Armada!'
 TKG = W % 'A guide to the Twilight Kin in Armada'
 TS = lambda n: S % ('Twilight Kin ' + n)
+TRD = W % 'Not So Ship Shape – Trident Realm – Designer Notes'
+TRC = W % 'Catch Of The Day – Trident Realm Pre-Orders'
+TRS = lambda n: S % ('Trident Realm ' + n)
+SMS = S % 'Armada Sea Monsters'
+MORE = W % 'Even More New Ways To Play Armada!'
 
 
 def comp(fid):
@@ -174,6 +177,27 @@ SHIPS = {
         'Hydra': ('Sea Monster Hydra', ['Armada Hydra'], "A three-headed hydra rearing out of the sea, from Mantic's Sea Monsters set. On its Companion profile it is a medium sea monster with Acid Breath and Regeneration, so its heads can spit acid across a deck and its wounds close again.", [SMS, SOD, comp('sea-monsters')]),
         'Giant Merefolk': ('Giant Merefolk', ['Giant Merfolk', 'Merefolk'], "Merfolk perched on rocks, the smallest creatures in Mantic's Sea Monsters set, which comes with two of them. The Companion calls them Giant Merefolk and makes them a tiny sea monster with Bloodthirsty and Surprise Attack. Mantic's Seas of Dread preview names the creature in the Drifting Graveyard scenario a siren from this set, guarding the treasure in a ring of shipwrecks.", [SMS, SOD, MORE, comp('sea-monsters')]),
     },
+    'trident-realm': {
+        'Bull Leviathan': ('Bull Leviathan', ['Bull Leviathans'], "A male Leviathan, the great armoured whale of the Trident Realm, built from the same kit as the ordinary Leviathan with a long horn on its snout. It is limited to one per fleet and costs more than the cow, with more structure, nerve and crew, and a much heavier Ram (4) backed by its Bull Ram rule. Like the rest of the fleet it is a living creature rather than a ship: a howdah of guns rides on its armoured back, and it can sink below the waves with Fully Submerge.", [TRC, TRS('Leviathan (DISCONTINUED)')]),
+        'Leviathan': ('Trident Realm Leviathan', ['Leviathan', 'Leviathans'], "Leviathans are rare and monstrous whales that the Neriticans of the Trident Realm have tamed for war. They are as big and as aggressive as the largest ships of the land-dwelling nations. Mantic's designers built the fleet from tamed sea creatures rather than ships, and the Leviathan shows the scale best: if the gigas and water elementals are the smallest units in the fleet, the whale is vast. The armour plates on its back match those of the realm's naiads and wyrms, so it reads as part of the realm rather than a wild beast. The kit also builds the Bull Leviathan.", [TRS('Leviathan (DISCONTINUED)'), TRC, TRD]),
+        'Giant Squid': ('Trident Realm Giant Squid', ['Giant Squid', 'Giant Squids'], "A giant squid carrying an armoured howdah of guns, the large main battle ship of the Trident Realm starter fleet. Its Tentacles rule lets it drag at enemy ships. Mantic's designers sculpted every creature in the fleet as if it were rising suddenly out of the water to launch a surprise attack.", [TRS('Starter Fleet (DISCONTINUED)'), TRC, TRD]),
+        'Gun Turtle': ('Gun Turtle', ['Gun Turtles'], "A giant sea turtle with huge guns mounted on its shell, the cheapest main battle ship of the Trident Realm and found in both the starter and booster fleets. Mantic's designers admit a turtle rising out of the sea to unload a dozen harpoons into an enemy ship is there for the rule of cool, and the store calls the gun turtles the reliable core of the fleet.", [TRS('Starter Fleet (DISCONTINUED)'), TRS('Booster Fleet'), TRD]),
+        'Kyr-Angler': ('Kyr-Angler', ['Kyr-Angler Fish', 'Kyr Angler'], "A giant angler fish from the Trident Realm booster fleet. The glowing lure on its head is its Blinding Beacon, a natural gift it uses to dazzle enemy crews. It is the fastest of the fleet's larger creatures.", [TRS('Booster Fleet'), TRC]),
+        'Knucker Chariot': ('Knucker Chariot', ['Knucker Chariots', 'Knucker'], "A chariot hauled through the waves by a great knucker, a sea wyrm the Neriticans also ride in Kings of War. In Armada it is a small support creature whose only weapons are two indirect guns at the front. It comes in the Trident Realm starter fleet.", [TRS('Starter Fleet (DISCONTINUED)'), TRC, TRD]),
+        'Giant Giga': ('Giant Giga', ['Giant Gigas'], "A giant crab-like giga that follows the Trident Realm fleets to battle. It has no guns and no room for upgrades and fights with its Giant Claws. Mantic's designers point out that the giga, one of the familiar Kings of War creatures, is called giant here because the Armada scale is so much smaller, and it is still one of the smallest units in the fleet.", [TRS('Tidal Terrors Booster'), TRD]),
+        'Greater Water Elemental': ('Greater Water Elemental', ['Greater Water Elementals'], "A towering wave of living water that joins the Trident Realm fleet and regenerates as it fights. With the Giant Giga it is one of the Tidal Terrors: ocean creatures drawn to the fleet that support the larger beasts and break up the enemy line. It has no guns and no room for upgrades.", [TRS('Tidal Terrors Booster'), TRD]),
+        'Wyrm-Drawn Sloop Squadron': ('Wyrm-Drawn Sloop Squadron', ['Wyrm-Drawn Sloops', 'Wyrm-drawn sloop', 'Wyrm Drawn Sloops'], "Small sloops pulled by ocean wyrms, sold as a pair in the Trident Realm booster fleet. In Armada they sail as a squadron with a single indirect gun each and no room for upgrades. Their Ensnaring Nets cause havoc among enemy crews.", [TRS('Booster Fleet'), TRC]),
+    },
+    'varangur': {
+        "Reaper's Mask": ("Reaper's Mask", ["Reapers Mask", "Varangur Reaper", "Reaper's Mask-class"], "The Varangur's own take on the Busse, built from the same kit with the Varangur upgrade parts, and limited to one per fleet. Its bow carries three close-range guns where the plain Busse has none, and it has a larger crew. Its Gaze of Korgaan rule makes life harder for any enemy ship that tries to Fire as she Bears at it, and like every Varangur ship it has Retribution.", [NAP, NAF, S % 'Northern Alliance Busse']),
+        'Busse Warship': ('Varangur Busse', ['Varangur Busse Warship'], "The Busse is the standard extra large ship of both northern fleets; the Varangur version has the same guns, speed and points as the Northern Alliance one, but swaps Glide for the Varangur rule Retribution. Legend says the first Busse was designed by a mystic after a dream sent by Korgaan, the Varangur's own god. Its heavy broadside and lack of a bow gun mean it fights side-on.", [NAP, NAF, S % 'Northern Alliance Busse']),
+        'Serpent': ('Varangur Serpent', ['Varangur Serpent-class'], "The large Varangur longship, the same kit and profile as the Northern Alliance Serpent but with Retribution in place of Glide. It keeps Ice Blast, and its broad open deck is where the Varangur pack their bloodthirsty warriors for boarding.", [NAS, NAP, S % 'Northern Alliance Starter Fleet (DISCONTINUED)']),
+        'Draakar': ('Varangur Draakar', ['Varangur Drakkar'], "A fast medium Varangur battleship with oars and a ram, the same profile as the Northern Alliance Draakar but with Retribution. It is fragile under fire, but once grappled its raiders can beat other medium ships, and Retribution punishes anyone who does beat them.", [NAP, NAS]),
+        'Icebreaker': ('Varangur Icebreaker', [], "A medium Varangur battleship with three heavy guns on each broadside and a skull-headed ramming prow (Ram 2). It matches the Northern Alliance Icebreaker except for Retribution in place of Glide.", [NAP, S % 'Northern Alliance Booster Fleet']),
+        'Skeid': ('Varangur Skeid', [], "A medium Varangur support ship with oars and a navigator, so it can weave through terrain and outrun pursuers. Same profile as the Northern Alliance Skeid, with Retribution in place of Glide.", [TOP, S % 'Northern Alliance Booster Fleet']),
+        'Snekkja': ('Varangur Snekkja', [], "A small, single-masted Varangur longship with light oars, matching the Northern Alliance Snekkja except for Retribution in place of Glide.", [NAF, S % 'Northern Alliance Starter Fleet (DISCONTINUED)']),
+        'Karvi Squadron': ('Varangur Karvi Squadron', ['Varangur Karvi'], "A squadron of tiny Varangur longboats with a close-range gun. Trapper lets any friendly ship nearby grapple as if it had Grappling Hooks, and unlike the Northern Alliance squadron these also have Retribution. A squadron counts as one support ship.", [NAP, S % 'Northern Alliance Booster Fleet']),
+    },
     'twilight-kin': {
         'Heart Seeker': ('Heart Seeker', ['Heartseeker', 'The Heart Seeker'], "The named ship of the Twilight Kin, and like the dwarf named ship it is only a Medium hull. Mantic's fleet guide calls it a sturdier Assassin: it gives up a little firepower for more Nerve and Structure Points, and a Top Ten ships list calls it an Assassin on steroids, losing one close bow gun for more crew strength and toughness. It is built from the alternate parts in the Assassin kit of the booster fleet, and a fleet may only include one.", [TKG, TOP, TS('Booster Fleet')]),
         'Butcher': ('Twilight Kin Butcher', ['Butcher-class', 'Twilight Kin Butchers'], "The most heavily armed Twilight Kin ship, named after the murderous creatures that lurk in the shadows of its decks. Its prow looks like the gaping maw of a nightmare beast that twists and gnashes as it closes on the enemy. The Twilight Kin took to the sea only recently, so they have no Extra Large ships; the Butcher is the larger and sturdier of their two Large ships. It is less agile than the rest of the fleet but carries a broadside of four close-range guns and the crew strength to finish what the guns start.", [TS('Butcher'), TKG]),
@@ -201,8 +225,9 @@ SHIPS = {
         'Scorchwing Flight': ('Scorchwing Flight', ['Scorchwing', 'Scorchwings'], "Flame-born fliers that ride with the salamander fleet as a fiery warning to the pirates of the Infant Sea, often perching on the aftcastles of Drakes until called down on the enemy. Mantic's fleet guide says they are hard to strike back at, which keeps them alive longer than most fliers.", [SFL, SDR, SAL]),
     },
 }
+SHARED = {'varangur': {'Chimera': 'Northern Alliance Chimera', 'Ice Elemental': 'Northern Alliance Ice Elemental'}}
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
-PIRATE_HOME = {'Orcs': ['Ripper Hulk', 'Smasher', 'Hammerfist', 'Blood Runner', 'Bombboat'], 'Salamanders': ['Drake', 'Tyrant', "J'Koor'uk", 'Herald', 'Komodon'], 'Trident Realm': ['Leviathan', 'Giant Squid', 'Gun Turtle', 'Kyr-Angler', 'Knucker Chariot', 'Giant Giga', 'Greater Water Elemental'], 'Undead': ['Giant Wreck', 'Corpse Vessel', 'Revenant Assault Ship', 'Zombie Ship', 'Ghoul Ship', 'Giant Zombie Crab'], 'Ratkin': ['Furnace Breaker', 'Plague-Tide Hulk', 'Gnawclad Reaver', 'Scrap Skirmisher', 'Smoke Gnawer', 'Swarm Runner']}
+PIRATE_HOME = {'Orcs': ['Ripper Hulk', 'Smasher', 'Hammerfist', 'Blood Runner', 'Bombboat'], 'Salamanders': ['Drake', 'Tyrant', "J'Koor'uk", 'Herald', 'Komodon'], 'Undead': ['Giant Wreck', 'Corpse Vessel', 'Revenant Assault Ship', 'Zombie Ship', 'Ghoul Ship', 'Giant Zombie Crab'], 'Ratkin': ['Furnace Breaker', 'Plague-Tide Hulk', 'Gnawclad Reaver', 'Scrap Skirmisher', 'Smoke Gnawer', 'Swarm Runner']}
 CAPTAIN_NOTE = {
     'salamanders': "Mantic's fleet guide calls Firebrand a strong boarding captain, bringing Swivel Guns, Grappling Hooks and Corsairs to his ship free and outside its upgrade limit, and Arhkblash Deelezo a fire specialist, with Red Hot Shot free and a second Blaze marker on any ship his shots set alight.",
     'orcs': "Mantic's orc fleet tips pair Yinn Greythunder with the Maul.",
@@ -210,6 +235,8 @@ CAPTAIN_NOTE = {
     'elves': "Madriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.",
     'northern-alliance': "Skadi can call up icebergs around an enemy ship, which pairs well with the Busse's raking broadsides.",
     'ratkin': "The Birthing Daughter carries the will of the Brood Mother through the nest. Choosing the Ratkin Warlock also opens up Gnawclad Skiffs.",
+    'trident-realm': "Eckter is also a Trident Realm hero in Kings of War, and Mantic's designers modelled the armour plates of the whole fleet on his, the naiads' and the wyrms'.",
+    'varangur': "The Reaper's Mask is the Varangur's own extra large ship; their fliers are the same Chimera and Ice Elemental the Northern Alliance use.",
     'dwarfs': "Gruffydd Egilax, Berserker Lord, makes a dwarf fleet much stronger in boarding actions.",
 }
 WPN = {'H': 'Heavy', 'L': 'Light', 'C': 'Close', 'IDW': 'Indirect'}
@@ -222,7 +249,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e', 'salamanders': '#f08a3c', 'sea-monsters': '#4fb0c6', 'twilight-kin': '#a77fe0'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e', 'salamanders': '#f08a3c', 'sea-monsters': '#4fb0c6', 'trident-realm': '#4fc6b0', 'varangur': '#c06a8a', 'twilight-kin': '#a77fe0'}
 
 
 def card(u):
@@ -284,6 +311,7 @@ def main():
         titles = {}
         for name, spec in ships.items():
             titles[name] = by[EXISTING[(fid, name)]]['title'] if spec is None else spec[0]
+        titles.update(SHARED.get(fid, {}))
         hm = None
         if fid == 'pirate-fleets':
             titles = dict(alltitles, **titles)

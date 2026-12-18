@@ -353,24 +353,9 @@
    "drake.webp",
    "Mantic Companion"
   ],
-  "Leviathan": [
-   "images/armada/pirate-fleets-leviathan.webp",
-   "leviathan.webp",
-   "Mantic Companion"
-  ],
-  "Giant Squid": [
-   "images/armada/pirate-fleets-giant-squid.webp",
-   "giant-squid.webp",
-   "Mantic Companion"
-  ],
   "Tyrant": [
    "images/armada/pirate-fleets-tyrant.webp",
    "tyrant.webp",
-   "Mantic Companion"
-  ],
-  "Gun Turtle": [
-   "images/armada/pirate-fleets-gun-turtle.webp",
-   "gun-turtle.webp",
    "Mantic Companion"
   ],
   "J'Koor'uk": [
@@ -383,30 +368,48 @@
    "hearald.webp",
    "Mantic Companion"
   ],
-  "Kyr-Angler": [
-   "images/armada/pirate-fleets-kyr-angler.webp",
-   "angler.webp",
-   "Mantic Companion"
-  ],
   "Komodon": [
    "images/armada/pirate-fleets-komodon.webp",
    "komodon.webp",
    "Mantic Companion"
+  ]
+ },
+ "trident-realm": {
+  "Bull Leviathan": [
+   "images/armada/trident-realm-bull-leviathan.webp",
+   "Armada-TR-Bull-Leviathan-isolated-2.png"
+  ],
+  "Leviathan": [
+   "images/armada/trident-realm-leviathan.webp",
+   "Armada-TR-Leviathan-isolated.png"
+  ],
+  "Giant Squid": [
+   "images/armada/trident-realm-giant-squid.webp",
+   "Armada-TR-Giant-Squid-isolated.png"
+  ],
+  "Gun Turtle": [
+   "images/armada/trident-realm-gun-turtle.webp",
+   "Armada-TR-Gun-Turtle-isolated.png"
+  ],
+  "Kyr-Angler": [
+   "images/armada/trident-realm-kyr-angler.webp",
+   "Armada-TR-Kyr-Angler-isolated-1.png"
   ],
   "Knucker Chariot": [
-   "images/armada/pirate-fleets-knucker-chariot.webp",
-   "knucker-chariot.webp",
-   "Mantic Companion"
+   "images/armada/trident-realm-knucker-chariot.webp",
+   "Armada-TR-Knucker-Chariot-isolated.png"
   ],
   "Giant Giga": [
-   "images/armada/pirate-fleets-giant-giga.webp",
-   "giga.webp",
-   "Mantic Companion"
+   "images/armada/trident-realm-giant-giga.webp",
+   "Armada-TR-Giant-Giga-isolated.png"
   ],
   "Greater Water Elemental": [
-   "images/armada/pirate-fleets-greater-water-elemental.webp",
-   "water-elemental.webp",
-   "Mantic Companion"
+   "images/armada/trident-realm-greater-water-elemental.webp",
+   "Armada-TR-Greater-Water-Elemental-isolated.png"
+  ],
+  "Wyrm-Drawn Sloop Squadron": [
+   "images/armada/trident-realm-wyrm-drawn-sloop-squadron.webp",
+   "Armada-TR-Wyrm-Drawn-Sloop-Squadron-isolated.png"
   ]
  },
  "salamanders": {
@@ -463,6 +466,48 @@
   "Giant Merefolk": [
    "images/armada/sea-monsters-giant-merefolk.webp",
    "MGARM301-Sea-Monsters-Contents.webp"
+  ]
+ },
+ "varangur": {
+  "Reaper's Mask": [
+   "images/armada/varangur-reapers-mask.webp",
+   "ar-varangur-Reapers-Mask.jpg"
+  ],
+  "Busse Warship": [
+   "images/armada/northern-alliance-busse-warship.webp",
+   "ar-northern-alliance-Busse.jpg"
+  ],
+  "Serpent": [
+   "images/armada/northern-alliance-serpent.webp",
+   "ar-northern-alliance-Serpent.jpg"
+  ],
+  "Draakar": [
+   "images/armada/northern-alliance-draakar.webp",
+   "ar-northern-alliance-Draakar.jpg"
+  ],
+  "Icebreaker": [
+   "images/armada/northern-alliance-icebreaker.webp",
+   "ar-northern-alliance-Icebreaker.jpg"
+  ],
+  "Skeid": [
+   "images/armada/northern-alliance-skeid.webp",
+   "ar-northern-alliance-Skeid.jpg"
+  ],
+  "Snekkja": [
+   "images/armada/northern-alliance-snekkja.webp",
+   "ar-northern-alliance-Snekkja.jpg"
+  ],
+  "Karvi Squadron": [
+   "images/armada/northern-alliance-karvi-squadron.webp",
+   "ar-northern-alliance-Karvi.jpg"
+  ],
+  "Chimera": [
+   "images/armada/northern-alliance-chimera.webp",
+   "ar-northern-alliance-chimera.jpg"
+  ],
+  "Ice Elemental": [
+   "images/armada/northern-alliance-ice-elemental.webp",
+   "ar-northern-alliance-ice-elemental.jpg"
   ]
  },
  "twilight-kin": {
