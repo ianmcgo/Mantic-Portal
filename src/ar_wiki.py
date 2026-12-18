@@ -23,10 +23,11 @@ GHO = W % 'Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supp
 KOM = W % 'Kings of War Summer Campaign: Introduction to the Kingdoms of Men'
 KFP = S % 'Armada: Kingdoms of Men Fleet Pack'
 RB18 = 'Armada rulebook (Mantic Games), p. 18'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'ratkin': 'Ratkin'}
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin'}
 NAP = W % 'Northern Alliance and Varangur fleet preview'
 NAS = W % 'Armada – Northern Alliance And Varangur – Same Same But Different?'
 NAF = W % 'Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders'
+SOD = W % 'Friday Pre-Orders Coming Home To Port'
 RAT = W % 'Armada Ratkin!'
 RS = lambda n: S % ('Ratkin ' + n)
 
@@ -157,10 +158,18 @@ SHIPS = {
         'Mutant Rat Spawn': ('Mutant Rat Spawn', ['Mutant Rat Spawns'], "A Ratkin flier with Hover and Marked for Death on the red turn template. Its name points to the mutant creatures bred in the Ratkin breeding pits, unstable experiments that are let loose on the enemy.", [RAT, RS('Mutant Ratfiend')]),
         'Ratkin Bomber Balloon': ('Ratkin Bomber Balloon', ['Bomber Balloon'], "A Ratkin flier with the Bombs rule and the slow yellow turn template.", [RAT]),
     },
+    'pirate-fleets': {
+        'Vicious Cutthroat Squadron': ('Vicious Cutthroat Squadron', ['Vicious Cutthroats', 'Cutthroat Squadron'], "One of the few units only a Pirate Fleet can take: a squadron of tiny boats, each with a single light gun that fires in every direction and no room for upgrades. Its rules are Vicious Cutthroats and the Disharmony rule every pirate ship has. Mantic's Seas of Dread preview says pirates steal their ships from every nation, so any small boat model can stand in.", [GHO, SOD]),
+        'Spotter Squadron': ('Pirate Spotter Squadron', ['Spotter Squadron', 'Spotter Squadrons'], "A Pirate Fleet squadron of tiny lookout boats with the same profile and single light gun as the Vicious Cutthroats, but the Spotters rule in place of Vicious Cutthroats. Like every pirate unit it has Disharmony.", [GHO]),
+        'Great Wandering Albatross': ('Great Wandering Albatross', ['Wandering Albatross', 'Giant Albatross'], "A flier only pirates can take: a huge seabird with the fast red turn template, four attacks and the Vicious Curved Beak rule, plus the Disharmony rule of the pirate fleet.", [GHO]),
+        'Flock of Giant Parrots': ('Flock of Giant Parrots', ['Giant Parrots', 'Pirate parrots'], "The cheapest pirate flier: a flock of giant parrots with one attack and the Pirate's Confidante rule, plus Disharmony.", [GHO]),
+    },
 }
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
+PIRATE_HOME = {'Orcs': ['Ripper Hulk', 'Smasher', 'Hammerfist', 'Blood Runner', 'Bombboat'], 'Twilight Kin': ['Butcher', 'Soulbane', 'Assassin', 'Impaler', 'Banshee'], 'Salamanders': ['Drake', 'Tyrant', "J'Koor'uk", 'Herald', 'Komodon'], 'Trident Realm': ['Leviathan', 'Giant Squid', 'Gun Turtle', 'Kyr-Angler', 'Knucker Chariot', 'Giant Giga', 'Greater Water Elemental'], 'Undead': ['Giant Wreck', 'Corpse Vessel', 'Revenant Assault Ship', 'Zombie Ship', 'Ghoul Ship', 'Giant Zombie Crab'], 'Ratkin': ['Furnace Breaker', 'Plague-Tide Hulk', 'Gnawclad Reaver', 'Scrap Skirmisher', 'Smoke Gnawer', 'Swarm Runner']}
 CAPTAIN_NOTE = {
     'orcs': "Mantic's orc fleet tips pair Yinn Greythunder with the Maul.",
+    'pirate-fleets': "The Crimson Buccaneer cannot take Grappling Hooks. A pirate ship keeps its own guns and most of its own rules but loses its nation's fleet-wide rules and gains Disharmony.",
     'elves': "Madriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.",
     'northern-alliance': "Skadi can call up icebergs around an enemy ship, which pairs well with the Busse's raking broadsides.",
     'ratkin': "The Birthing Daughter carries the will of the Brood Mother through the nest. Choosing the Ratkin Warlock also opens up Gnawclad Skiffs.",
@@ -176,24 +185,27 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'ratkin': '#b39a6e'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e'}
 
 
 def card(u):
     return "## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]"
 
 
-def fleet_section(fid, units, titles):
+def fleet_section(fid, units, titles, home=None):
     groups = {}
     for u in units:
         groups.setdefault(u['type'], []).append(u)
     out = ['## Fleet list']
-    out.append('Ships, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.')
+    if home:
+        out.append('Ships, fliers and points from the Mantic Companion list builder. A Pirate Fleet can take almost any ship from the other fleets, shown with the fleet it comes from, plus a few units of its own. Fortifications are shared by every fleet; pirates have no generic ships.')
+    else:
+        out.append('Ships, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.')
     for t in ('Main Battle Ship', 'Support Ship', 'Flier'):
         if t not in groups:
             continue
         out.append('### %ss' % t)
-        out.append('\n'.join('- **%s** (%s%s): %d pts%s' % (titles.get(u['name'], u['name']), SIZE.get(u['size'], u['size']), ' squadron' if u.get('sq') else '', u['pts'], ', limit %d' % u['max'] if u.get('max') else '') for u in groups[t]))
+        out.append('\n'.join('- **%s** (%s%s%s): %d pts%s' % (titles.get(u['name'], u['name']), (home or {}).get(u['name'], '') + ', ' if (home or {}).get(u['name']) else '', SIZE.get(u['size'], u['size']), ' squadron' if u.get('sq') else '', u['pts'], ', limit %d' % u['max'] if u.get('max') else '') for u in groups[t]))
     first = units[0]
     if first.get('cap'):
         out.append('### Captains')
@@ -217,12 +229,28 @@ def main():
     arts = wiki['articles']
     by = {a['slug']: a for a in arts}
     order = [a['slug'] for a in arts]
+    alltitles = {}
+    home = {}
+    for fid, ships in SHIPS.items():
+        for name, spec in ships.items():
+            alltitles.setdefault(name, by[EXISTING[(fid, name)]]['title'] if spec is None else spec[0])
+        if fid != 'pirate-fleets':
+            for u in units.get(fid, []):
+                if u['type'] != 'Fortification':
+                    home.setdefault(u['name'], FAC_NAME[fid])
+    for f, names in PIRATE_HOME.items():
+        for n in names:
+            home.setdefault(n, f)
     for fid, ships in SHIPS.items():
         titles = {}
         for name, spec in ships.items():
             titles[name] = by[EXISTING[(fid, name)]]['title'] if spec is None else spec[0]
+        hm = None
+        if fid == 'pirate-fleets':
+            titles = dict(alltitles, **titles)
+            hm = home
         fa = by[fid]
-        fa['text'] = re.sub(r'\n\n## Fleet list.*$', '', fa['text'], flags=re.S) + '\n\n' + fleet_section(fid, units[fid], titles)
+        fa['text'] = re.sub(r'\n\n## Fleet list.*$', '', fa['text'], flags=re.S) + '\n\n' + fleet_section(fid, units[fid], titles, hm)
         if comp(fid) not in fa['src']:
             fa['src'].append(comp(fid))
         for u in units[fid]:

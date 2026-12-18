@@ -42,15 +42,23 @@ for fid, units in ff_units.items():
 html = html.replace('__FFUNITS__', json.dumps(ff_units, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 ar_units = json.load(open(os.path.join(base_dir, 'ar_units.json'), encoding='utf-8'))
 ar_imgs = json.load(open(os.path.join(base_dir, 'ar_images.json'), encoding='utf-8'))
+AR_BORROW = ('pirate-fleets',)
 import ar_cutout
 print('armada card cutouts made:', ar_cutout.ensure(base_dir, ar_imgs))
 ar_cut = {}
+ar_borrow = {}
+for fid, fimgs in ar_imgs.items():
+    if fid not in AR_BORROW:
+        for n, ent in fimgs.items():
+            ar_borrow.setdefault(n, ent)
 for fid, units in ar_units.items():
     for u in units:
         u.pop('pic', None)
         u.pop('shop', None)
-        if ar_imgs.get(fid, {}).get(u['name']):
-            u['img'] = ar_imgs[fid][u['name']][0]
+        ent = ar_borrow.get(u['name']) if fid in AR_BORROW else None
+        ent = ent or ar_imgs.get(fid, {}).get(u['name'])
+        if ent:
+            u['img'] = ent[0]
             u['cut'] = ar_cutout.card_path(u['img'])
             ar_cut[(fid, u['name'])] = u['cut']
 html = html.replace('__ARUNITS__', json.dumps(ar_units, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
