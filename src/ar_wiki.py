@@ -23,7 +23,13 @@ GHO = W % 'Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supp
 KOM = W % 'Kings of War Summer Campaign: Introduction to the Kingdoms of Men'
 KFP = S % 'Armada: Kingdoms of Men Fleet Pack'
 RB18 = 'Armada rulebook (Mantic Games), p. 18'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin', 'varangur': 'Varangur'}
+SAL = W % 'A guide to the Salamander fleet in Kings of War: Armada'
+SST = S % 'Salamander Starter Fleet'
+SBO = S % 'Salamander Booster Fleet'
+SDR = S % 'Salamander Drake (DISCONTINUED)'
+SFL = S % 'Salamander Fliers Pack (DISCONTINUED)'
+SCB = S % 'Salamander Complete Fleet Bundle (DISCONTINUED)'
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin', 'salamanders': 'Salamanders', 'varangur': 'Varangur'}
 NAP = W % 'Northern Alliance and Varangur fleet preview'
 NAS = W % 'Armada – Northern Alliance And Varangur – Same Same But Different?'
 NAF = W % 'Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders'
@@ -174,11 +180,22 @@ SHIPS = {
         'Great Wandering Albatross': ('Great Wandering Albatross', ['Wandering Albatross', 'Giant Albatross'], "A flier only pirates can take: a huge seabird with the fast red turn template, four attacks and the Vicious Curved Beak rule, plus the Disharmony rule of the pirate fleet.", [GHO]),
         'Flock of Giant Parrots': ('Flock of Giant Parrots', ['Giant Parrots', 'Pirate parrots'], "The cheapest pirate flier: a flock of giant parrots with one attack and the Pirate's Confidante rule, plus Disharmony.", [GHO]),
     },
+    'salamanders': {
+        "Kthorlaq's Shield": ("Kthorlaq's Shield", ['Kthorlaqs Shield', 'Kthorlaq’s Shield'], "A named extra large salamander battleship, limited to one per fleet. Mantic's photo shows a Drake-sized hull with a large orb raised at the stern. Besides Mastery of Flame, which every salamander ship has, it carries the Shield rule, whose full text the Companion keeps for subscribers. It was sold in the Salamander Complete Fleet bundle.", [SCB]),
+        'Drake': ('Salamander Drake', ['Drake-class'], "The great battleship of the salamander navy. Its armoured hull seems to grow out of the sea, topped with coal-black gunports and towers so that it looks like a small floating volcano. The gun decks are crammed with heavy guns, and many Drakes carry a band of Corsairs whose firelocks pick off enemy officers and elite fighters in boarding actions. Scorchwings perch on its rocky aftcastle, waiting for the order to dive on the enemy in a burst of flame.", [SDR]),
+        'Tyrant': ('Salamander Tyrant', ['Tyrant-class'], "The large battleship of the salamander starter fleet, with the faster red turn template and the Brutal rule. Mantic's fleet guide shows how flexible it is: one Tyrant fitted for boarding with Firebrand, Red Hot Shot, Grappling Hooks, Swivel Guns, Corsairs and Fire-oil, so any boarding action it wins sets the enemy alight, and a second fitted for gunnery with Red Hot Shot, a Master Gunner and the Ocarina of Korgaan to pick the wind.", [SST, SAL]),
+        "J'Koor'uk": ("J'Koor'uk", ['J’Koor’uk', 'JKooruk', "J'Koor'uk-class"], "A medium salamander battleship found in both the starter and booster fleets, built in the same fanned-sail style as the larger ships. Mantic's fleet guide fits one with Red Hot Shot and the Clan Ensign, so it can give nearby ships a turn of better shooting.", [SST, SBO, SAL]),
+        'Herald': ('Salamander Herald', ['Herald-class'], "A medium salamander support ship from the booster fleet, carrying a great fire brazier on its prow. Its Elemental Roar lets friendly ships within 6 inches add 1 to their movement for that activation, which Mantic's fleet guide pairs with the Ocarina of Korgaan so the whole fleet can use the wind.", [SBO, SAL]),
+        'Komodon': ('Komodon', ['Komodon-class', 'Komodons'], "The small support ship of the salamander starter fleet, with the slow yellow turn template. It has no rule of its own beyond the fleet's Mastery of Flame.", [SST]),
+        'Warden Squadron': ('Salamander Warden Squadron', ['Warden Squadron', 'Wardens'], "Tiny salamander boats from the booster fleet that sail as a squadron with no room for upgrades. Mantic's fleet guide says Wardens can cancel the effect of critical hits on nearby ships, so they are best kept close to the fleet's key ships; the Companion lists their rule as Blessing of the Three Kings.", [SBO, SAL]),
+        'Scorchwing Flight': ('Scorchwing Flight', ['Scorchwing', 'Scorchwings'], "Flame-born fliers that ride with the salamander fleet as a fiery warning to the pirates of the Infant Sea, often perching on the aftcastles of Drakes until called down on the enemy. Mantic's fleet guide says they are hard to strike back at, which keeps them alive longer than most fliers.", [SFL, SDR, SAL]),
+    },
 }
 SHARED = {'varangur': {'Chimera': 'Northern Alliance Chimera', 'Ice Elemental': 'Northern Alliance Ice Elemental'}}
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
 PIRATE_HOME = {'Orcs': ['Ripper Hulk', 'Smasher', 'Hammerfist', 'Blood Runner', 'Bombboat'], 'Twilight Kin': ['Butcher', 'Soulbane', 'Assassin', 'Impaler', 'Banshee'], 'Salamanders': ['Drake', 'Tyrant', "J'Koor'uk", 'Herald', 'Komodon'], 'Trident Realm': ['Leviathan', 'Giant Squid', 'Gun Turtle', 'Kyr-Angler', 'Knucker Chariot', 'Giant Giga', 'Greater Water Elemental'], 'Undead': ['Giant Wreck', 'Corpse Vessel', 'Revenant Assault Ship', 'Zombie Ship', 'Ghoul Ship', 'Giant Zombie Crab'], 'Ratkin': ['Furnace Breaker', 'Plague-Tide Hulk', 'Gnawclad Reaver', 'Scrap Skirmisher', 'Smoke Gnawer', 'Swarm Runner']}
 CAPTAIN_NOTE = {
+    'salamanders': "Mantic's fleet guide calls Firebrand a strong boarding captain, bringing Swivel Guns, Grappling Hooks and Corsairs to his ship free and outside its upgrade limit, and Arhkblash Deelezo a fire specialist, with Red Hot Shot free and a second Blaze marker on any ship his shots set alight.",
     'orcs': "Mantic's orc fleet tips pair Yinn Greythunder with the Maul.",
     'pirate-fleets': "The Crimson Buccaneer cannot take Grappling Hooks. A pirate ship keeps its own guns and most of its own rules but loses its nation's fleet-wide rules and gains Disharmony.",
     'elves': "Madriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.",
@@ -197,7 +214,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e', 'varangur': '#c06a8a'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e', 'salamanders': '#f08a3c', 'varangur': '#c06a8a'}
 
 
 def card(u):
