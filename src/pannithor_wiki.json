@@ -195,12 +195,13 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The salamanders keep a small but elite navy. Their crews are born with a natural feel for sailing and naval tactics in their fiery blood, and their ship designs have been refined over thousands of years of sea battles. Along with the Imperial Dwarfs they have kept the Empire of Dust bottled up in the Infant Sea.\n\n## In Armada\n\nSalamander ships have balanced stats, so a fleet can lean towards gunnery, boarding or both. Corsairs add crew strength and help grappling, and the captain Firebrand is especially strong in boarding actions. The Clan Ensign can give a turn of improved shooting. Above all the salamanders are tied to fire, and their Red Hot Shot rule can set enemy ships ablaze.\n\n## From the Armada rulebook\n\nA Salamander proverb quoted in the Armada rulebook: \"Fight not in anger, or it shall dictate all you do. Fight instead like the sea, implacable, mysterious, and undefeatable.\" The rulebook also shows a Salamander pirate emblem: a grinning salamander head in a tricorn hat and eyepatch over crossed cutlasses and an anchor.",
+   "text": "The salamanders keep a small but elite navy. Their crews are born with a natural feel for sailing and naval tactics in their fiery blood, and their ship designs have been refined over thousands of years of sea battles. Along with the Imperial Dwarfs they have kept the Empire of Dust bottled up in the Infant Sea.\n\n## In Armada\n\nSalamander ships have balanced stats, so a fleet can lean towards gunnery, boarding or both. Corsairs add crew strength and help grappling, and the captain Firebrand is especially strong in boarding actions. The Clan Ensign can give a turn of improved shooting. Above all the salamanders are tied to fire, and their Red Hot Shot rule can set enemy ships ablaze.\n\n## From the Armada rulebook\n\nA Salamander proverb quoted in the Armada rulebook: \"Fight not in anger, or it shall dictate all you do. Fight instead like the sea, implacable, mysterious, and undefeatable.\" The rulebook also shows a Salamander pirate emblem: a grinning salamander head in a tricorn hat and eyepatch over crossed cutlasses and an anchor.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Kthorlaq's Shield** (Extra Large): 90 pts, limit 1\n- **Salamander Drake** (Extra Large): 85 pts\n- **Salamander Tyrant** (Large): 60 pts\n- **J'Koor'uk** (Medium): 28 pts\n\n### Support Ships\n\n- **Salamander Herald** (Medium): 20 pts\n- **Komodon** (Small): 21 pts\n- **Salamander Warden Squadron** (Tiny squadron): 7 pts\n\n### Fliers\n\n- **Phoenix** (Tiny): 15 pts\n- **Scorchwing Flight** (Tiny): 14 pts\n\n### Captains\n\n- **Arhkblash Deelezo**: +7 pts\n- **Firebrand**: +8 pts\n\nMantic's fleet guide calls Firebrand a strong boarding captain, bringing Swivel Guns, Grappling Hooks and Corsairs to his ship free and outside its upgrade limit, and Arhkblash Deelezo a fire specialist, with Red Hot Shot free and a second Blaze marker on any ship his shots set alight.\n\n### Fleet upgrades\n\n- **Red Hot Shot**: +3 pts\n- **Corsairs**: +4 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Blessing of the Three Kings, Brutal, Elemental Roar, Mastery of Flame, Shield. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"What is Armada?\"",
     "Mantic Games website, \"A guide to the Salamander fleet in Kings of War: Armada\"",
     "Mantic Games website, \"A Fleeting Faction Focus – Kings of War Armada\"",
-    "Armada rulebook (Mantic Games), Movement chapter (Turning)"
+    "Armada rulebook (Mantic Games), Movement chapter (Turning)",
+    "Mantic Companion, Armada list builder (Salamanders)"
    ],
    "tag": "Seas Aflame fleet",
    "aliases": [
@@ -370,7 +371,7 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "Pannithor's oceans are too vast to police. However hard Basilea, Elvenholme, the Three Kings and even Ophidia patrol, any fat merchant ship on the trade routes of Mantica is fair game for the pirates who sail under black flags.\n\n## In Armada\n\nPirate fleets come from the Seas of Dread supplement. Pirates almost always steal their ships, since few can afford to have one built and hardly any shipyard will work for them, so players may use models from any fleet. They get unique upgrades and fitting fleet rules, such as their Jolly Roger.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. A Pirate Fleet can take almost any ship from the other fleets, shown with the fleet it comes from, plus a few units of its own. Fortifications are shared by every fleet; pirates have no generic ships.\n\n### Main Battle Ships\n\n- **Valandor** (Elves, Extra Large): 100 pts\n- **Archfiend Throne Ship** (Forces of the Abyss, Extra Large): 95 pts\n- **Busse** (Northern Alliance, Extra Large): 95 pts\n- **Dreadnought** (Dwarfs, Extra Large): 95 pts\n- **Monolith** (Empire of Dust, Extra Large): 95 pts\n- **Kingdoms of Men Conqueror** (Kingdoms of Men, Extra Large): 90 pts\n- **Dictator** (Basileans, Extra Large): 90 pts\n- **Giant Wreck** (Undead, Extra Large): 90 pts\n- **Ripper Hulk** (Orcs, Extra Large): 90 pts\n- **Drake** (Salamanders, Extra Large): 85 pts\n- **Leviathan** (Trident Realm, Extra Large): 85 pts\n- **Hellfane** (Abyssal Dwarfs, Large): 94 pts\n- **Furnace Breaker** (Ratkin, Large): 68 pts\n- **Plague-Tide Hulk** (Ratkin, Large): 68 pts\n- **Corpse Vessel** (Undead, Large): 64 pts\n- **Basilean Abbess** (Basileans, Large): 62 pts\n- **Abyssal Berserker** (Forces of the Abyss, Large): 62 pts\n- **Butcher** (Twilight Kin, Large): 62 pts\n- **Giant Squid** (Trident Realm, Large): 62 pts\n- **Leafblade** (Elves, Large): 62 pts\n- **Kingdoms of Men War Monger** (Kingdoms of Men, Large): 62 pts\n- **Smasher** (Orcs, Large): 60 pts\n- **Soulbane** (Twilight Kin, Large): 60 pts\n- **Tyrant** (Salamanders, Large): 60 pts\n- **Empire of Dust War Galley** (Empire of Dust, Large): 60 pts\n- **Northern Alliance Serpent** (Northern Alliance, Large): 58 pts\n- **Angkor** (Abyssal Dwarfs, Medium): 60 pts\n- **GrimmStone** (Dwarfs, Medium): 60 pts\n- **Infernox** (Abyssal Dwarfs, Medium): 42 pts\n- **Khopeshii** (Empire of Dust, Medium): 40 pts\n- **RuneAxe** (Dwarfs, Medium): 40 pts\n- **Draakar** (Northern Alliance, Medium): 36 pts\n- **Gnawclad Reaver** (Ratkin, Medium): 36 pts\n- **Northern Alliance Icebreaker** (Northern Alliance, Medium): 36 pts\n- **Gun Turtle** (Trident Realm, Medium): 34 pts\n- **Abyssal Guard** (Forces of the Abyss, Medium): 32 pts\n- **Assassin** (Twilight Kin, Medium): 32 pts\n- **Drakon's Fury** (Elves, Medium): 32 pts\n- **Orc Hammerfist** (Orcs, Medium): 32 pts\n- **Basilean Elohi** (Basileans, Medium): 30 pts\n- **Kingdoms of Men Instigator** (Kingdoms of Men, Medium): 30 pts\n- **Revenant Assault Ship** (Undead, Medium): 30 pts\n- **J'Koor'uk** (Salamanders, Medium): 28 pts\n\n### Support Ships\n\n- **Decimator** (Abyssal Dwarfs, Medium): 28 pts\n- **Dwarf Fury** (Dwarfs, Medium): 28 pts\n- **Scrap Skirmisher** (Ratkin, Medium): 26 pts\n- **Herald** (Salamanders, Medium): 20 pts\n- **Kyr-Angler** (Trident Realm, Medium): 20 pts\n- **Tortured Souls** (Forces of the Abyss, Medium): 20 pts\n- **Blood Runner** (Orcs, Medium): 16 pts\n- **Kingdoms of Men Frigate** (Kingdoms of Men, Medium): 16 pts\n- **Impaler** (Twilight Kin, Medium): 16 pts\n- **Wave Dancer** (Elves, Medium): 16 pts\n- **Skeid** (Northern Alliance, Medium): 14 pts\n- **Dust Chaser** (Empire of Dust, Medium): 12 pts\n- **Gur Panther** (Basileans, Medium): 12 pts\n- **Zombie Ship** (Undead, Medium): 12 pts\n- **Abyssal Flamebearer** (Forces of the Abyss, Small): 22 pts\n- **Katsuchan** (Abyssal Dwarfs, Small): 21 pts\n- **Komodon** (Salamanders, Small): 21 pts\n- **Soul Hunter** (Empire of Dust, Small): 20 pts\n- **Dwarf Thunderer** (Dwarfs, Small): 20 pts\n- **Banshee** (Twilight Kin, Small): 18 pts\n- **Bombboat** (Orcs, Small): 18 pts\n- **Ghoul Ship** (Undead, Small): 18 pts\n- **Knucker Chariot** (Trident Realm, Small): 18 pts\n- **Smoke Gnawer** (Ratkin, Small): 18 pts\n- **Swarm Runner** (Ratkin, Small): 18 pts\n- **Gunbrig** (Basileans, Small): 16 pts\n- **Snekkja** (Northern Alliance, Small): 16 pts\n- **Storm Chaser** (Elves, Small): 13 pts\n- **Kingdoms of Men Brig** (Kingdoms of Men, Small): 12 pts\n- **Blacksoul** (Abyssal Dwarfs, Small): 10 pts\n- **Dwarf Hunter** (Dwarfs, Small): 10 pts\n- **Giant Giga** (Trident Realm, Tiny): 16 pts\n- **Nagarri Serpent** (Forces of the Abyss, Tiny): 16 pts\n- **Giant Zombie Crab** (Undead, Tiny): 14 pts\n- **Greater Water Elemental** (Trident Realm, Tiny): 12 pts\n- **Vicious Cutthroat Squadron** (Tiny squadron): 6 pts\n- **Pirate Spotter Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Great Wandering Albatross** (Tiny): 17 pts\n- **Flock of Giant Parrots** (Tiny): 12 pts\n\n### Captains\n\n- **Captain Blackheart**: +3 pts\n- **The Crimson Buccaneer**: +5 pts\n\nThe Crimson Buccaneer cannot take Grappling Hooks. A pirate ship keeps its own guns and most of its own rules but loses its nation's fleet-wide rules and gains Disharmony.\n\n### Fleet upgrades\n\n- **Pieces of Eight**: +2 pts\n- **Avian Hunters**: +2 pts\n- **Plentiful Supplies of Grog**: +2 pts\n- **Pirate Flagship**: +0 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Abyssal Hellfire, Abyssal Regeneration, Accurate Ordnance, Acolytes of Ariagful, Advanced Construction, Assault vessel, Banshee's Wail, Blight Spewers, Blinding Beacon, Bloated, Boarding Chains, Bow to Me, Brutal, Cadaverous Cargo, Chemical Fumes, Decimate, Denizens of the Sixth Circle, Disharmony, Dragon Fire Team, Elemental Roar, Engines, Ensnare, Fire of Retribution, Flame Belchers, Flee!, Giant Claws, Grappling Arm, Halo of Light, Hellmortar, Ice Blast, Infernal Inspiration, Kindred Bond, Legends of Adar, Navigator, Oars, Oathbound Terrors, Overcharging Guns, Overrun, Partially Submerged*, Ram, Rat Pack, Reconstructing Wards, Red Mist, Regeneration, Slave Crew, Soul Thirst, Spotters, Tentacles, Terror, Tidal Terror, Unbreakable, Vicious, Vicious Cutthroats, Volatile Alchemy. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "Pannithor's oceans are too vast to police. However hard Basilea, Elvenholme, the Three Kings and even Ophidia patrol, any fat merchant ship on the trade routes of Mantica is fair game for the pirates who sail under black flags.\n\n## In Armada\n\nPirate fleets come from the Seas of Dread supplement. Pirates almost always steal their ships, since few can afford to have one built and hardly any shipyard will work for them, so players may use models from any fleet. They get unique upgrades and fitting fleet rules, such as their Jolly Roger.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. A Pirate Fleet can take almost any ship from the other fleets, shown with the fleet it comes from, plus a few units of its own. Fortifications are shared by every fleet; pirates have no generic ships.\n\n### Main Battle Ships\n\n- **Valandor** (Elves, Extra Large): 100 pts\n- **Archfiend Throne Ship** (Forces of the Abyss, Extra Large): 95 pts\n- **Busse** (Northern Alliance, Extra Large): 95 pts\n- **Dreadnought** (Dwarfs, Extra Large): 95 pts\n- **Monolith** (Empire of Dust, Extra Large): 95 pts\n- **Kingdoms of Men Conqueror** (Kingdoms of Men, Extra Large): 90 pts\n- **Dictator** (Basileans, Extra Large): 90 pts\n- **Giant Wreck** (Undead, Extra Large): 90 pts\n- **Ripper Hulk** (Orcs, Extra Large): 90 pts\n- **Salamander Drake** (Salamanders, Extra Large): 85 pts\n- **Leviathan** (Trident Realm, Extra Large): 85 pts\n- **Hellfane** (Abyssal Dwarfs, Large): 94 pts\n- **Furnace Breaker** (Ratkin, Large): 68 pts\n- **Plague-Tide Hulk** (Ratkin, Large): 68 pts\n- **Corpse Vessel** (Undead, Large): 64 pts\n- **Basilean Abbess** (Basileans, Large): 62 pts\n- **Abyssal Berserker** (Forces of the Abyss, Large): 62 pts\n- **Butcher** (Twilight Kin, Large): 62 pts\n- **Giant Squid** (Trident Realm, Large): 62 pts\n- **Leafblade** (Elves, Large): 62 pts\n- **Kingdoms of Men War Monger** (Kingdoms of Men, Large): 62 pts\n- **Smasher** (Orcs, Large): 60 pts\n- **Soulbane** (Twilight Kin, Large): 60 pts\n- **Salamander Tyrant** (Salamanders, Large): 60 pts\n- **Empire of Dust War Galley** (Empire of Dust, Large): 60 pts\n- **Northern Alliance Serpent** (Northern Alliance, Large): 58 pts\n- **Angkor** (Abyssal Dwarfs, Medium): 60 pts\n- **GrimmStone** (Dwarfs, Medium): 60 pts\n- **Infernox** (Abyssal Dwarfs, Medium): 42 pts\n- **Khopeshii** (Empire of Dust, Medium): 40 pts\n- **RuneAxe** (Dwarfs, Medium): 40 pts\n- **Draakar** (Northern Alliance, Medium): 36 pts\n- **Gnawclad Reaver** (Ratkin, Medium): 36 pts\n- **Northern Alliance Icebreaker** (Northern Alliance, Medium): 36 pts\n- **Gun Turtle** (Trident Realm, Medium): 34 pts\n- **Abyssal Guard** (Forces of the Abyss, Medium): 32 pts\n- **Assassin** (Twilight Kin, Medium): 32 pts\n- **Drakon's Fury** (Elves, Medium): 32 pts\n- **Orc Hammerfist** (Orcs, Medium): 32 pts\n- **Basilean Elohi** (Basileans, Medium): 30 pts\n- **Kingdoms of Men Instigator** (Kingdoms of Men, Medium): 30 pts\n- **Revenant Assault Ship** (Undead, Medium): 30 pts\n- **J'Koor'uk** (Salamanders, Medium): 28 pts\n\n### Support Ships\n\n- **Decimator** (Abyssal Dwarfs, Medium): 28 pts\n- **Dwarf Fury** (Dwarfs, Medium): 28 pts\n- **Scrap Skirmisher** (Ratkin, Medium): 26 pts\n- **Salamander Herald** (Salamanders, Medium): 20 pts\n- **Kyr-Angler** (Trident Realm, Medium): 20 pts\n- **Tortured Souls** (Forces of the Abyss, Medium): 20 pts\n- **Blood Runner** (Orcs, Medium): 16 pts\n- **Kingdoms of Men Frigate** (Kingdoms of Men, Medium): 16 pts\n- **Impaler** (Twilight Kin, Medium): 16 pts\n- **Wave Dancer** (Elves, Medium): 16 pts\n- **Skeid** (Northern Alliance, Medium): 14 pts\n- **Dust Chaser** (Empire of Dust, Medium): 12 pts\n- **Gur Panther** (Basileans, Medium): 12 pts\n- **Zombie Ship** (Undead, Medium): 12 pts\n- **Abyssal Flamebearer** (Forces of the Abyss, Small): 22 pts\n- **Katsuchan** (Abyssal Dwarfs, Small): 21 pts\n- **Komodon** (Salamanders, Small): 21 pts\n- **Soul Hunter** (Empire of Dust, Small): 20 pts\n- **Dwarf Thunderer** (Dwarfs, Small): 20 pts\n- **Banshee** (Twilight Kin, Small): 18 pts\n- **Bombboat** (Orcs, Small): 18 pts\n- **Ghoul Ship** (Undead, Small): 18 pts\n- **Knucker Chariot** (Trident Realm, Small): 18 pts\n- **Smoke Gnawer** (Ratkin, Small): 18 pts\n- **Swarm Runner** (Ratkin, Small): 18 pts\n- **Gunbrig** (Basileans, Small): 16 pts\n- **Snekkja** (Northern Alliance, Small): 16 pts\n- **Storm Chaser** (Elves, Small): 13 pts\n- **Kingdoms of Men Brig** (Kingdoms of Men, Small): 12 pts\n- **Blacksoul** (Abyssal Dwarfs, Small): 10 pts\n- **Dwarf Hunter** (Dwarfs, Small): 10 pts\n- **Giant Giga** (Trident Realm, Tiny): 16 pts\n- **Nagarri Serpent** (Forces of the Abyss, Tiny): 16 pts\n- **Giant Zombie Crab** (Undead, Tiny): 14 pts\n- **Greater Water Elemental** (Trident Realm, Tiny): 12 pts\n- **Vicious Cutthroat Squadron** (Tiny squadron): 6 pts\n- **Pirate Spotter Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Great Wandering Albatross** (Tiny): 17 pts\n- **Flock of Giant Parrots** (Tiny): 12 pts\n\n### Captains\n\n- **Captain Blackheart**: +3 pts\n- **The Crimson Buccaneer**: +5 pts\n\nThe Crimson Buccaneer cannot take Grappling Hooks. A pirate ship keeps its own guns and most of its own rules but loses its nation's fleet-wide rules and gains Disharmony.\n\n### Fleet upgrades\n\n- **Pieces of Eight**: +2 pts\n- **Avian Hunters**: +2 pts\n- **Plentiful Supplies of Grog**: +2 pts\n- **Pirate Flagship**: +0 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Abyssal Hellfire, Abyssal Regeneration, Accurate Ordnance, Acolytes of Ariagful, Advanced Construction, Assault vessel, Banshee's Wail, Blight Spewers, Blinding Beacon, Bloated, Boarding Chains, Bow to Me, Brutal, Cadaverous Cargo, Chemical Fumes, Decimate, Denizens of the Sixth Circle, Disharmony, Dragon Fire Team, Elemental Roar, Engines, Ensnare, Fire of Retribution, Flame Belchers, Flee!, Giant Claws, Grappling Arm, Halo of Light, Hellmortar, Ice Blast, Infernal Inspiration, Kindred Bond, Legends of Adar, Navigator, Oars, Oathbound Terrors, Overcharging Guns, Overrun, Partially Submerged*, Ram, Rat Pack, Reconstructing Wards, Red Mist, Regeneration, Slave Crew, Soul Thirst, Spotters, Tentacles, Terror, Tidal Terror, Unbreakable, Vicious, Vicious Cutthroats, Volatile Alchemy. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
     "Mantic Companion, Armada list builder (Pirate Fleet)"
@@ -7027,6 +7028,373 @@
     "arcs": {},
     "fac": "Ratkin",
     "c": "#b39a6e"
+   }
+  },
+  {
+   "title": "Kthorlaq's Shield",
+   "slug": "kthorlaq-s-shield",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A named extra large salamander battleship, limited to one per fleet. Mantic's photo shows a Drake-sized hull with a large orb raised at the stern. Besides Mastery of Flame, which every salamander ship has, it carries the Shield rule, whose full text the Companion keeps for subscribers. It was sold in the Salamander Complete Fleet bundle.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Salamander Complete Fleet Bundle (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Salamanders)"
+   ],
+   "tag": "Salamanders",
+   "aliases": [
+    "Kthorlaqs Shield",
+    "Kthorlaq’s Shield"
+   ],
+   "card": {
+    "name": "Kthorlaq's Shield",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 90,
+    "stats": {
+     "M": "3",
+     "Nv": "75",
+     "SP": "100",
+     "CS": "8"
+    },
+    "special": [
+     "Mastery of Flame",
+     "Shield"
+    ],
+    "turn": "yellow",
+    "max": 1,
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "5 H",
+      "2 L",
+      "2 C"
+     ],
+     "rear": [
+      "1 H"
+     ],
+     "front": [
+      "1 H"
+     ]
+    },
+    "fac": "Salamanders",
+    "c": "#f08a3c"
+   }
+  },
+  {
+   "title": "Salamander Drake",
+   "slug": "salamander-drake",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The great battleship of the salamander navy. Its armoured hull seems to grow out of the sea, topped with coal-black gunports and towers so that it looks like a small floating volcano. The gun decks are crammed with heavy guns, and many Drakes carry a band of Corsairs whose firelocks pick off enemy officers and elite fighters in boarding actions. Scorchwings perch on its rocky aftcastle, waiting for the order to dive on the enemy in a burst of flame.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Salamander Drake (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Salamanders)"
+   ],
+   "tag": "Salamanders",
+   "aliases": [
+    "Drake-class"
+   ],
+   "card": {
+    "name": "Drake",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 85,
+    "stats": {
+     "M": "3",
+     "Nv": "75",
+     "SP": "100",
+     "CS": "9"
+    },
+    "special": [
+     "Mastery of Flame"
+    ],
+    "turn": "yellow",
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "5 H",
+      "2 L",
+      "2 C"
+     ],
+     "rear": [
+      "1 H"
+     ],
+     "front": [
+      "1 H"
+     ]
+    },
+    "fac": "Salamanders",
+    "c": "#f08a3c"
+   }
+  },
+  {
+   "title": "Salamander Tyrant",
+   "slug": "salamander-tyrant",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The large battleship of the salamander starter fleet, with the faster red turn template and the Brutal rule. Mantic's fleet guide shows how flexible it is: one Tyrant fitted for boarding with Firebrand, Red Hot Shot, Grappling Hooks, Swivel Guns, Corsairs and Fire-oil, so any boarding action it wins sets the enemy alight, and a second fitted for gunnery with Red Hot Shot, a Master Gunner and the Ocarina of Korgaan to pick the wind.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Salamander Starter Fleet\"",
+    "Mantic Games website, \"A guide to the Salamander fleet in Kings of War: Armada\"",
+    "Mantic Companion, Armada list builder (Salamanders)"
+   ],
+   "tag": "Salamanders",
+   "aliases": [
+    "Tyrant-class"
+   ],
+   "card": {
+    "name": "Tyrant",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 60,
+    "stats": {
+     "M": "4",
+     "Nv": "55",
+     "SP": "74",
+     "CS": "6"
+    },
+    "special": [
+     "Brutal",
+     "Mastery of Flame"
+    ],
+    "turn": "red",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "3 L",
+      "1 C"
+     ],
+     "rear": [
+      "1 L"
+     ],
+     "front": [
+      "1 H"
+     ]
+    },
+    "fac": "Salamanders",
+    "c": "#f08a3c"
+   }
+  },
+  {
+   "title": "J'Koor'uk",
+   "slug": "j-koor-uk",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A medium salamander battleship found in both the starter and booster fleets, built in the same fanned-sail style as the larger ships. Mantic's fleet guide fits one with Red Hot Shot and the Clan Ensign, so it can give nearby ships a turn of better shooting.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Salamander Starter Fleet\"",
+    "Mantic Games web store, \"Salamander Booster Fleet\"",
+    "Mantic Games website, \"A guide to the Salamander fleet in Kings of War: Armada\"",
+    "Mantic Companion, Armada list builder (Salamanders)"
+   ],
+   "tag": "Salamanders",
+   "aliases": [
+    "J’Koor’uk",
+    "JKooruk",
+    "J'Koor'uk-class"
+   ],
+   "card": {
+    "name": "J'Koor'uk",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 28,
+    "stats": {
+     "M": "5",
+     "Nv": "25",
+     "SP": "34",
+     "CS": "4"
+    },
+    "special": [
+     "Mastery of Flame"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "2 L",
+      "1 C"
+     ],
+     "front": [
+      "1 L"
+     ]
+    },
+    "fac": "Salamanders",
+    "c": "#f08a3c"
+   }
+  },
+  {
+   "title": "Salamander Herald",
+   "slug": "salamander-herald",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A medium salamander support ship from the booster fleet, carrying a great fire brazier on its prow. Its Elemental Roar lets friendly ships within 6 inches add 1 to their movement for that activation, which Mantic's fleet guide pairs with the Ocarina of Korgaan so the whole fleet can use the wind.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Salamander Booster Fleet\"",
+    "Mantic Games website, \"A guide to the Salamander fleet in Kings of War: Armada\"",
+    "Mantic Companion, Armada list builder (Salamanders)"
+   ],
+   "tag": "Salamanders",
+   "aliases": [
+    "Herald-class"
+   ],
+   "card": {
+    "name": "Herald",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 20,
+    "stats": {
+     "M": "5",
+     "Nv": "18",
+     "SP": "24",
+     "CS": "3"
+    },
+    "special": [
+     "Elemental Roar",
+     "Mastery of Flame"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "2 L"
+     ]
+    },
+    "fac": "Salamanders",
+    "c": "#f08a3c"
+   }
+  },
+  {
+   "title": "Komodon",
+   "slug": "komodon",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The small support ship of the salamander starter fleet, with the slow yellow turn template. It has no rule of its own beyond the fleet's Mastery of Flame.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Salamander Starter Fleet\"",
+    "Mantic Companion, Armada list builder (Salamanders)"
+   ],
+   "tag": "Salamanders",
+   "aliases": [
+    "Komodon-class",
+    "Komodons"
+   ],
+   "card": {
+    "name": "Komodon",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 21,
+    "stats": {
+     "M": "4",
+     "Nv": "15",
+     "SP": "20",
+     "CS": "2"
+    },
+    "special": [
+     "Mastery of Flame"
+    ],
+    "turn": "yellow",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "2 L"
+     ],
+     "front": [
+      "2 IDW"
+     ]
+    },
+    "fac": "Salamanders",
+    "c": "#f08a3c"
+   }
+  },
+  {
+   "title": "Salamander Warden Squadron",
+   "slug": "salamander-warden-squadron",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "Tiny salamander boats from the booster fleet that sail as a squadron with no room for upgrades. Mantic's fleet guide says Wardens can cancel the effect of critical hits on nearby ships, so they are best kept close to the fleet's key ships; the Companion lists their rule as Blessing of the Three Kings.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Salamander Booster Fleet\"",
+    "Mantic Games website, \"A guide to the Salamander fleet in Kings of War: Armada\"",
+    "Mantic Companion, Armada list builder (Salamanders)"
+   ],
+   "tag": "Salamanders",
+   "aliases": [
+    "Warden Squadron",
+    "Wardens"
+   ],
+   "card": {
+    "name": "Warden Squadron",
+    "type": "Support Ship",
+    "sq": 1,
+    "size": "T",
+    "pts": 7,
+    "stats": {
+     "M": "7",
+     "Nv": "9",
+     "SP": "12",
+     "CS": "1"
+    },
+    "special": [
+     "Blessing of the Three Kings",
+     "Mastery of Flame"
+    ],
+    "limit": 0,
+    "arcs": {
+     "all": [
+      "1 L"
+     ]
+    },
+    "fac": "Salamanders",
+    "c": "#f08a3c"
+   }
+  },
+  {
+   "title": "Scorchwing Flight",
+   "slug": "scorchwing-flight",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "Flame-born fliers that ride with the salamander fleet as a fiery warning to the pirates of the Infant Sea, often perching on the aftcastles of Drakes until called down on the enemy. Mantic's fleet guide says they are hard to strike back at, which keeps them alive longer than most fliers.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Salamander Fliers Pack (DISCONTINUED)\"",
+    "Mantic Games web store, \"Salamander Drake (DISCONTINUED)\"",
+    "Mantic Games website, \"A guide to the Salamander fleet in Kings of War: Armada\"",
+    "Mantic Companion, Armada list builder (Salamanders)"
+   ],
+   "tag": "Salamanders",
+   "aliases": [
+    "Scorchwing",
+    "Scorchwings"
+   ],
+   "card": {
+    "name": "Scorchwing Flight",
+    "type": "Flier",
+    "size": "T",
+    "pts": 14,
+    "stats": {
+     "M": "16",
+     "Nv": "10",
+     "SP": "14",
+     "Att": "4"
+    },
+    "special": [
+     "Evasion",
+     "Hover"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Salamanders",
+    "c": "#f08a3c"
    }
   },
   {
