@@ -234,5 +234,37 @@
    "images/armada/abyssal-dwarfs-gargoyle-swarm.webp",
    "Armada-TK-Gargoyle-Swarm-isolated-CLIPPED.webp"
   ]
+ },
+ "ghost-fleets": {
+  "Wraith": [
+   "images/armada/ghost-fleets-wraith.webp",
+   "wraith.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ],
+  "Spectre": [
+   "images/armada/ghost-fleets-spectre.webp",
+   "spectre.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ],
+  "Phantom": [
+   "images/armada/ghost-fleets-phantom.webp",
+   "phantom.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ],
+  "Spirit": [
+   "images/armada/ghost-fleets-spirit.webp",
+   "spirity.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ],
+  "Wight": [
+   "images/armada/ghost-fleets-wight.webp",
+   "wight.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ],
+  "Shadow": [
+   "images/armada/ghost-fleets-shadow.webp",
+   "shadow.webp",
+   "Mantic Companion (companion.manticgames.com)"
+  ]
  }
 }

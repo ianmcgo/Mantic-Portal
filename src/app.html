@@ -2042,7 +2042,7 @@ function renderAR() {
 }
 
 function arCreateList(fid) {
-  const l = {id: uidGen(), name: `${arFacName(fid)} Fleet`, faction: fid, limit: AR_LIMIT, units: [], updated: Date.now()};
+  const l = {id: uidGen(), name: / Fleet$/.test(arFacName(fid)) ? arFacName(fid) : `${arFacName(fid)} Fleet`, faction: fid, limit: AR_LIMIT, units: [], updated: Date.now()};
   arLists.unshift(l); arSaveLists();
   return l;
 }
