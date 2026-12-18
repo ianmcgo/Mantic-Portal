@@ -182,6 +182,50 @@
       "Can conjure icebergs around an enemy ship.",
       "m"
     ],
+    "Corsairs": [
+      "Adds 1 to the ship's crew strength and 1 to its grappling attempts.",
+      "m"
+    ],
+    "Red Hot Shot": [
+      "Any critical hit from this ship can set the target ablaze on a 5+ on a D6. Light weapons can score critical hits too, so every gun can start a fire.",
+      "m"
+    ],
+    "Firebrand": [
+      "A boarding captain: his ship gets Swivel Guns, Grappling Hooks and Corsairs free, and they do not count towards its upgrade limit.",
+      "m"
+    ],
+    "Arhkblash Deelezo": [
+      "His ship gets Red Hot Shot free. When it sets an enemy ship on fire, a second Blaze marker is placed, so a successful roll to put the fire out must be re-rolled.",
+      "m"
+    ],
+    "Mastery of Flame": [
+      "A failed Skill test to put out a fire and remove a Blaze marker on this ship can be re-rolled.",
+      "m"
+    ],
+    "Elemental Roar": [
+      "Friendly ships within 6\" add 1 to their M value for that activation.",
+      "m"
+    ],
+    "Clan Ensign": [
+      "Lets well placed friendly ships add 1 to their rolls to hit for one turn.",
+      "m"
+    ],
+    "Fire-oil": [
+      "Any boarding action this ship wins sets the enemy ship on fire.",
+      "m"
+    ],
+    "Eternal Flame": [
+      "The Phoenix regains one lost point at the end of each turn and can set an enemy ship ablaze.",
+      "m"
+    ],
+    "Evasion": [
+      "Enemies have a lower chance of striking back at this flier.",
+      "m"
+    ],
+    "Blessing of the Three Kings": [
+      "Can cancel the effect of critical hits on nearby friendly ships.",
+      "m"
+    ],
     "Shroud": [
       "Sorcerers summon a dark shroud over the ship, so shots at long range against it are very unlikely to hit.",
       "m"

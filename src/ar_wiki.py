@@ -23,13 +23,21 @@ GHO = W % 'Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supp
 KOM = W % 'Kings of War Summer Campaign: Introduction to the Kingdoms of Men'
 KFP = S % 'Armada: Kingdoms of Men Fleet Pack'
 RB18 = 'Armada rulebook (Mantic Games), p. 18'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin', 'twilight-kin': 'Twilight Kin'}
+SAL = W % 'A guide to the Salamander fleet in Kings of War: Armada'
+SST = S % 'Salamander Starter Fleet'
+SBO = S % 'Salamander Booster Fleet'
+SDR = S % 'Salamander Drake (DISCONTINUED)'
+SFL = S % 'Salamander Fliers Pack (DISCONTINUED)'
+SCB = S % 'Salamander Complete Fleet Bundle (DISCONTINUED)'
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin', 'salamanders': 'Salamanders', 'sea-monsters': 'Sea Monsters', 'twilight-kin': 'Twilight Kin'}
 NAP = W % 'Northern Alliance and Varangur fleet preview'
 NAS = W % 'Armada – Northern Alliance And Varangur – Same Same But Different?'
 NAF = W % 'Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders'
 SOD = W % 'Friday Pre-Orders Coming Home To Port'
 RAT = W % 'Armada Ratkin!'
 RS = lambda n: S % ('Ratkin ' + n)
+SMS = S % 'Armada Sea Monsters'
+MORE = W % 'Even More New Ways To Play Armada!'
 TKG = W % 'A guide to the Twilight Kin in Armada'
 TS = lambda n: S % ('Twilight Kin ' + n)
 
@@ -160,6 +168,12 @@ SHIPS = {
         'Mutant Rat Spawn': ('Mutant Rat Spawn', ['Mutant Rat Spawns'], "A Ratkin flier with Hover and Marked for Death on the red turn template. Its name points to the mutant creatures bred in the Ratkin breeding pits, unstable experiments that are let loose on the enemy.", [RAT, RS('Mutant Ratfiend')]),
         'Ratkin Bomber Balloon': ('Ratkin Bomber Balloon', ['Bomber Balloon'], "A Ratkin flier with the Bombs rule and the slow yellow turn template.", [RAT]),
     },
+    'sea-monsters': {
+        'Enraged Narwhal': ('Enraged Narwhal', ['Enraged Narwhals'], "The biggest creature in Mantic's Sea Monsters set: a huge narwhal with a gaping, tooth-lined mouth and a long spiral horn, and a temper to match its name. The model sits on a 125 mm base, longer than most warships. The Companion makes it an extra large sea monster with the Monstrous Horn and Ram (4) rules, so it is at its most dangerous when it drives that horn into a hull.", [SMS, SOD, comp('sea-monsters')]),
+        'Sea Serpent': ('Sea Serpent', ['Sea Serpents'], "A long, armoured serpent that rises from the waves in great coils, with a crested, fanged head and a spined back. It is one of the four creatures in Mantic's Sea Monsters set. On its Companion profile it is a large sea monster with the Crushing Coils rule, fitting a beast that wraps itself around its prey.", [SMS, SOD, comp('sea-monsters')]),
+        'Hydra': ('Sea Monster Hydra', ['Armada Hydra'], "A three-headed hydra rearing out of the sea, from Mantic's Sea Monsters set. On its Companion profile it is a medium sea monster with Acid Breath and Regeneration, so its heads can spit acid across a deck and its wounds close again.", [SMS, SOD, comp('sea-monsters')]),
+        'Giant Merefolk': ('Giant Merefolk', ['Giant Merfolk', 'Merefolk'], "Merfolk perched on rocks, the smallest creatures in Mantic's Sea Monsters set, which comes with two of them. The Companion calls them Giant Merefolk and makes them a tiny sea monster with Bloodthirsty and Surprise Attack. Mantic's Seas of Dread preview names the creature in the Drifting Graveyard scenario a siren from this set, guarding the treasure in a ring of shipwrecks.", [SMS, SOD, MORE, comp('sea-monsters')]),
+    },
     'twilight-kin': {
         'Heart Seeker': ('Heart Seeker', ['Heartseeker', 'The Heart Seeker'], "The named ship of the Twilight Kin, and like the dwarf named ship it is only a Medium hull. Mantic's fleet guide calls it a sturdier Assassin: it gives up a little firepower for more Nerve and Structure Points, and a Top Ten ships list calls it an Assassin on steroids, losing one close bow gun for more crew strength and toughness. It is built from the alternate parts in the Assassin kit of the booster fleet, and a fleet may only include one.", [TKG, TOP, TS('Booster Fleet')]),
         'Butcher': ('Twilight Kin Butcher', ['Butcher-class', 'Twilight Kin Butchers'], "The most heavily armed Twilight Kin ship, named after the murderous creatures that lurk in the shadows of its decks. Its prow looks like the gaping maw of a nightmare beast that twists and gnashes as it closes on the enemy. The Twilight Kin took to the sea only recently, so they have no Extra Large ships; the Butcher is the larger and sturdier of their two Large ships. It is less agile than the rest of the fleet but carries a broadside of four close-range guns and the crew strength to finish what the guns start.", [TS('Butcher'), TKG]),
@@ -176,10 +190,21 @@ SHIPS = {
         'Great Wandering Albatross': ('Great Wandering Albatross', ['Wandering Albatross', 'Giant Albatross'], "A flier only pirates can take: a huge seabird with the fast red turn template, four attacks and the Vicious Curved Beak rule, plus the Disharmony rule of the pirate fleet.", [GHO]),
         'Flock of Giant Parrots': ('Flock of Giant Parrots', ['Giant Parrots', 'Pirate parrots'], "The cheapest pirate flier: a flock of giant parrots with one attack and the Pirate's Confidante rule, plus Disharmony.", [GHO]),
     },
+    'salamanders': {
+        "Kthorlaq's Shield": ("Kthorlaq's Shield", ['Kthorlaqs Shield', 'Kthorlaq’s Shield'], "A named extra large salamander battleship, limited to one per fleet. Mantic's photo shows a Drake-sized hull with a large orb raised at the stern. Besides Mastery of Flame, which every salamander ship has, it carries the Shield rule, whose full text the Companion keeps for subscribers. It was sold in the Salamander Complete Fleet bundle.", [SCB]),
+        'Drake': ('Salamander Drake', ['Drake-class'], "The great battleship of the salamander navy. Its armoured hull seems to grow out of the sea, topped with coal-black gunports and towers so that it looks like a small floating volcano. The gun decks are crammed with heavy guns, and many Drakes carry a band of Corsairs whose firelocks pick off enemy officers and elite fighters in boarding actions. Scorchwings perch on its rocky aftcastle, waiting for the order to dive on the enemy in a burst of flame.", [SDR]),
+        'Tyrant': ('Salamander Tyrant', ['Tyrant-class'], "The large battleship of the salamander starter fleet, with the faster red turn template and the Brutal rule. Mantic's fleet guide shows how flexible it is: one Tyrant fitted for boarding with Firebrand, Red Hot Shot, Grappling Hooks, Swivel Guns, Corsairs and Fire-oil, so any boarding action it wins sets the enemy alight, and a second fitted for gunnery with Red Hot Shot, a Master Gunner and the Ocarina of Korgaan to pick the wind.", [SST, SAL]),
+        "J'Koor'uk": ("J'Koor'uk", ['J’Koor’uk', 'JKooruk', "J'Koor'uk-class"], "A medium salamander battleship found in both the starter and booster fleets, built in the same fanned-sail style as the larger ships. Mantic's fleet guide fits one with Red Hot Shot and the Clan Ensign, so it can give nearby ships a turn of better shooting.", [SST, SBO, SAL]),
+        'Herald': ('Salamander Herald', ['Herald-class'], "A medium salamander support ship from the booster fleet, carrying a great fire brazier on its prow. Its Elemental Roar lets friendly ships within 6 inches add 1 to their movement for that activation, which Mantic's fleet guide pairs with the Ocarina of Korgaan so the whole fleet can use the wind.", [SBO, SAL]),
+        'Komodon': ('Komodon', ['Komodon-class', 'Komodons'], "The small support ship of the salamander starter fleet, with the slow yellow turn template. It has no rule of its own beyond the fleet's Mastery of Flame.", [SST]),
+        'Warden Squadron': ('Salamander Warden Squadron', ['Warden Squadron', 'Wardens'], "Tiny salamander boats from the booster fleet that sail as a squadron with no room for upgrades. Mantic's fleet guide says Wardens can cancel the effect of critical hits on nearby ships, so they are best kept close to the fleet's key ships; the Companion lists their rule as Blessing of the Three Kings.", [SBO, SAL]),
+        'Scorchwing Flight': ('Scorchwing Flight', ['Scorchwing', 'Scorchwings'], "Flame-born fliers that ride with the salamander fleet as a fiery warning to the pirates of the Infant Sea, often perching on the aftcastles of Drakes until called down on the enemy. Mantic's fleet guide says they are hard to strike back at, which keeps them alive longer than most fliers.", [SFL, SDR, SAL]),
+    },
 }
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
 PIRATE_HOME = {'Orcs': ['Ripper Hulk', 'Smasher', 'Hammerfist', 'Blood Runner', 'Bombboat'], 'Salamanders': ['Drake', 'Tyrant', "J'Koor'uk", 'Herald', 'Komodon'], 'Trident Realm': ['Leviathan', 'Giant Squid', 'Gun Turtle', 'Kyr-Angler', 'Knucker Chariot', 'Giant Giga', 'Greater Water Elemental'], 'Undead': ['Giant Wreck', 'Corpse Vessel', 'Revenant Assault Ship', 'Zombie Ship', 'Ghoul Ship', 'Giant Zombie Crab'], 'Ratkin': ['Furnace Breaker', 'Plague-Tide Hulk', 'Gnawclad Reaver', 'Scrap Skirmisher', 'Smoke Gnawer', 'Swarm Runner']}
 CAPTAIN_NOTE = {
+    'salamanders': "Mantic's fleet guide calls Firebrand a strong boarding captain, bringing Swivel Guns, Grappling Hooks and Corsairs to his ship free and outside its upgrade limit, and Arhkblash Deelezo a fire specialist, with Red Hot Shot free and a second Blaze marker on any ship his shots set alight.",
     'orcs': "Mantic's orc fleet tips pair Yinn Greythunder with the Maul.",
     'pirate-fleets': "The Crimson Buccaneer cannot take Grappling Hooks. A pirate ship keeps its own guns and most of its own rules but loses its nation's fleet-wide rules and gains Disharmony.",
     'elves': "Madriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.",
@@ -197,7 +222,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e', 'twilight-kin': '#a77fe0'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e', 'salamanders': '#f08a3c', 'sea-monsters': '#4fb0c6', 'twilight-kin': '#a77fe0'}
 
 
 def card(u):
@@ -209,11 +234,13 @@ def fleet_section(fid, units, titles, home=None):
     for u in units:
         groups.setdefault(u['type'], []).append(u)
     out = ['## Fleet list']
-    if home:
+    if fid == 'sea-monsters':
+        out.append('The monsters and their profiles from the Mantic Companion list builder. They cost no points, carry no guns and take no captains or upgrades; they join a game through Random Events, scenarios or just for fun.')
+    elif home:
         out.append('Ships, fliers and points from the Mantic Companion list builder. A Pirate Fleet can take almost any ship from the other fleets, shown with the fleet it comes from, plus a few units of its own. Fortifications are shared by every fleet; pirates have no generic ships.')
     else:
         out.append('Ships, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.')
-    for t in ('Main Battle Ship', 'Support Ship', 'Flier'):
+    for t in ('Main Battle Ship', 'Support Ship', 'Flier', 'Sea Monster'):
         if t not in groups:
             continue
         out.append('### %ss' % t)
@@ -226,10 +253,10 @@ def fleet_section(fid, units, titles, home=None):
     if fu:
         out.append('### Fleet upgrades')
         out.append('\n'.join('- **%s**: +%d pts' % (x['n'], x['p']) for x in fu))
-    sp = sorted({re.sub(r'\(\d+\)$', '', s).strip() for u in units if u['type'] in ('Main Battle Ship', 'Support Ship') for s in u['special']})
+    sp = sorted({re.sub(r'\(\d+\)$', '', s).strip() for u in units if u['type'] in ('Main Battle Ship', 'Support Ship', 'Sea Monster') for s in u['special']})
     if sp:
         out.append('### Special rules')
-        out.append('Rules that appear on this fleet\'s ships: ' + ', '.join(sp) + '. The Companion only shows their full text to subscribers, so it is not repeated here.')
+        out.append(('Rules that appear on these monsters: ' if fid == 'sea-monsters' else 'Rules that appear on this fleet\'s ships: ') + ', '.join(sp) + '. The Companion only shows their full text to subscribers, so it is not repeated here.')
     return '\n\n'.join(out)
 
 
