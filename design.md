@@ -242,6 +242,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.103: Armada ship cards restyled like the Mantic Companion card (parchment map, weapon icons by arc, turn marker, points badge, Upgrade button), cutout ship pictures. See src/design.md "Ship card restyle (v1.103)".
 - v1.105: Armada Northern Alliance fleet (10 ships and fliers, captains Skadi and Aelfred, fleet upgrades, store pictures, Pannithor ship pages). See src/design.md "Northern Alliance fleet (v1.105)".
 - v1.108: Armada Ratkin (Beta) fleet (12 ships and fliers, captains, fleet upgrades, Gnawclad Skiff needs the Ratkin Warlock captain, no pictures, Pannithor ship pages). See src/design.md "Ratkin fleet (v1.108)".
+- v1.110: Armada Undead fleet (7 ships and 2 fliers, captains Vampire, Necromancer and Wight, fleet upgrades, Bone Dragon reuses the Empire of Dust photo, Undead wiki page becomes a faction page). See src/design.md "Undead fleet (v1.110)".
 
 ## Game switcher
 
