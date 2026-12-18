@@ -29,7 +29,7 @@ SBO = S % 'Salamander Booster Fleet'
 SDR = S % 'Salamander Drake (DISCONTINUED)'
 SFL = S % 'Salamander Fliers Pack (DISCONTINUED)'
 SCB = S % 'Salamander Complete Fleet Bundle (DISCONTINUED)'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin', 'salamanders': 'Salamanders', 'trident-realm': 'Trident Realm'}
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin', 'salamanders': 'Salamanders', 'sea-monsters': 'Sea Monsters', 'trident-realm': 'Trident Realm'}
 NAP = W % 'Northern Alliance and Varangur fleet preview'
 NAS = W % 'Armada – Northern Alliance And Varangur – Same Same But Different?'
 NAF = W % 'Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders'
@@ -39,6 +39,8 @@ RS = lambda n: S % ('Ratkin ' + n)
 TRD = W % 'Not So Ship Shape – Trident Realm – Designer Notes'
 TRC = W % 'Catch Of The Day – Trident Realm Pre-Orders'
 TRS = lambda n: S % ('Trident Realm ' + n)
+SMS = S % 'Armada Sea Monsters'
+MORE = W % 'Even More New Ways To Play Armada!'
 
 
 def comp(fid):
@@ -167,6 +169,12 @@ SHIPS = {
         'Mutant Rat Spawn': ('Mutant Rat Spawn', ['Mutant Rat Spawns'], "A Ratkin flier with Hover and Marked for Death on the red turn template. Its name points to the mutant creatures bred in the Ratkin breeding pits, unstable experiments that are let loose on the enemy.", [RAT, RS('Mutant Ratfiend')]),
         'Ratkin Bomber Balloon': ('Ratkin Bomber Balloon', ['Bomber Balloon'], "A Ratkin flier with the Bombs rule and the slow yellow turn template.", [RAT]),
     },
+    'sea-monsters': {
+        'Enraged Narwhal': ('Enraged Narwhal', ['Enraged Narwhals'], "The biggest creature in Mantic's Sea Monsters set: a huge narwhal with a gaping, tooth-lined mouth and a long spiral horn, and a temper to match its name. The model sits on a 125 mm base, longer than most warships. The Companion makes it an extra large sea monster with the Monstrous Horn and Ram (4) rules, so it is at its most dangerous when it drives that horn into a hull.", [SMS, SOD, comp('sea-monsters')]),
+        'Sea Serpent': ('Sea Serpent', ['Sea Serpents'], "A long, armoured serpent that rises from the waves in great coils, with a crested, fanged head and a spined back. It is one of the four creatures in Mantic's Sea Monsters set. On its Companion profile it is a large sea monster with the Crushing Coils rule, fitting a beast that wraps itself around its prey.", [SMS, SOD, comp('sea-monsters')]),
+        'Hydra': ('Sea Monster Hydra', ['Armada Hydra'], "A three-headed hydra rearing out of the sea, from Mantic's Sea Monsters set. On its Companion profile it is a medium sea monster with Acid Breath and Regeneration, so its heads can spit acid across a deck and its wounds close again.", [SMS, SOD, comp('sea-monsters')]),
+        'Giant Merefolk': ('Giant Merefolk', ['Giant Merfolk', 'Merefolk'], "Merfolk perched on rocks, the smallest creatures in Mantic's Sea Monsters set, which comes with two of them. The Companion calls them Giant Merefolk and makes them a tiny sea monster with Bloodthirsty and Surprise Attack. Mantic's Seas of Dread preview names the creature in the Drifting Graveyard scenario a siren from this set, guarding the treasure in a ring of shipwrecks.", [SMS, SOD, MORE, comp('sea-monsters')]),
+    },
     'trident-realm': {
         'Bull Leviathan': ('Bull Leviathan', ['Bull Leviathans'], "A male Leviathan, the great armoured whale of the Trident Realm, built from the same kit as the ordinary Leviathan with a long horn on its snout. It is limited to one per fleet and costs more than the cow, with more structure, nerve and crew, and a much heavier Ram (4) backed by its Bull Ram rule. Like the rest of the fleet it is a living creature rather than a ship: a howdah of guns rides on its armoured back, and it can sink below the waves with Fully Submerge.", [TRC, TRS('Leviathan (DISCONTINUED)')]),
         'Leviathan': ('Trident Realm Leviathan', ['Leviathan', 'Leviathans'], "Leviathans are rare and monstrous whales that the Neriticans of the Trident Realm have tamed for war. They are as big and as aggressive as the largest ships of the land-dwelling nations. Mantic's designers built the fleet from tamed sea creatures rather than ships, and the Leviathan shows the scale best: if the gigas and water elementals are the smallest units in the fleet, the whale is vast. The armour plates on its back match those of the realm's naiads and wyrms, so it reads as part of the realm rather than a wild beast. The kit also builds the Bull Leviathan.", [TRS('Leviathan (DISCONTINUED)'), TRC, TRD]),
@@ -217,7 +225,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e', 'salamanders': '#f08a3c', 'trident-realm': '#4fc6b0'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e', 'salamanders': '#f08a3c', 'sea-monsters': '#4fb0c6', 'trident-realm': '#4fc6b0'}
 
 
 def card(u):
@@ -229,11 +237,13 @@ def fleet_section(fid, units, titles, home=None):
     for u in units:
         groups.setdefault(u['type'], []).append(u)
     out = ['## Fleet list']
-    if home:
+    if fid == 'sea-monsters':
+        out.append('The monsters and their profiles from the Mantic Companion list builder. They cost no points, carry no guns and take no captains or upgrades; they join a game through Random Events, scenarios or just for fun.')
+    elif home:
         out.append('Ships, fliers and points from the Mantic Companion list builder. A Pirate Fleet can take almost any ship from the other fleets, shown with the fleet it comes from, plus a few units of its own. Fortifications are shared by every fleet; pirates have no generic ships.')
     else:
         out.append('Ships, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.')
-    for t in ('Main Battle Ship', 'Support Ship', 'Flier'):
+    for t in ('Main Battle Ship', 'Support Ship', 'Flier', 'Sea Monster'):
         if t not in groups:
             continue
         out.append('### %ss' % t)
@@ -246,10 +256,10 @@ def fleet_section(fid, units, titles, home=None):
     if fu:
         out.append('### Fleet upgrades')
         out.append('\n'.join('- **%s**: +%d pts' % (x['n'], x['p']) for x in fu))
-    sp = sorted({re.sub(r'\(\d+\)$', '', s).strip() for u in units if u['type'] in ('Main Battle Ship', 'Support Ship') for s in u['special']})
+    sp = sorted({re.sub(r'\(\d+\)$', '', s).strip() for u in units if u['type'] in ('Main Battle Ship', 'Support Ship', 'Sea Monster') for s in u['special']})
     if sp:
         out.append('### Special rules')
-        out.append('Rules that appear on this fleet\'s ships: ' + ', '.join(sp) + '. The Companion only shows their full text to subscribers, so it is not repeated here.')
+        out.append(('Rules that appear on these monsters: ' if fid == 'sea-monsters' else 'Rules that appear on this fleet\'s ships: ') + ', '.join(sp) + '. The Companion only shows their full text to subscribers, so it is not repeated here.')
     return '\n\n'.join(out)
 
 

@@ -1791,9 +1791,9 @@ const AR_UNITS = __ARUNITS__;
 const arCat = fid => AR_UNITS[fid] || [];
 const arBase = u => arCat(u.fac).find(c => c.id === u.cid) || null;
 const arFacName = id => (AR_FACTIONS.find(f => f.id === id) || {name: "Unassigned"}).name;
-const AR_TYPES = ["Main Battle Ship", "Support Ship", "Flier", "Fortification", "Generic Ship"];
-const AR_TYPE_LABEL = {"Main Battle Ship": "Main Battle Ships", "Support Ship": "Support Ships", "Flier": "Fliers", "Fortification": "Fortifications", "Generic Ship": "Generic Ships"};
-const AR_TYPE_VAR = {"Main Battle Ship": "--hq", "Support Ship": "--troop", "Flier": "--spec", "Fortification": "--sup", "Generic Ship": "--trans"};
+const AR_TYPES = ["Main Battle Ship", "Support Ship", "Flier", "Fortification", "Generic Ship", "Sea Monster"];
+const AR_TYPE_LABEL = {"Main Battle Ship": "Main Battle Ships", "Support Ship": "Support Ships", "Flier": "Fliers", "Fortification": "Fortifications", "Generic Ship": "Generic Ships", "Sea Monster": "Sea Monsters"};
+const AR_TYPE_VAR = {"Main Battle Ship": "--hq", "Support Ship": "--troop", "Flier": "--spec", "Fortification": "--sup", "Generic Ship": "--trans", "Sea Monster": "--spec"};
 const AR_SIZE = {T: "Tiny", S: "Small", M: "Medium", L: "Large", XL: "Extra Large"};
 const AR_WPN = {H: "Heavy", L: "Light", C: "Close", IDW: "Indirect"};
 const AR_ARCS = [["front", "Front"], ["broadside", "Broadside"], ["broadside2", "Other broadside"], ["rear", "Rear"], ["all", "Weapons"]];
@@ -1828,11 +1828,14 @@ function arUpLimit(u) {
 const arPts = l => (l.units || []).reduce((a, u) => a + arUnitCost(u), 0);
 const arCountOf = (l, cid) => l.units.filter(u => u.cid === cid).length;
 const arOfType = (l, t) => l.units.filter(u => (arBase(u) || {}).type === t).length;
-const arSlotUse = l => l.units.filter(u => { const b = arBase(u); return b && b.type !== "Main Battle Ship"; }).length;
+const arSlotUse = l => l.units.filter(u => { const b = arBase(u); return b && b.type !== "Main Battle Ship" && b.type !== "Sea Monster"; }).length;
+const arMonsters = l => !!l && l.faction === "sea-monsters";
+const AR_SM_NOTE = "Sea Monsters are not a fleet of their own. They cost no points and join a game through Random Events, scenarios or just for fun, with the rules in the Seas of Dread supplement, so the fleet building checks do not apply to them.";
 function arIssues(l) {
   const out = [], lim = arLimitOf(l), pts = arPts(l);
   if (pts > lim) out.push(`Over the ${lim} point limit`);
   if (!l.units.length) return out;
+  if (arMonsters(l)) { arCat(l.faction).filter(b => b.max && arCountOf(l, b.id) > b.max).forEach(b => out.push(`${b.name} is limited to ${b.max}`)); return out; }
   const mbs = arOfType(l, "Main Battle Ship");
   if (!mbs) out.push("Needs at least one Main Battle Ship");
   if (arSlotUse(l) > mbs * 2) out.push(`Support, flier, fortification and generic slots: ${arSlotUse(l)} of ${mbs * 2} (two per Main Battle Ship)`);
@@ -1883,7 +1886,7 @@ function arHome() {
     <div class="dz-actions"><button class="dz-btn primary" data-arnew>New fleet</button> <button class="dz-btn" data-openrules="building a fleet">📖 Fleet rules</button> <a class="dz-btn" href="pannithor.html">📚 Pannithor wiki</a></div>
     <p class="dz-note">Choose a faction to build a fleet. Factions marked "No ships yet" are waiting on ship data.</p>
     <h3 class="dz-h3">Factions</h3>
-    <div class="dz-grid">${AR_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${arFacColor(f.id)}" data-arfac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${arCat(f.id).length ? `${arCat(f.id).filter(b => !/Fortification|Generic/.test(b.type)).length} ships and fliers` : "No ships yet"} · ${arListsOf(f.id).length} fleets</span></button>`).join("")}</div>
+    <div class="dz-grid">${AR_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${arFacColor(f.id)}" data-arfac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${arCat(f.id).length ? `${arCat(f.id).filter(b => !/Fortification|Generic/.test(b.type)).length} ${f.id === "sea-monsters" ? "monsters" : "ships and fliers"}` : "No ships yet"} · ${arListsOf(f.id).length} fleets</span></button>`).join("")}</div>
     <h3 class="dz-h3">My fleets</h3>${arListCards(null)}`;
 }
 
@@ -1892,6 +1895,7 @@ function arFactionPage(fid) {
     <h2>${esc(arFacName(fid))}</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-arnew="${esc(fid)}">New fleet</button> <a class="dz-btn" href="pannithor.html#${esc(fid)}">📚 ${esc(arFacName(fid))} in the wiki</a></div>
     ${arCat(fid).length ? "" : `<p class="dz-note">${esc(arNoData(fid))}</p>`}
+    ${fid === "sea-monsters" ? `<p class="dz-note">${esc(AR_SM_NOTE)}</p>` : ""}
     <h3 class="dz-h3">My fleets</h3>${arListCards(fid)}`;
 }
 
@@ -1932,7 +1936,7 @@ function arOptionsHtml(b, u, idx) {
   if (b.crew && u.crew) sum.push(AR_CREW[u.crew].replace(/ \(.*\)/, ""));
   const cap = arOpt(b.cap, u.cap), mag = arOpt(b.mag, u.mag), wiz = arOpt(b.wiz, u.wiz);
   [cap, mag, wiz].forEach(o => { if (o) sum.push(o.n); });
-  return `<details class="ar-optfold" data-aropt="${idx}"${arOpenOpt.has(u) ? " open" : ""}><summary><b>Options and upgrades</b>${sum.length ? `<span>${esc(sum.join(" · "))}</span>` : ""}</summary>
+  return `<details class="ar-optfold" data-aropt="${idx}"${arOpenOpt.has(u) ? " open" : ""}><summary><b>${b.crew || (b.ups && b.ups.length) || (b.cap && b.cap.length) || (b.mag && b.mag.length) || (b.wiz && b.wiz.length) ? "Options and upgrades" : "Custom name"}</b>${sum.length ? `<span>${esc(sum.join(" · "))}</span>` : ""}</summary>
     <div class="dz-equip ar-opts">${h}<label class="dz-field">Ship name <input class="dz-input" data-arname="${idx}" value="${esc(u.cn || "")}" placeholder="Optional custom name" maxlength="40"></label></div>
     ${b.ups && b.ups.length ? `<p class="dz-note${cnt > lim ? " dz-over" : ""}"><b>Upgrades ${cnt} / ${lim}</b> (captain and magical upgrade count; ★ = fleet upgrade). Tap a name to see what it does.</p><div class="ar-ups">${ups}</div>` : ""}</details>`;
 }
@@ -1983,7 +1987,7 @@ function arListPage(l) {
   const empty = has ? (tab === "list" && window.innerWidth <= 900 ? `No ships yet.<br><br><button class="tbtn primary" data-argoadd>Add ships</button>` : "No ships yet. Pick ships from the Add Ships list on the right.") : `No ships yet. ${esc(arNoData(l.faction))}`;
   const iss = arIssues(l);
   return `<div class="panel"><div class="ph"><h2>Fleet</h2><span class="cpts">${pts} / ${lim} pts</span></div><div class="dz-body">
-    <p class="dz-note">${esc(arFacName(l.faction || null))} · Armada fleet</p>
+    <p class="dz-note">${esc(arFacName(l.faction || null))} · ${arMonsters(l) ? "Monsters for any game" : "Armada fleet"}</p>
     <p class="dz-note${pts > lim ? " dz-over" : ""}"><b>${pts} / ${lim} pts</b>, ${l.units.length} units</p>
     ${iss.length ? `<div class="issues">${iss.map(t => `<div>${esc(t)}</div>`).join("")}</div>` : ""}
     ${l.units.length ? groups : `<p class="dz-note">${empty}</p>`}
@@ -2007,11 +2011,11 @@ function arAddHtml(l) {
 
 function arSummaryHtml(l) {
   const mbs = arOfType(l, "Main Battle Ship");
-  const rows = AR_TYPES.map(t => `<tr><td>${AR_TYPE_LABEL[t]}</td><td>${arOfType(l, t)}</td></tr>`).join("");
+  const rows = AR_TYPES.filter(t => arMonsters(l) ? t === "Sea Monster" : t !== "Sea Monster").map(t => `<tr><td>${AR_TYPE_LABEL[t]}</td><td>${arOfType(l, t)}</td></tr>`).join("");
   const iss = arIssues(l);
   return `<p class="dz-note">${esc(arFacName(l.faction || null))} · ${arPts(l)} / ${arLimitOf(l)} pts · ${l.units.length} units</p>
     <table class="dz-wp"><thead><tr><th>Type</th><th>Units</th></tr></thead><tbody>${rows}</tbody></table>
-    <p class="dz-note" style="margin-top:10px">Support / flier / fort slots used: ${arSlotUse(l)} of ${mbs * 2} · Minimum units: ${Math.floor(arLimitOf(l) / 50)}</p>
+    ${arMonsters(l) ? `<p class="dz-note" style="margin-top:10px">${esc(AR_SM_NOTE)}</p>` : `<p class="dz-note" style="margin-top:10px">Support / flier / fort slots used: ${arSlotUse(l)} of ${mbs * 2} · Minimum units: ${Math.floor(arLimitOf(l) / 50)}</p>`}
     <div class="side-sec"><h3>Fleet check</h3>${iss.length ? iss.map(t => `<p class="dz-note dz-over">${esc(t)}</p>`).join("") : `<p class="dz-note">No problems found.</p>`}</div>
     <div class="side-sec"><h3>Game size</h3><p class="dz-note">Small games are 100 to 150 points a side, normal games 200 to 250, and large games 500 or more.</p></div>
     <div class="side-sec"><h3>Rules</h3><button class="tbtn" data-openrules="building a fleet">📖 Building a Fleet</button> <button class="tbtn" data-openrules="map pack">🗺 Map Pack</button> <button class="tbtn" data-openrules="solo play">🧭 Solo Play</button></div>`;
@@ -2024,7 +2028,7 @@ function arBarHtml(l) {
   return `<div class="field"><label for="arLimit">Points</label><select id="arLimit">${opts.map(v => `<option value="${v}"${v === lim ? " selected" : ""}>${v}</option>`).join("")}</select></div>
     <div class="pts"><div class="ptsline"><span>${pts} / ${lim} pts</span><span class="left">${left >= 0 ? left + " to spend" : (-left) + " over"}</span></div>
     <div class="meter ${pts > lim ? "over" : ""}"><i style="width:${pct}%"></i></div></div>
-    <div class="status ${iss.length ? "bad" : "ok"}"><span class="dot"></span>${iss.length ? esc(iss[0]) : "Valid fleet"}</div>`;
+    <div class="status ${iss.length ? "bad" : "ok"}"><span class="dot"></span>${iss.length ? esc(iss[0]) : arMonsters(l) ? "No points, no fleet checks" : "Valid fleet"}</div>`;
 }
 
 function renderAR() {
@@ -2046,7 +2050,7 @@ function renderAR() {
 }
 
 function arCreateList(fid) {
-  const l = {id: uidGen(), name: / Fleet$/.test(arFacName(fid)) ? arFacName(fid) : `${arFacName(fid)} Fleet`, faction: fid, limit: AR_LIMIT, units: [], updated: Date.now()};
+  const l = {id: uidGen(), name: / Fleet$/.test(arFacName(fid)) || fid === "sea-monsters" ? arFacName(fid) : `${arFacName(fid)} Fleet`, faction: fid, limit: AR_LIMIT, units: [], updated: Date.now()};
   arLists.unshift(l); arSaveLists();
   return l;
 }
