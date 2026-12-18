@@ -17,8 +17,10 @@ FOA = W % 'Forces of the Abyss – Coming to Armada!'
 TOP = W % 'Top Ten Ships No Captain Should Leave Port Without – Mantic Monday – Armada'
 EOD = W % 'Armada Fleet Focus: Empire of Dust'
 GHO = W % 'Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement'
+KOM = W % 'Kings of War Summer Campaign: Introduction to the Kingdoms of Men'
+KFP = S % 'Armada: Kingdoms of Men Fleet Pack'
 RB18 = 'Armada rulebook (Mantic Games), p. 18'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet'}
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men'}
 
 
 def comp(fid):
@@ -99,6 +101,17 @@ SHIPS = {
         'Wight': ('Ghost Wight', ['Wight-class'], "A small support ship of the Ghost Fleet that fires an indirect weapon from the bow as well as light broadsides. Alongside the shared ghost rules it has Hellfire and Brimstone.", [GHO]),
         'Shadow': ('Ghost Shadow', ['Shadow-class'], "The tiny ships of the Ghost Fleet, which sail as a squadron with a single close-range weapon and no room for upgrades. Alongside the shared ghost rules they have Soul Transference. Mantic's Seas of Dread preview speaks of flotillas of spectral sloops and brigs wailing with the cries of the damned around the bigger ghost ships.", [GHO]),
     },
+    'kingdoms-of-men': {
+        'The Royal Vanquisher': ('The Royal Vanquisher', ['Royal Vanquisher'], "The flagship of the Kingdoms of Men fleet: an extra large main battle ship, limited to one per fleet, with the slow yellow turn template. Its card has heavy, light and close guns on each broadside and heavy bow guns, and the Squadron Carrier rule. Mantic sells Kingdoms of Men ships only as 3D print files in the Mantic Vault.", [KFP]),
+        'Conqueror': ('Kingdoms of Men Conqueror', ['Conqueror-class'], "The other extra large main battle ship of the Kingdoms of Men, with the strongest broadsides and the most structure points in the fleet, guns at bow and stern, the yellow turn template and the Solid Command rule. Mantic sells Kingdoms of Men ships only as 3D print files in the Mantic Vault.", [KFP]),
+        'War Monger': ('Kingdoms of Men War Monger', ['War Monger-class'], "A large main battle ship of the Kingdoms of Men with full broadsides of heavy, light and close guns, a heavy bow gun and a light stern gun. It turns on the faster red template and has Solid Command.", [KFP]),
+        'Instigator': ('Kingdoms of Men Instigator', ['Instigator-class'], "The smallest main battle ship of the Kingdoms of Men: a medium hull with mixed broadsides, a light bow gun, the red turn template and Solid Command. Human kingdoms field everything from pirates to merchant escorts, and a ship this size is the cheapest way to meet the fleet's need for a main battle ship.", [KFP, KOM]),
+        'Frigate': ('Kingdoms of Men Frigate', ['Frigate-class'], "A medium support ship of the Kingdoms of Men with heavy and light broadsides and the yellow turn template. It has no special rules of its own.", [KFP]),
+        'Brig': ('Kingdoms of Men Brig', ['Brig-class'], "A small support ship of the Kingdoms of Men with one heavy and one light gun on each broadside and the red turn template. It has no special rules of its own.", [KFP]),
+        'Gunboat Squadron': ('Kingdoms of Men Gunboat Squadron', ['Gunboat Squadron', 'Gunboats'], "Tiny gunboats that sail as a squadron, each with a single light gun and no room for upgrades. They have the Spotter rule. The Successor Kingdoms learned gunpowder from their dwarf trading partners, and gunboats are the cheapest way to put it on the water.", [KFP, KOM]),
+        'Gryphon (Beta)': ('Kingdoms of Men Gryphon', ['Gryphon (Beta)'], "A Beta flier for the Kingdoms of Men with the Ferocious Beast and Hover rules, shown in the Companion as Gyphon (Beta). In Kings of War the generals of the human kingdoms can ride flying beasts into battle.", [KFP, KOM]),
+        'Air Balloon (Beta)': ('Kingdoms of Men Air Balloon', ['Air Balloon (Beta)', 'Air Balloon'], "A Beta flier for the Kingdoms of Men with the Bombs and Hover rules and the slow yellow turn template.", [KFP]),
+    },
 }
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
 CAPTAIN_NOTE = {
@@ -115,7 +128,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0'}
 
 
 def card(u):
