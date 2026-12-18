@@ -1,4 +1,4 @@
-import json, os
+import base64, html, json, os
 
 from armada_build_shapes import KEY, shape
 from armada_solo import solo_chapter
@@ -33,7 +33,7 @@ def map_chapter(maps, scen):
     for m in maps:
         cells = ''.join(f'<td>{"★★" if m["s"].get(str(i)) == 2 else "★" if m["s"].get(str(i)) else ""}</td>' for i in range(1, 11))
         rows += f'<tr><td>Map {m["n"]}</td>{cells}<td>{"Mirrored" if m["mirror"] else "Lopsided"}</td></tr>'
-    s.append({'m': '', 't': 'Which map for which scenario', 'p': '', 'l': 2, 'h': '<p>★★ ideal, ★ suitable, blank not well suited. Scenario numbers follow the D10 scenario table.</p><div class="tblwrap"><table class="armtbl"><thead><tr><th>Map</th>' + ''.join(f'<th>{i}</th>' for i in range(1, 11)) + '<th>Terrain</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="hint">The Map Pack numbers its scenarios 1 to 10 without names. The names in Scenarios are assumed to use the same order.</p>'})
+    s.append({'m': '', 't': 'Which map for which scenario', 'p': '', 'l': 2, 'h': '<p>★★ ideal, ★ suitable, blank not well suited. Scenario numbers follow the D10 scenario table.</p><div class="tblwrap"><table class="armtbl"><thead><tr><th>Map</th>' + ''.join(f'<th>{i}</th>' for i in range(1, 11)) + '<th>Terrain</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="hint">The Map Pack numbers its scenarios 1 to 10 without names; they follow the rulebook\'s D10 scenario table.</p>'})
     for m in maps:
         ideal = [scen[int(k) - 1] for k, v in m['s'].items() if v == 2]
         ok = [scen[int(k) - 1] for k, v in m['s'].items() if v == 1]
@@ -49,8 +49,40 @@ def map_chapter(maps, scen):
     return {'t': 'Map Pack', 's': s}
 
 
+def embed_scen(r, base_dir):
+    for c in r['c']:
+        for s in c['s']:
+            img = s.pop('img', None)
+            s.pop('sc', None)
+            if img:
+                with open(os.path.join(base_dir, 'maps', img), 'rb') as f:
+                    uri = 'data:image/jpeg;base64,' + base64.b64encode(f.read()).decode('ascii')
+                s['h'] = '<figure class="armscen"><img src="' + uri + '" alt="Set-up map for ' + html.escape(s['t']) + '" loading="lazy"></figure>' + s['h']
+
+
+SKIP = ('Crew', 'Wizard')
+
+
+def keyword_chapter(r, base_dir):
+    desc = json.load(open(os.path.join(base_dir, 'ar_desc.json'), encoding='utf-8'))
+    srcs = desc['_src']
+    s = [{'m': '', 't': 'Keywords', 'p': '', 'l': 1, 'h': '<p>Game terms from the Armada rulebook, then every special rule, upgrade, captain and magic item that has a known text, A to Z. Ship cards and the Mantic Companion hold the full card wording.</p>'}]
+    s.append({'m': '', 't': 'Game terms', 'p': '', 'l': 1, 'h': ''})
+    for n, t, p in r['g']:
+        s.append({'m': '', 't': n, 'p': p, 'l': 2, 'h': '<p>' + html.escape(t) + '</p>'})
+    s.append({'m': '', 't': 'Special rules and upgrades', 'p': '', 'l': 1, 'h': '<p>Names with no known text show only in the fleet builder.</p>'})
+    for n in sorted(desc['items'], key=str.lower):
+        if any(w in n for w in SKIP):
+            continue
+        t, k = desc['items'][n][0], desc['items'][n][1]
+        s.append({'m': '', 't': n, 'p': '', 'l': 2, 'h': '<p>' + html.escape(t) + ' <span class="hint">(' + html.escape(srcs.get(k, '')) + ')</span></p>'})
+    return {'t': 'Keywords', 's': s}
+
+
 def armada_rules(base_dir):
     r = json.load(open(os.path.join(base_dir, 'armada_rules.json'), encoding='utf-8'))
+    embed_scen(r, base_dir)
+    r['c'].append(keyword_chapter(r, base_dir))
     maps = json.load(open(os.path.join(base_dir, 'armada_maps.json'), encoding='utf-8'))
     r['c'].append(map_chapter(maps, r['scen']))
     r['c'].append(solo_chapter())

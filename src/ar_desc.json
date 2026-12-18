@@ -1,9 +1,10 @@
 {
-  "_none": "Mantic's free pages don't say what this does. The full text is on the ship, upgrade and magic cards, and in the Mantic Companion for subscribers.",
+  "_none": "Neither the Armada rulebook nor Mantic's free pages say what this does. The full text is on the ship, upgrade and magic cards, and in the Mantic Companion for subscribers.",
   "_src": {
     "m": "Mantic Games articles on manticgames.com",
     "r": "Armada rules in this app",
-    "c": "Mantic Companion list builder script"
+    "c": "Mantic Companion list builder script",
+    "b": "Armada rulebook"
   },
   "items": {
     "Regular Crew": [
@@ -31,20 +32,20 @@
       "r"
     ],
     "Boarding Nets": [
-      "Makes the ship harder to grapple: an enemy trying to grapple it is at -1 on the skill test.",
-      "m"
+      "Enemies take -1 on every attempt to grapple this ship.",
+      "b"
     ],
     "Grappling Hooks": [
-      "Makes grappling easier: +1 on your own grapple skill test.",
-      "m"
+      "+1 on this ship's skill test to grapple an enemy.",
+      "b"
     ],
     "Master Carpenter": [
-      "A skilled carpenter aboard, helping the crew repair damage.",
-      "m"
+      "+1 to the damage removed each time this ship makes a repair action.",
+      "b"
     ],
     "Master Gunner": [
-      "Improves the ship's chance to hit when shooting.",
-      "m"
+      "Once per game, after seeing the roll, re-roll the misses from one weapon position firing (at the end of a move step or as she bears). Only one position, even if several fire at once.",
+      "b"
     ],
     "Increased Storage": [
       "Lets the ship carry 2 more upgrades than its size normally allows (from the Companion's points script; the card text itself was not found).",
@@ -71,20 +72,20 @@
       "m"
     ],
     "Brew of Strength": [
-      "Makes the crew's boarding actions more likely to cause Crushing Blows.",
-      "m"
+      "In this ship's boarding actions, repelling boarders included, natural 9s and 10s are crushing blows.",
+      "b"
     ],
     "Sails of Honeymaze": [
-      "Once per game, the ship may make an extra move step.",
-      "m"
+      "Once per game, if not anchored or grounded, the ship makes one extra move step beyond what its speed allows. Its set speed does not change.",
+      "b"
     ],
     "Ocarina of Korgaan": [
-      "Lets you choose the wind direction for one turn, which can help you seize the initiative.",
-      "m"
+      "Once per game, from turn 2 on, while this ship is on the table, skip the roll for wind and move the wind rose up to 2 points either way (not on a turn the scenario controls the wind). If both players want to use one in the same turn, each rolls a D10: the higher uses it now, the other may use theirs later.",
+      "b"
     ],
     "Hex Scroll": [
-      "A scroll that can badly disrupt an enemy's plans. The exact rule was not found in Mantic's free pages.",
-      "m"
+      "Once per game, declare it at the start of a turn and pick an enemy ship within 16\" that is at least partially visible. Until the end of that turn it is at -1 to shooting, boarding actions and every skill test, nerve tests included.",
+      "b"
     ],
     "Enchanted Bolt Thrower": [
       "Adds 1 Light die firing from the bow, and its hits automatically count as Critical Hits.",
@@ -211,8 +212,8 @@
       "m"
     ],
     "Fire-oil": [
-      "Any boarding action this ship wins sets the enemy ship on fire.",
-      "m"
+      "Whenever this ship wins a boarding action, each losing enemy ship gets a blaze marker (see Ships on fire).",
+      "b"
     ],
     "Eternal Flame": [
       "The Phoenix regains one lost point at the end of each turn and can set an enemy ship ablaze.",
@@ -269,6 +270,30 @@
     "Banshee's Wail": [
       "Nightstalker Banshees in the crew subdue any enemy ship the Banshee is grappled with, making boarding actions against it easier for the rest of the fleet.",
       "m"
+    ],
+    "Lucky Crew": [
+      "Once per game, after seeing the roll, re-roll every die of one skill test, shooting attack or boarding action, hits included. The second roll stands.",
+      "b"
+    ],
+    "Sturdy Construction": [
+      "The ship starts the game with +10 SP and +5 Nv.",
+      "b"
+    ],
+    "Swivel Guns": [
+      "In the first boarding action after a grapple, take a skill test before any other dice are rolled. On a pass the enemy ship takes 4 damage before the fight.",
+      "b"
+    ],
+    "Crystal Keel of Retribution": [
+      "When this ship's damage reaches its SP it explodes: every other ship within 4\" takes D10+3 damage (roll for each), and this ship is removed.",
+      "b"
+    ],
+    "Mind Fog Scroll": [
+      "Once per game, declare it at the start of a turn, before the roll for wind. For the rest of that turn enemies cannot shoot this ship from more than 10\" away, and all shooting at it is at an extra -2 to hit.",
+      "b"
+    ],
+    "Enthral Scroll": [
+      "Instead of firing one weapon position, take a skill test at -1. On a pass, the closest enemy ship in that position's arc (visible or not) is pulled 3\" straight towards the centre of this ship, keeping its facing and stopping before it would touch another ship or terrain.",
+      "b"
     ]
   }
 }

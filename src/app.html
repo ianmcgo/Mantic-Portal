@@ -380,7 +380,7 @@ body.noscroll{overflow:hidden}
 .rp{margin-left:auto;font-family:var(--body);font-size:11px;color:var(--dim);font-weight:500}
 .rbody p{margin:6px 0}
 .rbody h5{font-size:15px;margin:12px 0 4px;color:var(--fac)}
-.rbody img{display:block;max-width:100%;height:auto;margin:12px auto;border-radius:8px;background:#fff}
+.rbody img{display:block;max-width:100%;height:auto;margin:12px auto;border-radius:8px;background:#fff}.armscen{margin:8px 0}.armscen img{max-width:440px;width:100%;background:#000}
 .rbody table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
 .rbody td,.rbody th{border:1px solid var(--line2);padding:6px 8px;vertical-align:top}
 .rbody th{background:var(--panel2)}
@@ -1831,6 +1831,7 @@ const arOfType = (l, t) => l.units.filter(u => (arBase(u) || {}).type === t).len
 const arSlotUse = l => l.units.filter(u => { const b = arBase(u); return b && b.type !== "Main Battle Ship" && b.type !== "Sea Monster"; }).length;
 const arMonsters = l => !!l && l.faction === "sea-monsters";
 const AR_SM_NOTE = "Sea Monsters are not a fleet of their own. They cost no points and join a game through Random Events, scenarios or just for fun, with the rules in the Seas of Dread supplement, so the fleet building checks do not apply to them.";
+const AR_NAMED = ["Main Battle Ship", "Support Ship"];
 function arIssues(l) {
   const out = [], lim = arLimitOf(l), pts = arPts(l);
   if (pts > lim) out.push(`Over the ${lim} point limit`);
@@ -1842,6 +1843,8 @@ function arIssues(l) {
   const need = Math.floor(lim / 50);
   if (l.units.length < need) out.push(`Needs at least ${need} ships, fliers or fortifications (one per full 50 points), has ${l.units.length}`);
   arCat(l.faction).filter(b => b.max && arCountOf(l, b.id) > b.max).forEach(b => out.push(`${b.name} is limited to ${b.max}`));
+  const named = arCat(l.faction).filter(b => b.max === 1 && AR_NAMED.includes(b.type) && arCountOf(l, b.id));
+  if (named.length > 1) out.push(`Only one named vessel [1] per fleet: ${named.map(b => b.name).join(", ")}`);
   arCat(l.faction).filter(b => b.req && arCountOf(l, b.id) && !l.units.some(u => { const x = arBase(u), o = x && arOpt(x.cap, u.cap); return o && o.n === b.req; })).forEach(b => out.push(`${b.name} needs ${b.req} as the fleet's captain`));
   const once = (key, list, label) => {
     const seen = {};
@@ -4498,7 +4501,7 @@ const RULESETS = {
   dz: {rules: __DZRULES__, ext: false, ref: false, intro: "Deadzone rules, summarised with page references. Work in progress: more chapters are added as the rulebook is transcribed."},
   ff: {rules: __FFRULES__, ext: false, ref: false, intro: "Firefight rules, summarised with page references. Work in progress: only the Missions pages are in so far."},
   hf: {rules: __HFRULES__, ext: false, ref: false, intro: "Halo: Flashpoint 2024 rulebook (first edition), rewritten in short form with page references. Every number and table is kept. Mantic's 1.5 update (September 2026) is not included."},
-  ar: {rules: __ARRULES__, ext: false, ref: false, intro: "Armada rules (v1.2) summarised in short form, with the scenario list and the 18 Map Pack layouts redrawn."}
+  ar: {rules: __ARRULES__, ext: false, ref: false, intro: "Armada rulebook rewritten in short form with page references, all ten scenarios with their set-up maps, a Keywords glossary, and the 18 Map Pack layouts redrawn."}
 };
 const NO_RULES = {v: "", c: []};
 let rd = {ch: -1, q: ""};
