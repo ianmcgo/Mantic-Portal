@@ -69,13 +69,15 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "Basilea is the greatest human nation of Pannithor and is often said to have the best human navy afloat. Its warships carry bright white sails and carved golden prows that announce the fleet's devotion to the Shining Ones.\n\n## The fleet\n\nA Basilean fleet is built around huge ships of the line backed by smaller specialist vessels. Like every human navy it relies on sail, and its captains are masters of bringing a ship alongside an enemy, or across its bow, so the gun decks can fire broadside after broadside. Basilea is credited with inventing the tactic of breaking the enemy's line, and built the Dictator class of warship for exactly that.\n\nReligion runs through the navy. The largest ships are floating temples, every crew sails with priests who bless the shot as it is loaded, and Elohi fly above the fleet singing hymns that stir the faithful and frighten the wicked. Famous ships bear names such as Wrath of Domivar, Kolosu's Glory and Hegemon's Fury. To a Basilean admiral, beating a faithless enemy is not enough; it must be wiped out.\n\n## In Armada\n\nBasilean ships repair damage faster than most. The usual plan is to close quickly, fire point blank broadsides, then patch up while turning for another pass, and only board when the crew clearly outnumbers the enemy. The Basileans were one of the four launch fleets and half of the two-player starter set, facing the orcs.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Hegemon's Fury** (Extra Large): 105 pts, limit 1\n- **Dictator** (Extra Large): 90 pts\n- **Basilean Abbess** (Large): 62 pts\n- **Basilean Elohi** (Medium): 30 pts\n\n### Support Ships\n\n- **Gur Panther** (Medium): 12 pts\n- **Gunbrig** (Small): 16 pts\n- **Basilean Sloop Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Sky Altar** (Tiny): 17 pts\n- **Basilean Phoenix** (Tiny): 15 pts\n\n### Captains\n\n- **Jaymes Ellias**: +6 pts\n- **Katrina von Specctra**: +8 pts\n\n### Fleet upgrades\n\n- **Aegis Shield**: +3 pts\n- **Blessed Hull**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Halo of Light, Helping Hand, Iron Resolve, Well Drilled. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "Basilea is the greatest human nation of Pannithor and is often said to have the best human navy afloat. Its warships carry bright white sails and carved golden prows that announce the fleet's devotion to the Shining Ones.\n\n## The fleet\n\nA Basilean fleet is built around huge ships of the line backed by smaller specialist vessels. Like every human navy it relies on sail, and its captains are masters of bringing a ship alongside an enemy, or across its bow, so the gun decks can fire broadside after broadside. Basilea is credited with inventing the tactic of breaking the enemy's line, and built the Dictator class of warship for exactly that.\n\nReligion runs through the navy. The largest ships are floating temples, every crew sails with priests who bless the shot as it is loaded, and Elohi fly above the fleet singing hymns that stir the faithful and frighten the wicked. Famous ships bear names such as Wrath of Domivar, Kolosu's Glory and Hegemon's Fury. To a Basilean admiral, beating a faithless enemy is not enough; it must be wiped out.\n\n## In Armada\n\nBasilean ships repair damage faster than most. The usual plan is to close quickly, fire point blank broadsides, then patch up while turning for another pass, and only board when the crew clearly outnumbers the enemy. The Basileans were one of the four launch fleets and half of the two-player starter set, facing the orcs.\n\n## Armada rulebook lore\n\nBasilea has perhaps the finest navy of men. Its ships are brilliant white with golden prows dedicated to the Shining Ones; priests bless every cannonball, and the biggest ships are floating temples. Famous names include Wrath of Domivar, Kolosu's Glory and Hegemon's Fury. Basilean sailors excel at bringing their broadsides alongside or across an enemy's bow, and Basilea invented the tactic of breaking the enemy line. The navy was shaped by a disaster: during the failed purge of Tragar an Abyssal Dwarf fleet sank or took almost all the troop ships on the Low Sea of Suan, and only the first ships of the line, forerunners of the Abbess class, saved some 300 men. Since then Basilean shipwrights have thickened their hulls and added guns to match dwarf ironclads. The fleet is led by High Admiral Orman Akaon.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Hegemon's Fury** (Extra Large): 105 pts, limit 1\n- **Dictator** (Extra Large): 90 pts\n- **Basilean Abbess** (Large): 62 pts\n- **Basilean Elohi** (Medium): 30 pts\n\n### Support Ships\n\n- **Gur Panther** (Medium): 12 pts\n- **Gunbrig** (Small): 16 pts\n- **Basilean Sloop Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Sky Altar** (Tiny): 17 pts\n- **Basilean Phoenix** (Tiny): 15 pts\n\n### Captains\n\n- **Jaymes Ellias**: +6 pts\n- **Katrina von Specctra**: +8 pts\n\n### Fleet upgrades\n\n- **Aegis Shield**: +3 pts\n- **Blessed Hull**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Halo of Light, Helping Hand, Iron Resolve, Well Drilled. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
     "Mantic Games website, \"New To Armada – Two Player Set – Learn The Lore\"",
     "Mantic Games website, \"Kings of War Armada: Faction Guide!\"",
     "Mantic Companion, Armada list builder (Basileans)",
-    "Armada rulebook (Mantic Games), p. 3"
+    "Armada rulebook (Mantic Games), p. 3",
+    "Armada rulebook (Mantic Games), p. 68",
+    "Armada rulebook (Mantic Games), pp. 76-78"
    ],
    "tag": "Launch fleet",
    "aliases": [
@@ -89,7 +91,7 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "Orcs were never sailors. Legend says that when the orcs first watched two fleets burning and blasting each other at sea, their greatest Krudger simply roared his approval, and the orc navy was born on the spot.\n\n## Goblin shipwrights\n\nThe orcs had two problems: they could never agree on a plan, and none of them could build anything bigger than a raft. Goblins solved both. Goblin Gadjits design every orc ship and crowds of bullied goblin workers build them from whatever is nearby or whatever can be captured. No two look alike. The only rules are that a ship must be faster and nastier than the last.\n\nFrom a distance an orc flotilla looks like drifting wreckage. Then the sails go up, the heaps turn towards their prey, and the closer they come the clearer the spinning saw blades, giant drills and oversized rams on their prows become. Up close, an orc fleet is the most absurd and the most dangerous enemy on the sea.\n\n## Origins\n\nOrcs and goblins were made by Garkan, a power of the Abyss, and the orcs pressed on Basilea's borders from its very founding. Garkan's newest creation is the Riftforged orcs.\n\n## In Armada\n\nOrcs care only about wrecking things, and they are good at it whether by gunfire or boarding. Their special upgrades can boost either, so any ship that gets near them comes off worse. They were one of the four launch fleets and the Basileans' opponents in the two-player starter set.\n\n## From the Armada rulebook\n\nOrcs driven from the foothills of Abkhazla by Golloch's dwarfs turned pirate, among them Uggikh of the Swift Skulls with his Smashers, smaller ships with prows of flails, drills and whirling blades, and Goblin Spitters loosing bows from the aftcastles. Uggikh's new flagship is a Ripper Hulk, a black mountain of a ship with fire in its two great eyes.\n\nKullbag the Berserk, Krudger-Captain of the Gore, sums up orc boarding tactics: \"Jump aboard! Cut 'em to pieces! If they kill you, kill 'em back!\"\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Orc Maul** (Extra Large): 110 pts, limit 1\n- **Ripper Hulk** (Extra Large): 90 pts\n- **Smasher** (Large): 60 pts\n- **Orc Hammerfist** (Medium): 32 pts\n\n### Support Ships\n\n- **Blood Runner** (Medium): 16 pts\n- **Bombboat** (Small): 18 pts\n- **Orc Rabble Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Assault Slasher** (Tiny): 17 pts\n- **Winggit** (Tiny): 12 pts\n\n### Captains\n\n- **Gorfang BlueJaw**: +8 pts\n- **Yinn Greythunder**: +4 pts\n\nMantic's orc fleet tips pair Yinn Greythunder with the Maul.\n\n### Fleet upgrades\n\n- **Morax**: +4 pts\n- **Morguns**: +4 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Ensnared, Grappling Arm, Let's get them!, Rabble Rousing, Ram. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "Orcs were never sailors. Legend says that when the orcs first watched two fleets burning and blasting each other at sea, their greatest Krudger simply roared his approval, and the orc navy was born on the spot.\n\n## Goblin shipwrights\n\nThe orcs had two problems: they could never agree on a plan, and none of them could build anything bigger than a raft. Goblins solved both. Goblin Gadjits design every orc ship and crowds of bullied goblin workers build them from whatever is nearby or whatever can be captured. No two look alike. The only rules are that a ship must be faster and nastier than the last.\n\nFrom a distance an orc flotilla looks like drifting wreckage. Then the sails go up, the heaps turn towards their prey, and the closer they come the clearer the spinning saw blades, giant drills and oversized rams on their prows become. Up close, an orc fleet is the most absurd and the most dangerous enemy on the sea.\n\n## Origins\n\nOrcs and goblins were made by Garkan, a power of the Abyss, and the orcs pressed on Basilea's borders from its very founding. Garkan's newest creation is the Riftforged orcs.\n\n## In Armada\n\nOrcs care only about wrecking things, and they are good at it whether by gunfire or boarding. Their special upgrades can boost either, so any ship that gets near them comes off worse. They were one of the four launch fleets and the Basileans' opponents in the two-player starter set.\n\n## From the Armada rulebook\n\nOrcs driven from the foothills of Abkhazla by Golloch's dwarfs turned pirate, among them Uggikh of the Swift Skulls with his Smashers, smaller ships with prows of flails, drills and whirling blades, and Goblin Spitters loosing bows from the aftcastles. Uggikh's new flagship is a Ripper Hulk, a black mountain of a ship with fire in its two great eyes.\n\nKullbag the Berserk, Krudger-Captain of the Gore, sums up orc boarding tactics: \"Jump aboard! Cut 'em to pieces! If they kill you, kill 'em back!\"\n\n## Armada rulebook lore\n\nThe orc navy began when a Krudger watched two fleets blaze away at each other and said \"Yessssssss!\". Orcs cannot build or sail ships, so goblin Gadjits design them and goblin crews build them from whatever is to hand, following two rules: make them faster, make them kill more. An orc fleet looks like floating wreckage until its prows reveal saws, drills and huge rams. Their battle ships use one tactic, so they lean on smaller, specialised support ships.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Orc Maul** (Extra Large): 110 pts, limit 1\n- **Ripper Hulk** (Extra Large): 90 pts\n- **Smasher** (Large): 60 pts\n- **Orc Hammerfist** (Medium): 32 pts\n\n### Support Ships\n\n- **Blood Runner** (Medium): 16 pts\n- **Bombboat** (Small): 18 pts\n- **Orc Rabble Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Assault Slasher** (Tiny): 17 pts\n- **Winggit** (Tiny): 12 pts\n\n### Captains\n\n- **Gorfang BlueJaw**: +8 pts\n- **Yinn Greythunder**: +4 pts\n\nMantic's orc fleet tips pair Yinn Greythunder with the Maul.\n\n### Fleet upgrades\n\n- **Morax**: +4 pts\n- **Morguns**: +4 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Ensnared, Grappling Arm, Let's get them!, Rabble Rousing, Ram. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Orcs\"",
     "Mantic Games website, \"New To Armada – Two Player Set – Learn The Lore\"",
@@ -98,7 +100,8 @@
     "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"",
     "Armada rulebook (Mantic Games), p. 3",
     "Armada rulebook (Mantic Games), Boarding Actions chapter",
-    "Mantic Companion, Armada list builder (Orcs)"
+    "Mantic Companion, Armada list builder (Orcs)",
+    "Armada rulebook (Mantic Games), pp. 80-84"
    ],
    "tag": "Launch fleet",
    "aliases": [
@@ -112,14 +115,15 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The dwarfs are not famous as a sea power only because there are so few of them. Their ironclads rank among the toughest ships anywhere: precision-built by Warsmiths, driven by steam and armed with the most accurate guns on the water.\n\n## Warsmith captains\n\nDwarf ships are usually commanded by Warsmiths who have spent their lives on naval engineering, with apprentice Warsmiths as officers. They learn screw propulsion, steam pressure, rifled cannon, copper hulls and much more. Every dwarf ship is an armoured, smoke-belching paddle-steamer, tended with pride; each fitting carries its Warsmith's mark, and constant tinkering means almost no two ships are the same. The Dreadnought-class ironclad, a floating metal fortress, is the life's work of its commander.\n\nBecause they do not depend on the wind, dwarf battle ships rarely hold a line. They fight as independent machines, taking chances as they come.\n\n## Politics at sea\n\nFor a long time the only real dwarf fleets belonged to Golloch's empire. The Free Dwarfs in exile have since grown bolder: their ironclads rule the Low Sea of Carrog and raid into the Garric Gulf, and treaties with Basilea now let them sail the Infant Sea. That angers Golloch and pushes the dwarfs closer to civil war.\n\n## The dwarf people\n\nDwarfs stand about chest high to a human and are happiest underground. They say the first dwarf formed from the tears of the goddess of the underworld, who wept because she would have no children. Valandor the Great persuaded them to join the war against Winter, and the flood that followed drowned thousands in their holds, so they sealed their gates for ages. They have the longest memories of any people and expect oaths made a thousand years ago, drunk or sober, to be kept.\n\nToday they are split three ways: King Golloch's Abercarri Empire, the Free Dwarfs of the Halpi Mountains, and the Abyssal Dwarfs, who fell to goldlust, a curse the Father of Lies planted in all dwarfs.\n\n## In Armada\n\nDwarfs are all-rounders, with solid guns, solid boarding and quick repairs. Every ship has advanced engines, which makes them forgiving for new captains. They have no squadron and no standard large ship, but some of the most unusual support ships in the game. The berserker captain Gruffydd Egilax makes them far stronger in boarding actions.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Orcs' Bane** (Medium): 45 pts, limit 1\n- **Dreadnought** (Extra Large): 95 pts\n- **GrimmStone** (Medium): 60 pts\n- **RuneAxe** (Medium): 40 pts\n\n### Support Ships\n\n- **Dwarf Fury** (Medium): 28 pts\n- **Dwarf Thunderer** (Small): 20 pts\n- **Dwarf Hunter** (Small): 10 pts\n\n### Fliers\n\n- **Giant Mountain Raven** (Tiny): 17 pts\n- **Dwarf Airship** (Tiny): 15 pts\n\n### Captains\n\n- **Gruffydd Egilax, Berserker Lord**: +5 pts\n- **'Stonedog' Flinteye**: +3 pts\n\nGruffydd Egilax, Berserker Lord, makes a dwarf fleet much stronger in boarding actions.\n\n### Fleet upgrades\n\n- **Ironwatch Marines**: +2 pts\n- **Master Engineer**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Accurate Ordnance, Advanced Construction, Advanced Engines, Assault vessel, Engines, Flame Belchers, Headstrong, Privateer. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "The dwarfs are not famous as a sea power only because there are so few of them. Their ironclads rank among the toughest ships anywhere: precision-built by Warsmiths, driven by steam and armed with the most accurate guns on the water.\n\n## Warsmith captains\n\nDwarf ships are usually commanded by Warsmiths who have spent their lives on naval engineering, with apprentice Warsmiths as officers. They learn screw propulsion, steam pressure, rifled cannon, copper hulls and much more. Every dwarf ship is an armoured, smoke-belching paddle-steamer, tended with pride; each fitting carries its Warsmith's mark, and constant tinkering means almost no two ships are the same. The Dreadnought-class ironclad, a floating metal fortress, is the life's work of its commander.\n\nBecause they do not depend on the wind, dwarf battle ships rarely hold a line. They fight as independent machines, taking chances as they come.\n\n## Politics at sea\n\nFor a long time the only real dwarf fleets belonged to Golloch's empire. The Free Dwarfs in exile have since grown bolder: their ironclads rule the Low Sea of Carrog and raid into the Garric Gulf, and treaties with Basilea now let them sail the Infant Sea. That angers Golloch and pushes the dwarfs closer to civil war.\n\n## The dwarf people\n\nDwarfs stand about chest high to a human and are happiest underground. They say the first dwarf formed from the tears of the goddess of the underworld, who wept because she would have no children. Valandor the Great persuaded them to join the war against Winter, and the flood that followed drowned thousands in their holds, so they sealed their gates for ages. They have the longest memories of any people and expect oaths made a thousand years ago, drunk or sober, to be kept.\n\nToday they are split three ways: King Golloch's Abercarri Empire, the Free Dwarfs of the Halpi Mountains, and the Abyssal Dwarfs, who fell to goldlust, a curse the Father of Lies planted in all dwarfs.\n\n## In Armada\n\nDwarfs are all-rounders, with solid guns, solid boarding and quick repairs. Every ship has advanced engines, which makes them forgiving for new captains. They have no squadron and no standard large ship, but some of the most unusual support ships in the game. The berserker captain Gruffydd Egilax makes them far stronger in boarding actions.\n\n## Armada rulebook lore\n\nDwarf ships, the ironclads, are armoured, smoke-belching paddle steamers with the most accurate guns at sea. They are commanded not by sea captains but by Warsmiths, with apprentice Warsmiths as officers, and no two are quite alike because Warsmiths keep improving them. Not relying on the wind, dwarf battle ships fight on their own initiative rather than in a line. Once only Golloch's empire had a real navy, but the Free Dwarfs now rule the Low Sea of Carrog, raid into the Garric Gulf and, by treaty with Basilea, sail the Infant Sea, which enrages Golloch.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Orcs' Bane** (Medium): 45 pts, limit 1\n- **Dreadnought** (Extra Large): 95 pts\n- **GrimmStone** (Medium): 60 pts\n- **RuneAxe** (Medium): 40 pts\n\n### Support Ships\n\n- **Dwarf Fury** (Medium): 28 pts\n- **Dwarf Thunderer** (Small): 20 pts\n- **Dwarf Hunter** (Small): 10 pts\n\n### Fliers\n\n- **Giant Mountain Raven** (Tiny): 17 pts\n- **Dwarf Airship** (Tiny): 15 pts\n\n### Captains\n\n- **Gruffydd Egilax, Berserker Lord**: +5 pts\n- **'Stonedog' Flinteye**: +3 pts\n\nGruffydd Egilax, Berserker Lord, makes a dwarf fleet much stronger in boarding actions.\n\n### Fleet upgrades\n\n- **Ironwatch Marines**: +2 pts\n- **Master Engineer**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Accurate Ordnance, Advanced Construction, Advanced Engines, Assault vessel, Engines, Flame Belchers, Headstrong, Privateer. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
     "Mantic Games website, \"Kings of War Armada: Faction Guide!\"",
     "Mantic Companion, Armada list builder (Dwarfs)",
     "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Dwarfs\"",
     "Mantic Games website, \"Abyssal Dwarfs Background\"",
-    "Armada rulebook (Mantic Games), p. 18"
+    "Armada rulebook (Mantic Games), p. 18",
+    "Armada rulebook (Mantic Games), pp. 90-92"
    ],
    "tag": "Launch fleet",
    "aliases": [
@@ -133,7 +137,7 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The Empire of Dust is the risen undead empire of the ancient Ahmunites. Its High Priests have dragged the old war-barges back up from the sea bed. The hulls are now made from the polished bones of the Mighty Dead, worked by silent crews who never tire, all to restore the glory of Nehkesharr.\n\n## The fall of Ahmun\n\nThe Ahmunites were once one of the mightiest empires of Pannithor until their reckless use of necromancy ruined them. In revenge, the god-kings of Ophidia and the djinn raised a sandstorm that stripped the flesh from the Ahmunite armies. No living soul remains in the empire, whose broken cities lie beyond Ophidia, between its wastes and the lands further south. Its skeletal legions are led by bitter, fading lords in the name of their god Shobik.\n\n## The fleet at war\n\nA full Empire of Dust fleet is a dreadful sight: golden statues glinting on decks of bone, and the Jewels of Shobik crackling with power. Before battle the ships stop dead with oars raised in salute to the fallen. Then the drums start and the galleys surge forward far faster than expected. They move by wind, oar and sorcery, form old-fashioned battle lines, and once fighting begins their oared galleys turn quickly to bring short-ranged guns and magic to bear.\n\nSo far the Empire has been held inside the Infant Sea, mainly by the salamanders and partly by the Imperial Dwarfs, who have beaten back every attempt to force the Straits of Madness into Upper Mantica. But the dead have endless patience, and it is feared that one day they will launch a fleet too big for anyone to stop.\n\n## In Armada\n\nThe Empire of Dust is a shooting fleet. Its large and extra large ships carry heavy broadsides, and Balefire, lightning bolts and fire oil give it many ways to set enemies alight. Crews are a little weaker than most, though the Curse of Undeath can turn a boarding fight; only the Khopeshii should stay grappled for long. It was one of the four launch fleets.\n\n## From the Armada rulebook\n\nAhmunite crews are disciplined and tireless, pulling together like ants, nothing like mindless ghost ships. Their fleets mix small bone-coloured galleys, war galleys packed with ancient carronades and enchanted ballistas, and great Monoliths such as Shobik's Wrath of Sarib-Tia the Infinite, whose High Priests can call down the Ritual of the Elements. Arch-Magi Nala-Zhalar of Amaa-khopet is quoted in the rulebook boasting that one stroke of the quill can conquer the world.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Shobik's Wrath** (Extra Large): 105 pts, limit 1\n- **Monolith** (Extra Large): 95 pts\n- **Empire of Dust War Galley** (Large): 60 pts\n- **Khopeshii** (Medium): 40 pts\n\n### Support Ships\n\n- **Dust Chaser** (Medium): 12 pts\n- **Soul Hunter** (Small): 20 pts\n- **Empire of Dust Slave Squadron** (Tiny squadron): 9 pts\n\n### Fliers\n\n- **Bone Dragon** (Tiny): 15 pts\n- **Scavenger Flock** (Tiny): 12 pts\n\n### Captains\n\n- **High-priest T'mork**: +8 pts\n- **Arkhanten the Cursed Slayer**: +5 pts\n\n### Fleet upgrades\n\n- **Balefire**: +5 pts\n- **Windblast**: +3 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Curse of Undeath, Expendable, Light Oars, Lightning Bolt, Oars, Soul Thirst, Terror. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "The Empire of Dust is the risen undead empire of the ancient Ahmunites. Its High Priests have dragged the old war-barges back up from the sea bed. The hulls are now made from the polished bones of the Mighty Dead, worked by silent crews who never tire, all to restore the glory of Nehkesharr.\n\n## The fall of Ahmun\n\nThe Ahmunites were once one of the mightiest empires of Pannithor until their reckless use of necromancy ruined them. In revenge, the god-kings of Ophidia and the djinn raised a sandstorm that stripped the flesh from the Ahmunite armies. No living soul remains in the empire, whose broken cities lie beyond Ophidia, between its wastes and the lands further south. Its skeletal legions are led by bitter, fading lords in the name of their god Shobik.\n\n## The fleet at war\n\nA full Empire of Dust fleet is a dreadful sight: golden statues glinting on decks of bone, and the Jewels of Shobik crackling with power. Before battle the ships stop dead with oars raised in salute to the fallen. Then the drums start and the galleys surge forward far faster than expected. They move by wind, oar and sorcery, form old-fashioned battle lines, and once fighting begins their oared galleys turn quickly to bring short-ranged guns and magic to bear.\n\nSo far the Empire has been held inside the Infant Sea, mainly by the salamanders and partly by the Imperial Dwarfs, who have beaten back every attempt to force the Straits of Madness into Upper Mantica. But the dead have endless patience, and it is feared that one day they will launch a fleet too big for anyone to stop.\n\n## In Armada\n\nThe Empire of Dust is a shooting fleet. Its large and extra large ships carry heavy broadsides, and Balefire, lightning bolts and fire oil give it many ways to set enemies alight. Crews are a little weaker than most, though the Curse of Undeath can turn a boarding fight; only the Khopeshii should stay grappled for long. It was one of the four launch fleets.\n\n## From the Armada rulebook\n\nAhmunite crews are disciplined and tireless, pulling together like ants, nothing like mindless ghost ships. Their fleets mix small bone-coloured galleys, war galleys packed with ancient carronades and enchanted ballistas, and great Monoliths such as Shobik's Wrath of Sarib-Tia the Infinite, whose High Priests can call down the Ritual of the Elements. Arch-Magi Nala-Zhalar of Amaa-khopet is quoted in the rulebook boasting that one stroke of the quill can conquer the world.\n\n## Armada rulebook lore\n\nThe Ahmunite war barges were raised from the depths by the High Priests, rebuilt from the polished bones of the Mighty Dead and crewed by silent, tireless dead. So far the salamanders, helped by the Imperial Dwarfs, have kept them in the Infant Sea and out of Upper Mantica, but their resources seem endless. Their fleets use wind, oars and sorcery, form lines of battle as in ancient times, and then use their nimble galleys to bring short-ranged weapons and magic to bear. Before battle the whole fleet stops, oars raised in salute to the fallen, before the drums start.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Shobik's Wrath** (Extra Large): 105 pts, limit 1\n- **Monolith** (Extra Large): 95 pts\n- **Empire of Dust War Galley** (Large): 60 pts\n- **Khopeshii** (Medium): 40 pts\n\n### Support Ships\n\n- **Dust Chaser** (Medium): 12 pts\n- **Soul Hunter** (Small): 20 pts\n- **Empire of Dust Slave Squadron** (Tiny squadron): 9 pts\n\n### Fliers\n\n- **Bone Dragon** (Tiny): 15 pts\n- **Scavenger Flock** (Tiny): 12 pts\n\n### Captains\n\n- **High-priest T'mork**: +8 pts\n- **Arkhanten the Cursed Slayer**: +5 pts\n\n### Fleet upgrades\n\n- **Balefire**: +5 pts\n- **Windblast**: +3 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Curse of Undeath, Expendable, Light Oars, Lightning Bolt, Oars, Soul Thirst, Terror. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\"",
     "Mantic Games website, \"Kings of War Armada: Faction Guide!\"",
@@ -141,7 +145,8 @@
     "Mantic Games website, \"Shobik And Tell, A Closer Look At The Idol – Mantic Monday – Empire Of Dust\"",
     "Armada rulebook (Mantic Games), p. 18",
     "Armada rulebook (Mantic Games), Building a Fleet chapter",
-    "Mantic Companion, Armada list builder (Empire of Dust)"
+    "Mantic Companion, Armada list builder (Empire of Dust)",
+    "Armada rulebook (Mantic Games), pp. 86-88"
    ],
    "tag": "Launch fleet",
    "aliases": [
@@ -155,14 +160,16 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "Elves are said to have learned modern shipbuilding from the Celestians, yet they explored much of the world long before other races left their own coasts. At first they sailed for knowledge rather than power, but war was never far behind.\n\n## The elven people\n\nElves were once the envy of every mortal race, but they have fallen far. Their greatest mage, Calisor Fenulian, made the Fenulian Mirror whose breaking split the Celestians, and later they unknowingly trained the necromancer Mhorgoth. Winter's flood killed half their race, and the survivors split into the Elven Kindreds. The navy belongs to the Sea Kindred, who broke from the Western Kindred when the flood took their lands and turned Therennia Adar, saved by Valandor the Great's wall, into the world's great sea power.\n\n## Elven ships\n\nElven designs have barely changed in thousands of years. In the groves behind Therennia Adar, shipwrights shape living trees into sweeping curves through song and magic, and build sleek twin-hulled ships from them. Each is a work of art with gilded, blade-shaped hulls that cut cleanly through rough water. Lateen sails let them sail fast even in light winds, and elven mages are among the best in Pannithor at bending the weather to their side. No two ships are identical, though the largest share a hull form and armament, along with parapets, arched bridges and even small living groves on deck.\n\nThe greatest is the Valandor, a triple-hulled warship grown from the Stormcaller trimarans that first won the elves half the world's oceans. Only the finest admirals command one. Its stern carries a Hall of Battle, often holding Therennian Sea Guard, plus mage towers and an eyrie for Drakon Riders. The only single-hulled elven warships are the Leafblades, shaped like the leaves of the moonwillow, the sacred tree of Therennia Adar, and crewed by sailors sworn to the Green Lady who live aboard almost like monks.\n\n## In Armada\n\nElves fight at sea as they do on land, with grace. Masters of the Waves lets them outmanoeuvre opponents. They should usually avoid boarding unless their crew is stronger, and instead sail in close, unleash a point blank broadside and slip past. Therennian Sea Guard can be added to a crew to help hold off boarders.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Pride of Adar** (Large): 66 pts, limit 1\n- **Valandor** (Extra Large): 100 pts\n- **Leafblade** (Large): 62 pts\n- **Drakon's Fury** (Medium): 32 pts\n\n### Support Ships\n\n- **Wave Dancer** (Medium): 16 pts\n- **Storm Chaser** (Small): 13 pts\n- **Argus Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Drakon Riders** (Tiny): 17 pts\n- **Cloudrunner** (Tiny): 14 pts\n\n### Captains\n\n- **Madriga**: +5 pts\n- **Stormwind Captain**: +6 pts\n\nMadriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.\n\n### Fleet upgrades\n\n- **Therennian Sea Guard**: +3 pts\n- **Green Lady's Blessing**: +3 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Elven Eyes, Fire of Retribution, Kindred Bond, Legends of Adar, Mage-sight, Masters of the waves. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "Elves are said to have learned modern shipbuilding from the Celestians, yet they explored much of the world long before other races left their own coasts. At first they sailed for knowledge rather than power, but war was never far behind.\n\n## The elven people\n\nElves were once the envy of every mortal race, but they have fallen far. Their greatest mage, Calisor Fenulian, made the Fenulian Mirror whose breaking split the Celestians, and later they unknowingly trained the necromancer Mhorgoth. Winter's flood killed half their race, and the survivors split into the Elven Kindreds. The navy belongs to the Sea Kindred, who broke from the Western Kindred when the flood took their lands and turned Therennia Adar, saved by Valandor the Great's wall, into the world's great sea power.\n\n## Elven ships\n\nElven designs have barely changed in thousands of years. In the groves behind Therennia Adar, shipwrights shape living trees into sweeping curves through song and magic, and build sleek twin-hulled ships from them. Each is a work of art with gilded, blade-shaped hulls that cut cleanly through rough water. Lateen sails let them sail fast even in light winds, and elven mages are among the best in Pannithor at bending the weather to their side. No two ships are identical, though the largest share a hull form and armament, along with parapets, arched bridges and even small living groves on deck.\n\nThe greatest is the Valandor, a triple-hulled warship grown from the Stormcaller trimarans that first won the elves half the world's oceans. Only the finest admirals command one. Its stern carries a Hall of Battle, often holding Therennian Sea Guard, plus mage towers and an eyrie for Drakon Riders. The only single-hulled elven warships are the Leafblades, shaped like the leaves of the moonwillow, the sacred tree of Therennia Adar, and crewed by sailors sworn to the Green Lady who live aboard almost like monks.\n\n## In Armada\n\nElves fight at sea as they do on land, with grace. Masters of the Waves lets them outmanoeuvre opponents. They should usually avoid boarding unless their crew is stronger, and instead sail in close, unleash a point blank broadside and slip past. Therennian Sea Guard can be added to a crew to help hold off boarders.\n\n## Armada rulebook lore\n\nThe elves were Pannithor's first sailors, building living twin-hulled ships and charting the world for knowledge. After the God War their fleets turned to defending their coasts, and after the Twilight Kin's betrayal they struck back, reclaiming Vieshlar and building the Stormcallers. Today the Sea Kindreds roam far again under High Warden Madriga, searching for something no one else understands.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Pride of Adar** (Large): 66 pts, limit 1\n- **Valandor** (Extra Large): 100 pts\n- **Leafblade** (Large): 62 pts\n- **Drakon's Fury** (Medium): 32 pts\n\n### Support Ships\n\n- **Wave Dancer** (Medium): 16 pts\n- **Storm Chaser** (Small): 13 pts\n- **Argus Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Drakon Riders** (Tiny): 17 pts\n- **Cloudrunner** (Tiny): 14 pts\n\n### Captains\n\n- **Madriga**: +5 pts\n- **Stormwind Captain**: +6 pts\n\nMadriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.\n\n### Fleet upgrades\n\n- **Therennian Sea Guard**: +3 pts\n- **Green Lady's Blessing**: +3 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Elven Eyes, Fire of Retribution, Kindred Bond, Legends of Adar, Mage-sight, Masters of the waves. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
     "Mantic Games website, \"A guide to the elf fleet in Kings of War: Armada\"",
     "Mantic Games website, \"Kings of War Armada: Faction Guide!\"",
     "Mantic Companion, Armada list builder (Elves)",
     "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Elves\"",
-    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part One)\""
+    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part One)\"",
+    "Armada rulebook (Mantic Games), pp. 58-61",
+    "Armada rulebook (Mantic Games), p. 72"
    ],
    "tag": "Seas Aflame fleet",
    "aliases": [
@@ -177,14 +184,16 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The Twilight Kin rule the Infant Sea through fear, striking by night, and old sailors avoid even speaking of them. They worship the Wicked Ones and are steeped in the corruption of the Void.\n\n## The Twilight Kindred\n\nThe Twilight Kin are the Twilight Kindred of the elves, who live in the Mouth of Leith. They favour assassination and poison and dream of one day returning from the dark to conquer all elvenkind. Their war with the Eastern Kindred has turned those once-joyful nomads grim.\n\n## In Armada\n\nTwilight Kin ships carry little long-range firepower. They prefer to strike up close with close quarter weapons, then send Blade Dancers onto the enemy's decks. Their ships sail under a Shroud that protects them from ranging shots, and a unique upgrade lets them grapple even ships at full speed.\n\nThe Assassin is the backbone of the fleet: light on broadside guns but with a fierce bow armament, ideal just before boarding, and able to cut down an enemy's crew strength in the fight. Their named ship, the Heart Seeker, is a tougher Assassin. Twilight Kin ships are less sturdy than most, so they must be handled carefully. They were the first new fleet added after launch.\n\n## From the Armada rulebook\n\nTwilight Kin raiders sail in packs of twin-hulled ships with black sails jagged like shark fins, striking out of storms. Their boarders wear black armour and use crossbows, spears and nets to take prisoners as slaves for the pits of Leith. One such raid was wiped out by the ogres of Krugagark's Krushers hidden in a merchant's hold.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Heart Seeker** (Medium): 35 pts, limit 1\n- **Twilight Kin Butcher** (Large): 62 pts\n- **Soulbane** (Large): 60 pts\n- **Assassin** (Medium): 32 pts\n\n### Support Ships\n\n- **Twilight Kin Impaler** (Medium): 16 pts\n- **Twilight Kin Banshee** (Small): 18 pts\n- **Needlefang Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Gordrake** (Tiny): 17 pts\n- **Gargoyle Swarm** (Tiny): 12 pts\n\n### Captains\n\n- **Leiz the Soulless**: +5 pts\n- **Vice Admiral Phobeus Darkheart**: +6 pts\n\n### Fleet upgrades\n\n- **Blade Dancers**: +3 pts\n- **Barbed Harpoons**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Attrition, Banshee's Wail, Decimate, Ensnare, Ram, Shroud, Vengeance Incarnate. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "The Twilight Kin rule the Infant Sea through fear, striking by night, and old sailors avoid even speaking of them. They worship the Wicked Ones and are steeped in the corruption of the Void.\n\n## The Twilight Kindred\n\nThe Twilight Kin are the Twilight Kindred of the elves, who live in the Mouth of Leith. They favour assassination and poison and dream of one day returning from the dark to conquer all elvenkind. Their war with the Eastern Kindred has turned those once-joyful nomads grim.\n\n## In Armada\n\nTwilight Kin ships carry little long-range firepower. They prefer to strike up close with close quarter weapons, then send Blade Dancers onto the enemy's decks. Their ships sail under a Shroud that protects them from ranging shots, and a unique upgrade lets them grapple even ships at full speed.\n\nThe Assassin is the backbone of the fleet: light on broadside guns but with a fierce bow armament, ideal just before boarding, and able to cut down an enemy's crew strength in the fight. Their named ship, the Heart Seeker, is a tougher Assassin. Twilight Kin ships are less sturdy than most, so they must be handled carefully. They were the first new fleet added after launch.\n\n## From the Armada rulebook\n\nTwilight Kin raiders sail in packs of twin-hulled ships with black sails jagged like shark fins, striking out of storms. Their boarders wear black armour and use crossbows, spears and nets to take prisoners as slaves for the pits of Leith. One such raid was wiped out by the ogres of Krugagark's Krushers hidden in a merchant's hold.\n\n## Armada rulebook lore\n\nThe rulebook says elf sea rivalries after the God War foreshadowed the Twilight Kindred's split. They murdered King Therinsor Leafblade and sacrificed his twin children to a Fiend of the Abyss at the Bloodshrine in the Wailing Spires. After the Flood their slave fleets began trading in earnest, which set them against the salamanders.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Heart Seeker** (Medium): 35 pts, limit 1\n- **Twilight Kin Butcher** (Large): 62 pts\n- **Soulbane** (Large): 60 pts\n- **Assassin** (Medium): 32 pts\n\n### Support Ships\n\n- **Twilight Kin Impaler** (Medium): 16 pts\n- **Twilight Kin Banshee** (Small): 18 pts\n- **Needlefang Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Gordrake** (Tiny): 17 pts\n- **Gargoyle Swarm** (Tiny): 12 pts\n\n### Captains\n\n- **Leiz the Soulless**: +5 pts\n- **Vice Admiral Phobeus Darkheart**: +6 pts\n\n### Fleet upgrades\n\n- **Blade Dancers**: +3 pts\n- **Barbed Harpoons**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Attrition, Banshee's Wail, Decimate, Ensnare, Ram, Shroud, Vengeance Incarnate. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"What is Armada?\"",
     "Mantic Games website, \"A guide to the Twilight Kin in Armada\"",
     "Mantic Games website, \"Kings of War Armada: Faction Guide!\"",
     "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Elves\"",
     "Armada rulebook (Mantic Games), Boarding Actions chapter",
-    "Mantic Companion, Armada list builder (Twilight Kin)"
+    "Mantic Companion, Armada list builder (Twilight Kin)",
+    "Armada rulebook (Mantic Games), pp. 60-61",
+    "Armada rulebook (Mantic Games), p. 65"
    ],
    "tag": "Seas Aflame fleet",
    "aliases": [
@@ -197,13 +206,16 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The salamanders keep a small but elite navy. Their crews are born with a natural feel for sailing and naval tactics in their fiery blood, and their ship designs have been refined over thousands of years of sea battles. Along with the Imperial Dwarfs they have kept the Empire of Dust bottled up in the Infant Sea.\n\n## In Armada\n\nSalamander ships have balanced stats, so a fleet can lean towards gunnery, boarding or both. Corsairs add crew strength and help grappling, and the captain Firebrand is especially strong in boarding actions. The Clan Ensign can give a turn of improved shooting. Above all the salamanders are tied to fire, and their Red Hot Shot rule can set enemy ships ablaze.\n\n## From the Armada rulebook\n\nA Salamander proverb quoted in the Armada rulebook: \"Fight not in anger, or it shall dictate all you do. Fight instead like the sea, implacable, mysterious, and undefeatable.\" The rulebook also shows a Salamander pirate emblem: a grinning salamander head in a tricorn hat and eyepatch over crossed cutlasses and an anchor.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Kthorlaq's Shield** (Extra Large): 90 pts, limit 1\n- **Salamander Drake** (Extra Large): 85 pts\n- **Salamander Tyrant** (Large): 60 pts\n- **J'Koor'uk** (Medium): 28 pts\n\n### Support Ships\n\n- **Salamander Herald** (Medium): 20 pts\n- **Komodon** (Small): 21 pts\n- **Salamander Warden Squadron** (Tiny squadron): 7 pts\n\n### Fliers\n\n- **Phoenix** (Tiny): 15 pts\n- **Scorchwing Flight** (Tiny): 14 pts\n\n### Captains\n\n- **Arhkblash Deelezo**: +7 pts\n- **Firebrand**: +8 pts\n\nMantic's fleet guide calls Firebrand a strong boarding captain, bringing Swivel Guns, Grappling Hooks and Corsairs to his ship free and outside its upgrade limit, and Arhkblash Deelezo a fire specialist, with Red Hot Shot free and a second Blaze marker on any ship his shots set alight.\n\n### Fleet upgrades\n\n- **Red Hot Shot**: +3 pts\n- **Corsairs**: +4 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Blessing of the Three Kings, Brutal, Elemental Roar, Mastery of Flame, Shield. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "The salamanders keep a small but elite navy. Their crews are born with a natural feel for sailing and naval tactics in their fiery blood, and their ship designs have been refined over thousands of years of sea battles. Along with the Imperial Dwarfs they have kept the Empire of Dust bottled up in the Infant Sea.\n\n## In Armada\n\nSalamander ships have balanced stats, so a fleet can lean towards gunnery, boarding or both. Corsairs add crew strength and help grappling, and the captain Firebrand is especially strong in boarding actions. The Clan Ensign can give a turn of improved shooting. Above all the salamanders are tied to fire, and their Red Hot Shot rule can set enemy ships ablaze.\n\n## From the Armada rulebook\n\nA Salamander proverb quoted in the Armada rulebook: \"Fight not in anger, or it shall dictate all you do. Fight instead like the sea, implacable, mysterious, and undefeatable.\" The rulebook also shows a Salamander pirate emblem: a grinning salamander head in a tricorn hat and eyepatch over crossed cutlasses and an anchor.\n\n## Armada rulebook lore\n\nThe rulebook's history: in ancient times the salamander fleet was small but its ships were huge, scaled with drake hide and nearly fireproof, and it fought elf explorers in the Sable Sea until a truce. Their empire reached far east across the Sable Sea. Winter's war broke it, and Kthorlaq led the survivors to three volcanic peaks north of Nyr-Ahmun, where she gave her life to raise a shield over them. After the Flood they found themselves on islands overlooking the new Infant Sea and set out to rule it, fighting the Twilight Kin slave fleets and holding back the Empire of Dust.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Kthorlaq's Shield** (Extra Large): 90 pts, limit 1\n- **Salamander Drake** (Extra Large): 85 pts\n- **Salamander Tyrant** (Large): 60 pts\n- **J'Koor'uk** (Medium): 28 pts\n\n### Support Ships\n\n- **Salamander Herald** (Medium): 20 pts\n- **Komodon** (Small): 21 pts\n- **Salamander Warden Squadron** (Tiny squadron): 7 pts\n\n### Fliers\n\n- **Phoenix** (Tiny): 15 pts\n- **Scorchwing Flight** (Tiny): 14 pts\n\n### Captains\n\n- **Arhkblash Deelezo**: +7 pts\n- **Firebrand**: +8 pts\n\nMantic's fleet guide calls Firebrand a strong boarding captain, bringing Swivel Guns, Grappling Hooks and Corsairs to his ship free and outside its upgrade limit, and Arhkblash Deelezo a fire specialist, with Red Hot Shot free and a second Blaze marker on any ship his shots set alight.\n\n### Fleet upgrades\n\n- **Red Hot Shot**: +3 pts\n- **Corsairs**: +4 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Blessing of the Three Kings, Brutal, Elemental Roar, Mastery of Flame, Shield. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"What is Armada?\"",
     "Mantic Games website, \"A guide to the Salamander fleet in Kings of War: Armada\"",
     "Mantic Games website, \"A Fleeting Faction Focus – Kings of War Armada\"",
     "Armada rulebook (Mantic Games), Movement chapter (Turning)",
-    "Mantic Companion, Armada list builder (Salamanders)"
+    "Mantic Companion, Armada list builder (Salamanders)",
+    "Armada rulebook (Mantic Games), p. 58",
+    "Armada rulebook (Mantic Games), pp. 64-65",
+    "Armada rulebook (Mantic Games), p. 67"
    ],
    "tag": "Seas Aflame fleet",
    "aliases": [
@@ -216,12 +228,13 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The Northern Alliance gathers the clans of Pannithor's far north under the guidance of Talannar. Outsiders often lump them together with the Varangur, since their longships look alike and both fight savagely, but the two are bitter rivals. To the Northern Alliance, the Varangur are savages lost to their spiteful god.\n\n## The fleet\n\nNorthern ships are built to designs that have served the clans for centuries: sleek and nimble, favouring speed and boarding gear over heavy guns. Much of the fighting is done once aboard the enemy, by Icekin, sturdy dwarfs, huge snow trolls and hired ogres. They are not helpless at range either, firing enchanted shot, dwarf-made weapons and great harpoons charged with ice magic.\n\n## In Armada\n\nNorthern Alliance ships can Glide: once per activation, after a skill test, a ship may move further than normal, which can suddenly put it in grappling range or behind an enemy's stern for a rake. The Busse is the standard extra large ship of both northern fleets, with a heavy broadside but no bow gun.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Valellion** (Extra Large): 105 pts, limit 1\n- **Busse** (Extra Large): 95 pts\n- **Northern Alliance Serpent** (Large): 58 pts\n- **Draakar** (Medium): 36 pts\n- **Northern Alliance Icebreaker** (Medium): 36 pts\n\n### Support Ships\n\n- **Skeid** (Medium): 14 pts\n- **Snekkja** (Small): 16 pts\n- **Karvi Squadron** (Tiny squadron): 8 pts\n\n### Fliers\n\n- **Northern Alliance Chimera** (Tiny): 17 pts\n- **Northern Alliance Ice Elemental** (Tiny): 14 pts\n\n### Captains\n\n- **Skadi**: +8 pts\n- **Aelfred**: +5 pts\n\nSkadi can call up icebergs around an enemy ship, which pairs well with the Busse's raking broadsides.\n\n### Fleet upgrades\n\n- **Ice Naiad Ensnarers**: +5 pts\n- **Dwarfen Clan Beer**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Glide, Ice Blast, Ice Kin Assault, Light Oars, Navigator, Oars, Ram, Trapper. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "The Northern Alliance gathers the clans of Pannithor's far north under the guidance of Talannar. Outsiders often lump them together with the Varangur, since their longships look alike and both fight savagely, but the two are bitter rivals. To the Northern Alliance, the Varangur are savages lost to their spiteful god.\n\n## The fleet\n\nNorthern ships are built to designs that have served the clans for centuries: sleek and nimble, favouring speed and boarding gear over heavy guns. Much of the fighting is done once aboard the enemy, by Icekin, sturdy dwarfs, huge snow trolls and hired ogres. They are not helpless at range either, firing enchanted shot, dwarf-made weapons and great harpoons charged with ice magic.\n\n## In Armada\n\nNorthern Alliance ships can Glide: once per activation, after a skill test, a ship may move further than normal, which can suddenly put it in grappling range or behind an enemy's stern for a rake. The Busse is the standard extra large ship of both northern fleets, with a heavy broadside but no bow gun.\n\n## Armada rulebook lore\n\nNorthern Alliance longships sail from the fjords of the Iceblood Coast, coated in enchanted ice and rowed by Galley-Trolls, with crews of northmen, half-elves and ogres. They clash with the Successor Kingdoms and the Varangur, and like the elves of Therennia Adar they scour the Endless Sea for something; the Wicked Ones are now watching the Winterlands.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Valellion** (Extra Large): 105 pts, limit 1\n- **Busse** (Extra Large): 95 pts\n- **Northern Alliance Serpent** (Large): 58 pts\n- **Draakar** (Medium): 36 pts\n- **Northern Alliance Icebreaker** (Medium): 36 pts\n\n### Support Ships\n\n- **Skeid** (Medium): 14 pts\n- **Snekkja** (Small): 16 pts\n- **Karvi Squadron** (Tiny squadron): 8 pts\n\n### Fliers\n\n- **Northern Alliance Chimera** (Tiny): 17 pts\n- **Northern Alliance Ice Elemental** (Tiny): 14 pts\n\n### Captains\n\n- **Skadi**: +8 pts\n- **Aelfred**: +5 pts\n\nSkadi can call up icebergs around an enemy ship, which pairs well with the Busse's raking broadsides.\n\n### Fleet upgrades\n\n- **Ice Naiad Ensnarers**: +5 pts\n- **Dwarfen Clan Beer**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Glide, Ice Blast, Ice Kin Assault, Light Oars, Navigator, Oars, Ram, Trapper. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"",
     "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
     "Mantic Games website, \"A Fleeting Faction Focus – Kings of War Armada\"",
-    "Mantic Companion, Armada list builder (Northern Alliance)"
+    "Mantic Companion, Armada list builder (Northern Alliance)",
+    "Armada rulebook (Mantic Games), p. 72"
    ],
    "tag": "Northern fleet",
    "aliases": [
@@ -234,12 +247,14 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The Varangur are the raiders of the north. Survivors tell of dragon-prowed longships appearing off the coast, and of berserkers who burn ports and loot everything in the name of their god, Korgaan. To them the Northern Alliance are pretenders whose softer, Talannar-led ways insult Korgaan, and the two fleets most often clash on the Frozen Sea, a treacherous ocean of drifting ice that has long been the Varangur's hunting ground.\n\n## The fleet\n\nVarangur ships share the northern designs: fast, nimble, more about boarding than guns. Their decks are packed with bloodthirsty warriors. They also carry cannon taken from beaten enemies, each shot cursed by their mystics.\n\n## In Armada\n\nVarangur ships have Retribution: whenever one loses a boarding action, the winners take extra damage straight away, so a long fight tends to go the Varangur's way in the end. Main battle ships can carry Infernal Runes, a short-ranged extra attack each activation that sets the target on fire if it hits.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Reaper's Mask** (Extra Large): 105 pts, limit 1\n- **Varangur Busse** (Extra Large): 95 pts\n- **Varangur Serpent** (Large): 58 pts\n- **Varangur Draakar** (Medium): 36 pts\n- **Varangur Icebreaker** (Medium): 36 pts\n\n### Support Ships\n\n- **Varangur Skeid** (Medium): 14 pts\n- **Varangur Snekkja** (Small): 16 pts\n- **Varangur Karvi Squadron** (Tiny squadron): 8 pts\n\n### Fliers\n\n- **Northern Alliance Chimera** (Tiny): 17 pts\n- **Northern Alliance Ice Elemental** (Tiny): 14 pts\n\n### Captains\n\n- **Var'Kyr Gloamspryte**: +4 pts\n- **Ohthere Bloodhair**: +6 pts\n\nThe Reaper's Mask is the Varangur's own extra large ship; their fliers are the same Chimera and Ice Elemental the Northern Alliance use.\n\n### Fleet upgrades\n\n- **Infernal Runes**: +4 pts\n- **Sons of Korgaan**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Gaze of Korgaan, Ice Blast, Light Oars, Navigator, Oars, Ram, Retribution, Trapper. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "The Varangur are the raiders of the north. Survivors tell of dragon-prowed longships appearing off the coast, and of berserkers who burn ports and loot everything in the name of their god, Korgaan. To them the Northern Alliance are pretenders whose softer, Talannar-led ways insult Korgaan, and the two fleets most often clash on the Frozen Sea, a treacherous ocean of drifting ice that has long been the Varangur's hunting ground.\n\n## The fleet\n\nVarangur ships share the northern designs: fast, nimble, more about boarding than guns. Their decks are packed with bloodthirsty warriors. They also carry cannon taken from beaten enemies, each shot cursed by their mystics.\n\n## In Armada\n\nVarangur ships have Retribution: whenever one loses a boarding action, the winners take extra damage straight away, so a long fight tends to go the Varangur's way in the end. Main battle ships can carry Infernal Runes, a short-ranged extra attack each activation that sets the target on fire if it hits.\n\n## Armada rulebook lore\n\nThe Varangur built icebreaker dragonships long ago and kept fighting through Winter's war, cutting off her retreating forces, which later emboldened Korgaan to send them south. From the Frozen Sea they raid Barica, skirmish with the Northern Alliance and wage war on the Abyssals.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Reaper's Mask** (Extra Large): 105 pts, limit 1\n- **Varangur Busse** (Extra Large): 95 pts\n- **Varangur Serpent** (Large): 58 pts\n- **Varangur Draakar** (Medium): 36 pts\n- **Varangur Icebreaker** (Medium): 36 pts\n\n### Support Ships\n\n- **Varangur Skeid** (Medium): 14 pts\n- **Varangur Snekkja** (Small): 16 pts\n- **Varangur Karvi Squadron** (Tiny squadron): 8 pts\n\n### Fliers\n\n- **Northern Alliance Chimera** (Tiny): 17 pts\n- **Northern Alliance Ice Elemental** (Tiny): 14 pts\n\n### Captains\n\n- **Var'Kyr Gloamspryte**: +4 pts\n- **Ohthere Bloodhair**: +6 pts\n\nThe Reaper's Mask is the Varangur's own extra large ship; their fliers are the same Chimera and Ice Elemental the Northern Alliance use.\n\n### Fleet upgrades\n\n- **Infernal Runes**: +4 pts\n- **Sons of Korgaan**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Gaze of Korgaan, Ice Blast, Light Oars, Navigator, Oars, Ram, Retribution, Trapper. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Armada – Northern Alliance And Varangur – Same Same But Different?\"",
     "Mantic Games website, \"Northern Alliance and Varangur fleet preview\"",
     "Mantic Games website, \"A Fleeting Faction Focus – Kings of War Armada\"",
-    "Mantic Companion, Armada list builder (Varangur)"
+    "Mantic Companion, Armada list builder (Varangur)",
+    "Armada rulebook (Mantic Games), p. 64",
+    "Armada rulebook (Mantic Games), p. 72"
    ],
    "tag": "Northern fleet",
    "aliases": []
@@ -250,11 +265,13 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "Far beneath the seas lies the Trident Realm: three glittering underwater kingdoms ruled by the Neriticans, an aquatic people few land-dwellers understand. They are as changeable as the ocean, gentle in some places and vicious in others.\n\n## Origins\n\nDuring the God War the Dark Smith turned his cruelty on the creatures of the sea, fusing man and beast through dark magic. His brother Kyron, friend to all creatures, rescued what he could, and sent the sea creatures into the deep to escape the curse. Neither of land nor of sea, they hid in fear, not understanding what they had become.\n\n## Masters of the deep\n\nThe Trident Realm sees the whole ocean as its own. In Neritican eyes, any ship that makes it safely home has done so by their leave. Since Halpi's Rift opened, Abyssal incursions have harried them from below while sea battles above grow more common, and the Neriticans now patrol in force and seem to strike at fleets without discrimination. Some scholars suspect the Trident Kings know something the surface peoples do not.\n\nAn attack begins with a swelling sea and crashing waves, then the water seems to boil, and shells the size of islands or tentacled horrors rise from the depths. Facing them feels less like fighting a fleet than fighting the ocean. Land-dwellers rudely call them fishmen.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Bull Leviathan** (Extra Large): 95 pts, limit 1\n- **Trident Realm Leviathan** (Extra Large): 85 pts\n- **Trident Realm Giant Squid** (Large): 62 pts\n- **Gun Turtle** (Medium): 34 pts\n\n### Support Ships\n\n- **Kyr-Angler** (Medium): 20 pts\n- **Knucker Chariot** (Small): 18 pts\n- **Giant Giga** (Tiny): 16 pts\n- **Greater Water Elemental** (Tiny): 12 pts\n- **Wyrm-Drawn Sloop Squadron** (Tiny squadron): 12 pts\n\n### Captains\n\n- **Eckter**: +6 pts\n- **Papacito**: +4 pts\n\nEckter is also a Trident Realm hero in Kings of War, and Mantic's designers modelled the armour plates of the whole fleet on his, the naiads' and the wyrms'.\n\n### Fleet upgrades\n\n- **Armoured Scales**: +2 pts\n- **Naiad Heartpiercers**: +4 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Blinding Beacon, Bull Ram, Ensnaring Nets, Fully Submerge, Giant Claws, Partially Submerged, Ram, Regeneration, Tentacles, The Hunters, Tidal Terror. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "Far beneath the seas lies the Trident Realm: three glittering underwater kingdoms ruled by the Neriticans, an aquatic people few land-dwellers understand. They are as changeable as the ocean, gentle in some places and vicious in others.\n\n## Origins\n\nDuring the God War the Dark Smith turned his cruelty on the creatures of the sea, fusing man and beast through dark magic. His brother Kyron, friend to all creatures, rescued what he could, and sent the sea creatures into the deep to escape the curse. Neither of land nor of sea, they hid in fear, not understanding what they had become.\n\n## Masters of the deep\n\nThe Trident Realm sees the whole ocean as its own. In Neritican eyes, any ship that makes it safely home has done so by their leave. Since Halpi's Rift opened, Abyssal incursions have harried them from below while sea battles above grow more common, and the Neriticans now patrol in force and seem to strike at fleets without discrimination. Some scholars suspect the Trident Kings know something the surface peoples do not.\n\nAn attack begins with a swelling sea and crashing waves, then the water seems to boil, and shells the size of islands or tentacled horrors rise from the depths. Facing them feels less like fighting a fleet than fighting the ocean. Land-dwellers rudely call them fishmen.\n\n## Armada rulebook lore\n\nThe Nereticans of the Trident Realms helped the Green Lady flood the Abyss, and the Wicked Ones have never forgiven them; they fight demons beneath the waves unseen by the land races. The Medu'Syth once attacked Therennia Adar to avenge a slain kraken.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Bull Leviathan** (Extra Large): 95 pts, limit 1\n- **Trident Realm Leviathan** (Extra Large): 85 pts\n- **Trident Realm Giant Squid** (Large): 62 pts\n- **Gun Turtle** (Medium): 34 pts\n\n### Support Ships\n\n- **Kyr-Angler** (Medium): 20 pts\n- **Knucker Chariot** (Small): 18 pts\n- **Giant Giga** (Tiny): 16 pts\n- **Greater Water Elemental** (Tiny): 12 pts\n- **Wyrm-Drawn Sloop Squadron** (Tiny squadron): 12 pts\n\n### Captains\n\n- **Eckter**: +6 pts\n- **Papacito**: +4 pts\n\nEckter is also a Trident Realm hero in Kings of War, and Mantic's designers modelled the armour plates of the whole fleet on his, the naiads' and the wyrms'.\n\n### Fleet upgrades\n\n- **Armoured Scales**: +2 pts\n- **Naiad Heartpiercers**: +4 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Blinding Beacon, Bull Ram, Ensnaring Nets, Fully Submerge, Giant Claws, Partially Submerged, Ram, Regeneration, Tentacles, The Hunters, Tidal Terror. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\"",
     "Mantic Games website, \"What is Armada?\"",
-    "Mantic Companion, Armada list builder (Trident Realm)"
+    "Mantic Companion, Armada list builder (Trident Realm)",
+    "Armada rulebook (Mantic Games), p. 58",
+    "Armada rulebook (Mantic Games), pp. 70-71"
    ],
    "tag": "Seas of Dread fleet",
    "aliases": [
@@ -287,11 +304,12 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "For thousands of years the Grand Republic of Primovantor was the greatest human realm, ruling a third of the known world. It lived through the God War and the Age of Ice, but Winter's flood created the Infant Sea, drowned much of its land and left its capital in ruins. After the last High Consul died the Republic broke into warring states. Basilea in the east kept the most of its old glory; the rest became the Kingdoms of Men.\n\nWest of the Infant Sea lie the Successor Kingdoms, a patchwork of very different states that range from a single walled city to lands a hundred miles across. Valentica is the largest and most stable, and the only one with a real claim to be a kingdom. They trade a lot with the dwarfs and have learned to make simple gunpowder weapons. North of the Dragon Teeth Mountains are the Young Kingdoms on the Ardovikian Plain: new states with little tradition, mostly ruled by men but a few by elves, dwarfs and, it is said, vampires. Life there is so fluid that a peasant has been known to become king and found a dynasty.\n\nThe kingdoms are rarely united and are surrounded by enemies: Basilea wants to bring them under its gods and has already taken land near them, orc hordes roam, necromancers try to carve out realms, the Varangur raid from the north and goblins strike from hiding.\n\n## In Armada\n\nThe Kingdoms of Men fleet pack gives the many human kingdoms their own fleet: 16 ship cards and 7 tokens covering everything from tyrannical pirates to smugglers and merchant escorts. There is no boxed ship range in the web store; Mantic sells the ship models as 3D print files in the Mantic Vault. In the Mantic Companion list builder the fleet has six ships, two Beta fliers (a Gryphon and an Air Balloon) and two captains of its own, Captain Kraiga and Dead-eye McHardy.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **The Royal Vanquisher** (Extra Large): 90 pts, limit 1\n- **Kingdoms of Men Conqueror** (Extra Large): 90 pts\n- **Kingdoms of Men War Monger** (Large): 62 pts\n- **Kingdoms of Men Instigator** (Medium): 30 pts\n\n### Support Ships\n\n- **Kingdoms of Men Frigate** (Medium): 16 pts\n- **Kingdoms of Men Brig** (Small): 12 pts\n- **Kingdoms of Men Gunboat Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Kingdoms of Men Gryphon** (Tiny): 12 pts\n- **Kingdoms of Men Air Balloon** (Tiny): 11 pts\n\n### Captains\n\n- **Captain Kraiga**: +2 pts\n- **Dead-eye McHardy**: +8 pts\n\n### Fleet upgrades\n\n- **Motley Crew**: +0 pts\n- **War Wizard**: +5 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Solid Command, Spotter, Squadron Carrier. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "For thousands of years the Grand Republic of Primovantor was the greatest human realm, ruling a third of the known world. It lived through the God War and the Age of Ice, but Winter's flood created the Infant Sea, drowned much of its land and left its capital in ruins. After the last High Consul died the Republic broke into warring states. Basilea in the east kept the most of its old glory; the rest became the Kingdoms of Men.\n\nWest of the Infant Sea lie the Successor Kingdoms, a patchwork of very different states that range from a single walled city to lands a hundred miles across. Valentica is the largest and most stable, and the only one with a real claim to be a kingdom. They trade a lot with the dwarfs and have learned to make simple gunpowder weapons. North of the Dragon Teeth Mountains are the Young Kingdoms on the Ardovikian Plain: new states with little tradition, mostly ruled by men but a few by elves, dwarfs and, it is said, vampires. Life there is so fluid that a peasant has been known to become king and found a dynasty.\n\nThe kingdoms are rarely united and are surrounded by enemies: Basilea wants to bring them under its gods and has already taken land near them, orc hordes roam, necromancers try to carve out realms, the Varangur raid from the north and goblins strike from hiding.\n\n## In Armada\n\nThe Kingdoms of Men fleet pack gives the many human kingdoms their own fleet: 16 ship cards and 7 tokens covering everything from tyrannical pirates to smugglers and merchant escorts. There is no boxed ship range in the web store; Mantic sells the ship models as 3D print files in the Mantic Vault. In the Mantic Companion list builder the fleet has six ships, two Beta fliers (a Gryphon and an Air Balloon) and two captains of its own, Captain Kraiga and Dead-eye McHardy.\n\n## Armada rulebook lore\n\nOf the new Kingdoms of Men, Valentica and Geneza are trying to become naval powers in the Infant Sea, slowed by their own politics and by pirates and smugglers from their own coasts. Geneza builds Conqueror-class ships of the line.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **The Royal Vanquisher** (Extra Large): 90 pts, limit 1\n- **Kingdoms of Men Conqueror** (Extra Large): 90 pts\n- **Kingdoms of Men War Monger** (Large): 62 pts\n- **Kingdoms of Men Instigator** (Medium): 30 pts\n\n### Support Ships\n\n- **Kingdoms of Men Frigate** (Medium): 16 pts\n- **Kingdoms of Men Brig** (Small): 12 pts\n- **Kingdoms of Men Gunboat Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Kingdoms of Men Gryphon** (Tiny): 12 pts\n- **Kingdoms of Men Air Balloon** (Tiny): 11 pts\n\n### Captains\n\n- **Captain Kraiga**: +2 pts\n- **Dead-eye McHardy**: +8 pts\n\n### Fleet upgrades\n\n- **Motley Crew**: +0 pts\n- **War Wizard**: +5 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Solid Command, Spotter, Squadron Carrier. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Kingdoms of Men\"",
     "Mantic Games web store, \"Armada: Kingdoms of Men Fleet Pack\"",
-    "Mantic Companion, Armada list builder (Kingdoms of Men)"
+    "Mantic Companion, Armada list builder (Kingdoms of Men)",
+    "Armada rulebook (Mantic Games), pp. 67-68"
    ],
    "tag": "Human kingdoms' fleet",
    "aliases": [
@@ -306,10 +324,11 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The Forces of the Abyss are the demonic villains of Kings of War, brought to Armada as a digital fleet in the Mantic Vault, Mantic's 3D printing library, with rules in the Mantic Companion. Their ships were designed to carry the army's themes of fire and demons onto the water, starting from concept art and refined into printable models.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Abyssal Hellhound** (Large): 70 pts, limit 1\n- **Archfiend Throne Ship** (Extra Large): 95 pts\n- **Abyssal Berserker** (Large): 62 pts\n- **Abyssal Guard** (Medium): 32 pts\n\n### Support Ships\n\n- **Tortured Souls** (Medium): 20 pts\n- **Abyssal Flamebearer** (Small): 22 pts\n- **Nagarri Serpent** (Tiny): 16 pts\n\n### Fliers\n\n- **Well of Souls** (Tiny): 16 pts\n- **Gargoyle Swarm** (Tiny): 12 pts\n\n### Captains\n\n- **Kai'Bu'Ta'Slek, Abyssal Seductress**: +6 pts\n- **The Avatar of Ariagful**: +8 pts\n\n### Fleet upgrades\n\n- **Sacrificial Imps**: +2 pts\n- **Hellequin Blood-Masque**: +5 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Abyssal Hellfire, Abyssal Regeneration, Acolytes of Ariagful, Ancient Evil, Bow to Me, Denizens of the Sixth Circle, Oars, Oathbound Terrors, Ram, Reconstructing Wards, Red Mist. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "The Forces of the Abyss are the demonic villains of Kings of War, brought to Armada as a digital fleet in the Mantic Vault, Mantic's 3D printing library, with rules in the Mantic Companion. Their ships were designed to carry the army's themes of fire and demons onto the water, starting from concept art and refined into printable models.\n\n## Armada rulebook lore\n\nAbyssal fleets are thought to be warships washed into the Abyss by the flood, or lost at the end of the war with Winter, fused with their crews into demonic things. They burst up from the depths like sea monsters before unfurling sail and firing brimstone.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Abyssal Hellhound** (Large): 70 pts, limit 1\n- **Archfiend Throne Ship** (Extra Large): 95 pts\n- **Abyssal Berserker** (Large): 62 pts\n- **Abyssal Guard** (Medium): 32 pts\n\n### Support Ships\n\n- **Tortured Souls** (Medium): 20 pts\n- **Abyssal Flamebearer** (Small): 22 pts\n- **Nagarri Serpent** (Tiny): 16 pts\n\n### Fliers\n\n- **Well of Souls** (Tiny): 16 pts\n- **Gargoyle Swarm** (Tiny): 12 pts\n\n### Captains\n\n- **Kai'Bu'Ta'Slek, Abyssal Seductress**: +6 pts\n- **The Avatar of Ariagful**: +8 pts\n\n### Fleet upgrades\n\n- **Sacrificial Imps**: +2 pts\n- **Hellequin Blood-Masque**: +5 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Abyssal Hellfire, Abyssal Regeneration, Acolytes of Ariagful, Ancient Evil, Bow to Me, Denizens of the Sixth Circle, Oars, Oathbound Terrors, Ram, Reconstructing Wards, Red Mist. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Forces of the Abyss – Coming to Armada!\"",
-    "Mantic Companion, Armada list builder (Forces of the Abyss)"
+    "Mantic Companion, Armada list builder (Forces of the Abyss)",
+    "Armada rulebook (Mantic Games), p. 71"
    ],
    "tag": "Digital fleet",
    "aliases": []
@@ -436,11 +455,12 @@
    "kind": "place",
    "ew": null,
    "dz": null,
-   "text": "A sea that the Twilight Kin terrorise at night and where the Empire of Dust has so far been contained. Treaties with Basilea now let the Free Dwarfs' ironclads sail it too, to Golloch's fury.",
+   "text": "A sea that the Twilight Kin terrorise at night and where the Empire of Dust has so far been contained. Treaties with Basilea now let the Free Dwarfs' ironclads sail it too, to Golloch's fury.\n\n## Armada rulebook lore\n\nBorn of the Great Flood, the Infant Sea joins the Golden Horn, the Mouth of Leith and the Ophidian twin cities Hokh-oul and Hokh-tar, and has become the richest and most fought-over water in Mantica.",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\"",
     "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
-    "Mantic Games website, \"What is Armada?\""
+    "Mantic Games website, \"What is Armada?\"",
+    "Armada rulebook (Mantic Games), p. 65"
    ],
    "tag": "",
    "aliases": [
@@ -453,9 +473,11 @@
    "kind": "place",
    "ew": null,
    "dz": null,
-   "text": "The passage out of the Infant Sea towards Upper Mantica. Salamanders and Imperial Dwarfs have stopped every Empire of Dust attempt to force it.",
+   "text": "The passage out of the Infant Sea towards Upper Mantica. Salamanders and Imperial Dwarfs have stopped every Empire of Dust attempt to force it.\n\n## Armada rulebook lore\n\nGhost ships haunt the Straits, and the salamanders, with help from the Imperial Dwarfs, have so far stopped every Empire of Dust attempt to pass them into Upper Mantica.",
    "src": [
-    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\""
+    "Mantic Games website, \"Armada Fleet Focus: Empire of Dust\"",
+    "Armada rulebook (Mantic Games), p. 67",
+    "Armada rulebook (Mantic Games), p. 86"
    ],
    "tag": "",
    "aliases": [
@@ -515,13 +537,16 @@
    "kind": "place",
    "ew": null,
    "dz": null,
-   "text": "The elven homeland whose groves are the shipyards of the elf navy. Its sacred tree, the moonwillow, gives the Leafblade ships their shape.",
+   "text": "The elven homeland whose groves are the shipyards of the elf navy. Its sacred tree, the moonwillow, gives the Leafblade ships their shape.\n\n## Armada rulebook lore\n\nValandor raised its great walls against the Great Flood, and it is now usually called Walldeep. The Adaren Sea Guard became the Therennian Sea Guard, protectors of the city. Valandor's body lies atop the Tower of Walldeep. The Nereticans of Medu'Syth once broke into its outer defences.",
    "src": [
-    "Mantic Games website, \"Thursday Fluff – Armada – The Elves\""
+    "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
+    "Armada rulebook (Mantic Games), pp. 64-65",
+    "Armada rulebook (Mantic Games), p. 70"
    ],
    "tag": "",
    "aliases": [
-    "Therennia Adar"
+    "Therennia Adar",
+    "Walldeep"
    ]
   },
   {
@@ -637,10 +662,12 @@
    "kind": "person",
    "ew": null,
    "dz": null,
-   "text": "Ruler of the dwarf empire whose fleets were once the only true dwarf navy. The Free Dwarfs' growing sea power, and their treaties with Basilea, enrage him.\n\n## From the Armada rulebook\n\nGolloch's dwarfs drove orcs out of the foothills of Abkhazla. Golloch did not care that they took to piracy instead, as long as they kept away from his holds.",
+   "text": "Ruler of the dwarf empire whose fleets were once the only true dwarf navy. The Free Dwarfs' growing sea power, and their treaties with Basilea, enrage him.\n\n## From the Armada rulebook\n\nGolloch's dwarfs drove orcs out of the foothills of Abkhazla. Golloch did not care that they took to piracy instead, as long as they kept away from his holds.\n\n## Armada rulebook lore\n\nGolloch besieged the Golden Horn but was driven off when the Basilean fleet cut his supply lines and shelled his army. When a dwarf Hunter found one of the Boons of the Gods, he secretly ordered his Warsmiths to find the rest.",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
-    "Armada rulebook (Mantic Games), p. 3"
+    "Armada rulebook (Mantic Games), p. 3",
+    "Armada rulebook (Mantic Games), p. 66",
+    "Armada rulebook (Mantic Games), pp. 68-69"
    ],
    "tag": "",
    "aliases": [
@@ -702,10 +729,11 @@
    "kind": "person",
    "ew": null,
    "dz": null,
-   "text": "The Green Lady is the Celestian who tried to stay whole when the Fenulian Mirror shattered. She bound herself to the spirits of trees and earth, then merged with both halves of another Celestian, Liliana, to become a threefold being, part Shining, part Wicked and part Celestian. She seeks balance: when evil rises her Shining side leads the forces of nature against it, and when good grows too strong her Wicked side turns on the noble races. She cannot see into cities or the Abyss, so she relies on the Druids. Her favourite avatar lives in the Forest of Galahir.\n\nAt sea, the crews of the elven Leafblade ships swear their oaths to her, sharing a bond with the Fey, and elf ships can carry the Green Lady's Blessing.",
+   "text": "The Green Lady is the Celestian who tried to stay whole when the Fenulian Mirror shattered. She bound herself to the spirits of trees and earth, then merged with both halves of another Celestian, Liliana, to become a threefold being, part Shining, part Wicked and part Celestian. She seeks balance: when evil rises her Shining side leads the forces of nature against it, and when good grows too strong her Wicked side turns on the noble races. She cannot see into cities or the Abyss, so she relies on the Druids. Her favourite avatar lives in the Forest of Galahir.\n\nAt sea, the crews of the elven Leafblade ships swear their oaths to her, sharing a bond with the Fey, and elf ships can carry the Green Lady's Blessing.\n\n## Armada rulebook lore\n\nTwelve hundred years after Winter, the Green Lady, nearly spent, channelled her power through the Thuul Arch-Mythicans to flood the Abyss and stop the Wicked Ones' great offensive.",
    "src": [
     "Mantic Games website, \"Thursday Fluff – Armada – The Elves\"",
-    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Forces of Nature\""
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Forces of Nature\"",
+    "Armada rulebook (Mantic Games), p. 71"
    ],
    "tag": "",
    "aliases": [
@@ -718,9 +746,10 @@
    "kind": "event",
    "ew": null,
    "dz": null,
-   "text": "An ancient war of the gods. In it the Dark Smith twisted the beasts of the world, creating among others the sea peoples that became the Trident Realm.",
+   "text": "An ancient war of the gods. In it the Dark Smith twisted the beasts of the world, creating among others the sea peoples that became the Trident Realm.\n\n## Armada rulebook lore\n\nAt sea the God War wrecked whole fleets. Legends tell of dwarf ships evacuating cities, demon-crewed warships capsized by the Nereticans, and a Primovantan fleet fighting on into a maelstrom. It ended when Domivar used the Black Axe to create the Abyss.",
    "src": [
-    "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\""
+    "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\"",
+    "Armada rulebook (Mantic Games), p. 59"
    ],
    "tag": "",
    "aliases": [
@@ -749,10 +778,11 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A Basilean warship class built for breaking the enemy line, the tactic the Basileans invented.\n\nThe Dictator is the largest and most powerful kind of ship in any human navy, and very rare. It has four masts but is heavy and slow; its inverted bow, copied from Ophidian river ships, protects it from raking fire and helps it through rough water. Commanders signal the fleet from towers on its high aftcastle. With three and a half gun decks it fires broadsides of more than 30 cannon in a rolling sequence, and its crews are among the most disciplined in the fleet. The kit also builds the named ship Hegemon's Fury.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A Basilean warship class built for breaking the enemy line, the tactic the Basileans invented.\n\nThe Dictator is the largest and most powerful kind of ship in any human navy, and very rare. It has four masts but is heavy and slow; its inverted bow, copied from Ophidian river ships, protects it from raking fire and helps it through rough water. Commanders signal the fleet from towers on its high aftcastle. With three and a half gun decks it fires broadsides of more than 30 cannon in a rolling sequence, and its crews are among the most disciplined in the fleet. The kit also builds the named ship Hegemon's Fury.\n\n## Armada rulebook lore\n\nThe rulebook adds that a Dictator's three and a half gun decks can bring up to 100 cannon to bear in a broadside, and that when the smoke clears few foes are not driftwood.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
-    "Mantic Companion, Armada list builder (Basileans)"
+    "Mantic Companion, Armada list builder (Basileans)",
+    "Armada rulebook (Mantic Games), p. 76"
    ],
    "tag": "",
    "aliases": [
@@ -797,10 +827,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The largest dwarf ironclad: a smoke-belching, paddle-driven floating fortress and the life's work of its Warsmith commander.\n\nA Dreadnought is a clan hold afloat, home to engineers, gunners and apprentice Warsmiths with their families and belongings. It can stay at sea for months, resupplied by smaller ships, repaired by its own crew and ready for any war. In battle it steams straight at the enemy line while shot rings off its armour and its turrets turn on the foe; the first ones were mistaken for sea monsters.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "The largest dwarf ironclad: a smoke-belching, paddle-driven floating fortress and the life's work of its Warsmith commander.\n\nA Dreadnought is a clan hold afloat, home to engineers, gunners and apprentice Warsmiths with their families and belongings. It can stay at sea for months, resupplied by smaller ships, repaired by its own crew and ready for any war. In battle it steams straight at the enemy line while shot rings off its armour and its turrets turn on the foe; the first ones were mistaken for sea monsters.\n\n## Armada rulebook lore\n\nThe rulebook adds that Imperial Dwarfs have built Dreadnoughts at Dolgarth since retaking it, to rule the Infant Sea.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
-    "Mantic Companion, Armada list builder (Dwarfs)"
+    "Mantic Companion, Armada list builder (Dwarfs)",
+    "Armada rulebook (Mantic Games), p. 72",
+    "Armada rulebook (Mantic Games), p. 90"
    ],
    "tag": "",
    "aliases": [
@@ -1045,12 +1077,13 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A fast sailing ship named for its curved, blade-like shape, after the khopesh sword. Its job is to tangle up enemy ships and hold them until the War Galleys can come up in support. A cohort of Revenants, the elite troops of the Empire of Dust, stands on deck, and once the ships meet the Khopeshii's prow becomes a boarding ramp for them to storm across.\n\nUnlike the rest of the fleet it is happy to stay grappled, and the Companion gives it Grappling Hooks for free. It came in both the starter and booster fleets.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A fast sailing ship named for its curved, blade-like shape, after the khopesh sword. Its job is to tangle up enemy ships and hold them until the War Galleys can come up in support. A cohort of Revenants, the elite troops of the Empire of Dust, stands on deck, and once the ships meet the Khopeshii's prow becomes a boarding ramp for them to storm across.\n\nUnlike the rest of the fleet it is happy to stay grappled, and the Companion gives it Grappling Hooks for free. It came in both the starter and booster fleets.\n\n## Armada rulebook lore\n\nNamed for their blade-like outline, Khopeshii tie up enemy ships until the war galleys arrive. A cohort of Revenants waits on deck, and the prow drops as a boarding ramp.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Empire of Dust Khopeshii\"",
     "Mantic Games website, \"Kings of War Armada: Faction Guide!\"",
     "Mantic Games web store, \"Empire of Dust Booster Fleet (DSICONTINUED)\"",
-    "Mantic Companion, Armada list builder (Empire of Dust)"
+    "Mantic Companion, Armada list builder (Empire of Dust)",
+    "Armada rulebook (Mantic Games), p. 87"
    ],
    "tag": "Empire of Dust",
    "aliases": [],
@@ -1504,11 +1537,13 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A famous named Dictator-class warship of the Basilean navy. Basilean crews take solemn pride in ship names such as Wrath of Domivar, Kolosu's Glory and Hegemon's Fury, and would rather fight to the last sailor than give such a ship up. The Dictator kit includes the parts and ship card for it.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A famous named Dictator-class warship of the Basilean navy. Basilean crews take solemn pride in ship names such as Wrath of Domivar, Kolosu's Glory and Hegemon's Fury, and would rather fight to the last sailor than give such a ship up. The Dictator kit includes the parts and ship card for it.\n\n## Armada rulebook lore\n\nFlagship of Orman Akaon, High Admiral of the Brothermark, who has won more battles from its deck than any other Basilean commander.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
     "Mantic Games web store, \"Basilean Dictator DISCONTINUED\"",
-    "Mantic Companion, Armada list builder (Basileans)"
+    "Mantic Companion, Armada list builder (Basileans)",
+    "Armada rulebook (Mantic Games), p. 68",
+    "Armada rulebook (Mantic Games), p. 76"
    ],
    "tag": "Basileans",
    "aliases": [
@@ -1555,12 +1590,13 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The warship of the Sisterhood: less a floating temple than a floating convent. Huge brass pipes in its aft chapels play hymns that drive everyone nearby to greater deeds. The Sisters are fine sailors and feared marines, armed with flails, glaives and bows, so an Abbess will often board an enemy rather than trade broadsides. Sometimes whole Sisterhood fleets of Abbess and Gur Panther ships sail to war on their own.\n\nOne experienced player picks the Abbess as the best ship in the Basilean navy: fast, tough, nimble thanks to its red turn template, and cheap for a large ship.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "The warship of the Sisterhood: less a floating temple than a floating convent. Huge brass pipes in its aft chapels play hymns that drive everyone nearby to greater deeds. The Sisters are fine sailors and feared marines, armed with flails, glaives and bows, so an Abbess will often board an enemy rather than trade broadsides. Sometimes whole Sisterhood fleets of Abbess and Gur Panther ships sail to war on their own.\n\nOne experienced player picks the Abbess as the best ship in the Basilean navy: fast, tough, nimble thanks to its red turn template, and cheap for a large ship.\n\n## Armada rulebook lore\n\nAbbess-class ships are floating convents of the Sisterhood. Huge brass pipes in their aft chapels fill the air with sacred music. The sisters are fine sailors and feared marines with flails, glaives and bows, and an Abbess often boards rather than trading broadsides. Whole Orders of the Sisterhood sometimes go to war alone with fleets of Abbess-class ships and Gur Panthers.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
     "Mantic Games web store, \"Basilean Abbess\"",
     "Mantic Games website, \"Top Ten Ships No Captain Should Leave Port Without – Mantic Monday – Armada\"",
-    "Mantic Companion, Armada list builder (Basileans)"
+    "Mantic Companion, Armada list builder (Basileans)",
+    "Armada rulebook (Mantic Games), p. 77"
    ],
    "tag": "Basileans",
    "aliases": [
@@ -1605,11 +1641,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A swift, twin-masted ship named after the winged Elohi. A blue flame burns in a beacon on its prow for as long as Elohi fight with the fleet, and only goes out when the last of them falls. Some Elohi ships are doubly blessed: their gold fittings hum with the power of the aegis and turn aside cannonballs and even spells.\n\nThe Elohi frigate is the subject of the Armada novel Pious.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A swift, twin-masted ship named after the winged Elohi. A blue flame burns in a beacon on its prow for as long as Elohi fight with the fleet, and only goes out when the last of them falls. Some Elohi ships are doubly blessed: their gold fittings hum with the power of the aegis and turn aside cannonballs and even spells.\n\nThe Elohi frigate is the subject of the Armada novel Pious.\n\n## Armada rulebook lore\n\nElohi-class ships are swift two-masted warships with a heavenly beacon on the prow whose blue flame burns as long as the Elohi fight with the fleet. Some are doubly blessed, their golden fittings humming with an aegis that turns aside cannonballs and even spells.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
     "Mantic Games web store, \"Basilean Elohi (DISCONTINUED)\"",
-    "Mantic Companion, Armada list builder (Basileans)"
+    "Mantic Companion, Armada list builder (Basileans)",
+    "Armada rulebook (Mantic Games), p. 77"
    ],
    "tag": "Basileans",
    "aliases": [
@@ -1652,11 +1689,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A fast Sisterhood ship, between a frigate and a brig in size. Like the big cats it is named after, it harries larger prey with hit-and-run attacks until an Abbess can come alongside, fire a crippling broadside and send its Sisters across.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A fast Sisterhood ship, between a frigate and a brig in size. Like the big cats it is named after, it harries larger prey with hit-and-run attacks until an Abbess can come alongside, fire a crippling broadside and send its Sisters across.\n\n## Armada rulebook lore\n\nBetween a frigate and a brig in size, the Gur Panther is a fast Sisterhood design that ties up enemy ships with hit-and-run attacks until an Abbess-class ship can come alongside, fire a broadside and board.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Basilean Gur Panther (DISCONTINUED)\"",
     "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
-    "Mantic Companion, Armada list builder (Basileans)"
+    "Mantic Companion, Armada list builder (Basileans)",
+    "Armada rulebook (Mantic Games), p. 78"
    ],
    "tag": "Basileans",
    "aliases": [
@@ -1694,11 +1732,13 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A small merchant ship refitted to carry a large forward-firing mortar, cheap and quick to convert. Gunbrigs mainly lob explosive shells over coastal forts, but the mortars also trouble large warships. During Golloch's siege of the Golden Horn, Gunbrigs pounded the dwarfs, and the dwarf Thunderer was built as the answer.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A small merchant ship refitted to carry a large forward-firing mortar, cheap and quick to convert. Gunbrigs mainly lob explosive shells over coastal forts, but the mortars also trouble large warships. During Golloch's siege of the Golden Horn, Gunbrigs pounded the dwarfs, and the dwarf Thunderer was built as the answer.\n\n## Armada rulebook lore\n\nGunbrigs are cheap conversions of small merchant ships with a big mortar fixed facing forward, mainly for lobbing shells over coastal forts; inaccurate, but feared by even the toughest crews. Gunbrigs shelled Golloch's army at the siege of the Golden Horn, which led the dwarfs to build the Thunderer.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Basilean Gunbrig (DISCONTINUED)\"",
     "Mantic Games web store, \"Dwarf Thunderer\"",
-    "Mantic Companion, Armada list builder (Basileans)"
+    "Mantic Companion, Armada list builder (Basileans)",
+    "Armada rulebook (Mantic Games), p. 78",
+    "Armada rulebook (Mantic Games), p. 92"
    ],
    "tag": "Basileans",
    "aliases": [
@@ -1738,10 +1778,11 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "Small lateen-rigged ships with a single gun deck and narrow hulls. Sloops mostly guard the great port of the Golden Horn and hunt pirates along the Hegemony's coasts. With a larger fleet they scout and escort. In Armada a squadron counts as one support ship.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "Small lateen-rigged ships with a single gun deck and narrow hulls. Sloops mostly guard the great port of the Golden Horn and hunt pirates along the Hegemony's coasts. With a larger fleet they scout and escort. In Armada a squadron counts as one support ship.\n\n## Armada rulebook lore\n\nSmall lateen-sailed ships with one gun deck, mostly guarding the Golden Horn and hunting pirates along the coast; with a fleet they scout and escort.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Basilean Sloop Squadrons\"",
-    "Mantic Companion, Armada list builder (Basileans)"
+    "Mantic Companion, Armada list builder (Basileans)",
+    "Armada rulebook (Mantic Games), p. 78"
    ],
    "tag": "Basileans",
    "aliases": [
@@ -1849,11 +1890,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A unique named dwarf ironclad built from the RuneAxe kit (the kit instructions cover both). Unlike the RuneAxe it carries the Privateer rule, and only one may join a fleet.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A unique named dwarf ironclad built from the RuneAxe kit (the kit instructions cover both). Unlike the RuneAxe it carries the Privateer rule, and only one may join a fleet.\n\n## Armada rulebook lore\n\nThe rulebook tells its story: it was commanded by Jalgin Saltbeard to guard the dwarf chainway against orc raiders, and after the Abyssal Dwarfs cut the chainway it became his privateer ship, feared across every ocean.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Dwarf Starter Fleet\"",
     "Mantic Games web store, \"Dwarf RuneAxe\"",
-    "Mantic Companion, Armada list builder (Dwarfs)"
+    "Mantic Companion, Armada list builder (Dwarfs)",
+    "Armada rulebook (Mantic Games), p. 72"
    ],
    "tag": "Dwarfs",
    "aliases": [
@@ -1899,11 +1941,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The backbone of the dwarf fleet and its most standard design, simple enough for a newly promoted Warsmith to build and command. Inexperienced captains often mistake one for a frigate and regret it. It has few guns, but their rate of fire and the accuracy of its broadside sponsons let it match larger ships, and its enclosed, rune-sealed gun decks make it hard to board.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "The backbone of the dwarf fleet and its most standard design, simple enough for a newly promoted Warsmith to build and command. Inexperienced captains often mistake one for a frigate and regret it. It has few guns, but their rate of fire and the accuracy of its broadside sponsons let it match larger ships, and its enclosed, rune-sealed gun decks make it hard to board.\n\n## Armada rulebook lore\n\nThe standard dwarf battle ship, often mistaken for a frigate by captains who then regret it. It is the easiest ironclad for a newly promoted Warsmith to build and command. Its few guns fire fast and accurately from broadside sponsons, and fully enclosed gun decks behind rune-sealed hatches make it hard to board.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
     "Mantic Games web store, \"Dwarf GrimmStone\"",
-    "Mantic Companion, Armada list builder (Dwarfs)"
+    "Mantic Companion, Armada list builder (Dwarfs)",
+    "Armada rulebook (Mantic Games), p. 91"
    ],
    "tag": "Dwarfs",
    "aliases": [
@@ -1949,11 +1992,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A boarding ship built on the GrimmStone hull, trading the upper gun deck for huge grapple launchers and room for more crew. It steams into the enemy, grapples it close, then drops ramps that look like gunport covers. Ironwatch Marines, the dwarfs' elite boarders, pour out of an armoured compartment, clear the deck with rifle fire and finish the job with axes.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A boarding ship built on the GrimmStone hull, trading the upper gun deck for huge grapple launchers and room for more crew. It steams into the enemy, grapples it close, then drops ramps that look like gunport covers. Ironwatch Marines, the dwarfs' elite boarders, pour out of an armoured compartment, clear the deck with rifle fire and finish the job with axes.\n\n## Armada rulebook lore\n\nA RuneAxe is a GrimmStone hull that trades guns for crew space, with grapple launchers instead of the upper gun deck. It steams in, grapples through hulls and masts, drops boarding ramps disguised as gunport shields, and sends in Ironwatch Marines who clear the deck with rifles before closing with axes.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
     "Mantic Games web store, \"Dwarf RuneAxe\"",
-    "Mantic Companion, Armada list builder (Dwarfs)"
+    "Mantic Companion, Armada list builder (Dwarfs)",
+    "Armada rulebook (Mantic Games), p. 91"
    ],
    "tag": "Dwarfs",
    "aliases": [
@@ -2002,10 +2046,11 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "One of the most feared ships of its size, because it plays on every sailor's worst fear: fire. Most of its upper deck is a giant flame belcher, with the fuel held below in triple-armoured tanks.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "One of the most feared ships of its size, because it plays on every sailor's worst fear: fire. Most of its upper deck is a giant flame belcher, with the fuel held below in triple-armoured tanks.\n\n## Armada rulebook lore\n\nFirst named Fulgria's Fury, the Fury carries a giant flame belcher on its upper deck and fuel in triple-armoured tanks below. It sprays the target with oil and then lights it, so even the sea around burns. It is the bane of wooden ships and works against ironclads too.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Dwarf Fury\"",
-    "Mantic Companion, Armada list builder (Dwarfs)"
+    "Mantic Companion, Armada list builder (Dwarfs)",
+    "Armada rulebook (Mantic Games), p. 92"
    ],
    "tag": "Dwarfs",
    "aliases": [
@@ -2051,10 +2096,11 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The dwarf answer to the Basilean Gunbrig, and about as close as dwarfs come to admitting a mistake. During Golloch's siege of the Golden Horn, Gunbrigs shelled the dwarfs and they had nothing to reply with. Warsmiths took the human design, improved it and produced the Thunderer, which carries a large mortar at the bow.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "The dwarf answer to the Basilean Gunbrig, and about as close as dwarfs come to admitting a mistake. During Golloch's siege of the Golden Horn, Gunbrigs shelled the dwarfs and they had nothing to reply with. Warsmiths took the human design, improved it and produced the Thunderer, which carries a large mortar at the bow.\n\n## Armada rulebook lore\n\nThe dwarfs' answer to the Basilean Gunbrigs that shelled them at the siege of the Golden Horn, as close to admitting a failure as dwarfs come. Gears, tray latches and rotating crank locks make its mortar the most accurate at sea.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Dwarf Thunderer\"",
-    "Mantic Companion, Armada list builder (Dwarfs)"
+    "Mantic Companion, Armada list builder (Dwarfs)",
+    "Armada rulebook (Mantic Games), p. 92"
    ],
    "tag": "Dwarfs",
    "aliases": [
@@ -2097,10 +2143,11 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The lightest and fastest dwarf ship, named for coastal patrols that chase down pirates and raiders. Without heavy guns it is only a nuisance to battleships, so in battle it more often carries urgent messages and cargo between larger ships, where its speed and armour make it a very safe courier.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "The lightest and fastest dwarf ship, named for coastal patrols that chase down pirates and raiders. Without heavy guns it is only a nuisance to battleships, so in battle it more often carries urgent messages and cargo between larger ships, where its speed and armour make it a very safe courier.\n\n## Armada rulebook lore\n\nThe lightest, fastest dwarf ship, named for hunting pirates and raiders along the coast. In battle it more often carries urgent messages and cargo between bigger ships, where its speed and armour make a safe relay.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Dwarf Hunter\"",
-    "Mantic Companion, Armada list builder (Dwarfs)"
+    "Mantic Companion, Armada list builder (Dwarfs)",
+    "Armada rulebook (Mantic Games), p. 92"
    ],
    "tag": "Dwarfs",
    "aliases": [
@@ -2543,12 +2590,14 @@
     "Ogres",
     "Ogre"
    ],
-   "text": "Nobody knows where the ogres came from, and the ogres themselves do not care. Their size and strength recall the orcs, but their speech and culture are as sophisticated as any of the noble races. They keep their history in spoken stories rather than books, and value what is useful now, such as how to fight, hunt or find work, over old legends or the doings of gods. If they believe in any god, they keep it to themselves.\n\n## The steppe tribes\n\nOgres live in tribes on the frozen Mammoth Steppe, from small family groups to hordes of several hundred. They have no cities, no capital and no overall leader. Tribes wander the plains on their own paths, meeting rarely except at their yearly gathering, called the Thing. Day to day they are calm, family-minded and slow to anger, and they only fight each other for pay or for sport.\n\n## Mercenaries\n\nOgres are the mercenary race of every civilised land. They will listen to any side and fight for whoever pays, including orcs, Abyssal Dwarfs and even the Abyss, and may face last week's employer next week. Their captains often speak dozens of languages, from the musical tongue of Therennia Adar to the blunt speech of Golloch's dwarfs, and they seem to have a born feel for tactics. In battle they swing two-handed weapons a man could barely lift, and some carry crossbows or cannon the size of artillery, built for them by dwarf craftsmen.\n\nThe Northern Alliance hires ogre mercenaries, who helped defend the building of Chill. In Armada, every fleet can take Ogre Mercenaries as a ship upgrade.\n\n## From the Armada rulebook\n\nOgre mercenaries are a hidden weapon at sea. Krugagark's Krushers, hired by a merchant captain for double pay, burst from the hold and killed a whole Twilight Kin boarding force.",
+   "text": "Nobody knows where the ogres came from, and the ogres themselves do not care. Their size and strength recall the orcs, but their speech and culture are as sophisticated as any of the noble races. They keep their history in spoken stories rather than books, and value what is useful now, such as how to fight, hunt or find work, over old legends or the doings of gods. If they believe in any god, they keep it to themselves.\n\n## The steppe tribes\n\nOgres live in tribes on the frozen Mammoth Steppe, from small family groups to hordes of several hundred. They have no cities, no capital and no overall leader. Tribes wander the plains on their own paths, meeting rarely except at their yearly gathering, called the Thing. Day to day they are calm, family-minded and slow to anger, and they only fight each other for pay or for sport.\n\n## Mercenaries\n\nOgres are the mercenary race of every civilised land. They will listen to any side and fight for whoever pays, including orcs, Abyssal Dwarfs and even the Abyss, and may face last week's employer next week. Their captains often speak dozens of languages, from the musical tongue of Therennia Adar to the blunt speech of Golloch's dwarfs, and they seem to have a born feel for tactics. In battle they swing two-handed weapons a man could barely lift, and some carry crossbows or cannon the size of artillery, built for them by dwarf craftsmen.\n\nThe Northern Alliance hires ogre mercenaries, who helped defend the building of Chill. In Armada, every fleet can take Ogre Mercenaries as a ship upgrade.\n\n## From the Armada rulebook\n\nOgre mercenaries are a hidden weapon at sea. Krugagark's Krushers, hired by a merchant captain for double pay, burst from the hold and killed a whole Twilight Kin boarding force.\n\n## Armada rulebook lore\n\nOgre mercenaries are the most prized marines at sea. Since merchant ships began carrying hired fighters against boarders, ogre bands have made fortunes; hidden in the hold of the Abbess-class Protector, a half-company of them destroyed the boarding skeletons of the Cold Pillager.",
    "src": [
     "Mantic Games website, \"Ogre background and lore in Kings of War\"",
     "Mantic Games website, \"Winterlands and Chill – Northern Alliance Lore\"",
     "Mantic Companion, Armada list builder (Abyssal Dwarfs, Basileans, Dwarfs, Elves)",
-    "Armada rulebook (Mantic Games), Boarding Actions chapter"
+    "Armada rulebook (Mantic Games), Boarding Actions chapter",
+    "Armada rulebook (Mantic Games), p. 60",
+    "Armada rulebook (Mantic Games), p. 70"
    ],
    "ew": null,
    "dz": null
@@ -2668,7 +2717,7 @@
     "Undead",
     "Undead fleet"
    ],
-   "text": "The undead are souls dragged back into dead bodies by necromancy. Nobody knows where the art began. Some mages say a Wicked One made it during the God War, others that it is older than the Celestians, though saying so earns hard looks.\n\nNecromancy pulls a soul out of the aether and forces it into an empty body, where it must watch everything the body does for the necromancer. Even when the body is destroyed, the soul often cannot go back to the aether and stays trapped in torment. Many questing paladins have made it their task to put such souls to rest.\n\n## Undead peoples\n\nOphidia is the only civilised land that allows necromancy openly. Vampires may have begun there, and some sages believe ghouls did too. The Ahmunite Empire destroyed itself with necromancy and now marches again as the Empire of Dust, its skeletal legions led by fading lords. Mhorgoth the Faceless, the greatest necromancer of all, has returned after two centuries in hiding, and armies of tormented souls rise at his command.\n\n## At sea\n\nGhost ships were once rare, but since Halpi's Rift opened the dead no longer rest easily, and whole ghost fleets now sail. The Empire of Dust has raised its ancient war-barges from the sea bed, rebuilt from the bones of the dead and crewed by tireless dead sailors.\n\n## In Armada\n\nMantic released an Undead fleet for Armada in 2025 through the Mantic Vault, as 3D print files rather than boxed models; Ronnie's mid-year update that summer said Vault ranges such as this fleet would also be sold printed to order from the Mantic store. In the Mantic Companion list builder the fleet has seven ships led by the unique Baron of Bones, two fliers (the Bone Dragon and the Ghost Swarm) and three captains of its own: a Vampire, a Necromancer and a Wight. Every Undead ship has the Unbreakable rule, and several are Bloated.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Baron of Bones** (Extra Large): 96 pts, limit 1\n- **Giant Wreck** (Extra Large): 90 pts\n- **Corpse Vessel** (Large): 64 pts\n- **Revenant Assault Ship** (Medium): 30 pts\n\n### Support Ships\n\n- **Zombie Ship** (Medium): 12 pts\n- **Ghoul Ship** (Small): 18 pts\n- **Giant Zombie Crab** (Tiny): 14 pts\n\n### Fliers\n\n- **Bone Dragon** (Tiny): 15 pts\n- **Ghost Swarm** (Tiny): 12 pts\n\n### Captains\n\n- **Vampire**: +8 pts\n- **Necromancer**: +4 pts\n- **Wight**: +5 pts\n\nThe Vampire is the most expensive captain. In Kings of War the most powerful vampires become lords of the undead who lead Soul Reavers into battle, which the Soul Reavers Elite Guard fleet upgrade echoes; necromancers raise the dead from ancient tomes.\n\n### Fleet upgrades\n\n- **Undead Vigour**: +1 pts\n- **Soul Reavers Elite Guard**: +3 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Bloated, Cadaverous Cargo, Nightmare Visions, Overrun, Partially Submerged*, Ram, Tidal Terror, Unbreakable. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "The undead are souls dragged back into dead bodies by necromancy. Nobody knows where the art began. Some mages say a Wicked One made it during the God War, others that it is older than the Celestians, though saying so earns hard looks.\n\nNecromancy pulls a soul out of the aether and forces it into an empty body, where it must watch everything the body does for the necromancer. Even when the body is destroyed, the soul often cannot go back to the aether and stays trapped in torment. Many questing paladins have made it their task to put such souls to rest.\n\n## Undead peoples\n\nOphidia is the only civilised land that allows necromancy openly. Vampires may have begun there, and some sages believe ghouls did too. The Ahmunite Empire destroyed itself with necromancy and now marches again as the Empire of Dust, its skeletal legions led by fading lords. Mhorgoth the Faceless, the greatest necromancer of all, has returned after two centuries in hiding, and armies of tormented souls rise at his command.\n\n## At sea\n\nGhost ships were once rare, but since Halpi's Rift opened the dead no longer rest easily, and whole ghost fleets now sail. The Empire of Dust has raised its ancient war-barges from the sea bed, rebuilt from the bones of the dead and crewed by tireless dead sailors.\n\n## In Armada\n\nMantic released an Undead fleet for Armada in 2025 through the Mantic Vault, as 3D print files rather than boxed models; Ronnie's mid-year update that summer said Vault ranges such as this fleet would also be sold printed to order from the Mantic store. In the Mantic Companion list builder the fleet has seven ships led by the unique Baron of Bones, two fliers (the Bone Dragon and the Ghost Swarm) and three captains of its own: a Vampire, a Necromancer and a Wight. Every Undead ship has the Unbreakable rule, and several are Bloated.\n\n## Armada rulebook lore\n\nThe rulebook's undead fleet is that of the necromancer Mhorgoth the Faceless: his hulk the Howling Dread, and the bone-hulks such as the Cold Pillager that raided the Low Sea of Suan until the Basileans destroyed them.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Baron of Bones** (Extra Large): 96 pts, limit 1\n- **Giant Wreck** (Extra Large): 90 pts\n- **Corpse Vessel** (Large): 64 pts\n- **Revenant Assault Ship** (Medium): 30 pts\n\n### Support Ships\n\n- **Zombie Ship** (Medium): 12 pts\n- **Ghoul Ship** (Small): 18 pts\n- **Giant Zombie Crab** (Tiny): 14 pts\n\n### Fliers\n\n- **Bone Dragon** (Tiny): 15 pts\n- **Ghost Swarm** (Tiny): 12 pts\n\n### Captains\n\n- **Vampire**: +8 pts\n- **Necromancer**: +4 pts\n- **Wight**: +5 pts\n\nThe Vampire is the most expensive captain. In Kings of War the most powerful vampires become lords of the undead who lead Soul Reavers into battle, which the Soul Reavers Elite Guard fleet upgrade echoes; necromancers raise the dead from ancient tomes.\n\n### Fleet upgrades\n\n- **Undead Vigour**: +1 pts\n- **Soul Reavers Elite Guard**: +3 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Bloated, Cadaverous Cargo, Nightmare Visions, Overrun, Partially Submerged*, Ram, Tidal Terror, Unbreakable. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Undead\"",
     "Mantic Games website, \"Kings Of War – Empire Of Dust – Who do you Sphinx they are?\"",
@@ -2678,7 +2727,8 @@
     "Mantic Games website, \"Ronnie’s Mid-Year Mantic Update!\"",
     "Mantic Games web store, \"Undead Vampire on Undead Pegasus DISCONTINUED\"",
     "Mantic Games web store, \"Undead Necromancer DISCONTINUED\"",
-    "Mantic Companion, Armada list builder (Undead)"
+    "Mantic Companion, Armada list builder (Undead)",
+    "Armada rulebook (Mantic Games), p. 70"
    ],
    "ew": null,
    "dz": null,
@@ -3887,12 +3937,14 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A large orc warship with one job: catch every breath of wind and ram full speed into the first enemy ship it reaches. Its bows are plated in thick armour and spikes, beaten into the face of some bad-tempered beast such as a gore or a slasher. Fragile ships are smashed to flotsam; sturdier ones end up impaled on the ram and facing a horde of Morax at close quarters.\n\nSeen from a Basilean deck, Smashers are ugly piles of towers, siege engines, fighting platforms and sails, far more dangerous than they look. Uggikh of the Swift Skulls brought two to raid the coast of Keretia.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A large orc warship with one job: catch every breath of wind and ram full speed into the first enemy ship it reaches. Its bows are plated in thick armour and spikes, beaten into the face of some bad-tempered beast such as a gore or a slasher. Fragile ships are smashed to flotsam; sturdier ones end up impaled on the ram and facing a horde of Morax at close quarters.\n\nSeen from a Basilean deck, Smashers are ugly piles of towers, siege engines, fighting platforms and sails, far more dangerous than they look. Uggikh of the Swift Skulls brought two to raid the coast of Keretia.\n\n## Armada rulebook lore\n\nThe rulebook story \"Smash!\" follows the Smasher Black Tusk under Vurgug, ramming a sloop and then a three-decker with its iron gore's head while troll-driven paddle wheels give it a run-up against the wind.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Orcs\"",
     "Mantic Games web store, \"Orc Smasher\"",
     "Armada rulebook (Mantic Games), p. 3",
-    "Mantic Companion, Armada list builder (Orcs)"
+    "Mantic Companion, Armada list builder (Orcs)",
+    "Armada rulebook (Mantic Games), p. 81",
+    "Armada rulebook (Mantic Games), p. 94"
    ],
    "tag": "Orcs",
    "aliases": [
@@ -3938,12 +3990,13 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The largest and most improbable orc ship, towering higher than most land fortresses and afloat, it seems, only through force of will. It moves under far too many tattered sails to a constant clanking of gears whose purpose nobody has worked out. The highest-ranking Krudger in the fleet commands it. In battle it heads slowly for the biggest, best-armoured enemy it can reach and sets to work with siege machinery: huge saws driven by goblin crank-wheels that can cut a three-decker in half, mechanical rams that dent even a dwarf ironclad, and a grappling arm that holds the prey while the crew board.\n\nSeen from a Basilean deck it looms like the shadow of a mountain, with fire blazing from two great eyes and hundreds of orcs aboard; a Basilean abbess judged that not even twenty ships could beat one. Uggikh of the Swift Skulls took one as his new flagship, the first seen in those waters for many years.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "The largest and most improbable orc ship, towering higher than most land fortresses and afloat, it seems, only through force of will. It moves under far too many tattered sails to a constant clanking of gears whose purpose nobody has worked out. The highest-ranking Krudger in the fleet commands it. In battle it heads slowly for the biggest, best-armoured enemy it can reach and sets to work with siege machinery: huge saws driven by goblin crank-wheels that can cut a three-decker in half, mechanical rams that dent even a dwarf ironclad, and a grappling arm that holds the prey while the crew board.\n\nSeen from a Basilean deck it looms like the shadow of a mountain, with fire blazing from two great eyes and hundreds of orcs aboard; a Basilean abbess judged that not even twenty ships could beat one. Uggikh of the Swift Skulls took one as his new flagship, the first seen in those waters for many years.\n\n## Armada rulebook lore\n\nTaller than most castles, a Ripper Hulk seems to float on willpower alone, moving under far too many tattered sails to the endless clank of mysterious gears. The fleet's top Krudger commands it. It heads for the biggest enemy it can reach and goes to work with goblin-cranked saws that can cut a three-decker in half, battering rams that dent dwarf ironclads, and a huge grappling arm that holds the victim while the Ax warriors board.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Orcs\"",
     "Mantic Games web store, \"Orc Ripper Hulk\"",
     "Armada rulebook (Mantic Games), p. 3",
-    "Mantic Companion, Armada list builder (Orcs)"
+    "Mantic Companion, Armada list builder (Orcs)",
+    "Armada rulebook (Mantic Games), p. 80"
    ],
    "tag": "Orcs",
    "aliases": [
@@ -4070,11 +4123,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "An Ahmunite bone-hulk, the name old dwarf sailors give the great flagships of the Empire of Dust. Monoliths are the largest Ahmunite warships, and each carries a share of the power of Nehkesharr through the temple of Shobik raised on its stern and the Jewels of Shobik set into its hull. Mantic's own words are that wherever a Monolith sails, the necropolis-city lives on. An Ahmunite prince commands it, with a whole cabal of priests aboard.\n\nA Monolith hangs back from the fighting, driven by many pairs of huge oars, with a giant idol on its deck. The most famous is Shobik's Wrath.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "An Ahmunite bone-hulk, the name old dwarf sailors give the great flagships of the Empire of Dust. Monoliths are the largest Ahmunite warships, and each carries a share of the power of Nehkesharr through the temple of Shobik raised on its stern and the Jewels of Shobik set into its hull. Mantic's own words are that wherever a Monolith sails, the necropolis-city lives on. An Ahmunite prince commands it, with a whole cabal of priests aboard.\n\nA Monolith hangs back from the fighting, driven by many pairs of huge oars, with a giant idol on its deck. The most famous is Shobik's Wrath.\n\n## Armada rulebook lore\n\nMonoliths carry part of the power of Nehkesharr in the temple of Shobik on the stern and the Jewels of Shobik set into the hull: where a Monolith sails, Nehkesharr lives. An Ahmunite prince captains it with a whole cabal of priests. In battle the priests work the Rituals of the Elements to call storms and lightning, while balefire catapults, enchanted ballista bolts and skeleton archers pound the enemy. Its crews accept no parley and give no mercy.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Armada rulebook (Mantic Games), p. 18",
     "Mantic Games web store, \"Empire of Dust Monolith (DISCONTINUED)\"",
-    "Mantic Companion, Armada list builder (Empire of Dust)"
+    "Mantic Companion, Armada list builder (Empire of Dust)",
+    "Armada rulebook (Mantic Games), p. 86"
    ],
    "tag": "Empire of Dust",
    "aliases": [
@@ -4396,11 +4450,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The War Galley crosses open water under square sails, then lowers its oars when battle starts so it can out-turn the enemy. Foes often take its crew for mindless revenants raised by some clumsy necromancer, and they are wrong: Ahmunite galley captains are as skilled and disciplined in death as they were in life, and their crews obey without question and never tire. The enemy usually learns this when the lines close and ballistae punch through their hulls as if they were papyrus.\n\nIt came in the Empire of Dust starter fleet and was later sold on its own.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "The War Galley crosses open water under square sails, then lowers its oars when battle starts so it can out-turn the enemy. Foes often take its crew for mindless revenants raised by some clumsy necromancer, and they are wrong: Ahmunite galley captains are as skilled and disciplined in death as they were in life, and their crews obey without question and never tire. The enemy usually learns this when the lines close and ballistae punch through their hulls as if they were papyrus.\n\nIt came in the Empire of Dust starter fleet and was later sold on its own.\n\n## Armada rulebook lore\n\nWar galleys once fought the salamander frigates for the Sandstone Sea. They sail under square rig and drop oars in battle to outmanoeuvre the foe. Their dead captains are as skilled and disciplined as in life, which enemies only realise when ballista bolts go through their hulls like papyrus.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Empire of Dust War Galley\"",
     "Mantic Games web store, \"Empire of Dust Starter Fleet (DISCONTINUED)\"",
-    "Mantic Companion, Armada list builder (Empire of Dust)"
+    "Mantic Companion, Armada list builder (Empire of Dust)",
+    "Armada rulebook (Mantic Games), p. 87"
    ],
    "tag": "Empire of Dust",
    "aliases": [
@@ -4447,11 +4502,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A single-masted galley and the workhorse of the Ahmunite fleet. Dust Chasers are built in large numbers and carry a heavy armament for their size: quick, nimble and reliable ships that do best adding their guns to the fire of the main battle ships.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A single-masted galley and the workhorse of the Ahmunite fleet. Dust Chasers are built in large numbers and carry a heavy armament for their size: quick, nimble and reliable ships that do best adding their guns to the fire of the main battle ships.\n\n## Armada rulebook lore\n\nSingle-masted galleys first built to patrol the southern River Ophid, now the mainstay of the fleet: numerous, well armed, quick and dependable support for the battle ships.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Empire of Dust Dust Chaser\"",
     "Mantic Games web store, \"Empire of Dust Booster Fleet (DSICONTINUED)\"",
-    "Mantic Companion, Armada list builder (Empire of Dust)"
+    "Mantic Companion, Armada list builder (Empire of Dust)",
+    "Armada rulebook (Mantic Games), p. 88"
    ],
    "tag": "Empire of Dust",
    "aliases": [
@@ -4490,11 +4546,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "Perhaps the strangest ships of the Ahmunite fleet. They are small enough to ignore, except for the energy crackling around them from Jewels of Shobik mounted in a spinning armillary. That device imprisons a furious djinn who wants souls to ease its torment. Its field of power ages everything nearby: planks rot, cannon rust and sailors grow weak and wrinkled. The souls of those who give in are torn out to fuel the High Priests' spells, so the Soul Hunters pass the curse of the dead Ahmunites on to the living. In Armada this is its Soul Thirst rule.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "Perhaps the strangest ships of the Ahmunite fleet. They are small enough to ignore, except for the energy crackling around them from Jewels of Shobik mounted in a spinning armillary. That device imprisons a furious djinn who wants souls to ease its torment. Its field of power ages everything nearby: planks rot, cannon rust and sailors grow weak and wrinkled. The souls of those who give in are torn out to fuel the High Priests' spells, so the Soul Hunters pass the curse of the dead Ahmunites on to the living. In Armada this is its Soul Thirst rule.\n\n## Armada rulebook lore\n\nSmall ships carrying a spinning armillary set with Jewels of Shobik that imprisons a raging Djinn. Its field of power ages everything nearby: hulls rot, guns rust and men wither, and the souls of those who succumb feed the High Priests' spells.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Empire of Dust Soul Hunter\"",
     "Mantic Games web store, \"Empire of Dust Starter Fleet (DISCONTINUED)\"",
-    "Mantic Companion, Armada list builder (Empire of Dust)"
+    "Mantic Companion, Armada list builder (Empire of Dust)",
+    "Armada rulebook (Mantic Games), p. 88"
    ],
    "tag": "Empire of Dust",
    "aliases": [
@@ -4536,11 +4593,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "Flotillas of slave galleys lead the Empire of Dust fleet, their crews still labouring under Ahmunite whips even in death. The High Priests' rites let these slave guardians be sacrificed in place of others: a cannonball meant for a War Galley sinks a slave boat instead, or a fallen Revenant rises again while a guardian beside it drops dead. The guardians accept this willingly, since it finally lets them rest with their own gods. In Armada this is the Expendable rule.\n\nThe pack holds two squadrons of two boats each, and a squadron counts as one support ship.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "Flotillas of slave galleys lead the Empire of Dust fleet, their crews still labouring under Ahmunite whips even in death. The High Priests' rites let these slave guardians be sacrificed in place of others: a cannonball meant for a War Galley sinks a slave boat instead, or a fallen Revenant rises again while a guardian beside it drops dead. The guardians accept this willingly, since it finally lets them rest with their own gods. In Armada this is the Expendable rule.\n\nThe pack holds two squadrons of two boats each, and a squadron counts as one support ship.\n\n## Armada rulebook lore\n\nFlotillas of slave galleys at the front of the fleet. By the High Priests' rites the slave guardians are sacrificed in place of others: a shot meant for a war galley sinks a slave galley instead, or a fallen Revenant rises while a guardian dies. They accept it willingly, for it lets them rest at last.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Empire of Dust Slave Squadrons\"",
     "Mantic Games web store, \"Empire of Dust Booster Fleet (DSICONTINUED)\"",
-    "Mantic Companion, Armada list builder (Empire of Dust)"
+    "Mantic Companion, Armada list builder (Empire of Dust)",
+    "Armada rulebook (Mantic Games), p. 88"
    ],
    "tag": "Empire of Dust",
    "aliases": [
@@ -6073,11 +6131,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A unique extra large orc battleship, limited to one per fleet. It shares its hull with the Ripper Hulk (Mantic's photo of the kit is titled Ripper Hulk / Maul) but carries a giant Grappling Arm and the Ensnared rule, so any ship it grabs is in deep trouble. Mantic's fleet tips call it a ship the enemy knows means a hard fight: with close-range broadsides and a huge Crew Strength it can cripple a ship in a single activation, and the tips pair it with the captain Yinn Greythunder.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A unique extra large orc battleship, limited to one per fleet. It shares its hull with the Ripper Hulk (Mantic's photo of the kit is titled Ripper Hulk / Maul) but carries a giant Grappling Arm and the Ensnared rule, so any ship it grabs is in deep trouble. Mantic's fleet tips call it a ship the enemy knows means a hard fight: with close-range broadsides and a huge Crew Strength it can cripple a ship in a single activation, and the tips pair it with the captain Yinn Greythunder.\n\n## Armada rulebook lore\n\nIn the rulebook story \"Smash!\" the Ripper Hulk Maul trades cannon fire with three human battleships.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada: Top tips for creating an orc fleet\"",
     "Mantic Games web store, \"Orc Ripper Hulk\"",
-    "Mantic Companion, Armada list builder (Orcs)"
+    "Mantic Companion, Armada list builder (Orcs)",
+    "Armada rulebook (Mantic Games), p. 94"
    ],
    "tag": "Orcs",
    "aliases": [
@@ -6124,12 +6183,13 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The smallest orc battleship. It lacks the bulk to ram big warships properly, which does not stop the goblin Gadjits: they fit it with huge mechanical flails and pneumatic battering rams that do through ingenuity what a Smasher does with size and a fair wind. It is the ship for the true thrill-seeking orc, and Mantic's fleet tips call it a terror in boarding actions, able to take on even large enemy ships.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "The smallest orc battleship. It lacks the bulk to ram big warships properly, which does not stop the goblin Gadjits: they fit it with huge mechanical flails and pneumatic battering rams that do through ingenuity what a Smasher does with size and a fair wind. It is the ship for the true thrill-seeking orc, and Mantic's fleet tips call it a terror in boarding actions, able to take on even large enemy ships.\n\n## Armada rulebook lore\n\nThe smallest orc battle ship, too light to ram, so the Gadjits fit it with huge mechanical flails and pneumatic battering rams instead. It is the ship of choice for the real thrill-seeking orc.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Orcs\"",
     "Mantic Games web store, \"Orc Hammerfist\"",
     "Mantic Games website, \"Armada: Top tips for creating an orc fleet\"",
-    "Mantic Companion, Armada list builder (Orcs)"
+    "Mantic Companion, Armada list builder (Orcs)",
+    "Armada rulebook (Mantic Games), p. 81"
    ],
    "tag": "Orcs",
    "aliases": [
@@ -6172,11 +6232,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "One of the most versatile orc ships, with heavy broadsides and a huge drill on the prow for holing enemy hulls. Old orcs who have outlived their prime captain them, with mostly goblin crews. Other orcs sneer because Blood Runners do not stay to finish what they start, but without them the lumbering orc battleships would reach the enemy far less often.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "One of the most versatile orc ships, with heavy broadsides and a huge drill on the prow for holing enemy hulls. Old orcs who have outlived their prime captain them, with mostly goblin crews. Other orcs sneer because Blood Runners do not stay to finish what they start, but without them the lumbering orc battleships would reach the enemy far less often.\n\n## Armada rulebook lore\n\nOne of the most useful orc ships, with heavy broadsides and a huge drill on the prow for holing enemy hulls. It is captained by rare old orcs and crewed mostly by goblins, and mocked for not sticking around after crippling a foe, though without it the big orc ships would reach the enemy far less often.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Orc Blood Runner\"",
     "Mantic Games web store, \"Orc Booster Fleet (DISCONTINUED)\"",
-    "Mantic Companion, Armada list builder (Orcs)"
+    "Mantic Companion, Armada list builder (Orcs)",
+    "Armada rulebook (Mantic Games), p. 84"
    ],
    "tag": "Orcs",
    "aliases": [
@@ -6221,11 +6282,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A small ship designed by goblin Banggits around a huge and very dangerous mortar, whose only job is to fire at the biggest target in sight. Orcs who love things that go boom volunteer for it, and after a battle or two most of them are deaf. Mantic's fleet tips note it also carries close-range broadsides, so it can sail in rather than hang back.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A small ship designed by goblin Banggits around a huge and very dangerous mortar, whose only job is to fire at the biggest target in sight. Orcs who love things that go boom volunteer for it, and after a battle or two most of them are deaf. Mantic's fleet tips note it also carries close-range broadsides, so it can sail in rather than hang back.\n\n## Armada rulebook lore\n\nDesigned by goblin Banggits around a huge, dangerous mortar, with one job: shoot the biggest target it can find. Orcs who love loud bangs volunteer, and are usually deaf after a battle or two.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Orc Bombboat (DISCONTINUED)\"",
     "Mantic Games website, \"Armada: Top tips for creating an orc fleet\"",
-    "Mantic Companion, Armada list builder (Orcs)"
+    "Mantic Companion, Armada list builder (Orcs)",
+    "Armada rulebook (Mantic Games), p. 84"
    ],
    "tag": "Orcs",
    "aliases": [
@@ -6269,11 +6331,12 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "A squadron of small goblin-crewed boats, each a single sail over a spiked prow, from the orc booster fleet. In Armada a squadron counts as one support ship, has no room for upgrades and carries the Rabble Rousing rule. Mantic's fleet tips have them helping out the bigger ships wherever they can.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "text": "A squadron of small goblin-crewed boats, each a single sail over a spiked prow, from the orc booster fleet. In Armada a squadron counts as one support ship, has no room for upgrades and carries the Rabble Rousing rule. Mantic's fleet tips have them helping out the bigger ships wherever they can.\n\n## Armada rulebook lore\n\nSmall goblin sailing ships that work without orcs. They make a nuisance of themselves, then dart through gaps in the line to board ships already stuck in a fight using grapple harpoons, and leave to hunt again as soon as they win.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
     "Mantic Games web store, \"Orc Booster Fleet (DISCONTINUED)\"",
     "Mantic Games website, \"Armada: Top tips for creating an orc fleet\"",
-    "Mantic Companion, Armada list builder (Orcs)"
+    "Mantic Companion, Armada list builder (Orcs)",
+    "Armada rulebook (Mantic Games), p. 84"
    ],
    "tag": "Orcs",
    "aliases": [
@@ -9018,6 +9081,400 @@
     "fac": "Twilight Kin",
     "c": "#a77fe0"
    }
+  },
+  {
+   "title": "Naval History of Pannithor",
+   "slug": "naval-history-of-pannithor",
+   "kind": "topic",
+   "ew": null,
+   "dz": null,
+   "text": "The Armada rulebook's background chapter, \"Seas of Fire and Blood\", tells the story of Pannithor's navies. A sailors' saying holds that battles are won on land but wars are decided at sea: without warships no nation could turn back invaders from over the water, protect its merchants or keep distant colonies alive.\n\n## The call of the oceans\n\nThe elves were the first to sail the open sea, singing living trees into sleek twin-hulled ships with great fin-shaped sails. Some old elves called the world Shalath'enir, \"between the seas\". The forebears of the Sea Kindreds sailed for knowledge rather than power, charting coasts and islands, founding colonies and helping the first Celestians build the Pass of Khoem. In Ophidia they paid a high price to use the river passages, and a trip arranged by the Ophidians brought them into a bloody clash with the salamanders in the bays of the Sable Sea before a truce was agreed.\n\n## The God War and the Time of Darkness\n\nThe God War wrecked whole fleets in storms and sorcery; only scraps of legend survive, of dwarf ships evacuating cities, demon-crewed warships capsized by the Nereticans, and Ahmunite bone-ships burned by the salamanders. When much of the dwarf race fell to the Abyss and fled to Tragar, the High Sea of Bari became a battlefield, and dwarf warships grew bigger, tougher and steam-driven. The Ophidians fortified the River Ophid and so controlled all trade between east and west, laying the foundations of the League of Infamy. Elf sea captains turned rivalrous and warlike, a sign of the split that would see the Twilight Kindred break away.\n\n## The Age of Expansion\n\nAfter a thousand years of darkness, men recovered fastest and built the first great merchant fleets: northern galleys, cogs, caravels, carracks, and dwarf-built galleons carrying marines. Pirates and privateers followed the wealth, so merchant ships began to carry mercenary marines, and ogres became the most prized of all. The Great Plague of 2325 spread from rats aboard merchant ships. Nations lined their coasts with towers and batteries. The elves struck back at the Twilight Kin and at the barbarians of Vieshlar, and the princes of Adaren built the first Stormcallers.\n\n## Ice and flood\n\nWinter froze the seas and trapped fleets in the ice. In the far north the Varangur kept fighting with their icebreaker dragonships. Winter's war broke the salamander empire, and Kthorlaq led the survivors west to three volcanic peaks north of Nyr-Ahmun, where she gave her life to shield them. When Valandor defeated Winter, the sudden thaw unleashed the Great Flood. Valandor walled Therennia Adar against the water but drowned saving what he could; his body lies atop the Tower of Walldeep.\n\n## A time of conflict\n\nThe Infant Sea now linked the great cities of the world: the Golden Horn, the Mouth of Leith, the Ophidian twin cities Hokh-oul and Hokh-tar. Sea trade became the main source of wealth, slave fleets of the Twilight Kin clashed with the salamanders, and pirate crews hid among the waterways of the Drowned Republic. In the thousand years since, Basilea has become the strongest naval power of men, Valentica and Geneza are rising, the Empire of Dust probes past the Straits of Madness, and the Free Dwarfs and Imperial Dwarfs eye each other across the water.\n\n## The flooding of the Abyss and the war for the oceans\n\nTwelve hundred years after Winter, the Wicked Ones broke out again. The Green Lady, channelling her power through the Thuul Arch-Mythicans of the Trident Realms, flooded the Abyss and stopped them. Possessed hulks have risen from the depths ever since, and the Nereticans guard their undersea kingdoms against demons. Today orcs, Imperial Dwarfs with their Dreadnoughts, the Varangur and Northern Alliance in the north, and the restless elf fleets of High Warden Madriga all fight for the oceans.",
+   "src": [
+    "Armada rulebook (Mantic Games), pp. 58-73"
+   ],
+   "tag": "",
+   "aliases": [
+    "Naval History of Pannithor",
+    "naval history"
+   ]
+  },
+  {
+   "title": "Line of Battle",
+   "slug": "line-of-battle",
+   "kind": "topic",
+   "ew": null,
+   "dz": null,
+   "text": "The line of battle is the fighting method of the human navies. Heavy cannon were mounted low along both sides for stability, which left a ship's bow and stern weak: a raking shot down the length of the hull did terrible harm while the attacker faced only a few chase guns. So fleets formed long lines and traded broadsides as they passed. Battles fought like this were often indecisive; one small trade quarrel between Geneza and Primantor lasted nearly three days.\n\nThe answer was to break the line. A big, tough ship such as the Basilean Dictator, with its reinforced prow, leads straight into the enemy broadsides, lets them cross its T, and if it survives slips through a gap in their line, raking one enemy's bow and another's stern at once. The ships behind follow and turn on the disordered enemy.\n\nHuman fleets class their ships as ships of the line (several stacked gun decks; the biggest, such as the Basilean Dictator and Genezan Conqueror classes, carry over 700 crew and 80 or more guns), frigates, which do most of the fighting, and lighter sloops and brigs that hunt in packs, finish off cripples and pull sailors from the water.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 68",
+    "Armada rulebook (Mantic Games), p. 73"
+   ],
+   "tag": "",
+   "aliases": [
+    "Line of Battle",
+    "line of battle",
+    "ships of the line",
+    "ship of the line"
+   ]
+  },
+  {
+   "title": "Life at Sea",
+   "slug": "life-at-sea",
+   "kind": "topic",
+   "ew": null,
+   "dz": null,
+   "text": "For the sailors of the Kingdoms of Men, Basilea and the merchant fleets of the Infant Sea, a ship is home for most of their lives, with only short spells ashore. Life aboard is cramped, dirty, hard and dangerous: swabbing decks, rowing the boats, working the sails and rigging aloft. Discipline is strict, and punishments run from latrine duty to irons or a flogging.\n\nGood captains know morale matters as much as order. Sailors get leisure hours for sea shanties, jigs, scrimshaw carving and plenty of rum, which with lemon and sugar also keeps scurvy away. Balanced well, this turns a crew into a close, well-drilled fighting unit.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 59"
+   ],
+   "tag": "",
+   "aliases": [
+    "Life at Sea"
+   ]
+  },
+  {
+   "title": "Great Plague",
+   "slug": "great-plague",
+   "kind": "event",
+   "ew": null,
+   "dz": null,
+   "text": "In 2325 the Great Plagues swept Upper Mantica, striking men, elves and dwarfs alike. Victims wasted away, coughed blood and broke out in bluish welts before dying. The plagues lasted almost 12 years, the Time of Woe, and were blamed on mutated rats aboard merchant ships in the western ports: sea trade both opened up the world and brought it low. Only Ophidia, a hub of that trade, escaped, and the Ophidians have been distrusted ever since.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 60"
+   ],
+   "tag": "",
+   "aliases": [
+    "Great Plague",
+    "Great Plagues",
+    "Time of Woe"
+   ]
+  },
+  {
+   "title": "Boons of the Gods",
+   "slug": "boons-of-the-gods",
+   "kind": "item",
+   "ew": null,
+   "dz": null,
+   "text": "Artefacts thought lost for more than 500 years. One turned up in a thrice-warded chest aboard the privateer frigate Earnest Fate, captured by the dwarf Hunter Avalanche. When King Golloch heard, he secretly ordered the Warsmiths commanding his best ships to find any other Boons still out there.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 66"
+   ],
+   "tag": "",
+   "aliases": [
+    "Boons of the Gods",
+    "God Boons"
+   ]
+  },
+  {
+   "title": "Avalanche",
+   "slug": "avalanche",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A dwarf Hunter. On its first voyage out of Dolgarth into the Infant Sea it met the privateer frigate Earnest Fate east of the Forsaken Isles. The Fate lowered its colours, then fled under full sail for the Drowned Republic; the dwarfs chased it at full steam, caught it near the Ruins of Vantoria, outgunned it and boarded it, finding one of the Boons of the Gods in the hold.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 66"
+   ],
+   "tag": "Dwarfs",
+   "aliases": [
+    "Avalanche"
+   ]
+  },
+  {
+   "title": "Earnest Fate",
+   "slug": "earnest-fate",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A privateer frigate crewed by mercenaries and laden with gold, said to have left the Ophidian port of Hokh-oul bound for the free city of Rimenese (which Rimenese denies). It was run down and boarded by the dwarf Hunter Avalanche near the Ruins of Vantoria, and found to be carrying one of the Boons of the Gods.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 66"
+   ],
+   "tag": "",
+   "aliases": [
+    "Earnest Fate"
+   ]
+  },
+  {
+   "title": "Falvalyr",
+   "slug": "falvalyr",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "The finest sea captain of Adaren and in line to command the Sea Guard. He swore to kill a giant kraken seen off the Lihrian Coast, hunted it for three days into the Endless Sea, blinded it with his bolt throwers and slew it. Warriors of Medu'Syth then chased the elves home and attacked Therennia Adar by sea and land. To end the assault Falvalyr offered himself to the Thuul as a sacrifice in exchange for peace. He boarded a Naiad howdah, the Nereticans withdrew, and he was never seen again.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 70"
+   ],
+   "tag": "Elves",
+   "aliases": [
+    "Falvalyr"
+   ]
+  },
+  {
+   "title": "Assault on Therennia Adar",
+   "slug": "assault-on-therennia-adar",
+   "kind": "event",
+   "ew": null,
+   "dz": null,
+   "text": "An attack by the Nereticans of Medu'Syth, taking revenge for the kraken killed by the elf captain Falvalyr. Naiads on armoured conch howdahs rode sea serpents into the Bay of Adar, tentacles rose to smash elf ships, and Riverguard, Placoderms and Thuul broke into the outer walls. It ended when Falvalyr gave himself up to the Thuul in return for peace.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 70"
+   ],
+   "tag": "",
+   "aliases": [
+    "Assault on Therennia Adar"
+   ]
+  },
+  {
+   "title": "Jalgin Saltbeard",
+   "slug": "jalgin-saltbeard",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "A dwarf Warsmith of the Thistledew clan, which served neither the Imperial nor the Free Dwarfs but guarded the great chainway linking them. He learned his trade aboard the GrimmStone Oath Forger and then commanded the RuneAxe Orcs' Bane against orc raiders, until the Abyssal Dwarfs cut the chainway and slaughtered his people.\n\nNow a privateer with letters of marque from the Golden Horn, the Free Dwarfs of Estacarr and even the Imperial Dwarfs of Dolgarth, he leads a crew of bitter veterans and berserkers who hate Tragar above all. \"The chains of fellowship forged by our kin are now broken. What now is left but blood, plunder, and vengeance?\"",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 72"
+   ],
+   "tag": "Dwarfs",
+   "aliases": [
+    "Jalgin Saltbeard",
+    "Jalgin Thistledew",
+    "Jalgin"
+   ]
+  },
+  {
+   "title": "Oath Forger",
+   "slug": "oath-forger",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A dwarf GrimmStone on which Jalgin Saltbeard served his apprenticeship.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 72"
+   ],
+   "tag": "Dwarfs",
+   "aliases": [
+    "Oath Forger"
+   ]
+  },
+  {
+   "title": "Orman Akaon",
+   "slug": "orman-akaon",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "High Admiral of the Brothermark and commander of the Basilean war fleet. From his flagship, Hegemon's Fury, he has won more battles than any Basilean naval commander before him. \"The surest means to peace is faith, and a powerful navy. But faith must be tested, and power must be proven.\"",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 68",
+    "Armada rulebook (Mantic Games), p. 76"
+   ],
+   "tag": "Basileans",
+   "aliases": [
+    "Orman Akaon",
+    "Akaon"
+   ]
+  },
+  {
+   "title": "Mhorgoth the Faceless",
+   "slug": "mhorgoth-the-faceless",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "An infamous necromancer who destroyed the Free Dwarf city of Ironhold on the southern edge of Tragar, killing Dwarf Lord Thorrik Rockfist. He left by sea aboard the ghost hulk Howling Dread, while his undead fleet stayed behind to ravage the coasts of the Low Sea of Suan until the Basileans destroyed it.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 70"
+   ],
+   "tag": "Undead",
+   "aliases": [
+    "Mhorgoth the Faceless",
+    "Mhorgoth"
+   ]
+  },
+  {
+   "title": "Howling Dread",
+   "slug": "howling-dread",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "An immense undead hulk that seems to turn ghostly or solid at Mhorgoth the Faceless's will. Fighting a joint Free Dwarf and Basilean fleet, it sank three ships of the line and many brigs before, badly damaged, it simply vanished. It has been seen many times since, striking at the forces of good almost at random, and was last reported heading west across the Endless Sea, where rumour speaks of a darkness rising from a misty isle.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 70"
+   ],
+   "tag": "Undead",
+   "aliases": [
+    "Howling Dread"
+   ]
+  },
+  {
+   "title": "Cold Pillager",
+   "slug": "cold-pillager",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "An undead bone-hulk of Mhorgoth's fleet. In a day-long duel with the Basilean Abbess-class Protector both ships were dismasted and drifted together burning; its skeleton crew boarded, only to be torn apart by ogre mercenaries hidden in the Protector's hold. The Cold Pillager was scuttled and lies off the Isle of Kurros.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 70"
+   ],
+   "tag": "Undead",
+   "aliases": [
+    "Cold Pillager"
+   ]
+  },
+  {
+   "title": "Protector",
+   "slug": "protector",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A Basilean Abbess-class warship. It fought the undead bone-hulk Cold Pillager all day until both were wrecked and tangled together; when the skeletons boarded, a half-company of ogre mercenaries waiting in its hold destroyed them.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 70"
+   ],
+   "tag": "Basileans",
+   "aliases": [
+    "Protector"
+   ]
+  },
+  {
+   "title": "Ironhold",
+   "slug": "ironhold",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "A Free Dwarf city on the southern fringe of Tragar, destroyed by the necromancer Mhorgoth the Faceless; Dwarf Lord Thorrik Rockfist died in the attack. It is now haunted by revenants and wailing spirits.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 70"
+   ],
+   "tag": "Free Dwarfs",
+   "aliases": [
+    "Ironhold"
+   ]
+  },
+  {
+   "title": "Pass of Khoem",
+   "slug": "pass-of-khoem",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "A chain of canals, tunnels, locks and lakes through the mountains joining the River Ophid to Nun-Pevet and the Sandstone Sea, built long ago with the help of elves and the first Celestians. It still opens the south and east to trade.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 58"
+   ],
+   "tag": "",
+   "aliases": [
+    "Pass of Khoem",
+    "Khoem"
+   ]
+  },
+  {
+   "title": "Golden Horn",
+   "slug": "golden-horn",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "The capital of Basilea and, since the Great Flood, a huge seaport joining the Infant Sea and the Low Sea of Suan, one of the strongest and busiest ports in Pannithor. Trade fleets come and go from its fortified sea walls, and its Toll Forts limit how many Free Dwarf ships may pass. Golloch the Conqueror once besieged it, but the Basilean fleet cut his supply lines and shelled his army from the bays until he gave up.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 65",
+    "Armada rulebook (Mantic Games), p. 68"
+   ],
+   "tag": "Basileans",
+   "aliases": [
+    "Golden Horn",
+    "City of the Golden Horn"
+   ]
+  },
+  {
+   "title": "Drowned Republic",
+   "slug": "drowned-republic",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "Flooded lands of old Primovantor whose tangled waterways are almost impossible to patrol, a haunt of pirate crews of men, elves, dwarfs and ogres.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 65"
+   ],
+   "tag": "",
+   "aliases": [
+    "Drowned Republic"
+   ]
+  },
+  {
+   "title": "Vieshlar",
+   "slug": "vieshlar",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "A land the elves lost to human barbarians and trolls. A fleet led by the princes Iansalor and Larongar burned the coastal camps and the Sea Guard of Adaren took it back. The hunt for the trolls lasted years and cost Iansalor his life at the ruins of Ej; Larongar returned a hero and was crowned king.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 61"
+   ],
+   "tag": "Elves",
+   "aliases": [
+    "Vieshlar",
+    "Reclamation of Vieshlar"
+   ]
+  },
+  {
+   "title": "Larongar the Vengeful",
+   "slug": "larongar-the-vengeful",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "An elf prince of Adaren who reclaimed Vieshlar with his rival Iansalor and won the final battle in the ruins of Ej after Iansalor fell. He was crowned king and hoped the victory would return the elves to greatness.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 61"
+   ],
+   "tag": "Elves",
+   "aliases": [
+    "Larongar the Vengeful",
+    "Larongar"
+   ]
+  },
+  {
+   "title": "Stormcaller",
+   "slug": "stormcaller",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The first great elf warships built after the God War: triple-hulled, lateen-sailed, with a slender mage's tower at the stern. Nothing their size could match their speed and handling, and their mages could turn the winds and strike enemies with lightning, fog and squalls.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 61"
+   ],
+   "tag": "Elves",
+   "aliases": [
+    "Stormcaller",
+    "Stormcallers"
+   ]
+  },
+  {
+   "title": "Black Tusk",
+   "slug": "black-tusk",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "An orc Smasher with an iron gore's head on its prow, captained by Vurgug. In the rulebook story it rams a human sloop to pieces, then runs up on a three-decker, buries its tusk in the bow and sends its Morax over the fighting ramps.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 94"
+   ],
+   "tag": "Orcs",
+   "aliases": [
+    "Black Tusk"
+   ]
+  },
+  {
+   "title": "Vurgug",
+   "slug": "vurgug",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "An orc captain of the Smasher Black Tusk, who laughs like a maniac from the fighting platform over the ram and thinks a good scrap is the life.",
+   "src": [
+    "Armada rulebook (Mantic Games), p. 94"
+   ],
+   "tag": "Orcs",
+   "aliases": [
+    "Vurgug"
+   ]
   }
  ]
 }

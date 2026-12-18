@@ -449,7 +449,7 @@ function refTarget(s, secs, intro) {
     const hits = secs.filter(x => want.includes(normH(x.title)) || (/^all other weapons/i.test(x.title) && want.includes("stats and carriers")));
     return hits.length ? hits : [intro];
   }
-  if (low.startsWith("armada rulebook")) hit = find(/^from the armada rulebook$/i);
+  if (low.startsWith("armada rulebook")) hit = find(/^from the armada rulebook$/i) || find(/^armada rulebook lore$/i);
   else if (low.startsWith("mantic companion")) hit = find(/^(ship card|fleet list)$/i);
   else if (low.startsWith("halo: flashpoint index")) hit = find(/^(loadouts|units|carried by)$/i) || find(/^in halo: flashpoint$/i);
   else if (low.startsWith("warpath firefight sourcebook")) hit = find(/firefight sourcebook/i);

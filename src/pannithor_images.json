@@ -21,6 +21,11 @@
    "images/pannithor/basileans-2.webp",
    "Basilean fleet",
    "Mantic Games website (manticgames.com), picture Armada-Basilean-Fleet-gallery-shot_WEB.jpg"
+  ],
+  [
+   "images/pannithor/basileans-rb.webp",
+   "Basilean fleet on the water",
+   "Armada rulebook (Mantic Games), p. 79"
   ]
  ],
  "orcs": [
@@ -33,6 +38,11 @@
    "images/pannithor/orcs-2.webp",
    "Orc Smasher",
    "Mantic Games website (manticgames.com), picture Orcs-Smasher-1.jpg"
+  ],
+  [
+   "images/pannithor/orcs-rb.webp",
+   "Orc shipwright's plans for a war hulk",
+   "Armada rulebook (Mantic Games), pp. 82-83"
   ]
  ],
  "dwarfs": [
@@ -40,6 +50,11 @@
    "images/pannithor/dwarfs.webp",
    "Dwarf Dreadnought ironclad",
    "Mantic Games website (manticgames.com), picture Dwarfs-Dreadnought.jpg"
+  ],
+  [
+   "images/pannithor/dwarfs-rb.webp",
+   "Dwarf fleet",
+   "Armada rulebook (Mantic Games), p. 89"
   ]
  ],
  "dreadnought": [
@@ -59,6 +74,11 @@
    "images/pannithor/empire-of-dust.webp",
    "Empire of Dust war galley",
    "Mantic Games website (manticgames.com), picture Armada-EoD-War-Galley-left-isolated_WEB.png"
+  ],
+  [
+   "images/pannithor/empire-of-dust-rb.webp",
+   "Empire of Dust fleet",
+   "Armada rulebook (Mantic Games), p. 85"
   ]
  ],
  "twilight-kin": [
@@ -1105,6 +1125,41 @@
    "images/armada/twilight-kin-gordrake.webp",
    "Gordrake (Twilight Kin)",
    "Mantic Games website (manticgames.com), picture Armada-TK-Helfang-isolated-CLIPPED.png"
+  ]
+ ],
+ "black-tusk": [
+  [
+   "images/pannithor/black-tusk.webp",
+   "Orc and Basilean ships clash",
+   "Armada rulebook (Mantic Games), pp. 94-95"
+  ]
+ ],
+ "naval-history-of-pannithor": [
+  [
+   "images/pannithor/naval-history-of-pannithor.webp",
+   "A busy Pannithor harbour",
+   "Armada rulebook (Mantic Games), pp. 74-75"
+  ]
+ ],
+ "line-of-battle": [
+  [
+   "images/pannithor/line-of-battle.webp",
+   "Fleets clash in line of battle",
+   "Armada rulebook (Mantic Games), pp. 11-12"
+  ]
+ ],
+ "assault-on-therennia-adar": [
+  [
+   "images/pannithor/assault-on-therennia-adar.webp",
+   "Ships and airships attack an Elf city",
+   "Armada rulebook (Mantic Games), pp. 62-63"
+  ]
+ ],
+ "life-at-sea": [
+  [
+   "images/pannithor/life-at-sea.webp",
+   "Boarding fight on a ship's deck",
+   "Armada rulebook (Mantic Games), pp. 56-57"
   ]
  ]
 }
