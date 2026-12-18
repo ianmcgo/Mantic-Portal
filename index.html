@@ -1062,7 +1062,6 @@ body.sk-on{overflow:hidden}
 #sk .sk-tbar::-webkit-scrollbar,#sk .sk-bbar::-webkit-scrollbar{display:none}
 .sk-lopt{margin:2px 0 6px;padding:6px 8px;border-left:3px solid #e9d27a;background:#141922;border-radius:0 6px 6px 0;font-size:12px}
 .sk-lopt p{margin:4px 0}.sk-lopt .tbtn{padding:4px 9px;font-size:12px;margin:2px 2px 2px 0}
-<<<<<<< Updated upstream
 .sk-legmod{position:absolute;inset:0;z-index:60;background:rgba(5,8,12,.6);display:flex;align-items:center;justify-content:center;padding:12px}
 .sk-legbox{background:var(--panel,#161a20);border:1px solid #3a414c;border-radius:12px;width:min(620px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 .sk-leghd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #2a3038}
@@ -1075,12 +1074,10 @@ body.sk-on{overflow:hidden}
 .sk-legsw .sk-base.s0{fill:#2b5d96}
 .sk-legtx{font-size:2.4px;text-anchor:middle;font-weight:700;fill:#ff8a7a}
 @media (max-width:700px),(max-height:520px){.sk-legbody ul{grid-template-columns:1fr}}
-=======
 .sk-fmbar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px}
 .sk-fmbar small{color:var(--muted);margin-right:3px}
 .sk-fmb{padding:3px 8px;font-size:12px}
 .sk-fmb.on{background:#e9d27a;color:#111;border-color:#e9d27a}
->>>>>>> Stashed changes
 .sk-tgtb{fill:none;stroke-width:.18;pointer-events:none}.sk-tgtb.ok{stroke:#7de38f}.sk-tgtb.no{stroke:#ff6a5a;stroke-dasharray:.3 .25;opacity:.8}
 .sk-pileb{fill:none;stroke:#ffd34d;stroke-width:.2;stroke-dasharray:.35 .25;pointer-events:none}.sk-pileb.in{stroke:#7de38f;stroke-dasharray:none;opacity:.75}.sk-pileb.mv{stroke:#ffd34d;stroke-dasharray:none;opacity:.7}.sk-pileb.on{stroke:#fff;stroke-width:.32;stroke-dasharray:none}
 .sk-fstart{fill:none;stroke:#fff;stroke-width:.1;stroke-dasharray:.2 .2;opacity:.55;pointer-events:none}.sk-fline{stroke:#fff;stroke-width:.08;stroke-dasharray:.25 .2;opacity:.5;pointer-events:none}
@@ -1121,7 +1118,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.112 · 18 Dec 2026 18:56 UTC</span><br>
+    <span class="ver-foot">v1.113 · 18 Dec 2026 18:57 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1233,7 +1230,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.112 · 18 Dec 2026 18:56 UTC";
+const APP_VERSION = "v1.113 · 18 Dec 2026 18:57 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -8935,6 +8932,7 @@ function skDragEnd(svg, drop) {
 }
 
 const SK_UPDATES = [
+  ["1.113", "18 Dec 2026", "Fixed a leftover merge mark in the Play AI styles that stopped the map legend window, the formation buttons and the assault target outlines from being styled."],
   ["1.99", "17 Dec 2026", "Shooting checked against Chapter 5. Range and line of sight already went base by base in the Overwatch and Shooting Phases: only firing bases with a target base in range and in sight roll dice, and only target bases that some firing base can see and reach can be removed (for example, 3 bases hidden behind a building can't be removed). Fixed: Overwatch fire at an assaulting unit skipped these checks and used every base. It now uses the same base-by-base range and sight as any other shot, as the rulebook says. Bases in base contact are also checked one by one now."],
   ["1.98", "17 Dec 2026", "Move and fire areas are now one continuous solid outline each. The fire area bends in at the first thing that blocks line of sight in each direction, and the Advance and Sprint outlines bend around what blocks the move. Sprint is a paler blue line instead of a dashed one."],
   ["1.97", "17 Dec 2026", "Fire area checked against the rulebook. Indirect fire ignores line of sight but only with an Overwatch token in the Overwatch Phase, so a unit with an Indirect weapon now shows the full circle only when it has an Overwatch token (Indirect (only) weapons always do). Otherwise it shows the line-of-sight area. The area is worked out for a Height 2 target, which the rulebook gives as man-sized."],
@@ -10319,7 +10317,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.112", shown = false, last = 0;
+  var cur = "1.113", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();

@@ -718,3 +718,7 @@
 - Verified (test /tmp/sk16/pb.js): skPlan per weapon counts firing bases (skFireB: base with a visible target base in range), eligible target bases (skEligB union over weapons), and skShoot removes only from those (skRemove el). Rulebook 7. Remove Casualties: union over all weapons is correct.
 - Fixed: reaction fire (Movement Phase "Assaulting a Unit on Overwatch" says resolve the Overwatch fire as normal) used vis 3, no range check and all bases. Now uses skLOS/pb and the range check; Blast and min-range weapons still excluded.
 - skLOSB no longer short-cuts when footprints touch (all distances 0, all visible); it computes real per-base pairs.
+
+## v1.113 Merge marker fix
+- src/skirmish.css had a stash conflict block (Updated upstream / Stashed changes) from b941eb4 (v1.86). Browsers dropped the three rules touching the marker lines: .sk-legmod (legend window), .sk-fmbar (formation bar) and .sk-tgtb (target outlines). Both sides were real additions used by skirmish.js, so both kept and markers removed.
+- Check before each push: grep -nE "^(<<<<<<<|=======|>>>>>>>)" src/*.css src/*.js src/*.html
