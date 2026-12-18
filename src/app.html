@@ -1839,6 +1839,7 @@ function arIssues(l) {
   const need = Math.floor(lim / 50);
   if (l.units.length < need) out.push(`Needs at least ${need} ships, fliers or fortifications (one per full 50 points), has ${l.units.length}`);
   arCat(l.faction).filter(b => b.max && arCountOf(l, b.id) > b.max).forEach(b => out.push(`${b.name} is limited to ${b.max}`));
+  arCat(l.faction).filter(b => b.req && arCountOf(l, b.id) && !l.units.some(u => { const x = arBase(u), o = x && arOpt(x.cap, u.cap); return o && o.n === b.req; })).forEach(b => out.push(`${b.name} needs ${b.req} as the fleet's captain`));
   const once = (key, list, label) => {
     const seen = {};
     l.units.forEach(u => { const b = arBase(u), o = b && arOpt(b[list], u[key]); if (o) seen[o.n] = (seen[o.n] || 0) + 1; });
@@ -1967,6 +1968,7 @@ function arUnitHtml(b, u, idx) {
     ${b.special.length ? `<p><b>Special:</b> ${b.special.map(arInfo).join(", ")}</p>` : ""}
     ${b.turn ? `<p class="dz-note">Turn template: ${b.turn === "yellow" ? "yellow" : "red"}</p>` : ""}
     ${b.max ? `<p class="dz-note">Limited to ${b.max} per fleet.</p>` : ""}
+    ${b.req ? `<p class="dz-note">Only when the fleet's captain is ${esc(b.req)}.</p>` : ""}
     ${arArcsHtml(b)}${arOptionsHtml(b, u, idx)}</article>`;
 }
 
@@ -1997,7 +1999,7 @@ function arAddHtml(l) {
     return `<div class="grp dz-grp"><i class="sw" style="background:var(${AR_TYPE_VAR[t]})"></i>${AR_TYPE_LABEL[t]}</div>${us.map(b => {
       const why = arAddBlock(l, b);
       const thumb = b.img ? `<img class="thumb" src="${esc(b.img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;thumb none&quot;></span>'">` : `<span class="thumb none"></span>`;
-      const head = `<summary class="prow${why ? " off" : ""}">${thumb}<div class="nm"><b>${esc(b.name)}</b><span class="sub">${esc(AR_SIZE[b.size] || b.size)}${b.sq ? " squadron" : ""}${b.max ? " · limit " + b.max : ""}</span><span class="why">${esc(why)}</span></div><span class="p">${b.pts}+</span><button class="add" data-aradd="${b.id}"${why ? ` disabled title="${esc(why)}"` : ` title="Add to fleet"`} aria-label="Add ${esc(b.name)}">+</button></summary>`;
+      const head = `<summary class="prow${why ? " off" : ""}">${thumb}<div class="nm"><b>${esc(b.name)}</b><span class="sub">${esc(AR_SIZE[b.size] || b.size)}${b.sq ? " squadron" : ""}${b.max ? " · limit " + b.max : ""}${b.req ? " · " + esc(b.req) + " only" : ""}</span><span class="why">${esc(why)}</span></div><span class="p">${b.pts}+</span><button class="add" data-aradd="${b.id}"${why ? ` disabled title="${esc(why)}"` : ` title="Add to fleet"`} aria-label="Add ${esc(b.name)}">+</button></summary>`;
       return `<details class="dz-addunit" data-arbase="${b.id}"${arOpenAdd.has(b.id) ? " open" : ""}>${head}<div class="dz-addbody">${arUnitHtml(b)}<button class="dz-btn primary small" data-aradd="${b.id}"${why ? ` disabled title="${esc(why)}"` : ""}>Add to fleet</button><span class="dz-why">${esc(why)}</span></div></details>`;
     }).join("")}`;
   }).join("") + `<p class="hint dz-pickhint">Tap a ship to see its card. + adds it with a regular crew and no upgrades; choose upgrades, captain, magic, spellcaster and crew on the Fleet tab.</p>`;

@@ -315,13 +315,14 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The Ratkin fleet is one of Armada's newer digital fleets, available to print from the Mantic Vault with beta rules in the Mantic Companion. Its rules were driven by Maciej Kulesza, a painter and tournament organiser from Poland's Armada community.\n\n## Origins\n\nThe Ratkin, or Gnorr, were created by the Abyssal Dwarf Bharzak the Grim in Zarak, a mix of rat, dwarf, elf and goblin bred as slaves and sacrifices. The experiment ended with half of Zarak dead and hundreds of Ratkin escaping through tunnels they had dug in secret. A slave called Zruleek claimed a Wicked One spoke to him, and the Ratkin came to worship the Abyss itself. Each nest is dug seven levels deep to mirror the seven circles of the Abyss, and each clan is ruled by a Brood Mother hidden in the deepest level. They have spread to every dark corner of Pannithor, and fought a long war with the goblins in the caverns under the Halpi Mountains.",
+   "text": "The Ratkin fleet is one of Armada's newer digital fleets, available to print from the Mantic Vault with beta rules in the Mantic Companion. Its rules were driven by Maciej Kulesza, a painter and tournament organiser from Poland's Armada community.\n\n## Origins\n\nThe Ratkin, or Gnorr, were created by the Abyssal Dwarf Bharzak the Grim in Zarak, a mix of rat, dwarf, elf and goblin bred as slaves and sacrifices. The experiment ended with half of Zarak dead and hundreds of Ratkin escaping through tunnels they had dug in secret. A slave called Zruleek claimed a Wicked One spoke to him, and the Ratkin came to worship the Abyss itself. Each nest is dug seven levels deep to mirror the seven circles of the Abyss, and each clan is ruled by a Brood Mother hidden in the deepest level. They have spread to every dark corner of Pannithor, and fought a long war with the goblins in the caverns under the Halpi Mountains.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **The Tangle Nest** (Extra Large): 105 pts, limit 1\n- **The Burrows Nest** (Extra Large): 95 pts, limit 1\n- **Furnace Breaker** (Large): 68 pts\n- **Plague-Tide Hulk** (Large): 68 pts\n- **Gnawclad Reaver** (Medium): 36 pts\n\n### Support Ships\n\n- **Scrap Skirmisher** (Medium): 26 pts\n- **Smoke Gnawer** (Small): 18 pts\n- **Swarm Runner** (Small): 18 pts\n- **Ratkin Boarding Skiff** (Tiny squadron): 4 pts\n- **Gnawclad Skiff** (Tiny squadron): 4 pts\n\n### Fliers\n\n- **Mutant Rat Spawn** (Tiny): 20 pts\n- **Ratkin Bomber Balloon** (Tiny): 11 pts\n\n### Captains\n\n- **Birthing Daughter**: +6 pts\n- **Ratkin Warlock**: +8 pts\n\nThe Birthing Daughter carries the will of the Brood Mother through the nest. Choosing the Ratkin Warlock also opens up Gnawclad Skiffs.\n\n### Fleet upgrades\n\n- **Scurriers Pack**: +5 pts\n- **Holes in the Walls**: +3 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Blight Spewers, Bloated, Breeding Pits, Chemical Fumes, Engines, Flee!, Ram, Rat Pack, Swarm Crier, Unworthy, Vermintide, Vicious, Volatile Alchemy. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Armada Ratkin!\"",
     "Mantic Games website, \"Introducing Hard Plastic Ratkin from Mantic!\"",
     "Mantic Games website, \"Ratkin Lore: After the Escape\"",
     "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Abyssal Dwarfs\"",
-    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part Two)\""
+    "Mantic Games website, \"Thursday Fluff – The Maps of Pannithor (Part Two)\"",
+    "Mantic Companion, Armada list builder (Ratkin)"
    ],
    "tag": "Digital fleet (beta)",
    "aliases": [
@@ -6309,6 +6310,546 @@
     "arcs": {},
     "fac": "Orcs",
     "c": "#8fc04a"
+   }
+  },
+  {
+   "title": "The Tangle Nest",
+   "slug": "the-tangle-nest",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "One of the two great nest ships of the Ratkin fleet, limited to one per fleet: an extra large main battle ship on the slow yellow turn template. Its broadsides mix heavy, light and close guns with an indirect gun, and it carries a light stern battery and a close bow gun. Its Breeding Pits (2) and Swarm Crier rules echo the Ratkin warren on land, where new kin are bred in the pits and blind, bloated Swarm-Criers march with the pack preaching hate. Mantic sells Ratkin ships only as 3D print files in the Mantic Vault, with beta rules in the Companion.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada Ratkin!\"",
+    "Mantic Games web store, \"Ratkin Swarm Crier\"",
+    "Mantic Games web store, \"Ratkin Mutant Ratfiend\"",
+    "Mantic Companion, Armada list builder (Ratkin)"
+   ],
+   "tag": "Ratkin",
+   "aliases": [
+    "Tangle Nest"
+   ],
+   "card": {
+    "name": "The Tangle Nest",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 105,
+    "stats": {
+     "M": "3",
+     "Nv": "75",
+     "SP": "100",
+     "CS": "7"
+    },
+    "special": [
+     "Breeding Pits(2)",
+     "Flee!",
+     "Swarm Crier"
+    ],
+    "turn": "yellow",
+    "max": 1,
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "3 H",
+      "2 L",
+      "2 C",
+      "1 IDW"
+     ],
+     "rear": [
+      "2 L"
+     ],
+     "front": [
+      "1 C"
+     ]
+    },
+    "fac": "Ratkin",
+    "c": "#b39a6e"
+   }
+  },
+  {
+   "title": "The Burrows Nest",
+   "slug": "the-burrows-nest",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The other extra large Ratkin nest ship, also limited to one per fleet and also on the yellow turn template. It trades the Tangle Nest's indirect gun and Swarm Crier for more close guns, two heavy bow guns and Ram (2), and has Breeding Pits (1).\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada Ratkin!\"",
+    "Mantic Companion, Armada list builder (Ratkin)"
+   ],
+   "tag": "Ratkin",
+   "aliases": [
+    "Burrows Nest"
+   ],
+   "card": {
+    "name": "The Burrows Nest",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 95,
+    "stats": {
+     "M": "3",
+     "Nv": "68",
+     "SP": "90",
+     "CS": "8"
+    },
+    "special": [
+     "Breeding Pits(1)",
+     "Flee!",
+     "Ram(2)"
+    ],
+    "turn": "yellow",
+    "max": 1,
+    "limit": 4,
+    "arcs": {
+     "broadside": [
+      "3 H",
+      "2 L",
+      "3 C"
+     ],
+     "rear": [
+      "2 L"
+     ],
+     "front": [
+      "2 H"
+     ]
+    },
+    "fac": "Ratkin",
+    "c": "#b39a6e"
+   }
+  },
+  {
+   "title": "Furnace Breaker",
+   "slug": "furnace-breaker",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A large Ratkin main battle ship built to close in: its only guns are close-range ones, three to each broadside and one at bow and stern. It has Engines and Volatile Alchemy, which fits the Ratkin habit of crewing half-understood war machines with crackpot engineers and \"volunteers\".\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada Ratkin!\"",
+    "Mantic Games web store, \"Ratkin Death Engine\"",
+    "Mantic Companion, Armada list builder (Ratkin)"
+   ],
+   "tag": "Ratkin",
+   "aliases": [
+    "Furnace Breaker-class"
+   ],
+   "card": {
+    "name": "Furnace Breaker",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 68,
+    "stats": {
+     "M": "5",
+     "Nv": "45",
+     "SP": "60",
+     "CS": "5"
+    },
+    "special": [
+     "Engines",
+     "Flee!",
+     "Volatile Alchemy"
+    ],
+    "turn": "yellow",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "3 C"
+     ],
+     "rear": [
+      "1 C"
+     ],
+     "front": [
+      "1 C"
+     ]
+    },
+    "fac": "Ratkin",
+    "c": "#b39a6e"
+   }
+  },
+  {
+   "title": "Plague-Tide Hulk",
+   "slug": "plague-tide-hulk",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A large Ratkin main battle ship with the heaviest broadsides of the large hulls (heavy, light and close guns), close guns at bow and stern, the yellow turn template, Ram (1) and Vicious.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada Ratkin!\"",
+    "Mantic Companion, Armada list builder (Ratkin)"
+   ],
+   "tag": "Ratkin",
+   "aliases": [
+    "Plague-Tide",
+    "Plague Tide Hulk"
+   ],
+   "card": {
+    "name": "Plague-Tide Hulk",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 68,
+    "stats": {
+     "M": "4",
+     "Nv": "53",
+     "SP": "70",
+     "CS": "7"
+    },
+    "special": [
+     "Flee!",
+     "Ram(1)",
+     "Vicious"
+    ],
+    "turn": "yellow",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "2 H",
+      "3 L",
+      "1 C"
+     ],
+     "rear": [
+      "1 C"
+     ],
+     "front": [
+      "1 C"
+     ]
+    },
+    "fac": "Ratkin",
+    "c": "#b39a6e"
+   }
+  },
+  {
+   "title": "Gnawclad Reaver",
+   "slug": "gnawclad-reaver",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The smallest Ratkin main battle ship: a medium hull on the faster red template with a light and a close gun on each broadside and two light bow guns, plus Ram (1) and Vicious. It is the cheapest way to give a Ratkin fleet its main battle ships.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada Ratkin!\"",
+    "Mantic Companion, Armada list builder (Ratkin)"
+   ],
+   "tag": "Ratkin",
+   "aliases": [
+    "Gnawclad Reavers"
+   ],
+   "card": {
+    "name": "Gnawclad Reaver",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 36,
+    "stats": {
+     "M": "6",
+     "Nv": "30",
+     "SP": "40",
+     "CS": "4"
+    },
+    "special": [
+     "Flee!",
+     "Ram(1)",
+     "Vicious"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "1 L",
+      "1 C"
+     ],
+     "front": [
+      "2 L"
+     ]
+    },
+    "fac": "Ratkin",
+    "c": "#b39a6e"
+   }
+  },
+  {
+   "title": "Scrap Skirmisher",
+   "slug": "scrap-skirmisher",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A medium Ratkin support ship on the red turn template, with heavy and light guns to the bow and sides, light stern guns, Engines and Blight Spewers. On land the Blight Spewer is a war engine that sprays a cloud of poison-coated blades.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada Ratkin!\"",
+    "Mantic Games web store, \"Ratkin Shredder / Blight Spewer\"",
+    "Mantic Companion, Armada list builder (Ratkin)"
+   ],
+   "tag": "Ratkin",
+   "aliases": [
+    "Scrap Skirmishers"
+   ],
+   "card": {
+    "name": "Scrap Skirmisher",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 26,
+    "stats": {
+     "M": "5",
+     "Nv": "19",
+     "SP": "25",
+     "CS": "3"
+    },
+    "special": [
+     "Blight Spewers",
+     "Engines",
+     "Flee!"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "1 H",
+      "1 L"
+     ],
+     "rear": [
+      "2 L"
+     ],
+     "front": [
+      "1 H",
+      "1 L"
+     ]
+    },
+    "fac": "Ratkin",
+    "c": "#b39a6e"
+   }
+  },
+  {
+   "title": "Smoke Gnawer",
+   "slug": "smoke-gnawer",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A small Ratkin support ship with two light guns on each broadside, the yellow turn template and the Chemical Fumes rule.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada Ratkin!\"",
+    "Mantic Companion, Armada list builder (Ratkin)"
+   ],
+   "tag": "Ratkin",
+   "aliases": [
+    "Smoke Gnawers"
+   ],
+   "card": {
+    "name": "Smoke Gnawer",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 18,
+    "stats": {
+     "M": "4",
+     "Nv": "14",
+     "SP": "18",
+     "CS": "2"
+    },
+    "special": [
+     "Chemical Fumes",
+     "Flee!"
+    ],
+    "turn": "yellow",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "2 L"
+     ]
+    },
+    "fac": "Ratkin",
+    "c": "#b39a6e"
+   }
+  },
+  {
+   "title": "Swarm Runner",
+   "slug": "swarm-runner",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A small, fast Ratkin support ship on the red turn template, with light guns to the sides and bow and the Rat Pack rule.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada Ratkin!\"",
+    "Mantic Companion, Armada list builder (Ratkin)"
+   ],
+   "tag": "Ratkin",
+   "aliases": [
+    "Swarm Runners"
+   ],
+   "card": {
+    "name": "Swarm Runner",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 18,
+    "stats": {
+     "M": "4",
+     "Nv": "15",
+     "SP": "20",
+     "CS": "2"
+    },
+    "special": [
+     "Flee!",
+     "Rat Pack"
+    ],
+    "turn": "red",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "2 L"
+     ],
+     "front": [
+      "2 L"
+     ]
+    },
+    "fac": "Ratkin",
+    "c": "#b39a6e"
+   }
+  },
+  {
+   "title": "Ratkin Boarding Skiff",
+   "slug": "ratkin-boarding-skiff",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "Tiny Ratkin boats that sail as a squadron with no guns and no room for upgrades, built only to swarm enemy ships. They have Unworthy, Vicious and Vermintide; on land the Vermintide is the swarm of starving rats that comes before a Ratkin raid.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada Ratkin!\"",
+    "Mantic Games web store, \"Ratkin Vermintide\"",
+    "Mantic Companion, Armada list builder (Ratkin)"
+   ],
+   "tag": "Ratkin",
+   "aliases": [
+    "Ratkin Boarding Skiffs"
+   ],
+   "card": {
+    "name": "Boarding Skiff",
+    "type": "Support Ship",
+    "sq": 1,
+    "size": "T",
+    "pts": 4,
+    "stats": {
+     "M": "6",
+     "Nv": "2",
+     "SP": "4",
+     "CS": "2"
+    },
+    "special": [
+     "Unworthy",
+     "Vermintide",
+     "Vicious"
+    ],
+    "limit": 0,
+    "arcs": {},
+    "fac": "Ratkin",
+    "c": "#b39a6e"
+   }
+  },
+  {
+   "title": "Gnawclad Skiff",
+   "slug": "gnawclad-skiff",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "Tiny Ratkin boats that sail as a squadron, each with a single light gun firing in every direction and the Bloated and Unworthy rules. The Companion only allows them when the fleet's captain is a Ratkin Warlock, one of the sorcerers who draw their power from the Abyss.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada Ratkin!\"",
+    "Mantic Games web store, \"Ratkin Warlock\"",
+    "Mantic Companion, Armada list builder (Ratkin)"
+   ],
+   "tag": "Ratkin",
+   "aliases": [
+    "Gnawclad Skiffs"
+   ],
+   "card": {
+    "name": "Gnawclad Skiff",
+    "type": "Support Ship",
+    "sq": 1,
+    "size": "T",
+    "pts": 4,
+    "stats": {
+     "M": "6",
+     "Nv": "2",
+     "SP": "4",
+     "CS": "2"
+    },
+    "special": [
+     "Bloated",
+     "Unworthy"
+    ],
+    "limit": 0,
+    "arcs": {
+     "all": [
+      "1 L"
+     ]
+    },
+    "fac": "Ratkin",
+    "c": "#b39a6e"
+   }
+  },
+  {
+   "title": "Mutant Rat Spawn",
+   "slug": "mutant-rat-spawn",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A Ratkin flier with Hover and Marked for Death on the red turn template. Its name points to the mutant creatures bred in the Ratkin breeding pits, unstable experiments that are let loose on the enemy.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada Ratkin!\"",
+    "Mantic Games web store, \"Ratkin Mutant Ratfiend\"",
+    "Mantic Companion, Armada list builder (Ratkin)"
+   ],
+   "tag": "Ratkin",
+   "aliases": [
+    "Mutant Rat Spawns"
+   ],
+   "card": {
+    "name": "Mutant Rat Spawn",
+    "type": "Flier",
+    "size": "T",
+    "pts": 20,
+    "stats": {
+     "M": "16",
+     "Nv": "13",
+     "SP": "18",
+     "Att": "4"
+    },
+    "special": [
+     "Hover",
+     "Marked for Death"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Ratkin",
+    "c": "#b39a6e"
+   }
+  },
+  {
+   "title": "Ratkin Bomber Balloon",
+   "slug": "ratkin-bomber-balloon",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A Ratkin flier with the Bombs rule and the slow yellow turn template.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Armada Ratkin!\"",
+    "Mantic Companion, Armada list builder (Ratkin)"
+   ],
+   "tag": "Ratkin",
+   "aliases": [
+    "Bomber Balloon"
+   ],
+   "card": {
+    "name": "Ratkin Bomber Balloon",
+    "type": "Flier",
+    "size": "T",
+    "pts": 11,
+    "stats": {
+     "M": "12",
+     "Nv": "12",
+     "SP": "16",
+     "Att": "3"
+    },
+    "special": [
+     "Bombs"
+    ],
+    "turn": "yellow",
+    "arcs": {},
+    "fac": "Ratkin",
+    "c": "#b39a6e"
    }
   }
  ]
