@@ -308,5 +308,43 @@
    "images/armada/northern-alliance-ice-elemental.webp",
    "ar-northern-alliance-ice-elemental.jpg"
   ]
+ },
+ "orcs": {
+  "Maul": [
+   "images/armada/orcs-maul.webp",
+   "Armada-Orc-Ripper-Hulk-Maul-isolated_WEB.png"
+  ],
+  "Ripper Hulk": [
+   "images/armada/orcs-ripper-hulk.webp",
+   "Armada-Orc-Ripper-Hulk-isolated_WEB.png"
+  ],
+  "Smasher": [
+   "images/armada/orcs-smasher.webp",
+   "Armada-Orc-Smasher-left-isolated_WEB.png"
+  ],
+  "Hammerfist": [
+   "images/armada/orcs-hammerfist.webp",
+   "hammerfist-web.jpg"
+  ],
+  "Blood Runner": [
+   "images/armada/orcs-blood-runner.webp",
+   "bloodrunner-web.jpg"
+  ],
+  "Bombboat": [
+   "images/armada/orcs-bombboat.webp",
+   "web-bombboat.jpg"
+  ],
+  "Rabble Squadron": [
+   "images/armada/orcs-rabble-squadron.webp",
+   "Armada-orc-rabble-squadron.png"
+  ],
+  "Assault Slasher": [
+   "images/armada/orcs-assault-slasher.webp",
+   "Armada-Orc-Assault-Slasher-isolated_WEB.jpg"
+  ],
+  "Winggit": [
+   "images/armada/orcs-winggit.webp",
+   "Armada-Orc-Winggit-Flight-isolated_WEB.jpg"
+  ]
  }
 }
