@@ -248,10 +248,11 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "Far beneath the seas lies the Trident Realm: three glittering underwater kingdoms ruled by the Neriticans, an aquatic people few land-dwellers understand. They are as changeable as the ocean, gentle in some places and vicious in others.\n\n## Origins\n\nDuring the God War the Dark Smith turned his cruelty on the creatures of the sea, fusing man and beast through dark magic. His brother Kyron, friend to all creatures, rescued what he could, and sent the sea creatures into the deep to escape the curse. Neither of land nor of sea, they hid in fear, not understanding what they had become.\n\n## Masters of the deep\n\nThe Trident Realm sees the whole ocean as its own. In Neritican eyes, any ship that makes it safely home has done so by their leave. Since Halpi's Rift opened, Abyssal incursions have harried them from below while sea battles above grow more common, and the Neriticans now patrol in force and seem to strike at fleets without discrimination. Some scholars suspect the Trident Kings know something the surface peoples do not.\n\nAn attack begins with a swelling sea and crashing waves, then the water seems to boil, and shells the size of islands or tentacled horrors rise from the depths. Facing them feels less like fighting a fleet than fighting the ocean. Land-dwellers rudely call them fishmen.",
+   "text": "Far beneath the seas lies the Trident Realm: three glittering underwater kingdoms ruled by the Neriticans, an aquatic people few land-dwellers understand. They are as changeable as the ocean, gentle in some places and vicious in others.\n\n## Origins\n\nDuring the God War the Dark Smith turned his cruelty on the creatures of the sea, fusing man and beast through dark magic. His brother Kyron, friend to all creatures, rescued what he could, and sent the sea creatures into the deep to escape the curse. Neither of land nor of sea, they hid in fear, not understanding what they had become.\n\n## Masters of the deep\n\nThe Trident Realm sees the whole ocean as its own. In Neritican eyes, any ship that makes it safely home has done so by their leave. Since Halpi's Rift opened, Abyssal incursions have harried them from below while sea battles above grow more common, and the Neriticans now patrol in force and seem to strike at fleets without discrimination. Some scholars suspect the Trident Kings know something the surface peoples do not.\n\nAn attack begins with a swelling sea and crashing waves, then the water seems to boil, and shells the size of islands or tentacled horrors rise from the depths. Facing them feels less like fighting a fleet than fighting the ocean. Land-dwellers rudely call them fishmen.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Bull Leviathan** (Extra Large): 95 pts, limit 1\n- **Trident Realm Leviathan** (Extra Large): 85 pts\n- **Trident Realm Giant Squid** (Large): 62 pts\n- **Gun Turtle** (Medium): 34 pts\n\n### Support Ships\n\n- **Kyr-Angler** (Medium): 20 pts\n- **Knucker Chariot** (Small): 18 pts\n- **Giant Giga** (Tiny): 16 pts\n- **Greater Water Elemental** (Tiny): 12 pts\n- **Wyrm-Drawn Sloop Squadron** (Tiny squadron): 12 pts\n\n### Captains\n\n- **Eckter**: +6 pts\n- **Papacito**: +4 pts\n\nEckter is also a Trident Realm hero in Kings of War, and Mantic's designers modelled the armour plates of the whole fleet on his, the naiads' and the wyrms'.\n\n### Fleet upgrades\n\n- **Armoured Scales**: +2 pts\n- **Naiad Heartpiercers**: +4 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Blinding Beacon, Bull Ram, Ensnaring Nets, Fully Submerge, Giant Claws, Partially Submerged, Ram, Regeneration, Tentacles, The Hunters, Tidal Terror. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\"",
-    "Mantic Games website, \"What is Armada?\""
+    "Mantic Games website, \"What is Armada?\"",
+    "Mantic Companion, Armada list builder (Trident Realm)"
    ],
    "tag": "Seas of Dread fleet",
    "aliases": [
@@ -372,7 +373,7 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "Pannithor's oceans are too vast to police. However hard Basilea, Elvenholme, the Three Kings and even Ophidia patrol, any fat merchant ship on the trade routes of Mantica is fair game for the pirates who sail under black flags.\n\n## In Armada\n\nPirate fleets come from the Seas of Dread supplement. Pirates almost always steal their ships, since few can afford to have one built and hardly any shipyard will work for them, so players may use models from any fleet. They get unique upgrades and fitting fleet rules, such as their Jolly Roger.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. A Pirate Fleet can take almost any ship from the other fleets, shown with the fleet it comes from, plus a few units of its own. Fortifications are shared by every fleet; pirates have no generic ships.\n\n### Main Battle Ships\n\n- **Valandor** (Elves, Extra Large): 100 pts\n- **Archfiend Throne Ship** (Forces of the Abyss, Extra Large): 95 pts\n- **Busse** (Northern Alliance, Extra Large): 95 pts\n- **Dreadnought** (Dwarfs, Extra Large): 95 pts\n- **Monolith** (Empire of Dust, Extra Large): 95 pts\n- **Kingdoms of Men Conqueror** (Kingdoms of Men, Extra Large): 90 pts\n- **Dictator** (Basileans, Extra Large): 90 pts\n- **Giant Wreck** (Undead, Extra Large): 90 pts\n- **Ripper Hulk** (Orcs, Extra Large): 90 pts\n- **Salamander Drake** (Salamanders, Extra Large): 85 pts\n- **Leviathan** (Trident Realm, Extra Large): 85 pts\n- **Hellfane** (Abyssal Dwarfs, Large): 94 pts\n- **Furnace Breaker** (Ratkin, Large): 68 pts\n- **Plague-Tide Hulk** (Ratkin, Large): 68 pts\n- **Corpse Vessel** (Undead, Large): 64 pts\n- **Basilean Abbess** (Basileans, Large): 62 pts\n- **Abyssal Berserker** (Forces of the Abyss, Large): 62 pts\n- **Butcher** (Twilight Kin, Large): 62 pts\n- **Giant Squid** (Trident Realm, Large): 62 pts\n- **Leafblade** (Elves, Large): 62 pts\n- **Kingdoms of Men War Monger** (Kingdoms of Men, Large): 62 pts\n- **Smasher** (Orcs, Large): 60 pts\n- **Soulbane** (Twilight Kin, Large): 60 pts\n- **Salamander Tyrant** (Salamanders, Large): 60 pts\n- **Empire of Dust War Galley** (Empire of Dust, Large): 60 pts\n- **Northern Alliance Serpent** (Northern Alliance, Large): 58 pts\n- **Angkor** (Abyssal Dwarfs, Medium): 60 pts\n- **GrimmStone** (Dwarfs, Medium): 60 pts\n- **Infernox** (Abyssal Dwarfs, Medium): 42 pts\n- **Khopeshii** (Empire of Dust, Medium): 40 pts\n- **RuneAxe** (Dwarfs, Medium): 40 pts\n- **Draakar** (Northern Alliance, Medium): 36 pts\n- **Gnawclad Reaver** (Ratkin, Medium): 36 pts\n- **Northern Alliance Icebreaker** (Northern Alliance, Medium): 36 pts\n- **Gun Turtle** (Trident Realm, Medium): 34 pts\n- **Abyssal Guard** (Forces of the Abyss, Medium): 32 pts\n- **Assassin** (Twilight Kin, Medium): 32 pts\n- **Drakon's Fury** (Elves, Medium): 32 pts\n- **Orc Hammerfist** (Orcs, Medium): 32 pts\n- **Basilean Elohi** (Basileans, Medium): 30 pts\n- **Kingdoms of Men Instigator** (Kingdoms of Men, Medium): 30 pts\n- **Revenant Assault Ship** (Undead, Medium): 30 pts\n- **J'Koor'uk** (Salamanders, Medium): 28 pts\n\n### Support Ships\n\n- **Decimator** (Abyssal Dwarfs, Medium): 28 pts\n- **Dwarf Fury** (Dwarfs, Medium): 28 pts\n- **Scrap Skirmisher** (Ratkin, Medium): 26 pts\n- **Salamander Herald** (Salamanders, Medium): 20 pts\n- **Kyr-Angler** (Trident Realm, Medium): 20 pts\n- **Tortured Souls** (Forces of the Abyss, Medium): 20 pts\n- **Blood Runner** (Orcs, Medium): 16 pts\n- **Kingdoms of Men Frigate** (Kingdoms of Men, Medium): 16 pts\n- **Impaler** (Twilight Kin, Medium): 16 pts\n- **Wave Dancer** (Elves, Medium): 16 pts\n- **Skeid** (Northern Alliance, Medium): 14 pts\n- **Dust Chaser** (Empire of Dust, Medium): 12 pts\n- **Gur Panther** (Basileans, Medium): 12 pts\n- **Zombie Ship** (Undead, Medium): 12 pts\n- **Abyssal Flamebearer** (Forces of the Abyss, Small): 22 pts\n- **Katsuchan** (Abyssal Dwarfs, Small): 21 pts\n- **Komodon** (Salamanders, Small): 21 pts\n- **Soul Hunter** (Empire of Dust, Small): 20 pts\n- **Dwarf Thunderer** (Dwarfs, Small): 20 pts\n- **Banshee** (Twilight Kin, Small): 18 pts\n- **Bombboat** (Orcs, Small): 18 pts\n- **Ghoul Ship** (Undead, Small): 18 pts\n- **Knucker Chariot** (Trident Realm, Small): 18 pts\n- **Smoke Gnawer** (Ratkin, Small): 18 pts\n- **Swarm Runner** (Ratkin, Small): 18 pts\n- **Gunbrig** (Basileans, Small): 16 pts\n- **Snekkja** (Northern Alliance, Small): 16 pts\n- **Storm Chaser** (Elves, Small): 13 pts\n- **Kingdoms of Men Brig** (Kingdoms of Men, Small): 12 pts\n- **Blacksoul** (Abyssal Dwarfs, Small): 10 pts\n- **Dwarf Hunter** (Dwarfs, Small): 10 pts\n- **Giant Giga** (Trident Realm, Tiny): 16 pts\n- **Nagarri Serpent** (Forces of the Abyss, Tiny): 16 pts\n- **Giant Zombie Crab** (Undead, Tiny): 14 pts\n- **Greater Water Elemental** (Trident Realm, Tiny): 12 pts\n- **Vicious Cutthroat Squadron** (Tiny squadron): 6 pts\n- **Pirate Spotter Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Great Wandering Albatross** (Tiny): 17 pts\n- **Flock of Giant Parrots** (Tiny): 12 pts\n\n### Captains\n\n- **Captain Blackheart**: +3 pts\n- **The Crimson Buccaneer**: +5 pts\n\nThe Crimson Buccaneer cannot take Grappling Hooks. A pirate ship keeps its own guns and most of its own rules but loses its nation's fleet-wide rules and gains Disharmony.\n\n### Fleet upgrades\n\n- **Pieces of Eight**: +2 pts\n- **Avian Hunters**: +2 pts\n- **Plentiful Supplies of Grog**: +2 pts\n- **Pirate Flagship**: +0 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Abyssal Hellfire, Abyssal Regeneration, Accurate Ordnance, Acolytes of Ariagful, Advanced Construction, Assault vessel, Banshee's Wail, Blight Spewers, Blinding Beacon, Bloated, Boarding Chains, Bow to Me, Brutal, Cadaverous Cargo, Chemical Fumes, Decimate, Denizens of the Sixth Circle, Disharmony, Dragon Fire Team, Elemental Roar, Engines, Ensnare, Fire of Retribution, Flame Belchers, Flee!, Giant Claws, Grappling Arm, Halo of Light, Hellmortar, Ice Blast, Infernal Inspiration, Kindred Bond, Legends of Adar, Navigator, Oars, Oathbound Terrors, Overcharging Guns, Overrun, Partially Submerged*, Ram, Rat Pack, Reconstructing Wards, Red Mist, Regeneration, Slave Crew, Soul Thirst, Spotters, Tentacles, Terror, Tidal Terror, Unbreakable, Vicious, Vicious Cutthroats, Volatile Alchemy. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "Pannithor's oceans are too vast to police. However hard Basilea, Elvenholme, the Three Kings and even Ophidia patrol, any fat merchant ship on the trade routes of Mantica is fair game for the pirates who sail under black flags.\n\n## In Armada\n\nPirate fleets come from the Seas of Dread supplement. Pirates almost always steal their ships, since few can afford to have one built and hardly any shipyard will work for them, so players may use models from any fleet. They get unique upgrades and fitting fleet rules, such as their Jolly Roger.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. A Pirate Fleet can take almost any ship from the other fleets, shown with the fleet it comes from, plus a few units of its own. Fortifications are shared by every fleet; pirates have no generic ships.\n\n### Main Battle Ships\n\n- **Valandor** (Elves, Extra Large): 100 pts\n- **Archfiend Throne Ship** (Forces of the Abyss, Extra Large): 95 pts\n- **Busse** (Northern Alliance, Extra Large): 95 pts\n- **Dreadnought** (Dwarfs, Extra Large): 95 pts\n- **Monolith** (Empire of Dust, Extra Large): 95 pts\n- **Kingdoms of Men Conqueror** (Kingdoms of Men, Extra Large): 90 pts\n- **Dictator** (Basileans, Extra Large): 90 pts\n- **Giant Wreck** (Undead, Extra Large): 90 pts\n- **Ripper Hulk** (Orcs, Extra Large): 90 pts\n- **Salamander Drake** (Salamanders, Extra Large): 85 pts\n- **Trident Realm Leviathan** (Trident Realm, Extra Large): 85 pts\n- **Hellfane** (Abyssal Dwarfs, Large): 94 pts\n- **Furnace Breaker** (Ratkin, Large): 68 pts\n- **Plague-Tide Hulk** (Ratkin, Large): 68 pts\n- **Corpse Vessel** (Undead, Large): 64 pts\n- **Basilean Abbess** (Basileans, Large): 62 pts\n- **Abyssal Berserker** (Forces of the Abyss, Large): 62 pts\n- **Butcher** (Twilight Kin, Large): 62 pts\n- **Trident Realm Giant Squid** (Trident Realm, Large): 62 pts\n- **Leafblade** (Elves, Large): 62 pts\n- **Kingdoms of Men War Monger** (Kingdoms of Men, Large): 62 pts\n- **Smasher** (Orcs, Large): 60 pts\n- **Soulbane** (Twilight Kin, Large): 60 pts\n- **Salamander Tyrant** (Salamanders, Large): 60 pts\n- **Empire of Dust War Galley** (Empire of Dust, Large): 60 pts\n- **Northern Alliance Serpent** (Northern Alliance, Large): 58 pts\n- **Angkor** (Abyssal Dwarfs, Medium): 60 pts\n- **GrimmStone** (Dwarfs, Medium): 60 pts\n- **Infernox** (Abyssal Dwarfs, Medium): 42 pts\n- **Khopeshii** (Empire of Dust, Medium): 40 pts\n- **RuneAxe** (Dwarfs, Medium): 40 pts\n- **Draakar** (Northern Alliance, Medium): 36 pts\n- **Gnawclad Reaver** (Ratkin, Medium): 36 pts\n- **Northern Alliance Icebreaker** (Northern Alliance, Medium): 36 pts\n- **Gun Turtle** (Trident Realm, Medium): 34 pts\n- **Abyssal Guard** (Forces of the Abyss, Medium): 32 pts\n- **Assassin** (Twilight Kin, Medium): 32 pts\n- **Drakon's Fury** (Elves, Medium): 32 pts\n- **Orc Hammerfist** (Orcs, Medium): 32 pts\n- **Basilean Elohi** (Basileans, Medium): 30 pts\n- **Kingdoms of Men Instigator** (Kingdoms of Men, Medium): 30 pts\n- **Revenant Assault Ship** (Undead, Medium): 30 pts\n- **J'Koor'uk** (Salamanders, Medium): 28 pts\n\n### Support Ships\n\n- **Decimator** (Abyssal Dwarfs, Medium): 28 pts\n- **Dwarf Fury** (Dwarfs, Medium): 28 pts\n- **Scrap Skirmisher** (Ratkin, Medium): 26 pts\n- **Salamander Herald** (Salamanders, Medium): 20 pts\n- **Kyr-Angler** (Trident Realm, Medium): 20 pts\n- **Tortured Souls** (Forces of the Abyss, Medium): 20 pts\n- **Blood Runner** (Orcs, Medium): 16 pts\n- **Kingdoms of Men Frigate** (Kingdoms of Men, Medium): 16 pts\n- **Impaler** (Twilight Kin, Medium): 16 pts\n- **Wave Dancer** (Elves, Medium): 16 pts\n- **Skeid** (Northern Alliance, Medium): 14 pts\n- **Dust Chaser** (Empire of Dust, Medium): 12 pts\n- **Gur Panther** (Basileans, Medium): 12 pts\n- **Zombie Ship** (Undead, Medium): 12 pts\n- **Abyssal Flamebearer** (Forces of the Abyss, Small): 22 pts\n- **Katsuchan** (Abyssal Dwarfs, Small): 21 pts\n- **Komodon** (Salamanders, Small): 21 pts\n- **Soul Hunter** (Empire of Dust, Small): 20 pts\n- **Dwarf Thunderer** (Dwarfs, Small): 20 pts\n- **Banshee** (Twilight Kin, Small): 18 pts\n- **Bombboat** (Orcs, Small): 18 pts\n- **Ghoul Ship** (Undead, Small): 18 pts\n- **Knucker Chariot** (Trident Realm, Small): 18 pts\n- **Smoke Gnawer** (Ratkin, Small): 18 pts\n- **Swarm Runner** (Ratkin, Small): 18 pts\n- **Gunbrig** (Basileans, Small): 16 pts\n- **Snekkja** (Northern Alliance, Small): 16 pts\n- **Storm Chaser** (Elves, Small): 13 pts\n- **Kingdoms of Men Brig** (Kingdoms of Men, Small): 12 pts\n- **Blacksoul** (Abyssal Dwarfs, Small): 10 pts\n- **Dwarf Hunter** (Dwarfs, Small): 10 pts\n- **Giant Giga** (Trident Realm, Tiny): 16 pts\n- **Nagarri Serpent** (Forces of the Abyss, Tiny): 16 pts\n- **Giant Zombie Crab** (Undead, Tiny): 14 pts\n- **Greater Water Elemental** (Trident Realm, Tiny): 12 pts\n- **Vicious Cutthroat Squadron** (Tiny squadron): 6 pts\n- **Pirate Spotter Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Great Wandering Albatross** (Tiny): 17 pts\n- **Flock of Giant Parrots** (Tiny): 12 pts\n\n### Captains\n\n- **Captain Blackheart**: +3 pts\n- **The Crimson Buccaneer**: +5 pts\n\nThe Crimson Buccaneer cannot take Grappling Hooks. A pirate ship keeps its own guns and most of its own rules but loses its nation's fleet-wide rules and gains Disharmony.\n\n### Fleet upgrades\n\n- **Pieces of Eight**: +2 pts\n- **Avian Hunters**: +2 pts\n- **Plentiful Supplies of Grog**: +2 pts\n- **Pirate Flagship**: +0 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Abyssal Hellfire, Abyssal Regeneration, Accurate Ordnance, Acolytes of Ariagful, Advanced Construction, Assault vessel, Banshee's Wail, Blight Spewers, Blinding Beacon, Bloated, Boarding Chains, Bow to Me, Brutal, Cadaverous Cargo, Chemical Fumes, Decimate, Denizens of the Sixth Circle, Disharmony, Dragon Fire Team, Elemental Roar, Engines, Ensnare, Fire of Retribution, Flame Belchers, Flee!, Giant Claws, Grappling Arm, Halo of Light, Hellmortar, Ice Blast, Infernal Inspiration, Kindred Bond, Legends of Adar, Navigator, Oars, Oathbound Terrors, Overcharging Guns, Overrun, Partially Submerged*, Ram, Rat Pack, Reconstructing Wards, Red Mist, Regeneration, Slave Crew, Soul Thirst, Spotters, Tentacles, Terror, Tidal Terror, Unbreakable, Vicious, Vicious Cutthroats, Volatile Alchemy. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
     "Mantic Companion, Armada list builder (Pirate Fleet)"
@@ -7549,6 +7550,403 @@
     "arcs": {},
     "fac": "Sea Monsters",
     "c": "#4fb0c6"
+   }
+  },
+  {
+   "title": "Bull Leviathan",
+   "slug": "bull-leviathan",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A male Leviathan, the great armoured whale of the Trident Realm, built from the same kit as the ordinary Leviathan with a long horn on its snout. It is limited to one per fleet and costs more than the cow, with more structure, nerve and crew, and a much heavier Ram (4) backed by its Bull Ram rule. Like the rest of the fleet it is a living creature rather than a ship: a howdah of guns rides on its armoured back, and it can sink below the waves with Fully Submerge.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"Catch Of The Day – Trident Realm Pre-Orders\"",
+    "Mantic Games web store, \"Trident Realm Leviathan (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Trident Realm)"
+   ],
+   "tag": "Trident Realm",
+   "aliases": [
+    "Bull Leviathans"
+   ],
+   "card": {
+    "name": "Bull Leviathan",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 95,
+    "stats": {
+     "M": "4",
+     "Nv": "68",
+     "SP": "98",
+     "CS": "9"
+    },
+    "special": [
+     "Bull Ram",
+     "Fully Submerge",
+     "Partially Submerged",
+     "Ram(4)",
+     "The Hunters"
+    ],
+    "max": 1,
+    "limit": 4,
+    "arcs": {
+     "front": [
+      "5 H",
+      "4 L",
+      "2 C"
+     ]
+    },
+    "fac": "Trident Realm",
+    "c": "#4fc6b0"
+   }
+  },
+  {
+   "title": "Trident Realm Leviathan",
+   "slug": "trident-realm-leviathan",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "Leviathans are rare and monstrous whales that the Neriticans of the Trident Realm have tamed for war. They are as big and as aggressive as the largest ships of the land-dwelling nations. Mantic's designers built the fleet from tamed sea creatures rather than ships, and the Leviathan shows the scale best: if the gigas and water elementals are the smallest units in the fleet, the whale is vast. The armour plates on its back match those of the realm's naiads and wyrms, so it reads as part of the realm rather than a wild beast. The kit also builds the Bull Leviathan.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Trident Realm Leviathan (DISCONTINUED)\"",
+    "Mantic Games website, \"Catch Of The Day – Trident Realm Pre-Orders\"",
+    "Mantic Games website, \"Not So Ship Shape – Trident Realm – Designer Notes\"",
+    "Mantic Companion, Armada list builder (Trident Realm)"
+   ],
+   "tag": "Trident Realm",
+   "aliases": [
+    "Leviathan",
+    "Leviathans"
+   ],
+   "card": {
+    "name": "Leviathan",
+    "type": "Main Battle Ship",
+    "size": "XL",
+    "pts": 85,
+    "stats": {
+     "M": "4",
+     "Nv": "64",
+     "SP": "92",
+     "CS": "8"
+    },
+    "special": [
+     "Fully Submerge",
+     "Partially Submerged",
+     "Ram(1)",
+     "The Hunters"
+    ],
+    "limit": 4,
+    "arcs": {
+     "front": [
+      "5 H",
+      "4 L",
+      "2 C"
+     ]
+    },
+    "fac": "Trident Realm",
+    "c": "#4fc6b0"
+   }
+  },
+  {
+   "title": "Trident Realm Giant Squid",
+   "slug": "trident-realm-giant-squid",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A giant squid carrying an armoured howdah of guns, the large main battle ship of the Trident Realm starter fleet. Its Tentacles rule lets it drag at enemy ships. Mantic's designers sculpted every creature in the fleet as if it were rising suddenly out of the water to launch a surprise attack.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Trident Realm Starter Fleet (DISCONTINUED)\"",
+    "Mantic Games website, \"Catch Of The Day – Trident Realm Pre-Orders\"",
+    "Mantic Games website, \"Not So Ship Shape – Trident Realm – Designer Notes\"",
+    "Mantic Companion, Armada list builder (Trident Realm)"
+   ],
+   "tag": "Trident Realm",
+   "aliases": [
+    "Giant Squid",
+    "Giant Squids"
+   ],
+   "card": {
+    "name": "Giant Squid",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 62,
+    "stats": {
+     "M": "5",
+     "Nv": "47",
+     "SP": "68",
+     "CS": "8"
+    },
+    "special": [
+     "Fully Submerge",
+     "Partially Submerged",
+     "Tentacles",
+     "The Hunters"
+    ],
+    "limit": 3,
+    "arcs": {
+     "front": [
+      "2 H",
+      "2 L",
+      "2 C"
+     ]
+    },
+    "fac": "Trident Realm",
+    "c": "#4fc6b0"
+   }
+  },
+  {
+   "title": "Gun Turtle",
+   "slug": "gun-turtle",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A giant sea turtle with huge guns mounted on its shell, the cheapest main battle ship of the Trident Realm and found in both the starter and booster fleets. Mantic's designers admit a turtle rising out of the sea to unload a dozen harpoons into an enemy ship is there for the rule of cool, and the store calls the gun turtles the reliable core of the fleet.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Trident Realm Starter Fleet (DISCONTINUED)\"",
+    "Mantic Games web store, \"Trident Realm Booster Fleet\"",
+    "Mantic Games website, \"Not So Ship Shape – Trident Realm – Designer Notes\"",
+    "Mantic Companion, Armada list builder (Trident Realm)"
+   ],
+   "tag": "Trident Realm",
+   "aliases": [
+    "Gun Turtles"
+   ],
+   "card": {
+    "name": "Gun Turtle",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 34,
+    "stats": {
+     "M": "4",
+     "Nv": "28",
+     "SP": "40",
+     "CS": "3"
+    },
+    "special": [
+     "Fully Submerge",
+     "Partially Submerged",
+     "The Hunters"
+    ],
+    "limit": 2,
+    "arcs": {
+     "front": [
+      "3 H",
+      "2 C"
+     ]
+    },
+    "fac": "Trident Realm",
+    "c": "#4fc6b0"
+   }
+  },
+  {
+   "title": "Kyr-Angler",
+   "slug": "kyr-angler",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A giant angler fish from the Trident Realm booster fleet. The glowing lure on its head is its Blinding Beacon, a natural gift it uses to dazzle enemy crews. It is the fastest of the fleet's larger creatures.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Trident Realm Booster Fleet\"",
+    "Mantic Games website, \"Catch Of The Day – Trident Realm Pre-Orders\"",
+    "Mantic Companion, Armada list builder (Trident Realm)"
+   ],
+   "tag": "Trident Realm",
+   "aliases": [
+    "Kyr-Angler Fish",
+    "Kyr Angler"
+   ],
+   "card": {
+    "name": "Kyr-Angler",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 20,
+    "stats": {
+     "M": "6",
+     "Nv": "16",
+     "SP": "24",
+     "CS": "3"
+    },
+    "special": [
+     "Blinding Beacon",
+     "Fully Submerge",
+     "Partially Submerged",
+     "The Hunters"
+    ],
+    "limit": 2,
+    "arcs": {
+     "front": [
+      "2 H",
+      "1 C"
+     ]
+    },
+    "fac": "Trident Realm",
+    "c": "#4fc6b0"
+   }
+  },
+  {
+   "title": "Knucker Chariot",
+   "slug": "knucker-chariot",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A chariot hauled through the waves by a great knucker, a sea wyrm the Neriticans also ride in Kings of War. In Armada it is a small support creature whose only weapons are two indirect guns at the front. It comes in the Trident Realm starter fleet.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Trident Realm Starter Fleet (DISCONTINUED)\"",
+    "Mantic Games website, \"Catch Of The Day – Trident Realm Pre-Orders\"",
+    "Mantic Games website, \"Not So Ship Shape – Trident Realm – Designer Notes\"",
+    "Mantic Companion, Armada list builder (Trident Realm)"
+   ],
+   "tag": "Trident Realm",
+   "aliases": [
+    "Knucker Chariots",
+    "Knucker"
+   ],
+   "card": {
+    "name": "Knucker Chariot",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 18,
+    "stats": {
+     "M": "4",
+     "Nv": "11",
+     "SP": "16",
+     "CS": "2"
+    },
+    "special": [
+     "Fully Submerge",
+     "Partially Submerged",
+     "The Hunters"
+    ],
+    "limit": 1,
+    "arcs": {
+     "front": [
+      "2 IDW"
+     ]
+    },
+    "fac": "Trident Realm",
+    "c": "#4fc6b0"
+   }
+  },
+  {
+   "title": "Giant Giga",
+   "slug": "giant-giga",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A giant crab-like giga that follows the Trident Realm fleets to battle. It has no guns and no room for upgrades and fights with its Giant Claws. Mantic's designers point out that the giga, one of the familiar Kings of War creatures, is called giant here because the Armada scale is so much smaller, and it is still one of the smallest units in the fleet.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Trident Realm Tidal Terrors Booster\"",
+    "Mantic Games website, \"Not So Ship Shape – Trident Realm – Designer Notes\"",
+    "Mantic Companion, Armada list builder (Trident Realm)"
+   ],
+   "tag": "Trident Realm",
+   "aliases": [
+    "Giant Gigas"
+   ],
+   "card": {
+    "name": "Giant Giga",
+    "type": "Support Ship",
+    "size": "T",
+    "pts": 16,
+    "stats": {
+     "M": "8",
+     "Nv": "15",
+     "SP": "22",
+     "CS": "4"
+    },
+    "special": [
+     "Fully Submerge",
+     "Giant Claws",
+     "Partially Submerged",
+     "Tidal Terror"
+    ],
+    "limit": 0,
+    "arcs": {},
+    "fac": "Trident Realm",
+    "c": "#4fc6b0"
+   }
+  },
+  {
+   "title": "Greater Water Elemental",
+   "slug": "greater-water-elemental",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A towering wave of living water that joins the Trident Realm fleet and regenerates as it fights. With the Giant Giga it is one of the Tidal Terrors: ocean creatures drawn to the fleet that support the larger beasts and break up the enemy line. It has no guns and no room for upgrades.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Trident Realm Tidal Terrors Booster\"",
+    "Mantic Games website, \"Not So Ship Shape – Trident Realm – Designer Notes\"",
+    "Mantic Companion, Armada list builder (Trident Realm)"
+   ],
+   "tag": "Trident Realm",
+   "aliases": [
+    "Greater Water Elementals"
+   ],
+   "card": {
+    "name": "Greater Water Elemental",
+    "type": "Support Ship",
+    "size": "T",
+    "pts": 12,
+    "stats": {
+     "M": "10",
+     "Nv": "9",
+     "SP": "14",
+     "CS": "3"
+    },
+    "special": [
+     "Fully Submerge",
+     "Partially Submerged",
+     "Regeneration",
+     "Tidal Terror"
+    ],
+    "limit": 0,
+    "arcs": {},
+    "fac": "Trident Realm",
+    "c": "#4fc6b0"
+   }
+  },
+  {
+   "title": "Wyrm-Drawn Sloop Squadron",
+   "slug": "wyrm-drawn-sloop-squadron",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "Small sloops pulled by ocean wyrms, sold as a pair in the Trident Realm booster fleet. In Armada they sail as a squadron with a single indirect gun each and no room for upgrades. Their Ensnaring Nets cause havoc among enemy crews.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Trident Realm Booster Fleet\"",
+    "Mantic Games website, \"Catch Of The Day – Trident Realm Pre-Orders\"",
+    "Mantic Companion, Armada list builder (Trident Realm)"
+   ],
+   "tag": "Trident Realm",
+   "aliases": [
+    "Wyrm-Drawn Sloops",
+    "Wyrm-drawn sloop",
+    "Wyrm Drawn Sloops"
+   ],
+   "card": {
+    "name": "Wyrm-Drawn Sloop Squadron",
+    "type": "Support Ship",
+    "sq": 1,
+    "size": "T",
+    "pts": 12,
+    "stats": {
+     "M": "6",
+     "Nv": "7",
+     "SP": "10",
+     "CS": "1"
+    },
+    "special": [
+     "Ensnaring Nets",
+     "Fully Submerge",
+     "Partially Submerged"
+    ],
+    "limit": 0,
+    "arcs": {
+     "all": [
+      "1 IDW"
+     ]
+    },
+    "fac": "Trident Realm",
+    "c": "#4fc6b0"
    }
   },
   {
