@@ -181,6 +181,14 @@
     "Skadi": [
       "Can conjure icebergs around an enemy ship.",
       "m"
+    ],
+    "Blinding Beacon": [
+      "The Kyr-Angler's glowing lure, which Mantic says lets it blind its opponents. The exact rule was not found in Mantic's free pages.",
+      "m"
+    ],
+    "Ensnaring Nets": [
+      "Nets thrown by the Wyrm-drawn sloops that Mantic says cause havoc among enemy crews. The exact rule was not found in Mantic's free pages.",
+      "m"
     ]
   }
 }
