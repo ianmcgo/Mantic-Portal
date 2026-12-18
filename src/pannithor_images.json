@@ -68,13 +68,6 @@
    "Mantic Games website (manticgames.com), picture Armada-TK-Assassin-isolated.png"
   ]
  ],
- "assassin": [
-  [
-   "images/pannithor/twilight-kin.webp",
-   "Twilight Kin Assassin",
-   "Mantic Games website (manticgames.com), picture Armada-TK-Assassin-isolated.png"
-  ]
- ],
  "elves": [
   [
    "images/pannithor/elves.webp",
@@ -853,6 +846,62 @@
    "images/armada/orcs-winggit.webp",
    "Winggit (Orcs)",
    "Mantic Games website (manticgames.com), picture Armada-Orc-Winggit-Flight-isolated_WEB.jpg"
+  ]
+ ],
+ "heart-seeker": [
+  [
+   "images/armada/twilight-kin-heart-seeker.webp",
+   "Heart Seeker (Twilight Kin)",
+   "Mantic Games website (manticgames.com), picture Armada-TK-Heartseeker-isolated.png"
+  ]
+ ],
+ "twilight-kin-butcher": [
+  [
+   "images/armada/twilight-kin-butcher.webp",
+   "Twilight Kin Butcher (Twilight Kin)",
+   "Mantic Games website (manticgames.com), picture Armada-TK-Butcher-isolated.png"
+  ]
+ ],
+ "soulbane": [
+  [
+   "images/armada/twilight-kin-soulbane.webp",
+   "Soulbane (Twilight Kin)",
+   "Mantic Games website (manticgames.com), picture Armada-TK-Soulbane-isolated-1.png"
+  ]
+ ],
+ "assassin": [
+  [
+   "images/armada/twilight-kin-assassin.webp",
+   "Assassin (Twilight Kin)",
+   "Mantic Games website (manticgames.com), picture Armada-TK-Assassin-isolated.png"
+  ]
+ ],
+ "twilight-kin-impaler": [
+  [
+   "images/armada/twilight-kin-impaler.webp",
+   "Twilight Kin Impaler (Twilight Kin)",
+   "Mantic Games website (manticgames.com), picture Armada-TK-Impaler-isolated-CLIPPED.png"
+  ]
+ ],
+ "twilight-kin-banshee": [
+  [
+   "images/armada/twilight-kin-banshee.webp",
+   "Twilight Kin Banshee (Twilight Kin)",
+   "Mantic Games website (manticgames.com), picture Armada-TK-Banshee-isolated-CLIPPED.png"
+  ]
+ ],
+ "needlefang-squadron": [
+  [
+   "images/armada/twilight-kin-needlefangs-squadron.webp",
+   "Needlefang Squadron (Twilight Kin)",
+   "Mantic Games website (manticgames.com), picture Armada-TK-Needlefang-isolated.png"
+  ]
+ ],
+ "gordrake": [
+  [
+   "images/armada/twilight-kin-gordrake.webp",
+   "Gordrake (Twilight Kin)",
+   "Mantic Games website (manticgames.com), picture Armada-TK-Helfang-isolated-CLIPPED.png"
   ]
  ]
 }
