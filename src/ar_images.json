@@ -433,5 +433,23 @@
    "water-elemental.webp",
    "Mantic Companion"
   ]
+ },
+ "sea-monsters": {
+  "Enraged Narwhal": [
+   "images/armada/sea-monsters-enraged-narwhal.webp",
+   "MGARM301-Sea-Monsters-Contents.webp"
+  ],
+  "Sea Serpent": [
+   "images/armada/sea-monsters-sea-serpent.webp",
+   "MGARM301-Sea-Monsters-Contents.webp"
+  ],
+  "Hydra": [
+   "images/armada/sea-monsters-hydra.webp",
+   "MGARM301-Sea-Monsters-Contents.webp"
+  ],
+  "Giant Merefolk": [
+   "images/armada/sea-monsters-giant-merefolk.webp",
+   "MGARM301-Sea-Monsters-Contents.webp"
+  ]
  }
 }
