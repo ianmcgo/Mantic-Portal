@@ -245,6 +245,30 @@
     "Infernal Runes": [
       "Varangur main battle ships only. Once per activation, one weapon position makes one extra short-ranged attack that ignores the usual modifiers; if it hits, the target is set ablaze.",
       "m"
+    ],
+    "Shroud": [
+      "Sorcerers summon a dark shroud over the ship, so shots at long range against it are very unlikely to hit.",
+      "m"
+    ],
+    "Decimate": [
+      "In a boarding action the ship can try to lower the enemy ship's crew strength (CS), as its assassins pick off the enemy's leaders.",
+      "m"
+    ],
+    "Blade Dancers": [
+      "Fleet upgrade. Blade Dancers in the crew let the ship reroll some of its missed attacks in a boarding action.",
+      "m"
+    ],
+    "Barbed Harpoons": [
+      "Fleet upgrade, usable once per game. The ship may try to grapple an enemy ship even when that ship is moving at Full Speed.",
+      "m"
+    ],
+    "Ensnare": [
+      "Friendly ships sailing near the Soulbane get a bonus when they try to grapple an enemy ship.",
+      "m"
+    ],
+    "Banshee's Wail": [
+      "Nightstalker Banshees in the crew subdue any enemy ship the Banshee is grappled with, making boarding actions against it easier for the rest of the fleet.",
+      "m"
     ]
   }
 }

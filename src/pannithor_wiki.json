@@ -177,13 +177,14 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "The Twilight Kin rule the Infant Sea through fear, striking by night, and old sailors avoid even speaking of them. They worship the Wicked Ones and are steeped in the corruption of the Void.\n\n## The Twilight Kindred\n\nThe Twilight Kin are the Twilight Kindred of the elves, who live in the Mouth of Leith. They favour assassination and poison and dream of one day returning from the dark to conquer all elvenkind. Their war with the Eastern Kindred has turned those once-joyful nomads grim.\n\n## In Armada\n\nTwilight Kin ships carry little long-range firepower. They prefer to strike up close with close quarter weapons, then send Blade Dancers onto the enemy's decks. Their ships sail under a Shroud that protects them from ranging shots, and a unique upgrade lets them grapple even ships at full speed.\n\nThe Assassin is the backbone of the fleet: light on broadside guns but with a fierce bow armament, ideal just before boarding, and able to cut down an enemy's crew strength in the fight. Their named ship, the Heart Seeker, is a tougher Assassin. Twilight Kin ships are less sturdy than most, so they must be handled carefully. They were the first new fleet added after launch.\n\n## From the Armada rulebook\n\nTwilight Kin raiders sail in packs of twin-hulled ships with black sails jagged like shark fins, striking out of storms. Their boarders wear black armour and use crossbows, spears and nets to take prisoners as slaves for the pits of Leith. One such raid was wiped out by the ogres of Krugagark's Krushers hidden in a merchant's hold.",
+   "text": "The Twilight Kin rule the Infant Sea through fear, striking by night, and old sailors avoid even speaking of them. They worship the Wicked Ones and are steeped in the corruption of the Void.\n\n## The Twilight Kindred\n\nThe Twilight Kin are the Twilight Kindred of the elves, who live in the Mouth of Leith. They favour assassination and poison and dream of one day returning from the dark to conquer all elvenkind. Their war with the Eastern Kindred has turned those once-joyful nomads grim.\n\n## In Armada\n\nTwilight Kin ships carry little long-range firepower. They prefer to strike up close with close quarter weapons, then send Blade Dancers onto the enemy's decks. Their ships sail under a Shroud that protects them from ranging shots, and a unique upgrade lets them grapple even ships at full speed.\n\nThe Assassin is the backbone of the fleet: light on broadside guns but with a fierce bow armament, ideal just before boarding, and able to cut down an enemy's crew strength in the fight. Their named ship, the Heart Seeker, is a tougher Assassin. Twilight Kin ships are less sturdy than most, so they must be handled carefully. They were the first new fleet added after launch.\n\n## From the Armada rulebook\n\nTwilight Kin raiders sail in packs of twin-hulled ships with black sails jagged like shark fins, striking out of storms. Their boarders wear black armour and use crossbows, spears and nets to take prisoners as slaves for the pits of Leith. One such raid was wiped out by the ogres of Krugagark's Krushers hidden in a merchant's hold.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Heart Seeker** (Medium): 35 pts, limit 1\n- **Twilight Kin Butcher** (Large): 62 pts\n- **Soulbane** (Large): 60 pts\n- **Assassin** (Medium): 32 pts\n\n### Support Ships\n\n- **Twilight Kin Impaler** (Medium): 16 pts\n- **Twilight Kin Banshee** (Small): 18 pts\n- **Needlefang Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Gordrake** (Tiny): 17 pts\n- **Gargoyle Swarm** (Tiny): 12 pts\n\n### Captains\n\n- **Leiz the Soulless**: +5 pts\n- **Vice Admiral Phobeus Darkheart**: +6 pts\n\n### Fleet upgrades\n\n- **Blade Dancers**: +3 pts\n- **Barbed Harpoons**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Attrition, Banshee's Wail, Decimate, Ensnare, Ram, Shroud, Vengeance Incarnate. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"What is Armada?\"",
     "Mantic Games website, \"A guide to the Twilight Kin in Armada\"",
     "Mantic Games website, \"Kings of War Armada: Faction Guide!\"",
     "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Elves\"",
-    "Armada rulebook (Mantic Games), Boarding Actions chapter"
+    "Armada rulebook (Mantic Games), Boarding Actions chapter",
+    "Mantic Companion, Armada list builder (Twilight Kin)"
    ],
    "tag": "Seas Aflame fleet",
    "aliases": [
@@ -374,7 +375,7 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "Pannithor's oceans are too vast to police. However hard Basilea, Elvenholme, the Three Kings and even Ophidia patrol, any fat merchant ship on the trade routes of Mantica is fair game for the pirates who sail under black flags.\n\n## In Armada\n\nPirate fleets come from the Seas of Dread supplement. Pirates almost always steal their ships, since few can afford to have one built and hardly any shipyard will work for them, so players may use models from any fleet. They get unique upgrades and fitting fleet rules, such as their Jolly Roger.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. A Pirate Fleet can take almost any ship from the other fleets, shown with the fleet it comes from, plus a few units of its own. Fortifications are shared by every fleet; pirates have no generic ships.\n\n### Main Battle Ships\n\n- **Valandor** (Elves, Extra Large): 100 pts\n- **Archfiend Throne Ship** (Forces of the Abyss, Extra Large): 95 pts\n- **Busse** (Northern Alliance, Extra Large): 95 pts\n- **Dreadnought** (Dwarfs, Extra Large): 95 pts\n- **Monolith** (Empire of Dust, Extra Large): 95 pts\n- **Kingdoms of Men Conqueror** (Kingdoms of Men, Extra Large): 90 pts\n- **Dictator** (Basileans, Extra Large): 90 pts\n- **Giant Wreck** (Undead, Extra Large): 90 pts\n- **Ripper Hulk** (Orcs, Extra Large): 90 pts\n- **Salamander Drake** (Salamanders, Extra Large): 85 pts\n- **Trident Realm Leviathan** (Trident Realm, Extra Large): 85 pts\n- **Hellfane** (Abyssal Dwarfs, Large): 94 pts\n- **Furnace Breaker** (Ratkin, Large): 68 pts\n- **Plague-Tide Hulk** (Ratkin, Large): 68 pts\n- **Corpse Vessel** (Undead, Large): 64 pts\n- **Basilean Abbess** (Basileans, Large): 62 pts\n- **Abyssal Berserker** (Forces of the Abyss, Large): 62 pts\n- **Butcher** (Twilight Kin, Large): 62 pts\n- **Trident Realm Giant Squid** (Trident Realm, Large): 62 pts\n- **Leafblade** (Elves, Large): 62 pts\n- **Kingdoms of Men War Monger** (Kingdoms of Men, Large): 62 pts\n- **Smasher** (Orcs, Large): 60 pts\n- **Soulbane** (Twilight Kin, Large): 60 pts\n- **Salamander Tyrant** (Salamanders, Large): 60 pts\n- **Empire of Dust War Galley** (Empire of Dust, Large): 60 pts\n- **Northern Alliance Serpent** (Northern Alliance, Large): 58 pts\n- **Angkor** (Abyssal Dwarfs, Medium): 60 pts\n- **GrimmStone** (Dwarfs, Medium): 60 pts\n- **Infernox** (Abyssal Dwarfs, Medium): 42 pts\n- **Khopeshii** (Empire of Dust, Medium): 40 pts\n- **RuneAxe** (Dwarfs, Medium): 40 pts\n- **Draakar** (Northern Alliance, Medium): 36 pts\n- **Gnawclad Reaver** (Ratkin, Medium): 36 pts\n- **Northern Alliance Icebreaker** (Northern Alliance, Medium): 36 pts\n- **Gun Turtle** (Trident Realm, Medium): 34 pts\n- **Abyssal Guard** (Forces of the Abyss, Medium): 32 pts\n- **Assassin** (Twilight Kin, Medium): 32 pts\n- **Drakon's Fury** (Elves, Medium): 32 pts\n- **Orc Hammerfist** (Orcs, Medium): 32 pts\n- **Basilean Elohi** (Basileans, Medium): 30 pts\n- **Kingdoms of Men Instigator** (Kingdoms of Men, Medium): 30 pts\n- **Revenant Assault Ship** (Undead, Medium): 30 pts\n- **J'Koor'uk** (Salamanders, Medium): 28 pts\n\n### Support Ships\n\n- **Decimator** (Abyssal Dwarfs, Medium): 28 pts\n- **Dwarf Fury** (Dwarfs, Medium): 28 pts\n- **Scrap Skirmisher** (Ratkin, Medium): 26 pts\n- **Salamander Herald** (Salamanders, Medium): 20 pts\n- **Kyr-Angler** (Trident Realm, Medium): 20 pts\n- **Tortured Souls** (Forces of the Abyss, Medium): 20 pts\n- **Blood Runner** (Orcs, Medium): 16 pts\n- **Kingdoms of Men Frigate** (Kingdoms of Men, Medium): 16 pts\n- **Impaler** (Twilight Kin, Medium): 16 pts\n- **Wave Dancer** (Elves, Medium): 16 pts\n- **Skeid** (Northern Alliance, Medium): 14 pts\n- **Dust Chaser** (Empire of Dust, Medium): 12 pts\n- **Gur Panther** (Basileans, Medium): 12 pts\n- **Zombie Ship** (Undead, Medium): 12 pts\n- **Abyssal Flamebearer** (Forces of the Abyss, Small): 22 pts\n- **Katsuchan** (Abyssal Dwarfs, Small): 21 pts\n- **Komodon** (Salamanders, Small): 21 pts\n- **Soul Hunter** (Empire of Dust, Small): 20 pts\n- **Dwarf Thunderer** (Dwarfs, Small): 20 pts\n- **Banshee** (Twilight Kin, Small): 18 pts\n- **Bombboat** (Orcs, Small): 18 pts\n- **Ghoul Ship** (Undead, Small): 18 pts\n- **Knucker Chariot** (Trident Realm, Small): 18 pts\n- **Smoke Gnawer** (Ratkin, Small): 18 pts\n- **Swarm Runner** (Ratkin, Small): 18 pts\n- **Gunbrig** (Basileans, Small): 16 pts\n- **Snekkja** (Northern Alliance, Small): 16 pts\n- **Storm Chaser** (Elves, Small): 13 pts\n- **Kingdoms of Men Brig** (Kingdoms of Men, Small): 12 pts\n- **Blacksoul** (Abyssal Dwarfs, Small): 10 pts\n- **Dwarf Hunter** (Dwarfs, Small): 10 pts\n- **Giant Giga** (Trident Realm, Tiny): 16 pts\n- **Nagarri Serpent** (Forces of the Abyss, Tiny): 16 pts\n- **Giant Zombie Crab** (Undead, Tiny): 14 pts\n- **Greater Water Elemental** (Trident Realm, Tiny): 12 pts\n- **Vicious Cutthroat Squadron** (Tiny squadron): 6 pts\n- **Pirate Spotter Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Great Wandering Albatross** (Tiny): 17 pts\n- **Flock of Giant Parrots** (Tiny): 12 pts\n\n### Captains\n\n- **Captain Blackheart**: +3 pts\n- **The Crimson Buccaneer**: +5 pts\n\nThe Crimson Buccaneer cannot take Grappling Hooks. A pirate ship keeps its own guns and most of its own rules but loses its nation's fleet-wide rules and gains Disharmony.\n\n### Fleet upgrades\n\n- **Pieces of Eight**: +2 pts\n- **Avian Hunters**: +2 pts\n- **Plentiful Supplies of Grog**: +2 pts\n- **Pirate Flagship**: +0 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Abyssal Hellfire, Abyssal Regeneration, Accurate Ordnance, Acolytes of Ariagful, Advanced Construction, Assault vessel, Banshee's Wail, Blight Spewers, Blinding Beacon, Bloated, Boarding Chains, Bow to Me, Brutal, Cadaverous Cargo, Chemical Fumes, Decimate, Denizens of the Sixth Circle, Disharmony, Dragon Fire Team, Elemental Roar, Engines, Ensnare, Fire of Retribution, Flame Belchers, Flee!, Giant Claws, Grappling Arm, Halo of Light, Hellmortar, Ice Blast, Infernal Inspiration, Kindred Bond, Legends of Adar, Navigator, Oars, Oathbound Terrors, Overcharging Guns, Overrun, Partially Submerged*, Ram, Rat Pack, Reconstructing Wards, Red Mist, Regeneration, Slave Crew, Soul Thirst, Spotters, Tentacles, Terror, Tidal Terror, Unbreakable, Vicious, Vicious Cutthroats, Volatile Alchemy. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "Pannithor's oceans are too vast to police. However hard Basilea, Elvenholme, the Three Kings and even Ophidia patrol, any fat merchant ship on the trade routes of Mantica is fair game for the pirates who sail under black flags.\n\n## In Armada\n\nPirate fleets come from the Seas of Dread supplement. Pirates almost always steal their ships, since few can afford to have one built and hardly any shipyard will work for them, so players may use models from any fleet. They get unique upgrades and fitting fleet rules, such as their Jolly Roger.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. A Pirate Fleet can take almost any ship from the other fleets, shown with the fleet it comes from, plus a few units of its own. Fortifications are shared by every fleet; pirates have no generic ships.\n\n### Main Battle Ships\n\n- **Valandor** (Elves, Extra Large): 100 pts\n- **Archfiend Throne Ship** (Forces of the Abyss, Extra Large): 95 pts\n- **Busse** (Northern Alliance, Extra Large): 95 pts\n- **Dreadnought** (Dwarfs, Extra Large): 95 pts\n- **Monolith** (Empire of Dust, Extra Large): 95 pts\n- **Kingdoms of Men Conqueror** (Kingdoms of Men, Extra Large): 90 pts\n- **Dictator** (Basileans, Extra Large): 90 pts\n- **Giant Wreck** (Undead, Extra Large): 90 pts\n- **Ripper Hulk** (Orcs, Extra Large): 90 pts\n- **Salamander Drake** (Salamanders, Extra Large): 85 pts\n- **Trident Realm Leviathan** (Trident Realm, Extra Large): 85 pts\n- **Hellfane** (Abyssal Dwarfs, Large): 94 pts\n- **Furnace Breaker** (Ratkin, Large): 68 pts\n- **Plague-Tide Hulk** (Ratkin, Large): 68 pts\n- **Corpse Vessel** (Undead, Large): 64 pts\n- **Basilean Abbess** (Basileans, Large): 62 pts\n- **Abyssal Berserker** (Forces of the Abyss, Large): 62 pts\n- **Twilight Kin Butcher** (Twilight Kin, Large): 62 pts\n- **Trident Realm Giant Squid** (Trident Realm, Large): 62 pts\n- **Leafblade** (Elves, Large): 62 pts\n- **Kingdoms of Men War Monger** (Kingdoms of Men, Large): 62 pts\n- **Smasher** (Orcs, Large): 60 pts\n- **Soulbane** (Twilight Kin, Large): 60 pts\n- **Salamander Tyrant** (Salamanders, Large): 60 pts\n- **Empire of Dust War Galley** (Empire of Dust, Large): 60 pts\n- **Northern Alliance Serpent** (Northern Alliance, Large): 58 pts\n- **Angkor** (Abyssal Dwarfs, Medium): 60 pts\n- **GrimmStone** (Dwarfs, Medium): 60 pts\n- **Infernox** (Abyssal Dwarfs, Medium): 42 pts\n- **Khopeshii** (Empire of Dust, Medium): 40 pts\n- **RuneAxe** (Dwarfs, Medium): 40 pts\n- **Draakar** (Northern Alliance, Medium): 36 pts\n- **Gnawclad Reaver** (Ratkin, Medium): 36 pts\n- **Northern Alliance Icebreaker** (Northern Alliance, Medium): 36 pts\n- **Gun Turtle** (Trident Realm, Medium): 34 pts\n- **Abyssal Guard** (Forces of the Abyss, Medium): 32 pts\n- **Assassin** (Twilight Kin, Medium): 32 pts\n- **Drakon's Fury** (Elves, Medium): 32 pts\n- **Orc Hammerfist** (Orcs, Medium): 32 pts\n- **Basilean Elohi** (Basileans, Medium): 30 pts\n- **Kingdoms of Men Instigator** (Kingdoms of Men, Medium): 30 pts\n- **Revenant Assault Ship** (Undead, Medium): 30 pts\n- **J'Koor'uk** (Salamanders, Medium): 28 pts\n\n### Support Ships\n\n- **Decimator** (Abyssal Dwarfs, Medium): 28 pts\n- **Dwarf Fury** (Dwarfs, Medium): 28 pts\n- **Scrap Skirmisher** (Ratkin, Medium): 26 pts\n- **Salamander Herald** (Salamanders, Medium): 20 pts\n- **Kyr-Angler** (Trident Realm, Medium): 20 pts\n- **Tortured Souls** (Forces of the Abyss, Medium): 20 pts\n- **Blood Runner** (Orcs, Medium): 16 pts\n- **Kingdoms of Men Frigate** (Kingdoms of Men, Medium): 16 pts\n- **Twilight Kin Impaler** (Twilight Kin, Medium): 16 pts\n- **Wave Dancer** (Elves, Medium): 16 pts\n- **Skeid** (Northern Alliance, Medium): 14 pts\n- **Dust Chaser** (Empire of Dust, Medium): 12 pts\n- **Gur Panther** (Basileans, Medium): 12 pts\n- **Zombie Ship** (Undead, Medium): 12 pts\n- **Abyssal Flamebearer** (Forces of the Abyss, Small): 22 pts\n- **Katsuchan** (Abyssal Dwarfs, Small): 21 pts\n- **Komodon** (Salamanders, Small): 21 pts\n- **Soul Hunter** (Empire of Dust, Small): 20 pts\n- **Dwarf Thunderer** (Dwarfs, Small): 20 pts\n- **Twilight Kin Banshee** (Twilight Kin, Small): 18 pts\n- **Bombboat** (Orcs, Small): 18 pts\n- **Ghoul Ship** (Undead, Small): 18 pts\n- **Knucker Chariot** (Trident Realm, Small): 18 pts\n- **Smoke Gnawer** (Ratkin, Small): 18 pts\n- **Swarm Runner** (Ratkin, Small): 18 pts\n- **Gunbrig** (Basileans, Small): 16 pts\n- **Snekkja** (Northern Alliance, Small): 16 pts\n- **Storm Chaser** (Elves, Small): 13 pts\n- **Kingdoms of Men Brig** (Kingdoms of Men, Small): 12 pts\n- **Blacksoul** (Abyssal Dwarfs, Small): 10 pts\n- **Dwarf Hunter** (Dwarfs, Small): 10 pts\n- **Giant Giga** (Trident Realm, Tiny): 16 pts\n- **Nagarri Serpent** (Forces of the Abyss, Tiny): 16 pts\n- **Giant Zombie Crab** (Undead, Tiny): 14 pts\n- **Greater Water Elemental** (Trident Realm, Tiny): 12 pts\n- **Vicious Cutthroat Squadron** (Tiny squadron): 6 pts\n- **Pirate Spotter Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Great Wandering Albatross** (Tiny): 17 pts\n- **Flock of Giant Parrots** (Tiny): 12 pts\n\n### Captains\n\n- **Captain Blackheart**: +3 pts\n- **The Crimson Buccaneer**: +5 pts\n\nThe Crimson Buccaneer cannot take Grappling Hooks. A pirate ship keeps its own guns and most of its own rules but loses its nation's fleet-wide rules and gains Disharmony.\n\n### Fleet upgrades\n\n- **Pieces of Eight**: +2 pts\n- **Avian Hunters**: +2 pts\n- **Plentiful Supplies of Grog**: +2 pts\n- **Pirate Flagship**: +0 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Abyssal Hellfire, Abyssal Regeneration, Accurate Ordnance, Acolytes of Ariagful, Advanced Construction, Assault vessel, Banshee's Wail, Blight Spewers, Blinding Beacon, Bloated, Boarding Chains, Bow to Me, Brutal, Cadaverous Cargo, Chemical Fumes, Decimate, Denizens of the Sixth Circle, Disharmony, Dragon Fire Team, Elemental Roar, Engines, Ensnare, Fire of Retribution, Flame Belchers, Flee!, Giant Claws, Grappling Arm, Halo of Light, Hellmortar, Ice Blast, Infernal Inspiration, Kindred Bond, Legends of Adar, Navigator, Oars, Oathbound Terrors, Overcharging Guns, Overrun, Partially Submerged*, Ram, Rat Pack, Reconstructing Wards, Red Mist, Regeneration, Slave Crew, Soul Thirst, Spotters, Tentacles, Terror, Tidal Terror, Unbreakable, Vicious, Vicious Cutthroats, Volatile Alchemy. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
     "Mantic Companion, Armada list builder (Pirate Fleet)"
@@ -948,14 +949,46 @@
    "kind": "vehicle",
    "ew": null,
    "dz": null,
-   "text": "The workhorse Twilight Kin ship, with a heavy bow armament used just before boarding. The named Heart Seeker is a tougher version.",
+   "text": "The workhorse of the Twilight Kin fleet. Its broadside guns are weak, but its bow carries a devastating armament, fired just before the crew launches a boarding action. In the fight its Decimate rule lets the assassins aboard pick off the enemy's leaders to cut the enemy ship's crew strength, and with Blade Dancers in the crew it can reroll some missed attacks. The booster fleet kit also builds the named Heart Seeker.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
    "src": [
-    "Mantic Games website, \"A guide to the Twilight Kin in Armada\""
+    "Mantic Games website, \"A guide to the Twilight Kin in Armada\"",
+    "Mantic Games web store, \"Twilight Kin Booster Fleet\"",
+    "Mantic Companion, Armada list builder (Twilight Kin)"
    ],
-   "tag": "",
+   "tag": "Twilight Kin",
    "aliases": [
-    "Heart Seeker"
-   ]
+    "Twilight Kin Assassin",
+    "Assassin-class"
+   ],
+   "card": {
+    "name": "Assassin",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 32,
+    "stats": {
+     "M": "6",
+     "Nv": "27",
+     "SP": "34",
+     "CS": "5"
+    },
+    "special": [
+     "Decimate",
+     "Shroud",
+     "Vengeance Incarnate"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 L"
+     ],
+     "front": [
+      "3 C"
+     ]
+    },
+    "fac": "Twilight Kin",
+    "c": "#a77fe0"
+   }
   },
   {
    "title": "Busse",
@@ -8662,6 +8695,328 @@
     "arcs": {},
     "fac": "Undead",
     "c": "#9aa5b5"
+   }
+  },
+  {
+   "title": "Heart Seeker",
+   "slug": "heart-seeker",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The named ship of the Twilight Kin, and like the dwarf named ship it is only a Medium hull. Mantic's fleet guide calls it a sturdier Assassin: it gives up a little firepower for more Nerve and Structure Points, and a Top Ten ships list calls it an Assassin on steroids, losing one close bow gun for more crew strength and toughness. It is built from the alternate parts in the Assassin kit of the booster fleet, and a fleet may only include one.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"A guide to the Twilight Kin in Armada\"",
+    "Mantic Games website, \"Top Ten Ships No Captain Should Leave Port Without – Mantic Monday – Armada\"",
+    "Mantic Games web store, \"Twilight Kin Booster Fleet\"",
+    "Mantic Companion, Armada list builder (Twilight Kin)"
+   ],
+   "tag": "Twilight Kin",
+   "aliases": [
+    "Heartseeker",
+    "The Heart Seeker"
+   ],
+   "card": {
+    "name": "Heart Seeker",
+    "type": "Main Battle Ship",
+    "size": "M",
+    "pts": 35,
+    "stats": {
+     "M": "6",
+     "Nv": "32",
+     "SP": "40",
+     "CS": "6"
+    },
+    "special": [
+     "Decimate",
+     "Shroud",
+     "Vengeance Incarnate"
+    ],
+    "turn": "red",
+    "max": 1,
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 L"
+     ],
+     "front": [
+      "2 C"
+     ]
+    },
+    "fac": "Twilight Kin",
+    "c": "#a77fe0"
+   }
+  },
+  {
+   "title": "Twilight Kin Butcher",
+   "slug": "twilight-kin-butcher",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The most heavily armed Twilight Kin ship, named after the murderous creatures that lurk in the shadows of its decks. Its prow looks like the gaping maw of a nightmare beast that twists and gnashes as it closes on the enemy. The Twilight Kin took to the sea only recently, so they have no Extra Large ships; the Butcher is the larger and sturdier of their two Large ships. It is less agile than the rest of the fleet but carries a broadside of four close-range guns and the crew strength to finish what the guns start.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Twilight Kin Butcher\"",
+    "Mantic Games website, \"A guide to the Twilight Kin in Armada\"",
+    "Mantic Companion, Armada list builder (Twilight Kin)"
+   ],
+   "tag": "Twilight Kin",
+   "aliases": [
+    "Butcher-class",
+    "Twilight Kin Butchers"
+   ],
+   "card": {
+    "name": "Butcher",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 62,
+    "stats": {
+     "M": "4",
+     "Nv": "60",
+     "SP": "75",
+     "CS": "8"
+    },
+    "special": [
+     "Shroud",
+     "Vengeance Incarnate"
+    ],
+    "turn": "yellow",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "4 C"
+     ],
+     "rear": [
+      "1 L"
+     ],
+     "front": [
+      "1 H"
+     ]
+    },
+    "fac": "Twilight Kin",
+    "c": "#a77fe0"
+   }
+  },
+  {
+   "title": "Soulbane",
+   "slug": "soulbane",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The second Large Twilight Kin ship, part of the starter fleet. It is meant to sail close to the rest of the fleet: its Ensnare rule helps nearby friendly ships grapple the enemy. It also has a decent broadside, good for catching ships that try to keep their distance from the boarders.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"A guide to the Twilight Kin in Armada\"",
+    "Mantic Games web store, \"Twilight Kin Starter Fleet (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Twilight Kin)"
+   ],
+   "tag": "Twilight Kin",
+   "aliases": [
+    "Soulbane-class"
+   ],
+   "card": {
+    "name": "Soulbane",
+    "type": "Main Battle Ship",
+    "size": "L",
+    "pts": 60,
+    "stats": {
+     "M": "4",
+     "Nv": "56",
+     "SP": "70",
+     "CS": "6"
+    },
+    "special": [
+     "Ensnare",
+     "Shroud",
+     "Vengeance Incarnate"
+    ],
+    "turn": "red",
+    "limit": 3,
+    "arcs": {
+     "broadside": [
+      "4 H"
+     ],
+     "rear": [
+      "1 C"
+     ],
+     "front": [
+      "1 C"
+     ]
+    },
+    "fac": "Twilight Kin",
+    "c": "#a77fe0"
+   }
+  },
+  {
+   "title": "Twilight Kin Impaler",
+   "slug": "twilight-kin-impaler",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A Twilight Kin support ship built for ramming, though it should not try it too often. When its ram is followed by a successful grapple test it can force an enemy ship to drop anchor. It comes in both the starter and booster fleets.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"A guide to the Twilight Kin in Armada\"",
+    "Mantic Games web store, \"Twilight Kin Booster Fleet\"",
+    "Mantic Games web store, \"Twilight Kin Starter Fleet (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Twilight Kin)"
+   ],
+   "tag": "Twilight Kin",
+   "aliases": [
+    "Impaler-class",
+    "Twilight Kin Impalers"
+   ],
+   "card": {
+    "name": "Impaler",
+    "type": "Support Ship",
+    "size": "M",
+    "pts": 16,
+    "stats": {
+     "M": "5",
+     "Nv": "19",
+     "SP": "24",
+     "CS": "3"
+    },
+    "special": [
+     "Ram(1)",
+     "Shroud",
+     "Vengeance Incarnate"
+    ],
+    "turn": "red",
+    "limit": 2,
+    "arcs": {
+     "broadside": [
+      "2 H"
+     ],
+     "rear": [
+      "1 C"
+     ],
+     "front": [
+      "1 C"
+     ]
+    },
+    "fac": "Twilight Kin",
+    "c": "#a77fe0"
+   }
+  },
+  {
+   "title": "Twilight Kin Banshee",
+   "slug": "twilight-kin-banshee",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A small support ship crewed by allies of the Twilight Kin, the Nightstalker Banshees. It has few Structure Points, but used at the right moment its Banshee's Wail subdues any enemy ship it is grappled with, making the fight much easier for the Assassins and Butchers that follow.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games website, \"A guide to the Twilight Kin in Armada\"",
+    "Mantic Games web store, \"Twilight Kin Starter Fleet (DISCONTINUED)\"",
+    "Mantic Companion, Armada list builder (Twilight Kin)"
+   ],
+   "tag": "Twilight Kin",
+   "aliases": [
+    "Banshee-class"
+   ],
+   "card": {
+    "name": "Banshee",
+    "type": "Support Ship",
+    "size": "S",
+    "pts": 18,
+    "stats": {
+     "M": "5",
+     "Nv": "14",
+     "SP": "18",
+     "CS": "2"
+    },
+    "special": [
+     "Banshee's Wail",
+     "Shroud",
+     "Vengeance Incarnate"
+    ],
+    "turn": "red",
+    "limit": 1,
+    "arcs": {
+     "broadside": [
+      "2 C"
+     ]
+    },
+    "fac": "Twilight Kin",
+    "c": "#a77fe0"
+   }
+  },
+  {
+   "title": "Needlefang Squadron",
+   "slug": "needlefang-squadron",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The smallest Twilight Kin ships, two tiny raiders to a squadron, with no room for upgrades. The booster fleet holds two squadrons. Mantic's store text says that as the Twilight Kin grow in power their ships look more and more like the leering Nightstalkers they are bound to.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Twilight Kin Booster Fleet\"",
+    "Mantic Companion, Armada list builder (Twilight Kin)"
+   ],
+   "tag": "Twilight Kin",
+   "aliases": [
+    "Needlefangs",
+    "Needlefang",
+    "Needlefangs Squadron"
+   ],
+   "card": {
+    "name": "Needlefangs Squadron",
+    "type": "Support Ship",
+    "sq": 1,
+    "size": "T",
+    "pts": 6,
+    "stats": {
+     "M": "7",
+     "Nv": "8",
+     "SP": "10",
+     "CS": "1"
+    },
+    "special": [
+     "Attrition",
+     "Shroud"
+    ],
+    "limit": 0,
+    "arcs": {
+     "all": [
+      "1 L"
+     ]
+    },
+    "fac": "Twilight Kin",
+    "c": "#a77fe0"
+   }
+  },
+  {
+   "title": "Gordrake",
+   "slug": "gordrake",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A many-headed winged beast ridden into battle by Blade Dancers, spreading terror among enemy crews. It flies with the Hover and Dual Perception rules. Mantic's store calls it a Goredrake; the Companion spells it Gordrake. It comes in the Twilight Kin Fliers Pack with a Gargoyle Swarm.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Twilight Kin Fliers Pack\"",
+    "Mantic Companion, Armada list builder (Twilight Kin)"
+   ],
+   "tag": "Twilight Kin",
+   "aliases": [
+    "Gordrakes",
+    "Goredrake",
+    "Goredrakes"
+   ],
+   "card": {
+    "name": "Gordrake",
+    "type": "Flier",
+    "size": "T",
+    "pts": 17,
+    "stats": {
+     "M": "16",
+     "Nv": "13",
+     "SP": "18",
+     "Att": "4"
+    },
+    "special": [
+     "Dual Perception",
+     "Hover"
+    ],
+    "turn": "red",
+    "arcs": {},
+    "fac": "Twilight Kin",
+    "c": "#a77fe0"
    }
   }
  ]

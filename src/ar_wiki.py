@@ -29,13 +29,15 @@ SBO = S % 'Salamander Booster Fleet'
 SDR = S % 'Salamander Drake (DISCONTINUED)'
 SFL = S % 'Salamander Fliers Pack (DISCONTINUED)'
 SCB = S % 'Salamander Complete Fleet Bundle (DISCONTINUED)'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin', 'salamanders': 'Salamanders', 'sea-monsters': 'Sea Monsters', 'trident-realm': 'Trident Realm', 'varangur': 'Varangur', 'undead': 'Undead'}
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet', 'ratkin': 'Ratkin', 'salamanders': 'Salamanders', 'sea-monsters': 'Sea Monsters', 'trident-realm': 'Trident Realm', 'varangur': 'Varangur', 'undead': 'Undead', 'twilight-kin': 'Twilight Kin'}
 NAP = W % 'Northern Alliance and Varangur fleet preview'
 NAS = W % 'Armada – Northern Alliance And Varangur – Same Same But Different?'
 NAF = W % 'Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders'
 SOD = W % 'Friday Pre-Orders Coming Home To Port'
 RAT = W % 'Armada Ratkin!'
 RS = lambda n: S % ('Ratkin ' + n)
+TKG = W % 'A guide to the Twilight Kin in Armada'
+TS = lambda n: S % ('Twilight Kin ' + n)
 US = lambda n: S % ('Undead ' + n)
 YIP = W % 'The Year in Pannithor'
 RMY = W % 'Ronnie’s Mid-Year Mantic Update!'
@@ -209,6 +211,16 @@ SHIPS = {
         'Snekkja': ('Varangur Snekkja', [], "A small, single-masted Varangur longship with light oars, matching the Northern Alliance Snekkja except for Retribution in place of Glide.", [NAF, S % 'Northern Alliance Starter Fleet (DISCONTINUED)']),
         'Karvi Squadron': ('Varangur Karvi Squadron', ['Varangur Karvi'], "A squadron of tiny Varangur longboats with a close-range gun. Trapper lets any friendly ship nearby grapple as if it had Grappling Hooks, and unlike the Northern Alliance squadron these also have Retribution. A squadron counts as one support ship.", [NAP, S % 'Northern Alliance Booster Fleet']),
     },
+    'twilight-kin': {
+        'Heart Seeker': ('Heart Seeker', ['Heartseeker', 'The Heart Seeker'], "The named ship of the Twilight Kin, and like the dwarf named ship it is only a Medium hull. Mantic's fleet guide calls it a sturdier Assassin: it gives up a little firepower for more Nerve and Structure Points, and a Top Ten ships list calls it an Assassin on steroids, losing one close bow gun for more crew strength and toughness. It is built from the alternate parts in the Assassin kit of the booster fleet, and a fleet may only include one.", [TKG, TOP, TS('Booster Fleet')]),
+        'Butcher': ('Twilight Kin Butcher', ['Butcher-class', 'Twilight Kin Butchers'], "The most heavily armed Twilight Kin ship, named after the murderous creatures that lurk in the shadows of its decks. Its prow looks like the gaping maw of a nightmare beast that twists and gnashes as it closes on the enemy. The Twilight Kin took to the sea only recently, so they have no Extra Large ships; the Butcher is the larger and sturdier of their two Large ships. It is less agile than the rest of the fleet but carries a broadside of four close-range guns and the crew strength to finish what the guns start.", [TS('Butcher'), TKG]),
+        'Soulbane': ('Soulbane', ['Soulbane-class'], "The second Large Twilight Kin ship, part of the starter fleet. It is meant to sail close to the rest of the fleet: its Ensnare rule helps nearby friendly ships grapple the enemy. It also has a decent broadside, good for catching ships that try to keep their distance from the boarders.", [TKG, TS('Starter Fleet (DISCONTINUED)')]),
+        'Assassin': ('Assassin', ['Twilight Kin Assassin', 'Assassin-class'], "The workhorse of the Twilight Kin fleet. Its broadside guns are weak, but its bow carries a devastating armament, fired just before the crew launches a boarding action. In the fight its Decimate rule lets the assassins aboard pick off the enemy's leaders to cut the enemy ship's crew strength, and with Blade Dancers in the crew it can reroll some missed attacks. The booster fleet kit also builds the named Heart Seeker.", [TKG, TS('Booster Fleet')]),
+        'Impaler': ('Twilight Kin Impaler', ['Impaler-class', 'Twilight Kin Impalers'], "A Twilight Kin support ship built for ramming, though it should not try it too often. When its ram is followed by a successful grapple test it can force an enemy ship to drop anchor. It comes in both the starter and booster fleets.", [TKG, TS('Booster Fleet'), TS('Starter Fleet (DISCONTINUED)')]),
+        'Banshee': ('Twilight Kin Banshee', ['Banshee-class'], "A small support ship crewed by allies of the Twilight Kin, the Nightstalker Banshees. It has few Structure Points, but used at the right moment its Banshee's Wail subdues any enemy ship it is grappled with, making the fight much easier for the Assassins and Butchers that follow.", [TKG, TS('Starter Fleet (DISCONTINUED)')]),
+        'Needlefangs Squadron': ('Needlefang Squadron', ['Needlefangs', 'Needlefang', 'Needlefangs Squadron'], "The smallest Twilight Kin ships, two tiny raiders to a squadron, with no room for upgrades. The booster fleet holds two squadrons. Mantic's store text says that as the Twilight Kin grow in power their ships look more and more like the leering Nightstalkers they are bound to.", [TS('Booster Fleet')]),
+        'Gordrake': ('Gordrake', ['Gordrakes', 'Goredrake', 'Goredrakes'], "A many-headed winged beast ridden into battle by Blade Dancers, spreading terror among enemy crews. It flies with the Hover and Dual Perception rules. Mantic's store calls it a Goredrake; the Companion spells it Gordrake. It comes in the Twilight Kin Fliers Pack with a Gargoyle Swarm.", [TS('Fliers Pack')]),
+    },
     'pirate-fleets': {
         'Vicious Cutthroat Squadron': ('Vicious Cutthroat Squadron', ['Vicious Cutthroats', 'Cutthroat Squadron'], "One of the few units only a Pirate Fleet can take: a squadron of tiny boats, each with a single light gun that fires in every direction and no room for upgrades. Its rules are Vicious Cutthroats and the Disharmony rule every pirate ship has. Mantic's Seas of Dread preview says pirates steal their ships from every nation, so any small boat model can stand in.", [GHO, SOD]),
         'Spotter Squadron': ('Pirate Spotter Squadron', ['Spotter Squadron', 'Spotter Squadrons'], "A Pirate Fleet squadron of tiny lookout boats with the same profile and single light gun as the Vicious Cutthroats, but the Spotters rule in place of Vicious Cutthroats. Like every pirate unit it has Disharmony.", [GHO]),
@@ -228,7 +240,7 @@ SHIPS = {
 }
 SHARED = {'varangur': {'Chimera': 'Northern Alliance Chimera', 'Ice Elemental': 'Northern Alliance Ice Elemental'}}
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
-PIRATE_HOME = {'Orcs': ['Ripper Hulk', 'Smasher', 'Hammerfist', 'Blood Runner', 'Bombboat'], 'Twilight Kin': ['Butcher', 'Soulbane', 'Assassin', 'Impaler', 'Banshee'], 'Salamanders': ['Drake', 'Tyrant', "J'Koor'uk", 'Herald', 'Komodon'], 'Ratkin': ['Furnace Breaker', 'Plague-Tide Hulk', 'Gnawclad Reaver', 'Scrap Skirmisher', 'Smoke Gnawer', 'Swarm Runner']}
+PIRATE_HOME = {'Orcs': ['Ripper Hulk', 'Smasher', 'Hammerfist', 'Blood Runner', 'Bombboat'], 'Salamanders': ['Drake', 'Tyrant', "J'Koor'uk", 'Herald', 'Komodon'], 'Ratkin': ['Furnace Breaker', 'Plague-Tide Hulk', 'Gnawclad Reaver', 'Scrap Skirmisher', 'Smoke Gnawer', 'Swarm Runner']}
 CAPTAIN_NOTE = {
     'salamanders': "Mantic's fleet guide calls Firebrand a strong boarding captain, bringing Swivel Guns, Grappling Hooks and Corsairs to his ship free and outside its upgrade limit, and Arhkblash Deelezo a fire specialist, with Red Hot Shot free and a second Blaze marker on any ship his shots set alight.",
     'orcs': "Mantic's orc fleet tips pair Yinn Greythunder with the Maul.",
@@ -251,7 +263,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e', 'salamanders': '#f08a3c', 'sea-monsters': '#4fb0c6', 'trident-realm': '#4fc6b0', 'varangur': '#c06a8a', 'undead': '#9aa5b5'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a', 'ratkin': '#b39a6e', 'salamanders': '#f08a3c', 'sea-monsters': '#4fb0c6', 'trident-realm': '#4fc6b0', 'varangur': '#c06a8a', 'undead': '#9aa5b5', 'twilight-kin': '#a77fe0'}
 
 
 def card(u):

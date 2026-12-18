@@ -353,24 +353,9 @@
    "drake.webp",
    "Mantic Companion"
   ],
-  "Butcher": [
-   "images/armada/pirate-fleets-butcher.webp",
-   "butcher.webp",
-   "Mantic Companion"
-  ],
-  "Soulbane": [
-   "images/armada/pirate-fleets-soulbane.webp",
-   "soulbane.webp",
-   "Mantic Companion"
-  ],
   "Tyrant": [
    "images/armada/pirate-fleets-tyrant.webp",
    "tyrant.webp",
-   "Mantic Companion"
-  ],
-  "Assassin": [
-   "images/armada/pirate-fleets-assassin.webp",
-   "assassin.webp",
    "Mantic Companion"
   ],
   "J'Koor'uk": [
@@ -383,19 +368,9 @@
    "hearald.webp",
    "Mantic Companion"
   ],
-  "Impaler": [
-   "images/armada/pirate-fleets-impaler.webp",
-   "impaler.webp",
-   "Mantic Companion"
-  ],
   "Komodon": [
    "images/armada/pirate-fleets-komodon.webp",
    "komodon.webp",
-   "Mantic Companion"
-  ],
-  "Banshee": [
-   "images/armada/pirate-fleets-banshee.webp",
-   "banshee.webp",
    "Mantic Companion"
   ]
  },
@@ -539,6 +514,44 @@
   "Bone Dragon": [
    "images/armada/empire-of-dust-bone-dragon.webp",
    "Armada-EoD-Bone-Dragon-isolated_WEB.jpg"
+  ]
+ },
+ "twilight-kin": {
+  "Heart Seeker": [
+   "images/armada/twilight-kin-heart-seeker.webp",
+   "Armada-TK-Heartseeker-isolated.png"
+  ],
+  "Butcher": [
+   "images/armada/twilight-kin-butcher.webp",
+   "Armada-TK-Butcher-isolated.png"
+  ],
+  "Soulbane": [
+   "images/armada/twilight-kin-soulbane.webp",
+   "Armada-TK-Soulbane-isolated-1.png"
+  ],
+  "Assassin": [
+   "images/armada/twilight-kin-assassin.webp",
+   "Armada-TK-Assassin-isolated.png"
+  ],
+  "Impaler": [
+   "images/armada/twilight-kin-impaler.webp",
+   "Armada-TK-Impaler-isolated-CLIPPED.png"
+  ],
+  "Banshee": [
+   "images/armada/twilight-kin-banshee.webp",
+   "Armada-TK-Banshee-isolated-CLIPPED.png"
+  ],
+  "Needlefangs Squadron": [
+   "images/armada/twilight-kin-needlefangs-squadron.webp",
+   "Armada-TK-Needlefang-isolated.png"
+  ],
+  "Gordrake": [
+   "images/armada/twilight-kin-gordrake.webp",
+   "Armada-TK-Helfang-isolated-CLIPPED.png"
+  ],
+  "Gargoyle Swarm": [
+   "images/armada/abyssal-dwarfs-gargoyle-swarm.webp",
+   "Armada-TK-Gargoyle-Swarm-isolated-CLIPPED.webp"
   ]
  }
 }

@@ -245,6 +245,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.111: Armada Trident Realm fleet (9 sea creatures, captains Eckter and Papacito, fleet upgrades, store photos, Pannithor ship pages; pirate Trident ships now use the store photos). See src/design.md "Trident Realm fleet (v1.111)".
 - v1.113: Armada Undead fleet (7 ships and 2 fliers, captains Vampire, Necromancer and Wight, fleet upgrades, Bone Dragon reuses the Empire of Dust photo, Undead wiki page becomes a faction page). See src/design.md "Undead fleet (v1.113)".
 - v1.114: rebuild only. The Undead fleet and the skirmish.css merge-marker fix both merged as v1.113 at the same time, so index.html was rebuilt from main with both.
+- v1.115: Armada Twilight Kin fleet (9 ships and fliers, captains, fleet upgrades, store pictures that the Pirate Fleet now uses too, Pannithor ship pages). See src/design.md "Twilight Kin fleet (v1.115)".
 
 ## Game switcher
 
