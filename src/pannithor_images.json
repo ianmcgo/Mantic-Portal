@@ -115,8 +115,8 @@
  ],
  "busse": [
   [
-   "images/pannithor/northern-alliance.webp",
-   "Northern Alliance Busse",
+   "images/armada/northern-alliance-busse-warship.webp",
+   "Busse (Northern Alliance)",
    "Mantic Games website (manticgames.com), picture ar-northern-alliance-Busse.jpg"
   ]
  ],
@@ -727,6 +727,69 @@
    "images/armada/ghost-fleets-shadow.webp",
    "Ghost Shadow (Ghost Fleet)",
    "Mantic Companion (companion.manticgames.com), picture shadow.webp"
+  ]
+ ],
+ "valellion": [
+  [
+   "images/armada/northern-alliance-valellion.webp",
+   "Valellion (Northern Alliance)",
+   "Mantic Games website (manticgames.com), picture ar-northern-alliance-Valellion.jpg"
+  ]
+ ],
+ "northern-alliance-serpent": [
+  [
+   "images/armada/northern-alliance-serpent.webp",
+   "Northern Alliance Serpent (Northern Alliance)",
+   "Mantic Games website (manticgames.com), picture ar-northern-alliance-Serpent.jpg"
+  ]
+ ],
+ "draakar": [
+  [
+   "images/armada/northern-alliance-draakar.webp",
+   "Draakar (Northern Alliance)",
+   "Mantic Games website (manticgames.com), picture ar-northern-alliance-Draakar.jpg"
+  ]
+ ],
+ "northern-alliance-icebreaker": [
+  [
+   "images/armada/northern-alliance-icebreaker.webp",
+   "Northern Alliance Icebreaker (Northern Alliance)",
+   "Mantic Games website (manticgames.com), picture ar-northern-alliance-Icebreaker.jpg"
+  ]
+ ],
+ "skeid": [
+  [
+   "images/armada/northern-alliance-skeid.webp",
+   "Skeid (Northern Alliance)",
+   "Mantic Games website (manticgames.com), picture ar-northern-alliance-Skeid.jpg"
+  ]
+ ],
+ "snekkja": [
+  [
+   "images/armada/northern-alliance-snekkja.webp",
+   "Snekkja (Northern Alliance)",
+   "Mantic Games website (manticgames.com), picture ar-northern-alliance-Snekkja.jpg"
+  ]
+ ],
+ "karvi-squadron": [
+  [
+   "images/armada/northern-alliance-karvi-squadron.webp",
+   "Karvi Squadron (Northern Alliance)",
+   "Mantic Games website (manticgames.com), picture ar-northern-alliance-Karvi.jpg"
+  ]
+ ],
+ "northern-alliance-chimera": [
+  [
+   "images/armada/northern-alliance-chimera.webp",
+   "Northern Alliance Chimera (Northern Alliance)",
+   "Mantic Games website (manticgames.com), picture ar-northern-alliance-chimera.jpg"
+  ]
+ ],
+ "northern-alliance-ice-elemental": [
+  [
+   "images/armada/northern-alliance-ice-elemental.webp",
+   "Northern Alliance Ice Elemental (Northern Alliance)",
+   "Mantic Games website (manticgames.com), picture ar-northern-alliance-ice-elemental.jpg"
   ]
  ]
 }
