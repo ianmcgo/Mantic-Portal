@@ -309,12 +309,45 @@
    "ar-northern-alliance-ice-elemental.jpg"
   ]
  },
- "pirate-fleets": {
-  "Ripper Hulk": [
-   "images/armada/pirate-fleets-ripper-hulk.webp",
-   "ripper-hulk.webp",
-   "Mantic Companion"
+ "orcs": {
+  "Maul": [
+   "images/armada/orcs-maul.webp",
+   "Armada-Orc-Ripper-Hulk-Maul-isolated_WEB.png"
   ],
+  "Ripper Hulk": [
+   "images/armada/orcs-ripper-hulk.webp",
+   "Armada-Orc-Ripper-Hulk-isolated_WEB.png"
+  ],
+  "Smasher": [
+   "images/armada/orcs-smasher.webp",
+   "Armada-Orc-Smasher-left-isolated_WEB.png"
+  ],
+  "Hammerfist": [
+   "images/armada/orcs-hammerfist.webp",
+   "hammerfist-web.jpg"
+  ],
+  "Blood Runner": [
+   "images/armada/orcs-blood-runner.webp",
+   "bloodrunner-web.jpg"
+  ],
+  "Bombboat": [
+   "images/armada/orcs-bombboat.webp",
+   "web-bombboat.jpg"
+  ],
+  "Rabble Squadron": [
+   "images/armada/orcs-rabble-squadron.webp",
+   "Armada-orc-rabble-squadron.png"
+  ],
+  "Assault Slasher": [
+   "images/armada/orcs-assault-slasher.webp",
+   "Armada-Orc-Assault-Slasher-isolated_WEB.jpg"
+  ],
+  "Winggit": [
+   "images/armada/orcs-winggit.webp",
+   "Armada-Orc-Winggit-Flight-isolated_WEB.jpg"
+  ]
+ },
+ "pirate-fleets": {
   "Drake": [
    "images/armada/pirate-fleets-drake.webp",
    "drake.webp",
@@ -333,11 +366,6 @@
   "Giant Squid": [
    "images/armada/pirate-fleets-giant-squid.webp",
    "giant-squid.webp",
-   "Mantic Companion"
-  ],
-  "Smasher": [
-   "images/armada/pirate-fleets-smasher.webp",
-   "smasher.webp",
    "Mantic Companion"
   ],
   "Soulbane": [
@@ -360,11 +388,6 @@
    "assassin.webp",
    "Mantic Companion"
   ],
-  "Hammerfist": [
-   "images/armada/pirate-fleets-hammerfist.webp",
-   "hammerfist.webp",
-   "Mantic Companion"
-  ],
   "J'Koor'uk": [
    "images/armada/pirate-fleets-j-koor-uk.webp",
    "jkooruk.webp",
@@ -380,11 +403,6 @@
    "angler.webp",
    "Mantic Companion"
   ],
-  "Blood Runner": [
-   "images/armada/pirate-fleets-blood-runner.webp",
-   "blood-runner.webp",
-   "Mantic Companion"
-  ],
   "Impaler": [
    "images/armada/pirate-fleets-impaler.webp",
    "impaler.webp",
@@ -398,11 +416,6 @@
   "Banshee": [
    "images/armada/pirate-fleets-banshee.webp",
    "banshee.webp",
-   "Mantic Companion"
-  ],
-  "Bombboat": [
-   "images/armada/pirate-fleets-bombboat.webp",
-   "bombboat.webp",
    "Mantic Companion"
   ],
   "Knucker Chariot": [

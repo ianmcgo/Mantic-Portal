@@ -16,11 +16,14 @@ GUIDE = W % 'Kings of War Armada: Faction Guide!'
 FOA = W % 'Forces of the Abyss – Coming to Armada!'
 TOP = W % 'Top Ten Ships No Captain Should Leave Port Without – Mantic Monday – Armada'
 EOD = W % 'Armada Fleet Focus: Empire of Dust'
+ORC = W % 'Armada Fleet Focus: Orcs'
+ORT = W % 'Armada: Top tips for creating an orc fleet'
+RB3 = 'Armada rulebook (Mantic Games), p. 3'
 GHO = W % 'Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement'
 KOM = W % 'Kings of War Summer Campaign: Introduction to the Kingdoms of Men'
 KFP = S % 'Armada: Kingdoms of Men Fleet Pack'
 RB18 = 'Armada rulebook (Mantic Games), p. 18'
-FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'pirate-fleets': 'Pirate Fleet'}
+FAC_NAME = {'abyssal-dwarfs': 'Abyssal Dwarfs', 'basileans': 'Basileans', 'dwarfs': 'Dwarfs', 'elves': 'Elves', 'empire-of-dust': 'Empire of Dust', 'forces-of-the-abyss': 'Forces of the Abyss', 'ghost-fleets': 'Ghost Fleet', 'kingdoms-of-men': 'Kingdoms of Men', 'northern-alliance': 'Northern Alliance', 'orcs': 'Orcs', 'pirate-fleets': 'Pirate Fleet'}
 NAP = W % 'Northern Alliance and Varangur fleet preview'
 NAS = W % 'Armada – Northern Alliance And Varangur – Same Same But Different?'
 NAF = W % 'Friday Feature – Armada – Northern Alliance & Varangur – Pre Orders'
@@ -97,6 +100,17 @@ SHIPS = {
         'Nagarri Serpent': ('Nagarri Serpent', ['Nagarri Serpents'], "A tiny support unit of the Forces of the Abyss fleet with no guns and no turn template, and no room for upgrades. Its rules are Abyssal Regeneration, Oathbound Terrors and Reconstructing Wards. In Kings of War the Nagarri are part demon and part snake, thought to be fallen Archfiends scheming to regain their power.", [FOA, S % 'Forces of the Abyss Nagarri Regiment']),
         'Well of Souls': ('Well of Souls', [], "The flier of the Forces of the Abyss fleet, with the Hover and Soul Drain rules. In Kings of War the Well of Souls is a screaming void given form that tears across the battlefield as a wailing vortex, ripping out the souls of those in its path.", [FOA, S % 'Well of Souls / Soulsnare / Portal of Despair']),
     },
+    'orcs': {
+        'Maul': ('Orc Maul', ['Maul-class', 'Orc Mauls'], "A unique extra large orc battleship, limited to one per fleet. It shares its hull with the Ripper Hulk (Mantic's photo of the kit is titled Ripper Hulk / Maul) but carries a giant Grappling Arm and the Ensnared rule, so any ship it grabs is in deep trouble. Mantic's fleet tips call it a ship the enemy knows means a hard fight: with close-range broadsides and a huge Crew Strength it can cripple a ship in a single activation, and the tips pair it with the captain Yinn Greythunder.", [ORT, S % 'Orc Ripper Hulk']),
+        'Ripper Hulk': ('Ripper Hulk', ['Ripper Hulks'], "The largest and most improbable orc ship, towering higher than most land fortresses and afloat, it seems, only through force of will. It moves under far too many tattered sails to a constant clanking of gears whose purpose nobody has worked out. The highest-ranking Krudger in the fleet commands it. In battle it heads slowly for the biggest, best-armoured enemy it can reach and sets to work with siege machinery: huge saws driven by goblin crank-wheels that can cut a three-decker in half, mechanical rams that dent even a dwarf ironclad, and a grappling arm that holds the prey while the crew board.\n\nSeen from a Basilean deck it looms like the shadow of a mountain, with fire blazing from two great eyes and hundreds of orcs aboard; a Basilean abbess judged that not even twenty ships could beat one. Uggikh of the Swift Skulls took one as his new flagship, the first seen in those waters for many years.", [ORC, S % 'Orc Ripper Hulk', RB3]),
+        'Smasher': ('Smasher', ['Smashers', 'Orc Smasher'], "A large orc warship with one job: catch every breath of wind and ram full speed into the first enemy ship it reaches. Its bows are plated in thick armour and spikes, beaten into the face of some bad-tempered beast such as a gore or a slasher. Fragile ships are smashed to flotsam; sturdier ones end up impaled on the ram and facing a horde of Morax at close quarters.\n\nSeen from a Basilean deck, Smashers are ugly piles of towers, siege engines, fighting platforms and sails, far more dangerous than they look. Uggikh of the Swift Skulls brought two to raid the coast of Keretia.", [ORC, S % 'Orc Smasher', RB3]),
+        'Hammerfist': ('Orc Hammerfist', ['Hammerfist', 'Hammerfists'], "The smallest orc battleship. It lacks the bulk to ram big warships properly, which does not stop the goblin Gadjits: they fit it with huge mechanical flails and pneumatic battering rams that do through ingenuity what a Smasher does with size and a fair wind. It is the ship for the true thrill-seeking orc, and Mantic's fleet tips call it a terror in boarding actions, able to take on even large enemy ships.", [ORC, S % 'Orc Hammerfist', ORT]),
+        'Blood Runner': ('Blood Runner', ['Blood Runners', 'Bloodrunner'], "One of the most versatile orc ships, with heavy broadsides and a huge drill on the prow for holing enemy hulls. Old orcs who have outlived their prime captain them, with mostly goblin crews. Other orcs sneer because Blood Runners do not stay to finish what they start, but without them the lumbering orc battleships would reach the enemy far less often.", [S % 'Orc Blood Runner', S % 'Orc Booster Fleet (DISCONTINUED)']),
+        'Bombboat': ('Bombboat', ['Bombboats', 'Bomb boat'], "A small ship designed by goblin Banggits around a huge and very dangerous mortar, whose only job is to fire at the biggest target in sight. Orcs who love things that go boom volunteer for it, and after a battle or two most of them are deaf. Mantic's fleet tips note it also carries close-range broadsides, so it can sail in rather than hang back.", [S % 'Orc Bombboat (DISCONTINUED)', ORT]),
+        'Rabble Squadron': ('Orc Rabble Squadron', ['Rabble Squadrons', 'Rabble Sqn'], "A squadron of small goblin-crewed boats, each a single sail over a spiked prow, from the orc booster fleet. In Armada a squadron counts as one support ship, has no room for upgrades and carries the Rabble Rousing rule. Mantic's fleet tips have them helping out the bigger ships wherever they can.", [S % 'Orc Booster Fleet (DISCONTINUED)', ORT]),
+        'Assault Slasher': ('Assault Slasher', ['Assault Slashers'], "Orc brute force in flying form: a winged slasher beast carrying a spiked crate full of Morax Commandos, which it simply drops onto an enemy deck. In Armada it has the Unbound Fury rule.", [S % 'Orc Fliers Pack (DISCONTINUED)']),
+        'Winggit': ('Winggit', ['Winggits'], "A goblin flying machine from the orc fliers pack. Goblins love to swoop and dive in them, and they are surprisingly graceful. In Armada it carries Bombs and the Eye in the Sky rule.", [S % 'Orc Fliers Pack (DISCONTINUED)']),
+    },
     'ghost-fleets': {
         'Wraith': ('Ghost Wraith', ['Wraith-class'], "The flagship of the Ghost Fleet list: an extra large ghost ship, limited to one per fleet, with the slow yellow turn template. Besides the Ethereal, Spectral Fire and Spectral Form rules that every ghost ship has, it carries Nightmare Visions. Mantic describes the ghost fleets as cursed crews that once sailed only by the light of a full moon, but since Halpi's Rift opened they come in whole flotillas led by great ghostly hulks like this one.", [GHO]),
         'Spectre': ('Ghost Spectre', ['Spectre-class'], "A large main battle ship of the Ghost Fleet, with heavy, light and close guns along its broadsides and the faster red turn template. It has the three rules shared by all ghost ships: Ethereal, Spectral Fire and Spectral Form.", [GHO]),
@@ -138,6 +152,7 @@ SHIPS = {
 EXISTING = {('basileans', 'Dictator'): 'dictator', ('dwarfs', 'Dreadnought'): 'dreadnought', ('elves', 'Valandor'): 'valandor', ('elves', 'Leafblade'): 'leafblade'}
 PIRATE_HOME = {'Orcs': ['Ripper Hulk', 'Smasher', 'Hammerfist', 'Blood Runner', 'Bombboat'], 'Twilight Kin': ['Butcher', 'Soulbane', 'Assassin', 'Impaler', 'Banshee'], 'Salamanders': ['Drake', 'Tyrant', "J'Koor'uk", 'Herald', 'Komodon'], 'Trident Realm': ['Leviathan', 'Giant Squid', 'Gun Turtle', 'Kyr-Angler', 'Knucker Chariot', 'Giant Giga', 'Greater Water Elemental'], 'Undead': ['Giant Wreck', 'Corpse Vessel', 'Revenant Assault Ship', 'Zombie Ship', 'Ghoul Ship', 'Giant Zombie Crab'], 'Ratkin': ['Furnace Breaker', 'Plague-Tide Hulk', 'Gnawclad Reaver', 'Scrap Skirmisher', 'Smoke Gnawer', 'Swarm Runner']}
 CAPTAIN_NOTE = {
+    'orcs': "Mantic's orc fleet tips pair Yinn Greythunder with the Maul.",
     'pirate-fleets': "The Crimson Buccaneer cannot take Grappling Hooks. A pirate ship keeps its own guns and most of its own rules but loses its nation's fleet-wide rules and gains Disharmony.",
     'elves': "Madriga, High Warden of the Seas, is also a Kings of War character; aboard ship she lets one weapon position count its damage as if at point blank range.",
     'northern-alliance': "Skadi can call up icebergs around an enemy ship, which pairs well with the Busse's raking broadsides.",
@@ -153,7 +168,7 @@ def wtxt(ws):
 
 
 CARD_KEYS = ('name', 'type', 'sq', 'size', 'pts', 'stats', 'special', 'turn', 'max', 'limit', 'arcs')
-COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'pirate-fleets': '#c9a06a'}
+COLORS = {'abyssal-dwarfs': '#e2603c', 'basileans': '#e8d08a', 'dwarfs': '#d6a23c', 'elves': '#6fcf8e', 'empire-of-dust': '#d9c27a', 'forces-of-the-abyss': '#d6463a', 'ghost-fleets': '#8fd6c8', 'kingdoms-of-men': '#7aa6e0', 'northern-alliance': '#9cc8ea', 'orcs': '#8fc04a', 'pirate-fleets': '#c9a06a'}
 
 
 def card(u):
