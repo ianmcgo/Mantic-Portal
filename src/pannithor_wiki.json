@@ -331,6 +331,24 @@
    ]
   },
   {
+   "title": "Sea Monsters",
+   "slug": "sea-monsters",
+   "kind": "faction",
+   "ew": null,
+   "dz": null,
+   "text": "The seas of Pannithor are home to a huge array of creatures, many of which nobody has yet recorded. In Armada these Sea Monsters are not a fleet that a player builds and commands like the nations' navies. They come into a game through Random Events or scenarios, or simply because the players want them, and their rules are in the Seas of Dread supplement.\n\nMantic released a resin Sea Monsters set alongside Seas of Dread in June 2023: two Merfolk, a Hydra, a Sea Serpent and an Enraged Narwhal, with MDF bases from 30 mm squares up to a 125 mm long base for the Narwhal. One of the book's ten new scenarios, Drifting Graveyard, puts a ring of shipwrecks around a small island, said to hold countless treasures and a terrible creature guarding them: a siren from the Sea Monsters set.\n\nThe Mantic Companion lists the four monsters as their own army with no points, no guns, no captains and no upgrades.\n\n## Fleet list\n\nThe monsters and their profiles from the Mantic Companion list builder. They cost no points, carry no guns and take no captains or upgrades; they join a game through Random Events, scenarios or just for fun.\n\n### Sea Monsters\n\n- **Enraged Narwhal** (Extra Large): 0 pts\n- **Sea Serpent** (Large): 0 pts\n- **Sea Monster Hydra** (Medium): 0 pts\n- **Giant Merefolk** (Tiny): 0 pts\n\n### Special rules\n\nRules that appear on these monsters: Acid Breath, Bloodthirsty, Crushing Coils, Monstrous Horn, Ram, Regeneration, Surprise Attack. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "src": [
+    "Mantic Games web store, \"Armada Sea Monsters\"",
+    "Mantic Games website, \"Friday Pre-Orders Coming Home To Port\"",
+    "Mantic Games website, \"Even More New Ways To Play Armada!\"",
+    "Mantic Companion, Armada list builder (Sea Monsters)"
+   ],
+   "tag": "Seas of Dread monsters",
+   "aliases": [
+    "Armada Sea Monsters"
+   ]
+  },
+  {
    "title": "Ghost Fleets",
    "slug": "ghost-fleets",
    "kind": "faction",
@@ -7377,6 +7395,151 @@
     "arcs": {},
     "fac": "Salamanders",
     "c": "#f08a3c"
+   }
+  },
+  {
+   "title": "Enraged Narwhal",
+   "slug": "enraged-narwhal",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "The biggest creature in Mantic's Sea Monsters set: a huge narwhal with a gaping, tooth-lined mouth and a long spiral horn, and a temper to match its name. The model sits on a 125 mm base, longer than most warships. The Companion makes it an extra large sea monster with the Monstrous Horn and Ram (4) rules, so it is at its most dangerous when it drives that horn into a hull.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Armada Sea Monsters\"",
+    "Mantic Games website, \"Friday Pre-Orders Coming Home To Port\"",
+    "Mantic Companion, Armada list builder (Sea Monsters)"
+   ],
+   "tag": "Sea Monsters",
+   "aliases": [
+    "Enraged Narwhals"
+   ],
+   "card": {
+    "name": "Enraged Narwhal",
+    "type": "Sea Monster",
+    "size": "XL",
+    "pts": 0,
+    "stats": {
+     "M": "6",
+     "Nv": "74",
+     "SP": "104",
+     "CS": "9"
+    },
+    "special": [
+     "Monstrous Horn",
+     "Ram(4)"
+    ],
+    "arcs": {},
+    "fac": "Sea Monsters",
+    "c": "#4fb0c6"
+   }
+  },
+  {
+   "title": "Sea Serpent",
+   "slug": "sea-serpent",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A long, armoured serpent that rises from the waves in great coils, with a crested, fanged head and a spined back. It is one of the four creatures in Mantic's Sea Monsters set. On its Companion profile it is a large sea monster with the Crushing Coils rule, fitting a beast that wraps itself around its prey.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Armada Sea Monsters\"",
+    "Mantic Games website, \"Friday Pre-Orders Coming Home To Port\"",
+    "Mantic Companion, Armada list builder (Sea Monsters)"
+   ],
+   "tag": "Sea Monsters",
+   "aliases": [
+    "Sea Serpents"
+   ],
+   "card": {
+    "name": "Sea Serpent",
+    "type": "Sea Monster",
+    "size": "L",
+    "pts": 0,
+    "stats": {
+     "M": "8",
+     "Nv": "54",
+     "SP": "74",
+     "CS": "8"
+    },
+    "special": [
+     "Crushing Coils"
+    ],
+    "arcs": {},
+    "fac": "Sea Monsters",
+    "c": "#4fb0c6"
+   }
+  },
+  {
+   "title": "Sea Monster Hydra",
+   "slug": "sea-monster-hydra",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "A three-headed hydra rearing out of the sea, from Mantic's Sea Monsters set. On its Companion profile it is a medium sea monster with Acid Breath and Regeneration, so its heads can spit acid across a deck and its wounds close again.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Armada Sea Monsters\"",
+    "Mantic Games website, \"Friday Pre-Orders Coming Home To Port\"",
+    "Mantic Companion, Armada list builder (Sea Monsters)"
+   ],
+   "tag": "Sea Monsters",
+   "aliases": [
+    "Armada Hydra"
+   ],
+   "card": {
+    "name": "Hydra",
+    "type": "Sea Monster",
+    "size": "M",
+    "pts": 0,
+    "stats": {
+     "M": "8",
+     "Nv": "40",
+     "SP": "56",
+     "CS": "7"
+    },
+    "special": [
+     "Acid Breath",
+     "Regeneration"
+    ],
+    "arcs": {},
+    "fac": "Sea Monsters",
+    "c": "#4fb0c6"
+   }
+  },
+  {
+   "title": "Giant Merefolk",
+   "slug": "giant-merefolk",
+   "kind": "vehicle",
+   "ew": null,
+   "dz": null,
+   "text": "Merfolk perched on rocks, the smallest creatures in Mantic's Sea Monsters set, which comes with two of them. The Companion calls them Giant Merefolk and makes them a tiny sea monster with Bloodthirsty and Surprise Attack. Mantic's Seas of Dread preview names the creature in the Drifting Graveyard scenario a siren from this set, guarding the treasure in a ring of shipwrecks.\n\n## Ship card\n\nThe ship card as the Mantic Companion list builder gives it. Below it is what each special rule does, where Mantic's free pages say.\n\n[[shipcard]]",
+   "src": [
+    "Mantic Games web store, \"Armada Sea Monsters\"",
+    "Mantic Games website, \"Friday Pre-Orders Coming Home To Port\"",
+    "Mantic Games website, \"Even More New Ways To Play Armada!\"",
+    "Mantic Companion, Armada list builder (Sea Monsters)"
+   ],
+   "tag": "Sea Monsters",
+   "aliases": [
+    "Giant Merfolk",
+    "Merefolk"
+   ],
+   "card": {
+    "name": "Giant Merefolk",
+    "type": "Sea Monster",
+    "size": "T",
+    "pts": 0,
+    "stats": {
+     "M": "8",
+     "Nv": "9",
+     "SP": "12",
+     "CS": "4"
+    },
+    "special": [
+     "Bloodthirsty",
+     "Surprise Attack"
+    ],
+    "arcs": {},
+    "fac": "Sea Monsters",
+    "c": "#4fb0c6"
    }
   }
  ]

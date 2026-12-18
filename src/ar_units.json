@@ -38117,5 +38117,86 @@
     ]
    }
   }
+ ],
+ "sea-monsters": [
+  {
+   "id": 100,
+   "name": "Enraged Narwhal",
+   "type": "Sea Monster",
+   "size": "XL",
+   "pts": 0,
+   "stats": {
+    "M": "6",
+    "Nv": "74",
+    "SP": "104",
+    "CS": "9"
+   },
+   "special": [
+    "Monstrous Horn",
+    "Ram(4)"
+   ],
+   "pic": "narwhal.webp",
+   "arcs": {},
+   "shop": "https://manticgames.com/armada/expansions/armada-sea-monsters/"
+  },
+  {
+   "id": 101,
+   "name": "Sea Serpent",
+   "type": "Sea Monster",
+   "size": "L",
+   "pts": 0,
+   "stats": {
+    "M": "8",
+    "Nv": "54",
+    "SP": "74",
+    "CS": "8"
+   },
+   "special": [
+    "Crushing Coils"
+   ],
+   "pic": "sea-serpent.webp",
+   "arcs": {},
+   "shop": "https://manticgames.com/armada/expansions/armada-sea-monsters/"
+  },
+  {
+   "id": 102,
+   "name": "Hydra",
+   "type": "Sea Monster",
+   "size": "M",
+   "pts": 0,
+   "stats": {
+    "M": "8",
+    "Nv": "40",
+    "SP": "56",
+    "CS": "7"
+   },
+   "special": [
+    "Acid Breath",
+    "Regeneration"
+   ],
+   "pic": "hydra.webp",
+   "arcs": {},
+   "shop": "https://manticgames.com/armada/expansions/armada-sea-monsters/"
+  },
+  {
+   "id": 99,
+   "name": "Giant Merefolk",
+   "type": "Sea Monster",
+   "size": "T",
+   "pts": 0,
+   "stats": {
+    "M": "8",
+    "Nv": "9",
+    "SP": "12",
+    "CS": "4"
+   },
+   "special": [
+    "Bloodthirsty",
+    "Surprise Attack"
+   ],
+   "pic": "mermaids.webp",
+   "arcs": {},
+   "shop": "https://manticgames.com/armada/expansions/armada-sea-monsters/"
+  }
  ]
 }
