@@ -1,1 +1,931 @@
-{"v": "1.2", "c": [{"t": "Getting Started", "s": [{"m": "", "t": "Getting Started", "p": "", "l": 1, "h": "<p>Armada is a naval battle game set in Pannithor. Each player commands a fleet of ships, each with its own ship card showing its stats, weapons and turn angle. These pages summarise the core rules in short form for quick reference at the table.</p><p class=\"hint\">This reader is a condensed summary written for this portal. It does not replace the Armada rulebook, which holds the full wording, diagrams, fleet lists and scenario details.</p>"}, {"m": "", "t": "Playing area", "p": "", "l": 2, "h": "<p>Small and medium games suit a sea of about 48\" × 36\" or 48\" × 48\". Bigger games want 72\" × 48\" or more.</p>"}, {"m": "", "t": "Dice and modifiers", "p": "", "l": 2, "h": "<p>Armada uses D6 for skill tests and D10 for shooting and boarding. Modifiers stack unless a rule says otherwise, and no die can be re-rolled more than once.</p>"}, {"m": "", "t": "Friends and enemies", "p": "", "l": 2, "h": "<p>Friendly ships are those in your own fleet. Enemy ships are the ones you are fighting. Anything else counts as neutral unless a rule says otherwise.</p>"}, {"m": "", "t": "Crew levels and skill tests", "p": "", "l": 2, "h": "<p>Every ship has a crew level. Ships are REGULAR unless something changes that. To take a skill test, roll a D6 and meet or beat the target for the crew level. A natural 1 always fails, and a 6 is not an automatic pass.</p><table><thead><tr><th>Crew level</th><th>Skill test passes on</th></tr></thead><tbody><tr><td>Inexperienced</td><td>6</td></tr><tr><td>Regular</td><td>5+</td></tr><tr><td>Veteran</td><td>4+</td></tr></tbody></table>"}, {"m": "", "t": "Ship sizes", "p": "", "l": 2, "h": "<p>Ships come in five sizes: tiny, small, medium, large and extra large. Size changes how hard a ship is to hit, how much damage it does in collisions, how many upgrades it can carry and how fires and terrain affect it.</p>"}]}, {"t": "Turn Sequence", "s": [{"m": "", "t": "Turn Sequence", "p": "", "l": 1, "h": "<p>Each turn runs through these steps in order:</p><ol><li><b>Roll for wind</b> (from the second turn on).</li><li><b>Magic phase</b> (only if a fleet has a spellcaster; see Magic).</li><li><b>Initiative</b>: work out the order ships act in.</li><li><b>Activations</b>: each ship in turn moves, shoots and fights any boarding action.</li><li><b>End phase</b>: tidy up markers and check for the end of the game.</li></ol>"}, {"m": "", "t": "Roll for wind", "p": "", "l": 2, "h": "<p>The wind blows from one of eight points: the four table edges or the four corners. A wind rose marker shows where it comes from. From turn 2 onwards one player rolls 2D6:</p><table><thead><tr><th>2D6</th><th>Result</th></tr></thead><tbody><tr><td>2-4</td><td>Wind shifts one point clockwise</td></tr><tr><td>5-9</td><td>No change</td></tr><tr><td>10-12</td><td>Wind shifts one point anti-clockwise</td></tr></tbody></table><p>Players can use the Full Wind Rules instead for a more detailed wind.</p>"}, {"m": "", "t": "Initiative", "p": "", "l": 2, "h": "<p>Picture a straight line at right angles to the direction the wind comes from, starting at the wind's edge or corner, and sweep it across the table the way the wind blows. Ships act in the order the line reaches them, nearest the wind first. With wind from a corner, sweep the line towards the opposite corner.</p><p>If the line reaches two or more ships together, the one with the better crew goes first. If crews are equal, pick at random, except that between grappled ships with equal crews the ship that started the grapple goes first.</p>"}, {"m": "", "t": "Activations", "p": "", "l": 2, "h": "<p>When a ship activates it carries out, in order: movement, shooting, then any boarding action. Mark it with an activation marker and pass initiative to the next ship. Carry on until every ship has acted.</p>"}, {"m": "", "t": "End phase", "p": "", "l": 2, "h": "<p>Once every ship has activated, remove activation markers and any other markers that clear at the end of the turn. Check the scenario to see if the game is over, then start a new turn. If end-phase effects need an order, resolve them in initiative order.</p>"}]}, {"t": "Movement", "s": [{"m": "", "t": "Movement", "p": "", "l": 1, "h": "<p>A ship's speed decides how many <b>move steps</b> it takes. In every move step it travels exactly its MOVEMENT value in inches straight ahead, measured from the front of its base. Ships cannot normally pass through other ships or terrain.</p>"}, {"m": "", "t": "Speeds", "p": "", "l": 2, "h": "<table><thead><tr><th>Speed</th><th>Move steps</th></tr></thead><tbody><tr><td>Anchored</td><td>None, but the ship may make one turn (and then shoot)</td></tr><tr><td>Steady</td><td>1</td></tr><tr><td>Battle</td><td>2 (the most a crippled ship can manage)</td></tr><tr><td>Full</td><td>3</td></tr></tbody></table><p>At the start of its activation a ship declares its speed. It can keep its current speed or go up or down one level. A ship dropping from steady to anchored still makes one move step before it stops. Ships cannot stop dead unless a rule allows it. Keep a speed marker by the ship so everyone can see its speed.</p><p>Unless a scenario says otherwise, every ship starts the game at battle speed.</p>"}, {"m": "", "t": "Avoiding collisions between steps", "p": "", "l": 2, "h": "<p>Before finishing any move step that is not the ship's last, check that the next step will not run it into a ship or terrain. If it would, use the ship's turn to steer clear as far as the rules allow.</p>"}, {"m": "", "t": "Turning", "p": "", "l": 2, "h": "<p>After each move step a ship may make one turn. Pivot the ship on the rear corner of its base, using the red or yellow part of the turning template shown on its ship card. The yellow angle turns a ship up to 30°. It can turn less than the full angle. A ship that starts its activation anchored may turn up to its turn angle on the spot.</p><p>Ships with <b>oars or engines</b> may, once per activation, make their turn at the start of a move step instead of the end. That turn can come straight after the turn at the end of the previous step.</p>"}, {"m": "", "t": "Grappled ships", "p": "", "l": 2, "h": "<p>A ship that begins its activation grappled cannot move unless it first disengages (see Boarding Actions).</p>"}, {"m": "", "t": "Squadrons", "p": "", "l": 2, "h": "<p>A squadron is two or three tiny ships on one base, bought and activated as a single model. It has no speed setting: it moves up to its full MOVEMENT in one move step and can turn twice on its centre point to face any way at any point of the move. It may anchor instead of moving.</p><p>Squadrons never block line of sight and can be skipped when choosing the closest target. They never suffer critical hits, cannot grapple or be grappled, cannot board or be boarded and cannot repair. They still have a CREW STRENGTH for rules that use it.</p><p>If a squadron sits where it would force a medium, large or extra large enemy ship to evade, the moving ship may choose to collide with it instead. The moving ship fails its evade roll automatically. If the squadron passes its own evade roll it is nudged clear the minimum distance and the big ship finishes its move; otherwise resolve the collision, but it does not end the big ship's activation. This is a safeguard against squadrons blocking big ships, not a way to ram them on purpose.</p>"}, {"m": "", "t": "Leaving the battle", "p": "", "l": 2, "h": "<p>A ship that ends a move step (including any turn after it) with part of its base off the table is taken off and placed just beyond the edge where it left. In the end phase it comes back with the rear of its base touching that spot (or as near as possible, clear of enemy ships), at steady speed and already marked as activated, so it effectively loses a turn. Bring back several ships in the order they left. Any blaze on it must still be tackled the next turn, with +2 to the skill test.</p>"}]}, {"t": "Shooting", "s": [{"m": "", "t": "Shooting", "p": "", "l": 1, "h": "<p>Weapons come in four kinds: heavy (H), light (L), close quarter (C) and indirect (IDW). A ship can fire from up to four weapon positions: the left and right broadsides, the bow (front) and the stern (rear). Its ship card lists how many of each weapon sit in each position. Grappled ships cannot shoot.</p>"}, {"m": "", "t": "1. Choose targets", "p": "", "l": 2, "h": "<p>At the end of each move step, after any turn (including the turn an anchored ship makes), the ship may fire some or all of its weapon positions. Each position can fire only once per turn, so a ship can engage up to four different targets, one per position. Declare one target for each position that fires. Friendly ships cannot be targeted unless a rule allows it.</p><p>Shooting at a ship that is locked in a grapple needs a skill test first. A failed test wastes the shot (the position still counts as having fired). On a pass, roll to hit as normal, then split the damage evenly (rounding up) between every ship in the grapple. Only the chosen target rolls for any critical hits.</p>"}, {"m": "", "t": "Fire arcs", "p": "", "l": 2, "h": "<p>Part of the target's base must lie inside the arc of the position firing. Broadside arcs run straight out to the side for the length of the ship's base. Bow and stern arcs spread out at 30° (use the fire arc template). A target inside two arcs can be shot by both positions.</p>"}, {"m": "", "t": "Gunnery skill", "p": "", "l": 2, "h": "<p>Inexperienced and regular crews must shoot at the closest visible enemy ship in each arc. They may skip a closest ship that is a squadron, has surrendered, or is grappled with a friendly ship, and take the next closest instead.</p><p>Veteran crews may pick any visible enemy in range in an arc if they pass a skill test for that arc. If the test fails they must shoot the closest enemy as normal.</p>"}, {"m": "", "t": "Visibility", "p": "", "l": 2, "h": "<p>The target must be at least partly visible: you need a line inside the arc from anywhere on the shooter's base to the target's base that does not cross another ship, model or terrain. If there is none, it cannot be shot.</p><p>The target counts as <b>partially visible</b> (harder to hit) if a clear line reaches only half or less of its base, or if less than half of its base lies within the arc. For partial visibility in other situations, only the first test applies.</p>"}, {"m": "", "t": "2. Measure range", "p": "", "l": 2, "h": "<p>Measure from the nearest point of the shooter's base within the arc being used to the nearest point of the target's base within that arc. Weapons with the target inside their maximum range may fire; others may not.</p>"}, {"m": "", "t": "3. Determine dice", "p": "", "l": 2, "h": "<p>Take a D10 in the matching colour for each weapon in the firing position that is in range. Every such weapon fires.</p>"}, {"m": "", "t": "4. Roll to hit", "p": "", "l": 2, "h": "<p>Roll all the dice at once and apply the modifiers below (they stack). A natural 1 always misses. A modified 6 or more is a hit. Every hit that showed a natural 10 is also a critical hit.</p><table><thead><tr><th>Situation</th><th>Modifier</th></tr></thead><tbody><tr><td>Target more than 10\" away (not indirect weapons)</td><td>-1</td></tr><tr><td>Target within 3\" (point blank range)</td><td>+2</td></tr><tr><td>Shooting ship has a veteran crew</td><td>+1</td></tr><tr><td>Shooting ship has an inexperienced crew</td><td>-1</td></tr><tr><td>Shooting ship or target is anchored or grounded</td><td>+1</td></tr><tr><td>Shooting ship is at full speed</td><td>-1</td></tr><tr><td>Target is at full speed</td><td>-1</td></tr><tr><td>Target is tiny</td><td>-2</td></tr><tr><td>Target is small</td><td>-1</td></tr><tr><td>Target is large or extra large</td><td>+1</td></tr><tr><td>Target is partially visible</td><td>-1</td></tr><tr><td>Firing an indirect weapon (that weapon only)</td><td>-2</td></tr><tr><td>Firing as she bears</td><td>-2</td></tr><tr><td>Shooting ship rolled to evade this activation</td><td>-1</td></tr></tbody></table><p><b>Indirect weapons</b> score critical hits on a natural 9 or 10. When an indirect shot misses, it drifts D6+2 inches from the centre of the target's base in the direction the D10 points, and hits whatever model is under that new spot. If it would still land on the original target, it is a dud.</p>"}, {"m": "", "t": "5. Apply damage", "p": "", "l": 2, "h": "<p>Each hit deals damage by weapon type. Add it all up and apply it to the target using damage counters on its ship card.</p><table><thead><tr><th>Weapon</th><th>Damage per hit</th></tr></thead><tbody><tr><td>Heavy (H)</td><td>2</td></tr><tr><td>Light (L)</td><td>1</td></tr><tr><td>Close quarter (C)</td><td>3</td></tr><tr><td>Indirect (IDW)</td><td>D6</td></tr></tbody></table><p><b>Point blank:</b> if the target is within 3\", double the total damage (not for indirect weapons).</p>"}, {"m": "", "t": "Critical hits", "p": "", "l": 2, "h": "<p>For each critical hit, roll 2D6 and apply the result straight away, on top of the normal damage.</p><table><thead><tr><th>2D6</th><th>Effect</th></tr></thead><tbody><tr><td>2-3</td><td>Sails or engines hit: +D6+2 damage and the ship drops one speed level. If it is already anchored or grounded it takes +D3 damage instead.</td></tr><tr><td>4-5</td><td>Heavy structural damage: +D6+2 damage.</td></tr><tr><td>6-8</td><td>Light structural damage: +D3+1 damage.</td></tr><tr><td>9-10</td><td>Heavy structural damage: +D6+2 damage.</td></tr><tr><td>11-12</td><td>Crippling damage: +D6+4 damage and the ship catches fire (place a blaze marker).</td></tr></tbody></table>"}, {"m": "", "t": "Raking fire", "p": "", "l": 2, "h": "<p>A broadside fired straight down the length of an enemy, through its bow or stern, hits extra hard. The whole target base must be inside the broadside arc, and the full width of the target's bow or stern facing you must fall within the length of your base.</p><ul><li><b>Bow rake:</b> +1 damage for each hit. At point blank, double the damage first, then add +1 per hit.</li><li><b>Stern rake:</b> double the damage. At point blank, treble it.</li></ul><p>Damage from critical hit results is not multiplied by point blank or raking fire.</p>"}, {"m": "", "t": "Fire as she bears", "p": "", "l": 2, "h": "<p><b>In your own activation:</b> measure the whole move step first and mark where the ship will finish. Move part of the way, stop, shoot as normal, then complete the move to the marker. The ship can only turn at the marker. You cannot fire as she bears in a step where the ship evades a collision.</p><p><b>In your opponent's activation:</b> if your ship has not yet activated this turn and an enemy ship ends a move step inside one of its broadside arcs, it may fire that broadside after the enemy has finished its own shooting. Use the fire as she bears modifier and place a fired marker by that broadside. Apply critical hit results at the end of the enemy's activation. In your ship's next activation that position cannot fire; remove the marker when that activation ends.</p>"}]}, {"t": "Damage, Fire and Nerve", "s": [{"m": "", "t": "Damage, Fire and Nerve", "p": "", "l": 1, "h": "<p>Damage builds up on a ship's card. Three numbers matter: NERVE (when it becomes crippled), STRUCTURE POINTS (when it is destroyed) and CREW STRENGTH (for boarding).</p>"}, {"m": "", "t": "Ships on fire", "p": "", "l": 2, "h": "<p>When a ship catches fire, put a blaze marker on its card and it takes D3 damage at once. More blaze markers have no extra effect.</p><p>At the start of each later activation the crew must take a skill test to fight the fire. A pass puts it out and removes the blaze. A fail deals D3 damage to tiny and small ships, D6 to medium ships and D10 to large and extra large ships. A natural 1 means the ship explodes: every other ship within 4\" takes D10 damage (roll for each) and the burning ship is removed.</p><p>A ship that is not grappled and has no fired marker can concentrate on the fire for +2 to the test. A natural 1 then does not cause an explosion, but the ship cannot change speed, turn, repair, grapple or shoot that activation.</p>"}, {"m": "", "t": "Crippled ships and nerve tests", "p": "", "l": 2, "h": "<p>A ship whose damage is higher than its NERVE is crippled for as long as that stays true. Turn its card sideways to show it. While crippled it:</p><ul><li>cannot go faster than battle speed;</li><li>halves the number of each weapon type in each position (round up);</li><li>halves its CREW STRENGTH in boarding actions (round up; a surrendered ship is still only halved once).</li></ul><p>Each time a crippled ship activates within 10\" of a visible, non-surrendered enemy of medium size or larger, it takes a skill test called a <b>nerve test</b>. If it fails, it surrenders. A crippled ship that loses a boarding action also takes a nerve test.</p>"}, {"m": "", "t": "Destruction", "p": "", "l": 2, "h": "<p>A ship whose damage reaches or passes its STRUCTURE POINTS from shooting or any other cause (other than boarding) is destroyed and removed. Ships wrecked by boarding stay on the table (see Boarding Actions).</p>"}, {"m": "", "t": "Surrender", "p": "", "l": 2, "h": "<p>A surrendered ship stays where it is with a surrendered marker and no longer activates. It still rolls to evade collisions and can still fight boarding actions against it, at an extra -1. If it is burning it keeps rolling to put the fire out or take damage.</p>"}, {"m": "", "t": "Repairs", "p": "", "l": 2, "h": "<p>As it activates, a ship can declare a repair action, as long as it is not burning, not disengaging from a non-surrendered ship, and has not fired as she bears this turn. It may not shoot, grapple or board that activation. Roll a D6 (add +2 for a veteran crew, and +2 more if the ship is large or extra large) and remove that much damage.</p>"}]}, {"t": "Boarding Actions", "s": [{"m": "", "t": "Boarding Actions", "p": "", "l": 1, "h": "<p>To board an enemy, a ship must first grapple it. Boarding is always the last part of a ship's activation. Work through these steps:</p>"}, {"m": "", "t": "1. Grapple", "p": "", "l": 2, "h": "<p>After the activating ship finishes its move steps, it can try to grapple an enemy within 3\", as long as neither ship is at full speed. The activating ship takes a skill test. On a pass both ships stop dead (anchored), become grappled and line up. On a fail nothing happens and the activation ends. Grappled ships cannot shoot.</p>"}, {"m": "", "t": "2. Align", "p": "", "l": 2, "h": "<p>Push the ships side by side, as central as possible, moving them as little as you can. Move the smaller ship (or the defender if they are the same size). If the defender is already grappled with someone else, move the attacker. If terrain or other ships are in the way, a ship can line up against the end of the other ship instead. Prefer forward movement when choosing how to line up. Grounded ships never move; others line up to them.</p><p>A boarding action happens right after the first grapple and again at the next activation of every grappled ship.</p>"}, {"m": "", "t": "3. Attack", "p": "", "l": 2, "h": "<p>Each side rolls a D10 for every point of CREW STRENGTH, with any modifiers. Crippled or surrendered ships halve their CREW STRENGTH (round up). Every 6 or more deals 2 damage to the enemy ship. A natural 10 is a crushing blow and deals 4 instead.</p>"}, {"m": "", "t": "4. Results", "p": "", "l": 2, "h": "<p>If both ships take the same damage, nothing more happens. Otherwise the ship that took more damage loses. A crippled loser takes a nerve test at -1 and surrenders if it fails.</p><p>A ship whose damage reaches its STRUCTURE POINTS in a boarding action has lost its whole crew. It stays on the table, anchored and unable to activate, and still gets in the way. It counts as destroyed for scenario scoring. If it is on fire, roll a D6 when it would activate: on 2+ it sinks and is removed, on a 1 it explodes. Shooting it for even 1 more damage also sinks it.</p>"}, {"m": "", "t": "Multiple grapples", "p": "", "l": 2, "h": "<p>A ship grappled with several enemies splits its attack dice between them before rolling. Each enemy that is attacked rolls back as normal; enemies given no dice do not attack in that boarding action. If one side has more ships in the grapple, the side with the higher total CREW STRENGTH (ignoring surrendered ships) gets +1 to hit.</p>"}, {"m": "", "t": "Ongoing boarding actions", "p": "", "l": 2, "h": "<p>A ship that is already grappled when it activates chooses to repel boarders or to disengage. Crippled ships take their nerve test before choosing. If both ships want to fight, two boarding actions can happen one after another. The ship with the better crew level fights first; if both crews are the same level, the ship that started the grapple goes first. When more than two ships are grappled, the most experienced crew goes first, then the ship that started the first grapple, then the next ship that started one, and so on.</p><ul><li><b>Repel boarders:</b> fight a boarding action as above.</li><li><b>Disengage:</b> take a skill test (-1 if crippled). On a fail, repel boarders instead. Disengaging from a surrendered ship always succeeds. On a pass the ship may move at steady speed. If the ship it left has not surrendered, it cannot shoot or repair this activation.</li></ul>"}]}, {"t": "Collisions and Terrain", "s": [{"m": "", "t": "Collisions and Terrain", "p": "", "l": 1, "h": "<p>Players should never ram ships or terrain on purpose unless a rule allows it. Only bases count when checking for collisions. If an accidental collision could hit more than one thing, the activating player picks which.</p>"}, {"m": "", "t": "Evading", "p": "", "l": 2, "h": "<p>Every ship involved tries to evade with a skill test at +1. A ship two or more sizes smaller than the other gets a further +2. If either ship passes, the moving ship slips past, finishes its full move step with its rear edge clear of the other ship, and carries on.</p><p>If it does not have enough movement left to get past, it stops just short of contact, turns the minimum needed to clear the other ship with its remaining movement (even past its normal turn angle), and continues its activation.</p><p>After rolling to evade, neither ship may fire as she bears in that move step, and the moving ship cannot shoot at the end of that step. Terrain always fails to evade, and grappled ships always fail too. Only ships that actually touch take damage, and only the moving ship turns.</p>"}, {"m": "", "t": "Colliding", "p": "", "l": 2, "h": "<p>If both ships fail to evade they collide. Each starts with one D10, plus one more D10 for each size it is bigger than the other ship. Both roll; each total is the damage the other ship takes. If the moving ship was at full speed, add 5 to both totals. Tiny ships only deal half their total (round down). Damage is applied to both at the same time.</p><p>Terrain is never damaged and deals 1D10 for each size step of the ship that hits it. A ship hitting terrain at full speed also takes the extra 5.</p><p>Afterwards, any surviving ship drops one speed level (or takes D3 damage if already anchored or grounded). The moving ship turns the minimum needed to clear the obstacle with its next move, even past its normal angle, and its activation ends.</p>"}, {"m": "", "t": "Grounded ships", "p": "", "l": 2, "h": "<p>Mark grounded ships with a grounded marker. They cannot move, turn or evade, and automatically fail those tests. They still activate in order and can shoot. Other ships may still roll to evade them. A grounded ship can still grapple a ship that comes too close, and enemies line up to it.</p>"}, {"m": "", "t": "Sandbanks", "p": "", "l": 2, "h": "<p>To cross a sandbank, or when starting a move step or activation on one, a ship takes a skill test (+2 for medium or smaller). If it fails it takes D3 damage at steady speed, 2D3 at battle speed or 3D3 at full speed, and large and extra large ships run aground. Sandbanks do not block line of sight. A ship may roll to evade a sandbank, but if that fails it has to cross it as above rather than collide.</p>"}, {"m": "", "t": "Shorelines and islands", "p": "", "l": 2, "h": "<p>Land blocks movement, and islands block line of sight. Tiny and small ships can sail within 2\" of a shore. Medium and larger ships cannot: if they get within 2\" they must pass a skill test. On a fail they collide and, if they survive, are grounded on the spot. On a pass they turn the minimum to clear the land (even past their angle) and their activation ends. A ship about to hit land may roll to evade.</p>"}, {"m": "", "t": "Rocks", "p": "", "l": 2, "h": "<p>Rocks block line of sight and movement. A ship that hits rocks collides with no chance to evade.</p>"}, {"m": "", "t": "Fog and rain squalls", "p": "", "l": 2, "h": "<p>Squalls are roughly round or oval areas, small (up to 8\" across), medium (up to 12\") or large (up to 16\"), placed at the start of the game, ideally by a neutral player. Keep multiple squalls 6\" apart and out of deployment zones.</p><p>They block line of sight through them and to anything wholly inside. Ships wholly inside cannot shoot out but can grapple a ship within 1\". Ships outside cannot grapple ships wholly inside. A ship starting its activation even partly inside cannot go faster than battle speed until it is fully clear.</p>"}]}, {"t": "Full Wind Rules", "s": [{"m": "", "t": "Full Wind Rules", "p": "", "l": 1, "h": "<p>An optional, more detailed wind that can slow ships sailing into it. Use it instead of the basic roll for wind if both players agree.</p>"}, {"m": "", "t": "Roll for wind", "p": "", "l": 2, "h": "<p>Unless the scenario sets the wind, roll 2D6 each turn:</p><table><thead><tr><th>2D6</th><th>Result</th></tr></thead><tbody><tr><td>2</td><td>Becalmed: all ships have -2 MOVEMENT this turn (minimum 0)</td></tr><tr><td>3</td><td>Wind shifts one point clockwise</td></tr><tr><td>4-10</td><td>No change</td></tr><tr><td>11</td><td>Wind shifts one point anti-clockwise</td></tr><tr><td>12</td><td>Wind swells: all ships have +1 MOVEMENT this turn only</td></tr></tbody></table><p class=\"hint\">The summary sheet prints two entries for 11. The table above reads 11 as the anti-clockwise shift and 12 as the swell, which fits the pattern of the basic wind table. This is a guess; check the rulebook.</p>"}, {"m": "", "t": "Wind attitude", "p": "", "l": 2, "h": "<p>When a ship activates, compare the wind direction to the ship using the fire arc template at its bow and stern. Wind outside both arcs is on the ship's side; wind inside them is blowing into its bow or stern. The wind attitude sets the ship's top speed for the turn. If it is already faster, it drops to that limit at once and cannot change speed again this activation. A ship forced down two levels also suffers the sails or engines critical hit effect, without the extra speed loss.</p><table><thead><tr><th>Wind</th><th>Effect</th></tr></thead><tbody><tr><td>From behind (into the stern)</td><td>Top speed: full</td></tr><tr><td>On the side</td><td>Top speed: battle</td></tr><tr><td>Head on (into the bow)</td><td>The ship becomes anchored or tries to tack</td></tr></tbody></table><p class=\"hint\">The summary shows these limits on a diagram. The rows above are read from that diagram and may not match the rulebook wording exactly.</p>"}, {"m": "", "t": "Tacking", "p": "", "l": 2, "h": "<p>A ship facing into the wind that was moving last turn either makes one move step and then anchors, or tries to tack. To tack it takes a skill test. On a pass it turns just enough to get out of the wind (even past its normal angle) and carries on. On a fail it makes one move step and anchors, which may cause damage.</p>"}, {"m": "", "t": "Oars and engines", "p": "", "l": 2, "h": "<p>With the full wind rules, ships with oars or engines can always move at up to battle speed whatever the wind. Squadrons ignore the full wind rules altogether.</p>"}]}, {"t": "Magic", "s": [{"m": "", "t": "Magic", "p": "", "l": 1, "h": "<p>A fleet may buy one spellcaster. Spells come from a battle deck of 20 cards listed on the faction's spell book card.</p>"}, {"m": "", "t": "Spellcasters", "p": "", "l": 2, "h": "<table><thead><tr><th>Tier</th><th>Cost</th><th>Opening hand</th></tr></thead><tbody><tr><td>1</td><td>15 pts</td><td>Draw 3 cards</td></tr><tr><td>2</td><td>20 pts</td><td>Draw 4, shuffle 1 back</td></tr><tr><td>3</td><td>25 pts</td><td>Draw 5, shuffle 2 back</td></tr></tbody></table><p>The spellcaster joins one main battle ship (unless a rule says otherwise) and stays there for the game or until that ship is destroyed. Its cost does not count towards crew level changes. When points are counted for victory, an opponent only scores the spellcaster if it was destroyed. The hand limit is 3 cards unless a rule says otherwise.</p>"}, {"m": "", "t": "Magic phase", "p": "", "l": 2, "h": "<p>Shuffle the battle deck before the game and draw your opening hand after deployment. Each turn, between rolling for wind and initiative, comes the magic phase. If both players have a spellcaster, each rolls D10 plus tier; the higher result chooses who casts first. Each player then casts one spell or passes. Afterwards both refill to their hand limit; a player who passed may discard one card first. When your deck and hand run out, your spellcaster can do no more.</p>"}, {"m": "", "t": "Casting", "p": "", "l": 2, "h": "<p>Play the card and read it out. Spellcasters on crippled, surrendered or grappled ships can still cast. The target must be visible: a clear line from the casting ship's base to the target's base, not crossing ships, models or terrain. Fliers within 12\" are always visible. Roll D6 plus the tier; meeting the spell's casting target succeeds. A natural 1 fails and a natural 6 always succeeds and cannot be dispelled. A failed spell is discarded.</p>"}, {"m": "", "t": "Dispelling and re-rolls", "p": "", "l": 2, "h": "<p>When a spell is cast (other than on a natural 6) the opponent may try to dispel it by playing a dispel card or giving up a spell card and rolling a D6 with no tier bonus. Meeting the card's dispel power cancels the spell. Either player can discard another card to re-roll a failed cast or dispel, but must keep the second roll. Once per turn a player may also discard a card to re-roll one die in any roll just made for the spellcaster's ship.</p>"}, {"m": "", "t": "Losing the spellcaster", "p": "", "l": 2, "h": "<p>If the spellcaster's ship is destroyed, try to move the spellcaster to the nearest non-surrendered friendly ship (not a flier) within 8\". That ship takes a skill test. If it fails, or no ship qualifies, the spellcaster is lost and its player casts no more spells.</p>"}]}, {"t": "Building a Fleet", "s": [{"m": "", "t": "Building a Fleet", "p": "", "l": 1, "h": "<p>Players agree a points limit (or the scenario sets one) and buy ships and upgrades from a single faction's fleet list. You may spend less than the limit but never more, and a smaller fleet still counts as the full agreed size.</p><table><thead><tr><th>Game size</th><th>Points per side</th></tr></thead><tbody><tr><td>Small</td><td>100-150</td></tr><tr><td>Normal</td><td>200-250</td></tr><tr><td>Large</td><td>500, 1,000 or more</td></tr></tbody></table>"}, {"m": "", "t": "Fleet structure", "p": "", "l": 2, "h": "<ul><li>At least one ship (of any size) for every full 50 points of the limit.</li><li>Ships are either <b>main battle ships</b> or <b>support ships</b>. You need at least one main battle ship, and may take up to two support ships for each main battle ship.</li><li>All ships come from one fleet list.</li><li>A ship marked [1] is a unique named vessel: only one such ship per fleet.</li></ul>"}, {"m": "", "t": "Upgrades", "p": "", "l": 2, "h": "<p>Standard and magical upgrades are open to every fleet unless stated otherwise, and each fleet list adds its own special upgrades. A ship cannot take the same upgrade twice. Maximum upgrades by size:</p><table><thead><tr><th>Size</th><th>Max upgrades</th></tr></thead><tbody><tr><td>Extra large</td><td>4</td></tr><tr><td>Large</td><td>3</td></tr><tr><td>Medium</td><td>2</td></tr><tr><td>Small</td><td>1</td></tr><tr><td>Tiny</td><td>0</td></tr></tbody></table><ul><li><b>Magical upgrades:</b> main battle ships only, at most one per ship and one of each per fleet.</li><li><b>Captain upgrades:</b> listed per fleet, main battle ships only, count towards the upgrade limit, one per fleet.</li></ul>"}, {"m": "", "t": "Crew levels", "p": "", "l": 2, "h": "<p>Ships come with regular crews in their base cost. Changing crew level is not an upgrade.</p><ul><li><b>Veteran:</b> add 20% of the ship's total cost (after upgrades), rounded up.</li><li><b>Inexperienced:</b> subtract 20% of the ship's total cost (after upgrades), rounded up.</li></ul>"}, {"m": "", "t": "Spellcaster", "p": "", "l": 2, "h": "<p>One spellcaster per fleet: tier 1 for 15 points, tier 2 for 20, tier 3 for 25 (see Magic).</p>"}]}, {"t": "Scenarios", "s": [{"m": "", "t": "Scenarios", "p": "", "l": 1, "h": "<p>Every game is played over a scenario with its own objective. Set up a game in this order:</p>"}, {"m": "", "t": "1. Prepare your fleet", "p": "", "l": 2, "h": "<p>Each player picks a fleet up to the agreed points (see Building a Fleet).</p>"}, {"m": "", "t": "2. Determine scenario", "p": "", "l": 2, "h": "<p>Agree a scenario or roll a D10:</p><table><thead><tr><th>D10</th><th>Scenario</th></tr></thead><tbody><tr><td>1</td><td>Maritime Patrol</td></tr><tr><td>2</td><td>Capture the Kraken</td></tr><tr><td>3</td><td>The Vortex</td></tr><tr><td>4</td><td>X Marks the Spot</td></tr><tr><td>5</td><td>Hunt the Flagship</td></tr><tr><td>6</td><td>A Storm is Brewing</td></tr><tr><td>7</td><td>Attack Waves</td></tr><tr><td>8</td><td>Flotsam and Jetsam</td></tr><tr><td>9</td><td>Treaty and Treachery</td></tr><tr><td>10</td><td>Plant the Flag</td></tr></tbody></table><p class=\"hint\">The rules summary lists the scenario names only. Each scenario's set-up, turn count and victory conditions are in the Armada rulebook and are not in this app yet.</p>"}, {"m": "", "t": "3. Place terrain", "p": "", "l": 2, "h": "<p>Take turns placing terrain, or let a third person do it. Some scenarios set the terrain. Agree what type each piece counts as. The Map Pack chapter has 18 suggested layouts.</p>"}, {"m": "", "t": "4. Set up", "p": "", "l": 2, "h": "<p>Place any objectives or scenario pieces. Both players roll a D6 (re-roll ties). The winner picks a deployment zone and places one ship wholly inside it, then the opponent places one in the opposite zone, and so on until all ships are down. Ships that will not fit may go partly in the zone or as close as possible, touching the table edge where that applies.</p>"}, {"m": "", "t": "5. Initial wind", "p": "", "l": 2, "h": "<p>Unless the scenario sets it, roll a D6: 1-3 the wind starts from the west, 4-6 from the east.</p>"}, {"m": "", "t": "6. Initial speed", "p": "", "l": 2, "h": "<p>All ships start at battle speed unless stated otherwise.</p>"}, {"m": "", "t": "7. Duration", "p": "", "l": 2, "h": "<p>Play the set number of turns or until the scenario is won. If one side is wiped out, or all its remaining ships are destroyed or have surrendered (not counting ships waiting to return to the table), finish the current turn, play one more, then stop. If a side loses its last ship in the final turn, finish that turn and stop.</p>"}, {"m": "", "t": "8. The winner", "p": "", "l": 2, "h": "<p>The scenario sets the victory conditions. Many use victory points (VP) for meeting objectives.</p>"}]}], "g": [], "scen": ["Maritime Patrol", "Capture the Kraken", "The Vortex", "X Marks the Spot", "Hunt the Flagship", "A Storm is Brewing", "Attack Waves", "Flotsam and Jetsam", "Treaty and Treachery", "Plant the Flag"]}
+{
+ "v": "1.2",
+ "c": [
+  {
+   "t": "Getting Started",
+   "s": [
+    {
+     "m": "",
+     "t": "Getting Started",
+     "p": "P4",
+     "l": 1,
+     "h": "<p>Armada is a naval battle game for two or more players, set on the seas of Pannithor. Each player commands a fleet of Mantic ship models, and every ship comes with a ship card that shows its stats, weapons and turn angle.</p><p class=\"hint\">This reader restates the Armada rulebook in short form, in new words, with the rulebook page for each section. Every number and table is kept. The Magic chapter, the spellcaster in Building a Fleet and a few later clarifications come from the newer v1.2 rules summary, because the rulebook does not cover magic.</p>"
+    },
+    {
+     "m": "",
+     "t": "Playing area",
+     "p": "P9",
+     "l": 2,
+     "h": "<p>Small and medium games suit a sea of about 48\" × 36\" or 48\" × 48\". Bigger games want 72\" × 48\" or more. The rules call the playing area the table or the board. Each scenario sets the starting wind and any special terrain.</p>"
+    },
+    {
+     "m": "",
+     "t": "Dice and modifiers",
+     "p": "P6",
+     "l": 2,
+     "h": "<p>Armada uses D10s (shooting and boarding), D6s (skill tests) and D3s. With no D3 to hand, roll a D6 and halve it, rounding up (1-2 is 1, 3-4 is 2, 5-6 is 3). 2D6 means roll two D6 and add them.</p><p>Modifiers stack unless a rule says otherwise: a +1 and a -2 together make -1. A die can only ever be re-rolled once, and the second result stands even if it is worse.</p><p>You may measure any distance at any time, with a tape measure or measuring stick marked in inches.</p>"
+    },
+    {
+     "m": "",
+     "t": "Friends and enemies",
+     "p": "P7",
+     "l": 2,
+     "h": "<p>All the ships one player uses make up that player's fleet. Ships in the same fleet are friendly to each other; the ships they are fighting are enemies. Any other ship or model in the game is neutral unless a rule says otherwise. When the rules say \"ship\" they mean the model on its base.</p>"
+    },
+    {
+     "m": "",
+     "t": "Crew levels and skill tests",
+     "p": "P12",
+     "l": 2,
+     "h": "<p>Every ship has a crew level. Ships are REGULAR unless something changes that. To take a skill test, roll a D6 and meet or beat the target for the crew level. A natural 1 always fails, and a 6 is not an automatic pass.</p><table><thead><tr><th>Crew level</th><th>Skill test passes on</th></tr></thead><tbody><tr><td>Inexperienced</td><td>6</td></tr><tr><td>Regular</td><td>5+</td></tr><tr><td>Veteran</td><td>4+</td></tr></tbody></table>"
+    },
+    {
+     "m": "",
+     "t": "Ship sizes",
+     "p": "P8",
+     "l": 2,
+     "h": "<p>Ships come in five sizes, and each size sits on its own base. Always use the right base, because size changes how hard a ship is to hit, collision damage, how many upgrades it can carry, and how fire and terrain affect it.</p><table><thead><tr><th>Size</th><th>Base (length × width)</th></tr></thead><tbody><tr><td>Tiny (squadron) T</td><td>30mm × 30mm</td></tr><tr><td>Small S</td><td>50mm × 30mm</td></tr><tr><td>Medium M</td><td>70mm × 30mm</td></tr><tr><td>Large L</td><td>100mm × 30mm</td></tr><tr><td>Extra Large XL</td><td>125mm × 30mm</td></tr></tbody></table>"
+    },
+    {
+     "m": "",
+     "t": "Markers and counters",
+     "p": "P6",
+     "l": 2,
+     "h": "<p>Games use activation markers, speed markers, damage counters, surrendered markers, fired markers, blaze markers, upgrade tokens, loot counters and pairs of coloured ship identification tokens (put one on a ship card and its twin on the model when you field two of the same ship). Painted flags or colour schemes work just as well, as long as both players can tell the ships apart.</p>"
+    },
+    {
+     "m": "",
+     "t": "The wind rose",
+     "p": "P7",
+     "l": 2,
+     "h": "<p>Whatever drives a ship (sails, oars, engines or magic), the sea, currents and wild magic of Pannithor push on it. The game rolls all of this into one thing called the Wind. The wind rose sits on the table edge at the point the wind blows from, and moves when the wind changes. The wind decides the order ships act in each turn.</p>"
+    },
+    {
+     "m": "",
+     "t": "Ship cards",
+     "p": "P8",
+     "l": 2,
+     "h": "<p>Every ship has a card showing its name, faction symbol, points cost, size and type (main battle ship or support ship), special rules, and a space for damage counters.</p><table><thead><tr><th>Stat</th><th>Meaning</th></tr></thead><tbody><tr><td>Movement (M)</td><td>Inches moved in each move step.</td></tr><tr><td>Nerve (Nv)</td><td>Once damage goes above this, the ship is crippled and its crew may surrender.</td></tr><tr><td>Structure Points (SP)</td><td>Hull, masts, engines (or magic) and crew together. When damage reaches this number the ship is destroyed.</td></tr><tr><td>Crew Strength (CS)</td><td>How well the crew fights in boarding actions.</td></tr><tr><td>Turn angle</td><td>A red or yellow chevron that matches the line on the turning template.</td></tr><tr><td>Weapons</td><td>The number and type of weapons at the bow, stern and each broadside.</td></tr></tbody></table><table><thead><tr><th>Weapon</th><th>Dice colour</th></tr></thead><tbody><tr><td>Heavy (H)</td><td>Blue D10</td></tr><tr><td>Light (L)</td><td>Red D10</td></tr><tr><td>Close quarter (C)</td><td>Black D10</td></tr><tr><td>Indirect (IDW)</td><td>Green D10</td></tr></tbody></table>"
+    }
+   ]
+  },
+  {
+   "t": "Turn Sequence",
+   "s": [
+    {
+     "m": "",
+     "t": "Turn Sequence",
+     "p": "P12",
+     "l": 1,
+     "h": "<p>Each turn runs through these steps in order:</p><ol><li><b>Roll for wind</b> (from the second turn on).</li><li><b>Magic phase</b> (only if a fleet has a spellcaster; see Magic).</li><li><b>Initiative</b>: work out the order ships act in.</li><li><b>Activations</b>: each ship in turn moves, shoots and fights any boarding action.</li><li><b>End phase</b>: tidy up markers and check for the end of the game.</li></ol>"
+    },
+    {
+     "m": "",
+     "t": "Roll for wind",
+     "p": "P12",
+     "l": 2,
+     "h": "<p>The wind blows from one of eight points: the four table edges or the four corners. A wind rose marker shows where it comes from. From turn 2 onwards one player rolls 2D6:</p><table><thead><tr><th>2D6</th><th>Result</th></tr></thead><tbody><tr><td>2-4</td><td>Wind shifts one point clockwise</td></tr><tr><td>5-9</td><td>No change</td></tr><tr><td>10-12</td><td>Wind shifts one point anti-clockwise</td></tr></tbody></table><p>Players can use the Full Wind Rules instead for a more detailed wind.</p>"
+    },
+    {
+     "m": "",
+     "t": "Initiative",
+     "p": "P13",
+     "l": 2,
+     "h": "<p>Picture a straight line at right angles to the direction the wind comes from, starting at the wind's edge or corner, and sweep it across the table the way the wind blows. Ships act in the order the line reaches them, nearest the wind first. With wind from a corner, sweep the line towards the opposite corner.</p><p>If the line reaches two or more ships together, the one with the better crew goes first. If crews are equal, pick at random, except that between grappled ships with equal crews the ship that started the grapple goes first.</p>"
+    },
+    {
+     "m": "",
+     "t": "Activations",
+     "p": "P14",
+     "l": 2,
+     "h": "<p>When a ship activates it carries out, in order: movement, shooting, then any boarding action. Mark it with an activation marker and pass initiative to the next ship. Carry on until every ship has acted.</p>"
+    },
+    {
+     "m": "",
+     "t": "End phase",
+     "p": "P15",
+     "l": 2,
+     "h": "<p>Once every ship has activated, remove activation markers and any other markers that clear at the end of the turn. Check the scenario to see if the game is over, then start a new turn. If end-phase effects need an order, resolve them in initiative order.</p>"
+    }
+   ]
+  },
+  {
+   "t": "Movement",
+   "s": [
+    {
+     "m": "",
+     "t": "Movement",
+     "p": "P16",
+     "l": 1,
+     "h": "<p>A ship's speed decides how many <b>move steps</b> it takes. In every move step it travels exactly its MOVEMENT value in inches straight ahead, measured from the front of its base. Ships cannot normally pass through other ships or terrain.</p>"
+    },
+    {
+     "m": "",
+     "t": "Speeds",
+     "p": "P16",
+     "l": 2,
+     "h": "<table><thead><tr><th>Speed</th><th>Move steps</th></tr></thead><tbody><tr><td>Anchored</td><td>None, but the ship may make one turn (and then shoot)</td></tr><tr><td>Steady</td><td>1</td></tr><tr><td>Battle</td><td>2 (the most a crippled ship can manage)</td></tr><tr><td>Full</td><td>3</td></tr></tbody></table><p>At the start of its activation a ship declares its speed. It can keep its current speed or go up or down one level. A ship dropping from steady to anchored still makes one move step before it stops. Ships cannot stop dead unless a rule allows it. Keep a speed marker by the ship so everyone can see its speed.</p><p>Unless a scenario says otherwise, every ship starts the game at battle speed.</p>"
+    },
+    {
+     "m": "",
+     "t": "Avoiding collisions between steps",
+     "p": "P16",
+     "l": 2,
+     "h": "<p>Before finishing any move step that is not the ship's last, check that the next step will not run it into a ship or terrain. If it would, use the ship's turn to steer clear as far as the rules allow.</p>"
+    },
+    {
+     "m": "",
+     "t": "Turning",
+     "p": "P17",
+     "l": 2,
+     "h": "<p>After each move step a ship may make one turn. Pivot the ship on the rear corner of its base, using the red or yellow part of the turning template shown on its ship card. The yellow angle turns a ship up to 30° and the red angle up to 45°. It can turn less than the full angle. A ship that starts its activation anchored may turn up to its turn angle on the spot.</p><p>Ships with <b>oars or engines</b> may, once per activation, make their turn at the start of a move step instead of the end. That turn can come straight after the turn at the end of the previous step.</p>"
+    },
+    {
+     "m": "",
+     "t": "Grappled ships",
+     "p": "P17",
+     "l": 2,
+     "h": "<p>A ship that begins its activation grappled cannot move unless it first disengages (see Boarding Actions).</p>"
+    },
+    {
+     "m": "",
+     "t": "Squadrons",
+     "p": "P36",
+     "l": 2,
+     "h": "<p>A squadron is two or three tiny ships on one base, bought and activated as a single model. It has no speed setting: it moves up to its full MOVEMENT in one move step and can turn twice on its centre point to face any way at any point of the move. It may anchor instead of moving.</p><p>Squadrons never block line of sight and can be skipped when choosing the closest target. They never suffer critical hits, cannot grapple or be grappled, cannot board or be boarded and cannot repair. They still have a CREW STRENGTH for rules that use it.</p><p>If a squadron sits where it would force a medium, large or extra large enemy ship to evade, the moving ship may choose to collide with it instead. The moving ship fails its evade roll automatically. If the squadron passes its own evade roll it is nudged clear the minimum distance and the big ship finishes its move; otherwise resolve the collision, but it does not end the big ship's activation. This is a safeguard against squadrons blocking big ships, not a way to ram them on purpose.</p>"
+    },
+    {
+     "m": "",
+     "t": "Leaving the battle",
+     "p": "P36",
+     "l": 2,
+     "h": "<p>A ship that ends a move step (including any turn after it) with part of its base off the table is taken off and placed just beyond the edge where it left. In the end phase it comes back with the rear of its base touching that spot (or as near as possible, clear of enemy ships), at steady speed and already marked as activated, so it effectively loses a turn. Bring back several ships in the order they left. Any blaze on it must still be tackled the next turn, with +2 to the skill test. A ship pushed off the table by anything else (a special rule moving it, say) is treated the same way. Returning ships are the very last thing in the end phase.</p>"
+    }
+   ]
+  },
+  {
+   "t": "Shooting",
+   "s": [
+    {
+     "m": "",
+     "t": "Shooting",
+     "p": "P22",
+     "l": 1,
+     "h": "<p>Weapons come in four kinds: heavy (H), light (L), close quarter (C) and indirect (IDW). A ship can fire from up to four weapon positions: the left and right broadsides, the bow (front) and the stern (rear). Its ship card lists how many of each weapon sit in each position. Grappled ships cannot shoot.</p>"
+    },
+    {
+     "m": "",
+     "t": "1. Choose targets",
+     "p": "P22",
+     "l": 2,
+     "h": "<p>At the end of each move step, after any turn (including the turn an anchored ship makes), the ship may fire some or all of its weapon positions. Each position can fire only once per turn, so a ship can engage up to four different targets, one per position. Declare one target for each position that fires. Friendly ships cannot be targeted unless a rule allows it.</p><p>Shooting at a ship that is locked in a grapple needs a skill test first. A failed test wastes the shot (the position still counts as having fired). On a pass, roll to hit as normal, then split the damage evenly (rounding up) between every ship in the grapple. Only the chosen target rolls for any critical hits.</p>"
+    },
+    {
+     "m": "",
+     "t": "Fire arcs",
+     "p": "P22",
+     "l": 2,
+     "h": "<p>Part of the target's base must lie inside the arc of the position firing. Broadside arcs run straight out to the side for the length of the ship's base. Bow and stern arcs spread out at 30° (use the fire arc template). A target inside two arcs can be shot by both positions.</p>"
+    },
+    {
+     "m": "",
+     "t": "Gunnery skill",
+     "p": "P22",
+     "l": 2,
+     "h": "<p>Inexperienced and regular crews must shoot at the closest visible enemy ship in each arc. They may skip a closest ship that is a squadron, has surrendered, or is grappled with a friendly ship, and take the next closest instead.</p><p>Veteran crews may pick any visible enemy in range in an arc if they pass a skill test for that arc. If the test fails they must shoot the closest enemy as normal.</p>"
+    },
+    {
+     "m": "",
+     "t": "Visibility",
+     "p": "P23",
+     "l": 2,
+     "h": "<p>The target must be at least partly visible: you need a line inside the arc from anywhere on the shooter's base to the target's base that does not cross another ship, model or terrain. If there is none, it cannot be shot.</p><p>The target counts as <b>partially visible</b> (harder to hit) if a clear line reaches only half or less of its base, or if less than half of its base lies within the arc. For partial visibility in other situations, only the first test applies.</p>"
+    },
+    {
+     "m": "",
+     "t": "2. Measure range",
+     "p": "P23",
+     "l": 2,
+     "h": "<p>Measure from the nearest point of the shooter's base within the arc being used to the nearest point of the target's base within that arc. Weapons with the target inside their maximum range may fire; others may not.</p>"
+    },
+    {
+     "m": "",
+     "t": "3. Determine dice",
+     "p": "P24",
+     "l": 2,
+     "h": "<p>Take a D10 in the matching colour for each weapon in the firing position that is in range. Every such weapon fires.</p>"
+    },
+    {
+     "m": "",
+     "t": "4. Roll to hit",
+     "p": "P24",
+     "l": 2,
+     "h": "<p>Roll all the dice at once and apply the modifiers below (they stack). A natural 1 always misses. A modified 6 or more is a hit. Every hit that showed a natural 10 is also a critical hit.</p><table><thead><tr><th>Situation</th><th>Modifier</th></tr></thead><tbody><tr><td>Target more than 10\" away (not indirect weapons)</td><td>-1</td></tr><tr><td>Target within 3\" (point blank range)</td><td>+2</td></tr><tr><td>Shooting ship has a veteran crew</td><td>+1</td></tr><tr><td>Shooting ship has an inexperienced crew</td><td>-1</td></tr><tr><td>Shooting ship or target is anchored or grounded</td><td>+1</td></tr><tr><td>Shooting ship is at full speed</td><td>-1</td></tr><tr><td>Target is at full speed</td><td>-1</td></tr><tr><td>Target is tiny</td><td>-2</td></tr><tr><td>Target is small</td><td>-1</td></tr><tr><td>Target is large or extra large</td><td>+1</td></tr><tr><td>Target is partially visible</td><td>-1</td></tr><tr><td>Firing an indirect weapon (that weapon only)</td><td>-2</td></tr><tr><td>Firing as she bears</td><td>-2</td></tr><tr><td>Shooting ship rolled to evade this activation</td><td>-1</td></tr></tbody></table><p><b>Indirect weapons</b> score critical hits on a natural 9 or 10. When an indirect shot misses, it drifts D6+2 inches from the centre of the target's base in the direction the D10 points, and hits whatever model is under that new spot. If it would still land on the original target, it is a dud.</p>"
+    },
+    {
+     "m": "",
+     "t": "5. Apply damage",
+     "p": "P26",
+     "l": 2,
+     "h": "<p>Each hit deals damage by weapon type. Add it all up and apply it to the target using damage counters on its ship card.</p><table><thead><tr><th>Weapon</th><th>Damage per hit</th></tr></thead><tbody><tr><td>Heavy (H)</td><td>2</td></tr><tr><td>Light (L)</td><td>1</td></tr><tr><td>Close quarter (C)</td><td>3</td></tr><tr><td>Indirect (IDW)</td><td>D6</td></tr></tbody></table><p><b>Point blank:</b> if the target is within 3\", double the total damage (not for indirect weapons).</p>"
+    },
+    {
+     "m": "",
+     "t": "Critical hits",
+     "p": "P26",
+     "l": 2,
+     "h": "<p>For each critical hit, roll 2D6 and apply the result straight away, on top of the normal damage.</p><table><thead><tr><th>2D6</th><th>Effect</th></tr></thead><tbody><tr><td>2-3</td><td>Sails or engines hit: +D6+2 damage and the ship drops one speed level. If it is already anchored or grounded it takes +D3 damage instead.</td></tr><tr><td>4-5</td><td>Heavy structural damage: +D6+2 damage.</td></tr><tr><td>6-8</td><td>Light structural damage: +D3+1 damage.</td></tr><tr><td>9-10</td><td>Heavy structural damage: +D6+2 damage.</td></tr><tr><td>11-12</td><td>Crippling damage: +D6+4 damage and the ship catches fire (place a blaze marker).</td></tr></tbody></table>"
+    },
+    {
+     "m": "",
+     "t": "Raking fire",
+     "p": "P27",
+     "l": 2,
+     "h": "<p>A broadside fired straight down the length of an enemy, through its bow or stern, hits extra hard. The whole target base must be inside the broadside arc, and the full width of the target's bow or stern facing you must fall within the length of your base.</p><ul><li><b>Bow rake:</b> +1 damage for each hit. At point blank, double the damage first, then add +1 per hit.</li><li><b>Stern rake:</b> double the damage. At point blank, treble it.</li></ul><p>Damage from critical hit results is not multiplied by point blank or raking fire.</p>"
+    },
+    {
+     "m": "",
+     "t": "Fire as she bears",
+     "p": "P28",
+     "l": 2,
+     "h": "<p><b>In your own activation:</b> measure the whole move step first and mark where the ship will finish. Move part of the way, stop, shoot as normal, then complete the move to the marker. The ship can only turn at the marker. You cannot fire as she bears in a step where the ship evades a collision.</p><p><b>In your opponent's activation:</b> if your ship has not yet activated this turn and an enemy ship ends a move step inside one of its broadside arcs, it may fire that broadside after the enemy has finished its own shooting. Use the fire as she bears modifier and place a fired marker by that broadside. Apply critical hit results at the end of the enemy's activation. In your ship's next activation that position cannot fire; remove the marker when that activation ends.</p>"
+    }
+   ]
+  },
+  {
+   "t": "Damage, Fire and Nerve",
+   "s": [
+    {
+     "m": "",
+     "t": "Damage, Fire and Nerve",
+     "p": "P26",
+     "l": 1,
+     "h": "<p>Damage builds up on a ship's card. Three numbers matter: NERVE (when it becomes crippled), STRUCTURE POINTS (when it is destroyed) and CREW STRENGTH (for boarding).</p>"
+    },
+    {
+     "m": "",
+     "t": "Ships on fire",
+     "p": "P28",
+     "l": 2,
+     "h": "<p>When a ship catches fire, put a blaze marker on its card and it takes D3 damage at once. More blaze markers have no extra effect.</p><p>At the start of each later activation the crew must take a skill test to fight the fire. A pass puts it out and removes the blaze. A fail deals D3 damage to tiny and small ships, D6 to medium ships and D10 to large and extra large ships. A natural 1 means the ship explodes: every other ship within 4\" takes D10 damage (roll for each) and the burning ship is removed.</p><p>A ship that is not grappled and has no fired marker can concentrate on the fire for +2 to the test. A natural 1 then does not cause an explosion, but the ship cannot change speed, turn, repair, grapple or shoot that activation.</p>"
+    },
+    {
+     "m": "",
+     "t": "Crippled ships and nerve tests",
+     "p": "P29",
+     "l": 2,
+     "h": "<p>A ship whose damage is higher than its NERVE is crippled for as long as that stays true. Turn its card sideways to show it. While crippled it:</p><ul><li>cannot go faster than battle speed;</li><li>halves the number of each weapon type in each position (round up);</li><li>halves its CREW STRENGTH in boarding actions (round up; a surrendered ship is still only halved once).</li></ul><p>Each time a crippled ship activates within 10\" of a visible, non-surrendered enemy of medium size or larger, it takes a skill test called a <b>nerve test</b>. If it fails, it surrenders. A crippled ship that loses a boarding action also takes a nerve test.</p>"
+    },
+    {
+     "m": "",
+     "t": "Destruction",
+     "p": "P29",
+     "l": 2,
+     "h": "<p>A ship whose damage reaches or passes its STRUCTURE POINTS from shooting or any other cause (other than boarding) is destroyed and removed. Ships wrecked by boarding stay on the table (see Boarding Actions).</p>"
+    },
+    {
+     "m": "",
+     "t": "Surrender",
+     "p": "P29",
+     "l": 2,
+     "h": "<p>A surrendered ship stays where it is with a surrendered marker and no longer activates. It still rolls to evade collisions and can still fight boarding actions against it, at an extra -1. If it is burning it keeps rolling to put the fire out or take damage.</p>"
+    },
+    {
+     "m": "",
+     "t": "Repairs",
+     "p": "P36",
+     "l": 2,
+     "h": "<p>As it activates, a ship can declare a repair action, as long as it is not burning, not disengaging from a non-surrendered ship, and has not fired as she bears this turn. It may not shoot, grapple or board that activation. Roll a D6 (add +2 for a veteran crew, and +2 more if the ship is large or extra large) and remove that much damage.</p>"
+    }
+   ]
+  },
+  {
+   "t": "Boarding Actions",
+   "s": [
+    {
+     "m": "",
+     "t": "Boarding Actions",
+     "p": "P32",
+     "l": 1,
+     "h": "<p>To board an enemy, a ship must first grapple it. Boarding is always the last part of a ship's activation. Work through these steps:</p>"
+    },
+    {
+     "m": "",
+     "t": "1. Grapple",
+     "p": "P32",
+     "l": 2,
+     "h": "<p>After the activating ship finishes its move steps, it can try to grapple an enemy within 3\", as long as neither ship is at full speed. The activating ship takes a skill test. On a pass both ships stop dead (anchored), become grappled and line up. On a fail nothing happens and the activation ends. Grappled ships cannot shoot.</p>"
+    },
+    {
+     "m": "",
+     "t": "2. Align",
+     "p": "P32",
+     "l": 2,
+     "h": "<p>Push the ships side by side, as central as possible, moving them as little as you can. Move the smaller ship (or the defender if they are the same size). If the defender is already grappled with someone else, move the attacker. If terrain or other ships are in the way, a ship can line up against the end of the other ship instead. Prefer forward movement when choosing how to line up. Grounded ships never move; others line up to them.</p><p>A boarding action happens right after the first grapple and again at the next activation of every grappled ship.</p>"
+    },
+    {
+     "m": "",
+     "t": "3. Attack",
+     "p": "P33",
+     "l": 2,
+     "h": "<p>Each side rolls a D10 for every point of CREW STRENGTH, with any modifiers. Crippled or surrendered ships halve their CREW STRENGTH (round up). Every 6 or more deals 2 damage to the enemy ship. A natural 10 is a crushing blow and deals 4 instead.</p>"
+    },
+    {
+     "m": "",
+     "t": "4. Results",
+     "p": "P33",
+     "l": 2,
+     "h": "<p>If both ships take the same damage, nothing more happens. Otherwise the ship that took more damage loses. A crippled loser takes a nerve test at -1 and surrenders if it fails.</p><p>A ship whose damage reaches its STRUCTURE POINTS in a boarding action has lost its whole crew. It stays on the table, anchored and unable to activate, and still gets in the way. It counts as destroyed for scenario scoring. If it is on fire, roll a D6 when it would activate: on 2+ it sinks and is removed, on a 1 it explodes. Shooting it for even 1 more damage also sinks it.</p>"
+    },
+    {
+     "m": "",
+     "t": "Multiple grapples",
+     "p": "P33",
+     "l": 2,
+     "h": "<p>A ship grappled with several enemies splits its attack dice between them before rolling. Each enemy that is attacked rolls back as normal; enemies given no dice do not attack in that boarding action. If one side has more ships in the grapple, the side with the higher total CREW STRENGTH (ignoring surrendered ships) gets +1 to hit.</p>"
+    },
+    {
+     "m": "",
+     "t": "Ongoing boarding actions",
+     "p": "P34",
+     "l": 2,
+     "h": "<p>A ship that is already grappled when it activates chooses to repel boarders or to disengage. Crippled ships take their nerve test before choosing. If both ships want to fight, two boarding actions can happen one after another. The ship with the better crew level fights first; if both crews are the same level, the ship that started the grapple goes first. When more than two ships are grappled, the most experienced crew goes first, then the ship that started the first grapple, then the next ship that started one, and so on.</p><ul><li><b>Repel boarders:</b> fight a boarding action as above.</li><li><b>Disengage:</b> take a skill test (-1 if crippled). On a fail, repel boarders instead. Disengaging from a surrendered ship always succeeds. On a pass the ship may move at steady speed. If the ship it left has not surrendered, it cannot shoot or repair this activation.</li></ul>"
+    }
+   ]
+  },
+  {
+   "t": "Collisions and Terrain",
+   "s": [
+    {
+     "m": "",
+     "t": "Collisions and Terrain",
+     "p": "P20",
+     "l": 1,
+     "h": "<p>Players should never ram ships or terrain on purpose unless a rule allows it. Only bases count when checking for collisions. If an accidental collision could hit more than one thing, the activating player picks which.</p>"
+    },
+    {
+     "m": "",
+     "t": "Evading",
+     "p": "P20",
+     "l": 2,
+     "h": "<p>Every ship involved tries to evade with a skill test at +1. A ship two or more sizes smaller than the other gets a further +2. If either ship passes, the moving ship slips past, finishes its full move step with its rear edge clear of the other ship, and carries on.</p><p>If it does not have enough movement left to get past, it stops just short of contact, turns the minimum needed to clear the other ship with its remaining movement (even past its normal turn angle), and continues its activation.</p><p>After rolling to evade, neither ship may fire as she bears in that move step, and the moving ship cannot shoot at the end of that step. Terrain always fails to evade, and grappled ships always fail too. Only ships that actually touch take damage, and only the moving ship turns.</p>"
+    },
+    {
+     "m": "",
+     "t": "Colliding",
+     "p": "P20",
+     "l": 2,
+     "h": "<p>If both ships fail to evade they collide. Each starts with one D10, plus one more D10 for each size it is bigger than the other ship. Both roll; each total is the damage the other ship takes. If the moving ship was at full speed, add 5 to both totals. Tiny ships only deal half their total (round down). Damage is applied to both at the same time.</p><p>Terrain is never damaged and deals one D10 for each point of size of the ship that hits it (tiny 1, small 2, medium 3, large 4, extra large 5, so a medium ship takes 3D10). A ship hitting terrain at full speed also takes the extra 5.</p><p>Afterwards, any surviving ship drops one speed level (or takes D3 damage if already anchored or grounded). The moving ship turns the minimum needed to clear the obstacle with its next move, even past its normal angle, and its activation ends.</p>"
+    },
+    {
+     "m": "",
+     "t": "Grounded ships",
+     "p": "P37",
+     "l": 2,
+     "h": "<p>Mark grounded ships with a grounded marker. They cannot move, turn or evade, and automatically fail those tests. They still activate in order and can shoot. Other ships may still roll to evade them. A grounded ship can still grapple a ship that comes too close, and enemies line up to it.</p>"
+    },
+    {
+     "m": "",
+     "t": "Sandbanks",
+     "p": "P37",
+     "l": 2,
+     "h": "<p>To cross a sandbank, or when starting a move step or activation on one, a ship takes a skill test (+2 for medium or smaller). If it fails it takes D3 damage at steady speed, 2D3 at battle speed or 3D3 at full speed, and large and extra large ships run aground. Sandbanks do not block line of sight. A ship may roll to evade a sandbank, but if that fails it has to cross it as above rather than collide.</p>"
+    },
+    {
+     "m": "",
+     "t": "Shorelines and islands",
+     "p": "P37",
+     "l": 2,
+     "h": "<p>Land blocks movement, and islands block line of sight. Tiny and small ships can sail within 2\" of a shore. Medium and larger ships cannot: if they get within 2\" they must pass a skill test. On a fail they collide and, if they survive, are grounded on the spot. On a pass they turn the minimum to clear the land (even past their angle) and their activation ends. A ship about to hit land may roll to evade.</p>"
+    },
+    {
+     "m": "",
+     "t": "Rocks",
+     "p": "P37",
+     "l": 2,
+     "h": "<p>Rocks block line of sight and movement. A ship that hits rocks collides with no chance to evade.</p>"
+    },
+    {
+     "m": "",
+     "t": "Fog and rain squalls",
+     "p": "P37",
+     "l": 2,
+     "h": "<p>Squalls are roughly round or oval areas, small (up to 8\" across), medium (up to 12\") or large (up to 16\"), placed at the start of the game, ideally by a neutral player. Keep multiple squalls 6\" apart and out of deployment zones.</p><p>They block line of sight through them and to anything wholly inside. Ships wholly inside cannot shoot out but can grapple a ship within 1\". Ships outside cannot grapple ships wholly inside. A ship starting its activation even partly inside cannot go faster than battle speed until it is fully clear.</p>"
+    }
+   ]
+  },
+  {
+   "t": "Full Wind Rules",
+   "s": [
+    {
+     "m": "",
+     "t": "Full Wind Rules",
+     "p": "P38",
+     "l": 1,
+     "h": "<p>An optional, more detailed wind that can slow ships sailing into it. Use it instead of the basic roll for wind if both players agree.</p>"
+    },
+    {
+     "m": "",
+     "t": "Roll for wind",
+     "p": "P38",
+     "l": 2,
+     "h": "<p>Use this table instead of the normal one. Unless the scenario sets the wind, roll 2D6 at the start of each turn:</p><table><thead><tr><th>2D6</th><th>Result</th></tr></thead><tbody><tr><td>2</td><td>Becalmed: all ships have -2 MOVEMENT this turn (minimum 0)</td></tr><tr><td>3</td><td>Wind shifts one point clockwise</td></tr><tr><td>4-10</td><td>No change</td></tr><tr><td>11</td><td>Wind shifts one point anti-clockwise</td></tr><tr><td>12</td><td>Wind swells: all ships have +1 MOVEMENT this turn only</td></tr></tbody></table>"
+    },
+    {
+     "m": "",
+     "t": "Wind attitude",
+     "p": "P38",
+     "l": 2,
+     "h": "<p>When a ship activates, compare the wind direction to the ship using the fire arc template at its bow and stern. Wind outside both arcs is on the ship's side; wind inside them is blowing into its bow or stern. The wind attitude sets the ship's top speed for the turn. If it is already faster, it drops to that limit at once and cannot change speed again this activation. A ship forced down two levels also suffers the sails or engines critical hit effect, without the extra speed loss.</p><table><thead><tr><th>Wind</th><th>Effect</th></tr></thead><tbody><tr><td>From behind (into the stern)</td><td>Top speed: full</td></tr><tr><td>On the side</td><td>Top speed: battle</td></tr><tr><td>Head on (into the bow)</td><td>The ship becomes anchored or tries to tack</td></tr></tbody></table>"
+    },
+    {
+     "m": "",
+     "t": "Tacking",
+     "p": "P38",
+     "l": 2,
+     "h": "<p>A ship facing into the wind that was moving last turn either makes one move step and then anchors, or tries to tack. To tack it takes a skill test. On a pass it turns just enough to get out of the wind (even past its normal angle) and carries on. On a fail it makes one move step and anchors, which may cause damage.</p>"
+    },
+    {
+     "m": "",
+     "t": "Oars and engines",
+     "p": "P38",
+     "l": 2,
+     "h": "<p>With the full wind rules, ships with oars or engines can always move at up to battle speed, even when the wind would hold them slower. This replaces the normal oars and engines rule.</p><p class=\"hint\">Squadrons ignore the full wind rules altogether (from the v1.2 rules summary; the rulebook does not say).</p>"
+    }
+   ]
+  },
+  {
+   "t": "Magic",
+   "s": [
+    {
+     "m": "",
+     "t": "Magic",
+     "p": "",
+     "l": 1,
+     "h": "<p>A fleet may buy one spellcaster. Spells come from a battle deck of 20 cards listed on the faction's spell book card.</p><p class=\"hint\">The Armada rulebook has no magic rules. This chapter comes from the v1.2 rules summary, which covers the later spellcaster rules.</p>"
+    },
+    {
+     "m": "",
+     "t": "Spellcasters",
+     "p": "",
+     "l": 2,
+     "h": "<table><thead><tr><th>Tier</th><th>Cost</th><th>Opening hand</th></tr></thead><tbody><tr><td>1</td><td>15 pts</td><td>Draw 3 cards</td></tr><tr><td>2</td><td>20 pts</td><td>Draw 4, shuffle 1 back</td></tr><tr><td>3</td><td>25 pts</td><td>Draw 5, shuffle 2 back</td></tr></tbody></table><p>The spellcaster joins one main battle ship (unless a rule says otherwise) and stays there for the game or until that ship is destroyed. Its cost does not count towards crew level changes. When points are counted for victory, an opponent only scores the spellcaster if it was destroyed. The hand limit is 3 cards unless a rule says otherwise.</p>"
+    },
+    {
+     "m": "",
+     "t": "Magic phase",
+     "p": "",
+     "l": 2,
+     "h": "<p>Shuffle the battle deck before the game and draw your opening hand after deployment. Each turn, between rolling for wind and initiative, comes the magic phase. If both players have a spellcaster, each rolls D10 plus tier; the higher result chooses who casts first. Each player then casts one spell or passes. Afterwards both refill to their hand limit; a player who passed may discard one card first. When your deck and hand run out, your spellcaster can do no more.</p>"
+    },
+    {
+     "m": "",
+     "t": "Casting",
+     "p": "",
+     "l": 2,
+     "h": "<p>Play the card and read it out. Spellcasters on crippled, surrendered or grappled ships can still cast. The target must be visible: a clear line from the casting ship's base to the target's base, not crossing ships, models or terrain. Fliers within 12\" are always visible. Roll D6 plus the tier; meeting the spell's casting target succeeds. A natural 1 fails and a natural 6 always succeeds and cannot be dispelled. A failed spell is discarded.</p>"
+    },
+    {
+     "m": "",
+     "t": "Dispelling and re-rolls",
+     "p": "",
+     "l": 2,
+     "h": "<p>When a spell is cast (other than on a natural 6) the opponent may try to dispel it by playing a dispel card or giving up a spell card and rolling a D6 with no tier bonus. Meeting the card's dispel power cancels the spell. Either player can discard another card to re-roll a failed cast or dispel, but must keep the second roll. Once per turn a player may also discard a card to re-roll one die in any roll just made for the spellcaster's ship.</p>"
+    },
+    {
+     "m": "",
+     "t": "Losing the spellcaster",
+     "p": "",
+     "l": 2,
+     "h": "<p>If the spellcaster's ship is destroyed, try to move the spellcaster to the nearest non-surrendered friendly ship (not a flier) within 8\". That ship takes a skill test. If it fails, or no ship qualifies, the spellcaster is lost and its player casts no more spells.</p>"
+    }
+   ]
+  },
+  {
+   "t": "Building a Fleet",
+   "s": [
+    {
+     "m": "",
+     "t": "Building a Fleet",
+     "p": "P41",
+     "l": 1,
+     "h": "<p>Players agree a points limit (or the scenario sets one) and buy ships and upgrades from a single faction's fleet list. You may spend less than the limit but never more, and a smaller fleet still counts as the full agreed size.</p><table><thead><tr><th>Game size</th><th>Points per side</th></tr></thead><tbody><tr><td>Small</td><td>100-150</td></tr><tr><td>Normal</td><td>200-250</td></tr><tr><td>Large</td><td>500, 1,000 or more</td></tr></tbody></table>"
+    },
+    {
+     "m": "",
+     "t": "Fleet structure",
+     "p": "P41",
+     "l": 2,
+     "h": "<p>At least one ship (of any size) for every full 50 points of the limit: three ships at 150 points, five at 250. Ships are either <b>main battle ships</b> or <b>support ships</b>. You need at least one main battle ship, and may take up to two support ships for each main battle ship. All ships must come from one fleet list; you cannot mix fleets.</p><p><b>Named vessels:</b> a ship with [1] after its name is a unique named vessel. A fleet may include only one ship with [1] after its name.</p>"
+    },
+    {
+     "m": "",
+     "t": "Upgrades",
+     "p": "P42",
+     "l": 2,
+     "h": "<p>Standard and magical upgrades are open to every fleet unless stated otherwise. Pay the listed points to add one, and each fleet list adds its own special upgrades. A ship cannot take the same upgrade twice. Maximum upgrades by size:</p><table><thead><tr><th>Size</th><th>Max upgrades</th></tr></thead><tbody><tr><td>Extra large</td><td>4</td></tr><tr><td>Large</td><td>3</td></tr><tr><td>Medium</td><td>2</td></tr><tr><td>Small</td><td>1</td></tr><tr><td>Tiny</td><td>0</td></tr></tbody></table><ul><li><b>Magical upgrades:</b> main battle ships only, at most one per ship and one of each per fleet.</li><li><b>Captain upgrades:</b> listed per fleet, main battle ships only, count towards the upgrade limit, one per fleet.</li></ul>"
+    },
+    {
+     "m": "",
+     "t": "Standard upgrades",
+     "p": "P42",
+     "l": 2,
+     "h": "<table><thead><tr><th>Upgrade</th><th>Effect</th><th>Pts</th></tr></thead><tbody><tr><td>Boarding Nets</td><td>Enemies take -1 on every attempt to grapple this ship.</td><td>1</td></tr><tr><td>Grappling Hooks</td><td>+1 on this ship's skill test to grapple.</td><td>2</td></tr><tr><td>Lucky Crew</td><td>Once per game, after seeing the roll, re-roll every die of one skill test, shooting attack or boarding action, hits included. The new roll stands.</td><td>3</td></tr><tr><td>Master Carpenter</td><td>+1 to the damage removed by this ship's repair actions.</td><td>1</td></tr><tr><td>Master Gunner</td><td>Once per game, after seeing the roll, re-roll the misses from one weapon position firing (at the end of a move step or as she bears). Only one position, even if several fire together.</td><td>3</td></tr><tr><td>Sturdy Construction</td><td>The ship starts with +10 SP and +5 Nv.</td><td>4</td></tr><tr><td>Swivel Guns</td><td>In the first boarding action after a grapple, take a skill test before any other dice. On a pass the enemy takes 4 damage before the fight.</td><td>2</td></tr></tbody></table><p class=\"hint\">Fleets in the Mantic Companion offer more generic upgrades than these seven; their texts are in the Keywords chapter where a source gives them.</p>"
+    },
+    {
+     "m": "",
+     "t": "Magical upgrades",
+     "p": "P43",
+     "l": 2,
+     "h": "<p>Main battle ships only, one per ship, and each one only once in the fleet.</p><table><thead><tr><th>Upgrade</th><th>Effect</th><th>Pts</th></tr></thead><tbody><tr><td>Fire-oil</td><td>Whenever this ship wins a boarding action, each losing enemy ship gets a blaze marker (Ships on fire).</td><td>2</td></tr><tr><td>Brew of Strength</td><td>In this ship's boarding actions (repelling boarders too), natural 9s and 10s are crushing blows.</td><td>2</td></tr><tr><td>Ocarina of Korgaan</td><td>Once per game, from turn 2 on, while this ship is on the table, skip the roll for wind and move the wind rose up to 2 points either way (unless the scenario controls the wind that turn). If both players want to use one in the same turn, each rolls a D10; the higher roll uses it now and the other may use theirs in a later turn.</td><td>4</td></tr><tr><td>Crystal Keel of Retribution</td><td>When this ship's damage reaches its SP it explodes: every other ship within 4\" takes D10+3 damage (roll for each), and this ship is removed.</td><td>4</td></tr><tr><td>Sails of Honeymaze</td><td>Once per game, if not anchored or grounded, the ship makes one extra move step beyond its speed. Its set speed does not change.</td><td>5</td></tr><tr><td>Mind Fog Scroll</td><td>Once per game, declare it at the start of a turn, before the roll for wind. For the rest of that turn enemies cannot shoot this ship from more than 10\" away, and all shooting at it is at an extra -2 to hit.</td><td>3</td></tr><tr><td>Enthral Scroll</td><td>Instead of firing one weapon position, take a skill test at -1. On a pass, the closest enemy ship in that position's arc (visible or not) is pulled 3\" straight towards the centre of this ship, keeping its facing and stopping before it would touch another ship or terrain.</td><td>4</td></tr><tr><td>Hex Scroll</td><td>Once per game, declare it at the start of a turn and pick an enemy ship within 16\" that is at least partially visible. Until the end of the turn it is at -1 to shooting, boarding actions and every skill test, nerve tests included.</td><td>2</td></tr></tbody></table>"
+    },
+    {
+     "m": "",
+     "t": "Crew levels",
+     "p": "P42",
+     "l": 2,
+     "h": "<p>Ships come with regular crews in their base cost. Changing crew level is not an upgrade.</p><ul><li><b>Veteran:</b> add 20% of the ship's total cost (after upgrades), rounded up.</li><li><b>Inexperienced:</b> subtract 20% of the ship's total cost (after upgrades), rounded up.</li></ul>"
+    },
+    {
+     "m": "",
+     "t": "Spellcaster",
+     "p": "",
+     "l": 2,
+     "h": "<p>One spellcaster per fleet: tier 1 for 15 points, tier 2 for 20, tier 3 for 25 (see Magic).</p>"
+    }
+   ]
+  },
+  {
+   "t": "Scenarios",
+   "s": [
+    {
+     "m": "",
+     "t": "Scenarios",
+     "p": "P44",
+     "l": 1,
+     "h": "<p>Every game is played over a scenario with its own objective. Set up a game in this order:</p>"
+    },
+    {
+     "m": "",
+     "t": "1. Prepare your fleet",
+     "p": "P44",
+     "l": 2,
+     "h": "<p>Each player picks a fleet up to the agreed points (see Building a Fleet).</p>"
+    },
+    {
+     "m": "",
+     "t": "2. Determine scenario",
+     "p": "P44",
+     "l": 2,
+     "h": "<p>Agree a scenario or roll a D10:</p><table><thead><tr><th>D10</th><th>Scenario</th></tr></thead><tbody><tr><td>1</td><td>Maritime Patrol</td></tr><tr><td>2</td><td>Capture the Kraken</td></tr><tr><td>3</td><td>The Vortex</td></tr><tr><td>4</td><td>X Marks the Spot</td></tr><tr><td>5</td><td>Hunt the Flagship</td></tr><tr><td>6</td><td>A Storm is Brewing</td></tr><tr><td>7</td><td>Attack Waves</td></tr><tr><td>8</td><td>Flotsam and Jetsam</td></tr><tr><td>9</td><td>Treaty and Treachery</td></tr><tr><td>10</td><td>Plant the Flag</td></tr></tbody></table><p>Each scenario below has its set-up map, special rules and victory conditions. On the maps north is at the top; zones in yellow belong to player A (or the defender) and red to player B (or the attacker).</p>"
+    },
+    {
+     "m": "",
+     "t": "3. Place terrain",
+     "p": "P44",
+     "l": 2,
+     "h": "<p>Take turns placing terrain, or let a third person do it. Some scenarios set the terrain. Agree what type each piece counts as. The Map Pack chapter has 18 suggested layouts.</p>"
+    },
+    {
+     "m": "",
+     "t": "4. Set up",
+     "p": "P44",
+     "l": 2,
+     "h": "<p>Tables are at least 48\" × 36\" for small games of 2 to 4 ships a side; the scenarios assume that size but play best on 48\" × 48\".</p><p>Place any objectives or scenario pieces. Both players roll a D6 (re-roll ties). The winner picks a deployment zone and places one ship wholly inside it, then the opponent places one in the opposite zone, and so on until all ships are down. Ships that will not fit may go partly in the zone or as close as possible, touching the table edge where that applies.</p>"
+    },
+    {
+     "m": "",
+     "t": "5. Initial wind",
+     "p": "P44",
+     "l": 2,
+     "h": "<p>Unless the scenario sets it, roll a D6: 1-3 the wind starts from the west, 4-6 from the east.</p>"
+    },
+    {
+     "m": "",
+     "t": "6. Initial speed",
+     "p": "P44",
+     "l": 2,
+     "h": "<p>All ships start at battle speed unless stated otherwise.</p>"
+    },
+    {
+     "m": "",
+     "t": "7. Duration",
+     "p": "P44",
+     "l": 2,
+     "h": "<p>Play the set number of turns or until the scenario is won. If one side is wiped out, or all its remaining ships are destroyed or have surrendered (not counting ships waiting to return to the table), finish the current turn, play one more, then stop. If a side loses its last ship in the final turn, finish that turn and stop.</p>"
+    },
+    {
+     "m": "",
+     "t": "8. The winner",
+     "p": "P44",
+     "l": 2,
+     "h": "<p>The scenario sets the victory conditions. Many use victory points (VP) for meeting objectives.</p>"
+    },
+    {
+     "m": "1",
+     "t": "Maritime Patrol",
+     "p": "P45",
+     "l": 2,
+     "h": "<p>A straight fight between two sworn enemies, each trying to do as much harm as possible before heading home.</p><p><b>Set-up:</b> Each player's zone is 6\" deep along their own table edge (north and south), staying 12\" in from each side edge.</p><p><b>Victory:</b> 8 turns. At the end, each player adds up the points (upgrades included) of enemy ships destroyed or surrendered. Ships that left the table in the last turn, or that have taken more than half their starting SP, are worth half points. A player whose score beats the other by at least 10% of the total fleet cost wins (25 points in a 250-point game); otherwise it is a draw.</p><p class=\"hint\">Good first game: 3 or 4 medium and small ships each, about 100 points, on a 48\" × 36\" table with players on the long edges, and no terrain until moving and shooting feel familiar.</p>",
+     "img": "armada-scen1.jpg",
+     "sc": 1
+    },
+    {
+     "m": "2",
+     "t": "Capture the Kraken",
+     "p": "P47",
+     "l": 2,
+     "h": "<p>A wounded kraken that has been preying on shipping lanes is close by. Whoever wears it down earns a legend.</p><p><b>Set-up:</b> Each player's zone is 6\" deep along their own table edge (north and south), staying 12\" in from each side edge. Put the kraken (a model or card on a 75mm square base) in the exact centre, facing any way.</p><p><b>The kraken moves:</b> from turn 2, after the wind roll and before any ship acts, roll a D10 for direction (1 north, 2 north-east, and on clockwise; 9 or 10 means towards the wind rose) and move it D6+4\" straight that way. It ignores everything except terrain, which it goes around by the shortest path. Every ship it passes through or comes within 2\" of is attacked as it goes: 5D10, each 6+ deals 6 damage, with critical hits as normal. Ships that were grappled with it at the start of the turn are not attacked, but take D6 damage as it pulls free. If it would stop on top of a ship, carry it on until clear (only stop short at the table edge). At the edge it halts; next turn, instead of rolling, turn it back and move it D10+8\" towards the centre spot.</p><p><b>Fighting it:</b> it tries to evade, passing on 5+, and counts as an extra large ship in collisions. Ships may grapple and board it like an enemy; it fights back with CS 10. Its thick hide means shooters only get the +1 for its size within 3\", and shots from more than 10\" away take an extra -2. It never catches fire, takes no critical hits, cannot be killed and never surrenders.</p><p><b>Victory:</b> at the end of each turn, each player scores 1 VP per full 5 damage they did to the kraken that turn (5 VP most per turn). Enemy ships destroyed or surrendered for any reason score 1 VP (medium), 3 VP (large) or 5 VP (extra large); ships off the table in the last turn count as destroyed. Most VP after turn 8 wins; equal is a draw.</p>",
+     "img": "armada-scen2.jpg",
+     "sc": 1
+    },
+    {
+     "m": "3",
+     "t": "The Vortex",
+     "p": "P48",
+     "l": 2,
+     "h": "<p>A crackling magical vortex has opened far out at sea, and mages on both sides race to tap it.</p><p><b>Set-up:</b> each player has two 9\" square zones in the corners of their own edge and alternates ships between them to keep the numbers as even as possible. A 75mm round vortex goes in the exact centre, with a couple of small sandbanks north and south of it, at least 6\" from the vortex and not within 4\" of each other or the table edge.</p><p><b>Rules:</b> when the wind roll gives no change, roll again and keep the second result. A ship starting its activation within 8\" of the vortex cannot be at full speed (drop to battle speed), though it can change speed normally from there. In the end phase, before scoring, every ship within 8\" of the vortex is dragged D3\" straight towards its centre, nearest ship first (random if tied). Dragging breaks grapples, keeps facing, and stops on hitting another ship (collide as normal, no evading). After the drag, medium, small and tiny ships take D3 damage and large and extra large ships D6. Grounded ships in range are not dragged but take D10. Any ship that touches the vortex at any time is destroyed. The vortex never moves, cannot be damaged and blocks line of sight.</p><p><b>Victory:</b> in each end phase, after dragging, every ship still in play and not surrendered scores VP by size and distance from the vortex's edge. VP already scored are kept even if the ship is later lost. Most VP after turn 8 wins; equal is a draw.</p><table><thead><tr><th>Size</th><th>Within 4\"</th><th>Within 8\"</th></tr></thead><tbody><tr><td>XL</td><td>6</td><td>2</td></tr><tr><td>L or M</td><td>3</td><td>1</td></tr><tr><td>S or T</td><td>1</td><td>0</td></tr></tbody></table>",
+     "img": "armada-scen3.jpg",
+     "sc": 1
+    },
+    {
+     "m": "4",
+     "t": "X Marks the Spot",
+     "p": "P49",
+     "l": 2,
+     "h": "<p>The lost hoard of the pirate Don Silva has turned up on an old map. Dig it up before the enemy does.</p><p><b>Set-up:</b> two small islands on the diagonal between two corners, equally far from the centre and 15\" apart. Zones are 15\" triangles in the opposite corners (see map). After deployment roll a D6: 1-3 the wind starts from the south-west, 4-6 from the north-east.</p><p><b>Treasure:</b> the islands follow the normal terrain rules. In each end phase, small and tiny ships within 3\" of an island score 3 VP each and can carry 6 VP at most; medium, large and extra large ships within 5\" score 1 VP each and can carry any amount. Track it with loot counters on the ship card. Instead of shooting, a ship within 1\" of a bigger friendly ship at the end of a move step can hand over all its counters (all or nothing; it can still repair that turn). A ship that surrenders or dies in a boarding action gives all its counters to the enemy ship; lost any other way, or off the table in the last turn, the counters are gone. Surrendered and destroyed ships cannot score.</p><p><b>Victory:</b> 8 turns. Count the VP held by your surviving medium, large and extra large ships, plus 3 VP for each enemy large or extra large ship and 1 VP for each enemy medium or small ship destroyed or surrendered (off the table in the last turn counts as destroyed). Most VP wins.</p>",
+     "img": "armada-scen4.jpg",
+     "sc": 1
+    },
+    {
+     "m": "5",
+     "t": "Hunt the Flagship",
+     "p": "P50",
+     "l": 2,
+     "h": "<p>An enemy flagship and its escorts have been cut off by bad weather. Time to strike.</p><p><b>Fleets:</b> roll off; the winner chooses to attack or defend. The defender's flagship is their largest ship (the dearest one if several share that size).</p><p><b>Set-up:</b> keep a central corridor clear of terrain (lengthways on a rectangular table). The attacker deploys everything first, alternating between the two zones on the north and south edges. The defender then deploys in the zone on the west edge. Roll a D6: 1-3 wind from the north, 4-6 from the south.</p><p><b>The flagship:</b> starts at steady speed and can never go faster than battle speed. It has +1 on every skill test and may re-roll a failed nerve test; enemies take -1 to grapple it. It always tries to evade collisions, whatever other rules say (even orcs). It may repair even in a turn it shoots or fires as she bears, but not while burning.</p><p><b>Victory:</b> the game ends when the flagship surrenders or is destroyed (attacker wins) or reaches the east edge and is removed (it escapes, defender wins). Flagships never come back on.</p>",
+     "img": "armada-scen5.jpg",
+     "sc": 1
+    },
+    {
+     "m": "6",
+     "t": "A Storm is Brewing",
+     "p": "P51",
+     "l": 2,
+     "h": "<p>Two fleets clash as a storm front sweeps in.</p><p><b>Set-up:</b> Each player's zone is 6\" deep along their own table edge (north and south), staying 12\" in from each side edge. Each player places one small rain squall in their own half, outside their zone, at least 6\" from the other squall and from the table edges. Roll a D6: 1-3 wind from the west, 4-6 from the east.</p><p><b>Rules:</b> instead of rolling for wind, the wind rose moves one point clockwise every turn. After that and before any ship acts, each squall moves D6+2\" in a D10 direction (1 north, 2 north-east, clockwise; re-roll 9 and 10). A squall reaching the edge stops, and next turn moves D10+8\" towards the table centre instead. In each end phase roll a D10 for every ship wholly or partly in a squall: on 9 or 10 lightning strikes for D3 damage and a blaze marker.</p><p><b>Victory:</b> 8 turns. At the end, each player adds up the points (upgrades included) of enemy ships destroyed or surrendered. Ships that left the table in the last turn, or that have taken more than half their starting SP, are worth half points. A player whose score beats the other by at least 10% of the total fleet cost wins (25 points in a 250-point game); otherwise it is a draw.</p>",
+     "img": "armada-scen6.jpg",
+     "sc": 1
+    },
+    {
+     "m": "7",
+     "t": "Attack Waves",
+     "p": "P52",
+     "l": 2,
+     "h": "<p>The enemy waits in two waves to catch a fleet heading for safe harbour, but local militia have small gun batteries along the way.</p><p><b>Set-up:</b> roll for attacker and defender. The attacker first places four sandbanks at least 8\" from each other and 4\" from any zone, roughly as on the map. The attacker then deploys, alternating ships between the central zone and a reserve off the table. The defender deploys in the zone on the west edge. The wind starts from the west.</p><p><b>Reserves:</b> at the start of turn 3 roll a D6 and add the turn number; on 7 or more the reserve arrives. If not, roll each later turn and add the turn number, arriving on 8 or more, so it always arrives by turn 7. Arriving ships are placed touching the east edge at battle speed, before the wind roll. Until then they are not in play, and they count as destroyed if the game ends first.</p><p><b>Militia:</b> in every end phase the defender may fire one indirect weapon from any point on any of the four sandbanks, in any direction, with the normal targeting rules, at -1 instead of the usual -2 for indirect fire.</p><p><b>Victory:</b> the game ends after 10 turns or when every defending ship has escaped, surrendered or been destroyed. A defending ship that reaches the east edge is removed and scores the defender VP by size. The attacker scores the same for every defending ship that has not escaped by the end. Most VP wins.</p><table><thead><tr><th>Size</th><th>VP</th></tr></thead><tbody><tr><td>XL</td><td>6</td></tr><tr><td>L or M</td><td>3</td></tr><tr><td>S or T</td><td>1</td></tr></tbody></table>",
+     "img": "armada-scen7.jpg",
+     "sc": 1
+    },
+    {
+     "m": "8",
+     "t": "Flotsam and Jetsam",
+     "p": "P53",
+     "l": 2,
+     "h": "<p>A storm has wrecked a merchant convoy carrying spices and precious metals. Salvage what you can before it sinks.</p><p><b>Set-up:</b> Each player's zone is 6\" deep along their own table edge (north and south), staying 12\" in from each side edge. Before deployment place a loot counter worth 2 face up in the exact centre. Shuffle nine more face down (four worth 0, four worth 1, one worth 2). Roll off, then take turns placing them face down outside the zones, at least 6\" from each other, the zones and the table edges.</p><p><b>Loot:</b> at the end of its activation a ship may pick up one loot counter within 3\" and put it face up on its card. A ship that surrenders or dies in a boarding action gives all its loot to the enemy ship; lost any other way, its loot goes back on the table face down, touching its base (or where it was). In every end phase, all loose counters drift 3\" directly away from the wind rose, stopping at a ship, terrain or the table edge.</p><p><b>Victory:</b> 8 turns. Highest total loot value wins. If tied, discard counters worth 0 and the player with fewer counters left wins; still tied is a draw.</p>",
+     "img": "armada-scen8.jpg",
+     "sc": 1
+    },
+    {
+     "m": "9",
+     "t": "Treaty and Treachery",
+     "p": "P54",
+     "l": 2,
+     "h": "<p>Two emissaries were meeting to agree a ceasefire while the fleets waited at anchor. Something has gone badly wrong, and both treaty ships are running for home.</p><p><b>Set-up:</b> before deployment each player picks a main battle ship to carry their emissary. Both go back to back, touching, 6\" from the north edge. They have Movement 4 whatever their cards say and never exceed battle speed. Place a few rocks and sandbanks across the middle, at least 8\" apart (see map). Zones are 9\" deep in the southern corners with 18\" between them. Every ship starts anchored. The wind starts from the south.</p><p><b>Turn 1:</b> both players roll a D10; the winner's emissary ship acts first. It goes to steady speed, makes exactly one move step (ignoring oars, wind effects, magic items and other special rules) and turns as far as it can towards the south. Then the other emissary does the same. Neither can shoot, grapple or board this turn. After both have moved, everything else acts in initiative order as normal for the rest of the game.</p><p><b>Victory:</b> 8 turns. Emissary ships escape off the south edge and do not come back; the first player to get theirs off scores 6 VP. Players also score for each enemy ship (not the emissaries) destroyed, surrendered or off the table in the last turn. Most VP wins.</p><table><thead><tr><th>Size</th><th>VP</th></tr></thead><tbody><tr><td>XL or L</td><td>3</td></tr><tr><td>M</td><td>2</td></tr><tr><td>S</td><td>1</td></tr><tr><td>T</td><td>0</td></tr></tbody></table><p class=\"hint\">Larger games (500 points or more): consider giving the emissary ships +30 SP and +20 Nv, and doubling the VP for escaping.</p>",
+     "img": "armada-scen9.jpg",
+     "sc": 1
+    },
+    {
+     "m": "10",
+     "t": "Plant the Flag",
+     "p": "P55",
+     "l": 2,
+     "h": "<p>In a howling gale, two fleets race to seize a landing point for their armies. Do not use the full wind rules with this scenario.</p><p><b>Set-up:</b> a harbour in the centre of the north edge (at the north wind point), with a small island 12\" to each side along the same edge, and a few small rock areas in the northern half. Zones are 12\" triangles in the southern corners with 18\" between them. The wind starts from the north.</p><p><b>Rules:</b> the islands are normal terrain. The harbour counts as shoreline, but ships of any size may come within 2\" of it safely. The wind cannot change for the first three turns, not even by special rules or magic items; roll as normal from turn 4. In the end phase of turn 2 and every turn after, each ship that is not anchored or grappled takes a skill test in initiative order. On a fail it is blown 4\" straight downwind without changing facing; collisions happen with no evade roll, and the ship stops where it is after any damage.</p><p><b>Victory:</b> 8 turns. At the end, ships within 6\" of one of the three terrain pieces score for it: 2 VP for a main battle ship, 1 VP for a support ship, and +1 VP for each ship within 6\" of the harbour. A ship near two pieces scores for only one; if both players have such ships, they declare in initiative order using the final wind. Ships off the table in the last turn, surrendered or destroyed score nothing. Whoever has more VP at a piece captures it, and whoever captures more pieces wins.</p>",
+     "img": "armada-scen10.jpg",
+     "sc": 1
+    }
+   ]
+  }
+ ],
+ "g": [
+  [
+   "Activated",
+   "A ship that has finished its activation this turn and carries an activation marker. Markers come off in the end phase.",
+   "P15"
+  ],
+  [
+   "Anchored",
+   "The slowest speed: no move steps, but the ship may still make one turn and then shoot. Shooting at or from an anchored ship is at +1.",
+   "P16"
+  ],
+  [
+   "Battle Speed",
+   "Two move steps per activation. The fastest a crippled ship, a ship in a squall or (with full wind rules) a ship with the wind on its side can go.",
+   "P16"
+  ],
+  [
+   "Blaze marker",
+   "Shows a ship is on fire. It takes D3 damage at once and must test each activation to put the fire out. Extra blaze markers add nothing.",
+   "P28"
+  ],
+  [
+   "Boarding Action",
+   "Crew against crew fight between grappled ships, one D10 per point of Crew Strength; 6+ deals 2 damage, a natural 10 deals 4.",
+   "P32"
+  ],
+  [
+   "Close Quarter Weapon (C)",
+   "Black D10, range 8\", 3 damage per hit.",
+   "P23"
+  ],
+  [
+   "Critical Hit",
+   "A hit on a natural 10 (9 or 10 for indirect weapons). Roll 2D6 on the critical hit table for extra damage. Squadrons never take them.",
+   "P26"
+  ],
+  [
+   "Crippled",
+   "Damage is above the ship's Nerve. It cannot go faster than battle speed, halves its weapons and Crew Strength (round up), and takes nerve tests near enemies.",
+   "P29"
+  ],
+  [
+   "Crew Strength (CS)",
+   "The number of D10 a ship rolls in boarding actions.",
+   "P8"
+  ],
+  [
+   "Crushing Blow",
+   "A natural 10 in a boarding action: 4 damage instead of 2.",
+   "P33"
+  ],
+  [
+   "Disengage",
+   "A grappled ship's skill test (-1 if crippled) to break free and move off at steady speed. Automatic against a surrendered ship.",
+   "P34"
+  ],
+  [
+   "Evade",
+   "A skill test at +1 (+2 more for a ship two sizes smaller) to avoid a collision. Terrain and grappled ships always fail.",
+   "P20"
+  ],
+  [
+   "Fire as She Bears",
+   "Shooting partway through a move step, or out of turn when an enemy ends a move step in an unactivated ship's broadside arc. -2 to hit.",
+   "P28"
+  ],
+  [
+   "Fired marker",
+   "Placed by a broadside that fired as she bears in the enemy's activation. That position cannot fire in the ship's next activation.",
+   "P28"
+  ],
+  [
+   "Fleet",
+   "All the ships one player uses, taken from a single fleet list.",
+   "P7"
+  ],
+  [
+   "Full Speed",
+   "Three move steps per activation. -1 to hit when shooting from or at a full-speed ship, and no grappling at full speed.",
+   "P16"
+  ],
+  [
+   "Grappled",
+   "Locked to an enemy ship for boarding. Grappled ships cannot move (unless they disengage) or shoot, and cannot evade.",
+   "P32"
+  ],
+  [
+   "Grounded",
+   "Stuck on a sandbank or shore. Cannot move, turn or evade; can still activate, shoot and grapple. Shooting at it is at +1.",
+   "P37"
+  ],
+  [
+   "Heavy Weapon (H)",
+   "Blue D10, range 20\", 2 damage per hit.",
+   "P23"
+  ],
+  [
+   "Indirect Weapon (IDW)",
+   "Green D10, range 22\", D6 damage per hit, -2 to hit, ignores the over-10\" penalty, crits on 9 or 10, and drifts D6+2\" when it misses.",
+   "P25"
+  ],
+  [
+   "Initiative",
+   "The order ships act in: a line swept across the table from where the wind blows. Ties go to the better crew, then at random.",
+   "P13"
+  ],
+  [
+   "Light Weapon (L)",
+   "Red D10, range 14\", 1 damage per hit.",
+   "P23"
+  ],
+  [
+   "Main Battle Ship",
+   "The backbone of a fleet. Every fleet needs one, each allows two support ships, and only these take captains and magical upgrades.",
+   "P41"
+  ],
+  [
+   "Move Step",
+   "One move of exactly the ship's Movement in inches, followed by one turn and the chance to shoot.",
+   "P16"
+  ],
+  [
+   "Named Vessel [1]",
+   "A unique ship. A fleet may include only one ship with [1] after its name.",
+   "P41"
+  ],
+  [
+   "Nerve (Nv)",
+   "When damage goes above this the ship is crippled.",
+   "P8"
+  ],
+  [
+   "Nerve Test",
+   "A skill test a crippled ship takes when it activates within 10\" of a visible medium or larger enemy, or when it loses a boarding action (at -1). Fail and it surrenders.",
+   "P29"
+  ],
+  [
+   "Oars / Engines",
+   "Once per activation the ship may make its turn at the start of a move step instead of the end. With full wind rules it can always reach battle speed.",
+   "P36"
+  ],
+  [
+   "Partially Visible",
+   "A clear line reaches half or less of the target's base, or less than half of it is in the arc. -1 to hit.",
+   "P23"
+  ],
+  [
+   "Point Blank",
+   "Target within 3\": +2 to hit and double damage (not for indirect weapons).",
+   "P24"
+  ],
+  [
+   "Raking Fire",
+   "A broadside down the length of an enemy. Bow rake +1 damage per hit; stern rake double damage (treble at point blank).",
+   "P27"
+  ],
+  [
+   "Repair Action",
+   "Instead of shooting, grappling or boarding, remove D6 damage (+2 veteran, +2 large or extra large).",
+   "P36"
+  ],
+  [
+   "Skill Test",
+   "Roll a D6: 6 for inexperienced crews, 5+ regular, 4+ veteran. A natural 1 always fails.",
+   "P12"
+  ],
+  [
+   "Squadron",
+   "Two or three tiny ships on one base. Moves freely up to its Movement, never blocks sight, takes no crits, cannot grapple, board or repair.",
+   "P36"
+  ],
+  [
+   "Steady Speed",
+   "One move step per activation. Ships returning to the table and ships that disengage move at this speed.",
+   "P16"
+  ],
+  [
+   "Structure Points (SP)",
+   "When damage reaches this number the ship is destroyed (or, after boarding, left as a crewless wreck).",
+   "P8"
+  ],
+  [
+   "Support Ship",
+   "Smaller ships that back up the main battle ships: up to two per main battle ship.",
+   "P41"
+  ],
+  [
+   "Surrendered",
+   "A ship that failed a nerve test. It stays where it is and never activates again, still evades, and fights boarding actions at -1.",
+   "P29"
+  ],
+  [
+   "Turn Angle",
+   "Yellow up to 30°, red up to 45°, pivoting on the rear corner of the base after a move step.",
+   "P17"
+  ],
+  [
+   "Wind",
+   "Sea, currents and magic rolled into one. The wind rose shows where it blows from; it sets initiative and, with full wind rules, top speeds.",
+   "P7"
+  ]
+ ],
+ "scen": [
+  "Maritime Patrol",
+  "Capture the Kraken",
+  "The Vortex",
+  "X Marks the Spot",
+  "Hunt the Flagship",
+  "A Storm is Brewing",
+  "Attack Waves",
+  "Flotsam and Jetsam",
+  "Treaty and Treachery",
+  "Plant the Flag"
+ ]
+}
