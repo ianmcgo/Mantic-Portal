@@ -42,12 +42,17 @@ for fid, units in ff_units.items():
 html = html.replace('__FFUNITS__', json.dumps(ff_units, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 ar_units = json.load(open(os.path.join(base_dir, 'ar_units.json'), encoding='utf-8'))
 ar_imgs = json.load(open(os.path.join(base_dir, 'ar_images.json'), encoding='utf-8'))
+import ar_cutout
+print('armada card cutouts made:', ar_cutout.ensure(base_dir, ar_imgs))
+ar_cut = {}
 for fid, units in ar_units.items():
     for u in units:
         u.pop('pic', None)
         u.pop('shop', None)
         if ar_imgs.get(fid, {}).get(u['name']):
             u['img'] = ar_imgs[fid][u['name']][0]
+            u['cut'] = ar_cutout.card_path(u['img'])
+            ar_cut[(fid, u['name'])] = u['cut']
 html = html.replace('__ARUNITS__', json.dumps(ar_units, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 ar_desc = json.load(open(os.path.join(base_dir, 'ar_desc.json'), encoding='utf-8'))
 arcard_js = open(os.path.join(base_dir, 'ar_card.js'), encoding='utf-8').read().replace('__ARDESC__', json.dumps(ar_desc, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
@@ -122,6 +127,12 @@ build_wiki('wiki.html', wp_articles, load('wiki_images.json'),
             'games': ['Warpath', 'Epic Warpath', 'Deadzone', 'Firefight', 'Star Saga', 'DreadBall']},
            data, {'factions': dz_teams['factions'], 'catalogue': dz_teams['catalogue']}, dz_rules['g'])
 pn = load('pannithor_wiki.json')
+for a in pn['articles']:
+    c = a.get('card')
+    if c and c.get('fac'):
+        cut = ar_cut.get((c['fac'].lower().replace(' ', '-'), c['name']))
+        if cut:
+            c['cut'] = cut
 build_wiki('pannithor.html', pn['articles'], load('pannithor_images.json'),
            pn['cfg'], {'factions': [], 'glossary': [], 'stratagems': []}, {}, [])
 hw = load('halo_wiki.json')
