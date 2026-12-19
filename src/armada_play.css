@@ -51,3 +51,9 @@
 .ap .ap-ship.wreck{opacity:.7}
 .ap .ap-simres{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0}
 .ap .ap-simres span{background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:8px;padding:6px 10px}
+.ap .sk-pick .sk-chk{flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text)}
+.ap .sk-pick .sk-chk small{color:var(--muted)}
+.ap .ap-vortex{fill:#1a0f3a;stroke:#b78cff;stroke-width:.25}
+.ap .ap-vring{fill:none;stroke:rgba(183,140,255,.35);stroke-width:.1;stroke-dasharray:.5 .4}
+.ap .ap-vring.in{stroke:rgba(183,140,255,.55)}
+.ap .ap-squall{fill:rgba(200,210,222,.38);stroke:rgba(235,240,248,.7);stroke-width:.12;stroke-dasharray:.4 .3;pointer-events:none}
