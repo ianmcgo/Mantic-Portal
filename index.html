@@ -1139,6 +1139,8 @@ body.sk-on{overflow:hidden}
 .ap .ap-grap{stroke:#e9d27a;stroke-width:.16;stroke-dasharray:.15 .12;pointer-events:none}
 .ap .ap-ship.wreck .ap-hull{fill:#5b5148}
 .ap .ap-ship.wreck{opacity:.7}
+.ap .ap-simres{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0}
+.ap .ap-simres span{background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:8px;padding:6px 10px}
 
 </style>
 </head>
@@ -1170,7 +1172,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.123 · 19 Dec 2026 02:06 UTC</span><br>
+    <span class="ver-foot">v1.124 · 19 Dec 2026 02:15 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1282,7 +1284,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.123 · 19 Dec 2026 02:06 UTC";
+const APP_VERSION = "v1.124 · 19 Dec 2026 02:15 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -10469,11 +10471,12 @@ const AP_WIND = ["north", "north-east", "east", "south-east", "south", "south-we
 const AP_SIDE = ["You", "AI"];
 const AP_UPDATES = [
   ["v1.120", "Armada Play AI opens: pick two fleets, a Map Pack sea, roll off and deploy ship by ship."],
+  ["v1.124", "Smarter AI: it plans each move by the shots it can make from every step, keeps out of enemy arcs, and keeps crippled ships away from the enemy. AI games run five times faster. Easy, Normal and Hard also change how often it picks the wrong target or misses a chance to board. New win-rate simulator on the setup screen."],
   ["v1.123", "Boarding actions: grapple within 3\", ships line up, crew dice, crushing blows, nerve tests for crippled losers, crewless wrecks, fighting on or disengaging, shooting into a grapple, several ships in one grapple. The AI boards when its crew is stronger."],
   ["v1.122", "Ships fight: fire arcs, line of sight, closest-target rule, all to-hit modifiers, point blank, raking, critical hits, indirect drift, fire as she bears (both kinds), fires and explosions, crippling, nerve tests, surrender, repairs, Maritime Patrol scoring and Surrender in Settings. The AI shoots too."],
   ["v1.121", "Ships move: wind roll, wind-order activations, speeds, move steps, turning, oars and engines, squadrons, collisions and evading, sandbanks, shores, rocks, leaving and returning to the table. The AI sails its ships. Shooting comes next."]
 ];
-const AP_PLANNED = ["Smarter AI with Easy, Normal and Hard", "Scenarios 2 to 10, Full Wind rules and squalls", "Crew levels, upgrades and special rules"];
+const AP_PLANNED = ["Scenarios 2 to 10, Full Wind rules and squalls", "Crew levels, upgrades and special rules"];
 const AP = {rq: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, side: false};
 
 function apB(u) { return ((AR_UNITS[u.fac] || []).find(s => s.id === u.cid)) || null; }
@@ -10570,6 +10573,7 @@ function apMirror(g) {
   g.ter.forEach(t => {
     t.f[1] = AP_W - t.f[1]; t.f[2] = AP_H - t.f[2];
     t.poly = apTerPoly(t.f);
+    t.bb = null;
   });
 }
 
@@ -10713,7 +10717,7 @@ function apEndDeploy() {
   apSave();
   const go = () => { g.phase = "ready"; g.turn = 1; apLog(g, "All ships start at battle speed. Turn 1 begins."); apSave(); apRender(); };
   apRender();
-  if (!pcDice(() => [{label: "Initial wind (D6): 1-3 west, 4-6 east", dice: [pcDie("d6", r, "W")]}], `<b>Wind from the ${AP_WIND[g.wind]}</b><small>Rolled ${r}</small>`, null, go)) go();
+  if (AP.fast || !AP.show || !pcDice(() => [{label: "Initial wind (D6): 1-3 west, 4-6 east", dice: [pcDie("d6", r, "W")]}], `<b>Wind from the ${AP_WIND[g.wind]}</b><small>Rolled ${r}</small>`, null, go)) go();
 }
 
 function apOpen() {
@@ -10738,6 +10742,7 @@ function apOpen() {
 }
 
 function apClose() {
+  if (AP.sim) apSimStop();
   clearTimeout(AP.timer);
   const el = document.getElementById("ap");
   if (el) el.classList.remove("open");
@@ -11018,13 +11023,18 @@ function apSetupHtml() {
   const maps = apMaps(1);
   return `<div class="sk-setup">
     <h2>Armada: play against the AI <small>Early access</small></h2>
-    <p class="sk-muted">Pick your fleet and the AI's fleet. The game uses the Armada rulebook: ships act one at a time in wind order, each moving, shooting and boarding in turn. Moving, shooting, damage, fire, nerve and boarding all work; a smarter AI, the other scenarios and upgrades come in later updates.</p>
+    <p class="sk-muted">Pick your fleet and the AI's fleet. The game uses the Armada rulebook: ships act one at a time in wind order, each moving, shooting and boarding in turn. Moving, shooting, damage, fire, nerve, boarding and a tactical AI all work; the other scenarios, Full Wind rules and upgrades come in later updates.</p>
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-ap="resume">Resume</button> <button class="tbtn" data-ap="discard">Discard</button></div>` : ""}
     <div class="sk-pick"><label>Your fleet<select id="apP">${opt(S.p)}</select></label><label>AI opponent's fleet<select id="apO">${opt(S.o)}</select></label>
       <label>Sea (Map Pack)<select id="apMap"><option value="r" ${!S.map || S.map === "r" ? "selected" : ""}>Roll a suitable map</option>${maps.map(m => `<option value="${m.n}" ${String(S.map) === String(m.n) ? "selected" : ""}>Map ${m.n}${m.s["1"] === 2 ? " (ideal)" : ""}${m.note ? " · " + esc(m.note.slice(0, 40)) : ""}</option>`).join("")}</select></label>
       <label>AI skill<select id="apDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label></div>
     <p class="sk-muted">You can pick the same fleet for both sides for a mirror match.</p>
     <p><button class="tbtn primary sk-big" data-ap="start">Set up the battle</button> <button class="tbtn" data-ap="mload">📂 Load a saved match</button> <button class="tbtn" data-ap="close">Back to the builder</button></p>
+    <h3>Win-rate simulator</h3>
+    <p class="sk-muted">The AI (on Hard) plays both fleets against each other on the chosen sea. Who deploys first swaps every game. Use it to see how your fleet does against the opponent before you play.</p>
+    <div class="sk-pick"><label>Games<select id="apSimN">${[10, 20, 50, 100].map(n => `<option value="${n}" ${(S.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+    <p>${AP.sim ? `<button class="tbtn" data-ap="simstop">■ Stop</button>` : `<button class="tbtn" data-ap="simrun">▶ Run simulation</button>`}</p>
+    <div id="apSimOut">${apSimHtml()}</div>
     <h3>Scenario</h3>
     <p class="sk-muted">Scenario 1, Maritime Patrol: 48" × 48" sea, zones 6" deep along the north and south edges and 12" in from the sides, 8 turns, points for enemy ships destroyed or surrendered (half for ships badly damaged or that left the table in the last turn). Win by at least 10% of the fleets' total cost. The other nine scenarios come later.</p>
     <div class="sk-flags">${pl ? apFlagHtml(pl, "Your fleet") : ""}${ol ? apFlagHtml(ol, "AI fleet") : ""}</div>
@@ -11091,7 +11101,9 @@ function apClick(ev) {
   }
   const k = t.dataset.ap;
   if (k === "close") { apClose(); return; }
-  if (k === "start") { apStart(); return; }
+  if (k === "start") { if (!AP.sim) apStart(); return; }
+  if (k === "simrun") { if (!AP.sim) apSimRun(AP.setup.simN || 20); return; }
+  if (k === "simstop") { apSimStop(); return; }
   if (k === "resume") { apResume(); return; }
   if (k === "discard") { AP.saved = null; try { localStorage.removeItem(AP_LS); } catch (e) {} apRender(); return; }
   if (k === "menu") { AP.menu = AP.menu ? null : "main"; apRender(); return; }
@@ -11152,6 +11164,7 @@ function apChange(ev) {
   else if (t.id === "apO") AP.setup.o = t.value;
   else if (t.id === "apMap") AP.setup.map = t.value;
   else if (t.id === "apDif") AP.setup.dif = t.value;
+  else if (t.id === "apSimN") { AP.setup.simN = +t.value; return; }
   else if (t.id === "apFile") { if (t.files && t.files[0]) apImport(t.files[0]); t.value = ""; return; }
   else return;
   apRender();
@@ -11208,15 +11221,25 @@ function apFwdPos(x, y, a, dist) { const f = apFwd(a); return {x: x + f[0] * dis
 function apOffTable(P) { return P.some(p => p[0] < 0 || p[0] > AP_W || p[1] < 0 || p[1] > AP_H); }
 function apLand(t) { return t.k === "i" || t.k === "h"; }
 
+function apRad(u) { return Math.hypot(apLen(u), apWid(u)) / 2; }
+function apTerBB(t) { if (!t.bb) t.bb = apBB(t.poly); return t.bb; }
+function apBBDist(bb, x, y) { return Math.hypot(Math.max(bb[0] - x, 0, x - bb[2]), Math.max(bb[1] - y, 0, y - bb[3])); }
 function apHitAt(u, x, y, a, ign) {
-  const P = apCorners(u, x, y, a), out = [];
-  apObst(u).forEach(v => { if (!(ign && ign.includes(v.id)) && apOverlap(P, apCorners(v))) out.push({k: "ship", v}); });
-  AP.g.ter.forEach((t, i) => { if (!(ign && ign.includes("t" + i)) && apOverlap(P, t.poly)) out.push({k: t.k === "r" ? "rock" : apLand(t) ? "land" : "sand", t, i}); });
-  if (apSize(u) >= 3) AP.g.ter.forEach((t, i) => { if (apLand(t) && !(ign && ign.includes("s" + i)) && !apOverlap(P, t.poly) && apPolyD(P, t.poly) < 2) out.push({k: "shore", t, i}); });
+  const P = apCorners(u, x, y, a), out = [], R = apRad(u);
+  apObst(u).forEach(v => { if (!(ign && ign.includes(v.id)) && Math.hypot(v.x - x, v.y - y) <= R + apRad(v) + 0.01 && apOverlap(P, apCorners(v))) out.push({k: "ship", v}); });
+  const big = apSize(u) >= 3;
+  AP.g.ter.forEach((t, i) => {
+    const bd = apBBDist(apTerBB(t), x, y);
+    if (bd > R + (big && apLand(t) ? 2.05 : 0.01)) return;
+    const ov = apOverlap(P, t.poly);
+    if (ov && !(ign && ign.includes("t" + i))) out.push({k: t.k === "r" ? "rock" : apLand(t) ? "land" : "sand", t, i});
+    if (big && apLand(t) && !ov && !(ign && ign.includes("s" + i)) && apPolyD(P, t.poly) < 2) out.push({k: "shore", t, i});
+  });
+  out.sort((p, q) => ["ship", "rock", "land", "sand", "shore"].indexOf(p.k) - ["ship", "rock", "land", "sand", "shore"].indexOf(q.k));
   return out;
 }
 
-function apShoreD(u, x, y, a) { const P = apCorners(u, x, y, a); return AP.g.ter.map(t => apLand(t) ? apPolyD(P, t.poly) : 99); }
+function apShoreD(u, x, y, a) { let P = null; const R = apRad(u); return AP.g.ter.map(t => { if (!apLand(t)) return 99; if (apBBDist(apTerBB(t), x, y) > R + 3) return 99; P = P || apCorners(u, x, y, a); return apPolyD(P, t.poly); }); }
 function apPathScan(u, x, y, a, dist, ign) {
   const n = Math.max(1, Math.ceil(dist / 0.2));
   let last = {x, y, a, d: 0};
@@ -11570,12 +11593,12 @@ function apFinish() {
   apSave(); apRender();
 }
 
-function apSimPlan(u, sp, turns) {
+function apSimPlan(u, sp, turns, fe) {
   const g = AP.g;
   let x = u.x, y = u.y, a = u.a, bad = 0;
   const n = sp === 0 ? (u.sp === 1 ? 1 : 0) : sp;
   const M = apSt(u, "M");
-  if (sp === 0 && u.sp === 0) { const p = apPivot(u, x, y, a, turns[0] || 0); return {x: p.x, y: p.y, a: p.a, bad: apHitAt(u, p.x, p.y, p.a).some(h => h.k !== "sand") ? 200 : 0, n}; }
+  if (sp === 0 && u.sp === 0) { const p = apPivot(u, x, y, a, turns[0] || 0); if (fe) apFireEst(u, p.x, p.y, p.a, 0, fe); return {x: p.x, y: p.y, a: p.a, bad: apHitAt(u, p.x, p.y, p.a).some(h => h.k !== "sand") ? 200 : 0, n}; }
   for (let i = 0; i < n; i++) {
     const sc = apPathScan(u, x, y, a, M, []);
     if (sc.hit) {
@@ -11590,6 +11613,7 @@ function apSimPlan(u, sp, turns) {
     else if (hq.some(h => h.k === "shore")) bad += 60;
     x = q.x; y = q.y; a = q.a;
     if (apOffTable(apCorners(u, x, y, a))) return {x, y, a, bad: bad + 400, n};
+    if (fe) apFireEst(u, x, y, a, sp, fe);
   }
   return {x, y, a, bad, n};
 }
@@ -11625,8 +11649,10 @@ function apAIPlan(u) {
     const n = sp === 0 ? (u.sp === 1 ? 1 : 0) : sp;
     const seqs = n === 0 ? (u.sp === 0 ? T.map(t => [t]) : [[]]) : n === 1 ? T.map(t => [t]) : n === 2 ? T.flatMap(a => T.map(b => [a, b])) : T.flatMap(a => T.flatMap(b => [-mx, 0, mx].map(c => [a, b, c])));
     seqs.forEach(tr => {
-      const r = apSimPlan(u, sp, tr);
+      const fe = {};
+      const r = apSimPlan(u, sp, tr, fe);
       let s = apPosScore(u, r.x, r.y, r.a) - r.bad;
+      if ((g.aiv || [1, 1])[u.side]) s += 2 * Object.values(fe).reduce((t, v) => t + v, 0) - 0.5 * apThreat(u, r.x, r.y, r.a) - (apCrippled(u) && apNerveRisk(u, r.x, r.y) ? 8 : 0);
       const sv = [u.x, u.y, u.a, u.sp];
       u.x = r.x; u.y = r.y; u.a = r.a; u.sp = sp;
       const nx = Math.max(1, Math.min(sp || 1, 3));
@@ -12166,6 +12192,8 @@ function apAIShoot(u, S) {
   S.forEach(s => {
     let best = null, bv = 0;
     s.list.filter(o => s.al.includes(o.v)).forEach(o => { const v = apUnit(o.v), e = apExpDmg(u, s, v, o, A.fb) * (v.surr ? 0.15 : 1) * ((v.grap || []).some(id => (apUnit(id) || {}).side === u.side) ? 0.2 : 1); if (e > bv) { bv = e; best = o; } });
+    const al = s.list.filter(o => s.al.includes(o.v)), g = AP.g, err = (SK_DIF[g.dif] || SK_DIF.n)[1];
+    if (al.length > 1 && pcErrH(`${g.eSeed}|${g.turn}|${u.id}|${s.k}|shoot`) < err) best = al[Math.floor(pcErrH(`${g.eSeed}|${g.turn}|${u.id}|${s.k}|pick`) * al.length)];
     if (best) picks.push({k: s.k, v: best.v});
   });
   if (!picks.length) { apShotsDone(u); return; }
@@ -12320,6 +12348,8 @@ function apAIPlanDis(u) {
 }
 
 function apAIGrapple(u, L) {
+  const g = AP.g;
+  if (pcErrH(`${g.eSeed}|${g.turn}|${u.id}|grap`) < (SK_DIF[g.dif] || SK_DIF.n)[1]) return null;
   let best = null, bv = 0;
   L.forEach(v => { if (v.surr) return; const d = apCS(u) - apCS(v) + (apCrippled(v) ? 1 : 0); if (d >= 2 && d > bv) { bv = d; best = v; } });
   return best;
@@ -12330,6 +12360,118 @@ function apAIGrapChoice(u) {
   const v = live.slice().sort((p, q) => apCS(p) - apCS(q))[0];
   if (apCS(u) + 1 < apCS(v)) return {dis: true};
   return {dis: false, v: v.id};
+}
+
+function apEstHit(m, t, d) { return apPHit(apNeed(m, t, d)); }
+function apEstShot(u, p, e, d, sp, fb) {
+  let m = 0;
+  if (d <= 3) m += 2;
+  if (u.crew === 2) m++; else if (u.crew === 1) m--;
+  if (sp === 0 || (!apSq(e) && e.sp === 0) || e.ground) m++;
+  if (!apSq(u) && sp === 3) m--;
+  if (!apSq(e) && e.sp === 3) m--;
+  const z = apSize(e); m += z === 1 ? -2 : z === 2 ? -1 : z >= 4 ? 1 : 0;
+  if (fb) m -= 2;
+  let v = 0;
+  Object.keys(p.w).forEach(t => { if (AP_WR[t] < d) return; v += p.w[t] * apEstHit(m, t, d) * (t === "IDW" ? 3.5 : AP_WDMG[t] * (d <= 3 ? 2 : 1)); });
+  return v;
+}
+function apInArcAt(u, k, R, x, y, a, px, py) {
+  const ar = apArc(u, k, R, x, y, a);
+  return !ar.poly || apInPoly([px, py], ar.poly);
+}
+function apFireEst(u, x, y, a, sp, fe) {
+  const g = AP.g, P = apPosns(u), fd = u.fd || {};
+  const foes = g.units.filter(e => e.side !== u.side && apActive(e));
+  P.forEach(p => {
+    if (fd[p.k]) return;
+    let best = 0;
+    foes.forEach(e => {
+      const d = Math.max(0, Math.hypot(e.x - x, e.y - y) - apLen(e) / 4 - apWid(u) / 2);
+      if (d > p.mr || !apInArcAt(u, p.k, p.mr + 3, x, y, a, e.x, e.y)) return;
+      const v = apEstShot(u, p, e, d, sp, false) * (apSq(e) ? 0.6 : 1);
+      if (v > best) best = v;
+    });
+    if (best > (fe[p.k] || 0)) fe[p.k] = best;
+  });
+}
+function apThreat(u, x, y, a) {
+  const g = AP.g;
+  let t = 0;
+  g.units.forEach(e => {
+    if (e.side === u.side || !apActive(e) || apGd(e)) return;
+    apPosns(e).forEach(p => {
+      const d = Math.max(0, Math.hypot(e.x - x, e.y - y) - apLen(u) / 4 - apWid(e) / 2);
+      if (d > p.mr || !apInArcAt(e, p.k, p.mr + 3, e.x, e.y, e.a, x, y)) return;
+      t += apEstShot(e, p, u, d, e.sp, false);
+    });
+  });
+  return t;
+}
+function apNerveRisk(u, x, y) { return AP.g.units.some(e => e.side !== u.side && apActive(e) && apSize(e) >= 3 && Math.hypot(e.x - x, e.y - y) < 11); }
+
+function apSimRun(n) {
+  const ls = apLists(), S = AP.setup, pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o);
+  if (!pl || !ol) return;
+  AP.sim = {n, i: 0, r: [0, 0, 0], pts: [0, 0], first: [0, 0], names: [pl.name, ol.name], pl: JSON.parse(JSON.stringify(pl)), ol: JSON.parse(JSON.stringify(ol)), map: S.map, t0: Date.now()};
+  AP.simRes = null; AP.g = null;
+  apRender();
+  Object.assign(AP, {auto: true, fast: true, show: false, nosave: true});
+  setTimeout(apSimNext, 30);
+}
+
+function apSimNext() {
+  const m = AP.sim;
+  if (!m) return;
+  if (m.i >= m.n) { apSimEnd(); return; }
+  apNew(JSON.parse(JSON.stringify(m.pl)), JSON.parse(JSON.stringify(m.ol)), {map: m.map, dif: "h"});
+  const g = AP.g, first = m.i % 2, north = Math.random() < 0.5;
+  m.cur = first;
+  if (!first) apPickZone(north ? "north" : "south");
+  else { g.rollWin = 1; g.aiZone = north ? "north" : "south"; if (!north) apMirror(g); apStartDeploy(1); }
+  const gi = m.i;
+  const chk = () => {
+    if (AP.sim !== m || m.i !== gi) return;
+    if (AP.g.phase === "ready") apBeginTurn();
+    if (AP.g.phase !== "over") { m.tm = setTimeout(chk, 25); return; }
+    const sc = apScore();
+    m.r[sc.w < 0 ? 2 : sc.w]++;
+    if (sc.w === first) m.first[0]++; else if (sc.w === 1 - first) m.first[1]++;
+    m.pts[0] += sc.pts[0]; m.pts[1] += sc.pts[1];
+    m.i++;
+    apSimUI();
+    m.tm = setTimeout(apSimNext, 10);
+  };
+  m.tm = setTimeout(chk, 25);
+}
+
+function apSimStop() {
+  const m = AP.sim;
+  if (!m) return;
+  clearTimeout(m.tm); clearTimeout(AP.timer);
+  if (AP.g) AP.g.phase = "over";
+  apSimEnd();
+}
+
+function apSimEnd() {
+  const m = AP.sim;
+  clearTimeout(AP.timer);
+  Object.assign(AP, {auto: false, fast: false, show: true, nosave: false, g: null, sim: null, simRes: m});
+  apRender();
+}
+
+function apSimHtml() {
+  const m = AP.sim || AP.simRes;
+  if (!m) return "";
+  const n = m.i, pc = x => n ? Math.round(x * 100 / n) : 0;
+  const head = AP.sim ? `<p><b>Playing game ${Math.min(n + 1, m.n)} of ${m.n}…</b> <small>${Math.round((Date.now() - m.t0) / 1000)}s</small></p>` : `<p><b>${n} game${n === 1 ? "" : "s"} played</b>${n < m.n ? " (stopped early)" : ""}</p>`;
+  if (!n) return head;
+  return `${head}<div class="ap-simres"><span><b class="s0">${esc(m.names[0])}</b> won ${m.r[0]} (${pc(m.r[0])}%)</span><span><b class="s1">${esc(m.names[1])}</b> won ${m.r[1]} (${pc(m.r[1])}%)</span><span>Draws ${m.r[2]} (${pc(m.r[2])}%)</span></div><p class="sk-muted">Average points: ${esc(m.names[0])} ${Math.round(m.pts[0] / n)}, ${esc(m.names[1])} ${Math.round(m.pts[1] / n)}. The fleet that deployed first won ${m.first[0]}, the second ${m.first[1]}. Upgrades, captains, crew levels and special rules are not used yet.</p>`;
+}
+
+function apSimUI() {
+  const el = document.getElementById("apSimOut");
+  if (el) el.innerHTML = apSimHtml();
 }
 
 $("#btnSkirm").onclick = () => game === "ar" ? apOpen() : skOpen();
@@ -12344,7 +12486,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.123", shown = false, last = 0;
+  var cur = "1.124", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
