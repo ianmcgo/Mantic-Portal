@@ -807,3 +807,10 @@
 - Burning wrecks join the activation order: D6, 2+ sinks, 1 explodes. Any shooting damage sinks a wreck. Grapples with a ship end when it is destroyed or wrecked (guess).
 - AI: grapples when its crew beats the target's by 2+ (crippled target counts +1), never surrendered ships; disengages from surrendered partners or when outmatched by 2+.
 - Squadron rule not done: a big ship choosing to collide with a blocking squadron (listed in the plan as a safeguard; left out).
+
+## v1.124 Armada Play AI tactics, difficulty, simulator (phase 6)
+- Speed: apHitAt/apShoreD skip ships and terrain by bounding circle/box before SAT and polygon distance (t.bb cached, cleared by apMirror). A full AI game went from ~12s to ~2s.
+- Tactical move score (apAIPlan): position score − hazards + 2 × estimated shooting (apFireEst: best expected damage per unfired position, taken after every planned step, no line-of-sight check) − 0.5 × threat (apThreat: enemy arcs covering the end pose from their current poses) − 8 if a crippled ship ends within 11" of a medium+ enemy (nerve). Weights picked from AI-vs-AI A/B runs (30 mirrored games: about 17 wins to 5 and twice the points against the phase 3 scoring). g.aiv = [0/1, 0/1] switches the tactical terms off per side for testing.
+- Difficulty (SK_DIF error rate, hash-based pcErrH so replays stay the same): wrong move pick (existing), random allowed target instead of the best, skipping a boarding chance.
+- Simulator (apSimRun/apSimNext): setup screen, 10-100 games, both sides AI on Hard, deploy-first side alternates, random zone. Runs with AP.nosave so the saved match and localStorage are untouched; progress written straight into #apSimOut. Stop or closing the overlay ends it.
+- Still not done: AI firing part-way (as she bears in its own move), AI holding fire for a better later shot, AI splitting boarding dice.

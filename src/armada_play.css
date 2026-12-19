@@ -49,3 +49,5 @@
 .ap .ap-grap{stroke:#e9d27a;stroke-width:.16;stroke-dasharray:.15 .12;pointer-events:none}
 .ap .ap-ship.wreck .ap-hull{fill:#5b5148}
 .ap .ap-ship.wreck{opacity:.7}
+.ap .ap-simres{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0}
+.ap .ap-simres span{background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:8px;padding:6px 10px}
