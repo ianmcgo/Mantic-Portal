@@ -53,11 +53,12 @@ def embed_scen(r, base_dir):
     for c in r['c']:
         for s in c['s']:
             img = s.pop('img', None)
+            alt = s.pop('alt', None) or 'Set-up map for ' + s['t']
             s.pop('sc', None)
             if img:
                 with open(os.path.join(base_dir, 'maps', img), 'rb') as f:
                     uri = 'data:image/jpeg;base64,' + base64.b64encode(f.read()).decode('ascii')
-                s['h'] = '<figure class="armscen"><img src="' + uri + '" alt="Set-up map for ' + html.escape(s['t']) + '" loading="lazy"></figure>' + s['h']
+                s['h'] = '<figure class="armscen"><img src="' + uri + '" alt="' + html.escape(alt) + '" loading="lazy"></figure>' + s['h']
 
 
 SKIP = ('Crew', 'Wizard')

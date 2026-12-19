@@ -1848,6 +1848,10 @@ function arIssues(l) {
   const mbs = arOfType(l, "Main Battle Ship");
   if (!mbs) out.push("Needs at least one Main Battle Ship");
   if (arSlotUse(l) > mbs * 2) out.push(`Support, flier, fortification and generic slots: ${arSlotUse(l)} of ${mbs * 2} (two per Main Battle Ship)`);
+  const fl = arOfType(l, "Flier"), sup = arOfType(l, "Support Ship");
+  if (fl > sup) out.push(`Fliers: ${fl}, but a fleet cannot have more fliers than Support Ships (${sup})`);
+  const fp = l.units.filter(u => { const b = arBase(u); return b && b.type === "Fortification"; }).reduce((a, u) => a + arUnitCost(u), 0);
+  if (fp * 2 > lim) out.push(`Fortifications cost ${fp} points; at most half the fleet (${Math.floor(lim / 2)}) may be fortifications`);
   const need = Math.floor(lim / 50);
   if (l.units.length < need) out.push(`Needs at least ${need} ships, fliers or fortifications (one per full 50 points), has ${l.units.length}`);
   arCat(l.faction).filter(b => b.max && arCountOf(l, b.id) > b.max).forEach(b => out.push(`${b.name} is limited to ${b.max}`));
@@ -4522,7 +4526,7 @@ const RULESETS = {
   dz: {rules: __DZRULES__, ext: false, ref: false, intro: "Deadzone rules, summarised with page references. Work in progress: more chapters are added as the rulebook is transcribed."},
   ff: {rules: __FFRULES__, ext: false, ref: false, intro: "Firefight rules, summarised with page references. Work in progress: only the Missions pages are in so far."},
   hf: {rules: __HFRULES__, ext: false, ref: false, intro: "Halo: Flashpoint 2024 rulebook (first edition), rewritten in short form with page references. Every number and table is kept. Mantic's 1.5 update (September 2026) is not included."},
-  ar: {rules: __ARRULES__, ext: false, ref: false, intro: "Armada rulebook rewritten in short form with page references, all ten scenarios with their set-up maps, a Keywords glossary, and the 18 Map Pack layouts redrawn."}
+  ar: {rules: __ARRULES__, ext: false, ref: false, intro: "Armada rulebook rewritten in short form with page references, all ten scenarios with their set-up maps, the Seas Aflame supplement (fliers, coastal defences, new upgrades, ten more scenarios and campaigns, marked SA), a Keywords glossary, and the 18 Map Pack layouts redrawn."}
 };
 const NO_RULES = {v: "", c: []};
 let rd = {ch: -1, q: ""};

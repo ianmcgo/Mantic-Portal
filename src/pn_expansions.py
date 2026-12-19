@@ -105,21 +105,29 @@ Seas Aflame (2021) and Seas of Dread (2023) build on the rulebook and need it to
 ## In this portal
 
 The rules reader in the Armada builder has the rulebook's rules in new words, with page references, its ten scenarios and their maps."""),
-    ('Seas Aflame', 'seas-aflame', ['Armada: Seas Aflame'], [FIVE, HORIZ, FEST, S_SA, S_RO, S_HS],
+    ('Seas Aflame', 'seas-aflame', ['Armada: Seas Aflame'], [FIVE, HORIZ, FEST, S_SA, S_RO, S_HS, 'Armada: Seas Aflame (Mantic Games), pp. 2-72'],
      """Seas Aflame is the first supplement book for Armada, a 72-page softback released in July 2021 alongside the Twilight Kin fleet and the first fliers. It needs the Armada Rulebook to play. Its cover shows fliers over a sea battle. It was also sold as a digital edition and in the High Seas Bundle with the neoprene ocean mat, and is now discontinued in print.
 
 ## What is in it
 
 - **Fliers:** how flying units move and attack, so a fleet can add things like an orc slasher carrying a cage of angry orcs or a dragon made only of bones. Every fleet released so far was given two fliers from July 2021.
 - **Coastal fortifications:** a piece of scenery can become a fortification that shoots at enemy ships, with rules for placing it and upgrades only forts can take. They suit scenarios where one fleet defends a key location.
-- **13 new upgrades**, among them ogre mercenaries for a ship's crew (3 points), a Crow's Nest that helps a ship choose its targets (1 point), and new magical upgrades such as the Scrying Gem and the Vial of Sacred Water.
+- **13 new upgrades** (9 standard and 4 magical) plus 7 upgrades only fortifications can take, among them ogre mercenaries for a ship's crew (3 points), a Crow's Nest that helps a ship choose its targets (1 point), and new magical upgrades such as the Scrying Gem and the Vial of Sacred Water.
 - **10 new scenarios**, from blockading a coastal settlement to a battle among ghost ships, including The Hunt for Dread Orctober.
 - **Campaign rules:** each player keeps a Grand Fleet that changes over a series of linked games. Ships are chosen from it for each scenario, earn gold to spend on new upgrades, gain crew experience, and may carry damage into later battles. Mantic later sold Grand Fleet Roster and Battle Fleet Roster PDFs for tracking a campaign.
 - **Background:** more naval history of Pannithor and the fleets of the second wave: elves, Twilight Kin, Salamanders, Northern Alliance and Varangur.
 
 ## In this portal
 
-The fleet builder already lists every fleet's fliers and fortifications from the Mantic Companion. The book's own rules texts, scenarios and campaign rules are not in the portal."""),
+The Armada rules reader now holds the book's rules in new words with page references marked "SA": the Fliers, Coastal Defences and Campaigns chapters, the 13 new upgrades and 7 fortification upgrades in Building a Fleet and the Keywords, and the ten scenarios with their set-up maps and the combined D6 then D10 scenario table. The fleet builder lists every fleet's fliers and fortifications, shows the upgrade texts, and checks the book's fleet rules: fliers and fortifications count as support ships, no more fliers than Support Ships, and fortifications at most half the points. The Armada dice roller has a Flier tab for hit-and-run attacks and dogfights, and its Scenario roll can use either book or both.
+
+## Background
+
+The book's background chapter, "On Dread Tides", has its own pages in this wiki: On Dread Tides (fliers at sea), Sorcery of the Seas, Coastal Defences and Balance of Power (the state of the world in the book), plus Ophidia, new people such as High Warden Madriga, Dictator-Captain Jakobe and the salamander arkosaur A'kurza, and "Seas Aflame lore" sections on the elf, Twilight Kin, salamander, Northern Alliance and Varangur fleet and ship pages.
+
+## Game size
+
+The book suggests raising games to 275 or 300 points when using fliers, fortifications and magic together."""),
     ('Seas of Dread', 'seas-of-dread', ['Armada: Seas of Dread'], [GHO, MORE, PRE, BATTEN, S_SD, S_BUN],
      """Seas of Dread is the second supplement book for Armada, a softback that went on pre-order on 28 April 2023 and shipped from 5 June 2023. It needs the Armada Rulebook to play, and was also sold digitally and in a bundle with both Armada Scenery Packs and the Sea Monsters set.
 

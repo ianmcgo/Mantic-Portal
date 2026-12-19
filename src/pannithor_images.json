@@ -55,6 +55,11 @@
    "images/pannithor/dwarfs-rb.webp",
    "Dwarf fleet",
    "Armada rulebook (Mantic Games), p. 89"
+  ],
+  [
+   "images/pannithor/dwarfs-sa.webp",
+   "Dwarf marines brace against an Ahmunite bombardment",
+   "Armada: Seas Aflame (Mantic Games), p. 25"
   ]
  ],
  "dreadnought": [
@@ -86,6 +91,16 @@
    "images/pannithor/twilight-kin.webp",
    "Twilight Kin Assassin",
    "Mantic Games website (manticgames.com), picture Armada-TK-Assassin-isolated.png"
+  ],
+  [
+   "images/pannithor/twilight-kin-sa.webp",
+   "Twilight Kin corsairs and orc pirates race to plunder a drifting Basilean convent-ship",
+   "Armada: Seas Aflame (Mantic Games), p. 21"
+  ],
+  [
+   "images/pannithor/twilight-kin-cove.webp",
+   "A Twilight Kin ship in a cliffside harbour",
+   "Armada: Seas Aflame (Mantic Games), pp. 44-45"
   ]
  ],
  "elves": [
@@ -117,6 +132,11 @@
    "images/pannithor/salamander-pirate-emblem.webp",
    "Salamander pirate emblem",
    "Armada rulebook (Mantic Games), Movement chapter (Turning)"
+  ],
+  [
+   "images/pannithor/salamanders-sa.webp",
+   "Fan-sailed ships under a smoking volcano (line art)",
+   "Armada: Seas Aflame (Mantic Games), pp. 56-57"
   ]
  ],
  "northern-alliance": [
@@ -194,6 +214,16 @@
    "images/pannithor/seas-aflame.webp",
    "Seas Aflame book",
    "Mantic Games website (manticgames.com), picture seas-aflame.webp"
+  ],
+  [
+   "images/pannithor/seas-aflame-cover.webp",
+   "Seas Aflame cover: a goblin Winggit over a sea battle",
+   "Armada: Seas Aflame (Mantic Games), cover"
+  ],
+  [
+   "images/pannithor/seas-aflame-fleets.webp",
+   "Ships, fliers and a fort from the second wave on the tabletop",
+   "Armada: Seas Aflame (Mantic Games), pp. 4-5"
   ]
  ],
  "arbiter-of-pain": [
@@ -320,6 +350,11 @@
    "images/armada/basileans-phoenix.webp",
    "Basilean Phoenix (Basileans)",
    "Mantic Games website (manticgames.com), picture Armada-Basilean-Phoenix-isolated.jpg"
+  ],
+  [
+   "images/pannithor/basilean-phoenix-sa.webp",
+   "A Basilean Phoenix and a goblin Winggit clash above the Spartha coast",
+   "Armada: Seas Aflame (Mantic Games), p. 7"
   ]
  ],
  "orcs-bane": [
@@ -866,6 +901,16 @@
    "images/armada/orcs-winggit.webp",
    "Winggit (Orcs)",
    "Mantic Games website (manticgames.com), picture Armada-Orc-Winggit-Flight-isolated_WEB.jpg"
+  ],
+  [
+   "images/pannithor/winggit-sa.webp",
+   "A Basilean Phoenix and a goblin Winggit clash above the Spartha coast",
+   "Armada: Seas Aflame (Mantic Games), p. 7"
+  ],
+  [
+   "images/pannithor/winggit-sa-2.webp",
+   "A goblin Winggit dives on a fleet",
+   "Armada: Seas Aflame (Mantic Games), p. 71"
   ]
  ],
  "kthorlaq-s-shield": [
@@ -1333,6 +1378,41 @@
    "images/pannithor/seas-of-dread.webp",
    "Seas of Dread book",
    "Mantic Games website (manticgames.com), picture MGARM113-Seas-of-Dread-book-mockup_1.webp"
+  ]
+ ],
+ "coastal-defences": [
+  [
+   "images/pannithor/coastal-defences.webp",
+   "Ships attack a coastal fortress in a storm",
+   "Armada: Seas Aflame (Mantic Games), pp. 10-11"
+  ]
+ ],
+ "balance-of-power": [
+  [
+   "images/pannithor/balance-of-power.webp",
+   "Red-sailed and white-sailed fleets clash among ice floes",
+   "Armada: Seas Aflame (Mantic Games), pp. 30-31"
+  ]
+ ],
+ "mantica": [
+  [
+   "images/pannithor/mantica-sa-map.webp",
+   "Map of Pannithor from Seas Aflame",
+   "Armada: Seas Aflame (Mantic Games), pp. 46-47"
+  ]
+ ],
+ "on-dread-tides": [
+  [
+   "images/pannithor/on-dread-tides.webp",
+   "A gryphon rider fights a two-headed drake",
+   "Armada: Seas Aflame (Mantic Games), p. 48"
+  ]
+ ],
+ "sorcery-of-the-seas": [
+  [
+   "images/pannithor/sorcery-of-the-seas.webp",
+   "Spells and cannon fire between warships",
+   "Armada: Seas Aflame (Mantic Games), p. 52"
   ]
  ]
 }

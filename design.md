@@ -369,6 +369,8 @@ Each game with a rulebook has an entry in `RULESETS` in `src/app.html`. The entr
 - v1.45 (13 Dec 2026): Halo: Flashpoint Fireteam builder (5 factions, 78 units, 87 model photos from Mantic's Halo Index page). See src/design.md, Halo: Flashpoint Fireteam builder.
 - v1.46 (13 Dec 2026): Halo Wiki (halo.html), a third wiki just for Halo: Flashpoint (117 pages, 132 pictures). See src/design.md, Halo Wiki.
 
+- Seas Aflame (v1.134): see src/design.md "Seas Aflame supplement".
+
 ### Reference links (v1.41)
 - src/ref_links.json maps a References entry (the exact `src` string or picture source string) to a URL. wiki.tpl.html refItem() wraps the text in a link (new tab, rel=noopener, color var(--link)); unmapped entries stay plain text. build.py puts the whole map into both wikis as REF_LINK.
 - src/ref_links.py builds it: Mantic website articles from the WordPress posts API (then pages, then a slug lookup), web store items from the product API, picture files from the media API (size suffix like -1024x768 dropped to find the original). Only exact title or filename matches are linked. Rerun it after adding pages or pictures; it keeps existing entries and only looks up new ones.
