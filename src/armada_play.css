@@ -1,0 +1,27 @@
+.ap .ap-surr{fill:#0b141c}
+.ap .ap-frame{fill:none;stroke:#c9b27a;stroke-width:.18}
+.ap .ap-zone{fill:rgba(77,163,255,.14);stroke:#4da3ff;stroke-width:.12;stroke-dasharray:.6 .35}
+.ap .ap-zone.z1{fill:rgba(255,107,90,.12);stroke:#ff6b5a}
+.ap .ap-ztxt{font:600 1.1px var(--head,sans-serif);fill:rgba(255,255,255,.55);text-anchor:middle;letter-spacing:.06px;text-transform:uppercase}
+.ap .ap-shore{fill:none;stroke:rgba(225,240,240,.35);stroke-width:.9;stroke-linejoin:round}
+.ap .ap-isle{fill:url(#apIsle);stroke:#3b3a1c;stroke-width:.22}
+.ap .ap-sand{fill:#e9d48a;stroke:#9a8240;stroke-width:.14}
+.ap .ap-rock{fill:#8e949c;stroke:#2b3036;stroke-width:.18}
+.ap .ap-harb{fill:#7c7f84;stroke:#2b3036;stroke-width:.18}
+.ap .ap-base{fill:rgba(10,14,20,.35);stroke:rgba(255,255,255,.35);stroke-width:.05}
+.ap .ap-hull{stroke:#120d08;stroke-width:.06}
+.ap .ap-ship.s0 .ap-hull{fill:#3a78c8}
+.ap .ap-ship.s1 .ap-hull{fill:#c8483a}
+.ap .ap-ship.s0 .ap-base{stroke:#7cc0ff}
+.ap .ap-ship.s1 .ap-base{stroke:#ff8a7a}
+.ap .ap-mast{fill:#e8dcc0;stroke:#3a2c18;stroke-width:.04}
+.ap .ap-ship.sel .ap-base{stroke:#ffd75e;stroke-width:.14}
+.ap .ap-ship.ghost{opacity:.75}
+.ap .ap-ship.ghost .ap-base{stroke:#ffd75e;stroke-width:.12;stroke-dasharray:.3 .2}
+.ap .ap-ship.ghost.bad .ap-base{stroke:#ff5a4a}
+.ap .ap-lbl{font:700 1px var(--head,sans-serif);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:.14}
+.ap .ap-wrose{fill:rgba(13,16,21,.9);stroke:#c9b27a;stroke-width:.12}
+.ap .ap-warrow{fill:#e9d27a}
+.ap .ap-wtxt{font:600 .8px var(--head,sans-serif);fill:#e9d27a;text-anchor:middle}
+.ap .ap-card .arc-card{font-size:11px}
+.ap .sk-lb1{overflow:auto}

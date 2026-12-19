@@ -3709,7 +3709,7 @@ function skResume() {
 window.addEventListener("load", () => {
   let re = false;
   try { re = localStorage.getItem(SK_LS + ":open") === "1"; } catch (e) {}
-  if (!re || typeof FAC === "undefined") return;
+  if (!re || typeof FAC === "undefined" || (typeof game !== "undefined" && game !== "ew")) return;
   setTimeout(() => {
     try {
       const btn = document.getElementById("btnSkirm");
