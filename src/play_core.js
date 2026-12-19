@@ -88,6 +88,7 @@ function pcDice(waves, sum, extra, done) {
   return true;
 }
 
+const PC_D10V = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10];
 const PC_DCOL = {H: ["#1f4fa8", "#ffffff"], L: ["#b3202a", "#ffffff"], C: ["#141414", "#ffffff"], IDW: ["#1f7a3a", "#ffffff"], W: ["#ece6d2", "#1a1a1a"], S: ["#2b6fd6", "#ffffff"], A: ["#c8323a", "#ffffff"]};
 
 function pcD10Geometry() {
@@ -126,7 +127,7 @@ function pcDiceAssets() {
   if (R3.geo.d10) return;
   R3.geo.d10 = pcD10Geometry();
   R3.geo.d10F = faceFrames(R3.geo.d10);
-  R3.geo.d10vals = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10];
+  R3.geo.d10vals = PC_D10V;
 }
 
 function pcDieMats(kind, col) {
@@ -135,7 +136,7 @@ function pcDieMats(kind, col) {
   R3.mats.pc = R3.mats.pc || {};
   if (R3.mats.pc[k]) return R3.mats.pc[k];
   const std = tx => new THREE.MeshStandardMaterial({map: tx, roughness: 0.42, metalness: 0.05});
-  const vals = kind === "d10" ? R3.geo.d10vals : [1, 2, 3, 4, 5, 6];
+  const vals = kind === "d10" ? PC_D10V : [1, 2, 3, 4, 5, 6];
   const cy = kind === "d10" ? 112 : 132, fs = kind === "d10" ? 72 : 120;
   R3.mats.pc[k] = vals.map(v => std(faceCanvas(col[0], col[1], x => {
     x.font = `bold ${fs}px Barlow Condensed, Arial Narrow, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
@@ -146,6 +147,6 @@ function pcDieMats(kind, col) {
   return R3.mats.pc[k];
 }
 
-function pcFace(kind, v) { pcDiceAssets(); return kind === "d10" ? R3.geo.d10vals.indexOf(v) : v - 1; }
+function pcFace(kind, v) { return kind === "d10" ? PC_D10V.indexOf(v) : v - 1; }
 
 function pcDie(kind, v, col, hit) { return {kind, face: pcFace(kind, v), v, hit: !!hit, dim: hit === false, col: PC_DCOL[col] || col}; }

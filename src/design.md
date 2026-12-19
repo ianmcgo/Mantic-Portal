@@ -773,3 +773,11 @@
 - Player placement: tap in the zone, drag the ghost, ↺/↻ 15° buttons, ✓ Place on the map. A ship must be wholly in the zone and not touch another ship or terrain.
 - Ships are drawn as a base rectangle plus a top-down hull in the side colour (squadrons as three small boats), label kept upright. The wind rose sits outside the sea edge the wind blows from, arrow pointing the way it blows.
 - Settings: full screen, save/load .json (kind "armada-play"), Armada rules reader, Updates (AP_UPDATES / AP_PLANNED), New game, Exit.
+
+## v1.121 Armada Play AI movement (phase 3)
+- Activations by wind order (apTurnOrder): ships sorted by distance along the wind direction, ties by crew quality then a stored random u.tie. Wind each turn after the first from the 2D6 table (apWindRoll).
+- Player flow on the map: speed float (Anchored/Steady/Battle/Full, one step per activation), oars/engines pre-turn once per activation, then each step (apDoStep) followed by a turn float (30°/45° buttons, 5° nudges, Straight, Turn). Squadrons (Tiny): pick a point inside a circle of M, rotate 15°, Move.
+- apStep handles: start on sandbank test, sandbank evade/cross (D3/2D3/3D3, L/XL aground), shore 2" rule for medium+ (only when the step gets closer to shore), land evade, rocks (no evade), ship evade (+1, +2 if two sizes smaller) else collision (D10 + size difference, +5 at Full, Tiny half). Leaving the table: ship returns at end phase on Steady.
+- Guesses: pivot on the inside rear corner; squadron moves in a straight path checked at 0.2" samples; a passed evade lets the ship continue its step; the shore test only fires when distance to shore shrinks.
+- AI (apAIPlan): tries every speed with turn sequences, scores collisions/rocks/land/shore (300), sandbank (12, +40 L/XL), leaving table (400), post-turn overlap (200), shore proximity (60), plus position score (range 8+size to the nearest enemy, broadside vs bow by weapons, edge/crowd penalties). Mistakes via pcErrH with SK_DIF rates. Deployment penalises spots with no clear first move.
+- Shooting is a placeholder (logged as not built) until phase 4.
