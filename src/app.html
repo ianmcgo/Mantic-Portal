@@ -4049,6 +4049,13 @@ function makeDie(spec) {
     if (spec.kind === "d8") refreshD8Mats();
     mesh = new THREE.Mesh(R3.geo.octa, spec.kind === "d8" ? (spec.col ? d8MatsCol(spec.col) : R3.mats.d8) : R3.mats.tgt);
     frames = R3.geo.octaF; rest = 0.577;
+  } else if (spec.kind === "d10") {
+    pcDiceAssets();
+    mesh = new THREE.Mesh(R3.geo.d10, pcDieMats("d10", spec.col || PC_DCOL.W));
+    frames = R3.geo.d10F; rest = R3.geo.d10.userData.rest;
+  } else if (spec.kind === "d6") {
+    mesh = new THREE.Mesh(R3.geo.box, pcDieMats("d6", spec.col || PC_DCOL.W));
+    frames = R3.geo.boxF; rest = 0.725;
   } else {
     mesh = new THREE.Mesh(R3.geo.box, R3.mats["cmd" + spec.color]);
     frames = R3.geo.boxF; rest = 0.725;
@@ -4198,8 +4205,8 @@ async function throwWave(specs, label, s) {
     const o = makeDie(sp);
     o.mesh.scale.setScalar(s);
     o.s = s;
-    o.r = (sp.kind === "cmd" ? 1.0 : 0.95) * s;
-    o.fh = (sp.kind === "cmd" ? 0.86 : 0.74) * s;
+    o.r = (sp.kind === "cmd" || sp.kind === "d6" ? 1.0 : 0.95) * s;
+    o.fh = (sp.kind === "cmd" || sp.kind === "d6" ? 0.86 : 0.74) * s;
     const perRow = Math.max(1, Math.floor((W - 2 * o.r) / (2.3 * o.r))), row = Math.floor(i / perRow), col = i % perRow, inRow = Math.min(perRow, specs.length - row * perRow);
     const x = box.minX + o.r + (W - 2 * o.r) * ((col + 0.5) / inRow);
     o.p = new THREE.Vector3(x, 1.4 * s + (row % 3) * 2.3 * s, Math.min(box.maxZ - o.r, box.maxZ - o.r - (row >= 3 ? (row - 2) * 2.3 * s : 0)));
@@ -4267,7 +4274,7 @@ async function lineUp(s, rowsOf) {
     const target = new THREE.Vector3().addScaledVector(right, x).addScaledVector(down, y).add(new THREE.Vector3(0, 1.0 * s, 0));
     target.y = Math.max(target.y, 1.0 * s);
     const ang = o.spec.kind === "tgt" ? o.spec.rot : 0;
-    const fdir = o.spec.kind === "cmd" ? dir.clone().add(new THREE.Vector3(0.22, 0.3, 0)).normalize() : dir;
+    const fdir = o.spec.kind === "cmd" || o.spec.kind === "d6" ? dir.clone().add(new THREE.Vector3(0.22, 0.3, 0)).normalize() : dir;
     o.fdir = fdir;
     const qT = restQuat(o.frames[o.spec.face], fdir, screenUp(fdir, ang));
     const from = o.mesh.position.clone(), qF = o.mesh.quaternion.clone();

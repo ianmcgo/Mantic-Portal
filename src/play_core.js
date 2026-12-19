@@ -80,10 +80,72 @@ function pcZoomBind(svg, C, o) {
 
 function pcDice(waves, sum, extra, done) {
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!waves.length || typeof play3D !== "function" || !dice.anim3d || reduce || R3.busy) return false;
+  if (typeof play3D !== "function" || !dice.anim3d || reduce || R3.busy) return false;
   let fin = false;
   const go = () => { if (fin) return; fin = true; done(); };
   R3.onClose = go; R3.askAns = null;
   Promise.resolve(play3D("sk", {build: () => ({waves: waves(), good: true, sum}), extra})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
   return true;
 }
+
+const PC_DCOL = {H: ["#1f4fa8", "#ffffff"], L: ["#b3202a", "#ffffff"], C: ["#141414", "#ffffff"], IDW: ["#1f7a3a", "#ffffff"], W: ["#ece6d2", "#1a1a1a"], S: ["#2b6fd6", "#ffffff"], A: ["#c8323a", "#ffffff"]};
+
+function pcD10Geometry() {
+  const e = 0.105, c36 = Math.cos(Math.PI / 5), H = e * (1 + c36) / (1 - c36);
+  const ring = k => new THREE.Vector3(Math.cos(k * Math.PI / 5), k % 2 ? -e : e, Math.sin(k * Math.PI / 5));
+  const T = new THREE.Vector3(0, H, 0), B = new THREE.Vector3(0, -H, 0);
+  const kites = [];
+  for (let i = 0; i < 5; i++) kites.push([T, ring(2 * i), ring(2 * i + 1), ring(2 * i + 2)]);
+  for (let i = 0; i < 5; i++) kites.push([B, ring(2 * i + 1), ring(2 * i + 2), ring(2 * i + 3)]);
+  const pos = [], uv = [], g = new THREE.BufferGeometry();
+  let rest = 0;
+  kites.forEach((q, fi) => {
+    let [ap, a, tip, b] = q;
+    const n0 = a.clone().sub(ap).cross(tip.clone().sub(ap));
+    const ctr = ap.clone().add(a).add(tip).add(b).multiplyScalar(0.25);
+    if (n0.dot(ctr) < 0) { const t = a; a = b; b = t; }
+    const n = a.clone().sub(ap).cross(tip.clone().sub(ap)).normalize();
+    rest = Math.max(rest, n.dot(ap));
+    const up = ap.clone().sub(tip).normalize(), rt = up.clone().cross(n).normalize();
+    const P = [ap, a, tip, b], o = tip.clone(), L = ap.distanceTo(tip);
+    const W2 = Math.max(...P.map(p => Math.abs(p.clone().sub(o).dot(rt))));
+    const S = 0.9 / Math.max(L, 2 * W2);
+    const U = p => [0.5 + p.clone().sub(o).dot(rt) * S, 0.05 + p.clone().sub(o).dot(up) * S];
+    [[ap, a, tip], [ap, tip, b]].forEach(tri => tri.forEach(p => { pos.push(p.x, p.y, p.z); uv.push(...U(p)); }));
+    g.addGroup(fi * 6, 6, fi);
+  });
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.computeVertexNormals();
+  g.userData.rest = rest;
+  g.userData.textV = 0.05 + 0.9 * 0.5;
+  return g;
+}
+
+function pcDiceAssets() {
+  if (R3.geo.d10) return;
+  R3.geo.d10 = pcD10Geometry();
+  R3.geo.d10F = faceFrames(R3.geo.d10);
+  R3.geo.d10vals = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10];
+}
+
+function pcDieMats(kind, col) {
+  pcDiceAssets();
+  const k = kind + ":" + col.join("/");
+  R3.mats.pc = R3.mats.pc || {};
+  if (R3.mats.pc[k]) return R3.mats.pc[k];
+  const std = tx => new THREE.MeshStandardMaterial({map: tx, roughness: 0.42, metalness: 0.05});
+  const vals = kind === "d10" ? R3.geo.d10vals : [1, 2, 3, 4, 5, 6];
+  const cy = kind === "d10" ? 112 : 132, fs = kind === "d10" ? 72 : 120;
+  R3.mats.pc[k] = vals.map(v => std(faceCanvas(col[0], col[1], x => {
+    x.font = `bold ${fs}px Barlow Condensed, Arial Narrow, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
+    x.lineJoin = "round"; x.strokeStyle = col[1] === "#ffffff" ? "#000000" : "#ffffff"; x.lineWidth = kind === "d10" ? 9 : 14; x.strokeText(String(v), 128, cy);
+    x.fillStyle = col[1]; x.fillText(String(v), 128, cy);
+    if (v === 6 || v === 9) { x.fillRect(128 - fs * 0.22, cy + fs * 0.42, fs * 0.44, fs * 0.08); }
+  })));
+  return R3.mats.pc[k];
+}
+
+function pcFace(kind, v) { pcDiceAssets(); return kind === "d10" ? R3.geo.d10vals.indexOf(v) : v - 1; }
+
+function pcDie(kind, v, col, hit) { return {kind, face: pcFace(kind, v), v, hit: !!hit, dim: hit === false, col: PC_DCOL[col] || col}; }

@@ -758,3 +758,9 @@
 - build.py injects it at __PLAY_CORE_JS__, just before __SKIRMISH_JS__ in app.html. skirmish.js keeps its sk names as one-line wrappers, so nothing else changed.
 - Check: 10 seeded Warpath AI-vs-AI games (Math.random and crypto.getRandomValues replaced by a fixed generator) give identical winners, VP and rounds before and after; zoom and pan checked in the browser.
 - The Armada mode reuses the Warpath screen CSS (.sk classes) on its own root.
+
+## v1.119 D10 and D6 3D dice (Armada Play AI phase 1)
+- play_core.js: pcD10Geometry builds a pentagonal trapezohedron (ring radius 1, ring offset e 0.105, apex height from the planar-kite formula), 10 kite face groups with UVs laid out per face (apex up), so faceFrames finds each face's up direction. R3.geo.d10vals = [1,3,5,7,9,2,4,6,8,10] (upper faces odd, lower even). Shows 10, not 0 (Armada's natural 10).
+- pcDieMats(kind, col) makes numbered face materials for "d10" and "d6" (6 and 9 underlined), cached by colour. PC_DCOL: H blue, L red, C black, IDW green (rulebook dice colours), W white for skill tests, S/A blue/red for your/AI rolls.
+- pcDie(kind, v, col, hit) gives a wave entry; app.html makeDie handles kinds "d10" and "d6" (d6 uses the box geometry and the command-dice size and tilt).
+- Test: 23 D10s and 6 D6s thrown in one session, each lands on and lines up showing the value asked for, desktop and 844 × 390 landscape. Headless test routes three.min.js to the npm three@0.128.0 file because cdnjs is not reachable from the build machine.
