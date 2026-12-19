@@ -669,6 +669,7 @@ a.tbtn{text-decoration:none;display:inline-flex;align-items:center;color:inherit
 __ARCARD_CSS__
 __SKIRMISH_CSS__
 __ARMADA_PLAY_CSS__
+__AR_DICE_CSS__
 </style>
 </head>
 <body>
@@ -3448,7 +3449,7 @@ function rollRecon() {
 }
 
 let dlog = [], dlogFor = null;
-const logKey = () => game === "dz" ? "ewp_dz_dice_log_v1" : "ewp_dice_log_v1";
+const logKey = () => game === "dz" ? "ewp_dz_dice_log_v1" : game === "ar" ? "ewp_ar_dice_log_v1" : "ewp_dice_log_v1";
 function loadLog() { if (dlogFor === game) return; dlogFor = game; try { dlog = JSON.parse(store(true, logKey()) || "[]"); } catch (e) { dlog = []; } }
 loadLog();
 const saveLog = () => store(false, logKey(), JSON.stringify(dlog.slice(0, 60)));
@@ -3546,6 +3547,7 @@ function doRoll(kind, arg) {
 
 function rollAgain(kind) {
   if (kind === "sk") return;
+  if (kind === "ar") { if (ard.lastRoll) arDo(ard.lastRoll); return; }
   doRoll(kind === "refail" || kind === "re1" ? "d8" : kind === "cmdOne" ? "cmd" : kind === "dzre" ? "dzcmd" : kind);
 }
 
@@ -3562,6 +3564,7 @@ function logHtml() {
     const live = e.kind === "cmd" && e.id === dice.cmdLogId && dice.rerolls > 0;
     let chips = "";
     if (e.chips) chips = e.chips.map(c => `<span class="lc ${c.hit ? "hit" : ""} ${c.bonus ? "bonus" : ""} ${c.v === 8 && c.hit ? "ex" : ""} ${c.rr ? "lrr" : ""}">${c.v}</span>`).join("");
+    else if (e.arc) chips = e.arc.map(c => `<span class="lc ar ${c.h ? "hit" : ""} ${c.m ? "miss" : ""}" style="--b:${c.c};--f:${c.f}">${c.v}</span>`).join("");
     else if (e.dzc) { const set = dzDiceSet(); chips = e.dzc.map(c => dzSym(set, c.i, "lcz" + (c.rr ? " rr" : ""))).join(""); }
     else if (e.cmd) chips = e.cmd.map((c, i) => `<span class="lc cmd ${c.c} ${c.rr ? "rr" : ""} ${live ? "tap" : ""}" ${live ? `data-lcr="${i}" title="Tap to re-roll"` : ""}>${c.v}</span>`).join("");
     else if (e.tgt) chips = e.tgt.hit ? `<span class="lc hit wide">ON TARGET</span>` : `<span class="lc tg"><i style="transform:rotate(${e.tgt.rot}deg)">▲</i>${e.tgt.dist}"</span>`;
@@ -3620,6 +3623,7 @@ function renderDzDice() {
 
 function renderDice() {
   if (game === "dz") { renderDzDice(); return; }
+  if (game === "ar") { renderArDice(); return; }
   const back = t => `<div class="dsec dback"><button class="ibtn" data-view="menu">‹ Back</button><h3 style="margin:0">${t}</h3></div>`;
   let h = "";
   if (dview === "menu") {
@@ -3669,6 +3673,7 @@ $("#colList").addEventListener("click", e => {
 $("#diceBody").addEventListener("click", e => {
   const ro = e.target.closest("[data-openrules]");
   if (ro) { e.preventDefault(); const ci = RCH.findIndex(c => c.t.toLowerCase() === ro.dataset.openrules); openRules(ci); return; }
+  if (game === "ar" && arDiceClick(e)) return;
   const b = e.target.closest("button,[data-lcr],.lscn");
   if (!b) return;
   if (b.dataset.view) { dview = b.dataset.view; if (dview === "d8") dice.explode = game === "dz"; renderDice(); $("#diceBody").scrollTop = 0; return; }
@@ -3693,6 +3698,7 @@ $("#diceBody").addEventListener("click", e => {
 });
 
 $("#diceBody").addEventListener("change", e => {
+  if (game === "ar" && arDiceChange(e)) return;
   if (e.target.id === "dExplode") dice.explode = e.target.checked;
   if (e.target.id === "d3d") dice.anim3d = e.target.checked;
   if (e.target.id === "dsnd") dice.sound = e.target.checked;
@@ -4398,6 +4404,7 @@ function closeRoll3D() {
 
 function rollSpecs(kind, arg) {
   if (kind === "sk") return arg.build();
+  if (kind === "ar") return ard.spec;
   const d8face = v => R3.geo.d8vals.indexOf(v);
   if (kind === "d8" || kind === "refail") {
     const L = dice.last;
@@ -4625,6 +4632,7 @@ __PLAY_CORE_JS__
 __SKIRMISH_JS__
 const AR_MAPS = __ARMAPS__;
 __ARMADA_PLAY_JS__
+__AR_DICE_JS__
 $("#btnSkirm").onclick = () => game === "ar" ? apOpen() : skOpen();
 
 load();
