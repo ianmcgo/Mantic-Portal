@@ -57,3 +57,10 @@
 .ap .ap-vring{fill:none;stroke:rgba(183,140,255,.35);stroke-width:.1;stroke-dasharray:.5 .4}
 .ap .ap-vring.in{stroke:rgba(183,140,255,.55)}
 .ap .ap-squall{fill:rgba(200,210,222,.38);stroke:rgba(235,240,248,.7);stroke-width:.12;stroke-dasharray:.4 .3;pointer-events:none}
+.ap .ap-coin circle{fill:#6b5a2a;stroke:#e6c56a;stroke-width:.1}
+.ap .ap-coin.up circle{fill:#e6c56a;stroke:#fff3c4}
+.ap .ap-coin text{font:700 .62px var(--head,sans-serif);fill:#fff3c4;text-anchor:middle}
+.ap .ap-coin.up text{fill:#3a2c08}
+.ap .ap-krb{fill:#3b1f4a;stroke:#c48cff;stroke-width:.15}
+.ap .ap-krr{fill:none;stroke:rgba(196,140,255,.35);stroke-width:.08;stroke-dasharray:.4 .3}
+.ap .ap-kraken text{text-anchor:middle}
