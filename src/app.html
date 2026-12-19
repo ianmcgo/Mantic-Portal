@@ -1806,6 +1806,12 @@ const AR_CUR = "ewp_ar_current_v1";
 const arOpenAdd = new Set();
 let arLists = [];
 try { arLists = JSON.parse(store(true, AR_LS) || "[]"); } catch (e) { arLists = []; }
+arLists.forEach(l => (l.units || []).forEach(u => {
+  const b = arCat(u.fac || l.faction).find(c => c.id === u.cid);
+  if (!b) return;
+  if (u.ups) u.ups = u.ups.filter(k => (b.ups || []).some(x => x.k === k));
+  ["cap", "mag", "wiz"].forEach(k => { if (u[k] && !(b[k] || []).some(o => o.v === u[k])) u[k] = 0; });
+}));
 const arSaveLists = () => store(false, AR_LS, JSON.stringify(arLists));
 const arLimitOf = l => (l && l.limit) || AR_LIMIT;
 const arOpt = (list, v) => (list || []).find(o => o.v === v) || null;

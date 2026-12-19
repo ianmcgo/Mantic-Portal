@@ -851,3 +851,11 @@
 - apFire rolls into D [{t, r, need, bt, hit}], then apFireApply does damage. If the shooter has an unused Master Gunner or Lucky Crew and missed: player gets g.act.rr (float apRRHtml, buttons rrmg/rrlc/rrkeep, apRRDone); AI decides at once (MG when at least half the dice and 2+ miss, LC when every die of 4+ misses; skipped ~15% via pcErrH).
 - apDoShots now queues picks in A.pk (apShotNext/apShotOne) so a pause mid-volley resumes. Reaction fire pauses the same way and resumes with apReactNext.
 - Not done: Lucky Crew on skill tests and boarding actions (would need a pause inside every synchronous skill test). Listed in AP_PLANNED.
+
+## v1.130 Armada options without rules are hidden
+- Ian (19 Dec 2026): remove from the list builder every option or upgrade that has no rules, and keep a to-do list to find those rules before adding them back.
+- build.py filters the copy of ar_units.json embedded in the app: any `ups`, `cap`, `mag` or `wiz` entry whose name is not a key in ar_desc.json `items` is dropped. ar_units.json itself is untouched, so the Pannithor wiki and parsers still see everything.
+- A ship whose `req` captain is no longer offered in its fleet is hidden too (only Ratkin Gnawclad Skiff, needs Ratkin Warlock).
+- Every build rewrites plans/armada-missing-rules.md, the checklist of hidden names and their fleets. To bring one back, add its text with a source letter to ar_desc.json and rebuild.
+- app.html cleans saved lists on load: hidden upgrades are removed and hidden captain/magic/spellcaster picks reset to none, so points and the upgrade count stay right.
+- Crew levels are all described, so they stay. Ship special rules are not options and are not touched.
