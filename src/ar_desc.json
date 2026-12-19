@@ -4,7 +4,8 @@
     "m": "Mantic Games articles on manticgames.com",
     "r": "Armada rules in this app",
     "c": "Mantic Companion list builder script",
-    "b": "Armada rulebook"
+    "b": "Armada rulebook",
+    "s": "Seas Aflame supplement"
   },
   "items": {
     "Regular Crew": [
@@ -48,16 +49,16 @@
       "b"
     ],
     "Increased Storage": [
-      "Lets the ship carry 2 more upgrades than its size normally allows (from the Companion's points script; the card text itself was not found).",
-      "c"
+      "Does not count towards the ship's upgrade limit, and lets it take one more upgrade than the limit normally allows. 4 points.",
+      "s"
     ],
     "Ogre Mercenaries": [
-      "Adds ogre warriors to the crew for boarding actions. The exact bonus was not found in Mantic's free pages.",
-      "m"
+      "+1 Crew Strength. In a boarding action roll this extra die on its own; a hit from it is a Crushing Blow. Not allowed with any other upgrade that raises this ship's Crew Strength. 3 points.",
+      "s"
     ],
     "Crow's Nest": [
-      "A lookout that helps the ship pick out different targets within range. The exact rule was not found in Mantic's free pages.",
-      "m"
+      "In each fire arc the ship may shoot any enemy ship in range that is at least partly visible if it passes a skill test for that arc (+2 to the test with a veteran crew). On a fail it must shoot the closest enemy as normal. 1 point.",
+      "s"
     ],
     "Aegis Shield": [
       "A Basilean blessing that helps the ship survive damage; Mantic's articles describe it turning aside cannonballs and even spells. The exact rule was not found in Mantic's free pages.",
@@ -294,6 +295,78 @@
     "Enthral Scroll": [
       "Instead of firing one weapon position, take a skill test at -1. On a pass, the closest enemy ship in that position's arc (visible or not) is pulled 3\" straight towards the centre of this ship, keeping its facing and stopping before it would touch another ship or terrain.",
       "b"
+    ],
+    "Boarding Axes": [
+      "+1 to the skill test when this ship tries to disengage. 2 points.",
+      "s"
+    ],
+    "Lightweight Weaponry": [
+      "Lower one broadside weapon value by 1 on both sides, picking the first the ship has in this order: C, then H, then IDW, then L. The ship gets +1 Movement. 4 points.",
+      "s"
+    ],
+    "Additional Weaponry (Broadside)": [
+      "Add one weapon of a type the ship already carries to both broadsides. A red turning angle becomes yellow; a ship that already has yellow loses 1 Movement instead (never below 1). 6 points.",
+      "s"
+    ],
+    "Additional Weaponry (Front / Rear)": [
+      "Add one weapon of a type the ship already carries in its front or rear position. A red turning angle becomes yellow; a ship that already has yellow loses 1 Movement instead (never below 1). 6 points.",
+      "s"
+    ],
+    "Chain Shot": [
+      "Once per game, when the ship fires at point blank range from a weapon position (after a move step or with Fire as She Bears), each hit does 1 extra damage, added after point blank multiplying. If any critical hit is scored, the target also loses 1 Movement for the rest of the game (never below 1). 3 points.",
+      "s"
+    ],
+    "Kedge Anchor": [
+      "Once per game, at the start of its activation, the ship may drop up to two speed levels instead of one. At the end of its last move step that activation it may also make a second turn, using the yellow turning angle, straight after its other turn. 2 points.",
+      "s"
+    ],
+    "The Scrying Gem": [
+      "Once per game, before any ship activates in initiative order, declare the gem and roll a D6. On 2+ this ship activates immediately, out of order, then the normal order carries on. On a 1 it activates in its usual place. 6 points.",
+      "s"
+    ],
+    "Vial of Sacred Water": [
+      "Once per game, put out every fire on this ship: remove all its Blaze markers. 2 points.",
+      "s"
+    ],
+    "Magical Rudder": [
+      "The ship's turning angle becomes red. If it is already red, once per game it gains the Oars special rule for one activation. 5 points.",
+      "s"
+    ],
+    "Unstable Magic Powder": [
+      "Once per game, during the ship's activation, each red-dice weapon does +1 damage for the whole activation (added before point blank multiplying). Count hits and misses: at the end of the activation the ship takes 1 damage per miss, and if it missed more than it hit it also gains a Blaze marker. 4 points.",
+      "s"
+    ],
+    "Captain of the Guard": [
+      "Fortifications only. Once per game, after seeing a shooting roll, re-roll every die in it, hits included, and keep the new result. 2 points.",
+      "s"
+    ],
+    "Artillery Master": [
+      "Fortifications only. Once per game, after seeing a shooting roll, re-roll any misses. 3 points.",
+      "s"
+    ],
+    "Reinforced Walls": [
+      "Fortifications only. +10 Structure Points. 5 points.",
+      "s"
+    ],
+    "Mangonel": [
+      "Fortifications only. Adds 1 IDW to its weapons. 5 points.",
+      "s"
+    ],
+    "Hand Cannons": [
+      "Fortifications only. Adds 1 C to its weapons. 3 points.",
+      "s"
+    ],
+    "Repair Dock": [
+      "Fortifications only. The fortification may make a repair action roll for one anchored friendly ship within 4\", and still shoot that turn. 3 points.",
+      "s"
+    ],
+    "Witch-fire": [
+      "Fortifications only. Once per game, if its shooting attack causes any damage, roll a D6: on 4+ the target catches fire and gets a Blaze marker. 4 points.",
+      "s"
+    ],
+    "Hover": [
+      "Flier rule. Instead of moving in its activation it may stay where it is and turn on the spot to face any direction; that ends its move step. Fliers with Hover have no 4\" minimum move.",
+      "s"
     ]
   }
 }

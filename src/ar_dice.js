@@ -4,6 +4,8 @@ const ARD_SIZE = ["", "Tiny", "Small", "Medium", "Large", "Extra large"];
 const AR_WAB = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
 const AR_WIND = ["North", "North-east", "East", "South-east", "South", "South-west", "West", "North-west"];
 const AR_SCN = ["Maritime Patrol", "Capture the Kraken", "The Vortex", "X Marks the Spot", "Hunt the Flagship", "A Storm is Brewing", "Attack Waves", "Flotsam and Jetsam", "Treaty and Treachery", "Plant the Flag"];
+const AR_SCN_SA = ["Blockade", "Smugglers' Run", "Prize Salvage", "Trapped!", "A Daring Rescue", "Capture the Fort", "Coastal Raid", "In Hot Water", "The Hunt for Dread Orctober", "The Haunted Isles"];
+const AR_SCB = [["core", "Rulebook"], ["sa", "Seas Aflame"], ["both", "Both books"]];
 const AR_SHOTMOD = [
   ["far", "Target more than 10\" away (not indirect)", -1],
   ["pb", "Target within 3\" (point blank, double damage)", 2],
@@ -30,7 +32,7 @@ const AR_TESTS = {
   evade: ["Evade a collision", 1],
   sand: ["Cross a sandbank", 0]
 };
-let ard = {crew: "r", size: 3, w: {H: 2, L: 2, C: 0, IDW: 0}, sm: {}, tsz: 3, smod: 0, test: "skill", tmod: 0, conc: false, smaller: false, speed: 1, bd: [{n: 4, half: false, sur: false, m: 0}, {n: 4, half: false, sur: false, m: 0}], ca: 3, cb: 3, cfs: false, tier: 1, cn: 1, cv: 4, wind: -1, full: false, qn: 1, res: null, spec: null, lastRoll: null};
+let ard = {crew: "r", size: 3, w: {H: 2, L: 2, C: 0, IDW: 0}, sm: {}, tsz: 3, smod: 0, test: "skill", tmod: 0, conc: false, smaller: false, speed: 1, bd: [{n: 4, half: false, sur: false, m: 0}, {n: 4, half: false, sur: false, m: 0}], ca: 3, cb: 3, cfs: false, tier: 1, cn: 1, scb: "core", fa: 3, fcs: 4, fe: 3, fsz: 3, fgr: false, cv: 4, wind: -1, full: false, qn: 1, res: null, spec: null, lastRoll: null};
 try { const sa = JSON.parse(store(true, "ewp_ar_dice_v1") || "null"); if (sa) ard = Object.assign(ard, sa, {res: null, spec: null, lastRoll: null}); } catch (e) {}
 const arSave = () => store(false, "ewp_ar_dice_v1", JSON.stringify(Object.assign({}, ard, {res: null, spec: null, lastRoll: null})));
 const arDie = (k, v, c, h) => pcDie(k === "d3" ? "d6" : k, v, c, h);
@@ -62,6 +64,7 @@ const AR_ICO = {
   coll: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 30h14l4-8H7Z M45 30H31l-4-8h14Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 8v8M18 11l3 6M30 11l-3 6" stroke="currentColor" stroke-width="2.6"/><path d="M4 38c5-3 9 3 14 0s9 3 14 0 9 3 14 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
   repair: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6a10 10 0 0 0-9 14L6 35l7 7 15-15a10 10 0 0 0 14-9l-6 6-6-2-2-6Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>`,
   magic: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42 30 20" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M34 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z M14 10l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z M40 28l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="currentColor"/></svg>`,
+  flier: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 30 4 14c8 0 14 3 20 10 6-7 12-10 20-10Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 24v18M18 38l6 4 6-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>`,
   scn: ICON_SCN,
   quick: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="16" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M33 6 44 15 40 30H26" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="27" r="3" fill="currentColor"/></svg>`
 };
@@ -74,6 +77,7 @@ const AR_MENU = [
   ["coll", "Collision", "Ship or terrain"],
   ["repair", "Repair", "D6 repair action"],
   ["magic", "Magic", "Cast or dispel"],
+  ["flier", "Flier", "Hit-and-run, dogfight"],
   ["scn", "Scenario", "D10 scenario"],
   ["quick", "Dice", "D3, D6, 2D6, D10"]
 ];
@@ -157,9 +161,14 @@ function arPanel(v) {
   if (v === "magic") return `${arStep("tier", 0, 6, "Spellcaster tier")}${arStep("cv", 2, 12, "Casting value / dispel power")}
     <p class="hint" style="margin:0 0 10px">Cast: D6 + tier, meet the casting value. Natural 1 fails, natural 6 always works and cannot be dispelled. Dispel: D6 with no tier bonus, meet the dispel power. A card can be discarded to re-roll a failed cast or dispel once.</p>
     <div class="drow"><button class="rollbtn" data-arroll="cast">Cast</button><button class="tbtn" data-arroll="dispel">Dispel</button></div>`;
-  if (v === "scn") return `<div class="ar-tab sm">${AR_SCN.map((s, i) => `<div><b>${i + 1}</b><span>${s}</span></div>`).join("")}</div>
-    <button class="rollbtn wide" data-arroll="scn">Roll scenario (D10)</button>
-    <p class="hint" style="margin:8px 0 0"><a href="#" data-openrules="scenarios">Read the Scenarios</a></p>`;
+  if (v === "flier") return `${arStep("fa", 1, 12, "Flier Attacks")}${arSizeSel("fsz", "Target ship")}${arStep("fcs", 0, 40, "Retaliating CS (target + ships within 3\")")}${arStep("fe", 1, 12, "Enemy flier Attacks")}
+    <div class="ar-cks">${arChk("fgr", "Target ship is grappled (halve Attacks and CS)")}</div>
+    <p class="hint" style="margin:0 0 10px">Flier hits on 5+ (+1 against large and extra large, −1 against tiny). Retaliation hits on 7+. Each hit does 2 damage, a natural 10 does 4. A crippled flier halves its Attacks: lower the number first.</p>
+    <div class="drow"><button class="rollbtn" data-arroll="fship">Attack ship</button><button class="tbtn" data-arroll="ffight">Fight flier</button><button class="tbtn" data-arroll="fdodge">Enemy dodges</button></div>
+    <p class="hint" style="margin:8px 0 0"><a href="#" data-openrules="fliers">Read the Fliers rules</a></p>`;
+  if (v === "scn") { const L = ard.scb === "sa" ? AR_SCN_SA : AR_SCN; return `<div class="drow"><span class="hint">Table</span>${AR_SCB.map(([k, n]) => `<button class="qn ${ard.scb === k ? "on" : ""}" data-arscb="${k}">${n}</button>`).join("")}</div>${ard.scb === "both" ? `<p class="hint" style="margin:0 0 8px">Roll a D6: 1-3 the rulebook table, 4-6 the Seas Aflame table, then a D10.</p>` : ""}<div class="ar-tab sm">${L.map((s, i) => `<div><b>${i + 1}</b><span>${s}</span></div>`).join("")}${ard.scb === "both" ? AR_SCN_SA.map((s, i) => `<div><b>${i + 1}</b><span>${s} (SA)</span></div>`).join("") : ""}</div>
+    <button class="rollbtn wide" data-arroll="scn">Roll scenario (${ard.scb === "both" ? "D6 + D10" : "D10"})</button>
+    <p class="hint" style="margin:8px 0 0"><a href="#" data-openrules="scenarios">Read the Scenarios</a></p>`; }
   return `${arStep("qn", 1, 20, "How many")}
     <div class="ar-qgrid">${[["D3", "Fire on small ships"], ["D6", "Repairs, fire, drift"], ["D10", "Explosions, direction"], ["2D6", "Wind, criticals"], ["D6+2", "Indirect drift"], ["D10 dir", "1 = north, clockwise"]].map(([k, s]) => `<button class="tbtn" data-arroll="q:${k}"><b>${ard.qn > 1 && k !== "D10 dir" ? ard.qn + "× " : ""}${k}</b><small>${s}</small></button>`).join("")}</div>`;
 }
@@ -272,9 +281,29 @@ function arDo(k) {
     const note = k === "cast" && r === 6 ? "Natural 6: it works and cannot be dispelled." : r === 1 ? "Natural 1 always fails." : "";
     arFinish("magic", k === "cast" ? "Cast spell" : "Dispel", (ok ? "Success" : "Fail") + " · " + (r + add), waves, `<b>${ok ? (k === "cast" ? "CAST" : "DISPELLED") : "FAILED"}</b><small>Rolled ${r}${add ? ` +${add} = ${r + add}` : ""}, needed ${ard.cv}. ${note}</small>`, ok, `<div class="ar-big ${ok ? "ok" : "no"}"><b>${ok ? (k === "cast" ? "Spell cast" : "Spell dispelled") : "Failed"}</b><small>Rolled ${r}${add ? ` +${add} = ${r + add}` : ""}, needed ${ard.cv}. ${note}</small></div>`);
   } else if (k === "scn") {
-    const r = d(10);
+    let sa = ard.scb === "sa", pre = "";
+    if (ard.scb === "both") { const b = d(6); sa = b >= 4; pre = `D6 ${b}: ${sa ? "Seas Aflame" : "rulebook"} table. `; waves.push({label: `Which book: D6 = ${b}`, dice: [arDie("d6", b, "W", true)]}); }
+    const r = d(10), L = sa ? AR_SCN_SA : AR_SCN;
     waves.push({label: "Scenario: D10", dice: [arDie("d10", r, "W", true)]});
-    arFinish(k, "Scenario", AR_SCN[r - 1], waves, `<b>${AR_SCN[r - 1]}</b><small>Rolled ${r}</small>`, true, `<div class="ar-big ok"><b>${AR_SCN[r - 1]}</b><small>Rolled ${r}. <a href="#" data-openrules="scenarios">Open the Scenarios rules</a></small></div>`);
+    arFinish(k, "Scenario", L[r - 1], waves, `<b>${L[r - 1]}</b><small>${pre}Rolled ${r}</small>`, true, `<div class="ar-big ok"><b>${L[r - 1]}</b><small>${pre}Rolled ${r}${sa ? " on the Seas Aflame table" : ""}. <a href="#" data-openrules="scenarios">Open the Scenarios rules</a></small></div>`);
+  } else if (k === "fship" || k === "ffight" || k === "fdodge") {
+    const roll = (n, need, col) => { const v = []; let dm = 0, h = 0; for (let j = 0; j < n; j++) { const r = d(10), hit = r >= need || r === 10; if (hit) { h++; dm += r === 10 ? 4 : 2; } v.push(arDie("d10", r, col, hit)); } return {n, v, dm, h}; };
+    if (k === "fship") {
+      const mod = ard.fsz >= 4 ? 1 : ard.fsz === 1 ? -1 : 0, na = ard.fgr ? Math.ceil(ard.fa / 2) : ard.fa, nc = ard.fgr ? Math.ceil(ard.fcs / 2) : ard.fcs;
+      const A = roll(na, 5 - mod, "S"), B = roll(nc, 7, "A");
+      waves.push({label: `Flier: ${arPl(na, "D10")}, hits on ${5 - mod}+, ${A.dm} damage to the ship`, dice: A.v});
+      waves.push({label: `Retaliation: ${arPl(nc, "D10")}, hits on 7+, ${B.dm} damage to the flier`, dice: B.v});
+      arFinish("flier", "Flier attack", `${A.dm} – ${B.dm}`, waves, `<b>${A.dm}</b> to the ship, <b>${B.dm}</b> to the flier`, A.dm >= B.dm, `<div class="ar-big"><b>${A.dm} damage to the ship</b><small>${A.h} hits. Retaliation does <b>${B.dm}</b> to the flier (${B.h} hits).</small></div><ul class="ar-ul"><li>Apply damage to both. If the flier survives it may finish its move.</li><li>Boarding bonuses do not apply to retaliation.</li></ul>`);
+    } else if (k === "ffight") {
+      const A = roll(ard.fa, 5, "S"), B = roll(ard.fe, 5, "A");
+      waves.push({label: `My flier: ${arPl(ard.fa, "D10")}, hits on 5+, ${A.dm} damage`, dice: A.v});
+      waves.push({label: `Enemy flier: ${arPl(ard.fe, "D10")}, hits on 5+, ${B.dm} damage`, dice: B.v});
+      arFinish("flier", "Flier fight", `${A.dm} – ${B.dm}`, waves, `I deal <b>${A.dm}</b>, enemy deals <b>${B.dm}</b>`, A.dm >= B.dm, `<div class="ar-big"><b>${A.dm} – ${B.dm}</b><small>My flier deals ${A.dm} damage, the enemy flier deals ${B.dm}.</small></div>`);
+    } else {
+      const A = roll(ard.fa, 7, "S");
+      waves.push({label: `My flier: ${arPl(ard.fa, "D10")}, hits on 7+, ${A.dm} damage`, dice: A.v});
+      arFinish("flier", "Flier vs dodge", `${A.dm} dmg`, waves, `<b>${A.dm}</b> damage to the dodging flier`, A.dm > 0, `<div class="ar-big"><b>${A.dm} damage</b><small>${A.h} hits on 7+. The dodging flier halves its Movement (round up) in its next activation.</small></div>`);
+    }
   } else if (k.startsWith("q:")) {
     const t = k.slice(2);
     if (t === "D10 dir") { const r = d(10); waves.push({label: "Direction: D10", dice: [arDie("d10", r, "W")]}); arFinish("quick", "Direction D10", String(r), waves, `<b>${r}</b><small>1 points north, then clockwise around the rose</small>`, true, `<div class="ar-big"><b>${r}</b><small>Direction die: 1 points north, then clockwise.</small></div>`); return; }
@@ -286,13 +315,14 @@ function arDo(k) {
   }
 }
 function arDiceClick(e) {
-  const b = e.target.closest("[data-arroll],[data-arstep],[data-arset],[data-arcrew],[data-arwind]");
+  const b = e.target.closest("[data-arroll],[data-arstep],[data-arset],[data-arcrew],[data-arwind],[data-arscb]");
   if (!b) return false;
   if (b.dataset.arroll) { if (b.disabled) return true; arDo(b.dataset.arroll); return true; }
   if (b.dataset.arstep) { const k = b.dataset.arstep; arPut(k, Math.max(+b.dataset.lo, Math.min(+b.dataset.hi, arGet(k) + +b.dataset.d))); }
   else if (b.dataset.arset) ard[b.dataset.arset] = +b.dataset.v;
   else if (b.dataset.arcrew) ard.crew = b.dataset.arcrew;
   else if (b.dataset.arwind) ard.wind = +b.dataset.arwind;
+  else if (b.dataset.arscb) { ard.scb = b.dataset.arscb; ard.res = null; }
   arSave(); renderDice();
   return true;
 }

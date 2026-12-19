@@ -16,6 +16,7 @@ FIXED = [
     ('Firefight Rules', STORE + 'firefight/command-protocols-book-counters/'),
     ('Epic Warpath army data', STORE + 'epic-warpath/getting-started/rulebook-and-token-set/'),
     ('Armada Map Pack', STORE + 'armada/armada-map-pack/'),
+    ('Armada: Seas Aflame (Mantic Games)', 'https://www.manticgames.com/armada/expansions/seas-aflame/'),
     ('Mantic Companion', 'https://companion.manticgames.com/'),
     ('Halo: Flashpoint Rulebook', STORE + 'halo-flashpoint/getting-started/spartan-edition-updated/'),
     ('Halo: Flashpoint Index', 'https://haloflashpoint.com/the-app/my-collection/'),
