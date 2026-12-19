@@ -35,3 +35,14 @@
 .ap .ap-ship.surr .ap-hull{fill:#d8d8d8}
 .ap .ap-ship.ground .ap-base{stroke:#d9a441;stroke-dasharray:.25 .15}
 .ap .ap-range{fill:rgba(255,215,94,.06);stroke:rgba(255,215,94,.5);stroke-width:.08;stroke-dasharray:.3 .2}
+.ap .ap-arc{fill:rgba(255,200,90,.06);stroke:rgba(255,200,90,.35);stroke-width:.08;stroke-dasharray:.3 .2;pointer-events:none}
+.ap .ap-arc.on{fill:rgba(255,120,60,.12);stroke:rgba(255,140,70,.75)}
+.ap .ap-shot{stroke:#ff8a3d;stroke-width:.14;stroke-dasharray:.5 .25;pointer-events:none}
+.ap .ap-mk{text-anchor:middle;pointer-events:none}
+.ap .ap-ship.crip .ap-base{stroke-dasharray:.2 .12}
+.ap .sk-float .ap-srow{flex-basis:100%;display:flex;gap:6px;align-items:stretch}
+.ap .sk-float .ap-srow .tbtn:first-child{flex:1;text-align:left}
+.ap .sk-float .ap-srow .tbtn.on{border-color:#ff8a3d}
+.ap .sk-cond.bad{border-color:#ff6b5a;color:#ffb3a8}
+.ap .sk-float{max-width:min(480px,calc(100% - 8px))}
+@media (max-height:520px){.ap .sk-float .ap-srow .tbtn{font-size:12px;padding:4px 6px}}
