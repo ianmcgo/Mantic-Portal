@@ -11,10 +11,11 @@ const AP_WIND = ["north", "north-east", "east", "south-east", "south", "south-we
 const AP_SIDE = ["You", "AI"];
 const AP_UPDATES = [
   ["v1.120", "Armada Play AI opens: pick two fleets, a Map Pack sea, roll off and deploy ship by ship."],
+  ["v1.123", "Boarding actions: grapple within 3\", ships line up, crew dice, crushing blows, nerve tests for crippled losers, crewless wrecks, fighting on or disengaging, shooting into a grapple, several ships in one grapple. The AI boards when its crew is stronger."],
   ["v1.122", "Ships fight: fire arcs, line of sight, closest-target rule, all to-hit modifiers, point blank, raking, critical hits, indirect drift, fire as she bears (both kinds), fires and explosions, crippling, nerve tests, surrender, repairs, Maritime Patrol scoring and Surrender in Settings. The AI shoots too."],
   ["v1.121", "Ships move: wind roll, wind-order activations, speeds, move steps, turning, oars and engines, squadrons, collisions and evading, sandbanks, shores, rocks, leaving and returning to the table. The AI sails its ships. Shooting comes next."]
 ];
-const AP_PLANNED = ["Boarding actions and squadrons", "Smarter AI with Easy, Normal and Hard", "Scenarios 2 to 10, Full Wind rules and squalls", "Crew levels, upgrades and special rules"];
+const AP_PLANNED = ["Smarter AI with Easy, Normal and Hard", "Scenarios 2 to 10, Full Wind rules and squalls", "Crew levels, upgrades and special rules"];
 const AP = {rq: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, side: false};
 
 function apB(u) { return ((AR_UNITS[u.fac] || []).find(s => s.id === u.cid)) || null; }
@@ -398,7 +399,8 @@ function apSvg() {
   out.push(`<rect x="0" y="0" width="${AP_W}" height="${AP_H}" fill="url(#apSea)"/><rect x="0" y="0" width="${AP_W}" height="${AP_H}" fill="url(#apWave)"/>`);
   if (["roll", "rolled", "zone", "deploy"].includes(g.phase)) apZones(g).forEach((z, i) => out.push(`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" class="ap-zone z${i}"/><text x="${z.x + z.w / 2}" y="${z.y + z.h / 2 + 0.35}" class="ap-ztxt">${i ? "AI zone" : "Your zone"}</text>`));
   g.ter.forEach(t => out.push(apTerSvg(t)));
-  g.units.filter(apIn).forEach(u => out.push(apShipSvg(u, u.x, u.y, u.a, (g.act && g.act.id === u.id ? "act" : "") + (u.act ? " done" : "") + (u.surr ? " surr" : "") + (u.ground ? " ground" : ""))));
+  g.units.filter(apIn).forEach(u => out.push(apShipSvg(u, u.x, u.y, u.a, (g.act && g.act.id === u.id ? "act" : "") + (u.act ? " done" : "") + (u.surr ? " surr" : "") + (u.ground ? " ground" : "") + (u.wreck ? " wreck" : ""))));
+  g.units.filter(u => apIn(u) && apGd(u)).forEach(u => u.grap.forEach(id => { const v = apUnit(id); if (v && apIn(v) && u.id < v.id) out.push(`<line x1="${u.x.toFixed(2)}" y1="${u.y.toFixed(2)}" x2="${v.x.toFixed(2)}" y2="${v.y.toFixed(2)}" class="ap-grap"/>`); }));
   const pl = AP.place;
   if (pl && pl.x != null) out.push(apShipSvg(apUnit(pl.id), pl.x, pl.y, pl.a, "ghost" + (pl.why ? " bad" : "")));
   out.push(apPreviewSvg());
@@ -428,6 +430,14 @@ function apFloatSpec() {
   const mv = apSt(u, "M"), lbl = `${esc(u.lbl)} ${esc(u.nm)}`;
   if (A.ph === "fire") return {x: u.x, y: u.y, r: apLen(u) / 2 + 0.3, h: `<span class="sk-fwhy">${lbl} is on fire. All hands to the fire gives +2 and a 1 will not blow her up, but she cannot change speed, turn, repair or shoot this activation.</span><button class="tbtn primary" data-ap="fconc">🧯 All hands (+2)</button><button class="tbtn" data-ap="fnorm">Test and carry on</button>`};
   if (A.ph === "shoot") return {x: u.x, y: u.y, r: apLen(u) / 2 + 0.3, h: apShootFloat(u)};
+  if (A.ph === "grapple") {
+    const L = apGrapOpts(u);
+    return {x: u.x, y: u.y, r: apLen(u) / 2 + 0.3, h: `<span class="sk-fwhy">Grapple an enemy within 3"? Skill test ${AP_SKILL[u.crew || 0]}+. On a pass both ships stop and fight a boarding action now (your crew ${apCS(u)} dice).</span>${L.map(v => `<button class="tbtn" data-ap="grapple" data-v="${v.id}">⚓ ${esc(v.lbl)} <small>crew ${apCS(v)}${v.surr ? ", surrendered" : ""}</small></button>`).join("")}<button class="tbtn primary" data-ap="nograp">No, end activation</button>`};
+  }
+  if (A.ph === "grap") {
+    const L = (u.grap || []).map(apUnit).filter(Boolean), live = L.filter(v => !v.surr);
+    return {x: u.x, y: u.y, r: apLen(u) / 2 + 0.3, h: `<span class="sk-fwhy">${lbl} is grappled. Fight on (your crew ${apCS(u)} dice), or disengage${live.length ? ` (skill test ${AP_SKILL[u.crew || 0]}+${apCrippled(u) ? ", −1 crippled" : ""}; on a fail you fight anyway)` : " (automatic: the enemy has surrendered)"} and move off at steady speed.</span>${L.map(v => `<button class="tbtn" data-ap="repel" data-v="${v.id}">⚔ Fight ${esc(v.lbl)} <small>crew ${apCS(v)}</small></button>`).join("")}<button class="tbtn primary" data-ap="disen">⛵ Disengage</button>`};
+  }
   if (A.ph === "fasb") {
     const d = AP.fasb || 1;
     return {x: u.x, y: u.y, r: apLen(u) / 2 + 0.3, h: `<span class="sk-fwhy">Stop ${d}" into the ${mv}" step, fire at −2, then finish (not if she evades)</span><button class="tbtn" data-ap="fbd" data-d="-1" ${d <= 1 ? "disabled" : ""}>−1"</button><button class="tbtn" data-ap="fbd" data-d="1" ${d >= mv - 1 ? "disabled" : ""}>+1"</button><button class="tbtn" data-ap="fbcancel">Cancel</button><button class="tbtn primary" data-ap="fbgo">✓ Move and fire</button>`};
@@ -487,7 +497,7 @@ function apLeftHtml() {
   if (u) {
     const b = apB(u);
     a += `<div class="sk-lsu"><div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${u.side ? "AI" : "Yours"} · ${esc(b.type)} · ${esc(AR_SIZE[b.size] || b.size)} · ${AP_CREWN[u.crew]} crew</small></div></div>
-      <div class="sk-conds"><span class="sk-cond">${apSq(u) ? "Squadron" : AP_SPEED[u.sp] + " speed"}</span><span class="sk-cond">Damage ${u.dmg} / ${apSt(u, "SP")} (Nerve ${apSt(u, "Nv")})</span>${apCrippled(u) ? `<span class="sk-cond bad">Crippled: half weapons</span>` : ""}${u.blaze ? `<span class="sk-cond bad">🔥 On fire</span>` : ""}${u.surr ? `<span class="sk-cond bad">🏳 Surrendered</span>` : ""}${u.ground ? `<span class="sk-cond bad">Aground</span>` : ""}${u.dead ? `<span class="sk-cond bad">Destroyed</span>` : ""}${Object.keys(u.fd || {}).length ? `<span class="sk-cond">Fired: ${Object.keys(u.fd).map(k => AP_PNM[k]).join(", ")}</span>` : ""}</div>
+      <div class="sk-conds"><span class="sk-cond">${apSq(u) ? "Squadron" : AP_SPEED[u.sp] + " speed"}</span><span class="sk-cond">Damage ${u.dmg} / ${apSt(u, "SP")} (Nerve ${apSt(u, "Nv")})</span>${apCrippled(u) ? `<span class="sk-cond bad">Crippled: half weapons</span>` : ""}${u.blaze ? `<span class="sk-cond bad">🔥 On fire</span>` : ""}${u.surr ? `<span class="sk-cond bad">🏳 Surrendered</span>` : ""}${u.ground ? `<span class="sk-cond bad">Aground</span>` : ""}${u.wreck ? `<span class="sk-cond bad">Crewless wreck</span>` : ""}${apGd(u) ? `<span class="sk-cond bad">⚓ Grappled with ${u.grap.map(id => esc((apUnit(id) || {}).lbl || "")).join(", ")}</span>` : ""}${!apSq(u) ? `<span class="sk-cond">Crew ${apCS(u)}</span>` : ""}${u.dead ? `<span class="sk-cond bad">Destroyed</span>` : ""}${Object.keys(u.fd || {}).length ? `<span class="sk-cond">Fired: ${Object.keys(u.fd).map(k => AP_PNM[k]).join(", ")}</span>` : ""}</div>
       <div class="ap-card">${typeof arCardHtml === "function" ? arCardHtml(b, {fac: (AR_FACTIONS.find(f => f.id === u.fac) || {}).name || ""}) : ""}</div>`;
   } else a += `<p class="sk-muted">Tap a ship on the map to see its card here.</p>`;
   let mid = "";
@@ -550,7 +560,7 @@ function apSetupHtml() {
   const maps = apMaps(1);
   return `<div class="sk-setup">
     <h2>Armada: play against the AI <small>Early access</small></h2>
-    <p class="sk-muted">Pick your fleet and the AI's fleet. The game uses the Armada rulebook: ships act one at a time in wind order, each moving, shooting and boarding in turn. Moving, shooting, damage, fire and nerve all work; boarding actions, a smarter AI, the other scenarios and upgrades come in later updates.</p>
+    <p class="sk-muted">Pick your fleet and the AI's fleet. The game uses the Armada rulebook: ships act one at a time in wind order, each moving, shooting and boarding in turn. Moving, shooting, damage, fire, nerve and boarding all work; a smarter AI, the other scenarios and upgrades come in later updates.</p>
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-ap="resume">Resume</button> <button class="tbtn" data-ap="discard">Discard</button></div>` : ""}
     <div class="sk-pick"><label>Your fleet<select id="apP">${opt(S.p)}</select></label><label>AI opponent's fleet<select id="apO">${opt(S.o)}</select></label>
       <label>Sea (Map Pack)<select id="apMap"><option value="r" ${!S.map || S.map === "r" ? "selected" : ""}>Roll a suitable map</option>${maps.map(m => `<option value="${m.n}" ${String(S.map) === String(m.n) ? "selected" : ""}>Map ${m.n}${m.s["1"] === 2 ? " (ideal)" : ""}${m.note ? " · " + esc(m.note.slice(0, 40)) : ""}</option>`).join("")}</select></label>
@@ -652,6 +662,10 @@ function apClick(ev) {
   }
   if (!u || u.side !== 0) return;
   if ((k === "fconc" || k === "fnorm") && A.ph === "fire") { apFireTest(u, k === "fconc"); return; }
+  if (k === "grapple" && A.ph === "grapple") { const v = apUnit(t.dataset.v); if (v) apGrapple(u, v); return; }
+  if (k === "nograp" && A.ph === "grapple") { A.ph = "done"; apAfterMove(u); return; }
+  if (k === "repel" && A.ph === "grap") { apRepel(u, t.dataset.v); return; }
+  if (k === "disen" && A.ph === "grap") { apDisengage(u); return; }
   if (k === "repair" && A.ph === "speed" && apCanRepair(u)) { apRepair(u); apShow(() => { apSave(); apRender(); }, `${u.lbl} repairs`, ""); return; }
   if (k === "fasb" && A.ph === "step") { A.ph = "fasb"; AP.fasb = Math.max(1, Math.floor(apSt(u, "M") / 2)); apRender(); return; }
   if (k === "fbd" && A.ph === "fasb") { AP.fasb = Math.max(1, Math.min(apSt(u, "M") - 1, (AP.fasb || 1) + +t.dataset.d)); apRender(); return; }
@@ -710,12 +724,18 @@ function apD(n, s, u, why, col) {
 }
 function apD3(n, u, why) { const v = []; for (let i = 0; i < n; i++) v.push(apRoll(6)); if (u) AP.rq.push({lab: `${u.lbl} ${why} (D3: 1-2 = 1, 3-4 = 2, 5-6 = 3)`, dice: v.map(x => pcDie("d6", x, "W"))}); return v.map(x => Math.ceil(x / 2)); }
 
-function apDamage(u, n, why) {
+function apDamage(u, n, why, brd) {
   if (n <= 0 || u.dead) return;
+  if (u.wreck) { if (!brd) { u.dead = AP.g.turn || 1; u.blaze = false; apLog(AP.g, `The wreck of ${u.lbl} ${u.nm} is hit and sinks.`, u.side); } return; }
   const was = apCrippled(u);
   u.dmg += n;
   apLog(AP.g, `${u.lbl} ${u.nm} takes ${n} damage${why ? ` (${why})` : ""}. Damage ${u.dmg} of ${apSt(u, "SP")}.`, u.side);
-  if (u.dmg >= apSt(u, "SP") && !u.wreck) { u.dead = AP.g.turn || 1; apLog(AP.g, `${u.lbl} ${u.nm} is destroyed.`, u.side); return; }
+  if (u.dmg >= apSt(u, "SP")) {
+    if (brd) { u.wreck = true; u.sp = 0; u.surr = false; apLog(AP.g, `${u.lbl} ${u.nm} loses its whole crew. The empty wreck stays on the table.`, u.side); }
+    else { u.dead = AP.g.turn || 1; apLog(AP.g, `${u.lbl} ${u.nm} is destroyed.`, u.side); }
+    apUngrap(u);
+    return;
+  }
   if (!was && apCrippled(u)) { apLog(AP.g, `${u.lbl} ${u.nm} is crippled.`, u.side); if (u.sp > 2) u.sp = 2; }
 }
 
@@ -845,8 +865,8 @@ function apStep(u, dist, opt) {
     }
     if (h.k === "ship") {
       const v = h.v, bonus = s => (apSize(s) <= apSize(s === u ? v : u) - 2 ? 2 : 0);
-      const e1 = u.ground || u.grap ? false : apSkill(u, 1 + bonus(u), `evades ${v.lbl}`);
-      const e2 = v.ground || v.grap || v.wreck ? false : apSkill(v, 1 + bonus(v), `evades ${u.lbl}`);
+      const e1 = u.ground || apGd(u) ? false : apSkill(u, 1 + bonus(u), `evades ${v.lbl}`);
+      const e2 = v.ground || apGd(v) || v.wreck ? false : apSkill(v, 1 + bonus(v), `evades ${u.lbl}`);
       res.evd = true;
       if (e1 || e2) {
         ign.push(v.id);
@@ -871,7 +891,7 @@ function apStep(u, dist, opt) {
 function apTurnOrder(g) {
   const w = g.wind == null ? 6 : g.wind, src = apFwd(w * 45), dir = [-src[0], -src[1]];
   const key = u => Math.min(...apCorners(u).map(p => p[0] * dir[0] + p[1] * dir[1]));
-  return g.units.filter(u => apActive(u) && !u.act).sort((p, q) => {
+  return g.units.filter(u => (apActive(u) || (u.wreck && u.blaze && apIn(u))) && !u.act).sort((p, q) => {
     const d = key(p) - key(q);
     if (Math.abs(d) > 0.05) return d;
     const cr = c => [0, -1, 1][c || 0];
@@ -920,8 +940,16 @@ function apNext() {
 
 function apActStart(u) {
   const g = AP.g, A = g.act;
+  if (u.wreck) {
+    const r = apRoll(6);
+    AP.rq.push({lab: `Burning wreck ${u.lbl}: 2+ sinks, 1 explodes`, dice: [pcDie("d6", r, "W")]});
+    if (r === 1) apExplode(u); else { u.dead = g.turn || 1; u.blaze = false; apLog(g, `The burning wreck of ${u.lbl} sinks.`, u.side); }
+    A.ph = "done";
+    apShow(() => apAfterMove(u), `Wreck of ${u.lbl}`, "");
+    return;
+  }
   if (u.blaze && !A.fire) {
-    const can = !u.grap && !u.fm;
+    const can = !apGd(u) && !u.fm;
     if (!apIsAI(u) && can) { A.ph = "fire"; apSave(); apRender(); return; }
     apFireTest(u, can && apAIConc(u));
     return;
@@ -933,6 +961,11 @@ function apActStart(u) {
       apShow(() => { if (u.surr) apAfterMove(u); else apActStart(u); }, `${u.lbl} nerve test`, "");
       return;
     }
+  }
+  if (apGd(u) && !A.dis) {
+    if (apIsAI(u)) { const o = apAIGrapChoice(u); if (o.dis) apDisengage(u); else apRepel(u, o.v); }
+    else { A.ph = "grap"; apSave(); apRender(); }
+    return;
   }
   if (u.ground) { apLog(g, `${u.lbl} is aground and cannot move.`, u.side); A.i = 0; A.n = 0; A.stop = true; A.ph = "done"; apShootStart(u, false); return; }
   if (A.conc) {
@@ -1002,7 +1035,7 @@ function apDoTurn(u, d) {
 
 function apAfterShoot(u) {
   const g = AP.g, A = g.act;
-  if (u.dead || A.anch || A.i >= A.n || A.stop) { A.ph = "done"; apAfterMove(u); return; }
+  if (u.dead || A.anch || A.i >= A.n || A.stop) { A.ph = "done"; apGrapCheck(u); return; }
   A.ph = "step";
   if (!apIsAI(u) && !A.conc) { apSave(); apRender(); } else apAIGoLater(u);
 }
@@ -1398,14 +1431,14 @@ function apShots(u) {
     if (fd[p.k]) return;
     const L = [];
     g.units.forEach(v => {
-      if (v.side === u.side || !apIn(v)) return;
+      if (v.side === u.side || !apIn(v) || v.wreck) return;
       if (Math.hypot(v.x - u.x, v.y - u.y) > p.mr + 6) return;
       const s = apSight(u, p.k, v);
       if (s) L.push({v: v.id, d: s.d, part: s.part});
     });
     L.sort((a, b) => a.d - b.d);
     const al = [];
-    for (const o of L) { al.push(o.v); const v = apUnit(o.v); if (!(apSq(v) || v.surr)) break; }
+    for (const o of L) { al.push(o.v); const v = apUnit(o.v); if (!(apSq(v) || v.surr || (v.grap || []).some(id => (apUnit(id) || {}).side === u.side))) break; }
     const list = (u.crew === 2 ? L : L.filter(o => al.includes(o.v))).filter(o => o.d <= p.mr);
     if (list.length) out.push({k: p.k, w: p.w, mr: p.mr, list, al});
   });
@@ -1495,7 +1528,9 @@ function apFire(u, k, v, o, fb, react) {
   if (h.IDW) { const r = apD(h.IDW, 6, u, `indirect hits: D6 damage each`, "W"); dmg += r.reduce((s, x) => s + x, 0); }
   const nh = nd + h.IDW;
   apLog(g, `${u.lbl} fires its ${AP_PNM[k].toLowerCase()}${fb ? " as she bears" : ""} at ${v.lbl} ${v.nm}: ${apDiceTxt(n)}, ${nh} hit${nh === 1 ? "" : "s"}${crits ? `, ${crits} critical` : ""}${ext.length ? ` (${ext.join(", ")})` : ""}.`, u.side);
-  apDamage(v, dmg, `${u.lbl} ${AP_PNM[k].toLowerCase()}`);
+  const grp = apGd(v) ? apGrapGroup(v) : [v];
+  if (grp.length > 1 && dmg > 0) { const per = Math.ceil(dmg / grp.length); apLog(g, `The damage is split between the ${grp.length} ships in the grapple: ${per} each.`, u.side); grp.forEach(w => apDamage(w, per, `${u.lbl} ${AP_PNM[k].toLowerCase()}, into the grapple`)); }
+  else apDamage(v, dmg, `${u.lbl} ${AP_PNM[k].toLowerCase()}`);
   if (crits && !v.dead) {
     if (react) { g.pcrit = g.pcrit || []; g.pcrit.push({id: v.id, n: crits}); apLog(g, `${v.lbl}'s ${crits} critical hit${crits > 1 ? "s are" : " is"} applied at the end of its activation.`, v.side); }
     else for (let i = 0; i < crits && !v.dead; i++) apCritRoll(v);
@@ -1545,7 +1580,7 @@ function apShootStart(u, fb) {
   const g = AP.g, A = g.act;
   if (!A) return;
   A.fb = !!fb;
-  if (u.dead || A.conc || A.rep || u.surr || (!fb && A.evd)) { if (!fb && A.evd && !u.dead && !A.conc && !A.rep && apPosns(u).length) apLog(g, `${u.lbl} rolled to evade in this step, so it cannot shoot at the end of it.`, u.side); apShotsDone(u); return; }
+  if (u.dead || A.conc || A.rep || A.nosr || u.surr || apGd(u) || (!fb && A.evd)) { if (!fb && A.evd && !u.dead && !A.conc && !A.rep && apPosns(u).length) apLog(g, `${u.lbl} rolled to evade in this step, so it cannot shoot at the end of it.`, u.side); apShotsDone(u); return; }
   AP.shc = null;
   const S = apShotsC(u);
   if (!S.length) { apShotsDone(u); return; }
@@ -1570,6 +1605,7 @@ function apDoShots(u, picks) {
     }
     const v = apUnit(o.v);
     if (!v || !apIn(v)) return;
+    if (apGd(v) && !apSkill(u, 0, `fires into the grapple around ${v.lbl}`)) { u.fd = u.fd || {}; u.fd[s.k] = true; apLog(g, `${u.lbl}'s ${AP_PNM[s.k].toLowerCase()} shot is wasted.`, u.side); return; }
     apFire(u, s.k, v, o, A.fb, false);
   });
   A.sh = null;
@@ -1600,7 +1636,7 @@ function apReactStart(u) {
   A.mv = false;
   const rx = [];
   g.units.forEach(e => {
-    if (e.side === u.side || !apActive(e) || e.act || e.grap) return;
+    if (e.side === u.side || !apActive(e) || e.act || apGd(e)) return;
     apPosns(e).forEach(p => {
       if ((p.k !== "port" && p.k !== "stbd") || (e.fd && e.fd[p.k])) return;
       if (Math.hypot(e.x - u.x, e.y - u.y) > p.mr + 6) return;
@@ -1644,10 +1680,7 @@ function apFireTest(u, conc) {
   apLog(g, `${u.lbl} fights the fire${conc ? " with all hands" : ""}: rolled ${r}${conc ? " +2" : ""}, needed ${need}+, ${ok ? "passed" : "failed"}.`, u.side);
   if (ok) { u.blaze = false; apLog(g, `${u.lbl} puts the fire out.`, u.side); }
   else if (r === 1 && !conc) {
-    apLog(g, `${u.lbl} ${u.nm} explodes!`, u.side);
-    const P = apCorners(u);
-    g.units.filter(w => w !== u && apIn(w) && apPolyD(P, apCorners(w)) <= 4).forEach(w => apDamage(w, apD(1, 10, w, "caught in the explosion: D10", "W")[0], `explosion of ${u.lbl}`));
-    u.dead = g.turn || 1; u.blaze = false;
+    apExplode(u);
   } else {
     const sz = apSize(u), d = sz <= 2 ? apD3(1, u, "fire damage: D3")[0] : sz === 3 ? apD(1, 6, u, "fire damage: D6", "W")[0] : apD(1, 10, u, "fire damage: D10", "W")[0];
     apDamage(u, d, "fire");
@@ -1655,7 +1688,7 @@ function apFireTest(u, conc) {
   apShow(() => { if (u.dead) { A.ph = "done"; apAfterMove(u); } else apActStart(u); }, `${u.lbl} is on fire`, "");
 }
 
-function apCanRepair(u) { const A = AP.g.act; return !u.blaze && !apSq(u) && u.dmg > 0 && u.fbT !== AP.g.turn && !(A && (A.rep || A.conc)); }
+function apCanRepair(u) { const A = AP.g.act; return !u.blaze && !apSq(u) && !apGd(u) && u.dmg > 0 && u.fbT !== AP.g.turn && !(A && (A.rep || A.conc || A.nosr)); }
 function apRepair(u) {
   const g = AP.g, A = g.act, r = apRoll(6), b = (u.crew === 2 ? 2 : 0) + (apSize(u) >= 4 ? 2 : 0), n = Math.min(u.dmg, r + b), was = apCrippled(u);
   A.rep = true;
@@ -1674,7 +1707,7 @@ function apAIShoot(u, S) {
   const A = AP.g.act, picks = [];
   S.forEach(s => {
     let best = null, bv = 0;
-    s.list.filter(o => s.al.includes(o.v)).forEach(o => { const v = apUnit(o.v), e = apExpDmg(u, s, v, o, A.fb) * (v.surr ? 0.15 : 1); if (e > bv) { bv = e; best = o; } });
+    s.list.filter(o => s.al.includes(o.v)).forEach(o => { const v = apUnit(o.v), e = apExpDmg(u, s, v, o, A.fb) * (v.surr ? 0.15 : 1) * ((v.grap || []).some(id => (apUnit(id) || {}).side === u.side) ? 0.2 : 1); if (e > bv) { bv = e; best = o; } });
     if (best) picks.push({k: s.k, v: best.v});
   });
   if (!picks.length) { apShotsDone(u); return; }
@@ -1692,4 +1725,151 @@ function apShootFloat(u) {
     return `<div class="ap-srow"><button class="tbtn${on ? " on" : ""}" data-ap="shpos" data-k="${s.k}">${on ? "☑" : "☐"} ${AP_PNM[s.k]} → <b>${esc(v.lbl)}</b> ${o.d.toFixed(1)}" · ${apDiceTxt(n)} · hit ${apNeedTxt(s, M.m, o.d)}${o.part ? " · partly seen" : ""}${test ? " · skill test" : ""}</button>${s.list.length > 1 ? `<button class="tbtn" data-ap="shtgt" data-k="${s.k}" title="Other target">↻</button>` : ""}</div>`;
   }).join("");
   return `<span class="sk-fwhy">${A.fb ? "As she bears (−2). " : ""}${esc(u.lbl)}: fire now or hold for a later step</span>${rows}<button class="tbtn primary" data-ap="shfire" ${nsel ? "" : "disabled"}>🔥 Fire ${nsel}</button><button class="tbtn" data-ap="shhold">Hold fire</button>`;
+}
+
+function apExplode(u) {
+  const g = AP.g, P = apCorners(u);
+  apLog(g, `${u.lbl} ${u.nm} explodes!`, u.side);
+  u.dead = g.turn || 1; u.blaze = false;
+  apUngrap(u);
+  g.units.filter(w => w !== u && apIn(w) && apPolyD(P, apCorners(w)) <= 4).forEach(w => apDamage(w, apD(1, 10, w, "caught in the explosion: D10", "W")[0], `explosion of ${u.lbl}`));
+}
+
+function apGd(u) { return !!(u && u.grap && u.grap.length); }
+function apUngrap(u, from) {
+  (u.grap || []).slice().forEach(id => {
+    if (from && id !== from) return;
+    const v = apUnit(id);
+    if (v && v.grap) v.grap = v.grap.filter(x => x !== u.id);
+    u.grap = u.grap.filter(x => x !== id);
+  });
+}
+function apGrapGroup(u) {
+  const out = [u], q = [u];
+  while (q.length) { const x = q.shift(); (x.grap || []).forEach(id => { const v = apUnit(id); if (v && !out.includes(v) && apIn(v)) { out.push(v); q.push(v); } }); }
+  return out;
+}
+function apCS(u) { const c = apSt(u, "CS"); return apCrippled(u) || u.surr ? Math.ceil(c / 2) : c; }
+
+function apGrapOpts(u) {
+  const g = AP.g, A = g.act;
+  if (apSq(u) || u.surr || u.wreck || u.dead || u.sp === 3 || apGd(u) || (A && (A.conc || A.dis)) || !apIn(u)) return [];
+  const P = apCorners(u);
+  return g.units.filter(v => v.side !== u.side && apIn(v) && !v.wreck && !apSq(v) && v.sp !== 3 && apPolyD(P, apCorners(v)) <= 3);
+}
+
+function apGrapCheck(u) {
+  const g = AP.g, A = g.act;
+  const L = apGrapOpts(u);
+  if (!L.length) { apAfterMove(u); return; }
+  if (apIsAI(u)) { const v = apAIGrapple(u, L); if (v) apGrapple(u, v); else apAfterMove(u); return; }
+  A.ph = "grapple";
+  apSave(); apRender();
+}
+
+function apGrapple(u, v) {
+  const g = AP.g, A = g.act;
+  A.ph = "done";
+  if (!apSkill(u, 0, `tries to grapple ${v.lbl}`)) { apLog(g, `${u.lbl} fails to grapple ${v.lbl}.`, u.side); apShow(() => apAfterMove(u), `${u.lbl} grapple`, ""); return; }
+  u.grap = (u.grap || []).concat([v.id]); v.grap = (v.grap || []).concat([u.id]);
+  u.gstart = u.gstart || g.turn * 100 + g.units.indexOf(u);
+  [u, v].forEach(s => { if (!s.ground) s.sp = 0; });
+  apLog(g, `${u.lbl} grapples ${v.lbl} ${v.nm}. Both ships stop dead.`, u.side);
+  apAlign(u, v);
+  apBoard(u, v);
+  apShow(() => apAfterMove(u), `${u.lbl} boards ${v.lbl}`, "");
+}
+
+function apAlign(a, d) {
+  const g = AP.g;
+  let m = apSize(a) < apSize(d) ? a : d, f = m === a ? d : a;
+  if ((d.grap || []).some(id => id !== a.id)) { m = a; f = d; }
+  if (m.ground) { const t = m; m = f; f = t; }
+  if (m.ground) return;
+  const cands = [], W = (apWid(f) + apWid(m)) / 2 + 0.03, Lc = (apLen(f) + apLen(m)) / 2 + 0.03, r = apRt(f.a), fw = apFwd(f.a);
+  [1, -1].forEach(s => [f.a, f.a + 180].forEach(h => cands.push({x: f.x + r[0] * W * s, y: f.y + r[1] * W * s, a: (h + 360) % 360, end: 0})));
+  [1, -1].forEach(s => [f.a, f.a + 180].forEach(h => cands.push({x: f.x + fw[0] * Lc * s, y: f.y + fw[1] * Lc * s, a: (h + 360) % 360, end: 1})));
+  const others = g.units.filter(w => w !== m && w !== f && apIn(w));
+  let best = null;
+  cands.forEach(c => {
+    const P = apCorners(m, c.x, c.y, c.a);
+    if (apOffTable(P) || others.some(w => apOverlap(P, apCorners(w))) || g.ter.some(t => apOverlap(P, t.poly))) return;
+    const fwdm = apFwd(m.a), dx = c.x - m.x, dy = c.y - m.y, back = Math.max(0, -(dx * fwdm[0] + dy * fwdm[1]));
+    const dh = Math.abs(((c.a - m.a) % 360 + 540) % 360 - 180);
+    const sc = Math.hypot(dx, dy) + back * 0.5 + dh * 0.02 + c.end * 6;
+    if (!best || sc < best.sc) best = Object.assign({sc}, c);
+  });
+  if (!best) { apLog(g, `There is no room to line ${m.lbl} up with ${f.lbl}; they fight where they are.`, m.side); return; }
+  m.x = best.x; m.y = best.y; m.a = best.a;
+  apLog(g, `${m.lbl} is pulled alongside ${f.lbl}.`, m.side);
+}
+
+function apBoard(u, v) {
+  const g = AP.g;
+  const grp = apGrapGroup(u), sides = [0, 1].map(s => grp.filter(w => w.side === s));
+  let plus = -1;
+  if (sides[0].length !== sides[1].length) {
+    const cs = sides.map(L => L.filter(w => !w.surr).reduce((t, w) => t + apCS(w), 0));
+    if (cs[0] !== cs[1]) plus = cs[0] > cs[1] ? 0 : 1;
+  }
+  const roll = (s, o) => {
+    const n = apCS(s), m = (s.surr ? -1 : 0) + (plus === s.side ? 1 : 0), dice = [];
+    let dmg = 0;
+    for (let i = 0; i < n; i++) { const r = apRoll(10), hit = r + m >= 6; if (hit) dmg += r === 10 ? 4 : 2; dice.push(pcDie("d10", r, s.side ? "A" : "S", hit)); }
+    AP.rq.push({lab: `${s.lbl} boarding: ${n} D10 (Crew Strength${apCrippled(s) || s.surr ? ", halved" : ""}), 6+ = 2 damage, 10 = 4${m ? ` (${m > 0 ? "+" : ""}${m})` : ""}`, dice});
+    return dmg;
+  };
+  const du = roll(u, v), dv = roll(v, u);
+  apLog(g, `Boarding action: ${u.lbl} deals ${du} damage, ${v.lbl} deals ${dv}.`, u.side);
+  apDamage(v, du, `boarded by ${u.lbl}`, true);
+  apDamage(u, dv, `boarding ${v.lbl}`, true);
+  if (du === dv) return;
+  const lo = du > dv ? v : u;
+  if (!lo.wreck && !lo.dead && !lo.surr && apCrippled(lo)) {
+    if (!apSkill(lo, -1, "loses the boarding action: nerve test")) { lo.surr = true; apLog(g, `${lo.lbl} ${lo.nm} surrenders.`, lo.side); }
+  }
+}
+
+function apRepel(u, vid) {
+  const g = AP.g, A = g.act, v = apUnit(vid) || apUnit((u.grap || [])[0]);
+  A.ph = "done"; A.stop = true;
+  if (!v) { apAfterMove(u); return; }
+  apLog(g, `${u.lbl} fights on against ${v.lbl}.`, u.side);
+  apBoard(u, v);
+  apShow(() => apAfterMove(u), `${u.lbl} boarding action`, "");
+}
+
+function apDisengage(u) {
+  const g = AP.g, A = g.act, L = (u.grap || []).map(apUnit).filter(Boolean);
+  const live = L.filter(v => !v.surr);
+  const ok = !live.length || apSkill(u, apCrippled(u) ? -1 : 0, "tries to disengage");
+  if (!ok) { apLog(g, `${u.lbl} cannot break free and repels boarders instead.`, u.side); A.dis = true; const v = live[0]; A.ph = "done"; A.stop = true; apBoard(u, v); apShow(() => apAfterMove(u), `${u.lbl} boarding action`, ""); return; }
+  apUngrap(u);
+  A.dis = true;
+  if (live.length) A.nosr = true;
+  apLog(g, `${u.lbl} breaks free${live.length ? "; it cannot shoot or repair this activation" : ""} and moves off at steady speed.`, u.side);
+  if (u.ground || apSq(u)) { A.ph = "done"; apShow(() => apAfterMove(u), `${u.lbl} disengages`, ""); return; }
+  u.sp = 1; A.n = 1; A.i = 0; A.anch = false; A.ph = "step";
+  A.plan = {sp: 1, tr: []};
+  apShow(() => { if (apIsAI(u)) { A.plan = apAIPlanDis(u); apAIGoLater(u); } else { apSave(); apRender(); } }, `${u.lbl} disengages`, "");
+}
+
+function apAIPlanDis(u) {
+  const mx = apTurnMax(u);
+  let best = {sp: 1, tr: [0], s: -Infinity};
+  [-mx, -mx / 2, 0, mx / 2, mx].forEach(t => { const r = apSimPlan(u, 1, [t]); const s = apPosScore(u, r.x, r.y, r.a) - r.bad; if (s > best.s) best = {sp: 1, tr: [t], s}; });
+  return best;
+}
+
+function apAIGrapple(u, L) {
+  let best = null, bv = 0;
+  L.forEach(v => { if (v.surr) return; const d = apCS(u) - apCS(v) + (apCrippled(v) ? 1 : 0); if (d >= 2 && d > bv) { bv = d; best = v; } });
+  return best;
+}
+function apAIGrapChoice(u) {
+  const L = (u.grap || []).map(apUnit).filter(Boolean), live = L.filter(v => !v.surr);
+  if (!live.length) return {dis: true};
+  const v = live.slice().sort((p, q) => apCS(p) - apCS(q))[0];
+  if (apCS(u) + 1 < apCS(v)) return {dis: true};
+  return {dis: false, v: v.id};
 }
