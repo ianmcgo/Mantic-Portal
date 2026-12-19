@@ -846,3 +846,8 @@
 - AI (apAIItems): Hex from turn 2 on the biggest visible enemy within 16" (size medium+, skipped about 30% by pcErrH); Mind Fog when 2+ armed enemies within 20" or crippled with one near. Katrina: AI always steps. Guesses: AI never uses Ocarina, Sails or Enthral.
 - Guesses: Swivel Guns fire for either ship in the first boarding after a grapple (damage counts as boarding damage). Enthral is once per game (it is a scroll; the text does not say). Enthral only from a position listed in the shoot popup, not as she bears. Bolt thrower adds 1 L die to the bow after crippled halving; its first L die always crits if it hits. Elemental Roar +1 M for any friendly ship that starts its activation within 6". Katrina's free step is straight ahead with no turn. Kindred Bond +1 to all skill tests with another Kindred Bond ship within 8". Headstrong re-roll also covers the boarding-loss nerve test. Advanced Engines +1 on sandbank tests too.
 - Not done (8b): Lucky Crew and Master Gunner (re-roll after seeing dice). Vague Mantic-article rules (no numbers) stay flagged.
+
+## v1.129 Armada Play AI Master Gunner and Lucky Crew (phase 8b)
+- apFire rolls into D [{t, r, need, bt, hit}], then apFireApply does damage. If the shooter has an unused Master Gunner or Lucky Crew and missed: player gets g.act.rr (float apRRHtml, buttons rrmg/rrlc/rrkeep, apRRDone); AI decides at once (MG when at least half the dice and 2+ miss, LC when every die of 4+ misses; skipped ~15% via pcErrH).
+- apDoShots now queues picks in A.pk (apShotNext/apShotOne) so a pause mid-volley resumes. Reaction fire pauses the same way and resumes with apReactNext.
+- Not done: Lucky Crew on skill tests and boarding actions (would need a pause inside every synchronous skill test). Listed in AP_PLANNED.
