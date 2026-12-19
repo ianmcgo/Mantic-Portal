@@ -108,6 +108,8 @@ The fourth dice menu button, **Scenario**, follows the Battle Scenario steps in 
 
 ## Dice roller
 
+Armada has its own roller (Shoot, Critical, Wind, Skill Test, Boarding, Collision, Repair, Magic, Scenario, Dice) since v1.131: see src/design.md "v1.131 Armada dice roller". Deadzone has its own too. The rest of this section is the Epic Warpath roller.
+
 The dice panel opens on a menu of four big buttons (two by two on narrower screens):
 
 - **D8** opens its options: number of dice, the target number, and Exploding 8s, then Roll. Exploding 8s starts unchecked every time the D8 screen opens, since few weapons have Sustained Attack or Vicious. If the last roll had misses, there's also "Re-roll misses from last roll".
@@ -246,7 +248,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.113: Armada Undead fleet (7 ships and 2 fliers, captains Vampire, Necromancer and Wight, fleet upgrades, Bone Dragon reuses the Empire of Dust photo, Undead wiki page becomes a faction page). See src/design.md "Undead fleet (v1.113)".
 - v1.114: rebuild only. The Undead fleet and the skirmish.css merge-marker fix both merged as v1.113 at the same time, so index.html was rebuilt from main with both.
 - v1.115: Armada Twilight Kin fleet (9 ships and fliers, captains, fleet upgrades, store pictures that the Pirate Fleet now uses too, Pannithor ship pages). See src/design.md "Twilight Kin fleet (v1.115)".
-- v1.131: Pannithor wiki pages for Kings of War, Kings of War: Champions and Vanguard (47 new pages, 19 extended, 17 pictures). See src/design.md "v1.131 Pannithor wiki".
+- v1.132: Pannithor wiki pages for Kings of War, Kings of War: Champions and Vanguard (47 new pages, 19 extended, 17 pictures). See src/design.md "v1.132 Pannithor wiki".
 
 ## Game switcher
 

@@ -93,6 +93,7 @@ arcard_css = open(os.path.join(base_dir, 'ar_card.css'), encoding='utf-8').read(
 html = html.replace('__ARCARD_JS__', arcard_js).replace('__ARCARD_CSS__', arcard_css)
 html = html.replace('__PLAY_CORE_JS__', open(os.path.join(base_dir, 'play_core.js'), encoding='utf-8').read())
 html = html.replace('__ARMADA_PLAY_CSS__', open(os.path.join(base_dir, 'armada_play.css'), encoding='utf-8').read()).replace('__ARMADA_PLAY_JS__', open(os.path.join(base_dir, 'armada_play.js'), encoding='utf-8').read())
+html = html.replace('__AR_DICE_CSS__', open(os.path.join(base_dir, 'ar_dice.css'), encoding='utf-8').read()).replace('__AR_DICE_JS__', open(os.path.join(base_dir, 'ar_dice.js'), encoding='utf-8').read())
 html = html.replace('__ARMAPS__', json.dumps(json.load(open(os.path.join(base_dir, 'armada_maps.json'), encoding='utf-8')), separators=(',', ':')))
 html = html.replace('__SKIRMISH_CSS__', open(os.path.join(base_dir, 'skirmish.css'), encoding='utf-8').read()).replace('__SKIRMISH_JS__', open(os.path.join(base_dir, 'skirmish.js'), encoding='utf-8').read())
 from armada_build import armada_rules
