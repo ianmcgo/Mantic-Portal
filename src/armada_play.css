@@ -41,7 +41,7 @@
 .ap .ap-mk{text-anchor:middle;pointer-events:none}
 .ap .ap-ship.crip .ap-base{stroke-dasharray:.2 .12}
 .ap .sk-float .ap-srow{flex-basis:100%;display:flex;gap:6px;align-items:stretch}
-.ap .sk-float .ap-srow .tbtn:first-child{flex:1;text-align:left}
+.ap .sk-float .ap-srow .tbtn[data-ap=shpos]{flex:1;text-align:left}
 .ap .sk-float .ap-srow .tbtn.on{border-color:#ff8a3d}
 .ap .sk-cond.bad{border-color:#ff6b5a;color:#ffb3a8}
 .ap .sk-float{max-width:min(480px,calc(100% - 8px))}
@@ -64,3 +64,7 @@
 .ap .ap-krb{fill:#3b1f4a;stroke:#c48cff;stroke-width:.15}
 .ap .ap-krr{fill:none;stroke:rgba(196,140,255,.35);stroke-width:.08;stroke-dasharray:.4 .3}
 .ap .ap-kraken text{text-anchor:middle}
+.ap-rules{font-size:12px;line-height:1.35;margin:4px 0 6px;color:var(--muted,#aab)}
+.ap-rules b{color:var(--text,#dde)}
+.ap-nyet{color:#e0a85a}
+.ap-nyet b{color:#e0a85a}
