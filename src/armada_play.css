@@ -25,3 +25,13 @@
 .ap .ap-wtxt{font:600 .8px var(--head,sans-serif);fill:#e9d27a;text-anchor:middle}
 .ap .ap-card .arc-card{font-size:11px}
 .ap .sk-lb1{overflow:auto}
+.ap .ap-path{stroke:#ffd75e;stroke-width:.12;stroke-dasharray:.4 .25;fill:none}
+.ap .ap-path.bad{stroke:#ff5a4a}
+.ap .ap-path.next{stroke:rgba(255,215,94,.5)}
+.ap .ap-ship.ghost.next{opacity:.4}
+.ap .ap-ship.ghost.lim{opacity:.22}
+.ap .ap-ship.act .ap-base{stroke:#ffd75e;stroke-width:.16}
+.ap .ap-ship.done{opacity:.82}
+.ap .ap-ship.surr .ap-hull{fill:#d8d8d8}
+.ap .ap-ship.ground .ap-base{stroke:#d9a441;stroke-dasharray:.25 .15}
+.ap .ap-range{fill:rgba(255,215,94,.06);stroke:rgba(255,215,94,.5);stroke-width:.08;stroke-dasharray:.3 .2}
