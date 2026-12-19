@@ -248,6 +248,7 @@ The ⚔ Play AI header button (Epic Warpath only) opens a solo skirmish against 
 - v1.113: Armada Undead fleet (7 ships and 2 fliers, captains Vampire, Necromancer and Wight, fleet upgrades, Bone Dragon reuses the Empire of Dust photo, Undead wiki page becomes a faction page). See src/design.md "Undead fleet (v1.113)".
 - v1.114: rebuild only. The Undead fleet and the skirmish.css merge-marker fix both merged as v1.113 at the same time, so index.html was rebuilt from main with both.
 - v1.115: Armada Twilight Kin fleet (9 ships and fliers, captains, fleet upgrades, store pictures that the Pirate Fleet now uses too, Pannithor ship pages). See src/design.md "Twilight Kin fleet (v1.115)".
+- v1.132: Pannithor wiki pages for Kings of War, Kings of War: Champions and Vanguard (47 new pages, 19 extended, 17 pictures). See src/design.md "v1.132 Pannithor wiki".
 
 ## Game switcher
 
