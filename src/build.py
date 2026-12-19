@@ -158,11 +158,12 @@ def build_wiki(out_name, articles, images, cfg, wdata, wdz, wgloss):
     print(path, len(w), 'bytes')
 def load(name):
     return json.load(open(os.path.join(base_dir, name), encoding='utf-8'))
+FF_NAMES = {'asterians': 'Asterians', 'enforcers': 'Enforcers', 'forge-fathers': 'Forge Fathers', 'gcps': 'GCPS', 'marauders': 'Marauders', 'mazon-labs': 'Mazon Labs', 'nameless': 'Nameless', 'nightstalkers': 'Nightstalkers', 'plague': 'Plague', 'veer-myn': 'Veer-myn'}
 wp_articles = load('wiki_articles.json') + load('wiki_entities.json')
 build_wiki('wiki.html', wp_articles, load('wiki_images.json'),
            {'id': 'warpath', 'name': 'Warpath Wiki', 'desc': 'One wiki for the Warpath universe: lore, factions and rules for Epic Warpath, Deadzone and the other Mantic sci-fi games.',
             'games': ['Warpath', 'Epic Warpath', 'Deadzone', 'Firefight', 'Star Saga', 'DreadBall']},
-           data, {'factions': dz_teams['factions'], 'catalogue': dz_teams['catalogue']}, dz_rules['g'])
+           data, {'factions': dz_teams['factions'], 'catalogue': dz_teams['catalogue'], 'ff': {k: sorted({u['name'] for u in v}) for k, v in ff_units.items()}, 'ffn': FF_NAMES}, dz_rules['g'])
 pn = load('pannithor_wiki.json')
 for a in pn['articles']:
     c = a.get('card')

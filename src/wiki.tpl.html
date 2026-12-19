@@ -241,7 +241,7 @@ function gameSections(a) {
   return "";
 }
 
-const KINDS = [["person", "People", "Person"], ["place", "Places", "Place"], ["species", "Species", "Species"], ["event", "History", "History"], ["vehicle", "Vehicles", "Vehicle"], ["weapon", "Weapons", "Weapon"], ["group", "Organisations", "Organisation"], ["item", "Technology and items", "Item"], ["topic", "Overviews", "Overview"]];
+const KINDS = [["person", "People", "Person"], ["place", "Places", "Place"], ["species", "Species", "Species"], ["event", "History", "History"], ["vehicle", "Vehicles", "Vehicle"], ["weapon", "Weapons", "Weapon"], ["group", "Organisations", "Organisation"], ["item", "Technology and items", "Item"], ["book", "Books and sets", "Book or set"], ["topic", "Overviews", "Overview"]];
 KINDS.forEach(k => { const o = (CFG.kinds || {})[k[0]]; if (o) { k[1] = o[0]; k[2] = o[1]; } });
 const KIND_LABEL = Object.fromEntries([["faction", "Faction"], ["lore", "Lore"], ["game", "Game"]].concat(KINDS.map(k => [k[0], k[2]])));
 const byTitle = (x, y) => x.title.localeCompare(y.title);
@@ -297,7 +297,8 @@ function miniList() {
   const fac = (id, n) => { const art = ARTICLES.find(x => x.ew === id || x.dz === id); return art ? `<a class="wl" href="#${art.slug}">${esc(n)}</a>` : esc(n); };
   const ew = DATA.factions.map(f => `<h4>${fac(f.id, f.n)} (${f.units.length})</h4><p>${f.units.map(u => esc(u.n)).join(", ")}</p>`).join("");
   const dz = Object.entries(DZ.catalogue || {}).map(([id, list]) => { const names = [...new Set(list.map(u => u.name.split(" (")[0]))]; return `<h4>${fac(id, DZ_NAME[id] || id)} (${names.length})</h4><p>${names.map(esc).join(", ")}</p>`; }).join("");
-  return `<h2>Epic Warpath</h2>${ew}<h2>Deadzone</h2>${dz}`;
+  const ff = Object.entries(DZ.ff || {}).map(([id, names]) => `<h4>${fac(id, (DZ.ffn || {})[id] || id)} (${names.length})</h4><p>${names.map(esc).join(", ")}</p>`).join("");
+  return `<h2>Epic Warpath</h2>${ew}<h2>Deadzone</h2>${dz}${ff ? `<h2>Firefight</h2>${ff}` : ""}`;
 }
 function articleHtml(a) {
   const kind = KIND_LABEL[a.kind] || "Game";
