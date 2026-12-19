@@ -752,3 +752,9 @@
 
 ## Armada Play AI (planned, 18 Dec 2026)
 - Plan in plans/armada-play-ai-plan.md: shared shell pulled out of skirmish.js into play_core.js, Armada rules in a new armada_play.js (prefix ap), nine phases. Nothing built yet.
+
+## v1.118 Shared play core (Armada Play AI phase 0)
+- src/play_core.js (prefix pc) holds the parts of the Play AI engine that any game can use: pcHash, pcRng, pcErrH (hash for repeatable AI mistakes), pcFull (full screen and landscape lock), pcVB/pcZoomAt/pcClamp/pcZoomBind (map zoom, pinch, pan and drag hooks on any object with view/drag/dragT), pcDice (plays a list of 3D dice waves through play3D("sk") and calls back on Confirm; waves is a function so it runs after buildAssets).
+- build.py injects it at __PLAY_CORE_JS__, just before __SKIRMISH_JS__ in app.html. skirmish.js keeps its sk names as one-line wrappers, so nothing else changed.
+- Check: 10 seeded Warpath AI-vs-AI games (Math.random and crypto.getRandomValues replaced by a fixed generator) give identical winners, VP and rounds before and after; zoom and pan checked in the browser.
+- The Armada mode reuses the Warpath screen CSS (.sk classes) on its own root.

@@ -692,7 +692,7 @@ const skPPB = u => u.p.p / Math.max(1, u.max);
 const skTac = (side, f) => ((SK.g && SK.g.ai) || [1, 1])[side] === 1 && !(f && SK.off && SK.off.includes(f)) && !(f === 9 && skErr(side, "so", ""));
 const SK_DIF = {e: ["Easy", 0.4, "simple plans, makes mistakes often", 0], n: ["Normal", 0.2, "makes a mistake now and then", 1], h: ["Hard", 0.05, "rarely makes mistakes, never perfect", 1]};
 function skDifKey() { const d = SK.setup && SK.setup.dif; return SK_DIF[d] ? d : "n"; }
-function skErrH(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h / 4294967296; }
+function skErrH(t) { return pcErrH(t); }
 function skErr(side, kind, key) {
   const g = SK.g;
   if (!g || !g.err || !(g.err[side] > 0) || (side === 0 && !g.auto)) return false;
@@ -3720,25 +3720,11 @@ window.addEventListener("load", () => {
   }, 50);
 });
 
-function skVB() { const v = SK.view; return v ? `${v.x.toFixed(3)} ${v.y.toFixed(3)} ${v.w.toFixed(3)} ${v.h.toFixed(3)}` : `-0.5 -0.5 ${SK_W + 1} ${SK_H + 1}`; }
+function skVB() { return pcVB(SK, SK_W, SK_H); }
 
-function skZoomAt(cx, cy, f) {
-  const svg = document.getElementById("skSvg");
-  if (!svg || !svg.getScreenCTM()) return;
-  const W0 = SK_W + 1, H0 = SK_H + 1, v = SK.view || {x: -0.5, y: -0.5, w: W0, h: H0};
-  const pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy;
-  const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-  const w = Math.max(10, Math.min(W0, v.w / f)), k = w / v.w, h = w * H0 / W0;
-  let x = p.x - (p.x - v.x) * k, y = p.y - (p.y - v.y) * k;
-  SK.view = w >= W0 - 0.01 ? null : skClampView({x, y, w, h});
-  skApplyView();
-}
+function skZoomAt(cx, cy, f) { if (pcZoomAt(SK, document.getElementById("skSvg"), SK_W, SK_H, cx, cy, f)) skApplyView(); }
 
-function skClampView(v) {
-  v.x = Math.max(-0.5, Math.min(SK_W + 0.5 - v.w, v.x));
-  v.y = Math.max(-0.5, Math.min(SK_H + 0.5 - v.h, v.y));
-  return v;
-}
+function skClampView(v) { return pcClamp(v, SK_W, SK_H); }
 
 function skApplyView() {
   if (SK.vRaf) return;
@@ -3754,45 +3740,7 @@ function skApplyView() {
   });
 }
 
-function skZoomBind(svg) {
-  const pts = new Map();
-  let pinch = null, pan = null;
-  svg.addEventListener("wheel", ev => { ev.preventDefault(); skZoomAt(ev.clientX, ev.clientY, Math.exp(-Math.max(-120, Math.min(120, ev.deltaY)) * 0.0022)); }, {passive: false});
-  svg.addEventListener("pointerdown", ev => {
-    pts.set(ev.pointerId, {x: ev.clientX, y: ev.clientY});
-    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a.x - b.x, a.y - b.y) || 1}; pan = null; skDragEnd(svg, false); }
-    else if (pts.size === 1) {
-      const du = skDragUnit(ev);
-      if (du) { SK.drag = {id: du.id, pid: ev.pointerId, x: ev.clientX, y: ev.clientY, moved: false, pv: null}; pan = null; try { svg.setPointerCapture(ev.pointerId); } catch (e) {} }
-      else pan = {x: ev.clientX, y: ev.clientY, moved: false};
-    }
-  });
-  svg.addEventListener("pointermove", ev => {
-    if (!pts.has(ev.pointerId)) return;
-    pts.set(ev.pointerId, {x: ev.clientX, y: ev.clientY});
-    if (SK.drag && SK.drag.pid === ev.pointerId && !pinch) { skDragMove(svg, ev); return; }
-    if (pinch && pts.size >= 2) {
-      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-      skZoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, d / pinch.d);
-      pinch.d = d; SK.dragT = Date.now();
-      return;
-    }
-    if (pan && SK.view) {
-      const dx = ev.clientX - pan.x, dy = ev.clientY - pan.y;
-      if (!pan.moved && Math.hypot(dx, dy) < 7) return;
-      pan.moved = true; SK.dragT = Date.now();
-      const m = svg.getScreenCTM();
-      if (!m) return;
-      SK.view = skClampView({x: SK.view.x - dx / m.a, y: SK.view.y - dy / m.d, w: SK.view.w, h: SK.view.h});
-      pan.x = ev.clientX; pan.y = ev.clientY;
-      skApplyView();
-    }
-  });
-  const up = ev => { if (SK.drag && SK.drag.pid === ev.pointerId) skDragEnd(svg, ev.type === "pointerup"); pts.delete(ev.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null; };
-  svg.addEventListener("pointerup", up);
-  svg.addEventListener("pointercancel", up);
-  svg.addEventListener("pointerleave", ev => { if (!SK.drag) up(ev); });
-}
+function skZoomBind(svg) { pcZoomBind(svg, SK, {W: SK_W, H: SK_H, zoom: skZoomAt, pick: skDragUnit, dragMove: skDragMove, dragEnd: skDragEnd, apply: skApplyView}); }
 
 function skDragUnit(ev) {
   const g = SK.g;
@@ -3949,17 +3897,7 @@ function skTurnTxt() {
   return t === 0 ? "Your turn" : t === 1 ? "AI's turn" : "Ready";
 }
 
-function skFull(on) {
-  const d = document;
-  try {
-    if (on && !d.fullscreenElement && d.documentElement.requestFullscreen) {
-      d.documentElement.requestFullscreen({navigationUI: "hide"}).then(() => { if (matchMedia("(pointer:coarse)").matches && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); }).catch(() => {});
-    } else if (!on && d.fullscreenElement && d.exitFullscreen) {
-      if (screen.orientation && screen.orientation.unlock) try { screen.orientation.unlock(); } catch (e) {}
-      d.exitFullscreen().catch(() => {});
-    }
-  } catch (e) {}
-}
+function skFull(on) { pcFull(on); }
 
 function skClose() {
   clearTimeout(SK.timer);
@@ -4443,12 +4381,9 @@ function skMeasure(m) {
   return `${d.toFixed(1)}"`;
 }
 
-function skRng(seed) {
-  let a = seed >>> 0;
-  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
+function skRng(seed) { return pcRng(seed); }
 
-function skHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function skHash(s) { return pcHash(s); }
 
 function skTerImg() {
   const g = SK.g, sig = g.ter.map(t => [t.t, t.x.toFixed(2), t.y.toFixed(2), t.w, t.h].join(",")).join(";") + "|" + (g.seed || g.names.join());
