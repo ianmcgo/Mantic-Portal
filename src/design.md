@@ -859,3 +859,15 @@
 - Every build rewrites plans/armada-missing-rules.md, the checklist of hidden names and their fleets. To bring one back, add its text with a source letter to ar_desc.json and rebuild.
 - app.html cleans saved lists on load: hidden upgrades are removed and hidden captain/magic/spellcaster picks reset to none, so points and the upgrade count stay right.
 - Crew levels are all described, so they stay. Ship special rules are not options and are not touched.
+
+## v1.131 Armada dice roller
+Armada no longer shows the Epic Warpath roller (D8, Command, Target, EW Scenario). `renderDice` sends game "ar" to `renderArDice` in src/ar_dice.js (styles src/ar_dice.css, both injected by build.py as `__AR_DICE_JS__` / `__AR_DICE_CSS__`). Menu of 10 tiles, two columns: Shoot, Critical, Wind, Skill Test, Boarding, Collision, Repair, Magic, Scenario, Dice. Each screen shows its result card under the controls, plus the shared Roll Log (Armada log key `ewp_ar_dice_log_v1`, entries carry `arc` chips coloured by die). Settings saved in `ewp_ar_dice_v1`. 3D uses the Play AI D10/D6 dice: `arFinish` stores `ard.spec` and calls `play3D("ar")`; `rollSpecs("ar")` returns it; Roll Again reruns `ard.lastRoll`.
+- Shoot: D10 per weapon (H/L/C/IDW, Play AI colours), crew, target size and the rulebook modifier table as checkboxes. Natural 1 misses, modified 6+ hits, natural 10 crits (indirect 9-10), indirect dice get −2 and ignore the beyond-10" −1. Damage H2 L1 C3, indirect D6 each. Crits roll 2D6 and their extra damage automatically. Missed indirect dice roll their D6+2 drift and D10 direction.
+- Guess: point blank doubles only the direct hit damage, not indirect, not critical extra damage (rule says "double the total damage"; unclear whether crits count).
+- Critical: 2D6 table standalone, 1-10 crits. 11-12 also rolls the D3 fire damage.
+- Wind: tappable 8-point rose stores the current wind; 2D6 standard or Full Wind table shifts it; starting wind D6 (1-3 west, 4-6 east).
+- Skill Test: skill, nerve, nerve after losing boarding (−1), fight the fire (+2 concentrate, fail rolls D3/D6/D10 by size, natural 1 explodes unless concentrating), evade (+1, +2 two sizes smaller), sandbank (+2 medium or smaller, fail D3/2D3/3D3 by speed, large/XL aground).
+- Boarding: both sides' Crew Strength, crippled/surrendered halve (surrendered −1), 6+ = 2, natural 10 = 4. Guess: no natural-1 rule for boarding (same as Play AI).
+- Collision: ship vs ship (1 D10 + 1 per size bigger, +5 full speed, tiny halves) or terrain (D10 per size point).
+- Repair D6 (+2 veteran, +2 large/XL). Magic: cast D6+tier vs casting value (natural 6 always works), dispel D6 vs power. Scenario D10 table. Dice: D3, D6, D10, 2D6, D6+2, D10 direction.
+- AR_CREW / AR_SIZE already exist in armada_play.js, so the roller uses ARD_CREW / ARD_SIZE.

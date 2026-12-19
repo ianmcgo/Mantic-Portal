@@ -108,6 +108,8 @@ The fourth dice menu button, **Scenario**, follows the Battle Scenario steps in 
 
 ## Dice roller
 
+Armada has its own roller (Shoot, Critical, Wind, Skill Test, Boarding, Collision, Repair, Magic, Scenario, Dice) since v1.131: see src/design.md "v1.131 Armada dice roller". Deadzone has its own too. The rest of this section is the Epic Warpath roller.
+
 The dice panel opens on a menu of four big buttons (two by two on narrower screens):
 
 - **D8** opens its options: number of dice, the target number, and Exploding 8s, then Roll. Exploding 8s starts unchecked every time the D8 screen opens, since few weapons have Sustained Attack or Vicious. If the last roll had misses, there's also "Re-roll misses from last roll".
