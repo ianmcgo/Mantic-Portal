@@ -106,6 +106,7 @@ for us in hf_units['units'].values():
 html = html.replace('__HFUNITS__', json.dumps(hf_units, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__HFRULES__', json.dumps(embed_maps(halo_rules()), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from kowh_rules import kowh_rules
+html = html.replace('__KH_PLAY_CSS__', open(os.path.join(base_dir, 'kh_play.css'), encoding='utf-8').read()).replace('__KH_PLAY_JS__', open(os.path.join(base_dir, 'kh_play.js'), encoding='utf-8').read())
 from kowh_data import app_data
 html = html.replace('__KH_CSS__', open(os.path.join(base_dir, 'kh_builder.css'), encoding='utf-8').read()).replace('__KH_DICE_JS__', open(os.path.join(base_dir, 'kh_dice.js'), encoding='utf-8').read()).replace('__KH_JS__', open(os.path.join(base_dir, 'kh_builder.js'), encoding='utf-8').read())
 html = html.replace('__KHDATA__', json.dumps({**app_data(), 'pics': json.load(open(os.path.join(base_dir, 'kh_images.json'), encoding='utf-8'))}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
