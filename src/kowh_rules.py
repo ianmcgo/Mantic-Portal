@@ -139,7 +139,7 @@ MELEE = [
 NERVE = [
     s("When to test", 26, 1, p("At the end of the Move and Shoot phases, test every enemy you damaged in that phase. In the Melee phase, test at the end of each combat, after all the attacks in it.")),
     s("How to test", 26, 1, p("Roll <b>2D6</b> and add the damage on the unit and any other modifiers. Compare the total with its Nerve value.") + tbl(["Total", "Result"], [
-        ["Routing limit or more", "Rout"], ["Between the two limits (Wavering limit or more)", "Wavering"], ["Below the Wavering limit", "Steady"]]) + p("<b>Example</b>: a unit with Nerve 11/13 and 3 damage is Steady on a roll of 7 or less, Wavering on 8 or 9 and routs on 10 or more.")),
+        ["Routing limit or more", "Rout"], ["Wavering limit or more", "Wavering"], ["Below the Wavering limit", "Steady"]]) + p("<b>Example</b>: a unit with Nerve 11/13 and 3 damage is Steady on a roll of 7 or less, Wavering on 8 or 9 and routs on 10 or more.")),
     s("Results", 27, 1, ul([
         "<b>Steady</b>: no effect.",
         "<b>Wavering</b>: in its next Move phase the unit can only Halt, Change Facing or go Back. It is also Disordered.",
