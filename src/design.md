@@ -920,4 +920,12 @@ Armada no longer shows the Epic Warpath roller (D8, Command, Target, EW Scenario
 - Allies (KH_ALLY) appear once the hero is in the list: Hannibal (Barbarians and all mercenaries, 50% together), Alexander (2 Persian), Caesar (2 Barbarian), Cortes (4 Aztec infantry).
 - Guesses: 25%/50% limits use the agreed points, not the points spent; allied units count in army selection like normal units and cannot take the Theme's army options; allies come from the other Theme's own units plus its Master units; Small game (under 750) allows any number of Troops by default with a switch in Summary.
 - Pictures: units may have `img` (khImg, thumbnails); none yet. Print is text only.
-- Next: phase 3 dice (to hit, to damage, nerve 2D6, scenario charts; then remove dice: false), phase 4 pictures cropped from the book pages (never in print).
+
+### Dice roller (v1.137, phase 3 of 4)
+- src/kh_dice.js, injected at __KH_DICE_JS__ after ar_dice.js. It reuses arDie, arRollExpr, arD3, arSg, arPl, AR_ICO and the ar-* styles, so keep those when editing Armada dice. renderDice, the diceBody click/change handlers, rollAgain and rollSpecs each have a "kh" branch. State ewp_kh_dice_v1, log ewp_kh_dice_log_v1.
+- Panels: shoot, melee, nerve, magic, tests, scn, quick. Shoot, Melee and Nerve can load a unit from the open (or last open) army through khdLoad, which reads the effective profile (khProfile). "(6 Attacks)" in a weapon replaces the unit's Attacks for shooting.
+- Order of maths: flank or rear multiplier, then half Attacks (rounded down) if more than 6 is needed, then Elite re-rolls, Blast, damage, Vicious re-rolls.
+- Rolls over 80 dice (KHD_MAX3D) show the result at once with no 3D dice.
+- Guesses: a Fearless unit on a double 6 stays Steady; Skirmishers and Individuals have no moving penalty (they have Nimble); natural 6 always damages with negative Piercing or Foulkon; spells and Breath Attack are affected by Foulkon.
+- Checked by simulation: 10 attack set-ups and 5 nerve set-ups match the worked-out odds.
+- Next: phase 4 pictures cropped from the book pages (never in print).

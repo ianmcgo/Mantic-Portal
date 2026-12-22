@@ -767,7 +767,7 @@ const GAMES = {
   dz: {name: "Deadzone", ready: false, rules: true, teams: true},
   ar: {name: "Armada", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
   hf: {name: "Halo: Flashpoint", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
-  kh: {name: "Kings of War: Historical", ready: false, rules: true, wiki: false, dice: false, kh: true}
+  kh: {name: "Kings of War: Historical", ready: false, rules: true, wiki: false, kh: true}
 };
 let game = GAMES[store(true, "ewp.game")] ? store(true, "ewp.game") : "ew";
 
@@ -3463,7 +3463,7 @@ function rollRecon() {
 }
 
 let dlog = [], dlogFor = null;
-const logKey = () => game === "dz" ? "ewp_dz_dice_log_v1" : game === "ar" ? "ewp_ar_dice_log_v1" : "ewp_dice_log_v1";
+const logKey = () => game === "dz" ? "ewp_dz_dice_log_v1" : game === "ar" ? "ewp_ar_dice_log_v1" : game === "kh" ? "ewp_kh_dice_log_v1" : "ewp_dice_log_v1";
 function loadLog() { if (dlogFor === game) return; dlogFor = game; try { dlog = JSON.parse(store(true, logKey()) || "[]"); } catch (e) { dlog = []; } }
 loadLog();
 const saveLog = () => store(false, logKey(), JSON.stringify(dlog.slice(0, 60)));
@@ -3562,6 +3562,7 @@ function doRoll(kind, arg) {
 function rollAgain(kind) {
   if (kind === "sk") return;
   if (kind === "ar") { if (ard.lastRoll) arDo(ard.lastRoll); return; }
+  if (kind === "kh") { if (khd.last) khdDo(khd.last); return; }
   doRoll(kind === "refail" || kind === "re1" ? "d8" : kind === "cmdOne" ? "cmd" : kind === "dzre" ? "dzcmd" : kind);
 }
 
@@ -3638,6 +3639,7 @@ function renderDzDice() {
 function renderDice() {
   if (game === "dz") { renderDzDice(); return; }
   if (game === "ar") { renderArDice(); return; }
+  if (game === "kh") { renderKhDice(); return; }
   const back = t => `<div class="dsec dback"><button class="ibtn" data-view="menu">‹ Back</button><h3 style="margin:0">${t}</h3></div>`;
   let h = "";
   if (dview === "menu") {
@@ -3688,6 +3690,7 @@ $("#diceBody").addEventListener("click", e => {
   const ro = e.target.closest("[data-openrules]");
   if (ro) { e.preventDefault(); const ci = RCH.findIndex(c => c.t.toLowerCase() === ro.dataset.openrules); openRules(ci); return; }
   if (game === "ar" && arDiceClick(e)) return;
+  if (game === "kh" && khDiceClick(e)) return;
   const b = e.target.closest("button,[data-lcr],.lscn");
   if (!b) return;
   if (b.dataset.view) { dview = b.dataset.view; if (dview === "d8") dice.explode = game === "dz"; renderDice(); $("#diceBody").scrollTop = 0; return; }
@@ -3713,6 +3716,7 @@ $("#diceBody").addEventListener("click", e => {
 
 $("#diceBody").addEventListener("change", e => {
   if (game === "ar" && arDiceChange(e)) return;
+  if (game === "kh" && khDiceChange(e)) return;
   if (e.target.id === "dExplode") dice.explode = e.target.checked;
   if (e.target.id === "d3d") dice.anim3d = e.target.checked;
   if (e.target.id === "dsnd") dice.sound = e.target.checked;
@@ -4419,6 +4423,7 @@ function closeRoll3D() {
 function rollSpecs(kind, arg) {
   if (kind === "sk") return arg.build();
   if (kind === "ar") return ard.spec;
+  if (kind === "kh") return khd.spec;
   const d8face = v => R3.geo.d8vals.indexOf(v);
   if (kind === "d8" || kind === "refail") {
     const L = dice.last;
@@ -4648,6 +4653,7 @@ __SKIRMISH_JS__
 const AR_MAPS = __ARMAPS__;
 __ARMADA_PLAY_JS__
 __AR_DICE_JS__
+__KH_DICE_JS__
 $("#btnSkirm").onclick = () => game === "ar" ? apOpen() : skOpen();
 
 load();
