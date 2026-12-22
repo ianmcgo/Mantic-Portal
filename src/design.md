@@ -971,3 +971,21 @@ Armada no longer shows the Epic Warpath roller (D8, Command, Target, EW Scenario
 - kpFlags lists special rules that KP_KNOWN does not hold; the setup screen shows them. No rule in the current lists is flagged. Army-building rules (Conqueror of Persia and so on) have no effect in battle. No unit in the lists has Advanced Deployment, so that set-up step is not built.
 - Guesses where the book is silent: scenarios 7 and 8 use a table at least 72" wide; marker distances are measured centre to centre; Skirmishers count as Individuals for markers and loot; the nearest unit picks up loot when several touch it; the player who placed the first unit redeploys first; Wind Blast stops at the table edge; Pillage! and Loot! games go on when one army is gone, until the last turn.
 - Test on all eight scenarios: 96 AI-against-AI games plus 48 with Vanguard, spell and redeployment armies ran to the end.
+
+## Halo: Flashpoint Play AI (v1.143 on, 4 phases)
+
+Plan: plans/halo-play-ai-plan.md. Files: src/hf_play.js, src/hf_play.css (root `#fp.sk.kp.fp`, prefix fp, state FP, match in FP.g), src/hf_stats.json (injected as `__HFSTATS__` by build.py). Uses play_core.js, the .sk and .kp CSS, and the 3D dice with a new kind `hfc` (Halo Command Dice cube, faces in FP_CF order).
+
+- Engine: one generator, fpMain, re-entered from the plain-data state g (g.phase, g.act), so a save is JSON at any stable point. It yields `ask`, `turn`, `dep`, `wait`, `dice`; fpRun answers for the AI (or both sides with FP.auto) and shows the rest. FP.fast skips waits and dice, FP.nosave stops drawing and saving. fpPump(ms) runs a time slice.
+- Optional rules plug in through `let fp...Hook = null` variables near the function that calls them.
+- AI: fpPlans scores each command of each model with exact dice odds (fpOutcome) plus the value of the cube it ends in (fpPos); fpAIPick takes the best, or a worse one at the g.err rate.
+- Testing: AI against AI with FP.auto + FP.fast + FP.nosave runs a game in about 0.1 s. A model off the arena must respawn if it can; before that rule whole teams stayed away and games never ended.
+- Stats: Mantic has no public stat list. `card` is a published card, `part` partly estimated, `est` estimated. Players can type real numbers in the setup screen (localStorage ewp_hf_stats_v1).
+
+Guesses, where the 2024 rulebook is silent:
+- Buildings are solid, and each model stands on top of its column. Sight is checked with sampled rays between cubes.
+- Climbing over a full wall costs 2 cubes. A model may pass through a full friendly cube but not end there.
+- Suppression Pins whatever the test result. Knockback or scatter into a full cube leaves the model where it is.
+- The second Fast Transition target is chosen after the first shot. Snap Shot cannot use explosives or Blaze Away. Lunge keeps the Friendly Fire penalty. Smash without a number is Smash (1).
+- Hand of Atriox costs a kill in Slayer. ODST and Covenant Special Orders are not published, so ★ does nothing for them.
+- Keywords in FP_NOTUSED have no published text and are flagged on the setup screen and crossed out on cards.

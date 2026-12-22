@@ -136,7 +136,7 @@ function pcDieMats(kind, col) {
   R3.mats.pc = R3.mats.pc || {};
   if (R3.mats.pc[k]) return R3.mats.pc[k];
   const std = tx => new THREE.MeshStandardMaterial({map: tx, roughness: 0.42, metalness: 0.05});
-  const vals = kind === "d10" ? PC_D10V : [1, 2, 3, 4, 5, 6];
+  const vals = kind === "d10" ? PC_D10V : kind === "hfc" ? ["+1", "◆", "▲", "⌖", "⚔", "★"] : [1, 2, 3, 4, 5, 6];
   const cy = kind === "d10" ? 112 : 132, fs = kind === "d10" ? 72 : 120;
   R3.mats.pc[k] = vals.map(v => std(faceCanvas(col[0], col[1], x => {
     x.font = `bold ${fs}px Barlow Condensed, Arial Narrow, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";

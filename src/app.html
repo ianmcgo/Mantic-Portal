@@ -672,6 +672,7 @@ __ARCARD_CSS__
 __SKIRMISH_CSS__
 __ARMADA_PLAY_CSS__
 __KH_PLAY_CSS__
+__HF_PLAY_CSS__
 __AR_DICE_CSS__
 </style>
 </head>
@@ -4085,8 +4086,8 @@ function makeDie(spec) {
     pcDiceAssets();
     mesh = new THREE.Mesh(R3.geo.d10, pcDieMats("d10", spec.col || PC_DCOL.W));
     frames = R3.geo.d10F; rest = R3.geo.d10.userData.rest;
-  } else if (spec.kind === "d6") {
-    mesh = new THREE.Mesh(R3.geo.box, pcDieMats("d6", spec.col || PC_DCOL.W));
+  } else if (spec.kind === "d6" || spec.kind === "hfc") {
+    mesh = new THREE.Mesh(R3.geo.box, pcDieMats(spec.kind, spec.col || PC_DCOL.W));
     frames = R3.geo.boxF; rest = 0.725;
   } else {
     mesh = new THREE.Mesh(R3.geo.box, R3.mats["cmd" + spec.color]);
@@ -4237,8 +4238,8 @@ async function throwWave(specs, label, s) {
     const o = makeDie(sp);
     o.mesh.scale.setScalar(s);
     o.s = s;
-    o.r = (sp.kind === "cmd" || sp.kind === "d6" ? 1.0 : 0.95) * s;
-    o.fh = (sp.kind === "cmd" || sp.kind === "d6" ? 0.86 : 0.74) * s;
+    o.r = (sp.kind === "cmd" || sp.kind === "d6" || sp.kind === "hfc" ? 1.0 : 0.95) * s;
+    o.fh = (sp.kind === "cmd" || sp.kind === "d6" || sp.kind === "hfc" ? 0.86 : 0.74) * s;
     const perRow = Math.max(1, Math.floor((W - 2 * o.r) / (2.3 * o.r))), row = Math.floor(i / perRow), col = i % perRow, inRow = Math.min(perRow, specs.length - row * perRow);
     const x = box.minX + o.r + (W - 2 * o.r) * ((col + 0.5) / inRow);
     o.p = new THREE.Vector3(x, 1.4 * s + (row % 3) * 2.3 * s, Math.min(box.maxZ - o.r, box.maxZ - o.r - (row >= 3 ? (row - 2) * 2.3 * s : 0)));
@@ -4656,7 +4657,8 @@ __ARMADA_PLAY_JS__
 __AR_DICE_JS__
 __KH_DICE_JS__
 __KH_PLAY_JS__
-$("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : skOpen();
+__HF_PLAY_JS__
+$("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "hf" ? fpOpen() : skOpen();
 
 load();
 if (cur) render(); else { cur = newList("asterians"); render(); start(); }
