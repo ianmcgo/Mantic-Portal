@@ -1,0 +1,267 @@
+{
+ "": {
+  "Spearmen": "spearmen",
+  "Heavy Spearmen": "heavy-spearmen",
+  "Warriors": "warriors",
+  "Heavy Warriors": "legion",
+  "Berserkers": "celts",
+  "Levy": "levy",
+  "Pikemen": "pikemen",
+  "Heavy Pikemen": "heavy-pikemen",
+  "Bowmen": "bowmen",
+  "Crossbowmen": "crossbowman",
+  "Slingers": "slingers",
+  "Hand Cannons": "handguns",
+  "Skirmishers": "skirmishers",
+  "Cavalry": "cavalry",
+  "Heavy Cavalry": "knights",
+  "Light Cavalry": "light-cavalry",
+  "Horse Archers": "horse-archers",
+  "Cataphracts": "cataphracts",
+  "War Dogs": "dog",
+  "Chariots": "chariots-british",
+  "Chariot Archers": "chariot-archers",
+  "Heavy Chariots": "chariots-chinese",
+  "War Elephants": "elephant",
+  "Small Bolt Thrower": "bolt-thrower",
+  "Catapult": "stone-thrower",
+  "Mangonel": "stone-thrower",
+  "Trebuchet": "trebuchet",
+  "Cannon": "cannon",
+  "General": "general",
+  "Army Standard Bearer": "standard",
+  "Hero": "hero",
+  "Musician": "carnyx",
+  "Swiss Pikemen": "late-pikes",
+  "Genoese Crossbowmen": "genoese",
+  "Balearic Slingers": "slingers",
+  "Rhodian Slingers": "slingers",
+  "Cretan Archers": "cretans",
+  "Thracian Peltasts": "peltasts",
+  "Numidian Cavalry": "desert-cavalry",
+  "Undead Warriors": "undead",
+  "Huge Warriors": "ogres",
+  "Winged Warriors": "gargoyle",
+  "Evil Sorcerer": "sorcerer",
+  "Wizard": "druid"
+ },
+ "barbarians": {
+  "Fanatics": "fanatics",
+  "Headhunters": "fanatics",
+  "Harii": "horde",
+  "Carnyx Blower": "carnyx",
+  "Boudicca": "boudicca",
+  "Cavalry": "celt-cavalry",
+  "Light Cavalry": "celt-cavalry",
+  "*": "warriors"
+ },
+ "carthaginians": {
+  "Sacred Band of Carthage": "carthage-spears",
+  "North African War Elephants": "elephants",
+  "Hannibal Barca": "elephant",
+  "Spearmen": "carthage-spears",
+  "Light Cavalry": "desert-cavalry",
+  "*": "elephants"
+ },
+ "chinese": {
+  "Chu-Ko-Nu": "chu-ko-nu",
+  "Sun Tzu": "chinese-riders",
+  "Cavalry": "chinese-cavalry",
+  "Heavy Cavalry": "chinese-cavalry",
+  "Chariots": "chariots-chinese",
+  "General": "chinese-riders",
+  "Hero": "chinese-riders",
+  "*": "chinese-cavalry"
+ },
+ "egyptians": {
+  "Chariots": "egypt-chariots",
+  "Chariot Archers": "egypt-chariot-archers",
+  "Mamluks": "saracen-cavalry",
+  "Braves of the King": "egypt-warriors",
+  "Ramesses the Great": "ramesses",
+  "Bowmen": "egypt-archers",
+  "Warriors": "egypt-warriors",
+  "*": "egypt-chariots"
+ },
+ "greeks": {
+  "Sacred Band of Thebes": "thebans",
+  "Tarantine Cavalry": "tarantines",
+  "Epaminondas": "epaminondas",
+  "Spearmen": "hoplites",
+  "General": "epaminondas",
+  "*": "hoplites"
+ },
+ "indian": {
+  "Rajput Warriors": "rajputs",
+  "Super Heavy Chariots": "indian-chariots",
+  "Indian War Elephants Horde": "elephants",
+  "Bowmen": "indian-archers",
+  "Cavalry": "desert-cavalry",
+  "Light Cavalry": "desert-cavalry",
+  "Heavy Chariots": "indian-chariots",
+  "*": "rajputs"
+ },
+ "macedonians": {
+  "Foot Companions": "heavy-pikemen",
+  "Companion Cavalry": "companions",
+  "Silver Shields": "pikemen",
+  "Heavy Cavalry": "companions",
+  "*": "phalanx"
+ },
+ "persians": {
+  "Immortals": "immortals",
+  "Persian Elite Archers": "persian-archers",
+  "Cavalry": "persian-cavalry",
+  "Heavy Cavalry": "persian-cavalry",
+  "*": "immortals"
+ },
+ "romans": {
+  "Triarii": "triarii",
+  "Praetorian Guard": "praetorian",
+  "First Cohort": "first-cohort",
+  "Praetorian Cavalry": "cavalry",
+  "Gaius Julius Caesar": "caesar",
+  "Warriors": "legion-line",
+  "Bowmen": "roman-archers",
+  "General": "caesar",
+  "*": "first-cohort"
+ },
+ "spartans": {
+  "Spartan Royal Guard": "spartans",
+  "Krypteia": "krypteia",
+  "Heavy Spearmen": "spartan-block",
+  "*": "spartans"
+ },
+ "scythians": {
+  "Scythian Foot Archers": "bowmen",
+  "Scythian Horse Archers": "horse-archers",
+  "Cataphracts": "scythian-cataphracts",
+  "Light Cavalry": "steppe-riders",
+  "Cavalry": "steppe-riders",
+  "*": "sarmatians"
+ },
+ "thracians": {
+  "Falxmen": "dacians",
+  "Thracian Light Cavalry": "steppe-riders",
+  "Spartacus": "spartacus",
+  "Warriors": "thracian-line",
+  "*": "thracian-line"
+ },
+ "huns": {
+  "Hunnic Cavalry": "steppe-archer",
+  "Horse Archers": "steppe-archer",
+  "Cavalry": "steppe-line",
+  "*": "steppe-line"
+ },
+ "anglo-saxons": {
+  "Housecarl": "housecarls",
+  "Anglo-Saxon Shieldwall": "axemen",
+  "*": "axemen"
+ },
+ "franks": {
+  "Frankish Spearmen": "frank-spears",
+  "Frankish Lancers": "frank-lancers",
+  "Cavalry": "frank-lancers",
+  "*": "frank-spears"
+ },
+ "normans": {
+  "Norman Knights": "norman-knights",
+  "William the Conqueror": "william",
+  "Crossbowmen": "norman-crossbows",
+  "Heavy Warriors": "norman-infantry",
+  "Spearmen": "norman-infantry",
+  "Heavy Spearmen": "norman-infantry",
+  "Heavy Cavalry": "norman-knights",
+  "Cavalry": "norman-knights",
+  "*": "norman-infantry"
+ },
+ "polish": {
+  "Druzhina": "rus-foot",
+  "Crossbowmen": "polish-shooters",
+  "Hand Cannons": "polish-shooters",
+  "*": "polish-shooters"
+ },
+ "slavs": {
+  "Ancient Slavs": "rus-foot",
+  "Cavalry": "slav-cavalry",
+  "Light Cavalry": "slav-cavalry",
+  "*": "rus"
+ },
+ "vikings": {
+  "Berserkers": "viking-berserkers",
+  "Huscarls": "huscarls",
+  "Warriors": "viking-line",
+  "Heavy Warriors": "viking-line",
+  "*": "huscarls"
+ },
+ "crusaders": {
+  "Knights Templar": "templars",
+  "Heavy Cavalry": "teutonic",
+  "Spearmen": "crusader-foot",
+  "Heavy Spearmen": "crusader-foot",
+  "General": "templar",
+  "Hero": "templar",
+  "*": "templars"
+ },
+ "japanese": {
+  "Samurai": "samurai",
+  "Samurai Cavalry": "samurai-cavalry",
+  "Hand Cannons": "teppo",
+  "General": "samurai-general",
+  "*": "samurai-cavalry"
+ },
+ "mongols": {
+  "Mongol Horse Archers": "mongol-archers",
+  "Mongol Lancers": "mongol-lancers",
+  "Mongol Skirmish Lancers": "mongol-skirmish",
+  "Genghis Khan": "genghis",
+  "*": "mongol-lancers"
+ },
+ "byzantines": {
+  "Varangian Guard": "axemen",
+  "Cavalry": "byzantine-lancers",
+  "Heavy Cavalry": "byzantine-lancers",
+  "Cataphracts": "byzantine-cavalry",
+  "*": "byzantine-cavalry"
+ },
+ "ottomans": {
+  "Janissary Archers": "janissary-archers",
+  "Bombard": "bombard",
+  "Cavalry": "saracen-cavalry",
+  "Light Cavalry": "saracen-cavalry",
+  "Bowmen": "janissary-archers",
+  "*": "saracen-cavalry"
+ },
+ "aztecs": {},
+ "conquistadors": {
+  "Arquebusiers": "handguns",
+  "*": "handguns"
+ },
+ "english": {
+  "Longbowmen": "longbowmen",
+  "Edward the Black Prince": "english-models",
+  "Bowmen": "english-archers",
+  "Heavy Warriors": "men-at-arms",
+  "*": "english-line"
+ },
+ "french": {
+  "Chevaliers": "french-knights",
+  "Pikemen": "french-line",
+  "Heavy Warriors": "pavise",
+  "Heavy Cavalry": "french-knights",
+  "*": "french-knights"
+ },
+ "holy-roman-empire": {
+  "Landsknechts": "landsknechts",
+  "Doppelsoldner": "landsknechts",
+  "Heavy Cavalry": "winter-knights",
+  "*": "landsknechts"
+ },
+ "scottish": {
+  "Highlanders": "highlanders",
+  "Mons Meg": "bombard",
+  "William Wallace": "wallace",
+  "Pikemen": "late-pikes",
+  "*": "highlanders"
+ }
+}
