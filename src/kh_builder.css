@@ -1,0 +1,13 @@
+.dz-stats.kh-stats{grid-template-columns:repeat(6,minmax(0,1fr))}
+.kh-f{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}
+.kh-f b{white-space:nowrap}
+.kh-f select{min-width:0;flex:0 1 auto;max-width:100%}
+.kh-opts{margin:8px 0}
+.kh-opt{display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:14px;cursor:pointer}
+.kh-opt input{margin:2px 0 0;flex:none}
+.kh-opt span{flex:1}
+.kh-opt b{white-space:nowrap;color:var(--muted)}
+.kh-rules{margin-top:8px;font-size:13px}
+.kh-rules summary{cursor:pointer;color:var(--muted);padding:4px 0}
+.kh-rules p{margin:4px 0}
+.kh-tbl td,.kh-tbl th{white-space:nowrap;padding:4px 5px}

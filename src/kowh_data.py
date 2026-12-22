@@ -427,7 +427,7 @@ MYTHIC = [
     U('Wizard', 'Hero (Inf)', '1 5 4+ - 4+ 1 10/12 50', 'Breath Attack (6), Individual',
       [('Lightning Bolt (3)', 25, {'add': 'Lightning Bolt (3)'}), ('Wind Blast (5)', 30, {'add': 'Wind Blast (5)'}),
        ('Heal (2)', 10, {'add': 'Heal (2)'}), ('Bane-chant (2)', 15, {'add': 'Bane-chant (2)'}), WIZ_HORSE,
-       ('Pegasus: Speed 10, Fly, lose Individual, becomes Hero (Large Cav)', 25, {'mount': [10, 'Hero (Large Cav)'], 'add': 'Fly'})]),
+       ('Pegasus: Speed 10, Fly, lose Individual, becomes Hero (Large Cav)', 25, {'mount': [10, 'Hero (Large Cav)'], 'add': 'Fly', 'lose': 'Individual'})]),
     U('Evil Sorcerer', 'Hero (Inf)', '1 5 5+ - 4+ 1 10/12 60', 'Bane-chant (2), Individual, Lifeleech (1)',
       [('Lightning Bolt (3)', 25, {'add': 'Lightning Bolt (3)'}), ('Heal (3)', 15, {'add': 'Heal (3)'}), ('Replace Bane-chant (2) with Heal (3)', 0, {'swap': ['Bane-chant (2)', 'Heal (3)']}), ('Surge (8)', 40, {'add': 'Surge (8)'}), WIZ_HORSE]),
     U('Nightmarish Hero', 'Hero (Inf)', '1 7 3+ - 6+ 8 14/16 220', 'Crushing Strength (2), Individual, Inspiring, Lifeleech (2), Surge (3)',
@@ -471,3 +471,10 @@ SPELLS = [
 
 ALIAS = {'Archers': 'Bowmen', 'Slings': 'Slingers', 'Heavy Knights': 'Heavy Cavalry'}
 HEIGHTS = [('Infantry', 1), ('Large Infantry', 2), ('Cavalry', 2), ('Large Cavalry', 3), ('Monsters', 4), ('War Engines', 1)]
+
+
+def app_data():
+    from kowh_rules import SPECIAL, MYTHIC_SPECIAL
+    return {'sizes': SIZES, 'alias': ALIAS, 'master': MASTER, 'themes': THEMES, 'mercs': MERCS, 'mythic': MYTHIC,
+            'veteran': [dict(zip(('n', 'p', 't', 'w'), v)) for v in VETERAN],
+            'gloss': [[a, c] for a, b, c in SPECIAL + MYTHIC_SPECIAL] + [[a, r + ' range. ' + t] for a, r, t in SPELLS]}
