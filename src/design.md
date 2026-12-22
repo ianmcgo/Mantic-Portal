@@ -945,3 +945,13 @@ Armada no longer shows the Epic Warpath roller (D8, Command, Target, EW Scenario
 - Terrain is random from a seed (kpTerrain): KP_TER gives type and height. Guesses: wood height 4, building 4, hill 2, field and rocky ground 1. Buildings stay out of the middle strip's edge areas so they never fill a set-up area. 5" between pieces.
 - Roll-off, winner picks the edge and places first, then one unit each. The player's side is always drawn at the bottom; the other edge point-mirrors the terrain. kpRestWhy is the shared "may it stand here" check.
 - Guess: slings have a 24" range (the book gives none).
+
+### Phase 2 (v1.140)
+- Turn engine: kpFirst, kpTurn, kpToShoot, kpEndShoot, kpToMelee, kpMeleeNext, kpDoFight, kpRgNext, kpEndTurn, kpOver. The AI does one unit per kpLater step; in simulations (KP.fast) the next step sits in KP.q and kpPump runs it.
+- Movement: an order is a list of legs ({a} pivot, {d} forward or back, {d, side} sideways). kpTo turns a tapped point into legs, kpTry checks them (swept rectangle against terrain, 1" from enemies, table), kpDoOrder carries them out. Friends may be passed through but not stood on.
+- Charges: kpCharge1 returns {t, face, x, y, a, hin, ctr, mv}. kpFit puts one to three chargers side by side on a facing, kpChPath finds the route with one pivot (two for Nimble), kpHindered checks the route. After a fight that does not rout, chargers go back 1" (kpBackOff, kpNudge if there is no room).
+- Shooting: kpShot gives the numbers for one gun and target, kpFire rolls. Damage from shooting is Nerve tested at the end of the phase (kpEndShoot). kpBlockers builds sight and cover blockers from heights.
+- Melee: kpStrike gives the numbers, kpExp the expected damage, kpFight rolls, kpNerve tests.
+- AI: charges first (kpAIChargeVal: chance to rout against the counter-attack), then candidate orders (kpAICands) scored by kpAIPos.
+- Test hooks: KP.auto (AI plays both sides), KP.fast, KP.nosave.
+- Guesses where the book is silent: Rallying does not help the unit that has it; a double 6 leaves a Fearless unit steady; a unit that is within 1" of an enemy already may move if it does not get closer; if there is no room to step back 1" the charged unit is moved back, then the nearest free spot is used; Skirmishers may shoot all round.

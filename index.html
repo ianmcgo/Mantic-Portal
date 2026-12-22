@@ -1220,6 +1220,19 @@ body.sk-on{overflow:hidden}
 .kp .sk-float{max-width:min(520px,calc(100% - 8px))}
 .kp .sk-fwhy{max-width:420px;color:#f3e3b8}
 .kp .sk-lb1{max-height:50%}
+.kp .kp-dock{left:50%;bottom:8px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px)}
+.kp .kp-u.todo .kp-base{stroke:#ffe08a;stroke-width:.13}
+.kp .kp-u.done{opacity:.78}
+.kp .kp-arc{fill:rgba(255,170,80,.07);stroke:rgba(255,180,90,.55);stroke-width:.09;stroke-dasharray:.5 .35;pointer-events:none}
+.kp .kp-arc.ch{fill:rgba(255,235,150,.06);stroke:rgba(255,235,150,.5)}
+.kp .kp-reach{fill:rgba(125,227,143,.1);stroke:rgba(125,227,143,.6);stroke-width:.09;pointer-events:none}
+.kp .kp-way{stroke:#7de38f;stroke-width:.14;stroke-dasharray:.5 .3;pointer-events:none}
+.kp .kp-tgt{fill:rgba(255,215,94,.12);stroke:#ffd75e;stroke-width:.2;stroke-dasharray:.4 .25;pointer-events:none}
+.kp .kp-tgt.on{stroke:#ff8a3d;stroke-dasharray:none}
+.kp .kp-dist{font:700 1.2px var(--head,sans-serif);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:.25;pointer-events:none}
+.kp .kp-fx{stroke:#9fd0ff;stroke-width:.2;stroke-dasharray:.5 .3;pointer-events:none}
+.kp .kp-fx.s1{stroke:#ffb0a6}
+.kp .kp-fx.sh{stroke-dasharray:.2 .3}
 
 .dmenu.ar5{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .dmenu.ar5 .dbig{min-height:70px;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;align-items:center;justify-items:start;column-gap:10px;row-gap:0;padding:10px;text-align:left}
@@ -1301,7 +1314,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.139 · 22 Dec 2026 19:02 UTC</span><br>
+    <span class="ver-foot">v1.140 · 22 Dec 2026 19:11 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1413,7 +1426,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.139 · 22 Dec 2026 19:02 UTC";
+const APP_VERSION = "v1.140 · 22 Dec 2026 19:11 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -14648,9 +14661,10 @@ const KP_TER = {
   bldg: ["Building", "blocking", 4], wall: ["Low wall", "obstacle", 1], hedge: ["Hedge", "obstacle", 1], hill: ["Hill", "hill", 2]
 };
 const KP_UPDATES = [
-  ["v1.139", "Setup, battlefield with terrain, deployment"]
+  ["v1.139", "Setup, battlefield with terrain, deployment"],
+  ["v1.140", "First full game: orders, charges, shooting, melee and Nerve against a basic AI"]
 ];
-const KP_PLANNED = ["Orders, charges, shooting, melee and Nerve: the first full game", "Smarter AI with Easy, Normal and Hard, and a win-rate simulator", "All eight scenarios and the remaining special rules"];
+const KP_PLANNED = ["Smarter AI with Easy, Normal and Hard, and a win-rate simulator", "All eight scenarios and the remaining special rules"];
 const KP = {rq: [], notes: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, place: null};
 try { KP.show = localStorage.getItem(KP_LS + ":dice") !== "0"; } catch (e) {}
 
@@ -14716,6 +14730,7 @@ function kpMk(l, e, side, id) {
   const p = khProfile(l, e), R = p.sp.map(kpClean), lg = /^Large/.test(p.b.type);
   const n = p.r.n || 1, fl = n === 1 ? 1 : lg ? (n >= 12 ? 6 : 3) : KP_FILES[p.r.s], rk = Math.ceil(n / fl), b = kpSize(p);
   const ne = String(p.r.ne).split("/"), at = kpAtt(p.r.att);
+  if (R.includes("Testudo") && !R.some(s => /^Foulkon/.test(s))) R.push("Foulkon (2)");
   return {id, side, nm: p.b.name, sz: p.r.s === "1" ? "" : KH.sizes[p.r.s], type: p.type, hero: /^Hero/.test(p.type), big: /[RHL]/.test(p.r.s), img: p.b.img || "", ally: p.b.src === "a", src: p.b.src, irr: !!p.b.irr, pts: p.pts, n, fl, rk, mw: b[0] / KP_MM, md: b[1] / KP_MM, w: fl * b[0] / KP_MM, d: rk * b[1] / KP_MM, ht: kpHeight(p), sp: parseInt(p.r.sp) || 0, me: parseInt(p.r.me) || 0, de: parseInt(p.r.de), att: at[0], ad6: at[1], wa: ne[0] === "-" ? null : +ne[0], ro: +ne[1], ne: p.r.ne, R, own: (p.b.rules || []).map(r => r[0]), vet: p.vet ? p.vet.n : "", guns: kpGuns(p, R), x: null, y: null, a: side ? 180 : 0, dmg: 0, used: {}};
 }
 
@@ -14952,6 +14967,9 @@ function kpResume() {
   Object.assign(KP, {g: KP.saved, saved: null, view: null, place: null, ord: null, rq: [], notes: [], sel: null});
   const g = KP.g;
   if (g.phase === "deploy") kpDeployNext();
+  else if (g.phase === "melee") kpMeleeNext();
+  else if (g.side === 1 && g.phase === "move") kpAIMove();
+  else if (g.side === 1 && g.phase === "shoot") kpAIShoot();
   else kpRender();
 }
 window.addEventListener("load", () => {
@@ -14989,16 +15007,16 @@ function kpHit(p) {
 function kpDragPick(ev) {
   const pl = KP.place, p = kpPt(ev);
   if (pl && pl.x != null) { const u = kpUnit(pl.id); return apInPoly([p.x, p.y], kpCorners(u, pl.x, pl.y, pl.a)) || Math.hypot(p.x - pl.x, p.y - pl.y) < 1.2 ? u : null; }
-  return null;
+  return kpOrdPick(p);
 }
 function kpDragMove(svg, ev) {
   const D = KP.drag;
   if (!D) return;
   if (!D.moved && Math.hypot(ev.clientX - D.x, ev.clientY - D.y) < 5) return;
-  if (!D.moved) { const p0 = kpPt({clientX: D.x, clientY: D.y}), o = KP.place; D.ox = o.x - p0.x; D.oy = o.y - p0.y; }
+  if (!D.moved) { const p0 = kpPt({clientX: D.x, clientY: D.y}), o = KP.place || KP.ord.r; D.ox = o.x - p0.x; D.oy = o.y - p0.y; }
   D.moved = true; KP.dragT = Date.now();
   const p = kpPt(ev);
-  kpPlaceTap({x: p.x + D.ox, y: p.y + D.oy});
+  if (KP.place) kpPlaceTap({x: p.x + D.ox, y: p.y + D.oy}); else if (KP.ord) kpOrdTap({x: p.x + D.ox, y: p.y + D.oy});
 }
 function kpDragEnd() { if (KP.drag && KP.drag.moved) KP.dragT = Date.now(); KP.drag = null; }
 function kpBoardClick(ev) {
@@ -15007,7 +15025,10 @@ function kpBoardClick(ev) {
   if (KP.menu) { KP.menu = null; kpRender(); return; }
   if (KP.place && g.phase === "deploy") { kpPlaceTap(p); return; }
   const h = kpHit(p);
-  KP.sel = h ? h.id : null;
+  if (KP.ord && KP.ord.o !== "ch" && !(h && h.side === 0 && !h.ord && h.id !== KP.ord.id)) { kpOrdTap(p); return; }
+  if (h) { kpSelect(h.id); return; }
+  if (g.rg) return;
+  KP.sel = null; KP.ord = null;
   kpRender();
 }
 
@@ -15037,13 +15058,55 @@ function kpTerSvg(t) {
   return `<polygon points="${P}" class="kp-${t.k}"/>`;
 }
 const kpTerOrder = {road: 0, hill: 1, field: 2, rock: 3, wall: 4, hedge: 4, bldg: 5, wood: 6};
+function kpUcls(u) {
+  const g = KP.g;
+  if (g.side !== u.side || !["move", "shoot"].includes(g.phase)) return u.ch ? "eng" : "";
+  if (g.phase === "move") return u.ord ? "done" : u.side ? "" : "todo";
+  return u.side ? "" : kpShooters().includes(u) ? "todo" : "done";
+}
+function kpArcSvg(u, r, cls) {
+  const F = apFwd(u.a), R = apRt(u.a), L = kpLead(u), hw = kpEng(u) ? Math.min(u.w / 2, 25 / KP_MM) : u.w / 2, pts = [], g = KP.g;
+  if (kpInd(u)) return `<circle cx="${kpF(L[0])}" cy="${kpF(L[1])}" r="${r}" class="kp-arc ${cls}"/>`;
+  const edge = sg => { const c = [L[0] + R[0] * hw * sg, L[1] + R[1] * hw * sg], v = [F[0] + R[0] * sg, F[1] + R[1] * sg], A = v[0] ** 2 + v[1] ** 2, B = 2 * (v[0] * (c[0] - L[0]) + v[1] * (c[1] - L[1])), C = hw * hw - r * r, t = (-B + Math.sqrt(Math.max(0, B * B - 4 * A * C))) / (2 * A); return [c, [c[0] + v[0] * t, c[1] + v[1] * t]]; };
+  const [cl, el] = edge(-1), [cr, er] = edge(1), a0 = kpDir(el[0] - L[0], el[1] - L[1]), a1 = kpDir(er[0] - L[0], er[1] - L[1]), sp = (a1 - a0 + 360) % 360;
+  pts.push(cl);
+  for (let i = 0; i <= 16; i++) { const V = apFwd(a0 + sp * i / 16); pts.push([L[0] + V[0] * r, L[1] + V[1] * r]); }
+  pts.push(cr);
+  return `<polygon points="${kpPts(pts)}" class="kp-arc ${cls}"/>`;
+}
+function kpUnderSvg() {
+  const g = KP.g, u = KP.sel && kpUnit(KP.sel);
+  if (!u || !kpIn(u) || !["move", "shoot"].includes(g.phase)) return "";
+  let o = "";
+  const O = KP.ord;
+  if (g.phase === "move" && O && O.id === u.id && O.o !== "ch") {
+    const M = kpMax(u, O.o), F = apFwd(u.a), R = apRt(u.a), ln = (x, y) => `<line x1="${kpF(u.x)}" y1="${kpF(u.y)}" x2="${kpF(x)}" y2="${kpF(y)}" class="kp-way"/>`;
+    if (O.o === "adv" || (O.o === "dbl" && kpNimble(u))) { const P = [], w = kpInd(u) ? 180 : 90; for (let i = -18; i <= 18; i++) { const V = apFwd(u.a + w * i / 18); P.push([u.x + V[0] * M, u.y + V[1] * M]); } o += `<polygon points="${kpPts(P)}" class="kp-reach"/>`; }
+    else if (O.o === "dbl") o += ln(u.x + F[0] * M, u.y + F[1] * M);
+    else if (O.o === "back") o += ln(u.x - F[0] * M, u.y - F[1] * M);
+    else if (O.o === "side") o += `<line x1="${kpF(u.x - R[0] * M)}" y1="${kpF(u.y - R[1] * M)}" x2="${kpF(u.x + R[0] * M)}" y2="${kpF(u.y + R[1] * M)}" class="kp-way"/>`;
+  } else if (g.phase === "move" && u.sp && !kpEng(u) && u.me && !u.ord) o += kpArcSvg(u, u.sp * 2, "ch");
+  if (u.guns.length && (g.phase === "shoot" || kpEng(u) || !u.me)) o += kpArcSvg(u, u.guns[0].r, "sh");
+  return o;
+}
+function kpOverSvg() {
+  const g = KP.g, O = KP.ord, o = [], f = KP.fx;
+  if (f && kpUnit(f.id)) o.push(`<line x1="${kpF(f.x)}" y1="${kpF(f.y)}" x2="${kpF(f.to[0])}" y2="${kpF(f.to[1])}" class="kp-fx s${kpUnit(f.id).side}${f.sh ? " sh" : ""}"/>`);
+  if (O && O.o === "ch") { const u = kpUnit(O.id); O.L.forEach(c => { const t = kpUnit(c.t); o.push(`<polygon points="${kpPts(kpCorners(t))}" class="kp-tgt${c.t === O.t ? " on" : ""}"/>`); }); const c = O.L.find(x => x.t === O.t); if (c) o.push(`<line x1="${kpF(u.x)}" y1="${kpF(u.y)}" x2="${kpF(c.x)}" y2="${kpF(c.y)}" class="kp-way"/>` + kpUnitSvg(u, c.x, c.y, c.a, "ghost")); }
+  else if (O && O.r) { const u = kpUnit(O.id), r = O.r, d = O.legs.reduce((s, l) => s + Math.abs(l.d || 0), 0); o.push(kpUnitSvg(u, r.x, r.y, r.a, "ghost" + (r.why ? " bad" : ""))); if (d > 0.05) o.push(`<text x="${kpF(r.x)}" y="${kpF(r.y - kpRad(u) - 0.5)}" class="kp-dist">${d.toFixed(1)}"</text>`); }
+  if (g.phase === "shoot" && !g.side && KP.sel) { const u = kpUnit(KP.sel); if (u && !u.side && kpCanShoot(u)) [...new Set(kpShots(u).map(s => s.v))].forEach(id => o.push(`<polygon points="${kpPts(kpCorners(kpUnit(id)))}" class="kp-tgt"/>`)); }
+  if (g.phase === "melee" && g.rg && !g.side && KP.sel) { const u = kpUnit(KP.sel); if (u && KP.rgA !== u.a) o.push(kpUnitSvg(u, u.x, u.y, KP.rgA, "ghost")); }
+  return o.join("");
+}
 function kpSvg() {
   const g = KP.g, W = g.W, H = g.H, o = [`<defs><radialGradient id="kpGrass" cx="50%" cy="45%" r="80%"><stop offset="0" stop-color="#66793f"/><stop offset="0.7" stop-color="#556835"/><stop offset="1" stop-color="#435229"/></radialGradient><pattern id="kpTuft" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1,1.3 l.15,-.4 l.15,.4 M3.6,3.9 l.15,-.4 l.15,.4 M4.2,1.2 l.1,-.3 M1.6,3.4 l.1,-.3" stroke="rgba(20,30,5,.35)" stroke-width=".07" fill="none"/></pattern><pattern id="kpCrop" width=".8" height=".8" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><path d="M0,.4 H.8" stroke="rgba(90,65,10,.5)" stroke-width=".16"/></pattern></defs>`];
   o.push(`<rect x="-30" y="-10" width="${W + 60}" height="${H + 20}" class="kp-surr"/><rect width="${W}" height="${H}" fill="url(#kpGrass)"/><rect width="${W}" height="${H}" fill="url(#kpTuft)"/>`);
   g.ter.slice().sort((a, b) => kpTerOrder[a.k] - kpTerOrder[b.k]).forEach(t => o.push(kpTerSvg(t)));
   if (["roll", "zone", "deploy"].includes(g.phase)) [0, 1].forEach(s => kpZones(s).forEach(z => o.push(`<rect x="${z[0]}" y="${z[1]}" width="${z[2] - z[0]}" height="${z[3] - z[1]}" class="kp-zone z${s}"/><text x="${(z[0] + z[2]) / 2}" y="${s ? z[1] + 1.8 : z[3] - 0.8}" class="kp-ztxt">${s ? "AI set-up area" : "Your set-up area"}</text>`)));
   o.push(`<line x1="0" y1="${H / 2}" x2="${W}" y2="${H / 2}" class="kp-mid"/>`);
-  g.units.filter(kpIn).forEach(u => o.push(kpUnitSvg(u, u.x, u.y, u.a, "")));
+  o.push(kpUnderSvg());
+  g.units.filter(kpIn).forEach(u => o.push(kpUnitSvg(u, u.x, u.y, u.a, kpUcls(u))));
+  o.push(kpOverSvg());
   const pl = KP.place;
   if (pl && pl.x != null) o.push(kpUnitSvg(kpUnit(pl.id), pl.x, pl.y, pl.a, "ghost" + (pl.why ? " bad" : "")));
   o.push(`<rect width="${W}" height="${H}" class="kp-frame"/>`);
@@ -15061,7 +15124,43 @@ function kpFloatSpec() {
     if (pl.x == null) return {...C, h: kpWhy(`Tap inside your set-up area to place ${esc(kpNm(u))}${u.sz ? ` (${u.sz})` : ""}`)};
     return {x: pl.x, y: pl.y, r: kpRad(u) + 0.3, h: `${pl.why ? kpWhy(esc(pl.why)) : ""}${kpBtn("rot", "↺ 15°", ` data-d="-15"`)}${kpBtn("rot", "↻ 15°", ` data-d="15"`)}${kpBtn("place", `✓ Place ${esc(u.lbl)}`, pl.why ? " disabled" : "", "primary")}`};
   }
-  if (g.phase === "ready") return {...C, h: kpWhy("Both armies are set up. Turns, orders and fighting arrive with the next version.") + kpBtn("newgame", "↺ New game")};
+  if (g.phase === "ready") return {...C, h: kpWhy("Both armies are set up.") + kpBtn("first", "🎲 Roll for the first turn", "", "primary")};
+  if (g.phase === "pick1") return {...C, h: kpWhy("You won the roll. Who takes the first turn?") + kpBtn("go1", "Go first", ` data-v="0"`, "primary") + kpBtn("go1", "Go second", ` data-v="1"`)};
+  if (g.phase === "over") return {...C, h: kpWhy(`<b>Game over.</b> ${esc(g.res.txt)}`) + kpBtn("newgame", "↺ New game") + kpBtn("close", "⏏ Exit")};
+  if (g.side !== 0 || KP.auto) return null;
+  const u = KP.sel && kpUnit(KP.sel), mine = u && u.side === 0 && kpIn(u), at = (x, y) => ({x, y, r: kpRad(u) + 0.4});
+  if (g.phase === "move") {
+    const O = KP.ord;
+    if (mine && O && O.o === "ch") {
+      const c = O.L.find(x => x.t === O.t);
+      if (!O.L.length) return {...at(u.x, u.y), h: kpWhy("No enemy can be charged from here.") + kpBtn("ocancel", "✕ Back")};
+      if (!c) return {...at(u.x, u.y), h: O.L.map(x => { const t = kpUnit(x.t); return kpBtn("cht", `⚔ ${esc(kpNm(t))} <small>${KP_FACE[x.face]}${x.ctr ? ", counter-charge" : ""}${x.hin ? ", hindered" : ""}</small>`, ` data-t="${x.t}"`); }).join("") + kpBtn("ocancel", "✕")};
+      const t = kpUnit(c.t), S = kpStrike(u, t, c, true);
+      return {x: t.x, y: t.y, r: kpRad(t) + 0.4, h: kpWhy(`${c.ctr ? "Counter-charge" : "Charge"} the ${KP_FACE[c.face]} of ${esc(kpNm(t))}${c.hin ? " (hindered, −1 to hit)" : ""}: about ${Math.round(S.avg)} dice, hit on ${S.need}+, damage on ${S.dn > 6 ? "nothing" : S.dn + "+"}.`) + kpBtn("ogo", "⚔ Charge", "", "primary") + (O.L.length > 1 ? kpBtn("cht", "Other target", ` data-t=""`) : "") + kpBtn("ocancel", "✕")};
+    }
+    if (mine && O) {
+      const r = O.r, turn = O.o === "face" || O.o === "adv" || kpNimble(u);
+      return {...at(r.x, r.y), h: `${r.why ? kpWhy(esc(r.why)) : O.o === "face" ? kpWhy("Tap where it should look, or turn it:") : ""}${turn ? kpBtn("orot", "↺", ` data-d="-15" aria-label="Turn left 15 degrees"`) + kpBtn("orot", "↻", ` data-d="15" aria-label="Turn right 15 degrees"`) : ""}${kpBtn("ogo", `✓ ${KP_ON[O.o]}`, r.why ? " disabled" : "", "primary")}${kpBtn("ocancel", "✕")}`};
+    }
+    if (mine && !u.ord) {
+      const L = kpOrders(u), nc = kpCharges(u).length, b = (o, i) => L.includes(o) ? kpBtn("ord", `${i} ${KP_ON[o]}`, ` data-o="${o}"`) : "";
+      return {...at(u.x, u.y), h: `${u.wav ? kpWhy("Wavering: only Halt, Change Facing or Back.") : u.guns.length && u.guns.every(q => q.rel) ? kpWhy("Reload!: it can only shoot if it Halts.") : ""}${nc ? kpBtn("chlist", `⚔ Charge${nc > 1 ? ` (${nc})` : ""}`, "", "primary") : ""}${b("adv", "⬆")}${b("dbl", "⏫")}${b("side", "↔")}${b("back", "⬇")}${b("face", "⟳")}${b("halt", "✋")}`};
+    }
+    const n = g.units.filter(x => x.side === 0 && kpIn(x) && !x.ord).length;
+    return {dock: 1, h: kpWhy(n ? `Move phase: tap a unit to give it an order. ${n} left.` : "Every unit has its order.") + (n ? kpBtn("nextu", "Next unit") : "") + (KP.undo ? kpBtn("undo", "↶ Undo") : "") + kpBtn("endmove", "Shoot phase ▶", "", n ? "" : "primary")};
+  }
+  if (g.phase === "shoot") {
+    if (mine && kpCanShoot(u)) {
+      const S = kpShots(u).sort((p, q) => q.e - p.e);
+      return {...at(u.x, u.y), h: S.length ? S.slice(0, 8).map(s => { const v = kpUnit(s.v); return kpBtn("fire", `🏹 ${esc(kpNm(v))} <small>${u.guns.length > 1 ? esc(u.guns[s.q].n) + ", " : ""}${s.d6 ? "D6+" : ""}${s.n} on ${s.need}+, then ${s.dn > 6 ? "no damage" : s.dn + "+"}${s.cov ? ", cover" : ""}</small>`, ` data-v="${s.v}" data-q="${s.q}"`); }).join("") : kpWhy("No target in range and sight.")};
+    }
+    const n = kpShooters().length;
+    return {dock: 1, h: kpWhy(`Shoot phase: tap a unit to shoot. ${n} can shoot.`) + kpBtn("nexts", "Next shooter") + kpBtn("endshoot", "Test Nerve and end shooting ▶", "", n ? "" : "primary")};
+  }
+  if (g.phase === "melee") {
+    if (g.rg && mine) return {...at(u.x, u.y), h: kpWhy(`The enemy routed. ${esc(kpNm(u))} regroups:`) + kpBtn("rgrot", "↺", ` data-d="-15" aria-label="Turn left"`) + kpBtn("rgrot", "↻", ` data-d="15" aria-label="Turn right"`) + kpBtn("rgface", KP.rgA === u.a ? "✓ Stay" : "✓ Turn", kpRestWhy(u, u.x, u.y, KP.rgA) && KP.rgA !== u.a ? " disabled" : "", "primary") + kpBtn("rgfwd", `⬆ Forward D6"`) + kpBtn("rgback", `⬇ Back D3"`)};
+    return {dock: 1, h: kpWhy("Melee phase: pick the next combat.") + g.fights.map(id => kpBtn("fight", `⚔ ${esc(kpNm(kpUnit(id)))} <small>charged by ${g.units.filter(x => kpIn(x) && x.ch && x.ch.t === id).map(x => esc(x.lbl)).join(", ")}</small>`, ` data-t="${id}"`, "primary")).join("")};
+  }
   return null;
 }
 function kpFloat() {
@@ -15069,6 +15168,7 @@ function kpFloat() {
   if (!board || !svg) return;
   const f = kpFloatSpec(), m = svg.getScreenCTM();
   if (!f || !m) return;
+  if (f.dock) { const e = document.createElement("div"); e.className = "sk-float kp-dock"; e.innerHTML = f.h; board.appendChild(e); return; }
   const br = board.getBoundingClientRect(), d = document.createElement("div");
   d.className = "sk-float";
   d.innerHTML = f.h;
@@ -15121,7 +15221,8 @@ function kpMenuHtml() {
   if (KP.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd">${KP_PLANNED.length ? `<b>Coming next</b><ul>${KP_PLANNED.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}<b>Done</b><ul>${KP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
   return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="kpDice" ${KP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mrules", "📖 Historical rules")}${mi("mupd", "🆕 Updates")}${KP.g && KP.g.phase !== "over" && KP.g.turn ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
-const KP_PH = {roll: "Table edges", zone: "Pick an edge", deploy: "Set-up", ready: "Ready", first: "Who goes first", move: "Move", shoot: "Shoot", melee: "Melee", over: "Game over"};
+const KP_ON = {halt: "Halt", face: "Turn", adv: "Advance", back: "Back", side: "Sidestep", dbl: "Double"};
+const KP_PH = {pick1: "First turn", roll: "Table edges", zone: "Pick an edge", deploy: "Set-up", ready: "Ready", first: "Who goes first", move: "Move", shoot: "Shoot", melee: "Melee", over: "Game over"};
 function kpTurnTxt() {
   const g = KP.g;
   if (g.phase === "deploy") return g.depSide === 0 ? "Your unit to place" : "AI is placing";
@@ -15231,14 +15332,774 @@ function kpClick(ev) {
   if (A[k]) { A[k](); return; }
   kpAct(k, t.dataset);
 }
-function kpAct() {}
-function kpSelect(id) { KP.sel = id; kpRender(); }
+function kpAct(k, d) {
+  const g = KP.g, u = KP.sel && kpUnit(KP.sel);
+  if (!g) return;
+  if (k === "first" && g.phase === "ready") { kpFirst(); return; }
+  if (k === "go1" && g.phase === "pick1") { kpLog(`You take the ${d.v === "0" ? "first" : "second"} turn.`, 0); kpGoFirst(+d.v); return; }
+  if (k === "surryes") { KP.menu = null; if (g.phase !== "over") { clearTimeout(KP.timer); g.gaveUp = true; kpOver("You surrender the battle."); } return; }
+  if (g.side !== 0 || KP.auto) return;
+  if (g.phase === "move") {
+    if (k === "undo" && KP.undo) { g.units = JSON.parse(KP.undo); KP.undo = null; KP.ord = null; g.log.pop(); kpSave(); kpRender(); return; }
+    if (k === "endmove") { kpToShoot(); return; }
+    if (k === "nextu") { const L = g.units.filter(x => x.side === 0 && kpIn(x) && !x.ord), i = L.findIndex(x => x.id === KP.sel); if (L.length) kpSelect(L[(i + 1) % L.length].id); return; }
+    if (!u || u.side || u.ord) return;
+    if (k === "ord") { kpOrdStart(u, d.o); return; }
+    if (k === "chlist") { KP.ord = {id: u.id, o: "ch", L: kpCharges(u), t: null}; if (KP.ord.L.length === 1) KP.ord.t = KP.ord.L[0].t; kpRender(); return; }
+    if (k === "cht" && KP.ord) { KP.ord.t = d.t; kpRender(); return; }
+    if (k === "ocancel") { KP.ord = null; kpRender(); return; }
+    if (k === "orot" && KP.ord) { const O = KP.ord, r = kpTry(u, O.legs, O.o); O.fa = (Math.round(((O.fa != null ? O.fa : r.a) + +d.d) / 15) * 15 + 360) % 360; kpOrdSet(u); kpRender(); return; }
+    if (k === "ogo" && KP.ord) {
+      const O = KP.ord, snap = JSON.stringify(g.units), n = KP.rq.length;
+      if (O.o === "ch") { const c = O.L.find(x => x.t === O.t); if (!c) return; kpDoCharge(u, c); }
+      else if (kpDoOrder(u, O.o, O.legs)) return;
+      KP.undo = KP.rq.length > n || (kpHas(u, "Yellow Bellied") && O.o === "ch") || u.R.some(s => /^Regeneration/.test(s)) ? null : snap;
+      KP.ord = null; KP.fx = null;
+      const nx = g.units.find(x => x.side === 0 && kpIn(x) && !x.ord);
+      KP.sel = null;
+      kpShow(() => { kpSave(); kpRender(); }, kpNm(u), nx ? "" : "All units have orders");
+    }
+    return;
+  }
+  if (g.phase === "shoot") {
+    if (k === "endshoot") { kpEndShoot(); return; }
+    if (k === "nexts") { const L = kpShooters(), i = L.findIndex(x => x.id === KP.sel); if (L.length) kpSelect(L[(i + 1) % L.length].id); return; }
+    if (k === "fire" && u && !u.side && kpCanShoot(u)) {
+      const s = kpShots(u).find(x => x.v === d.v && String(x.q) === d.q);
+      if (!s) return;
+      const v = kpUnit(s.v), b = v.dmg;
+      kpFire(u, s);
+      KP.sel = null;
+      kpShow(() => { kpSave(); if (!kpShooters().length) kpEndShoot(); else kpRender(); }, `${kpNm(v)}: ${v.dmg - b} damage`, `${v.dmg} in total. Nerve is tested at the end of the phase.`);
+    }
+    return;
+  }
+  if (g.phase === "melee") {
+    if (k === "fight" && !g.rg) { kpDoFight(d.t); return; }
+    if (g.rg && u) {
+      if (k === "rgrot") { KP.rgA = (KP.rgA + +d.d + 360) % 360; kpRender(); return; }
+      if (["rgface", "rgfwd", "rgback"].includes(k)) { kpRegroup(u, k === "rgface" ? "face" : k === "rgfwd" ? "fwd" : "back", KP.rgA); g.rg.q = g.rg.q.filter(i => i !== u.id); KP.sel = null; kpShow(kpRgNext, "Regroup", kpNm(u)); }
+    }
+  }
+}
+function kpOrdStart(u, o) {
+  const F = apFwd(u.a), R = apRt(u.a), M = kpMax(u, o);
+  KP.ord = {id: u.id, o, fa: null, px: u.x, py: u.y};
+  if (o === "adv" || o === "dbl") { KP.ord.px += F[0] * M; KP.ord.py += F[1] * M; }
+  if (o === "back") { KP.ord.px -= F[0] * M; KP.ord.py -= F[1] * M; }
+  if (o === "side") { KP.ord.px += R[0] * M; KP.ord.py += R[1] * M; }
+  const O = KP.ord, dx = O.px - u.x, dy = O.py - u.y;
+  for (let k = 20; k >= 0; k--) { O.px = u.x + dx * k / 20; O.py = u.y + dy * k / 20; kpOrdSet(u); if (!O.r.why) break; }
+  kpRender();
+}
+function kpOrdSet(u) { const O = KP.ord; O.legs = kpTo(u, O.o, O.px, O.py, O.fa); const r = kpTry(u, O.legs, O.o); O.r = r; }
+function kpOrdTap(p) { const O = KP.ord, u = kpUnit(O.id); O.px = p.x; O.py = p.y; if (O.o === "face") O.fa = null; kpOrdSet(u); kpRender(); }
+function kpSelect(id) {
+  const g = KP.g, u = kpUnit(id), my = g.side === 0 && !KP.auto;
+  if (g.rg && my) { return; }
+  if (my && u && u.side === 1 && KP.sel) {
+    const s = kpUnit(KP.sel);
+    if (g.phase === "move" && s && s.side === 0 && !s.ord) { const L = kpCharges(s); if (L.some(c => c.t === id)) { KP.ord = {id: s.id, o: "ch", L, t: id}; kpRender(); return; } }
+  }
+  KP.sel = id; KP.ord = null;
+  kpRender();
+}
+function kpOrdPick(p) {
+  const O = KP.ord;
+  if (!O || O.o === "ch" || !O.r) return null;
+  const u = kpUnit(O.id);
+  return apInPoly([p.x, p.y], kpCorners(u, O.r.x, O.r.y, O.r.a)) || Math.hypot(p.x - O.r.x, p.y - O.r.y) < 1.3 ? u : null;
+}
 function kpChange(ev) {
   const t = ev.target, m = {kpP: "p", kpO: "o", kpScn: "scn", kpTer: "ter", kpDif: "dif"};
   if (t.id === "kpFile") { if (t.files && t.files[0]) kpImport(t.files[0]); t.value = ""; return; }
   if (t.id === "kpDice") { KP.show = t.checked; try { localStorage.setItem(KP_LS + ":dice", t.checked ? "1" : "0"); } catch (e) {} return; }
   if (t.id === "kpSimN") { KP.setup.simN = +t.value; return; }
   if (m[t.id]) { KP.setup[m[t.id]] = t.value; kpRender(); }
+}
+
+const kpPl = (n, w) => `${n} ${w === "dice" ? (n === 1 ? "die" : w) : n === 1 ? w : w.endsWith("s") ? w : w + "s"}`;
+const kpFoes = u => KP.g.units.filter(v => v.side !== u.side && kpIn(v));
+const kpPals = u => KP.g.units.filter(v => v !== u && v.side === u.side && kpIn(v));
+const kpAura = (u, rule, r) => !u.ally && kpPals(u).some(v => kpHas(v, rule) && kpDist(u, v) <= r);
+function kpEff(u, r) {
+  if (kpHas(u, r)) return true;
+  if (r === "Brutal") return kpAura(u, "Warrior King", 9);
+  if (r === "Fury") return kpAura(u, "The Lionheart", 9) || kpAura(u, "Battle Prayer", 6);
+  if (r === "Headstrong") return /^Janissary/.test(u.nm) && kpAura(u, "Sultan", 9);
+  if (r === "Elite") return kpEng(u) && kpPals(u).some(v => kpHas(v, "Engineer") && kpDist(u, v) <= 3);
+  return false;
+}
+const kpTC = u => { const n = kpNum(u, "Thunderous Charge"); return n + (kpAura(u, "Freedom!", 6) ? 1 : 0); };
+function kpRally(u) {
+  if (u.ally) return 0;
+  return Math.min(2, kpPals(u).reduce((s, v) => { const n = kpNum(v, "Rallying"); if (n && kpDist(u, v) <= 6) return s + n; return kpHas(v, "Greater Rallying") && kpDist(u, v) <= 9 ? s + 2 : s; }, 0));
+}
+function kpInspired(u) {
+  const dread = KP.g.units.some(v => v.side !== u.side && kpIn(v) && kpHas(v, "Dread") && kpDist(u, v) <= 6);
+  if (dread) return "";
+  const own = u.R.some(s => /^(Very )?Inspiring/.test(s));
+  if (own) return u.nm;
+  const s = kpPals(u).find(v => { if (u.ally !== v.ally && (u.ally || v.ally)) return false; const r = kpHas(v, "Very Inspiring") ? 9 : kpHas(v, "Inspiring") ? 6 : v.R.includes(`Inspiring (${u.nm})`) ? 6 : 0; return r && kpDist(u, v) <= r; });
+  return s ? s.nm : "";
+}
+
+function kpLocal(t, p) { const F = apFwd(t.a), R = apRt(t.a), dx = p[0] - t.x, dy = p[1] - t.y; return [dx * R[0] + dy * R[1], dx * F[0] + dy * F[1]]; }
+function kpFaceOf(t, p) {
+  if (kpHas(t, "Individual")) return "front";
+  const [s, f] = kpLocal(t, p), out = Math.max(0, Math.abs(s) - t.w / 2);
+  if (f - t.d / 2 >= out - 1e-6) return "front";
+  if (-f - t.d / 2 >= out - 1e-6) return "rear";
+  return s > 0 ? "right" : "left";
+}
+const KP_FACE = {front: "front", left: "flank", right: "flank", rear: "rear"};
+function kpInArc(u, p) { const [s, f] = kpLocal(u, p), hw = kpEng(u) ? Math.min(u.w / 2, 25 / KP_MM) : u.w / 2; return f - u.d / 2 >= Math.max(0, Math.abs(s) - hw) - 1e-6; }
+function kpPerim(P, st) {
+  const o = [];
+  P.forEach((a, i) => { const b = P[(i + 1) % P.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / st)); for (let k = 0; k < n; k++) o.push([kpMix(a[0], b[0], k / n), kpMix(a[1], b[1], k / n)]); });
+  return o;
+}
+function kpShare(u, t) {
+  if (Math.hypot(u.x - t.x, u.y - t.y) > kpRad(u) + 12) return 0;
+  let n = 0;
+  const F = apFwd(u.a), R = apRt(u.a);
+  for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const s = i * u.w * 0.2, f = j * u.d * 0.2; if (apInPoly([u.x + R[0] * s + F[0] * f, u.y + R[1] * s + F[1] * f], t.p)) n++; }
+  return n / 25;
+}
+const kpHill = u => KP.g.ter.find(t => t.k === "hill" && kpShare(u, t) > 0.5);
+const kpHt = u => u.ht + (kpHill(u) ? 2 : 0);
+const kpTouch = (u, t) => apPolyD(kpCorners(u), t.p) < 0.05;
+function kpBlockers(u, v, cov) {
+  const g = KP.g, hu = kpHt(u), hv = kpHt(v), H = Math.max(hu, hv), on = kpHill(u), B = [];
+  g.units.forEach(w => {
+    if (w === u || w === v || !kpIn(w) || kpInd(w)) return;
+    const h = kpHt(w);
+    if (cov ? h <= H - 3 || (on && h <= 2) : h < H) return;
+    const P = kpCorners(w);
+    B.push({P, bb: apBB(P)});
+  });
+  g.ter.forEach(t => {
+    const k = kpTk(t), h = KP_TER[t.k][2];
+    if (t.k === "road") return;
+    if (cov) {
+      if (h <= H - 3 || (on && h <= 2)) return;
+      if (kpTouch(u, t) && !kpTouch(v, t)) return;
+      if (t.k === "hill" && (kpHill(v) === t || on === t)) return;
+    } else {
+      if (h < H || k === "obstacle") return;
+      if (k === "difficult" && (kpTouch(u, t) || apOverlap(kpCorners(v), t.p))) return;
+      if (t.k === "hill" && (kpHill(v) === t || on === t)) return;
+    }
+    B.push({P: t.p, bb: t.bb});
+  });
+  return B;
+}
+const kpFree = (a, b, B) => !B.some(o => apSegPoly(a, b, o.P, o.bb));
+function kpSees(u, v, any) {
+  const P = kpCorners(v), L = kpLead(u);
+  let pts = kpPerim(P, 1);
+  if (!any) pts = pts.filter(p => kpInArc(u, p));
+  if (!pts.length) return 0;
+  const B = kpBlockers(u, v);
+  return pts.some(p => kpFree(L, p, B)) ? 1 : 0;
+}
+const kpLD = (u, v) => { const L = kpLead(u), P = kpCorners(v); return apInPoly(L, P) ? 0 : Math.min(...P.map((a, i) => apSegD(L, a, P[(i + 1) % 4]))); };
+function kpCover(u, v) {
+  if (KP.g.ter.some(t => kpTk(t) === "difficult" && kpShare(v, t) >= 0.5)) return true;
+  const L = kpLead(u), f = kpFacing(v, kpFaceOf(v, L)), B = kpBlockers(u, v, 1);
+  if (!B.length) return false;
+  let n = 0;
+  for (let i = 0; i < 9; i++) { const s = f.h * (i - 4) / 4.05; if (!kpFree(L, [f.E[0] + f.T[0] * s + f.n[0] * 0.02, f.E[1] + f.T[1] * s + f.n[1] * 0.02], B)) n++; }
+  return n >= 5;
+}
+function kpFacing(t, face) {
+  const F = apFwd(t.a), R = apRt(t.a), fr = face === "front" || face === "rear";
+  const n = face === "front" ? F : face === "rear" ? [-F[0], -F[1]] : face === "right" ? R : [-R[0], -R[1]], off = fr ? t.d / 2 : t.w / 2;
+  return {n, T: [-n[1], n[0]], E: [t.x + n[0] * off, t.y + n[1] * off], h: fr ? t.w / 2 : t.d / 2, a: kpDir(-n[0], -n[1])};
+}
+
+function kpTry(u, legs, ord) {
+  const g = KP.g, dbl = ord === "dbl", fly = kpFly(u), path = kpHas(u, "Pathfinder");
+  let x = u.x, y = u.y, a = u.a, why = "";
+  const foes = kpFoes(u);
+  for (const l of legs) {
+    if (l.a != null) { a = l.a; continue; }
+    if (Math.abs(l.d) < 0.01) continue;
+    const F = apFwd(a), R = apRt(a), hw = u.w / 2, hd = u.d / 2, V = l.side ? R : F;
+    const nx = x + V[0] * l.d, ny = y + V[1] * l.d;
+    if (!fly && !why) {
+      const S = l.side ? kpRectC((x + nx) / 2, (y + ny) / 2, a, hw + Math.abs(l.d) / 2, hd, hd) : kpRectC(x, y, a, hw, hd + Math.max(0, l.d), hd + Math.max(0, -l.d)), sb = apBB(S);
+      if (kpOff(S)) why = "Leaves the table";
+      for (const t of g.ter) {
+        if (why) break;
+        if (t.bb[0] > sb[2] || t.bb[2] < sb[0] || t.bb[1] > sb[3] || t.bb[3] < sb[1]) continue;
+        const k = kpTk(t), stop = k === "blocking" || (k === "obstacle" && (dbl || kpEng(u))) || (k === "difficult" && dbl && !path);
+        if (stop && apOverlap(S, t.p, -0.01)) why = `${KP_TER[t.k][0]} in the way`;
+      }
+      for (const v of foes) {
+        if (why) break;
+        if (Math.hypot(v.x - (x + nx) / 2, v.y - (y + ny) / 2) > kpRad(v) + kpRad(u) + Math.abs(l.d) / 2 + 1.1) continue;
+        const Q = kpCorners(v), d = apPolyD(S, Q);
+        if (d < 0.985) { const d0 = apPolyD(kpCorners(u, x, y, a), Q), d1 = apPolyD(kpCorners(u, nx, ny, a), Q); if (d < 0.01 || d1 < d0 - 0.01) why = `Too close to ${v.nm}`; }
+      }
+    }
+    x = nx; y = ny;
+  }
+  return {x, y, a, why: why || (ord === "halt" ? "" : kpRestWhy(u, x, y, a)), legs};
+}
+const kpMax = (u, o) => o === "dbl" ? u.sp * 2 : o === "adv" ? u.sp : u.sp / 2;
+function kpTo(u, o, px, py, fa) {
+  const M = kpMax(u, o), nim = kpNimble(u), ind = kpInd(u), dx = px - u.x, dy = py - u.y, D = Math.hypot(dx, dy);
+  const lim = (a, b, m) => { const r = kpNorm(a - b); return (b + Math.max(-m, Math.min(m, r)) + 360) % 360; };
+  if (o === "face") return [{a: fa != null ? fa : D > 0.3 ? kpDir(dx, dy) : u.a}];
+  if (o === "halt") return [];
+  if (o === "adv" || o === "dbl") {
+    const turn = o === "adv" || nim, F0 = apFwd(u.a), R0 = apRt(u.a), f = dx * F0[0] + dy * F0[1], r = dx * R0[0] + dy * R0[1];
+    if (!turn) return [{d: Math.max(0, Math.min(M, f))}];
+    let dir = D < 0.05 ? u.a : lim(kpDir(dx, dy), u.a, ind ? 180 : 90);
+    if (Math.abs(kpNorm(dir - u.a)) < 2) dir = u.a;
+    const go = Math.max(0, Math.min(M, D * Math.max(0, Math.cos(kpNorm(kpDir(dx, dy) - dir) * Math.PI / 180))));
+    if (fa == null) return [{a: dir}, {d: go}];
+    if (nim && (o === "adv" || ind)) return [{a: dir}, {d: go}, {a: lim(fa, dir, ind ? 180 : 90)}];
+    const f1 = lim(fa, u.a, 90), rel = kpNorm(f1 - u.a) * Math.PI / 180;
+    if (Math.abs(Math.sin(rel)) < 0.02) return [{a: f1}, {d: Math.max(0, Math.min(M, f))}];
+    let d2 = Math.max(0, r / Math.sin(rel)), d1 = Math.max(0, f - d2 * Math.cos(rel));
+    if (d1 + d2 > M) { const k = M / (d1 + d2); d1 *= k; d2 *= k; }
+    return [{d: d1}, {a: f1}, {d: d2}];
+  }
+  const base = ind && fa != null ? fa : u.a, F = apFwd(base), R = apRt(base), end = nim && fa != null && !ind ? [{a: lim(fa, u.a, 90)}] : [], pre = ind ? [{a: base}] : [];
+  if (o === "back") return pre.concat([{d: -Math.max(0, Math.min(M, -(dx * F[0] + dy * F[1])))}], end);
+  return pre.concat([{d: Math.max(-M, Math.min(M, dx * R[0] + dy * R[1])), side: 1}], end);
+}
+function kpOrders(u) {
+  if (u.ord || !kpIn(u)) return [];
+  const o = ["halt", "face"];
+  if (u.sp) { if (!u.wav) o.push("adv", "side"); o.push("back"); if (!u.wav && !kpEng(u) && !kpHas(u, "Shambling")) o.push("dbl"); }
+  return o;
+}
+
+function kpChRest(u, x, y, a, t, ign) {
+  const P = kpCorners(u, x, y, a);
+  if (kpOff(P)) return false;
+  if (KP.g.ter.some(q => kpTk(q) === "blocking" && apOverlap(P, q.p, -0.02))) return false;
+  return !KP.g.units.some(v => v !== u && v !== t && kpIn(v) && !ign.includes(v) && Math.hypot(v.x - x, v.y - y) < kpRad(v) + kpRad(u) && apOverlap(P, kpCorners(v), -0.03));
+}
+function kpFit(u, t, face) {
+  const fc = kpFacing(t, face), co = KP.g.units.filter(v => v !== u && kpIn(v) && v.ch && v.ch.t === t.id && v.ch.face === face);
+  if (co.length > 2) return null;
+  const lat = v => { const s = v === u ? [u.x, u.y] : v.ch.from; return (s[0] - fc.E[0]) * fc.T[0] + (s[1] - fc.E[1]) * fc.T[1]; };
+  const it = co.concat([u]).sort((p, q) => lat(p) - lat(q)), min = 0.35, G = 0.03;
+  if (it.length === 3 && it[1].w > fc.h * 2 - min * 2) return null;
+  const top = it.length === 1 ? fc.h + it[0].w / 2 - min : it.length === 2 ? fc.h - min : fc.h - it[1].w / 2 - min;
+  for (let s = 0; s <= top + 1e-6; s += 0.25) for (const sg of s ? [1, -1] : [1]) {
+    const o = s * sg, c = it.length === 1 ? [o] : it.length === 2 ? [o - it[0].w / 2 - G, o + it[1].w / 2 + G] : [o - it[1].w / 2 - it[0].w / 2 - G, o, o + it[1].w / 2 + it[2].w / 2 + G];
+    const L = it.map((v, i) => ({u: v, x: fc.E[0] + fc.T[0] * c[i] + fc.n[0] * (v.d / 2 + 0.02), y: fc.E[1] + fc.T[1] * c[i] + fc.n[1] * (v.d / 2 + 0.02), a: fc.a}));
+    if (L.every(p => kpChRest(p.u, p.x, p.y, p.a, t, it))) return L;
+  }
+  return null;
+}
+function kpChPath(u, F, t, ctr) {
+  const g = KP.g, max = u.sp * 2, hw = u.w / 2, hd = u.d / 2, fly = kpFly(u), ind = kpInd(u), Q = kpCorners(t);
+  const near = v => Math.hypot(v.x - u.x, v.y - u.y) < max + 6 + kpRad(v) + kpRad(u);
+  const B = fly ? [] : g.units.filter(v => v !== u && v !== t && kpIn(v) && near(v) && !(v.ch && v.ch.t === t.id)).map(v => kpCorners(v)).concat(g.ter.filter(q => kpTk(q) === "blocking").map(q => q.p));
+  const swp = (x, y, a, d) => kpRectC(x, y, a, hw - 0.02, hd + d, hd - 0.02), clear = S => !B.some(b => apOverlap(S, b, -0.02));
+  const st = [{x: u.x, y: u.y, a: u.a, l: 0, S: []}];
+  const ext = (a, stp) => { for (let d = stp; d <= max; d += stp) { const S = swp(u.x, u.y, a, d); if (!clear(S)) break; const V = apFwd(a); st.push({x: u.x + V[0] * d, y: u.y + V[1] * d, a, l: d, S: [S]}); } };
+  if (!ctr) { ext(u.a, 1.5); if (kpNimble(u)) [30, -30, 60, -60, 90, -90].forEach(r => ext(u.a + r, 3)); }
+  let best = null;
+  st.forEach(s => {
+    const D = Math.hypot(F.x - s.x, F.y - s.y);
+    if (best && s.l + D * 0.5 >= best.l) return;
+    const dir = D < 0.2 ? F.a : kpDir(F.x - s.x, F.y - s.y);
+    if (!ctr && !ind && !fly && Math.abs(kpNorm(dir - s.a)) > 90.5) return;
+    let L = 0;
+    const V = apFwd(dir);
+    while (L < D && !apOverlap(kpCorners(u, s.x + V[0] * L, s.y + V[1] * L, dir), Q)) L += 0.4;
+    L = Math.max(0, Math.min(D, L) - 0.2);
+    const S = swp(s.x, s.y, dir, L);
+    if (!clear(S)) return;
+    if (!best || s.l + L < best.l) best = {l: s.l + L, S: s.S.concat([S])};
+  });
+  return best;
+}
+function kpHindered(u, F, S) {
+  if (kpHas(u, "Strider")) return false;
+  const P = kpCorners(u, F.x, F.y, F.a), all = kpFly(u) ? [P] : S.concat([P]), path = kpHas(u, "Pathfinder"), on = kpHill(u);
+  return KP.g.ter.some(t => { const k = kpTk(t); if (k === "blocking" || k === "road") return false; if (path && k !== "obstacle") return false; if (t === on) return false; return all.some(q => apOverlap(q, t.p, -0.02)); });
+}
+function kpCharge1(u, t) {
+  if (!u.sp || kpEng(u) || u.ord || !u.me) return null;
+  const ctr = (u.chBy || []).includes(t.id);
+  if (u.wav && !(ctr && kpEff(u, "Fury"))) return null;
+  if (Math.hypot(u.x - t.x, u.y - t.y) > u.sp * 2 + kpRad(u) + kpRad(t)) return null;
+  const a0 = u.a, ta = t.a, ind = kpInd(u);
+  if (ind || ctr) u.a = kpDir(t.x - u.x, t.y - u.y);
+  let r = null;
+  if (kpLD(u, t) <= u.sp * 2 + 0.001 && (ctr || kpSees(u, t))) {
+    const L = kpLead(u), turned = kpHas(t, "Individual");
+    if (turned && !KP.g.units.some(v => v.ch && v.ch.t === t.id && kpIn(v))) t.a = kpDir(u.x - t.x, u.y - t.y);
+    const face = ctr ? "front" : kpFaceOf(t, L), fit = kpFit(u, t, face);
+    if (fit) {
+      const F = fit.find(q => q.u === u);
+      if (!ind) u.a = a0;
+      const p = kpChPath(u, F, t, ctr);
+      if (p) r = {t: t.id, face, x: F.x, y: F.y, a: F.a, ta: t.a, hin: !ctr && kpHindered(u, F, p.S), ctr, mv: fit.filter(q => q.u !== u).map(q => [q.u.id, q.x, q.y]), l: p.l};
+    }
+  }
+  u.a = a0; t.a = ta;
+  return r;
+}
+const kpCharges = u => kpFoes(u).map(t => kpCharge1(u, t)).filter(Boolean);
+
+function kpDoOrder(u, o, legs) {
+  const r = kpTry(u, legs, o);
+  if (r.why) return r.why;
+  KP.fx = {id: u.id, x: u.x, y: u.y, to: [r.x, r.y]};
+  kpRegen(u);
+  Object.assign(u, {x: r.x, y: r.y, a: (r.a % 360 + 360) % 360, ord: o});
+  const d = legs.reduce((s, l) => s + Math.abs(l.d || 0), 0);
+  kpLog(`${kpNm(u)}: ${({halt: "Halt", face: "Change Facing", adv: "Advance", back: "Back", side: "Sidestep", dbl: "At the Double"})[o]}${d > 0.05 ? ` ${d.toFixed(1)}"` : ""}.`, u.side);
+  return "";
+}
+function kpRegen(u) {
+  const s = u.R.map(x => x.match(/^Regeneration \((\d)\+\)$/)).find(Boolean);
+  if (!s || !u.dmg) return;
+  const D = Array.from({length: u.dmg}, () => kpRoll(6)), n = D.filter(v => v >= +s[1]).length;
+  kpQ(`${kpNm(u)} regenerates on ${s[1]}+`, D.map(v => pcDie("d6", v, u.side ? "A" : "S", v >= +s[1])));
+  u.dmg -= n;
+  kpLog(`${kpNm(u)} regenerates ${n} damage.`, u.side);
+}
+function kpDoCharge(u, c) {
+  const t = kpUnit(c.t);
+  if (kpHas(u, "Yellow Bellied") && c.face === "front" && !c.ctr && !kpInd(t) && !kpEng(t)) {
+    const r = kpRoll(6);
+    kpQ(`${kpNm(u)}, Yellow Bellied: a 1 stops the charge`, [pcDie("d6", r, u.side ? "A" : "S", r > 1)]);
+    if (r === 1) { u.ord = "halt"; kpLog(`${kpNm(u)} loses its nerve and Halts instead of charging.`, u.side); return; }
+  }
+  kpRegen(u);
+  KP.fx = {id: u.id, x: u.x, y: u.y, to: [c.x, c.y]};
+  t.a = c.ta;
+  u.ch = {t: t.id, face: c.face, hin: c.hin, from: [u.x, u.y]};
+  Object.assign(u, {x: c.x, y: c.y, a: c.a, ord: "ch"});
+  c.mv.forEach(([id, x, y]) => Object.assign(kpUnit(id), {x, y}));
+  t.chBy = (t.chBy || []).concat(u.id);
+  kpLog(`${kpNm(u)} ${c.ctr ? "counter-charges" : "charges"} ${kpNm(t)} in the ${KP_FACE[c.face]}${c.hin ? " (hindered)" : ""}.`, u.side);
+}
+
+const kpNeedDmg = (de, plus, nat6) => { const n = de - plus; return n > 6 ? (nat6 ? 6 : 9) : Math.max(2, n); };
+const kpHitNeed = n => ({need: Math.min(6, Math.max(2, n)), half: n > 6});
+const kpBlastAvg = b => { if (!b) return 1; const m = b.match(/^D(\d)(?:\+(\d))?$/); return (m[1] === "3" ? 2 : 3.5) + +(m[2] || 0); };
+function kpBlast(b) { const m = b.match(/^D(\d)(?:\+(\d))?$/), r = kpRoll(6); return [r, (m[1] === "3" ? Math.ceil(r / 2) : r) + +(m[2] || 0)]; }
+function kpRollHits(who, S, col) {
+  const H = [];
+  for (let i = 0; i < S.n; i++) H.push(kpRoll(6));
+  let ok = H.filter(v => v >= S.need).length;
+  if (S.n) kpQ(`${who}: hit on ${S.need}+`, H.map(v => pcDie("d6", v, col, v >= S.need)));
+  const rr = S.el ? H.filter(v => v === 1).length : S.r1 && ok < H.length ? 1 : 0;
+  if (rr) { const R = Array.from({length: rr}, () => kpRoll(6)); kpQ(`${who}: ${S.el ? "Elite re-rolls 1s" : "one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.need))); ok += R.filter(v => v >= S.need).length; }
+  let hits = ok;
+  if (S.bl && ok) { const B = Array.from({length: ok}, () => kpBlast(S.bl)); hits = B.reduce((s, b) => s + b[1], 0); kpQ(`${who}: Blast (${S.bl}), ${hits} hits`, B.map(b => pcDie("d6", b[0], "W"))); }
+  if (!hits || S.dn > 6) return {hits, dmg: 0};
+  const D = Array.from({length: hits}, () => kpRoll(6));
+  let dmg = D.filter(v => v >= S.dn).length;
+  kpQ(`${who}: ${kpPl(hits, "hit")}, damage on ${S.dn}+`, D.map(v => pcDie("d6", v, col, v >= S.dn)));
+  const vr = S.vi ? D.filter(v => v === 1).length : S.d1 && dmg < hits ? 1 : 0;
+  if (vr) { const R = Array.from({length: vr}, () => kpRoll(6)); kpQ(`${who}: ${S.vi ? "Vicious re-rolls 1s" : "one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.dn))); dmg += R.filter(v => v >= S.dn).length; }
+  return {hits, dmg};
+}
+function kpExp(S) {
+  let ph = (7 - S.need) / 6, pd = S.dn > 6 ? 0 : (7 - S.dn) / 6;
+  const n = S.avg != null ? S.avg : S.n;
+  let h = n * (ph + (S.el ? ph / 6 : 0)) + (S.r1 ? ph * 0.9 : 0);
+  h *= kpBlastAvg(S.bl);
+  return h * (pd + (S.vi ? pd / 6 : 0));
+}
+
+const kpBusy = u => !!u.ch || KP.g.units.some(v => v.ch && v.ch.t === u.id && kpIn(v));
+function kpCanShoot(u) { return kpIn(u) && u.guns.length && !u.shot && !u.dis && !u.wav && !kpBusy(u) && (u.ord !== "dbl" || u.vet === "Parthian Shot"); }
+function kpShot(u, q, v, ord) {
+  const o = ord === undefined ? u.ord : ord, par = u.vet === "Parthian Shot", still = !o || o === "halt" || (par && o === "adv");
+  if (q.once && u.used[q.n]) return null;
+  if (q.rel && !still) return null;
+  if (o === "dbl" && !par) return null;
+  const a0 = u.a;
+  if (kpInd(u)) u.a = kpDir(v.x - u.x, v.y - u.y);
+  let r = null;
+  const d = kpLD(u, v);
+  if (d <= q.r + 0.001 && !(q.ind && d <= 12) && kpSees(u, v)) {
+    const cov = !q.fix && !q.ind && kpCover(u, v), big = kpHas(v, "Big Shield") && kpInArc(v, kpLead(u));
+    let m = 0;
+    if (!q.fix) { if (!still && !q.nomv && !kpNimble(u)) m--; if (cov) m--; if (kpInd(v)) m--; if (kpHas(v, "Stealthy")) m--; }
+    const h = kpHitNeed(q.ra - m), fk = kpNum(v, "Foulkon"), dn = kpNeedDmg(big ? 6 : v.de, q.pi + (u.bane ? 1 : 0) - fk, q.pi < 0 || fk > 0);
+    r = {d, cov, need: h.need, half: h.half, dn, el: q.el || kpEff(u, "Elite"), vi: q.vi, bl: q.bl, n: h.half ? Math.floor(q.n1 / 2) : q.n1, d6: q.d6, avg: (q.n1 + (q.d6 ? 3.5 : 0)) * (h.half ? 0.5 : 1), v: v.id};
+  }
+  u.a = a0;
+  return r;
+}
+function kpShots(u, ord) {
+  const out = [];
+  kpFoes(u).filter(v => !kpBusy(v)).forEach(v => u.guns.forEach((q, i) => { if (q.sp) return; const s = kpShot(u, q, v, ord); if (s) out.push(Object.assign(s, {q: i, e: kpExp(s)})); }));
+  return out;
+}
+function kpFire(u, s) {
+  const g = KP.g, q = u.guns[s.q], v = kpUnit(s.v), col = u.side ? "A" : "S";
+  if (kpInd(u)) { const a = kpDir(v.x - u.x, v.y - u.y); if (!kpRestWhy(u, u.x, u.y, a)) u.a = a; }
+  let n = q.n1;
+  if (q.d6) { const r = kpRoll(6); n += r; kpQ(`${kpNm(u)}: D6 extra attacks`, [pcDie("d6", r, "W")]); }
+  if (s.half) n = Math.floor(n / 2);
+  const r = kpRollHits(kpNm(u), Object.assign({}, s, {n}), col);
+  u.shot = true;
+  if (!u.ord) u.ord = "halt";
+  if (q.once) u.used[q.n] = 1;
+  v.dmg += r.dmg;
+  g.shotAt = g.shotAt || {};
+  if (r.dmg) { const e = g.shotAt[v.id] = g.shotAt[v.id] || {dev: 0, n: 0}; e.n += r.dmg; if (q.dev) e.dev = 1; }
+  kpLog(`${kpNm(u)} shoots ${kpNm(v)} with ${q.n.toLowerCase()} at ${s.d.toFixed(1)}": ${kpPl(n, "dice")} on ${s.need}+${s.cov ? " (cover)" : ""}, ${kpPl(r.hits, "hit")}, ${r.dmg} damage.`, u.side);
+}
+
+function kpNerveMod(v, by, melee, dev) {
+  let m = 0;
+  if (melee && by.some(u => kpEff(u, "Brutal"))) m++;
+  if (dev) m++;
+  if (v.vet === "Hardy Veteran") m--;
+  if (KP.g.units.some(u => u.side !== v.side && kpIn(u) && kpHas(u, "Carnyx Horn") && kpDist(u, v) <= 9)) m++;
+  return m;
+}
+function kpNerve(v, by, melee, dev) {
+  const m = kpNerveMod(v, by, melee, dev), ral = kpRally(v), ro = v.ro + ral, wa = v.wa == null ? null : v.wa + ral, col = v.side ? "S" : "A";
+  const one = lab => {
+    const a = kpRoll(6), b = kpRoll(6), t = a + b + v.dmg + m;
+    let r = t >= ro ? 2 : wa != null && t >= wa ? 1 : 0;
+    if (a + b === 12 && r < 1 && wa != null) r = 1;
+    if (a + b === 2) r = 0;
+    const need = Math.max(3, ro - v.dmg - m);
+    kpQ(`${lab}: ${need > 12 ? "cannot rout" : `routs on ${need}+`}, ${["Steady", "Wavering", "Routed"][r]}`, [pcDie("d6", a, col), pcDie("d6", b, col)]);
+    kpLog(`${lab}: 2D6 ${a + b} + ${v.dmg} damage${m ? ` ${m > 0 ? "+" : "−"} ${Math.abs(m)}` : ""} = ${t} against ${wa == null ? "-" : wa}/${ro}: ${["Steady", "Wavering", "Rout"][r]}.`, v.side);
+    return r;
+  };
+  let r = one(`Nerve test, ${kpNm(v)}`);
+  const ins = r === 2 && (v.vet === "Revered Standard" ? "Revered Standard" : kpInspired(v));
+  if (ins) r = one(`Re-roll (${ins === "Revered Standard" ? ins : "Inspiring, " + ins}), ${kpNm(v)}`);
+  if (r === 2) { kpRout(v); kpNote(`${kpNm(v)} routed`, v.side, "💀"); }
+  else if (r === 1) { v.wav = true; v.dis = true; kpNote(`${kpNm(v)} wavers`, v.side, "〰"); }
+  else if (kpHas(v, "Iron Resolve") && v.dmg) { v.dmg--; kpLog(`${kpNm(v)} regains 1 damage (Iron Resolve).`, v.side); }
+  return r;
+}
+function kpRout(v) {
+  v.dead = true; v.deadT = KP.g.turn;
+  kpScoreNow();
+}
+function kpScoreNow() { const s = kpScore(); KP.g.vp = s.pts; }
+function kpKilled() { const o = [0, 0]; KP.g.units.forEach(u => { if (u.dead && !u.nodep) o[1 - u.side] += u.pts; }); return o; }
+function kpScore() {
+  const g = KP.g, pts = kpKilled(), m = g.size / 10, d = pts[0] - pts[1];
+  const w = g.gaveUp ? 1 : Math.abs(d) >= m ? (d > 0 ? 0 : 1) : -1;
+  return {pts, w, txt: g.gaveUp ? "You surrendered, the AI wins." : `${w < 0 ? "A draw" : w ? "The AI wins" : "You win"}: ${pts[0]} to ${pts[1]} points (a win needs ${m} more).`};
+}
+
+function kpStrike(u, t, c, alone) {
+  const ind = kpInd(u) || kpInd(t), f = kpEng(t) ? 3 : ind ? 1 : c.face === "rear" ? 3 : c.face === "front" ? 1 : 2, fr = c.face === "front";
+  const k = f * (kpHas(u, "Valhalla!") && alone && t.big ? 2 : 1);
+  let m = 0;
+  if (c.hin) m--;
+  if (fr && kpHas(t, "Ensnare") && !kpHas(u, "Zweihander")) m--;
+  if (u.vet === "Rondel Dagger" && kpInd(t)) m++;
+  const h = kpHitNeed(u.me - m);
+  const cs = kpNum(u, "Crushing Strength") + (u.R.includes("Crushing Strength (1) vs Cavalry") && /Cav/.test(t.type) ? 1 : 0) + (u.bane ? 1 : 0);
+  const tc = u.dis || c.hin || (fr && kpHas(t, "Phalanx")) ? 0 : kpTC(u);
+  return {need: h.need, half: h.half, dn: kpNeedDmg(fr && kpHas(t, "Big Shield") ? 6 : t.de, cs + tc), el: kpHas(u, "Elite"), vi: kpHas(u, "Vicious"), r1: u.vet === "Damascus Steel Blade", d1: u.vet === "Massive Warhammer", k, avg: (u.att + (u.ad6 ? 3.5 : 0)) * k * (h.half ? 0.5 : 1)};
+}
+function kpFight(tid) {
+  const g = KP.g, t = kpUnit(tid), L = g.units.filter(u => kpIn(u) && u.ch && u.ch.t === tid);
+  let tot = 0;
+  L.forEach(u => {
+    const S = kpStrike(u, t, u.ch, L.length === 1), col = u.side ? "A" : "S";
+    let n = u.att;
+    if (u.ad6) { const r = kpRoll(6); n += r; kpQ(`${kpNm(u)}: D6 extra attacks`, [pcDie("d6", r, "W")]); }
+    n *= S.k;
+    if (S.half) n = Math.floor(n / 2);
+    const r = kpRollHits(kpNm(u), Object.assign(S, {n}), col);
+    tot += r.dmg;
+    const ll = Math.min(kpNum(u, "Lifeleech"), r.dmg, u.dmg);
+    if (ll) u.dmg -= ll;
+    kpLog(`${kpNm(u)} strikes the ${KP_FACE[u.ch.face]} of ${kpNm(t)}: ${kpPl(n, "dice")} on ${S.need}+, ${kpPl(r.hits, "hit")}, ${r.dmg} damage${ll ? `, regains ${ll} (Lifeleech)` : ""}.`, u.side);
+  });
+  t.dmg += tot;
+  let r = 0;
+  if (tot) { t.dis = true; r = kpNerve(t, L, true); }
+  g.fights = g.fights.filter(x => x !== tid);
+  if (r === 2) { g.rg = {q: L.map(u => u.id), ind: kpHas(t, "Individual"), t: tid}; L.forEach(u => { u.ch = null; }); }
+  else L.forEach(u => { const from = [u.x, u.y]; u.ch = null; kpBackOff(u, t, from); });
+  return r;
+}
+function kpBackOff(u, t) {
+  const F = apFwd(u.a), x = u.x - F[0] * 0.98, y = u.y - F[1] * 0.98;
+  if (!kpRestWhy(u, x, y, u.a)) { u.x = x; u.y = y; return; }
+  const tx = t.x + F[0] * 0.98, ty = t.y + F[1] * 0.98;
+  if (!KP.g.units.some(v => v.ch && v.ch.t === t.id && kpIn(v))) { const ox = t.x, oy = t.y; t.x = tx; t.y = ty; if (!kpRestWhy(t, tx, ty, t.a) && !kpRestWhy(u, u.x, u.y, u.a)) return; t.x = ox; t.y = oy; }
+  kpNudge(u);
+}
+function kpNudge(u) {
+  if (!kpRestWhy(u, u.x, u.y, u.a)) return true;
+  for (let r = 0.25; r <= 9; r += 0.25) for (let i = 0; i < 24; i++) {
+    const t = (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 15 + u.a + 180, V = apFwd(t), x = u.x + V[0] * r, y = u.y + V[1] * r;
+    if (!kpRestWhy(u, x, y, u.a)) { u.x = x; u.y = y; return true; }
+  }
+  return false;
+}
+function kpRegroup(u, how, arg) {
+  const g = KP.g, col = u.side ? "A" : "S";
+  if (how === "face") { u.a = arg; kpNudge(u); kpLog(`${kpNm(u)} regroups and ${arg === u.a0 ? "holds" : "turns"}.`, u.side); return null; }
+  const r = kpRoll(6), d = how === "fwd" ? r : Math.ceil(r / 2), F = apFwd(u.a), s = how === "fwd" ? 1 : -1;
+  kpQ(`${kpNm(u)} regroups ${how === "fwd" ? "forward D6" : "back D3"}: ${d}"`, [pcDie("d6", r, col)]);
+  kpLog(`${kpNm(u)} regroups ${how === "fwd" ? "forward" : "back"} ${d}".`, u.side);
+  if (how === "fwd" && g.rg && g.rg.ind) {
+    const S = kpRectC(u.x, u.y, u.a, u.w / 2, u.d / 2 + d, 0), e = kpFoes(u).filter(v => apOverlap(S, kpCorners(v), -0.02)).sort((p, q) => kpLD(u, p) - kpLD(u, q))[0];
+    if (e) {
+      if (kpHas(e, "Individual")) e.a = kpDir(u.x - e.x, u.y - e.y);
+      const face = kpFaceOf(e, kpLead(u)), fit = kpFit(u, e, face);
+      if (fit) {
+        const me = fit.find(q => q.u === u), P = [S];
+        const hin = kpHindered(u, me, P);
+        fit.forEach(q => Object.assign(q.u, {x: q.x, y: q.y, a: q.a}));
+        u.ch = {t: e.id, face, hin, from: [u.x, u.y]};
+        e.chBy = (e.chBy || []).concat(u.id);
+        if (!g.fights.includes(e.id)) g.fights.unshift(e.id);
+        kpLog(`${kpNm(u)} runs on into ${kpNm(e)}${hin ? " (hindered)" : ""} and fights again.`, u.side);
+        return e.id;
+      }
+    }
+  }
+  let k = d;
+  for (; k > 0; k -= 0.25) { const x = u.x + F[0] * k * s, y = u.y + F[1] * k * s, S = kpRectC(u.x, u.y, u.a, u.w / 2 - 0.05, u.d / 2 + (s > 0 ? k : 0), u.d / 2 + (s < 0 ? k : 0)); if (!kpRestWhy(u, x, y, u.a) && !g.units.some(v => v !== u && kpIn(v) && apOverlap(S, kpCorners(v), -0.03))) { u.x = x; u.y = y; break; } }
+  if (k <= 0) kpNudge(u);
+  return null;
+}
+
+function kpLater(f, ms) { clearTimeout(KP.timer); if (KP.fast) { KP.q = f; return; } kpSave(); kpRender(); KP.timer = setTimeout(f, ms); }
+function kpPump(ms) { const t = Date.now(); while (KP.q && Date.now() - t < ms) { const f = KP.q; KP.q = null; f(); } return !!KP.q; }
+const kpAI = side => side === 1 || KP.auto;
+function kpFirst() {
+  const g = KP.g, r = kpRollOff("Who takes the first turn?");
+  kpLog(`Roll for the first turn: you ${r.a}, AI ${r.b}.`, r.win);
+  kpShow(() => { if (r.win || KP.auto) { kpLog(`${r.win ? "The AI" : "You"} won and take${r.win ? "s" : ""} the first turn.`, r.win); kpGoFirst(r.win); } else { g.phase = "pick1"; kpSave(); kpRender(); } }, r.win ? "The AI won the roll" : "You won the roll", "");
+}
+function kpGoFirst(s) { const g = KP.g; g.first = s; g.turn = 1; kpTurn(s); }
+function kpTurn(side) {
+  const g = KP.g;
+  Object.assign(g, {side, phase: "move", shotAt: {}, fights: [], rg: null});
+  KP.ord = null; KP.undo = null; KP.fx = null; KP.sel = null;
+  g.units.forEach(u => { if (u.side === side) { u.ord = null; u.ch = null; u.shot = false; u.bane = false; } });
+  kpLog(`${side ? "AI" : "Your"} turn ${g.turn}.`, side);
+  g.units.filter(u => u.side === side && kpIn(u) && u.wav && kpEff(u, "Headstrong")).forEach(u => {
+    const r = kpRoll(6);
+    kpQ(`${kpNm(u)}, Headstrong: 4+ stops wavering`, [pcDie("d6", r, side ? "A" : "S", r >= 4)]);
+    if (r >= 4) u.wav = false;
+    kpLog(`${kpNm(u)} Headstrong: rolled ${r}, ${r >= 4 ? "only Disordered" : "still Wavering"}.`, side);
+  });
+  kpShow(() => { if (kpAI(side)) kpAIMove(); else { kpSave(); kpRender(); } }, "Headstrong", "");
+}
+function kpToShoot() {
+  const g = KP.g;
+  g.phase = "shoot"; KP.ord = null; KP.undo = null; KP.sel = null; KP.fx = null;
+  if (kpAI(g.side)) { kpAIShoot(); return; }
+  if (!kpShooters().length) { kpLog("No unit can shoot.", g.side); kpEndShoot(); return; }
+  kpSave(); kpRender();
+}
+function kpShooters() { const g = KP.g; if (KP.shC && KP.shC.k === kpKey()) return KP.shC.v; const v = g.units.filter(u => u.side === g.side && kpCanShoot(u) && kpShots(u).length); KP.shC = {k: kpKey(), v}; return v; }
+const kpKey = () => KP.g.turn + ":" + KP.g.side + ":" + KP.g.phase + ":" + KP.g.log.length + ":" + KP.g.units.filter(u => u.shot).length;
+function kpEndShoot() {
+  const g = KP.g, L = Object.keys(g.shotAt || {});
+  KP.sel = null;
+  L.forEach(id => { const v = kpUnit(id); if (v && kpIn(v)) kpNerve(v, [], false, g.shotAt[id].dev); });
+  g.shotAt = {};
+  kpShow(kpToMelee, "Nerve tests after shooting", "");
+}
+function kpToMelee() {
+  const g = KP.g;
+  g.phase = "melee"; KP.fx = null;
+  g.fights = [...new Set(g.units.filter(u => kpIn(u) && u.ch).map(u => u.ch.t))];
+  kpMeleeNext();
+}
+function kpMeleeNext() {
+  const g = KP.g;
+  if (g.rg) { kpRgNext(); return; }
+  g.fights = g.fights.filter(id => kpIn(kpUnit(id)) && g.units.some(u => kpIn(u) && u.ch && u.ch.t === id));
+  if (!g.fights.length) { kpEndTurn(); return; }
+  if (kpAI(g.side)) { const id = g.fights[0]; kpLater(() => kpDoFight(id), 350); return; }
+  kpSave(); kpRender();
+}
+function kpDoFight(id) { const t = kpUnit(id); KP.sel = null; const r = kpFight(id); kpShow(kpMeleeNext, `${kpNm(t)}: ${["Steady", "Wavering", "Routed"][r]}`, `${t.dmg} damage, Nerve ${t.ne}`); }
+function kpRgNext() {
+  const g = KP.g, rg = g.rg, u = rg.q.map(kpUnit).find(x => kpIn(x));
+  if (!u) { g.rg = null; kpMeleeNext(); return; }
+  if (kpAI(g.side)) { kpAIRegroup(u); rg.q = rg.q.filter(i => i !== u.id); kpShow(kpRgNext, "Regroup", kpNm(u)); return; }
+  KP.sel = u.id; KP.rgA = u.a; u.a0 = u.a;
+  kpSave(); kpRender();
+}
+function kpEndTurn() {
+  const g = KP.g, s = g.side;
+  g.units.forEach(u => { if (u.side === s) { u.wav = false; u.dis = false; u.chBy = []; u.ch = null; } });
+  kpScoreNow();
+  if ([0, 1].some(k => !g.units.some(u => u.side === k && kpIn(u)))) { kpOver("One army has no units left."); return; }
+  if (s === g.first) { kpTurn(1 - s); return; }
+  if (g.turn >= g.maxTurn) {
+    if (g.extra) { kpOver("The extra turn is over."); return; }
+    const r = kpRoll(6);
+    g.extra = true;
+    if (r >= 4) g.maxTurn++;
+    kpQ("One more turn on 4+", [pcDie("d6", r, "W", r >= 4)]);
+    kpLog(`End of turn ${g.turn}: rolled ${r}, ${r >= 4 ? "both sides play one more turn" : "the battle ends"}.`);
+    kpShow(() => { if (r >= 4) { g.turn++; kpTurn(g.first); } else kpOver(""); }, r >= 4 ? "One more turn" : "The battle ends", "");
+    return;
+  }
+  g.turn++;
+  kpTurn(g.first);
+}
+function kpOver(t) {
+  const g = KP.g;
+  if (t) kpLog(t);
+  g.phase = "over"; g.res = kpScore(); g.vp = g.res.pts;
+  kpLog(g.res.txt);
+  Object.assign(KP, {ord: null, sel: null, undo: null, fx: null});
+  kpSave(); kpRender();
+}
+
+const kpCDF = (() => { const c = {}; for (let n = 0; n <= 14; n++) { let k = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (a + b >= n && a + b > 2) k++; c[n] = k / 36; } return n => n <= 3 ? c[3] : n > 12 ? 0 : c[n]; })();
+function kpPRout(v, e, mod, ins) {
+  if (e < 0.05) return 0;
+  const sd = Math.sqrt(e * 0.7), ro = v.ro + kpRally(v) - v.dmg - (mod || 0);
+  let p = 0;
+  [[-1.2, 0.22], [0, 0.56], [1.2, 0.22]].forEach(([k, w]) => { p += w * kpCDF(Math.round(ro - Math.max(0, e + k * sd))); });
+  return ins ? p * p : p;
+}
+function kpWorth(u) { return u.pts * (kpHas(u, "Very Inspiring") ? 1.3 : 1); }
+function kpAIChargeVal(u, c, help) {
+  const t = kpUnit(c.t), S = kpStrike(u, t, c, true), co = KP.g.units.filter(v => v !== u && kpIn(v) && v.ch && v.ch.t === t.id);
+  const e = kpExp(S), pre = co.reduce((s, v) => s + kpExp(kpStrike(v, t, v.ch, false)), 0), tot = e + pre + (help || 0), br = kpEff(u, "Brutal") ? 1 : 0, ins = !!kpInspired(t);
+  const p = kpPRout(t, tot, br, ins), p0 = pre ? kpPRout(t, pre, br, ins) : 0, back = t.me ? kpPRout(u, kpExp(kpStrike(t, u, {face: "front", hin: false}, true)), 0, !!kpInspired(u)) : 0;
+  return (p - p0) * kpWorth(t) + Math.min(1, e / t.ro) * kpWorth(t) * 0.45 - (1 - p) * back * kpWorth(u) * 0.8 - (1 - p) * u.pts * 0.03;
+}
+function kpFrontLd(e, x, y) { const [s, f] = kpLocal(e, [x, y]); return f - e.d / 2 >= Math.max(0, Math.abs(s) - e.w / 2) - 2.2; }
+function kpThreat(u, x, y, a) {
+  const t = Object.assign({}, u, {x, y, a});
+  let e = 0, n = 0;
+  kpFoes(u).forEach(f => {
+    if (!f.sp || kpEng(f) || !f.me || f.wav) return;
+    const L = kpLead(f), d = Math.hypot(L[0] - x, L[1] - y) - Math.min(u.w, u.d) / 2;
+    if (d > f.sp * 2 || !(kpInd(f) || kpFrontLd(f, x, y))) return;
+    e += kpExp(kpStrike(f, t, {face: kpFaceOf(t, L), hin: false}, true)) * (n ? 0.6 : 1); n++;
+  });
+  return n ? kpPRout(u, e, 0, false) : 0;
+}
+function kpAIPos(u, x, y, a, o) {
+  const g = KP.g, foes = kpFoes(u), role = kpRole(u), late = g.turn / g.maxTurn;
+  let s = 0, best = 0;
+  if (u.me && !kpEng(u) && role !== "shoot" && role !== "hero") foes.forEach(f => {
+    const t = Object.assign({}, u, {x, y, a}), L = kpLead(t), d = Math.max(0, Math.hypot(f.x - L[0], f.y - L[1]) - Math.min(f.w, f.d) / 2), brg = Math.abs(kpNorm(kpDir(f.x - x, f.y - y) - a));
+    const m = Math.min(1.1, kpExp(kpStrike(u, f, {face: kpFaceOf(f, L), hin: false}, true)) / Math.max(2, f.ro - f.dmg) + 0.25);
+    const v = kpWorth(f) * m * (1 / (1 + d / 14)) * (brg < 50 ? 1 : brg < 95 ? 0.75 : 0.5) * (d <= u.sp * 2 && brg < 55 ? 1.25 : 1);
+    best = Math.max(best, v); s += v * 0.06;
+  });
+  s += best * 1.1;
+  if (role === "shoot" || role === "eng") {
+    const ox = [u.x, u.y, u.a];
+    Object.assign(u, {x, y, a});
+    const sh = kpShots(u, o === "face" ? "face" : o), b = sh.reduce((m, q) => Math.max(m, q.e * kpWorth(kpUnit(q.v)) / Math.max(4, kpUnit(q.v).ro)), 0);
+    [u.x, u.y, u.a] = ox;
+    s += b * 2.2;
+    const near = Math.min(...foes.map(f => Math.hypot(f.x - x, f.y - y)));
+    s -= Math.abs(near - 19) * 0.6;
+    if (!b) { const f = foes.slice().sort((p, q) => Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y))[0]; s -= Math.abs(kpNorm(kpDir(f.x - x, f.y - y) - a)) * 0.05; }
+  }
+  if (role === "hero") {
+    kpPals(u).filter(v => !v.hero && !kpEng(v)).forEach(v => { const d = Math.hypot(v.x - x, v.y - y); s += d < 7 ? v.pts * 0.05 : -Math.min(20, d - 7) * v.pts * 0.0012; });
+  }
+  s -= kpThreat(u, x, y, a) * kpWorth(u) * (role === "hero" || role === "shoot" || role === "eng" ? 1 : 0.62 - 0.22 * late);
+  const e = Math.min(x, y, g.W - x, g.H - y);
+  if (e < 3) s -= (3 - e) * 2;
+  if (role !== "hero") kpPals(u).forEach(v => { if (v.hero) return; const F = apFwd(a), ah = (v.x - x) * F[0] + (v.y - y) * F[1], lt = Math.abs((v.x - x) * F[1] - (v.y - y) * F[0]); if (ah > 0 && ah < 9 && lt < (v.w + u.w) / 2 - 0.4) s -= 5; });
+  return s;
+}
+function kpAICands(u) {
+  const O = kpOrders(u), C = [["halt", []]], sp = u.sp;
+  const foes = kpFoes(u).slice().sort((p, q) => Math.hypot(p.x - u.x, p.y - u.y) - Math.hypot(q.x - u.x, q.y - u.y)).slice(0, 4), toF = foes.map(f => kpDir(f.x - u.x, f.y - u.y));
+  toF.concat([u.a + 45, u.a - 45, u.a + 90, u.a - 90]).forEach(a => C.push(["face", [{a: (a + 360) % 360}]]));
+  if (O.includes("adv")) {
+    const A = kpInd(u) ? Array.from({length: 12}, (_, i) => i * 30) : [0, 12, -12, 25, -25, 40, -40, 60, -60, 85, -85];
+    A.forEach(r => [1, 0.55].forEach(k => C.push(["adv", [{a: (u.a + r + 360) % 360}, {d: sp * k}]])));
+    if (!kpInd(u)) [30, -30, 60, -60, 90, -90].forEach(r => C.push(["adv", [{d: sp}, {a: (u.a + r + 360) % 360}]]));
+    if (kpNimble(u) && foes[0]) A.forEach(r => { const d = u.a + r, V = apFwd(d), nx = u.x + V[0] * sp, ny = u.y + V[1] * sp, f = kpDir(foes[0].x - nx, foes[0].y - ny); if (kpInd(u) || Math.abs(kpNorm(f - d)) <= 90) C.push(["adv", [{a: (d + 360) % 360}, {d: sp}, {a: f}]]); });
+  }
+  if (O.includes("dbl")) { [2, 1.5].forEach(k => C.push(["dbl", [{d: sp * k}]])); if (kpNimble(u)) (kpInd(u) ? [0, 45, 90, 135, 180, 225, 270, 315] : [20, -20, 45, -45, 75, -75]).forEach(r => C.push(["dbl", [{a: (u.a + r + 360) % 360}, {d: sp * 2}]])); }
+  if (O.includes("back")) C.push(["back", [{d: -sp / 2}]]);
+  if (O.includes("side")) C.push(["side", [{d: sp / 2, side: 1}]], ["side", [{d: -sp / 2, side: 1}]]);
+  return C;
+}
+const kpErr = (k, r) => pcErrH(`${KP.g.eSeed}:${KP.g.turn}:${k}`) < r;
+function kpAIUnit(u) {
+  const g = KP.g;
+  const L = kpCandScores(u);
+  const b = L[0];
+  if (b) kpDoOrder(u, b.o, b.legs); else { u.ord = "halt"; }
+}
+function kpCandScores(u) {
+  return kpAICands(u).map(([o, legs]) => { const r = kpTry(u, legs, o); return r.why && o !== "halt" ? null : {o, legs, s: kpAIPos(u, r.x, r.y, r.a, o) + (o === "halt" ? 0.2 : 0)}; }).filter(Boolean).sort((p, q) => q.s - p.s);
+}
+function kpAIMove() {
+  const g = KP.g, side = g.side;
+  const next = () => {
+    const L = g.units.filter(u => u.side === side && kpIn(u) && !u.ord);
+    if (!L.length) { KP.fx = null; kpToShoot(); return; }
+    let best = null;
+    if (!g.noCh) {
+      const M = L.map(u => ({u, C: kpCharges(u)}));
+      M.forEach(({u, C}) => C.forEach(c => {
+        const help = Math.max(0, ...M.filter(q => q.u !== u).map(q => { const k = q.C.find(z => z.t === c.t); return k ? kpExp(kpStrike(q.u, kpUnit(c.t), k, false)) : 0; }));
+        let v = kpAIChargeVal(u, c, help * 0.75) - (kpRole(u) === "shoot" ? 12 : 0) - (u.hero ? 6 : 0);
+        if (v > 6 && (!best || v > best.v)) best = {v, u, c};
+      }));
+    }
+    if (best) kpDoCharge(best.u, best.c);
+    else {
+      g.noCh = 1;
+      const F = u => { const f = kpFoes(u); return Math.min(...f.map(v => Math.hypot(u.x - v.x, u.y - v.y))) + (u.hero ? 100 : 0); };
+      const d = L.map(u => [u, F(u)]).sort((p, q) => p[1] - q[1])[0][0];
+      kpAIUnit(d);
+    }
+    kpShow(() => kpLater(next, 260), "The AI moves", "");
+  };
+  g.noCh = 0;
+  kpLater(next, 400);
+}
+function kpAIShoot() {
+  const g = KP.g, side = g.side;
+  const next = () => {
+    let b = null;
+    g.units.filter(u => u.side === side && kpCanShoot(u)).forEach(u => {
+      if (u.skipS === g.turn) return;
+      const S = kpShots(u).map(s => ({u, s, v: kpShotVal(s)})).sort((p, q) => q.v - p.v);
+      if (!S.length || S[0].s.e < 0.02) { u.skipS = g.turn; return; }
+      if (!b || S[0].v > b.v) b = S[0];
+    });
+    if (!b) { kpEndShoot(); return; }
+    kpFire(b.u, b.s);
+    const v = kpUnit(b.s.v);
+    KP.fx = {id: b.u.id, x: b.u.x, y: b.u.y, to: [v.x, v.y], sh: 1};
+    kpShow(() => kpLater(next, 260), "The AI shoots", `${kpNm(b.u)} at ${kpNm(v)}`);
+  };
+  kpLater(next, 300);
+}
+function kpShotVal(s) {
+  const v = kpUnit(s.v), pre = (KP.g.shotAt[v.id] || {n: 0}).n;
+  return (kpPRout(v, s.e + 0.01, 0, !!kpInspired(v)) - (pre ? kpPRout(v, 0.06, 0, !!kpInspired(v)) * 0.5 : 0)) * kpWorth(v) + s.e * kpWorth(v) / v.ro * 0.8 + pre * 0.5;
+}
+function kpAIRegroup(u) {
+  const a0 = u.a, foes = kpFoes(u);
+  u.a0 = a0;
+  let b = null;
+  [a0].concat(foes.map(f => kpDir(f.x - u.x, f.y - u.y))).forEach(a => { if (kpRestWhy(u, u.x, u.y, a)) return; const s = foes.length ? kpAIPos(u, u.x, u.y, a, "halt") : 0; if (!b || s > b.s) b = {s, a}; });
+  kpRegroup(u, "face", b ? b.a : a0);
 }
 
 $("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : skOpen();
@@ -15253,7 +16114,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.139", shown = false, last = 0;
+  var cur = "1.140", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
