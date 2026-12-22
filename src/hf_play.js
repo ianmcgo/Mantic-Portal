@@ -14,9 +14,10 @@ const FP_CF = ["M", "D", "A", "S", "F", "O"];
 const FP_UPDATES = [
   ["v1.143", "First full game: Slayer with Command Dice, every keyword of the 2024 rulebook, levels, barricades and respawns against a basic AI"],
   ["v1.144", "Items and Weapon Drops: 13 Items, picking up, dropping and using them, weapons from drops, and respawning with a weapon"],
-  ["v1.145", "Oddball, Capture the Flag, Strongholds, Stockpile and the Recon test"]
+  ["v1.145", "Oddball, Capture the Flag, Strongholds, Stockpile and the Recon test"],
+  ["v1.146", "An AI that plays its best ideas ahead before it chooses, Easy, Normal and Hard, and a win-rate simulator"]
 ];
-const FP_PLANNED = ["A smarter AI, difficulty levels and a win-rate simulator"];
+const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
 const FP_PRE = [
   {id: "pre-spartan", name: "Spartan box Fireteam", faction: "unsc", units: [{u: "spartan-mk-vii", lo: 0}, {u: "spartan-deadeye", lo: 0}, {u: "spartan-brawler", lo: 0}, {u: "spartan-zvezda", lo: 0}]},
@@ -133,7 +134,7 @@ const fpWs = u => u.ws.concat(...(u.pk || []).map(p => p.L), (u.items || []).fil
 
 function fpNew(pl, ol, o) {
   const scn = +o.scn || 1, M = FP_MAP[scn], seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0];
-  const g = FP.g = {v: 1, rs: seed >>> 0, scn, names: [pl.name, ol.name], units: fpMake(pl, 0).concat(fpMake(ol, 1)), H: new Array(64).fill(0), E: {}, phase: "roll", round: 0, side: 0, first: 0, log: [], vp: [0, 0], kills: [0, 0], cd: [[], []], keep: [[], []], act: null, turns: [0, 0], ta: 0, fin: null, target: +o.target || 8, over: null, z: M.z.map(L => L.map(p => fpCell(p[0], p[1]))), r: M.r.map(L => L.map(p => ({c: fpCell(p[0], p[1]), s: p[2]}))), zi: [1, 0], dif: o.dif || "n", err: [0, (SK_DIF[o.dif] || SK_DIF.n)[1]], eSeed: seed, n: 0, W: FP_W};
+  const g = FP.g = {v: 1, rs: seed >>> 0, scn, names: [pl.name, ol.name], units: fpMake(pl, 0).concat(fpMake(ol, 1)), H: new Array(64).fill(0), E: {}, phase: "roll", round: 0, side: 0, first: 0, log: [], vp: [0, 0], kills: [0, 0], cd: [[], []], keep: [[], []], act: null, turns: [0, 0], ta: 0, fin: null, target: +o.target || 8, over: null, z: M.z.map(L => L.map(p => fpCell(p[0], p[1]))), r: M.r.map(L => L.map(p => ({c: fpCell(p[0], p[1]), s: p[2]}))), zi: [1, 0], dif: o.dif || "n", err: [0, (SK_DIF[o.dif] || SK_DIF.n)[1]], ai: [1, (SK_DIF[o.dif] || SK_DIF.n)[3]], eSeed: seed, n: 0, W: FP_W};
   FP_BLD.filter(b => !(M.f || []).some(f => f[0] === b[0] && f[1] === b[1])).forEach(b => { g.H[fpCell(b[0], b[1])] = b[2]; });
   fpEdges(o.ter || "n");
   fpPlaceObj(M);
@@ -1475,6 +1476,7 @@ function* fpEnd() {
     }
     g.cd[s] = [];
   }
+  if (g.first0 == null) g.first0 = g.first;
   g.first = nf; g.phase = "round";
   if (FP.fast && g.round >= 40) g.over = {w: g.vp[0] === g.vp[1] ? -1 : g.vp[0] > g.vp[1] ? 0 : 1, txt: "Stopped after 40 Rounds."};
 }
@@ -1568,7 +1570,7 @@ function fpTokVal(u, c) {
   return v;
 }
 function fpPos(u, c) {
-  const g = FP.g, T = {...u, c, cr: false};
+  const g = FP.g, T = {...u, c, cr: false}, B = fpBr(u);
   let v = 0, thr = 0, opp = 0;
   const F = fpFoes(u).filter(f => f.c !== c);
   F.forEach(f => {
@@ -1588,14 +1590,14 @@ function fpPos(u, c) {
   });
   const s = fpBestShot(u, c, {all: 1});
   if (s) opp = Math.max(opp, s.v * 0.45);
-  v += opp * (1 + Math.min(1, g.round * 0.06)) - thr * (g.scn === 1 ? 0.55 : 0.45) * Math.max(0.35, 1 - g.round * 0.07) + g.H[c] * 0.03 - fpAt(c, u.side).filter(x => x !== u).length * 0.05;
+  v += B.opp * opp * (1 + Math.min(1, g.round * 0.06)) - B.thr * thr * (g.scn === 1 ? 0.55 : 0.45) * Math.max(0.35, 1 - g.round * 0.07) + g.H[c] * 0.03 - fpAt(c, u.side).filter(x => x !== u).length * 0.05;
   if (!F.length) v -= Math.hypot(fpX(c) - 3.5, fpY(c) - 3.5) * 0.02;
-  v += fpTokVal(u, c);
-  if (fpObjVal) v += fpObjVal(u, c);
+  v += B.tok * fpTokVal(u, c);
+  if (fpObjVal) v += B.obj * fpObjVal(u, c);
   return v;
 }
 function fpPlans(u) {
-  const g = FP.g, C = fpCan(u), out = [], P = new Map(), pos = c => { if (!P.has(c)) P.set(c, fpPos(u, c)); return P.get(c); };
+  const g = FP.g, B = fpBr(u), C = fpCan(u), out = [], P = new Map(), pos = c => { if (!P.has(c)) P.set(c, fpPos(u, c)); return P.get(c); };
   const add = (v, cmd, why) => out.push({v, cmd: {id: u.id, ...cmd}, why});
   const A = g.act, here = fpOn(u) ? pos(u.c) : 0;
   if (C.stand) { add(0.6, {c: "stand"}); return out; }
@@ -1618,7 +1620,7 @@ function fpPlans(u) {
   const paid = S.filter(x => !x.q.free), cmdOf = (x, free) => ({c: "shoot", wi: x.q.wi, m: x.q.m, t: x.q.t, cell: x.q.cell, free, ammo: fpItem(u, "ammo") && !x.q.area && x.q.m !== "blaze" && !x.q.w.K.lunge ? 1 : 0});
   paid.slice(0, 4).forEach(x => add(x.r.v + (x.q.m === "long" ? here : A && A.ft ? here : bestMove), cmdOf(x, 0), "shoot"));
   if (C.crouch) {
-    const thr = here < 0 ? 0.05 : 0.02;
+    const thr = (here < 0 ? 0.05 : 0.02) * B.hold;
     add(here + thr + (canShoot && leftAfter && S.length && !S[0].q.area && !S[0].q.w.K.lunge ? S[0].r.v * 1.12 : 0), {c: "crouch"});
   }
   if (C.aslt) fpFoeAt(u, u.c).forEach(f => add(fpFightVal(u, f, {}) * 1.05 + here, {c: "aslt", t: f.id}));
@@ -1664,8 +1666,61 @@ fpPlanHook = (u, C, add, top, here) => {
     }
   });
 };
+const FP_BR = [{thr: 0.3, opp: 0.5, obj: 0.8, tok: 0.6, hold: 0.5}, {thr: 0.5, opp: 0.5, obj: 1.4, tok: 1, hold: 1, look: 4, reps: 3, deep: 2, mix: 0.5}, {thr: 0.5, opp: 0.5, obj: 1.4, tok: 1, hold: 1, look: 4, reps: 2, deep: 1, mix: 0.5}];
+const fpBr = u => FP_BR[FP.g.ai ? FP.g.ai[u.side] : 1];
+function fpWorthNow(g, s) {
+  const K = {1: 1, 2: 1, 3: 4, 4: 1.1, 5: 2.6}[g.scn];
+  let v = (g.vp[s] - g.vp[1 - s]) * K;
+  if (g.over) v += g.over.w === s ? 6 : g.over.w < 0 ? 0 : -6;
+  g.units.forEach(u => {
+    const m = u.side === s ? 1 : -1;
+    let x = fpOn(u) ? 0.55 * (1 - u.wd / u.hp) + 0.06 * Math.min(3, u.es + (u.os || 0)) - (u.pin ? 0.12 : 0) + (u.done ? 0 : 0.12) + Math.min(0.3, u.items.length * 0.06 + (u.pk || []).length * 0.08) : 0;
+    if (fpOn(u) && g.scn > 1) x += 0.5 * fpObjVal(u, u.c);
+    v += m * x;
+  });
+  return v;
+}
+function fpLook(all, s) {
+  const B = fpBr({side: s}), g0 = FP.g, seen = new Set(), C = [];
+  for (const p of all) { const k = JSON.stringify(p.cmd); if (!seen.has(k)) { seen.add(k); C.push(p); } if (C.length >= B.look) break; }
+  if (C.length < 2 || C[0].g - C[1].g > 0.8) return C[0].cmd;
+  const old = {}, js = JSON.stringify({...g0, log: []});
+  ["g", "gen", "pend", "ask", "budget", "sel", "auto", "fast", "nosave", "rq", "notes", "fx", "los"].forEach(k => { old[k] = FP[k]; });
+  let best = {v: -1e9, cmd: C[0].cmd};
+  try { C.forEach(p => {
+    let t = 0;
+    for (let n = 0; n < B.reps; n++) {
+      const g = JSON.parse(js), R = pcRng((g0.eSeed + g0.n * 977 + n * 7919) >>> 0), kinds = g.it.filter(x => !x.up).map(x => x.k).concat(g.spare || []);
+      g.rs = Math.floor(R() * 4294967295) >>> 0;
+      kinds.sort(() => R() - 0.5);
+      g.it.forEach(x => { if (!x.up) x.k = kinds.pop(); });
+      if (g.spare) g.spare = kinds;
+      Object.assign(FP, {g, look: {cmd: p.cmd}, auto: true, fast: true, nosave: true, budget: 0, pend: null, rq: [], notes: [], ask: null});
+      const stop = g.turns[0] + g.turns[1] + B.deep, r0 = g.round;
+      FP.gen = fpMain();
+      let v, k = 0;
+      while (k++ < 4000) {
+        const r = FP.gen.next(v);
+        v = undefined;
+        if (r.done) break;
+        const y = r.value;
+        if (y.k === "ask") v = typeof y.ai === "function" ? y.ai() : y.ai;
+        else if (y.k === "turn") { if (!FP.look.cmd && !g.act && (g.round !== r0 || g.turns[0] + g.turns[1] >= stop)) break; v = fpAIPick(); }
+        FP.rq = [];
+      }
+      t += fpWorthNow(g, s);
+    }
+    const v = t / B.reps + p.g * B.mix;
+    if (v > best.v) best = {v, cmd: p.cmd};
+  }); } finally {
+    FP.look = null;
+    Object.assign(FP, old);
+  }
+  return best.cmd;
+}
 const fpE = k => pcErrH(`${FP.g.eSeed}:${FP.g.round}:${FP.g.side}:${FP.g.n}:${k}`);
 function fpAIPick() {
+  if (FP.look && FP.look.cmd) { const c = FP.look.cmd; FP.look.cmd = null; return c; }
   const g = FP.g, s = g.side, U = g.act ? [fpUnit(g.act.id)] : fpSide(s).filter(u => !u.done);
   const all = [];
   U.forEach(u => {
@@ -1675,6 +1730,7 @@ function fpAIPick() {
   if (!all.length) return {c: "pass"};
   all.sort((a, b) => b.g - a.g);
   let p = all[0];
+  if (!FP.look && fpBr({side: s}).look && all.length > 1 && fpE("e") >= (g.err[s] || 0)) return fpLook(all, s);
   if (fpE("e") < (g.err[s] || 0) && all.length > 1) p = all[Math.min(all.length - 1, 1 + Math.floor(fpE("p") * Math.min(9, all.length - 1)))];
   return p.cmd;
 }
@@ -1928,7 +1984,7 @@ const FP_PH = {recon: "Recon effects", roll: "Who starts", zone: "Pick a zone", 
 function fpSetupHtml() {
   const ls = fpLists(), S = FP.setup, sv = FP.saved;
   if (!ls.some(l => l.id === S.p)) { const c = store(true, HF_CUR); S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
-  if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id !== S.p && l.id.startsWith("pre-") && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p) || ls[0]).id;
+  if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id === "pre-brute" && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p && l.id.startsWith("pre-") && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p) || ls[0]).id;
   const opt = id => { const o = l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(hfFacName(l.faction))} · ${fpSize(l)}</option>`, mine = ls.filter(l => !String(l.id).startsWith("pre-")); return (mine.length ? `<optgroup label="Your Fireteams">${mine.map(o).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${FP_PRE.map(o).join("")}</optgroup>`; };
   const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), a = fpFlags(pl), b = fpFlags(ol), nk = [...new Set(a.nk.concat(b.nk))], est = [...new Set(a.est.concat(b.est))], scn = FP_SCN[S.scn] || S.scn === "r" ? S.scn : 1;
   return `<div class="sk-setup"><h2>Halo: Flashpoint against the AI <small>Early access</small></h2>
@@ -1949,8 +2005,8 @@ function fpSetupHtml() {
     ${FP.edit ? fpEditHtml(pl, ol) : ""}${fpSimSetup()}
     <details class="sk-opts"><summary>Updates</summary><ul class="sk-end">${FP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></details></div>`;
 }
-const fpSetupMore = () => `<label>Who starts<select id="fpRec">${[["", "Roll-off"], ["1", "Recon test (advanced rules)"]].map(([k, x]) => `<option value="${k}" ${(FP.setup.rec || "") === k ? "selected" : ""}>${x}</option>`).join("")}</select></label>`;
-let fpSimSetup = () => "";
+const fpDifHtml = () => `<label>AI skill<select id="fpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(FP.setup.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`;
+const fpSetupMore = () => `${fpDifHtml()}<label>Who starts<select id="fpRec">${[["", "Roll-off"], ["1", "Recon test (advanced rules)"]].map(([k, x]) => `<option value="${k}" ${(FP.setup.rec || "") === k ? "selected" : ""}>${x}</option>`).join("")}</select></label>`;
 function fpOrder0(l) { const U = l.units.map(e => ({uid: e.u, s: fpUStat(e.u)})); if (U.some(u => u.s[10] === "spartan")) return "snap"; if (U.some(u => ["hyperius", "tovarus", "jega-rdomnai"].includes(u.uid))) return "hand"; if (U.some(u => u.s[10] === "grunt")) return "nade"; return U.some(u => /\bSupport\b/.test(u.s[7])) ? "acq" : ""; }
 function fpEditHtml(pl, ol) {
   const U = new Map(), W = new Set();
@@ -2107,7 +2163,59 @@ function fpOpen() {
   fpRender();
   if (FP.g && !FP.ask && FP.g.phase !== "over") fpGo();
 }
-let fpSimStop = () => {};
+const fpSimSetup = () => `<h3>Win-rate simulator</h3>
+    <p class="sk-muted">The AI plays both Fireteams against each other at the skill picked above, with the scenario and arena picked above. The Fireteams swap sides every game. To keep it quick the AI looks less far ahead here than in a real game. The 2024 rulebook has no points values, so four models against four can be very one-sided: check a match here first.</p>
+    <div class="sk-pick"><label>Games<select id="fpSimN" ${FP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(+FP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+    <p>${FP.sim ? fpBtn("simstop", "■ Stop") : fpBtn("simrun", "▶ Run simulation")}</p><div id="fpSimOut">${fpSimHtml()}</div>`;
+function fpSimRun() {
+  const ls = fpLists(), S = FP.setup, pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o);
+  if (!pl || !ol || FP.sim) return;
+  FP.sim = {n: +S.simN || 20, i: 0, r: [0, 0, 0], pts: [0, 0], k: [0, 0], first: [0, 0], rd: 0, lost: [{}, {}], names: [pl.name, ol.name], pl, ol, set: {...S}, dif: SK_DIF[S.dif] ? S.dif : "n", t0: Date.now()};
+  Object.assign(FP, {simRes: null, g: null, gen: null, pend: null, ask: null, edit: false});
+  fpRender();
+  Object.assign(FP, {auto: true, fast: true, nosave: true});
+  FP.sim.tm = setTimeout(fpSimNext, 30);
+}
+function fpSimNext() {
+  const m = FP.sim;
+  if (!m) return;
+  if (m.i >= m.n) { fpSimStop(); return; }
+  const sw = m.i % 2;
+  if (!FP.gen) {
+    const S = m.set, D = SK_DIF[m.dif];
+    fpNew(sw ? m.ol : m.pl, sw ? m.pl : m.ol, {dif: m.dif, scn: fpScnPick(S.scn), ter: S.ter, target: S.target, rec: S.rec, items: S.items});
+    FP.g.ai = D[3] ? [2, 2] : [0, 0]; FP.g.err = [D[1], D[1]];
+    FP.gen = fpMain(); FP.pend = null;
+  }
+  fpPump(60);
+  const g = FP.g;
+  if (!FP.gen) {
+    const w = g.over.w;
+    if (w < 0) m.r[2]++; else { m.r[w ^ sw]++; m.first[w === (g.first0 == null ? g.first : g.first0) ? 0 : 1]++; }
+    [0, 1].forEach(s => { m.pts[s ^ sw] += g.vp[s]; });
+    g.units.forEach(u => { const L = m.lost[u.side ^ sw], k = u.uid + "|" + u.sh; L[k] = (L[k] || 0) + (u.k || 0); });
+    m.rd += g.round; m.i++; FP.g = null;
+    fpSimUI();
+  }
+  m.tm = setTimeout(fpSimNext, 0);
+}
+function fpSimStop() {
+  const m = FP.sim;
+  if (!m) return;
+  clearTimeout(m.tm);
+  Object.assign(FP, {auto: false, fast: false, nosave: false, g: null, gen: null, pend: null, ask: null, sim: null, simRes: m});
+  fpRender();
+}
+function fpSimHtml() {
+  const m = FP.sim || FP.simRes;
+  if (!m) return "";
+  const n = m.i, pc = x => n ? Math.round(x * 100 / n) : 0, av = x => (Math.round(x * 10 / n) / 10).toString();
+  const head = FP.sim ? `<p><b>Playing game ${Math.min(n + 1, m.n)} of ${m.n}…</b> <small>${Math.round((Date.now() - m.t0) / 1000)}s</small></p>` : `<p><b>${n} game${n === 1 ? "" : "s"} played</b>${n < m.n ? " (stopped early)" : ""} <small>${esc(SK_DIF[m.dif][0])} AI, ${esc(m.set.scn === "r" ? "random scenarios" : FP_SCN[m.set.scn] || FP_SCN[1])}</small></p>`;
+  if (!n) return head;
+  const top = k => Object.entries(m.lost[k]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t, c]) => `${esc(t.split("|")[1])} (${av(c)})`).join(", ");
+  return `${head}<div class="fp-simres"><span><b class="s0">${esc(m.names[0])}</b> won ${m.r[0]} (${pc(m.r[0])}%)</span><span><b class="s1">${esc(m.names[1])}</b> won ${m.r[1]} (${pc(m.r[1])}%)</span><span>Draws ${m.r[2]} (${pc(m.r[2])}%)</span></div><p class="sk-muted">Average score: ${esc(m.names[0])} ${av(m.pts[0])}, ${esc(m.names[1])} ${av(m.pts[1])}, over ${av(m.rd)} Rounds. The side with the first Turn won ${m.first[0]}, the other ${m.first[1]}.</p><p class="sk-muted">Most kills per game for ${esc(m.names[0])}: ${top(0)}. For ${esc(m.names[1])}: ${top(1)}.</p>`;
+}
+function fpSimUI() { const e = document.getElementById("fpSimOut"); if (e) e.innerHTML = fpSimHtml(); }
 function fpClose() {
   fpSimStop();
   clearTimeout(FP.timer);
@@ -2164,6 +2272,7 @@ function fpImport(file) {
 }
 function fpChange(ev) {
   const t = ev.target, m = {fpP: "p", fpO: "o", fpScn: "scn", fpTg: "target", fpTer: "ter", fpIt: "items", fpDif: "dif", fpSimN: "simN", fpRec: "rec"};
+  if (FP.sim) { fpSimStop(); return; }
   if (t.id === "fpFile") { if (t.files && t.files[0]) fpImport(t.files[0]); t.value = ""; return; }
   if (t.id === "fpDice") { FP.show = t.checked; try { localStorage.setItem(FP_LS + ":dice", t.checked ? "1" : "0"); } catch (e) {} return; }
   if (t.dataset.fped) { fpEditSet(t.dataset.fped, t.dataset.i, t.value); return; }
@@ -2174,7 +2283,7 @@ function fpClick(ev) {
   if (!t || t.disabled) { if (FP.menu === "legend" && ev.target.classList.contains("sk-legmod")) { FP.menu = null; fpRender(); } return; }
   const k = t.dataset.fp;
   const A = {
-    close: fpClose, start: () => { if (!FP.sim) fpStart(); }, resume: () => { if (!FP.sim) fpResume(); }, edit: () => { FP.edit = !FP.edit; fpRender(); },
+    close: fpClose, start: () => { if (!FP.sim) fpStart(); }, resume: () => { if (!FP.sim) fpResume(); }, edit: () => { FP.edit = !FP.edit; fpRender(); }, simrun: fpSimRun, simstop: fpSimStop,
     edreset: () => { const q = t.dataset.k; delete FP.stats[q[0]][q.slice(2)]; try { localStorage.setItem(FP_STLS, JSON.stringify(FP.stats)); } catch (e) {} fpRender(); },
     discard: () => { FP.saved = null; try { localStorage.removeItem(FP_LS); } catch (e) {} fpRender(); },
     menu: () => { FP.menu = FP.menu ? null : "main"; fpRender(); }, menuback: () => { FP.menu = "main"; fpRender(); }, mupd: () => { FP.menu = "updates"; fpRender(); }, mleg: () => { FP.menu = "legend"; fpRender(); }, legx: () => { FP.menu = null; fpRender(); },
