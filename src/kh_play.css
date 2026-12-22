@@ -40,3 +40,16 @@
 .kp .sk-float{max-width:min(520px,calc(100% - 8px))}
 .kp .sk-fwhy{max-width:420px;color:#f3e3b8}
 .kp .sk-lb1{max-height:50%}
+.kp .kp-dock{left:50%;bottom:8px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px)}
+.kp .kp-u.todo .kp-base{stroke:#ffe08a;stroke-width:.13}
+.kp .kp-u.done{opacity:.78}
+.kp .kp-arc{fill:rgba(255,170,80,.07);stroke:rgba(255,180,90,.55);stroke-width:.09;stroke-dasharray:.5 .35;pointer-events:none}
+.kp .kp-arc.ch{fill:rgba(255,235,150,.06);stroke:rgba(255,235,150,.5)}
+.kp .kp-reach{fill:rgba(125,227,143,.1);stroke:rgba(125,227,143,.6);stroke-width:.09;pointer-events:none}
+.kp .kp-way{stroke:#7de38f;stroke-width:.14;stroke-dasharray:.5 .3;pointer-events:none}
+.kp .kp-tgt{fill:rgba(255,215,94,.12);stroke:#ffd75e;stroke-width:.2;stroke-dasharray:.4 .25;pointer-events:none}
+.kp .kp-tgt.on{stroke:#ff8a3d;stroke-dasharray:none}
+.kp .kp-dist{font:700 1.2px var(--head,sans-serif);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:.25;pointer-events:none}
+.kp .kp-fx{stroke:#9fd0ff;stroke-width:.2;stroke-dasharray:.5 .3;pointer-events:none}
+.kp .kp-fx.s1{stroke:#ffb0a6}
+.kp .kp-fx.sh{stroke-dasharray:.2 .3}
