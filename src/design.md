@@ -989,3 +989,14 @@ Guesses, where the 2024 rulebook is silent:
 - The second Fast Transition target is chosen after the first shot. Snap Shot cannot use explosives or Blaze Away. Lunge keeps the Friendly Fire penalty. Smash without a number is Smash (1).
 - Hand of Atriox costs a kill in Slayer. ODST and Covenant Special Orders are not published, so ★ does nothing for them.
 - Keywords in FP_NOTUSED have no published text and are flagged on the setup screen and crossed out on cards.
+
+### Phase 2: Items and Weapon Drops (v1.144)
+
+State: g.it (Item tokens {c,k,up}), g.spare (face-down pile), g.wm (4 Weapon Drops {c,d,w}), g.wsp (weapon pile), g.lw (weapons lying in cubes), g.rw[side][i] (weapons waiting at respawn point i), g.bar (barriers by cube), g.shr (shrouded cubes). Models carry u.items ({k,w}) and u.pk ({n,L}); fpWs(u) lists every weapon a model has now. fpFix(g) fills these in for older saves. All hook variables are declared together near the top, because the module code runs in file order.
+
+Guesses:
+- The rulebook does not list how many of each Item token there are: 2 of each of the 13 types.
+- Weapon tokens: 10 random from the 21 pick-up weapons with a published profile.
+- A dead model's picked-up weapon goes to its own respawn point nearest to where it died.
+- Jumping back with the Quantum Translocator onto an enemy counts as moving in (+2 dice).
+- "Free action" Items do not use up the one Command Die free action.
