@@ -47,8 +47,9 @@ function khThemeUnits(t, pre) {
     if (extra) { u.rows = m.rows.concat(extra.rows.filter(r => !m.rows.some(x => x.s === r.s))); own.splice(own.indexOf(extra), 1); }
     out.push(u);
   });
-  return own.concat(out);
+  return own.concat(out).map(u => Object.assign(u, {img: khPic(t.id, u.name)}));
 }
+const khPic = (fid, name) => { const n = (KH.pics[fid] || {})[name] || KH.pics[""][name]; return n ? `images/kowh/${n}.webp` : ""; };
 const khCatCache = {};
 function khCat(fid) {
   if (khCatCache[fid]) return khCatCache[fid];
@@ -58,7 +59,7 @@ function khCat(fid) {
   const ownMerc = t.merc.map(x => x.replace(/\*$/, ""));
   KH.mercs.forEach(m => {
     const own = ownMerc.includes(m.name);
-    if (own || han) cat.push(Object.assign({}, m, {key: `c:${m.name}`, src: "c", irr: !(m.name === "Thracian Peltasts" && fid === "thracians"), need: own ? "" : "Hannibal Barca"}));
+    if (own || han) cat.push(Object.assign({}, m, {key: `c:${m.name}`, src: "c", img: khPic("", m.name), irr: !(m.name === "Thracian Peltasts" && fid === "thracians"), need: own ? "" : "Hannibal Barca"}));
   });
   t.units.forEach(h => {
     const al = KH_ALLY[h.name];
@@ -69,7 +70,7 @@ function khCat(fid) {
       cat.push(Object.assign({}, u, {need: h.name}));
     });
   });
-  KH.mythic.forEach(m => cat.push(Object.assign({}, m, {key: `y:${m.name}`, src: "y"})));
+  KH.mythic.forEach(m => cat.push(Object.assign({}, m, {key: `y:${m.name}`, src: "y", img: khPic("", m.name)})));
   return khCatCache[fid] = cat;
 }
 const khBase = (fid, key) => khCat(fid).find(b => b.key === key) || null;
@@ -214,12 +215,14 @@ function khListCards(fid) {
   if (!ls.length) return `<p class="dz-note">No saved armies yet.</p>`;
   return `<div class="dz-grid">${ls.map(l => `<button class="dz-card dz-fac" style="--c:${khFacColor(l.faction)}" data-khlist="${esc(l.id)}"><b>${esc(l.name)}</b><span>${esc(khFacName(l.faction))}</span><span>${khPts(l)} / ${khLimitOf(l)} pts</span></button>`).join("")}</div>`;
 }
+const khFacPic = id => { const n = id === "master" ? "legion" : (KH.pics[id] || {})["*"]; return n ? `images/kowh/${n}.webp` : ""; };
+const khFacImg = f => khFacPic(f.id) ? `<img class="kh-fimg" src="${khFacPic(f.id)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="kh-fimg none">No picture in the book</span>`;
 function khHome() {
   return `<h2>Kings of War: Historical army builder</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-khnew>New army</button> <button class="dz-btn" data-openrules="picking a force">📖 Picking a Force</button></div>
     <p class="dz-note">Choose one of the 30 Themes, or build from the Master list.</p>
     <h3 class="dz-h3">Armies</h3>
-    <div class="dz-grid">${KH_THEMES.map(f => `<button class="dz-card dz-fac" style="--c:${khFacColor(f.id)}" data-khfac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${esc(f.era)}</span><span>${khListsOf(f.id).length} armies</span></button>`).join("")}</div>
+    <div class="dz-grid">${KH_THEMES.map(f => `<button class="dz-card dz-fac" style="--c:${khFacColor(f.id)}" data-khfac="${esc(f.id)}">${khFacImg(f)}<b>${esc(f.name)}</b><span>${esc(f.era)}</span><span>${khListsOf(f.id).length} armies</span></button>`).join("")}</div>
     <h3 class="dz-h3">My armies</h3>${khListCards(null)}`;
 }
 function khFactionPage(fid) {
@@ -227,6 +230,7 @@ function khFactionPage(fid) {
   const own = khCat(fid).filter(b => b.src === "t");
   return `<button class="dz-back" data-khback>‹ Armies</button>
     <h2>${esc(t.name)}</h2>
+    ${khFacPic(fid) ? `<img class="kh-banner" src="${khFacPic(fid)}" alt="${esc(t.name)} miniatures" onerror="this.remove()">` : ""}
     <p class="dz-note"><b>${esc(t.era)}</b> · book page ${t.page}</p>
     <p>${esc(t.intro)}</p>
     <div class="dz-actions"><button class="dz-btn primary" data-khnew="${esc(fid)}">New army</button></div>

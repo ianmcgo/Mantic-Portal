@@ -928,4 +928,10 @@ Armada no longer shows the Epic Warpath roller (D8, Command, Target, EW Scenario
 - Rolls over 80 dice (KHD_MAX3D) show the result at once with no 3D dice.
 - Guesses: a Fearless unit on a double 6 stays Steady; Skirmishers and Individuals have no moving penalty (they have Nimble); natural 6 always damages with negative Piercing or Foulkon; spells and Breath Attack are affected by Foulkon.
 - Checked by simulation: 10 attack set-ups and 5 nerve set-ups match the worked-out odds.
-- Next: phase 4 pictures cropped from the book pages (never in print).
+
+### Pictures (v1.138, phase 4 of 4)
+- 128 crops of the book's own photos in images/kowh/*.webp, made by `python3 kh_images.py part1.pdf part2.pdf part3.pdf` (needs pdfimages and scipy). kh_boxes.json holds the found photo boxes per book page ("page.index"); PICS picks a box and a part of it, None means cut the models out onto black.
+- kh_images.json maps names to pictures: "" is the Master list, mercenaries and mythical units; each Theme can override Master units and has "*" for its banner. khPic / khFacPic read it. build.py adds it to KH as pics.
+- The book does not caption its photos, so matches are by eye. Weak ones: Harii, Levy, Druzhina and Ancient Slavs (same photo), William, Genghis Khan and William Wallace (figure picked from a group), Fanatics and Headhunters (same photo), Mons Meg and Bombard (cannon from a rules diagram), Doppelsoldner, Swiss Pikemen, Indian elephants (Carthaginian photo), Mangonel (same as Catapult), Balearic and Rhodian Slingers.
+- No fitting photo in the book, left blank on purpose: 45 of 113 Theme units (all Aztecs, most Living Legends), Mortar, Organ Gun and 10 mythical units. To add one: put a webp in images/kowh and its name in kh_images.json (a rerun of kh_images.py rewrites that file and deletes pictures it does not know, so add it to PICS and THEME too if you rerun).
+- Never printed.

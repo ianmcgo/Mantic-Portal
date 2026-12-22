@@ -108,7 +108,7 @@ html = html.replace('__HFRULES__', json.dumps(embed_maps(halo_rules()), ensure_a
 from kowh_rules import kowh_rules
 from kowh_data import app_data
 html = html.replace('__KH_CSS__', open(os.path.join(base_dir, 'kh_builder.css'), encoding='utf-8').read()).replace('__KH_DICE_JS__', open(os.path.join(base_dir, 'kh_dice.js'), encoding='utf-8').read()).replace('__KH_JS__', open(os.path.join(base_dir, 'kh_builder.js'), encoding='utf-8').read())
-html = html.replace('__KHDATA__', json.dumps(app_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+html = html.replace('__KHDATA__', json.dumps({**app_data(), 'pics': json.load(open(os.path.join(base_dir, 'kh_images.json'), encoding='utf-8'))}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__KHRULES__', json.dumps(embed_maps(kowh_rules()), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__FFRULES__', json.dumps(ff_rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 dz_teams = json.load(open(os.path.join(base_dir, 'dz_teams.json'), encoding='utf-8'))
