@@ -1000,3 +1000,15 @@ Guesses:
 - A dead model's picked-up weapon goes to its own respawn point nearest to where it died.
 - Jumping back with the Quantum Translocator onto an enemy counts as moving in (+2 dice).
 - "Free action" Items do not use up the one Command Die free action.
+
+### Phase 3: scenarios and Recon test (v1.145)
+
+FP_MAP holds zones, respawn points (cell + board side), Weapon Drops and objects for each scenario, read from the maps on rulebook pp. 39 to 43 (index 0 red, 1 blue). g.obj = Oddball, Flags or Power Seeds ({k,c,h,by,s}), g.vpm = Stronghold markers, g.sta = Power Seed Stations by zone index. A carrier has u.carry ({ball} or {seed}: no shooting, no Sprint) or u.flag. All are mirrored and swapped when the other zone is picked. fpObjVal gives the AI its pull towards objectives.
+
+Guesses:
+- Capture the Flag leaves out the tower at the blue Flag, because Flags stand on level 1.
+- A Flag that Scatters off the arena goes back to its start. An object that Scatters into a wall stays in its cube.
+- A Seed that ends in a Station by any route counts as banked. A model cannot take back Seeds banked in its own Station.
+- A Sprinting model cannot pick up the ball or a Seed in a cube that is already full of friends, because it would have to stop there.
+- Equal scores at the last Round are a tie (the book lets players agree to play on).
+- Pack Mule's second object is not supported; no unit in the app has that keyword.

@@ -52,3 +52,9 @@
 .fp .fp-bar{fill:rgba(255,190,70,.16);stroke:#ffc65a;stroke-width:.22;pointer-events:none}
 .fp .fp-fog rect{fill:rgba(190,205,220,.42)}.fp .fp-fog circle{fill:rgba(235,242,250,.5)}.fp .fp-fog{pointer-events:none}
 @media (max-height:520px){.fp .sk-note{font-size:11.5px;padding:3px 8px}}
+.fp .fp-ob{pointer-events:none}.fp .fp-ob circle{fill:#4a2f6b;stroke:#e6c9ff;stroke-width:.14}.fp .fp-ob text{font:700 1.3px sans-serif;fill:#fff;text-anchor:middle}
+.fp .fp-ob.ball circle{fill:#5a1f0a;stroke:#ffb35a}.fp .fp-ob.flag.s0 circle{fill:#1f5fbf;stroke:#cfe6ff}.fp .fp-ob.flag.s1 circle{fill:#b3261e;stroke:#ffd0c8}
+.fp .fp-sta{fill:rgba(47,134,230,.25);stroke:#6cb8ff;stroke-width:.3;stroke-dasharray:1 .4}.fp .fp-sta.s1{fill:rgba(211,53,42,.25);stroke:#ff8a7a}
+.fp .fp-vpm{fill:rgba(255,215,94,.14);stroke:#ffd75e;stroke-width:.28}.fp .fp-vpm.s0{stroke:#4aa8ff;fill:rgba(47,134,230,.25)}.fp .fp-vpm.s1{stroke:#ff5a4a;fill:rgba(211,53,42,.25)}.fp .fp-vpm.x{stroke-dasharray:.8 .5}
+.fp .fp-vpt{font:700 1.1px var(--head,sans-serif);fill:#ffe9a8;paint-order:stroke;stroke:#000;stroke-width:.24px;pointer-events:none}
+.fp .fp-goal{fill:none;stroke:#4aa8ff;stroke-width:.2;stroke-dasharray:.8 .5}.fp .fp-goal.s1{stroke:#ff5a4a}
