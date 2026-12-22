@@ -671,6 +671,7 @@ a.tbtn{text-decoration:none;display:inline-flex;align-items:center;color:inherit
 __ARCARD_CSS__
 __SKIRMISH_CSS__
 __ARMADA_PLAY_CSS__
+__KH_PLAY_CSS__
 __AR_DICE_CSS__
 </style>
 </head>
@@ -780,7 +781,7 @@ function renderGame() {
   $("#wikiLink").textContent = "📚 " + wl[1];
   $("#wikiLink").style.display = g.wiki === false ? "none" : "";
   $("#gameSel").value = game;
-  $("#btnSkirm").style.display = game === "ew" || game === "ar" ? "" : "none";
+  $("#btnSkirm").style.display = ["ew", "ar", "kh"].includes(game) ? "" : "none";
   $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf && !g.kh);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
   $("#app").classList.toggle("nodice", g.dice === false);
@@ -4654,7 +4655,8 @@ const AR_MAPS = __ARMAPS__;
 __ARMADA_PLAY_JS__
 __AR_DICE_JS__
 __KH_DICE_JS__
-$("#btnSkirm").onclick = () => game === "ar" ? apOpen() : skOpen();
+__KH_PLAY_JS__
+$("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : skOpen();
 
 load();
 if (cur) render(); else { cur = newList("asterians"); render(); start(); }

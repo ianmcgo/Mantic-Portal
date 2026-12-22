@@ -1,0 +1,42 @@
+.kp .kp-surr{fill:#14180d}
+.kp .kp-frame{fill:none;stroke:#2a2413;stroke-width:.5}
+.kp .kp-mid{stroke:rgba(255,255,255,.16);stroke-width:.08;stroke-dasharray:.8 .6}
+.kp .kp-zone{fill:rgba(77,163,255,.14);stroke:#4da3ff;stroke-width:.12;stroke-dasharray:.6 .35}
+.kp .kp-zone.z1{fill:rgba(255,107,90,.12);stroke:#ff6b5a}
+.kp .kp-ztxt{font:600 1.2px var(--head,sans-serif);fill:rgba(255,255,255,.6);text-anchor:middle;text-transform:uppercase;pointer-events:none}
+.kp .kp-wood{fill:#33502a;stroke:#1f331a;stroke-width:.14}
+.kp .kp-tree{fill:#46703a;stroke:#24401d;stroke-width:.1}
+.kp .kp-rock{fill:#77725f;stroke:#4c483a;stroke-width:.14}
+.kp .kp-stone{fill:#a29c86;stroke:#4c483a;stroke-width:.06}
+.kp .kp-field{fill:#b5943f;stroke:#7b6326;stroke-width:.14}
+.kp .kp-hill{fill:#7f8a48;stroke:#5a6230;stroke-width:.18}
+.kp .kp-hill.in{fill:#929c58;stroke:#6b7438;stroke-width:.12}
+.kp .kp-bldg{fill:#7a4a34;stroke:#2f1c12;stroke-width:.18}
+.kp .kp-roof{fill:#96604a}
+.kp .kp-ridge{stroke:#2f1c12;stroke-width:.14}
+.kp .kp-wall{fill:#b9b3a2;stroke:#4c483a;stroke-width:.08}
+.kp .kp-hedge{fill:#2f5a2b;stroke:#1a3317;stroke-width:.08}
+.kp .kp-road{fill:#a08a5e;stroke:none}
+.kp .kp-u{cursor:pointer}
+.kp .kp-base{fill:#1d2a3c;stroke:#7cc0ff;stroke-width:.09}
+.kp .kp-u.s1 .kp-base{fill:#3a1a16;stroke:#ff8a7a}
+.kp .kp-m{fill:#3f86dc;stroke:#0d2342;stroke-width:.03}
+.kp .kp-u.s1 .kp-m{fill:#d2503f;stroke:#3d0f09}
+.kp .kp-front{stroke:#dff0ff;stroke-width:.16;fill:none}
+.kp .kp-u.s1 .kp-front{stroke:#ffe1dc}
+.kp .kp-tip{fill:#dff0ff}
+.kp .kp-u.s1 .kp-tip{fill:#ffe1dc}
+.kp .kp-lbl{font-family:var(--head,sans-serif);font-weight:700;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:.22;pointer-events:none}
+.kp .kp-dmg{fill:#7a0f0f;stroke:#ffd0c8;stroke-width:.08}
+.kp .kp-dmgt{font:700 .8px var(--head,sans-serif);fill:#fff;text-anchor:middle}
+.kp .kp-u.sel .kp-base{stroke:#ffd75e;stroke-width:.2}
+.kp .kp-u.ghost{opacity:.8}
+.kp .kp-u.ghost .kp-base{stroke:#7de38f;stroke-width:.16;stroke-dasharray:.35 .2}
+.kp .kp-u.ghost.bad .kp-base{stroke:#ff5a4a}
+.kp .kp-sp{font-size:12px;line-height:1.35;margin:4px 0}
+.kp .sk-stats.sm{grid-template-columns:repeat(6,1fr)}
+.kp .sk-lu b.s1{color:#ff8a7a}
+.kp .sk-lact+.sk-lh{margin-top:8px}
+.kp .sk-float{max-width:min(520px,calc(100% - 8px))}
+.kp .sk-fwhy{max-width:420px;color:#f3e3b8}
+.kp .sk-lb1{max-height:50%}

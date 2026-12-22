@@ -935,3 +935,13 @@ Armada no longer shows the Epic Warpath roller (D8, Command, Target, EW Scenario
 - The book does not caption its photos, so matches are by eye. Weak ones: Harii, Levy, Druzhina and Ancient Slavs (same photo), William, Genghis Khan and William Wallace (figure picked from a group), Fanatics and Headhunters (same photo), Mons Meg and Bombard (cannon from a rules diagram), Doppelsoldner, Swiss Pikemen, Indian elephants (Carthaginian photo), Mangonel (same as Catapult), Balearic and Rhodian Slingers.
 - No fitting photo in the book, left blank on purpose: 45 of 113 Theme units (all Aztecs, most Living Legends), Mortar, Organ Gun and 10 mythical units. To add one: put a webp in images/kowh and its name in kh_images.json (a rerun of kh_images.py rewrites that file and deletes pictures it does not know, so add it to PICS and THEME too if you rerun).
 - Never printed.
+
+## Historical Play AI (v1.139 on, 4 phases)
+- Files: src/kh_play.js (prefix kp, state KP.g saved to localStorage ewp_kh_play_v1, 3D dice switch in :dice, open flag in :open) and src/kh_play.css (kp-* map classes; screen reuses the Warpath .sk layout on root #kp.sk.kp). Injected by build.py at __KH_PLAY_JS__ / __KH_PLAY_CSS__. Uses play_core.js (pc*) and the pure geometry helpers of armada_play.js (apFwd, apRt, apOverlap, apPolyD, apInPoly, apSegPoly, apBB, apHull), so keep those when editing Armada. Header Play AI button opens it when the game is "kh".
+- Units are inches, y down. Heading a is degrees, 0 = towards the top, clockwise. A unit is self-contained (kpMk copies the builder's khProfile): w/d footprint, fl/rk files and ranks, mw/md base size, ht height, R cleaned rule names, guns (every ranged attack: n name, r range, n1+d6 dice, ra, pi Piercing, bl Blast, ind, rel, nomv = no moving penalty, fix = always 4+, once), wa/ro Nerve, dmg.
+
+### Phase 1 (v1.139): set-up and deployment
+- Table 48" deep; 48" wide to 1,500 points, 72" to 2,999, +36" per extra 1,000 (book p.40). Size = the larger list limit.
+- Terrain is random from a seed (kpTerrain): KP_TER gives type and height. Guesses: wood height 4, building 4, hill 2, field and rocky ground 1. Buildings stay out of the middle strip's edge areas so they never fill a set-up area. 5" between pieces.
+- Roll-off, winner picks the edge and places first, then one unit each. The player's side is always drawn at the bottom; the other edge point-mirrors the terrain. kpRestWhy is the shared "may it stand here" check.
+- Guess: slings have a 24" range (the book gives none).
