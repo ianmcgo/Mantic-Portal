@@ -1012,3 +1012,12 @@ Guesses:
 - A Sprinting model cannot pick up the ball or a Seed in a cube that is already full of friends, because it would have to stop there.
 - Equal scores at the last Round are a tie (the book lets players agree to play on).
 - Pack Mule's second object is not supported; no unit in the app has that keyword.
+
+### Phase 4: look-ahead AI, difficulty, simulator (v1.146)
+
+- g.ai[side] picks a row of FP_BR (weights and look-ahead size): 0 Easy, 1 Normal and Hard, 2 the simulator's quicker version. g.err is the mistake rate from SK_DIF. A game saved without g.ai plays as row 1.
+- fpLook: takes the best `look` commands of fpAIPick, copies g (JSON), plays each copy on with fpMain for `deep` more Turns `reps` times, and scores the result with fpWorthNow. Each copy gets its own dice seed and shuffled face-down Items, so the AI never sees real future dice or hidden Items. Inside a copy FP.look is set, both sides use the plain scoring, and the first command is forced through FP.look.cmd.
+- Cost: about 0.8 s of thinking per whole game on a desktop, spread over all activations.
+- Measured with equal Fireteams over all 5 scenarios: Normal beat Easy 61-14-5, Hard beat Normal 40-27-13, Hard beat Easy 51-6-3. Against the plain scoring at the same mistake rate the look-ahead won about 80%. Heavier fear of enemy fire made the AI worse, because dead models come back.
+- Simulator: fpSimRun, fpSimNext, fpSimStop, fpSimHtml (state FP.sim, last result FP.simRes). The Fireteams swap sides each game. Changing a setup option stops it.
+- Balance: the ready-made teams are far from even (AI against AI, 40 games each): elites beat Spartans about 33 to 5 and brutes 37 to 1, Spartans beat brutes 34 to 2 and ODST 39 to 0. The 2024 rulebook has no points and part of the stats are estimates. The default opponent is therefore the brute team.

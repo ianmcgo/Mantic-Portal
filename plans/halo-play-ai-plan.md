@@ -10,3 +10,7 @@ Asked for 22 Dec 2026: a play-against-the-AI mode for Halo: Flashpoint like the 
 | 4 | v1.146 | Tactical AI, Easy / Normal / Hard, win-rate simulator |
 
 Design notes and the list of guesses: src/design.md, "Halo: Flashpoint Play AI".
+
+## Status
+
+All four phases are done: v1.143, v1.144, v1.145, v1.146.

@@ -58,3 +58,6 @@
 .fp .fp-vpm{fill:rgba(255,215,94,.14);stroke:#ffd75e;stroke-width:.28}.fp .fp-vpm.s0{stroke:#4aa8ff;fill:rgba(47,134,230,.25)}.fp .fp-vpm.s1{stroke:#ff5a4a;fill:rgba(211,53,42,.25)}.fp .fp-vpm.x{stroke-dasharray:.8 .5}
 .fp .fp-vpt{font:700 1.1px var(--head,sans-serif);fill:#ffe9a8;paint-order:stroke;stroke:#000;stroke-width:.24px;pointer-events:none}
 .fp .fp-goal{fill:none;stroke:#4aa8ff;stroke-width:.2;stroke-dasharray:.8 .5}.fp .fp-goal.s1{stroke:#ff5a4a}
+.fp .fp-simres{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0}
+.fp .fp-simres span{background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:8px;padding:6px 10px}
+.fp .fp-simres .s0{color:#6db6ff}.fp .fp-simres .s1{color:#ff7d70}
