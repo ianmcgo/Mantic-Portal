@@ -144,6 +144,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:1
 .ar-dlist .arc-dl.cur{border-left:3px solid var(--accent);padding-left:8px}
 .app.nogame .listname,.app.nogame #btnLists,.app.nogame #btnExport,.app.nogame #btnShare,.app.nogame #btnPrint,.app.nogame #bar,.app.nogame [data-t]{display:none!important}
 .app.dz-nolist #bar,.app.dz-nolist #tabs [data-t="add"],.app.dz-nolist #tabs [data-t="info"]{display:none!important}
+.app.nodice #btnDice,.app.nodice [data-dice]{display:none!important}
 .app.norules #btnRules,.app.norules [data-rules]{display:none!important}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
 .ph{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -682,6 +683,7 @@ __AR_DICE_CSS__
       <option value="dz">Deadzone</option>
       <option value="ar">Armada</option>
       <option value="hf">Halo: Flashpoint</option>
+      <option value="kh">Kings of War: Historical</option>
     </select>
     <a class="tbtn" id="wikiLink" href="wiki.html">📚 Warpath Wiki</a>
     <input class="listname" id="listName" aria-label="List name">
@@ -763,7 +765,8 @@ const GAMES = {
   ff: {name: "Firefight", ready: false, rules: true, ff: true},
   dz: {name: "Deadzone", ready: false, rules: true, teams: true},
   ar: {name: "Armada", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
-  hf: {name: "Halo: Flashpoint", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"}
+  hf: {name: "Halo: Flashpoint", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
+  kh: {name: "Kings of War: Historical", ready: false, rules: true, wiki: false, dice: false, soon: "The army lists are the next update. The full rules, all eight scenarios, the Veteran Abilities and the spells are ready now."}
 };
 let game = GAMES[store(true, "ewp.game")] ? store(true, "ewp.game") : "ew";
 
@@ -779,6 +782,7 @@ function renderGame() {
   $("#btnSkirm").style.display = game === "ew" || game === "ar" ? "" : "none";
   $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
+  $("#app").classList.toggle("nodice", g.dice === false);
   $("#app").classList.toggle("norules", !g.rules);
   $("#app").classList.remove("dz-nolist");
   loadRules();
@@ -791,6 +795,7 @@ function renderSoon() {
   $("#bar").innerHTML = "";
   $("#colList").innerHTML = g.fleet
     ? `<div class="soon"><h2>${esc(g.name)} fleet builder</h2><p>The ship and fleet lists are not in the app yet. The rules, scenarios and the 18 Map Pack layouts are in 📖 Rules, and the setting is in the Pannithor wiki.</p><p><button class="tbtn" data-openrules="map pack">Open the Map Pack</button> <a class="tbtn" href="pannithor.html">📚 Pannithor wiki</a></p></div>`
+    : g.soon ? `<div class="soon"><h2>${esc(g.name)}</h2><p>${esc(g.soon)}</p><p><button class="tbtn primary" data-openrules="">Open the rules</button> <button class="tbtn" data-openrules="game scenarios">Open the scenarios</button></p></div>`
     : `<div class="soon"><h2>${esc(g.name)} army builder</h2><p>Unit data and rules for ${esc(g.name)} are not in the app yet.</p><p>Choose Epic Warpath above to build a list.</p></div>`;
   $("#colAdd").innerHTML = "";
   $("#colInfo").innerHTML = "";
@@ -4526,6 +4531,7 @@ const RULESETS = {
   dz: {rules: __DZRULES__, ext: false, ref: false, intro: "Deadzone rules, summarised with page references. Work in progress: more chapters are added as the rulebook is transcribed."},
   ff: {rules: __FFRULES__, ext: false, ref: false, intro: "Firefight rules, summarised with page references. Work in progress: only the Missions pages are in so far."},
   hf: {rules: __HFRULES__, ext: false, ref: false, intro: "Halo: Flashpoint 2024 rulebook (first edition), rewritten in short form with page references. Every number and table is kept. Mantic's 1.5 update (September 2026) is not included."},
+  kh: {rules: __KHRULES__, ext: false, ref: false, intro: "Kings of War: Historical, rewritten in short form with page references. Every number and table is kept, with all eight scenarios, the Veteran Abilities and the spell list."},
   ar: {rules: __ARRULES__, ext: false, ref: false, intro: "Armada rulebook rewritten in short form with page references, all ten scenarios with their set-up maps, the Seas Aflame supplement (fliers, coastal defences, new upgrades, ten more scenarios and campaigns, marked SA), a Keywords glossary, and the 18 Map Pack layouts redrawn."}
 };
 const NO_RULES = {v: "", c: []};
