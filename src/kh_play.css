@@ -53,3 +53,5 @@
 .kp .kp-fx{stroke:#9fd0ff;stroke-width:.2;stroke-dasharray:.5 .3;pointer-events:none}
 .kp .kp-fx.s1{stroke:#ffb0a6}
 .kp .kp-fx.sh{stroke-dasharray:.2 .3}
+.kp .kp-simres{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0}
+.kp .kp-simres span{background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:8px;padding:6px 10px}

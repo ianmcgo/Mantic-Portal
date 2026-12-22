@@ -13,9 +13,10 @@ const KP_TER = {
 };
 const KP_UPDATES = [
   ["v1.139", "Setup, battlefield with terrain, deployment"],
-  ["v1.140", "First full game: orders, charges, shooting, melee and Nerve against a basic AI"]
+  ["v1.140", "First full game: orders, charges, shooting, melee and Nerve against a basic AI"],
+  ["v1.141", "Tactical AI that looks ahead, Easy, Normal and Hard, and a win-rate simulator"]
 ];
-const KP_PLANNED = ["Smarter AI with Easy, Normal and Hard, and a win-rate simulator", "All eight scenarios and the remaining special rules"];
+const KP_PLANNED = ["All eight scenarios and the remaining special rules"];
 const KP = {rq: [], notes: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, place: null};
 try { KP.show = localStorage.getItem(KP_LS + ":dice") !== "0"; } catch (e) {}
 
@@ -135,7 +136,7 @@ function kpNew(pl, ol, opt) {
   const size = Math.max(khLimitOf(pl), khLimitOf(ol)), W = kpBoardW(size), H = 48;
   const scn = +opt.scn || 1, dif = SK_DIF[opt.dif] ? opt.dif : "n";
   const mk = (l, side) => l.units.filter(e => khProfile(l, e)).map((e, i) => Object.assign(kpMk(l, e, side, (side ? "e" : "p") + (i + 1)), {lbl: String(i + 1)}));
-  const g = {v: 1, W, H, size, scn, dif, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: mk(pl, 0).concat(mk(ol, 1)), ter: kpTerrain(W, H, Math.floor(Math.random() * 1e9), opt.ter), phase: "roll", turn: 0, side: 0, maxTurn: 6, log: [], eSeed: Math.floor(Math.random() * 1e9), vp: [0, 0], first: 0};
+  const g = {v: 1, W, H, size, scn, dif, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: mk(pl, 0).concat(mk(ol, 1)), ter: kpTerrain(W, H, Math.floor(Math.random() * 1e9), opt.ter), phase: "roll", turn: 0, side: 0, maxTurn: 6, log: [], eSeed: Math.floor(Math.random() * 1e9), vp: [0, 0], first: 0, ai: [1, SK_DIF[dif][3]], err: [0, SK_DIF[dif][1]]};
   KP.g = g; KP.place = null; KP.sel = null; KP.view = null; KP.menu = null; KP.rq = []; KP.ord = null; KP.notes = [];
   kpLog(`${KP_SCN[scn]} ${size} points on a ${W}" × ${H}" table: ${pl.name} against ${ol.name}.`);
   kpSave();
@@ -306,6 +307,7 @@ function kpOpen() {
   kpRender();
 }
 function kpClose() {
+  if (KP.sim) kpSimEnd();
   clearTimeout(KP.timer);
   const el = document.getElementById("kp");
   if (el) el.classList.remove("open");
@@ -602,8 +604,64 @@ function kpSetupHtml() {
     ${kpSimSetup()}
     <h3>Scenario</h3><p class="sk-muted">${scn === "r" ? "Rolled on the book's two Scenario Charts." : `<b>${scn}. ${esc(KP_SCN[scn])}</b> ${esc(KP_SCN_TXT[scn])}`}</p></div>`;
 }
-const kpDifHtml = () => "";
-const kpSimSetup = () => "";
+const kpDifHtml = () => `<label>AI skill<select id="kpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(KP.setup.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`;
+const kpSimSetup = () => `<h3>Win-rate simulator</h3>
+    <p class="sk-muted">The AI plays both armies against each other at the skill picked above. Who sets up first swaps every game. Use it to see how your army does against the opponent before you play.</p>
+    <div class="sk-pick"><label>Games<select id="kpSimN" ${KP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(KP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+    <p>${KP.sim ? kpBtn("simstop", "■ Stop") : kpBtn("simrun", "▶ Run simulation")}</p><div id="kpSimOut">${kpSimHtml()}</div>`;
+function kpSimRun(n) {
+  const ls = kpLists(), S = KP.setup, pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o);
+  if (!pl || !ol || KP.sim) return;
+  KP.sim = {n, i: 0, r: [0, 0, 0], pts: [0, 0], first: [0, 0], lost: [{}, {}], names: [pl.name, ol.name], pl, ol, scn: S.scn, ter: S.ter, dif: SK_DIF[S.dif] ? S.dif : "n", t0: Date.now()};
+  Object.assign(KP, {simRes: null, g: null, q: null});
+  kpRender();
+  Object.assign(KP, {auto: true, fast: true, nosave: true});
+  KP.sim.tm = setTimeout(kpSimNext, 30);
+}
+function kpSimGame(m) {
+  kpNew(m.pl, m.ol, {scn: m.scn === "r" ? kpRollScn() : m.scn, dif: m.dif, ter: m.ter});
+  const g = KP.g, D = SK_DIF[m.dif];
+  g.ai = [D[3], D[3]]; g.err = [D[1], D[1]];
+  if (Math.random() < 0.5) kpMirror();
+  kpStartDeploy(m.i % 2);
+}
+function kpSimNext() {
+  const m = KP.sim;
+  if (!m) return;
+  if (m.i >= m.n) { kpSimEnd(); return; }
+  if (!KP.g) kpSimGame(m);
+  kpPump(60);
+  const g = KP.g;
+  if (g.phase === "ready" && !KP.q) kpFirst();
+  else if (g.phase === "over") {
+    const sc = g.res;
+    m.r[sc.w < 0 ? 2 : sc.w]++;
+    if (sc.w >= 0) m.first[sc.w === g.first ? 0 : 1]++;
+    m.pts[0] += sc.pts[0]; m.pts[1] += sc.pts[1];
+    g.units.forEach(u => { if (u.dead) { const L = m.lost[u.side]; L[kpNm(u)] = (L[kpNm(u)] || 0) + 1; } });
+    m.i++; KP.g = null; KP.q = null;
+    kpSimUI();
+  }
+  m.tm = setTimeout(kpSimNext, 0);
+}
+function kpSimEnd() {
+  const m = KP.sim;
+  if (!m) return;
+  clearTimeout(m.tm);
+  Object.assign(KP, {auto: false, fast: false, nosave: false, g: null, q: null, sim: null, simRes: m});
+  kpRender();
+}
+function kpSimHtml() {
+  const m = KP.sim || KP.simRes;
+  if (!m) return "";
+  const n = m.i, pc = x => n ? Math.round(x * 100 / n) : 0;
+  const head = KP.sim ? `<p><b>Playing game ${Math.min(n + 1, m.n)} of ${m.n}…</b> <small>${Math.round((Date.now() - m.t0) / 1000)}s</small></p>` : `<p><b>${n} game${n === 1 ? "" : "s"} played</b>${n < m.n ? " (stopped early)" : ""}</p>`;
+  if (!n) return head;
+  const top = k => Object.entries(m.lost[k]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t, c]) => `${esc(t)} (${pc(c)}%)`).join(", ");
+  return `${head}<div class="kp-simres"><span><b class="s0">${esc(m.names[0])}</b> won ${m.r[0]} (${pc(m.r[0])}%)</span><span><b class="s1">${esc(m.names[1])}</b> won ${m.r[1]} (${pc(m.r[1])}%)</span><span>Draws ${m.r[2]} (${pc(m.r[2])}%)</span></div><p class="sk-muted">Average score: ${esc(m.names[0])} ${Math.round(m.pts[0] / n)}, ${esc(m.names[1])} ${Math.round(m.pts[1] / n)}. The army with the first turn won ${m.first[0]}, the other ${m.first[1]}.</p><p class="sk-muted">Lost most often by ${esc(m.names[0])}: ${top(0) || "none"}. By ${esc(m.names[1])}: ${top(1) || "none"}.</p>`;
+}
+function kpSimUI() { const e = document.getElementById("kpSimOut"); if (e) e.innerHTML = kpSimHtml(); }
+const kpRollScn = () => 1;
 function kpNotesHtml() {
   const L = KP.notes.filter(n => Date.now() - n.at < 4300).slice(-4);
   KP.notes = L;
@@ -665,7 +723,7 @@ function kpClick(ev) {
   if (t.dataset.kpsel) { kpSelect(t.dataset.kpsel); return; }
   const k = t.dataset.kp;
   const A = {
-    close: kpClose, start: kpStart, resume: kpResume, rolloff: kpStartRoll, place: kpPlaceDone,
+    close: kpClose, start: () => { if (!KP.sim) kpStart(); }, resume: () => { if (!KP.sim) kpResume(); }, simrun: () => kpSimRun(KP.setup.simN || 20), simstop: kpSimEnd, rolloff: kpStartRoll, place: kpPlaceDone,
     discard: () => { KP.saved = null; try { localStorage.removeItem(KP_LS); } catch (e) {} kpRender(); },
     menu: () => { KP.menu = KP.menu ? null : "main"; kpRender(); },
     menuback: () => { KP.menu = "main"; kpRender(); },
@@ -1387,15 +1445,46 @@ function kpAICands(u) {
   if (O.includes("side")) C.push(["side", [{d: sp / 2, side: 1}]], ["side", [{d: -sp / 2, side: 1}]]);
   return C;
 }
-const kpErr = (k, r) => pcErrH(`${KP.g.eSeed}:${KP.g.turn}:${k}`) < r;
+const kpH = k => pcErrH(`${KP.g.eSeed}:${KP.g.turn}:${KP.g.side}:${k}`);
+const kpErr = k => kpH(k) < ((KP.g.err || [0, 0.2])[KP.g.side] || 0);
+const kpTac = u => (KP.g.ai || [1, 1])[u.side];
+function kpFuture(u, x, y, a) {
+  const g = KP.g, S = [u.x, u.y, u.a, u.ord, u.ch], foes = kpFoes(u), k = kpKilled(), lead = (k[u.side] - k[1 - u.side]) / g.size, late = g.turn >= g.maxTurn - 1;
+  const fo = foes.map(f => [f.ord, f.ch, f.wav]);
+  foes.forEach(f => { f.ord = null; f.ch = null; });
+  Object.assign(u, {x, y, a, ord: null, ch: null});
+  let s = 0, best = 0;
+  if (g.turn < g.maxTurn || u.side !== g.first) kpCharges(u).forEach(c => { best = Math.max(best, kpAIChargeVal(u, c, 0)); });
+  s += best * (g.turn >= g.maxTurn ? 0.05 : 0.5);
+  if (!(g.turn >= g.maxTurn && u.side !== g.first)) {
+    const by = {};
+    let av = 0;
+    foes.forEach(f => {
+      if (f.wav) return;
+      const c = kpCharge1(f, u);
+      if (!c) return;
+      const e = kpExp(kpStrike(f, u, c, false)), n = by[c.face] || 0;
+      if (n >= (c.face === "front" ? 2 : 1)) return;
+      by[c.face] = n + 1;
+      
+      av += e * (Object.keys(by).length + n > 1 ? 0.65 : 1);
+      if (kpPals(u).some(p => !p.hero && p.me && !kpEng(p) && Math.hypot(p.x - x, p.y - y) < p.sp * 2 + 3 && Math.abs(kpNorm(kpDir(f.x - p.x, f.y - p.y) - p.a)) < 60)) s += Math.min(f.pts, u.pts) * 0.12;
+    });
+    if (av) s -= kpPRout(u, av, 0, !!kpInspired(u)) * kpWorth(u) * (late && lead < 0 ? 0.35 : lead > 0.1 ? 1.1 : 0.8);
+  }
+  foes.forEach((f, i) => { [f.ord, f.ch, f.wav] = fo[i]; });
+  [u.x, u.y, u.a, u.ord, u.ch] = S;
+  return s;
+}
 function kpAIUnit(u) {
   const g = KP.g;
   const L = kpCandScores(u);
-  const b = L[0];
+  if (kpTac(u)) { L.slice(0, 14).forEach(c => { c.s += kpFuture(u, c.x, c.y, c.a); }); const T = L.splice(0, 14).sort((p, q) => q.s - p.s); L.unshift(...T); }
+  const b = kpErr("mv" + u.id) && L.length > 3 ? L[2 + Math.floor(kpH("mw" + u.id) * Math.min(12, L.length - 2))] : L[0];
   if (b) kpDoOrder(u, b.o, b.legs); else { u.ord = "halt"; }
 }
 function kpCandScores(u) {
-  return kpAICands(u).map(([o, legs]) => { const r = kpTry(u, legs, o); return r.why && o !== "halt" ? null : {o, legs, s: kpAIPos(u, r.x, r.y, r.a, o) + (o === "halt" ? 0.2 : 0)}; }).filter(Boolean).sort((p, q) => q.s - p.s);
+  return kpAICands(u).map(([o, legs]) => { const r = kpTry(u, legs, o); return r.why && o !== "halt" ? null : {o, legs, x: r.x, y: r.y, a: r.a, s: kpAIPos(u, r.x, r.y, r.a, o) + (o === "halt" ? 0.2 : 0)}; }).filter(Boolean).sort((p, q) => q.s - p.s);
 }
 function kpAIMove() {
   const g = KP.g, side = g.side;
@@ -1408,6 +1497,7 @@ function kpAIMove() {
       M.forEach(({u, C}) => C.forEach(c => {
         const help = Math.max(0, ...M.filter(q => q.u !== u).map(q => { const k = q.C.find(z => z.t === c.t); return k ? kpExp(kpStrike(q.u, kpUnit(c.t), k, false)) : 0; }));
         let v = kpAIChargeVal(u, c, help * 0.75) - (kpRole(u) === "shoot" ? 12 : 0) - (u.hero ? 6 : 0);
+        if (kpErr("ch" + u.id)) v = v * (0.2 + 1.6 * kpH("cv" + u.id + c.t)) - 4 + 14 * kpH("cw" + u.id + c.t);
         if (v > 6 && (!best || v > best.v)) best = {v, u, c};
       }));
     }
@@ -1431,6 +1521,7 @@ function kpAIShoot() {
       if (u.skipS === g.turn) return;
       const S = kpShots(u).map(s => ({u, s, v: kpShotVal(s)})).sort((p, q) => q.v - p.v);
       if (!S.length || S[0].s.e < 0.02) { u.skipS = g.turn; return; }
+      if (S.length > 1 && kpErr("sh" + u.id)) S.unshift(S.splice(1 + Math.floor(kpH("sw" + u.id) * (S.length - 1)), 1)[0]);
       if (!b || S[0].v > b.v) b = S[0];
     });
     if (!b) { kpEndShoot(); return; }
@@ -1449,6 +1540,6 @@ function kpAIRegroup(u) {
   const a0 = u.a, foes = kpFoes(u);
   u.a0 = a0;
   let b = null;
-  [a0].concat(foes.map(f => kpDir(f.x - u.x, f.y - u.y))).forEach(a => { if (kpRestWhy(u, u.x, u.y, a)) return; const s = foes.length ? kpAIPos(u, u.x, u.y, a, "halt") : 0; if (!b || s > b.s) b = {s, a}; });
-  kpRegroup(u, "face", b ? b.a : a0);
+  [a0].concat(foes.map(f => kpDir(f.x - u.x, f.y - u.y))).forEach(a => { if (kpRestWhy(u, u.x, u.y, a)) return; const s = foes.length ? kpAIPos(u, u.x, u.y, a, "halt") + (kpTac(u) ? kpFuture(u, u.x, u.y, a) : 0) : 0; if (!b || s > b.s) b = {s, a}; });
+  kpRegroup(u, "face", b && !kpErr("rg" + u.id) ? b.a : a0);
 }

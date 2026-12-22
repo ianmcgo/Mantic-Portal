@@ -955,3 +955,9 @@ Armada no longer shows the Epic Warpath roller (D8, Command, Target, EW Scenario
 - AI: charges first (kpAIChargeVal: chance to rout against the counter-attack), then candidate orders (kpAICands) scored by kpAIPos.
 - Test hooks: KP.auto (AI plays both sides), KP.fast, KP.nosave.
 - Guesses where the book is silent: Rallying does not help the unit that has it; a double 6 leaves a Fearless unit steady; a unit that is within 1" of an enemy already may move if it does not get closer; if there is no room to step back 1" the charged unit is moved back, then the nearest free spot is used; Skirmishers may shoot all round.
+
+### Phase 3 (v1.141)
+- g.ai[side] is 1 for the tactical AI (Normal, Hard) and 0 for the basic one (Easy); g.err[side] is the mistake rate from SK_DIF. kpErr and kpH hash eSeed, turn, side and unit, so a replay makes the same mistakes. A mistake picks a worse order, misjudges a charge, shoots another target or skips a regroup turn.
+- kpFuture looks one turn ahead for the 14 best orders: best charge next turn, the enemy charges that could hit the unit there, friends who could strike back, and the score late in the game.
+- Measured over 144 AI-against-AI games each, lists swapping sides: tactical against basic 68 wins, 43 losses, 33 draws; Hard against Normal 62, 46, 36; Normal against Easy 73, 38, 33; Hard against Easy 78, 33, 33.
+- Simulator: kpSimRun, kpSimGame, kpSimNext (60 ms slices through kpPump), kpSimEnd, kpSimHtml. About 0.3 s a game.
