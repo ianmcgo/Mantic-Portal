@@ -961,3 +961,13 @@ Armada no longer shows the Epic Warpath roller (D8, Command, Target, EW Scenario
 - kpFuture looks one turn ahead for the 14 best orders: best charge next turn, the enemy charges that could hit the unit there, friends who could strike back, and the score late in the game.
 - Measured over 144 AI-against-AI games each, lists swapping sides: tactical against basic 68 wins, 43 losses, 33 draws; Hard against Normal 62, 46, 36; Normal against Easy 73, 38, 33; Hard against Easy 78, 33, 33.
 - Simulator: kpSimRun, kpSimGame, kpSimNext (60 ms slices through kpPump), kpSimEnd, kpSimHtml. About 0.3 s a game.
+
+### Phase 4 (v1.142)
+- Scenarios: g.scn 1 to 8. kpTally counts the live score, kpScore the result. kpScnTer builds the hill of scenario 7 and the road and trees of scenario 8, kpZones the set-up areas, g.att the attacking side, g.lim the agreed army sizes, g.f8 the facing on the road, g.altS the side of the road that is next.
+- Set-up order: markers (phase obj, kpObj*), table edges, set-up (g.depN holds how many units a side places in a row: Elite Scouting, Raiding Party, Art of War), redeployment (phase redep: Flank Refusal, Art of War), Vanguard (phase vang), ready.
+- Loot: g.loot lies on the table, u.loot is carried, g.safe left the table. kpPickup runs at the end of each phase, kpTakeLoot and kpDropLoot change Speed, kpLeave takes a unit off.
+- Spells are guns with q.sp (heal, bane, wind, surge); Fireball and Lightning Bolt are normal guns that hit on 4+. kpSpells lists targets, kpCast rolls, kpSurge can start a charge.
+- AI goals: kpAIObj scores positions for scenarios 2 to 6 and weighs more in the last turns. A tactical AI that wins the roll takes the second turn in scenarios 2 to 6, for the last move.
+- kpFlags lists special rules that KP_KNOWN does not hold; the setup screen shows them. No rule in the current lists is flagged. Army-building rules (Conqueror of Persia and so on) have no effect in battle. No unit in the lists has Advanced Deployment, so that set-up step is not built.
+- Guesses where the book is silent: scenarios 7 and 8 use a table at least 72" wide; marker distances are measured centre to centre; Skirmishers count as Individuals for markers and loot; the nearest unit picks up loot when several touch it; the player who placed the first unit redeploys first; Wind Blast stops at the table edge; Pillage! and Loot! games go on when one army is gone, until the last turn.
+- Test on all eight scenarios: 96 AI-against-AI games plus 48 with Vanguard, spell and redeployment armies ran to the end.
