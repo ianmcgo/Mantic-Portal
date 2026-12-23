@@ -562,7 +562,7 @@ window.addEventListener("keydown", ev => {
 }, true);
 
 const PC_FOLD = {h: ""}, PC_SLIDE = {h: "", no: ""}, PC_STRIP = 112;
-const PC_SOLID = ".sk-u,.kp-u,.ap-ship,.ap-kraken,.fp-u,.pc-lb", PC_SOFT = ".fp-rch,.kp-tgt,.ap-rose,.sk-note,.sk-objp";
+const PC_SOLID = ".sk-u,.kp-u,.ap-ship,.ap-kraken,.fp-u,.vp-u,.pc-lb", PC_SOFT = ".fp-rch,.vp-tgt,.kp-tgt,.ap-rose,.sk-note,.sk-objp";
 function pcShort() { return innerHeight <= 520; }
 function pcRoom(W, mapW) { const r = W - mapW; return pcShort() && r - 140 >= 190 ? r - 140 : r; }
 function pcGap(svg, board) { const m = svg.getScreenCTM(), v = svg.viewBox.baseVal; return m ? board.clientWidth - (m.a * (v.x + v.width) + m.e - board.getBoundingClientRect().left) : 0; }
