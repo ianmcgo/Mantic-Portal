@@ -1046,3 +1046,9 @@ Ian asked (23 Dec 2026) for better graphics, more readable text and every roll s
 - apPaintSea paints water, shallows, islands, sandbanks, rocks and harbours on a canvas once per map (AP.seaImg, keyed by the terrain polygons). The painted shapes are the same polygons the rules use. Squalls move, so they stay SVG.
 - apShipSvg draws the ship inside the same base rectangle as before (the rectangle is what the rules measure). Wake length follows u.sp. apLabels draws names last, with the structure left as a bar (u.dmg against SP).
 - apRose is the HTML compass over the board; its arrow points the way the wind blows. apWindSvg is only the drifting gust lines.
+
+### Phase 4: Historical battlefield (v1.150)
+
+- kpPaintLand paints the table once per map (KP.landImg). A thin outline of the real terrain polygon (.kp-edge) stays on top, because the polygon is what the rules use.
+- Soldiers are shared SVG groups in KP_FIGS (kfSw sword, kfSp spear, kfPk pike, kfBw missile, kfCv cavalry, kfCh chariot, kfEl elephant, kfEn bolt thrower or catapult, kfCn gun, kfDg dogs, kfBe beast). kpFig picks one from the unit's type and name, so the match is a guess by name and has no rules meaning.
+- kpLabels draws upright names with damage. The full name shows only while the label scale is under 1.5 (desktop or zoomed); phones show the unit number.
