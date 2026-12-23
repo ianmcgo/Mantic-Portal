@@ -106,8 +106,6 @@ body.sk-on{overflow:hidden}
 .sk-u.s0 .sk-pill{fill:rgba(22,70,130,.88)}.sk-u.s1 .sk-pill{fill:rgba(130,30,24,.88)}
 .sk-rlbl{font:600 .9px var(--body);text-anchor:middle;fill:#9fc9ff;paint-order:stroke;stroke:#000;stroke-width:.22px}.sk-rlbl.sp{fill:#9fc9ff}.sk-rlbl.fire{fill:#f0c46a}
 .sk-rng.inf{fill:none;stroke-opacity:.6}
-.sk-mline{stroke:#fff;stroke-width:.18;stroke-dasharray:.6 .3}.sk-mpt{fill:#fff}
-.sk-mlbl{font:700 2px var(--head);text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:.45px}
 .sk-tools{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .sk-tools .sk-tmain.primary{font-weight:700;box-shadow:0 0 0 2px rgba(233,210,122,.35)}
 .sk-tools .tbtn.on{background:#e9d27a;color:#111}

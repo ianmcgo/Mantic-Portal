@@ -846,8 +846,6 @@ body.sk-on{overflow:hidden}
 .sk-u.s0 .sk-pill{fill:rgba(22,70,130,.88)}.sk-u.s1 .sk-pill{fill:rgba(130,30,24,.88)}
 .sk-rlbl{font:600 .9px var(--body);text-anchor:middle;fill:#9fc9ff;paint-order:stroke;stroke:#000;stroke-width:.22px}.sk-rlbl.sp{fill:#9fc9ff}.sk-rlbl.fire{fill:#f0c46a}
 .sk-rng.inf{fill:none;stroke-opacity:.6}
-.sk-mline{stroke:#fff;stroke-width:.18;stroke-dasharray:.6 .3}.sk-mpt{fill:#fff}
-.sk-mlbl{font:700 2px var(--head);text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:.45px}
 .sk-tools{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .sk-tools .sk-tmain.primary{font-weight:700;box-shadow:0 0 0 2px rgba(233,210,122,.35)}
 .sk-tools .tbtn.on{background:#e9d27a;color:#111}
@@ -1632,6 +1630,21 @@ body.sk-on{overflow:hidden}
 .fp .fp-res path{stroke:#e9f7ff;stroke-width:.14}
 .sk .sk-float>.sk-fwhy:only-child{width:max-content;min-width:0;max-width:min(440px,100%)}
 
+.pc-measuring{cursor:crosshair}
+.pc-meas{pointer-events:none}
+.pc-meas line{vector-effect:non-scaling-stroke;stroke-linecap:round}
+.pc-ml0{stroke:#0a0d12;stroke-width:6px}.pc-ml1{stroke:#ffe066;stroke-width:2.5px;stroke-dasharray:9 6}
+.pc-msh{fill:rgba(255,224,102,.2);stroke:#ffe066;stroke-width:2.5px;vector-effect:non-scaling-stroke}
+.pc-mdot{fill:#ffe066;stroke:#0a0d12;stroke-width:.12}
+.pc-mtag rect{fill:#0a0d12;stroke:#ffe066;stroke-width:.1}
+.pc-mtag text{font:700 1.2px var(--body);text-anchor:middle;fill:#ffe066}
+.pc-mbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 16px);padding:6px 7px 6px 15px;border:1px solid #ffe066;border-radius:12px;background:rgba(10,13,18,.93);color:#fff;font-size:15.5px;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.6);pointer-events:none}
+.pc-mbar b{color:#ffe066;font-size:1.2em}.pc-mbar small{color:#bcc6d3;margin-left:6px}
+.pc-mbar .tbtn{flex:none;pointer-events:auto}
+.pc-mbar.up{bottom:auto;top:10px}
+.sk-board:has(.pc-mbar:not(.up)) .sk-vreset{bottom:auto;top:10px}
+@media (max-height:520px){.pc-mbar{font-size:13.5px;padding:4px 5px 4px 11px;bottom:6px;gap:8px}.pc-mbar.up{bottom:auto;top:6px}.pc-mbar small{display:none}.pc-mbar .tbtn{font-size:14px;padding:5px 10px}}
+
 .dmenu.ar5{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .dmenu.ar5 .dbig{min-height:70px;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;align-items:center;justify-items:start;column-gap:10px;row-gap:0;padding:10px;text-align:left}
 .dmenu.ar5 .dbig svg{width:40px;height:40px;grid-row:1/span 2}
@@ -1712,7 +1725,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.151 · 23 Dec 2026 06:10 UTC</span><br>
+    <span class="ver-foot">v1.152 · 23 Dec 2026 06:59 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1824,7 +1837,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.151 · 23 Dec 2026 06:10 UTC";
+const APP_VERSION = "v1.152 · 23 Dec 2026 06:59 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -6275,7 +6288,7 @@ function pcZoomBind(svg, C, o) {
     pts.set(ev.pointerId, {x: ev.clientX, y: ev.clientY});
     if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a.x - b.x, a.y - b.y) || 1}; pan = null; o.dragEnd(svg, false); }
     else if (pts.size === 1) {
-      const du = o.pick(ev);
+      const du = C.meas ? null : o.pick(ev);
       if (du) { C.drag = {id: du.id, pid: ev.pointerId, x: ev.clientX, y: ev.clientY, moved: false, pv: null}; pan = null; try { svg.setPointerCapture(ev.pointerId); } catch (e) {} }
       else pan = {x: ev.clientX, y: ev.clientY, moved: false};
     }
@@ -6628,6 +6641,113 @@ function pcTrack(P, cur) {
   const at = P.findIndex(p => p[0] === cur);
   return `<span class="pc-track" role="status" aria-label="${esc(P[at] ? P[at][1] : "")}">${P.map((p, i) => `<span class="${i < at ? "ok" : i === at ? "on" : ""}">${esc(p[1])}</span>`).join("")}</span>`;
 }
+
+let PC_M = null;
+const PC_MTXT = {
+  u: ["Tap where to start: a unit or any spot", "Now tap where to end", "Tap again to start a new measurement"],
+  c: ["Tap the cube to start from", "Now tap the cube to end in", "Tap again to start a new measurement"]
+};
+
+function pcMeasBtn(C) { return `<button class="tbtn pc-mbtn${C.meas ? " on" : ""}" data-pcm="${C.meas ? "off" : "on"}" aria-pressed="${C.meas ? "true" : "false"}" title="Measure a distance on the map">📏 Measure</button>`; }
+
+function pcSegNear(p, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l)) : 0;
+  return [a[0] + t * dx, a[1] + t * dy];
+}
+
+function pcNear(A, B) {
+  let best = {d: Infinity};
+  const put = (p, q, ra, rb) => {
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]), d = Math.max(0, l - ra - rb);
+    if (d > best.d || (d === best.d && best.d > 0)) return;
+    const k = l || 1, ux = (q[0] - p[0]) / k, uy = (q[1] - p[1]) / k;
+    best = d ? {d, a: [p[0] + ux * ra, p[1] + uy * ra], b: [q[0] - ux * rb, q[1] - uy * rb]} : {d: 0, a: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], b: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]};
+  };
+  const edges = (P, f) => P.forEach((a, i) => f(a, P[(i + 1) % P.length]));
+  if (A.c && B.c) A.c.forEach(p => B.c.forEach(q => put(p, q, p[2], q[2])));
+  else if (A.c) A.c.forEach(p => apInPoly(p, B.p) ? put(p, p, 0, 0) : edges(B.p, (a, b) => put(p, pcSegNear(p, a, b), p[2], 0)));
+  else if (B.c) { const r = pcNear(B, A); return {d: r.d, a: r.b, b: r.a}; }
+  else if (apOverlap(A.p, B.p)) { const m = A.p.concat(B.p), n = m.length, c = [0, 1].map(i => m.reduce((s, p) => s + p[i], 0) / n); return {d: 0, a: c, b: c}; }
+  else { A.p.forEach(p => edges(B.p, (a, b) => put(p, pcSegNear(p, a, b), 0, 0))); B.p.forEach(p => edges(A.p, (a, b) => put(pcSegNear(p, a, b), p, 0, 0))); }
+  return best;
+}
+
+function pcMeasShape(o, m) {
+  const u = m.u && o.units().find(x => x.id === m.u);
+  return u ? o.shape(u) : {c: [[m.x, m.y, 0]]};
+}
+
+function pcMeasPick(svg, o, ev) {
+  const m = svg.getScreenCTM();
+  if (!m) return null;
+  const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+  const q = pt.matrixTransform(m.inverse());
+  if (o.pick) return o.pick(q);
+  const p = {x: Math.max(0, Math.min(o.W, q.x)), y: Math.max(0, Math.min(o.H, q.y))}, S = {c: [[p.x, p.y, 0]]};
+  let bd = (ev.pointerType === "touch" ? 9 : 3) / m.a;
+  o.units().forEach(u => { const d = pcNear(S, o.shape(u)).d; if (d < bd || (!d && !p.u)) { bd = d; p.u = u.id; } });
+  return p;
+}
+
+function pcMeasDraw() {
+  const {C, svg, o} = PC_M, M = C.meas, bar = svg.parentNode && svg.parentNode.querySelector(".pc-mbar span");
+  let G = svg.querySelector(".pc-meas");
+  if (!G) { G = document.createElementNS("http://www.w3.org/2000/svg", "g"); G.setAttribute("class", "pc-meas"); svg.appendChild(G); }
+  const T = PC_MTXT[o.pick ? "c" : "u"], n = v => v.toFixed(2);
+  if (!M.a) { G.innerHTML = ""; if (bar) bar.textContent = T[0]; return; }
+  const E = M.b || M.h, S = pcMeasShape(o, M.a), Q = E && pcMeasShape(o, E), out = [];
+  const mark = (s, m) => { if (m.box) out.push(`<rect x="${n(m.x - m.box / 2)}" y="${n(m.y - m.box / 2)}" width="${m.box}" height="${m.box}" class="pc-msh"/>`); else if (m.u && s.p) out.push(`<polygon points="${s.p.map(p => n(p[0]) + "," + n(p[1])).join(" ")}" class="pc-msh"/>`); else if (m.u && s.c) s.c.forEach(c => out.push(`<circle cx="${n(c[0])}" cy="${n(c[1])}" r="${n(c[2])}" class="pc-msh"/>`)); };
+  const dot = p => `<g style="transform:translate(${n(p[0])}px,${n(p[1])}px) scale(var(--lz,1))"><circle r=".3" class="pc-mdot"/></g>`;
+  mark(S, M.a);
+  if (!E) { if (!M.a.u) out.push(dot([M.a.x, M.a.y])); G.innerHTML = out.join(""); if (bar) bar.textContent = T[1]; return; }
+  mark(Q, E);
+  const r = pcNear(S, Q), t = o.tag ? o.tag(M.a, E) : `${r.d.toFixed(1)}"`, x = (r.a[0] + r.b[0]) / 2, y = (r.a[1] + r.b[1]) / 2, w = t.length * .56 + 1, up = y > 3 ? -1.35 : 1.35;
+  const L = `x1="${n(r.a[0])}" y1="${n(r.a[1])}" x2="${n(r.b[0])}" y2="${n(r.b[1])}"`;
+  out.push(`<line ${L} class="pc-ml0"/><line ${L} class="pc-ml1"/>`, dot(r.a), dot(r.b), `<g class="pc-mtag" style="transform:translate(${n(x)}px,${n(y)}px) scale(var(--lz,1))"><rect x="${n(-w / 2)}" y="${n(up - .8)}" width="${n(w)}" height="1.6" rx=".35"/><text x="0" y="${n(up + .42)}">${esc(t)}</text></g>`);
+  G.innerHTML = out.join("");
+  if (!bar) return;
+  const nm = m => m.u ? o.name(o.units().find(u => u.id === m.u)) : m.nm || "spot";
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  bar.innerHTML = M.b ? `${esc(cap(nm(M.a)))} to ${esc(nm(E))}: <b>${esc(t)}</b>${o.note ? esc(o.note(M.a, E)) : ""} <small>${T[2]}</small>` : T[1];
+}
+
+function pcMeas(svg, C, o) {
+  PC_M = {C, svg, o};
+  if (!C.meas) return;
+  const b = document.createElement("div");
+  b.className = "pc-mbar";
+  b.innerHTML = `<span role="status" aria-live="polite"></span><button class="tbtn" data-pcm="off">✓ Done</button>`;
+  svg.parentNode.appendChild(b);
+  svg.classList.add("pc-measuring");
+  svg.addEventListener("click", ev => {
+    if (C.menu || !C.meas) return;
+    ev.stopImmediatePropagation();
+    if (C.dragT && Date.now() - C.dragT < 300) return;
+    const p = pcMeasPick(svg, o, ev);
+    if (!p) return;
+    if (!C.meas.a || C.meas.b) C.meas = {a: p}; else C.meas = {a: C.meas.a, b: p};
+    const q = svg.parentNode.getBoundingClientRect(), k = (ev.clientY - q.top) / q.height;
+    if (k > .7) b.classList.add("up"); else if (k < .3) b.classList.remove("up");
+    pcMeasDraw();
+  }, true);
+  svg.addEventListener("pointermove", ev => {
+    if (ev.pointerType !== "mouse" || !C.meas || !C.meas.a || C.meas.b) return;
+    C.meas.h = pcMeasPick(svg, o, ev);
+    pcMeasDraw();
+  });
+  pcMeasDraw();
+}
+
+function pcMeasSet(on) { PC_M.C.meas = on ? {} : null; PC_M.o.render(); }
+document.addEventListener("click", ev => {
+  const b = ev.target.closest && ev.target.closest("[data-pcm]");
+  if (b && PC_M) { PC_M.C.menu = null; pcMeasSet(b.dataset.pcm === "on"); }
+});
+window.addEventListener("keydown", ev => {
+  if (ev.key !== "Escape" || !PC_M || !PC_M.C.meas || PC_M.C.menu || !PC_M.svg.isConnected || !PC_M.svg.getClientRects().length) return;
+  ev.stopImmediatePropagation();
+  pcMeasSet(false);
+}, true);
 
 const SK_LS = "ewp_skirmish_v1";
 const SK_W = 72, SK_H = 48, SK_DZ = 9;
@@ -8763,7 +8883,7 @@ function skNew(pl, ol) {
     fids: [pl.faction, ol.faction], names: [pl.name, ol.name], units: [], ter: [], obj: [], log: [], fx: [], fought: [], acts: [0, 0], kgArm: false, kgUsed: false,
     fo: [true, true], ai: [1, SK_DIF[skDifKey()][3]], err: [0, SK_DIF[skDifKey()][1]], dif: skDifKey(), eSeed: Math.floor(Math.random() * 1e9), actN: 0, soAt: [-1, -1], soArm: null, wiped: null, consol: [], pile: [], pileAI: [], pileM: null, after: -1, endInfo: null, ptok: {}, last6: null, fast: false};
   g.strat = [JSON.parse(JSON.stringify(pl.strat || {})), JSON.parse(JSON.stringify(ol.strat || {}))]; g.stU = [{}, {}];
-  SK.g = g;
+  SK.g = g; SK.meas = null;
   skScenario();
   g.ter = skTerrain();
   g.units = skArmy(pl, 0).concat(skArmy(ol, 1));
@@ -10376,7 +10496,7 @@ function skZoomBind(svg) { pcZoomBind(svg, SK, {W: SK_W, H: SK_H, zoom: skZoomAt
 
 function skDragUnit(ev) {
   const g = SK.g;
-  if (!g || SK.fe || SK.meas || SK.run || SK.menu || g.turn !== 0 || g.step || g.phase !== "move") return null;
+  if (!g || SK.fe || SK.run || SK.menu || g.turn !== 0 || g.step || g.phase !== "move") return null;
   const hit = skHit(skPt(ev));
   if (!hit || hit.side !== 0 || !skElig(0).includes(hit) || skHeld(hit) || SK.tele === hit.id) return null;
   if (g.actU && g.actU !== hit.id) return null;
@@ -10417,6 +10537,7 @@ function skDragEnd(svg, drop) {
 }
 
 const SK_UPDATES = [
+  ["1.152", "23 Dec 2026", "Measuring redone and now the same in every Play AI mode. Press Measure, tap a unit or spot, then a second one. Between units it measures the closest bases (or building edges), as shooting does, and the line shows live with a mouse."],
   ["1.148", "23 Dec 2026", "New map look: sharper terrain with tank tracks and shell holes, team colours under every unit, unit names that stay on top and stay readable on phones, moving shot tracers, and the round's phases shown along the bottom."],
   ["1.147", "23 Dec 2026", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["1.113", "18 Dec 2026", "Fixed a leftover merge mark in the Play AI styles that stopped the map legend window, the formation buttons and the assault target outlines from being styled."],
@@ -11009,12 +11130,10 @@ function skStat(u, el) {
   return {t, s: t.length ? "wait" : "done"};
 }
 
-function skMeasure(m) {
-  const ua = m.ua && skUnit(m.ua), ub = m.ub && skUnit(m.ub);
-  const pa = ua || m.a, pb = ub || m.b;
-  const d = Math.hypot(pa.x - pb.x, pa.y - pb.y);
-  if (ua || ub) return `${Math.max(0, d - (ua ? skR(ua) : 0) - (ub ? skR(ub) : 0)).toFixed(1)}" ${ua && ub ? "between units" : "to the unit"}`;
-  return `${d.toFixed(1)}"`;
+function skMeasShape(u) {
+  const r = skFootR(u);
+  if (r) return {p: [[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h], [r.x, r.y + r.h]]};
+  return {c: skExact(u) && u.p ? skBasesAt(u, u.x, u.y).map(b => [b.x, b.y, b.r]) : [[u.x, u.y, skR0(u)]]};
 }
 
 function skRng(seed) { return pcRng(seed); }
@@ -11231,7 +11350,6 @@ function skSvg() {
   }
   const act = ["move", "overwatch", "shoot", "fight"].includes(g.phase);
   const el = act ? [skElig(0), skElig(1)] : [[], []];
-  const meas = SK.meas;
   const hs = SK.sel ? skUnit(SK.sel) : null;
   if (hs && skHeld(hs) && (g.phase === "move" || g.step === "disemb")) {
     const m = skHeldMode(hs);
@@ -11281,14 +11399,6 @@ function skSvg() {
     out.push(`</g>`);
   });
   out.push(...top, ...labs);
-  if (meas && meas.a) {
-    const b = meas.b || meas.a;
-    out.push(`<line x1="${meas.a.x}" y1="${meas.a.y}" x2="${b.x}" y2="${b.y}" class="sk-mline"/><circle cx="${meas.a.x}" cy="${meas.a.y}" r=".45" class="sk-mpt"/>`);
-    if (meas.b) {
-      const m = skMeasure(meas);
-      out.push(`<circle cx="${b.x}" cy="${b.y}" r=".45" class="sk-mpt"/><text x="${((meas.a.x + b.x) / 2).toFixed(2)}" y="${((meas.a.y + b.y) / 2 - 0.6).toFixed(2)}" class="sk-mlbl">${esc(m)}</text>`);
-    }
-  }
   return `<svg id="skSvg" style="--lz:${K.toFixed(3)}" viewBox="${skVB()}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Battlefield"><defs>${skTile() ? `<pattern id="skSurrP" patternUnits="userSpaceOnUse" width="10" height="10"><image href="${skTile()}" width="10" height="10"/></pattern>` : ""}<clipPath id="skClip"><rect x="0" y="0" width="${SK_W}" height="${SK_H}"/></clipPath><radialGradient id="skShineG" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>${PC_TMG("skTm")}<radialGradient id="skGlowG"><stop offset=".3" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>${SK_GLYPH}</defs>${out.join("")}</svg>`;
 }
 
@@ -11300,7 +11410,7 @@ function skRender() {
   const scroll = el.querySelector(".sk-panel") ? el.querySelector(".sk-panel").scrollTop : 0;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-sk="close">⏏ Exit to builder</button></div></div>`;
   const fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen;
-  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> VP</span><span class="sk-tvp" title="Command Points: you · AI">CP <i class="s0">${g.cp[0]}</i> · <i class="s1">${g.cp[1]}</i></span>${g.round && g.phase !== "tokens" ? `<span class="sk-tini s${g.init}" title="${g.iroll ? `Initiative roll: you ${g.iroll[0]}, AI ${g.iroll[1]}` : ""}">⚑ Initiative: ${g.init === 0 ? "You" : "AI"}</span>` : ""}${skToolMain()}<button class="tbtn${SK.meas ? " on" : ""}" data-sk="meas" title="Measure distances">📏 ${SK.meas ? (SK.meas.b ? "Again" : SK.meas.a ? "Tap end" : "Tap start") : "Measure"}</button>${SK.meas ? `<button class="tbtn" data-sk="measoff">Done</button>` : ""}<span class="sk-tsp"></span><button class="tbtn${SK.side ? " on" : ""}" data-sk="side">☰ Unit info</button><button class="tbtn${SK.menu ? " on" : ""}" data-sk="menu" aria-haspopup="menu" aria-expanded="${SK.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
+  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> VP</span><span class="sk-tvp" title="Command Points: you · AI">CP <i class="s0">${g.cp[0]}</i> · <i class="s1">${g.cp[1]}</i></span>${g.round && g.phase !== "tokens" ? `<span class="sk-tini s${g.init}" title="${g.iroll ? `Initiative roll: you ${g.iroll[0]}, AI ${g.iroll[1]}` : ""}">⚑ Initiative: ${g.init === 0 ? "You" : "AI"}</span>` : ""}${skToolMain()}${pcMeasBtn(SK)}<span class="sk-tsp"></span><button class="tbtn${SK.side ? " on" : ""}" data-sk="side">☰ Unit info</button><button class="tbtn${SK.menu ? " on" : ""}" data-sk="menu" aria-haspopup="menu" aria-expanded="${SK.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const menu = g && SK.menu ? skMenuHtml() : "";
   const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}` : "Setup"}</span>${skTrack()}<span class="sk-bturn ${skTurnCls()}">${esc(skTurnTxt())}</span><span class="sk-tsp"></span></div>` : "";
   el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.side ? " side" : ""}">${skLeftHtml()}<div class="sk-board">${skSvg()}<button class="tbtn sk-vreset" data-sk="vreset" ${SK.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div><div class="sk-panel">${skPanelHtml()}</div></div>${bot}${menu}${SK.legend ? skLegendHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
@@ -11310,7 +11420,7 @@ function skRender() {
   skLeftFit();
   const ll = el.querySelector(".sk-llog");
   if (ll) ll.scrollTop = 0;
-  if (svg) { svg.addEventListener("click", skBoardClick); skZoomBind(svg); skFloat(); }
+  if (svg) { svg.addEventListener("click", skBoardClick); skZoomBind(svg); pcMeas(svg, SK, {W: SK_W, H: SK_H, units: () => SK.g.units.filter(u => skAlive(u) && !skHeld(u) && u.x >= 0), shape: skMeasShape, name: u => u ? u.lbl : "unit", render: skRender}); skFloat(); }
   if (g) skNotes();
 }
 
@@ -11519,14 +11629,7 @@ function skBoardClick(ev) {
   const p = skPt(ev);
   const hit = skHit(p);
   const sel = SK.sel ? skUnit(SK.sel) : null;
-  if (SK.fe && !SK.meas && skUnit(SK.fe.id)) { skFreeTap(p); return; }
-  if (SK.meas) {
-    const pt = hit ? {x: hit.x, y: hit.y} : p;
-    if (!SK.meas.a || SK.meas.b) SK.meas = {a: pt, ua: hit ? hit.id : null};
-    else { SK.meas.b = pt; SK.meas.ub = hit ? hit.id : null; }
-    skRender();
-    return;
-  }
+  if (SK.fe && skUnit(SK.fe.id)) { skFreeTap(p); return; }
   if (g.phase === "objs") { SK.pv = Object.assign({x: p.x, y: p.y}, skObjCheck(p.x, p.y, g.oq[0])); skRender(); return; }
   if (g.phase === "deploy") {
     if (g.step === "zone") return;
@@ -11703,8 +11806,6 @@ function skClick(ev) {
   if (a === "mload") { const f = document.getElementById("skFile"); if (f) { f.value = ""; f.click(); } return; }
   if (a === "resume") { skResume(); return; }
   if (a === "discard") { SK.saved = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); return; }
-  if (a === "meas") { SK.meas = {}; skRender(); return; }
-  if (a === "measoff") { SK.meas = null; skRender(); return; }
   if (a === "vreset") { SK.view = null; skApplyView(); return; }
   if (a === "side") { SK.side = !SK.side; try { localStorage.setItem(SK_LS + ":side", SK.side ? "1" : ""); } catch (e) {} skRender(); return; }
   if (a === "fs") { skFull(!document.fullscreenElement); skRender(); return; }
@@ -11790,7 +11891,7 @@ function skChange(ev) {
   if (t.dataset.sk === "show0" || t.dataset.sk === "show1") { g.show = (g.show || [true, true]).slice(); g.show[+t.dataset.sk.slice(-1)] = t.checked; skSave(); return; }
 }
 
-window.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("sk") && document.getElementById("sk").classList.contains("open")) { if (SK.menu) { SK.menu = false; skRender(); } else if (SK.meas) { SK.meas = null; skRender(); } else if (SK.sel) { SK.sel = null; SK.pv = null; skRender(); } else skClose(); } });
+window.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("sk") && document.getElementById("sk").classList.contains("open")) { if (SK.menu) { SK.menu = false; skRender(); } else if (SK.sel) { SK.sel = null; SK.pv = null; skRender(); } else skClose(); } });
 window.addEventListener("resize", () => { skLeftFit(); clearTimeout(SK.rzT); SK.rzT = setTimeout(() => { const el = document.getElementById("sk"); if (SK.g && el && el.classList.contains("open") && !(typeof R3 !== "undefined" && R3.busy)) skRender(); }, 200); });
 
 const AR_MAPS = [{"n":1,"f":[],"s":{"1":2,"2":1,"5":1,"6":1,"8":2},"mirror":true,"note":"Open sea with no terrain."},{"n":2,"f":[["i",14.9,13.8,6.4],["i",34.6,33.7,6.3],["r",31.0,10.1],["r",35.4,13.5],["r",12.5,30.9],["r",16.3,34.4]],"s":{"1":1,"2":1,"5":1,"6":1},"mirror":true,"note":""},{"n":3,"f":[["s",11.5,12.8,125],["s",32.6,30.7,126],["r",28.4,8.0],["r",37.8,9.3],["r",9.0,32.9],["r",17.5,34.5]],"s":{"1":1,"2":2,"6":1},"mirror":true,"note":""},{"n":4,"f":[["s",13.0,10.6,126],["s",35.7,12.6,126],["s",13.4,33.2,127],["s",34.7,37.2,126]],"s":{"1":1,"2":1,"3":2,"5":1,"6":1},"mirror":true,"note":""},{"n":5,"f":[["i",32.6,14.1,6.4],["i",14.5,33.1,6.4]],"s":{"1":1,"2":1,"4":2,"6":1},"mirror":true,"note":"The two islands should be at least 15\" apart."},{"n":6,"f":[["s",34.3,8.3,127],["s",11.1,30.3,-150],["s",32.9,31.9,126],["r",8.5,11.3],["r",14.9,12.2],["r",39.4,13.6],["r",37.7,41.2]],"s":{"5":2},"mirror":false,"note":"The rock pair on the left and the left-hand sandbar are at least 12\" apart."},{"n":7,"f":[["s",32.8,12.3,127],["s",13.2,13.8,126],["s",12.6,33.6,126],["s",31.3,33.6,126]],"s":{"7":2},"mirror":false,"note":"The map marks two dashed zones on the western half, with the sandbars set at least 4\" from the zone and at least 6\" apart."},{"n":8,"f":[["s",35.0,29.6,113],["s",13.1,30.7,68],["r",34.8,9.1],["r",14.7,10.6],["r",39.9,13.2],["r",8.1,13.9]],"s":{"9":1},"mirror":true,"note":""},{"n":9,"f":[["i",38.8,2.0,3.2],["i",7.0,2.1,3.2],["r",39.0,22.4],["r",8.0,23.1],["r",13.1,28.3],["r",33.9,28.4],["h",23.6,2.4]],"s":{"10":2},"mirror":true,"note":"Along the north edge: an island in each corner and a harbour in the middle, with 12\" of open water between the harbour and each island."},{"n":10,"f":[["i",38.6,1.9,3.3],["i",7.1,2.1,3.2],["r",38.5,13.7],["r",9.2,14.3],["r",20.9,23.0],["r",27.7,23.5],["h",23.6,2.4]],"s":{"10":1},"mirror":true,"note":"Along the north edge: an island in each corner and a harbour in the middle, with 12\" of open water between the harbour and each island."},{"n":11,"f":[["i",32.6,14.1,6.4],["i",14.6,33.2,6.2],["r",26.0,9.7],["r",37.9,18.9],["r",9.6,28.5],["r",19.2,38.4]],"s":{"1":1,"2":1,"3":1,"4":1,"6":1},"mirror":true,"note":"The two islands should be at least 15\" apart."},{"n":12,"f":[["s",9.1,12.9,126],["s",18.6,35.9,-143],["i",30.5,13.3,6.4],["r",37.7,22.5],["r",35.1,27.0]],"s":{"1":1,"2":1,"6":1},"mirror":false,"note":""},{"n":13,"f":[["s",32.1,13.4,54],["s",11.6,15.0,126],["i",29.5,30.4,6.4]],"s":{"1":1,"2":1,"6":1},"mirror":false,"note":""},{"n":14,"f":[["s",36.0,14.9,54],["s",15.3,34.0,143],["r",10.2,9.8],["r",19.1,9.8],["r",10.0,18.0],["r",38.1,32.9],["r",33.5,37.6]],"s":{"1":1,"2":1,"6":1},"mirror":false,"note":""},{"n":15,"f":[["s",14.1,26.7,126],["s",32.0,27.0,126],["i",14.6,12.2,6.2],["i",32.6,12.3,6.2],["r",13.2,33.7],["r",22.7,39.0]],"s":{"1":1,"2":1,"3":1,"6":1},"mirror":false,"note":""},{"n":16,"f":[["s",27.6,7.9,126],["s",40.0,21.2,126],["s",12.5,34.5,126],["i",11.9,13.1,6.4],["i",26.0,37.0,6.3],["r",38.7,16.4],["r",33.3,8.6],["r",31.7,37.4]],"s":{"1":1,"2":1,"3":1,"6":1},"mirror":false,"note":""},{"n":17,"f":[["s",41.3,17.3,127],["s",25.3,23.8,126],["i",14.6,12.2,6.4],["i",13.9,35.4,6.4],["r",33.1,37.0],["r",20.3,6.6],["r",36.1,32.6]],"s":{"1":1,"2":1,"3":1,"6":1},"mirror":true,"note":""},{"n":18,"f":[["s",31.3,6.5,127],["s",41.4,17.3,126],["s",25.2,23.9,126],["i",14.6,12.2,6.4],["i",14.0,35.4,6.3],["r",35.2,39.5],["r",9.9,16.7],["r",37.3,33.6]],"s":{"1":1,"2":1,"3":1,"6":1},"mirror":false,"note":""}];
@@ -11832,7 +11933,8 @@ const AP_UPDATES = [
   ["v1.123", "Boarding actions: grapple within 3\", ships line up, crew dice, crushing blows, nerve tests for crippled losers, crewless wrecks, fighting on or disengaging, shooting into a grapple, several ships in one grapple. The AI boards when its crew is stronger."],
   ["v1.122", "Ships fight: fire arcs, line of sight, closest-target rule, all to-hit modifiers, point blank, raking, critical hits, indirect drift, fire as she bears (both kinds), fires and explosions, crippling, nerve tests, surrender, repairs, Maritime Patrol scoring and Surrender in Settings. The AI shoots too."],
   ["v1.121", "Ships move: wind roll, wind-order activations, speeds, move steps, turning, oars and engines, squadrons, collisions and evading, sandbanks, shores, rocks, leaving and returning to the table. The AI sails its ships. Shooting comes next."],
-  ["v1.120", "Armada Play AI opens: pick two fleets, a Map Pack sea, roll off and deploy ship by ship."]
+  ["v1.120", "Armada Play AI opens: pick two fleets, a Map Pack sea, roll off and deploy ship by ship."],
+  ["v1.152", "Measure button in the top bar: tap a ship or any spot, then a second one, to see the distance in inches. Ships are measured from the closest edges of their bases"]
 ];
 const AP_PLANNED = ["Lucky Crew re-rolls for skill tests and boarding actions (shooting works)", "Magic, once the spell cards are in the app"];
 const AP = {rq: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, side: false};
@@ -11970,7 +12072,7 @@ function apNew(pl, ol, opt) {
   apLog(g, `Scenario ${scn}, ${AP_SCN[scn]}, on Map Pack map ${g.map}${g.fw ? ", with the Full Wind rules" : ""}. ${scn === 9 ? "Pick the ship carrying your emissary." : "Roll off to choose deployment zones."}`);
   if (scn === 9) g.phase = "emis";
   if (scn === 5 || scn === 7) g.maxTurn = 10;
-  AP.g = g; AP.view = null; AP.sel = null;
+  AP.g = g; AP.view = null; AP.meas = null; AP.sel = null;
   apSave();
   return g;
 }
@@ -12467,7 +12569,7 @@ function apFloatSpec() {
 function apFloat() {
   const el = document.getElementById("ap"), svg = document.getElementById("apSvg");
   const board = el && el.querySelector(".sk-board");
-  if (!board || !svg) return;
+  if (!board || !svg || AP.meas) return;
   const f = apFloatSpec();
   if (!f) return;
   const m = svg.getScreenCTM(), br = board.getBoundingClientRect();
@@ -12589,7 +12691,7 @@ function apRender() {
   if (!el || !el.classList.contains("open") || AP.nosave) return;
   const g = AP.g;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-ap="close">⏏ Exit to builder</button></div></div>`;
-  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚓ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${[2, 3, 4, 7, 9].includes(g.scn) ? "VP" : g.scn === 10 ? "captured" : g.scn === 8 ? "loot" : g.scn === 5 ? "won" : "pts"}</span>${g.wind != null ? `<span class="sk-tvp">🌬 Wind from the ${AP_WIND[g.wind]}</span>` : ""}<span class="sk-tsp"></span><button class="tbtn${AP.menu ? " on" : ""}" data-ap="menu" aria-haspopup="menu" aria-expanded="${AP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
+  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚓ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${[2, 3, 4, 7, 9].includes(g.scn) ? "VP" : g.scn === 10 ? "captured" : g.scn === 8 ? "loot" : g.scn === 5 ? "won" : "pts"}</span>${g.wind != null ? `<span class="sk-tvp">🌬 Wind from the ${AP_WIND[g.wind]}</span>` : ""}<span class="sk-tsp"></span>${pcMeasBtn(AP)}<button class="tbtn${AP.menu ? " on" : ""}" data-ap="menu" aria-haspopup="menu" aria-expanded="${AP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(AP_SCN[g.scn || 1])}${g.fw ? " · Full Wind" : ""}</span><span class="sk-bphase">${esc(apBarPhase())}</span><span class="sk-bturn${g.phase === "deploy" ? ` s${g.depSide ? 1 : 0}` : g.act && apUnit(g.act.id) ? ` s${apUnit(g.act.id).side}` : ""}">${esc(apTurnTxt())}</span><span class="sk-tsp"></span></div>` : "";
   const menu = g && AP.menu ? apMenuHtml() : "";
   el.innerHTML = `<input type="file" id="apFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${apLeftHtml()}<div class="sk-board">${apSvg()}${apRose(g)}<button class="tbtn sk-vreset" data-ap="vreset" ${AP.view ? "" : "hidden"} title="Show the whole sea">⟲ Whole sea</button></div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${apSetupHtml()}</div></div>`) + rot;
@@ -12598,6 +12700,7 @@ function apRender() {
   if (svg) {
     svg.addEventListener("click", apBoardClick);
     pcZoomBind(svg, AP, {W: AP_W, H: AP_H, zoom: apZoomAt, pick: apDragPick, dragMove: apDragMove, dragEnd: apDragEnd, apply: apApplyView});
+    pcMeas(svg, AP, {W: AP_W, H: AP_H, units: () => AP.g.units.filter(apIn), shape: u => ({p: apCorners(u)}), name: u => u ? `${u.lbl} ${u.nm}` : "ship", render: apRender});
     apFloat();
   }
 }
@@ -15444,7 +15547,8 @@ const KP_UPDATES = [
   ["v1.141", "Tactical AI that looks ahead, Easy, Normal and Hard, and a win-rate simulator"],
   ["v1.142", "All eight scenarios, spells, Vanguard, Elite Scouting, Raiding Party, Art of War and Flank Refusal"],
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
-  ["v1.150", "New battlefield: painted grass, hills, woods, wheat fields, tiled houses, walls and hedges. Units show their soldiers from above, with spears, pikes, bows, horses and chariots. Each unit has an upright name with its damage beside it, and the turn's phases show along the bottom."]
+  ["v1.150", "New battlefield: painted grass, hills, woods, wheat fields, tiled houses, walls and hedges. Units show their soldiers from above, with spears, pikes, bows, horses and chariots. Each unit has an upright name with its damage beside it, and the turn's phases show along the bottom."],
+  ["v1.152", "Measure button in the top bar: tap a unit or any spot, then a second one, to see the distance in inches. Units are measured from their closest edges, and the distance from the first unit's leader point (used for shooting) is shown too"]
 ];
 const KP_PLANNED = [];
 const KP = {rq: [], notes: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, place: null};
@@ -15588,7 +15692,7 @@ function kpNew(pl, ol, opt) {
   const small = lim[0] !== lim[1] ? (lim[0] < lim[1] ? 0 : 1) : tot[0] <= tot[1] ? 0 : 1, att = scn < 7 ? null : opt.role === "a" ? 0 : opt.role === "d" ? 1 : scn === 7 ? 1 - small : small;
   const mk = (l, side) => l.units.filter(e => khProfile(l, e)).map((e, i) => Object.assign(kpMk(l, e, side, (side ? "e" : "p") + (i + 1)), {lbl: String(i + 1)}));
   const g = {v: 1, W, H, size, scn, dif, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: mk(pl, 0).concat(mk(ol, 1)), ter: kpScnTer(scn, W, H, Math.floor(Math.random() * 1e9), opt.ter), att, lim, obj: [], loot: [], safe: [0, 0], phase: "roll", turn: 0, side: 0, maxTurn: scn > 6 ? 5 : 6, log: [], eSeed: Math.floor(Math.random() * 1e9), vp: [0, 0], first: 0, ai: [1, SK_DIF[dif][3]], err: [0, SK_DIF[dif][1]]};
-  KP.g = g; KP.place = null; KP.sel = null; KP.view = null; KP.menu = null; KP.rq = []; KP.ord = null; KP.notes = [];
+  KP.g = g; KP.place = null; KP.sel = null; KP.view = null; KP.menu = null; KP.meas = null; KP.rq = []; KP.ord = null; KP.notes = [];
   kpLog(`${KP_SCN[scn]} ${size} points on a ${W}" × ${H}" table: ${pl.name} against ${ol.name}.`);
   kpSave();
 }
@@ -16265,7 +16369,7 @@ function kpFloatSpec() {
 }
 function kpFloat() {
   const el = document.getElementById("kp"), svg = document.getElementById("kpSvg"), board = el && el.querySelector(".sk-board");
-  if (!board || !svg) return;
+  if (!board || !svg || KP.meas) return;
   const f = kpFloatSpec(), m = svg.getScreenCTM();
   if (!f || !m) return;
   if (f.dock) { const e = document.createElement("div"); e.className = "sk-float kp-dock"; e.innerHTML = f.h; board.appendChild(e); return; }
@@ -16418,12 +16522,18 @@ function kpNotesHtml() {
   KP.notes = L;
   return L.length ? `<div class="sk-notes">${L.map(n => `<div class="sk-note ${n.i === "💀" ? "d" : "p"} s${n.s}" style="animation-delay:-${Date.now() - n.at}ms"><span class="sk-note-i">${n.i}</span>${esc(n.t)}</div>`).join("")}</div>` : "";
 }
+function kpMeasNote(a, b) {
+  const u = a.u && kpUnit(a.u), v = b.u && kpUnit(b.u);
+  if (!u || !kpIn(u) || u === v) return "";
+  const L = kpLead(u), d = v && kpIn(v) ? kpLD(u, v) : Math.hypot(L[0] - b.x, L[1] - b.y);
+  return ` (${d.toFixed(1)}" from its leader point)`;
+}
 function kpRender() {
   const el = document.getElementById("kp");
   if (!el || !el.classList.contains("open") || KP.nosave) return;
   const g = KP.g, keep = [".sk-lb1", ".sk-lb2"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${kpBtn("close", "⏏ Exit to builder")}</div></div>`;
-  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${kpVpUnit()}</span><span class="sk-tsp"></span><button class="tbtn${KP.menu ? " on" : ""}" data-kp="menu" aria-haspopup="menu" aria-expanded="${KP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
+  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${kpVpUnit()}</span><span class="sk-tsp"></span>${pcMeasBtn(KP)}<button class="tbtn${KP.menu ? " on" : ""}" data-kp="menu" aria-haspopup="menu" aria-expanded="${KP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(KP_SCN[g.scn])}</span>${["move", "shoot", "melee"].includes(g.phase) ? pcTrack([["move", "Move"], ["shoot", "Shoot"], ["melee", "Melee"]], g.phase) : `<span class="sk-bphase">${KP_PH[g.phase] || ""}</span>`}<span class="sk-bturn s${g.side}">${kpTurnTxt()}</span><span class="sk-tsp"></span></div>` : "";
   el.innerHTML = `<input type="file" id="kpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${kpLeftHtml()}<div class="sk-board">${kpSvg()}${kpNotesHtml()}<button class="tbtn sk-vreset" data-kp="vreset" ${KP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div></div>${bot}${KP.menu ? kpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${kpSetupHtml()}</div></div>`) + rot;
   kpLeftFit();
@@ -16432,6 +16542,7 @@ function kpRender() {
   if (svg) {
     svg.addEventListener("click", kpBoardClick);
     pcZoomBind(svg, KP, {W: g.W, H: g.H, zoom: kpZoomAt, pick: kpDragPick, dragMove: kpDragMove, dragEnd: kpDragEnd, apply: kpApplyView});
+    pcMeas(svg, KP, {W: g.W, H: g.H, units: () => KP.g.units.filter(kpIn), shape: u => ({p: kpCorners(u)}), name: u => u ? `${u.lbl} ${u.nm}` : "unit", note: kpMeasNote, render: kpRender});
     kpFloat();
   }
 }
@@ -17462,7 +17573,8 @@ const FP_UPDATES = [
   ["v1.145", "Oddball, Capture the Flag, Strongholds, Stockpile and the Recon test"],
   ["v1.146", "An AI that plays its best ideas ahead before it chooses, Easy, Normal and Hard, and a win-rate simulator"],
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
-  ["v1.151", "New arena look: sharper ground with paths and scorch marks, a metal frame with lit edges, lights on the towers and larger level names. Model names sit on blue or red plates that stay readable on a phone, and shots show tracers and impacts."]
+  ["v1.151", "New arena look: sharper ground with paths and scorch marks, a metal frame with lit edges, lights on the towers and larger level names. Model names sit on blue or red plates that stay readable on a phone, and shots show tracers and impacts."],
+  ["v1.152", "Measure button in the top bar: tap two cubes or models to see the Range between them in cubes, counted as the rulebook does, with height"]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -17588,7 +17700,7 @@ function fpNew(pl, ol, o) {
   g.rec = !!o.rec;
   g.barR = {};
   fpPlaceItems(o.items == null ? 8 : +o.items, M);
-  Object.assign(FP, {view: null, sel: null, mode: null, to: null, tgt: null, rq: [], notes: [], fx: null, los: null, ask: null, gen: null, add: 0, tog: []});
+  Object.assign(FP, {view: null, meas: null, sel: null, mode: null, to: null, tgt: null, rq: [], notes: [], fx: null, los: null, ask: null, gen: null, add: 0, tog: []});
   return g;
 }
 function fpEdges(ter) {
@@ -19404,7 +19516,7 @@ function fpFloatSpec() {
 }
 function fpFloat() {
   const el = document.getElementById("fp"), svg = document.getElementById("fpSvg"), board = el && el.querySelector(".sk-board");
-  if (!board || !svg) return;
+  if (!board || !svg || FP.meas) return;
   const f = fpFloatSpec(), m = svg.getScreenCTM();
   if (!f || !m || !f.h) return;
   const d = document.createElement("div");
@@ -19509,12 +19621,18 @@ function fpNotesHtml() {
   return L.length ? `<div class="sk-notes">${L.map(n => `<div class="sk-note ${n.i === "💀" ? "d" : "p"} s${n.s}" style="animation-delay:-${Date.now() - n.at}ms"><span class="sk-note-i">${n.i}</span>${esc(n.t)}</div>`).join("")}</div>` : "";
 }
 const fpVpUnit = () => ({1: `kills, first to ${FP.g.target}`, 2: "points, first to 11", 3: "captures, first to 3", 4: `VP, ${fpVpNeed()} wins`, 5: "Seeds, first to 5"}[FP.g.scn]);
+function fpMeasPick(p) {
+  const c = fpCell(Math.floor((p.x - FP_O) / FP_S), Math.floor((p.y - FP_O) / FP_S));
+  return c < 0 ? null : {x: fpCx(c), y: fpCy(c), c, box: FP_S, nm: fpGrid(c)};
+}
+function fpMeasTag(a, b) { const n = fpRange(a.c, b.c); return a.c === b.c ? "Same cube" : `${n} cube${n === 1 ? "" : "s"}`; }
+function fpMeasNote(a, b) { const h = FP.g.H[b.c] - FP.g.H[a.c]; return h ? ` (${Math.abs(h)} level${Math.abs(h) === 1 ? "" : "s"} ${h > 0 ? "up" : "down"})` : ""; }
 function fpRender() {
   const el = document.getElementById("fp");
   if (!el || !el.classList.contains("open") || FP.nosave) return;
   const g = FP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${fpBtn("close", "⏏ Exit to builder")}</div></div>`;
-  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${fpVpUnit()}</span><span class="sk-tsp"></span><button class="tbtn${FP.menu ? " on" : ""}" data-fp="menu" aria-haspopup="menu" aria-expanded="${FP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
+  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${fpVpUnit()}</span><span class="sk-tsp"></span>${pcMeasBtn(FP)}<button class="tbtn${FP.menu ? " on" : ""}" data-fp="menu" aria-haspopup="menu" aria-expanded="${FP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}${g.maxR ? ` of ${g.maxR}` : ""}` : "Setup"} · ${esc(FP_SCN[g.scn])}</span>${FP_PH[g.phase] ? `<span class="sk-bphase">${FP_PH[g.phase]}</span>` : ""}${g.phase === "turn" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI Turn" : "Your Turn"}</span>` : ""}<span class="sk-tsp"></span>${g.round ? fpPool(0) + fpPool(1) : ""}</div>` : "";
   el.innerHTML = `<input type="file" id="fpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${fpLeftHtml()}<div class="sk-board">${fpSvg()}${fpNotesHtml()}<button class="tbtn sk-vreset" data-fp="vreset" ${FP.view ? "" : "hidden"} title="Show the whole arena">⟲ Whole arena</button></div></div>${bot}${FP.menu ? fpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${fpSetupHtml()}</div></div>`) + rot;
   fpLeftFit();
@@ -19523,6 +19641,7 @@ function fpRender() {
   if (svg) {
     svg.addEventListener("click", fpBoardClick);
     pcZoomBind(svg, FP, {W: FP_W, H: FP_W, zoom: fpZoomAt, pick: fpDragPick, dragMove: fpDragMove, dragEnd: fpDragEnd, apply: fpApplyView});
+    pcMeas(svg, FP, {W: FP_W, H: FP_W, units: () => [], pick: fpMeasPick, tag: fpMeasTag, note: fpMeasNote, render: fpRender});
     fpFloat();
   }
 }
@@ -19821,7 +19940,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.151", shown = false, last = 0;
+  var cur = "1.152", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();

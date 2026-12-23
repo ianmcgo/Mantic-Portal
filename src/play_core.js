@@ -46,7 +46,7 @@ function pcZoomBind(svg, C, o) {
     pts.set(ev.pointerId, {x: ev.clientX, y: ev.clientY});
     if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a.x - b.x, a.y - b.y) || 1}; pan = null; o.dragEnd(svg, false); }
     else if (pts.size === 1) {
-      const du = o.pick(ev);
+      const du = C.meas ? null : o.pick(ev);
       if (du) { C.drag = {id: du.id, pid: ev.pointerId, x: ev.clientX, y: ev.clientY, moved: false, pv: null}; pan = null; try { svg.setPointerCapture(ev.pointerId); } catch (e) {} }
       else pan = {x: ev.clientX, y: ev.clientY, moved: false};
     }
@@ -399,3 +399,110 @@ function pcTrack(P, cur) {
   const at = P.findIndex(p => p[0] === cur);
   return `<span class="pc-track" role="status" aria-label="${esc(P[at] ? P[at][1] : "")}">${P.map((p, i) => `<span class="${i < at ? "ok" : i === at ? "on" : ""}">${esc(p[1])}</span>`).join("")}</span>`;
 }
+
+let PC_M = null;
+const PC_MTXT = {
+  u: ["Tap where to start: a unit or any spot", "Now tap where to end", "Tap again to start a new measurement"],
+  c: ["Tap the cube to start from", "Now tap the cube to end in", "Tap again to start a new measurement"]
+};
+
+function pcMeasBtn(C) { return `<button class="tbtn pc-mbtn${C.meas ? " on" : ""}" data-pcm="${C.meas ? "off" : "on"}" aria-pressed="${C.meas ? "true" : "false"}" title="Measure a distance on the map">📏 Measure</button>`; }
+
+function pcSegNear(p, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l)) : 0;
+  return [a[0] + t * dx, a[1] + t * dy];
+}
+
+function pcNear(A, B) {
+  let best = {d: Infinity};
+  const put = (p, q, ra, rb) => {
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]), d = Math.max(0, l - ra - rb);
+    if (d > best.d || (d === best.d && best.d > 0)) return;
+    const k = l || 1, ux = (q[0] - p[0]) / k, uy = (q[1] - p[1]) / k;
+    best = d ? {d, a: [p[0] + ux * ra, p[1] + uy * ra], b: [q[0] - ux * rb, q[1] - uy * rb]} : {d: 0, a: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], b: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]};
+  };
+  const edges = (P, f) => P.forEach((a, i) => f(a, P[(i + 1) % P.length]));
+  if (A.c && B.c) A.c.forEach(p => B.c.forEach(q => put(p, q, p[2], q[2])));
+  else if (A.c) A.c.forEach(p => apInPoly(p, B.p) ? put(p, p, 0, 0) : edges(B.p, (a, b) => put(p, pcSegNear(p, a, b), p[2], 0)));
+  else if (B.c) { const r = pcNear(B, A); return {d: r.d, a: r.b, b: r.a}; }
+  else if (apOverlap(A.p, B.p)) { const m = A.p.concat(B.p), n = m.length, c = [0, 1].map(i => m.reduce((s, p) => s + p[i], 0) / n); return {d: 0, a: c, b: c}; }
+  else { A.p.forEach(p => edges(B.p, (a, b) => put(p, pcSegNear(p, a, b), 0, 0))); B.p.forEach(p => edges(A.p, (a, b) => put(pcSegNear(p, a, b), p, 0, 0))); }
+  return best;
+}
+
+function pcMeasShape(o, m) {
+  const u = m.u && o.units().find(x => x.id === m.u);
+  return u ? o.shape(u) : {c: [[m.x, m.y, 0]]};
+}
+
+function pcMeasPick(svg, o, ev) {
+  const m = svg.getScreenCTM();
+  if (!m) return null;
+  const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+  const q = pt.matrixTransform(m.inverse());
+  if (o.pick) return o.pick(q);
+  const p = {x: Math.max(0, Math.min(o.W, q.x)), y: Math.max(0, Math.min(o.H, q.y))}, S = {c: [[p.x, p.y, 0]]};
+  let bd = (ev.pointerType === "touch" ? 9 : 3) / m.a;
+  o.units().forEach(u => { const d = pcNear(S, o.shape(u)).d; if (d < bd || (!d && !p.u)) { bd = d; p.u = u.id; } });
+  return p;
+}
+
+function pcMeasDraw() {
+  const {C, svg, o} = PC_M, M = C.meas, bar = svg.parentNode && svg.parentNode.querySelector(".pc-mbar span");
+  let G = svg.querySelector(".pc-meas");
+  if (!G) { G = document.createElementNS("http://www.w3.org/2000/svg", "g"); G.setAttribute("class", "pc-meas"); svg.appendChild(G); }
+  const T = PC_MTXT[o.pick ? "c" : "u"], n = v => v.toFixed(2);
+  if (!M.a) { G.innerHTML = ""; if (bar) bar.textContent = T[0]; return; }
+  const E = M.b || M.h, S = pcMeasShape(o, M.a), Q = E && pcMeasShape(o, E), out = [];
+  const mark = (s, m) => { if (m.box) out.push(`<rect x="${n(m.x - m.box / 2)}" y="${n(m.y - m.box / 2)}" width="${m.box}" height="${m.box}" class="pc-msh"/>`); else if (m.u && s.p) out.push(`<polygon points="${s.p.map(p => n(p[0]) + "," + n(p[1])).join(" ")}" class="pc-msh"/>`); else if (m.u && s.c) s.c.forEach(c => out.push(`<circle cx="${n(c[0])}" cy="${n(c[1])}" r="${n(c[2])}" class="pc-msh"/>`)); };
+  const dot = p => `<g style="transform:translate(${n(p[0])}px,${n(p[1])}px) scale(var(--lz,1))"><circle r=".3" class="pc-mdot"/></g>`;
+  mark(S, M.a);
+  if (!E) { if (!M.a.u) out.push(dot([M.a.x, M.a.y])); G.innerHTML = out.join(""); if (bar) bar.textContent = T[1]; return; }
+  mark(Q, E);
+  const r = pcNear(S, Q), t = o.tag ? o.tag(M.a, E) : `${r.d.toFixed(1)}"`, x = (r.a[0] + r.b[0]) / 2, y = (r.a[1] + r.b[1]) / 2, w = t.length * .56 + 1, up = y > 3 ? -1.35 : 1.35;
+  const L = `x1="${n(r.a[0])}" y1="${n(r.a[1])}" x2="${n(r.b[0])}" y2="${n(r.b[1])}"`;
+  out.push(`<line ${L} class="pc-ml0"/><line ${L} class="pc-ml1"/>`, dot(r.a), dot(r.b), `<g class="pc-mtag" style="transform:translate(${n(x)}px,${n(y)}px) scale(var(--lz,1))"><rect x="${n(-w / 2)}" y="${n(up - .8)}" width="${n(w)}" height="1.6" rx=".35"/><text x="0" y="${n(up + .42)}">${esc(t)}</text></g>`);
+  G.innerHTML = out.join("");
+  if (!bar) return;
+  const nm = m => m.u ? o.name(o.units().find(u => u.id === m.u)) : m.nm || "spot";
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  bar.innerHTML = M.b ? `${esc(cap(nm(M.a)))} to ${esc(nm(E))}: <b>${esc(t)}</b>${o.note ? esc(o.note(M.a, E)) : ""} <small>${T[2]}</small>` : T[1];
+}
+
+function pcMeas(svg, C, o) {
+  PC_M = {C, svg, o};
+  if (!C.meas) return;
+  const b = document.createElement("div");
+  b.className = "pc-mbar";
+  b.innerHTML = `<span role="status" aria-live="polite"></span><button class="tbtn" data-pcm="off">✓ Done</button>`;
+  svg.parentNode.appendChild(b);
+  svg.classList.add("pc-measuring");
+  svg.addEventListener("click", ev => {
+    if (C.menu || !C.meas) return;
+    ev.stopImmediatePropagation();
+    if (C.dragT && Date.now() - C.dragT < 300) return;
+    const p = pcMeasPick(svg, o, ev);
+    if (!p) return;
+    if (!C.meas.a || C.meas.b) C.meas = {a: p}; else C.meas = {a: C.meas.a, b: p};
+    const q = svg.parentNode.getBoundingClientRect(), k = (ev.clientY - q.top) / q.height;
+    if (k > .7) b.classList.add("up"); else if (k < .3) b.classList.remove("up");
+    pcMeasDraw();
+  }, true);
+  svg.addEventListener("pointermove", ev => {
+    if (ev.pointerType !== "mouse" || !C.meas || !C.meas.a || C.meas.b) return;
+    C.meas.h = pcMeasPick(svg, o, ev);
+    pcMeasDraw();
+  });
+  pcMeasDraw();
+}
+
+function pcMeasSet(on) { PC_M.C.meas = on ? {} : null; PC_M.o.render(); }
+document.addEventListener("click", ev => {
+  const b = ev.target.closest && ev.target.closest("[data-pcm]");
+  if (b && PC_M) { PC_M.C.menu = null; pcMeasSet(b.dataset.pcm === "on"); }
+});
+window.addEventListener("keydown", ev => {
+  if (ev.key !== "Escape" || !PC_M || !PC_M.C.meas || PC_M.C.menu || !PC_M.svg.isConnected || !PC_M.svg.getClientRects().length) return;
+  ev.stopImmediatePropagation();
+  pcMeasSet(false);
+}, true);
