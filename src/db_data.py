@@ -79,7 +79,7 @@ def teams(ab):
 
 
 def people(ab):
-    out, known = [], wiki_slugs()
+    out, known = [], {a['dbp']: a['slug'] for a in json.load(open(os.path.join(BASE, 'wiki_entities.json'), encoding='utf-8')) if a.get('dbp')}
     for l in text('people.txt').split('\n'):
         if not l:
             continue
@@ -91,8 +91,8 @@ def people(ab):
             u['giant'] = 1
         if len(f) > 11:
             u['alt'] = [{'n': a[0], 'role': a[1], 'm': int(a[2]), 's': [int(c) for c in a[3]]} for a in (x.split(':') for x in f[11].split(','))]
-        if 'dreadball-players' in known:
-            u['w'] = 'dreadball-players'
+        if u['id'] in known:
+            u['w'] = known[u['id']]
         if not u['g']:
             raise SystemExit('dreadball: no picture for ' + f[2])
         out.append(u)

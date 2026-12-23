@@ -1341,7 +1341,7 @@ Phase 3a, five Seas Aflame scenarios (v1.179). Code in src/armada_seas.js (prefi
 - Wiki choices: `Nexus Psi` is now the planet page and the outbreak keeps its own page. Gail and Gayle Simmonds, and Rieker and Reiker City, are the same; both spellings link. The mercenary The Survivor is taken to be Slobodan Chovyek. Bursters are Stage 2B in this book, but the Warpath Sourcebook lists the two apart, so both pages stay.
 - Rules from Nexus Psi (zombie rules, elite lists, campaigns, exploration table) belong to the Deadzone Play AI work, not to these files.
 
-## DreadBall (v1.188 on)
+## DreadBall (v1.189 on)
 Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook plus the Update of 26 September 2021. Everything is typed by hand into `src/dreadball/*.txt` and turned into data by `src/db_data.py`, which stops the build when an ability has no text, a Player has no picture or an advancement table is not six rows.
 - `teams.txt`: `# id|name|race|color|race wiki slug`, `L|` lore summary, `Y|` play style, `P|key|role|name|Move|five stats|cost|recommended|abilities`, `X|cards|dice|assistants|cheerleaders`, `V|role|six results`, `T|team rule`, `B|parts id` for the two build-your-own teams (Kovoss Kryptics, Ro-Tek Brutes, parts in `parts.txt`).
 - `people.txt`: `C` captains and `M` MVPs, page number, one or two lines of lore, other forms after the last bar.
@@ -1405,6 +1405,12 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - Guesses: X-02-A is a Chovar (shape, psychic powers, and p. 27 names the Chovar as a Large creature). The unnamed plague boss is the Aberration (same miniature as in Deadzone). The rulebook spells Koyner's name Lukas, the article Lucas; Lukas is used.
 - The Books page named the core box "The Eden Uprising". Mantic's articles call it The Eiras Contract, so that line was corrected.
 
+### DreadBall in the Warpath Wiki (v1.191)
+- `src/wiki_dreadball.py` writes the wiki part and can be rerun (it removes its own work first). Order: `wiki_images.py`, the other wiki scripts, `wiki_dreadball.py`, `ref_links.py`, `build.py`. When main's wiki JSON moved: take main's files and rerun it.
+- One page per team (`teams.txt`) and one per captain and MVP (`people.txt`) are generated. Hand-written pages are in `src/dreadball/wiki.txt`: `% new | title | kind | aliases | sources | pictures`, `% add | slug | sources | pictures`, `% set` replaces the whole text (used for the DreadBall page, whose old text was mostly empty headings). `@teams` and `@players` put the picture list there (`roster` with the heading `rosterT`).
+- Pages carry `db: 1`; player pages carry `dbp` (id in people.txt), which `db_data.py` uses for the wiki button in the builder. Players with a common word as name (PLAIN) have no aliases, so other pages do not link to them by accident.
+- Art: `src/db_wiki_img.py rulebook.pdf update.pdf hm1.pdf` writes `cover.webp` and `art-*.webp`.
+- `[[dreadball]]` in a text is the button to the DreadBall section.
 ## Deadzone Play AI (v1.190 on)
 
 - Ian: Deadzone second edition rules plus errata until the third edition book is uploaded. Files: `src/dz_play.js`, `src/dz_play.css` (prefix `zp`, state `ZP`, match in `ZP.g`, storage `ewp_dz_play_v1` and `ewp_dz2_teams_v1`), look in `.sk.zp` of `src/play_theme.css`, unit data in `src/dz2_data.py`. Opened from `#btnSkirm` when the game is `dz`.
