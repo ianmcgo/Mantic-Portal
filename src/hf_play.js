@@ -15,7 +15,8 @@ const FP_UPDATES = [
   ["v1.143", "First full game: Slayer with Command Dice, every keyword of the 2024 rulebook, levels, barricades and respawns against a basic AI"],
   ["v1.144", "Items and Weapon Drops: 13 Items, picking up, dropping and using them, weapons from drops, and respawning with a weapon"],
   ["v1.145", "Oddball, Capture the Flag, Strongholds, Stockpile and the Recon test"],
-  ["v1.146", "An AI that plays its best ideas ahead before it chooses, Easy, Normal and Hard, and a win-rate simulator"]
+  ["v1.146", "An AI that plays its best ideas ahead before it chooses, Easy, Normal and Hard, and a win-rate simulator"],
+  ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -406,7 +407,7 @@ function fpSave() { if (FP.nosave || !FP.g) return; try { localStorage.setItem(F
 function fpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(FP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
 const fpD8 = (v, side, ok) => ({kind: "d8", face: R3.geo.d8vals ? R3.geo.d8vals.indexOf(v) : v - 1, v, hit: !!ok, dim: !ok, col: SK_DCOL[side]});
-function fpQ(lab, mk) { if (!FP.fast) FP.rq.push({lab, mk}); }
+function fpQ(lab, mk, o) { if (!FP.fast) FP.rq.push({lab, mk, ...(o || {})}); }
 function fpRollSet(S) {
   const need = S.need, hs = S.hs || 8, base = [], re = [], heads = [];
   for (let i = 0; i < S.n; i++) base.push(fpRoll(8));
@@ -417,11 +418,14 @@ function fpRollSet(S) {
   while (x > 0 && heads.length < 40) { const L = []; for (let i = 0; i < x; i++) L.push(fpRoll(8)); heads.push(...L); s += L.filter(v => v >= need).length; x = L.filter(v => v >= Math.max(hs, need)).length; }
   return {base, re, heads, s, need};
 }
-function fpTest(lab, A, as, D, ds) {
+function fpTest(lab, A, as, D, ds, dl) {
   const a = fpRollSet(A), d = D ? fpRollSet(D) : null, by = (r, L, side) => L.slice().sort((p, q) => q - p).map(v => fpD8(v, side, v >= r.need));
-  fpQ(`${lab}: ${A.n} dice, ${A.need}+${D ? ` against ${D.n} dice, ${D.need}+` : ""}`, () => by(a, a.base, as).concat(d ? by(d, d.base, ds) : []));
-  if (a.re.length) fpQ(`Re-roll ${a.re.length}`, () => by(a, a.re, as));
-  if (a.heads.length || (d && d.heads.length)) fpQ("Headshots: extra dice", () => by(a, a.heads, as).concat(d ? by(d, d.heads, ds) : []));
+  fpQ(`${lab}: ${A.n} dice, ${A.need}+`, () => by(a, a.base, as));
+  if (a.re.length) fpQ(`${lab}: re-roll ${a.re.length}, ${A.need}+`, () => by(a, a.re, as));
+  if (a.heads.length) fpQ(`${lab}: extra dice from headshots, ${A.need}+`, () => by(a, a.heads, as));
+  const dn = dl || (ds ? "The AI rolls against it" : "You roll against it");
+  if (d) fpQ(`${dn}: ${D.n} dice, ${D.need}+`, () => by(d, d.base, ds));
+  if (d && d.heads.length) fpQ(`${dn}: extra dice from headshots, ${D.need}+`, () => by(d, d.heads, ds));
   return [a.s, d ? d.s : 0];
 }
 function* fpDice(title, sub) { yield {k: "dice", title, sub}; }
@@ -455,7 +459,7 @@ function fpRun(v) {
       let gone = false;
       const go = () => { if (gone) return; gone = true; FP.fx = null; fpRun(); };
       const n = FP.g.n;
-      if (!pcDice(() => rq.map(q => ({label: q.lab, dice: q.mk()})).filter(q => q.dice.length), `<b>${esc(y.title || "Dice")}</b><small>${esc(y.sub || "")}</small>`, null, () => { if (FP.g && FP.g.n === n) go(); })) { clearTimeout(FP.timer); FP.timer = setTimeout(go, 420); }
+      if (!pcDice(() => rq.map(q => ({label: q.lab, dice: q.mk(), who: q.who, res: q.res})).filter(q => q.dice.length), `<b>${esc(y.title || "Dice")}</b><small>${esc(y.sub || "")}</small>`, null, () => { if (FP.g && FP.g.n === n) go(); }, "hf")) { clearTimeout(FP.timer); FP.timer = setTimeout(go, 420); }
       return;
     }
   }
@@ -537,7 +541,7 @@ function fpFBlock(a, b) {
 function* fpForced(t, dx, dy, why) {
   const g = FP.g, a = t.c, b = fpNb(a, dx, dy);
   if (fpFBlock(a, b)) {
-    const [x, y] = fpTest(`${fpNm(t)} slams into the wall`, {n: 4, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side);
+    const [x, y] = fpTest(`${fpNm(t)} slams into the wall`, {n: 4, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side, `${fpNm(t)} resists`);
     yield* fpDice(`${fpNm(t)} hits the wall`, x > y ? `${x - y} hit${x - y === 1 ? "" : "s"}` : "Unhurt");
     if (x > y) { fpLog(`${why}: ${fpNm(t)} slams into a wall.`, 1 - t.side); yield* fpDamage(t, x - y, {ap: 0, K: {}, cc: true}, {fall: 1}); fpPin(t); }
     else fpLog(`${why}: ${fpNm(t)} is stopped by a wall, unhurt.`, 1 - t.side);
@@ -550,7 +554,7 @@ function* fpForced(t, dx, dy, why) {
   yield fpPace(260);
   const f = g.H[a] - g.H[b];
   if (f >= 2 && !fpFly(t)) {
-    const [x, y] = fpTest(`${fpNm(t)} falls ${f} cubes`, {n: f === 2 ? 4 : f === 3 ? 5 : 6, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side);
+    const [x, y] = fpTest(`${fpNm(t)} falls ${f} cubes`, {n: f === 2 ? 4 : f === 3 ? 5 : 6, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side, `${fpNm(t)} resists`);
     yield* fpDice(`${fpNm(t)} falls`, x > y ? `${x - y} hit${x - y === 1 ? "" : "s"}` : "Unhurt but Pinned");
     fpLog(`${fpNm(t)} falls ${f} cubes.`, 1 - t.side);
     if (x > y) yield* fpDamage(t, x - y, {ap: 0, K: {}, cc: true}, {fall: 1});
@@ -610,7 +614,7 @@ function* fpAssault(a, d, o) {
   const dd = yield* fpAddDice(d.side, `${fpNm(a)} attacks ${fpNm(d)} (${S1.A.n} dice, ${S1.A.need}+). Add dice to your ${S1.D.n} Survive dice?`, d.c, n => fpAIDef(S1, d, w, n));
   S1.D.n += dd;
   FP.fx = {a: a.c, b: d.c, s: a.side, cc: 1, id: a.id, t: d.id};
-  const [x, y] = fpTest(`${fpNm(a)}, ${w.n}`, S1.A, a.side, S1.D, d.side);
+  const [x, y] = fpTest(`${fpNm(a)}, ${w.n}`, S1.A, a.side, S1.D, d.side, `${fpNm(d)} fights back`);
   yield* fpDice(`${fpNm(a)} fights ${fpNm(d)}`, x > y ? `${x} against ${y}: ${x - y} hit${x - y === 1 ? "" : "s"}` : `${x} against ${y}: no hits`);
   fpLog(`${fpNm(a)} attacks ${fpNm(d)} with ${w.n} (${S1.P.map(p => `${p[0]} ${p[1] > 0 && p !== S1.P[0] ? "+" : ""}${p[1]}`).join(", ")}): ${x} against ${y}.`, a.side);
   if (x > y) {
@@ -628,7 +632,7 @@ function* fpNadeEnd(a) {
   yield* fpThrow(L.filter(fpOn), "Plasma grenade");
 }
 function* fpThrow(L, why) {
-  for (const t of L) if (fpOn(t)) { const r = fpRoll(8); fpQ(`${fpNm(t)} is thrown: direction ${r}`, () => [fpD8(r, 1 - t.side, true)]); yield* fpDice(`${why}`, `${fpNm(t)} is thrown`); const [dx, dy] = FP_DIR[r - 1]; yield* fpForced(t, dx, dy, why); fpPin(t); }
+  for (const t of L) if (fpOn(t)) { const r = fpRoll(8); fpQ(`${fpNm(t)} is thrown: roll for direction`, () => [fpD8(r, 1 - t.side, true)]); yield* fpDice(`${why}`, `${fpNm(t)} is thrown`); const [dx, dy] = FP_DIR[r - 1]; yield* fpForced(t, dx, dy, why); fpPin(t); }
   for (const t of L) yield* fpClash(t);
 }
 function* fpKnock(a, d, dir) {
@@ -676,7 +680,7 @@ function* fpShoot(u, w, t, mode, o) {
   S.D.n += dd;
   if (!S.bl && !w.K.lunge) w.used++;
   u.hid = false;
-  const [x, y] = fpTest(`${fpNm(u)}, ${w.n}`, S.A, u.side, S.D, t.side);
+  const [x, y] = fpTest(`${fpNm(u)}, ${w.n}`, S.A, u.side, S.D, t.side, `${fpNm(t)} defends`);
   yield* fpDice(`${fpNm(u)} ${S.bl ? "blazes away at" : "shoots"} ${fpNm(t)}`, x > y ? S.bl ? `${x} against ${y}: Pinned` : `${x} against ${y}: ${x - y} hit${x - y === 1 ? "" : "s"}` : `${x} against ${y}: no effect`);
   fpLog(`${fpNm(u)} ${S.bl ? "blazes away at" : "shoots"} ${fpNm(t)} with ${w.n} (${S.P.map((p, i) => `${p[0]} ${i && p[1] > 0 ? "+" : ""}${p[1]}`).join(", ")}): ${x} against ${y}.`, u.side);
   g.moved = null;
@@ -717,7 +721,7 @@ function* fpExplode(u, w, cell) {
   fpLog(`${fpNm(u)} fires ${w.n} at ${fpGrid(cell)}: ${s ? "on target" : "it scatters"}.`, u.side);
   if (!s) {
     const r = fpRoll(8), [dx, dy] = FP_DIR[r - 1], b = fpNb(cell, dx, dy);
-    fpQ(`Scatter: direction ${r}`, () => [fpD8(r, u.side, true)]);
+    fpQ("Scatter: roll for direction", () => [fpD8(r, u.side, true)]);
     yield* fpDice("Scatter", b < 0 && !w.K.gren ? "It misses the arena" : "");
     if (w.K.gren && !w.K.expl) { if (!fpFBlock(cell, b)) c = b; else fpLog("It bounces off the wall and stays.", u.side); }
     else if (b < 0) { fpLog(`${w.n} misses the arena.`, u.side); FP.fx = null; return; }
@@ -732,8 +736,12 @@ function* fpExplode(u, w, cell) {
   const V = g.units.filter(v => v.c === c), n = w.K.frag || w.K.impl || 0;
   if (!V.length) { fpNote("Nobody is hit", u.side, "💥"); yield fpPace(400); FP.fx = null; return; }
   const a = fpRollSet({n, need: 4, hs: 8}), R = V.map(t => ({t, d: fpRollSet({n: 3, need: t.sv, hs: 8})}));
-  fpQ(`${w.K.frag ? "Frag" : "Implosion"} (${n}): ${a.s} successes`, () => a.base.concat(a.heads).map(v => fpD8(v, u.side, v >= 4)));
-  R.forEach(q => fpQ(`${fpNm(q.t)} survives: ${q.d.s} successes`, () => q.d.base.concat(q.d.heads).map(v => fpD8(v, q.t.side, v >= q.t.sv))));
+  const one = (lab, nn, need, d, side) => {
+    fpQ(`${lab}: ${nn} dice, ${need}+`, () => d.base.map(v => fpD8(v, side, v >= need)), {who: side});
+    if (d.heads.length) fpQ(`${lab}: extra dice from headshots, ${need}+`, () => d.heads.map(v => fpD8(v, side, v >= need)), {who: side});
+  };
+  one(w.K.frag ? "Frag" : "Implosion", n, 4, a, u.side);
+  R.forEach(q => one(`${fpNm(q.t)} tries to survive`, 3, q.t.sv, q.d, q.t.side));
   yield* fpDice(`${w.n} goes off`, R.map(q => `${fpNm(q.t)}: ${Math.max(0, a.s - q.d.s)} hits`).join(", "));
   for (const q of R) { const h = a.s - q.d.s; if (h > 0) yield* fpDamage(q.t, h, {...w, cc: false}, {by: u}); else fpLog(`${fpNm(q.t)} avoids the blast (${a.s} against ${q.d.s}).`, q.t.side); if (g.over) return; }
   if (w.K.frag) yield* fpThrow(V.filter(fpOn), w.n);
@@ -1067,7 +1075,7 @@ function fpGive(u, o) {
 }
 function fpScatObj(o, c) {
   const g = FP.g, n = fpRoll(8), [dx, dy] = FP_DIR[n - 1], b = fpNb(c, dx, dy);
-  fpQ(`${FP_ON[o.k][1][0].toUpperCase() + FP_ON[o.k][1].slice(1)} Scatters: direction ${n}`, () => [fpD8(n, 0, true)]);
+  fpQ(`${FP_ON[o.k][1][0].toUpperCase() + FP_ON[o.k][1].slice(1)} Scatters: roll for direction`, () => [fpD8(n, 0, true)]);
   if (b < 0) {
     o.c = o.h;
     if (o.k === "seed" && g.obj.some(x => x !== o && x.c === o.h)) { const F = g.obj.map(x => x.h).filter(h => !g.obj.some(x => x.c === h && x !== o)); if (F.length) o.c = F[fpRoll(F.length) - 1]; }
@@ -1143,14 +1151,15 @@ function* fpRecon() {
   yield {k: "ask", side: 0, q: "", opts: [{t: "🎲 Roll the Recon test (5 dice, 5+)", v: 1, cls: "primary"}], ai: 1};
   let a, b;
   do {
-    [a, b] = fpTest("Recon test (blue you, red AI)", {n: 5, need: 5, hs: 8}, 0, {n: 5, need: 5}, 1);
+    [a, b] = fpTest("Recon test, you roll", {n: 5, need: 5, hs: 8}, 0, {n: 5, need: 5}, 1, "Recon test, the AI rolls");
     yield* fpDice("Recon test", a === b ? `${a} each. Roll again` : `You ${a}, AI ${b}`);
     fpLog(`Recon test: you ${a}, AI ${b}.${a === b ? " Roll again." : ""}`, a > b ? 0 : 1);
   } while (a === b);
   const w = a > b ? 0 : 1, E = [], n = Math.min(2, Math.abs(a - b));
   while (E.length < n) { const d = fpRoll(8); if (!E.includes(d)) E.push(d); }
   const l = fpRoll(8);
-  fpQ("Recon effects (blue you, red AI)", () => E.map(d => fpD8(d, w, true)).concat([fpD8(l, 1 - w, true)]));
+  if (E.length) fpQ(`Recon effects: ${w ? "the AI rolls" : "you roll"} ${E.length}`, () => E.map(d => fpD8(d, w, true)));
+  fpQ(`Recon effects: ${w ? "you roll" : "the AI rolls"} 1`, () => [fpD8(l, 1 - w, true)]);
   yield* fpDice("Recon effects", "They happen after deployment");
   g.rfx = E.map(e => ({s: w, e})).concat([{s: 1 - w, e: fpRL(l)}]);
   g.rfx.forEach(x => fpLog(`${x.s ? "AI" : "Your"} Recon effect: ${FP_RW[x.e] || FP_RL[x.e]}.`, x.s));
@@ -1403,7 +1412,7 @@ function* fpRound() {
   g.cd = [0, 1].map(s => g.keep[s].concat(fresh[s]));
   g.keep = [[], []];
   const cap = L => L.map(f => FP_FACE[f][1]).join(", ");
-  fpQ("Command Dice (blue you, red AI)", () => fresh[0].map(f => fpCmdDie(f, 0)).concat(fresh[1].map(f => fpCmdDie(f, 1))));
+  [0, 1].forEach(s => fpQ(s ? "The AI's Command Dice" : "Your Command Dice", () => fresh[s].map(f => fpCmdDie(f, s)), {who: s, res: cap(fresh[s])}));
   yield* fpDice(`Round ${g.round}: Command Dice`, "");
   [0, 1].forEach(s => fpLog(`${s ? "AI" : "Your"} Command Dice: ${cap(g.cd[s])}.`, s));
   for (const s of [g.first, 1 - g.first]) {
@@ -1412,7 +1421,7 @@ function* fpRound() {
     if (!L || !L.length) continue;
     const old = L.map(i => g.cd[s][i]), nw = L.map(() => FP_CF[fpRoll(6) - 1]);
     L.forEach((i, j) => { g.cd[s][i] = nw[j]; });
-    fpQ(`${s ? "The AI re-rolls" : "You re-roll"} ${L.length}`, () => nw.map(f => fpCmdDie(f, s)));
+    fpQ(`${s ? "The AI re-rolls" : "You re-roll"} ${L.length}`, () => nw.map(f => fpCmdDie(f, s)), {who: s, res: cap(nw)});
     yield* fpDice("Tactician re-roll", cap(nw));
     fpLog(`${s ? "The AI re-rolls" : "You re-roll"} ${cap(old)}: ${cap(nw)}.`, s);
   }
@@ -1987,10 +1996,14 @@ function fpSetupHtml() {
   if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id === "pre-brute" && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p && l.id.startsWith("pre-") && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p) || ls[0]).id;
   const opt = id => { const o = l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(hfFacName(l.faction))} · ${fpSize(l)}</option>`, mine = ls.filter(l => !String(l.id).startsWith("pre-")); return (mine.length ? `<optgroup label="Your Fireteams">${mine.map(o).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${FP_PRE.map(o).join("")}</optgroup>`; };
   const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), a = fpFlags(pl), b = fpFlags(ol), nk = [...new Set(a.nk.concat(b.nk))], est = [...new Set(a.est.concat(b.est))], scn = FP_SCN[S.scn] || S.scn === "r" ? S.scn : 1;
-  return `<div class="sk-setup"><h2>Halo: Flashpoint against the AI <small>Early access</small></h2>
-    <p class="sk-muted">Pick your Fireteam and the AI's. The game follows the 2024 rulebook in this app, not version 1.5.</p>
+  const notes = `${nk.length ? `<p class="sk-warnline">Not used in Play AI, because Mantic has not published the text: ${esc(nk.join(", "))}.</p>` : ""}
+    ${[pl, ol].some(l => fpOrder0(l) === "") ? `<p class="sk-warnline">No Special Order is published for ${esc([...new Set([pl, ol].filter(l => fpOrder0(l) === "").map(l => l.name))].join(" and "))}, so its ★ dice do nothing.</p>` : ""}
+    ${est.length ? `<p class="sk-warnline">Estimated numbers: ${esc(est.join(", "))}. Mantic keeps most stat cards behind a sign-in, so these are my best guess. You can type in the real ones with the Stat cards button.</p>` : ""}`.trim();
+  const pics = l => l.units.map(e => (fpProfile(l.faction, e) || {}).img), inf = l => `${esc(hfFacName(l.faction))} · ${l.units.map(e => esc((fpProfile(l.faction, e) || {b: {name: ""}}).b.name)).filter(Boolean).join(", ")}`;
+  return `<div class="sk-setup">${pcHero("Halo: Flashpoint", "Play against the AI", "Drop your Fireteam into the arena against the AI. This follows the 2024 rulebook in this app, not version 1.5.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${fpBtn("resume", "Resume", "", "primary")} ${fpBtn("discard", "Discard")}</div>` : ""}
-    <div class="sk-pick"><label>Your Fireteam<select id="fpP">${opt(S.p)}</select></label><label>AI Fireteam<select id="fpO">${opt(S.o)}</select></label>
+    ${pcVs(pcArmy(0, "Your Fireteam", `<select id="fpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, "AI Fireteam", `<select id="fpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
+    <div class="sk-pick">
       <label>Scenario<select id="fpScn">${Object.entries(FP_SCN).map(([k, t]) => `<option value="${k}" ${String(scn) === k ? "selected" : ""}>${esc(t)}</option>`).join("")}${Object.keys(FP_SCN).length > 1 ? `<option value="r" ${scn === "r" ? "selected" : ""}>Roll a d8</option>` : ""}</select></label>
       ${+scn === 1 ? `<label>Kills to win<select id="fpTg">${[[4, "4, short game"], [8, "8, medium game"], [12, "12, long game"]].map(([k, t]) => `<option value="${k}" ${(+S.target || 8) === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}
       <label>Barricades<select id="fpTer">${[["n", "Standard arena"], ["l", "Few"], ["r", "Random"]].map(([k, t]) => `<option value="${k}" ${(S.ter || "n") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
@@ -1998,12 +2011,9 @@ function fpSetupHtml() {
       ${fpSetupMore()}</div>
     <p class="sk-muted">${esc(FP_SCN_TXT[scn] || "The d8 picks Oddball, Capture the Flag, Strongholds or Stockpile.")}</p>
     ${fpSize(pl) !== fpSize(ol) ? `<p class="sk-warnline">These Fireteams are not the same size (${fpSize(pl)} and ${fpSize(ol)}, a Legend counts as 2). The rulebook wants equal sizes.</p>` : ""}
-    ${nk.length ? `<p class="sk-warnline">Not used in Play AI, because Mantic has not published the text: ${esc(nk.join(", "))}.</p>` : ""}
-    ${[pl, ol].some(l => fpOrder0(l) === "") ? `<p class="sk-warnline">No Special Order is published for ${esc([...new Set([pl, ol].filter(l => fpOrder0(l) === "").map(l => l.name))].join(" and "))}, so its ★ dice do nothing.</p>` : ""}
-    ${est.length ? `<p class="sk-warnline">Estimated numbers: ${esc(est.join(", "))}. Mantic keeps most stat cards behind a sign-in, so these are my best guess. You can type in the real ones below.</p>` : ""}
-    <p>${fpBtn("start", "Set up the battle", "", "primary sk-big")} ${fpBtn("edit", FP.edit ? "Close stat cards" : "✎ Stat cards")} ${fpBtn("mload", "📂 Load a saved match")} ${fpBtn("close", "Back to the builder")}</p>
-    ${FP.edit ? fpEditHtml(pl, ol) : ""}${fpSimSetup()}
-    <details class="sk-opts"><summary>Updates</summary><ul class="sk-end">${FP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></details></div>`;
+    <div class="pc-go">${fpBtn("start", "Set up the battle", "", "primary sk-big")}${fpBtn("edit", FP.edit ? "Close stat cards" : "✎ Stat cards")}${fpBtn("mload", "📂 Load a saved match")}${fpBtn("close", "Back to the builder")}</div>
+    ${FP.edit ? fpEditHtml(pl, ol) : ""}${pcSec("hfnote", "Notes on these Fireteams", notes || `<p class="sk-muted">Nothing to report: every number and rule here is in the game.</p>`)}${pcSec("hfsim", "Win-rate simulator", fpSimSetup(), !!FP.sim)}
+    ${pcSec("hfupd", "Updates", `<ul class="sk-end">${FP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
 }
 const fpDifHtml = () => `<label>AI skill<select id="fpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(FP.setup.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`;
 const fpSetupMore = () => `${fpDifHtml()}<label>Who starts<select id="fpRec">${[["", "Roll-off"], ["1", "Recon test (advanced rules)"]].map(([k, x]) => `<option value="${k}" ${(FP.setup.rec || "") === k ? "selected" : ""}>${x}</option>`).join("")}</select></label>`;
@@ -2163,8 +2173,7 @@ function fpOpen() {
   fpRender();
   if (FP.g && !FP.ask && FP.g.phase !== "over") fpGo();
 }
-const fpSimSetup = () => `<h3>Win-rate simulator</h3>
-    <p class="sk-muted">The AI plays both Fireteams against each other at the skill picked above, with the scenario and arena picked above. The Fireteams swap sides every game. To keep it quick the AI looks less far ahead here than in a real game. The 2024 rulebook has no points values, so four models against four can be very one-sided: check a match here first.</p>
+const fpSimSetup = () => `<p class="sk-muted">The AI plays both Fireteams against each other at the skill picked above, with the scenario and arena picked above. The Fireteams swap sides every game. To keep it quick the AI looks less far ahead here than in a real game. The 2024 rulebook has no points values, so four models against four can be very one-sided: check a match here first.</p>
     <div class="sk-pick"><label>Games<select id="fpSimN" ${FP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(+FP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
     <p>${FP.sim ? fpBtn("simstop", "■ Stop") : fpBtn("simrun", "▶ Run simulation")}</p><div id="fpSimOut">${fpSimHtml()}</div>`;
 function fpSimRun() {

@@ -7,7 +7,7 @@
 <meta name="description" content="A fast, offline-friendly army list builder for Epic Warpath with company slot tracking, validation, printing and sharing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--line:#2a313b;--line2:#353e4a;
@@ -1310,6 +1310,202 @@ body.sk-on{overflow:hidden}
 .fp .fp-simres span{background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:8px;padding:6px 10px}
 .fp .fp-simres .s0{color:#6db6ff}.fp .fp-simres .s1{color:#ff7d70}
 
+.sk{--acc:#f0b442;--acc2:#8a5a12;--fac:var(--acc);--text:#f1f4f8;--muted:#bcc6d3;--dim:#98a5b6;--panel:#161c25;--panel2:#1e2632;--line:#2c3645;--line2:#40506a;--p0:#6db8ff;--p1:#ff8d7e;--title:var(--head);--pbg:linear-gradient(180deg,rgba(34,43,57,.96),rgba(19,25,34,.96));font-size:15.5px;line-height:1.45;color:var(--text);background:radial-gradient(1200px 700px at 50% -10%,#27313f,#0b0f15 70%)}
+.sk.ap{--acc:#ebca74;--acc2:#6f5215;--title:"Cinzel",var(--head);--panel:#12202c;--panel2:#1a2d3d;--line:#25404f;--line2:#3b6076;--pbg:linear-gradient(180deg,rgba(25,46,61,.96),rgba(12,25,36,.96));background:radial-gradient(1200px 700px at 50% -10%,#1f4a63,#08131c 70%)}
+.sk.kp{--acc:#e3ad5f;--acc2:#7a3420;--title:"Cinzel",var(--head);--panel:#211a15;--panel2:#2d241c;--line:#44372a;--line2:#66523b;--pbg:linear-gradient(180deg,rgba(52,41,31,.96),rgba(28,21,16,.96));background:radial-gradient(1200px 700px at 50% -10%,#4b3323,#130d09 70%)}
+.sk.fp{--acc:#7fdcff;--acc2:#12587c;--title:var(--head);--panel:#101c27;--panel2:#172836;--line:#214055;--line2:#33627f;--pbg:linear-gradient(180deg,rgba(20,42,58,.94),rgba(9,21,31,.94));background:radial-gradient(1200px 700px at 50% -10%,#15506d,#060d14 70%)}
+
+.sk .tbtn{background:linear-gradient(180deg,#354154,#202938);border:1px solid #54657f;border-radius:9px;color:#fff;font-size:15px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 5px rgba(0,0,0,.4);transition:filter .12s,transform .08s,border-color .12s}
+.sk.ap .tbtn{background:linear-gradient(180deg,#2c5269,#17303f);border-color:#4d7c95}
+.sk.kp .tbtn{background:linear-gradient(180deg,#584430,#35281c);border-color:#86694a}
+.sk.fp .tbtn{background:linear-gradient(180deg,#24506b,#122c3d);border-color:#4386a8}
+.sk .tbtn:hover:not(:disabled){filter:brightness(1.18);border-color:var(--acc)}
+.sk .tbtn:active:not(:disabled){transform:translateY(1px)}
+.sk .tbtn:disabled{opacity:.5;cursor:not-allowed}
+.sk .tbtn.primary,.sk.ap .tbtn.primary,.sk.kp .tbtn.primary,.sk.fp .tbtn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 82%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 78%,#000));border-color:color-mix(in srgb,var(--acc) 60%,#fff);color:#14100a;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.25)}
+.sk .tbtn.on,.sk.fp .tbtn.on{background:var(--acc);border-color:#fff;color:#14100a}
+.sk button:focus-visible,.sk select:focus-visible,.sk summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sk .tbtn small{font-size:.86em;opacity:.92}
+
+.sk .sk-tbar,.sk .sk-bbar{background:var(--pbg);border-color:var(--line2);position:relative;z-index:9}
+.sk .sk-tbar{min-height:54px;padding:6px 12px;gap:9px;box-shadow:0 4px 16px rgba(0,0,0,.45);border-bottom:2px solid var(--acc2)}
+.sk .sk-bbar{min-height:46px;padding:5px 14px;border-top:2px solid var(--acc2);box-shadow:0 -4px 16px rgba(0,0,0,.4)}
+.sk .sk-tname{font-family:var(--title);font-size:18px;font-weight:700;max-width:36vw}
+.sk .sk-tname span{font-size:14px;color:var(--muted);margin:0 3px}
+.sk .sk-tname .s0,.sk .sk-tvp .s0,.sk .sk-bturn.s0,.sk .sk-tini.s0,.sk .sk-score .s0{color:var(--p0)}
+.sk .sk-tname .s1,.sk .sk-tvp .s1,.sk .sk-bturn.s1,.sk .sk-tini.s1,.sk .sk-score .s1{color:var(--p1)}
+.sk .sk-tvp,.sk .sk-tini{font-size:17px;padding:4px 12px;border-radius:9px;background:rgba(0,0,0,.36);border:1px solid var(--line2);box-shadow:inset 0 1px 6px rgba(0,0,0,.45)}
+.sk .sk-tname+.sk-tvp i{font-size:23px;line-height:1.1;vertical-align:-1px}
+.sk .sk-bround,.sk .sk-bphase,.sk .sk-bturn{font-size:18px}
+.sk .sk-bround{color:var(--acc)}
+.sk .sk-bturn.s0,.sk .sk-bturn.s1{border:0;padding:3px 14px;border-radius:20px;color:#fff}
+.sk .sk-bturn.s0:not(:empty){background:linear-gradient(180deg,#2b7ad0,#174a86);box-shadow:0 0 12px rgba(77,163,255,.45)}
+.sk .sk-bturn.s1:not(:empty){background:linear-gradient(180deg,#c5402f,#7e1f15);box-shadow:0 0 12px rgba(255,90,74,.4)}
+.pc-track{display:flex;align-items:center;gap:4px;flex:none}
+.pc-track span{font-family:var(--head);font-weight:600;font-size:15.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--dim);padding:3px 11px;border-radius:7px;background:rgba(0,0,0,.25);white-space:nowrap}
+.pc-track span.ok{color:var(--muted)}
+.pc-track span.on{background:var(--acc);color:#14100a;font-weight:700;box-shadow:0 0 14px color-mix(in srgb,var(--acc) 45%,transparent)}
+
+.sk .sk-left{background:rgba(0,0,0,.34);border-right:2px solid var(--acc2);padding:8px;gap:8px;font-size:15px}
+@media (min-width:1200px) and (min-height:600px){.sk .sk-left{min-width:292px}}
+.sk .sk-lb{background:var(--pbg);border:1px solid var(--line2);border-radius:11px;padding:10px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 3px 10px rgba(0,0,0,.35)}
+.sk .sk-lh{font-family:var(--title);font-size:15.5px;letter-spacing:.05em;color:var(--acc);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--line2)}
+.sk.ap .sk-lh,.sk.kp:not(.fp) .sk-lh{font-size:14.5px;letter-spacing:.03em}
+.sk .sk-lh small{font-family:var(--body);font-size:13px;color:#fff;background:rgba(255,255,255,.13);padding:1px 9px;text-transform:none;letter-spacing:0}
+.sk .sk-lmore{font-size:13px;padding:2px 9px}
+.sk .sk-lsu{font-size:17px;font-weight:600;gap:11px}
+.sk .sk-lsu small{font-size:14px;font-weight:400;color:var(--muted)}
+.sk .sk-lsu b.s0,.sk .sk-lu b,.sk .sk-rpic b.s0{color:var(--p0)}
+.sk .sk-lsu b.s1,.sk .sk-lu b.s1,.sk .sk-rpic b.s1{color:var(--p1)}
+.sk .sk-pic.big{width:74px;height:74px;border-width:3px;box-shadow:0 0 0 2px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.55)}
+.sk .sk-stats{gap:4px;font-size:13px;color:var(--muted)}
+.sk .sk-stats>*{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:7px;padding:3px 1px}
+.sk .sk-stats b,.sk .sk-stats.sm b{font-family:var(--head);font-size:19px;line-height:1.15;color:#fff}
+.sk .sk-cond{font-size:13.5px;padding:3px 10px;background:rgba(255,255,255,.09);border-color:var(--line2);color:#fff}
+.sk .sk-cond.bad{background:#5a211b;border-color:#c0584a;color:#ffe1dc}
+.sk .sk-lu{padding:7px 10px;border-radius:9px;font-size:15.5px;font-weight:600;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border-color:var(--line2);gap:10px}
+.sk .sk-lu small{font-size:13.5px;font-weight:400;color:var(--muted);margin-top:1px}
+.sk .sk-lu.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 20%,transparent);box-shadow:inset 4px 0 0 var(--acc)}
+.sk .sk-lu:disabled{opacity:.72}
+.sk .sk-llog{font-size:14.5px;line-height:1.42}
+.sk .sk-llog li{padding:7px 4px 7px 10px;border-left-width:4px;border-bottom-color:var(--line)}
+.sk .sk-llog li:first-child{background:rgba(255,255,255,.07)}
+.sk .sk-llog li.ls0{border-left-color:var(--p0)}.sk .sk-llog li.ls1{border-left-color:var(--p1)}
+.sk .sk-llog li small{font-size:12.5px;color:var(--dim);font-weight:600}
+.sk .sk-muted{font-size:15px;color:var(--muted)}
+.sk .sk-lb1 .sk-card-l{font-size:14px;color:var(--muted)}
+.sk .sk-lb1 .sk-wp,.sk .sk-wp{font-size:14px}
+.sk .sk-wp th{color:var(--dim)}
+.sk .sk-chip,.sk .sk-lb1 .sk-kw .sk-chip{font-size:13.5px;padding:1px 8px;background:rgba(0,0,0,.25)}
+.sk .sk-tok{font-size:13px;padding:1px 7px}
+.sk .sk-lopt{font-size:14px;border-left-color:var(--acc);background:rgba(0,0,0,.3)}
+.sk .sk-lopt .tbtn{font-size:14px;padding:6px 11px}
+
+.sk .sk-float{background:var(--pbg);border:1px solid color-mix(in srgb,var(--acc) 55%,#000);border-radius:13px;padding:9px;gap:7px;box-shadow:0 10px 32px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.1);animation:pcPop .16s ease-out}
+@keyframes pcPop{from{opacity:.2;transform:scale(.97)}to{opacity:1;transform:none}}
+.sk .kp-dock{animation:none}
+.sk .sk-float .tbtn{font-size:15.5px;padding:9px 14px}
+.sk .sk-fwhy,.sk .sk-flbl,.sk .sk-fhint{font-size:15px;line-height:1.35;color:#f7f1e2;font-weight:500;max-width:440px}
+.sk .sk-menu{background:var(--panel);border:1px solid var(--line2);top:58px;font-size:15px}
+.sk .sk-mi{font-size:16px}
+.sk .sk-mck{font-size:15px}.sk .sk-mck small,.sk .sk-mnote{font-size:13.5px;color:var(--muted)}
+.sk .sk-msec{font-size:13px;color:var(--acc)}
+.sk .sk-upd{font-size:14.5px}
+.sk .sk-legbody{font-size:15px}.sk .sk-legbody h5{font-size:14px;color:var(--acc)}
+.sk .sk-note{font-size:18px;padding:11px 20px;border-radius:12px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.sk .sk-note-i{font-size:23px}
+.sk .sk-panel h3{font-size:19px;color:var(--acc)}
+
+.sk .sk-body.setup{background:none}
+.sk .sk-setup{max-width:1040px;padding:22px 22px 60px}
+.pc-hero{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line2);padding:26px 28px;margin:0 0 18px;background:linear-gradient(120deg,rgba(0,0,0,.1),rgba(0,0,0,.55)),radial-gradient(700px 320px at 85% 0,color-mix(in srgb,var(--acc) 42%,transparent),transparent 70%),linear-gradient(135deg,var(--panel2),var(--acc2));box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+.pc-hero small{display:block;font-family:var(--head);font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.pc-hero h2,.sk .sk-setup .pc-hero h2{font-family:var(--title);font-size:clamp(27px,4.4vw,46px);line-height:1.08;margin:4px 0 8px;text-shadow:0 3px 14px rgba(0,0,0,.65);letter-spacing:.02em}
+.pc-hero p{margin:0;max-width:660px;font-size:16.5px;color:#eef2f7}
+.pc-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin:0 0 18px}
+.pc-army{border-radius:16px;padding:16px 18px;background:var(--pbg);border:1px solid var(--line2);border-top:5px solid var(--p0);box-shadow:0 8px 24px rgba(0,0,0,.4);min-width:0;height:100%}
+.pc-army.s1{border-top-color:var(--p1)}
+.pc-army label{display:block;font-family:var(--head);font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p0);margin-bottom:6px}
+.pc-army.s1 label{color:var(--p1)}
+.pc-army select{display:block;width:100%;margin-top:7px;font-family:var(--body);font-weight:600;letter-spacing:0;text-transform:none;font-size:16px;color:#fff;padding:10px}
+.pc-army>p{margin:9px 0 0;font-size:15px;color:var(--muted)}
+.pc-pics{display:flex;gap:7px;margin-top:12px;overflow:hidden;height:62px}
+.pc-pics .pc-pi{flex:0 0 62px;width:62px;height:62px;border-radius:10px;overflow:hidden;background:#05080c;border:1px solid var(--line2)}
+.pc-pics img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-pics .t img{object-position:50% 0}
+.sk:not(.ap):not(.kp) .pc-pi img{transform:scale(1.75)}
+.pc-vsx{font-family:var(--title);font-size:34px;font-weight:700;color:var(--acc);text-shadow:0 0 18px color-mix(in srgb,var(--acc) 60%,transparent)}
+.sk .sk-setup .sk-pick{gap:14px;padding:18px;border-radius:16px;background:var(--pbg);border:1px solid var(--line2);margin:0 0 18px}
+.sk .sk-pick label{font-family:var(--head);font-size:15.5px;font-weight:600;color:var(--muted);letter-spacing:.05em;gap:6px}
+.sk .sk-pick select{font-family:var(--body);font-weight:500;font-size:16px;padding:9px;color:#fff}
+.sk .sk-setup select{background-color:#0c1219;border-color:var(--line2)}
+.pc-go{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.pc-go .sk-big{font-family:var(--title);font-size:22px;padding:15px 34px;border-radius:12px;box-shadow:0 6px 22px color-mix(in srgb,var(--acc) 35%,transparent)}
+.pc-sec{border:1px solid var(--line2);border-radius:14px;background:var(--pbg);margin:0 0 12px;padding:0 18px}
+.pc-sec>summary{cursor:pointer;list-style:none;font-family:var(--title);font-size:18px;font-weight:700;padding:14px 0;color:#fff;display:flex;align-items:center;gap:10px}
+.pc-sec>summary::-webkit-details-marker{display:none}
+.pc-sec>summary::before{content:"";width:9px;height:9px;border-right:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:rotate(-45deg);transition:transform .15s;flex:none}
+.pc-sec[open]>summary::before{transform:rotate(45deg)}
+.pc-sec>div{padding:0 0 14px;font-size:15.5px}
+.pc-sec .sk-pick{padding:0!important;border:0!important;background:none!important;margin:0 0 8px!important}
+.sk .sk-resume{font-size:16px;border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:14px;padding:13px 16px;margin:0 0 18px}
+.sk .sk-warnline{font-size:15px;color:#f3d296}
+.sk .sk-chk,.ap .sk-pick .sk-chk{font-size:16px;font-family:var(--body)}
+.sk input[type=checkbox]{width:19px;height:19px;accent-color:var(--acc)}
+
+.r3h{position:absolute;inset:0;z-index:4;pointer-events:none;display:none;--ha:#f0b442;color:#fff}
+.r3h.on{display:block}
+.r3h.t-ar{--ha:#ebca74}.r3h.t-kh{--ha:#e8b469}.r3h.t-hf{--ha:#7fdcff}
+.r3h-top{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(760px,calc(100% - 28px));text-align:center;padding:12px 26px 14px;border-radius:16px;background:linear-gradient(180deg,rgba(22,28,38,.93),rgba(9,13,19,.9));border:1px solid rgba(255,255,255,.22);border-top:4px solid var(--ha);box-shadow:0 12px 34px rgba(0,0,0,.55)}
+.r3h.s0 .r3h-top{border-top-color:#4da3ff}.r3h.s1 .r3h-top{border-top-color:#ff6a5a}
+.r3h-n{font-family:var(--head);font-size:16px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#c8d2df}
+.r3h-n b{margin-left:8px;padding:1px 10px;border-radius:10px;color:#fff;background:#2369bb;letter-spacing:.04em}
+.r3h.s1 .r3h-n b{background:#b43427}
+.r3h-t{font-size:21px;font-weight:600;line-height:1.3;margin-top:3px}
+.r3h-t i,.r3h-rt i{font-style:normal;font-family:var(--head);font-weight:700;color:#14100a;background:var(--ha);padding:0 8px;border-radius:6px;white-space:nowrap}
+.r3h-p{display:flex;justify-content:center;gap:5px;margin-top:9px}
+.r3h-p:empty{display:none}
+.r3h-p i{flex:0 1 44px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)}
+.r3h-p i.ok{background:rgba(255,255,255,.6)}.r3h-p i.on{background:var(--ha);box-shadow:0 0 9px var(--ha)}
+.r3h-res{position:absolute;left:50%;bottom:112px;transform:translate(-50%,14px) scale(.9);opacity:0;font-family:var(--head);font-size:46px;font-weight:700;line-height:1.05;text-align:center;padding:9px 30px;border-radius:16px;background:rgba(8,12,18,.88);border:2px solid var(--ha);box-shadow:0 10px 34px rgba(0,0,0,.6);width:max-content;max-width:calc(100% - 24px)}
+.r3h-res small{font-family:var(--body);font-size:19px;font-weight:500;color:#cbd5e1}
+.r3h.done .r3h-res:not(:empty){opacity:1;transform:translate(-50%,0);transition:.22s cubic-bezier(.2,1.5,.5,1)}
+.r3h-btns{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;gap:12px;pointer-events:auto}
+.r3h-btns .r3h-btn{font-size:18px;padding:12px 24px}
+.r3h-rec{display:none}
+.r3h.end{background:rgba(5,8,12,.74)}
+.r3h.end .r3h-top,.r3h.end .r3h-res,.r3h.end .r3h-btns{display:none!important}
+.r3h.end .r3h-rec{display:flex;flex-direction:column;gap:8px;position:absolute;left:50%;top:18px;bottom:120px;transform:translateX(-50%);width:min(860px,calc(100% - 24px));overflow:auto;pointer-events:auto;justify-content:safe center}
+.r3h-row{flex:none;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 150px;gap:14px;align-items:center;padding:11px 16px;border-radius:13px;background:linear-gradient(180deg,rgba(33,42,56,.97),rgba(17,23,32,.97));border:1px solid rgba(255,255,255,.16);border-left:6px solid var(--ha)}
+.r3h-row.s0{border-left-color:#4da3ff}.r3h-row.s1{border-left-color:#ff6a5a}
+.r3h-rt{display:flex;gap:11px;font-size:16.5px;line-height:1.35}
+.r3h-rt small{font-family:var(--head);font-size:21px;font-weight:700;color:var(--ha);line-height:1.1}
+.r3h-rd{display:flex;flex-wrap:wrap;gap:5px}
+.r3h-d{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:6px;background:var(--b);color:var(--f);font-family:var(--head);font-size:18px;font-weight:700;border:1px solid rgba(255,255,255,.4)}
+.r3h-d.ok{box-shadow:0 0 0 2px #ffd75e}.r3h-d.no{opacity:.5}
+.r3h-rr{font-family:var(--head);font-size:23px;font-weight:700;text-align:right;line-height:1.1}
+.r3h-rr small{display:block;font-family:var(--body);font-size:14px;font-weight:400;color:#c4cedb}
+.r3h.on~.r3-bar .r3-sum,.r3h.on~.r3-bar .r3-sum b{color:#fff}
+.r3-bar{z-index:5}
+.r3-sum small{font-size:16px;color:#ccd5e0}
+.r3-ask{font-size:16px}.r3-ask b{font-size:20px}
+.r3h.on~.r3-pic,.roll3d .r3-pic{z-index:3}
+
+@media (max-width:760px){
+  .pc-vs{grid-template-columns:1fr;gap:8px}.pc-vsx{text-align:center;font-size:24px;line-height:1}
+  .pc-hero{padding:18px}.sk .sk-setup{padding:12px 12px 50px}
+  .r3h-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}.r3h-rd{grid-column:1/-1;grid-row:2}
+  .r3h-t{font-size:18px}.r3h-res{font-size:34px;bottom:96px}.r3h-top{padding:9px 14px 10px;top:8px}
+}
+@media (max-height:520px){
+  .sk{font-size:14.5px}
+  .sk .sk-tbar{min-height:40px;padding:3px 8px;gap:6px}
+  .sk .sk-bbar{min-height:34px;padding:2px 8px;gap:8px}
+  .sk .sk-tbar .tbtn{font-size:14px;padding:5px 9px}
+  .sk .sk-tvp,.sk .sk-tini{font-size:14.5px;padding:2px 8px}.sk .sk-tname+.sk-tvp i{font-size:18px}
+  .sk .sk-bround,.sk .sk-bphase,.sk .sk-bturn{font-size:15px}.sk .sk-bturn.s0,.sk .sk-bturn.s1{padding:1px 10px}
+  .pc-track span{font-size:13.5px;padding:1px 7px}
+  .pc-hero{padding:12px 18px;margin-bottom:12px}.pc-hero p{font-size:15px}.sk .sk-setup{padding-top:12px}
+  .sk .sk-left{padding:5px;gap:5px;font-size:13.5px}
+  .sk .sk-lb{padding:7px 9px}
+  .sk .sk-lh,.sk.ap .sk-lh,.sk.kp:not(.fp) .sk-lh{font-size:13.5px;margin-bottom:5px;padding-bottom:3px}
+  .sk .sk-lsu{font-size:15px;gap:8px}.sk .sk-lsu small,.sk .sk-lu small{font-size:13px}
+  .sk .sk-pic.big{width:46px;height:46px}
+  .sk .sk-stats,.sk .sk-stats.sm{font-size:12px}.sk .sk-stats b,.sk .sk-stats.sm b{font-size:16px}
+  .sk .sk-lu{font-size:14px;padding:5px 8px}.sk .sk-llog{font-size:13.5px}.sk .sk-llog li{padding:5px 3px 5px 8px}
+  .sk .sk-cond,.sk .sk-chip,.sk .sk-lb1 .sk-kw .sk-chip{font-size:12.5px;padding:1px 7px}
+  .sk .sk-float{padding:6px;gap:5px}.sk .sk-float .tbtn{font-size:14px;padding:7px 10px}
+  .sk .sk-fwhy,.sk .sk-flbl,.sk .sk-fhint{font-size:13.5px}
+  .sk .sk-muted,.sk .sk-lb1 .sk-card-l,.sk .sk-wp,.sk .sk-lb1 .sk-wp{font-size:13.5px}
+  .sk .sk-menu{top:44px}.sk .sk-note{font-size:15px;padding:7px 14px}
+  .r3h-top{top:6px;padding:6px 18px 8px;max-width:calc(100% - 20px)}.r3h-n{font-size:13.5px}.r3h-t{font-size:17px;margin-top:0}.r3h-p{margin-top:5px}.r3h-p i{height:4px}
+  .r3h-res{font-size:28px;bottom:58px;padding:4px 18px}.r3h-res small{font-size:15px}
+  .r3h-btns{bottom:8px;gap:8px}.r3h-btns .r3h-btn{font-size:15px;padding:8px 16px}
+  .r3h.end .r3h-rec{top:8px;gap:5px}.r3h-row{padding:6px 12px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 120px}.r3h-rd{grid-column:auto;grid-row:auto}.r3h-rt{font-size:14.5px}.r3h-d{min-width:22px;height:22px;font-size:15px}.r3h-rr{font-size:18px}
+  .r3h.on~.r3-bar{bottom:8px;padding:7px 10px 7px 16px}.r3h.on~.r3-bar .r3-sum{font-size:20px}.r3h.on~.r3-bar .r3-sum small{font-size:14px}.r3h.on~.r3-bar .tbtn,.r3h.on~.r3-bar .rollbtn{font-size:15px;padding:8px 16px}
+}
+@media (prefers-reduced-motion:reduce){.sk .sk-float{animation:none}}
+
 .dmenu.ar5{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .dmenu.ar5 .dbig{min-height:70px;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;align-items:center;justify-items:start;column-gap:10px;row-gap:0;padding:10px;text-align:left}
 .dmenu.ar5 .dbig svg{width:40px;height:40px;grid-row:1/span 2}
@@ -1390,7 +1586,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.146 · 22 Dec 2026 23:10 UTC</span><br>
+    <span class="ver-foot">v1.147 · 23 Dec 2026 05:47 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1502,7 +1698,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.146 · 22 Dec 2026 23:10 UTC";
+const APP_VERSION = "v1.147 · 23 Dec 2026 05:47 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -5286,6 +5482,7 @@ function setupScene() {
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   R3.scene.add(floor);
+  R3.floor = floor; R3.grassTx = ftx;
   const resize = () => {
     const w = window.innerWidth, h = window.innerHeight;
     R3.ren.setSize(w, h, false);
@@ -5295,7 +5492,8 @@ function setupScene() {
   window.addEventListener("resize", resize);
   R3.resize = resize;
   el.addEventListener("pointerdown", e => {
-    if (e.target.closest(".r3-bar")) return;
+    if (e.target.closest(".r3-bar,.r3h-btn,.r3h-rec")) return;
+    if (R3.hold) { R3.hold(); return; }
     if (R3.el.querySelector(".r3-bar.on")) { pickReroll(e); return; }
     R3.skip = true;
   });
@@ -5334,15 +5532,14 @@ function makeDie(spec) {
     mesh = new THREE.Mesh(R3.geo.d10, pcDieMats("d10", spec.col || PC_DCOL.W));
     frames = R3.geo.d10F; rest = R3.geo.d10.userData.rest;
   } else if (spec.kind === "d6" || spec.kind === "hfc") {
-    mesh = new THREE.Mesh(R3.geo.box, pcDieMats(spec.kind, spec.col || PC_DCOL.W));
+    mesh = new THREE.Mesh(R3.kind === "sk" ? pcRoundBox() : R3.geo.box, pcDieMats(spec.kind, spec.col || PC_DCOL.W));
     frames = R3.geo.boxF; rest = 0.725;
   } else {
-    mesh = new THREE.Mesh(R3.geo.box, R3.mats["cmd" + spec.color]);
+    mesh = new THREE.Mesh(R3.kind === "sk" ? pcRoundBox() : R3.geo.box, R3.mats["cmd" + spec.color]);
     frames = R3.geo.boxF; rest = 0.725;
   }
   mesh.castShadow = true;
-  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 20), R3.mats.edge);
-  mesh.add(edges);
+  if (mesh.geometry !== R3.geo.boxR) mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 20), R3.mats.edge));
   const ring = new THREE.Mesh(new THREE.RingGeometry(1.08, 1.26, 56), R3.mats.ring.clone());
   ring.renderOrder = -1;
   ring.material.depthWrite = false;
@@ -5664,7 +5861,7 @@ function closeRoll3D() {
   R3.sim = null;
   R3.pulse = null;
   clearDice();
-  R3.busy = false;
+  R3.busy = false; R3.hold = null;
   renderDice();
   if (R3.onClose) { const f = R3.onClose; R3.onClose = null; f(); }
 }
@@ -5742,6 +5939,9 @@ async function play3D(kind, arg) {
   R3.el.querySelector(".r3-banner").classList.toggle("skb", kind === "sk");
   R3.resize();
   const spec = rollSpecs(kind, arg);
+  pcFloor(kind === "sk" ? arg.theme || "ew" : "");
+  if (kind === "sk") { await pcRollSteps(spec, arg); return; }
+  pcHudOff();
   const total = spec.waves.reduce((a, w) => a + w.dice.length, 0);
   const s = total > 30 ? 0.62 : total > 16 ? 0.78 : total <= 2 ? 1.7 : total <= 4 ? 1.3 : 1;
   R3.skip = false;
@@ -5765,6 +5965,10 @@ async function play3D(kind, arg) {
     if (w.split) rows.push(R3.dice.slice(before, before + w.split), R3.dice.slice(before + w.split)); else rows.push(R3.dice.slice(before));
     await lineUp(s, rows);
   }
+  finishRoll(kind, arg, spec);
+}
+
+function finishRoll(kind, arg, spec) {
   lightRings();
   playChime(spec.good);
   setHint();
@@ -5977,13 +6181,13 @@ function pcZoomBind(svg, C, o) {
   svg.addEventListener("pointerleave", ev => { if (!C.drag) up(ev); });
 }
 
-function pcDice(waves, sum, extra, done) {
+function pcDice(waves, sum, extra, done, theme) {
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (typeof play3D !== "function" || !dice.anim3d || reduce || R3.busy) return false;
   let fin = false;
   const go = () => { if (fin) return; fin = true; done(); };
   R3.onClose = go; R3.askAns = null;
-  Promise.resolve(play3D("sk", {build: () => ({waves: waves(), good: true, sum}), extra})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
+  Promise.resolve(play3D("sk", {build: () => ({waves: waves(), good: true, sum}), extra, theme})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
   return true;
 }
 
@@ -6029,15 +6233,18 @@ function pcDiceAssets() {
   R3.geo.d10vals = PC_D10V;
 }
 
+const PC_HFC = ["+1", "◆", "▲", "⌖", "⚔", "★"];
+
 function pcDieMats(kind, col) {
   pcDiceAssets();
   const k = kind + ":" + col.join("/");
   R3.mats.pc = R3.mats.pc || {};
   if (R3.mats.pc[k]) return R3.mats.pc[k];
-  const std = tx => new THREE.MeshStandardMaterial({map: tx, roughness: 0.42, metalness: 0.05});
-  const vals = kind === "d10" ? PC_D10V : kind === "hfc" ? ["+1", "◆", "▲", "⌖", "⚔", "★"] : [1, 2, 3, 4, 5, 6];
+  const std = tx => new THREE.MeshStandardMaterial({map: tx, roughness: 0.3, metalness: 0.08});
+  const vals = kind === "d10" ? PC_D10V : kind === "hfc" ? PC_HFC : [1, 2, 3, 4, 5, 6];
   const cy = kind === "d10" ? 112 : 132, fs = kind === "d10" ? 72 : 120;
   R3.mats.pc[k] = vals.map(v => std(faceCanvas(col[0], col[1], x => {
+    pcDieShade(x);
     x.font = `bold ${fs}px Barlow Condensed, Arial Narrow, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
     x.lineJoin = "round"; x.strokeStyle = col[1] === "#ffffff" ? "#000000" : "#ffffff"; x.lineWidth = kind === "d10" ? 9 : 14; x.strokeText(String(v), 128, cy);
     x.fillStyle = col[1]; x.fillText(String(v), 128, cy);
@@ -6049,6 +6256,216 @@ function pcDieMats(kind, col) {
 function pcFace(kind, v) { return kind === "d10" ? PC_D10V.indexOf(v) : v - 1; }
 
 function pcDie(kind, v, col, hit) { return {kind, face: pcFace(kind, v), v, hit: !!hit, dim: hit === false, col: PC_DCOL[col] || col}; }
+
+function pcDieShade(x) {
+  const f = x.fillStyle, g = x.createRadialGradient(96, 84, 10, 128, 128, 190);
+  g.addColorStop(0, "rgba(255,255,255,.26)"); g.addColorStop(.45, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(0,0,0,.38)");
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  x.fillStyle = f;
+}
+
+function pcRoundBox() {
+  if (R3.geo.boxR) return R3.geo.boxR;
+  const h = 0.725, r = 0.17, g = new THREE.BoxGeometry(2 * h, 2 * h, 2 * h, 14, 14, 14), P = g.attributes.position, N = g.attributes.normal, v = new THREE.Vector3(), c = new THREE.Vector3(), k = h - r;
+  for (let i = 0; i < P.count; i++) {
+    v.fromBufferAttribute(P, i);
+    c.set(Math.max(-k, Math.min(k, v.x)), Math.max(-k, Math.min(k, v.y)), Math.max(-k, Math.min(k, v.z)));
+    v.sub(c).normalize();
+    N.setXYZ(i, v.x, v.y, v.z);
+    c.addScaledVector(v, r);
+    P.setXYZ(i, c.x, c.y, c.z);
+  }
+  R3.geo.boxR = g;
+  return g;
+}
+
+const PC_FLOOR = {
+  ar: {bg: 0x1a120b, paint: (x, N, R) => {
+    const n = 8, h = N / n;
+    for (let i = 0; i < n; i++) {
+      const b = 72 + R() * 22, y = i * h;
+      x.fillStyle = `rgb(${b + 26},${b * .82},${b * .5})`; x.fillRect(0, y, N, h);
+      for (let k = 0; k < 90; k++) { const yy = y + R() * h, a = R() * N, l = 60 + R() * 320; x.strokeStyle = `rgba(${R() < .6 ? "30,16,6" : "190,140,84"},${.08 + R() * .16})`; x.lineWidth = .6 + R() * 1.6; x.beginPath(); x.moveTo(a, yy); x.bezierCurveTo(a + l / 3, yy + R() * 6 - 3, a + l / 1.5, yy + R() * 6 - 3, a + l, yy); x.stroke(); }
+      x.fillStyle = "rgba(0,0,0,.7)"; x.fillRect(0, y, N, 4); x.fillStyle = "rgba(255,220,160,.12)"; x.fillRect(0, y + 4, N, 2);
+      const j = (i * 0.37 % 1) * N; x.fillStyle = "rgba(0,0,0,.6)"; x.fillRect(j, y, 4, h);
+      [[-14, 18], [14, 18], [-14, h - 18], [14, h - 18]].forEach(p => { x.fillStyle = "#1c130b"; x.beginPath(); x.arc(j + p[0], y + p[1], 5, 0, 7); x.fill(); x.fillStyle = "rgba(255,220,170,.35)"; x.beginPath(); x.arc(j + p[0] - 1.5, y + p[1] - 1.5, 1.8, 0, 7); x.fill(); });
+    }
+  }},
+  kh: {bg: 0x140b0a, paint: (x, N, R) => {
+    x.fillStyle = "#5a1f1c"; x.fillRect(0, 0, N, N);
+    for (let i = 0; i < 26000; i++) { x.fillStyle = `rgba(${R() < .5 ? "20,4,4" : "190,96,80"},${.05 + R() * .12})`; x.fillRect(R() * N, R() * N, 1 + R() * 2, 1 + R() * 2); }
+    x.strokeStyle = "rgba(226,184,98,.2)"; x.lineWidth = 5;
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const s = N / 4, a = (i + .5) * s, b = (j + .5) * s; x.beginPath(); x.moveTo(a, b - s * .42); x.lineTo(a + s * .42, b); x.lineTo(a, b + s * .42); x.lineTo(a - s * .42, b); x.closePath(); x.stroke(); x.beginPath(); x.arc(a, b, s * .1, 0, 7); x.stroke(); }
+  }},
+  hf: {bg: 0x080f16, paint: (x, N, R) => {
+    x.fillStyle = "#2b3742"; x.fillRect(0, 0, N, N);
+    const n = 4, s = N / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const a = i * s, b = j * s, v = R() * 14, g = x.createLinearGradient(a, b, a + s, b + s);
+      g.addColorStop(0, `rgb(${58 + v},${74 + v},${88 + v})`); g.addColorStop(1, `rgb(${34 + v},${45 + v},${56 + v})`);
+      x.fillStyle = g; x.fillRect(a + 4, b + 4, s - 8, s - 8);
+      x.strokeStyle = "rgba(150,200,230,.22)"; x.lineWidth = 2; x.strokeRect(a + 9, b + 9, s - 18, s - 18);
+      [[22, 22], [s - 22, 22], [22, s - 22], [s - 22, s - 22]].forEach(p => { x.fillStyle = "#131a21"; x.beginPath(); x.arc(a + p[0], b + p[1], 6, 0, 7); x.fill(); });
+      if ((i + j) % 3 === 0) { x.fillStyle = "rgba(92,205,255,.4)"; x.fillRect(a + s * .3, b + s / 2 - 3, s * .4, 6); }
+    }
+    for (let i = 0; i < 700; i++) { x.strokeStyle = `rgba(${R() < .5 ? "0,0,0" : "210,230,245"},${.04 + R() * .1})`; x.lineWidth = 1; const a = R() * N, b = R() * N; x.beginPath(); x.moveTo(a, b); x.lineTo(a + R() * 40 - 20, b + R() * 12 - 6); x.stroke(); }
+  }},
+  ew: {bg: 0x14120f, paint: (x, N, R) => {
+    x.fillStyle = "#4b443a"; x.fillRect(0, 0, N, N);
+    const blob = (a, b, r, c) => { for (const dx of [-N, 0, N]) for (const dy of [-N, 0, N]) { const g = x.createRadialGradient(a + dx, b + dy, 0, a + dx, b + dy, r); g.addColorStop(0, c); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(a + dx - r, b + dy - r, 2 * r, 2 * r); } };
+    for (let i = 0; i < 40; i++) blob(R() * N, R() * N, 60 + R() * 160, R() < .5 ? "rgba(98,86,66,.45)" : "rgba(28,24,20,.5)");
+    for (let i = 0; i < 16000; i++) { x.fillStyle = `rgba(${R() < .5 ? "20,17,14" : "160,146,120"},${.1 + R() * .25})`; x.fillRect(R() * N, R() * N, 1 + R() * 3, 1 + R() * 2); }
+    x.strokeStyle = "rgba(12,10,8,.55)";
+    for (let i = 0; i < 26; i++) { let a = R() * N, b = R() * N, t = R() * 7; x.lineWidth = 1 + R() * 2; x.beginPath(); x.moveTo(a, b); for (let k = 0; k < 8; k++) { t += R() * 1.4 - .7; a += Math.cos(t) * 26; b += Math.sin(t) * 26; x.lineTo(a, b); } x.stroke(); }
+    for (let i = 0; i < 60; i++) { const a = R() * N, b = R() * N, r = 3 + R() * 8; x.fillStyle = "rgba(0,0,0,.45)"; x.beginPath(); x.ellipse(a + 3, b + 3, r * 1.2, r, 0, 0, 7); x.fill(); const v = 90 + R() * 60; x.fillStyle = `rgb(${v},${v * .93},${v * .82})`; x.beginPath(); x.ellipse(a, b, r * 1.2, r, R() * 3, 0, 7); x.fill(); }
+  }}
+};
+
+function pcFloor(theme) {
+  if (!R3.floor || R3.floorT === theme) return;
+  const T = PC_FLOOR[theme];
+  let tx = R3.grassTx;
+  if (T) {
+    R3.floorTx = R3.floorTx || {};
+    if (!R3.floorTx[theme]) {
+      const N = 1024, c = document.createElement("canvas");
+      c.width = c.height = N;
+      T.paint(c.getContext("2d"), N, pcRng(11));
+      const t = new THREE.CanvasTexture(c);
+      t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 4); t.offset.set(.5, 0); t.anisotropy = 8;
+      R3.floorTx[theme] = t;
+    }
+    tx = R3.floorTx[theme];
+  }
+  R3.floor.material.map = tx; R3.floor.material.needsUpdate = true;
+  const bg = T ? T.bg : 0x1d2a14;
+  R3.scene.background.setHex(bg); R3.scene.fog.color.setHex(bg);
+  R3.floorT = theme;
+}
+
+function pcWho(w) {
+  if (w.who != null) return w.who;
+  const c = [...new Set(w.dice.map(d => d.col ? d.col[0] : ""))];
+  if (c.length !== 1) return -1;
+  return c[0] === PC_DCOL.S[0] || c[0] === "#1f5fbf" ? 0 : c[0] === PC_DCOL.A[0] || c[0] === "#b3261e" ? 1 : -1;
+}
+
+function pcWaveRes(w) {
+  if (w.res != null) return w.res;
+  const D = w.dice, L = w.label || "", n = D.length, h = D.filter(d => d.hit).length;
+  if (n === 2 && D[0].col && D[1].col && D[0].col[0] !== D[1].col[0] && D[0].kind === D[1].kind && pcWho({dice: [D[0]]}) === 0 && pcWho({dice: [D[1]]}) === 1) return `You ${D[0].v}, AI ${D[1].v}`;
+  const judged = D.some(d => d.hit || d.dim) && !/direction|Drop|effects|repairs/.test(L);
+  if (judged && n === 1) return h ? "Success" : "Failed";
+  if (judged) {
+    const w1 = /\bsav(e|es|ing)\b/i.test(L) ? ["save", "saves"] : /to damage|damaging|damage on/i.test(L) ? ["damage", "damage"] : /\bhits?\b/i.test(L) ? ["hit", "hits"] : ["success", "successes"];
+    return `${h} ${w1[h === 1 ? 0 : 1]} <small>from ${n} dice</small>`;
+  }
+  const V = D.map(d => +d.v).filter(v => !isNaN(v));
+  if (V.length !== n || !n) return "";
+  const add = n === 1 && L.match(/\bD(?:3|6|10)\+(\d+)/);
+  if (add) return `${V[0]} + ${add[1]} = ${V[0] + +add[1]}`;
+  return n === 1 ? `Rolled ${V[0]}` : D.every(d => d.kind === D[0].kind) && n === 2 ? `Rolled ${V.join(" + ")} = ${V[0] + V[1]}` : `Rolled ${V.join(", ")}`;
+}
+
+function pcLab(t) { return esc(t).replace(/(\d+\+|a natural 8)(?! needed\)| damage)/g, `<i>$1</i>`); }
+
+function pcMini(d) {
+  const c = d.col || (d.kind === "cmd" ? DIE_COL[d.color] : PC_DCOL.W);
+  return `<b class="r3h-d ${d.kind}${d.hit ? " ok" : d.dim ? " no" : ""}" style="--b:${c[0]};--f:${c[1]}">${esc(String(d.kind === "hfc" ? PC_HFC[d.face] : d.v == null ? "" : d.v))}</b>`;
+}
+
+function pcHud() {
+  let h = R3.el.querySelector(".r3h");
+  if (h) return h;
+  h = document.createElement("div");
+  h.className = "r3h";
+  h.innerHTML = `<div class="r3h-top"><div class="r3h-n"></div><div class="r3h-t"></div><div class="r3h-p"></div></div><div class="r3h-res" aria-live="polite"></div><div class="r3h-btns"><button class="tbtn r3h-btn" data-r3h="all">Skip to results</button><button class="rollbtn r3h-btn" data-r3h="next">Next roll ▸</button></div><div class="r3h-rec"></div>`;
+  h.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-r3h]");
+    if (!b) return;
+    if (b.dataset.r3h === "all") R3.all = true;
+    R3.skip = true;
+    if (R3.hold) R3.hold();
+  });
+  R3.el.appendChild(h);
+  return h;
+}
+function pcHudOff() { const h = R3.el && R3.el.querySelector(".r3h"); if (h) h.className = "r3h"; }
+
+function pcHold(ms) {
+  return new Promise(res => {
+    const t = setTimeout(() => R3.hold && R3.hold(), ms);
+    R3.hold = () => { clearTimeout(t); R3.hold = null; res(); };
+  });
+}
+
+async function pcRollSteps(spec, arg) {
+  const W = spec.waves.filter(w => w.dice.length), H = pcHud(), q = s => H.querySelector(s), many = W.length > 1;
+  R3.el.querySelector(".r3-bar").classList.remove("on");
+  R3.el.querySelector(".r3-hint").style.display = "none";
+  R3.el.querySelector(".r3-banner").textContent = "";
+  R3.all = false; R3.hold = null;
+  H.className = `r3h on t-${arg.theme || "ew"}`;
+  clearDice(); showPics(null);
+  R3.el.classList.add("open");
+  cancelAnimationFrame(R3.raf);
+  R3.cam.position.copy(VIEW().multiplyScalar(24));
+  R3.cam.lookAt(0, 0, 0);
+  loop();
+  for (let i = 0; i < W.length && !R3.all; i++) {
+    const w = W[i], n = w.dice.length, who = pcWho(w), s = n > 30 ? 0.62 : n > 16 ? 0.78 : n <= 2 ? 1.5 : n <= 4 ? 1.25 : 1;
+    clearDice(); R3.pulse = null; R3.skip = false;
+    H.classList.remove("done", "s0", "s1");
+    if (who >= 0) H.classList.add("s" + who);
+    q(".r3h-n").innerHTML = `${many ? `Roll ${i + 1} of ${W.length}` : "Dice roll"}${who >= 0 ? ` <b>${who ? "AI" : "You"}</b>` : ""}`;
+    q(".r3h-t").innerHTML = pcLab(w.label || "");
+    q(".r3h-p").innerHTML = many ? W.map((x, k) => `<i class="${k < i ? "ok" : k === i ? "on" : ""}"></i>`).join("") : "";
+    q(".r3h-res").innerHTML = "";
+    q("[data-r3h=next]").textContent = i < W.length - 1 ? "Next roll ▸" : "See result ▸";
+    q(".r3h-btns").style.display = many ? "" : "none";
+    showPics(w.pics);
+    await throwWave(w.dice, "", s);
+    if (R3.all) break;
+    const D = R3.dice.slice();
+    await lineUp(s, w.split ? [D.slice(0, w.split), D.slice(w.split)] : [D]);
+    if (R3.all) break;
+    R3.skip = false;
+    lightRings();
+    q(".r3h-res").innerHTML = pcWaveRes(w);
+    H.classList.add("done");
+    if (many) { playTick(i % 12); await pcHold(1700 + Math.min(1100, n * 45)); }
+  }
+  R3.hold = null; R3.skip = false;
+  if (many) {
+    H.classList.add("end");
+    showPics(null);
+    q(".r3h-n").textContent = "All rolls";
+    q(".r3h-rec").innerHTML = W.map((w, i) => { const who = pcWho(w); return `<div class="r3h-row${who >= 0 ? " s" + who : ""}"><div class="r3h-rt"><small>${i + 1}</small><span>${pcLab(w.label || "")}</span></div><div class="r3h-rd">${w.dice.map(pcMini).join("")}</div><div class="r3h-rr">${pcWaveRes(w)}</div></div>`; }).join("");
+  }
+  finishRoll("sk", arg, spec);
+  if (many) { const b = R3.el.querySelector(".r3-bar"), r = q(".r3h-rec"); r.style.bottom = `${b.offsetHeight + 34}px`; r.scrollTop = 0; }
+}
+
+const PC_OPEN = {};
+document.addEventListener("toggle", ev => { const k = ev.target.dataset && ev.target.dataset.pcs; if (k) PC_OPEN[k] = ev.target.open; }, true);
+
+function pcHero(kick, title, text) {
+  return `<header class="pc-hero"><small>${esc(kick)}</small><h2>${esc(title)}</h2><p>${esc(text)}</p></header>`;
+}
+
+function pcArmy(side, label, sel, info, imgs, top) {
+  const L = [...new Set(imgs.filter(Boolean))].slice(0, 9);
+  return `<div class="pc-army s${side}"><label>${esc(label)}${sel}</label><p>${info}</p>${L.length ? `<div class="pc-pics">${L.map(s => `<span class="pc-pi${top ? " t" : ""}"><img src="${esc(s)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>`).join("")}</div>` : ""}</div>`;
+}
+
+function pcVs(a, b) { return `<div class="pc-vs">${a}<div class="pc-vsx" aria-hidden="true">VS</div>${b}</div>`; }
+
+function pcSec(key, title, html, open) {
+  const on = PC_OPEN[key] == null ? open : PC_OPEN[key];
+  return `<details class="pc-sec" data-pcs="${key}" ${on ? "open" : ""}><summary>${esc(title)}</summary><div>${html}</div></details>`;
+}
+
+function pcEmpty(kick, text, btns) { return `<div class="sk-setup">${pcHero(kick, "Play against the AI", text)}<div class="pc-go">${btns}</div></div>`; }
 
 const SK_LS = "ewp_skirmish_v1";
 const SK_W = 72, SK_H = 48, SK_DZ = 9;
@@ -7993,7 +8410,7 @@ function skBeginDeploy() {
   if (ad[0] || ad[1]) skLog(`Advanced Reconnaissance adds Command dice to the Recon Roll: ${ad[0] ? "you " + ad[0] : ""}${ad[0] && ad[1] ? "; " : ""}${ad[1] ? "the AI " + ad[1] : ""}.`);
   let r0, r1, rr;
   do { rr = [skRecon(0), skRecon(1)]; r0 = rr[0].t; r1 = rr[1].t; } while (r0 === r1);
-  SK.rq = [{lab: `Recon Roll: you (top row) ${r0}, the AI (bottom row) ${r1}`, split: rr[0].r.length, dice: rr.flatMap((x, sd) => x.r.map(d => ({kind: "cmd", color: d.c, face: d.i, v: d.v, hit: (sd === 0) === (r0 > r1)})))}];
+  SK.rq = rr.map((x, sd) => ({lab: sd ? "Recon Roll: the AI's Command dice" : "Recon Roll: your Command dice", who: sd, res: `${sd ? "AI" : "You"}: ${x.t}`, dice: x.r.map(d => ({kind: "cmd", color: d.c, face: d.i, v: d.v, hit: (sd === 0) === (r0 > r1)}))}));
   SK.rqSum = {t: r0 > r1 ? "You win the Recon Roll" : "The AI wins the Recon Roll", s: `You ${r0}, the AI ${r1}. The winner deploys first.`};
   g.recon = [r0, r1];
   g.dfirst = r0 > r1 ? 0 : 1;
@@ -8494,7 +8911,7 @@ function skPending(side, cb, ask) {
   if (!show[side] || typeof play3D !== "function" || !dice.anim3d || reduce || R3.busy || g.auto) return false;
   skSave(); skRender();
   const build = () => ({
-    waves: rq.map(x => x.pair ? {label: x.lab, split: 1, dice: x.pair.map(([v, ok, sd]) => ({kind: "d8", face: R3.geo.d8vals.indexOf(v), v, hit: ok, dim: !ok, col: SK_DCOL[sd]}))} : x.dice ? {label: x.lab, split: x.split, dice: x.dice} : ({label: x.lab, dice: x.vals.map(([v, ok]) => ({kind: "d8", face: R3.geo.d8vals.indexOf(v), v, hit: ok, dim: !ok, col: SK_DCOL[x.side === 1 ? 1 : 0]})).sort((a, b) => b.v - a.v), pics: skRollPics(x.pr)})),
+    waves: rq.map(x => x.pair ? {label: x.lab, split: 1, dice: x.pair.map(([v, ok, sd]) => ({kind: "d8", face: R3.geo.d8vals.indexOf(v), v, hit: ok, dim: !ok, col: SK_DCOL[sd]}))} : x.dice ? {label: x.lab, split: x.split, dice: x.dice, who: x.who, res: x.res} : ({label: x.lab, dice: x.vals.map(([v, ok]) => ({kind: "d8", face: R3.geo.d8vals.indexOf(v), v, hit: ok, dim: !ok, col: SK_DCOL[x.side === 1 ? 1 : 0]})).sort((a, b) => b.v - a.v), pics: skRollPics(x.pr)})),
     good: true,
     sum: `<b>${esc(sum.t)}</b><small>${esc(sum.s)}</small>`
   });
@@ -8503,7 +8920,7 @@ function skPending(side, cb, ask) {
   const go = () => { if (done) return; done = true; const a = R3.askAns; R3.askAns = null; if (ask && a != null && SK.run && SK.run.ask) skFOAnswer(a); else cb(); };
   R3.onClose = go; R3.askAns = null;
   const ak = ask ? {t: ask.t, q: ask.q, yes: ask.yes, cp: ask.cost ? `You have ${ask.cp} CP left${ask.n ? `. You can re-roll up to ${ask.n} ${ask.n > 1 ? "dice" : "die"}` : ""}.` : ""} : null;
-  Promise.resolve(play3D("sk", {build, extra, ask: ak})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
+  Promise.resolve(play3D("sk", {build, extra, ask: ak, theme: "ew"})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
   return true;
 }
 
@@ -9837,6 +10254,7 @@ function skDragEnd(svg, drop) {
 }
 
 const SK_UPDATES = [
+  ["1.147", "23 Dec 2026", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["1.113", "18 Dec 2026", "Fixed a leftover merge mark in the Play AI styles that stopped the map legend window, the formation buttons and the assault target outlines from being styled."],
   ["1.99", "17 Dec 2026", "Shooting checked against Chapter 5. Range and line of sight already went base by base in the Overwatch and Shooting Phases: only firing bases with a target base in range and in sight roll dice, and only target bases that some firing base can see and reach can be removed (for example, 3 bases hidden behind a building can't be removed). Fixed: Overwatch fire at an assaulting unit skipped these checks and used every base. It now uses the same base-by-base range and sight as any other shot, as the rulebook says. Bases in base contact are also checked one by one now."],
   ["1.98", "17 Dec 2026", "Move and fire areas are now one continuous solid outline each. The fire area bends in at the first thing that blocks line of sight in each direction, and the Advance and Sprint outlines bend around what blocks the move. Sprint is a paler blue line instead of a dashed one."],
@@ -9990,30 +10408,27 @@ function skFlagHtml(l, who) {
 
 function skSetupHtml() {
   const ls = skLists();
-  if (!ls.length) return `<div class="sk-setup"><h2>Play against the AI</h2><p>Build and save an Epic Warpath list first. Then come back here to pick it and an opponent list.</p><p><button class="tbtn" data-sk="mload">📂 Load a saved match</button> <button class="tbtn" data-sk="close">Back to the builder</button></p></div>`;
+  if (!ls.length) return pcEmpty("Epic Warpath", "Build and save an Epic Warpath list first. Then come back here to pick it and an opponent list.", `<button class="tbtn" data-sk="mload">📂 Load a saved match</button><button class="tbtn" data-sk="close">Back to the builder</button>`);
   if (!ls.some(l => l.id === SK.setup.p)) SK.setup.p = (typeof cur !== "undefined" && cur && ls.some(l => l.id === cur.id)) ? cur.id : ls[0].id;
   if (!ls.some(l => l.id === SK.setup.o)) SK.setup.o = (ls.find(l => l.id !== SK.setup.p) || ls[0]).id;
   const opt = id => ls.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(FAC[l.faction].n)} · ${skListPts(l)} pts</option>`).join("");
   const pl = ls.find(l => l.id === SK.setup.p), ol = ls.find(l => l.id === SK.setup.o);
   const sv = SK.saved;
+  const ents = l => l.companies.flatMap(c => c.units), pics = l => ents(l).map(e => skImg({fid: l.faction, p: {n: (UNIT[l.faction + ":" + e.key] || {n: ""}).n}})), inf = l => `${esc(FAC[l.faction].n)} · ${ents(l).length} units · ${skListPts(l)} pts`;
   return `<div class="sk-setup">
-    <h2>Play against the AI <small>Phase 2</small></h2>
-    <p class="sk-muted">Test a list in a solo skirmish. Each round runs Orders, Movement, Overwatch, Shooting, Close Combat and Scoring, with you and the AI taking turns to activate units. The rulebook puts shooting and assaults together in one Combat Phase, in any order; this mode runs them as two phases, shooting first, unless you switch on "Rulebook Combat Phase" in Options during the game. Who deploys first is decided by a Recon Roll, and HQ units are placed last. The AI moves, shoots and charges using the core rules. Tactical AI aims at the units that threaten it most and at units holding objectives, picks shots and assaults that swing an objective, avoids fights it would lose, and uses Overwatch when it may be charged; Basic is the Phase 1 AI.</p>
+    ${pcHero("Epic Warpath", "Play against the AI", "Pick two lists and fight a full game on a 6' by 4' table, by the rulebook, against an AI that plays its own side.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: Round ${sv.round || 0}, ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-sk="resume">Resume</button> <button class="tbtn" data-sk="discard">Discard</button></div>` : ""}
-    <div class="sk-pick"><label>Your list<select id="skP">${opt(SK.setup.p)}</select></label><label>AI opponent's list<select id="skO">${opt(SK.setup.o)}</select></label><label>Large buildings<select data-skscn="sec"><option value="0" ${String(SK.setup.sec) === "1" ? "" : "selected"}>One building each</option><option value="1" ${String(SK.setup.sec) === "1" ? "selected" : ""}>Split into sections (optional rule)</option></select></label>${[["dz", "Deployment"], ["ob", "Objectives"], ["sc", "Scoring"], ["rs", "Reserves"]].map(([k, lab]) => `<label>${lab}<select data-skscn="${k}"><option value="r" ${SK.setup[k] == null || SK.setup[k] === "r" ? "selected" : ""}>Roll a D8</option>${SK_SCN[k].map((t, i) => `<option value="${i + 1}" ${String(SK.setup[k]) === String(i + 1) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`).join("")}<label>AI difficulty<select id="skL">${Object.entries(SK_DIF).map(([k, d]) => `<option value="${k}" ${skDifKey() === k ? "selected" : ""}>${d[0]}: ${d[2]}</option>`).join("")}</select></label></div>
-    <p class="sk-muted">You can pick the same list for both sides for a mirror match.</p>
-    <p><button class="tbtn primary sk-big" data-sk="start">Set up the battle</button> <button class="tbtn" data-sk="mload">📂 Load a saved match</button> <button class="tbtn" data-sk="close">Back to the builder</button></p>
-    <h3>Win-rate simulator</h3>
-    <p class="sk-muted">Plays many quick games with the AI running both lists, using the scenario and AI skill picked above (a table on "Roll a D8" is rolled again for every game). The lists swap sides every game, so neither gets the same side every time. Nothing is shown on the board and your saved game is not touched.</p>
+    ${pcVs(pcArmy(0, "Your list", `<select id="skP">${opt(SK.setup.p)}</select>`, inf(pl), pics(pl)), pcArmy(1, "AI opponent's list", `<select id="skO">${opt(SK.setup.o)}</select>`, inf(ol), pics(ol)))}
+    <div class="sk-pick"><label>Large buildings<select data-skscn="sec"><option value="0" ${String(SK.setup.sec) === "1" ? "" : "selected"}>One building each</option><option value="1" ${String(SK.setup.sec) === "1" ? "selected" : ""}>Split into sections (optional rule)</option></select></label>${[["dz", "Deployment"], ["ob", "Objectives"], ["sc", "Scoring"], ["rs", "Reserves"]].map(([k, lab]) => `<label>${lab}<select data-skscn="${k}"><option value="r" ${SK.setup[k] == null || SK.setup[k] === "r" ? "selected" : ""}>Roll a D8</option>${SK_SCN[k].map((t, i) => `<option value="${i + 1}" ${String(SK.setup[k]) === String(i + 1) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`).join("")}<label>AI difficulty<select id="skL">${Object.entries(SK_DIF).map(([k, d]) => `<option value="${k}" ${skDifKey() === k ? "selected" : ""}>${d[0]}: ${d[2]}</option>`).join("")}</select></label></div>
+    <div class="pc-go"><button class="tbtn primary sk-big" data-sk="start">Set up the battle</button><button class="tbtn" data-sk="mload">📂 Load a saved match</button><button class="tbtn" data-sk="close">Back to the builder</button></div>
+    ${pcSec("ewsim", "Win-rate simulator", `<p class="sk-muted">Plays many quick games with the AI running both lists, using the scenario and AI skill picked above (a table on "Roll a D8" is rolled again for every game). The lists swap sides every game, so neither gets the same side every time. Nothing is shown on the board and your saved game is not touched.</p>
     <div class="sk-pick"><label>Games<select id="skSimN">${[20, 50, 100, 200].map(n => `<option value="${n}" ${(SK.simN || 50) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
     <p>${SK.sim && SK.sim.run ? `<button class="tbtn" data-sk="simstop">Stop</button>` : `<button class="tbtn primary" data-sk="sim">▶ Simulate</button>`}</p>
-    <div id="skSimOut">${skSimHtml()}</div>
-    <h3>Scenario</h3>
-    <p class="sk-muted">6' × 4' table with mirrored terrain (woods, ruins, craters and solid buildings). The rulebook's four tables pick the deployment zones, the objectives, the scoring and the Reserves; leave a table on "Roll a D8" to roll it like the rulebook (1-2, 3-4, 5-6, 7-8). Players take turns placing their objectives, then deploy. The game lasts 5 rounds, with a 5+ roll for Round 6. A tied score goes to the side with more Unit Strength left on the table.</p>
-    <h3>Rules in this mode</h3>
-    <p class="sk-muted">Used: Action tokens (mandatory and hidden), Command dice with Tactician and Command Unit re-rolls, Initiative, Keep Going! (both sides), Fight On! (you choose each time from a popup; the AI decides for itself), Courage! (you choose in the End Phase), Scout moves, Cunning (you choose from a popup after the Initiative roll), every faction's army rule, every faction's Strategic Orders (only on units inside a Command unit's Command Radius, one per side per activation; tap a unit on the map for the orders it can use, and orders that react to the enemy pop up when they can be used), Advance and Sprint moves, difficult and impassable terrain, the 1" rule, assaults with Overwatch reactions, line of sight and cover, Command unit targeting, shooting and assault modifiers, AP, Aura, Quick-fix, Corrosive, Primary Weapon split fire, Reserves (choose the limit in setup; arrival from your table edge, Orbital and Subterranean Deployment with scatter, the Round 4 deadline), transports (boarding, disembarking before or after the transport moves, free disembarking, hits on passengers, emergency disembarkation, Capacity, Drop-troop), Hover Deployment, unit special rules (Troop Transport, Assault Ship, Homing Beacon, Armoured Fist, Alpha Strike, The Great Tunnel, The Spawning, Weapon Master, Battlemancer, Displacement, Command and Conquer, Rolling Firepower, Damage Control, Mind Wipe, Tower of Terror), Sustained Attack, Vicious, Heavy Armour, Saves, Resilience, pinning and pin tests, Nerve tests, To the Death, Unflinching, Stealthy, Anti-Aircraft, Ignores Cover, Indirect fire with the Targeting Die, vehicles leaving assaults, consolidation, objectives and Unit Strength.</p>
-    <p class="sk-muted">Simplified: each unit moves as one group of bases (its footprint), line of sight uses three sight lines between footprints, every base in an assault fights, and Blast templates are counted instead of placed.</p>
-    <div class="sk-flags">${pl ? skFlagHtml(pl, "Your list") : ""}${ol ? skFlagHtml(ol, "AI list") : ""}</div>
+    <div id="skSimOut">${skSimHtml()}</div>`, SK.sim && SK.sim.run)}
+    ${pcSec("ewscn", "How the scenario is picked", `<p class="sk-muted">You can pick the same list for both sides for a mirror match.</p><p class="sk-muted">6' × 4' table with mirrored terrain (woods, ruins, craters and solid buildings). The rulebook's four tables pick the deployment zones, the objectives, the scoring and the Reserves; leave a table on "Roll a D8" to roll it like the rulebook (1-2, 3-4, 5-6, 7-8). Players take turns placing their objectives, then deploy. The game lasts 5 rounds, with a 5+ roll for Round 6. A tied score goes to the side with more Unit Strength left on the table.</p>`)}
+    ${pcSec("ewflag", "Special rules in these two lists", `<div class="sk-flags">${pl ? skFlagHtml(pl, "Your list") : ""}${ol ? skFlagHtml(ol, "AI list") : ""}</div>`)}
+    ${pcSec("ewrul", "Rules in this mode", `<p class="sk-muted">Test a list in a solo skirmish. Each round runs Orders, Movement, Overwatch, Shooting, Close Combat and Scoring, with you and the AI taking turns to activate units. The rulebook puts shooting and assaults together in one Combat Phase, in any order; this mode runs them as two phases, shooting first, unless you switch on "Rulebook Combat Phase" in Options during the game. Who deploys first is decided by a Recon Roll, and HQ units are placed last. The AI moves, shoots and charges using the core rules. Tactical AI aims at the units that threaten it most and at units holding objectives, picks shots and assaults that swing an objective, avoids fights it would lose, and uses Overwatch when it may be charged; Basic is the Phase 1 AI.</p><p class="sk-muted">Used: Action tokens (mandatory and hidden), Command dice with Tactician and Command Unit re-rolls, Initiative, Keep Going! (both sides), Fight On! (you choose each time from a popup; the AI decides for itself), Courage! (you choose in the End Phase), Scout moves, Cunning (you choose from a popup after the Initiative roll), every faction's army rule, every faction's Strategic Orders (only on units inside a Command unit's Command Radius, one per side per activation; tap a unit on the map for the orders it can use, and orders that react to the enemy pop up when they can be used), Advance and Sprint moves, difficult and impassable terrain, the 1" rule, assaults with Overwatch reactions, line of sight and cover, Command unit targeting, shooting and assault modifiers, AP, Aura, Quick-fix, Corrosive, Primary Weapon split fire, Reserves (choose the limit in setup; arrival from your table edge, Orbital and Subterranean Deployment with scatter, the Round 4 deadline), transports (boarding, disembarking before or after the transport moves, free disembarking, hits on passengers, emergency disembarkation, Capacity, Drop-troop), Hover Deployment, unit special rules (Troop Transport, Assault Ship, Homing Beacon, Armoured Fist, Alpha Strike, The Great Tunnel, The Spawning, Weapon Master, Battlemancer, Displacement, Command and Conquer, Rolling Firepower, Damage Control, Mind Wipe, Tower of Terror), Sustained Attack, Vicious, Heavy Armour, Saves, Resilience, pinning and pin tests, Nerve tests, To the Death, Unflinching, Stealthy, Anti-Aircraft, Ignores Cover, Indirect fire with the Targeting Die, vehicles leaving assaults, consolidation, objectives and Unit Strength.</p>
+    <p class="sk-muted">Simplified: each unit moves as one group of bases (its footprint), line of sight uses three sight lines between footprints, every base in an assault fights, and Blast templates are counted instead of placed.</p>`)}
   </div>`;
 }
 
@@ -11225,6 +11640,7 @@ const AP_SCN_TXT = {
   6: "Like Maritime Patrol, with a rain squall in each half. The wind turns one point clockwise every turn instead of rolling. Squalls drift D6+2\" each turn, block sight and slow ships inside to battle speed. Lightning can strike ships in a squall (D10 of 9 or 10: catches fire)."
 };
 const AP_UPDATES = [
+  ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["v1.129", "Master Gunner and Lucky Crew: after your shooting dice land, a popup offers to re-roll the misses (Master Gunner) or every die (Lucky Crew), once per game each. The AI uses them too. Lucky Crew on skill tests and boarding actions is not in yet."],
   ["v1.128", "Upgrades, captains and special rules that have rule text now work in battle: Boarding Nets, Grappling Hooks, Master Carpenter, Sturdy Construction, Swivel Guns, Fire-oil, Brew of Strength, Crystal Keel, Headstrong, Corsairs, Red Hot Shot, Trapper, Kindred Bond and more. Once-per-game items are popup buttons: Hex, Mind Fog and Ocarina at the start of a turn, Sails of Honeymaze with the speed, Enthral Scroll in the shooting popup, Katrina's free move step before turn 1. Each ship card and the setup screen list the rules not in the Play AI yet."],
   ["v1.127", "The last four scenarios. Capture the Kraken: the kraken roams, attacks ships near its path, and you score VP for damage done to it. Hunt the Flagship: escort or catch a flagship that must escape off the east edge. Attack Waves: half the attackers wait in the reserve while militia guns fire from the shore. Flotsam and Jetsam: pick up drifting loot counters and steal them by boarding."],
@@ -11410,7 +11826,7 @@ function apRollOff() {
   apSave();
   const waves = () => rolls.map((r, i) => ({label: i ? "Tie, roll again" : "Deployment roll-off (D6)", split: 1, dice: [pcDie("d6", r[0], "S", r[0] > r[1]), pcDie("d6", r[1], "A", r[1] > r[0])]}));
   apRender();
-  if (!pcDice(waves, `<b>${g.rollWin ? "AI wins" : "You win"}</b><small>You ${a} · AI ${b}</small>`, null, after)) after();
+  if (!pcDice(waves, `<b>${g.rollWin ? "AI wins" : "You win"}</b><small>You ${a} · AI ${b}</small>`, null, after, "ar")) after();
 }
 
 function apPickZone(z) {
@@ -11859,7 +12275,7 @@ function apFlagHtml(l, t) {
 
 function apSetupHtml() {
   const ls = apLists();
-  if (!ls.length) return `<div class="sk-setup"><h2>Armada: play against the AI</h2><p>Build and save an Armada fleet first (with at least one ship that is not a flier or fortification). Then come back here to pick it and an opponent fleet.</p><p><button class="tbtn" data-ap="mload">📂 Load a saved match</button> <button class="tbtn" data-ap="close">Back to the builder</button></p></div>`;
+  if (!ls.length) return pcEmpty("Armada", "Build and save an Armada fleet first (with at least one ship that is not a flier or fortification). Then come back here to pick it and an opponent fleet.", `<button class="tbtn" data-ap="mload">📂 Load a saved match</button><button class="tbtn" data-ap="close">Back to the builder</button>`);
   const S = AP.setup;
   if (!ls.some(l => l.id === S.p)) { let c = null; try { c = store(true, AR_CUR); } catch (e) {} S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
   if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
@@ -11867,25 +12283,24 @@ function apSetupHtml() {
   const opt = id => ls.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(fname(l.faction))} · ${arPts(l)} pts</option>`).join("");
   const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), sv = AP.saved;
   const scn = AP_SCN_OK.includes(+S.scn) ? +S.scn : S.scn === "r" ? "r" : 1, maps = apMaps(scn === "r" ? 1 : scn);
+  const pics = l => l.units.map(e => (arBase(e) || {}).img), inf = l => `${esc(fname(l.faction))} · ${l.units.length} ships · ${arPts(l)} pts`;
   return `<div class="sk-setup">
-    <h2>Armada: play against the AI <small>Early access</small></h2>
-    <p class="sk-muted">Pick your fleet and the AI's fleet. The game uses the Armada rulebook: ships act one at a time in wind order, each moving, shooting and boarding in turn. Moving, shooting, damage, fire, nerve, boarding, crew levels, the tactical AI, all ten scenarios, the Full Wind rules and the upgrades and special rules that have rule text all work. Rules with no text in the app yet are listed under Scenario below and on each ship's card; those ships play without them.</p>
+    ${pcHero("Armada", "Play against the AI", "Take your fleet to sea. Ships act one at a time in wind order, moving, firing and boarding by the Armada rulebook.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-ap="resume">Resume</button> <button class="tbtn" data-ap="discard">Discard</button></div>` : ""}
-    <div class="sk-pick"><label>Your fleet<select id="apP">${opt(S.p)}</select></label><label>AI opponent's fleet<select id="apO">${opt(S.o)}</select></label>
+    ${pcVs(pcArmy(0, "Your fleet", `<select id="apP">${opt(S.p)}</select>`, inf(pl), pics(pl)), pcArmy(1, "AI opponent's fleet", `<select id="apO">${opt(S.o)}</select>`, inf(ol), pics(ol)))}
+    <div class="sk-pick">
       <label>Scenario<select id="apScn">${AP_SCN_OK.map(n => `<option value="${n}" ${scn === n ? "selected" : ""}>${n}. ${esc(AP_SCN[n])}</option>`).join("")}<option value="r" ${scn === "r" ? "selected" : ""}>Roll one of these</option></select></label>
       <label class="sk-chk"><input type="checkbox" id="apFW" ${S.fw ? "checked" : ""} ${scn === 10 ? "disabled" : ""}> Full Wind rules <small>(optional, rulebook p38)</small></label>
       <label>Sea (Map Pack)<select id="apMap"><option value="r" ${!S.map || S.map === "r" ? "selected" : ""}>Roll a suitable map</option>${maps.map(m => `<option value="${m.n}" ${String(S.map) === String(m.n) ? "selected" : ""}>Map ${m.n}${scn !== "r" && m.s[String(scn)] === 2 ? " (ideal)" : ""}${m.note ? " · " + esc(m.note.slice(0, 40)) : ""}</option>`).join("")}</select></label>
       <label>AI skill<select id="apDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label></div>
-    <p class="sk-muted">You can pick the same fleet for both sides for a mirror match.</p>
-    <p><button class="tbtn primary sk-big" data-ap="start">Set up the battle</button> <button class="tbtn" data-ap="mload">📂 Load a saved match</button> <button class="tbtn" data-ap="close">Back to the builder</button></p>
-    <h3>Win-rate simulator</h3>
-    <p class="sk-muted">The AI (on Hard) plays both fleets against each other on the chosen sea. Who deploys first swaps every game. Use it to see how your fleet does against the opponent before you play.</p>
+    <div class="pc-go"><button class="tbtn primary sk-big" data-ap="start">Set up the battle</button><button class="tbtn" data-ap="mload">📂 Load a saved match</button><button class="tbtn" data-ap="close">Back to the builder</button></div>
+    ${pcSec("arscn", "The scenario", `<p class="sk-muted">${scn === "r" ? `A scenario is rolled from ${AP_SCN_OK.map(n => esc(AP_SCN[n])).join(", ")}.` : `<b>${scn}. ${esc(AP_SCN[scn])}</b> (48" × 48" sea): ${esc(AP_SCN_TXT[scn])}`} </p>`, true)}
+    ${pcSec("arsim", "Win-rate simulator", `<p class="sk-muted">The AI (on Hard) plays both fleets against each other on the chosen sea. Who deploys first swaps every game. Use it to see how your fleet does against the opponent before you play.</p>
     <div class="sk-pick"><label>Games<select id="apSimN">${[10, 20, 50, 100].map(n => `<option value="${n}" ${(S.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
     <p>${AP.sim ? `<button class="tbtn" data-ap="simstop">■ Stop</button>` : `<button class="tbtn" data-ap="simrun">▶ Run simulation</button>`}</p>
-    <div id="apSimOut">${apSimHtml()}</div>
-    <h3>Scenario</h3>
-    <p class="sk-muted">${scn === "r" ? `A scenario is rolled from ${AP_SCN_OK.map(n => esc(AP_SCN[n])).join(", ")}.` : `<b>${scn}. ${esc(AP_SCN[scn])}</b> (48" × 48" sea): ${esc(AP_SCN_TXT[scn])}`} </p>
-    <div class="sk-flags">${pl ? apFlagHtml(pl, "Your fleet") : ""}${ol ? apFlagHtml(ol, "AI fleet") : ""}</div>
+    <div id="apSimOut">${apSimHtml()}</div>`, !!AP.sim)}
+    ${pcSec("arflag", "Special rules in these two fleets", `<div class="sk-flags">${pl ? apFlagHtml(pl, "Your fleet") : ""}${ol ? apFlagHtml(ol, "AI fleet") : ""}</div>`)}
+    ${pcSec("arrul", "About this mode", `<p class="sk-muted">Pick your fleet and the AI's fleet. The game uses the Armada rulebook: ships act one at a time in wind order, each moving, shooting and boarding in turn. Moving, shooting, damage, fire, nerve, boarding, crew levels, the tactical AI, all ten scenarios, the Full Wind rules and the upgrades and special rules that have rule text all work. Rules with no text in the app yet are listed under Special rules above and on each ship's card; those ships play without them. You can pick the same fleet for both sides for a mirror match.</p>`)}
   </div>`;
 }
 
@@ -12297,7 +12712,7 @@ function apShow(cb, title, sub) {
   const rq = AP.rq.slice(); AP.rq = [];
   if (!rq.length || AP.fast || !AP.show) { cb(); return; }
   apSave(); apRender();
-  if (!pcDice(() => rq.map(r => ({label: r.lab, dice: r.dice})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb)) cb();
+  if (!pcDice(() => rq.map(r => ({label: r.lab, dice: r.dice, res: r.res})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "ar")) cb();
 }
 
 function apBeginTurn() {
@@ -13135,7 +13550,7 @@ function apIgnite(v) {
 
 function apDrift(u, v) {
   const g = AP.g, d = apRoll(6), t = Math.random() * Math.PI * 2, L = d + 2;
-  AP.rq.push({lab: `${u.lbl} indirect miss drifts D6+2 = ${L}"`, dice: [pcDie("d6", d, "W")]});
+  AP.rq.push({lab: `${u.lbl} indirect miss drifts D6+2`, res: `${d} + 2 = ${L}"`, dice: [pcDie("d6", d, "W")]});
   const x = v.x + Math.sin(t) * L, y = v.y - Math.cos(t) * L;
   const w = g.units.find(s => apIn(s) && apInPoly([x, y], apCorners(s)));
   if (!w) { apLog(g, `An indirect shot from ${u.lbl} drifts ${L}" into the sea.`, u.side); return; }
@@ -13590,14 +14005,14 @@ function apSquallMove() {
     let ang, dist;
     if (t.edge) {
       const d = apRoll(10); dist = d + 8; ang = Math.atan2(AP_W / 2 - t.f[1], -(AP_H / 2 - t.f[2]));
-      AP.rq.push({lab: `Squall ${n + 1} drifts back from the edge D10+8 = ${dist}" towards the centre`, dice: [pcDie("d10", d, "W")]});
+      AP.rq.push({lab: `Squall ${n + 1} drifts back from the edge towards the centre (D10+8)`, res: `${d} + 8 = ${dist}"`, dice: [pcDie("d10", d, "W")]});
       t.edge = false;
     } else {
       const rr = [apRoll(10)];
       while (rr[rr.length - 1] >= 9 && rr.length < 12) rr.push(apRoll(10));
       const r = rr[rr.length - 1], d6 = apRoll(6);
       dist = d6 + 2; ang = (r - 1) * Math.PI / 4;
-      AP.rq.push({lab: `Squall ${n + 1}: D10 direction (1 north, clockwise, 9-10 re-rolled) and D6+2 = ${dist}"`, dice: rr.map(v => pcDie("d10", v, "W")).concat([pcDie("d6", d6, "W")])});
+      AP.rq.push({lab: `Squall ${n + 1} direction (D10: 1 north, clockwise, 9-10 re-rolled)`, res: `Drifts ${AP_WIND[r - 1]}`, dice: rr.map(v => pcDie("d10", v, "W"))}, {lab: `Squall ${n + 1} distance (D6+2)`, res: `${d6} + 2 = ${dist}"`, dice: [pcDie("d6", d6, "W")]});
     }
     const dx = Math.sin(ang), dy = -Math.cos(ang);
     let m = 0;
@@ -13922,12 +14337,12 @@ function apKrakenMove() {
   let ang, dist;
   if (k.edge) {
     const d = apRoll(10); dist = d + 8; ang = Math.atan2(AP_W / 2 - k.x, -(AP_H / 2 - k.y)) * 180 / Math.PI;
-    AP.rq.push({lab: `Kraken at the edge turns back: D10+8 = ${dist}" towards the centre`, dice: [pcDie("d10", d, "W")]});
+    AP.rq.push({lab: "Kraken at the edge turns back towards the centre (D10+8)", res: `${d} + 8 = ${dist}"`, dice: [pcDie("d10", d, "W")]});
     k.edge = false;
   } else {
     const r = apRoll(10), d = apRoll(6);
     dist = d + 4; ang = r >= 9 ? g.wind * 45 : (r - 1) * 45;
-    AP.rq.push({lab: `Kraken moves: D10 direction (1 north, clockwise, 9-10 towards the wind) and D6+4 = ${dist}"`, dice: [pcDie("d10", r, "W"), pcDie("d6", d, "W")]});
+    AP.rq.push({lab: "Kraken direction (D10: 1 north, clockwise, 9-10 towards the wind)", res: `Heads ${AP_WIND[r >= 9 ? g.wind : r - 1]}`, dice: [pcDie("d10", r, "W")]}, {lab: "Kraken distance (D6+4)", res: `${d} + 4 = ${dist}"`, dice: [pcDie("d6", d, "W")]});
   }
   const hit = new Set();
   const attack = () => g.units.forEach(v => {
@@ -14747,7 +15162,8 @@ const KP_UPDATES = [
   ["v1.139", "Setup, battlefield with terrain, deployment"],
   ["v1.140", "First full game: orders, charges, shooting, melee and Nerve against a basic AI"],
   ["v1.141", "Tactical AI that looks ahead, Easy, Normal and Hard, and a win-rate simulator"],
-  ["v1.142", "All eight scenarios, spells, Vanguard, Elite Scouting, Raiding Party, Art of War and Flank Refusal"]
+  ["v1.142", "All eight scenarios, spells, Vanguard, Elite Scouting, Raiding Party, Art of War and Flank Refusal"],
+  ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."]
 ];
 const KP_PLANNED = [];
 const KP = {rq: [], notes: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, place: null};
@@ -14900,12 +15316,12 @@ function kpNote(t, side, icon) { if (KP.fast) return; KP.notes.push({t, s: side,
 function kpSave() { if (KP.nosave) return; try { localStorage.setItem(KP_LS, JSON.stringify(KP.g)); } catch (e) {} }
 function kpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(KP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
-function kpQ(lab, dice) { if (!KP.fast) KP.rq.push({lab, dice}); }
+function kpQ(lab, dice, res) { if (!KP.fast) KP.rq.push({lab, dice, res}); }
 function kpShow(cb, title, sub) {
   const rq = KP.rq.slice(); KP.rq = [];
-  if (!rq.length || KP.fast || !KP.show || rq.reduce((s, r) => s + r.dice.length, 0) > KHD_MAX3D) { cb(); return; }
+  if (!rq.length || KP.fast || !KP.show || rq.some(r => r.dice.length > KHD_MAX3D)) { cb(); return; }
   kpSave(); kpRender();
-  if (!pcDice(() => rq.map(r => ({label: r.lab, dice: r.dice})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb)) cb();
+  if (!pcDice(() => rq.map(r => ({label: r.lab, dice: r.dice, res: r.res})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "kh")) cb();
 }
 function kpRollOff(what) {
   const w = [];
@@ -14955,7 +15371,7 @@ function kpObjSpots() {
 function kpObjStart() {
   const g = KP.g;
   if (g.scn === 5) { g.loot = [{x: g.W / 2, y: g.H / 2}]; g.objN = 2; }
-  else { const d = kpRoll(6); g.objN = Math.ceil(d / 2) + 4; kpQ(`D3+4 markers: ${g.objN}`, [pcDie("d6", d, "W")]); }
+  else { const d = kpRoll(6); g.objN = Math.ceil(d / 2) + 4; kpQ("How many markers? (D3+4)", [pcDie("d6", d, "W")], `${g.objN} markers`); }
   const w = kpRollOff("Who places the first marker?");
   g.objS = w.win; g.objT = g.objN;
   kpLog(`${g.scn === 5 ? "One loot counter lies in the centre, two more are placed" : `${g.objN} markers are placed`}. ${w.win ? "The AI places" : "You place"} the first one.`, w.win);
@@ -15513,17 +15929,18 @@ function kpTurnTxt() {
 }
 function kpSetupHtml() {
   const ls = kpLists();
-  if (!ls.length) return `<div class="sk-setup"><h2>Historical: play against the AI</h2><p>Build and save an army first. Then come back here to pick it and an opponent.</p><p>${kpBtn("mload", "📂 Load a saved match")} ${kpBtn("close", "Back to the builder")}</p></div>`;
+  if (!ls.length) return pcEmpty("Kings of War: Historical", "Build and save an army first. Then come back here to pick it and an opponent.", kpBtn("mload", "📂 Load a saved match") + kpBtn("close", "Back to the builder"));
   const S = KP.setup, sv = KP.saved;
   if (!ls.some(l => l.id === S.p)) { const c = store(true, KH_CUR); S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
   if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
   const opt = id => ls.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(khFacName(l.faction))} · ${khPts(l)} pts</option>`).join("");
   const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), scn = KP_SCN_OK.includes(+S.scn) ? +S.scn : S.scn === "r" ? "r" : 1;
   const size = Math.max(khLimitOf(pl), khLimitOf(ol)), dif = Math.abs(khPts(pl) - khPts(ol));
-  return `<div class="sk-setup"><h2>Historical: play against the AI <small>Early access</small></h2>
-    <p class="sk-muted">Pick your army and the AI's army. The game follows the Kings of War: Historical rules in this app.</p>
+  const pics = l => l.units.map(e => { const p = khProfile(l, e); return p && p.b.img; }), inf = l => `${esc(khFacName(l.faction))} · ${l.units.length} units · ${khPts(l)} pts`;
+  return `<div class="sk-setup">${pcHero("Kings of War: Historical", "Play against the AI", "Line up two armies of the ancient and medieval world and fight a full battle by the Kings of War: Historical rules in this app.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${kpBtn("resume", "Resume", "", "primary")} ${kpBtn("discard", "Discard")}</div>` : ""}
-    <div class="sk-pick"><label>Your army<select id="kpP">${opt(S.p)}</select></label><label>AI opponent's army<select id="kpO">${opt(S.o)}</select></label>
+    ${pcVs(pcArmy(0, "Your army", `<select id="kpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, "AI opponent's army", `<select id="kpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
+    <div class="sk-pick">
       <label>Scenario<select id="kpScn">${KP_SCN_OK.map(n => `<option value="${n}" ${scn === n ? "selected" : ""}>${n}. ${esc(KP_SCN[n])}</option>`).join("")}${KP_SCN_OK.length > 1 ? `<option value="r" ${scn === "r" ? "selected" : ""}>Roll on the Scenario Charts</option>` : ""}</select></label>
       <label>Terrain<select id="kpTer">${[["l", "Light"], ["n", "Normal"], ["h", "Heavy"]].map(([k, t]) => `<option value="${k}" ${(S.ter || "n") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
       ${scn === 7 || scn === 8 || scn === "r" ? `<label>${scn === "r" ? "In scenarios 7 and 8 you" : "You"}<select id="kpRole">${[["", "Take the side that fits the points"], ["a", "Attack"], ["d", "Defend"]].map(([k, t]) => `<option value="${k}" ${(S.role || "") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}
@@ -15532,13 +15949,12 @@ function kpSetupHtml() {
     ${scn > 6 ? `<p class="sk-muted">The book gives the ${scn === 7 ? "defender" : "attacker"} 75% of the other army's points.</p>` : ""}
     ${kpFlags(pl).concat(kpFlags(ol)).length ? `<p class="sk-warnline">Not used in Play AI yet: ${esc([...new Set(kpFlags(pl).concat(kpFlags(ol)))].join(", "))}.</p>` : ""}
     ${!(scn > 6) && dif > size * 0.1 ? `<p class="sk-warnline">These armies are ${dif} points apart, so the fight will not be even.</p>` : ""}
-    <p>${kpBtn("start", "Set up the battle", "", "primary sk-big")} ${kpBtn("mload", "📂 Load a saved match")} ${kpBtn("close", "Back to the builder")}</p>
-    ${kpSimSetup()}
-    <h3>Scenario</h3><p class="sk-muted">${scn === "r" ? "Rolled on the book's two Scenario Charts." : `<b>${scn}. ${esc(KP_SCN[scn])}</b> ${esc(KP_SCN_TXT[scn])}`}</p></div>`;
+    <div class="pc-go">${kpBtn("start", "Set up the battle", "", "primary sk-big")}${kpBtn("mload", "📂 Load a saved match")}${kpBtn("close", "Back to the builder")}</div>
+    ${pcSec("khscn", "The scenario", `<p class="sk-muted">${scn === "r" ? "Rolled on the book's two Scenario Charts." : `<b>${scn}. ${esc(KP_SCN[scn])}</b> ${esc(KP_SCN_TXT[scn])}`}</p>`, true)}
+    ${pcSec("khsim", "Win-rate simulator", kpSimSetup(), !!KP.sim)}</div>`;
 }
 const kpDifHtml = () => `<label>AI skill<select id="kpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(KP.setup.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`;
-const kpSimSetup = () => `<h3>Win-rate simulator</h3>
-    <p class="sk-muted">The AI plays both armies against each other at the skill picked above. Who sets up first swaps every game. Use it to see how your army does against the opponent before you play.</p>
+const kpSimSetup = () => `<p class="sk-muted">The AI plays both armies against each other at the skill picked above. Who sets up first swaps every game. Use it to see how your army does against the opponent before you play.</p>
     <div class="sk-pick"><label>Games<select id="kpSimN" ${KP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(KP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
     <p>${KP.sim ? kpBtn("simstop", "■ Stop") : kpBtn("simrun", "▶ Run simulation")}</p><div id="kpSimOut">${kpSimHtml()}</div>`;
 function kpSimRun(n) {
@@ -16066,7 +16482,7 @@ function kpRollHits(who, S, col) {
   const rr = S.el ? H.filter(v => v === 1).length : S.r1 && ok < H.length ? 1 : 0;
   if (rr) { const R = Array.from({length: rr}, () => kpRoll(6)); kpQ(`${who}: ${S.el ? "Elite re-rolls 1s" : "one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.need))); ok += R.filter(v => v >= S.need).length; }
   let hits = ok;
-  if (S.bl && ok) { const B = Array.from({length: ok}, () => kpBlast(S.bl)); hits = B.reduce((s, b) => s + b[1], 0); kpQ(`${who}: Blast (${S.bl}), ${hits} hits`, B.map(b => pcDie("d6", b[0], "W"))); }
+  if (S.bl && ok) { const B = Array.from({length: ok}, () => kpBlast(S.bl)); hits = B.reduce((s, b) => s + b[1], 0); kpQ(`${who}: Blast (${S.bl}) for each hit`, B.map(b => pcDie("d6", b[0], "W")), kpPl(hits, "hit")); }
   if (!hits || S.dn > 6) return {hits, dmg: 0};
   const D = Array.from({length: hits}, () => kpRoll(6));
   let dmg = D.filter(v => v >= S.dn).length;
@@ -16141,7 +16557,7 @@ function kpNerve(v, by, melee, dev) {
     if (a + b === 12 && r < 1 && wa != null) r = 1;
     if (a + b === 2) r = 0;
     const need = Math.max(3, ro - v.dmg - m);
-    kpQ(`${lab}: ${need > 12 ? "cannot rout" : `routs on ${need}+`}, ${["Steady", "Wavering", "Routed"][r]}`, [pcDie("d6", a, col), pcDie("d6", b, col)]);
+    kpQ(`${lab}: ${need > 12 ? "cannot rout" : `routs on ${need}+`}`, [pcDie("d6", a, col), pcDie("d6", b, col)], `${a} + ${b} = ${a + b}: ${["Steady", "Wavering", "Routed"][r]}`);
     kpLog(`${lab}: 2D6 ${a + b} + ${v.dmg} damage${m ? ` ${m > 0 ? "+" : "−"} ${Math.abs(m)}` : ""} = ${t} against ${wa == null ? "-" : wa}/${ro}: ${["Steady", "Wavering", "Rout"][r]}.`, v.side);
     return r;
   };
@@ -16304,7 +16720,7 @@ function kpRegroup(u, how, arg) {
   const g = KP.g, col = u.side ? "A" : "S";
   if (how === "face") { u.a = arg; kpNudge(u); kpLog(`${kpNm(u)} regroups and ${arg === u.a0 ? "holds" : "turns"}.`, u.side); return null; }
   const r = kpRoll(6), d = how === "fwd" ? r : Math.ceil(r / 2), F = apFwd(u.a), s = how === "fwd" ? 1 : -1;
-  kpQ(`${kpNm(u)} regroups ${how === "fwd" ? "forward D6" : "back D3"}: ${d}"`, [pcDie("d6", r, col)]);
+  kpQ(`${kpNm(u)} regroups ${how === "fwd" ? "forward D6" : "back D3"}`, [pcDie("d6", r, col)], `${d}"`);
   kpLog(`${kpNm(u)} regroups ${how === "fwd" ? "forward" : "back"} ${d}".`, u.side);
   if (how === "fwd" && g.rg && g.rg.ind) {
     const S = kpRectC(u.x, u.y, u.a, u.w / 2, u.d / 2 + d, 0), e = kpFoes(u).filter(v => apOverlap(S, kpCorners(v), -0.02)).sort((p, q) => kpLD(u, p) - kpLD(u, q))[0];
@@ -16640,7 +17056,8 @@ const FP_UPDATES = [
   ["v1.143", "First full game: Slayer with Command Dice, every keyword of the 2024 rulebook, levels, barricades and respawns against a basic AI"],
   ["v1.144", "Items and Weapon Drops: 13 Items, picking up, dropping and using them, weapons from drops, and respawning with a weapon"],
   ["v1.145", "Oddball, Capture the Flag, Strongholds, Stockpile and the Recon test"],
-  ["v1.146", "An AI that plays its best ideas ahead before it chooses, Easy, Normal and Hard, and a win-rate simulator"]
+  ["v1.146", "An AI that plays its best ideas ahead before it chooses, Easy, Normal and Hard, and a win-rate simulator"],
+  ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -17031,7 +17448,7 @@ function fpSave() { if (FP.nosave || !FP.g) return; try { localStorage.setItem(F
 function fpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(FP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
 const fpD8 = (v, side, ok) => ({kind: "d8", face: R3.geo.d8vals ? R3.geo.d8vals.indexOf(v) : v - 1, v, hit: !!ok, dim: !ok, col: SK_DCOL[side]});
-function fpQ(lab, mk) { if (!FP.fast) FP.rq.push({lab, mk}); }
+function fpQ(lab, mk, o) { if (!FP.fast) FP.rq.push({lab, mk, ...(o || {})}); }
 function fpRollSet(S) {
   const need = S.need, hs = S.hs || 8, base = [], re = [], heads = [];
   for (let i = 0; i < S.n; i++) base.push(fpRoll(8));
@@ -17042,11 +17459,14 @@ function fpRollSet(S) {
   while (x > 0 && heads.length < 40) { const L = []; for (let i = 0; i < x; i++) L.push(fpRoll(8)); heads.push(...L); s += L.filter(v => v >= need).length; x = L.filter(v => v >= Math.max(hs, need)).length; }
   return {base, re, heads, s, need};
 }
-function fpTest(lab, A, as, D, ds) {
+function fpTest(lab, A, as, D, ds, dl) {
   const a = fpRollSet(A), d = D ? fpRollSet(D) : null, by = (r, L, side) => L.slice().sort((p, q) => q - p).map(v => fpD8(v, side, v >= r.need));
-  fpQ(`${lab}: ${A.n} dice, ${A.need}+${D ? ` against ${D.n} dice, ${D.need}+` : ""}`, () => by(a, a.base, as).concat(d ? by(d, d.base, ds) : []));
-  if (a.re.length) fpQ(`Re-roll ${a.re.length}`, () => by(a, a.re, as));
-  if (a.heads.length || (d && d.heads.length)) fpQ("Headshots: extra dice", () => by(a, a.heads, as).concat(d ? by(d, d.heads, ds) : []));
+  fpQ(`${lab}: ${A.n} dice, ${A.need}+`, () => by(a, a.base, as));
+  if (a.re.length) fpQ(`${lab}: re-roll ${a.re.length}, ${A.need}+`, () => by(a, a.re, as));
+  if (a.heads.length) fpQ(`${lab}: extra dice from headshots, ${A.need}+`, () => by(a, a.heads, as));
+  const dn = dl || (ds ? "The AI rolls against it" : "You roll against it");
+  if (d) fpQ(`${dn}: ${D.n} dice, ${D.need}+`, () => by(d, d.base, ds));
+  if (d && d.heads.length) fpQ(`${dn}: extra dice from headshots, ${D.need}+`, () => by(d, d.heads, ds));
   return [a.s, d ? d.s : 0];
 }
 function* fpDice(title, sub) { yield {k: "dice", title, sub}; }
@@ -17080,7 +17500,7 @@ function fpRun(v) {
       let gone = false;
       const go = () => { if (gone) return; gone = true; FP.fx = null; fpRun(); };
       const n = FP.g.n;
-      if (!pcDice(() => rq.map(q => ({label: q.lab, dice: q.mk()})).filter(q => q.dice.length), `<b>${esc(y.title || "Dice")}</b><small>${esc(y.sub || "")}</small>`, null, () => { if (FP.g && FP.g.n === n) go(); })) { clearTimeout(FP.timer); FP.timer = setTimeout(go, 420); }
+      if (!pcDice(() => rq.map(q => ({label: q.lab, dice: q.mk(), who: q.who, res: q.res})).filter(q => q.dice.length), `<b>${esc(y.title || "Dice")}</b><small>${esc(y.sub || "")}</small>`, null, () => { if (FP.g && FP.g.n === n) go(); }, "hf")) { clearTimeout(FP.timer); FP.timer = setTimeout(go, 420); }
       return;
     }
   }
@@ -17162,7 +17582,7 @@ function fpFBlock(a, b) {
 function* fpForced(t, dx, dy, why) {
   const g = FP.g, a = t.c, b = fpNb(a, dx, dy);
   if (fpFBlock(a, b)) {
-    const [x, y] = fpTest(`${fpNm(t)} slams into the wall`, {n: 4, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side);
+    const [x, y] = fpTest(`${fpNm(t)} slams into the wall`, {n: 4, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side, `${fpNm(t)} resists`);
     yield* fpDice(`${fpNm(t)} hits the wall`, x > y ? `${x - y} hit${x - y === 1 ? "" : "s"}` : "Unhurt");
     if (x > y) { fpLog(`${why}: ${fpNm(t)} slams into a wall.`, 1 - t.side); yield* fpDamage(t, x - y, {ap: 0, K: {}, cc: true}, {fall: 1}); fpPin(t); }
     else fpLog(`${why}: ${fpNm(t)} is stopped by a wall, unhurt.`, 1 - t.side);
@@ -17175,7 +17595,7 @@ function* fpForced(t, dx, dy, why) {
   yield fpPace(260);
   const f = g.H[a] - g.H[b];
   if (f >= 2 && !fpFly(t)) {
-    const [x, y] = fpTest(`${fpNm(t)} falls ${f} cubes`, {n: f === 2 ? 4 : f === 3 ? 5 : 6, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side);
+    const [x, y] = fpTest(`${fpNm(t)} falls ${f} cubes`, {n: f === 2 ? 4 : f === 3 ? 5 : 6, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side, `${fpNm(t)} resists`);
     yield* fpDice(`${fpNm(t)} falls`, x > y ? `${x - y} hit${x - y === 1 ? "" : "s"}` : "Unhurt but Pinned");
     fpLog(`${fpNm(t)} falls ${f} cubes.`, 1 - t.side);
     if (x > y) yield* fpDamage(t, x - y, {ap: 0, K: {}, cc: true}, {fall: 1});
@@ -17235,7 +17655,7 @@ function* fpAssault(a, d, o) {
   const dd = yield* fpAddDice(d.side, `${fpNm(a)} attacks ${fpNm(d)} (${S1.A.n} dice, ${S1.A.need}+). Add dice to your ${S1.D.n} Survive dice?`, d.c, n => fpAIDef(S1, d, w, n));
   S1.D.n += dd;
   FP.fx = {a: a.c, b: d.c, s: a.side, cc: 1, id: a.id, t: d.id};
-  const [x, y] = fpTest(`${fpNm(a)}, ${w.n}`, S1.A, a.side, S1.D, d.side);
+  const [x, y] = fpTest(`${fpNm(a)}, ${w.n}`, S1.A, a.side, S1.D, d.side, `${fpNm(d)} fights back`);
   yield* fpDice(`${fpNm(a)} fights ${fpNm(d)}`, x > y ? `${x} against ${y}: ${x - y} hit${x - y === 1 ? "" : "s"}` : `${x} against ${y}: no hits`);
   fpLog(`${fpNm(a)} attacks ${fpNm(d)} with ${w.n} (${S1.P.map(p => `${p[0]} ${p[1] > 0 && p !== S1.P[0] ? "+" : ""}${p[1]}`).join(", ")}): ${x} against ${y}.`, a.side);
   if (x > y) {
@@ -17253,7 +17673,7 @@ function* fpNadeEnd(a) {
   yield* fpThrow(L.filter(fpOn), "Plasma grenade");
 }
 function* fpThrow(L, why) {
-  for (const t of L) if (fpOn(t)) { const r = fpRoll(8); fpQ(`${fpNm(t)} is thrown: direction ${r}`, () => [fpD8(r, 1 - t.side, true)]); yield* fpDice(`${why}`, `${fpNm(t)} is thrown`); const [dx, dy] = FP_DIR[r - 1]; yield* fpForced(t, dx, dy, why); fpPin(t); }
+  for (const t of L) if (fpOn(t)) { const r = fpRoll(8); fpQ(`${fpNm(t)} is thrown: roll for direction`, () => [fpD8(r, 1 - t.side, true)]); yield* fpDice(`${why}`, `${fpNm(t)} is thrown`); const [dx, dy] = FP_DIR[r - 1]; yield* fpForced(t, dx, dy, why); fpPin(t); }
   for (const t of L) yield* fpClash(t);
 }
 function* fpKnock(a, d, dir) {
@@ -17301,7 +17721,7 @@ function* fpShoot(u, w, t, mode, o) {
   S.D.n += dd;
   if (!S.bl && !w.K.lunge) w.used++;
   u.hid = false;
-  const [x, y] = fpTest(`${fpNm(u)}, ${w.n}`, S.A, u.side, S.D, t.side);
+  const [x, y] = fpTest(`${fpNm(u)}, ${w.n}`, S.A, u.side, S.D, t.side, `${fpNm(t)} defends`);
   yield* fpDice(`${fpNm(u)} ${S.bl ? "blazes away at" : "shoots"} ${fpNm(t)}`, x > y ? S.bl ? `${x} against ${y}: Pinned` : `${x} against ${y}: ${x - y} hit${x - y === 1 ? "" : "s"}` : `${x} against ${y}: no effect`);
   fpLog(`${fpNm(u)} ${S.bl ? "blazes away at" : "shoots"} ${fpNm(t)} with ${w.n} (${S.P.map((p, i) => `${p[0]} ${i && p[1] > 0 ? "+" : ""}${p[1]}`).join(", ")}): ${x} against ${y}.`, u.side);
   g.moved = null;
@@ -17342,7 +17762,7 @@ function* fpExplode(u, w, cell) {
   fpLog(`${fpNm(u)} fires ${w.n} at ${fpGrid(cell)}: ${s ? "on target" : "it scatters"}.`, u.side);
   if (!s) {
     const r = fpRoll(8), [dx, dy] = FP_DIR[r - 1], b = fpNb(cell, dx, dy);
-    fpQ(`Scatter: direction ${r}`, () => [fpD8(r, u.side, true)]);
+    fpQ("Scatter: roll for direction", () => [fpD8(r, u.side, true)]);
     yield* fpDice("Scatter", b < 0 && !w.K.gren ? "It misses the arena" : "");
     if (w.K.gren && !w.K.expl) { if (!fpFBlock(cell, b)) c = b; else fpLog("It bounces off the wall and stays.", u.side); }
     else if (b < 0) { fpLog(`${w.n} misses the arena.`, u.side); FP.fx = null; return; }
@@ -17357,8 +17777,12 @@ function* fpExplode(u, w, cell) {
   const V = g.units.filter(v => v.c === c), n = w.K.frag || w.K.impl || 0;
   if (!V.length) { fpNote("Nobody is hit", u.side, "💥"); yield fpPace(400); FP.fx = null; return; }
   const a = fpRollSet({n, need: 4, hs: 8}), R = V.map(t => ({t, d: fpRollSet({n: 3, need: t.sv, hs: 8})}));
-  fpQ(`${w.K.frag ? "Frag" : "Implosion"} (${n}): ${a.s} successes`, () => a.base.concat(a.heads).map(v => fpD8(v, u.side, v >= 4)));
-  R.forEach(q => fpQ(`${fpNm(q.t)} survives: ${q.d.s} successes`, () => q.d.base.concat(q.d.heads).map(v => fpD8(v, q.t.side, v >= q.t.sv))));
+  const one = (lab, nn, need, d, side) => {
+    fpQ(`${lab}: ${nn} dice, ${need}+`, () => d.base.map(v => fpD8(v, side, v >= need)), {who: side});
+    if (d.heads.length) fpQ(`${lab}: extra dice from headshots, ${need}+`, () => d.heads.map(v => fpD8(v, side, v >= need)), {who: side});
+  };
+  one(w.K.frag ? "Frag" : "Implosion", n, 4, a, u.side);
+  R.forEach(q => one(`${fpNm(q.t)} tries to survive`, 3, q.t.sv, q.d, q.t.side));
   yield* fpDice(`${w.n} goes off`, R.map(q => `${fpNm(q.t)}: ${Math.max(0, a.s - q.d.s)} hits`).join(", "));
   for (const q of R) { const h = a.s - q.d.s; if (h > 0) yield* fpDamage(q.t, h, {...w, cc: false}, {by: u}); else fpLog(`${fpNm(q.t)} avoids the blast (${a.s} against ${q.d.s}).`, q.t.side); if (g.over) return; }
   if (w.K.frag) yield* fpThrow(V.filter(fpOn), w.n);
@@ -17692,7 +18116,7 @@ function fpGive(u, o) {
 }
 function fpScatObj(o, c) {
   const g = FP.g, n = fpRoll(8), [dx, dy] = FP_DIR[n - 1], b = fpNb(c, dx, dy);
-  fpQ(`${FP_ON[o.k][1][0].toUpperCase() + FP_ON[o.k][1].slice(1)} Scatters: direction ${n}`, () => [fpD8(n, 0, true)]);
+  fpQ(`${FP_ON[o.k][1][0].toUpperCase() + FP_ON[o.k][1].slice(1)} Scatters: roll for direction`, () => [fpD8(n, 0, true)]);
   if (b < 0) {
     o.c = o.h;
     if (o.k === "seed" && g.obj.some(x => x !== o && x.c === o.h)) { const F = g.obj.map(x => x.h).filter(h => !g.obj.some(x => x.c === h && x !== o)); if (F.length) o.c = F[fpRoll(F.length) - 1]; }
@@ -17768,14 +18192,15 @@ function* fpRecon() {
   yield {k: "ask", side: 0, q: "", opts: [{t: "🎲 Roll the Recon test (5 dice, 5+)", v: 1, cls: "primary"}], ai: 1};
   let a, b;
   do {
-    [a, b] = fpTest("Recon test (blue you, red AI)", {n: 5, need: 5, hs: 8}, 0, {n: 5, need: 5}, 1);
+    [a, b] = fpTest("Recon test, you roll", {n: 5, need: 5, hs: 8}, 0, {n: 5, need: 5}, 1, "Recon test, the AI rolls");
     yield* fpDice("Recon test", a === b ? `${a} each. Roll again` : `You ${a}, AI ${b}`);
     fpLog(`Recon test: you ${a}, AI ${b}.${a === b ? " Roll again." : ""}`, a > b ? 0 : 1);
   } while (a === b);
   const w = a > b ? 0 : 1, E = [], n = Math.min(2, Math.abs(a - b));
   while (E.length < n) { const d = fpRoll(8); if (!E.includes(d)) E.push(d); }
   const l = fpRoll(8);
-  fpQ("Recon effects (blue you, red AI)", () => E.map(d => fpD8(d, w, true)).concat([fpD8(l, 1 - w, true)]));
+  if (E.length) fpQ(`Recon effects: ${w ? "the AI rolls" : "you roll"} ${E.length}`, () => E.map(d => fpD8(d, w, true)));
+  fpQ(`Recon effects: ${w ? "you roll" : "the AI rolls"} 1`, () => [fpD8(l, 1 - w, true)]);
   yield* fpDice("Recon effects", "They happen after deployment");
   g.rfx = E.map(e => ({s: w, e})).concat([{s: 1 - w, e: fpRL(l)}]);
   g.rfx.forEach(x => fpLog(`${x.s ? "AI" : "Your"} Recon effect: ${FP_RW[x.e] || FP_RL[x.e]}.`, x.s));
@@ -18028,7 +18453,7 @@ function* fpRound() {
   g.cd = [0, 1].map(s => g.keep[s].concat(fresh[s]));
   g.keep = [[], []];
   const cap = L => L.map(f => FP_FACE[f][1]).join(", ");
-  fpQ("Command Dice (blue you, red AI)", () => fresh[0].map(f => fpCmdDie(f, 0)).concat(fresh[1].map(f => fpCmdDie(f, 1))));
+  [0, 1].forEach(s => fpQ(s ? "The AI's Command Dice" : "Your Command Dice", () => fresh[s].map(f => fpCmdDie(f, s)), {who: s, res: cap(fresh[s])}));
   yield* fpDice(`Round ${g.round}: Command Dice`, "");
   [0, 1].forEach(s => fpLog(`${s ? "AI" : "Your"} Command Dice: ${cap(g.cd[s])}.`, s));
   for (const s of [g.first, 1 - g.first]) {
@@ -18037,7 +18462,7 @@ function* fpRound() {
     if (!L || !L.length) continue;
     const old = L.map(i => g.cd[s][i]), nw = L.map(() => FP_CF[fpRoll(6) - 1]);
     L.forEach((i, j) => { g.cd[s][i] = nw[j]; });
-    fpQ(`${s ? "The AI re-rolls" : "You re-roll"} ${L.length}`, () => nw.map(f => fpCmdDie(f, s)));
+    fpQ(`${s ? "The AI re-rolls" : "You re-roll"} ${L.length}`, () => nw.map(f => fpCmdDie(f, s)), {who: s, res: cap(nw)});
     yield* fpDice("Tactician re-roll", cap(nw));
     fpLog(`${s ? "The AI re-rolls" : "You re-roll"} ${cap(old)}: ${cap(nw)}.`, s);
   }
@@ -18612,10 +19037,14 @@ function fpSetupHtml() {
   if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id === "pre-brute" && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p && l.id.startsWith("pre-") && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p) || ls[0]).id;
   const opt = id => { const o = l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(hfFacName(l.faction))} · ${fpSize(l)}</option>`, mine = ls.filter(l => !String(l.id).startsWith("pre-")); return (mine.length ? `<optgroup label="Your Fireteams">${mine.map(o).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${FP_PRE.map(o).join("")}</optgroup>`; };
   const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), a = fpFlags(pl), b = fpFlags(ol), nk = [...new Set(a.nk.concat(b.nk))], est = [...new Set(a.est.concat(b.est))], scn = FP_SCN[S.scn] || S.scn === "r" ? S.scn : 1;
-  return `<div class="sk-setup"><h2>Halo: Flashpoint against the AI <small>Early access</small></h2>
-    <p class="sk-muted">Pick your Fireteam and the AI's. The game follows the 2024 rulebook in this app, not version 1.5.</p>
+  const notes = `${nk.length ? `<p class="sk-warnline">Not used in Play AI, because Mantic has not published the text: ${esc(nk.join(", "))}.</p>` : ""}
+    ${[pl, ol].some(l => fpOrder0(l) === "") ? `<p class="sk-warnline">No Special Order is published for ${esc([...new Set([pl, ol].filter(l => fpOrder0(l) === "").map(l => l.name))].join(" and "))}, so its ★ dice do nothing.</p>` : ""}
+    ${est.length ? `<p class="sk-warnline">Estimated numbers: ${esc(est.join(", "))}. Mantic keeps most stat cards behind a sign-in, so these are my best guess. You can type in the real ones with the Stat cards button.</p>` : ""}`.trim();
+  const pics = l => l.units.map(e => (fpProfile(l.faction, e) || {}).img), inf = l => `${esc(hfFacName(l.faction))} · ${l.units.map(e => esc((fpProfile(l.faction, e) || {b: {name: ""}}).b.name)).filter(Boolean).join(", ")}`;
+  return `<div class="sk-setup">${pcHero("Halo: Flashpoint", "Play against the AI", "Drop your Fireteam into the arena against the AI. This follows the 2024 rulebook in this app, not version 1.5.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${fpBtn("resume", "Resume", "", "primary")} ${fpBtn("discard", "Discard")}</div>` : ""}
-    <div class="sk-pick"><label>Your Fireteam<select id="fpP">${opt(S.p)}</select></label><label>AI Fireteam<select id="fpO">${opt(S.o)}</select></label>
+    ${pcVs(pcArmy(0, "Your Fireteam", `<select id="fpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, "AI Fireteam", `<select id="fpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
+    <div class="sk-pick">
       <label>Scenario<select id="fpScn">${Object.entries(FP_SCN).map(([k, t]) => `<option value="${k}" ${String(scn) === k ? "selected" : ""}>${esc(t)}</option>`).join("")}${Object.keys(FP_SCN).length > 1 ? `<option value="r" ${scn === "r" ? "selected" : ""}>Roll a d8</option>` : ""}</select></label>
       ${+scn === 1 ? `<label>Kills to win<select id="fpTg">${[[4, "4, short game"], [8, "8, medium game"], [12, "12, long game"]].map(([k, t]) => `<option value="${k}" ${(+S.target || 8) === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}
       <label>Barricades<select id="fpTer">${[["n", "Standard arena"], ["l", "Few"], ["r", "Random"]].map(([k, t]) => `<option value="${k}" ${(S.ter || "n") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
@@ -18623,12 +19052,9 @@ function fpSetupHtml() {
       ${fpSetupMore()}</div>
     <p class="sk-muted">${esc(FP_SCN_TXT[scn] || "The d8 picks Oddball, Capture the Flag, Strongholds or Stockpile.")}</p>
     ${fpSize(pl) !== fpSize(ol) ? `<p class="sk-warnline">These Fireteams are not the same size (${fpSize(pl)} and ${fpSize(ol)}, a Legend counts as 2). The rulebook wants equal sizes.</p>` : ""}
-    ${nk.length ? `<p class="sk-warnline">Not used in Play AI, because Mantic has not published the text: ${esc(nk.join(", "))}.</p>` : ""}
-    ${[pl, ol].some(l => fpOrder0(l) === "") ? `<p class="sk-warnline">No Special Order is published for ${esc([...new Set([pl, ol].filter(l => fpOrder0(l) === "").map(l => l.name))].join(" and "))}, so its ★ dice do nothing.</p>` : ""}
-    ${est.length ? `<p class="sk-warnline">Estimated numbers: ${esc(est.join(", "))}. Mantic keeps most stat cards behind a sign-in, so these are my best guess. You can type in the real ones below.</p>` : ""}
-    <p>${fpBtn("start", "Set up the battle", "", "primary sk-big")} ${fpBtn("edit", FP.edit ? "Close stat cards" : "✎ Stat cards")} ${fpBtn("mload", "📂 Load a saved match")} ${fpBtn("close", "Back to the builder")}</p>
-    ${FP.edit ? fpEditHtml(pl, ol) : ""}${fpSimSetup()}
-    <details class="sk-opts"><summary>Updates</summary><ul class="sk-end">${FP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></details></div>`;
+    <div class="pc-go">${fpBtn("start", "Set up the battle", "", "primary sk-big")}${fpBtn("edit", FP.edit ? "Close stat cards" : "✎ Stat cards")}${fpBtn("mload", "📂 Load a saved match")}${fpBtn("close", "Back to the builder")}</div>
+    ${FP.edit ? fpEditHtml(pl, ol) : ""}${pcSec("hfnote", "Notes on these Fireteams", notes || `<p class="sk-muted">Nothing to report: every number and rule here is in the game.</p>`)}${pcSec("hfsim", "Win-rate simulator", fpSimSetup(), !!FP.sim)}
+    ${pcSec("hfupd", "Updates", `<ul class="sk-end">${FP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
 }
 const fpDifHtml = () => `<label>AI skill<select id="fpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(FP.setup.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`;
 const fpSetupMore = () => `${fpDifHtml()}<label>Who starts<select id="fpRec">${[["", "Roll-off"], ["1", "Recon test (advanced rules)"]].map(([k, x]) => `<option value="${k}" ${(FP.setup.rec || "") === k ? "selected" : ""}>${x}</option>`).join("")}</select></label>`;
@@ -18788,8 +19214,7 @@ function fpOpen() {
   fpRender();
   if (FP.g && !FP.ask && FP.g.phase !== "over") fpGo();
 }
-const fpSimSetup = () => `<h3>Win-rate simulator</h3>
-    <p class="sk-muted">The AI plays both Fireteams against each other at the skill picked above, with the scenario and arena picked above. The Fireteams swap sides every game. To keep it quick the AI looks less far ahead here than in a real game. The 2024 rulebook has no points values, so four models against four can be very one-sided: check a match here first.</p>
+const fpSimSetup = () => `<p class="sk-muted">The AI plays both Fireteams against each other at the skill picked above, with the scenario and arena picked above. The Fireteams swap sides every game. To keep it quick the AI looks less far ahead here than in a real game. The 2024 rulebook has no points values, so four models against four can be very one-sided: check a match here first.</p>
     <div class="sk-pick"><label>Games<select id="fpSimN" ${FP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(+FP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
     <p>${FP.sim ? fpBtn("simstop", "■ Stop") : fpBtn("simrun", "▶ Run simulation")}</p><div id="fpSimOut">${fpSimHtml()}</div>`;
 function fpSimRun() {
@@ -18965,7 +19390,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.146", shown = false, last = 0;
+  var cur = "1.147", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
