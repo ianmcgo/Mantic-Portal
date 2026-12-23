@@ -1,5 +1,5 @@
 {
- "v": "Deadzone Rules (in progress: pages 13-56, keywords on 48-49 and 54-56)",
+ "v": "Deadzone Rules",
  "c": [
   {
    "n": 1,
@@ -840,7 +840,7 @@
   },
   {
    "m": "",
-   "t": "Optional Missions (classic)",
+   "t": "Missions",
    "s": [
     {
      "m": "",
@@ -848,7 +848,7 @@
      "p": "P40",
      "l": 1,
      "o": 1,
-     "h": "<p>These optional missions come from an earlier edition of the Deadzone rulebook. They use that edition's mission roll and a target score of 12 VP, so they are not part of the current Scenarios chapter. Agree with your opponent before using any of them.</p><p>In a Deadzone each faction has its own reasons for being there. Enforcers want to secure information and contain the threat, the Plague wants to infect as many people as possible and escape the quarantine, and others loot the abandoned riches of the planet's Corporations or simply survive. The core missions abstract these goals.</p>"
+     "h": "<p>These are the missions of the version 2 rulebook, also used in Play AI. They have their own mission roll and a target score of 12 VP. In version 3 the Scenarios chapter replaces them, but you can still agree to play them.</p><p>In a Deadzone each faction has its own reasons for being there. Enforcers want to secure information and contain the threat, the Plague wants to infect as many people as possible and escape the quarantine, and others loot the abandoned riches of the planet's Corporations or simply survive. The core missions abstract these goals.</p>"
     },
     {
      "m": "",
@@ -856,7 +856,7 @@
      "p": "P40",
      "l": 1,
      "o": 1,
-     "h": "<p>For standard games of Deadzone, it is recommended that a random mission is selected. Roll a single dice to determine the mission that will be played:</p><table><thead><tr><th>Dice roll</th><th>Mission</th></tr></thead><tbody><tr><td>1-2</td><td>Patrol</td></tr><tr><td>3-4</td><td>Scour</td></tr><tr><td>5-6</td><td>Breakthrough</td></tr><tr><td>7-8</td><td>Search &amp; Destroy</td></tr></tbody></table><p>This makes for interesting gameplay and encourages players to make more balanced army list choices, as certain models will naturally be better at different missions. Alternatively, if both players agree, a specific mission may be chosen.</p><p>Unless you are playing games larger than 100 points or it is otherwise stated, the target score to win is 12 VPs.</p><h4>Patrol</h4><p>The default scenario. Use Scenario 1: Patrol from the Scenarios chapter.</p>"
+     "h": "<p>For standard games of Deadzone, it is recommended that a random mission is selected. Roll a single dice to determine the mission that will be played:</p><table><thead><tr><th>Dice roll</th><th>Mission</th></tr></thead><tbody><tr><td>1-2</td><td>Patrol</td></tr><tr><td>3-4</td><td>Scour</td></tr><tr><td>5-6</td><td>Breakthrough</td></tr><tr><td>7-8</td><td>Search &amp; Destroy</td></tr></tbody></table><p>This makes for interesting gameplay and encourages players to make more balanced army list choices, as certain models will naturally be better at different missions. Alternatively, if both players agree, a specific mission may be chosen.</p><p>Unless you are playing games larger than 100 points or it is otherwise stated, the target score to win is 12 VPs.</p>"
     },
     {
      "m": "",
@@ -869,7 +869,7 @@
     },
     {
      "m": "",
-     "t": "Classic Scour",
+     "t": "Scour",
      "p": "P40",
      "l": 1,
      "o": 1,
@@ -878,11 +878,11 @@
     },
     {
      "m": "",
-     "t": "Classic Breakthrough",
+     "t": "Breakthrough",
      "p": "P41",
      "l": 1,
      "o": 1,
-     "h": "<p>Both Strike Teams are attempting to keep moving, past the enemy and into the territory beyond, perhaps as a flanking manoeuvre for a larger strike, or simply due to being cut off behind enemy lines with their only route back blocked by the enemy.</p><h4>VPs in this mission are gained by</h4><ul><li>Killing enemy models.</li><li>Moving off the mat through your opponent's deployment zone (VPs gained = the amount the model is normally worth if killed).</li></ul><p>To leave the board a model must move directly off the board edge through the opponent's deployment zone. Immediately gain VPs equal to the number of VPs that would be gained if that model was killed by the enemy.</p><p>Unlike Scenario 3: Breakthrough in the current rules, there is no +1 VP bonus for leaving the board and no Intel.</p>",
+     "h": "<p>Both Strike Teams are attempting to keep moving, past the enemy and into the territory beyond, perhaps as a flanking manoeuvre for a larger strike, or simply due to being cut off behind enemy lines with their only route back blocked by the enemy.</p><h4>VPs in this mission are gained by</h4><ul><li>Killing enemy models.</li><li>Moving off the mat through your opponent's deployment zone (VPs gained = the amount the model is normally worth if killed).</li></ul><p>To leave the board a model must move directly off the board edge through the opponent's deployment zone. Immediately gain VPs equal to the number of VPs that would be gained if that model was killed by the enemy.</p><p>Unlike Scenario 3: Breakthrough in version 3, there is no +1 VP bonus for leaving the board and no Intel.</p>",
      "img": "c03-breakthrough.jpg"
     },
     {

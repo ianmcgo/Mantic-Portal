@@ -370,6 +370,10 @@ body.noscroll{overflow:hidden}
 .rd-main>*{max-width:820px;margin-left:auto;margin-right:auto}
 .rd-main h2{font-family:var(--head);font-size:30px;letter-spacing:.03em;margin:0 0 6px}
 .rchead small{color:var(--fac);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+.rpager{flex-wrap:wrap}.rpager .tbtn{white-space:normal;max-width:100%}
+.rn-ed,.rt-ed{font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-size:12px}
+.rn-ed{padding:12px 9px 4px}
+.rt-ed{grid-column:1/-1;margin-top:10px;font-size:14px}
 .rtocs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}
 .rt{font-size:13px;border:1px solid var(--line2);background:var(--panel2);border-radius:20px;padding:4px 11px}
 .rt:hover{border-color:var(--fac)}
@@ -786,7 +790,7 @@ function store(get, key, val) {
 const GAMES = {
   ew: {name: "Epic Warpath", ver: "v1.1", verNote: "1.1 (1st edition rulebook), with the keyword changes of FAQ and Errata v1.2.", ready: true, rules: true, source: "Data from the Epic Warpath Rulebook (1st Edition)."},
   ff: {name: "Firefight", ver: "v2.0", verNote: "2nd edition. Only the Missions pages of the rulebook (pp. 48-52) are in the app so far. The classic missions chapter comes from the older 1st edition book.", ready: false, rules: true, ff: true},
-  dz: {name: "Deadzone", ver: "v2.0", verNote: "2nd edition (2016) is the edition to go by until the 3rd edition rulebook is uploaded. The army builder and the chapters with pages 13 to 87 are already 3rd edition text, and FAQ and Errata v1.2 was written for the 3rd edition.", ready: false, rules: true, teams: true},
+  dz: {name: "Deadzone", ver: "v2.0", verNote: "2nd edition (2016) with the Nexus Psi book is the edition to go by, also in Play AI, until the 3rd edition rulebook is uploaded. The chapters under Version 3 and the army builder are already 3rd edition. FAQ and Errata v1.2 was written for the 3rd edition, so only the entries that fit are used for version 2.", ready: false, rules: true, teams: true},
   ar: {name: "Armada", ver: "v1.0", verNote: "1st edition rulebook, with Errata and FAQ v1.1 (June 2023) and the Seas Aflame supplement.", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
   hf: {name: "Halo: Flashpoint", ver: "v1.0", verNote: "1st edition rulebook (2024). Mantic's 1.5 update (September 2026) is not included.", owner: "Mantic Games and Microsoft", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
   ss: {name: "Star Saga", ver: "v1.0", verNote: "1st edition core rulebook (2017). The Mission Book and the full card decks are not in the app yet.", ready: false, rules: true, ss: true, kind: "Crew Builder"},
@@ -3540,7 +3544,7 @@ function scenarioHtml() {
     <button class="tbtn" data-roll="r6">Roll for Round 6</button>${scn.r6 ? ` <span class="sres ${scn.r6 >= 5 ? "ok" : ""}">${scn.r6}: ${scn.r6 >= 5 ? "Play Round 6!" : "Game ends after Round 5"}</span>` : ""}</div>
   <div class="sp sgame"><div class="sph"><span class="sn">6</span><b>Recon Roll</b></div><p>Each player rolls 3 Black Command Dice plus their Tactician dice and compares totals (re-roll draws). Advanced Reconnaissance dice are added. The winner picks Deployment Zone(s), declares Reserves and transports first, then players alternate deploying one Unit at a time. HQ Units deploy last, all together.</p>
 ${game === "ew" ? `<button class="tbtn" data-view="ewpr">Open the Recon Roll and set-up rolls</button>` : `<button class="tbtn" data-roll="recon">Roll my Recon (${(() => { const a = armyDice(); return a.Black + "B " + a.Orange + "O " + a.Green + "G"; })()})</button>${scn.recon ? ` <span class="sres">Recon total: ${scn.recon.total}</span>` : ""}`}</div>
-  <p class="hint" style="margin-top:8px"><a href="#" data-openrules="scenarios">Read the full Scenarios chapter</a> · <a href="#" data-openrules="optional missions (classic)">Optional classic missions</a></p>`;
+  <p class="hint" style="margin-top:8px"><a href="#" data-openrules="scenarios">Read the full Scenarios chapter</a> · <a href="#" data-openrules="missions">Version 2 missions</a></p>`;
   return h;
 }
 
@@ -4658,7 +4662,7 @@ function finishRoll(kind, arg, spec) {
 
 const RULESETS = {
   ew: {rules: __RULES__, ext: true, ref: true, intro: "From the Mantic Companion online rules, with FAQ &amp; Errata v1.2 keyword changes."},
-  dz: {rules: __DZRULES__, ext: false, ref: false, intro: "Deadzone rules, summarised with page references. Work in progress: more chapters are added as the rulebook is transcribed."},
+  dz: {rules: __DZRULES__, ext: false, ref: false, intro: "Deadzone rules, summarised with page references. Version 2 and Nexus Psi come first. The Version 3 chapters belong to the army builder and are not complete yet."},
   ff: {rules: __FFRULES__, ext: false, ref: false, intro: "Firefight rules, summarised with page references. Work in progress: only the Missions pages are in so far."},
   hf: {rules: __HFRULES__, ext: false, ref: false, intro: "Halo: Flashpoint 2024 rulebook (first edition), rewritten in short form with page references. Every number and table is kept. Mantic's 1.5 update (September 2026) is not included. The last three chapters cover tournament play and map making, from Mantic's Organised Play Season 1 kit and Map Generator guide."},
   k4: {rules: __K4RULES__, ext: false, ref: false, intro: "Kings of War 4th edition starter rules, rewritten in short form with page references and the pictures of the mini rulebook. FAQ and Errata v1.2 (December 2026) is worked in, and the Siege Rules (Beta) have their own chapter."},
@@ -4712,11 +4716,13 @@ function secHead(s, ci, si) {
   return `<${tag}>${s.m ? `<span class="rm">${esc(s.m)}</span>` : ""}${esc(s.t)}${s.o ? `<span class="o-badge">OPTIONAL</span>` : ""}${s.p ? `<span class="rp">${esc(s.p.replace(/^P/, "p."))}</span>` : ""}</${tag}>`;
 }
 
+function rdEd(i, k) { const e = RCH[i].e; return e && (!i || RCH[i - 1].e !== e) ? `<div class="${k}">${esc(e)}</div>` : ""; }
+
 function renderReader() {
   const q = rd.q.trim().toLowerCase();
   const n = RCH.length;
   const ext = RS.ext ? [[RULES_URL, "Rulebook PDF"], [ERRATA_URL, "FAQ &amp; Errata PDF"]] : [];
-  let nav = `<button class="rn" data-rch="-1" ${!q && rd.ch === -1 ? 'aria-current="true"' : ""}>Contents</button>` + RCH.map((c, i) => `<button class="rn" data-rch="${i}" ${!q && rd.ch === i ? 'aria-current="true"' : ""}><span>${i + 1}</span>${esc(c.t)}</button>`).join("")
+  let nav = `<button class="rn" data-rch="-1" ${!q && rd.ch === -1 ? 'aria-current="true"' : ""}>Contents</button>` + RCH.map((c, i) => rdEd(i, "rn-ed") + `<button class="rn" data-rch="${i}" ${!q && rd.ch === i ? 'aria-current="true"' : ""}><span>${i + 1}</span>${esc(c.t)}</button>`).join("")
     + ext.map(([u, t], k) => `<a class="rn ext" href="${u}" target="_blank" rel="noopener"><span>${n + k + 1}</span>${t} ↗</a>`).join("")
     + (RS.ref ? `<button class="rn" data-rch="-2" ${!q && rd.ch === -2 ? 'aria-current="true"' : ""}><span>${n + 3}</span>Rules Reference</button>` : "");
   let main = "";
@@ -4731,20 +4737,20 @@ function renderReader() {
       const a = Math.max(0, i - 70), snip = (a ? "…" : "") + txt.slice(a, a + 200) + (txt.length > a + 200 ? "…" : "");
       let hs = esc(snip);
       terms.forEach(t => { hs = hs.replace(new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>"); });
-      return `<button class="rhit" data-go="${ci}:${si}"><small>${esc(c.t)}${s.p ? " · " + esc(s.p.replace(/^P/, "p.")) : ""}</small><b>${esc(s.t || c.t)}</b><span>${hs}</span></button>`;
+      return `<button class="rhit" data-go="${ci}:${si}"><small>${c.e ? esc(c.e) + " · " : ""}${esc(c.t)}${s.p ? " · " + esc(s.p.replace(/^P/, "p.")) : ""}</small><b>${esc(s.t || c.t)}</b><span>${hs}</span></button>`;
     }).join("") || `<p class="hint">Nothing found. Try a single word like “pinned” or “assault”.</p>`;
   } else if (rd.ch === -2) {
     main = `<div class="rchead"><small>Reference</small><h2>Rules Reference</h2></div><div class="qr-view">${quickRefHtml()}</div><div class="rpager"><span></span><button class="tbtn" data-qrprint>🖨 Print this sheet</button></div>`;
   } else if (rd.ch < 0 || rd.ch >= RCH.length) {
     main = `<h2>${esc(verName(game))} rules</h2><p class="hint rd-ver"><b>Rules version:</b> ${esc(GAMES[game].verNote)}</p><p class="hint">${RS.intro} Tap a chapter or search above.</p><div class="rtoc">` +
-      RCH.map((c, i) => `<button class="rtc" data-rch="${i}"><span>${i + 1}</span><b>${esc(c.t)}</b><small>${(k => k + " section" + (k === 1 ? "" : "s"))(c.s.filter(s => s.t && s.l === 1).length || c.s.length)}</small></button>`).join("") +
+      RCH.map((c, i) => rdEd(i, "rt-ed") + `<button class="rtc" data-rch="${i}"><span>${i + 1}</span><b>${esc(c.t)}</b><small>${(k => k + " section" + (k === 1 ? "" : "s"))(c.s.filter(s => s.t && s.l === 1).length || c.s.length)}</small></button>`).join("") +
       (RS.ext ? `<a class="rtc ext" href="${RULES_URL}" target="_blank" rel="noopener"><span>${n + 1}</span><b>Rulebook PDF ↗</b><small>Full Epic Warpath rulebook (Mantic)</small></a>` +
       `<a class="rtc ext" href="${ERRATA_URL}" target="_blank" rel="noopener"><span>${n + 2}</span><b>FAQ &amp; Errata PDF ↗</b><small>v1.2 – free download from Mantic's store</small></a>` : "") +
       (RS.ref ? `<button class="rtc" data-rch="-2"><span>${n + (RS.ext ? 3 : 1)}</span><b>Rules Reference</b><small>One-page quick reference sheet</small></button>` : "") + `</div>`;
   } else {
     const c = RCH[rd.ch];
     const toc = c.s.map((s, si) => s.t && s.l === 1 ? `<button class="rt" data-go="${rd.ch}:${si}">${esc(s.t)}</button>` : "").join("");
-    main = `<div class="rchead"><small>Chapter ${rd.ch + 1}</small><h2>${esc(c.t)}</h2>${toc ? `<div class="rtocs">${toc}</div>` : ""}</div>`;
+    main = `<div class="rchead"><small>Chapter ${rd.ch + 1}${c.e ? " · " + esc(c.e) : ""}</small><h2>${esc(c.t)}</h2>${toc ? `<div class="rtocs">${toc}</div>` : ""}</div>`;
     main += c.s.map((s, si) => `<section class="rs lvl${s.l}" id="rs-${rd.ch}-${si}">${secHead(s, rd.ch, si)}<div class="rbody">${s.h}</div></section>`).join("");
     main += `<div class="rpager">${rd.ch > 0 ? `<button class="tbtn" data-rch="${rd.ch - 1}">‹ ${esc(RCH[rd.ch - 1].t)}</button>` : "<span></span>"}${rd.ch < RCH.length - 1 ? `<button class="tbtn" data-rch="${rd.ch + 1}">${esc(RCH[rd.ch + 1].t)} ›</button>` : ""}</div>`;
   }

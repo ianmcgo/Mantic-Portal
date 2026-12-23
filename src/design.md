@@ -7,7 +7,7 @@
 
 ## Deadzone optional missions
 
-- Chapter "Optional Missions (classic)" sits right after Scenarios in src/deadzone_rules.json. Source: Ian's upload Deadzone-Rulebook-15-06-edited-edited.pdf, pages 40-43 of an older Deadzone edition (d8 mission roll, 12 VP target). Page refs (p.40-43) are that book's pages, not the 3rd edition book.
+- Chapter "Missions" (called "Optional Missions (classic)" before v1.192) comes from the second edition book, pages 40-43 (d8 mission roll, 12 VP target). It is stored in src/deadzone_rules.json and moved to the version 2 chapters by src/dz2_rules.py.
 - Content: About, Selecting a mission, Search and Destroy, Classic Scour, Classic Breakthrough, Alternative missions, Larger Games, New Recon Effects, Secret Missions plus one table per mission (level 2), Keeping missions secret. Rules text follows the printed wording; flavour is lightly trimmed.
 - Sections carry "o": 1. secHead() shows an OPTIONAL badge (.o-badge) for them. Two source errors were resolved by Ian's request ("use logic") and marked in a p.srcnote "Corrected" box:
   - Larger Games: the printed table lists mission names instead of VP targets; replaced with 12 VP per 100 points (150=18, 200=24, 250=30, 300=36). Reason: keeps the stated 12 VP at 100 points ratio. A guess, not from the book.
@@ -1419,3 +1419,12 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - Balance, about 290 AI against AI games with the ready-made teams: Marauders 70% wins, Plague 66%, Enforcers 54%, Forge Fathers 48%, Asterians 44%, Rebs 39%, Veer-myn 19%. First player wins about half. Games last about 4 Rounds.
 - Headless runs: `ZP.auto`, `ZP.fast`, `ZP.nosave` and `zpPump(ms)`. Reset all three before a normal game.
 - Third edition swap: replace the factions, weapons and items in `dz2_data.py`, the numbers in `ZP_R`, missions in `ZP_SCN` / `ZP_MAP`, then the action functions whose rules changed. The screen reads names and stats from the data.
+
+### Version 2 and Nexus Psi in the rules reader (v1.192)
+
+- `src/dz2_rules.py` holds the text in short markdown (`# title | page`, `- ` lists, `|` tables, `!` notes, `[key]` maps) and `add()` puts the chapters around the ones of `deadzone_rules.json` at build time. Order: Version 2, Nexus Psi, Version 3.
+- Chapter field `e` is the edition. The reader shows it as a heading in the contents and the side list (`rdEd`), above the chapter title and in search results. Other games have no `e` and look as before.
+- Chapter titles are looked up by `data-openrules`, and the builder links to "scenarios" (version 3) and "missions" (version 2). Keep those titles.
+- Maps are inline SVG from `grid()`, read from the book's mission pictures.
+- The text is rewritten in short words, numbers kept. Guesses are marked in notes: 16 points in the mercenary fee table, the Plague objective timing in Message Received, and the Enforcers' campaign result line.
+- When third edition arrives: extend the Version 3 chapters in `deadzone_rules.json`, move them first in `add()`, and change `GAMES.dz` `ver` and `verNote`.
