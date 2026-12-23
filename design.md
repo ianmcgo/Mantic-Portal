@@ -375,6 +375,7 @@ Each game with a rulebook has an entry in `RULESETS` in `src/app.html`. The entr
 
 - Seas Aflame (v1.134): see src/design.md "Seas Aflame supplement".
 - Kings of War: Historical (v1.135 on): see src/design.md "Kings of War: Historical".
+- Kings of War: Champions (v1.164 on): see src/design.md "Kings of War: Champions".
 
 ### Reference links (v1.41)
 - src/ref_links.json maps a References entry (the exact `src` string or picture source string) to a URL. wiki.tpl.html refItem() wraps the text in a link (new tab, rel=noopener, color var(--link)); unmapped entries stay plain text. build.py puts the whole map into both wikis as REF_LINK.

@@ -1,0 +1,338 @@
+{
+ "gloss": {
+  "Crushing Strength (n)": "When this unit's Melee attacks hit, add n to its rolls to damage.",
+  "Piercing (n)": "When this unit's Ranged attacks hit, add n to its rolls to damage.",
+  "Inspiring": "When this unit, or a Friendly Core unit within 6\" of it, suffers a Rout result, the opponent must re-roll that Nerve test. The second result stands.",
+  "Life Leech (n)": "If this unit causes damage in Melee combat, it recovers n damage it suffered earlier.",
+  "Regeneration (n)": "Each time this unit receives a Movement order, Halt included, first roll one die for each point of damage on it. Every roll of n recovers one point of damage.",
+  "Pathfinder": "This unit can move At The Double through Difficult Terrain as if it were Open Terrain. It is not Hindered when its Charge goes through, or ends over, Difficult Terrain.",
+  "Elite": "When this unit rolls to hit with Melee attacks, it must re-roll every natural, unmodified 1.",
+  "Dead Eye": "When this unit rolls to damage with a Ranged attack, it must re-roll every natural, unmodified 1."
+ },
+ "companies": [
+  {
+   "id": "alanis-sallustis",
+   "name": "Alanis Sallustis",
+   "faction": "Basilea",
+   "color": "#8fb4ff",
+   "wiki": "alanis-sallustis",
+   "cards": "Unit cards v1.1",
+   "units": [
+    {
+     "id": "alanis-sallustis",
+     "name": "Alanis Sallustis",
+     "type": "Champion",
+     "base": "40 x 40",
+     "sp": 4,
+     "me": "3+",
+     "sh": "-",
+     "de": "5+",
+     "us": 1,
+     "att": 5,
+     "ne": "15+",
+     "rules": [
+      "Crushing Strength (1)",
+      "Elite",
+      "Inspiring"
+     ],
+     "lore": "Great-niece of the Basilean hero Gnaeus Sallustis. Her hymns and sermons on the Shining Ones drive those around her to heroism.",
+     "champ": {
+      "n": "Test of Faith",
+      "t": "Friendly units within 6\" of this unit recover one point of damage when they pass a Nerve test."
+     },
+     "wiki": "alanis-sallustis",
+     "pic": "images/pannithor/alanis-sallustis.webp"
+    },
+    {
+     "id": "watchmen-of-tarisios",
+     "name": "Watchmen of Tarisios",
+     "type": "Support",
+     "base": "100 x 40",
+     "sp": 4,
+     "me": "6+",
+     "sh": "5+",
+     "de": "4+",
+     "us": 1,
+     "att": 8,
+     "ne": "14+",
+     "rules": [
+      "Dead Eye"
+     ],
+     "lore": "Steady crossbowmen from Tarisios in the north of the Hegemony, among the first to answer the Brotherhood's call in the last great war with the Abyss.",
+     "ranged": [
+      {
+       "n": "Crossbows",
+       "r": "12\"",
+       "k": [
+        "Piercing (1)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "guardians-of-tarisios",
+     "name": "Guardians of Tarisios",
+     "type": "Core",
+     "base": "100 x 40",
+     "sp": 4,
+     "me": "4+",
+     "sh": "-",
+     "de": "4+",
+     "us": 1,
+     "att": 10,
+     "ne": "14+",
+     "rules": [
+      "Elite"
+     ],
+     "lore": "Hardy spearmen from the barracks of Tarisios, between the Mammoth Steppe and the Abyss. A small troop scouts the frozen north with Alanis."
+    },
+    {
+     "id": "gnaeuss-lions",
+     "name": "Gnaeus's Lions",
+     "type": "Core",
+     "base": "125 x 50",
+     "sp": 6,
+     "me": "4+",
+     "sh": "-",
+     "de": "4+",
+     "us": 2,
+     "att": 10,
+     "ne": "14+",
+     "rules": [
+      "Crushing Strength (1)",
+      "Elite"
+     ],
+     "lore": "Paladin knights said to be handpicked by Gnaeus Sallustis himself, sent to protect Alanis, or at least the family name."
+    }
+   ],
+   "orders": [
+    {
+     "n": "Holy Strike",
+     "t": "When an enemy unit targets this unit with a Melee attack, roll a D6 before the attack is resolved. On a 5+ the enemy unit takes 1 point of damage, with no Nerve roll for it."
+    },
+    {
+     "n": "Heaven's Blessing",
+     "t": "+1 Nerve for this unit until the end of the Round."
+    },
+    {
+     "n": "Righteous Resolve",
+     "t": "+1 Unit Strength for this unit until the end of the Round."
+    }
+   ]
+  },
+  {
+   "id": "the-bloody-cardinal",
+   "name": "The Bloody Cardinal",
+   "faction": "Forces of the Abyss",
+   "color": "#ff7a5c",
+   "wiki": "the-bloody-cardinal",
+   "cards": "Unit cards v1.1",
+   "units": [
+    {
+     "id": "the-bloody-cardinal",
+     "name": "The Bloody Cardinal",
+     "type": "Champion",
+     "base": "50 x 50",
+     "sp": 4,
+     "me": "3+",
+     "sh": "-",
+     "de": "4+",
+     "us": 1,
+     "att": 6,
+     "ne": "13+",
+     "rules": [
+      "Crushing Strength (2)",
+      "Inspiring",
+      "Life Leech (1)"
+     ],
+     "lore": "A greedy Basilean cardinal, Alustus Cassius, who paid for his banquets with his flock's donations. Reborn as an Abyssal lord, he is still hungry.",
+     "champ": {
+      "n": "Feast & Famine",
+      "t": "While this unit is in play, enemy units have -1 to their Ne stat."
+     },
+     "wiki": "the-bloody-cardinal",
+     "pic": "images/pannithor/the-bloody-cardinal.webp"
+    },
+    {
+     "id": "cackling-choir",
+     "name": "Cackling Choir",
+     "type": "Core",
+     "base": "100 x 40",
+     "sp": 4,
+     "me": "5+",
+     "sh": "-",
+     "de": "4+",
+     "us": 1,
+     "att": 12,
+     "ne": "13+",
+     "rules": [
+      "Crushing Strength (1)",
+      "Regeneration (5+)"
+     ],
+     "lore": "Lower Abyssals who mock the Cardinal's old congregation. They carry defaced Basilean artefacts and sing twisted Basilean hymns."
+    },
+    {
+     "id": "the-slithering-bishop",
+     "name": "The Slithering Bishop",
+     "type": "Support",
+     "base": "50 x 100",
+     "sp": 4,
+     "me": "3+",
+     "sh": "-",
+     "de": "4+",
+     "us": 1,
+     "att": 8,
+     "ne": "13+",
+     "rules": [
+      "Crushing Strength (1)",
+      "Regeneration (4+)",
+      "Pathfinder"
+     ],
+     "lore": "A snake-like monster who seems the Cardinal's most loyal follower, but may be waiting to take his flock back."
+    },
+    {
+     "id": "macabre-missionaries",
+     "name": "Macabre Missionaries",
+     "type": "Core",
+     "base": "40 x 120",
+     "sp": 6,
+     "me": "3+",
+     "sh": "-",
+     "de": "4+",
+     "us": 2,
+     "att": 8,
+     "ne": "13+",
+     "rules": [
+      "Crushing Strength (1)",
+      "Regeneration (5+)"
+     ],
+     "lore": "Towering berserkers who charge through villages ahead of the Cardinal. Where they appear, he is close behind."
+    }
+   ],
+   "orders": [
+    {
+     "n": "Battle Rage",
+     "t": "When this order is revealed, this unit may at once take 1 point of damage to gain +1 Att for the following Round. No Nerve roll is needed for that damage."
+    },
+    {
+     "n": "Blessed by the Abyss",
+     "t": "This unit may re-roll natural 1s when it rolls for Regeneration."
+    },
+    {
+     "n": "Vile Violence",
+     "t": "Until the end of the Round, this unit must re-roll every natural, unmodified 1 when it rolls to damage with a Melee attack."
+    }
+   ]
+  },
+  {
+   "id": "jorden-talensen",
+   "name": "Jorden Talensen",
+   "faction": "Northern Alliance",
+   "color": "#9fdcf0",
+   "wiki": "jorden-talensen",
+   "cards": "",
+   "pic": "images/pannithor/jorden-talensen.webp",
+   "units": [],
+   "orders": []
+  },
+  {
+   "id": "la-theal-voidheart",
+   "name": "La'theal Voidheart",
+   "faction": "Twilight Kin",
+   "color": "#c792ea",
+   "wiki": "la-theal-voidheart",
+   "cards": "",
+   "pic": "images/pannithor/la-theal-voidheart.webp",
+   "units": [],
+   "orders": []
+  },
+  {
+   "id": "the-voidtalon",
+   "name": "The Voidtalon",
+   "faction": "Nightstalkers",
+   "color": "#9aa5ff",
+   "wiki": "the-voidtalon",
+   "cards": "",
+   "pic": "images/pannithor/the-voidtalon.webp",
+   "units": [],
+   "orders": []
+  },
+  {
+   "id": "grunk-blackclaw",
+   "name": "Grunk Blackclaw",
+   "faction": "Goblins",
+   "color": "#a4c95a",
+   "wiki": "grunk-blackclaw",
+   "cards": "",
+   "pic": "images/pannithor/grunk-blackclaw.webp",
+   "units": [],
+   "orders": []
+  },
+  {
+   "id": "taran-bligh",
+   "name": "Taran Bligh",
+   "faction": "Halflings",
+   "color": "#e0b070",
+   "wiki": "taran-bligh",
+   "cards": "",
+   "pic": "images/pannithor/taran-bligh.webp",
+   "units": [],
+   "orders": []
+  },
+  {
+   "id": "arokamorra",
+   "name": "Arokamorra",
+   "faction": "Ogres",
+   "color": "#d9945c",
+   "wiki": "arokamorra",
+   "cards": "",
+   "pic": "images/pannithor/arokamorra.webp",
+   "units": [],
+   "orders": []
+  },
+  {
+   "id": "axel-tricklebrook",
+   "name": "Axel Tricklebrook",
+   "faction": "Trident Realm",
+   "color": "#5cc8c0",
+   "wiki": "axel-tricklebrook",
+   "cards": "",
+   "pic": "images/pannithor/axel-tricklebrook.webp",
+   "units": [],
+   "orders": []
+  },
+  {
+   "id": "z-akke",
+   "name": "Z'akke",
+   "faction": "Salamanders",
+   "color": "#f0a040",
+   "wiki": "z-akke",
+   "cards": "",
+   "pic": "images/pannithor/z-akke.webp",
+   "units": [],
+   "orders": []
+  },
+  {
+   "id": "xorxoi-prowlmaster",
+   "name": "Xorxoi Prowlmaster",
+   "faction": "Xirkaali Empire",
+   "color": "#e6c34a",
+   "wiki": "xorxoi-prowlmaster",
+   "cards": "",
+   "pic": "images/pannithor/xorxoi-prowlmaster.webp",
+   "units": [],
+   "orders": []
+  },
+  {
+   "id": "ydrin-thorncreeper",
+   "name": "Ydrin Thorncreeper",
+   "faction": "Forces of Nature",
+   "color": "#7fcf7a",
+   "wiki": "ydrin-thorncreeper",
+   "cards": "",
+   "pic": "images/pannithor/ydrin-thorncreeper.webp",
+   "units": [],
+   "orders": []
+  }
+ ]
+}
