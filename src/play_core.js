@@ -372,7 +372,8 @@ function pcSharp() { return Math.min(innerWidth, innerHeight) < 560 ? 1.1 : 1.6;
 
 function pcLz(svg, font, px, W) {
   const m = svg && svg.getScreenCTM && svg.getScreenCTM(), a = m && m.a > 0 ? m.a : Math.min(innerWidth * .74 / W, innerHeight * .78 / (W * 2 / 3));
-  return Math.max(1, Math.min(3, (innerHeight < 520 ? px * .8 : px) / (font * a)));
+  const k = (innerHeight < 520 ? px * .8 : px) / (font * a);
+  return k < 1 ? Math.max(.4, Math.pow(k, .6)) : Math.min(3, k);
 }
 
 function pcTag(x, y, t, c) {
