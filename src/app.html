@@ -675,6 +675,7 @@ __KH_PLAY_CSS__
 __HF_PLAY_CSS__
 __PLAY_THEME_CSS__
 __AR_DICE_CSS__
+__EW_DICE_CSS__
 </style>
 </head>
 <body>
@@ -3311,17 +3312,19 @@ function rollD8() {
   dice.last = {base, bonus, need: dice.need, explode: dice.explode};
 }
 
-function rerollFails() {
-  if (!dice.last) return [];
-  const fresh = [];
-  dice.last.base = dice.last.base.map(v => { if (v >= dice.last.need) return v; const r = d(8); fresh.push(r); return r; });
-  const bonus = [];
-  if (dice.last.explode) {
-    let pending = dice.last.base.filter(v => v === 8).length;
-    let guard = 0;
-    while (pending && guard++ < 200) { const r = d(8); bonus.push(r); pending--; if (r === 8) pending++; }
+const d8Misses = L => L ? L.base.map((v, k) => k).filter(k => L.base[k] < L.need && !(L.rr1 || []).includes(k)) : [];
+function rerollFails(max) {
+  const L = dice.last;
+  if (!L) return [];
+  const at = d8Misses(L).sort((a, b) => L.base[a] - L.base[b]).slice(0, max || 999), fresh = [], add = [];
+  at.forEach(k => { L.base[k] = d(8); fresh.push(L.base[k]); });
+  L.rr1 = (L.rr1 || []).concat(at);
+  if (L.explode) {
+    let pending = fresh.filter(v => v === 8).length, guard = 0;
+    while (pending && guard++ < 200) { const r = d(8); add.push(r); pending--; if (r === 8) pending++; }
   }
-  dice.last.bonus = bonus;
+  L.bonus = L.bonus.concat(add);
+  L.add = add;
   return fresh;
 }
 
@@ -3451,8 +3454,8 @@ function scenarioHtml() {
   h += `</div>
   <div class="sp sgame"><div class="sph"><span class="sn">5</span><b>Game Length</b></div><p>Play 5 Rounds. At the end of Round 5, roll a die: on a 5+ play Round 6, otherwise the game ends.</p>
     <button class="tbtn" data-roll="r6">Roll for Round 6</button>${scn.r6 ? ` <span class="sres ${scn.r6 >= 5 ? "ok" : ""}">${scn.r6}: ${scn.r6 >= 5 ? "Play Round 6!" : "Game ends after Round 5"}</span>` : ""}</div>
-  <div class="sp sgame"><div class="sph"><span class="sn">6</span><b>Recon Roll</b></div><p>Each player rolls 3 Black Command Dice plus their Tactician dice and compares totals (re-roll draws). The winner picks Deployment Zone(s), declares Reserves and transports first, then players alternate deploying one Unit at a time. HQ Units deploy last, all together.</p>
-    <button class="tbtn" data-roll="recon">Roll my Recon (${(() => { const a = armyDice(); return a.Black + "B " + a.Orange + "O " + a.Green + "G"; })()})</button>${scn.recon ? ` <span class="sres">Recon total: ${scn.recon.total}</span>` : ""}</div>
+  <div class="sp sgame"><div class="sph"><span class="sn">6</span><b>Recon Roll</b></div><p>Each player rolls 3 Black Command Dice plus their Tactician dice and compares totals (re-roll draws). Advanced Reconnaissance dice are added. The winner picks Deployment Zone(s), declares Reserves and transports first, then players alternate deploying one Unit at a time. HQ Units deploy last, all together.</p>
+${game === "ew" ? `<button class="tbtn" data-view="ewpr">Open the Recon Roll and set-up rolls</button>` : `<button class="tbtn" data-roll="recon">Roll my Recon (${(() => { const a = armyDice(); return a.Black + "B " + a.Orange + "O " + a.Green + "G"; })()})</button>${scn.recon ? ` <span class="sres">Recon total: ${scn.recon.total}</span>` : ""}`}</div>
   <p class="hint" style="margin-top:8px"><a href="#" data-openrules="scenarios">Read the full Scenarios chapter</a> · <a href="#" data-openrules="optional missions (classic)">Optional classic missions</a></p>`;
   return h;
 }
@@ -3548,7 +3551,7 @@ function rerollCmdDie(i) {
 
 function doRoll(kind, arg) {
   if (kind === "d8") { rollD8(); logEntry("d8"); }
-  else if (kind === "refail") { const fr = rerollFails(); logEntry("refail"); arg = fr; }
+  else if (kind === "refail" || kind === "refail2") { arg = rerollFails(kind === "refail2" ? 2 : 0); if (!arg.length) { toast("Every miss has already been re-rolled once"); return; } kind = "refail"; logEntry("refail"); }
   else if (kind === "cmd") { rollCmd(); logEntry("cmd"); }
   else if (kind === "re1") { const r = rerollOneMiss(); if (!r) { toast("No missed dice left to re-roll"); return; } logEntry("re1"); arg = r; }
   else if (kind === "dzcmd") { dzRollCmd(); logEntry("dzcmd"); }
@@ -3566,6 +3569,7 @@ function rollAgain(kind) {
   if (kind === "sk") return;
   if (kind === "ar") { if (ard.lastRoll) arDo(ard.lastRoll); return; }
   if (kind === "kh") { if (khd.last) khdDo(khd.last); return; }
+  if (kind === "ew") { if (ewd.last && ewd.spec && ewd.spec.again) ewdDo(ewd.last); return; }
   doRoll(kind === "refail" || kind === "re1" ? "d8" : kind === "cmdOne" ? "cmd" : kind === "dzre" ? "dzcmd" : kind);
 }
 
@@ -3643,6 +3647,7 @@ function renderDice() {
   if (game === "dz") { renderDzDice(); return; }
   if (game === "ar") { renderArDice(); return; }
   if (game === "kh") { renderKhDice(); return; }
+  if (game === "ew" && renderEwDice()) return;
   const back = t => `<div class="dsec dback"><button class="ibtn" data-view="menu">‹ Back</button><h3 style="margin:0">${t}</h3></div>`;
   let h = "";
   if (dview === "menu") {
@@ -3654,16 +3659,16 @@ function renderDice() {
     </div>
     <div class="drow" style="margin:12px 0 0;gap:16px"><label class="ct" style="color:var(--text)"><input type="checkbox" id="d3d" ${dice.anim3d ? "checked" : ""}> 3D dice</label><label class="ct" style="color:var(--text)"><input type="checkbox" id="dsnd" ${dice.sound ? "checked" : ""}> Sound</label></div></div>`;
   } else if (dview === "d8") {
-    h += back("D8 Attack Roll") + `<div class="dsec">
+    h += back(game === "ew" ? "D8" : "D8 Attack Roll") + `<div class="dsec">
     <div class="hint" style="margin-bottom:4px">Number of dice</div>
     <div class="drow">${[1, 2, 3, 4, 6, 8, 10, 12, 16, 20].map(n => `<button class="qn ${dice.n === n ? "on" : ""}" data-dn="${n}">${n}</button>`).join("")}
       <span class="stepper"><button data-dstep="-1">−</button><b style="min-width:24px;text-align:center">${dice.n}</b><button data-dstep="1">+</button></span></div>
-    <div class="hint" style="margin-bottom:4px">Need to hit</div>
+    <div class="hint" style="margin-bottom:4px">Number needed</div>
     <div class="drow">${[2, 3, 4, 5, 6, 7, 8].map(n => `<button class="qn ${dice.need === n ? "on" : ""}" data-need="${n}">${n}+</button>`).join("")}</div>
     <div class="drow"><label class="ct" style="color:var(--text)"><input type="checkbox" id="dExplode" ${dice.explode ? "checked" : ""}> Exploding 8s (Sustained Attack / Vicious)</label></div>
     <div class="drow"><label class="ct" style="color:var(--text)">Dice style <select id="dStyle"><option value="" ${!dice.style ? "selected" : ""}>Match my army</option>${Object.keys(DICE_STYLES).map(k => `<option value="${k}" ${dice.style === k ? "selected" : ""}>${DICE_STYLES[k].name}</option>`).join("")}</select></label></div>
     <button class="rollbtn wide" data-roll="d8">Roll ${dice.n}D8</button>
-    ${dice.last && dice.last.base.some(v => v < dice.last.need) ? `<button class="tbtn wide" data-roll="refail" style="margin-top:8px">Re-roll misses from last roll (${dice.last.base.filter(v => v < dice.last.need).length})</button>` : ""}
+${d8Misses(dice.last).length ? `<button class="tbtn wide" data-roll="refail2" style="margin-top:8px">Fight On! Re-roll ${Math.min(2, d8Misses(dice.last).length)} missed (1 CP)</button><button class="tbtn wide" data-roll="refail" style="margin-top:8px">Re-roll all misses (${d8Misses(dice.last).length})</button>` : ""}
     </div>`;
   } else if (dview === "scn") {
     h += back("Scenario") + `<div class="dsec"><button class="rollbtn wide" data-roll="scn">${scn ? "Roll a New Scenario" : "Roll Scenario"}</button></div><div class="dsec">${scenarioHtml()}</div>`;
@@ -3694,6 +3699,7 @@ $("#diceBody").addEventListener("click", e => {
   if (ro) { e.preventDefault(); const ci = RCH.findIndex(c => c.t.toLowerCase() === ro.dataset.openrules); openRules(ci); return; }
   if (game === "ar" && arDiceClick(e)) return;
   if (game === "kh" && khDiceClick(e)) return;
+  if (game === "ew" && ewDiceClick(e)) return;
   const b = e.target.closest("button,[data-lcr],.lscn");
   if (!b) return;
   if (b.dataset.view) { dview = b.dataset.view; if (dview === "d8") dice.explode = game === "dz"; renderDice(); $("#diceBody").scrollTop = 0; return; }
@@ -3708,7 +3714,7 @@ $("#diceBody").addEventListener("click", e => {
   else if (b.dataset.roll) {
     const r = b.dataset.roll;
     if (r === "d8" && game === "dz") dice.explode = true;
-    if (["d8", "refail", "cmd", "tgt", "scn", "r6", "recon", "re1", "dzcmd", "dzre"].includes(r)) { doRoll(r); return; }
+    if (["d8", "refail", "refail2", "cmd", "tgt", "scn", "r6", "recon", "re1", "dzcmd", "dzre"].includes(r)) { doRoll(r); return; }
     if (r === "dzkeep") { dzd.phase = "spend"; dzd.sel = []; renderDice(); return; }
     if (r === "fromarmy") { const a = armyDice(); dice.cmd = {Black: a.Black, Orange: a.Orange, Green: a.Green}; }
     else if (r === "resetfaces") dice.faces = JSON.parse(JSON.stringify(DEFAULT_FACES));
@@ -3720,6 +3726,7 @@ $("#diceBody").addEventListener("click", e => {
 $("#diceBody").addEventListener("change", e => {
   if (game === "ar" && arDiceChange(e)) return;
   if (game === "kh" && khDiceChange(e)) return;
+  if (game === "ew" && ewDiceChange(e)) return;
   if (e.target.id === "dExplode") dice.explode = e.target.checked;
   if (e.target.id === "d3d") dice.anim3d = e.target.checked;
   if (e.target.id === "dsnd") dice.sound = e.target.checked;
@@ -4428,13 +4435,14 @@ function rollSpecs(kind, arg) {
   if (kind === "sk") return arg.build();
   if (kind === "ar") return ard.spec;
   if (kind === "kh") return khd.spec;
+  if (kind === "ew") return ewdRollSpec();
   const d8face = v => R3.geo.d8vals.indexOf(v);
   if (kind === "d8" || kind === "refail") {
     const L = dice.last;
     const base = kind === "d8" ? L.base : arg;
     const mk = v => ({kind: "d8", face: d8face(v), hit: v >= L.need, dim: v < L.need, v});
     const w1 = base.map(mk).sort((a, b) => b.v - a.v);
-    const w2 = L.bonus.map(mk).sort((a, b) => b.v - a.v);
+    const w2 = (kind === "refail" ? L.add : L.bonus).map(mk).sort((a, b) => b.v - a.v);
     const hits = L.base.filter(v => v >= L.need).length, bh = L.bonus.filter(v => v >= L.need).length;
     const waves = [{label: kind === "refail" ? `Re-rolling ${base.length} miss${base.length === 1 ? "" : "es"}` : `${base.length}D8 · need ${L.need}+`, dice: w1}];
     if (w2.length) waves.push({label: `Exploding 8s! +${w2.length} bonus ${w2.length === 1 ? "die" : "dice"}`, dice: w2});
@@ -4531,8 +4539,8 @@ function finishRoll(kind, arg, spec) {
   playChime(spec.good);
   setHint();
   R3.el.querySelector(".r3-sum").innerHTML = spec.sum;
-  R3.el.querySelector(".r3-again").style.display = kind === "sk" ? "none" : "";
-  R3.extra = kind === "sk" ? arg.extra : null;
+  R3.el.querySelector(".r3-again").style.display = kind === "sk" || (kind === "ew" && !spec.again) ? "none" : "";
+  R3.extra = kind === "sk" ? arg.extra : kind === "ew" ? spec.extra : null;
   R3.el.querySelector(".r3-x").style.display = R3.extra ? "" : "none";
   if (R3.extra) R3.el.querySelector(".r3-x").textContent = R3.extra.txt;
   R3.el.querySelector(".r3-again").textContent = kind === "cmdOne" ? "↻ Roll all again" : kind === "refail" ? "↻ Roll new pool" : "↻ Roll Again";
@@ -4665,6 +4673,7 @@ const AR_MAPS = __ARMAPS__;
 __ARMADA_PLAY_JS__
 __AR_DICE_JS__
 __KH_DICE_JS__
+__EW_DICE_JS__
 __KH_PLAY_JS__
 __HF_PLAY_JS__
 $("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "hf" ? fpOpen() : skOpen();
