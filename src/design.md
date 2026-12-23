@@ -1121,7 +1121,7 @@ Guesses:
 - Siege spawn cubes are marked 1-4 and 5-6 on Mantic's map although the roll is a D8. The second is read as 5-8.
 - The Achievements named Capture the Flag and Oddball Reloaded are taken to belong to Illusion and Husky Oddball.
 
-### Map Generator (v1.159, phase 2 of 2)
+### Map Generator (v1.161, phase 2 of 2)
 
 - Files: src/hf_map.js and src/hf_map.css (root `#hm`, prefix hm, state HM, saved in localStorage ewp_hf_map_v1). build.py injects images/halo/mapgen/*.webp as data addresses (`__HFMAPIMG__`), so it works offline. Opened by [data-hfmap] on the Halo home page and list summary.
 - Data: HM_P pieces (t: L large, S small, T scatter; h height in cubes; flat = can carry pieces; flap = side platforms that need room; bar = counts as a barricade in Play AI). HM_KITS starting sets. HM_OP the 8 tournament maps (z zones, r respawns, w weapon drops, m markers, b official buildings), read off the kit pictures. The 5 rulebook scenarios come from FP_MAP. Index 0 is red, 1 is blue.
@@ -1138,3 +1138,14 @@ Guesses:
 - Piece names are descriptions, because the guide does not name them. Heights (1 or 2 cubes) are judged from the photos.
 - In Play AI, L-shaped walls on top of a building are ignored, and larger Scatter on the ground is one low barricade on the side facing the middle.
 - Illusion and Siege are printed on Mantic's red board. The generator shows every map on the blue one.
+
+## v1.159 Halo dice roller
+Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `renderHfDice` in src/hf_dice.js (styles src/hf_dice.css, injected by build.py as `__HF_DICE_JS__` / `__HF_DICE_CSS__`, after hf_play.js because it reuses its functions). State `hfd`, saved in `ewp_hf_dice_v1`; log key `ewp_hf_dice_log_v1`, entries carry `arc` chips, `y: 1` marks a Command Dice symbol.
+- Menu: Shoot, Assault, Grenades, Command, Falls & Walls, Scatter, Recon, Setup, Any Test. Rules come from src/halo_rules.py (2024 rulebook). Modifiers add dice and never change the target number.
+- One dice engine: `fpRollSet(S, roll)` in hf_play.js. The Play AI passes nothing (seeded `fpRoll`), the roller passes `d` (crypto). Headshots, re-rolls and target numbers are therefore the same in both.
+- Shoot: `hfdShot` mirrors `fpShotSpec`, Assault: `hfdFight` mirrors `fpFightSpec`, wounds: `hfdWounds` mirrors `fpDamage`. Change both when a rule changes.
+- Model pickers use `fpProfile`, so they read hf_stats.json and any stats typed in the Play AI setup. A hint shows when the numbers are estimates. The target `hfd.tg` is shared by Shoot, Assault and Falls. Area weapons and the three grenade Items are listed only under Grenades.
+- Command: 2 + Tactician of the open Fireteam (or a set total), tap to re-roll up to Tactician, tap to spend, Next Round keeps up to Tactician unspent dice and rolls that many fewer.
+- 3D: `play3D("sk", {theme: "hf", names, again, build})`, the one-roll-at-a-time view of the Play AI. New optional `names` replaces the You/AI labels, `again` shows Roll Again. Faces are looked up in `hfdBuild`, because `R3.geo` does not exist before the first 3D roll. A single roll has an empty `res` so the big result box does not cover the bar.
+- Command Dice symbols: `PC_HFS` paths in play_core.js, own simplified drawings of the six symbols on rulebook p. 15 (helmet, d8, arrow with 1, burst, crossed swords, device). `pcHfSym` gives SVG, `pcHfPaint` paints the 3D face. `FP_FACE[x][0]` in hf_play.js is now that SVG, so never put it in an attribute or through `esc`.
+- Guesses: one of each symbol per Command Die (the rulebook does not list the faces; same as the Play AI). Weight of Fire re-rolls only misses, and not extra dice from Headshots. Guarded (no Headshots) is a card keyword, not in the rulebook. Energy Shield Barrier has no field of its own: add it to the target's shields.

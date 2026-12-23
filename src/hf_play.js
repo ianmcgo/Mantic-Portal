@@ -9,7 +9,7 @@ const FP_SCN_TXT = {1: "Every model that dies gives the other side a kill, whate
   4: "Three objectives worth 1 to 4 VP. Each Round you score every one where you stand and the enemy does not. Reach double the total on the board, or have the most after 6 Rounds.",
   5: "Carry or throw Power Seeds to your Power Seed Station. A carrier cannot shoot or Sprint. First to 5 Seeds there, or most after 8 Rounds."
 };
-const FP_FACE = {M: ["+1", "+1 Model"], D: ["◆", "Dice Symbol"], A: ["▲", "Advance"], S: ["⌖", "Shoot"], F: ["⚔", "Assault"], O: ["★", "Special Order"]};
+const FP_FACE = {M: [pcHfSym("M"), "+1 Model"], D: [pcHfSym("D"), "Dice Symbol"], A: [pcHfSym("A"), "Advance"], S: [pcHfSym("S"), "Shoot"], F: [pcHfSym("F"), "Assault"], O: [pcHfSym("O"), "Special Order"]};
 const FP_CF = ["M", "D", "A", "S", "F", "O"];
 const FP_UPDATES = [
   ["v1.143", "First full game: Slayer with Command Dice, every keyword of the 2024 rulebook, levels, barricades and respawns against a basic AI"],
@@ -21,7 +21,8 @@ const FP_UPDATES = [
   ["v1.153", "Measure button in the top bar: tap two cubes or models to see the Range between them in cubes, counted as the rulebook does, with height"],
   ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole arena button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
   ["v1.156", "Model pictures at the sides, as in Epic Warpath: in both Fireteam lists, and left and right of the dice with the attacker on the left and its target on the right"],
-  ["v1.159", "Terrain can now be your own map from the Map Generator (Halo: Flashpoint home page)"]
+  ["v1.159", "Command Dice now carry the six symbols from the rulebook, on the 3D dice, the buttons and the Legend"],
+  ["v1.161", "Terrain can now be your own map from the Map Generator (Halo: Flashpoint home page)"]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -417,14 +418,14 @@ function fpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(FP_LS) 
 
 const fpD8 = (v, side, ok) => ({kind: "d8", face: R3.geo.d8vals ? R3.geo.d8vals.indexOf(v) : v - 1, v, hit: !!ok, dim: !ok, col: SK_DCOL[side]});
 function fpQ(lab, mk, o) { if (!FP.fast) FP.rq.push({lab, mk, ...(o || {})}); }
-function fpRollSet(S) {
+function fpRollSet(S, roll = fpRoll) {
   const need = S.need, hs = S.hs || 8, base = [], re = [], heads = [];
-  for (let i = 0; i < S.n; i++) base.push(fpRoll(8));
+  for (let i = 0; i < S.n; i++) base.push(roll(8));
   const keep = base.filter(v => v >= need);
   const m = Math.min(S.rr || 0, base.length - keep.length);
-  for (let i = 0; i < m; i++) re.push(fpRoll(8));
+  for (let i = 0; i < m; i++) re.push(roll(8));
   let pool = keep.concat(re), s = pool.filter(v => v >= need).length, x = pool.filter(v => v >= Math.max(hs, need)).length;
-  while (x > 0 && heads.length < 40) { const L = []; for (let i = 0; i < x; i++) L.push(fpRoll(8)); heads.push(...L); s += L.filter(v => v >= need).length; x = L.filter(v => v >= Math.max(hs, need)).length; }
+  while (x > 0 && heads.length < 40) { const L = []; for (let i = 0; i < x; i++) L.push(roll(8)); heads.push(...L); s += L.filter(v => v >= need).length; x = L.filter(v => v >= Math.max(hs, need)).length; }
   return {base, re, heads, s, need};
 }
 function fpTest(lab, A, as, D, ds, dl, pr) {
@@ -486,7 +487,7 @@ function* fpAddDice(side, q, at, ai) {
   const n = fpDn(side, "D");
   if (!n) return 0;
   const opts = [];
-  for (let i = 0; i <= n; i++) opts.push({t: i ? `◆ +${i} ${i === 1 ? "die" : "dice"}` : "No extra dice", v: i, cls: i ? "" : "primary"});
+  for (let i = 0; i <= n; i++) opts.push({t: i ? `${FP_FACE.D[0]} +${i} ${i === 1 ? "die" : "dice"}` : "No extra dice", v: i, cls: i ? "" : "primary"});
   const v = yield {k: "ask", side, q, opts, at, ai: () => ai(n)};
   if (v) { fpSpend(side, "D", v); fpLog(`${side ? "The AI adds" : "You add"} ${v} ${v === 1 ? "die" : "dice"} from Command Dice.`, side); }
   return v;
@@ -711,7 +712,7 @@ function* fpShoot(u, w, t, mode, o) {
   if (!o.snap && g.moved !== t.id) yield* fpEvade(t);
   yield* fpAfterShot(u, w, t, tc, o);
   if (!o.snap && !S.bl && fpHas(u, "Support") && fpOn(t) && fpDie(u.side, "O") && fpOrder(u.side) === "acq" && g.units.some(v => v.side === u.side && v !== u && fpHas(v, "Support") && !v.done)) {
-    const v = yield {k: "ask", side: u.side, at: u.c, q: `Target Acquired: spend ★ so your Support models get +1 die against ${fpNm(t)} this Round?`, opts: [{t: "★ Mark it", v: 1, cls: "primary"}, {t: "No", v: 0}], ai: 1};
+    const v = yield {k: "ask", side: u.side, at: u.c, q: `Target Acquired: spend a Special Order die so your Support models get +1 die against ${fpNm(t)} this Round?`, opts: [{t: `${FP_FACE.O[0]} Mark it`, v: 1, cls: "primary"}, {t: "No", v: 0}], ai: 1};
     if (v) { fpSpend(u.side, "O"); g.mark = {t: t.id, r: g.round}; g.act && (g.act.so = true); fpLog(`Target Acquired: ${fpNm(t)} is marked.`, u.side); }
   }
 }
@@ -789,7 +790,7 @@ function* fpMove(u, path, kind) {
     const G = fpSnapGuns(t);
     if (F.length === 1 && !t.pin && G.length && fpDie(t.side, "O") && fpOrder(t.side) === "snap" && t.race === "spartan") {
       const best = G.map(w => ({w, S: fpShotSpec(t, w, u, "n", {snap: 1})})).map(q => ({...q, r: fpOutcome(u, fpDiff(q.S.A, q.S.D), q.w)})).sort((p, q) => q.r.kill + q.r.wd * 0.2 - p.r.kill - p.r.wd * 0.2);
-      const v = yield {k: "ask", side: t.side, at: t.c, q: `Snap Shot: ${fpNm(u)} charges ${fpNm(t)}. Spend ★ to shoot first?`, opts: best.map((q, i) => ({t: `★ ${esc(q.w.n)} <small>${q.S.A.n} dice, ${fpPct(q.r.kill)} kill</small>`, v: i, cls: i ? "" : "primary"})).concat([{t: "No", v: -1}]), ai: () => best[0].r.kill > 0.04 || best[0].r.wd > 0.3 || best[0].w.K.knock ? 0 : -1};
+      const v = yield {k: "ask", side: t.side, at: t.c, q: `Snap Shot: ${fpNm(u)} charges ${fpNm(t)}. Spend a Special Order die to shoot first?`, opts: best.map((q, i) => ({t: `${FP_FACE.O[0]} ${esc(q.w.n)} <small>${q.S.A.n} dice, ${fpPct(q.r.kill)} kill</small>`, v: i, cls: i ? "" : "primary"})).concat([{t: "No", v: -1}]), ai: () => best[0].r.kill > 0.04 || best[0].r.wd > 0.3 || best[0].w.K.knock ? 0 : -1};
       if (v >= 0) {
         fpSpend(t.side, "O");
         fpLog(`Snap Shot by ${fpNm(t)}.`, t.side);
@@ -809,7 +810,7 @@ function fpOrder(s) {
   if (L.some(u => fpHas(u, "Support"))) return "acq";
   return "";
 }
-const FP_ORD = {snap: ["Snap Shot", "When an enemy charges a Spartan that is alone against it, the Spartan shoots first."], hand: ["Hand of Atriox", "Jega, Hyperius or Tovarus marks an enemy at the start of its activation and re-rolls up to 2 dice against it. If the enemy survives you lose 1 point."], nade: ["Unggoy Plasma Grenade Assault!", "An Unggoy in a cube with an enemy attacks on 4+ with AP2, Smash and Lethal (1). Everyone in the cube is thrown and Pinned, and the Unggoy takes 2 wounds."], acq: ["Target Acquired", "After a Support model shoots, your Support models get +1 die to shoot the same enemy this Round."], "": ["No published order", "Mantic has not published this Fireteam's Special Order outside its cards, so ★ results do nothing here."]};
+const FP_ORD = {snap: ["Snap Shot", "When an enemy charges a Spartan that is alone against it, the Spartan shoots first."], hand: ["Hand of Atriox", "Jega, Hyperius or Tovarus marks an enemy at the start of its activation and re-rolls up to 2 dice against it. If the enemy survives you lose 1 point."], nade: ["Unggoy Plasma Grenade Assault!", "An Unggoy in a cube with an enemy attacks on 4+ with AP2, Smash and Lethal (1). Everyone in the cube is thrown and Pinned, and the Unggoy takes 2 wounds."], acq: ["Target Acquired", "After a Support model shoots, your Support models get +1 die to shoot the same enemy this Round."], "": ["No published order", "Mantic has not published this Fireteam's Special Order outside its cards, so Special Order results do nothing here."]};
 
 const FP_MV = ["adv", "sprint", "fadv", "grap"], FP_PT = ["shroud", "throw"];
 const FP_IT = {
@@ -1940,26 +1941,26 @@ function fpFloatSpec() {
     const L = fpShots(u), free = !K.shoot && !K.lshoot, n = fpDn(0, "D");
     if (!FP.tgt) return {...at, h: fpWhy(L.length ? `${free ? "Free Shoot: " : ""}Tap a ringed enemy. The number is the chance to hit.` : "No enemy is in range and in sight.") + fpBtn("mx", "✕ Back")};
     const t = fpUnit(FP.tgt), tp = FP.sl.get(t.id), Q = L.filter(q => q.t === t.id);
-    const am = fpItem(u, "ammo") && Q.some(q => !q.area && q.m !== "blaze" && !q.w.K.lunge), add = (n ? fpBtn("add", `◆ Extra dice: ${FP.add} of ${n}`, "", FP.add ? "on" : "") : "") + (am ? fpBtn("ammo", `${FP.ammo ? "☑" : "☐"} Explosive Ammo: +1 die, Lethal`, "", FP.ammo ? "on" : "") : "");
-    return {x: tp[0], y: tp[1], r: tp[2] + 1.6, col: 1, h: fpWhy(`${esc(fpNm(u))} at ${esc(fpNm(t))}, range ${fpRange(u.c, t.c)}${fpLos(u.c, t.c) === 2 ? ", Clear Shot" : fpSee(u.c, t.c) ? ", partly hidden" : ", out of sight"}`) + Q.map(q => { const r = fpShotVal(u, q, {add: q.area ? 0 : FP.add, ammo: am && FP.ammo && !q.area && q.m !== "blaze" && !q.w.K.lunge ? 1 : 0}); return fpBtn("fire", `${q.m === "blaze" ? "🔥 Blaze Away" : `⌖ ${esc(q.w.n)}`}${q.m === "long" && q.w.K.scope ? " (scoped, long)" : q.m === "long" ? " (long)" : ""}${q.free ? " · free" : ""} <small>${q.area ? `${q.w.K.uses ? `${q.w.K.uses - q.w.used} left, ` : ""}area` : `${r.n} dice, ${r.need}+`} · ${q.m === "blaze" ? `${fpPct(r.any)} pin` : `${fpPct(r.any)} hit, ${fpPct(r.kill)} kill`}</small>`, ` data-w="${q.wi}" data-m="${q.m}" data-free="${q.free ? 1 : 0}"`); }).join("") + add + fpBtn("mt", "✕ Other target")};
+    const am = fpItem(u, "ammo") && Q.some(q => !q.area && q.m !== "blaze" && !q.w.K.lunge), add = (n ? fpBtn("add", `${FP_FACE.D[0]} Extra dice: ${FP.add} of ${n}`, "", FP.add ? "on" : "") : "") + (am ? fpBtn("ammo", `${FP.ammo ? "☑" : "☐"} Explosive Ammo: +1 die, Lethal`, "", FP.ammo ? "on" : "") : "");
+    return {x: tp[0], y: tp[1], r: tp[2] + 1.6, col: 1, h: fpWhy(`${esc(fpNm(u))} at ${esc(fpNm(t))}, range ${fpRange(u.c, t.c)}${fpLos(u.c, t.c) === 2 ? ", Clear Shot" : fpSee(u.c, t.c) ? ", partly hidden" : ", out of sight"}`) + Q.map(q => { const r = fpShotVal(u, q, {add: q.area ? 0 : FP.add, ammo: am && FP.ammo && !q.area && q.m !== "blaze" && !q.w.K.lunge ? 1 : 0}); return fpBtn("fire", `${q.m === "blaze" ? "🔥 Blaze Away" : `${FP_FACE.S[0]} ${esc(q.w.n)}`}${q.m === "long" && q.w.K.scope ? " (scoped, long)" : q.m === "long" ? " (long)" : ""}${q.free ? " · free" : ""} <small>${q.area ? `${q.w.K.uses ? `${q.w.K.uses - q.w.used} left, ` : ""}area` : `${r.n} dice, ${r.need}+`} · ${q.m === "blaze" ? `${fpPct(r.any)} pin` : `${fpPct(r.any)} hit, ${fpPct(r.kill)} kill`}</small>`, ` data-w="${q.wi}" data-m="${q.m}" data-free="${q.free ? 1 : 0}"`); }).join("") + add + fpBtn("mt", "✕ Other target")};
   }
   if (FP.mode === "aslt" || FP.mode === "faslt" || FP.mode === "nade" || FP.mode === "medic" || FP.mode === "hand") {
     const L = FP.mode === "medic" ? fpAt(u.c, 0).filter(v => v !== u && v.wd) : FP.mode === "hand" ? fpFoes(u) : fpFoeAt(u, u.c), n = fpDn(0, "D");
-    return {...at, col: 1, h: (FP.mode === "aslt" || FP.mode === "faslt" ? L.map(t => fpCC(u).map(w => { const S = fpFightSpec(u, t, w, {add: FP.add}), r = fpOutcome(t, fpDiff(S.A, S.D), w); return fpBtn("agot", `⚔ ${esc(fpNm(t))} with ${esc(w.n)} <small>${S.A.n} dice, ${S.A.need}+ · ${fpPct(r.any)} hit, ${fpPct(r.kill)} kill</small>`, ` data-t="${t.id}" data-w="${fpWs(u).indexOf(w)}"`); }).join("")).join("") + (n ? fpBtn("add", `◆ Extra dice: ${FP.add} of ${n}`, "", FP.add ? "on" : "") : "") : L.map(t => fpBtn("agot", `${FP.mode === "medic" ? "✚" : "★"} ${esc(fpNm(t))}`, ` data-t="${t.id}"`)).join("")) + fpBtn("mx", "✕ Back")};
+    return {...at, col: 1, h: (FP.mode === "aslt" || FP.mode === "faslt" ? L.map(t => fpCC(u).map(w => { const S = fpFightSpec(u, t, w, {add: FP.add}), r = fpOutcome(t, fpDiff(S.A, S.D), w); return fpBtn("agot", `⚔ ${esc(fpNm(t))} with ${esc(w.n)} <small>${S.A.n} dice, ${S.A.need}+ · ${fpPct(r.any)} hit, ${fpPct(r.kill)} kill</small>`, ` data-t="${t.id}" data-w="${fpWs(u).indexOf(w)}"`); }).join("")).join("") + (n ? fpBtn("add", `${FP_FACE.D[0]} Extra dice: ${FP.add} of ${n}`, "", FP.add ? "on" : "") : "") : L.map(t => fpBtn("agot", `${FP.mode === "medic" ? "✚" : FP_FACE.O[0]} ${esc(fpNm(t))}`, ` data-t="${t.id}"`)).join("")) + fpBtn("mx", "✕ Back")};
   }
   const b = [], sh = fpOn(u) ? fpShots(u, {can: K}) : [], paid = sh.some(q => !q.free);
   if (K.stand) b.push(fpBtn("do", "⬆ Stand Up", ` data-c="stand"`, "primary"));
-  if (K.adv) b.push(fpBtn("mode", fpOn(u) ? `▲ Advance ${fpSp(u)[0]}` : "↩ Respawn onto the arena", ` data-m="adv"`, fpOn(u) ? "" : "primary"));
+  if (K.adv) b.push(fpBtn("mode", fpOn(u) ? `${FP_FACE.A[0]} Advance ${fpSp(u)[0]}` : "↩ Respawn onto the arena", ` data-m="adv"`, fpOn(u) ? "" : "primary"));
   if (K.sprint) b.push(fpBtn("mode", `⏩ Sprint ${fpSp(u)[1]} <small>long</small>`, ` data-m="sprint"`));
-  if (K.shoot || (K.lshoot && paid)) b.push(fpBtn("mode", `⌖ ${g.act && g.act.ft ? "Fast Transition shot" : "Shoot"}`, ` data-m="shoot"${paid ? "" : " disabled title=\"No enemy in range and in sight\""}`));
+  if (K.shoot || (K.lshoot && paid)) b.push(fpBtn("mode", `${FP_FACE.S[0]} ${g.act && g.act.ft ? "Fast Transition shot" : "Shoot"}`, ` data-m="shoot"${paid ? "" : " disabled title=\"No enemy in range and in sight\""}`));
   if (K.aslt) b.push(fpBtn("mode", "⚔ Assault <small>long</small>", ` data-m="aslt"`));
   if (K.crouch) b.push(fpBtn("do", "⌄ Crouch", ` data-c="crouch"`));
   if (K.medic) b.push(fpBtn("mode", "✚ Heal", ` data-m="medic"`));
-  if (K.fadv) b.push(fpBtn("mode", "▲ Free Advance", ` data-m="fadv"`, "fp-free"));
-  if (K.fshoot && sh.length && !paid) b.push(fpBtn("mode", "⌖ Free Shoot", ` data-m="shoot"`, "fp-free"));
+  if (K.fadv) b.push(fpBtn("mode", `${FP_FACE.A[0]} Free Advance`, ` data-m="fadv"`, "fp-free"));
+  if (K.fshoot && sh.length && !paid) b.push(fpBtn("mode", `${FP_FACE.S[0]} Free Shoot`, ` data-m="shoot"`, "fp-free"));
   if (K.faslt) b.push(fpBtn("mode", "⚔ Free Assault", ` data-m="faslt"`, "fp-free"));
-  if (K.nade) b.push(fpBtn("mode", "★ Grenade Assault", ` data-m="nade"`, "fp-free"));
-  if (K.hand) b.push(fpBtn("mode", "★ Hand of Atriox", ` data-m="hand"`, "fp-free"));
+  if (K.nade) b.push(fpBtn("mode", `${FP_FACE.O[0]} Grenade Assault`, ` data-m="nade"`, "fp-free"));
+  if (K.hand) b.push(fpBtn("mode", `${FP_FACE.O[0]} Hand of Atriox`, ` data-m="hand"`, "fp-free"));
   if (u.carry && u.carry.seed) { if (K.thr) b.push(fpBtn("mode", "⬢ Throw Power Seed", ` data-m="throw"`)); b.push(fpBtn("do", "⤓ Put down", ` data-c="put"`)); }
   if (!u.carry || !u.carry.ball) fpFreeItems(u).forEach(i => b.push(i === "back" ? fpBtn("use", `↩ Translocate to ${fpGrid(g.act.qt)}`, ` data-k="back"`, "fp-free") : fpBtn("use", `${FP_IT[i][0]} ${FP_IT[i][1]}`, ` data-k="${i}" title="${esc(FP_IT[i][2])}"`, "fp-free")));
   if (g.act) (u.pk || []).forEach((q, i) => b.push(fpBtn("drop", `⤓ Drop ${esc(q.n)}`, ` data-i="${i}"`)));
@@ -2031,7 +2032,7 @@ function fpSetupHtml() {
   const opt = id => { const o = l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(hfFacName(l.faction))} · ${fpSize(l)}</option>`, mine = ls.filter(l => !String(l.id).startsWith("pre-")); return (mine.length ? `<optgroup label="Your Fireteams">${mine.map(o).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${FP_PRE.map(o).join("")}</optgroup>`; };
   const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), a = fpFlags(pl), b = fpFlags(ol), nk = [...new Set(a.nk.concat(b.nk))], est = [...new Set(a.est.concat(b.est))], scn = FP_SCN[S.scn] || S.scn === "r" ? S.scn : 1;
   const notes = `${nk.length ? `<p class="sk-warnline">Not used in Play AI, because Mantic has not published the text: ${esc(nk.join(", "))}.</p>` : ""}
-    ${[pl, ol].some(l => fpOrder0(l) === "") ? `<p class="sk-warnline">No Special Order is published for ${esc([...new Set([pl, ol].filter(l => fpOrder0(l) === "").map(l => l.name))].join(" and "))}, so its ★ dice do nothing.</p>` : ""}
+    ${[pl, ol].some(l => fpOrder0(l) === "") ? `<p class="sk-warnline">No Special Order is published for ${esc([...new Set([pl, ol].filter(l => fpOrder0(l) === "").map(l => l.name))].join(" and "))}, so its Special Order dice do nothing.</p>` : ""}
     ${est.length ? `<p class="sk-warnline">Estimated numbers: ${esc(est.join(", "))}. Mantic keeps most stat cards behind a sign-in, so these are my best guess. You can type in the real ones with the Stat cards button.</p>` : ""}`.trim();
   const pics = l => l.units.map(e => (fpProfile(l.faction, e) || {}).img), inf = l => `${esc(hfFacName(l.faction))} · ${l.units.map(e => esc((fpProfile(l.faction, e) || {b: {name: ""}}).b.name)).filter(Boolean).join(", ")}`;
   return `<div class="sk-setup">${pcHero("Halo: Flashpoint", "Play against the AI", "Drop your Fireteam into the arena against the AI. This follows the 2024 rulebook in this app, not version 1.5.")}

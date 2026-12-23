@@ -342,7 +342,7 @@ function hmPrint() {
   const L = m.pc.map((p, i) => ({p, i})).sort((a, b) => a.p.z - b.p.z), F = `font-family="Arial,sans-serif" text-anchor="middle"`;
   const shp = L.map(({p, i}) => {
     const P = HM_P[p.k], x = p.x * 100, y = p.y * 100, W = P.t === "L" ? (p.r % 2 ? 100 : 200) : 100, H = P.t === "L" ? (p.r % 2 ? 200 : 100) : 100;
-    if (P.wall) return hmWallSides(p.r).map(s => { const q = {l: [7, 3, 7, 97], r: [93, 3, 93, 97], t: [3, 7, 97, 7], b: [3, 93, 97, 93]}[s]; return `<line x1="${x + q[0]}" y1="${y + q[1]}" x2="${x + q[2]}" y2="${y + q[3]}" stroke="#222" stroke-width="10"/>`; }).join("") + `<text x="${x + 50}" y="${y + 40}" font-size="24" ${F}>${i + 1}</text>`;
+    if (P.wall) return hmWallSides(p.r).map(s => { const q = {l: [7, 3, 7, 97], r: [93, 3, 93, 97], t: [3, 7, 97, 7], b: [3, 93, 97, 93]}[s]; return `<line x1="${x + q[0]}" y1="${y + q[1]}" x2="${x + q[2]}" y2="${y + q[3]}" stroke="#222" stroke-width="10"/>`; }).join("") + `<text x="${x + [p.z ? 58 : 24, 76, 76, 24][p.r % 4]}" y="${y + (p.r % 4 < 2 ? 36 : 84)}" font-size="22" ${F}>${i + 1}</text>`;
     if (P.t === "T") return `<circle cx="${x + 50}" cy="${y + 50}" r="21" fill="#fff" stroke="#222" stroke-width="3"/><text x="${x + 50}" y="${y + 58}" font-size="24" ${F}>${i + 1}</text>`;
     const d = p.z ? 14 : 4;
     return `<rect x="${x + d}" y="${y + d}" width="${W - 2 * d}" height="${H - 2 * d}" fill="${P.t === "L" ? "#bbb" : "#ddd"}" stroke="#222" stroke-width="5"/><text x="${x + 26}" y="${y + 38}" font-size="24" font-weight="700" ${F}>${i + 1}</text>`;
