@@ -7,7 +7,8 @@
    "Armada",
    "Kings of War",
    "Kings of War: Champions",
-   "Kings of War: Vanguard"
+   "Kings of War: Vanguard",
+   "Dungeon Saga"
   ],
   "home": {
    "tag": "A wiki for the world of Pannithor",
@@ -16,7 +17,8 @@
     "Armada": "Naval battles: rules, fleets, expansions and maps",
     "Kings of War": "Mass battles: editions, books and story",
     "Kings of War: Champions": "Small hero-led battles and their Champions",
-    "Kings of War: Vanguard": "Fantasy skirmish warbands"
+    "Kings of War: Vanguard": "Fantasy skirmish warbands",
+    "Dungeon Saga": "Dungeon crawls: the Heroes of Dolgarth against Mortibris"
    },
    "facLabel": "Factions",
    "other": "Lore here is summarised from Mantic's own Armada and Kings of War pages, blog posts and rulebooks."
@@ -83,7 +85,7 @@
    "kind": "faction",
    "ew": null,
    "dz": null,
-   "text": "Basilea is the greatest human nation of Pannithor and is often said to have the best human navy afloat. Its warships carry bright white sails and carved golden prows that announce the fleet's devotion to the Shining Ones.\n\n## The fleet\n\nA Basilean fleet is built around huge ships of the line backed by smaller specialist vessels. Like every human navy it relies on sail, and its captains are masters of bringing a ship alongside an enemy, or across its bow, so the gun decks can fire broadside after broadside. Basilea is credited with inventing the tactic of breaking the enemy's line, and built the Dictator class of warship for exactly that.\n\nReligion runs through the navy. The largest ships are floating temples, every crew sails with priests who bless the shot as it is loaded, and Elohi fly above the fleet singing hymns that stir the faithful and frighten the wicked. Famous ships bear names such as Wrath of Domivar, Kolosu's Glory and Hegemon's Fury. To a Basilean admiral, beating a faithless enemy is not enough; it must be wiped out.\n\n## In Armada\n\nBasilean ships repair damage faster than most. The usual plan is to close quickly, fire point blank broadsides, then patch up while turning for another pass, and only board when the crew clearly outnumbers the enemy. The Basileans were one of the four launch fleets and half of the two-player starter set, facing the orcs.\n\n## Armada rulebook lore\n\nBasilea has perhaps the finest navy of men. Its ships are brilliant white with golden prows dedicated to the Shining Ones; priests bless every cannonball, and the biggest ships are floating temples. Famous names include Wrath of Domivar, Kolosu's Glory and Hegemon's Fury. Basilean sailors excel at bringing their broadsides alongside or across an enemy's bow, and Basilea invented the tactic of breaking the enemy line. The navy was shaped by a disaster: during the failed purge of Tragar an Abyssal Dwarf fleet sank or took almost all the troop ships on the Low Sea of Suan, and only the first ships of the line, forerunners of the Abbess class, saved some 300 men. Since then Basilean shipwrights have thickened their hulls and added guns to match dwarf ironclads. The fleet is led by High Admiral Orman Akaon.\n\n## Kings of War lore\n\nIn Kings of War, Basilea is one of the great human powers of Pannithor, an army of disciplined infantry, Paladins, angelic Elohi and Phoenixes. Its faith is now divided: the Shining Ones no longer speak with one voice, some calling for an end to the war against evil and others for greater zeal, and Paladin orders, the Sisterhood and the clergy do not always agree. Fracture gave it a new army list with the Holy Lance spell and prayers such as Borne by Angels. It held Samarik against the Abyss in 2026. Its Champion is Alanis Sallustis.\n\n## World of Pannithor lore\n\n### From Primovantor to Basilea\n\nPrimovantor was a republic of many nations under an elected senate and a High Consul, and treated conquered and willing citizens alike. Winter's war and the flood destroyed it. Only its eastern part survived, with the twin mountain cities of Primantor and the Golden Horn, and men were left to face orcs, demons and steppe raiders alone.\n\nAt last the army of Bolisean was surrounded by orcs in the rain and his sword was broken. He begged the Shining Ones for help and swore his people to them. Domivar's spirit had him repeat the oath in blood, the rain stopped, and thousands of Elohi stood on the field. Bolisean became the first Hegemon.\n\n### Basilea today\n\nAbout nine hundred years on, Basilea is the richest and largest human realm, and the proudest. The Hegemon is both king and high priest. It is also rigid: free thought is punished, blood feuds are common, and panics about agents of the Wicked Ones end in mass drownings. Orcs press from the north and relations with the dwarfs to the east have never been worse. Since the Brotherhood fell, its border forts are held by the Order of the Brothermark.\n\n### The army\n\nLegions of men-at-arms are joined by paladin chapters, sisterhood convents, war wizards and, in the worst of times, the ogre Palace Guard and the Elohi. No other land has so many colleges of magic.\n\n## Vanguard warband\n\nIn a world full of evil, golden Basilea is a beacon for mankind. Its holy crusaders march out to hunt the servants of the Abyss. The Sisterhood and the scholar-warriors of the Paladins keep the faith strong, with loyal Men-at-Arms and huge Ogre Palace Guard at their side.\n\nIn Vanguard the warband can call on Abbess, Crossbowman, Dictator, Gur Panther, Man-at-arms, Ogre Palace Guard, Paladin Chaplain, Paladin Defender, Sergeant, Sisterhood, Sisterhood Scout, Veteran Sergeant, Veteran Sister and War-Wizard.\n\nIt has its own ways of fighting: Iron Resolve. Its spellcasters may learn Blessed Light and Divine Flame.\n\n[[vanguard]]\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Hegemon's Fury** (Extra Large): 105 pts, limit 1\n- **Dictator** (Extra Large): 90 pts\n- **Basilean Abbess** (Large): 62 pts\n- **Basilean Elohi** (Medium): 30 pts\n\n### Support Ships\n\n- **Gur Panther** (Medium): 12 pts\n- **Gunbrig** (Small): 16 pts\n- **Basilean Sloop Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Sky Altar** (Tiny): 17 pts\n- **Basilean Phoenix** (Tiny): 15 pts\n\n### Captains\n\n- **Jaymes Ellias**: +6 pts\n- **Katrina von Specctra**: +8 pts\n\n### Fleet upgrades\n\n- **Aegis Shield**: +3 pts\n- **Blessed Hull**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Halo of Light, Helping Hand, Iron Resolve, Well Drilled. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "Basilea is the greatest human nation of Pannithor and is often said to have the best human navy afloat. Its warships carry bright white sails and carved golden prows that announce the fleet's devotion to the Shining Ones.\n\n## The fleet\n\nA Basilean fleet is built around huge ships of the line backed by smaller specialist vessels. Like every human navy it relies on sail, and its captains are masters of bringing a ship alongside an enemy, or across its bow, so the gun decks can fire broadside after broadside. Basilea is credited with inventing the tactic of breaking the enemy's line, and built the Dictator class of warship for exactly that.\n\nReligion runs through the navy. The largest ships are floating temples, every crew sails with priests who bless the shot as it is loaded, and Elohi fly above the fleet singing hymns that stir the faithful and frighten the wicked. Famous ships bear names such as Wrath of Domivar, Kolosu's Glory and Hegemon's Fury. To a Basilean admiral, beating a faithless enemy is not enough; it must be wiped out.\n\n## In Armada\n\nBasilean ships repair damage faster than most. The usual plan is to close quickly, fire point blank broadsides, then patch up while turning for another pass, and only board when the crew clearly outnumbers the enemy. The Basileans were one of the four launch fleets and half of the two-player starter set, facing the orcs.\n\n## Armada rulebook lore\n\nBasilea has perhaps the finest navy of men. Its ships are brilliant white with golden prows dedicated to the Shining Ones; priests bless every cannonball, and the biggest ships are floating temples. Famous names include Wrath of Domivar, Kolosu's Glory and Hegemon's Fury. Basilean sailors excel at bringing their broadsides alongside or across an enemy's bow, and Basilea invented the tactic of breaking the enemy line. The navy was shaped by a disaster: during the failed purge of Tragar an Abyssal Dwarf fleet sank or took almost all the troop ships on the Low Sea of Suan, and only the first ships of the line, forerunners of the Abbess class, saved some 300 men. Since then Basilean shipwrights have thickened their hulls and added guns to match dwarf ironclads. The fleet is led by High Admiral Orman Akaon.\n\n## Kings of War lore\n\nIn Kings of War, Basilea is one of the great human powers of Pannithor, an army of disciplined infantry, Paladins, angelic Elohi and Phoenixes. Its faith is now divided: the Shining Ones no longer speak with one voice, some calling for an end to the war against evil and others for greater zeal, and Paladin orders, the Sisterhood and the clergy do not always agree. Fracture gave it a new army list with the Holy Lance spell and prayers such as Borne by Angels. It held Samarik against the Abyss in 2026. Its Champion is Alanis Sallustis.\n\n## World of Pannithor lore\n\n### From Primovantor to Basilea\n\nPrimovantor was a republic of many nations under an elected senate and a High Consul, and treated conquered and willing citizens alike. Winter's war and the flood destroyed it. Only its eastern part survived, with the twin mountain cities of Primantor and the Golden Horn, and men were left to face orcs, demons and steppe raiders alone.\n\nAt last the army of Bolisean was surrounded by orcs in the rain and his sword was broken. He begged the Shining Ones for help and swore his people to them. Domivar's spirit had him repeat the oath in blood, the rain stopped, and thousands of Elohi stood on the field. Bolisean became the first Hegemon.\n\n### Basilea today\n\nAbout nine hundred years on, Basilea is the richest and largest human realm, and the proudest. The Hegemon is both king and high priest. It is also rigid: free thought is punished, blood feuds are common, and panics about agents of the Wicked Ones end in mass drownings. Orcs press from the north and relations with the dwarfs to the east have never been worse. Since the Brotherhood fell, its border forts are held by the Order of the Brothermark.\n\n### The army\n\nLegions of men-at-arms are joined by paladin chapters, sisterhood convents, war wizards and, in the worst of times, the ogre Palace Guard and the Elohi. No other land has so many colleges of magic.\n\n## Vanguard warband\n\nIn a world full of evil, golden Basilea is a beacon for mankind. Its holy crusaders march out to hunt the servants of the Abyss. The Sisterhood and the scholar-warriors of the Paladins keep the faith strong, with loyal Men-at-Arms and huge Ogre Palace Guard at their side.\n\nIn Vanguard the warband can call on Abbess, Crossbowman, Dictator, Gur Panther, Man-at-arms, Ogre Palace Guard, Paladin Chaplain, Paladin Defender, Sergeant, Sisterhood, Sisterhood Scout, Veteran Sergeant, Veteran Sister and War-Wizard.\n\nIt has its own ways of fighting: Iron Resolve. Its spellcasters may learn Blessed Light and Divine Flame.\n\n[[vanguard]]\n\n## Dungeon Saga\n\nCenturies ago priests of Basilea set up the Arcane Pillars in Dolgarth. When Mortibris attacked them, Ibrahim and Venetia went to save them with two Guards of the Hegemon.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Hegemon's Fury** (Extra Large): 105 pts, limit 1\n- **Dictator** (Extra Large): 90 pts\n- **Basilean Abbess** (Large): 62 pts\n- **Basilean Elohi** (Medium): 30 pts\n\n### Support Ships\n\n- **Gur Panther** (Medium): 12 pts\n- **Gunbrig** (Small): 16 pts\n- **Basilean Sloop Squadron** (Tiny squadron): 6 pts\n\n### Fliers\n\n- **Sky Altar** (Tiny): 17 pts\n- **Basilean Phoenix** (Tiny): 15 pts\n\n### Captains\n\n- **Jaymes Ellias**: +6 pts\n- **Katrina von Specctra**: +8 pts\n\n### Fleet upgrades\n\n- **Aegis Shield**: +3 pts\n- **Blessed Hull**: +2 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Halo of Light, Helping Hand, Iron Resolve, Well Drilled. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Basileans\"",
     "Mantic Games website, \"New To Armada – Two Player Set – Learn The Lore\"",
@@ -97,7 +99,9 @@
     "Mantic Games website, \"Kings of War Fracture Preview: Armies and Rules\"",
     "Mantic Games website, \"The Siege of Samarik: The Final Result\"",
     "Kings of War: The World of Pannithor (Mantic Games), pp. 31-43",
-    "Kings of War: Vanguard Warbands (Mantic Games)"
+    "Kings of War: Vanguard Warbands (Mantic Games)",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)",
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
    ],
    "tag": "Launch fleet",
    "aliases": [
@@ -758,13 +762,14 @@
    "kind": "person",
    "ew": null,
    "dz": null,
-   "text": "Ruler of the dwarf empire whose fleets were once the only true dwarf navy. The Free Dwarfs' growing sea power, and their treaties with Basilea, enrage him.\n\n## From the Armada rulebook\n\nGolloch's dwarfs drove orcs out of the foothills of Abkhazla. Golloch did not care that they took to piracy instead, as long as they kept away from his holds.\n\n## Armada rulebook lore\n\nGolloch besieged the Golden Horn but was driven off when the Basilean fleet cut his supply lines and shelled his army. When a dwarf Hunter found one of the Boons of the Gods, he secretly ordered his Warsmiths to find the rest.\n\n## World of Pannithor lore\n\nGolloch had a fair claim through his mother, Dorak the Instant, but never pressed it honestly. He bought the debts of poor clans, married his many foster-daughters into rich ones, strangled others with embargoes, and saw rivals suffer landslides and poisoned streams. When he renamed his hold Caeryn Golloch and declared himself High King it was too late to stop him. Every hold now owes him troops for an army that never disbands, and some young Ironclads have never known peace.",
+   "text": "Ruler of the dwarf empire whose fleets were once the only true dwarf navy. The Free Dwarfs' growing sea power, and their treaties with Basilea, enrage him.\n\n## From the Armada rulebook\n\nGolloch's dwarfs drove orcs out of the foothills of Abkhazla. Golloch did not care that they took to piracy instead, as long as they kept away from his holds.\n\n## Armada rulebook lore\n\nGolloch besieged the Golden Horn but was driven off when the Basilean fleet cut his supply lines and shelled his army. When a dwarf Hunter found one of the Boons of the Gods, he secretly ordered his Warsmiths to find the rest.\n\n## World of Pannithor lore\n\nGolloch had a fair claim through his mother, Dorak the Instant, but never pressed it honestly. He bought the debts of poor clans, married his many foster-daughters into rich ones, strangled others with embargoes, and saw rivals suffer landslides and poisoned streams. When he renamed his hold Caeryn Golloch and declared himself High King it was too late to stop him. Every hold now owes him troops for an army that never disbands, and some young Ironclads have never known peace.\n\n## Dungeon Saga\n\nGolloch called the council that sent four Heroes into Dolgarth. The dead must not walk in his ancestors' halls, he told them, and King Grund must not be woken. He thought little of the Hegemon's pride and less of what he called elf trinkets. His nephew Rordin was to make the sorcerer pay, and then his people would march to reclaim Dolgarth.",
    "src": [
     "Mantic Games website, \"Armada Fleet Focus: Dwarfs\"",
     "Armada rulebook (Mantic Games), p. 3",
     "Armada rulebook (Mantic Games), p. 66",
     "Armada rulebook (Mantic Games), pp. 68-69",
-    "Kings of War: The World of Pannithor (Mantic Games), pp. 55-57, 63-66"
+    "Kings of War: The World of Pannithor (Mantic Games), pp. 55-57, 63-66",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
    ],
    "tag": "",
    "aliases": [
@@ -2868,7 +2873,7 @@
     "Undead",
     "Undead fleet"
    ],
-   "text": "The undead are souls dragged back into dead bodies by necromancy. Nobody knows where the art began. Some mages say a Wicked One made it during the God War, others that it is older than the Celestians, though saying so earns hard looks.\n\nNecromancy pulls a soul out of the aether and forces it into an empty body, where it must watch everything the body does for the necromancer. Even when the body is destroyed, the soul often cannot go back to the aether and stays trapped in torment. Many questing paladins have made it their task to put such souls to rest.\n\n## Undead peoples\n\nOphidia is the only civilised land that allows necromancy openly. Vampires may have begun there, and some sages believe ghouls did too. The Ahmunite Empire destroyed itself with necromancy and now marches again as the Empire of Dust, its skeletal legions led by fading lords. Mhorgoth the Faceless, the greatest necromancer of all, has returned after two centuries in hiding, and armies of tormented souls rise at his command.\n\n## At sea\n\nGhost ships were once rare, but since Halpi's Rift opened the dead no longer rest easily, and whole ghost fleets now sail. The Empire of Dust has raised its ancient war-barges from the sea bed, rebuilt from the bones of the dead and crewed by tireless dead sailors.\n\n## In Armada\n\nMantic released an Undead fleet for Armada in 2025 through the Mantic Vault, as 3D print files rather than boxed models; Ronnie's mid-year update that summer said Vault ranges such as this fleet would also be sold printed to order from the Mantic store. In the Mantic Companion list builder the fleet has seven ships led by the unique Baron of Bones, two fliers (the Bone Dragon and the Ghost Swarm) and three captains of its own: a Vampire, a Necromancer and a Wight. Every Undead ship has the Unbreakable rule, and several are Bloated.\n\n## Armada rulebook lore\n\nThe rulebook's undead fleet is that of the necromancer Mhorgoth the Faceless: his hulk the Howling Dread, and the bone-hulks such as the Cold Pillager that raided the Low Sea of Suan until the Basileans destroyed them.\n\n## World of Pannithor lore\n\nThere are parts of Pannithor where no body should be buried without taking precautions. In the lands between the Successor Kingdoms, where Domivar spilled the blood of the Wicked Ones, people cut off the head and drive a stake of ironwood through the heart.\n\n### The art\n\nNecromancy pulls a soul from its rest and locks it in its own dead body, where it can only watch. If the body is destroyed the soul may never find its way back. The art is punished with death everywhere except in Ophidia, and there is still no shortage of students, because it promises a life without end. Most fail, go mad, or are lost in the cold darkness called the Utterdark.\n\nIt is mostly humans who try. The older peoples know better.\n\nIt is also difficult to hide, since every dead rat and dog nearby wakes up too.\n\n### The armies\n\nAn undead army is slow but never stops, and every battle makes it larger. Vampires march by day under storm clouds, or in coffins on carts. A clever general looks for one big battle, or sends an assassin after the necromancer. If the necromancer dies, the whole army falls down.\n\n### Names to fear\n\nBesides Mhorgoth and Lady Ilona there is Balor, a Dragon-King of old, who destroyed the elven realm of the Moonlit Glades and rides the undead dragon Gharamesh. Worjech the Tainted marches out of the north with dead northmen. And it is said that one of the liche-kings is back and is looking towards Basilea.\n\n## Vanguard warband\n\nThe dead find no peace while there are those willing to use them as puppets. Skeletons on foot and on horseback come on without a sound and without mercy, and even brave men turn pale. Worst of all, the newly fallen rise again to attack the friends they died beside.\n\nIn Vanguard the warband can call on Armoured Zombie Orc, Barrow Wight, Crypt Gouger, Ghost, Ghoul, Goreblight, Necromancer, Revenant, Skeletal Dog Pack, Skeleton, Skeleton Archer, Soul Reaver, Vampire Bat Swarm, Vampire Halfling, Werewolf, Wraith, Zombie and Zombie Troll.\n\nIt has its own ways of fighting: Surge, Deathless Bond and Back from the Grave. Its spellcasters may learn Curse of Ages and Ectoplasmic Blast.\n\n[[vanguard]]\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Baron of Bones** (Extra Large): 96 pts, limit 1\n- **Giant Wreck** (Extra Large): 90 pts\n- **Corpse Vessel** (Large): 64 pts\n- **Revenant Assault Ship** (Medium): 30 pts\n\n### Support Ships\n\n- **Zombie Ship** (Medium): 12 pts\n- **Ghoul Ship** (Small): 18 pts\n- **Giant Zombie Crab** (Tiny): 14 pts\n\n### Fliers\n\n- **Bone Dragon** (Tiny): 15 pts\n- **Ghost Swarm** (Tiny): 12 pts\n\n### Captains\n\n- **Vampire**: +8 pts\n- **Necromancer**: +4 pts\n- **Wight**: +5 pts\n\nThe Vampire is the most expensive captain. In Kings of War the most powerful vampires become lords of the undead who lead Soul Reavers into battle, which the Soul Reavers Elite Guard fleet upgrade echoes; necromancers raise the dead from ancient tomes.\n\n### Fleet upgrades\n\n- **Undead Vigour**: +1 pts\n- **Soul Reavers Elite Guard**: +3 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Bloated, Cadaverous Cargo, Nightmare Visions, Overrun, Partially Submerged*, Ram, Tidal Terror, Unbreakable. The Companion only shows their full text to subscribers, so it is not repeated here.",
+   "text": "The undead are souls dragged back into dead bodies by necromancy. Nobody knows where the art began. Some mages say a Wicked One made it during the God War, others that it is older than the Celestians, though saying so earns hard looks.\n\nNecromancy pulls a soul out of the aether and forces it into an empty body, where it must watch everything the body does for the necromancer. Even when the body is destroyed, the soul often cannot go back to the aether and stays trapped in torment. Many questing paladins have made it their task to put such souls to rest.\n\n## Undead peoples\n\nOphidia is the only civilised land that allows necromancy openly. Vampires may have begun there, and some sages believe ghouls did too. The Ahmunite Empire destroyed itself with necromancy and now marches again as the Empire of Dust, its skeletal legions led by fading lords. Mhorgoth the Faceless, the greatest necromancer of all, has returned after two centuries in hiding, and armies of tormented souls rise at his command.\n\n## At sea\n\nGhost ships were once rare, but since Halpi's Rift opened the dead no longer rest easily, and whole ghost fleets now sail. The Empire of Dust has raised its ancient war-barges from the sea bed, rebuilt from the bones of the dead and crewed by tireless dead sailors.\n\n## In Armada\n\nMantic released an Undead fleet for Armada in 2025 through the Mantic Vault, as 3D print files rather than boxed models; Ronnie's mid-year update that summer said Vault ranges such as this fleet would also be sold printed to order from the Mantic store. In the Mantic Companion list builder the fleet has seven ships led by the unique Baron of Bones, two fliers (the Bone Dragon and the Ghost Swarm) and three captains of its own: a Vampire, a Necromancer and a Wight. Every Undead ship has the Unbreakable rule, and several are Bloated.\n\n## Armada rulebook lore\n\nThe rulebook's undead fleet is that of the necromancer Mhorgoth the Faceless: his hulk the Howling Dread, and the bone-hulks such as the Cold Pillager that raided the Low Sea of Suan until the Basileans destroyed them.\n\n## World of Pannithor lore\n\nThere are parts of Pannithor where no body should be buried without taking precautions. In the lands between the Successor Kingdoms, where Domivar spilled the blood of the Wicked Ones, people cut off the head and drive a stake of ironwood through the heart.\n\n### The art\n\nNecromancy pulls a soul from its rest and locks it in its own dead body, where it can only watch. If the body is destroyed the soul may never find its way back. The art is punished with death everywhere except in Ophidia, and there is still no shortage of students, because it promises a life without end. Most fail, go mad, or are lost in the cold darkness called the Utterdark.\n\nIt is mostly humans who try. The older peoples know better.\n\nIt is also difficult to hide, since every dead rat and dog nearby wakes up too.\n\n### The armies\n\nAn undead army is slow but never stops, and every battle makes it larger. Vampires march by day under storm clouds, or in coffins on carts. A clever general looks for one big battle, or sends an assassin after the necromancer. If the necromancer dies, the whole army falls down.\n\n### Names to fear\n\nBesides Mhorgoth and Lady Ilona there is Balor, a Dragon-King of old, who destroyed the elven realm of the Moonlit Glades and rides the undead dragon Gharamesh. Worjech the Tainted marches out of the north with dead northmen. And it is said that one of the liche-kings is back and is looking towards Basilea.\n\n## Vanguard warband\n\nThe dead find no peace while there are those willing to use them as puppets. Skeletons on foot and on horseback come on without a sound and without mercy, and even brave men turn pale. Worst of all, the newly fallen rise again to attack the friends they died beside.\n\nIn Vanguard the warband can call on Armoured Zombie Orc, Barrow Wight, Crypt Gouger, Ghost, Ghoul, Goreblight, Necromancer, Revenant, Skeletal Dog Pack, Skeleton, Skeleton Archer, Soul Reaver, Vampire Bat Swarm, Vampire Halfling, Werewolf, Wraith, Zombie and Zombie Troll.\n\nIt has its own ways of fighting: Surge, Deathless Bond and Back from the Grave. Its spellcasters may learn Curse of Ages and Ectoplasmic Blast.\n\n[[vanguard]]\n\n## Dungeon Saga\n\nMortibris raised an army of them in the ruins of Dolgarth: skeletons, dwarf revenants, zombies, ghosts and trolls, led by King Grund, Elshara the banshee and Hoggar the shaman.\n\n## Fleet list\n\nShips, fliers and points from the Mantic Companion list builder. Fortifications and generic ships are shared by every fleet.\n\n### Main Battle Ships\n\n- **Baron of Bones** (Extra Large): 96 pts, limit 1\n- **Giant Wreck** (Extra Large): 90 pts\n- **Corpse Vessel** (Large): 64 pts\n- **Revenant Assault Ship** (Medium): 30 pts\n\n### Support Ships\n\n- **Zombie Ship** (Medium): 12 pts\n- **Ghoul Ship** (Small): 18 pts\n- **Giant Zombie Crab** (Tiny): 14 pts\n\n### Fliers\n\n- **Bone Dragon** (Tiny): 15 pts\n- **Ghost Swarm** (Tiny): 12 pts\n\n### Captains\n\n- **Vampire**: +8 pts\n- **Necromancer**: +4 pts\n- **Wight**: +5 pts\n\nThe Vampire is the most expensive captain. In Kings of War the most powerful vampires become lords of the undead who lead Soul Reavers into battle, which the Soul Reavers Elite Guard fleet upgrade echoes; necromancers raise the dead from ancient tomes.\n\n### Fleet upgrades\n\n- **Undead Vigour**: +1 pts\n- **Soul Reavers Elite Guard**: +3 pts\n\n### Special rules\n\nRules that appear on this fleet's ships: Bloated, Cadaverous Cargo, Nightmare Visions, Overrun, Partially Submerged*, Ram, Tidal Terror, Unbreakable. The Companion only shows their full text to subscribers, so it is not repeated here.",
    "src": [
     "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Undead\"",
     "Mantic Games website, \"Kings Of War – Empire Of Dust – Who do you Sphinx they are?\"",
@@ -2881,7 +2886,8 @@
     "Mantic Companion, Armada list builder (Undead)",
     "Armada rulebook (Mantic Games), p. 70",
     "Kings of War: The World of Pannithor (Mantic Games), pp. 306-318",
-    "Kings of War: Vanguard Warbands (Mantic Games)"
+    "Kings of War: Vanguard Warbands (Mantic Games)",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
    ],
    "ew": null,
    "dz": null,
@@ -3161,13 +3167,14 @@
     "Paladins",
     "Paladin orders"
    ],
-   "text": "The Paladins are Basilea's holy knights. They give their whole lives to battle and prayer and take on hard quests to prove their purity to the Shining Ones. They fight on foot or on great warhorses as the elite of Basilean armies, led by High Paladins, and many go questing to put to rest the trapped souls left behind by necromancy.\n\n## World of Pannithor lore\n\nThe first order was founded three hundred years ago by Oredorus the Pure, and its brothers are still called Oredorians. In peacetime they pray, teach, heal and copy old books. Each chapter is led by a high paladin, supported by chaplains who can work magic, and guarded by just twelve defenders. If a defender is sent to fight an unjust war the gods' blessing fades and he leaves the field, which quietly limits what a Hegemon can order.",
+   "text": "The Paladins are Basilea's holy knights. They give their whole lives to battle and prayer and take on hard quests to prove their purity to the Shining Ones. They fight on foot or on great warhorses as the elite of Basilean armies, led by High Paladins, and many go questing to put to rest the trapped souls left behind by necromancy.\n\n## World of Pannithor lore\n\nThe first order was founded three hundred years ago by Oredorus the Pure, and its brothers are still called Oredorians. In peacetime they pray, teach, heal and copy old books. Each chapter is led by a high paladin, supported by chaplains who can work magic, and guarded by just twelve defenders. If a defender is sent to fight an unjust war the gods' blessing fades and he leaves the field, which quietly limits what a Hegemon can order.\n\n## Dungeon Saga\n\nIbrahim, who helped to restore the Arcane Pillars of Dolgarth, is a paladin.",
    "src": [
     "Mantic Games website, \"Who are the Basileans?\"",
     "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Basileans\"",
     "Mantic Games website, \"Kings of War Summer Campaign: Introduction to the Undead\"",
     "Mantic Games website, \"Fracture Army Focus: Basilea\"",
-    "Kings of War: The World of Pannithor (Mantic Games), p. 40"
+    "Kings of War: The World of Pannithor (Mantic Games), p. 40",
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
    ],
    "ew": null,
    "dz": null
@@ -9722,14 +9729,15 @@
    "kind": "game",
    "ew": null,
    "dz": null,
-   "text": "Kings of War is Mantic Games' mass battle game of rank-and-flank fantasy warfare, and the game that the world of Pannithor grew out of. Each player fields an army of regiments, hordes, monsters, war engines and heroes, and the armies clash on a large table. Mantic dates the game's first release to 2012.\n\n## How the world grew\n\nThe first hardback rulebook said little about the world, leaving players to invent their own stories. Expansion books, the Uncharted Empires book and the Dungeon Saga board game added more, and players asked for a properly built setting. For the third edition the background grew from about 20 pages to about 200, and the world was named Pannithor for the first time. The older name Mantica now covers only the lands around the Infant Sea.\n\nMantic's global campaigns let players' results decide the story. Edge of the Abyss, Halpi's Rift and Shadowed Horizons shaped the world that 4th edition opens on, and the Siege of Samarik in 2026 decided the fate of a Basilean city.\n\n## 4th edition\n\nThe 4th edition arrived in late 2025. Alessio Cavatore, the game's original designer, came back to lead the core rules, aiming to make the game easier for newcomers while keeping its tactical depth. Lore sits at the centre of this edition: the story is told across expansion books, novels and global campaigns, in a multi-year arc about the Xirkaali invasion. The world map was widened to show all of Pannithor, the history is shown on graphical timelines, and Mantic plans an online Lore Library for all older background. The new Xirkaali Empire launched alongside the rulebook.\n\n## Expansion books\n\n**Invasion** (2025) opened the new story arc with the Xirkaali invasion.\n\n**Fracture** (summer 2026) moved the story on and gave new army lists to the Forces of Nature, Forces of the Abyss, Basilea and Ogres, plus two new scenarios and two universal Command Orders any army can use. Heroes can now \"unlock\" units, moving them from one army section to another.\n\n**Arrogance** (December 2026, 240 pages) is an update for every army, like the old yearly Clash of Kings books. Battalions are gone and limits now scale with game size: units marked [R] are limited to one per 1,000 points or part of that, Warlords to one per full 1,000 points, and one Warlord becomes the army's General. Every army now has a full list and Command Orders, and every Champions company can be fielded as a formation. A major Elf refresh is planned for summer 2027.\n\n## Champions in Kings of War\n\nSince 4th edition every Kings of War: Champions hero can be taken as a unit in their own army, and in 2026 the Champions were sold as single miniatures for this reason.\n\n## Clash of Kings\n\nClash of Kings is both the name of the older yearly rules update books and of Mantic's big tournament in Nottingham. Clash of Kings 2025 had close to 200 players, the largest Kings of War tournament so far.",
+   "text": "Kings of War is Mantic Games' mass battle game of rank-and-flank fantasy warfare, and the game that the world of Pannithor grew out of. Each player fields an army of regiments, hordes, monsters, war engines and heroes, and the armies clash on a large table. Mantic dates the game's first release to 2012.\n\n## How the world grew\n\nThe first hardback rulebook said little about the world, leaving players to invent their own stories. Expansion books, the Uncharted Empires book and the Dungeon Saga board game added more, and players asked for a properly built setting. For the third edition the background grew from about 20 pages to about 200, and the world was named Pannithor for the first time. The older name Mantica now covers only the lands around the Infant Sea.\n\nMantic's global campaigns let players' results decide the story. Edge of the Abyss, Halpi's Rift and Shadowed Horizons shaped the world that 4th edition opens on, and the Siege of Samarik in 2026 decided the fate of a Basilean city.\n\n## 4th edition\n\nThe 4th edition arrived in late 2025. Alessio Cavatore, the game's original designer, came back to lead the core rules, aiming to make the game easier for newcomers while keeping its tactical depth. Lore sits at the centre of this edition: the story is told across expansion books, novels and global campaigns, in a multi-year arc about the Xirkaali invasion. The world map was widened to show all of Pannithor, the history is shown on graphical timelines, and Mantic plans an online Lore Library for all older background. The new Xirkaali Empire launched alongside the rulebook.\n\n## Expansion books\n\n**Invasion** (2025) opened the new story arc with the Xirkaali invasion.\n\n**Fracture** (summer 2026) moved the story on and gave new army lists to the Forces of Nature, Forces of the Abyss, Basilea and Ogres, plus two new scenarios and two universal Command Orders any army can use. Heroes can now \"unlock\" units, moving them from one army section to another.\n\n**Arrogance** (December 2026, 240 pages) is an update for every army, like the old yearly Clash of Kings books. Battalions are gone and limits now scale with game size: units marked [R] are limited to one per 1,000 points or part of that, Warlords to one per full 1,000 points, and one Warlord becomes the army's General. Every army now has a full list and Command Orders, and every Champions company can be fielded as a formation. A major Elf refresh is planned for summer 2027.\n\n## Champions in Kings of War\n\nSince 4th edition every Kings of War: Champions hero can be taken as a unit in their own army, and in 2026 the Champions were sold as single miniatures for this reason.\n\n## Clash of Kings\n\nClash of Kings is both the name of the older yearly rules update books and of Mantic's big tournament in Nottingham. Clash of Kings 2025 had close to 200 players, the largest Kings of War tournament so far.\n\n## Dungeon Saga\n\nThe Heroes of Dungeon Saga went on to become part of the story of Kings of War. Rordin rebuilds Dolgarth, Madriga is High Warden, Orlaf fights for the north and Danor can call on Valandor's spirit.",
    "src": [
     "Mantic Games website, \"Kings of War 4th Edition: The Lore of a New Edition\"",
     "Mantic Games website, \"The Year in Pannithor\"",
     "Mantic Games website, \"Kings of War: The Next Chapter\"",
     "Mantic Games website, \"A First Look at Kings of War: Arrogance\"",
     "Mantic Games website, \"Kings of War News: Arrogance & Beyond\"",
-    "Mantic Games website, \"Kings of War Fracture Preview: Armies and Rules\""
+    "Mantic Games website, \"Kings of War Fracture Preview: Armies and Rules\"",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
    ],
    "tag": "",
    "aliases": [
@@ -10794,11 +10802,12 @@
    "kind": "person",
    "ew": null,
    "dz": null,
-   "text": "High Warden of the Seas and legendary hero of the Sea Kindreds, whose device is a silver sun. Wave Dancer frigates are said to be her favourite ships. When the Northern Alliance warship Vellelion was about to destroy an elf squadron far out at sea, her ship appeared from magical mists and her small squadron routed it with uncanny speed and precise shooting. She then sailed north-west into uncharted waters without pausing to help the stricken elves, her eye fixed as always on some greater prize no one else understands.\n\n## World of Pannithor lore\n\nRaised on tales of Valandor, Madriga rose to fleet captain in the Therennian Sea Guard, found it stifling and resigned to look for adventure. She found it in Dolgarth, where she helped bring down the necromancer Mortibris and recover the Tome of Valandor, and came home a hero to be named High Warden. She still lands companies of Sea Guard to help allies, sometimes against orders.",
+   "text": "High Warden of the Seas and legendary hero of the Sea Kindreds, whose device is a silver sun. Wave Dancer frigates are said to be her favourite ships. When the Northern Alliance warship Vellelion was about to destroy an elf squadron far out at sea, her ship appeared from magical mists and her small squadron routed it with uncanny speed and precise shooting. She then sailed north-west into uncharted waters without pausing to help the stricken elves, her eye fixed as always on some greater prize no one else understands.\n\n## World of Pannithor lore\n\nRaised on tales of Valandor, Madriga rose to fleet captain in the Therennian Sea Guard, found it stifling and resigned to look for adventure. She found it in Dolgarth, where she helped bring down the necromancer Mortibris and recover the Tome of Valandor, and came home a hero to be named High Warden. She still lands companies of Sea Guard to help allies, sometimes against orders.\n\n## Dungeon Saga\n\nMadriga is the Elf Ranger of The Dwarf King's Quest. Her father, an elven lord, asked King Golloch to let her bring home anything the elves had left in Dolgarth. She ended the council herself by suggesting that the gentlemen could discuss the finer political points without them. In the game she fights from a distance with her bow and can loose a Hail of Arrows.",
    "src": [
     "Armada: Seas Aflame (Mantic Games), p. 53",
     "Armada: Seas Aflame (Mantic Games), p. 60",
-    "Kings of War: The World of Pannithor (Mantic Games), pp. 81, 88"
+    "Kings of War: The World of Pannithor (Mantic Games), pp. 81, 88",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
    ],
    "tag": "Elves",
    "aliases": [
@@ -11144,10 +11153,12 @@
    "kind": "place",
    "ew": null,
    "dz": null,
-   "text": "The great Imperial Dwarf port city. Its coastal batteries are sealed in rock and iron, it is said to be impenetrable even to fliers, and its massive iron-bound sea-gates open only for loyal dwarf ships.\n\n## World of Pannithor lore\n\nDolgarth is the ancient dwarf capital. The necromancer Mortibris made his lair in its ruins until a small band of heroes, among them Rordin, Madriga, Danor and Orlaf Skull-Splitter, defeated him. Imperial Warsmiths are now fortifying it, which worries nearby Basilea.",
+   "text": "The great Imperial Dwarf port city. Its coastal batteries are sealed in rock and iron, it is said to be impenetrable even to fliers, and its massive iron-bound sea-gates open only for loyal dwarf ships.\n\n## World of Pannithor lore\n\nDolgarth is the ancient dwarf capital. The necromancer Mortibris made his lair in its ruins until a small band of heroes, among them Rordin, Madriga, Danor and Orlaf Skull-Splitter, defeated him. Imperial Warsmiths are now fortifying it, which worries nearby Basilea.\n\n## Dungeon Saga\n\nThe dead of Dolgarth had long been left in peace, King Grund among them, until Mortibris raised them. King Golloch called the ruins his ancestral inheritance. The elves say that the Hold was once well known to their kin, in a different age, and that traces of them may still be there.\n\nPriests of Basilea also left their mark. Centuries ago they set up Arcane Pillars to strengthen the wards inside, and when Mortibris came, more priests died trying to save them. The Dwarf King's Quest and Return of Valandor are both played out in its halls.",
    "src": [
     "Armada: Seas Aflame (Mantic Games), p. 51",
-    "Kings of War: The World of Pannithor (Mantic Games), pp. 62, 66"
+    "Kings of War: The World of Pannithor (Mantic Games), pp. 62, 66",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)",
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
    ],
    "tag": "Dwarfs",
    "aliases": [
@@ -11767,9 +11778,10 @@
    "kind": "person",
    "ew": null,
    "dz": null,
-   "text": "A northern swordsman who left home when his clan joined the Alliance and sold his sword in the City of the Golden Horn. Being one of the heroes who fought Mortibris made him famous, and fame and easy living ruined him. The skald Clarion found him in a gutter and told him the north needed him. He is now Talannar's skjoldcarl, lean, sober and dangerous.",
+   "text": "A northern swordsman who left home when his clan joined the Alliance and sold his sword in the City of the Golden Horn. Being one of the heroes who fought Mortibris made him famous, and fame and easy living ruined him. The skald Clarion found him in a gutter and told him the north needed him. He is now Talannar's skjoldcarl, lean, sober and dangerous.\n\n## Dungeon Saga\n\nOrlaf is the Barbarian of The Dwarf King's Quest. While King Golloch and the Hegemon argued, he yawned, belched loudly enough to echo off the walls and asked whether they were going or not. Golloch thought of him as a mercenary in the Hegemon's pay. In the game he hits harder than anyone, wears little armour and can strike every enemy around him at once.",
    "src": [
-    "Kings of War: The World of Pannithor (Mantic Games), p. 107"
+    "Kings of War: The World of Pannithor (Mantic Games), p. 107",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
    ],
    "aliases": [
     "Orlaf",
@@ -12103,9 +12115,11 @@
    "kind": "person",
    "ew": null,
    "dz": null,
-   "text": "Danor was an unwilling pupil of the Order of the Ardent Light, which accepted him because his ancestors fought beside Valandor, and he turned out to be a natural. Chasing the necromancer Mortibris through the ruins of Dolgarth (this chapter calls the place Du'Lan) he met Valandor's living spirit, and he can now call it to the battlefield in great need. He says little about it, but he no longer follows anyone's orders but his own.",
+   "text": "Danor was an unwilling pupil of the Order of the Ardent Light, which accepted him because his ancestors fought beside Valandor, and he turned out to be a natural. Chasing the necromancer Mortibris through the ruins of Dolgarth (this chapter calls the place Du'Lan) he met Valandor's living spirit, and he can now call it to the battlefield in great need. He says little about it, but he no longer follows anyone's orders but his own.\n\n## Dungeon Saga\n\nDanor is the Wizard of The Dwarf King's Quest, a pale young man who nodded eagerly at everything King Golloch said until he noticed that nobody else did. He is poor in a fight, but only he can break the magical wards that block the way. In Return of Valandor he puts on the amulet that holds the spirit of Valandor and takes it off again at once, because Valandor has told him that it cannot be him.",
    "src": [
-    "Kings of War: The World of Pannithor (Mantic Games), p. 43"
+    "Kings of War: The World of Pannithor (Mantic Games), p. 43",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)",
+    "Dungeon Saga Story Expansions FAQ and Errata v1.0 (Mantic Games)"
    ],
    "aliases": [
     "Danor"
@@ -12536,9 +12550,10 @@
    "kind": "person",
    "ew": null,
    "dz": null,
-   "text": "Rordin is King Golloch's nephew and the family embarrassment: cheerful, sociable and, after years as envoy in the City of the Golden Horn, half Basilean in his habits. Some say the posting was really exile. He won his uncle's respect by leading the expedition that threw the necromancer Mortibris out of Dolgarth, the old dwarf capital. Golloch made him High Guardian of the West and gave him the hold to rebuild, uncomfortably close to Basilea.",
+   "text": "Rordin is King Golloch's nephew and the family embarrassment: cheerful, sociable and, after years as envoy in the City of the Golden Horn, half Basilean in his habits. Some say the posting was really exile. He won his uncle's respect by leading the expedition that threw the necromancer Mortibris out of Dolgarth, the old dwarf capital. Golloch made him High Guardian of the West and gave him the hold to rebuild, uncomfortably close to Basilea.\n\n## Dungeon Saga\n\nRordin is the Dwarf Fighter of The Dwarf King's Quest. He came to his uncle's council bleary-eyed, and Golloch wondered which tavern he had been dragged from this time and raised his voice on purpose to see him wince. In the game he is the wall the others stand behind. His Feat is called None Shall Pass!",
    "src": [
-    "Kings of War: The World of Pannithor (Mantic Games), pp. 62, 66"
+    "Kings of War: The World of Pannithor (Mantic Games), pp. 62, 66",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
    ],
    "aliases": [
     "Rordin"
@@ -12645,9 +12660,12 @@
    "kind": "person",
    "ew": null,
    "dz": null,
-   "text": "A powerful necromancer who occupied the ruined dwarf capital of Dolgarth. The party that brought him down included the dwarf Rordin, the elf Madriga, the wizard Danor and the northerner Orlaf Skull-Splitter, and all of them came away famous. Danor met the spirit of Valandor while hunting him.\n\n## World of Pannithor lore\n\nMortibris studied with the Order of the Ardent Light in the City of the Golden Horn before he turned to necromancy. He hunted for the Tome of Valandor and learned from it how to free Ba'el, whom this chapter calls Valandor's dark half. He also tried to bring back the Shadow King. A small band chosen by the rulers in Basilea found a starmetal amulet holding the last of Valandor's spirit, which rose and beat Ba'el and was then spent. The body of Mortibris was never found.",
+   "text": "A powerful necromancer who occupied the ruined dwarf capital of Dolgarth. The party that brought him down included the dwarf Rordin, the elf Madriga, the wizard Danor and the northerner Orlaf Skull-Splitter, and all of them came away famous. Danor met the spirit of Valandor while hunting him.\n\n## World of Pannithor lore\n\nMortibris studied with the Order of the Ardent Light in the City of the Golden Horn before he turned to necromancy. He hunted for the Tome of Valandor and learned from it how to free Ba'el, whom this chapter calls Valandor's dark half. He also tried to bring back the Shadow King. A small band chosen by the rulers in Basilea found a starmetal amulet holding the last of Valandor's spirit, which rose and beat Ba'el and was then spent. The body of Mortibris was never found.\n\n## Dungeon Saga\n\nMortibris is the Overlord of The Dwarf King's Quest. In Dolgarth he raised the dead of the old hold, King Grund included, and turned slain holy warriors of Basilea to his own ends. That brought King Golloch, the Hegemon and the elves together against him. He sent Grund to destroy the Arcane Pillars, so that the wards would fail and his whole army could be let loose.",
    "src": [
-    "Kings of War: The World of Pannithor (Mantic Games), p. 312"
+    "Kings of War: The World of Pannithor (Mantic Games), p. 312",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)",
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)",
+    "Dungeon Saga Story Expansions FAQ and Errata v1.0 (Mantic Games)"
    ],
    "aliases": [
     "Mortibris"
@@ -12990,9 +13008,10 @@
    "kind": "person",
    "ew": null,
    "dz": null,
-   "text": "Valandor the Great was the hero of the war against Winter. He appeared after the God War and every noble race saw itself in him: a perfect general to men, a lost brother and artist to elves, and the only outsider the dwarfs ever truly trusted. He let them believe it. He never told them that he was a Shining One, or that his Wicked twin was among the most hated generals of the Abyss. The mad scribe Athalaneus claimed that twin was Ba'el.\n\n## The war with Winter\n\nValandor fought on every front, with the elves at Lethuia against ice giants, at the garrison of Sathoi against ten thousand frost sprites and on the ice walls of Dolgarth, knowing that none of it would matter until he found Winter herself. She showed her hand at Ileuthar, when he stumbled while driving off the fifth charge of the day. It was a trap: he struck when her blade was at his neck, and after a long duel fought in body, mind and magic he ran her through.\n\n## The flood\n\nWinter had tied the world's ice to her own life, and it melted at once. Already exhausted, Valandor raced to hold back the waters. He tore a mountain of a wall out of the earth to save Therennia Adar and turned the flood aside from what is now Basilea, then was lost to the sea. His body was found near the Brokenwall Islands and lies, untouched by time, on a couch at the top of the spire of Therennia Adar, where millions of pilgrims come to see it.\n\nHis spirit is not wholly gone. The wizard Danor met it in the ruins under Dolgarth and has called it to the battlefield since.\n\n## World of Pannithor lore\n\nThe Brotherhood stayed behind to shield Valandor while he prepared the magic against the flood. He left many of their suits of armour filled with water magic. They treat his last journey as a martyrdom and kept a seat empty for him in their council hall.",
+   "text": "Valandor the Great was the hero of the war against Winter. He appeared after the God War and every noble race saw itself in him: a perfect general to men, a lost brother and artist to elves, and the only outsider the dwarfs ever truly trusted. He let them believe it. He never told them that he was a Shining One, or that his Wicked twin was among the most hated generals of the Abyss. The mad scribe Athalaneus claimed that twin was Ba'el.\n\n## The war with Winter\n\nValandor fought on every front, with the elves at Lethuia against ice giants, at the garrison of Sathoi against ten thousand frost sprites and on the ice walls of Dolgarth, knowing that none of it would matter until he found Winter herself. She showed her hand at Ileuthar, when he stumbled while driving off the fifth charge of the day. It was a trap: he struck when her blade was at his neck, and after a long duel fought in body, mind and magic he ran her through.\n\n## The flood\n\nWinter had tied the world's ice to her own life, and it melted at once. Already exhausted, Valandor raced to hold back the waters. He tore a mountain of a wall out of the earth to save Therennia Adar and turned the flood aside from what is now Basilea, then was lost to the sea. His body was found near the Brokenwall Islands and lies, untouched by time, on a couch at the top of the spire of Therennia Adar, where millions of pilgrims come to see it.\n\nHis spirit is not wholly gone. The wizard Danor met it in the ruins under Dolgarth and has called it to the battlefield since.\n\n## World of Pannithor lore\n\nThe Brotherhood stayed behind to shield Valandor while he prepared the magic against the flood. He left many of their suits of armour filled with water magic. They treat his last journey as a martyrdom and kept a seat empty for him in their council hall.\n\n## Dungeon Saga\n\nIn Return of Valandor an amulet holds his spirit, and the Hero who wears it becomes Valandor for a time. He chooses for himself: he will not have Danor.",
    "src": [
-    "Kings of War: The World of Pannithor (Mantic Games), p. 175"
+    "Kings of War: The World of Pannithor (Mantic Games), p. 175",
+    "Dungeon Saga Story Expansions FAQ and Errata v1.0 (Mantic Games)"
    ],
    "aliases": [
     "Valandor",
@@ -15234,9 +15253,10 @@
    "kind": "person",
    "ew": null,
    "dz": null,
-   "text": "One of the most powerful warriors of the Abyss, known even there for cruelty. Valandor sealed him in a sarcophagus and buried it deep in the earth during the war with Winter. Centuries later a dwarf mining party broke it open with a drill, and he killed them all. His long imprisonment has left him in a blind rage that never stops.",
+   "text": "One of the most powerful warriors of the Abyss, known even there for cruelty. Valandor sealed him in a sarcophagus and buried it deep in the earth during the war with Winter. Centuries later a dwarf mining party broke it open with a drill, and he killed them all. His long imprisonment has left him in a blind rage that never stops.\n\n## Dungeon Saga\n\nAs Lord of the Abyss, Drech'nok is one of the characters in the Infernal Crypts expansion. He is a creature of fire who can cross lava unharmed as long as he does not stop on it.",
    "src": [
-    "Kings of War: The World of Pannithor (Mantic Games), p. 238"
+    "Kings of War: The World of Pannithor (Mantic Games), p. 238",
+    "Dungeon Saga Story Expansions FAQ and Errata v1.0 (Mantic Games)"
    ],
    "aliases": [
     "Drech'nok",
@@ -18556,9 +18576,10 @@
    "kind": "unit",
    "ew": null,
    "dz": null,
-   "text": "The bulk of an undead army, raised from old battlefields with rusty weapons and witch-fire in their eyes. Cut one in half and it keeps crawling. The skull has to be smashed, and even then a spell can put it together again. Good archers are rare, and are usually dead elves.",
+   "text": "The bulk of an undead army, raised from old battlefields with rusty weapons and witch-fire in their eyes. Cut one in half and it keeps crawling. The skull has to be smashed, and even then a spell can put it together again. Good archers are rare, and are usually dead elves.\n\n## Dungeon Saga\n\nIn Dolgarth they fall apart into a Pile of Bones when they are hit, and a necromancer can raise them again from the same pile. Only a heavier blow finishes them.",
    "src": [
-    "Kings of War: The World of Pannithor (Mantic Games), pp. 312, 315"
+    "Kings of War: The World of Pannithor (Mantic Games), pp. 312, 315",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
    ],
    "aliases": [
     "Skeleton Warriors",
@@ -18577,9 +18598,10 @@
    "kind": "unit",
    "ew": null,
    "dz": null,
-   "text": "Heroes and guards of old times, buried in armour under curses meant to protect them. The curses also kept part of their soul in the body, and it has turned to spite. They fight on foot or on armoured skeleton horses.",
+   "text": "Heroes and guards of old times, buried in armour under curses meant to protect them. The curses also kept part of their soul in the body, and it has turned to spite. They fight on foot or on armoured skeleton horses.\n\n## Dungeon Saga\n\nThe Dwarf Revenants of Dolgarth are the hold's own dead. They still wear their armour and still fight like dwarfs.",
    "src": [
-    "Kings of War: The World of Pannithor (Mantic Games), pp. 313, 315"
+    "Kings of War: The World of Pannithor (Mantic Games), pp. 313, 315",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
    ],
    "aliases": [
     "Revenant",
@@ -18598,9 +18620,10 @@
    "kind": "unit",
    "ew": null,
    "dz": null,
-   "text": "The newly dead, often raised before the soul has left, so that they have to watch themselves kill their friends. Only destroying the head stops them.",
+   "text": "The newly dead, often raised before the soul has left, so that they have to watch themselves kill their friends. Only destroying the head stops them.\n\n## Dungeon Saga\n\nZombies are weak alone and dangerous in a crowd. The ones in Dolgarth that died in their armour make good doorstops while their master works.",
    "src": [
-    "Kings of War: The World of Pannithor (Mantic Games), pp. 313, 315"
+    "Kings of War: The World of Pannithor (Mantic Games), pp. 313, 315",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
    ],
    "aliases": [
     "Zombie",
@@ -18617,9 +18640,10 @@
    "kind": "unit",
    "ew": null,
    "dz": null,
-   "text": "Trolls heal so well that they are difficult to kill and harder to raise. They no longer heal once they are dead, but they are as strong as ever.",
+   "text": "Trolls heal so well that they are difficult to kill and harder to raise. They no longer heal once they are dead, but they are as strong as ever.\n\n## Dungeon Saga\n\nDeath has not stopped a troll's flesh from knitting back together. In Dolgarth they are among the largest things Mortibris can call on, and one of them, Hoggar, can still cast spells.",
    "src": [
-    "Kings of War: The World of Pannithor (Mantic Games), p. 315"
+    "Kings of War: The World of Pannithor (Mantic Games), p. 315",
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
    ],
    "aliases": [
     "Zombie Troll",
@@ -19488,6 +19512,400 @@
     "Zombie Blaine"
    ],
    "vg": 1
+  },
+  {
+   "title": "Dungeon Saga",
+   "slug": "dungeon-saga",
+   "kind": "game",
+   "ew": null,
+   "dz": null,
+   "text": "Dungeon Saga is Mantic's dungeon-crawl board game, designed by Jake Thornton with story writing by Greg D Smith. One player is the Overlord, who runs the dungeon and everything dead in it. The others are up to four Heroes who go in after the Overlord.\n\nThe first set, The Dwarf King's Quest, tells how Orlaf, Rordin, Madriga and Danor were sent into the ruins of Dolgarth to stop the necromancer Mortibris. It was one of the games that made the world of Pannithor bigger, and all four Heroes later became well known figures in Kings of War.\n\n## The council\n\nKing Golloch called the four together and told them that the dead were walking in the halls of his ancestors at Dolgarth, and that the sleep of King Grund must not be disturbed. The meeting did not go well. The Hegemon of Basilea insisted that the plains of Diffeth were neutral ground, and that the insult was as much his: elves from Therennia Adar had brought word of holy warriors of Basilea turned to the wizard's ends. He wanted the culprit's head, to have it burned. Golloch suspected a trick to get the Hegemon's wizard and mercenary into his inheritance.\n\nAn elven lord asked that his daughter might bring home any traces of the elves who had once known the Hold. A fourth speaker, old and frail in body but not in voice, told them to stop bickering. Whatever Mortibris was looking for in Dolgarth, it had to be worth a great deal.\n\nThen Orlaf belched, loudly enough to echo, and asked whether they were going or not. Madriga suggested leaving the fine gentlemen to discuss \"the finer… political points\" without them.\n\nThe story in the rulebook calls the necromancer Meital in one line. Everywhere else he is Mortibris.\n\n## Heroes\n\nOrlaf the Barbarian, Rordin the Dwarf Fighter, Madriga the Elf Ranger and Danor the Wizard come in the first set. Ibrahim, Venetia, Josef and Yohan fight for Basilea in Return of Valandor and its extra adventure, The Path of the Righteous.\n\n## The Overlord's followers\n\nMortibris leads them himself. King Grund, Elshara the Banshee and Hoggar the Shaman are his lieutenants. Below them come Skeleton Warriors and Archers, Dwarf Revenants, Zombies, Armoured Zombies, Ghosts and Zombie Trolls.\n\n## Sets\n\n**The Dwarf King's Quest** is the first set. Four story expansions followed: **Return of Valandor**, **Warlord of Galahir**, **Infernal Crypts** and **Tyrant of Halpi**. The **Adventurer's Companion** adds custom Heroes, campaigns, random dungeons and solo play.\n\nMantic now sells a newer edition, Dungeon Saga Origins. This wiki and the Dungeon Saga section use the first edition.\n\n[[dungeon-saga]]",
+   "src": [
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)",
+    "Dungeon Saga Core Rules FAQ and Errata v1.1 (Mantic Games)",
+    "Mantic Games web store, \"Dungeon Saga Origins: Core Game\""
+   ],
+   "aliases": [
+    "Dungeon Saga"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "The Dwarf King's Quest",
+   "slug": "the-dwarf-kings-quest",
+   "kind": "book",
+   "ew": null,
+   "dz": null,
+   "text": "The first Dungeon Saga set. Its ten adventures follow Orlaf, Rordin, Madriga and Danor through the ruins of Dolgarth, on the trail of the necromancer Mortibris.\n\n## In the box\n\nThere are miniatures for the four Heroes, for Mortibris, Grund, Elshara and Hoggar, and for a horde of skeletons, zombies, dwarf revenants, a ghost and a zombie troll. The dungeon is built from 33 tiles and dressed with sculpted furniture: crypts, a throne, a well, bookcases, chests and doors.\n\n## What the Heroes find\n\nMortibris is after something hidden in the old dwarf capital, and the dead of Dolgarth get up to help him. King Grund, who should never have been woken, now fights for him.\n\n[[dungeon-saga]]",
+   "src": [
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+   ],
+   "aliases": [
+    "The Dwarf King's Quest",
+    "Dwarf King's Quest"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Return of Valandor",
+   "slug": "return-of-valandor",
+   "kind": "book",
+   "ew": null,
+   "dz": null,
+   "text": "A story expansion for Dungeon Saga that carries on the hunt for Mortibris. The Heroes find an amulet that holds the spirit of Valandor, and one of them has to wear it and become Valandor for a time.\n\nDanor cannot be that Hero. If he puts the amulet on he feels its purity and strength flow into him, shudders and takes it off at once: \"He told me it cannot be me. Someone else must take up this mantle.\"\n\nIbrahim and Venetia belong to this expansion. The Path of the Righteous is an extra adventure for it.\n\n[[dungeon-saga]]",
+   "src": [
+    "Dungeon Saga Story Expansions FAQ and Errata v1.0 (Mantic Games)",
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+   ],
+   "aliases": [
+    "Return of Valandor"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Warlord of Galahir",
+   "slug": "warlord-of-galahir",
+   "kind": "book",
+   "ew": null,
+   "dz": null,
+   "text": "A story expansion for Dungeon Saga. The Overlord's side has swarms of Orclings that turn up anywhere they like, and a fury called the Green Rage. Hratth, a Salamander fighter who can spit fire, is among the characters. It can also be played against an Invisible Overlord, a deck of cards that runs the enemy without a player.\n\nWe have only Mantic's FAQ for this set, so its story is not told here.",
+   "src": [
+    "Dungeon Saga Story Expansions FAQ and Errata v1.0 (Mantic Games)"
+   ],
+   "aliases": [
+    "Warlord of Galahir"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Infernal Crypts",
+   "slug": "infernal-crypts",
+   "kind": "book",
+   "ew": null,
+   "dz": null,
+   "text": "A story expansion for Dungeon Saga with six adventures among lava and creatures of fire. Fire Lotuses grow in the lava and can be picked by anyone brave enough to stand next to one. Its characters include Arianya, a Naiad demon hunter whose nature is water and who disrupts magic, and Drech'nok, Lord of the Abyss.\n\nWe have only Mantic's FAQ for this set, so its story is not told here.",
+   "src": [
+    "Dungeon Saga Story Expansions FAQ and Errata v1.0 (Mantic Games)"
+   ],
+   "aliases": [
+    "Infernal Crypts"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Tyrant of Halpi",
+   "slug": "tyrant-of-halpi",
+   "kind": "book",
+   "ew": null,
+   "dz": null,
+   "text": "A story expansion for Dungeon Saga. The Tyrant is a dragon, and his presence is felt long before he is seen: his will can enthral the Heroes while he is nowhere near. He is served by Thralls, Armoured Thralls and Ancient Thralls. Ibrahim is one of the Heroes who goes against him.\n\nWe have only Mantic's FAQ for this set, so its story is not told here.",
+   "src": [
+    "Dungeon Saga Story Expansions FAQ and Errata v1.0 (Mantic Games)"
+   ],
+   "aliases": [
+    "Tyrant of Halpi"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Adventurer's Companion",
+   "slug": "adventurers-companion",
+   "kind": "book",
+   "ew": null,
+   "dz": null,
+   "text": "A Dungeon Saga book of rules rather than story. Players make their own Heroes from a race and a profession, such as a Halfling, a Salamander or a Druid, and take them through campaigns, random dungeons and games with no Overlord player.\n\nWe have only Mantic's errata and FAQ for this book.",
+   "src": [
+    "Dungeon Saga Adventurer's Companion FAQ (Mantic Games)"
+   ],
+   "aliases": [
+    "Adventurer's Companion"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "King Grund",
+   "slug": "king-grund",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Grund was a king of the dwarfs who slept in the halls of Dolgarth. King Golloch called it his eternal slumber and said it must not be disturbed. Mortibris disturbed it. The dead king now walks and fights for the necromancer.\n\nMortibris sent him to break the Arcane Pillars, which kept the wards of Dolgarth strong. He carried Forgebreaker. Ibrahim and Venetia beat him to it, and Venetia thought the necromancer would still have a use for him.\n\n## In Dungeon Saga\n\nGrund is a Boss, one of the few followers of the Overlord with a character card of his own.\n\n[[dungeon-saga]]",
+   "src": [
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)",
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+   ],
+   "aliases": [
+    "Grund",
+    "King Grund"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Elshara",
+   "slug": "elshara",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Elshara is a banshee who haunts the ruins of Dolgarth and serves Mortibris there. No ordinary weapon can hurt her. The key to her is her own heart, which is broken into fragments.\n\n[[dungeon-saga]]",
+   "src": [
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)",
+    "Dungeon Saga Core Rules FAQ and Errata v1.1 (Mantic Games)"
+   ],
+   "aliases": [
+    "Elshara"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Hoggar",
+   "slug": "hoggar",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Hoggar is a troll shaman who died and did not let it stop him. Mortibris raised him with his magic intact, so he is a mountain of dead muscle that can also cast spells. He fights best with other zombies around him.\n\n[[dungeon-saga]]",
+   "src": [
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+   ],
+   "aliases": [
+    "Hoggar"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Ibrahim",
+   "slug": "ibrahim",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Ibrahim is a paladin of Basilea. While Orlaf, Rordin, Madriga and Danor hunted Mortibris deep in Dolgarth, he and the cleric Venetia went in to restore the Arcane Pillars that feed its wards.\n\nHe is not a patient man. He waited badly while the guards forced the door, and when he saw the blood of Basilean priests on the floor he swore that the desecration would not stand. Afterwards, wiping his sword on an old tapestry, he feared that it had all been for nothing, since Mortibris was already far below. He took comfort in the wizard Davarius had sent.\n\n## In Dungeon Saga\n\nIbrahim is steady in a fight, well armoured and able to heal. His Feat, Blessing, heals every friend near him.\n\n[[dungeon-saga]]",
+   "src": [
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)",
+    "Dungeon Saga Hero cards, Ibrahim and Venetia (Mantic Games)"
+   ],
+   "aliases": [
+    "Ibrahim"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Venetia",
+   "slug": "venetia",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Venetia is a cleric of Basilea and the scholar of the party that restored the Arcane Pillars. She read out the priests' scroll on the threshold and told Ibrahim what was at stake: as the pillars weakened, so would the wards inside Dolgarth.\n\nWhen it was done she looked back at the door that led further down, thinking about what might lie in those ruins, before she helped Ibrahim close it.\n\n## In Dungeon Saga\n\nVenetia is a spellcaster first. Only she can break and mend wards, so the others have to clear her a path.\n\n[[dungeon-saga]]",
+   "src": [
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)",
+    "Dungeon Saga Hero cards, Ibrahim and Venetia (Mantic Games)"
+   ],
+   "aliases": [
+    "Venetia"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Josef",
+   "slug": "josef",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Josef is a Guard of the Hegemon and does nothing to hide that he is a nobleman, from the way he stands to the way he talks. People wonder why he serves as a common guard. His grandfather was Captain of the Golden Horn Guards and he was raised for the same post, but his father made him turn down every offer of officer training and start at the very bottom, the only way to master anything.\n\nIt left him bitter and determined, and he has climbed as fast as he could. He can be overzealous, but his superiors have noticed him, and so has the Hegemon. He has sworn to bring nothing less than his highest standards to the post.\n\nBallazar sent him and Yohan to Dolgarth to guard Ibrahim and Venetia. The adventure also spells his name Yoseph.\n\n[[dungeon-saga]]",
+   "src": [
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+   ],
+   "aliases": [
+    "Josef of the Hegemon's Guard"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Yohan",
+   "slug": "yohan",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Yohan is a Guard of the Hegemon who grew up poor among the commoners of the far north of Basilea. As a boy he worshipped the city guards and was afraid of them. He saw them in fine armour, putting down drunks on feast days. He also saw them off duty, when they rode out to the northern towns to drink and did as they pleased, and he was too small to fight them off.\n\nJoining the local guard got him away from a life of working the land. He was tough already, and his odd, instinctive way of fighting won respect. He earned his place in the City of the Golden Horn the hard way. Now that he has tasted a little power, he only wants more.\n\nBallazar sent him and Josef to Dolgarth to guard Ibrahim and Venetia. The adventure also spells his name Johan.\n\n[[dungeon-saga]]",
+   "src": [
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+   ],
+   "aliases": [
+    "Yohan of the Hegemon's Guard"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Guards of the Hegemon",
+   "slug": "guards-of-the-hegemon",
+   "kind": "group",
+   "ew": null,
+   "dz": null,
+   "text": "The guards who serve the Hegemon of Basilea in the City of the Golden Horn. A posting among them is the top of a guardsman's career, and people come to it from both ends of Basilean life: Josef was born to it, and Yohan fought his way up from the poor north.\n\nBallazar picked the two of them to go with Ibrahim and Venetia into Dolgarth. In Dungeon Saga they Slam enemies out of the way.",
+   "src": [
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+   ],
+   "aliases": [
+    "Guards of the Hegemon",
+    "Guard of the Hegemon",
+    "Hegemon Guards",
+    "Hegemon Guard"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Ballazar",
+   "slug": "ballazar",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Ballazar sent two of his finest guards, Josef and Yohan, to help Ibrahim and Venetia restore the Arcane Pillars of Dolgarth. That puts the Guards of the Hegemon under his command, but nothing else is said about him.",
+   "src": [
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+   ],
+   "aliases": [
+    "Ballazar"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Davarius",
+   "slug": "davarius",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Davarius sent a wizard to help the band that was hunting Mortibris through Dolgarth. The wards that Ibrahim and Venetia had just restored would hinder friends as well as enemies, and Ibrahim trusted that the wizard would find a way through. The adventure does not name the wizard. We think it is Danor, who carries the Break Ward spell in those adventures.",
+   "src": [
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+   ],
+   "aliases": [
+    "Davarius"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Hegemon of Basilea",
+   "slug": "hegemon-of-basilea",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "The Hegemon rules Basilea and is used to total obedience and adoration from everyone who speaks to him. That made his meeting with King Golloch hard going, since the old dwarf gave him neither.\n\nHe came to that council because holy warriors of Basilea had been raised by Mortibris to fight for him. He demanded the necromancer's head so that he could have it burned, and he insisted that the plains of Diffeth stay neutral ground. In Dungeon Saga he is served by the Guards of the Hegemon.",
+   "src": [
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)",
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+   ],
+   "aliases": [
+    "Hegemon of Basilea"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Plains of Diffeth",
+   "slug": "plains-of-diffeth",
+   "kind": "place",
+   "ew": null,
+   "dz": null,
+   "text": "The plains of Diffeth are neutral ground between the dwarfs and Basilea. When the dead began to walk in Dolgarth, the Hegemon reminded King Golloch of that agreement. Golloch answered that he cared nothing for his neutrality.",
+   "src": [
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+   ],
+   "aliases": [
+    "Plains of Diffeth",
+    "Diffeth"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Arcane Pillars",
+   "slug": "arcane-pillars",
+   "kind": "item",
+   "ew": null,
+   "dz": null,
+   "text": "Standing stones that priests of Basilea placed in the halls of Dolgarth centuries ago. They give strength to the wards inside the ruins. When a pillar fades, the wards fade with it.\n\nMortibris sent the dead King Grund to destroy them. With the pillars gone he could have let his whole army loose. Ibrahim, Venetia, Josef and Yohan reached them in time, and Venetia's magic brought all four back to full strength.",
+   "src": [
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+   ],
+   "aliases": [
+    "Arcane Pillars",
+    "Arcane Pillar"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Tome of Valandor",
+   "slug": "tome-of-valandor",
+   "kind": "item",
+   "ew": null,
+   "dz": null,
+   "text": "A book of Valandor's magic. Mortibris searched for it and learned from it how to free Ba'el. Madriga helped to recover it from Dolgarth.\n\nIn Dungeon Saga, whoever carries the Tome may cast as many spells as they like in a turn, as long as the magic has had time to recover.",
+   "src": [
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+   ],
+   "aliases": [
+    "Tome of Valandor"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Hammer of Tragar the Purist",
+   "slug": "hammer-of-tragar-the-purist",
+   "kind": "item",
+   "ew": null,
+   "dz": null,
+   "text": "A war hammer from Dungeon Saga that cracks open the heaviest armour. The legendary smith Tragar found it so beautiful that he swore he could never do better, and he used the hammer itself to destroy his forge.\n\nThe card's own name is cut off in the rulebook picture, so the title of this page is ours.",
+   "src": [
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+   ],
+   "aliases": [
+    "Hammer of Tragar the Purist",
+    "Tragar the Purist"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Forgebreaker",
+   "slug": "forgebreaker",
+   "kind": "item",
+   "ew": null,
+   "dz": null,
+   "text": "The weapon King Grund carried when Mortibris sent him to break the Arcane Pillars of Dolgarth. We have not seen its card. The name fits the story of the hammer that Tragar the Purist used to destroy his own forge, so it may be the same weapon, but that is a guess.",
+   "src": [
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+   ],
+   "aliases": [
+    "Forgebreaker"
+   ],
+   "ds": 1
+  },
+  {
+   "title": "Ghosts",
+   "slug": "ghosts",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "Spirits of the dead that a necromancer can call up in places like Dolgarth. Walls mean nothing to them and they drift straight through. They are hard to touch, but one solid blow is enough to send them back.",
+   "src": [
+    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+   ],
+   "aliases": [
+    "Ghosts"
+   ],
+   "ds": 1,
+   "fac": [
+    "undead"
+   ]
+  },
+  {
+   "title": "The Path of the Righteous",
+   "slug": "the-path-of-the-righteous",
+   "kind": "event",
+   "ew": null,
+   "dz": null,
+   "text": "The attempt by a party from Basilea to save the Arcane Pillars of Dolgarth while Mortibris was at work below.\n\n## The great hall\n\nJosef and Yohan put their shoulders to the ancient door until the rusted hinges gave. Venetia read from the priests' scroll that the pillars should be just ahead, and that there would soon be nothing left but rubble. Inside lay the blood of the Basilean priests who had come before them.\n\nKing Grund had been sent to break the pillars. Skeletons, a Dwarf Revenant and Armoured Zombies held the side rooms to buy him time.\n\n## Afterwards\n\nThe pillars shone again. Ibrahim doubted that it had changed much, because Mortibris was already deep in Dolgarth, but at least his minions would find it hard to follow. Would the wards not hinder his hunters too? They would, he said, but Davarius had sent a wizard to help them.\n\n[[dungeon-saga]]",
+   "src": [
+    "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+   ],
+   "aliases": [
+    "The Path of the Righteous"
+   ],
+   "ds": 1
   }
  ]
 }

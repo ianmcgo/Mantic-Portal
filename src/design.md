@@ -1447,6 +1447,21 @@ Tests (Chromium): 60 AI against AI games per pairing, all finished with no overl
 - Headless runs: `ZP.auto`, `ZP.fast`, `ZP.nosave` and `zpPump(ms)`. Reset all three before a normal game.
 - Third edition swap: replace the factions, weapons and items in `dz2_data.py`, the numbers in `ZP_R`, missions in `ZP_SCN` / `ZP_MAP`, then the action functions whose rules changed. The screen reads names and stats from the data.
 
+## Dungeon Saga (v1.195 on)
+
+- Sources: Ian's two rulebook PDF halves (first edition, The Dwarf King's Quest), Core FAQ v1.1, Expansions FAQ v1.0, Adventurer's Companion FAQ, the adventure The Path of the Righteous, and the Ibrahim and Venetia Hero cards. Not Dungeon Saga Origins, which is a newer edition. Missing: Quest Book, most spell, item, ability and Overlord cards, Forgebreaker.
+- Game id `ds`. Files: `ds_builder.js/.css` (prefix `ds`, attributes `data-ds*`, storage `ewp_ds_lists_v1`), `ds_data.py`, `ds_units.json` (stats, abilities, damage table, known cards, ready-made parties), `dungeonsaga/rules.txt` (reader text, block words such as COUNTERS and FEATS are filled in by `ds_data.py`), `ds_img.py` (cuts pictures out of the PDFs; arguments: folder with extracted pictures, uploads folder).
+- `index.html#dungeonsaga` opens the section. There are no points in the game, so a list is a party (up to 4 different Heroes) or an Overlord force.
+- `vg_data.block` takes an optional picture function so other games can reuse it.
+- Read from pictures, not text: Hero and Boss stats from the cards, Minion stats from the Overlord Panel. The Weak Spot counter was matched by elimination.
+- Spelling: errata names win (Hratth, Mortibris). The adventure spells the guards Josef/Yoseph and Yohan/Johan; Josef and Yohan are used.
+
+### Dungeon Saga in the Pannithor wiki
+
+- `dungeonsaga/wiki.txt`, loaded by `pn_dungeonsaga.py`, which can be rerun and removes its own work first (pages with `ds: 1`, the "## Dungeon Saga" part of older pages, pictures under images/dungeonsaga/). Run it after the other `pn_*.py`, then `build.py`.
+- `@new|title|slug|kind|aliases|sources|name:caption;...|army` makes a page, `@add|slug|sources|pictures` adds a part. Source keys are in SRC.
+- `[[dungeon-saga]]` is the button to the section.
+- Guesses, said so on the pages: Davarius's wizard is Danor; Forgebreaker may be the hammer of Tragar the Purist; the hammer's own name is cut off in the book.
 ### Version 2 and Nexus Psi in the rules reader (v1.192)
 
 - `src/dz2_rules.py` holds the text in short markdown (`# title | page`, `- ` lists, `|` tables, `!` notes, `[key]` maps) and `add()` puts the chapters around the ones of `deadzone_rules.json` at build time. Order: Version 2, Nexus Psi, Version 3.

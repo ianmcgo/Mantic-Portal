@@ -1,0 +1,200 @@
+@new|Dungeon Saga|dungeon-saga|game|Dungeon Saga|RB,FQ,OR|a-cover:Heroes and the dead in the halls of Dolgarth;a-hall:Rordin and Orlaf fight a troll;a-villains:The servants of Mortibris;a-battle:A fight in the ruins;a-horde:The dead close in;a-quest-book:The Quest Book;a-rulebook:The rulebook
+Dungeon Saga is Mantic's dungeon-crawl board game, designed by Jake Thornton with story writing by Greg D Smith. One player is the Overlord, who runs the dungeon and everything dead in it. The others are up to four Heroes who go in after the Overlord.
+
+The first set, The Dwarf King's Quest, tells how Orlaf, Rordin, Madriga and Danor were sent into the ruins of Dolgarth to stop the necromancer Mortibris. It was one of the games that made the world of Pannithor bigger, and all four Heroes later became well known figures in Kings of War.
+
+## The council
+
+King Golloch called the four together and told them that the dead were walking in the halls of his ancestors at Dolgarth, and that the sleep of King Grund must not be disturbed. The meeting did not go well. The Hegemon of Basilea insisted that the plains of Diffeth were neutral ground, and that the insult was as much his: elves from Therennia Adar had brought word of holy warriors of Basilea turned to the wizard's ends. He wanted the culprit's head, to have it burned. Golloch suspected a trick to get the Hegemon's wizard and mercenary into his inheritance.
+
+An elven lord asked that his daughter might bring home any traces of the elves who had once known the Hold. A fourth speaker, old and frail in body but not in voice, told them to stop bickering. Whatever Mortibris was looking for in Dolgarth, it had to be worth a great deal.
+
+Then Orlaf belched, loudly enough to echo, and asked whether they were going or not. Madriga suggested leaving the fine gentlemen to discuss "the finer… political points" without them.
+
+The story in the rulebook calls the necromancer Meital in one line. Everywhere else he is Mortibris.
+
+## Heroes
+
+Orlaf the Barbarian, Rordin the Dwarf Fighter, Madriga the Elf Ranger and Danor the Wizard come in the first set. Ibrahim, Venetia, Josef and Yohan fight for Basilea in Return of Valandor and its extra adventure, The Path of the Righteous.
+
+## The Overlord's followers
+
+Mortibris leads them himself. King Grund, Elshara the Banshee and Hoggar the Shaman are his lieutenants. Below them come Skeleton Warriors and Archers, Dwarf Revenants, Zombies, Armoured Zombies, Ghosts and Zombie Trolls.
+
+## Sets
+
+**The Dwarf King's Quest** is the first set. Four story expansions followed: **Return of Valandor**, **Warlord of Galahir**, **Infernal Crypts** and **Tyrant of Halpi**. The **Adventurer's Companion** adds custom Heroes, campaigns, random dungeons and solo play.
+
+Mantic now sells a newer edition, Dungeon Saga Origins. This wiki and the Dungeon Saga section use the first edition.
+
+[[dungeon-saga]]
+@new|The Dwarf King's Quest|the-dwarf-kings-quest|book|The Dwarf King's Quest;Dwarf King's Quest|RB|a-quest-book:The Quest Book of the first set;a-temple:A hall in Dolgarth;a-ambush:An ambush in the ruins;a-heroes:The Heroes hold a ring of light
+The first Dungeon Saga set. Its ten adventures follow Orlaf, Rordin, Madriga and Danor through the ruins of Dolgarth, on the trail of the necromancer Mortibris.
+
+## In the box
+
+There are miniatures for the four Heroes, for Mortibris, Grund, Elshara and Hoggar, and for a horde of skeletons, zombies, dwarf revenants, a ghost and a zombie troll. The dungeon is built from 33 tiles and dressed with sculpted furniture: crypts, a throne, a well, bookcases, chests and doors.
+
+## What the Heroes find
+
+Mortibris is after something hidden in the old dwarf capital, and the dead of Dolgarth get up to help him. King Grund, who should never have been woken, now fights for him.
+
+[[dungeon-saga]]
+@new|Return of Valandor|return-of-valandor|book|Return of Valandor|XF,PR|f-door-3:A sealed door
+A story expansion for Dungeon Saga that carries on the hunt for Mortibris. The Heroes find an amulet that holds the spirit of Valandor, and one of them has to wear it and become Valandor for a time.
+
+Danor cannot be that Hero. If he puts the amulet on he feels its purity and strength flow into him, shudders and takes it off at once: "He told me it cannot be me. Someone else must take up this mantle."
+
+Ibrahim and Venetia belong to this expansion. The Path of the Righteous is an extra adventure for it.
+
+[[dungeon-saga]]
+@new|Warlord of Galahir|warlord-of-galahir|book|Warlord of Galahir|XF|
+A story expansion for Dungeon Saga. The Overlord's side has swarms of Orclings that turn up anywhere they like, and a fury called the Green Rage. Hratth, a Salamander fighter who can spit fire, is among the characters. It can also be played against an Invisible Overlord, a deck of cards that runs the enemy without a player.
+
+We have only Mantic's FAQ for this set, so its story is not told here.
+@new|Infernal Crypts|infernal-crypts|book|Infernal Crypts|XF|
+A story expansion for Dungeon Saga with six adventures among lava and creatures of fire. Fire Lotuses grow in the lava and can be picked by anyone brave enough to stand next to one. Its characters include Arianya, a Naiad demon hunter whose nature is water and who disrupts magic, and Drech'nok, Lord of the Abyss.
+
+We have only Mantic's FAQ for this set, so its story is not told here.
+@new|Tyrant of Halpi|tyrant-of-halpi|book|Tyrant of Halpi|XF|
+A story expansion for Dungeon Saga. The Tyrant is a dragon, and his presence is felt long before he is seen: his will can enthral the Heroes while he is nowhere near. He is served by Thralls, Armoured Thralls and Ancient Thralls. Ibrahim is one of the Heroes who goes against him.
+
+We have only Mantic's FAQ for this set, so its story is not told here.
+@new|Adventurer's Companion|adventurers-companion|book|Adventurer's Companion|CF|
+A Dungeon Saga book of rules rather than story. Players make their own Heroes from a race and a profession, such as a Halfling, a Salamander or a Druid, and take them through campaigns, random dungeons and games with no Overlord player.
+
+We have only Mantic's errata and FAQ for this book.
+@new|King Grund|king-grund|person|Grund;King Grund|RB,PR|grund:King Grund, Dungeon Saga model;card-grund:Grund's character card
+Grund was a king of the dwarfs who slept in the halls of Dolgarth. King Golloch called it his eternal slumber and said it must not be disturbed. Mortibris disturbed it. The dead king now walks and fights for the necromancer.
+
+Mortibris sent him to break the Arcane Pillars, which kept the wards of Dolgarth strong. He carried Forgebreaker. Ibrahim and Venetia beat him to it, and Venetia thought the necromancer would still have a use for him.
+
+## In Dungeon Saga
+
+Grund is a Boss, one of the few followers of the Overlord with a character card of his own.
+
+[[dungeon-saga]]
+@new|Elshara|elshara|person|Elshara|RB,FQ|elshara:Elshara, Dungeon Saga model;card-elshara:Elshara's character card
+Elshara is a banshee who haunts the ruins of Dolgarth and serves Mortibris there. No ordinary weapon can hurt her. The key to her is her own heart, which is broken into fragments.
+
+[[dungeon-saga]]
+@new|Hoggar|hoggar|person|Hoggar|RB|hoggar:Hoggar, Dungeon Saga model;card-hoggar:Hoggar's character card;r-large-arcs:Hoggar in the ruins
+Hoggar is a troll shaman who died and did not let it stop him. Mortibris raised him with his magic intact, so he is a mountain of dead muscle that can also cast spells. He fights best with other zombies around him.
+
+[[dungeon-saga]]
+@new|Ibrahim|ibrahim|person|Ibrahim|PR,HC|ibrahim:Ibrahim, Dungeon Saga model;art-ibrahim:Ibrahim;card-ibrahim:Ibrahim's Hero card
+Ibrahim is a paladin of Basilea. While Orlaf, Rordin, Madriga and Danor hunted Mortibris deep in Dolgarth, he and the cleric Venetia went in to restore the Arcane Pillars that feed its wards.
+
+He is not a patient man. He waited badly while the guards forced the door, and when he saw the blood of Basilean priests on the floor he swore that the desecration would not stand. Afterwards, wiping his sword on an old tapestry, he feared that it had all been for nothing, since Mortibris was already far below. He took comfort in the wizard Davarius had sent.
+
+## In Dungeon Saga
+
+Ibrahim is steady in a fight, well armoured and able to heal. His Feat, Blessing, heals every friend near him.
+
+[[dungeon-saga]]
+@new|Venetia|venetia|person|Venetia|PR,HC|art-venetia:Venetia;card-venetia:Venetia's Hero card
+Venetia is a cleric of Basilea and the scholar of the party that restored the Arcane Pillars. She read out the priests' scroll on the threshold and told Ibrahim what was at stake: as the pillars weakened, so would the wards inside Dolgarth.
+
+When it was done she looked back at the door that led further down, thinking about what might lie in those ruins, before she helped Ibrahim close it.
+
+## In Dungeon Saga
+
+Venetia is a spellcaster first. Only she can break and mend wards, so the others have to clear her a path.
+
+[[dungeon-saga]]
+@new|Josef|josef|person|Josef of the Hegemon's Guard|PR|hegemon-guard:A Guard of the Hegemon
+Josef is a Guard of the Hegemon and does nothing to hide that he is a nobleman, from the way he stands to the way he talks. People wonder why he serves as a common guard. His grandfather was Captain of the Golden Horn Guards and he was raised for the same post, but his father made him turn down every offer of officer training and start at the very bottom, the only way to master anything.
+
+It left him bitter and determined, and he has climbed as fast as he could. He can be overzealous, but his superiors have noticed him, and so has the Hegemon. He has sworn to bring nothing less than his highest standards to the post.
+
+Ballazar sent him and Yohan to Dolgarth to guard Ibrahim and Venetia. The adventure also spells his name Yoseph.
+
+[[dungeon-saga]]
+@new|Yohan|yohan|person|Yohan of the Hegemon's Guard|PR|hegemon-guard:A Guard of the Hegemon
+Yohan is a Guard of the Hegemon who grew up poor among the commoners of the far north of Basilea. As a boy he worshipped the city guards and was afraid of them. He saw them in fine armour, putting down drunks on feast days. He also saw them off duty, when they rode out to the northern towns to drink and did as they pleased, and he was too small to fight them off.
+
+Joining the local guard got him away from a life of working the land. He was tough already, and his odd, instinctive way of fighting won respect. He earned his place in the City of the Golden Horn the hard way. Now that he has tasted a little power, he only wants more.
+
+Ballazar sent him and Josef to Dolgarth to guard Ibrahim and Venetia. The adventure also spells his name Johan.
+
+[[dungeon-saga]]
+@new|Guards of the Hegemon|guards-of-the-hegemon|group|Guards of the Hegemon;Guard of the Hegemon;Hegemon Guards;Hegemon Guard|PR|hegemon-guard:A Guard of the Hegemon
+The guards who serve the Hegemon of Basilea in the City of the Golden Horn. A posting among them is the top of a guardsman's career, and people come to it from both ends of Basilean life: Josef was born to it, and Yohan fought his way up from the poor north.
+
+Ballazar picked the two of them to go with Ibrahim and Venetia into Dolgarth. In Dungeon Saga they Slam enemies out of the way.
+@new|Ballazar|ballazar|person|Ballazar|PR|
+Ballazar sent two of his finest guards, Josef and Yohan, to help Ibrahim and Venetia restore the Arcane Pillars of Dolgarth. That puts the Guards of the Hegemon under his command, but nothing else is said about him.
+@new|Davarius|davarius|person|Davarius|PR|
+Davarius sent a wizard to help the band that was hunting Mortibris through Dolgarth. The wards that Ibrahim and Venetia had just restored would hinder friends as well as enemies, and Ibrahim trusted that the wizard would find a way through. The adventure does not name the wizard. We think it is Danor, who carries the Break Ward spell in those adventures.
+@new|Hegemon of Basilea|hegemon-of-basilea|person|Hegemon of Basilea|RB,PR|
+The Hegemon rules Basilea and is used to total obedience and adoration from everyone who speaks to him. That made his meeting with King Golloch hard going, since the old dwarf gave him neither.
+
+He came to that council because holy warriors of Basilea had been raised by Mortibris to fight for him. He demanded the necromancer's head so that he could have it burned, and he insisted that the plains of Diffeth stay neutral ground. In Dungeon Saga he is served by the Guards of the Hegemon.
+@new|Plains of Diffeth|plains-of-diffeth|place|Plains of Diffeth;Diffeth|RB|
+The plains of Diffeth are neutral ground between the dwarfs and Basilea. When the dead began to walk in Dolgarth, the Hegemon reminded King Golloch of that agreement. Golloch answered that he cared nothing for his neutrality.
+@new|Arcane Pillars|arcane-pillars|item|Arcane Pillars;Arcane Pillar|PR|c-ward-2:A magical ward
+Standing stones that priests of Basilea placed in the halls of Dolgarth centuries ago. They give strength to the wards inside the ruins. When a pillar fades, the wards fade with it.
+
+Mortibris sent the dead King Grund to destroy them. With the pillars gone he could have let his whole army loose. Ibrahim, Venetia, Josef and Yohan reached them in time, and Venetia's magic brought all four back to full strength.
+@new|Tome of Valandor|tome-of-valandor|item|Tome of Valandor|RB|i-book:The Tome of Valandor
+A book of Valandor's magic. Mortibris searched for it and learned from it how to free Ba'el. Madriga helped to recover it from Dolgarth.
+
+In Dungeon Saga, whoever carries the Tome may cast as many spells as they like in a turn, as long as the magic has had time to recover.
+@new|Hammer of Tragar the Purist|hammer-of-tragar-the-purist|item|Hammer of Tragar the Purist;Tragar the Purist|RB|i-hammer:The hammer
+A war hammer from Dungeon Saga that cracks open the heaviest armour. The legendary smith Tragar found it so beautiful that he swore he could never do better, and he used the hammer itself to destroy his forge.
+
+The card's own name is cut off in the rulebook picture, so the title of this page is ours.
+@new|Forgebreaker|forgebreaker|item|Forgebreaker|PR|
+The weapon King Grund carried when Mortibris sent him to break the Arcane Pillars of Dolgarth. We have not seen its card. The name fits the story of the hammer that Tragar the Purist used to destroy his own forge, so it may be the same weapon, but that is a guess.
+@new|Ghosts|ghosts|unit|Ghosts|RB|ghost:Ghost, Dungeon Saga model;a-shade:A shade in the dark|undead
+Spirits of the dead that a necromancer can call up in places like Dolgarth. Walls mean nothing to them and they drift straight through. They are hard to touch, but one solid blow is enough to send them back.
+@new|The Path of the Righteous|the-path-of-the-righteous|event|The Path of the Righteous|PR|r-map:The great hall of Dolgarth;ibrahim:Ibrahim;hegemon-guard:A Guard of the Hegemon
+The attempt by a party from Basilea to save the Arcane Pillars of Dolgarth while Mortibris was at work below.
+
+## The great hall
+
+Josef and Yohan put their shoulders to the ancient door until the rusted hinges gave. Venetia read from the priests' scroll that the pillars should be just ahead, and that there would soon be nothing left but rubble. Inside lay the blood of the Basilean priests who had come before them.
+
+King Grund had been sent to break the pillars. Skeletons, a Dwarf Revenant and Armoured Zombies held the side rooms to buy him time.
+
+## Afterwards
+
+The pillars shone again. Ibrahim doubted that it had changed much, because Mortibris was already deep in Dolgarth, but at least his minions would find it hard to follow. Would the wards not hinder his hunters too? They would, he said, but Davarius had sent a wizard to help them.
+
+[[dungeon-saga]]
+@add|dolgarth|RB,PR|a-ambush:The dead walk in Dolgarth;a-temple:A hall in Dolgarth;f-throne:A dwarf throne;f-crypt:A dwarf crypt
+The dead of Dolgarth had long been left in peace, King Grund among them, until Mortibris raised them. King Golloch called the ruins his ancestral inheritance. The elves say that the Hold was once well known to their kin, in a different age, and that traces of them may still be there.
+
+Priests of Basilea also left their mark. Centuries ago they set up Arcane Pillars to strengthen the wards inside, and when Mortibris came, more priests died trying to save them. The Dwarf King's Quest and Return of Valandor are both played out in its halls.
+@add|mortibris|RB,PR,XF|mortibris:Mortibris, Dungeon Saga model;a-mortibris:Mortibris raises the dead;card-mortibris:Mortibris's character card
+Mortibris is the Overlord of The Dwarf King's Quest. In Dolgarth he raised the dead of the old hold, King Grund included, and turned slain holy warriors of Basilea to his own ends. That brought King Golloch, the Hegemon and the elves together against him. He sent Grund to destroy the Arcane Pillars, so that the wards would fail and his whole army could be let loose.
+@add|orlaf-skull-splitter|RB|orlaf:Orlaf, Dungeon Saga model;card-orlaf:Orlaf's Hero card
+Orlaf is the Barbarian of The Dwarf King's Quest. While King Golloch and the Hegemon argued, he yawned, belched loudly enough to echo off the walls and asked whether they were going or not. Golloch thought of him as a mercenary in the Hegemon's pay. In the game he hits harder than anyone, wears little armour and can strike every enemy around him at once.
+@add|rordin|RB|rordin:Rordin, Dungeon Saga model;card-rordin:Rordin's Hero card
+Rordin is the Dwarf Fighter of The Dwarf King's Quest. He came to his uncle's council bleary-eyed, and Golloch wondered which tavern he had been dragged from this time and raised his voice on purpose to see him wince. In the game he is the wall the others stand behind. His Feat is called None Shall Pass!
+@add|madriga|RB|madriga:Madriga, Dungeon Saga model;card-madriga:Madriga's Hero card
+Madriga is the Elf Ranger of The Dwarf King's Quest. Her father, an elven lord, asked King Golloch to let her bring home anything the elves had left in Dolgarth. She ended the council herself by suggesting that the gentlemen could discuss the finer political points without them. In the game she fights from a distance with her bow and can loose a Hail of Arrows.
+@add|danor|RB,XF|danor:Danor, Dungeon Saga model;card-danor:Danor's Hero card
+Danor is the Wizard of The Dwarf King's Quest, a pale young man who nodded eagerly at everything King Golloch said until he noticed that nobody else did. He is poor in a fight, but only he can break the magical wards that block the way. In Return of Valandor he puts on the amulet that holds the spirit of Valandor and takes it off again at once, because Valandor has told him that it cannot be him.
+@add|golloch|RB|
+Golloch called the council that sent four Heroes into Dolgarth. The dead must not walk in his ancestors' halls, he told them, and King Grund must not be woken. He thought little of the Hegemon's pride and less of what he called elf trinkets. His nephew Rordin was to make the sorcerer pay, and then his people would march to reclaim Dolgarth.
+@add|valandor-the-great|XF|
+In Return of Valandor an amulet holds his spirit, and the Hero who wears it becomes Valandor for a time. He chooses for himself: he will not have Danor.
+@add|drech-nok-the-destroyer|XF|
+As Lord of the Abyss, Drech'nok is one of the characters in the Infernal Crypts expansion. He is a creature of fire who can cross lava unharmed as long as he does not stop on it.
+@add|skeleton-warriors-and-archers|RB|skeleton-warrior:Skeleton Warrior, Dungeon Saga model;skeleton-archer:Skeleton Archer, Dungeon Saga model;skeleton-warrior-scythe:Skeleton Warrior with a scythe;r-bones:A Pile of Bones
+In Dolgarth they fall apart into a Pile of Bones when they are hit, and a necromancer can raise them again from the same pile. Only a heavier blow finishes them.
+@add|revenants|RB|dwarf-revenant:Dwarf Revenant, Dungeon Saga model
+The Dwarf Revenants of Dolgarth are the hold's own dead. They still wear their armour and still fight like dwarfs.
+@add|zombies|RB|zombie:Zombie, Dungeon Saga model;zombie-sword:Zombie with a sword;armoured-zombie:Armoured Zombie, Dungeon Saga model
+Zombies are weak alone and dangerous in a crowd. The ones in Dolgarth that died in their armour make good doorstops while their master works.
+@add|zombie-trolls|RB|zombie-troll:Zombie Troll, Dungeon Saga model;r-large-1:A Zombie Troll on the move
+Death has not stopped a troll's flesh from knitting back together. In Dolgarth they are among the largest things Mortibris can call on, and one of them, Hoggar, can still cast spells.
+@add|undead|RB|a-horde:The dead of Dolgarth;a-reaper:A reaper;a-villains:Mortibris and his servants
+Mortibris raised an army of them in the ruins of Dolgarth: skeletons, dwarf revenants, zombies, ghosts and trolls, led by King Grund, Elshara the banshee and Hoggar the shaman.
+@add|basileans|RB,PR|ibrahim:Ibrahim, a Paladin of Basilea;art-venetia:Venetia, a Cleric of Basilea
+Centuries ago priests of Basilea set up the Arcane Pillars in Dolgarth. When Mortibris attacked them, Ibrahim and Venetia went to save them with two Guards of the Hegemon.
+@add|paladins|PR|ibrahim:Ibrahim, a Paladin of Basilea
+Ibrahim, who helped to restore the Arcane Pillars of Dolgarth, is a paladin.
+@add|kings-of-war|RB|
+The Heroes of Dungeon Saga went on to become part of the story of Kings of War. Rordin rebuilds Dolgarth, Madriga is High Warden, Orlaf fights for the north and Danor can call on Valandor's spirit.

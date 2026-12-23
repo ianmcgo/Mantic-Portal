@@ -1,0 +1,62 @@
+{
+"abilities": {
+ "Spellcaster": "The model can cast spells as its Action.",
+ "Slam": "The model shoves an enemy away instead of hurting it. The rulebook files we have name this ability but do not print its text, so ask the group how it works at your table.",
+ "Ethereal": "The model cannot be hurt and has no front or rear arc. It moves through other models but still blocks line of sight. It does not have to stop when it enters an enemy's front arc and never has to Break Away.",
+ "Walk Through Walls": "The model can move through a wall, which counts as a single square however thick it is. It must go in one straight line along the grid, never diagonally, and cannot end its move inside the wall.",
+ "Tough": "At the end of each Round roll a die. On a 6 the model heals one wound.",
+ "Large": "The base covers 2 x 2 squares. The model always counts as outnumbering single-square models, and it turns and moves less nimbly than small ones.",
+ "Mob Rule": "When this model attacks, it rolls one extra die for each other model with Mob Rule that also has the defender in its front arc.",
+ "Regenerate": "When the model takes damage, roll a die: on a 5 or 6 the damage is one wound less. At the end of each Round roll again: on a 5 or 6 it heals one wound.",
+ "Wounds (4)": "Every hit is a wound, and the model is destroyed by its fourth. It is never Injured."
+},
+"units": [
+ {"id": "orlaf", "n": "Orlaf", "c": "Human Barbarian", "k": "hero", "set": "core", "mv": 7, "cd": 5, "ar": 2, "h": [3, 2], "ab": [], "feat": ["Whirlwind", "Orlaf makes a separate 4 dice attack against every enemy next to him, those behind him included. Nothing changes his 4 dice. The defenders use their usual modifiers."], "lvl": 1, "wiki": "orlaf-skull-splitter", "lore": "The mighty barbarian can slaughter many foes at a time, but he is lightly armoured and strong enemies are a danger to him. He yawns at kings and asks when they are leaving."},
+ {"id": "rordin", "n": "Rordin", "c": "Dwarf Fighter", "k": "hero", "set": "core", "mv": 6, "cd": 4, "ar": 4, "h": [4, 1], "ab": [], "feat": ["None Shall Pass!", "Rordin cannot be hurt by anything for the rest of the Round. Every enemy Minion next to him counts as having taken its Turn this Round, whenever it got there, and cannot be activated again."], "lvl": 1, "wiki": "rordin", "lore": "King Golloch's nephew, usually dragged out of a tavern. Not quite as powerful as the barbarian, but steadier, and his thick armour turns most blows."},
+ {"id": "madriga", "n": "Madriga", "c": "Elf Ranger", "k": "hero", "set": "core", "mv": 8, "cd": 3, "sh": 4, "rg": "Long", "ar": 2, "h": [2, 3], "ab": [], "feat": ["Hail of Arrows", "Madriga shoots three times in the same Turn. Each shot is finished before she picks the target of the next one."], "lvl": 2, "wiki": "madriga", "lore": "She keeps her distance, where her archery does the most good. In a fight she is no match for the barbarian or the dwarf."},
+ {"id": "danor", "n": "Danor", "c": "Human Wizard", "k": "hero", "set": "core", "mv": 7, "cd": 2, "ar": 1, "h": [1, 4], "ab": ["Spellcaster"], "feat": ["Focus", "Danor casts up to 3 different Major spells, even ones that are still recharging. Minor spells cannot take their place."], "spells": ["Crystallise", "Flamebolt", "Break Ward", "Burn", "Feet of Stone"], "crystals": "2 Power 1 Energy Crystals", "lvl": 2, "wiki": "danor", "lore": "A pale young man who nods at everything the old Dwarf says. The others may laugh at how he fights, yet it is often his magic that carries the day."},
+ {"id": "ibrahim", "n": "Ibrahim", "c": "Human Paladin", "k": "hero", "set": "valandor", "mv": 6, "cd": 4, "ar": 3, "h": [3, 2], "ab": ["Spellcaster"], "feat": ["Blessing", "Every friendly Hero in Short range heals 1 wound."], "spells": ["Healing", "Steady Recovery"], "lvl": 1, "wiki": "ibrahim", "lore": "A paladin of Basilea, impatient at a locked door and grim at the sight of priests' blood on a temple floor."},
+ {"id": "venetia", "n": "Venetia", "c": "Human Cleric", "k": "hero", "set": "valandor", "mv": 8, "cd": 3, "ar": 2, "h": [2, 3], "ab": ["Spellcaster"], "feat": ["Blessed Aura", "Every friendly model next to her heals 1 wound."], "spells": ["Healing", "Transfusion", "Steady Recovery", "Break Ward"], "crystals": "2 Power 1 Energy Crystals", "lvl": 1, "wiki": "venetia", "lore": "The cleric who carries the scrolls. It is she who knows what the Arcane Pillars of Dolgarth are for, and how to wake them."},
+ {"id": "josef", "n": "Josef", "c": "Human Guard of the Hegemon", "k": "hero", "set": "valandor", "mv": 6, "cd": 4, "ar": 4, "h": [3, 2], "ab": ["Slam"], "wiki": "josef", "lore": "A nobleman's son whose father made him start at the very bottom. He is climbing as fast as he can, with nothing less than his highest standards."},
+ {"id": "yohan", "n": "Yohan", "c": "Human Guard of the Hegemon", "k": "hero", "set": "valandor", "mv": 6, "cd": 4, "ar": 4, "h": [3, 2], "ab": ["Slam"], "wiki": "yohan", "lore": "He grew up poor in the far north of Basilea, half in awe and half in fear of the city guards. Now he is one, and wants more."},
+ {"id": "mortibris", "n": "Mortibris", "c": "Human Necromancer", "k": "boss", "set": "core", "mv": 5, "cd": 2, "ar": 1, "h": [3, 2], "ab": ["Regenerate", "Spellcaster"], "wiki": "mortibris", "lore": "The necromancer in the ruins of Dolgarth, and the Overlord of The Dwarf King's Quest. While he plots, the dead walk."},
+ {"id": "elshara", "n": "Elshara", "c": "Banshee", "k": "boss", "set": "core", "mv": 2, "cd": 0, "ar": 0, "h": [0, 0], "ab": ["Ethereal", "Spellcaster", "Walk Through Walls"], "wiki": "elshara", "lore": "A banshee that no weapon can hurt. The box holds counters for the fragments of her heart."},
+ {"id": "grund", "n": "Grund", "c": "Undead Dwarf King", "k": "boss", "set": "core", "mv": 4, "cd": 5, "ar": 4, "h": [5, 0], "ab": ["Tough"], "wiki": "grund", "lore": "King Grund slept in the halls of Dolgarth until Mortibris disturbed him. Now the old king walks again, for someone else."},
+ {"id": "hoggar", "n": "Hoggar", "c": "Zombie Troll Shaman", "k": "boss", "set": "core", "mv": 4, "cd": 4, "ar": 3, "h": [5, 0], "ab": ["Large", "Mob Rule", "Regenerate", "Spellcaster"], "wiki": "hoggar", "lore": "A dead troll that can still cast spells, and likes company when he fights."},
+ {"id": "skeleton-warrior", "n": "Skeleton Warrior", "c": "Undead Minion", "k": "minion", "set": "core", "mv": 4, "cd": 2, "ar": 2, "ab": [], "dmg": "bones", "wiki": "skeleton-warriors-and-archers", "lore": "The first hit goes straight through where the flesh used to be. The second breaks the magic that holds the bones together."},
+ {"id": "skeleton-archer", "n": "Skeleton Archer", "c": "Undead Minion", "k": "minion", "set": "core", "mv": 4, "cd": 2, "sh": 3, "rg": "Long", "ar": 1, "ab": [], "dmg": "bones", "wiki": "skeleton-warriors-and-archers", "lore": "It carries a longbow, and no Hero is safe at the far end of a corridor."},
+ {"id": "dwarf-revenant", "n": "Dwarf Revenant", "c": "Undead Minion", "k": "minion", "set": "core", "mv": 4, "cd": 4, "ar": 3, "ab": [], "dmg": "bones", "wiki": "revenants", "lore": "One of the dead of Dolgarth, still in armour and still able to fight like a Dwarf."},
+ {"id": "zombie", "n": "Zombie", "c": "Undead Minion", "k": "minion", "set": "core", "mv": 4, "cd": 2, "ar": 1, "ab": ["Mob Rule"], "dmg": "tough", "wiki": "zombies", "lore": "Weak alone and nasty in a crowd. It does not notice being hit once or twice."},
+ {"id": "armoured-zombie", "n": "Armoured Zombie", "c": "Undead Minion", "k": "minion", "set": "core", "mv": 4, "cd": 2, "ar": 3, "ab": ["Mob Rule"], "dmg": "tough", "wiki": "zombies", "lore": "A zombie that died in its armour. Good at standing in a doorway while the clock runs."},
+ {"id": "zombie-troll", "n": "Zombie Troll", "c": "Undead Minion", "k": "minion", "set": "core", "mv": 4, "cd": 4, "ar": 4, "ab": ["Large", "Mob Rule", "Regenerate", "Wounds (4)"], "dmg": "wounds", "wiki": "zombie-trolls", "lore": "A mountain of dead flesh with a rock in its fist. It closes its wounds almost as fast as the Heroes make them."},
+ {"id": "ghost", "n": "Ghost", "c": "Undead Minion", "k": "minion", "set": "core", "mv": 3, "cd": 3, "ar": 5, "ab": ["Walk Through Walls"], "dmg": "frail", "wiki": "ghosts", "lore": "Hard to touch, but one good hit ends it. Walls mean nothing to it."}
+],
+"damage": {
+ "bones": ["No effect", "Boned: swap it for a Pile of Bones", "Destroyed", "Destroyed"],
+ "tough": ["No effect", "No effect", "Destroyed", "Destroyed"],
+ "wounds": ["1 wound", "2 wounds", "3 wounds", "Destroyed"],
+ "frail": ["Destroyed", "Destroyed", "Destroyed", "Destroyed"]
+},
+"cards": [
+ {"n": "Burn", "k": "Spell", "s": "Major Pyromancy, Short range, no line of sight needed", "t": "A 4 dice Magical Attack on the target. It may be cast even while the caster stands in an enemy's front arc.", "src": "Printed card, rulebook p. 20"},
+ {"n": "Tome of Valandor", "k": "Item", "s": "Book", "t": "The bearer may cast as many spells as they like each Turn. The spells recharge as usual.", "src": "Printed card, rulebook p. 20"},
+ {"n": "Hammer of Tragar the Purist", "k": "Item", "s": "Weapon. The card's own name is cut off in the picture", "t": "Enemy armour counts as 2 less against its bearer, down to the usual minimum of 1. The legendary smith Tragar found it so beautiful that he swore he could never do better, and used the hammer itself to destroy his forge.", "src": "Printed card, rulebook p. 20"},
+ {"n": "Spidersilk Armour", "k": "Item", "s": "Armour", "t": "Raises the wearer's Armour by 1. In the first campaign it belongs to Madriga.", "src": "Rulebook p. 20"},
+ {"n": "Runed Staff of Silibar", "k": "Item", "s": "Weapon", "t": "One extra Minor spell when casting as an Action, never with a Feat. All the spells of the Turn must be different.", "src": "Core FAQ v1.1"},
+ {"n": "Healing Potion", "k": "Item", "s": "One Use", "t": "Heals one wound or prevents one wound, never both. It may be drunk in the Overlord's Turn to stop a wound that would cripple the Hero.", "src": "Core FAQ v1.1"},
+ {"n": "Energy Crystal", "k": "Item", "s": "One Use", "t": "Adds dice to a single Magical Attack made by a spell. Crystallise makes more of them, as long as there are crystal cards left.", "src": "Core FAQ v1.1"},
+ {"n": "Transfix", "k": "Spell", "s": "Range and type not known", "t": "The target can do nothing until the caster Moves, Fights, Shoots, casts a spell, uses a Feat or does anything else that counts as an Action.", "src": "Core errata v1.1"},
+ {"n": "Break Ward", "k": "Spell", "s": "Petty Magic", "t": "Weakens a magical ward. The strength it takes off is on the card, which we have not seen.", "src": "Rulebook p. 21 and the Companion errata"},
+ {"n": "Extra Commands", "k": "Overlord", "s": "Command card", "t": "That many more models may Move and Act this Turn.", "src": "Rulebook p. 10"},
+ {"n": "Double Commands", "k": "Overlord", "s": "Command card", "t": "Twice the adventure's usual number of Commands this Turn. One model still acts only once.", "src": "Rulebook p. 10"},
+ {"n": "Interrupt", "k": "Overlord", "s": "Command card", "t": "Played between two Hero Turns. The Overlord Moves and Acts with that many models at once.", "src": "Rulebook p. 10"},
+ {"n": "Raise Dead", "k": "Overlord", "s": "Necromancer card", "t": "Casts Raise Dead that many more times this Turn, within the adventure's limits.", "src": "Rulebook p. 10"},
+ {"n": "Danse Macabre", "k": "Overlord", "s": "Necromancer card", "t": "Minions shuffle one square and attack. One already next to a Hero may attack without moving, but a Minion in a Hero's front arc may neither move nor attack.", "src": "Core FAQ v1.1"}
+],
+"sets": {"core": "The Dwarf King's Quest", "valandor": "The Return of Valandor"},
+"presets": [
+ {"id": "quest", "n": "The Dwarf King's Quest Heroes", "k": "party", "u": {"orlaf": 1, "rordin": 1, "madriga": 1, "danor": 1}},
+ {"id": "path", "n": "The Path of the Righteous Heroes", "k": "party", "u": {"ibrahim": 1, "venetia": 1, "josef": 1, "yohan": 1}},
+ {"id": "pathf", "n": "The Path of the Righteous Overlord", "k": "force", "cmd": 2, "deck": 22, "u": {"grund": 1, "dwarf-revenant": 1, "skeleton-warrior": 3, "skeleton-archer": 1, "armoured-zombie": 2}}
+]
+}
