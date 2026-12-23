@@ -16,7 +16,10 @@
   "Pathfinder Sergeant": "images/units/pathfinder-sergeant.webp",
   "Enforcer Sergeant": "images/units/enforcer-sergeant.webp",
   "D.o.g. Drone": "images/units/d-o-g-drone.webp",
-  "Warmonger Blaine - Legendary Mercenary": "images/units/blaine.webp"
+  "Warmonger Blaine - Legendary Mercenary": "images/units/blaine.webp",
+  "Recon Unit N32-19": "images/units/recon-unit-n32-19.webp",
+  "Enforcer Operative": "images/units/enforcer.webp",
+  "Pathfinder Infiltrator": "images/units/pathfinder-specialist.webp"
  },
  "gcps": {
   "Strider": "https://www.manticgames.com/wp-content/uploads/2019/05/Strider-500x500.jpeg",
@@ -84,7 +87,9 @@
   "Strider": "https://www.manticgames.com/wp-content/uploads/2019/05/Strider-500x500.jpeg",
   "Aberration Specimen": "images/units/aberration.webp",
   "Plague Victim": "https://www.manticgames.com/wp-content/uploads/2019/03/WP-plague-zombies-500x500.png",
-  "Warmonger Blaine - Legendary Mercenary": "images/units/blaine.webp"
+  "Warmonger Blaine - Legendary Mercenary": "images/units/blaine.webp",
+  "Doctor Gayle Simmonds": "images/units/dr-gayle-simmonds.webp",
+  "Neuro-linked Chovar": "images/units/chovar-psychic.webp"
  },
  "nameless": {
   "Oberon": "images/units/project-oberon.webp",
@@ -131,7 +136,8 @@
   "Survey Drone": "images/units/survey-drone.webp",
   "Sphyr Lancer": "images/units/sphyr-lancer.webp",
   "Teraton Shock Trooper": "images/units/teraton-shock-trooper.webp",
-  "Warmonger Blaine - Legendary Mercenary": "images/units/blaine.webp"
+  "Warmonger Blaine - Legendary Mercenary": "images/units/blaine.webp",
+  "Rebel Cell Leader": "images/units/rebel-commander.webp"
  },
  "veer-myn": {
   "Brood Mother": "images/units/brood-mother.webp",
@@ -151,7 +157,7 @@
   "Warmonger Blaine - Legendary Mercenary": "images/units/blaine.webp"
  },
  "the-plague": {
-  "Murderbirds": "https://www.manticgames.com/wp-content/uploads/2022/08/murderbirds-isolated-500x500.webp",
+  "Murderbirds": "images/units/murderbirds.webp",
   "Aberration": "images/units/aberration.webp",
   "Plague Swarm": "images/units/plague-swarm.webp",
   "Stage 3z 'zombie'": "images/units/stage-3z-zombie.webp",
@@ -162,7 +168,10 @@
   "Stage 3a 'ghoul'": "images/units/stage-3a.webp",
   "Plague Teraton": "images/units/plague-teraton.webp",
   "Plague Strider": "images/units/plague-strider.webp",
-  "Warmonger Blaine - Legendary Mercenary": "images/units/blaine.webp"
+  "Warmonger Blaine - Legendary Mercenary": "images/units/blaine.webp",
+  "Doctor Gayle Simmonds": "images/units/dr-gayle-simmonds.webp",
+  "Stage 2b 'Burster'": "images/units/stage-2b-burster.webp",
+  "Stage 2a 'leaper'": "images/units/stage-2a.webp"
  },
  "forge-fathers": {
   "Forge Guard": "images/units/forge-guard.webp",

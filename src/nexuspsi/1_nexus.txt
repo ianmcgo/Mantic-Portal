@@ -1,0 +1,292 @@
+% new | Nexus Psi | place | alias: Nexus Psi | src: N 2-8; N 26-28; N 47-48
+Nexus Psi is a warm, wet world on the edge of the Frontier, in the Fifth Sphere of the GCPS. It was a new colony with great promise until a survey team dug up an alien artefact there. Within a month the Plague had taken the planet and the Council of Seven had struck it from every chart. It is now a Deadzone, and officially it does not exist.
+
+## The planet
+
+Nexus Psi has five main continents and a thriving ecosystem. Dense forests ring the equator, hiding countless mountain ranges and canyons that were thrown up by huge seismic activity in the planet's past. There are very few dry regions and almost no tundra.
+
+The book's galaxy map places it beside the Death Arc, at the end of a route that runs through Sphyria.
+
+## Colonisation
+
+The Reiker Corporation, a leader in planetary development licensing, paid for most of the colony. The Council was wary of the purchase and first overturned Reiker's rights to the planet. After a tense legal fight it gave way and allowed colonisation under conditions.
+
+Colony bids then poured in from across the GCPS. Outposts sprang up all over the planet, basic but working. Each one was given a letter and number when it was founded, such as B1 or G62, though colonists soon gave many of them nicknames. Some of the older ones grew large, and four or five had their own commercial districts. Mazon Labs won the rights to several outposts and built a large research complex, Outpost H36, just south of what would become Reiker City.
+
+## The artefact
+
+A standard survey sweep told Exploration/Retrieval Team Six-Alpha, based at Outpost W4, that an artefact lay nearby. An armed extraction team led by Dr Remy Urovic went to dig it out. Urovic skipped the normal safety steps to get it back to W4 quickly, against the protests of the deputy lead, Dr Gayle Simmonds. The artefact woke on the road. Urovic was changed into a Stage 1 Plague creature and hunted the survivors back through the jungle.
+
+The Plague spread from Urovic through an ever larger web of carriers and crossed the planet in days. Outpost W4 held for less than two weeks. Within a month there was almost no resistance left.
+
+## Quarantine
+
+Five Enforcer Pathfinders under Recon Unit N32-19 were already waiting to confirm the outbreak. Once they did, the Containment Protocol began. Radio contact was jammed, ships were grounded, and a blockade fleet moved in. Supply runs from nearby systems stopped, so isolated outposts ran short of everything, and the people on the surface were trapped with the Plague.
+
+## The Nexus Psi Deadzone
+
+The collapse of order drew in others. The factions on the planet want one of three things:
+
+- **Escape.** The Plague wants off the planet so that it can spread. Reb cells, Marauder mercenaries on secret orders, hidden Forge Father mining teams and Veer-myn broods also want out. Even the Veer-myn's love of disease has its limits.
+- **Containment.** The Enforcers are here to hold the Plague in, and so are the Asterians, who know very well what would follow if it got loose.
+- **Plunder.** Rebs, Marauders and Forge Fathers mostly came for the abandoned GCPS supplies. Once they have what they can carry, they too want to escape.
+
+## What strike teams find
+
+Scavengers on Nexus Psi pick through shopping centres, crashed freight drones, abandoned mine rigs, hab-blocks and Corporation Marine bunkers. Finds reported there include:
+
+- An Almar distribution centre that looters had somehow missed.
+- A Reiker office holding six months of sub-licensing plans, and another with a DreadBall from ZlurpCup XVIII signed by Lucky Logan.
+- A prototype weapon in an Accutek development lab, useless to its finders because of its corporate bio-lock but worth a lot to a rival.
+- A hidden research lab under an ordinary office block, whose test creatures had escaped long before.
+- Clear footage of an infected Sphyr being turned by a huge Stage 2A, the kind of thing that starts a bidding war.
+- A sealed survival shelter whose air recycler had failed soon after the doors closed, with everyone dead inside.
+- A plaza full of bodies where Corporation Marines made a last stand.
+- Nests of Murderbirds, hordes of Stage 3Z zombies and at least one rogue Aberration.
+
+% add | nexus-psi-outbreak | h | title: Nexus Psi outbreak | alias: - | src: N 5-8; N 18-19; N 38-44
+The outbreak began when the artefact found by Team Six-Alpha woke up while it was being driven to Outpost W4. The order of events, as the Deadzone: Nexus Psi book tells it:
+
+- A survey sweep finds the artefact and an extraction team under Dr Remy Urovic sets out.
+- The artefact wakes on the way back. Urovic becomes the first carrier, the Prime Vector.
+- Dr Gayle Simmonds leads the survivors back to W4. They hold out for almost two weeks before the outpost falls and Simmonds is infected by a Stage 2A.
+- Recon Unit N32-19 finds the wrecked convoy, confirms the Plague, and the Containment Protocol begins.
+- Simmonds takes over Outpost H36, runs weeks of experiments on the Plague there, then leaves for Reiker City.
+- N32-19 tracks Urovic to H36. An Enforcer strike force arrives to finish the job, in the Purge of Outpost H36.
+
+Within a month of the first infection almost nobody on the planet was still fighting back.
+
+% new | Fall of Outpost W4 | event | alias: Fall of Outpost W4; Fall of W4 | src: N 5; N 18-19
+The Fall of Outpost W4 was the first siege of the Nexus Psi outbreak. Dr Gayle Simmonds led the surviving members of Six-Alpha back to the outpost through the jungle with the creature that had been Dr Remy Urovic close behind. They held off the Plague for nearly two weeks before the compound was overrun, and Simmonds herself was infected.
+
+The outpost's last recorded message says that the attackers are back and the perimeter is down. It begs whoever hears it to tell everyone what happened there, and says the Council must not be allowed to get away with it. It breaks off in the middle of a sentence.
+
+% new | Outpost W4 | place | alias: Outpost W4 | src: N 5; N 18-19
+Outpost W4 was one of the newer mining outposts on Nexus Psi and the home base of Exploration/Retrieval Team Six-Alpha. A wall ran round half a dozen buildings and a landing pad in a forest clearing. Inside were a small troop barracks, a mess hall, a dormitory block, a basecamp unit with operations, medical centre and comms room, a vehicle pool and an equipment shed.
+
+The first artefact found on the planet was being taken here when it woke. The outpost lasted less than two weeks. See Fall of Outpost W4.
+
+% new | Outpost H36 | place | alias: Outpost H36; H36 | src: N 7-8; N 19; N 38-44
+Outpost H36 was a large Mazon Labs research complex on Nexus Psi, just south of what became Reiker City. It turned out to be the centre of the hunt for Dr Remy Urovic.
+
+When Recon Unit N32-19 followed Urovic there, it was clear that Urovic's creatures had had to fight for the place, and that the defenders had been Plague as well. Plague forces do turn on each other, but normally only late in an outbreak, when food runs low and there is nobody left to infect.
+
+What the Enforcers found inside was worse than Urovic. The labs, holding cells and data logs showed a great rise in research in the weeks after the outbreak began, all of it aimed at controlling and strengthening the Plague. The communications centre was sending a coded wide-band signal off the planet. Every test was logged to one research licence, belonging to Dr Gayle Simmonds, who had already moved on once the supply of uninfected test subjects ran out.
+
+See Purge of Outpost H36 for the battle.
+
+% new | Purge of Outpost H36 | event | alias: Purge of Outpost H36 | src: N 8; N 38-44
+The Purge of Outpost H36 was the Enforcer attack on the Mazon Labs complex on Nexus Psi, launched to destroy the Stage 1A beast that had been Dr Remy Urovic. A mind that brilliant could not be left in the Plague's service.
+
+- **Frontal assault.** The strike force hit the facility from three sides at once. The largest team went for the main gate, where outnumbered Plague guards behind barricades fought to buy time for those inside.
+- **Decisive action.** Enforcers moved to cut off every way out. Instead of letting them wade through his creatures, Urovic led a counter-attack into the heart of the cordon, with an honour guard of Stage 2 and Stage 3 mutants.
+- **A new threat.** With Urovic destroyed, the Enforcers searched the terminals and found experiments dated long after the outbreak was at its height. One name was on all of them: Simmonds.
+- **Message received.** The logs led to a communications hub sending a heavily coded signal. While the Enforcers tried to break the code, Plague saboteurs came with explosives to bring the tower down.
+- **Launch code accepted.** The Plague broke the launch locks set by the Containment Protocol and threw everything it had left at the landing zones. If even one sub-orbital transport had reached a ship in orbit, the whole GCPS would have been at risk.
+
+The book leaves the outcome to the players of its campaign, so there is no official winner of the last battle.
+
+% new | Survival of the Fittest | event | alias: - | src: N 32-37
+Survival of the Fittest is the story told by the solo campaign in Deadzone: Nexus Psi. A strike force on Nexus Psi is cut off from its command in the middle of a zombie outbreak.
+
+It begins when a small observation post is overrun by the first wave. The survivors make for a radio tower through streets already full of the dead, hoping that a working data terminal will carry their call for help. Then the horde closes round them, and they have to punch a gap and run with only what they can carry. The last stand is at the tallest tower in sight, the pick-up point they named in their message, where they must keep the landing pad clear until a transport comes. Anyone not on the pad when it lands is left behind.
+
+The campaign can be played with any faction, so the strike force has no name of its own.
+
+% new | Six-Alpha | group | alias: Six-Alpha; Team Six-Alpha | src: N 5; N 18
+Exploration/Retrieval Team Six-Alpha was the survey team at Outpost W4 that dug up the artefact on Nexus Psi. Dr Remy Urovic was the project lead and Dr Gayle Simmonds the deputy, with charge of containing and recovering the artefact.
+
+Urovic overruled Simmonds and moved it without the standard safety steps. It woke on the road. Those closest were killed or changed, but some of the team, Simmonds among them, were just out of range. Simmonds led them home, where they held out for almost two weeks before the end.
+
+% new | Dr Remy Urovic | person | alias: Dr Remy Urovic; Remy Urovic; Urovic; Prime Vector | src: N 5; N 7-8; N 14; N 18; N 38; N 41-42
+Dr Remy Urovic was a brilliant scientist and the project lead of Team Six-Alpha on Nexus Psi. Sure that the artefact should be studied at Outpost W4 as soon as possible, Urovic ignored safety rules and the objections of Dr Gayle Simmonds. That one choice sealed the fate of the planet.
+
+When the artefact woke, Urovic was close enough to be changed into a Stage 1A, a huge and violent Plague creature, and became the source of every infection that followed. The Enforcers called this first carrier the Prime Vector. It chased the rest of the team back to the outpost, and later took Outpost H36 from other Plague forces.
+
+Recon Unit N32-19 tracked it by the fresh bodies it left behind. In the Purge of Outpost H36 Urovic showed that some of the old cunning was still there, leading a counter-attack into the Enforcer cordon rather than waiting to be cornered. The Enforcers destroyed it there, and only then learned about Simmonds.
+
+% add | dr-gail-simmonds | h | title: Dr Gayle Simmonds | alias: Gail Simmonds; Gayle Simmonds; Dr Gayle Simmonds; Doctor Gayle Simmonds; Dr Simmonds; Simmonds | fac: the-plague; mazon-labs | dzu: Doctor Gayle Simmonds | src: N 5; N 8; N 18-20
+Gayle Simmonds was a rising star in several fields, among them xenoarchaeology, xenobiology and biomechanics, and largely self-taught. The Reiker Corporation sent her to Nexus Psi to prepare it for colonists. She saw it as a chance to gather research, further her career and help build a colony from nothing, and stayed long after her contract let her leave, advising the planet's many research stations.
+
+She was deputy lead of Team Six-Alpha, and argued against moving the artefact so quickly. She was not close enough to be caught when it woke. She took charge of the survivors, led them back to Outpost W4 and helped hold it for almost two weeks, until a Stage 2A infected her.
+
+### After the change
+
+She became a Stage 3A, but kept far more of her mind than any other. The Council's cold abandonment of Nexus Psi had filled her with fury, and it bent her brilliance to a single end: carrying the Plague to the heart of the GCPS and destroying the Council.
+
+She set herself two goals. The first was to make the Plague a better weapon. The second was to crack the Grounding Protocols that kept every ship on the surface, so that she and the Plague could leave. Both needed laboratories and workers. She used several outposts, the best known being the Mazon Labs complex at Outpost H36. When it ran out of uninfected test subjects she left it to more aggressive Plague creatures, without troubling to destroy her notes, and moved to Reiker City.
+
+She implants her own followers with changes such as claws, adrenal glands and grav-pods, which she can wake in battle.
+
+The Enforcers learned of her only when they stormed H36 looking for Urovic. Had N32-19 known earlier, she would have been marked for disposal before anyone else.
+
+_The book spells her name Gayle and the city Reiker. The Warpath Sourcebook spells them Gail and Rieker._
+
+% new | Recon Unit N32-19 | person | alias: Recon Unit N32-19; N32-19 | fac: enforcers | dzu: Recon Unit N32-19 | src: N 7; N 14-16
+Recon Unit N32-19 is the Enforcer Pathfinder who led the five-strong scouting team on Nexus Psi. The others were sent to gather facts on important places and people, or to lift data from corporate terminals. The most important job, setting up the Vigilance Control System and getting visual proof of an outbreak, always goes to the most experienced.
+
+N32-19 landed several kilometres from the artefact and began to track Six-Alpha. What was left of its convoy confirmed the Council's fears: twisted bodies, torn corpses, and an artefact that had already done its work.
+
+### The hunt for Urovic
+
+With proof in hand, N32-19 stayed on to gather all he could and to hunt the Stage 1A that he came to believe was Dr Remy Urovic. The trail ended at Outpost H36.
+
+One story from the hunt shows how he fights. Caught by a Stage 2A with a pack of 3As closing in, he vaulted its first swing and shot two of the 3As on the way. When it leapt at him he dropped to his knees and leaned back so that it passed over him, taking the shots meant for him, and drove his knife into its side. The wound only sent it into a frenzy, and it tore into the 3As behind him. As the last of them fell, his hovering drone put a red dot on the back of its skull, and he fired.
+
+### On the battlefield
+
+N32-19 does not fear a close fight. The strike teams he leads take enough guns, knives and grenades to remove whatever stands between them and the information they want, and he would not ask for Peacekeepers. He carries a Tag Rifle with a holo sight, and his drone goes with him.
+
+% new | Recon Drone | unit | alias: - | fac: enforcers | dzu: Recon Drone | src: N 4; N 15-17
+The Recon Drone is the hovering machine that follows Recon Unit N32-19. It warns him of enemies coming up behind and has a targeting system that guides his rifle, marking the target with a small red dot. It can mark targets itself with a harmless rangefinder, and keeps attackers off with an electric shock.
+
+Every Recon Unit releases a whole cloud of cloaked surveillance drones, hundreds strong, when it lands near an artefact.
+
+% new | Vigilance Control System | item | alias: Vigilance Control System; VCS | src: N 14
+The Vigilance Control System, or VCS, is a dead man's switch that Enforcer Pathfinders set up on a world where an artefact has been reported. If nobody turns it off within a set time, it marks the planet for immediate containment. A scout killed while looking for proof of the Plague has therefore still raised the alarm. On Nexus Psi, Recon Unit N32-19 had no reason to turn it off.
+
+% new | Tag Rifle | weapon | alias: Tag Rifle; TAG Rifle | weapons: TAG Rifle; TAG Pistol | src: N 14; N 16-17
+The Tag Rifle is the standard weapon of Enforcer Pathfinders. As well as hurting its target it marks it, so that the rest of the strike team can shoot at it more easily.
+
+% new | Heavy Burst Laser | weapon | alias: Heavy Burst Laser | weapons: Heavy Burst Laser | src: N 10
+The Heavy Burst Laser is a scaled-up version of the common Burst Laser. It is so heavy that only the frame of a Strider can carry it, and it takes up both of a Strider's weapon mounts. Enforcer, Reb and Plague Striders can all carry one.
+
+% new | Grav-ram Spear | weapon | alias: Grav-ram Spear | weapons: Grav-ram Spear | src: N 10
+The Grav-ram Spear is the main weapon of the GR95 Ajax Strider. It puts a colossal force into one small spot, and can throw its spearheads a short way at moving targets. Given time, it turns the strongest wall or armour into rubble.
+
+% new | Aggressor Shield | weapon | alias: Aggressor Shield | weapons: Agressor Shield | src: N 10
+The Aggressor Shield is a Strider-sized version of the Defender Shield, carried by the GR95 Ajax Strider to push through defended checkpoints.
+
+% new | Professor T. M. Freeman IV | person | alias: Professor T. M. Freeman IV; T. M. Freeman IV | src: N 1
+Professor T. M. Freeman IV gave a well-known address to the graduating class of 3108 at Accutek Academy. Freeman asked why humanity, and not the Sphyr, the Forge Fathers, the Teratons or the Gaelians, had built the largest and richest state in known space. The answer given was free enterprise: humanity left its home world with a long history of trade and exploitation that no other people had.
+
+Freeman ended by changing an old saying. "To the stars through hardships" became "Per avarice ad astra", to the stars through greed.
+
+% new | Gaelians | species | alias: Gaelians; Gaelian | src: N 1
+The Gaelians are named by Professor T. M. Freeman IV beside the Sphyr, the Forge Fathers and the Teratons, as a people who might have built a galaxy-wide state but did not. Nothing more is said of them.
+
+% new | Lucky Logan | person | alias: Lucky Logan | src: N 47
+Lucky Logan is a DreadBall star famous enough that a ball signed at ZlurpCup XVIII is worth real money to a collector. One was found on Nexus Psi in the office of a Reiker Corporation executive.
+
+% new | Enforcer Recon Units | group | alias: Recon Units | fac: enforcers | src: N 4; N 7; N 14
+A Recon Unit is a specialist Enforcer sent to a planet as soon as an artefact is reported to Corporation Central through its listening posts and relay hubs. It lands silently by drop-shuttle within a hundred miles of the site and releases a cloud of hundreds of cloaked drones. Its job is to confirm that the artefact is real and, if at all possible, to secure it while it is still asleep.
+
+Recon Units are drawn from the Pathfinders. See Recon Unit N32-19 for the best known.
+
+% add | death-arc | h | src: N 2-3
+The Death Arc lies to the galactic north-east of the GCPS. Long-range scouts from Canco Ltd. were the first to see it. They found a world whose green forests hid the ruins of cities that had once covered it, noted the fact, made a short survey and moved on. Dead civilisations are common, since many peoples destroy themselves by war or ruin before they reach the stars. The scouts did not know that they had found the first headstone in a graveyard.
+
+World after world was the same: dry bones, crumbling streets and falling buildings, all overgrown. Experts on alien peoples agreed that neither war nor any event in space could explain the damage. They also found that whatever had wiped out all thinking life there had done it several times over each planet's history. That finding made the Council send an Enforcer fleet to close the region.
+
+It is the first, and so far the only, permanent border of the GCPS. It came too late, because worlds inside GCPS space had already been contaminated.
+
+% add | the-five-spheres | h | src: N 26-27
+**First Sphere, the Core Worlds.** A rough ball of star systems about 150 light years across, settled in the first wave from Old Earth. These worlds are the peak of Corporation culture, a paradise for those who can pay. Their people long ago outgrew what their own planets could feed, so ships come from all over the GCPS to supply them.
+
+**Second Sphere, the Outer Core.** Much like the Core but less developed, with a far wider gap between rich and poor. It is where many citizens hope to live if they strike it lucky.
+
+**Third Sphere, New Space.** Clusters of stars, each almost a nation of its own, separated by wide empty stretches and surrounded by small settlements that support them. Many of its worlds were settled centuries ago. The name dates from when this was the frontier.
+
+**Fourth Sphere, the Expansion Zone.** Still being surveyed, and full of openings and dangers: unknown aliens, pirates and strange events in space. Parts of it are invaded from time to time. Most of the Deadzones caused by the Plague are here, yet hundreds of new planetary licences are still issued each year.
+
+**Fifth Sphere, the Frontier.** The true edge of the GCPS. Corporation Central claims it but has very little hold there, and many of the peoples who live in it would be furious to hear that they were in Corporation space at all. Scouts hurry from star to star looking for worlds to license. In places it is squeezed thin against other great realms, and elsewhere it is a war zone. Border Stations keep watch while Enforcer fleets patrol.
+
+### Life on the Frontier
+
+Once a planet is judged fit, colonists, engineers, map makers and mineral experts rush in to list and use whatever it holds. Distance from the Core makes the Frontier ideal for business, legal or not, and also leaves it open to pirates, hostile aliens and worse.
+
+% add | containment-protocol | h | src: N 4; N 6
+Only the Council of Seven can order a Containment Protocol, and it is a last resort, since it can cost the corporations untold billions. A few commands from across the galaxy are enough:
+
+- The planet, and sometimes its whole system, is cut off. All signals are jammed, and every ship in orbit or on the ground is stopped from flying.
+- It is wiped from NavCorp's records, so that a ship can hardly find it without breaking the law, and published records are changed to remove any mention of it.
+- A blockade fleet moves in. Most of it is Enforcer patrol ships, but corporate warships can be pressed into service. They are told only to let nothing in or out.
+
+On the ground the result is horrific, above all on a young colony. Outposts that live by radio go silent, supplies stop, and everyone is trapped with whatever caused the quarantine.
+
+The news always leaks in the end. Raiders and mercenaries slip through the cordon to strike at the GCPS, to steal data and supplies, or just to make use of a planet that does not officially exist. Even the Council cannot stop them all.
+
+% add | plague-artefacts | h | src: N 4-5
+Most journeys through the Fifth Sphere pass without trouble, but now and then an expedition digs up an artefact. All of them look ancient and most are covered in strange markings. In size and shape they have little in common.
+
+A find like that could be worth a fortune, so whole mining operations are turned over to getting it out. The Council guards what it knows about artefacts so tightly that the corporations have no idea of the danger, and keep digging. Most artefacts wake within a few hours of being uncovered and infect everyone nearby.
+
+When a find is reported, the Enforcers send a Recon Unit to confirm it and, if they can, to secure it before it wakes.
+
+% add | the-plague | h | src: N 5-6; N 11
+The Council keeps the stages of the Plague in secret files. Deadzone: Nexus Psi sets them out like this:
+
+- **Stage 1.** Those beside an artefact when it wakes. Most die at once, because the body cannot take so many changes in a moment. The rest become huge monsters plated in bone, driven to kill and to spread the infection.
+- **Stage 2A.** Those infected by a Stage 1. About one in five live, and the others bleed out. Smaller and weaker than a Stage 1, they keep more of their old cunning and speed.
+- **Stage 2B.** Called Bursters. They are the main way the Plague is passed on.
+- **Stage 3A.** About half of those infected by a Stage 2. Smaller again, but still bigger and stronger than before, and with a startling amount of their minds intact. That makes them the most dangerous of all, since they could help the Plague leave a planet.
+- **Stage 3Z.** The other half, which soldiers call zombies. They act on instinct alone.
+
+Neither kind of Stage 3 can pass the Plague on.
+
+% add | plague-lords | h | alias: Plague Lords; Plague Lord; Stage 1; Stage 1A | fac: the-plague | dzu: Stage 1a 'plaguelord' | src: N 5; N 38
+Stage 1s are the people who were nearest to an artefact when it woke and who lived through the change. Most do not. They become towering creatures in a shell of bone, with an endless animal drive to kill and infect. On Nexus Psi the first of them had been Dr Remy Urovic.
+
+% add | leapers | h | alias: Leapers; Leaper; Stage 2A; Stage 2As | fac: the-plague | dzu: Stage 2a 'leaper' | src: N 5; R 50
+Only about a fifth of those infected by a Stage 1 live to become a Stage 2A. The rest die of internal bleeding and heart failure. Though smaller and weaker than a Stage 1A, they are quick and nimble, keep more of their old cunning, and hunt with frightening skill. When badly hurt they can fall into a rage and attack whatever is nearest, even their own side.
+
+% add | bursters | h | alias: Bursters; Burster | fac: the-plague | dzu: Stage 2b 'Burster' | src: N 11
+Bursters are Stage 2B creatures and the main carriers of the Plague. Given the chance to close with an uninfected enemy, they inject infected matter through spines in their limbs and bodies. A well-placed shot can make one explode, but anyone caught in the spray with a wound or a break in their armour may still be infected. Machines are immune, though a Burster is strong enough to pull them apart.
+
+% add | stage-2b | p | alias: Stage 2B; Stage 2Bs | src: N 11
+In Deadzone: Nexus Psi these are the Bursters, the main carriers of the Plague.
+
+% add | stage-3-ghouls | h | alias: Ghouls; Uglies; Stage 3; Stage 3A; Stage 3As; 3As | fac: the-plague | dzu: Stage 3a 'ghoul'; Stage 3a General | src: N 6; R 50
+About half of those infected by a Stage 2 become Stage 3As. They stay the closest to what they were, with their basic knowledge and muscle memory, and can still use the weapons and gear they carried in life. That is what makes them so dangerous: they could fly a ship, and take the Plague off the planet with them. They cannot pass on the infection themselves.
+
+% add | plague-zombies | h | alias: Zombies; Stage 3Z; 3Zs | fac: the-plague | dzu: Stage 3z 'zombie' | src: N 6; N 22-24; R 50
+Those infected by a Stage 2 who do not become 3As become 3Zs. Some of them were Stage 3s that died and rose again. They have almost no thought beyond a hunger that can never be satisfied, and attack anything they see, yet strangely leave one another alone. A horde will strip a town of life like wildfire and then move on.
+
+A few have enough mind left to follow a very simple order from other Plague creatures. The rest are drawn by noise and movement and always take the shortest way, even into a dead end, which a careful survivor can use. They do not carry the infection.
+
+% add | murderbirds | h | alias: Murderbirds; Murderbird | fac: the-plague | dzu: Murderbirds | src: N 11; N 48
+Flocks of infected flying creatures often attack the uninfected. The larger ones are thought to be second generation and hunt in aggressive packs. Third generation flocks can hold hundreds of smaller creatures and act as a screen for other Plague forms.
+
+Their attacks are too well organised to be chance. Something seems to be directing them, but nobody has been able to tell whether that is a Plague Lord or a form not yet identified. The Plague hit the native birds of Nexus Psi very hard, and strike teams there have learned to keep away from nests.
+
+% add | strider | h | alias: Strider; Striders; GR77; GR75; Enforcer Strider; Plague Strider; Rebel Strider | fac: enforcers; gcps; the-plague; rebs; mazon-labs | dzu: Strider; Plague Strider; Rebel Strider | src: N 10; R 52; R 58; R 88
+**Enforcers.** The GR77 Enforcer pattern is sent where armour or heavy gun positions are expected. One shot from its massive Genling 88 is enough to destroy most things it is pointed at.
+
+**The Plague.** Now and then a skilled vehicle driver becomes a Stage 3. The Plague seems able to sense this and leaves the skills it can use untouched.
+
+**The Rebs.** Sometimes a cell gets lucky and loots a Strider. They are rare in Reb hands and extremely useful.
+
+Any of them can carry the Heavy Burst Laser. See Ajax Strider for the shielded siege version.
+
+% add | ajax-strider | h | alias: Ajax Siege Strider; Ajax Strider; GR95 | fac: enforcers; gcps | src: N 10
+The GR95 Strider, usually called the Ajax, was developed during the Trotanic Wars to help corporate troops break through armoured checkpoints. It carries the Aggressor Shield, a scaled-up Defender Shield, and the Grav-ram Spear. Given time it can bring down even the strongest building.
+
+% add | trotanic-wars | p | src: N 10
+The GR95 Ajax Strider was developed during this war to break armoured checkpoints.
+
+% add | enforcer-pathfinders | h | alias: Pathfinders; Pathfinder | fac: enforcers | dzu: Pathfinder Sergeant; Pathfinder; Pathfinder Infiltrator | src: N 7; N 14; R 55-57
+Pathfinders are a special breed of Enforcer. Each wears stripped-down armour, is trained to live for long periods in hostile country with almost no support, and carries a Tag Rifle. They work ahead of the main force and behind enemy lines, mapping positions, gathering information and spreading confusion.
+
+- **Pathfinder Sergeants** are men and women of extreme skill, dedication and patience, able to mark a target for the whole team without even seeing it.
+- **Pathfinder Specialists** ride purpose-built bikes that run almost without a sound over any ground, so that one scout can cover a huge area.
+- **D.O.G. drones** follow them to provide heavy fire.
+
+They are not pulled out when a Containment Protocol starts. By then they know the ground better than anyone, so they stay as guides for the fleets that follow, as Recon Unit N32-19 did on Nexus Psi.
+
+% add | rieker-city | p | alias: Rieker City; Reiker City | src: N 7; N 19
+Reiker City grew up on Nexus Psi just north of the Mazon Labs complex at Outpost H36. Dr Gayle Simmonds moved there when H36 ran out of uninfected test subjects. The Nexus Psi book spells it Reiker, after the corporation.
+
+% add | reiker-corporation | p | src: N 5; N 7; N 47-48
+Reiker paid for most of the colony on Nexus Psi. The Council was wary enough of the deal to overturn its rights to the planet at first, and gave way only after a tense legal fight. Its offices there held plans for sub-licensing the world to other companies.
+
+% add | canco-ltd | p | src: N 2
+Its scouts logged the first ruined world of the Death Arc, made a brief survey and moved on without knowing what they had found.
+
+% add | mazon-labs | h | src: N 7-8; N 19; N 48
+Mazon Labs won the rights to several outposts on Nexus Psi and built a large research complex there, Outpost H36. After the outbreak Dr Gayle Simmonds used it to study and strengthen the Plague. Smaller Mazon medical labs elsewhere on the planet were soon stripped by looters.
+
+% add | accutek | p | src: N 1; N 48
+Accutek also runs an academy, where Professor T. M. Freeman IV addressed the class of 3108. It had development labs on Nexus Psi, one of which still held a prototype weapon locked to its owner's biology.
+
+% add | almar-incorporated | p | src: N 48
+Almar had a large distribution centre on Nexus Psi that looters somehow missed.

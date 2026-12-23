@@ -1194,13 +1194,13 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 
 ## Kings of War: Champions (v1.164 on)
 - Game id "kc", prefix kc, title word "Company Builder". Saved lists: ewp_kc_lists_v1 / ewp_kc_current_v1. No dice roller: the cards do not say how hits, damage and Nerve are rolled. Set `dice` in GAMES and add one when Ian uploads the rules.
-- Sources: Ian's unit card PDFs v1.1 (MGKWA114 The Bloody Cardinal, MGKWB114 Sallustis). "No points, no list building, fixed box" comes from Mantic's articles "What Is Kings of War: Champions?" and "Get Started Now!". Rule texts are short rewrites, every number kept; the Card button shows the printed wording.
+- Sources: Ian's unit card PDFs v1.1 (MGKWA114 The Bloody Cardinal, MGKWB114 Sallustis) and, since v1.184, the Z'akke Company Box cards (no version printed on them). "No points, no list building, fixed box" comes from Mantic's articles "What Is Kings of War: Champions?" and "Get Started Now!". Rule texts are short rewrites, every number kept; the Card button shows the printed wording.
 - src/kc_units.json = {gloss, companies[]}. Company = {id, name, faction, color, wiki (Pannithor slug), cards (label), units[], orders[{n, t}], pic}. No units = "Unit cards coming" tile; `pic` is only for those tiles. Unit = {id, name, type, base, sp, me, sh, de, us, att, ne, rules[], lore, champ {n, t}, ranged [{n, r, k[]}], wiki, pic}. gloss keys use "(n)"; the app puts the unit's value in for n. build.py stops if a rule has no gloss text.
 - Add a Company: 1) fill its units (same order as the card PDF) and orders in kc_units.json, 2) `python3 src/kc_images.py cards.pdf companyId` (needs poppler and Pillow; PDF pages must be front, back per unit, then Faction Orders front, back), 3) check the printed photos and order icons, 4) build. No app code change.
 - kc_images.py writes images/champions/: <unit>.webp (photo on black, skipped when the unit has `pic`), <unit>-front/-back, <company>-orders-front/-back, <company>-order-1..3 (icons, fixed crop positions). Champions use the full Pannithor wiki photo, because the card photo is cut off.
 - src/kc_rules.json = hand-written rule chapters (add the rulebook here, same section format as the other readers). src/kc_data.py adds the Special Rules, Champion Rules and Faction Orders chapters from kc_units.json and finds which pictures exist.
 - src/kc_builder.js/.css: a new Company starts with all its units; each unit once. kcStatus = missing units. Print uses khPrintShell, no pictures.
-- Guesses: Company names use the Champion's name; tile colors; the 10 other Champions come from the wiki page.
+- Guesses: Company names use the Champion's name; tile colors; the other Champions come from the wiki page.
 - Same version: `data-openrules` buttons inside the builders did nothing in every game (the listener only covered `.soon`). The listener now sits on `main` and covers all of them.
 
 ## Kings of War background book in the Pannithor wiki (v1.165 on, 4 phases)
@@ -1327,3 +1327,16 @@ Phase 3a, five Seas Aflame scenarios (v1.179). Code in src/armada_seas.js (prefi
 - Deadzone: Ian chose version 2 until he uploads version 3. The builder data and the reader chapters with pp. 13-87 are 3rd edition text, and the FAQ and Errata v1.2 is for the 3rd edition. verNote says so. Update it when the rules change.
 - Firefight v2.0 is inferred: the free rules pages have no printed edition, but Marauders are their own faction, which is new in the 2nd edition.
 - When rules of a new version go in, change `ver` and `verNote` in the same update.
+
+## Nexus Psi and second edition Deadzone units (v1.185)
+
+- Sources: Deadzone: Nexus Psi (2016, 52 pages) and the second edition Deadzone rulebook, uploaded as two halves. The two "versions" of the rulebook are one book: core rules to p. 49, army lists from p. 50.
+- Text records: `src/nexuspsi/1_nexus.txt` (story) and `2_units.txt` (units and mercenaries). `% new | title | kind | options` makes a page, `% add | slug | h or p | options` extends one (h = own heading, p = labelled paragraph). Options: `alias` (replaces the list), `fac`, `dzu`, `weapons`, `title`, `src` (`N` = Nexus Psi, `R` = rulebook, printed page numbers).
+- Order: `dz_nexus.py` (builder units and pictures), `wiki_nexus.py` (pages, safe to rerun), `wiki_nexus_img.py [folder of extracted pictures]`, `wiki_images.py`, `ref_links.py`, `build.py`. New pages carry `np: 1`.
+- `fac` puts a page in the "Units and creatures" grid of its faction. `dzu` lists Deadzone builder unit names, shown as a Deadzone stats table (`DZ_COLS` in `wiki.tpl.html`).
+- Pictures: `src/nexuspsi/pictures.txt` lists file, extracted image, page, caption and wiki pages. Files are `images/wiki/np-*.webp` (Nexus Psi) and `dz2-*.webp` (rulebook); four single models are in `images/units/` (recon-unit-n32-19, dr-gayle-simmonds, stage-2b-burster, murderbirds). Left out: page furniture, rules diagrams, terrain tiles, and unit photos the wiki already had.
+- Builder additions: Recon Unit N32-19 and Recon Drone (Enforcers), Plague Enforcer (The Plague). Everything else in the two books already has a third edition profile, so those were not changed.
+- Guesses in those three profiles: the books have no HP or base size, so size 1 models get HP 2 and a 25mm base like other size 1 models. N32-19 is a Living Legend (one per list), the drone a Troop worth 0 VP so it does not unlock Specialists, and the Plague Enforcer a Specialist. The drone is 0 points and its note says it needs N32-19; the builder does not enforce that. `Tag`, `Experimental` and `Non-Lethal` keep the book's names.
+- Builder picture matches made from equal stats: Stage 2a 'leaper' = 2A, Enforcer Operative = Enforcer, Pathfinder Infiltrator = Pathfinder Specialist on bike, Neuro-linked Chovar = Chovar Psychic, Rebel Cell Leader = Rebel Commander.
+- Wiki choices: `Nexus Psi` is now the planet page and the outbreak keeps its own page. Gail and Gayle Simmonds, and Rieker and Reiker City, are the same; both spellings link. The mercenary The Survivor is taken to be Slobodan Chovyek. Bursters are Stage 2B in this book, but the Warpath Sourcebook lists the two apart, so both pages stay.
+- Rules from Nexus Psi (zombie rules, elite lists, campaigns, exploration table) belong to the Deadzone Play AI work, not to these files.

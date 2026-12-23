@@ -4,8 +4,9 @@ base = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(base)
 arts = json.load(open(os.path.join(base, 'wiki_articles.json'), encoding='utf-8')) + json.load(open(os.path.join(base, 'wiki_entities.json'), encoding='utf-8'))
 FAC_KEYS = {'the-plague': ['plague', 'the-plague'], 'the-nameless': ['nameless'], 'mercs': []}
-SKIP = {('lancer', 'sphyr-lancer.webp'), ('leapers', 'stage-2a.webp')}
+SKIP = {('lancer', 'sphyr-lancer.webp')}
 EXTRA = {'mercs': ['images/units/blaine.webp', 'images/units/wrath.webp', 'images/units/the-survivor.webp']}
+PINNED = {'forge-father-militia': 'images/units/militia.webp'}
 BLAINE = {'images/units/blaine.webp', 'images/units/blaine-on-jetbike.webp'}
 
 def norm(s):
@@ -65,6 +66,8 @@ for a in arts:
     if pics:
         keys = FAC_KEYS.get(s, [s]) if a['kind'] == 'faction' else []
         out[s] = [[p, next((fcap[(k, p)] for k in keys if (k, p) in fcap), caps[p])] for p in pics]
+for s, p in PINNED.items():
+    out[s] = [[p, caps[p]]]
 web = json.load(open(os.path.join(base, 'wiki_web_images.json'), encoding='utf-8'))
 slugs = {a['slug'] for a in arts}
 for s, ims in web.items():
@@ -75,6 +78,13 @@ for s, ims in web.items():
         if not os.path.exists(os.path.join(root, path)):
             raise SystemExit('missing ' + path)
         have.append([path, cap, 'Mantic Games website (manticgames.com), picture ' + fn])
+for s, ims in json.load(open(os.path.join(base, 'wiki_book_images.json'), encoding='utf-8')).items():
+    if s not in slugs:
+        raise SystemExit('wiki_book_images.json: no page ' + s)
+    first = [list(i[:3]) for i in ims if i[3]]
+    rest = [list(i[:3]) for i in ims if not i[3]]
+    mine = {i[0] for i in ims}
+    out[s] = first + [i for i in out.get(s, []) if i[0] not in mine] + rest
 json.dump(out, open(os.path.join(base, 'wiki_images.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(out), 'pages with pictures,', sum(len(v) for v in out.values()), 'pictures')
 for k, v in out.items():

@@ -384,6 +384,7 @@ function autoIntro(a) {
 function weaponRows(names) {
   return names.flatMap(n => (WEAP[n] || []).map(x => `<tr><td>${esc(n)}</td><td>${esc(x.game)}</td><td>${linkTo(x.unit)} <small class="muted">${esc(x.fac)}</small></td><td class="num">${esc(x.r)}</td><td class="num">${esc(x.st)}</td><td>${esc(x.k)}</td></tr>`)).join("");
 }
+const DZ_COLS = ["SP", "RA", "FI", "SV", "AR", "HP", "SZ"];
 function entitySections(a) {
   let h = "";
   if (a.units && a.units.length) {
@@ -391,6 +392,17 @@ function entitySections(a) {
     if (rows) h += `<h2>Epic Warpath</h2><div class="tablewrap"><table><thead><tr><th>Unit</th><th>Faction</th><th>Type</th><th>Pts</th><th>SP / SH / AS / AR / SV</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     const wn = [...new Set(a.units.flatMap(n => (EW_UNIT[n] || []).flatMap(({u}) => u.w.map(w => w[1]))))];
     if (wn.length) h += `<h3>Weapons</h3><p>${wn.map(w => linkTo(w.replace(/\s*\(.*?\)/g, "").trim())).join(", ")}</p>`;
+  }
+  if (a.dzu) {
+    const seen = new Set();
+    const rows = Object.entries(DZ.catalogue || {}).flatMap(([fid, us]) => us.filter(u => a.dzu.includes(u.name.split(" (")[0])).map(u => {
+      const st = DZ_COLS.map(k => u.stats[k]).join(" / ");
+      const key = u.name + st + u.pts;
+      if (seen.has(key)) return "";
+      seen.add(key);
+      return `<tr><td>${esc(u.name)}</td><td>${linkTo(DZ_NAME[fid] || fid)}</td><td>${esc(u.type)}</td><td class="num">${esc(u.pts)}</td><td class="num">${esc(st)}</td><td>${esc(u.keywords || "-")}</td></tr>`;
+    })).join("");
+    if (rows) h += `<h2>Deadzone</h2><div class="tablewrap"><table><thead><tr><th>Unit</th><th>Faction</th><th>Type</th><th>Pts</th><th>${DZ_COLS.join(" / ")}</th><th>Keywords</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   if (a.weapons) {
     const rows = weaponRows(a.weapons);
