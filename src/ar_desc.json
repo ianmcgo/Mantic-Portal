@@ -5,7 +5,8 @@
     "r": "Armada rules in this app",
     "c": "Mantic Companion list builder script",
     "b": "Armada rulebook",
-    "s": "Seas Aflame supplement"
+    "s": "Seas Aflame supplement",
+    "e": "Armada FAQ & Errata v1.1"
   },
   "items": {
     "Regular Crew": [
@@ -97,7 +98,7 @@
       "m"
     ],
     "Madriga": [
-      "Captain. One of the ship's weapon positions counts its damage as if firing at point blank range.",
+      "Captain. One of the ship's weapon positions counts its damage as if firing at point blank range. It applies to a normal shooting attack only: extra guns from standard upgrades and the Master Gunner count, magical upgrades such as the Enchanted Bolt Thrower do not (Armada FAQ v1.1).",
       "m"
     ],
     "Gruffydd Egilax, Berserker Lord": [
@@ -125,8 +126,8 @@
       "m"
     ],
     "Kindred Bond": [
-      "+1 to skill tests while within 8\" of another friendly ship with Kindred Bond.",
-      "m"
+      "+1 on every skill test this ship has to take while it is within 8\" of one or more other friendly ships with Kindred Bond.",
+      "e"
     ],
     "Legends of Adar": [
       "The ship's Veteran Crew is already included in its cost.",
@@ -325,8 +326,8 @@
       "s"
     ],
     "Vial of Sacred Water": [
-      "Once per game, put out every fire on this ship: remove all its Blaze markers. 2 points.",
-      "s"
+      "Once per game, put out every fire on this ship: remove all its Blaze markers. Decide before rolling the skill test to fight the fire, not after failing it. 2 points.",
+      "e"
     ],
     "Magical Rudder": [
       "The ship's turning angle becomes red. If it is already red, once per game it gains the Oars special rule for one activation. 5 points.",
@@ -367,6 +368,10 @@
     "Hover": [
       "Flier rule. Instead of moving in its activation it may stay where it is and turn on the spot to face any direction; that ends its move step. Fliers with Hover have no 4\" minimum move.",
       "s"
+    ],
+    "Attrition": [
+      "A normal shooting attack from one of this ship's weapon positions does 1 extra damage for each other friendly ship with Attrition within 6\", if the attack did at least 1 damage by itself. Added after point blank or raking multiplying, never to critical hit table results.",
+      "e"
     ]
   }
 }

@@ -68,3 +68,11 @@
 .ap-rules b{color:var(--text,#dde)}
 .ap-nyet{color:#e0a85a}
 .ap-nyet b{color:#e0a85a}
+.ap .ap-tp{border-collapse:collapse;margin:4px auto 8px;font-size:13px;width:100%}
+.ap .ap-tp caption{font-weight:700;padding:2px 0 4px;color:var(--text)}
+.ap .ap-tp th,.ap .ap-tp td{border:1px solid var(--line2);padding:3px 8px;text-align:center}
+.ap .sk-float.pc-nar .ap-srow{flex-wrap:wrap;min-width:0;gap:4px}
+.ap .sk-float.pc-nar .ap-srow .tbtn{white-space:normal;min-width:0;flex:1 1 auto;line-height:1.15}
+.ap .sk-float.pc-nar .ap-srow .tbtn[data-ap=shpos]{flex:1 1 100%}
+.ap .sk-float:has(.ap-srow>.tbtn:nth-child(2)):not(.pc-nar):not(.pc-bar){max-width:min(580px,calc(100% - 8px))}
+@media (max-height:520px){.ap .sk-float .ap-lg{display:none}.ap .sk-float .ap-srow{min-width:0}.ap .sk-float:not(.pc-bar) .ap-srow .tbtn{white-space:normal;min-width:0}.ap .sk-float.pc-nar .ap-srow .tbtn[data-ap=shpos]{flex:1 1 0;font-size:11px;padding:3px 4px}}

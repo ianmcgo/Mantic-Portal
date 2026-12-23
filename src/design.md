@@ -1198,3 +1198,19 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Wiki pictures open the full-size file in a new tab when tapped (all wikis).
 - Section link: Kings of War home and each army page there have a button to the matching wiki page (K4_WIKI and k4WikiBtn in kow_builder.js). Army ids equal wiki slugs, except samples, which goes to kings-of-war.
 - Guesses: the store link for this book is the Kings of War books page, because the book itself has no store page of its own that could be confirmed. Valandor the Great is the hero, the Armada ship Valandor keeps its own page. "War of the Shires" is a made-up descriptive name (the book gives none). The ranger pictured with the Brotherhood is only probably Swain. The Herd has its own faction page and the old Beastmen page points to it. Alias clashes with Armada ships (Pegasus, Komodons, Scorchwings) stay with the ships. Antovar and Bosilean are treated as one man because of the diary heading.
+## Armada FAQ v1.1, tournament guide, campaign rosters (v1.168)
+- Sources: Ian's four PDFs (23 Dec 2026). Map Pack v1.0 is byte-identical to the one already used, nothing changed. The roster PDF is the two blank Seas Aflame campaign sheets, now printable (`arRosterPrint`, buttons `data-arroster`), no pictures.
+- `src/armada_faq.py`: "FAQ and Errata" chapter, inline fixes to armada_rules.json and text in ar_desc.json (source letter `e`). Safe to run twice; run again after armada_seasaflame.py. `src/armada_tourn.py`: "Tournament Play" chapter and the roster section. Both are called by armada_build.py.
+- The FAQ gives no rule text for the hidden options in plans/armada-missing-rules.md, so that list is unchanged.
+- Tournament guide oddities: kraken VP 18 is in two bands (lower one used), kill scenarios ask for a 250 point lead (looks like a misprint, app keeps the rulebook's 10%), flagship damage bands overlap at 70 (lower one used).
+
+### Play AI (armada_play.js)
+- `A.evs`: ships that rolled to evade in this step cannot fire as she bears at its end. `apClearFull`: after a collision, turn until a whole move step is clear, else until 0.6" is.
+- `apTackDs` / `apTack(u, tryIt, side)`: either tack, blocked ones disabled, AI takes the better position. `apDisStay`: stay anchored after disengaging. Becalmed to 0 Movement drops to Anchored.
+- Kraken: no raking, `g.krx` opens as-she-bears fire after its move with a pseudo activation (`g.act.id` "kr"). AI fires at it only for 2.5+ expected damage.
+- Grapple starter first on an initiative tie. Mastery of Flame and a second blaze marker cancel out. Attrition adds damage after multiplying.
+- Upgrades added to AP_OK: Lightweight and Additional Weaponry, Ogre Mercenaries, Magical Rudder, Boarding Axes, Crow's Nest, Chain Shot, Unstable Magic Powder, Kedge Anchor (person only, AI ignores it), Vial of Sacred Water, The Scrying Gem (`apGem`, `g.gemq`, asked only before an enemy ship acts). Once-per-game keys in AP_ONCE.
+- `apTP`: tournament points on the end screen.
+- Guesses: no turn when staying anchored after disengaging; Additional Weaponry adds the first type the ship has in the order H, L, C, IDW, and the front/rear one goes to the position with more weapons; Unstable Magic Powder counts only red dice as hits and misses; chain shot's extra damage also applies to indirect hits.
+- Still outside the Play AI: fliers, fortifications, the ten Seas Aflame scenarios, magic (no spell cards), Lucky Crew on skill tests and boarding.
+- play_core.js `pcPlace`: a popup too tall for the narrow side strip kept the strip's width and ran off the screen on phones; it now goes back to normal width.

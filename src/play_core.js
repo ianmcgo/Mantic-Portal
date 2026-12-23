@@ -642,7 +642,7 @@ function pcPlace(board, svg, d, html, left, top) {
         const k = [...d.classList];
         d.classList.remove("pc-nar", "pc-tight"); d.style.width = "";
         const q = best();
-        if (q.c < B.c) B = q; else { d.className = k.join(" "); d.style.width = gap - 8 + "px"; }
+        if (q.c < B.c) B = q; else { d.className = k.join(" "); if (k.includes("pc-nar")) d.style.width = gap - 8 + "px"; }
       }
     }
     if (short && B.c && !d.classList.contains("pc-nar")) {
