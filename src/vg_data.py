@@ -91,7 +91,7 @@ def inline(s):
 TOKENS = [('activated', 'Activated', 'The model has acted this Round.'), ('fatigued', 'Fatigued', 'It may take only one short action next time.'), ('braced', 'Braced', 'Ar is 1 better against attacks from the front.'), ('knocked', 'Knocked-down', 'It must Stand Up first. Every attack comes from the rear.'), ('act-fat', 'Activated and Fatigued', 'One token for both. It cannot Retaliate.'), ('act-brace', 'Activated and Braced', 'One token for both.'), ('all', 'Activated, Fatigued and Braced', 'One token for all three.'), ('w1', 'Wounds', 'Numbers 1 to 4, for wounds the model has suffered.'), ('spell', 'Spell effect', 'A lasting spell or ability. The sheet does not name this token, so its use here is a guess.')]
 
 
-def block(lines):
+def block(lines, fg=fig):
     out, ul, tb = [], [], []
 
     def flush():
@@ -117,7 +117,7 @@ def block(lines):
         flush()
         if l.startswith('!'):
             n, _, c = l[1:].partition('|')
-            out.append(fig(n, c))
+            out.append(fg(n, c))
         elif l.startswith('> '):
             out.append('<p class="k4-soon">' + inline(l[2:]) + '</p>')
         elif l == 'TOKENS':

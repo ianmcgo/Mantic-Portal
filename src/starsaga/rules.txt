@@ -1,0 +1,290 @@
+# Getting Started
+## What Star Saga is|1
+!cover|Star Saga, the Eiras Contract
+Star Saga is a science fiction dungeon crawl for up to five players. A team of **Mercenaries** breaks into a secret base. One player is the **Nexus**, the mind behind the base, who runs the guards, the experiments and the alarms.
+The game can also be played together against the box, or alone. The Nexus is then run by the rules of the **Artificial Nexus**, which have their own chapter here.
+> **Not in this rulebook:** the Mission Book of the Eiras Contract, and the full decks of Nexus, equipment and skill cards. This section shows every card that can be read in the rulebook's pictures.
+## What is in the box|3
+!components|Dice, counters, rulers and the flame template
+- **Models:** 6 Mercenaries, 5 bosses, 4 Lab Technicians, 6 Security Guards, 6 Corporation Marines, 4 Corporation Rangers and 4 Plague Victims.
+- **Equipment models:** 2 Sentry Guns, 2 Force Fields and an explosive charge.
+- **Scenery:** 4 cabinets, 6 terminals, 2 containment tanks, 6 tables, 6 crates, 2 weapons lockers, 6 doors and 4 double doors.
+- **Board:** 33 tiles, marked in squares.
+- **10 dice**, the long and short range rulers, and the flame template.
+- **Counters:** damage, experience, reinforcement, darkness, casualty, locked door, start point, and one counter for each Mercenary.
+## The dice|11
+!dice|Red attack dice and blue defence dice
+Attack dice are red and show blasts. Defence dice are blue and show shields. Both kinds have the same faces: a **blank**, a **small** success, a **big** success and a **critical**, marked with "!".
+> The rulebook never says how many of each face a die has. Mantic's Kickstarter alpha rules do: with a normal die, 1 is a blank, 2 and 3 are small, 4 and 5 are big, and 6 is a critical. The dice roller in this app uses that.
+## Setting up|4
+!mission-a|The set-up of the first mission
+- **Miniatures:** each model fills exactly the square it stands in, whatever its base or weapons look like.
+- **Mercenary counters:** give each Mercenary one at random. Turn it over once that Mercenary has taken a turn. Nobody may act while their counter is face down. When the last one is turned, all go face up again.
+- **Nexus deck:** build it as the mission says and shuffle it. The Nexus player draws **3 cards** and keeps them secret.
+- **Start point:** a single Mercenary starts here. In larger games the others go next to it, or as close as possible.
+- **Reinforcement Points:** areas off the map under the Nexus' control. Mercenaries may not stand on them or place counters there. A point that is deactivated is turned over.
+- **Locked doors:** the number on the counter is how hard the lock is to open.
+## Quick summary|32
+|Phase|What happens|
+|Mercenary Phase|4 turns. Each: move, then 1 Action. Or use a Feat|
+|Nexus Phase|Special abilities, activations, reinforcements, bonus activations, draw cards|
+|End Phase|Reinforcement Points wake up again, shields recover, effects end|
+# Playing the Game
+## Mercenary Phase|6
+The Mercenary players choose the order in which their models act. In its turn a Mercenary may **move** and then take **one Action**, in that order. Doing nothing is allowed.
+- The Mercenaries take **4 complete turns** in each phase, unless the mission says otherwise. With four models each acts once. With fewer, some act more than once.
+- Every time a Mercenary is crippled there is 1 turn less for the rest of the game, but never fewer than 2.
+## Feats|6
+!crew-dark|Alyse and Ogan Helkkare
+Each Mercenary has a Feat, usable **once per mission**. It takes the place of the whole turn, so there is no move or Action unless the Feat says so. Actions inside a Feat follow their normal rules. A Feat can be used even in an enemy's front arc.
+## Facing and arcs|7
+!facing|Red: the front arc. Blue: the rear arc
+- A model must face one side of its square.
+- The 8 squares around it are **adjacent**.
+- The 5 squares in front and to the sides are its **front arc**. The 3 behind are its **rear arc**.
+- It sees 180 degrees, everything level with it or in front.
+- A model with **360° Vision** counts all 8 squares as its front arc and sees in every direction.
+## Moving|7
+!diagonal|If both squares marked X are blocked, so is B
+- A model moves up to its **Move** value in squares. It may turn freely as it goes, and picks its final facing when it stops.
+- It may not enter a square with another model or a scenery piece.
+- Diagonal steps are fine if at least one of the two squares beside the diagonal could be entered.
+- A model that enters an enemy's **front arc must stop**.
+- A model that starts its turn in an enemy's front arc may stay and turn, or **break away**.
+- A model that comes onto the board uses the entry square as its first square of movement. If someone stands there, it cannot enter.
+- Models leave the board only when the mission says so, and need movement left at the edge.
+## Actions|8
+After moving, a model may take one Action:
+- Shoot
+- Close assault
+- Open or close a door
+- Access a terminal
+- Interact with scenery
+- Swap equipment
+**In an enemy's front arc, the only Action allowed is a close assault.** Cards may give other Actions with their own rules.
+## Breaking away|22
+A model may break away only if the **first square** it moves to is outside every enemy's front arc. Later in the move it may enter one again.
+Each enemy that has the model in its front arc first gets a **free strike**, a normal close assault with all its modifiers. Resolve them all before the model moves.
+## Nexus Phase|14
+- **1. Use special abilities.** The Nexus player may discard any number of cards to use what they say, one at a time. Cards that Remain in Play stay on the table.
+- **2. Make activations.** The mission gives the number. Minions act one at a time, moving and then taking one Action. No minion acts twice here. **Bosses always act**, on top of the number.
+- **3. Reinforce troops.** Once per phase, a card may be discarded for its Reinforcement value. Bring minions with a total cost up to that number.
+- **4. Bonus activations.** Each further card discarded activates one minion, even one that already acted or has just arrived. No minion gets more than one of these per phase.
+- **5. Draw cards.** Back up to 3 cards, or to **2** if any bonus activation was made. If no card was played this round, discard one first.
+Minions may shoot, assault and use doors. They never open a door to a zone that is not revealed yet. They use terminals and scenery only when the mission says so. If the deck runs out, shuffle the discard pile.
+**Reactive** cards are played in the Mercenary Phase, at the moment the card names.
+## Reinforcements|15
+New minions wait beside the board at a Reinforcement Point. In a later activation they move on, with the point as their first square. While they wait they take no Actions.
+If the point is blocked or deactivated, they keep waiting. Points of value that cannot be used are lost. An effect that raises Reinforcement values still needs a card to be discarded.
+## Event cards|15
+Events tell the next part of the story. They are resolved as soon as they are drawn, and the Nexus player draws another card. They then leave the game and are never shuffled back in.
+## Interrupt cards|25
+Interrupts let the Nexus activate models **between** Mercenary turns. They cannot be played before the first or after the last Mercenary turn of a round, and two may not be played without a Mercenary turn between them.
+## End Phase|19
+Reinforcement Points that were deactivated become active again, shields recover 1 point, and effects that last until the End Phase stop.
+# Fighting
+## Shooting|9
+A model needs a **Ranged Weapon** on its card. With several, it fires one per Action. It may not shoot:
+- when it is in an enemy's front arc
+- at a target that is adjacent to one of the shooter's friends
+- at anything behind it, out of range or out of sight
+## Range|9
+!ruler|The ruler runs from the centre of one square to any part of the other
+Hold the ruler over the board. If it reaches from the **centre** of the shooter's square to **any part** of the target's square, the target is in range. Weapons are Long, Short, Template or Unlimited.
+> The long ruler is 8¾ squares (219 mm, given in Mantic's alpha rules). The short ruler was measured from the picture on page 3 and is about 4¾ squares.
+## Line of sight|9
+Draw a line from the centre of the shooter's square to any part of the target's square. If any such line passes over **no other model and no blocking scenery or wall**, the target is visible.
+Attacks that need no line of sight ignore all scenery, darkness and cover, and may hit enemies next to a friend. They must still be in range.
+## Scenery and cover|10
+!los|A is in the open, B is hidden, C and D are in cover, E can only be hit with a pot-shot
+- **Obstacles** are lower than a model: crates, tables, terminals. They can be seen and shot over, but give cover.
+- **Blocking scenery** is taller, like a weapons locker. Other models and walls block too.
+- The target is **in cover** unless the shooter can draw a line to **every part** of its square without crossing an obstacle, wall or model.
+- Obstacles next to the shooter are ignored for cover.
+## Pot-shots|10
+A shooter may lean into any **adjacent empty square** and measure range, sight and cover from there. The model itself does not move.
+## Template weapons|9
+!template|The flames hit the Lab Technician and the Security Guard
+Put the point of the flame template on the centre of the shooter's square, in any direction. It hits **all** models whose squares it touches, even partly. Cover does not count. If its whole width crosses blocking scenery, nothing beyond is hit. Roll the attack for each model.
+## Close assault|13
+A model may assault any enemy in its front arc. It uses the Assault value.
+## Resolving attacks|11
+The attacker rolls red dice equal to **Shoot** or **Assault**. The defender rolls blue dice equal to **Defence**. Both roll together.
+|Modifier|Dice|
+|The model is injured|-1 attack or defence|
+|The attacker is behind the defender|-1 defence|
+|The defender is in cover, shooting only|+1 defence|
+|The model is outnumbered, close assault only: in the front arc of more than 1 enemy|-1 attack or defence|
+There is always at least **1 die**. Then compare:
+|Shield|Blocks one|
+|Critical|critical, big or small blast|
+|Big|big or small blast|
+|Small|small blast|
+Every blast that is not blocked causes **1 damage**.
+## Re-rolls|11
+Re-rolls are chosen after all dice are rolled and before anything is blocked. The second result stands, even if it is worse.
+## Damage|19
+!cards|Two wounded Mercenaries: Alyse is injured, Wrath is not
+- **Minions** are crippled and removed when their damage equals their Health.
+- **Mercenaries and bosses** have a health track of green and red spaces, filled from the left. With no green space left open they are **injured** and lose a die on every attack and defence.
+- With every space covered they are **crippled**. A crippled Mercenary is replaced by a casualty counter, which blocks neither movement nor sight.
+## Shields|23
+Blue spaces on the left of a health track are energy shields. Damage from **shooting** fills them first. Close assaults ignore them. They do not count when checking if a model is crippled.
+In each End Phase, remove one damage counter from the rightmost covered shield space.
+# The Base
+## Doors|13
+!door|A security door
+A door must be unlocked before it is opened. Any model with an unlocked door in its front arc may open or close it as an Action. It cannot be closed while a model stands in the doorway.
+!denied|Access Denied
+A door with this counter cannot be unlocked at a terminal. The Mercenaries must find another way, and may not destroy it unless the mission says so.
+## Terminals|13
+!terminal|A computer terminal
+A model may access any terminal in its front arc. First choose what to do: unlock a door that is on the board, or one of the mission's other options. Then roll **Tech** dice against the mission's **Firewall Strength**. There are no modifiers.
+- **Unlocking:** each blast left lowers the lock by 1. At 0 the door is unlocked. The progress stays.
+- **Other options** have a **Complexity**. It must be reached in a single roll.
+## Searching scenery|14
+A Mercenary may use an Action to interact with scenery in its front arc. The Nexus player checks the mission for special effects. If the piece holds Loot, roll one attack die:
+|Die|Result|
+|Critical|Draw 2 Loot cards|
+|Big or small|Draw 1 Loot card|
+|Blank|Nothing found|
+Each piece can be searched once, unless the mission says otherwise.
+## Equipment|23
+Basic weapons are already part of a Mercenary's card. Other equipment comes as cards kept beside it.
+- **Swapping:** as an Action, give, take or trade cards with an adjacent Mercenary.
+- **Crippled Mercenaries:** their cards lie with the casualty counter. A Mercenary in the same square may pick them up as an Action.
+- **Deployable equipment**, such as Ogan's Sentry Guns, has no effect until it is placed on the board. From then on it follows its card, and Nexus cards may target it like a Mercenary.
+## Zones|24
+!minimap|Only the first zone is known at the start
+Doors divide the map into zones. Only the first is laid out at the start. When a door is opened or destroyed, the next zone is placed. Minions and Reinforcement Points take part only once their zone is revealed.
+If there are not enough models, use others of the same value on or next to the marked squares.
+## Destroying scenery|24
+!scenery|A terminal, a door and a crate
+Mercenaries may shoot or assault scenery like an enemy, even from an adjacent square. Minions may not. Template weapons hit it too. It rolls defence dice without any modifiers, and **1 damage destroys it**.
+|Scenery|Defence dice|
+|Crate|2|
+|Door|5|
+|Everything else|3|
+A destroyed cabinet can no longer be searched, and a destroyed terminal no longer used.
+## Darkness|25
+!dark-map|The grey squares are in the dark
+A Darkness counter makes everything within **3 squares** dark. It blocks neither movement nor sight.
+- Attacks on a model in the dark lose 1 die.
+- A model in the dark cannot be seen from further than short range.
+- A model in the dark moves only in a straight line, the way it faces. If it walks into a wall or scenery it stops, and may turn one last time.
+- It may turn only before or after moving, and only while touching a wall or scenery piece.
+- A model that enters the board into the dark chooses its facing first.
+# Bosses and Large Models
+## Bosses|27
+!bosses|The five bosses
+Bosses appear only when the mission says so and never as reinforcements. They act in **every Nexus Phase**, over and above the activation limit. They have a health track like a Mercenary and more special rules than a minion.
+## Large models|27
+!arcs|The arcs of a Large model
+Large models cover 2 x 2 squares. Four squares behind them are the rear arc, and the other eight are the front arc. A Large model can be in an enemy's front and rear arc at once, and counts as attacked from behind only if it is fully behind.
+- **Movement:** one square at a time. The whole base must fit on squares it may enter.
+- **Line of sight:** from any one of its own squares.
+- **Cover:** only if no single one of its squares can be seen in full.
+# Stealth
+## Moving stealthily|26
+Some missions start with the Nexus **unaware**. After a Mercenary moves, and before its Action, the Nexus rolls attack dice for each minion that is not adjacent to it. A minion can count for both range and sight:
+- 2 dice for a minion within short range, walls or not
+- 1 die for a minion between short and long range
+- 1 die for a minion that saw the Mercenary at any point of the move
+The Mercenary rolls 1 defence die for **each square of Move it did not use**. Each point of damage moves that minion one square towards the Mercenary, by the shortest way.
+Opening or closing a door and using scenery make noise too: do the same, with 3 defence dice.
+## Distract|26
+While the Nexus is unaware, a Mercenary may use an Action to distract a minion, without line of sight. Roll 2 attack dice within short range or 1 at long range, against 1 defence die. Move the minion one square for each success.
+## The alarm|26
+After each model's turn the Nexus becomes aware if:
+- a minion sees a Mercenary that is not in cover or in the dark
+- a Mercenary within long range of a minion fired a ranged weapon that is not silent
+- a minion was attacked and is still alive
+If this happens in the Mercenary Phase, that phase ends at once and the Nexus Phase begins.
+## An unaware Nexus|26
+It uses no abilities, brings no reinforcements and draws no cards. It only makes activations, and discards cards for bonus activations. Its minions move 1 square, or 2 with a bonus activation.
+# The Artificial Nexus
+## Playing without a Nexus player|4
+!explosives|A device from the rulebook's art
+No starting hand is drawn. The player to the left of the last Mercenary to act draws the cards, moves the models and rolls the dice for the Nexus. This is what the computer does in Play AI.
+## The phase|16
+- **1. Special abilities.** Draw the top card and do what it says, if possible. If it has no target, ignore the text.
+- **2. Activations.** Make the mission's number. The first minion is the one **closest** to the Target Mercenary, the second the one **furthest** away, and so on in turn.
+- **3. Reinforce.** Draw a second card and use only its Reinforcement value. Bring the most expensive minion first, then the next, down to the cheapest, and start again until the value is used up. All go to the active, empty Reinforcement Point closest to the Target Mercenary.
+If there are not enough minions to use every activation, reinforce first and then make one more activation.
+## Choosing targets|17
+A symbol on each card says who the Target Mercenary is: a Mercenary's own colour, or one of these.
+- the Mercenary furthest from the start point
+- the one with the most damage
+- the one in the front arc of the most minions
+- the one that can be shot at by the most minions
+On a tie, the players choose. With nobody eligible, it is the Mercenary that acted last. A card that moves a minion always uses the one closest to the target.
+## What minions do|17
+!devil-photo|Rangers close in
+Take the first line that fits:
+- The mission or the minion's card gives it an Action to take.
+- It has a Ranged Weapon and a Mercenary in sight and range: it **shoots** the closest target that is not in cover, or the closest if all are in cover.
+- It has a Ranged Weapon but no target: it **moves** the shortest way towards the closest Mercenary. As soon as it has a target it stops and shoots.
+- It has no Ranged Weapon, or its targets stand next to its friends: it **moves** towards the closest Mercenary until it reaches a front arc.
+A minion that walks into a Mercenary's front arc stops and assaults. Minions leave Reinforcement Points when they can, and step aside when they block a friend.
+## While unaware|26
+The Target Mercenary is always the one that acted last.
+# Missions
+## How a mission is written|20
+- **Mission Briefing:** read it out loud.
+- **Victory:** what each side must do. The game ends as soon as one side has done it.
+- **Mercenaries:** who takes part, or how many **credits** the team may cost.
+- **Nexus:** how to build the deck, how many **activations** there are, and which reinforcements may come.
+- **Terminals:** the Firewall Strength and the options.
+- **Loot** and **Special Rules.**
+- **Mission Progress:** texts to read out as the story goes on.
+Level 1 cards are yellow, level 2 orange, level 3 red. Events are black.
+## Building a team|20
+Credits pay for Mercenaries, skills and equipment. Mission 1 allows 460. The rulebook's example is Captain Dulinsky (110), Curby (125), Alyse (110) and The Devil (110), with a Medi-Pack (5) for the last credits.
+The crew builder in this app adds it all up.
+## Mission A: The Lone Operator|5
+!mission-a|The map of Mission A
+You drop down from the ventilation system into a brightly-lit corridor, and take a moment to catch your breath and get your bearings. A stencil on the wall shows that security checkpoint B, where your team are waiting, is straight ahead. But the door only opens from your side. You will need to hack into the terminal to disable the lock before opening the door itself.
+- **Mercenaries:** Captain Erika Dulinsky alone, with 1 turn per phase. She wins if she opens the door at the top.
+- **Nexus:** wins by crippling her. 1 activation per phase. Reinforcements are Lab Technicians and Security Guards.
+- **Terminal:** Firewall Strength 1. The door has a lock of 1.
+- **When the door opens:** the sounds of battle fill the room, and the rest of the team come running under heavy pursuit. "Everyone in!" you yell. "Now or never!"
+# Campaigns
+## Linking missions|28
+!mercs-photo|The crew of the Eiras Contract
+A campaign starts at Mission 1 with its credit limit. After that the printed limits are not used. A failed mission must be tried again.
+Deal the Mercenary counters at random at the start of every mission.
+## Injuries|28
+Mercenaries who finish a mission without being injured or crippled return to full health. An **injured or crippled** one rolls a defence die for each damage counter: any shield removes it, a blank leaves it for the next mission.
+A crippled Mercenary whose equipment was not picked up loses one equipment card at random.
+Between missions the team may trade equipment freely.
+## Victory Points and credits|29
+!vehicle|A supply drop from Blaine
+Each Mercenary earns their own **Victory Points**. Between missions they can be traded with Blaine for credits. More at once pays better:
+|Victory Points|Credits|
+|1|5|
+|2|11|
+|3|18|
+|4|26|
+|5|35|
+Credits buy cards from the green Loot deck and the blue Rare Items deck at their printed cost. A cost of "-" means it cannot be bought.
+**Skills** cost **double** the printed cost if they match one of the Mercenary's attributes, and **triple** if they do not.
+New cards add their printed value to the Mercenary's worth in later games.
+## Experience|30
+|What you did|XP|
+|Each point of damage on a minion|1|
+|Each point of damage on a boss|2|
+|Each point taken off a door lock|1|
+|Any other terminal option|Its Complexity|
+|Finishing a mission without being crippled|10|
+|Other things named by the mission|Varies|
+When the marker reaches the end of the track, take an experience counter and start again at the bottom, keeping any XP left over.
+## Levelling up|30
+A level costs **one counter more than the number of skill cards** the Mercenary has. Shuffle the skill cards that match their attributes with the General ones, draw 3 and keep 1.
+At any time, **3 counters** buy a new attribute.
+# Cards
+## Skills|30
+SKILLS
+## Equipment|23
+GEAR
+## Nexus cards|2
+NEXUS

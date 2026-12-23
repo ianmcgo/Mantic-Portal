@@ -1341,7 +1341,7 @@ Phase 3a, five Seas Aflame scenarios (v1.179). Code in src/armada_seas.js (prefi
 - Wiki choices: `Nexus Psi` is now the planet page and the outbreak keeps its own page. Gail and Gayle Simmonds, and Rieker and Reiker City, are the same; both spellings link. The mercenary The Survivor is taken to be Slobodan Chovyek. Bursters are Stage 2B in this book, but the Warpath Sourcebook lists the two apart, so both pages stay.
 - Rules from Nexus Psi (zombie rules, elite lists, campaigns, exploration table) belong to the Deadzone Play AI work, not to these files.
 
-## DreadBall (v1.186 on)
+## DreadBall (v1.188 on)
 Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook plus the Update of 26 September 2021. Everything is typed by hand into `src/dreadball/*.txt` and turned into data by `src/db_data.py`, which stops the build when an ability has no text, a Player has no picture or an advancement table is not six rows.
 - `teams.txt`: `# id|name|race|color|race wiki slug`, `L|` lore summary, `Y|` play style, `P|key|role|name|Move|five stats|cost|recommended|abilities`, `X|cards|dice|assistants|cheerleaders`, `V|role|six results`, `T|team rule`, `B|parts id` for the two build-your-own teams (Kovoss Kryptics, Ro-Tek Brutes, parts in `parts.txt`).
 - `people.txt`: `C` captains and `M` MVPs, page number, one or two lines of lore, other forms after the last bar.
@@ -1352,3 +1352,47 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - Left out on purpose: the text of the 280 captain cards (the app says a captain brings a deck), and the parts missing from the free documents: league rules, event cards, Coaching Assistant abilities, Punt test, main deck list.
 - Guesses: Entry Area is the Entry Hex plus its neighbours, one Captain per team and only of the same team, transfers use the 14 Player limit only, examples of the Kryptics and Brutes fill their "team from the examples".
 - `dice: false` in GAMES hides the dice button.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Star Saga (v1.187 on)
+
+- Ian asked 23 Dec 2026: Star Saga section with the usual UI, rules, rosters from the book's pictures, lore and pictures in the Warpath Wiki, and a Play AI. Game id `ss`, hash `#starsaga`, wiki is the Warpath Wiki.
+- Files: `starsaga/rules.txt` (10 chapters; `# chapter`, `## section|page`, `!picture|caption`, `|table|`, `> ` notice, SKILLS/GEAR/NEXUS placeholders), `starsaga/units.json` (units, skills, gear, nexus cards), `ss_data.py` (loader, stops the build on a missing picture, drops wiki links to pages that do not exist), `ss_images.py <pdf>` (cuts every picture from the rulebook PDF, about 2 minutes), `ss_core.js` (dice faces, blocking), `ss_builder.js/.css`, `ss_dice.js`.
+- Unit fields: `s` Move, Shoot, Assault, Defence and Tech (mercenaries) or Health (minions); `h` health track as [shield, green, red]; `c` credits or reinforcement cost; `g`/`k` on a list entry are bought gear and skills.
+- Dice kinds `ssA` (red attack) and `ssD` (blue defence) live in play_core.js next to `hfc`. A die's `face` is 0 to 5, `SS_FACES` gives its value.
+- `vg_data.block` takes the figure function as a second argument so both games share the rules format.
+- Source: core rulebook only. The Mission Book, most Nexus, skill and equipment cards, the Marine card and the plague creature's boss card are not in it.
+- From Mantic's free Kickstarter alpha rules, marked where used: dice faces (1 blank, 2 small, 2 big, 1 critical) and the Corporation Marine's profile (5, 2, 2, 2, Health 2, cost 3).
+- Read from small card pictures, so could be off: Dr Koyner's Move 5, and which of the 4, 6 and 8 credit costs belongs to Adrenaline Shot, Diffraction Field and Night Visor. Short range is taken as 4 3/4 squares, from the ruler picture.
+- Skills are priced at the printed cost (a new team). The campaign prices (double or triple) are explained, not calculated.
+
+## The Walking Dead: All Out War (v1.186 on)
+
+- Sources, both uploaded by Ian on 23 Dec 2026: Quick Start Guide PDF and Blank Character Cards PDF. No rules version is printed in either, so `ver` is empty and `verNote` says so. No full rulebook yet.
+- Game id `aw`. Files: `src/aow/data.json` (characters, equipment, supply and event cards, die faces), `src/aow/rules.txt` (reader text, placeholders DICE CHARS EQ SUP EV), `src/aow_data.py`, `src/aw_builder.js/.css`, `src/aw_dice.js`. Pictures in `images/aow/` were cut out of the Quick Start Guide.
+- Die faces come from the guide's dice picture. Guesses: the last red face is `2!`, the sixth Panic face is a second `Terrified!`.
+- The points of the .22 Revolver are hidden in the guide, so it counts 0 and says so (`np`).
+- Keywords without rules text in the guide: Reliable, Dual Wield, Amputate. The Bandages card has a name but no readable text.
+- Own Survivors use the blank card's fields and are saved under `ewp_aw_own_v1`. The guide has no group building rules, so the points limit is only the player's choice.
+- To add characters or equipment: add a row to `chars` or `eq` in data.json and a cutout to `images/aow/`. Nothing else needs code.
+- Dice: kinds `awR awW awB awK awY` in play_core.js (`pcVgF`, `awPaintF`, `awFaceSvg`), floor theme `aw`. The roller is in `src/aw_dice.js`, state `awd`, saved under `ewp_aw_dice_v1`.
