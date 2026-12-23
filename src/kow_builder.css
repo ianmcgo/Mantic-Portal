@@ -1,0 +1,16 @@
+.kow-fig{margin:12px auto;text-align:center;max-width:560px}
+.rbody .kow-fig img{margin:0 auto;max-height:420px;width:auto;background:none}
+.kow-fig figcaption{font-size:13px;color:var(--muted);margin-top:5px}
+.kow-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0;align-items:end}
+.kow-pics .kow-fig{margin:0}
+.rbody .kow-pics img{max-height:210px}
+.rbody .kow-faq{border-left:3px solid var(--fac);padding:4px 0 4px 10px;font-size:14px;color:var(--muted)}
+.rbody img[src*="token-"]{max-height:90px}
+.k4-soon{border:1px solid var(--line2);border-left:3px solid var(--fac);border-radius:6px;padding:10px 12px;background:var(--panel2)}
+.k4-banner{width:100%;max-height:240px;object-fit:cover;object-position:50% 48%}
+.k4-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.k4-gal figure{margin:0}
+.k4-gal .uimg img{width:100%;height:170px;object-fit:contain;background:#000;border-radius:6px;display:block}
+.k4-gal figcaption b{display:block}
+.k4-gal figcaption span,.k4-miss{font-size:13px;color:var(--muted)}
+@media (max-width:600px){.rbody .kow-t{font-size:13px}.rbody .kow-t td,.rbody .kow-t th{padding:5px 6px;overflow-wrap:anywhere}.rbody .kow-t tr td:first-child{white-space:normal;overflow-wrap:normal}}
