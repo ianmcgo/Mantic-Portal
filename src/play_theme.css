@@ -332,5 +332,24 @@
 .pc-mbar b{color:#ffe066;font-size:1.2em}.pc-mbar small{color:#bcc6d3;margin-left:6px}
 .pc-mbar .tbtn{flex:none;pointer-events:auto}
 .pc-mbar.up{bottom:auto;top:10px}
-.sk-board:has(.pc-mbar:not(.up)) .sk-vreset{bottom:auto;top:10px}
 @media (max-height:520px){.pc-mbar{font-size:13.5px;padding:4px 5px 4px 11px;bottom:6px;gap:8px}.pc-mbar.up{bottom:auto;top:6px}.pc-mbar small{display:none}.pc-mbar .tbtn{font-size:14px;padding:5px 10px}}
+
+.sk .sk-float.pc-nar{min-width:0;max-width:none;animation:none}
+.sk .sk-float.pc-nar>.tbtn{flex:1 1 auto;white-space:normal;min-width:0}
+.sk .sk-float.pc-fold{min-width:0;padding:4px;animation:none}
+.sk .pc-min{position:absolute;right:-6px;top:-16px;width:36px;height:32px;padding:0;border-radius:10px;border:1px solid var(--acc);background:#1b1611;color:#fff;font:700 17px/1 sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.6)}
+.sk .pc-min.lo{top:auto;bottom:-16px}
+.sk .sk-float.pc-tight{gap:4px;padding:5px}
+.sk .sk-float.pc-tight .tbtn{font-size:13px;padding:5px 6px;line-height:1.15}
+.sk .sk-float.pc-nar .sk-fmbar{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;width:100%}
+.sk .sk-float.pc-nar .sk-fmbar small{flex-basis:100%;text-align:center}
+.sk .sk-float.pc-nar .sk-fmbar .tbtn{flex:1 1 auto;padding:7px 5px;margin:0;white-space:normal}
+.sk .sk-float.pc-tight .sk-fmbar small{display:none}
+.pc-mbar.side{left:auto;right:4px;transform:none;flex-direction:column;text-align:center;padding:7px 6px;gap:6px}
+.sk .sk-bbar .sk-vreset{position:static;box-shadow:none;flex:none}
+.sk .sk-bbar .sk-float.pc-bar{position:static;flex:none;flex-wrap:nowrap;width:auto;min-width:0;max-width:none;margin:0;padding:0;gap:5px;background:none;border:0;box-shadow:none;animation:none;transform:none}
+.sk .sk-float.pc-bar .tbtn{flex:none;font-size:13.5px;padding:5px 8px;min-height:32px;line-height:1.1}
+.sk .sk-float.pc-bar>.sk-fwhy,.sk .sk-float.pc-bar>.sk-flbl,.sk .sk-float.pc-bar>.sk-fhint{flex:none;width:max-content;min-width:0;max-width:250px;font-size:12.5px;line-height:1.15;text-align:right}
+.sk .sk-float.pc-bar .sk-fmbar{flex-wrap:nowrap}.sk .sk-float.pc-bar .sk-fmbar small{display:none}
+@media (max-height:520px){.sk .sk-bbar{min-height:42px;padding:3px 8px;gap:7px}.sk .sk-bbar .sk-vreset{font-size:13.5px;padding:5px 8px;min-height:32px}}
+.sk-bbar.b1 .sk-bround,.sk-bbar.b2 .sk-bphase,.sk-bbar.b2 .pc-track,.sk-bbar.b2 .sk-bturn{display:none}

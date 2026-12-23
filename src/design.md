@@ -1075,3 +1075,15 @@ Ian asked (23 Dec 2026) for a measuring button in every Play AI mode. UI only. I
 - Taps snap to a unit within 3 px (mouse) or 9 px (touch). With a mouse the line follows the pointer until the second tap.
 - The hint bar sits at the bottom and moves to the top after a tap in the lowest 30% of the board (back after one in the top 30%), so it does not hide what is being measured on phones. It lets taps through except on Done.
 - When the Settings menu is open the first tap goes to the mode, which closes the menu.
+
+### Play AI popups on small screens (v1.154)
+
+Ian (23 Dec 2026): the on-map popup hid units on a phone unless he zoomed, and he wants the options and the Whole table button in the bottom bar.
+
+- Every mode's float function computes its default spot, then calls pcPlace (play_core.js), which decides the final place. No left/top means a docked popup.
+- Short screens (pcShort, height 520 or less), in order: 1) pcBar puts it in .sk-bbar if it fits on one line; .b1 hides the round text and .b2 also the phase and turn while it is there. 2) The strip right of the map, as a narrow column (.pc-nar, .pc-tight). 3) The spot on the map that covers the fewest units (pcCover), with a fold button (.pc-min) if units are still covered. PC_FOLD remembers the folded popup by its html, so a new popup always opens.
+- Larger screens keep the popup beside the unit and only move it when it would cover a unit or name.
+- pcPar aligns the map left on short screens and pcRoom narrows the left panel so the strip is at least 130 px, when the panel can keep 190 px.
+- The Whole table/sea/arena button (.sk-vreset) is in the bottom bar on every screen size. The ApplyView functions must set its hidden state before drawing the popup, because it takes room in the bar.
+- The Measure bar uses the strip too (.pc-mbar.side).
+- New unit or target shapes on a map must match PC_SOLID or PC_SOFT, or popups will cover them.

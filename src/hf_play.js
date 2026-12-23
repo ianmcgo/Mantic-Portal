@@ -18,7 +18,8 @@ const FP_UPDATES = [
   ["v1.146", "An AI that plays its best ideas ahead before it chooses, Easy, Normal and Hard, and a win-rate simulator"],
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["v1.151", "New arena look: sharper ground with paths and scorch marks, a metal frame with lit edges, lights on the towers and larger level names. Model names sit on blue or red plates that stay readable on a phone, and shots show tracers and impacts."],
-  ["v1.153", "Measure button in the top bar: tap two cubes or models to see the Range between them in cubes, counted as the rulebook does, with height"]
+  ["v1.153", "Measure button in the top bar: tap two cubes or models to see the Range between them in cubes, counted as the rulebook does, with height"],
+  ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole arena button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -1893,7 +1894,7 @@ function fpSvg() {
   const K = pcLz(document.getElementById("fpSvg"), 0.82, 14.5, W);
   o.push(fpLabels(K));
   if (FP.drag && FP.drag.pv) o.push(`<circle cx="${fpF(FP.drag.pv.x)}" cy="${fpF(FP.drag.pv.y)}" r="1.8" class="fp-ghost"/>`);
-  return `<svg id="fpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(FP, W, W)}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${o.join("")}</svg>`;
+  return `<svg id="fpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(FP, W, W)}" preserveAspectRatio="${pcPar()}" xmlns="http://www.w3.org/2000/svg">${o.join("")}</svg>`;
 }
 const fpDiceTog = (L, sel, k) => L.map((f, i) => `<button class="fp-cd${sel.includes(i) ? " on" : ""}" data-fp="${k}" data-i="${i}" aria-pressed="${sel.includes(i)}" title="${FP_FACE[f][1]}"><b>${FP_FACE[f][0]}</b><small>${FP_FACE[f][1]}</small></button>`).join("");
 function fpFloatSpec() {
@@ -1967,14 +1968,13 @@ function fpFloat() {
   d.className = "sk-float" + (f.dock ? " kp-dock" : "") + (f.col ? " fp-col" : "");
   d.innerHTML = f.h;
   board.appendChild(d);
-  if (f.dock) return;
+  if (f.dock) { pcPlace(board, svg, d, f.h); return; }
   const br = board.getBoundingClientRect(), w = d.offsetWidth, h = d.offsetHeight, px = m.a * f.x + m.e - br.left;
   let top = m.d * (f.y + f.r) + m.f - br.top + 6;
   if (top + h > board.clientHeight - 4) top = m.d * (f.y - f.r) + m.f - br.top - h - 6;
   let left = px - w / 2;
   if (top < 2) { top = Math.max(2, Math.min(m.d * f.y + m.f - br.top - h / 2, board.clientHeight - h - 4)); left = px + m.a * f.r + 6; if (left + w > board.clientWidth - 4) left = px - m.a * f.r - w - 6; }
-  d.style.left = Math.max(4, Math.min(left, board.clientWidth - w - 4)) + "px";
-  d.style.top = Math.max(2, Math.min(top, board.clientHeight - h - 4)) + "px";
+  pcPlace(board, svg, d, f.h, left, top);
 }
 const FP_SRC = {card: ["Published card", ""], part: ["Partly estimated", "bad"], est: ["Estimated", "bad"], own: ["Your numbers", ""]};
 const fpWLine = w => `<p class="kp-sp"><b>${esc(w.n)}</b>${w.est ? " <i class=\"fp-est\">est.</i>" : ""}: ${w.cc ? "CC" : "R" + w.r}, AP ${w.ap || "-"}${w.k ? `, ${esc(w.k)}` : ""}${w.K.uses ? ` (${w.K.uses - w.used} left)` : ""}</p>`;
@@ -2077,8 +2077,8 @@ function fpRender() {
   const g = FP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${fpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${fpVpUnit()}</span><span class="sk-tsp"></span>${pcMeasBtn(FP)}<button class="tbtn${FP.menu ? " on" : ""}" data-fp="menu" aria-haspopup="menu" aria-expanded="${FP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}${g.maxR ? ` of ${g.maxR}` : ""}` : "Setup"} · ${esc(FP_SCN[g.scn])}</span>${FP_PH[g.phase] ? `<span class="sk-bphase">${FP_PH[g.phase]}</span>` : ""}${g.phase === "turn" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI Turn" : "Your Turn"}</span>` : ""}<span class="sk-tsp"></span>${g.round ? fpPool(0) + fpPool(1) : ""}</div>` : "";
-  el.innerHTML = `<input type="file" id="fpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${fpLeftHtml()}<div class="sk-board">${fpSvg()}${fpNotesHtml()}<button class="tbtn sk-vreset" data-fp="vreset" ${FP.view ? "" : "hidden"} title="Show the whole arena">⟲ Whole arena</button></div></div>${bot}${FP.menu ? fpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${fpSetupHtml()}</div></div>`) + rot;
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}${g.maxR ? ` of ${g.maxR}` : ""}` : "Setup"} · ${esc(FP_SCN[g.scn])}</span>${FP_PH[g.phase] ? `<span class="sk-bphase">${FP_PH[g.phase]}</span>` : ""}${g.phase === "turn" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI Turn" : "Your Turn"}</span>` : ""}<span class="sk-tsp"></span>${g.round ? fpPool(0) + fpPool(1) : ""}<button class="tbtn sk-vreset" data-fp="vreset" ${FP.view ? "" : "hidden"} title="Show the whole arena">⟲ Whole arena</button></div>` : "";
+  el.innerHTML = `<input type="file" id="fpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${fpLeftHtml()}<div class="sk-board">${fpSvg()}${fpNotesHtml()}</div></div>${bot}${FP.menu ? fpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${fpSetupHtml()}</div></div>`) + rot;
   fpLeftFit();
   [".sk-lb1", ".sk-lb2", ".sk-panel"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i]) e.scrollTop = keep[i]; });
   const svg = el.querySelector("#fpSvg");
@@ -2093,7 +2093,7 @@ function fpLeftFit() {
   const b = document.querySelector("#fp .sk-game .sk-body");
   if (!b) return;
   const W = b.clientWidth, H = b.clientHeight, small = H < 520;
-  b.style.setProperty("--skl", Math.round(Math.max(small ? 170 : 240, Math.min(small ? 280 : 400, W - H))) + "px");
+  b.style.setProperty("--skl", Math.round(Math.max(small ? 170 : 240, Math.min(small ? 280 : 400, pcRoom(W, H)))) + "px");
 }
 function fpApplyView() {
   if (FP.vRaf) return;
@@ -2104,9 +2104,9 @@ function fpApplyView() {
     svg.setAttribute("viewBox", pcVB(FP, FP_W, FP_W));
     svg.style.setProperty("--lz", pcLz(svg, 0.82, 14.5, FP_W));
     document.querySelectorAll("#fp .sk-float").forEach(x => x.remove());
-    fpFloat();
     const r = document.querySelector("#fp .sk-vreset");
     if (r) r.hidden = !FP.view;
+    fpFloat();
   });
 }
 function fpZoomAt(cx, cy, f) { if (pcZoomAt(FP, document.getElementById("fpSvg"), FP_W, FP_W, cx, cy, f)) fpApplyView(); }
