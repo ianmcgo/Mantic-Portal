@@ -1797,7 +1797,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.160 · 23 Dec 2026 07:27 UTC</span><br>
+    <span class="ver-foot">v1.161 · 23 Dec 2026 07:31 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -1908,7 +1908,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.160 · 23 Dec 2026 07:27 UTC";
+const APP_VERSION = "v1.161 · 23 Dec 2026 07:31 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -6850,8 +6850,9 @@ function pcMeas(svg, C, o) {
   b.className = "pc-mbar";
   b.innerHTML = `<span role="status" aria-live="polite"></span><button class="tbtn" data-pcm="off">✓ Done</button>`;
   svg.parentNode.appendChild(b);
+  if (pcCanSlide(svg, svg.parentNode)) pcSlide(svg);
   const gap = pcGap(svg, svg.parentNode);
-  if (pcShort() && gap >= 130) { b.classList.add("side"); b.style.width = gap - 8 + "px"; }
+  if (pcShort() && gap >= PC_STRIP) { b.classList.add("side"); b.style.width = gap - 8 + "px"; }
   svg.classList.add("pc-measuring");
   svg.addEventListener("click", ev => {
     if (C.menu || !C.meas) return;
@@ -6883,12 +6884,22 @@ window.addEventListener("keydown", ev => {
   pcMeasSet(false);
 }, true);
 
-const PC_FOLD = {h: ""};
+const PC_FOLD = {h: ""}, PC_SLIDE = {h: "", no: ""}, PC_STRIP = 112;
 const PC_SOLID = ".sk-u,.kp-u,.ap-ship,.ap-kraken,.fp-u,.pc-lb", PC_SOFT = ".fp-rch,.kp-tgt,.ap-rose,.sk-note,.sk-objp";
 function pcShort() { return innerHeight <= 520; }
 function pcRoom(W, mapW) { const r = W - mapW; return pcShort() && r - 140 >= 190 ? r - 140 : r; }
 function pcGap(svg, board) { const m = svg.getScreenCTM(), v = svg.viewBox.baseVal; return m ? board.clientWidth - (m.a * (v.x + v.width) + m.e - board.getBoundingClientRect().left) : 0; }
-function pcPar() { return pcShort() ? "xMinYMid meet" : "xMidYMid meet"; }
+function pcPar() { return "xMidYMid meet"; }
+function pcMid(svg) { return svg.getAttribute("preserveAspectRatio").startsWith("xMid"); }
+function pcCanSlide(svg, board) {
+  const g = pcGap(svg, board);
+  return pcShort() && g < PC_STRIP && g * 2 >= 130 && pcMid(svg);
+}
+function pcSlide(svg) {
+  const a = svg.getScreenCTM().e;
+  svg.setAttribute("preserveAspectRatio", "xMinYMid meet");
+  return svg.getScreenCTM().e - a;
+}
 
 function pcCover(O, l, t, w, h) {
   let c = 0;
@@ -6915,7 +6926,9 @@ function pcBar(board, d) {
 }
 
 function pcPlace(board, svg, d, html, left, top) {
+  const cls = d.className;
   if (pcShort() && pcBar(board, d)) return;
+  if (PC_SLIDE.h === html && pcCanSlide(svg, board)) { const dx = pcSlide(svg); if (left != null) left += dx; }
   const br = board.getBoundingClientRect(), sx = board.scrollLeft, sy = board.scrollTop, W = board.clientWidth, H = board.clientHeight, short = pcShort(), dock = left == null, O = [];
   const add = (sel, k) => board.querySelectorAll(sel).forEach(e => {
     const q = e.getBoundingClientRect(), l = Math.max(0, q.left - br.left) - 2, t = Math.max(0, q.top - br.top) - 2, r = Math.min(W, q.right - br.left) + 2, b = Math.min(H, q.bottom - br.top) + 2;
@@ -6951,12 +6964,12 @@ function pcPlace(board, svg, d, html, left, top) {
     d.pcw = d.offsetWidth;
     const gap = pcGap(svg, board), x1 = W - gap;
     let B = null;
-    const side = short && gap >= 130 && (dock || d.offsetWidth * d.offsetHeight > 14000);
+    const side = short && gap >= PC_STRIP && (dock || d.offsetWidth * d.offsetHeight > 14000);
     if (!side) B = best();
-    if (short && gap >= 130 && (side || B.c)) {
+    if (short && gap >= PC_STRIP && (side || B.c)) {
       d.classList.add("pc-nar"); d.style.width = gap - 8 + "px";
       if (d.offsetHeight > H - 4) d.classList.add("pc-tight");
-      const h = d.offsetHeight, l = x1 + 4;
+      const h = d.offsetHeight, l = !dock && pcMid(svg) && left + d.pcw / 2 - sx < W / 2 ? 4 : x1 + 4;
       const t = Math.max(2, dock ? H - h - 6 : Math.min(top - sy, H - h - 4)), c = pcCover(O, l, t, gap - 8, h);
       if (h <= H - 4 && (!B || c < B.c)) B = {c, l, t};
       else { d.classList.remove("pc-nar", "pc-tight"); d.style.width = ""; B = B || best(); }
@@ -6971,6 +6984,19 @@ function pcPlace(board, svg, d, html, left, top) {
       d.classList.add("pc-tight");
       const q = best();
       if (q.c < B.c) B = q; else d.classList.remove("pc-tight");
+    }
+    if (B.c > .2 && PC_SLIDE.no !== html && pcCanSlide(svg, board)) {
+      PC_SLIDE.h = html;
+      d.classList.remove("pc-nar", "pc-tight"); d.style.width = "";
+      const dx = pcSlide(svg);
+      pcPlace(board, svg, d, html, dock ? left : left + dx, top);
+      if (d.classList.contains("pc-nar")) return;
+      PC_SLIDE.h = ""; PC_SLIDE.no = html;
+      svg.setAttribute("preserveAspectRatio", pcPar());
+      d.className = cls; d.innerHTML = html;
+      pcPlace(board, svg, d, html, left, top);
+      PC_SLIDE.no = "";
+      return;
     }
     put(B.l, B.t);
     if (short && B.c > .2) {
@@ -12502,7 +12528,7 @@ function apOpen() {
   document.body.classList.add("sk-on");
   try { localStorage.setItem(AP_LS + ":open", "1"); } catch (e) {}
   if (matchMedia("(pointer:coarse)").matches) pcFull(true);
-  if (!AP.fsL) { AP.fsL = true; document.addEventListener("fullscreenchange", () => { const e = document.getElementById("ap"); if (e && e.classList.contains("open")) apRender(); }); }
+  if (!AP.fsL) { AP.fsL = true; const f = () => { const e = document.getElementById("ap"); if (e && e.classList.contains("open") && AP.g) apRender(); }; document.addEventListener("fullscreenchange", f); window.addEventListener("resize", f); }
   apRender();
 }
 
@@ -21331,7 +21357,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.160", shown = false, last = 0;
+  var cur = "1.161", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();

@@ -1083,10 +1083,19 @@ Ian (23 Dec 2026): the on-map popup hid units on a phone unless he zoomed, and h
 - Every mode's float function computes its default spot, then calls pcPlace (play_core.js), which decides the final place. No left/top means a docked popup.
 - Short screens (pcShort, height 520 or less), in order: 1) pcBar puts it in .sk-bbar if it fits on one line; .b1 hides the round text and .b2 also the phase and turn while it is there. 2) The strip right of the map, as a narrow column (.pc-nar, .pc-tight). 3) The spot on the map that covers the fewest units (pcCover), with a fold button (.pc-min) if units are still covered. PC_FOLD remembers the folded popup by its html, so a new popup always opens.
 - Larger screens keep the popup beside the unit and only move it when it would cover a unit or name.
-- pcPar aligns the map left on short screens and pcRoom narrows the left panel so the strip is at least 130 px, when the panel can keep 190 px.
+- pcRoom narrows the left panel so there are at least 140 px free beside the map, when the panel can keep 190 px. Since v1.161 the map is centered in that room, see "Play AI map centered".
 - The Whole table/sea/arena button (.sk-vreset) is in the bottom bar on every screen size. The ApplyView functions must set its hidden state before drawing the popup, because it takes room in the bar.
 - The Measure bar uses the strip too (.pc-mbar.side).
 - New unit or target shapes on a map must match PC_SOLID or PC_SOFT, or popups will cover them.
+
+### Play AI map centered (v1.161)
+
+Ian (23 Dec 2026): the Halo map started against the left panel on a phone; it must start centered. All four modes had this on short screens.
+
+- pcPar is always xMidYMid, so the map is centered on load, resize and rotation. Zoom and pan work from the screen matrix and need no change.
+- A strip beside the map holds a narrow popup or the Measure bar when it is at least PC_STRIP (112 px) wide. With a centered map both sides have one; the popup takes the side its unit is on.
+- When each side is too thin and a popup would cover units, pcSlide moves the map left for that popup only (PC_SLIDE.h keeps its html, so zooming does not make the map jump). If the strip does not help, the map stays centered. Measure slides the map in the same way until Done. The next render centers it again.
+- Armada now also redraws on window resize, as the other modes did.
 
 ## Play AI model pictures (v1.156)
 

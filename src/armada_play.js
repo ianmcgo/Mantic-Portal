@@ -370,7 +370,7 @@ function apOpen() {
   document.body.classList.add("sk-on");
   try { localStorage.setItem(AP_LS + ":open", "1"); } catch (e) {}
   if (matchMedia("(pointer:coarse)").matches) pcFull(true);
-  if (!AP.fsL) { AP.fsL = true; document.addEventListener("fullscreenchange", () => { const e = document.getElementById("ap"); if (e && e.classList.contains("open")) apRender(); }); }
+  if (!AP.fsL) { AP.fsL = true; const f = () => { const e = document.getElementById("ap"); if (e && e.classList.contains("open") && AP.g) apRender(); }; document.addEventListener("fullscreenchange", f); window.addEventListener("resize", f); }
   apRender();
 }
 
