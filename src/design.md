@@ -1121,6 +1121,24 @@ Guesses:
 - Siege spawn cubes are marked 1-4 and 5-6 on Mantic's map although the roll is a D8. The second is read as 5-8.
 - The Achievements named Capture the Flag and Oddball Reloaded are taken to belong to Illusion and Husky Oddball.
 
+### Map Generator (v1.161, phase 2 of 2)
+
+- Files: src/hf_map.js and src/hf_map.css (root `#hm`, prefix hm, state HM, saved in localStorage ewp_hf_map_v1). build.py injects images/halo/mapgen/*.webp as data addresses (`__HFMAPIMG__`), so it works offline. Opened by [data-hfmap] on the Halo home page and list summary.
+- Data: HM_P pieces (t: L large, S small, T scatter; h height in cubes; flat = can carry pieces; flap = side platforms that need room; bar = counts as a barricade in Play AI). HM_KITS starting sets. HM_OP the 8 tournament maps (z zones, r respawns, w weapon drops, m markers, b official buildings), read off the kit pictures. The 5 rulebook scenarios come from FP_MAP. Index 0 is red, 1 is blue.
+- hmWhy(map, piece, x, y, r) is the only rule check and returns the reason a spot is refused. The random maker, the green cubes and by-hand mode all use it. hmAuto scores the legal spots to spread pieces, and keeps Scatter off weapon drops and markers when it can.
+- Up to 8 maps are kept, one for each tournament round. The Play AI terrain choice "My map" uses hmTerrain of the open map: stack height per cube (at most 2) and barriers on cube edges.
+- The printout has plain numbered shapes and a list, no pictures (Ian's rule).
+- Tests: 336 random maps over 3 sets and 14 boards broke no limit; the 8 official layouts have no overlap and no building on a Respawn Point; 20 AI against AI games on random maps all finished.
+
+Guesses:
+- Every Large Building covers 2 x 1 cubes and every other piece 1 cube. The guide gives no sizes; the example maps show this for containers and strongholds.
+- A diagonal neighbour is not "1 clear cube" away. A building over a Segment line counts in both Segments.
+- The 1 cube from the edge rule is used for all Small Buildings, not only stacked ones, as in the text of example map 1.
+- Scatter is also kept off Respawn Points. Only 1 Small Building per cube.
+- Piece names are descriptions, because the guide does not name them. Heights (1 or 2 cubes) are judged from the photos.
+- In Play AI, L-shaped walls on top of a building are ignored, and larger Scatter on the ground is one low barricade on the side facing the middle.
+- Illusion and Siege are printed on Mantic's red board. The generator shows every map on the blue one.
+
 ## v1.159 Halo dice roller
 Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `renderHfDice` in src/hf_dice.js (styles src/hf_dice.css, injected by build.py as `__HF_DICE_JS__` / `__HF_DICE_CSS__`, after hf_play.js because it reuses its functions). State `hfd`, saved in `ewp_hf_dice_v1`; log key `ewp_hf_dice_log_v1`, entries carry `arc` chips, `y: 1` marks a Command Dice symbol.
 - Menu: Shoot, Assault, Grenades, Command, Falls & Walls, Scatter, Recon, Setup, Any Test. Rules come from src/halo_rules.py (2024 rulebook). Modifiers add dice and never change the target number.

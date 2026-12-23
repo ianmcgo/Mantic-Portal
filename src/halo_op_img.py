@@ -90,7 +90,7 @@ def main(mp, op):
     page(op, 7, (12, 23, 321, 145), "hf-op-ach.jpg", 620)
     page(op, 14, (205, 216, 301, 272), "hf-op-vip-markers.jpg", 420)
     b = board(m(24), [m(29), m(34)])
-    b.resize((720, 720), Image.LANCZOS).save(os.path.join(ART, "board.webp"), quality=72, method=6)
+    b.crop((4, 4, 800, 800)).resize((720, 720), Image.LANCZOS).save(os.path.join(ART, "board.webp"), quality=72, method=6)
     e1, e2 = m(29).convert("RGB"), m(34).convert("RGB")
     top = e2.crop((595, 400, 697, 600))
     top.paste(e2.crop((595, 262, 697, 407)).resize((102, 145)).crop((0, 45, 102, 145)), (0, 100))

@@ -21,7 +21,8 @@ const FP_UPDATES = [
   ["v1.153", "Measure button in the top bar: tap two cubes or models to see the Range between them in cubes, counted as the rulebook does, with height"],
   ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole arena button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
   ["v1.156", "Model pictures at the sides, as in Epic Warpath: in both Fireteam lists, and left and right of the dice with the attacker on the left and its target on the right"],
-  ["v1.159", "Command Dice now carry the six symbols from the rulebook, on the 3D dice, the buttons and the Legend"]
+  ["v1.159", "Command Dice now carry the six symbols from the rulebook, on the 3D dice, the buttons and the Legend"],
+  ["v1.161", "Terrain can now be your own map from the Map Generator (Halo: Flashpoint home page)"]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -142,7 +143,11 @@ function fpNew(pl, ol, o) {
   const scn = +o.scn || 1, M = FP_MAP[scn], seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0];
   const g = FP.g = {v: 1, rs: seed >>> 0, scn, names: [pl.name, ol.name], units: fpMake(pl, 0).concat(fpMake(ol, 1)), H: new Array(64).fill(0), E: {}, phase: "roll", round: 0, side: 0, first: 0, log: [], vp: [0, 0], kills: [0, 0], cd: [[], []], keep: [[], []], act: null, turns: [0, 0], ta: 0, fin: null, target: +o.target || 8, over: null, z: M.z.map(L => L.map(p => fpCell(p[0], p[1]))), r: M.r.map(L => L.map(p => ({c: fpCell(p[0], p[1]), s: p[2]}))), zi: [1, 0], dif: o.dif || "n", err: [0, (SK_DIF[o.dif] || SK_DIF.n)[1]], ai: [1, (SK_DIF[o.dif] || SK_DIF.n)[3]], eSeed: seed, n: 0, W: FP_W};
   FP_BLD.filter(b => !(M.f || []).some(f => f[0] === b[0] && f[1] === b[1])).forEach(b => { g.H[fpCell(b[0], b[1])] = b[2]; });
-  fpEdges(o.ter || "n");
+  const own = o.ter === "m" ? hmPlayMap() : null;
+  if (own) {
+    g.H = own.H; g.E = own.E;
+    M.r[0].concat(M.r[1], M.f || []).forEach(p => { g.H[fpCell(p[0], p[1])] = 0; });
+  } else fpEdges(o.ter === "m" ? "n" : o.ter || "n");
   fpPlaceObj(M);
   g.rec = !!o.rec;
   g.barR = {};
@@ -2036,7 +2041,7 @@ function fpSetupHtml() {
     <div class="sk-pick">
       <label>Scenario<select id="fpScn">${Object.entries(FP_SCN).map(([k, t]) => `<option value="${k}" ${String(scn) === k ? "selected" : ""}>${esc(t)}</option>`).join("")}${Object.keys(FP_SCN).length > 1 ? `<option value="r" ${scn === "r" ? "selected" : ""}>Roll a d8</option>` : ""}</select></label>
       ${+scn === 1 ? `<label>Kills to win<select id="fpTg">${[[4, "4, short game"], [8, "8, medium game"], [12, "12, long game"]].map(([k, t]) => `<option value="${k}" ${(+S.target || 8) === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}
-      <label>Barricades<select id="fpTer">${[["n", "Standard arena"], ["l", "Few"], ["r", "Random"]].map(([k, t]) => `<option value="${k}" ${(S.ter || "n") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+      <label>Terrain<select id="fpTer">${[["n", "Standard arena"], ["l", "Few"], ["r", "Random"]].concat(hmPlayMap() ? [["m", "My map from the Map Generator"]] : []).map(([k, t]) => `<option value="${k}" ${(S.ter || "n") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
       <label>Items and Weapon Drops<select id="fpIt">${[[8, "8 Items and Weapon Drops"], [4, "4 Items, for first games"], [0, "None"]].map(([k, x]) => `<option value="${k}" ${(S.items == null ? 8 : +S.items) === k ? "selected" : ""}>${x}</option>`).join("")}</select></label>
       ${fpSetupMore()}</div>
     <p class="sk-muted">${esc(FP_SCN_TXT[scn] || "The d8 picks Oddball, Capture the Flag, Strongholds or Stockpile.")}</p>
