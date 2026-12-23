@@ -780,7 +780,7 @@ const GAMES = {
   hf: {name: "Halo: Flashpoint", owner: "Mantic Games and Microsoft", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
   k4: {name: "Kings of War", ready: false, rules: true, k4: true, wiki: ["pannithor.html", "Pannithor"]},
   kc: {name: "Kings of War: Champions", ready: false, rules: true, kc: true, dice: false, wiki: ["pannithor.html", "Pannithor"], kind: "Company Builder"},
-  vg: {name: "Kings of War: Vanguard", ready: false, rules: true, vg: true, dice: false, wiki: ["pannithor.html", "Pannithor"], kind: "Warband Builder"},
+  vg: {name: "Kings of War: Vanguard", ready: false, rules: true, vg: true, wiki: ["pannithor.html", "Pannithor"], kind: "Warband Builder"},
   kh: {name: "Kings of War: Historical", ready: false, rules: true, wiki: false, kh: true}
 };
 let game = GAMES[store(true, "ewp.game")] ? store(true, "ewp.game") : "ew";
@@ -3521,7 +3521,7 @@ function rollRecon() {
 }
 
 let dlog = [], dlogFor = null;
-const logKey = () => game === "dz" ? "ewp_dz_dice_log_v1" : game === "ar" ? "ewp_ar_dice_log_v1" : game === "k4" ? "ewp_k4_dice_log_v1" : game === "kh" ? "ewp_kh_dice_log_v1" : game === "hf" ? "ewp_hf_dice_log_v1" : "ewp_dice_log_v1";
+const logKey = () => game === "dz" ? "ewp_dz_dice_log_v1" : game === "ar" ? "ewp_ar_dice_log_v1" : game === "k4" ? "ewp_k4_dice_log_v1" : game === "kh" ? "ewp_kh_dice_log_v1" : game === "hf" ? "ewp_hf_dice_log_v1" : game === "vg" ? "ewp_vg_dice_log_v1" : "ewp_dice_log_v1";
 function loadLog() { if (dlogFor === game) return; dlogFor = game; try { dlog = JSON.parse(store(true, logKey()) || "[]"); } catch (e) { dlog = []; } }
 loadLog();
 const saveLog = () => store(false, logKey(), JSON.stringify(dlog.slice(0, 60)));
@@ -3703,6 +3703,7 @@ function renderDice() {
   if (game === "k4") { renderK4Dice(); return; }
   if (game === "ew" && renderEwDice()) return;
   if (game === "hf") { renderHfDice(); return; }
+  if (game === "vg") { renderVgDice(); return; }
   const back = t => `<div class="dsec dback"><button class="ibtn" data-view="menu">‹ Back</button><h3 style="margin:0">${t}</h3></div>`;
   let h = "";
   if (dview === "menu") {
@@ -3757,6 +3758,7 @@ $("#diceBody").addEventListener("click", e => {
   if (game === "k4" && k4DiceClick(e)) return;
   if (game === "ew" && ewDiceClick(e)) return;
   if (game === "hf" && hfDiceClick(e)) return;
+  if (game === "vg" && vgDiceClick(e)) return;
   const b = e.target.closest("button,[data-lcr],.lscn");
   if (!b) return;
   if (b.dataset.view) { dview = b.dataset.view; if (dview === "d8") dice.explode = game === "dz"; renderDice(); $("#diceBody").scrollTop = 0; return; }
@@ -3786,6 +3788,7 @@ $("#diceBody").addEventListener("change", e => {
   if (game === "k4" && k4DiceChange(e)) return;
   if (game === "ew" && ewDiceChange(e)) return;
   if (game === "hf" && hfDiceChange(e)) return;
+  if (game === "vg" && vgDiceChange(e)) return;
   if (e.target.id === "dExplode") dice.explode = e.target.checked;
   if (e.target.id === "d3d") dice.anim3d = e.target.checked;
   if (e.target.id === "dsnd") dice.sound = e.target.checked;
@@ -4155,7 +4158,7 @@ function makeDie(spec) {
     pcDiceAssets();
     mesh = new THREE.Mesh(R3.geo.d10, pcDieMats("d10", spec.col || PC_DCOL.W));
     frames = R3.geo.d10F; rest = R3.geo.d10.userData.rest;
-  } else if (spec.kind === "d6" || spec.kind === "hfc") {
+  } else if (pcCube(spec.kind)) {
     mesh = new THREE.Mesh(R3.kind === "sk" ? pcRoundBox() : R3.geo.box, pcDieMats(spec.kind, spec.col || PC_DCOL.W));
     frames = R3.geo.boxF; rest = 0.725;
   } else {
@@ -4306,8 +4309,8 @@ async function throwWave(specs, label, s) {
     const o = makeDie(sp);
     o.mesh.scale.setScalar(s);
     o.s = s;
-    o.r = (sp.kind === "cmd" || sp.kind === "d6" || sp.kind === "hfc" ? 1.0 : 0.95) * s;
-    o.fh = (sp.kind === "cmd" || sp.kind === "d6" || sp.kind === "hfc" ? 0.86 : 0.74) * s;
+    o.r = (sp.kind === "cmd" || pcCube(sp.kind) ? 1.0 : 0.95) * s;
+    o.fh = (sp.kind === "cmd" || pcCube(sp.kind) ? 0.86 : 0.74) * s;
     const perRow = Math.max(1, Math.floor((W - 2 * o.r) / (2.3 * o.r))), row = Math.floor(i / perRow), col = i % perRow, inRow = Math.min(perRow, specs.length - row * perRow);
     const x = box.minX + o.r + (W - 2 * o.r) * ((col + 0.5) / inRow);
     o.p = new THREE.Vector3(x, 1.4 * s + (row % 3) * 2.3 * s, Math.min(box.maxZ - o.r, box.maxZ - o.r - (row >= 3 ? (row - 2) * 2.3 * s : 0)));
@@ -4744,6 +4747,7 @@ __K4_PLAY_JS__
 __HF_PLAY_JS__
 __HF_MAP_JS__
 __HF_DICE_JS__
+__VG_DICE_JS__
 $("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "k4" ? k4pOpen() : game === "hf" ? fpOpen() : skOpen();
 
 load();
