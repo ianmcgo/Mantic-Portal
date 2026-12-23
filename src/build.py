@@ -142,6 +142,10 @@ html = html.replace('__VG_PLAY_CSS__', open(os.path.join(base_dir, 'vg_play.css'
 html = html.replace('__VG_DICE_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('vg_core.js', 'vg_dice.js')))
 html = html.replace('__VGDATA__', json.dumps(vg_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__VGRULES__', json.dumps(vg_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+from db_data import db_data, db_rules
+html = html.replace('__DB_CSS__', open(os.path.join(base_dir, 'db_builder.css'), encoding='utf-8').read()).replace('__DB_JS__', open(os.path.join(base_dir, 'db_builder.js'), encoding='utf-8').read())
+html = html.replace('__DBDATA__', json.dumps(db_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+html = html.replace('__DBRULES__', json.dumps(db_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__KHRULES__', json.dumps(embed_maps(kowh_rules()), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__FFRULES__', json.dumps(ff_rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 dz_teams = json.load(open(os.path.join(base_dir, 'dz_teams.json'), encoding='utf-8'))
