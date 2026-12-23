@@ -1194,13 +1194,13 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 
 ## Kings of War: Champions (v1.164 on)
 - Game id "kc", prefix kc, title word "Company Builder". Saved lists: ewp_kc_lists_v1 / ewp_kc_current_v1. No dice roller: the cards do not say how hits, damage and Nerve are rolled. Set `dice` in GAMES and add one when Ian uploads the rules.
-- Sources: Ian's unit card PDFs v1.1 (MGKWA114 The Bloody Cardinal, MGKWB114 Sallustis). "No points, no list building, fixed box" comes from Mantic's articles "What Is Kings of War: Champions?" and "Get Started Now!". Rule texts are short rewrites, every number kept; the Card button shows the printed wording.
+- Sources: Ian's unit card PDFs v1.1 (MGKWA114 The Bloody Cardinal, MGKWB114 Sallustis) and, since v1.184, the Z'akke Company Box cards (no version printed on them). "No points, no list building, fixed box" comes from Mantic's articles "What Is Kings of War: Champions?" and "Get Started Now!". Rule texts are short rewrites, every number kept; the Card button shows the printed wording.
 - src/kc_units.json = {gloss, companies[]}. Company = {id, name, faction, color, wiki (Pannithor slug), cards (label), units[], orders[{n, t}], pic}. No units = "Unit cards coming" tile; `pic` is only for those tiles. Unit = {id, name, type, base, sp, me, sh, de, us, att, ne, rules[], lore, champ {n, t}, ranged [{n, r, k[]}], wiki, pic}. gloss keys use "(n)"; the app puts the unit's value in for n. build.py stops if a rule has no gloss text.
 - Add a Company: 1) fill its units (same order as the card PDF) and orders in kc_units.json, 2) `python3 src/kc_images.py cards.pdf companyId` (needs poppler and Pillow; PDF pages must be front, back per unit, then Faction Orders front, back), 3) check the printed photos and order icons, 4) build. No app code change.
 - kc_images.py writes images/champions/: <unit>.webp (photo on black, skipped when the unit has `pic`), <unit>-front/-back, <company>-orders-front/-back, <company>-order-1..3 (icons, fixed crop positions). Champions use the full Pannithor wiki photo, because the card photo is cut off.
 - src/kc_rules.json = hand-written rule chapters (add the rulebook here, same section format as the other readers). src/kc_data.py adds the Special Rules, Champion Rules and Faction Orders chapters from kc_units.json and finds which pictures exist.
 - src/kc_builder.js/.css: a new Company starts with all its units; each unit once. kcStatus = missing units. Print uses khPrintShell, no pictures.
-- Guesses: Company names use the Champion's name; tile colors; the 10 other Champions come from the wiki page.
+- Guesses: Company names use the Champion's name; tile colors; the other Champions come from the wiki page.
 - Same version: `data-openrules` buttons inside the builders did nothing in every game (the listener only covered `.soon`). The listener now sits on `main` and covers all of them.
 
 ## Kings of War background book in the Pannithor wiki (v1.165 on, 4 phases)

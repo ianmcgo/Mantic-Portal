@@ -49,7 +49,7 @@ def main(pdf, cid):
                 else:
                     print('no photo found on the card of', n)
         w, h = pages[-2].size
-        for i, y in enumerate((0.366, 0.502, 0.634)):
+        for i, y in enumerate((0.371, 0.505, 0.645)):
             save(pages[-2].crop((round(w * .05), round(h * (y - .05)), round(w * .1), round(h * (y + .05)))), '%s-order-%d' % (cid, i + 1), 90)
 
 
