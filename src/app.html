@@ -676,6 +676,7 @@ __HF_PLAY_CSS__
 __PLAY_THEME_CSS__
 __AR_DICE_CSS__
 __EW_DICE_CSS__
+__HF_DICE_CSS__
 </style>
 </head>
 <body>
@@ -3470,7 +3471,7 @@ function rollRecon() {
 }
 
 let dlog = [], dlogFor = null;
-const logKey = () => game === "dz" ? "ewp_dz_dice_log_v1" : game === "ar" ? "ewp_ar_dice_log_v1" : game === "kh" ? "ewp_kh_dice_log_v1" : "ewp_dice_log_v1";
+const logKey = () => game === "dz" ? "ewp_dz_dice_log_v1" : game === "ar" ? "ewp_ar_dice_log_v1" : game === "kh" ? "ewp_kh_dice_log_v1" : game === "hf" ? "ewp_hf_dice_log_v1" : "ewp_dice_log_v1";
 function loadLog() { if (dlogFor === game) return; dlogFor = game; try { dlog = JSON.parse(store(true, logKey()) || "[]"); } catch (e) { dlog = []; } }
 loadLog();
 const saveLog = () => store(false, logKey(), JSON.stringify(dlog.slice(0, 60)));
@@ -3566,8 +3567,8 @@ function doRoll(kind, arg) {
   play3D(kind, arg);
 }
 
-function rollAgain(kind) {
-  if (kind === "sk") return;
+function rollAgain(kind, arg) {
+  if (kind === "sk") { if (arg && arg.again) arg.again(); return; }
   if (kind === "ar") { if (ard.lastRoll) arDo(ard.lastRoll); return; }
   if (kind === "kh") { if (khd.last) khdDo(khd.last); return; }
   if (kind === "ew") { if (ewd.last && ewd.spec && ewd.spec.again) ewdDo(ewd.last); return; }
@@ -3587,7 +3588,7 @@ function logHtml() {
     const live = e.kind === "cmd" && e.id === dice.cmdLogId && dice.rerolls > 0;
     let chips = "";
     if (e.chips) chips = e.chips.map(c => `<span class="lc ${c.hit ? "hit" : ""} ${c.bonus ? "bonus" : ""} ${c.v === 8 && c.hit ? "ex" : ""} ${c.rr ? "lrr" : ""}">${c.v}</span>`).join("");
-    else if (e.arc) chips = e.arc.map(c => `<span class="lc ar ${c.h ? "hit" : ""} ${c.m ? "miss" : ""}" style="--b:${c.c};--f:${c.f}">${c.v}</span>`).join("");
+    else if (e.arc) chips = e.arc.map(c => `<span class="lc ar ${c.h ? "hit" : ""} ${c.m ? "miss" : ""}" style="--b:${c.c};--f:${c.f}">${c.y ? pcHfSym(c.v) : c.v}</span>`).join("");
     else if (e.dzc) { const set = dzDiceSet(); chips = e.dzc.map(c => dzSym(set, c.i, "lcz" + (c.rr ? " rr" : ""))).join(""); }
     else if (e.cmd) chips = e.cmd.map((c, i) => `<span class="lc cmd ${c.c} ${c.rr ? "rr" : ""} ${live ? "tap" : ""}" ${live ? `data-lcr="${i}" title="Tap to re-roll"` : ""}>${c.v}</span>`).join("");
     else if (e.tgt) chips = e.tgt.hit ? `<span class="lc hit wide">ON TARGET</span>` : `<span class="lc tg"><i style="transform:rotate(${e.tgt.rot}deg)">▲</i>${e.tgt.dist}"</span>`;
@@ -3649,6 +3650,7 @@ function renderDice() {
   if (game === "ar") { renderArDice(); return; }
   if (game === "kh") { renderKhDice(); return; }
   if (game === "ew" && renderEwDice()) return;
+  if (game === "hf") { renderHfDice(); return; }
   const back = t => `<div class="dsec dback"><button class="ibtn" data-view="menu">‹ Back</button><h3 style="margin:0">${t}</h3></div>`;
   let h = "";
   if (dview === "menu") {
@@ -3701,6 +3703,7 @@ $("#diceBody").addEventListener("click", e => {
   if (game === "ar" && arDiceClick(e)) return;
   if (game === "kh" && khDiceClick(e)) return;
   if (game === "ew" && ewDiceClick(e)) return;
+  if (game === "hf" && hfDiceClick(e)) return;
   const b = e.target.closest("button,[data-lcr],.lscn");
   if (!b) return;
   if (b.dataset.view) { dview = b.dataset.view; if (dview === "d8") dice.explode = game === "dz"; renderDice(); $("#diceBody").scrollTop = 0; return; }
@@ -3728,6 +3731,7 @@ $("#diceBody").addEventListener("change", e => {
   if (game === "ar" && arDiceChange(e)) return;
   if (game === "kh" && khDiceChange(e)) return;
   if (game === "ew" && ewDiceChange(e)) return;
+  if (game === "hf" && hfDiceChange(e)) return;
   if (e.target.id === "dExplode") dice.explode = e.target.checked;
   if (e.target.id === "d3d") dice.anim3d = e.target.checked;
   if (e.target.id === "dsnd") dice.sound = e.target.checked;
@@ -4540,7 +4544,7 @@ function finishRoll(kind, arg, spec) {
   playChime(spec.good);
   setHint();
   R3.el.querySelector(".r3-sum").innerHTML = spec.sum;
-  R3.el.querySelector(".r3-again").style.display = kind === "sk" || (kind === "ew" && !spec.again) ? "none" : "";
+  R3.el.querySelector(".r3-again").style.display = (kind === "sk" && !arg.again) || (kind === "ew" && !spec.again) ? "none" : "";
   R3.extra = kind === "sk" ? arg.extra : kind === "ew" ? spec.extra : null;
   R3.el.querySelector(".r3-x").style.display = R3.extra ? "" : "none";
   if (R3.extra) R3.el.querySelector(".r3-x").textContent = R3.extra.txt;
@@ -4677,6 +4681,7 @@ __KH_DICE_JS__
 __EW_DICE_JS__
 __KH_PLAY_JS__
 __HF_PLAY_JS__
+__HF_DICE_JS__
 $("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "hf" ? fpOpen() : skOpen();
 
 load();
