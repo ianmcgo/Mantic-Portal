@@ -211,7 +211,7 @@ function apFlPos(u, x, y, a, foes, mn) {
 }
 function apFlPlan(u) {
   const g = AP.g, F0 = g.act.fl, mx = apTurnMax(u), mn = Math.min(4, F0.M), C = [];
-  const foes = g.units.filter(v => v.side !== u.side && !v.kr && apActive(v)).map(v => ({v, s: apFlVal(u, v)}));
+  const foes = g.units.filter(v => v.side !== u.side && !v.kr && !v.capt && apActive(v)).map(v => ({v, s: apFlVal(u, v)}));
   const add = (S, F, ops, val) => { if (apFlHits(u, S.x, S.y, S.a).length) return; C.push({ops, s: val + apFlPos(u, S.x, S.y, S.a, foes, mn)}); };
   const val = id => (foes.find(o => o.v.id === id) || {s: 0}).s;
   const go = (S, F, ops, v0, dep) => {
