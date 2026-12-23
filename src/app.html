@@ -601,6 +601,7 @@ __KH_CSS__
 __K4_CSS__
 __KC_CSS__
 __VG_CSS__
+__SS_CSS__
 .hf-pics{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 8px}.hf-pics figure{margin:0;width:118px;text-align:center}.hf-pics img{width:100%;height:150px;object-fit:contain;background:#000;border-radius:6px;display:block}.hf-pics figcaption{font-size:12px;color:var(--dim);margin-top:3px}.hf-unit .uimg img{max-height:200px}.hf-lo{display:flex;align-items:center;gap:8px;margin:6px 0}.hf-lo select{flex:1;min-width:0}
 @media print{
   @page{margin:.2in}
@@ -696,6 +697,7 @@ __HF_DICE_CSS__
       <option value="dz">Deadzone</option>
       <option value="ar">Armada</option>
       <option value="hf">Halo: Flashpoint</option>
+      <option value="ss">Star Saga</option>
       <option value="k4">Kings of War</option>
       <option value="kc">Kings of War: Champions</option>
       <option value="vg">Kings of War: Vanguard</option>
@@ -781,12 +783,14 @@ const GAMES = {
   dz: {name: "Deadzone", ver: "v2.0", verNote: "2nd edition (2016) is the edition to go by until the 3rd edition rulebook is uploaded. The army builder and the chapters with pages 13 to 87 are already 3rd edition text, and FAQ and Errata v1.2 was written for the 3rd edition.", ready: false, rules: true, teams: true},
   ar: {name: "Armada", ver: "v1.0", verNote: "1st edition rulebook, with Errata and FAQ v1.1 (June 2023) and the Seas Aflame supplement.", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
   hf: {name: "Halo: Flashpoint", ver: "v1.0", verNote: "1st edition rulebook (2024). Mantic's 1.5 update (September 2026) is not included.", owner: "Mantic Games and Microsoft", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
+  ss: {name: "Star Saga", ver: "v1.0", verNote: "1st edition core rulebook (2017). The Mission Book and the full card decks are not in the app yet.", ready: false, rules: true, ss: true, kind: "Crew Builder"},
   k4: {name: "Kings of War", ver: "v4.0", verNote: "4th edition mini rulebook, with FAQ and Errata v1.2 (December 2026).", ready: false, rules: true, k4: true, wiki: ["pannithor.html", "Pannithor"]},
   kc: {name: "Kings of War: Champions", ver: "", verNote: "unknown. The Champions rulebook is not in the app yet. The unit cards are v1.1.", ready: false, rules: true, kc: true, dice: false, wiki: ["pannithor.html", "Pannithor"], kind: "Company Builder"},
   vg: {name: "Kings of War: Vanguard", ver: "v1.5", verNote: "Free Rules 1.5, with FAQ v1.3. The full rulebook is not in the app yet.", ready: false, rules: true, vg: true, wiki: ["pannithor.html", "Pannithor"], kind: "Warband Builder"},
   kh: {name: "Kings of War: Historical", ver: "v2.0", verNote: "2016 book, made for the 2nd edition of Kings of War.", ready: false, rules: true, wiki: false, kh: true}
 };
 if (location.hash === "#vanguard") { store(false, "ewp.game", "vg"); history.replaceState(null, "", location.pathname + location.search); }
+if (location.hash === "#starsaga") { store(false, "ewp.game", "ss"); history.replaceState(null, "", location.pathname + location.search); }
 const verTag = id => GAMES[id].ver || "(version unknown)";
 const verName = id => `${GAMES[id].name} ${verTag(id)}`;
 [...$("#gameSel").options].forEach(o => { o.textContent = verName(o.value); });
@@ -803,7 +807,7 @@ function renderGame() {
   $("#gameSel").value = game;
   $("#footCredit").textContent = `Unofficial fan tool. ${g.name} and all related content © ${g.owner || "Mantic Games"}.${g.source ? " " + g.source : ""}`;
   $("#btnSkirm").style.display = ["ew", "ar", "kh", "k4", "hf", "vg"].includes(game) ? "" : "none";
-  $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf && !g.kh && !g.k4 && !g.kc && !g.vg);
+  $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf && !g.kh && !g.k4 && !g.kc && !g.vg && !g.ss);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
   $("#app").classList.toggle("nodice", g.dice === false);
   $("#app").classList.toggle("norules", !g.rules);
@@ -1191,6 +1195,7 @@ document.querySelector("main").addEventListener("click", e => {
   if (game === "k4") return k4Click(e);
   if (game === "kc") return kcClick(e);
   if (game === "vg") return vgClick(e);
+  if (game === "ss") return ssClick(e);
   const hit = k => e.target.closest(`[${k}]`);
   let x;
   if ((x = hit("data-fac"))) return dzGo(dzFacNav(x.dataset.fac));
@@ -1823,6 +1828,7 @@ __KH_JS__
 __K4_JS__
 __KC_JS__
 __VG_JS__
+__SS_JS__
 
 const AR_FACTIONS = [{id: "abyssal-dwarfs", name: "Abyssal Dwarfs"}, {id: "basileans", name: "Basileans"}, {id: "dwarfs", name: "Dwarfs"}, {id: "elves", name: "Elves"}, {id: "empire-of-dust", name: "Empire of Dust"}, {id: "forces-of-the-abyss", name: "Forces of the Abyss"}, {id: "ghost-fleets", name: "Ghost Fleet"}, {id: "kingdoms-of-men", name: "Kingdoms of Men"}, {id: "northern-alliance", name: "Northern Alliance"}, {id: "orcs", name: "Orcs"}, {id: "pirate-fleets", name: "Pirate Fleet"}, {id: "ratkin", name: "Ratkin (Beta)"}, {id: "salamanders", name: "Salamanders"}, {id: "sea-monsters", name: "Sea Monsters"}, {id: "trident-realm", name: "Trident Realm"}, {id: "twilight-kin", name: "Twilight Kin"}, {id: "undead", name: "Undead"}, {id: "varangur", name: "Varangur"}];
 const AR_COLORS = {"abyssal-dwarfs": "#e2603c", "basileans": "#e8d08a", "dwarfs": "#d6a23c", "elves": "#6fcf8e", "empire-of-dust": "#d9c27a", "forces-of-the-abyss": "#d6463a", "ghost-fleets": "#8fd6c8", "kingdoms-of-men": "#7aa6e0", "northern-alliance": "#9cc8ea", "orcs": "#8fc04a", "pirate-fleets": "#c9a06a", "ratkin": "#b39a6e", "salamanders": "#f08a3c", "sea-monsters": "#4fb0c6", "trident-realm": "#4fc6b0", "twilight-kin": "#a77fe0", "undead": "#9aa5b5", "varangur": "#c06a8a"};
@@ -2475,6 +2481,7 @@ function render() {
   if (GAMES[game].k4) { renderK4(); return; }
   if (GAMES[game].kc) { renderKC(); return; }
   if (GAMES[game].vg) { renderVG(); return; }
+  if (GAMES[game].ss) { renderSS(); return; }
   if (GAMES[game].teams) { renderTeams(); return; }
   if (!GAMES[game].ready) { renderSoon(); return; }
   setFacColor();
@@ -3323,18 +3330,19 @@ $("#listName").addEventListener("input", e => {
   if (game === "hf") { const l = hfCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); hfSaveLists(); } return; }
   if (game === "k4") { const l = k4CurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); k4SaveLists(); } return; }
   if (game === "kc") { const l = kcCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); kcSaveLists(); } return; }
+  if (game === "ss") { const l = ssCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); ssSaveLists(); } return; }
   if (game === "vg") { const l = vgCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); vgSaveLists(); } return; }
   if (game === "kh") { const l = khCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); khSaveLists(); } return; }
   cur.name = e.target.value; save();
 });
-$("#btnLists").onclick = () => game === "dz" ? dzOpenLists() : game === "ff" ? ffOpenLists() : game === "ar" ? arOpenLists() : game === "hf" ? hfOpenLists() : game === "kh" ? khOpenLists() : game === "k4" ? k4OpenLists() : game === "kc" ? kcOpenLists() : game === "vg" ? vgOpenLists() : openLists();
-$("#btnExport").onclick = () => game === "dz" ? dzHeaderExport() : game === "ff" ? ffHeaderExport() : game === "ar" ? arHeaderExport() : game === "hf" ? hfHeaderExport() : game === "kh" ? khHeaderExport() : game === "k4" ? k4HeaderExport() : game === "kc" ? kcHeaderExport() : game === "vg" ? vgHeaderExport() : openExport();
-$("#btnShare").onclick = () => game === "dz" ? dzHeaderShare() : game === "ff" ? ffHeaderShare() : game === "ar" ? arHeaderShare() : game === "hf" ? hfHeaderShare() : game === "kh" ? khHeaderShare() : game === "k4" ? k4HeaderShare() : game === "kc" ? kcHeaderShare() : game === "vg" ? vgHeaderShare() : openShare();
-$("#btnPrint").onclick = () => game === "dz" ? dzHeaderPrint() : game === "ff" ? ffHeaderPrint() : game === "ar" ? arHeaderPrint() : game === "hf" ? hfHeaderPrint() : game === "kh" ? khHeaderPrint() : game === "k4" ? k4HeaderPrint() : game === "kc" ? kcHeaderPrint() : game === "vg" ? vgHeaderPrint() : openPrintDialog();
+$("#btnLists").onclick = () => game === "dz" ? dzOpenLists() : game === "ff" ? ffOpenLists() : game === "ar" ? arOpenLists() : game === "hf" ? hfOpenLists() : game === "kh" ? khOpenLists() : game === "k4" ? k4OpenLists() : game === "kc" ? kcOpenLists() : game === "vg" ? vgOpenLists() : game === "ss" ? ssOpenLists() : openLists();
+$("#btnExport").onclick = () => game === "dz" ? dzHeaderExport() : game === "ff" ? ffHeaderExport() : game === "ar" ? arHeaderExport() : game === "hf" ? hfHeaderExport() : game === "kh" ? khHeaderExport() : game === "k4" ? k4HeaderExport() : game === "kc" ? kcHeaderExport() : game === "vg" ? vgHeaderExport() : game === "ss" ? ssHeaderExport() : openExport();
+$("#btnShare").onclick = () => game === "dz" ? dzHeaderShare() : game === "ff" ? ffHeaderShare() : game === "ar" ? arHeaderShare() : game === "hf" ? hfHeaderShare() : game === "kh" ? khHeaderShare() : game === "k4" ? k4HeaderShare() : game === "kc" ? kcHeaderShare() : game === "vg" ? vgHeaderShare() : game === "ss" ? ssHeaderShare() : openShare();
+$("#btnPrint").onclick = () => game === "dz" ? dzHeaderPrint() : game === "ff" ? ffHeaderPrint() : game === "ar" ? arHeaderPrint() : game === "hf" ? hfHeaderPrint() : game === "kh" ? khHeaderPrint() : game === "k4" ? k4HeaderPrint() : game === "kc" ? kcHeaderPrint() : game === "vg" ? vgHeaderPrint() : game === "ss" ? ssHeaderPrint() : openPrintDialog();
 document.querySelectorAll("#tabs button[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); window.scrollTo(0, 0); });
 document.querySelector("#tabs [data-dice]").onclick = () => openDice();
 $("#btnDice").onclick = () => openDice();
-$("#gameSel").onchange = e => { game = e.target.value; if (!GAMES[game].ready) document.querySelectorAll(".overlay").forEach(o => o.remove()); store(false, "ewp.game", game); if (game === "dz") dzNav = dzResumeNav(); if (game === "ff") ffNav = ffResumeNav(); if (game === "ar") arNav = arResumeNav(); if (game === "hf") hfNav = hfResumeNav(); if (game === "kh") khNav = khResumeNav(); if (game === "k4") k4Nav = k4ResumeNav(); if (game === "kc") kcNav = kcResumeNav(); if (game === "vg") vgNav = vgResumeNav(); render(); window.scrollTo(0, 0); };
+$("#gameSel").onchange = e => { game = e.target.value; if (!GAMES[game].ready) document.querySelectorAll(".overlay").forEach(o => o.remove()); store(false, "ewp.game", game); if (game === "dz") dzNav = dzResumeNav(); if (game === "ff") ffNav = ffResumeNav(); if (game === "ar") arNav = arResumeNav(); if (game === "hf") hfNav = hfResumeNav(); if (game === "kh") khNav = khResumeNav(); if (game === "k4") k4Nav = k4ResumeNav(); if (game === "kc") kcNav = kcResumeNav(); if (game === "vg") vgNav = vgResumeNav(); if (game === "ss") ssNav = ssResumeNav(); render(); window.scrollTo(0, 0); };
 $("#closeDice").onclick = () => $("#drawer").classList.remove("open");
 
 
@@ -3528,7 +3536,7 @@ function rollRecon() {
 }
 
 let dlog = [], dlogFor = null;
-const logKey = () => game === "dz" ? "ewp_dz_dice_log_v1" : game === "ar" ? "ewp_ar_dice_log_v1" : game === "k4" ? "ewp_k4_dice_log_v1" : game === "kh" ? "ewp_kh_dice_log_v1" : game === "hf" ? "ewp_hf_dice_log_v1" : game === "vg" ? "ewp_vg_dice_log_v1" : "ewp_dice_log_v1";
+const logKey = () => game === "dz" ? "ewp_dz_dice_log_v1" : game === "ar" ? "ewp_ar_dice_log_v1" : game === "k4" ? "ewp_k4_dice_log_v1" : game === "kh" ? "ewp_kh_dice_log_v1" : game === "hf" ? "ewp_hf_dice_log_v1" : game === "vg" ? "ewp_vg_dice_log_v1" : game === "ss" ? "ewp_ss_dice_log_v1" : "ewp_dice_log_v1";
 function loadLog() { if (dlogFor === game) return; dlogFor = game; try { dlog = JSON.parse(store(true, logKey()) || "[]"); } catch (e) { dlog = []; } }
 loadLog();
 const saveLog = () => store(false, logKey(), JSON.stringify(dlog.slice(0, 60)));
@@ -3711,6 +3719,7 @@ function renderDice() {
   if (game === "ew" && renderEwDice()) return;
   if (game === "hf") { renderHfDice(); return; }
   if (game === "vg") { renderVgDice(); return; }
+  if (game === "ss") { renderSsDice(); return; }
   const back = t => `<div class="dsec dback"><button class="ibtn" data-view="menu">‹ Back</button><h3 style="margin:0">${t}</h3></div>`;
   let h = "";
   if (dview === "menu") {
@@ -3766,6 +3775,7 @@ $("#diceBody").addEventListener("click", e => {
   if (game === "ew" && ewDiceClick(e)) return;
   if (game === "hf" && hfDiceClick(e)) return;
   if (game === "vg" && vgDiceClick(e)) return;
+  if (game === "ss" && ssDiceClick(e)) return;
   const b = e.target.closest("button,[data-lcr],.lscn");
   if (!b) return;
   if (b.dataset.view) { dview = b.dataset.view; if (dview === "d8") dice.explode = game === "dz"; renderDice(); $("#diceBody").scrollTop = 0; return; }
@@ -3796,6 +3806,7 @@ $("#diceBody").addEventListener("change", e => {
   if (game === "ew" && ewDiceChange(e)) return;
   if (game === "hf" && hfDiceChange(e)) return;
   if (game === "vg" && vgDiceChange(e)) return;
+  if (game === "ss" && ssDiceChange(e)) return;
   if (e.target.id === "dExplode") dice.explode = e.target.checked;
   if (e.target.id === "d3d") dice.anim3d = e.target.checked;
   if (e.target.id === "dsnd") dice.sound = e.target.checked;
@@ -4632,6 +4643,7 @@ const RULESETS = {
   hf: {rules: __HFRULES__, ext: false, ref: false, intro: "Halo: Flashpoint 2024 rulebook (first edition), rewritten in short form with page references. Every number and table is kept. Mantic's 1.5 update (September 2026) is not included. The last three chapters cover tournament play and map making, from Mantic's Organised Play Season 1 kit and Map Generator guide."},
   k4: {rules: __K4RULES__, ext: false, ref: false, intro: "Kings of War 4th edition starter rules, rewritten in short form with page references and the pictures of the mini rulebook. FAQ and Errata v1.2 (December 2026) is worked in, and the Siege Rules (Beta) have their own chapter."},
   kc: {rules: __KCRULES__, ext: false, ref: false, intro: "The full rules are coming. For now this holds what the unit cards explain, in short form."},
+  ss: {rules: __SSRULES__, ext: false, ref: false, intro: "Star Saga core rulebook (2017), rewritten in short form with page references and the pictures and diagrams of the book. Every number and table is kept. The Mission Book is not in the app yet, so only Mission A, which the rulebook teaches with, is here."},
   vg: {rules: __VGRULES__, ext: false, ref: false, intro: "Vanguard Free Rules 1.5, rewritten in short form with page references and pictures, with every ruling of FAQ v1.3 worked in. Campaigns, equipment, the other scenarios and the advanced spells come with the full rulebook."},
   kh: {rules: __KHRULES__, ext: false, ref: false, intro: "Kings of War: Historical, rewritten in short form with page references. Every number and table is kept, with all eight scenarios, the Veteran Abilities and the spell list."},
   ar: {rules: __ARRULES__, ext: false, ref: false, intro: "Armada rulebook rewritten in short form with page references, all ten scenarios with their set-up maps, the Seas Aflame supplement (fliers, coastal defences, new upgrades, ten more scenarios and campaigns, marked SA), the Errata &amp; FAQ v1.1 (worked into every chapter and listed in full), tournament play and scoring, a Keywords glossary, and the 18 Map Pack layouts redrawn."}
@@ -4755,6 +4767,7 @@ __HF_PLAY_JS__
 __HF_MAP_JS__
 __HF_DICE_JS__
 __VG_DICE_JS__
+__SS_DICE_JS__
 __VG_PLAY_JS__
 $("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "k4" ? k4pOpen() : game === "hf" ? fpOpen() : game === "vg" ? vpOpen() : skOpen();
 
