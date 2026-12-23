@@ -1,0 +1,261 @@
+{
+ "sizes": {
+  "T": "Troop",
+  "R": "Regiment",
+  "H": "Horde",
+  "1": ""
+ },
+ "armies": [
+  {
+   "id": "samples",
+   "name": "Rulebook Sample Units",
+   "note": "The two complete stat lines printed in the mini rulebook, to try out the builder, the dice and Play AI."
+  },
+  {
+   "id": "abyssal-dwarfs",
+   "name": "Abyssal Dwarfs"
+  },
+  {
+   "id": "basileans",
+   "name": "Basileans"
+  },
+  {
+   "id": "dwarfs",
+   "name": "Dwarfs"
+  },
+  {
+   "id": "elves",
+   "name": "Elves"
+  },
+  {
+   "id": "empire-of-dust",
+   "name": "Empire of Dust"
+  },
+  {
+   "id": "forces-of-nature",
+   "name": "Forces of Nature"
+  },
+  {
+   "id": "forces-of-the-abyss",
+   "name": "Forces of the Abyss"
+  },
+  {
+   "id": "goblins",
+   "name": "Goblins"
+  },
+  {
+   "id": "halflings",
+   "name": "Halflings"
+  },
+  {
+   "id": "kingdoms-of-men",
+   "name": "Kingdoms of Men"
+  },
+  {
+   "id": "nightstalkers",
+   "name": "Nightstalkers"
+  },
+  {
+   "id": "northern-alliance",
+   "name": "Northern Alliance"
+  },
+  {
+   "id": "ogres",
+   "name": "Ogres"
+  },
+  {
+   "id": "orcs",
+   "name": "Orcs"
+  },
+  {
+   "id": "ratkin",
+   "name": "Ratkin"
+  },
+  {
+   "id": "salamanders",
+   "name": "Salamanders"
+  },
+  {
+   "id": "trident-realm",
+   "name": "Trident Realm"
+  },
+  {
+   "id": "twilight-kin",
+   "name": "Twilight Kin"
+  },
+  {
+   "id": "undead",
+   "name": "Undead"
+  },
+  {
+   "id": "varangur",
+   "name": "Varangur"
+  },
+  {
+   "id": "xirkaali-empire",
+   "name": "Xirkaali Empire"
+  }
+ ],
+ "artefacts": [
+  {
+   "n": "Blade of Slashing",
+   "p": 5,
+   "t": "Re-roll one failed die each time the unit rolls to hit in Combat.",
+   "fx": {
+    "add": [
+     "Blade of Slashing"
+    ]
+   }
+  },
+  {
+   "n": "Brew of Haste",
+   "p": 20,
+   "t": "+1 Speed.",
+   "fx": {
+    "sp": 1
+   }
+  },
+  {
+   "n": "Mead of Madness",
+   "p": 15,
+   "t": "Wild Charge (+1).",
+   "fx": {
+    "add": [
+     "Wild Charge (+1)"
+    ]
+   }
+  }
+ ],
+ "units": {
+  "samples": [
+   {
+    "id": "human-tribesmen",
+    "name": "Human Tribesmen",
+    "type": "Infantry",
+    "img": "human-tribesmen",
+    "page": 9,
+    "rules": [
+     "Crushing Strength (1)",
+     "Wild Charge (1)"
+    ],
+    "traits": [
+     "Barbarian"
+    ],
+    "rows": [
+     {
+      "s": "T",
+      "cat": "aux",
+      "sp": 5,
+      "me": "3+",
+      "sh": "-",
+      "de": "5+",
+      "att": "10",
+      "ne": "12+",
+      "pts": 110
+     },
+     {
+      "s": "R",
+      "cat": "core",
+      "sp": 5,
+      "me": "3+",
+      "sh": "-",
+      "de": "5+",
+      "att": "12",
+      "ne": "16+",
+      "pts": 140
+     },
+     {
+      "s": "H",
+      "cat": "core",
+      "sp": 5,
+      "me": "3+",
+      "sh": "-",
+      "de": "5+",
+      "att": "25",
+      "ne": "23+",
+      "pts": 230
+     }
+    ],
+    "opts": [
+     {
+      "t": "Two-handed weapons instead of shields: De 4+ and Crushing Strength (2)",
+      "n": "Two-handed weapons",
+      "p": 0,
+      "fx": {
+       "de": "4+",
+       "drop": [
+        "Crushing Strength (1)"
+       ],
+       "add": [
+        "Crushing Strength (2)"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "butcher-fleshripper",
+    "name": "Butcher Fleshripper",
+    "type": "Hero/Lrg Inf",
+    "img": "butcher-fleshripper",
+    "page": 9,
+    "rules": [
+     "Crushing Strength (2)",
+     "Fearless",
+     "Mindthirst",
+     "Retaliate!",
+     "Stealthy"
+    ],
+    "traits": [],
+    "rows": [
+     {
+      "s": "1",
+      "cat": "cmd",
+      "sp": 6,
+      "me": "3+",
+      "sh": "-",
+      "de": "5+",
+      "att": "6",
+      "ne": "15+",
+      "pts": 165
+     }
+    ],
+    "opts": []
+   }
+  ],
+  "trident-realm": [
+   {
+    "id": "naiad-ensnarers",
+    "name": "Naiad Ensnarers",
+    "type": "Infantry",
+    "img": "naiad-ensnarers",
+    "page": 8,
+    "soon": 1
+   },
+   {
+    "id": "riverguard",
+    "name": "Riverguard",
+    "type": "Infantry",
+    "img": "type-infantry",
+    "page": 8,
+    "soon": 1
+   },
+   {
+    "id": "thuul",
+    "name": "Thuul",
+    "type": "Infantry",
+    "img": "thuul",
+    "page": 8,
+    "soon": 1
+   },
+   {
+    "id": "dambusters",
+    "name": "Dambusters",
+    "type": "Large Cavalry",
+    "img": "type-large-cavalry",
+    "page": 15,
+    "soon": 1
+   }
+  ]
+ }
+}

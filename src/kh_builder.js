@@ -392,7 +392,10 @@ function khPrintHtml(l) {
     const us = l.units.map(u => [u, khProfile(l, u)]).filter(([, p]) => p && khGroupOf(p.b) === g);
     return us.length ? `<h2>${name}</h2>${us.map(([u, p]) => `<div class="pu"><div class="t"><b>${esc(p.b.name)}${p.b.irr ? "*" : ""}</b><span>${esc([khSizeName(p.b, p.r), p.type].filter(Boolean).join(" · "))}</span><em>${p.pts} pts</em></div><table><tr>${KH_STATS.map(s => `<th>${s[1]}</th>`).join("")}</tr><tr>${KH_STATS.map(([k]) => `<td>${esc(p.r[k])}</td>`).join("")}</tr></table><div class="kw">${esc(p.sp.join(", "))}</div>${khExtras(p).concat(u.a || []).length ? `<div class="ex">Options: ${esc(khExtras(p).concat(u.a || []).join(", "))}</div>` : ""}${p.vet ? `<div class="ex"><b>${esc(p.vet.n)}</b>: ${esc(p.vet.t)}</div>` : ""}</div>`).join("")}` : "";
   }).join("");
-  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(l.name)}</title><style>
+  return khPrintShell(l.name, `${khFacName(l.faction)} · Kings of War: Historical`, `${khPts(l)} / ${khLimitOf(l)} pts · ${l.units.length} units`, body, "* irregular unit · Kings of War: Historical Army Builder");
+}
+function khPrintShell(name, fac, sum, body, foot) {
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(name)}</title><style>
   @page{margin:.3in}
   body{font:11px/1.35 Arial,Helvetica,sans-serif;color:#111;margin:0}
   .head{text-align:center;padding-bottom:6px;border-bottom:2px solid #111;margin-bottom:8px}
@@ -410,8 +413,8 @@ function khPrintHtml(l) {
   .kw{text-align:center;font-style:italic;padding:2px 6px;font-size:9.5px}
   .ex{padding:1px 6px 3px;font-size:9px}
   .foot{text-align:center;color:#888;font-size:8px;margin-top:12px}
-  </style></head><body><div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(khFacName(l.faction))} · Kings of War: Historical</div><b>${khPts(l)} / ${khLimitOf(l)} pts · ${l.units.length} units</b></div>${body}
-  <div class="foot">* irregular unit · Kings of War: Historical Army Builder · Created by Ian McGonigal · Rules © Mantic Games</div></body></html>`;
+  </style></head><body><div class="head"><h1>${esc(name)}</h1><div class="fac">${esc(fac)}</div><b>${esc(sum)}</b></div>${body}
+  <div class="foot">${esc(foot)} · Created by Ian McGonigal · Rules © Mantic Games</div></body></html>`;
 }
 function khHeaderPrint() {
   const l = khCurList();
