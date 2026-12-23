@@ -1,0 +1,133 @@
+% add | asterians | B 88; B 90
+### Fighting at a distance
+
+A Narsa drone extends the reach of an Asterian army. It is a steady long-range relay for both communications and teleportation, so an Overseer can direct units through it from far away.
+
+Asterians value their technology as they value their own lives, and Cypher constructs most of all. They do not stay to fight a battle that cannot be won. A threatened unit can simply be teleported away through the Narsa and used again where it will matter more. The same relay can lift a squad from one side of a battlefield and set it down on the other.
+
+### Reluctant warriors
+
+Asterians go to war unwillingly, but no less ably for it. High technology marks nearly every Asterian army. One particular Clade usually takes the lead, and it elects one of its own as Overseer for the battle. A Clade knows war so well that its authority then outranks even the senior Sho'senn.
+% add | overseers | B 90
+The leading Clade of an Asterian army elects one member as Overseer for each battle. For as long as the battle lasts, that authority stands above even the senior Sho'senn.
+% add | narsa-echo-drone | B 88
+The Narsa support drone is a stable long-range relay for communications and teleportation. Commanders pass orders through it, and squads in danger are teleported out through it or moved to a new position.
+% add | chira-transporter | B 88
+Chira-class dispersal craft carry combat Marionettes into battle while their Sho'senn operators stay safely elsewhere. Twin pods hold teams of inactive robots that recharge on the way. The craft can set them down in seconds and collect them just as fast once the job is done.
+
+The Chira itself also has a remote operator. It is believed to work as a kind of command node, boosting the signals of the Sho'senn so that their Marionettes fight better.
+% add | spectra-blademaster | B 90
+The Spectra escort gunship gives armoured fire support to Asterian troop carriers and Cypher teams. Its turret holds a high-capacity Fission Beamer, and two forward-facing noh rifles hunt vehicles or keep an area clear while Marionettes get on and off a Chira.
+
+Spectras also carry the Ghost Eye sniper system. It marks a target in silence with nominator rounds that the naked eye cannot see, but that heavy Asterian weapons can follow easily.
+% add | assassin | B 90
+The Hidden Strike assassin drone gives long-range support against carefully chosen targets. It cruises high above the battlefield. When a unit on the ground asks for help, it dives on the target, drops its cloak and fires.
+
+It carries Phantom missiles, which use quantum technology to pass through heavy armour and go off inside a building or vehicle. The best operators claim that they can place a warhead inside a single enemy soldier.
+% new | Phantom missile | weapon | B 90 | alias: Phantom missile; Phantom missiles
+A missile carried by the Asterian Hidden Strike assassin drone. Quantum technology lets it pass through heavy armour before it explodes, so the blast happens inside the building or vehicle. The best drone operators say they can place one inside a single soldier.
+% add | enforcers | B 95-97
+### Teams of a strike group
+
+- **Strike Teams** are the building block of most Enforcer groups. They carry Genling 45s and 58 Burst Lasers. Each member is an engineered and trained killer who works as coldly alone as in a team, in the best armour that credits can buy. No team is truly alone, because the best communications and strategic minds in the GCPS coordinate them all.
+- **Assault Teams** use the jetpacks built into their armour to close with an enemy that a Strike Team has pinned down. They fight with wristblades and pistols, and clear dug-in positions with portable incinerators.
+- **Defenders** carry assault shields and shotguns, long used in boarding actions between ships. They now also guard choke points and checkpoints, and fight in tunnels and cities against the Plague and the Veer-myn.
+- **Heavy Support Teams** each carry an HMX-32 Harpy missile launcher. Electronic countermeasures can fool some of its missiles, but the team fires fast enough to make up for those it loses.
+- **Breach and Eradicate Teams** crack armoured vehicles and buildings and finish off whoever is inside.
+% new | Breach and Eradicate teams | group | B 95 | alias: Breach and Eradicate; Breach and Eradicate team; Breach and Eradicate teams | fac: enforcers
+Enforcer teams that specialise in breaking open armoured vehicles and buildings and killing whoever is inside, often called B and E units. They lay GX-226 Anemone mines, carry thermal rifles for bunkers and other fixed targets, and are trained in many kinds of booby trap and sabotage.
+% new | GX-226 Anemone | weapon | B 95 | alias: GX-226; Anemone mine
+The anti-tank mine that the Enforcer Corps prefers, used in war zones across the galaxy. It pierces the underside of a tank or personnel carrier and fills the crew compartment with a cloud of charged metal shards.
+% add | hmx-32-missile-launcher | B 95
+The Harpy is a changed version of larger launchers seen on some corporate marine vehicles, cut down to suit Enforcer armour. It fires warheads that can be programmed in several ways and need no guiding after launch. Every member of an Enforcer Heavy Support Team carries one.
+% add | assault-enforcer | B 95
+When a Strike Team has an enemy pinned down, an Assault Team soon arrives on its flank. Its members fly in on the jetpacks built into their armour, cut the enemy apart with wristblades and pistols, and burn out dug-in positions with portable incinerators.
+% add | enforcer-defenders | B 95
+Enforcers have long used assault shields and shotguns in boarding actions between ships. On the ground their work has grown from guarding choke points and checkpoints to tunnel and city fighting against the Plague and the Veer-myn.
+% add | enforcer-pathfinders | B 97
+Pathfinders are often sent far behind enemy lines to kill a chosen target, give fire support or scout. Success depends on getting in and out fast and on not being noticed too early, so many Pathfinder units ride the EP-54 monobike.
+% new | EP-54 monobike | vehicle | B 97 | alias: EP-54; E-Mike | fac: enforcers
+An electric monobike ridden by many Enforcer Pathfinder units, who call it the E-Mike. Its long range and low noise have made many covert missions possible. When things get loud, its speed has proved just as useful.
+% add | jet-bikes | B 97
+The XSG-65 was designed for places where ordinary air support may not be available but speed is needed. It now does everything from simple patrols to fast and complex support. It can be fitted with almost any weapon in the Enforcer armoury, against infantry or armour, and both riders and commanders like it.
+% add | strider | B 99
+Corporate forces use many Strider frames. The one Enforcers use most is the GR77 with a Genling 88 Burst Laser. It lays down curtains of fire to cover advancing Strike and Assault Teams, and also works as a moving sentry or as an escort for slower units.
+% add | ajax-strider | B 99
+The GR95 Ajax was developed during the Trotanic war to help corporate forces break through armoured choke points. It has thicker armour, smoke rounds and a heavy Aggressor shield, a larger and stronger version of the Defender, so that it can stay under fire for a long time. Its grav-ram spear can deliver huge force to one spot or launch single spearheads a short way at moving targets. Given time, an Ajax can turn the strongest building to rubble.
+% add | forge-fathers | B 104
+### Born of fire and metal
+
+Few alien civilisations have survived contact with the GCPS. Most are incorporated and lose their identity with their planets, and the rest are destroyed. The Forge Fathers are different. When human corporations moved into worlds that belonged to the Star Realm, the Forge Lords fought back with better guns and armour that was almost impossible to break. Their clans are still proud and independent, and still mean to claim the galaxy one world at a time.
+
+Their power comes from the Forge Stars. By trapping the energy of suns they build colossal machines and starships that can strip a whole planet of its wealth. They have also raised great armies to guard their holds as their caravans of ships travel between the stars. In an endless universe, peace is the rarest resource of all.
+
+### Wealth and belief
+
+People often say that Forge Fathers care about wealth for its own sake. That is unfair. Their search for riches comes from deep spiritual beliefs that go back to the creation myths of their people. They do not simply want to be rich. Their culture and their nature drive them to it.
+% add | forge-father-militia | B 106
+Ward ships are huge, some like small moving planets, and their people can live a completely nomadic life. Most of them work as miners, craftsmen and the like, but in times of great need they quickly form a militia. Some carry the weapons they once used as Steel Warriors, and others draw new ones from the Ward's armouries. They are as professional as any other warrior.
+% add | brokkrs | B 108
+Many Ward ships carry a group of Brokkrs. A ship that does not will often find some of these wilder cousins turning up to join the war anyway. Most Forge Fathers call Brokkr squads reckless. Brokkrs prefer adventurous. Either way they are a very effective assault force.
+% add | forge-guard | B 108
+The Forge Father word for the Forge Guard is Sikkram, which roughly means "the face of the hammer", their version of "the tip of the spear". They are the blunt force that a Forge Lord uses to crush an enemy, often sent in first with some of the most powerful weapons in the armoury.
+
+They are a lord's most trusted and respected warriors. In peace they guard his greatest treasures and most important properties. In war they get the most vital missions.
+% add | iron-ancestors | B 110
+Forge Fathers honour age because it brings experience and wisdom. The oldest and wisest warriors go to battle in suits of Antikk armour, giants like Striders but far more sophisticated and often much more powerful. There are several patterns:
+
+- Many of these living legends choose what they liked when they were young: a heat hammer on one side and a heavy Hailstorm cannon on the other.
+- The **Doomstorm** gives up the close combat weapon for a second gun.
+- The **Thor** carries two hammers, to maul infantry and vehicles alike.
+- The **Hellermal** carries twin Magma cannons and a Dragon's Breath flamer.
+% new | Hellermal | vehicle | B 110 | alias: Hellermal; Hellermal suit | fac: forge-fathers
+A pattern of Iron Ancestor armour. The name means "Overkill". Forge Fathers see nothing odd in a people so good at building being just as good at destroying.
+
+Like every Iron Ancestor, the suit feels more like a part of its pilot than a vehicle. Its twin Magma cannons are like the plasma cannons other races use, but with a tighter beam that burns through a metre of reinforced rockcrete in less than a minute. Its Dragon's Breath flamer is the terror of infantry and light vehicles.
+% add | drakkar-apc | B 110
+The Drakkar is the main armoured carrier of the Forge Fathers. It is not the fastest troop transport or the prettiest, but that is by design. Its sloped, hardened armour makes it one of the toughest on any battlefield, and a Hailstorm gun keeps attackers away. Platoons of Steel Warriors and Forge Guard ride to battle in it safely.
+% add | ingulf-krestursson | B 113
+Many know Ingulf as "the Dragon". His clan has fought the GCPS for centuries, and his hatred of mankind is as legendary as his temper. He never turns away from a fight with the GCPS, but in truth he will go to war against anyone who threatens a Forge Father's claim.
+% add | gcps | B 115; B 125
+### The price of an army
+
+Corporate accountants tell commanders to recover damaged equipment, so that it can be repaired and used again. Commanders also prefer that their troops do not know why they are fighting. Blind obedience is far better, and some units are simply marked down as easy to replace.
+
+Corporations often hire Marauders when a job needs some brutality. Human soldiers are not always happy to fight beside them, and they will not take orders from them.
+
+### Ranks
+
+The size and make-up of a corporate army depend on the size and budget of the corporation that controls it. Some things are the same across much of the GCPS, so that people and skills can move between armies. Most marines serve in platoons led by a sergeant or a lieutenant. A senior officer, usually a major or captain, coordinates them in the field. At least one general stands above those officers, commands the troops and reports to the company's owners and shareholders.
+% new | Corporation Marines | group | B 117 | alias: Corporation Marine; Corporation Marines; Corporate Marines; corporate marine | fac: gcps
+Marines are the backbone of corporate expansion. Most large houses keep a private army of them. Many "independent security consultancies" also exist, which are mercenary groups hired by companies that would rather pay someone else to do their fighting. Marines wear mass-produced but reliable armour and carry laser weapons. There is never a shortage of work, or of people willing to take a contract.
+% new | Corporation Veterans | group | B 119 | alias: Corporation Veterans; Corporation Veteran | fac: gcps
+From need or by choice, many marines find that one short contract turns into a career. A Veteran unit may have seen years of service, and many marine officers come from such squads. The reasoning is simple. Anyone who has lived long enough as a marine to become a Veteran probably knows something worth hearing.
+% new | Corporation Recruits | group | B 120 | alias: Corporation Recruits; Corporation Recruit | fac: gcps
+New soldiers of the corporate armies. The lucky ones get hard training from Veterans who want to turn out the best soldiers in the galaxy. For most, basic training is a few days on a transport ship, learning which end of the weapon is dangerous and how to buckle up their armour. Then they are thrown into a war on a hostile alien world. The GCPS must expand to survive, whatever it costs.
+% add | rangers | B 120
+A place in a Ranger squadron pays even better than an ordinary marine contract and carries far more risk. With grav-chutes and heavy laser rifles, Rangers are dropped into the hottest combat zones, often inside enemy territory, and given the most dangerous jobs.
+% new | Major Loren Chard | person | B 125 | alias: Loren Chard; Major Chard; Major Loren Chard | fac: gcps
+An officer of the corporate marines who grew up among marine outfits. Chard's first memory is of fighting the alien pirates who had killed the family and burned their home to the ground. Countless war zones later, the Major is a fearsome fighter and gladly shares what those years taught with other marines. Recruits trained by Chard shoot and fight better, and other units try to follow their lead.
+% add | marauders | B 127
+### Warriors from Gora
+
+Many Orc tribes on Gora send warriors to support Marauder units across the galaxy. Some go to win honour and glory for the tribe, and others for the wealth and power a victory can bring. They are not as well trained or equipped as the Commandos beside them, but they are just as dangerous. A warblade a metre long kills as surely as a burst laser.
+% new | Goran Auxiliaries | group | B 127 | alias: Goran Auxiliaries; Goran Auxiliary | fac: marauders
+Orc warriors from the tribes of Gora who fight beside Marauder units, and sometimes for the corporations. Some want glory for their tribe and others want wealth and power. They have less training and poorer equipment than the Commandos, but a metre-long warblade makes up for a lot.
+% new | Goran Stalkers | group | B 127 | alias: Goran Stalkers; Goran Stalker | fac: marauders
+Hunters of the Orc tribes of Gora. In the planet's rain-soaked swamps and jungles they bring down beasts such as the powerful Gurrak and the cunning Meopard with only their bows and their wits. On other worlds they fight as skirmishers and light assault troops. They distract an enemy or keep it busy while stronger troops move in for the kill.
+% add | gora | B 127
+Monsoon rains lash Gora's swamps and jungles. Its beasts include the powerful Gurrak and the cunning Meopard, which the tribes' Stalkers hunt with bows. It is a fierce and dangerous world, and many of its Orc tribes send warriors to fight alongside the Marauders.
+% new | Chief Ordug | person | R 17 | alias: Chief Ordug; Ordug | fac: marauders
+An Orc chief who appears in a short story in the Warpath: Firefight rulebook. Ordug's engineers had worked out that morning that a minefield began at eighty metres. To check, Ordug picked up the nearest Goblin and threw it. It landed unharmed, took off its cap, made a rude gesture, took one step back towards the chief and exploded. "Seventy seven metres," Ordug grunted.
+% add | the-plague | B 140
+### Stolen machines
+
+The Plague grows as it spreads. Infected marines bring their weapons and vehicles with them, Hornet dropships included. The pilots are not as skilled as they once were, and some craft still bear the damage of earlier battles, but they keep flying and fighting.
+
+Mule trucks of many kinds carry howling mobs to battle. The Plague also likes to use the truck itself as a weapon, and drives it straight into defences, troops and other vehicles.
+% add | hornet | B 140
+Infected marines bring their Hornets with them into the Plague's armies. The pilots are slower and clumsier than in their old lives, and many of the craft are scarred, but they keep on flying and keep on fighting.
+% add | mule | B 140
+The Plague has taken over many kinds of Mule. Infected drivers are reckless and ram their trucks into defences, troops and vehicles. They often strengthen the front armour first, and sometimes add ploughs or rams.
+% add | hacker | B 152
+Halftail was exiled after the home ship of the nest was lost in a reactor meltdown that nobody has explained. The missing half of the tail is the mark of that shame, and everyone can see it. The Creeper has since found a home with many other colonies. Nobody is better at sabotage and at spreading chaos, and there is always work for those skills somewhere in the galaxy.

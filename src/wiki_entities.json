@@ -436,11 +436,12 @@
   "weapons": [
    "HMX-32 Missile Launchers"
   ],
-  "text": "",
+  "text": "## From the Warpath: Firefight rulebook\n\nThe Harpy is a changed version of larger launchers seen on some corporate marine vehicles, cut down to suit Enforcer armour. It fires warheads that can be programmed in several ways and need no guiding after launch. Every member of an Enforcer Heavy Support Team carries one.",
   "ew": null,
   "dz": null,
   "src": [
-   "Epic Warpath and Deadzone army data"
+   "Epic Warpath and Deadzone army data",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 95"
   ]
  },
  {
@@ -579,12 +580,13 @@
    "Ajax Siege Strider",
    "GCPS Ajax Strider"
   ],
-  "text": "## From Deadzone: Nexus Psi\n\nThe GR95 Strider, usually called the Ajax, was developed during the Trotanic Wars to help corporate troops break through armoured checkpoints. It carries the Aggressor Shield, a scaled-up Defender Shield, and the Grav-ram Spear. Given time it can bring down even the strongest building.",
+  "text": "## From Deadzone: Nexus Psi\n\nThe GR95 Strider, usually called the Ajax, was developed during the Trotanic Wars to help corporate troops break through armoured checkpoints. It carries the Aggressor Shield, a scaled-up Defender Shield, and the Grav-ram Spear. Given time it can bring down even the strongest building.\n\n## From the Warpath: Firefight rulebook\n\nThe GR95 Ajax was developed during the Trotanic war to help corporate forces break through armoured choke points. It has thicker armour, smoke rounds and a heavy Aggressor shield, a larger and stronger version of the Defender, so that it can stay under fire for a long time. Its grav-ram spear can deliver huge force to one spot or launch single spearheads a short way at moving targets. Given time, an Ajax can turn the strongest building to rubble.",
   "ew": null,
   "dz": null,
   "src": [
    "Epic Warpath army data",
-   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 10"
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 10",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 99"
   ],
   "fac": [
    "enforcers",
@@ -616,11 +618,12 @@
   "units": [
    "Assassin"
   ],
-  "text": "",
+  "text": "## From the Warpath: Firefight rulebook\n\nThe Hidden Strike assassin drone gives long-range support against carefully chosen targets. It cruises high above the battlefield. When a unit on the ground asks for help, it dives on the target, drops its cloak and fires.\n\nIt carries Phantom missiles, which use quantum technology to pass through heavy armour and go off inside a building or vehicle. The best operators claim that they can place a warhead inside a single enemy soldier.",
   "ew": null,
   "dz": null,
   "src": [
-   "Epic Warpath army data"
+   "Epic Warpath army data",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 90"
   ]
  },
  {
@@ -738,13 +741,14 @@
    "Chira Transporter",
    "Chira"
   ],
-  "text": "The Chira is an Asterian transport. Overseer Ka'la watched from the safety of the Chira in orbit while her cyphers investigated the Nightstalker incursion on the planet below.\n\nWarpath sourcebook: Carries Marionettes into battle, usually escorted by a triad of Spectra gunships.",
+  "text": "The Chira is an Asterian transport. Overseer Ka'la watched from the safety of the Chira in orbit while her cyphers investigated the Nightstalker incursion on the planet below.\n\nWarpath sourcebook: Carries Marionettes into battle, usually escorted by a triad of Spectra gunships.\n\n## From the Warpath: Firefight rulebook\n\nChira-class dispersal craft carry combat Marionettes into battle while their Sho'senn operators stay safely elsewhere. Twin pods hold teams of inactive robots that recharge on the way. The craft can set them down in seconds and collect them just as fast once the job is done.\n\nThe Chira itself also has a remote operator. It is believed to work as a kind of command node, boosting the signals of the Sho'senn so that their Marionettes fight better.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Universe Wiki lore",
    "Warpath Sourcebook, Asterians chapter (pp. 54–71)",
-   "Epic Warpath army data"
+   "Epic Warpath army data",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 88"
   ]
  },
  {
@@ -826,11 +830,12 @@
   "units": [
    "Drakkar APC"
   ],
-  "text": "",
+  "text": "## From the Warpath: Firefight rulebook\n\nThe Drakkar is the main armoured carrier of the Forge Fathers. It is not the fastest troop transport or the prettiest, but that is by design. Its sloped, hardened armour makes it one of the toughest on any battlefield, and a Hailstorm gun keeps attackers away. Platoons of Steel Warriors and Forge Guard ride to battle in it safely.",
   "ew": null,
   "dz": null,
   "src": [
-   "Epic Warpath army data"
+   "Epic Warpath army data",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 110"
   ]
  },
  {
@@ -1030,14 +1035,15 @@
    "Plague Hornet Gunships",
    "Plague Hornets"
   ],
-  "text": "Warpath sourcebook: Trontek's TAD-65 Hornet is the cheap, modular workhorse dropship of corporate armies and shares parts with the Mule. The TAD-67 Horntail swaps the troop bay for weapon pods; some pilots add nose armour that wails like a siren.",
+  "text": "Warpath sourcebook: Trontek's TAD-65 Hornet is the cheap, modular workhorse dropship of corporate armies and shares parts with the Mule. The TAD-67 Horntail swaps the troop bay for weapon pods; some pilots add nose armour that wails like a siren.\n\n## From the Warpath: Firefight rulebook\n\nInfected marines bring their Hornets with them into the Plague's armies. The pilots are slower and clumsier than in their old lives, and many of the craft are scarred, but they keep on flying and keep on fighting.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, The GCPS Today chapter (pp. 4–17)",
    "Warpath Sourcebook, The GCPS chapter (pp. 118–139)",
    "Warpath Sourcebook, The Plague chapter (pp. 154–173)",
-   "Epic Warpath army data"
+   "Epic Warpath army data",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 140"
   ]
  },
  {
@@ -1104,7 +1110,7 @@
   "units": [
    "Iron Ancestors"
   ],
-  "text": "Iron Ancestors are huge Forge Father war machines. Forge Father expeditions into Deadzones sometimes bring one along, and the Asterian Spectra is described as taller than even an Iron Ancestor.\n\nWarpath sourcebook: An heirloom battlesuit given to a clan's oldest and most honoured warriors. The Thor pattern carries two Forge Hammers. Its connectors let an old Dwarf feel the battlefield as in his prime. The GCPS built Striders after seeing them.\n\nSecond edition Deadzone rulebook: Old Forge Father soldiers become Forge Guard. Really old ones become Iron Ancestors: several tons of walking armour guided by several centuries of experience. Some never lose their taste for close combat, and they take the Thor, which smashes everything round it with an oversized Forge Hammer.",
+  "text": "Iron Ancestors are huge Forge Father war machines. Forge Father expeditions into Deadzones sometimes bring one along, and the Asterian Spectra is described as taller than even an Iron Ancestor.\n\nWarpath sourcebook: An heirloom battlesuit given to a clan's oldest and most honoured warriors. The Thor pattern carries two Forge Hammers. Its connectors let an old Dwarf feel the battlefield as in his prime. The GCPS built Striders after seeing them.\n\nSecond edition Deadzone rulebook: Old Forge Father soldiers become Forge Guard. Really old ones become Iron Ancestors: several tons of walking armour guided by several centuries of experience. Some never lose their taste for close combat, and they take the Thor, which smashes everything round it with an oversized Forge Hammer.\n\n## From the Warpath: Firefight rulebook\n\nForge Fathers honour age because it brings experience and wisdom. The oldest and wisest warriors go to battle in suits of Antikk armour, giants like Striders but far more sophisticated and often much more powerful. There are several patterns:\n\n- Many of these living legends choose what they liked when they were young: a heat hammer on one side and a heavy Hailstorm cannon on the other.\n- The **Doomstorm** gives up the close combat weapon for a second gun.\n- The **Thor** carries two hammers, to maul infantry and vehicles alike.\n- The **Hellermal** carries twin Magma cannons and a Dragon's Breath flamer.",
   "ew": null,
   "dz": null,
   "src": [
@@ -1113,7 +1119,8 @@
    "Warpath Sourcebook, Forge Fathers chapter (pp. 100–117)",
    "Warpath Sourcebook, The GCPS chapter (pp. 118–139)",
    "Epic Warpath army data",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 70"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 70",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 110"
   ],
   "fac": [
    "forge-fathers"
@@ -1136,13 +1143,14 @@
   "units": [
    "Jet Bikes"
   ],
-  "text": "Warpath sourcebook: The Enforcer XSG-65 jet bike has three pairs of aerofoils, gravity emitters that let it be dropped from low altitude, a Zaturnis VC-30 engine scaled down from the Lancer, and a bomb under the seat that goes off if a rider's armour fails the handshake check.\n\nSecond edition Deadzone rulebook: When a dropship assault is ruled out by time or by the weather, Enforcers go in on jet bikes, skimming the ground and striking before anyone knows they are there. The Deadzone rulebook calls the bike the XG-65.",
+  "text": "Warpath sourcebook: The Enforcer XSG-65 jet bike has three pairs of aerofoils, gravity emitters that let it be dropped from low altitude, a Zaturnis VC-30 engine scaled down from the Lancer, and a bomb under the seat that goes off if a rider's armour fails the handshake check.\n\nSecond edition Deadzone rulebook: When a dropship assault is ruled out by time or by the weather, Enforcers go in on jet bikes, skimming the ground and striking before anyone knows they are there. The Deadzone rulebook calls the bike the XG-65.\n\n## From the Warpath: Firefight rulebook\n\nThe XSG-65 was designed for places where ordinary air support may not be available but speed is needed. It now does everything from simple patrols to fast and complex support. It can be fitted with almost any weapon in the Enforcer armoury, against infantry or armour, and both riders and commanders like it.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, Enforcers chapter (pp. 72–99)",
    "Epic Warpath army data",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 58"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 58",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 97"
   ],
   "fac": [
    "enforcers"
@@ -1354,14 +1362,15 @@
    "Marauder Mule",
    "Plague Mule"
   ],
-  "text": "Warpath sourcebook: Trontek's multipurpose transport, popular because parts can be swapped between wrecks in the field.",
+  "text": "Warpath sourcebook: Trontek's multipurpose transport, popular because parts can be swapped between wrecks in the field.\n\n## From the Warpath: Firefight rulebook\n\nThe Plague has taken over many kinds of Mule. Infected drivers are reckless and ram their trucks into defences, troops and vehicles. They often strengthen the front armour first, and sometimes add ploughs or rams.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, The GCPS Today chapter (pp. 4–17)",
    "Warpath Sourcebook, The GCPS chapter (pp. 118–139)",
    "Warpath Sourcebook, The Plague chapter (pp. 154–173)",
-   "Epic Warpath army data"
+   "Epic Warpath army data",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 140"
   ]
  },
  {
@@ -1672,12 +1681,13 @@
    "Spectra Blademaster",
    "Spectra"
   ],
-  "text": "The Spectra is the pinnacle of Asterian battlefield technology: a graceful, lithe mech that towers above even a Strider or Iron Ancestor, and moves with an agility rival builders cannot match. The Matsudan have been known to fight alongside it.",
+  "text": "The Spectra is the pinnacle of Asterian battlefield technology: a graceful, lithe mech that towers above even a Strider or Iron Ancestor, and moves with an agility rival builders cannot match. The Matsudan have been known to fight alongside it.\n\n## From the Warpath: Firefight rulebook\n\nThe Spectra escort gunship gives armoured fire support to Asterian troop carriers and Cypher teams. Its turret holds a high-capacity Fission Beamer, and two forward-facing noh rifles hunt vehicles or keep an area clear while Marionettes get on and off a Chira.\n\nSpectras also carry the Ghost Eye sniper system. It marks a target in silence with nominator rounds that the naked eye cannot see, but that heavy Asterian weapons can follow easily.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Universe Wiki lore",
-   "Epic Warpath army data"
+   "Epic Warpath army data",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 90"
   ]
  },
  {
@@ -1698,7 +1708,7 @@
    "GCPS Strider",
    "Plague Strider"
   ],
-  "text": "Striders are two-legged combat walkers. The GCPS fields them in its armies, the Enforcers have their own pattern armed with the Genling 88 Burst Laser, and the Plague turns captured ones against their makers. The towering Asterian Spectra is described as standing taller than even a Strider.\n\nWarpath sourcebook: The GR77 grew out of the GR75 hangar loader after the GCPS saw Iron Ancestors fight. It carries its gun in a three-fingered hand and can holster it to lift wrecks; pilots hold unarmed wrestling matches. Enforcer GR75 prototypes took Spire 60 in an afternoon.\n\n## From Deadzone: Nexus Psi\n\n**Enforcers.** The GR77 Enforcer pattern is sent where armour or heavy gun positions are expected. One shot from its massive Genling 88 is enough to destroy most things it is pointed at.\n\n**The Plague.** Now and then a skilled vehicle driver becomes a Stage 3. The Plague seems able to sense this and leaves the skills it can use untouched.\n\n**The Rebs.** Sometimes a cell gets lucky and loots a Strider. They are rare in Reb hands and extremely useful.\n\nAny of them can carry the Heavy Burst Laser. See Ajax Strider for the shielded siege version.",
+  "text": "Striders are two-legged combat walkers. The GCPS fields them in its armies, the Enforcers have their own pattern armed with the Genling 88 Burst Laser, and the Plague turns captured ones against their makers. The towering Asterian Spectra is described as standing taller than even a Strider.\n\nWarpath sourcebook: The GR77 grew out of the GR75 hangar loader after the GCPS saw Iron Ancestors fight. It carries its gun in a three-fingered hand and can holster it to lift wrecks; pilots hold unarmed wrestling matches. Enforcer GR75 prototypes took Spire 60 in an afternoon.\n\n## From Deadzone: Nexus Psi\n\n**Enforcers.** The GR77 Enforcer pattern is sent where armour or heavy gun positions are expected. One shot from its massive Genling 88 is enough to destroy most things it is pointed at.\n\n**The Plague.** Now and then a skilled vehicle driver becomes a Stage 3. The Plague seems able to sense this and leaves the skills it can use untouched.\n\n**The Rebs.** Sometimes a cell gets lucky and loots a Strider. They are rare in Reb hands and extremely useful.\n\nAny of them can carry the Heavy Burst Laser. See Ajax Strider for the shielded siege version.\n\n## From the Warpath: Firefight rulebook\n\nCorporate forces use many Strider frames. The one Enforcers use most is the GR77 with a Genling 88 Burst Laser. It lays down curtains of fire to cover advancing Strike and Assault Teams, and also works as a moving sentry or as an escort for slower units.",
   "ew": null,
   "dz": null,
   "src": [
@@ -1708,7 +1718,8 @@
    "Warpath Sourcebook, The GCPS chapter (pp. 118–139)",
    "Epic Warpath army data",
    "Deadzone: Nexus Psi (Mantic Games, 2016), p. 10",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 52, 58, 88"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 52, 58, 88",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 99"
   ],
   "fac": [
    "enforcers",
@@ -2472,11 +2483,12 @@
    "Ingulf Krestursson",
    "Ingulf"
   ],
-  "text": "Ingulf Krestursson, called \"the Dragon\" by his people, is the lord of the Forge Father clan Krestursson. He led the Steel Warriors in the siege of Triton with two goals: to seize its seams of primordial metal, and to start a war between the Forge Fathers and the GCPS. That conflict became Operation Heracles.",
+  "text": "Ingulf Krestursson, called \"the Dragon\" by his people, is the lord of the Forge Father clan Krestursson. He led the Steel Warriors in the siege of Triton with two goals: to seize its seams of primordial metal, and to start a war between the Forge Fathers and the GCPS. That conflict became Operation Heracles.\n\n## From the Warpath: Firefight rulebook\n\nMany know Ingulf as \"the Dragon\". His clan has fought the GCPS for centuries, and his hatred of mankind is as legendary as his temper. He never turns away from a fight with the GCPS, but in truth he will go to war against anyone who threatens a Forge Father's claim.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Universe Wiki lore"
+   "Warpath Universe Wiki lore",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 113"
   ]
  },
  {
@@ -3156,11 +3168,12 @@
   "aliases": [
    "Gora"
   ],
-  "text": "Gora is the homeworld of the Gorans, the orcs who became the Marauders. When humans arrived in 644 AE the Gorans were at roughly the technology level of Old Earth's medieval period, yet they destroyed the first Klandax expedition and a 5,000-strong strike force. Chief Mahúar later united its quarrelling tribes.",
+  "text": "Gora is the homeworld of the Gorans, the orcs who became the Marauders. When humans arrived in 644 AE the Gorans were at roughly the technology level of Old Earth's medieval period, yet they destroyed the first Klandax expedition and a 5,000-strong strike force. Chief Mahúar later united its quarrelling tribes.\n\n## From the Warpath: Firefight rulebook\n\nMonsoon rains lash Gora's swamps and jungles. Its beasts include the powerful Gurrak and the cunning Meopard, which the tribes' Stalkers hunt with bows. It is a fierce and dangerous world, and many of its Orc tribes send warriors to fight alongside the Marauders.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Universe Wiki lore"
+   "Warpath Universe Wiki lore",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 127"
   ]
  },
  {
@@ -4532,11 +4545,12 @@
    "Half-Tail",
    "HalfTail"
   ],
-  "text": "A Veer-myn saboteur, called Half-Tail by corporate troops, seen in conflicts across the galaxy.",
+  "text": "A Veer-myn saboteur, called Half-Tail by corporate troops, seen in conflicts across the galaxy.\n\n## From the Warpath: Firefight rulebook\n\nHalftail was exiled after the home ship of the nest was lost in a reactor meltdown that nobody has explained. The missing half of the tail is the mark of that shame, and everyone can see it. The Creeper has since found a home with many other colonies. Nobody is better at sabotage and at spreading chaos, and there is always work for those skills somewhere in the galaxy.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Sourcebook, The Veer-myn chapter (pp. 174–193)"
+   "Warpath Sourcebook, The Veer-myn chapter (pp. 174–193)",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 152"
   ]
  },
  {
@@ -5575,11 +5589,12 @@
   "aliases": [
    "Narsa"
   ],
-  "text": "Asterian drone that shields Marionettes, strengthens control signals from orbit, and guides Cyphers through short teleport jumps when weapons fire disrupts them.",
+  "text": "Asterian drone that shields Marionettes, strengthens control signals from orbit, and guides Cyphers through short teleport jumps when weapons fire disrupts them.\n\n## From the Warpath: Firefight rulebook\n\nThe Narsa support drone is a stable long-range relay for communications and teleportation. Commanders pass orders through it, and squads in danger are teleported out through it or moved to a new position.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Sourcebook, Asterians chapter (pp. 54–71)"
+   "Warpath Sourcebook, Asterians chapter (pp. 54–71)",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 88"
   ]
  },
  {
@@ -7190,12 +7205,13 @@
   "aliases": [
    "Rangers"
   ],
-  "text": "Specialist soldiers of the Special Operations Corps, picked for exceptional skill and given expensive armour to protect the corporation's investment.\n\n## From Star Saga\n\nRangers are the most dangerous of the ordinary soldiers in the Mazon base on Eiras. They see in the dark and rarely waste a shot from their laser rifles.",
+  "text": "Specialist soldiers of the Special Operations Corps, picked for exceptional skill and given expensive armour to protect the corporation's investment.\n\n## From Star Saga\n\nRangers are the most dangerous of the ordinary soldiers in the Mazon base on Eiras. They see in the dark and rarely waste a shot from their laser rifles.\n\n## From the Warpath: Firefight rulebook\n\nA place in a Ranger squadron pays even better than an ordinary marine contract and carries far more risk. With grav-chutes and heavy laser rifles, Rangers are dropped into the hottest combat zones, often inside enemy territory, and given the most dangerous jobs.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, The GCPS chapter (pp. 118–139)",
-   "Star Saga Core Rulebook (Mantic Games, 2017)"
+   "Star Saga Core Rulebook (Mantic Games, 2017)",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 120"
   ]
  },
  {
@@ -7236,14 +7252,15 @@
    "Pathfinders",
    "Pathfinder"
   ],
-  "text": "Enforcer scouts who sit outside the normal strike force structure. They act alone as eyes and ears, confirm threats that call for a Containment Protocol, and serve as snipers, saboteurs and spotters, in stripped-down armour.\n\n## From Deadzone: Nexus Psi\n\nPathfinders are a special breed of Enforcer. Each wears stripped-down armour, is trained to live for long periods in hostile country with almost no support, and carries a Tag Rifle. They work ahead of the main force and behind enemy lines, mapping positions, gathering information and spreading confusion.\n\n- **Pathfinder Sergeants** are men and women of extreme skill, dedication and patience, able to mark a target for the whole team without even seeing it.\n- **Pathfinder Specialists** ride purpose-built bikes that run almost without a sound over any ground, so that one scout can cover a huge area.\n- **D.O.G. drones** follow them to provide heavy fire.\n\nThey are not pulled out when a Containment Protocol starts. By then they know the ground better than anyone, so they stay as guides for the fleets that follow, as Recon Unit N32-19 did on Nexus Psi.",
+  "text": "Enforcer scouts who sit outside the normal strike force structure. They act alone as eyes and ears, confirm threats that call for a Containment Protocol, and serve as snipers, saboteurs and spotters, in stripped-down armour.\n\n## From Deadzone: Nexus Psi\n\nPathfinders are a special breed of Enforcer. Each wears stripped-down armour, is trained to live for long periods in hostile country with almost no support, and carries a Tag Rifle. They work ahead of the main force and behind enemy lines, mapping positions, gathering information and spreading confusion.\n\n- **Pathfinder Sergeants** are men and women of extreme skill, dedication and patience, able to mark a target for the whole team without even seeing it.\n- **Pathfinder Specialists** ride purpose-built bikes that run almost without a sound over any ground, so that one scout can cover a huge area.\n- **D.O.G. drones** follow them to provide heavy fire.\n\nThey are not pulled out when a Containment Protocol starts. By then they know the ground better than anyone, so they stay as guides for the fleets that follow, as Recon Unit N32-19 did on Nexus Psi.\n\n## From the Warpath: Firefight rulebook\n\nPathfinders are often sent far behind enemy lines to kill a chosen target, give fire support or scout. Success depends on getting in and out fast and on not being noticed too early, so many Pathfinder units ride the EP-54 monobike.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, Enforcers chapter (pp. 72–99)",
    "Warpath Sourcebook, The Plague chapter (pp. 154–173)",
    "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 7, 14",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 55-57"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 55-57",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 97"
   ],
   "fac": [
    "enforcers"
@@ -7286,11 +7303,12 @@
   "aliases": [
    "Defenders"
   ],
-  "text": "A recent addition to the strike force. Defenders with assault shields and shotguns excel at ship boarding and at holding choke points in city fighting against the Plague and Veer-myn.",
+  "text": "A recent addition to the strike force. Defenders with assault shields and shotguns excel at ship boarding and at holding choke points in city fighting against the Plague and Veer-myn.\n\n## From the Warpath: Firefight rulebook\n\nEnforcers have long used assault shields and shotguns in boarding actions between ships. On the ground their work has grown from guarding choke points and checkpoints to tunnel and city fighting against the Plague and the Veer-myn.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Sourcebook, Enforcers chapter (pp. 72–99)"
+   "Warpath Sourcebook, Enforcers chapter (pp. 72–99)",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 95"
   ]
  },
  {
@@ -7611,12 +7629,13 @@
   "aliases": [
    "Overseers"
   ],
-  "text": "Ranking Clade officers chosen by lot on the eve of battle to fight in their own flesh. The experience improves them and the Cyphers under them in later battles.\n\nSecond edition Deadzone rulebook: Highly skilled commanders who come to the battlefield in person to watch how the Cyphers perform and direct them to their best.",
+  "text": "Ranking Clade officers chosen by lot on the eve of battle to fight in their own flesh. The experience improves them and the Cyphers under them in later battles.\n\nSecond edition Deadzone rulebook: Highly skilled commanders who come to the battlefield in person to watch how the Cyphers perform and direct them to their best.\n\n## From the Warpath: Firefight rulebook\n\nThe leading Clade of an Asterian army elects one member as Overseer for each battle. For as long as the battle lasts, that authority stands above even the senior Sho'senn.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, Asterians chapter (pp. 54–71)",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 73"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 73",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 90"
   ],
   "fac": [
    "asterians"
@@ -7770,14 +7789,15 @@
    "Brokkr",
    "Brokkvalheim"
   ],
-  "text": "Officially the lowest caste of Forge Fathers, miners and scrappers. In truth they are what is left of Clan Brokkvalheim, which left the Star Realm for the freer GCPS. They ride Valkyr warbikes.\n\n## From the second edition Deadzone rulebook\n\nHot-tempered, and coarse in the eyes of other Forge Fathers, Brokkrs are as good with a weapon as with a tool or a bargain. They travel as engineers and prospectors, and seldom have any link to the Star Realm on their business that can be proved.\n\nBy human standards every Brokkr is an engineer, though some are better than others. They mostly like to fight up close with small arms or whatever tool is at hand, but some will pick up a big gun.\n\n## From DreadBall\n\nIn DreadBall the best known Brokkrs side is the Rotatek Rockslides. Nobody knocks them down. A wall of Guards walks the ball forward.",
+  "text": "Officially the lowest caste of Forge Fathers, miners and scrappers. In truth they are what is left of Clan Brokkvalheim, which left the Star Realm for the freer GCPS. They ride Valkyr warbikes.\n\n## From the second edition Deadzone rulebook\n\nHot-tempered, and coarse in the eyes of other Forge Fathers, Brokkrs are as good with a weapon as with a tool or a bargain. They travel as engineers and prospectors, and seldom have any link to the Star Realm on their business that can be proved.\n\nBy human standards every Brokkr is an engineer, though some are better than others. They mostly like to fight up close with small arms or whatever tool is at hand, but some will pick up a big gun.\n\n## From DreadBall\n\nIn DreadBall the best known Brokkrs side is the Rotatek Rockslides. Nobody knocks them down. A wall of Guards walks the ball forward.\n\n## From the Warpath: Firefight rulebook\n\nMany Ward ships carry a group of Brokkrs. A ship that does not will often find some of these wilder cousins turning up to join the war anyway. Most Forge Fathers call Brokkr squads reckless. Brokkrs prefer adventurous. Either way they are a very effective assault force.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, Forge Fathers chapter (pp. 100–117)",
    "Warpath Sourcebook, The Marauders chapter (pp. 140–153)",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 66, 68-69",
-   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 108"
   ],
   "fac": [
    "forge-fathers"
@@ -7821,14 +7841,15 @@
   "aliases": [
    "Forge Guard"
   ],
-  "text": "The most loyal and deadly Dwarfs of a clan, ready to fight anywhere at any time.\n\nSecond edition Deadzone rulebook: Proud warriors in armour that almost nothing can pierce, with immensely powerful weapons.",
+  "text": "The most loyal and deadly Dwarfs of a clan, ready to fight anywhere at any time.\n\nSecond edition Deadzone rulebook: Proud warriors in armour that almost nothing can pierce, with immensely powerful weapons.\n\n## From the Warpath: Firefight rulebook\n\nThe Forge Father word for the Forge Guard is Sikkram, which roughly means \"the face of the hammer\", their version of \"the tip of the spear\". They are the blunt force that a Forge Lord uses to crush an enemy, often sent in first with some of the most powerful weapons in the armoury.\n\nThey are a lord's most trusted and respected warriors. In peace they guard his greatest treasures and most important properties. In war they get the most vital missions.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, Enforcers chapter (pp. 72–99)",
    "Warpath Sourcebook, Forge Fathers chapter (pp. 100–117)",
    "Warpath Sourcebook, The Veer-myn chapter (pp. 174–193)",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 68"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 68",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 108"
   ],
   "fac": [
    "forge-fathers"
@@ -9510,11 +9531,12 @@
    "Assault Enforcer",
    "Assault Enforcers"
   ],
-  "text": "Specialists with deadly close combat weapons who take the fight to the enemy in lightning attacks that leave nobody alive. The wristblade is their usual weapon.",
+  "text": "Specialists with deadly close combat weapons who take the fight to the enemy in lightning attacks that leave nobody alive. The wristblade is their usual weapon.\n\n## From the Warpath: Firefight rulebook\n\nWhen a Strike Team has an enemy pinned down, an Assault Team soon arrives on its flank. Its members fly in on the jetpacks built into their armour, cut the enemy apart with wristblades and pistols, and burn out dug-in positions with portable incinerators.",
   "ew": null,
   "dz": null,
   "src": [
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 56"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 56",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 95"
   ],
   "np": 1,
   "fac": [
@@ -9633,11 +9655,12 @@
   "aliases": [
    "Forge Father Militia"
   ],
-  "text": "Every Forge Father is expected to serve the Star Realm when it needs them. Militia do not have the training and experience of the Steel Warriors or Forge Guard, but they are still hard opponents.",
+  "text": "Every Forge Father is expected to serve the Star Realm when it needs them. Militia do not have the training and experience of the Steel Warriors or Forge Guard, but they are still hard opponents.\n\n## From the Warpath: Firefight rulebook\n\nWard ships are huge, some like small moving planets, and their people can live a completely nomadic life. Most of them work as miners, craftsmen and the like, but in times of great need they quickly form a militia. Some carry the weapons they once used as Steel Warriors, and others draw new ones from the Ward's armouries. They are as professional as any other warrior.",
   "ew": null,
   "dz": null,
   "src": [
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 68"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 68",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 106"
   ],
   "np": 1,
   "fac": [
@@ -12744,5 +12767,231 @@
   ],
   "db": 1,
   "dbp": "ateo"
+ },
+ {
+  "title": "Phantom missile",
+  "slug": "phantom-missile",
+  "kind": "weapon",
+  "aliases": [
+   "Phantom missile",
+   "Phantom missiles"
+  ],
+  "text": "A missile carried by the Asterian Hidden Strike assassin drone. Quantum technology lets it pass through heavy armour before it explodes, so the blast happens inside the building or vehicle. The best drone operators say they can place one inside a single soldier.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 90"
+  ],
+  "ffb": 1
+ },
+ {
+  "title": "Breach and Eradicate teams",
+  "slug": "breach-and-eradicate-teams",
+  "kind": "group",
+  "aliases": [
+   "Breach and Eradicate",
+   "Breach and Eradicate team",
+   "Breach and Eradicate teams"
+  ],
+  "text": "Enforcer teams that specialise in breaking open armoured vehicles and buildings and killing whoever is inside, often called B and E units. They lay GX-226 Anemone mines, carry thermal rifles for bunkers and other fixed targets, and are trained in many kinds of booby trap and sabotage.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 95"
+  ],
+  "ffb": 1,
+  "fac": [
+   "enforcers"
+  ]
+ },
+ {
+  "title": "GX-226 Anemone",
+  "slug": "gx-226-anemone",
+  "kind": "weapon",
+  "aliases": [
+   "GX-226",
+   "Anemone mine"
+  ],
+  "text": "The anti-tank mine that the Enforcer Corps prefers, used in war zones across the galaxy. It pierces the underside of a tank or personnel carrier and fills the crew compartment with a cloud of charged metal shards.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 95"
+  ],
+  "ffb": 1
+ },
+ {
+  "title": "EP-54 monobike",
+  "slug": "ep-54-monobike",
+  "kind": "vehicle",
+  "aliases": [
+   "EP-54",
+   "E-Mike"
+  ],
+  "text": "An electric monobike ridden by many Enforcer Pathfinder units, who call it the E-Mike. Its long range and low noise have made many covert missions possible. When things get loud, its speed has proved just as useful.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 97"
+  ],
+  "ffb": 1,
+  "fac": [
+   "enforcers"
+  ]
+ },
+ {
+  "title": "Hellermal",
+  "slug": "hellermal",
+  "kind": "vehicle",
+  "aliases": [
+   "Hellermal",
+   "Hellermal suit"
+  ],
+  "text": "A pattern of Iron Ancestor armour. The name means \"Overkill\". Forge Fathers see nothing odd in a people so good at building being just as good at destroying.\n\nLike every Iron Ancestor, the suit feels more like a part of its pilot than a vehicle. Its twin Magma cannons are like the plasma cannons other races use, but with a tighter beam that burns through a metre of reinforced rockcrete in less than a minute. Its Dragon's Breath flamer is the terror of infantry and light vehicles.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 110"
+  ],
+  "ffb": 1,
+  "fac": [
+   "forge-fathers"
+  ]
+ },
+ {
+  "title": "Corporation Marines",
+  "slug": "corporation-marines",
+  "kind": "group",
+  "aliases": [
+   "Corporation Marine",
+   "Corporation Marines",
+   "Corporate Marines",
+   "corporate marine"
+  ],
+  "text": "Marines are the backbone of corporate expansion. Most large houses keep a private army of them. Many \"independent security consultancies\" also exist, which are mercenary groups hired by companies that would rather pay someone else to do their fighting. Marines wear mass-produced but reliable armour and carry laser weapons. There is never a shortage of work, or of people willing to take a contract.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 117"
+  ],
+  "ffb": 1,
+  "fac": [
+   "gcps"
+  ]
+ },
+ {
+  "title": "Corporation Veterans",
+  "slug": "corporation-veterans",
+  "kind": "group",
+  "aliases": [
+   "Corporation Veterans",
+   "Corporation Veteran"
+  ],
+  "text": "From need or by choice, many marines find that one short contract turns into a career. A Veteran unit may have seen years of service, and many marine officers come from such squads. The reasoning is simple. Anyone who has lived long enough as a marine to become a Veteran probably knows something worth hearing.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 119"
+  ],
+  "ffb": 1,
+  "fac": [
+   "gcps"
+  ]
+ },
+ {
+  "title": "Corporation Recruits",
+  "slug": "corporation-recruits",
+  "kind": "group",
+  "aliases": [
+   "Corporation Recruits",
+   "Corporation Recruit"
+  ],
+  "text": "New soldiers of the corporate armies. The lucky ones get hard training from Veterans who want to turn out the best soldiers in the galaxy. For most, basic training is a few days on a transport ship, learning which end of the weapon is dangerous and how to buckle up their armour. Then they are thrown into a war on a hostile alien world. The GCPS must expand to survive, whatever it costs.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 120"
+  ],
+  "ffb": 1,
+  "fac": [
+   "gcps"
+  ]
+ },
+ {
+  "title": "Major Loren Chard",
+  "slug": "major-loren-chard",
+  "kind": "person",
+  "aliases": [
+   "Loren Chard",
+   "Major Chard",
+   "Major Loren Chard"
+  ],
+  "text": "An officer of the corporate marines who grew up among marine outfits. Chard's first memory is of fighting the alien pirates who had killed the family and burned their home to the ground. Countless war zones later, the Major is a fearsome fighter and gladly shares what those years taught with other marines. Recruits trained by Chard shoot and fight better, and other units try to follow their lead.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 125"
+  ],
+  "ffb": 1,
+  "fac": [
+   "gcps"
+  ]
+ },
+ {
+  "title": "Goran Auxiliaries",
+  "slug": "goran-auxiliaries",
+  "kind": "group",
+  "aliases": [
+   "Goran Auxiliaries",
+   "Goran Auxiliary"
+  ],
+  "text": "Orc warriors from the tribes of Gora who fight beside Marauder units, and sometimes for the corporations. Some want glory for their tribe and others want wealth and power. They have less training and poorer equipment than the Commandos, but a metre-long warblade makes up for a lot.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 127"
+  ],
+  "ffb": 1,
+  "fac": [
+   "marauders"
+  ]
+ },
+ {
+  "title": "Goran Stalkers",
+  "slug": "goran-stalkers",
+  "kind": "group",
+  "aliases": [
+   "Goran Stalkers",
+   "Goran Stalker"
+  ],
+  "text": "Hunters of the Orc tribes of Gora. In the planet's rain-soaked swamps and jungles they bring down beasts such as the powerful Gurrak and the cunning Meopard with only their bows and their wits. On other worlds they fight as skirmishers and light assault troops. They distract an enemy or keep it busy while stronger troops move in for the kill.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 127"
+  ],
+  "ffb": 1,
+  "fac": [
+   "marauders"
+  ]
+ },
+ {
+  "title": "Chief Ordug",
+  "slug": "chief-ordug",
+  "kind": "person",
+  "aliases": [
+   "Chief Ordug",
+   "Ordug"
+  ],
+  "text": "An Orc chief who appears in a short story in the Warpath: Firefight rulebook. Ordug's engineers had worked out that morning that a minefield began at eighty metres. To check, Ordug picked up the nearest Goblin and threw it. It landed unharmed, took off its cap, made a rude gesture, took one step back towards the chief and exploded. \"Seventy seven metres,\" Ordug grunted.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 17"
+  ],
+  "ffb": 1,
+  "fac": [
+   "marauders"
+  ]
  }
 ]
