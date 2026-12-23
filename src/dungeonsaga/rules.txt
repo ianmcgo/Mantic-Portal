@@ -1,0 +1,382 @@
+# Getting Started
+## What Dungeon Saga is|3
+!a-cover|Heroes and the dead in the halls of Dolgarth
+Dungeon Saga is a dungeon-crawl board game by Mantic, designed by Jake Thornton. One player is the evil Overlord. The others, one to four of them, are the Heroes who go down after him. If fewer than four play the Heroes, they share them out.
+A game is called an adventure and is usually one chapter of a longer story. In The Dwarf King's Quest there are ten adventures, telling how four Heroes hunted the necromancer Mortibris through the ruins of Dolgarth.
+These chapters retell Mantic's rulebook in new words, with the Core Rules FAQ and Errata v1.1 (June 2017) worked in. Where the two differ, the errata are followed. Paragraphs marked **FAQ** or **Errata** show where that happened.
+> **Not in the documents we have:** the Quest Book with its ten adventures, and most of the spell, item, ability and Overlord cards. They will be added when they are uploaded.
+## What is in the box|4-5
+!r-bones|Skeletons, a Dwarf Fighter and a Pile of Bones
+- **Heroes:** Orlaf, Rordin, Madriga and Danor.
+- **Bosses:** Mortibris, Grund, Elshara and Hoggar.
+- **Minions:** Skeleton Warriors and Archers, Dwarf Revenants, Zombies, Armoured Zombies, a Ghost and a Zombie Troll.
+- **Tiles:** 33 floor tiles that clip together. Caves and lava tunnels are printed on their backs, for the expansions.
+- **Cards:** Overlord, Item, Spell and Ability.
+- **Dice:** blue for the Heroes, bone for the Overlord. All are ordinary six-sided dice.
+- **Rulers:** one for Short range and one for Long range.
+## Counters|5
+COUNTERS
+## Furniture|4
+FURNITURE
+# Setting Up a Game
+## Seven steps|6
+- **1. Share out the roles.** Decide who is the Overlord and who runs which Hero.
+- **2. Pick an adventure.** The Overlord reads it in the Quest Book and keeps its map and secrets hidden.
+- **3. Take the Heroes.** Each Hero player takes the miniature and the Hero card.
+- **4. Lay out the start.** The Overlord reads out the items, spells and counters needed, then lays the dungeon tiles.
+- **5. Build the Overlord deck.** Shuffle the Overlord Command cards and deal the number the adventure asks for, face down. The rest go back in the box unseen. Draw 3 for the opening hand.
+- **6. Read the story** aloud, with what each side must do to win and any special rules.
+- **7. A Hero takes the first Turn.**
+> **Only lay the tiles up to the first door or doors.** What lies behind them is a mystery until the Heroes open them.
+**FAQ:** if you cannot find the exact tile, any tile of the same size and shape will do.
+**FAQ:** the Overlord should tell the Heroes at the start about any time limit, because they often have to choose between two goals. Other secrets come out when the adventure says so.
+## Reading a Hero card|7
+!card-orlaf|Orlaf's Hero card
+- **Movement:** how many squares the model may move in a Turn.
+- **Combat Dice:** how many dice it rolls in a fight. Some models also have Shooting Dice.
+- **Armour:** an enemy die must roll higher than this to do anything.
+- **Hearts:** the wound track. White hearts are lost first, then red.
+- **Abilities and Feats** are in the grey boxes.
+# Playing the Game
+## The Round|8, 24
+Each Round has three parts, and the game goes on until one side has what it needs to win.
+- **Hero Turns:** each Hero takes one Turn, in any order the players like.
+- **Overlord Turn:** the Overlord gives Commands and may play a card.
+- **End of the Round:** the Overlord draws a card, spells recharge, and abilities such as Tough and Regenerate are rolled.
+## Hero Turns|8
+!a-heroes|The Heroes hold a ring of light
+In its Turn a Hero may do one of these:
+- **Move, then one Action.** Either part can be skipped, but the Move always comes first. Once a Hero has acted, the Turn is over.
+- **Use a Heroic Feat** instead of the whole Turn. No Move, turning or Action comes with it unless the Feat says so. Each Feat works once per game.
+**Errata:** a Hero with more than one Feat uses only one of them in a Turn.
+**Actions** are Fight, Shoot, Cast Spell, and anything else the adventure allows. A Hero cannot shoot without a bow, nor while in the middle of a fight.
+Use the Hero counters to show who has gone. Flip each one as its Hero takes a Turn.
+## Working together|8
+The Heroes win as a team or not at all. Rordin and Orlaf shield Madriga and Danor, who do their work from a distance. When a magical ward bars the way, the wizard has to come to the front.
+Think about who goes first. **The first Hero of a Round cannot be interrupted**, but all the others can.
+## End of the Round|10
+- The Overlord draws one card from the draw pile.
+- Every spell card that is not upright turns a quarter.
+- Tough, Regenerate and similar abilities take effect.
+**FAQ:** in many adventures the Overlord wins by running the Heroes out of time. That happens when the Overlord has to draw at the end of a Round and the pile is empty.
+# The Overlord
+## The Overlord Turn|9
+!a-mortibris|Mortibris at his work
+The adventure says how many **Commands** the Overlord has each Turn. Each Command is one of these:
+- One follower **Moves and Acts**, just like a Hero: Move first, then one Action.
+- If the Overlord uses magic, **Raise Dead** (see below).
+No model may be commanded twice in one Overlord Turn. It may still act again in the same Round through Interrupt cards.
+The Overlord may also play **one Command card** per Turn, before or after a model's Move and Action but not in the middle of them.
+## Minions and Bosses|9
+**Minions** are the rabble. Alone they struggle against a Hero, in a pack they do real harm.
+**Bosses** are Heroes who work for the Overlord. They have Hero cards, take wounds in the same way and may have Feats and items. They act only in the Overlord Turn or in an Interrupt, and they need a Command like anyone else (**FAQ**).
+**FAQ:** a Boss with red hearts can be Injured, exactly like a Hero.
+## Raising the dead|9
+!r-damage|Orlaf and a Pile of Bones
+Swap one Pile of Bones for a Minion from the adventure's list, facing any way you like. The adventure says which Minions may be raised and how many.
+- The new Minion counts as having acted. It does nothing else this Turn. **Errata:** the same goes for any model that simply appears on the board, unless its rule says otherwise.
+- If it stands up in the front arc of an enemy, each such enemy gets a **Free Strike** at it.
+- You cannot raise a pile with a model standing on it. If several piles share a square, only the top one can be raised.
+**FAQ:** the number in the adventure is how many of that Minion may be **on the board at one time**, not how often you may raise it. If a new room calls for a Minion you have run out of, put a Pile of Bones there instead.
+**FAQ:** there are three ways to raise the dead, and all of them obey that limit: a Command, a Raise Dead card, and the Raise Dead spell, which has its own range and list.
+## Overlord Command cards|10
+Shuffle the deck, deal the number in the adventure as a draw pile, and take 3 as a hand. There is no limit to the hand. Each card works once.
+- **Extra Commands:** that many more models may Move and Act this Turn.
+- **Double Commands:** twice the usual number of Commands this Turn. One model still acts only once.
+- **Raise Dead:** cast Raise Dead that many more times this Turn. Only for a Necromancer. Anything over the adventure's limit is wasted.
+- **Interrupt:** played between two Hero Turns. That many models Move and Act at once, one after another. They may act again later in the Round.
+You cannot Interrupt before the first Hero or after the last one, and two Interrupts cannot follow each other without a Hero Turn between them.
+**FAQ:** the models of one Interrupt card must all be different.
+## Advice for villains|11
+!a-villains|Mortibris and friends
+- Do not worry about your Minions. Dying is their job, and even a skeleton can land a lucky blow.
+- Wear the Heroes down with the rabble, then finish them with a Boss.
+- Surround a lone Hero. Pin the strong ones and slaughter the weak.
+- The direct way is not always the best. Threaten the wizard at the back, and the Dwarf may come running to where you want him.
+# Movement
+## Facing and arcs|12
+!r-arcs|Front arc in red, rear arc in blue
+A model stands in one square and faces one of its four sides. The 8 squares around it are adjacent to it.
+- **Front arc:** the 3 squares ahead and the 2 beside it.
+- **Rear arc:** the 3 squares behind it.
+A Pile of Bones has no arcs, cannot move and cannot be attacked. The same is true of other counters.
+## Moving|12
+- A model moves up to its Movement value, one square at a time.
+- It may turn as often as it likes while it moves, and at no other time. **FAQ:** turning on the spot is a legal Move.
+- It cannot enter a square with another model or a piece of furniture. It may enter and stop on a Pile of Bones.
+- As soon as it enters an enemy's front arc it must stop. It may still choose which way to face.
+## Moving diagonally|12
+!r-diagonal|A may go to B only if one of the X squares is open
+A diagonal step is allowed if the model could have stepped onto at least one of the two squares beside the diagonal. If both are blocked, so is the step.
+**FAQ:** this limits movement only. A model can still fight an enemy round such a corner, as long as it is in the front arc.
+## Breaking Away|13
+!r-breakaway|Danor slips away from a Dwarf Revenant
+A model that starts its Turn in an enemy's front arc may stay, turn on the spot and fight or cast. Turning draws no Free Strikes. If it wants to leave, it must Break Away:
+- The first square it moves to must not be in **any** enemy's front arc. If there is no such square, it cannot leave.
+- Before it moves, every enemy that has it in its front arc gets a Free Strike.
+- If it survives, it moves as normal and may even enter another front arc later in that Move.
+## Free Strikes|13
+A Free Strike is a Fight with all the usual modifiers, but out of turn. You may make as many as you are offered, and they do not use up your Turn.
+A model gets one when an enemy Breaks Away from it, and whenever an enemy is first **placed** in its front arc: a skeleton raised from bones, a summoned Ghost, a Zombie made by a spell.
+**FAQ:** a raised model is on the board when it is struck, so it counts for outnumbering. A model that Breaks Away is struck before it moves, so everyone's starting squares count.
+# Fighting
+## When you can fight|14
+!r-fight|Rordin can fight the Skeleton. Orlaf could from the X
+A model may Fight an enemy in its front arc. Only the attacker can do damage. The defender just defends.
+## Step 1: roll the dice|14
+Both sides roll their Combat Dice, changed as follows:
+- **-1** if the model is Injured.
+- **-1** if the model is outnumbered, meaning it is in the front arc of more than one enemy.
+- **-1 for the defender** if the attacker is wholly in its rear arc.
+Both sides can be outnumbered at the same time.
+Nobody ever rolls fewer than **2 dice**. Once a model is down to 2, each further penalty lowers its **Armour** by 1 instead, to no less than **1**. Whatever helps it, Armour is never more than **5**.
+## Step 2: throw out feeble attacks|15
+!roll-2|Two attack dice of 1 and 2 cannot beat Armour 2
+The attacker discards every die that is equal to or lower than the defender's Armour. If none are left, the attack bounces off.
+## Step 3: count the hits|15
+!roll-3|6 beats 5 and 4 beats 2: two hits
+Pair the dice off, highest against highest, then the next highest, and so on.
+- Attacker higher: **one hit**.
+- Equal, or defender higher: no hit.
+- Attacker's die with nothing against it: **one hit**.
+## Step 4: damage|15, 18
+Look up what that many hits do to the defender in the Damage chapter.
+**Example:** Orlaf is Injured, so he rolls 4 dice at a Skeleton Warrior: 1, 2, 4, 6. Its Armour is 2, so he keeps 4 and 6. The Skeleton rolls 2 and 5. The 6 beats the 5 and the 4 beats the 2. Two hits, and it falls into a Pile of Bones.
+# Shooting
+## Who can shoot|16
+Only a model with Shooting Dice. It cannot shoot while it stands in an enemy's front arc.
+**FAQ:** a model behind an enemy may shoot, but never at an enemy next to it.
+## Range|16
+!r-range|Measuring range
+Measure from any part of the shooter's square to any part of the target's. If the ruler reaches, the target is in range. All bows in The Dwarf King's Quest are Long range.
+> **The rulers' lengths are not printed in the rulebook.** The game's designer gave 4.5 and 8.5 inches for an early version, and the squares are about an inch, so Play AI uses 4.5 squares for Short and 8.5 for Long. This is our best guess.
+## Line of sight|16
+!r-sight|A bookcase blocks the shot at the Zombie
+**Errata:** this replaces the printed section.
+- **In front:** draw the line between the shooter's front and rear arcs across the whole board. A target on the front side of it is in front.
+- **Clear line:** you need one straight line from a point inside the shooter's square to a point inside the target's square. It must not touch or be stopped by a square with another model, or a wall.
+- Bookcases and closed doors block the line. So does a cabinet of the same height (Companion errata). Lower furniture only gives cover.
+**FAQ:** Large models block and are seen like any other, only with four squares to draw lines to.
+## Resolving a shot|17
+The shooter rolls Shooting Dice and the target rolls Combat Dice. After that it works just like a Fight.
+- **-1** to either model if it is Injured.
+- **-1 for the defender** if the shooter is completely behind it (**Errata**).
+- **-1 for the shooter** if the line crosses furniture that is not next to the shooter.
+Outnumbering does not matter in shooting. The minimum of 2 dice still applies.
+# Damage
+## Minions|18
+What a hit does depends on what it hits:
+| Minion | 1 hit | 2 hits | 3 hits | 4 hits |
+DAMAGE
+**Boned** means the model is swapped for a Pile of Bones, which can be raised again. **FAQ:** the Heroes have no way to destroy a Pile of Bones.
+## Heroes and Bosses|18
+!r-wound|Mark wounds from the left
+A Hero or Boss takes at most **one wound per attack**, however many hits land. Mark it on the first free heart from the left.
+## Injured and Crippled|18
+!r-injured|Madriga is Injured, Rordin is not
+- **Injured:** only red hearts are left. The model rolls one die fewer. Minions are never Injured unless a rule says so.
+- **Crippled:** the fifth wound. The model is out, and in most adventures the Heroes lose at once.
+# Magic
+## Casting spells|19
+!a-ambush|Steel against the dead
+Only models with the Spellcaster ability can cast. As its Action a caster may cast **one Major spell or up to two different Minor spells**.
+**Errata:** a caster never casts the same spell twice in one Turn, unless a rule says that very spell may be repeated.
+**FAQ:** Energy Crystals do not change that, and a crystal cannot be used with Crystallise.
+**FAQ:** the core Heroes have no levels, so they may use every spell and item they are given.
+## Recharging|19
+Turn the card when you cast:
+- **Minor:** a quarter turn anti-clockwise. It is ready again next Round.
+- **Major:** a half turn. It is ready again the Round after next.
+At the end of each Round, the one it was cast in included, turn every such card a quarter back.
+## Range and line of sight|19
+Spells are Long, Short, Adjacent or Caster. A caster may always aim a spell at itself.
+- **An open eye** on the card: the spell needs line of sight, like a shot.
+- **A crossed-out eye:** it does not. It can go behind the caster, through walls and round corners.
+Every spell needs to be in range.
+## Magical Attacks|20
+!r-burn|The Burn spell card
+The spell gives the number of attack dice. The defender uses Combat Dice and Armour as usual.
+**No normal modifier ever applies**, not for injuries, outnumbering, rear arcs or furniture. Only a rule or item that names Magical Attacks can change one.
+If a spell hits several targets, roll separately for each.
+**Errata:** some Abilities, Feats and items also make Magical Attacks. Rules about spells do not affect those.
+# Items
+## Using items|20
+!i-fan|Item cards from the box
+Only Heroes and Bosses use items. Most work all the time. Others have to be triggered, at any point in the owner's Turn, and that costs neither Move nor Action.
+**One Use** items are discarded after use.
+**FAQ:** a Hero cannot swap to another weapon, armour or shield during an adventure. A new one goes in the pack.
+## Trading|20
+Items marked as Paraphernalia may be handed over. A Hero who is next to another at any point of its Move can give, take or swap, if both agree. It costs nothing.
+**FAQ:** the Hero does not have to move at all to do so.
+**FAQ, optional:** if everyone agrees, a newly found item of another kind can be passed on, as long as the finder says at once they will not use it. The new owner needs an Action to put it on, and it can never be traded again.
+## Cards we know
+CARDS
+# Doors, Chests and Furniture
+## Furniture|21
+!a-hall|Rordin and Orlaf against a Troll in a dressed-up hall
+Furniture blocks movement. Bookcases also block line of sight. Over anything lower you can shoot at -1 die, unless the shooter is next to it. Magical Attacks ignore that penalty.
+## Doors and chests|21
+Doors and treasure chests start locked, and only Heroes may open them. A counter shows the kind of lock.
+**FAQ:** doors make no Free Strikes and do not count for outnumbering, but they do count as models for abilities and Feats such as Whirlwind.
+## Mundane locks|21
+Smash them. Fight the door as if it were an enemy, with the Combat Dice and Armour on its counter. **One hit** opens it. Shooting and Magical Attacks cannot.
+**FAQ:** a spell that is no attack may target a lock, but only a change to its Combat Dice or Armour does anything.
+## Wards|21
+Strength is no use against a ward. Certain spells lower its number. At zero it is open.
+## Open sesame|21
+An opened door is taken off the board. If it hid a new part of the dungeon, the Overlord sets that up now, as far as the next locked doors.
+Whoever opens a chest takes what is in it at once.
+# Large Creatures
+## Large models|22
+!r-large-arcs|Hoggar's front and rear arcs
+Trolls and their like stand on 2 x 2 squares. The 4 squares behind are the rear arc, the other 8 are the front arc.
+A Large model always counts as outnumbering a single-square model, even alone. It is outnumbered itself if it is in contact with several enemies.
+**Errata:** it fights from behind if it has at least one square in the defender's rear arc and none in the front arc. To shoot from behind, none of its squares may be in front of the defender.
+## How they move|22
+!r-large-1|A Troll steps forward
+!r-large-2|A Troll steps diagonally forward
+!r-large-3|A Troll steps back
+A Large model moves only straight forward, diagonally forward or straight back. Each quarter turn costs one point of movement. The whole base must stay on the tiles and on squares it could legally enter.
+# Abilities and Feats
+## Abilities on the cards
+ABILITIES
+## Feats
+FEATS
+# Adventure: The Path of the Righteous
+## Story|Adventure p. 1
+!r-map|The adventure map
+Priests of Basilea once raised Arcane Pillars in the halls of Dolgarth. The pillars feed the wards that keep things in. Mortibris has sent Grund, the dead Dwarf King, to break them, and they are fading.
+Ballazar has given Ibrahim and Venetia two of his best guards. They force the rusted outer door and step into a great hall whose floor is stained with priests' blood.
+## Forces|Adventure p. 1
+| Side | What it has |
+| Heroes | Ibrahim, Venetia, Josef and Yohan |
+| Venetia's spells | Break Ward, Steady Recovery |
+| Ibrahim's spell | Transfusion |
+| Josef and Yohan | 1 Battle Potion each |
+| Overlord deck | 22 cards: all 13 standard cards and the 9 Necromancer cards |
+| Commands | 2 per Turn |
+| Raise Dead | Skeleton Warriors (at most 3), Skeleton Archers (at most 1) |
+| Grund | carries Forgebreaker |
+## Winning|Adventure p. 1
+- **Heroes:** bring all four Arcane Pillars back to full strength.
+- **Overlord:** cripple Ibrahim or Venetia, or hold on until time runs out.
+## Special rules|Adventure p. 2
+- **Arcane Pillars** are restored by casting Break Ward on them, as on any other ward.
+- **Chest A** holds a Healing Potion, **chest B** a Haste Potion.
+- Every door rolls 3 dice with Armour 3. The two chests have 2 and 2.
+## Tactical thoughts|Adventure p. 2
+The Heroes are tough, but none of them hits like Orlaf. Dwarf Revenants and Armoured Zombies are there to waste their time. Ibrahim is good at tying up the big ones, and the guards can Slam enemies out of the way so that Venetia gets through to the pillars.
+## Aftermath|Adventure p. 2
+The pillars shine again. Mortibris must already be deep below, but at least his army cannot follow him easily. Davarius has sent a wizard to help those who hunt him, and Venetia takes one last look at the dark doorway before the party goes back up.
+## Playing it here
+Playing this adventure against the AI is the next step for this section.
+# Expansion Errata and FAQ
+## Return of Valandor|Expansions FAQ p. 1
+- **Spellbane** is wrongly marked as Paraphernalia. It should have the Shield icon.
+- **Holy Water:** read "Hero's next Fight Action".
+- **Rattlepratt's Weaponeers:** Deft Throw becomes +1 Ranged Attack (Short), Marksman becomes +1 Ranged Attack (Long).
+- The Hero who becomes Valandor in Adventure 4 stays Valandor in Adventure 5 if you play them as a series.
+- Danor cannot take the amulet, because his Break Ward is needed. If the players choose him, the spirit tells him to pick someone else.
+## Warlord of Galahir|Expansions FAQ p. 2
+- **Green Rage:** +1 Combat Dice and +2 Movement.
+- **Small:** the model does not block line of sight, but may give cover.
+- **Fire** (Hratth): wherever it says spells, read Magical Attacks. The model is hurt by lava only if it ends its Turn there. Its attack is a Short range Pyromancy Magical Attack that needs an Action and line of sight.
+- **Lightning Blades:** not One Use. One extra Short range attack per Turn at most, both attacks at -1 die.
+- Orclings placed by Irrepressible in a Hero's front arc do suffer a Free Strike.
+- Adventure 6 has five characters on the Heroes' side, so there are four chances to interrupt.
+## Infernal Crypts|Expansions FAQ p. 3-4
+| Adventure | Total levels |
+| 1 | 8 |
+| 2 | 10 |
+| 3 | 12 |
+| 4 | 14 |
+| 5 | 16 |
+| 6 | 18 |
+- **Essence of Fire:** lava never affects the model. It beats Fire if a model has both.
+- **Flamespitter:** as an Action, a Long range 4 dice Pyromancy Magical Attack. It needs line of sight and cannot be used in an enemy's front arc.
+- **Water** (Arianya): a Short range Hydromancy Magical Attack that needs an Action and line of sight.
+- **Null:** roll for each spell or Magical Attack. On a 1 it counts as cast but does nothing.
+- **Back to the Pit:** the models suffer -1 dice.
+- **In Their Element:** the squares moved through may be lava at the start, on the way or at the end.
+- **Large models and lava:** one square of the base in lava is enough.
+- **Slammed into lava:** 3 dice for being moved there, but not the 6 dice for ending a Turn there, because it is not that model's Turn.
+- **Fire Lotus:** its square is lava. A Hero next to it picks it up with an Action, even in an enemy's front arc, but not while a model stands on it.
+- **Missing item cards** in Adventure 2: use any other card face down as a marker.
+- **Overcome** picks its victim by quest Threat, not by Armour, when it is an Invisible Overlord card.
+## Tyrant of Halpi|Expansions FAQ p. 5
+- **Adventure 1:** Ibrahim also starts with a Haste Potion. Chest Z has 3 dice, Armour 3, lock 1.
+- **Adventure 1, actions:** when the doors marked Y open, every Minion that was behind them may act that Round. After that the Overlord has 2 actions per Turn.
+- **Invisible Overlord cards** were printed with the wrong icon and should show a Dragon. They do not mix with Warlord of Galahir.
+- **Enthrall** works even when the Dragon is not on the board.
+- **Shamble:** a model must move to get the attack, so one in an enemy's front arc cannot.
+- **Limits at one time:** 8 Thralls, 3 Ancient Thralls, 6 Armoured Thralls. "Thrall" on a card means any of them.
+- **Venerable Scribe:** the note is simply worth 3 gold. It can be traded and gives change.
+# Adventurer's Companion Errata
+## About this chapter|Companion FAQ
+The Adventurer's Companion adds custom Heroes, campaigns, random dungeons and solo play. We do not have the book, only Mantic's errata and FAQ for it (April 2019). They are here in short form so they can be used next to the book. Changes it shares with the core errata are not repeated.
+## Items, locks and Bosses|Companion p. 27-33
+- **Carrying limit:** a Hero can have its level + 3 Paraphernalia ready. Without a level, count 3, or 6 for Legendary Heroes. Only Spellcasters carry Energy Crystals.
+- **Lock traps** go off the first time a model touches the lock in any way: fighting it, picking it or casting on it.
+- **Bosses:** an effect that lasts until the end of the Round lasts until the start of the next Overlord phase instead, or it would be useless to them.
+- A caster with Petty Magic may pick Break Ward instead of a random bonus spell.
+## Races|Companion p. 38-42
+- **Halfling:** gains Nimble.
+- **Nimble (1-2):** when hit in a Fight, roll that many dice. On any 6 the model is unhurt and at once Breaks Away, with no Free Strikes. If it has nowhere to go, it is damaged as usual.
+- **Salamander:** starts with 2 Combat Dice, not 3, and gains Frenzy (1).
+- **Air, Earth, Fire, Water:** each is a Short range Magical Attack that needs an Action and line of sight, not a spell.
+## Professions|Companion p. 46-52
+| Profession | Change |
+| Cleric | Holy, Spellcaster, Divinity and Petty Magic. Three spells, 2 Power 1 Energy Crystals each adventure |
+| Demon Hunter | Speed of a Bullet and Teller of Tales swap levels 3 and 4 |
+| Druid | +1 Armour and +1 clear heart. Elemental Mastery, Spellcaster, Druidism, Petty Magic, three spells, 2 crystals. Gains both choices wherever its table says "or" |
+| Fighter (Dervish) | +2 Combat Dice, Frenzy (1) |
+| Paladin | +2 Armour, not +3 |
+| Wizard | The 2 Energy Crystals come at the start of each adventure |
+**Learning the first spells:** shuffle the caster's schools together with Petty Magic, deal six face up and pick two. Then choose the third freely from the caster's own school.
+**Elemental Mastery:** as an Action, switch any learned elemental ability on or off.
+## Abilities and spells|Companion p. 61-93
+- **Hammertime** and **Smash!** do not stack.
+- **Small:** the model counts as furniture that does not block line of sight.
+- **Quick Recovery** targets a model within Long range, not the caster.
+- **Inferno** is a Minor spell.
+- **Sea of Flame** hits every model except the caster.
+## Campaigns|Companion p. 69-73
+- **Winners** keep one magic item that is not One Use. **Losers** keep none.
+- Heroes may swap items before step 3 of downtime and after step 5, not in between.
+- **Ranged dice** as an advance: a new range starts at 2 dice, a known one gains 1. Legendary Heroes may take the same range once more.
+- **Feats:** the number a Hero may know depends on level. Focus needs three different Major spells, In Tune with Nature four different Minor spells.
+- **Published adventures as a campaign:** between adventures do downtime without steps 2 and 4. After the whole quest take 1 gold and one extra location for each adventure won.
+- **Broke in town:** a Hero who cannot pay loses any good result, starts the next adventure with 1 wound and loses one random item.
+## Levels of the ready-made Heroes|Companion FAQ
+LEVELS
+## Uncharted dungeons|Companion p. 76
+- Draw an event card for the lock of each door or chest, and a second one to see if it is trapped.
+- The Overlord deck has 3 cards for each Uncharted Dungeon card, or 4 if the Heroes are new or the Overlord is very good.
+- Bosses should be about the Heroes' level or 1 or 2 above.
+- Draw treasure from the item deck, without items above the Heroes' level or items that belong to a published story.
+- If a trap makes the adventure impossible, the Heroes lose. The kinder way is a door with 5 dice and Armour 5.
+## Solo play: the Invisible Overlord|Companion p. 80-82
+Two decks are used. The normal Overlord deck is only a clock: discard 3 cards at the start and 1 after each Round, and the game ends when you cannot. The Invisible Overlord deck gives the orders, and is shuffled again when it runs out.
+**Order of a Round:** Hero, card, Hero, card, Hero, card, Hero, then the Overlord Turn with two cards, then the end of the Round.
+| Order | Who acts and where |
+| Attack | The model with the most dice hits the Hero with the highest Threat. Casters before shooters before fighters |
+| Support | Bring up the strongest models from the furthest away. Raise the best Minions close to the biggest Threat |
+| Surround | Block the Heroes' paths |
+| Gang Up | As many models as possible on the Hero with the highest Threat, then on the next |
+| Pin | Get every Hero into at least one front arc, then double up |
+**Threat** is the Hero's level, or 3 without one and 6 for Legendary Heroes. Three things change it, among them how near the Hero is and how much the quest depends on it.
+**Moving:** avoid Free Strikes, aim for rear arcs, leave room for the next Minion and block the way forward.
+# Quick Reference
+## Hero Turn
+Move, then one Action. Or one Feat.
+## Overlord Turn
+Give the adventure's number of Commands, each a model's Move and Action or one Raise Dead. Play up to one Command card.
+## Dice
+| Change | Fight | Shoot | Magical Attack |
+| Roller is Injured | -1 | -1 | none |
+| Roller is outnumbered | -1 | none | none |
+| Attacker behind the defender | defender -1 | defender -1 | none |
+| Furniture in the way, not next to the shooter | none | shooter -1 | none |
+At least 2 dice. Further penalties lower Armour, to at least 1. Armour is at most 5.
+## All models
+STATS
