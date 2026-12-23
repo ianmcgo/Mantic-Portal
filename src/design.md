@@ -1087,3 +1087,14 @@ Ian (23 Dec 2026): the on-map popup hid units on a phone unless he zoomed, and h
 - The Whole table/sea/arena button (.sk-vreset) is in the bottom bar on every screen size. The ApplyView functions must set its hidden state before drawing the popup, because it takes room in the bar.
 - The Measure bar uses the strip too (.pc-mbar.side).
 - New unit or target shapes on a map must match PC_SOLID or PC_SOFT, or popups will cover them.
+
+## Play AI model pictures (v1.156)
+
+Ian asked (23 Dec 2026) for model pictures at the sides in every Play AI mode, as Epic Warpath has. UI only.
+
+- Shared helpers in play_core.js: pcPic(src, side, cls) is the round picture, pcBig is the large one for the chosen unit (nothing when there is no picture), pcSides(rq, find) turns the queued rolls into the left and right cards that showPics draws. In lists a unit without a picture keeps an empty circle so the names stay in line; beside the dice it keeps its name card only.
+- Each queued roll may carry pr: [left id, right id]. Attacker left, target right, for every roll of the same attack, also when the target rolls. A roll that names one unit takes over the previous pair when that unit was in it (critical hits, fires and nerve tests after a shot). Rolls about no unit (wind, roll-offs, Command Dice) have no pr.
+- pr is passed by: apSkill (last argument) and the AP.rq.push calls, kpQ (fourth argument) and kpRollHits, fpQ (o.pr) and fpTest (last argument). New rolls should pass it too.
+- Pictures: Armada uses b.cut (transparent cutout) or b.img through apImg, class pc-c (whole ship on a sea-blue circle). Historical uses u.img. Halo uses the picture of the chosen loadout, class pc-t (kept at the head end). pc-f switches off the zoom Epic Warpath uses for its store photos.
+- Armada's turn panel now lists both fleets with damage (apRosterHtml, data-apsel picks a ship as a tap on the map does), above the scenario text. Before it only listed ship initials.
+- Guess: "on the sides" means both the left panel and the two cards beside the dice.

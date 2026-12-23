@@ -359,6 +359,25 @@ function pcArmy(side, label, sel, info, imgs, top) {
   return `<div class="pc-army s${side}"><label>${esc(label)}${sel}</label><p>${info}</p>${L.length ? `<div class="pc-pics">${L.map(s => `<span class="pc-pi${top ? " t" : ""}"><img src="${esc(s)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>`).join("")}</div>` : ""}</div>`;
 }
 
+function pcPic(src, side, cls) {
+  return `<span class="sk-pic pc-f s${side}${cls ? " " + cls : ""}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
+}
+function pcBig(src, side, cls) { return src ? pcPic(src, side, `big${cls ? " " + cls : ""}`) : ""; }
+function pcSides(rq, find) {
+  let last = null;
+  return rq.map(r => {
+    let p = r.pr;
+    if (!p || (!p[0] && !p[1])) return null;
+    const one = p[0] && p[1] ? null : p[0] || p[1];
+    if (one && last && last.includes(one)) p = last;
+    last = p;
+    return p.map((id, i) => {
+      const u = id && find(id);
+      return u ? `<div class="sk-rpic ${i ? "def" : "att"}">${u.img ? pcPic(u.img, u.side, `roll ${u.cls || ""}`) : ""}<b class="s${u.side}">${esc(u.lbl)}</b>${u.nm && u.nm !== u.lbl ? `<small>${esc(u.nm)}</small>` : ""}</div>` : "";
+    });
+  });
+}
+
 function pcVs(a, b) { return `<div class="pc-vs">${a}<div class="pc-vsx" aria-hidden="true">VS</div>${b}</div>`; }
 
 function pcSec(key, title, html, open) {
