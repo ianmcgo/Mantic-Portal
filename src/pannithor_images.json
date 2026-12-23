@@ -1620,6 +1620,16 @@
    "images/pannithor/kb-map-pannithor.webp",
    "Map of Pannithor after the flooding of the Abyss",
    "Kings of War: The World of Pannithor (Mantic Games), pp. 26-27"
+  ],
+  [
+   "images/pannithor/kow4-world-map.webp",
+   "The 4th edition world map of Pannithor",
+   "Kings of War 4th edition mini rulebook (Mantic Games), pp. 46-47"
+  ],
+  [
+   "images/pannithor/kow4-pannithor-valley.webp",
+   "A quiet valley of Pannithor",
+   "Kings of War 4th edition mini rulebook (Mantic Games), p. 42"
   ]
  ],
  "the-world-of-pannithor-an-age-by-age-history": [
@@ -2064,6 +2074,11 @@
    "images/pannithor/kb-nature-battle.webp",
    "Forces of Nature in battle at the water's edge",
    "Kings of War: The World of Pannithor (Mantic Games), p. 110"
+  ],
+  [
+   "images/pannithor/kow4-nature-host.webp",
+   "A host of the Forces of Nature",
+   "Kings of War 4th edition mini rulebook (Mantic Games), p. 44"
   ]
  ],
  "gladewalker-druids": [
@@ -2519,6 +2534,30 @@
    "images/pannithor/kb-ogre-boomers.webp",
    "Ogres with handcannon in the thick of the fight",
    "Kings of War: The World of Pannithor (Mantic Games), p. 191"
+  ]
+ ],
+ "the-six-divisions-of-pannithor": [
+  [
+   "images/pannithor/kow4-world-map.webp",
+   "The Complete Geography of Pannithor, the 4th edition world map",
+   "Kings of War 4th edition mini rulebook (Mantic Games), pp. 46-47"
+  ]
+ ],
+ "good-neutral-and-evil": [
+  [
+   "images/pannithor/kow4-good-harbour.webp",
+   "A harbour city of the Noble Peoples",
+   "Kings of War 4th edition mini rulebook (Mantic Games), p. 43"
+  ],
+  [
+   "images/pannithor/kow4-nature-host.webp",
+   "Neutral peoples gather under the Forces of Nature",
+   "Kings of War 4th edition mini rulebook (Mantic Games), p. 44"
+  ],
+  [
+   "images/pannithor/kow4-abyss-lava.webp",
+   "A burning land of the forces of evil",
+   "Kings of War 4th edition mini rulebook (Mantic Games), p. 45"
   ]
  ]
 }
