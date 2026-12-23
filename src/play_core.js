@@ -130,7 +130,25 @@ function pcDiceAssets() {
   R3.geo.d10vals = PC_D10V;
 }
 
-const PC_HFC = ["+1", "◆", "▲", "⌖", "⚔", "★"];
+const PC_HFC = ["M", "D", "A", "S", "F", "O"];
+const PC_HFS = {
+  M: ["M4 17 7 16C9 9 17 5 26 6 34 7 40 14 46 18V20H30L28 25 32 30 38 32 37 40 32 43C27 36 20 34 14 33V30L6 29 7 23 3 22Z", "M37 20C39 24 39 28 37 32"],
+  D: ["", "M24 4 42 25 24 44 6 25ZM6 25 27 23 42 25M24 4 27 23 24 44"],
+  A: ["M20 19 25 15H28V33H23V21L20 23Z", "M24 4 43 23H34V37H14V23H5ZM14 43H34"],
+  S: ["", "M25 3 28 15 34 9 34 17 45 13 37 22 46 25 36 28 41 39 30 32 25 45 21 33 11 41 15 30 3 27 13 22 6 11 18 17 18 9 22 14Z"],
+  F: ["M46 3 26 29C24 32 25 36 21 39L15 44C11 45 8 43 6 41 11 40 14 37 15 33 11 32 7 34 4 39 3 32 7 27 14 25L18 23ZM2 3 22 29C24 32 23 36 27 39L33 44C37 45 40 43 42 41 37 40 34 37 33 33 37 32 41 34 44 39 45 32 41 27 34 25L30 23Z", ""],
+  O: ["M14 5 18 2H30L34 5V13L40 17V40L35 46H13L8 40V17L14 13ZM24 14A9 9 0 1 0 24 32 9 9 0 1 0 24 14ZM17 38V42H31V38Z", ""]
+};
+function pcHfSym(f) { const s = PC_HFS[f]; return s ? `<svg class="hfsym" viewBox="0 0 48 48" aria-hidden="true">${s[0] ? `<path fill="currentColor" fill-rule="evenodd" d="${s[0]}"/>` : ""}${s[1] ? `<path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" d="${s[1]}"/>` : ""}</svg>` : ""; }
+function pcHfPaint(x, f, ink) {
+  const s = PC_HFS[f];
+  x.save();
+  x.translate(128, 128); x.scale(3.5, 3.5); x.translate(-24, -24);
+  x.fillStyle = x.strokeStyle = ink; x.lineWidth = 3;
+  if (s[0]) x.fill(new Path2D(s[0]), "evenodd");
+  if (s[1]) x.stroke(new Path2D(s[1]));
+  x.restore();
+}
 
 function pcDieMats(kind, col) {
   pcDiceAssets();
@@ -142,6 +160,7 @@ function pcDieMats(kind, col) {
   const cy = kind === "d10" ? 112 : 132, fs = kind === "d10" ? 72 : 120;
   R3.mats.pc[k] = vals.map(v => std(faceCanvas(col[0], col[1], x => {
     pcDieShade(x);
+    if (kind === "hfc") { pcHfPaint(x, v, col[1]); return; }
     x.font = `bold ${fs}px Barlow Condensed, Arial Narrow, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
     x.lineJoin = "round"; x.strokeStyle = col[1] === "#ffffff" ? "#000000" : "#ffffff"; x.lineWidth = kind === "d10" ? 9 : 14; x.strokeText(String(v), 128, cy);
     x.fillStyle = col[1]; x.fillText(String(v), 128, cy);
@@ -272,7 +291,7 @@ function pcLab(t) { return esc(t).replace(/(\d+\+|a natural 8)(?! needed\)| dama
 
 function pcMini(d) {
   const c = d.col || (d.kind === "cmd" ? DIE_COL[d.color] : PC_DCOL.W);
-  return `<b class="r3h-d ${d.kind}${d.hit ? " ok" : d.dim ? " no" : ""}" style="--b:${c[0]};--f:${c[1]}">${esc(String(d.kind === "hfc" ? PC_HFC[d.face] : d.v == null ? "" : d.v))}</b>`;
+  return `<b class="r3h-d ${d.kind}${d.hit ? " ok" : d.dim ? " no" : ""}" style="--b:${c[0]};--f:${c[1]}">${d.kind === "hfc" ? pcHfSym(PC_HFC[d.face]) : esc(String(d.v == null ? "" : d.v))}</b>`;
 }
 
 function pcHud() {
@@ -305,6 +324,7 @@ async function pcRollSteps(spec, arg) {
   R3.el.querySelector(".r3-bar").classList.remove("on");
   R3.el.querySelector(".r3-hint").style.display = "none";
   R3.el.querySelector(".r3-banner").textContent = "";
+  const nm = arg.names || ["You", "AI"];
   R3.all = false; R3.hold = null;
   H.className = `r3h on t-${arg.theme || "ew"}`;
   clearDice(); showPics(null);
@@ -318,7 +338,7 @@ async function pcRollSteps(spec, arg) {
     clearDice(); R3.pulse = null; R3.skip = false;
     H.classList.remove("done", "s0", "s1");
     if (who >= 0) H.classList.add("s" + who);
-    q(".r3h-n").innerHTML = `${many ? `Roll ${i + 1} of ${W.length}` : "Dice roll"}${who >= 0 ? ` <b>${who ? "AI" : "You"}</b>` : ""}`;
+    q(".r3h-n").innerHTML = `${many ? `Roll ${i + 1} of ${W.length}` : "Dice roll"}${who >= 0 && nm[who] ? ` <b>${esc(nm[who])}</b>` : ""}`;
     q(".r3h-t").innerHTML = pcLab(w.label || "");
     q(".r3h-p").innerHTML = many ? W.map((x, k) => `<i class="${k < i ? "ok" : k === i ? "on" : ""}"></i>`).join("") : "";
     q(".r3h-res").innerHTML = "";

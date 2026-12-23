@@ -1,0 +1,25 @@
+.hfsym{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.dmenu.ar5 .dbig .hfsym{width:40px;height:40px}
+.hfd-p select{max-width:100%;min-width:0}
+.hfd-h{margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line2)}
+.hfd-p .pc-sec{margin:0 0 10px}
+.hfd-grid{display:grid;grid-template-columns:repeat(3,64px);gap:4px;justify-content:center;margin:0 0 12px}
+.hfd-grid span{height:64px;display:grid;place-items:center;border-radius:8px;background:var(--panel2);border:1px solid var(--line2);font-family:var(--head);font-size:28px;font-weight:700}
+.hfd-grid .on{background:#1f5fbf;color:#fff;border-color:#ffd75e;box-shadow:0 0 0 2px #ffd75e}
+.hfd-die{display:grid;place-items:center;width:52px;height:52px;border-radius:10px;background:#1f5fbf;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.hfd-die .hfsym{width:36px;height:36px}
+.hfd-die.sm{width:30px;height:30px;border-radius:7px;flex:none}.hfd-die.sm .hfsym{width:21px;height:21px}
+.hfd-die.off{opacity:.45}
+.hfd-t.rr .hfd-die{box-shadow:0 0 0 2px var(--fac)}
+.r3h-d .hfsym{width:20px;height:20px;vertical-align:0}
+.fp .fp-pool .hfsym{width:14px;height:14px}.fp .fp-cd .hfsym{width:22px;height:22px}
+.hfd-p .pc-sec{border-radius:10px;background:none;padding:0 12px}
+.hfd-p .pc-sec>summary{font-family:var(--head);font-size:16px;padding:10px 0;color:var(--text)}
+.hfd-p .pc-sec>summary::before{border-color:var(--fac)}
+.hfd-p .pc-sec>div{padding:0 0 6px;font-size:14px}
+.hfd-sum{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:start;margin:0 0 6px;padding:10px;border-radius:8px;background:var(--panel2);color:var(--text)}
+.hfd-sum small{display:block;color:var(--muted)}
+.hfd-sum i{font-style:normal;font-weight:700;padding:0 8px;border-radius:9px;color:#fff;background:#2369bb;text-align:center}.hfd-sum .s1{background:#b43427}
+@media (max-width:560px){.dmenu.hfd-m .dbig{grid-template-columns:32px minmax(0,1fr);column-gap:8px;padding:8px}.dmenu.hfd-m .dbig svg,.dmenu.hfd-m .dbig .hfsym.hfsym{width:32px;height:32px}.dmenu.hfd-m .dbig b{font-size:17px;letter-spacing:0}}
+.fp .sk-board svg.hfsym,.fp svg.hfsym{width:1.15em;height:1.15em;min-width:0;min-height:0;max-width:none;display:inline-block;position:static;background:none;border:0;box-shadow:none;margin:0;touch-action:auto;pointer-events:none}
+.fp .fp-pool svg.hfsym{width:14px;height:14px}.fp .fp-cd svg.hfsym{width:22px;height:22px}

@@ -108,7 +108,7 @@ The fourth dice menu button, **Scenario**, follows the Battle Scenario steps in 
 
 ## Dice roller
 
-Armada has its own roller (Shoot, Critical, Wind, Skill Test, Boarding, Collision, Repair, Magic, Scenario, Dice) since v1.131: see src/design.md "v1.131 Armada dice roller". Deadzone has its own too. The rest of this section is the Epic Warpath roller.
+Armada has its own roller (Shoot, Critical, Wind, Skill Test, Boarding, Collision, Repair, Magic, Scenario, Dice) since v1.131: see src/design.md "v1.131 Armada dice roller". Deadzone has its own too. Halo: Flashpoint has its own since v1.159: see src/design.md "v1.159 Halo dice roller". The rest of this section is the Epic Warpath roller.
 
 Since v1.157 Epic Warpath opens on ten tiles: Shoot, Assault, Scatter, Nerve, Command, Initiative, Set-up, Scenario, Other Rolls and D8. See src/design.md "Epic Warpath dice roller (v1.157)". The D8, Command and Scenario screens and the 3D view below are shared, and Firefight and Halo still use the old four-button menu.
 
