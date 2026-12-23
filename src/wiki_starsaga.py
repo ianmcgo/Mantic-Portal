@@ -5,10 +5,10 @@ from wiki_nexus import slugify, split
 BASE = os.path.dirname(os.path.abspath(__file__))
 SRC = {
     'R': 'Star Saga Core Rulebook (Mantic Games, 2017)',
-    'M': 'Mantic blog, "Star Saga Week – Meet the Mercenaries" (11 December 2017)',
+    'M': 'Mantic Games website, "Star Saga Week – Meet the Mercenaries"',
     'A': 'Star Saga Kickstarter alpha rules, missions A, B and 1 (Mantic Games)',
-    'T': 'Mantic blog, "12 Days of Christmas: Star Saga expands in 2018" (1 January 2018)',
-    'X': 'Mantic blog, "12 Days of Christmas: Star Saga expands in 2018" (1 January 2018)',
+    'T': 'Mantic Games website, "12 Days of Christmas: Star Saga expands in 2018"',
+    'X': 'Mantic Games website, "12 Days of Christmas: Star Saga expands in 2018"',
     'U': 'Warpath Universe Wiki lore',
 }
 HEAD = '## From Star Saga'
@@ -38,7 +38,7 @@ def main():
         p = [x.strip() for x in head.split('|')]
         text = text.strip()
         if p[0] == 'new':
-            e = {'title': p[1], 'slug': slugify(p[1]), 'kind': p[2], 'aliases': split(p[3]), 'text': text, 'ew': None, 'dz': None, 'src': [SRC[k] for k in p[4].split(';')], 'ss': 1}
+            e = {'title': p[1], 'slug': slugify(p[1]), 'kind': p[2], 'aliases': [p[1]] + [a for a in split(p[3]) if a != p[1]], 'text': text, 'ew': None, 'dz': None, 'src': [SRC[k] for k in p[4].split(';')], 'ss': 1}
             if e['slug'] in by:
                 raise SystemExit('exists: ' + e['slug'])
             by[e['slug']] = e
@@ -58,6 +58,8 @@ def main():
         got = [picture(x) for x in split(pics)]
         if got:
             imgs[e['slug']] = imgs.get(e['slug'], []) + got
+    for slug, old, line in (('books', '- Star Saga: The Eden Uprising (core box with rule and mission books, 2017).', '- Star Saga: The Eiras Contract (core game with a Core Rulebook and a Mission Book, 2017).'), ('miniatures', 'DreadBall teams and Star Saga sets are not in the builder yet, so they are not listed.', 'DreadBall teams and Star Saga sets are not listed here. The Star Saga models are in the Star Saga section.')):
+        by[slug]['text'] = by[slug]['text'].replace(old, line)
     names = {}
     for x in ents + arts:
         for a in {x['title'], *(x.get('aliases') or [])}:

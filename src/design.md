@@ -1363,3 +1363,11 @@ Phase 3a, five Seas Aflame scenarios (v1.179). Code in src/armada_seas.js (prefi
 - Own Survivors use the blank card's fields and are saved under `ewp_aw_own_v1`. The guide has no group building rules, so the points limit is only the player's choice.
 - To add characters or equipment: add a row to `chars` or `eq` in data.json and a cutout to `images/aow/`. Nothing else needs code.
 - Dice: kinds `awR awW awB awK awY` in play_core.js (`pcVgF`, `awPaintF`, `awFaceSvg`), floor theme `aw`. The roller is in `src/aw_dice.js`, state `awd`, saved under `ewp_aw_dice_v1`.
+
+### Star Saga lore in the Warpath Wiki (v1.188)
+
+- Text and picture list: `starsaga/wiki.txt`. `% new | title | kind | aliases | sources | pictures` makes a page (marked `ss: 1`), `% add | slug | sources | pictures` adds a "## From Star Saga" part to an existing one. Pictures are `name~caption`: a plain name is `images/starsaga/rules/`, `=name` is `images/starsaga/`. Source letters are in `wiki_starsaga.py`.
+- Order: `wiki_images.py` first (it rewrites wiki_images.json), then `wiki_starsaga.py`, `ref_links.py`, `build.py`. `wiki_starsaga.py` can be rerun.
+- The rulebook has hardly any story text, so the story and the biographies come from Mantic's own articles and from the mission texts in its free alpha rules.
+- Guesses: X-02-A is a Chovar (shape, psychic powers, and p. 27 names the Chovar as a Large creature). The unnamed plague boss is the Aberration (same miniature as in Deadzone). The rulebook spells Koyner's name Lukas, the article Lucas; Lukas is used.
+- The Books page named the core box "The Eden Uprising". Mantic's articles call it The Eiras Contract, so that line was corrected.
