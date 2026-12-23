@@ -7887,6 +7887,70 @@
       "k": "Frag(3), Grenade, One-Use"
      }
     ]
+   },
+   {
+    "name": "Recon Unit N32-19 (TAG Rifle)",
+    "type": "Living Legend",
+    "stats": {
+     "SP": "1/2",
+     "RA": "4+",
+     "FI": "6+",
+     "SV": "3+",
+     "AR": "-",
+     "HP": "2",
+     "SZ": "1",
+     "BASE": "25mm"
+    },
+    "keywords": "Recon(3+), Tactician(1), Recon Drone",
+    "orders": "Rope-a-dope: spend an Army Special when an enemy enters a cube with one of your models that has not activated. That model moves one cube, needs no test to leave, and still counts as not activated. Recon Drone: add one Recon Drone to your deployment zone for free. From the second edition book Deadzone: Nexus Psi; not in the third edition lists.",
+    "vp": 3,
+    "pts": 30,
+    "weapons": [
+     {
+      "name": "TAG Rifle",
+      "range": "R6",
+      "ap": "-",
+      "keywords": "Tag, Holo Sight"
+     }
+    ],
+    "opts": [],
+    "upg": [],
+    "np": 1
+   },
+   {
+    "name": "Recon Drone",
+    "type": "Troop",
+    "stats": {
+     "SP": "2/3",
+     "RA": "5+",
+     "FI": "6+",
+     "SV": "4+",
+     "AR": "-",
+     "HP": "2",
+     "SZ": "1",
+     "BASE": "25mm"
+    },
+    "keywords": "Scout, Beast, Construct",
+    "orders": "Costs nothing, and may only be taken with Recon Unit N32-19. Non-Lethal: the weapon does no damage, but its other effects still work. From the second edition book Deadzone: Nexus Psi; not in the third edition lists.",
+    "vp": 0,
+    "pts": 0,
+    "weapons": [
+     {
+      "name": "Electro Shock",
+      "range": "CC",
+      "ap": "-",
+      "keywords": "Knockback"
+     },
+     {
+      "name": "Rangefinder",
+      "range": "R10",
+      "ap": "-",
+      "keywords": "Tag, Non-Lethal"
+     }
+    ],
+    "opts": [],
+    "upg": [],
+    "np": 1
    }
   ],
   "forge-fathers": [
@@ -27032,6 +27096,35 @@
       "keywords": "Frenzy(3)"
      }
     ]
+   },
+   {
+    "name": "Plague Enforcer (Experimental Weapon)",
+    "type": "Specialist",
+    "stats": {
+     "SP": "1/2",
+     "RA": "5+",
+     "FI": "5+",
+     "SV": "5+",
+     "AR": "1",
+     "HP": "2",
+     "SZ": "1",
+     "BASE": "25mm"
+    },
+    "keywords": "Jump Pack",
+    "orders": "From the second edition Deadzone rulebook and Nexus Psi; not in the third edition lists.",
+    "vp": 2,
+    "pts": 20,
+    "weapons": [
+     {
+      "name": "Experimental Weapon",
+      "range": "R5",
+      "ap": "-",
+      "keywords": "Experimental"
+     }
+    ],
+    "opts": [],
+    "upg": [],
+    "np": 1
    }
   ],
   "veer-myn": [

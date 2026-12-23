@@ -1327,3 +1327,16 @@ Phase 3a, five Seas Aflame scenarios (v1.179). Code in src/armada_seas.js (prefi
 - Deadzone: Ian chose version 2 until he uploads version 3. The builder data and the reader chapters with pp. 13-87 are 3rd edition text, and the FAQ and Errata v1.2 is for the 3rd edition. verNote says so. Update it when the rules change.
 - Firefight v2.0 is inferred: the free rules pages have no printed edition, but Marauders are their own faction, which is new in the 2nd edition.
 - When rules of a new version go in, change `ver` and `verNote` in the same update.
+
+## Nexus Psi and second edition Deadzone units (v1.185)
+
+- Sources: Deadzone: Nexus Psi (2016, 52 pages) and the second edition Deadzone rulebook, uploaded as two halves. The two "versions" of the rulebook are one book: core rules to p. 49, army lists from p. 50.
+- Text records: `src/nexuspsi/1_nexus.txt` (story) and `2_units.txt` (units and mercenaries). `% new | title | kind | options` makes a page, `% add | slug | h or p | options` extends one (h = own heading, p = labelled paragraph). Options: `alias` (replaces the list), `fac`, `dzu`, `weapons`, `title`, `src` (`N` = Nexus Psi, `R` = rulebook, printed page numbers).
+- Order: `dz_nexus.py` (builder units and pictures), `wiki_nexus.py` (pages, safe to rerun), `wiki_nexus_img.py [folder of extracted pictures]`, `wiki_images.py`, `ref_links.py`, `build.py`. New pages carry `np: 1`.
+- `fac` puts a page in the "Units and creatures" grid of its faction. `dzu` lists Deadzone builder unit names, shown as a Deadzone stats table (`DZ_COLS` in `wiki.tpl.html`).
+- Pictures: `src/nexuspsi/pictures.txt` lists file, extracted image, page, caption and wiki pages. Files are `images/wiki/np-*.webp` (Nexus Psi) and `dz2-*.webp` (rulebook); four single models are in `images/units/` (recon-unit-n32-19, dr-gayle-simmonds, stage-2b-burster, murderbirds). Left out: page furniture, rules diagrams, terrain tiles, and unit photos the wiki already had.
+- Builder additions: Recon Unit N32-19 and Recon Drone (Enforcers), Plague Enforcer (The Plague). Everything else in the two books already has a third edition profile, so those were not changed.
+- Guesses in those three profiles: the books have no HP or base size, so size 1 models get HP 2 and a 25mm base like other size 1 models. N32-19 is a Living Legend (one per list), the drone a Troop worth 0 VP so it does not unlock Specialists, and the Plague Enforcer a Specialist. The drone is 0 points and its note says it needs N32-19; the builder does not enforce that. `Tag`, `Experimental` and `Non-Lethal` keep the book's names.
+- Builder picture matches made from equal stats: Stage 2a 'leaper' = 2A, Enforcer Operative = Enforcer, Pathfinder Infiltrator = Pathfinder Specialist on bike, Neuro-linked Chovar = Chovar Psychic, Rebel Cell Leader = Rebel Commander.
+- Wiki choices: `Nexus Psi` is now the planet page and the outbreak keeps its own page. Gail and Gayle Simmonds, and Rieker and Reiker City, are the same; both spellings link. The mercenary The Survivor is taken to be Slobodan Chovyek. Bursters are Stage 2B in this book, but the Warpath Sourcebook lists the two apart, so both pages stay.
+- Rules from Nexus Psi (zombie rules, elite lists, campaigns, exploration table) belong to the Deadzone Play AI work, not to these files.
