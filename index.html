@@ -1948,7 +1948,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.177 · 23 Dec 2026 11:02 UTC</span><br>
+    <span class="ver-foot">v1.178 · 23 Dec 2026 11:03 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2059,7 +2059,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.177 · 23 Dec 2026 11:02 UTC";
+const APP_VERSION = "v1.178 · 23 Dec 2026 11:03 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -13295,7 +13295,7 @@ const AP_SCN_TXT = {
   6: "Like Maritime Patrol, with a rain squall in each half. The wind turns one point clockwise every turn instead of rolling. Squalls drift D6+2\" each turn, block sight and slow ships inside to battle speed. Lightning can strike ships in a squall (D10 of 9 or 10: catches fire)."
 };
 const AP_UPDATES = [
-  ["vNEXT", "Fortifications take part, for you and the AI. Forts are built one at a time before the ships deploy, on or touching an island, sandbank or shore (Sea Forts also in open water). If a sea has no legal ground, a sandbank is added. They never move, and fire first thing in the end phase: all round, +6\" range, +1 to hit, everything at one target. Ships must steer round them. They take no critical hits, never surrender, and can burn. All seven fortification upgrades work."],
+  ["v1.178", "Fortifications take part, for you and the AI. Forts are built one at a time before the ships deploy, on or touching an island, sandbank or shore (Sea Forts also in open water). If a sea has no legal ground, a sandbank is added. They never move, and fire first thing in the end phase: all round, +6\" range, +1 to hit, everything at one target. Ships must steer round them. They take no critical hits, never surrender, and can burn. All seven fortification upgrades work."],
   ["v1.172", "Fliers take part, for you and the AI. They fly straight over ships and land, turn after every 4\" in a line, and make one hit-and-run attack a turn: pass over an enemy and it strikes, while that ship and its friends within 3\" fire back. Fliers can fight each other in the air, and the one attacked chooses to fight or dodge. Hover works. Ships cannot shoot fliers. Crippled fliers test their nerve every turn. Fliers never hold objectives or carry loot, and each one lost gives the enemy 1 VP where a scenario scores lost ships. Most fliers' own special rules have no text in the app yet and stay flagged."],
   ["v1.168", "Checked against Mantic's FAQ and Errata v1.1. A ship that rolled to evade cannot fire as she bears at that step. After a collision a ship turns until it has room for a full move step. Tack to either side. Stay anchored after disengaging. A becalmed ship left with no Movement anchors. Ships may fire as she bears at the kraken, which cannot be raked. Grappled ships level on the initiative act grapple starter first. Mastery of Flame and a second blaze marker cancel out. Attrition works. New upgrades in battle, for you and the AI: Lightweight and Additional Weaponry, Ogre Mercenaries, Magical Rudder, Boarding Axes, Crow's Nest, Chain Shot, Unstable Magic Powder, Vial of Sacred Water and The Scrying Gem, plus Kedge Anchor for you. The end screen shows tournament points."],
   ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole sea button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
@@ -24926,7 +24926,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.177", shown = false, last = 0;
+  var cur = "1.178", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
