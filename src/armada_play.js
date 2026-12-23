@@ -37,7 +37,8 @@ const AP_UPDATES = [
   ["v1.122", "Ships fight: fire arcs, line of sight, closest-target rule, all to-hit modifiers, point blank, raking, critical hits, indirect drift, fire as she bears (both kinds), fires and explosions, crippling, nerve tests, surrender, repairs, Maritime Patrol scoring and Surrender in Settings. The AI shoots too."],
   ["v1.121", "Ships move: wind roll, wind-order activations, speeds, move steps, turning, oars and engines, squadrons, collisions and evading, sandbanks, shores, rocks, leaving and returning to the table. The AI sails its ships. Shooting comes next."],
   ["v1.120", "Armada Play AI opens: pick two fleets, a Map Pack sea, roll off and deploy ship by ship."],
-  ["v1.153", "Measure button in the top bar: tap a ship or any spot, then a second one, to see the distance in inches. Ships are measured from the closest edges of their bases"]
+  ["v1.153", "Measure button in the top bar: tap a ship or any spot, then a second one, to see the distance in inches. Ships are measured from the closest edges of their bases"],
+  ["v1.154", "Ship pictures at the sides, as in Epic Warpath: beside the chosen ship, in the deployment list, in a new list of both fleets (tap one to choose it), and left and right of the dice with the attacker on the left and its target on the right"]
 ];
 const AP_PLANNED = ["Lucky Crew re-rolls for skill tests and boarding actions (shooting works)", "Magic, once the spell cards are in the app"];
 const AP = {rq: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, side: false};
@@ -46,6 +47,7 @@ function apB(u) { if (u.kr) return AP_KRB; return ((AR_UNITS[u.fac] || []).find(
 function apSt(u, k) { const b = apB(u); let v = b ? +(b.stats[k] || 0) : 0; if (u.rl && u.rl.includes("Sturdy Construction")) { if (k === "SP") v += 10; if (k === "Nv") v += 5; } if (k === "CS" && u.rl && u.rl.includes("Corsairs")) v += 1; if (k === "M" && u.emis) v = 4; if (k === "M" && AP.g && AP.g.act && AP.g.act.id === u.id && AP.g.act.er) v += 1; if (k === "M" && AP.g && AP.g.wmod && !(b && b.sq)) v = Math.max(0, v + AP.g.wmod); return v; }
 function apLen(u) { const b = apB(u); return (AP_BASE[(b && b.size) || "M"] || AP_BASE.M)[0] / AP_MM; }
 function apWid(u) { const b = apB(u); return (AP_BASE[(b && b.size) || "M"] || AP_BASE.M)[1] / AP_MM; }
+function apImg(u) { const b = apB(u); return b && (b.cut || b.img) || ""; }
 function apUnit(id) { return AP.g ? AP.g.units.find(u => u.id === id) : null; }
 function apIn(u) { return u.x != null && !u.dead && !u.off; }
 function apRoll(n) { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n + 1; }
@@ -700,7 +702,7 @@ function apLeftHtml() {
   let a = `<div class="sk-lh">Selected ship</div>`;
   if (u) {
     const b = apB(u);
-    a += `<div class="sk-lsu"><div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${u.side ? "AI" : "Yours"} · ${esc(b.type)} · ${esc(AR_SIZE[b.size] || b.size)} · ${AP_CREWN[u.crew]} crew</small></div></div>
+    a += `<div class="sk-lsu">${pcBig(apImg(u), u.side, "pc-c")}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${u.side ? "AI" : "Yours"} · ${esc(b.type)} · ${esc(AR_SIZE[b.size] || b.size)} · ${AP_CREWN[u.crew]} crew</small></div></div>
       <div class="sk-conds"><span class="sk-cond">${apSq(u) ? "Squadron" : AP_SPEED[u.sp] + " speed"}</span><span class="sk-cond">Damage ${u.dmg} / ${apSt(u, "SP")} (Nerve ${apSt(u, "Nv")})</span>${apCrippled(u) ? `<span class="sk-cond bad">Crippled: half weapons</span>` : ""}${u.blaze ? `<span class="sk-cond bad">🔥 On fire</span>` : ""}${u.surr ? `<span class="sk-cond bad">🏳 Surrendered</span>` : ""}${u.ground ? `<span class="sk-cond bad">Aground</span>` : ""}${u.wreck ? `<span class="sk-cond bad">Crewless wreck</span>` : ""}${apGd(u) ? `<span class="sk-cond bad">⚓ Grappled with ${u.grap.map(id => esc((apUnit(id) || {}).lbl || "")).join(", ")}</span>` : ""}${!apSq(u) ? `<span class="sk-cond">Crew ${apCS(u)}</span>` : ""}${u.dead ? `<span class="sk-cond bad">Destroyed</span>` : ""}${u.loot ? `<span class="sk-cond">💰 Loot ${u.loot}</span>` : ""}${u.lt && u.lt.length ? `<span class="sk-cond">💰 Loot ${u.lt.join("+")}</span>` : ""}${u.flag ? `<span class="sk-cond">★ Flagship</span>` : ""}${u.emis ? `<span class="sk-cond">✉ Emissary</span>` : ""}${Object.keys(u.fd || {}).length ? `<span class="sk-cond">Fired: ${Object.keys(u.fd).map(k => AP_PNM[k]).join(", ")}</span>` : ""}</div>
       ${apRulesHtml(u)}
       <div class="ap-card">${typeof arCardHtml === "function" ? arCardHtml(b, {fac: (AR_FACTIONS.find(f => f.id === u.fac) || {}).name || ""}) : ""}</div>`;
@@ -708,13 +710,18 @@ function apLeftHtml() {
   let mid = "";
   if (["deploy", "zone", "roll", "rolled", "emis"].includes(g.phase)) {
     const us = apToDeploy(0);
-    mid = `<div class="sk-lh">Still to deploy <small>${us.length}</small></div>${us.length ? `<div class="sk-lact">${us.map(x => `<button class="sk-lu ${AP.place && AP.place.id === x.id ? "on" : ""}" data-apdep="${x.id}" ${g.phase === "deploy" && g.depSide === 0 ? "" : "disabled"}><span><b>${esc(x.lbl)}</b> ${esc(x.nm)}<small>${esc(apB(x).type)} · ${esc(apB(x).size)}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">All your ships are deployed.</p>`}`;
+    mid = `<div class="sk-lh">Still to deploy <small>${us.length}</small></div>${us.length ? `<div class="sk-lact">${us.map(x => `<button class="sk-lu ${AP.place && AP.place.id === x.id ? "on" : ""}" data-apdep="${x.id}" ${g.phase === "deploy" && g.depSide === 0 ? "" : "disabled"}>${pcPic(apImg(x), 0, "pc-c")}<span><b>${esc(x.lbl)}</b> ${esc(x.nm)}<small>${esc(apB(x).type)} · ${esc(apB(x).size)}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">All your ships are deployed.</p>`}`;
   } else {
-    mid = `${apScnBox(g)}<div class="sk-lh">Fleets</div>${[0, 1].map(s => `<p class="sk-muted"><b class="s${s}">${esc(g.names[s])}</b>: ${g.units.filter(x => x.side === s && apIn(x)).map(x => esc(x.lbl)).join(", ")}</p>`).join("")}`;
+    mid = `${apRosterHtml()}${apScnBox(g)}`;
   }
   const logs = g.log.slice(-150).reverse();
   const c = `<div class="sk-lh">Battle log</div><ol class="sk-llog">${logs.map(l => `<li class="ls${l.s}">${l.r ? `<small>T${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol>`;
   return `<aside class="sk-left"><section class="sk-lb sk-lb1">${a}</section><section class="sk-lb sk-lb2">${mid}</section><section class="sk-lb sk-lb3">${c}</section></aside>`;
+}
+
+function apRosterHtml() {
+  const g = AP.g;
+  return [0, 1].map(s => { const L = g.units.filter(x => x.side === s && apIn(x)); return `<div class="sk-lh">${s ? "AI fleet" : "Your fleet"} <small>${L.length}</small></div><div class="sk-lact">${L.map(x => `<button class="sk-lu${AP.sel === x.id ? " on" : ""}" data-apsel="${x.id}">${pcPic(apImg(x), s, "pc-c")}<span><b class="s${s}">${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.wreck ? "crewless wreck" : `Damage ${x.dmg} / ${apSt(x, "SP")}${x.blaze ? " · on fire" : ""}${x.surr ? " · surrendered" : apCrippled(x) ? " · crippled" : ""}${x.act ? " · activated" : ""}`}</small></span></button>`).join("")}</div>`; }).join("");
 }
 
 function apRulesHtml(u) {
@@ -792,7 +799,7 @@ function apSetupHtml() {
 function apRender() {
   const el = document.getElementById("ap");
   if (!el || !el.classList.contains("open") || AP.nosave) return;
-  const g = AP.g;
+  const g = AP.g, keep = [".sk-lb1", ".sk-lb2"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-ap="close">⏏ Exit to builder</button></div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚓ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${[2, 3, 4, 7, 9].includes(g.scn) ? "VP" : g.scn === 10 ? "captured" : g.scn === 8 ? "loot" : g.scn === 5 ? "won" : "pts"}</span>${g.wind != null ? `<span class="sk-tvp">🌬 Wind from the ${AP_WIND[g.wind]}</span>` : ""}<span class="sk-tsp"></span>${pcMeasBtn(AP)}<button class="tbtn${AP.menu ? " on" : ""}" data-ap="menu" aria-haspopup="menu" aria-expanded="${AP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(AP_SCN[g.scn || 1])}${g.fw ? " · Full Wind" : ""}</span><span class="sk-bphase">${esc(apBarPhase())}</span><span class="sk-bturn${g.phase === "deploy" ? ` s${g.depSide ? 1 : 0}` : g.act && apUnit(g.act.id) ? ` s${apUnit(g.act.id).side}` : ""}">${esc(apTurnTxt())}</span><span class="sk-tsp"></span></div>` : "";
@@ -800,6 +807,7 @@ function apRender() {
   el.innerHTML = `<input type="file" id="apFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${apLeftHtml()}<div class="sk-board">${apSvg()}${apRose(g)}<button class="tbtn sk-vreset" data-ap="vreset" ${AP.view ? "" : "hidden"} title="Show the whole sea">⟲ Whole sea</button></div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${apSetupHtml()}</div></div>`) + rot;
   const svg = el.querySelector("#apSvg");
   apLeftFit();
+  [".sk-lb1", ".sk-lb2"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i]) e.scrollTop = keep[i]; });
   if (svg) {
     svg.addEventListener("click", apBoardClick);
     pcZoomBind(svg, AP, {W: AP_W, H: AP_H, zoom: apZoomAt, pick: apDragPick, dragMove: apDragMove, dragEnd: apDragEnd, apply: apApplyView});
@@ -841,8 +849,9 @@ function apImport(file) {
 }
 
 function apClick(ev) {
-  const t = ev.target.closest("[data-ap],[data-apdep]");
+  const t = ev.target.closest("[data-ap],[data-apdep],[data-apsel]");
   if (!t) { if (AP.menu && !ev.target.closest(".sk-menu")) { AP.menu = null; apRender(); } return; }
+  if (t.dataset.apsel) { AP.sel = t.dataset.apsel; AP.menu = null; apRender(); return; }
   if (t.dataset.apdep) {
     const g = AP.g;
     if (g && g.phase === "deploy" && g.depSide === 0) { const o = AP.place; AP.place = {id: t.dataset.apdep, x: o ? o.x : null, y: o ? o.y : null, a: o ? o.a : 0}; if (AP.place.x != null) apPlaceTap({x: AP.place.x, y: AP.place.y}); else apRender(); }
@@ -967,22 +976,22 @@ function apAlive(u) { return apIn(u) && !u.wreck; }
 function apActive(u) { return apAlive(u) && !u.surr; }
 function apObst(u) { return AP.g.units.filter(v => v !== u && apIn(v)); }
 
-function apSkill(u, mod, why, col) {
+function apSkill(u, mod, why, col, v) {
   if (u.flag) mod = (mod || 0) + 1;
   if (u.hex === AP.g.turn) mod = (mod || 0) - 1;
   if (apHas(u, "Kindred Bond") && apNearFriend(u, "Kindred Bond", 8)) mod = (mod || 0) + 1;
   const r = apRoll(6), need = AP_SKILL[u.crew || 0], tot = r + (mod || 0), ok = r !== 1 && tot >= need;
-  AP.rq.push({lab: `${u.lbl} ${why}: ${need}+ needed${mod ? ` (${mod > 0 ? "+" : ""}${mod})` : ""}`, dice: [pcDie("d6", r, col || (u.side ? "A" : "S"), ok)]});
+  AP.rq.push({pr: [u.id, v && v.id], lab: `${u.lbl} ${why}: ${need}+ needed${mod ? ` (${mod > 0 ? "+" : ""}${mod})` : ""}`, dice: [pcDie("d6", r, col || (u.side ? "A" : "S"), ok)]});
   apLog(AP.g, `${u.lbl} ${why}: rolled ${r}${mod ? ` ${mod > 0 ? "+" : ""}${mod}` : ""}, needed ${need}+, ${ok ? "passed" : "failed"}.`, u.side);
   return ok;
 }
 function apD(n, s, u, why, col) {
   const v = [];
   for (let i = 0; i < n; i++) v.push(apRoll(s));
-  if (u) AP.rq.push({lab: `${u.lbl} ${why}`, dice: v.map(x => s === 10 ? pcDie("d10", x, col || "W") : pcDie("d6", s === 3 ? x : x, col || "W"))});
+  if (u) AP.rq.push({pr: [u.id], lab: `${u.lbl} ${why}`, dice: v.map(x => s === 10 ? pcDie("d10", x, col || "W") : pcDie("d6", s === 3 ? x : x, col || "W"))});
   return v;
 }
-function apD3(n, u, why) { const v = []; for (let i = 0; i < n; i++) v.push(apRoll(6)); if (u) AP.rq.push({lab: `${u.lbl} ${why} (D3: 1-2 = 1, 3-4 = 2, 5-6 = 3)`, dice: v.map(x => pcDie("d6", x, "W"))}); return v.map(x => Math.ceil(x / 2)); }
+function apD3(n, u, why) { const v = []; for (let i = 0; i < n; i++) v.push(apRoll(6)); if (u) AP.rq.push({pr: [u.id], lab: `${u.lbl} ${why} (D3: 1-2 = 1, 3-4 = 2, 5-6 = 3)`, dice: v.map(x => pcDie("d6", x, "W"))}); return v.map(x => Math.ceil(x / 2)); }
 
 function apDamage(u, n, why, brd) {
   if (n <= 0 || u.dead) return;
@@ -1140,8 +1149,8 @@ function apStep(u, dist, opt) {
     }
     if (h.k === "ship") {
       const v = h.v, bonus = s => (apSize(s) <= apSize(s === u ? v : u) - 2 ? 2 : 0);
-      const e1 = u.ground || apGd(u) ? false : apSkill(u, 1 + bonus(u), `evades ${v.lbl}`);
-      const e2 = v.ground || apGd(v) || v.wreck ? false : apSkill(v, v.kr ? 0 : 1 + bonus(v), `evades ${u.lbl}`);
+      const e1 = u.ground || apGd(u) ? false : apSkill(u, 1 + bonus(u), `evades ${v.lbl}`, null, v);
+      const e2 = v.ground || apGd(v) || v.wreck ? false : apSkill(v, v.kr ? 0 : 1 + bonus(v), `evades ${u.lbl}`, null, u);
       res.evd = true;
       if (e1 || e2) {
         ign.push(v.id);
@@ -1198,7 +1207,8 @@ function apShow(cb, title, sub) {
   const rq = AP.rq.slice(); AP.rq = [];
   if (!rq.length || AP.fast || !AP.show) { cb(); return; }
   apSave(); apRender();
-  if (!pcDice(() => rq.map(r => ({label: r.lab, dice: r.dice, res: r.res})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "ar")) cb();
+  const pics = pcSides(rq, id => { const u = apUnit(id); return u && {img: apImg(u), side: u.side, lbl: u.lbl, nm: u.nm, cls: "pc-c"}; });
+  if (!pcDice(() => rq.map((r, i) => ({label: r.lab, dice: r.dice, res: r.res, pics: pics[i]})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "ar")) cb();
 }
 
 function apBeginTurn() {
@@ -1310,7 +1320,7 @@ function apActStart(u) {
   const g = AP.g, A = g.act;
   if (u.wreck) {
     const r = apRoll(6);
-    AP.rq.push({lab: `Burning wreck ${u.lbl}: 2+ sinks, 1 explodes`, dice: [pcDie("d6", r, "W")]});
+    AP.rq.push({pr: [u.id], lab: `Burning wreck ${u.lbl}: 2+ sinks, 1 explodes`, dice: [pcDie("d6", r, "W")]});
     if (r === 1) apExplode(u); else { u.dead = g.turn || 1; u.blaze = false; apLog(g, `The burning wreck of ${u.lbl} sinks.`, u.side); }
     A.ph = "done";
     apShow(() => apAfterMove(u), `Wreck of ${u.lbl}`, "");
@@ -1952,20 +1962,20 @@ function apFire(u, k, v, o, fb, react) {
     }
   });
   const extra = [o.d > 10 && (p.w.H || p.w.L || p.w.C) ? "−1 over 10\" (not IDW)" : "", p.w.IDW ? (apHas(u, "Accurate Ordnance") ? "IDW −1 (Accurate Ordnance)" : "IDW −2") : ""].filter(Boolean);
-  AP.rq.push({lab: `${u.lbl} ${AP_PNM[k].toLowerCase()} at ${v.lbl}, ${o.d.toFixed(1)}": ${D.length} D10, hit ${apNeedTxt(p, M.m, o.d)}${M.why.concat(extra).length ? ` (${M.why.concat(extra).join(", ")})` : ""}`, dice: D.map(d => pcDie("d10", d.r, d.t, d.hit))});
+  AP.rq.push({pr: [u.id, v.id], lab: `${u.lbl} ${AP_PNM[k].toLowerCase()} at ${v.lbl}, ${o.d.toFixed(1)}": ${D.length} D10, hit ${apNeedTxt(p, M.m, o.d)}${M.why.concat(extra).length ? ` (${M.why.concat(extra).join(", ")})` : ""}`, dice: D.map(d => pcDie("d10", d.r, d.t, d.hit))});
   const miss = D.filter(d => !d.hit).length;
   if (miss && (apOnce(u, "Master Gunner") || apOnce(u, "Lucky Crew"))) {
     if (!apIsAI(u)) { g.act.rr = {sid: u.id, k, v: v.id, o, fb: !!fb, react: !!react, D}; return "wait"; }
-    if (apOnce(u, "Master Gunner") && miss >= Math.max(2, Math.ceil(D.length / 2)) && pcErrH("mg" + g.turn + u.id + k) > 0.15) apReroll(u, D, "mg");
-    else if (apOnce(u, "Lucky Crew") && miss === D.length && D.length >= 4 && pcErrH("lc" + g.turn + u.id + k) > 0.15) apReroll(u, D, "lc");
+    if (apOnce(u, "Master Gunner") && miss >= Math.max(2, Math.ceil(D.length / 2)) && pcErrH("mg" + g.turn + u.id + k) > 0.15) apReroll(u, D, "mg", v);
+    else if (apOnce(u, "Lucky Crew") && miss === D.length && D.length >= 4 && pcErrH("lc" + g.turn + u.id + k) > 0.15) apReroll(u, D, "lc", v);
   }
   apFireApply(u, k, v, o, fb, react, D);
 }
-function apReroll(u, D, how) {
+function apReroll(u, D, how, v) {
   const L = how === "mg" ? D.filter(d => !d.hit) : D;
   L.forEach(d => { d.r = apRoll(10); d.hit = d.r !== 1 && d.r >= d.need; });
   apUse(u, how === "mg" ? "Master Gunner" : "Lucky Crew");
-  AP.rq.push({lab: `${u.lbl} re-rolls ${how === "mg" ? `${L.length} miss${L.length === 1 ? "" : "es"} (Master Gunner)` : `all ${L.length} dice (Lucky Crew)`}`, dice: L.map(d => pcDie("d10", d.r, d.t, d.hit))});
+  AP.rq.push({pr: [u.id, v && v.id], lab: `${u.lbl} re-rolls ${how === "mg" ? `${L.length} miss${L.length === 1 ? "" : "es"} (Master Gunner)` : `all ${L.length} dice (Lucky Crew)`}`, dice: L.map(d => pcDie("d10", d.r, d.t, d.hit))});
   apLog(AP.g, `${u.lbl} uses ${how === "mg" ? "its Master Gunner to re-roll the misses" : "its Lucky Crew to re-roll every die"}.`, u.side);
 }
 function apFireApply(u, k, v, o, fb, react, D) {
@@ -2001,7 +2011,7 @@ function apRRHtml() {
 function apRRDone(how) {
   const g = AP.g, A = g.act, R = A.rr, u = apUnit(R.sid), v = apUnit(R.v);
   A.rr = null;
-  if (how !== "keep") apReroll(u, R.D, how);
+  if (how !== "keep") apReroll(u, R.D, how, v);
   apFireApply(u, R.k, v, R.o, R.fb, R.react, R.D);
   if (R.react) { const t = apUnit(A.id); apShow(() => apReactNext(t), `${u.lbl} fires as she bears`, `at ${v.lbl}`); return; }
   apShotNext(u);
@@ -2010,7 +2020,7 @@ function apRRDone(how) {
 function apCritRoll(v) {
   if (v.kr) return;
   const d = [apRoll(6), apRoll(6)];
-  AP.rq.push({lab: `${v.lbl} critical hit (2D6): 2-3 sails, 4-5 heavy, 6-8 light, 9-10 heavy, 11-12 crippling`, dice: d.map(x => pcDie("d6", x, "W"))});
+  AP.rq.push({pr: [null, v.id], lab: `${v.lbl} critical hit (2D6): 2-3 sails, 4-5 heavy, 6-8 light, 9-10 heavy, 11-12 crippling`, dice: d.map(x => pcDie("d6", x, "W"))});
   apCrit(v, d[0] + d[1]);
 }
 function apCrit(v, s) {
@@ -2036,7 +2046,7 @@ function apIgnite(v) {
 
 function apDrift(u, v) {
   const g = AP.g, d = apRoll(6), t = Math.random() * Math.PI * 2, L = d + 2;
-  AP.rq.push({lab: `${u.lbl} indirect miss drifts D6+2`, res: `${d} + 2 = ${L}"`, dice: [pcDie("d6", d, "W")]});
+  AP.rq.push({pr: [u.id, v.id], lab: `${u.lbl} indirect miss drifts D6+2`, res: `${d} + 2 = ${L}"`, dice: [pcDie("d6", d, "W")]});
   const x = v.x + Math.sin(t) * L, y = v.y - Math.cos(t) * L;
   const w = g.units.find(s => apIn(s) && apInPoly([x, y], apCorners(s)));
   if (!w) { apLog(g, `An indirect shot from ${u.lbl} drifts ${L}" into the sea.`, u.side); return; }
@@ -2098,7 +2108,7 @@ function apShotOne(u, S, pk) {
     }
     const v = apUnit(o.v);
     if (!v || !apIn(v)) return;
-    if (apGd(v) && !apSkill(u, 0, `fires into the grapple around ${v.lbl}`)) { u.fd = u.fd || {}; u.fd[s.k] = true; apLog(g, `${u.lbl}'s ${AP_PNM[s.k].toLowerCase()} shot is wasted.`, u.side); return; }
+    if (apGd(v) && !apSkill(u, 0, `fires into the grapple around ${v.lbl}`, null, v)) { u.fd = u.fd || {}; u.fd[s.k] = true; apLog(g, `${u.lbl}'s ${AP_PNM[s.k].toLowerCase()} shot is wasted.`, u.side); return; }
     return apFire(u, s.k, v, o, A.fb, false);
   }
 }
@@ -2167,7 +2177,7 @@ function apFireTest(u, conc) {
   const g = AP.g, A = g.act;
   A.fire = true; A.conc = !!conc;
   const need = AP_SKILL[u.crew || 0], hm = u.hex === g.turn ? -1 : 0;
-  const one = why => { const r = apRoll(6), ok = r !== 1 && r + (conc ? 2 : 0) + hm >= need; AP.rq.push({lab: `${u.lbl} ${why}: ${need}+ needed${conc ? " (+2 all hands)" : ""}${hm ? " (−1 hexed)" : ""}`, dice: [pcDie("d6", r, u.side ? "A" : "S", ok)]}); apLog(g, `${u.lbl} ${why}${conc ? " with all hands" : ""}: rolled ${r}${conc ? " +2" : ""}${hm ? " −1" : ""}, needed ${need}+, ${ok ? "passed" : "failed"}.`, u.side); return {r, ok}; };
+  const one = why => { const r = apRoll(6), ok = r !== 1 && r + (conc ? 2 : 0) + hm >= need; AP.rq.push({pr: [u.id], lab: `${u.lbl} ${why}: ${need}+ needed${conc ? " (+2 all hands)" : ""}${hm ? " (−1 hexed)" : ""}`, dice: [pcDie("d6", r, u.side ? "A" : "S", ok)]}); apLog(g, `${u.lbl} ${why}${conc ? " with all hands" : ""}: rolled ${r}${conc ? " +2" : ""}${hm ? " −1" : ""}, needed ${need}+, ${ok ? "passed" : "failed"}.`, u.side); return {r, ok}; };
   let {r, ok} = one("fights the fire");
   if (!ok && apHas(u, "Mastery of Flame")) ({r, ok} = one("re-rolls the fire test (Mastery of Flame)"));
   if (ok && u.blaze2) { u.blaze2 = false; ({r, ok} = one("must re-roll: a second blaze marker")); }
@@ -2185,7 +2195,7 @@ function apCanRepair(u) { const A = AP.g.act; return !u.blaze && !apSq(u) && !ap
 function apRepair(u) {
   const g = AP.g, A = g.act, r = apRoll(6), b = (u.crew === 2 ? 2 : 0) + (apSize(u) >= 4 ? 2 : 0) + (apHas(u, "Master Carpenter") ? 1 : 0), n = Math.min(u.dmg, r + b), was = apCrippled(u);
   A.rep = true;
-  AP.rq.push({lab: `${u.lbl} repairs: D6${b ? ` +${b}` : ""}`, dice: [pcDie("d6", r, u.side ? "A" : "S", true)]});
+  AP.rq.push({pr: [u.id], lab: `${u.lbl} repairs: D6${b ? ` +${b}` : ""}`, dice: [pcDie("d6", r, u.side ? "A" : "S", true)]});
   u.dmg -= n;
   apLog(g, `${u.lbl} makes repairs and removes ${n} damage (no shooting this activation). Damage ${u.dmg} of ${apSt(u, "SP")}.`, u.side);
   if (was && !apCrippled(u)) apLog(g, `${u.lbl} is no longer crippled.`, u.side);
@@ -2274,13 +2284,13 @@ function apGrapple(u, v) {
   const g = AP.g, A = g.act;
   A.ph = "done";
   const GM = apGrapMod(u, v);
-  if (!apSkill(u, GM.m, `tries to grapple ${v.lbl}${GM.t ? ` (${GM.t})` : ""}`)) { apLog(g, `${u.lbl} fails to grapple ${v.lbl}.`, u.side); apShow(() => apAfterMove(u), `${u.lbl} grapple`, ""); return; }
+  if (!apSkill(u, GM.m, `tries to grapple ${v.lbl}${GM.t ? ` (${GM.t})` : ""}`, null, v)) { apLog(g, `${u.lbl} fails to grapple ${v.lbl}.`, u.side); apShow(() => apAfterMove(u), `${u.lbl} grapple`, ""); return; }
   u.grap = (u.grap || []).concat([v.id]); v.grap = (v.grap || []).concat([u.id]);
   u.gstart = u.gstart || g.turn * 100 + g.units.indexOf(u);
   [u, v].forEach(s => { if (!s.ground) s.sp = 0; });
   apLog(g, `${u.lbl} grapples ${v.lbl} ${v.nm}. Both ships stop dead.`, u.side);
   apAlign(u, v);
-  [[u, v], [v, u]].forEach(([s, o]) => { if (apHas(s, "Swivel Guns") && !o.dead && !s.dead && apSkill(s, 0, "fires its swivel guns")) apDamage(o, 4, `swivel guns of ${s.lbl}`, true); });
+  [[u, v], [v, u]].forEach(([s, o]) => { if (apHas(s, "Swivel Guns") && !o.dead && !s.dead && apSkill(s, 0, "fires its swivel guns", null, o)) apDamage(o, 4, `swivel guns of ${s.lbl}`, true); });
   if (!u.dead && !v.dead && !u.wreck && !v.wreck) apBoard(u, v);
   apShow(() => apAfterMove(u), `${u.lbl} boards ${v.lbl}`, "");
 }
@@ -2321,7 +2331,7 @@ function apBoard(u, v) {
     const n = apCS(s), m = (s.surr ? -1 : 0) + (plus === s.side ? 1 : 0) + (s.hex === g.turn ? -1 : 0), dice = [], cb = apHas(s, "Brew of Strength") ? 9 : 10;
     let dmg = 0;
     for (let i = 0; i < n; i++) { const r = apRoll(10), hit = r + m >= 6; if (hit) dmg += r >= cb ? 4 : 2; dice.push(pcDie("d10", r, s.side ? "A" : "S", hit)); }
-    AP.rq.push({lab: `${s.lbl} boarding: ${n} D10 (Crew Strength${apCrippled(s) || s.surr ? ", halved" : ""}), 6+ = 2 damage, ${cb === 9 ? "9-10" : "10"} = 4${m ? ` (${m > 0 ? "+" : ""}${m})` : ""}`, dice});
+    AP.rq.push({pr: [u.id, v.id], lab: `${s.lbl} boarding: ${n} D10 (Crew Strength${apCrippled(s) || s.surr ? ", halved" : ""}), 6+ = 2 damage, ${cb === 9 ? "9-10" : "10"} = 4${m ? ` (${m > 0 ? "+" : ""}${m})` : ""}`, dice});
     return dmg;
   };
   const du = roll(u, v), dv = roll(v, u);
@@ -2805,7 +2815,7 @@ function apMilitia() {
   const v = L[0].u, z = apSize(v);
   let m = (L[0].d <= 3 ? 2 : 0) + (v.sp === 0 || v.ground ? 1 : 0) - (!apSq(v) && v.sp === 3 ? 1 : 0) + (z === 1 ? -2 : z === 2 ? -1 : z >= 4 ? 1 : 0);
   const need = Math.max(2, 6 - m + 1), r = apRoll(10), hit = r !== 1 && r >= need;
-  AP.rq.push({lab: `Militia battery (defender's indirect shot from a sandbank) at ${v.lbl}, ${L[0].d.toFixed(1)}": hit ${need}+`, dice: [pcDie("d10", r, "IDW", hit)]});
+  AP.rq.push({pr: [null, v.id], lab: `Militia battery (defender's indirect shot from a sandbank) at ${v.lbl}, ${L[0].d.toFixed(1)}": hit ${need}+`, dice: [pcDie("d10", r, "IDW", hit)]});
   apLog(g, `The militia battery fires at ${v.lbl} ${v.nm}: ${hit ? "a hit" : "a miss"}.`, def);
   if (!hit) return;
   g.kAtk = def;
@@ -2837,7 +2847,7 @@ function apKrakenMove() {
     const R = [];
     for (let i = 0; i < 5; i++) R.push(apRoll(10));
     const n = R.filter(x => x >= 6).length, c = R.filter(x => x === 10).length;
-    AP.rq.push({lab: `Kraken attacks ${v.lbl}: 5 D10, 6+ deals 6 damage, 10 is a critical`, dice: R.map(x => pcDie("d10", x, "A", x >= 6))});
+    AP.rq.push({pr: [k.id, v.id], lab: `Kraken attacks ${v.lbl}: 5 D10, 6+ deals 6 damage, 10 is a critical`, dice: R.map(x => pcDie("d10", x, "A", x >= 6))});
     apLog(g, `The kraken attacks ${v.lbl} ${v.nm}: ${n} hit${n === 1 ? "" : "s"}.`, v.side);
     apDamage(v, n * 6, "the kraken");
     for (let i = 0; i < c && !v.dead; i++) apCritRoll(v);

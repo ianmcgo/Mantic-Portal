@@ -1275,7 +1275,6 @@ body.sk-on{overflow:hidden}
 .fp .fp-free{border-color:#ffd75e;color:#ffe9a8}
 .fp .tbtn.on{background:#e9d27a;color:#111}
 .fp .fp-stats{grid-template-columns:repeat(6,1fr)}
-.fp .fp-pic img{transform:none;object-position:50% 0}
 .fp .fp-dn{opacity:.6}
 .fp .fp-est{font-style:normal;font-size:10px;color:#f0c27a;border:1px solid #a8742c;border-radius:4px;padding:0 3px}
 .fp .fp-pool{display:inline-flex;align-items:center;gap:3px;font-size:12px;margin-left:10px;white-space:nowrap}
@@ -1645,6 +1644,12 @@ body.sk-on{overflow:hidden}
 .sk-board:has(.pc-mbar:not(.up)) .sk-vreset{bottom:auto;top:10px}
 @media (max-height:520px){.pc-mbar{font-size:13.5px;padding:4px 5px 4px 11px;bottom:6px;gap:8px}.pc-mbar.up{bottom:auto;top:6px}.pc-mbar small{display:none}.pc-mbar .tbtn{font-size:14px;padding:5px 10px}}
 
+.sk-pic.pc-f img{transform:none;background:none}
+.sk-pic.pc-t img{object-position:50% 0}
+.sk-pic.pc-c{background:radial-gradient(circle at 50% 40%,#3f7f97,#12303f)}
+.sk-pic.pc-c img{object-fit:contain;padding:5%;box-sizing:border-box}
+@media (min-width:761px) and (min-height:521px){.sk-rpic small{font-size:14px}}
+
 .dmenu.ar5{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .dmenu.ar5 .dbig{min-height:70px;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;align-items:center;justify-items:start;column-gap:10px;row-gap:0;padding:10px;text-align:left}
 .dmenu.ar5 .dbig svg{width:40px;height:40px;grid-row:1/span 2}
@@ -1725,7 +1730,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.153 · 23 Dec 2026 07:00 UTC</span><br>
+    <span class="ver-foot">v1.154 · 23 Dec 2026 07:17 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1837,7 +1842,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.153 · 23 Dec 2026 07:00 UTC";
+const APP_VERSION = "v1.154 · 23 Dec 2026 07:17 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -6610,6 +6615,25 @@ function pcHero(kick, title, text) {
 function pcArmy(side, label, sel, info, imgs, top) {
   const L = [...new Set(imgs.filter(Boolean))].slice(0, 9);
   return `<div class="pc-army s${side}"><label>${esc(label)}${sel}</label><p>${info}</p>${L.length ? `<div class="pc-pics">${L.map(s => `<span class="pc-pi${top ? " t" : ""}"><img src="${esc(s)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>`).join("")}</div>` : ""}</div>`;
+}
+
+function pcPic(src, side, cls) {
+  return `<span class="sk-pic pc-f s${side}${cls ? " " + cls : ""}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
+}
+function pcBig(src, side, cls) { return src ? pcPic(src, side, `big${cls ? " " + cls : ""}`) : ""; }
+function pcSides(rq, find) {
+  let last = null;
+  return rq.map(r => {
+    let p = r.pr;
+    if (!p || (!p[0] && !p[1])) return null;
+    const one = p[0] && p[1] ? null : p[0] || p[1];
+    if (one && last && last.includes(one)) p = last;
+    last = p;
+    return p.map((id, i) => {
+      const u = id && find(id);
+      return u ? `<div class="sk-rpic ${i ? "def" : "att"}">${u.img ? pcPic(u.img, u.side, `roll ${u.cls || ""}`) : ""}<b class="s${u.side}">${esc(u.lbl)}</b>${u.nm && u.nm !== u.lbl ? `<small>${esc(u.nm)}</small>` : ""}</div>` : "";
+    });
+  });
 }
 
 function pcVs(a, b) { return `<div class="pc-vs">${a}<div class="pc-vsx" aria-hidden="true">VS</div>${b}</div>`; }
@@ -11945,7 +11969,8 @@ const AP_UPDATES = [
   ["v1.122", "Ships fight: fire arcs, line of sight, closest-target rule, all to-hit modifiers, point blank, raking, critical hits, indirect drift, fire as she bears (both kinds), fires and explosions, crippling, nerve tests, surrender, repairs, Maritime Patrol scoring and Surrender in Settings. The AI shoots too."],
   ["v1.121", "Ships move: wind roll, wind-order activations, speeds, move steps, turning, oars and engines, squadrons, collisions and evading, sandbanks, shores, rocks, leaving and returning to the table. The AI sails its ships. Shooting comes next."],
   ["v1.120", "Armada Play AI opens: pick two fleets, a Map Pack sea, roll off and deploy ship by ship."],
-  ["v1.153", "Measure button in the top bar: tap a ship or any spot, then a second one, to see the distance in inches. Ships are measured from the closest edges of their bases"]
+  ["v1.153", "Measure button in the top bar: tap a ship or any spot, then a second one, to see the distance in inches. Ships are measured from the closest edges of their bases"],
+  ["v1.154", "Ship pictures at the sides, as in Epic Warpath: beside the chosen ship, in the deployment list, in a new list of both fleets (tap one to choose it), and left and right of the dice with the attacker on the left and its target on the right"]
 ];
 const AP_PLANNED = ["Lucky Crew re-rolls for skill tests and boarding actions (shooting works)", "Magic, once the spell cards are in the app"];
 const AP = {rq: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, side: false};
@@ -11954,6 +11979,7 @@ function apB(u) { if (u.kr) return AP_KRB; return ((AR_UNITS[u.fac] || []).find(
 function apSt(u, k) { const b = apB(u); let v = b ? +(b.stats[k] || 0) : 0; if (u.rl && u.rl.includes("Sturdy Construction")) { if (k === "SP") v += 10; if (k === "Nv") v += 5; } if (k === "CS" && u.rl && u.rl.includes("Corsairs")) v += 1; if (k === "M" && u.emis) v = 4; if (k === "M" && AP.g && AP.g.act && AP.g.act.id === u.id && AP.g.act.er) v += 1; if (k === "M" && AP.g && AP.g.wmod && !(b && b.sq)) v = Math.max(0, v + AP.g.wmod); return v; }
 function apLen(u) { const b = apB(u); return (AP_BASE[(b && b.size) || "M"] || AP_BASE.M)[0] / AP_MM; }
 function apWid(u) { const b = apB(u); return (AP_BASE[(b && b.size) || "M"] || AP_BASE.M)[1] / AP_MM; }
+function apImg(u) { const b = apB(u); return b && (b.cut || b.img) || ""; }
 function apUnit(id) { return AP.g ? AP.g.units.find(u => u.id === id) : null; }
 function apIn(u) { return u.x != null && !u.dead && !u.off; }
 function apRoll(n) { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n + 1; }
@@ -12608,7 +12634,7 @@ function apLeftHtml() {
   let a = `<div class="sk-lh">Selected ship</div>`;
   if (u) {
     const b = apB(u);
-    a += `<div class="sk-lsu"><div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${u.side ? "AI" : "Yours"} · ${esc(b.type)} · ${esc(AR_SIZE[b.size] || b.size)} · ${AP_CREWN[u.crew]} crew</small></div></div>
+    a += `<div class="sk-lsu">${pcBig(apImg(u), u.side, "pc-c")}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${u.side ? "AI" : "Yours"} · ${esc(b.type)} · ${esc(AR_SIZE[b.size] || b.size)} · ${AP_CREWN[u.crew]} crew</small></div></div>
       <div class="sk-conds"><span class="sk-cond">${apSq(u) ? "Squadron" : AP_SPEED[u.sp] + " speed"}</span><span class="sk-cond">Damage ${u.dmg} / ${apSt(u, "SP")} (Nerve ${apSt(u, "Nv")})</span>${apCrippled(u) ? `<span class="sk-cond bad">Crippled: half weapons</span>` : ""}${u.blaze ? `<span class="sk-cond bad">🔥 On fire</span>` : ""}${u.surr ? `<span class="sk-cond bad">🏳 Surrendered</span>` : ""}${u.ground ? `<span class="sk-cond bad">Aground</span>` : ""}${u.wreck ? `<span class="sk-cond bad">Crewless wreck</span>` : ""}${apGd(u) ? `<span class="sk-cond bad">⚓ Grappled with ${u.grap.map(id => esc((apUnit(id) || {}).lbl || "")).join(", ")}</span>` : ""}${!apSq(u) ? `<span class="sk-cond">Crew ${apCS(u)}</span>` : ""}${u.dead ? `<span class="sk-cond bad">Destroyed</span>` : ""}${u.loot ? `<span class="sk-cond">💰 Loot ${u.loot}</span>` : ""}${u.lt && u.lt.length ? `<span class="sk-cond">💰 Loot ${u.lt.join("+")}</span>` : ""}${u.flag ? `<span class="sk-cond">★ Flagship</span>` : ""}${u.emis ? `<span class="sk-cond">✉ Emissary</span>` : ""}${Object.keys(u.fd || {}).length ? `<span class="sk-cond">Fired: ${Object.keys(u.fd).map(k => AP_PNM[k]).join(", ")}</span>` : ""}</div>
       ${apRulesHtml(u)}
       <div class="ap-card">${typeof arCardHtml === "function" ? arCardHtml(b, {fac: (AR_FACTIONS.find(f => f.id === u.fac) || {}).name || ""}) : ""}</div>`;
@@ -12616,13 +12642,18 @@ function apLeftHtml() {
   let mid = "";
   if (["deploy", "zone", "roll", "rolled", "emis"].includes(g.phase)) {
     const us = apToDeploy(0);
-    mid = `<div class="sk-lh">Still to deploy <small>${us.length}</small></div>${us.length ? `<div class="sk-lact">${us.map(x => `<button class="sk-lu ${AP.place && AP.place.id === x.id ? "on" : ""}" data-apdep="${x.id}" ${g.phase === "deploy" && g.depSide === 0 ? "" : "disabled"}><span><b>${esc(x.lbl)}</b> ${esc(x.nm)}<small>${esc(apB(x).type)} · ${esc(apB(x).size)}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">All your ships are deployed.</p>`}`;
+    mid = `<div class="sk-lh">Still to deploy <small>${us.length}</small></div>${us.length ? `<div class="sk-lact">${us.map(x => `<button class="sk-lu ${AP.place && AP.place.id === x.id ? "on" : ""}" data-apdep="${x.id}" ${g.phase === "deploy" && g.depSide === 0 ? "" : "disabled"}>${pcPic(apImg(x), 0, "pc-c")}<span><b>${esc(x.lbl)}</b> ${esc(x.nm)}<small>${esc(apB(x).type)} · ${esc(apB(x).size)}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">All your ships are deployed.</p>`}`;
   } else {
-    mid = `${apScnBox(g)}<div class="sk-lh">Fleets</div>${[0, 1].map(s => `<p class="sk-muted"><b class="s${s}">${esc(g.names[s])}</b>: ${g.units.filter(x => x.side === s && apIn(x)).map(x => esc(x.lbl)).join(", ")}</p>`).join("")}`;
+    mid = `${apRosterHtml()}${apScnBox(g)}`;
   }
   const logs = g.log.slice(-150).reverse();
   const c = `<div class="sk-lh">Battle log</div><ol class="sk-llog">${logs.map(l => `<li class="ls${l.s}">${l.r ? `<small>T${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol>`;
   return `<aside class="sk-left"><section class="sk-lb sk-lb1">${a}</section><section class="sk-lb sk-lb2">${mid}</section><section class="sk-lb sk-lb3">${c}</section></aside>`;
+}
+
+function apRosterHtml() {
+  const g = AP.g;
+  return [0, 1].map(s => { const L = g.units.filter(x => x.side === s && apIn(x)); return `<div class="sk-lh">${s ? "AI fleet" : "Your fleet"} <small>${L.length}</small></div><div class="sk-lact">${L.map(x => `<button class="sk-lu${AP.sel === x.id ? " on" : ""}" data-apsel="${x.id}">${pcPic(apImg(x), s, "pc-c")}<span><b class="s${s}">${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.wreck ? "crewless wreck" : `Damage ${x.dmg} / ${apSt(x, "SP")}${x.blaze ? " · on fire" : ""}${x.surr ? " · surrendered" : apCrippled(x) ? " · crippled" : ""}${x.act ? " · activated" : ""}`}</small></span></button>`).join("")}</div>`; }).join("");
 }
 
 function apRulesHtml(u) {
@@ -12700,7 +12731,7 @@ function apSetupHtml() {
 function apRender() {
   const el = document.getElementById("ap");
   if (!el || !el.classList.contains("open") || AP.nosave) return;
-  const g = AP.g;
+  const g = AP.g, keep = [".sk-lb1", ".sk-lb2"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-ap="close">⏏ Exit to builder</button></div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚓ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${[2, 3, 4, 7, 9].includes(g.scn) ? "VP" : g.scn === 10 ? "captured" : g.scn === 8 ? "loot" : g.scn === 5 ? "won" : "pts"}</span>${g.wind != null ? `<span class="sk-tvp">🌬 Wind from the ${AP_WIND[g.wind]}</span>` : ""}<span class="sk-tsp"></span>${pcMeasBtn(AP)}<button class="tbtn${AP.menu ? " on" : ""}" data-ap="menu" aria-haspopup="menu" aria-expanded="${AP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(AP_SCN[g.scn || 1])}${g.fw ? " · Full Wind" : ""}</span><span class="sk-bphase">${esc(apBarPhase())}</span><span class="sk-bturn${g.phase === "deploy" ? ` s${g.depSide ? 1 : 0}` : g.act && apUnit(g.act.id) ? ` s${apUnit(g.act.id).side}` : ""}">${esc(apTurnTxt())}</span><span class="sk-tsp"></span></div>` : "";
@@ -12708,6 +12739,7 @@ function apRender() {
   el.innerHTML = `<input type="file" id="apFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${apLeftHtml()}<div class="sk-board">${apSvg()}${apRose(g)}<button class="tbtn sk-vreset" data-ap="vreset" ${AP.view ? "" : "hidden"} title="Show the whole sea">⟲ Whole sea</button></div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${apSetupHtml()}</div></div>`) + rot;
   const svg = el.querySelector("#apSvg");
   apLeftFit();
+  [".sk-lb1", ".sk-lb2"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i]) e.scrollTop = keep[i]; });
   if (svg) {
     svg.addEventListener("click", apBoardClick);
     pcZoomBind(svg, AP, {W: AP_W, H: AP_H, zoom: apZoomAt, pick: apDragPick, dragMove: apDragMove, dragEnd: apDragEnd, apply: apApplyView});
@@ -12749,8 +12781,9 @@ function apImport(file) {
 }
 
 function apClick(ev) {
-  const t = ev.target.closest("[data-ap],[data-apdep]");
+  const t = ev.target.closest("[data-ap],[data-apdep],[data-apsel]");
   if (!t) { if (AP.menu && !ev.target.closest(".sk-menu")) { AP.menu = null; apRender(); } return; }
+  if (t.dataset.apsel) { AP.sel = t.dataset.apsel; AP.menu = null; apRender(); return; }
   if (t.dataset.apdep) {
     const g = AP.g;
     if (g && g.phase === "deploy" && g.depSide === 0) { const o = AP.place; AP.place = {id: t.dataset.apdep, x: o ? o.x : null, y: o ? o.y : null, a: o ? o.a : 0}; if (AP.place.x != null) apPlaceTap({x: AP.place.x, y: AP.place.y}); else apRender(); }
@@ -12875,22 +12908,22 @@ function apAlive(u) { return apIn(u) && !u.wreck; }
 function apActive(u) { return apAlive(u) && !u.surr; }
 function apObst(u) { return AP.g.units.filter(v => v !== u && apIn(v)); }
 
-function apSkill(u, mod, why, col) {
+function apSkill(u, mod, why, col, v) {
   if (u.flag) mod = (mod || 0) + 1;
   if (u.hex === AP.g.turn) mod = (mod || 0) - 1;
   if (apHas(u, "Kindred Bond") && apNearFriend(u, "Kindred Bond", 8)) mod = (mod || 0) + 1;
   const r = apRoll(6), need = AP_SKILL[u.crew || 0], tot = r + (mod || 0), ok = r !== 1 && tot >= need;
-  AP.rq.push({lab: `${u.lbl} ${why}: ${need}+ needed${mod ? ` (${mod > 0 ? "+" : ""}${mod})` : ""}`, dice: [pcDie("d6", r, col || (u.side ? "A" : "S"), ok)]});
+  AP.rq.push({pr: [u.id, v && v.id], lab: `${u.lbl} ${why}: ${need}+ needed${mod ? ` (${mod > 0 ? "+" : ""}${mod})` : ""}`, dice: [pcDie("d6", r, col || (u.side ? "A" : "S"), ok)]});
   apLog(AP.g, `${u.lbl} ${why}: rolled ${r}${mod ? ` ${mod > 0 ? "+" : ""}${mod}` : ""}, needed ${need}+, ${ok ? "passed" : "failed"}.`, u.side);
   return ok;
 }
 function apD(n, s, u, why, col) {
   const v = [];
   for (let i = 0; i < n; i++) v.push(apRoll(s));
-  if (u) AP.rq.push({lab: `${u.lbl} ${why}`, dice: v.map(x => s === 10 ? pcDie("d10", x, col || "W") : pcDie("d6", s === 3 ? x : x, col || "W"))});
+  if (u) AP.rq.push({pr: [u.id], lab: `${u.lbl} ${why}`, dice: v.map(x => s === 10 ? pcDie("d10", x, col || "W") : pcDie("d6", s === 3 ? x : x, col || "W"))});
   return v;
 }
-function apD3(n, u, why) { const v = []; for (let i = 0; i < n; i++) v.push(apRoll(6)); if (u) AP.rq.push({lab: `${u.lbl} ${why} (D3: 1-2 = 1, 3-4 = 2, 5-6 = 3)`, dice: v.map(x => pcDie("d6", x, "W"))}); return v.map(x => Math.ceil(x / 2)); }
+function apD3(n, u, why) { const v = []; for (let i = 0; i < n; i++) v.push(apRoll(6)); if (u) AP.rq.push({pr: [u.id], lab: `${u.lbl} ${why} (D3: 1-2 = 1, 3-4 = 2, 5-6 = 3)`, dice: v.map(x => pcDie("d6", x, "W"))}); return v.map(x => Math.ceil(x / 2)); }
 
 function apDamage(u, n, why, brd) {
   if (n <= 0 || u.dead) return;
@@ -13048,8 +13081,8 @@ function apStep(u, dist, opt) {
     }
     if (h.k === "ship") {
       const v = h.v, bonus = s => (apSize(s) <= apSize(s === u ? v : u) - 2 ? 2 : 0);
-      const e1 = u.ground || apGd(u) ? false : apSkill(u, 1 + bonus(u), `evades ${v.lbl}`);
-      const e2 = v.ground || apGd(v) || v.wreck ? false : apSkill(v, v.kr ? 0 : 1 + bonus(v), `evades ${u.lbl}`);
+      const e1 = u.ground || apGd(u) ? false : apSkill(u, 1 + bonus(u), `evades ${v.lbl}`, null, v);
+      const e2 = v.ground || apGd(v) || v.wreck ? false : apSkill(v, v.kr ? 0 : 1 + bonus(v), `evades ${u.lbl}`, null, u);
       res.evd = true;
       if (e1 || e2) {
         ign.push(v.id);
@@ -13106,7 +13139,8 @@ function apShow(cb, title, sub) {
   const rq = AP.rq.slice(); AP.rq = [];
   if (!rq.length || AP.fast || !AP.show) { cb(); return; }
   apSave(); apRender();
-  if (!pcDice(() => rq.map(r => ({label: r.lab, dice: r.dice, res: r.res})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "ar")) cb();
+  const pics = pcSides(rq, id => { const u = apUnit(id); return u && {img: apImg(u), side: u.side, lbl: u.lbl, nm: u.nm, cls: "pc-c"}; });
+  if (!pcDice(() => rq.map((r, i) => ({label: r.lab, dice: r.dice, res: r.res, pics: pics[i]})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "ar")) cb();
 }
 
 function apBeginTurn() {
@@ -13218,7 +13252,7 @@ function apActStart(u) {
   const g = AP.g, A = g.act;
   if (u.wreck) {
     const r = apRoll(6);
-    AP.rq.push({lab: `Burning wreck ${u.lbl}: 2+ sinks, 1 explodes`, dice: [pcDie("d6", r, "W")]});
+    AP.rq.push({pr: [u.id], lab: `Burning wreck ${u.lbl}: 2+ sinks, 1 explodes`, dice: [pcDie("d6", r, "W")]});
     if (r === 1) apExplode(u); else { u.dead = g.turn || 1; u.blaze = false; apLog(g, `The burning wreck of ${u.lbl} sinks.`, u.side); }
     A.ph = "done";
     apShow(() => apAfterMove(u), `Wreck of ${u.lbl}`, "");
@@ -13860,20 +13894,20 @@ function apFire(u, k, v, o, fb, react) {
     }
   });
   const extra = [o.d > 10 && (p.w.H || p.w.L || p.w.C) ? "−1 over 10\" (not IDW)" : "", p.w.IDW ? (apHas(u, "Accurate Ordnance") ? "IDW −1 (Accurate Ordnance)" : "IDW −2") : ""].filter(Boolean);
-  AP.rq.push({lab: `${u.lbl} ${AP_PNM[k].toLowerCase()} at ${v.lbl}, ${o.d.toFixed(1)}": ${D.length} D10, hit ${apNeedTxt(p, M.m, o.d)}${M.why.concat(extra).length ? ` (${M.why.concat(extra).join(", ")})` : ""}`, dice: D.map(d => pcDie("d10", d.r, d.t, d.hit))});
+  AP.rq.push({pr: [u.id, v.id], lab: `${u.lbl} ${AP_PNM[k].toLowerCase()} at ${v.lbl}, ${o.d.toFixed(1)}": ${D.length} D10, hit ${apNeedTxt(p, M.m, o.d)}${M.why.concat(extra).length ? ` (${M.why.concat(extra).join(", ")})` : ""}`, dice: D.map(d => pcDie("d10", d.r, d.t, d.hit))});
   const miss = D.filter(d => !d.hit).length;
   if (miss && (apOnce(u, "Master Gunner") || apOnce(u, "Lucky Crew"))) {
     if (!apIsAI(u)) { g.act.rr = {sid: u.id, k, v: v.id, o, fb: !!fb, react: !!react, D}; return "wait"; }
-    if (apOnce(u, "Master Gunner") && miss >= Math.max(2, Math.ceil(D.length / 2)) && pcErrH("mg" + g.turn + u.id + k) > 0.15) apReroll(u, D, "mg");
-    else if (apOnce(u, "Lucky Crew") && miss === D.length && D.length >= 4 && pcErrH("lc" + g.turn + u.id + k) > 0.15) apReroll(u, D, "lc");
+    if (apOnce(u, "Master Gunner") && miss >= Math.max(2, Math.ceil(D.length / 2)) && pcErrH("mg" + g.turn + u.id + k) > 0.15) apReroll(u, D, "mg", v);
+    else if (apOnce(u, "Lucky Crew") && miss === D.length && D.length >= 4 && pcErrH("lc" + g.turn + u.id + k) > 0.15) apReroll(u, D, "lc", v);
   }
   apFireApply(u, k, v, o, fb, react, D);
 }
-function apReroll(u, D, how) {
+function apReroll(u, D, how, v) {
   const L = how === "mg" ? D.filter(d => !d.hit) : D;
   L.forEach(d => { d.r = apRoll(10); d.hit = d.r !== 1 && d.r >= d.need; });
   apUse(u, how === "mg" ? "Master Gunner" : "Lucky Crew");
-  AP.rq.push({lab: `${u.lbl} re-rolls ${how === "mg" ? `${L.length} miss${L.length === 1 ? "" : "es"} (Master Gunner)` : `all ${L.length} dice (Lucky Crew)`}`, dice: L.map(d => pcDie("d10", d.r, d.t, d.hit))});
+  AP.rq.push({pr: [u.id, v && v.id], lab: `${u.lbl} re-rolls ${how === "mg" ? `${L.length} miss${L.length === 1 ? "" : "es"} (Master Gunner)` : `all ${L.length} dice (Lucky Crew)`}`, dice: L.map(d => pcDie("d10", d.r, d.t, d.hit))});
   apLog(AP.g, `${u.lbl} uses ${how === "mg" ? "its Master Gunner to re-roll the misses" : "its Lucky Crew to re-roll every die"}.`, u.side);
 }
 function apFireApply(u, k, v, o, fb, react, D) {
@@ -13909,7 +13943,7 @@ function apRRHtml() {
 function apRRDone(how) {
   const g = AP.g, A = g.act, R = A.rr, u = apUnit(R.sid), v = apUnit(R.v);
   A.rr = null;
-  if (how !== "keep") apReroll(u, R.D, how);
+  if (how !== "keep") apReroll(u, R.D, how, v);
   apFireApply(u, R.k, v, R.o, R.fb, R.react, R.D);
   if (R.react) { const t = apUnit(A.id); apShow(() => apReactNext(t), `${u.lbl} fires as she bears`, `at ${v.lbl}`); return; }
   apShotNext(u);
@@ -13918,7 +13952,7 @@ function apRRDone(how) {
 function apCritRoll(v) {
   if (v.kr) return;
   const d = [apRoll(6), apRoll(6)];
-  AP.rq.push({lab: `${v.lbl} critical hit (2D6): 2-3 sails, 4-5 heavy, 6-8 light, 9-10 heavy, 11-12 crippling`, dice: d.map(x => pcDie("d6", x, "W"))});
+  AP.rq.push({pr: [null, v.id], lab: `${v.lbl} critical hit (2D6): 2-3 sails, 4-5 heavy, 6-8 light, 9-10 heavy, 11-12 crippling`, dice: d.map(x => pcDie("d6", x, "W"))});
   apCrit(v, d[0] + d[1]);
 }
 function apCrit(v, s) {
@@ -13944,7 +13978,7 @@ function apIgnite(v) {
 
 function apDrift(u, v) {
   const g = AP.g, d = apRoll(6), t = Math.random() * Math.PI * 2, L = d + 2;
-  AP.rq.push({lab: `${u.lbl} indirect miss drifts D6+2`, res: `${d} + 2 = ${L}"`, dice: [pcDie("d6", d, "W")]});
+  AP.rq.push({pr: [u.id, v.id], lab: `${u.lbl} indirect miss drifts D6+2`, res: `${d} + 2 = ${L}"`, dice: [pcDie("d6", d, "W")]});
   const x = v.x + Math.sin(t) * L, y = v.y - Math.cos(t) * L;
   const w = g.units.find(s => apIn(s) && apInPoly([x, y], apCorners(s)));
   if (!w) { apLog(g, `An indirect shot from ${u.lbl} drifts ${L}" into the sea.`, u.side); return; }
@@ -14006,7 +14040,7 @@ function apShotOne(u, S, pk) {
     }
     const v = apUnit(o.v);
     if (!v || !apIn(v)) return;
-    if (apGd(v) && !apSkill(u, 0, `fires into the grapple around ${v.lbl}`)) { u.fd = u.fd || {}; u.fd[s.k] = true; apLog(g, `${u.lbl}'s ${AP_PNM[s.k].toLowerCase()} shot is wasted.`, u.side); return; }
+    if (apGd(v) && !apSkill(u, 0, `fires into the grapple around ${v.lbl}`, null, v)) { u.fd = u.fd || {}; u.fd[s.k] = true; apLog(g, `${u.lbl}'s ${AP_PNM[s.k].toLowerCase()} shot is wasted.`, u.side); return; }
     return apFire(u, s.k, v, o, A.fb, false);
   }
 }
@@ -14075,7 +14109,7 @@ function apFireTest(u, conc) {
   const g = AP.g, A = g.act;
   A.fire = true; A.conc = !!conc;
   const need = AP_SKILL[u.crew || 0], hm = u.hex === g.turn ? -1 : 0;
-  const one = why => { const r = apRoll(6), ok = r !== 1 && r + (conc ? 2 : 0) + hm >= need; AP.rq.push({lab: `${u.lbl} ${why}: ${need}+ needed${conc ? " (+2 all hands)" : ""}${hm ? " (−1 hexed)" : ""}`, dice: [pcDie("d6", r, u.side ? "A" : "S", ok)]}); apLog(g, `${u.lbl} ${why}${conc ? " with all hands" : ""}: rolled ${r}${conc ? " +2" : ""}${hm ? " −1" : ""}, needed ${need}+, ${ok ? "passed" : "failed"}.`, u.side); return {r, ok}; };
+  const one = why => { const r = apRoll(6), ok = r !== 1 && r + (conc ? 2 : 0) + hm >= need; AP.rq.push({pr: [u.id], lab: `${u.lbl} ${why}: ${need}+ needed${conc ? " (+2 all hands)" : ""}${hm ? " (−1 hexed)" : ""}`, dice: [pcDie("d6", r, u.side ? "A" : "S", ok)]}); apLog(g, `${u.lbl} ${why}${conc ? " with all hands" : ""}: rolled ${r}${conc ? " +2" : ""}${hm ? " −1" : ""}, needed ${need}+, ${ok ? "passed" : "failed"}.`, u.side); return {r, ok}; };
   let {r, ok} = one("fights the fire");
   if (!ok && apHas(u, "Mastery of Flame")) ({r, ok} = one("re-rolls the fire test (Mastery of Flame)"));
   if (ok && u.blaze2) { u.blaze2 = false; ({r, ok} = one("must re-roll: a second blaze marker")); }
@@ -14093,7 +14127,7 @@ function apCanRepair(u) { const A = AP.g.act; return !u.blaze && !apSq(u) && !ap
 function apRepair(u) {
   const g = AP.g, A = g.act, r = apRoll(6), b = (u.crew === 2 ? 2 : 0) + (apSize(u) >= 4 ? 2 : 0) + (apHas(u, "Master Carpenter") ? 1 : 0), n = Math.min(u.dmg, r + b), was = apCrippled(u);
   A.rep = true;
-  AP.rq.push({lab: `${u.lbl} repairs: D6${b ? ` +${b}` : ""}`, dice: [pcDie("d6", r, u.side ? "A" : "S", true)]});
+  AP.rq.push({pr: [u.id], lab: `${u.lbl} repairs: D6${b ? ` +${b}` : ""}`, dice: [pcDie("d6", r, u.side ? "A" : "S", true)]});
   u.dmg -= n;
   apLog(g, `${u.lbl} makes repairs and removes ${n} damage (no shooting this activation). Damage ${u.dmg} of ${apSt(u, "SP")}.`, u.side);
   if (was && !apCrippled(u)) apLog(g, `${u.lbl} is no longer crippled.`, u.side);
@@ -14182,13 +14216,13 @@ function apGrapple(u, v) {
   const g = AP.g, A = g.act;
   A.ph = "done";
   const GM = apGrapMod(u, v);
-  if (!apSkill(u, GM.m, `tries to grapple ${v.lbl}${GM.t ? ` (${GM.t})` : ""}`)) { apLog(g, `${u.lbl} fails to grapple ${v.lbl}.`, u.side); apShow(() => apAfterMove(u), `${u.lbl} grapple`, ""); return; }
+  if (!apSkill(u, GM.m, `tries to grapple ${v.lbl}${GM.t ? ` (${GM.t})` : ""}`, null, v)) { apLog(g, `${u.lbl} fails to grapple ${v.lbl}.`, u.side); apShow(() => apAfterMove(u), `${u.lbl} grapple`, ""); return; }
   u.grap = (u.grap || []).concat([v.id]); v.grap = (v.grap || []).concat([u.id]);
   u.gstart = u.gstart || g.turn * 100 + g.units.indexOf(u);
   [u, v].forEach(s => { if (!s.ground) s.sp = 0; });
   apLog(g, `${u.lbl} grapples ${v.lbl} ${v.nm}. Both ships stop dead.`, u.side);
   apAlign(u, v);
-  [[u, v], [v, u]].forEach(([s, o]) => { if (apHas(s, "Swivel Guns") && !o.dead && !s.dead && apSkill(s, 0, "fires its swivel guns")) apDamage(o, 4, `swivel guns of ${s.lbl}`, true); });
+  [[u, v], [v, u]].forEach(([s, o]) => { if (apHas(s, "Swivel Guns") && !o.dead && !s.dead && apSkill(s, 0, "fires its swivel guns", null, o)) apDamage(o, 4, `swivel guns of ${s.lbl}`, true); });
   if (!u.dead && !v.dead && !u.wreck && !v.wreck) apBoard(u, v);
   apShow(() => apAfterMove(u), `${u.lbl} boards ${v.lbl}`, "");
 }
@@ -14229,7 +14263,7 @@ function apBoard(u, v) {
     const n = apCS(s), m = (s.surr ? -1 : 0) + (plus === s.side ? 1 : 0) + (s.hex === g.turn ? -1 : 0), dice = [], cb = apHas(s, "Brew of Strength") ? 9 : 10;
     let dmg = 0;
     for (let i = 0; i < n; i++) { const r = apRoll(10), hit = r + m >= 6; if (hit) dmg += r >= cb ? 4 : 2; dice.push(pcDie("d10", r, s.side ? "A" : "S", hit)); }
-    AP.rq.push({lab: `${s.lbl} boarding: ${n} D10 (Crew Strength${apCrippled(s) || s.surr ? ", halved" : ""}), 6+ = 2 damage, ${cb === 9 ? "9-10" : "10"} = 4${m ? ` (${m > 0 ? "+" : ""}${m})` : ""}`, dice});
+    AP.rq.push({pr: [u.id, v.id], lab: `${s.lbl} boarding: ${n} D10 (Crew Strength${apCrippled(s) || s.surr ? ", halved" : ""}), 6+ = 2 damage, ${cb === 9 ? "9-10" : "10"} = 4${m ? ` (${m > 0 ? "+" : ""}${m})` : ""}`, dice});
     return dmg;
   };
   const du = roll(u, v), dv = roll(v, u);
@@ -14713,7 +14747,7 @@ function apMilitia() {
   const v = L[0].u, z = apSize(v);
   let m = (L[0].d <= 3 ? 2 : 0) + (v.sp === 0 || v.ground ? 1 : 0) - (!apSq(v) && v.sp === 3 ? 1 : 0) + (z === 1 ? -2 : z === 2 ? -1 : z >= 4 ? 1 : 0);
   const need = Math.max(2, 6 - m + 1), r = apRoll(10), hit = r !== 1 && r >= need;
-  AP.rq.push({lab: `Militia battery (defender's indirect shot from a sandbank) at ${v.lbl}, ${L[0].d.toFixed(1)}": hit ${need}+`, dice: [pcDie("d10", r, "IDW", hit)]});
+  AP.rq.push({pr: [null, v.id], lab: `Militia battery (defender's indirect shot from a sandbank) at ${v.lbl}, ${L[0].d.toFixed(1)}": hit ${need}+`, dice: [pcDie("d10", r, "IDW", hit)]});
   apLog(g, `The militia battery fires at ${v.lbl} ${v.nm}: ${hit ? "a hit" : "a miss"}.`, def);
   if (!hit) return;
   g.kAtk = def;
@@ -14745,7 +14779,7 @@ function apKrakenMove() {
     const R = [];
     for (let i = 0; i < 5; i++) R.push(apRoll(10));
     const n = R.filter(x => x >= 6).length, c = R.filter(x => x === 10).length;
-    AP.rq.push({lab: `Kraken attacks ${v.lbl}: 5 D10, 6+ deals 6 damage, 10 is a critical`, dice: R.map(x => pcDie("d10", x, "A", x >= 6))});
+    AP.rq.push({pr: [k.id, v.id], lab: `Kraken attacks ${v.lbl}: 5 D10, 6+ deals 6 damage, 10 is a critical`, dice: R.map(x => pcDie("d10", x, "A", x >= 6))});
     apLog(g, `The kraken attacks ${v.lbl} ${v.nm}: ${n} hit${n === 1 ? "" : "s"}.`, v.side);
     apDamage(v, n * 6, "the kraken");
     for (let i = 0; i < c && !v.dead; i++) apCritRoll(v);
@@ -15559,7 +15593,8 @@ const KP_UPDATES = [
   ["v1.142", "All eight scenarios, spells, Vanguard, Elite Scouting, Raiding Party, Art of War and Flank Refusal"],
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["v1.150", "New battlefield: painted grass, hills, woods, wheat fields, tiled houses, walls and hedges. Units show their soldiers from above, with spears, pikes, bows, horses and chariots. Each unit has an upright name with its damage beside it, and the turn's phases show along the bottom."],
-  ["v1.153", "Measure button in the top bar: tap a unit or any spot, then a second one, to see the distance in inches. Units are measured from their closest edges, and the distance from the first unit's leader point (used for shooting) is shown too"]
+  ["v1.153", "Measure button in the top bar: tap a unit or any spot, then a second one, to see the distance in inches. Units are measured from their closest edges, and the distance from the first unit's leader point (used for shooting) is shown too"],
+  ["v1.154", "Unit pictures at the sides, as in Epic Warpath: in the list of units to place, in both army lists, and left and right of the dice with the attacker on the left and its target on the right"]
 ];
 const KP_PLANNED = [];
 const KP = {rq: [], notes: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, place: null};
@@ -15712,12 +15747,13 @@ function kpNote(t, side, icon) { if (KP.fast) return; KP.notes.push({t, s: side,
 function kpSave() { if (KP.nosave) return; try { localStorage.setItem(KP_LS, JSON.stringify(KP.g)); } catch (e) {} }
 function kpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(KP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
-function kpQ(lab, dice, res) { if (!KP.fast) KP.rq.push({lab, dice, res}); }
+function kpQ(lab, dice, res, pr) { if (!KP.fast) KP.rq.push({lab, dice, res, pr}); }
 function kpShow(cb, title, sub) {
   const rq = KP.rq.slice(); KP.rq = [];
   if (!rq.length || KP.fast || !KP.show || rq.some(r => r.dice.length > KHD_MAX3D)) { cb(); return; }
   kpSave(); kpRender();
-  if (!pcDice(() => rq.map(r => ({label: r.lab, dice: r.dice, res: r.res})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "kh")) cb();
+  const pics = pcSides(rq, kpUnit);
+  if (!pcDice(() => rq.map((r, i) => ({label: r.lab, dice: r.dice, res: r.res, pics: pics[i]})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "kh")) cb();
 }
 function kpRollOff(what) {
   const w = [];
@@ -16402,7 +16438,7 @@ function kpCardHtml(u) {
   if (u.dis || u.wav) c.push(["Disordered: no shooting", 1]);
   if (u.ord) c.push([KP_ORD[u.ord] || u.ord]);
   if (u.loot && u.loot.length) c.push([`💰 Loot ${u.loot.length}`]);
-  return `<div class="sk-lsu">${u.img ? `<span class="sk-pic big s${u.side}"><img src="${esc(u.img)}" alt="" onerror="this.remove()"></span>` : ""}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${u.side ? "AI" : "Yours"} · ${u.sz ? esc(u.sz) + " · " : ""}${esc(u.type)} · ${u.pts} pts</small></div></div>
+  return `<div class="sk-lsu">${pcBig(u.img, u.side)}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${u.side ? "AI" : "Yours"} · ${u.sz ? esc(u.sz) + " · " : ""}${esc(u.type)} · ${u.pts} pts</small></div></div>
     <div class="sk-stats sm">${[["Sp", u.sp || "-"], ["Me", u.me ? u.me + "+" : "-"], ["Ra", u.guns.length ? u.guns[0].ra + "+" : "-"], ["De", u.de + "+"], ["Att", u.ad6 ? `D6+${u.att}` : u.att], ["Ne", u.ne]].map(([n, v]) => `<div>${n}<b>${esc(v)}</b></div>`).join("")}</div>
     <div class="sk-conds"><span class="sk-cond${u.dmg ? " bad" : ""}">Damage ${u.dmg}</span><span class="sk-cond">Height ${u.ht}</span>${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
     ${u.R.length ? `<p class="kp-sp"><b>Special:</b> ${esc(u.R.join(", "))}</p>` : ""}${u.vet ? `<p class="kp-sp"><b>Veteran:</b> ${esc(u.vet)}</p>` : ""}
@@ -16415,14 +16451,14 @@ function kpLeftHtml() {
   let mid;
   if (["roll", "zone", "obj", "deploy"].includes(g.phase)) {
     const L = kpToDeploy(0);
-    mid = `<div class="sk-lh">Still to place <small>${L.length}</small></div>${L.length ? `<div class="sk-lact">${L.map(x => `<button class="sk-lu ${KP.place && KP.place.id === x.id ? "on" : ""}" data-kpdep="${x.id}" ${g.phase === "deploy" && g.depSide === 0 ? "" : "disabled"}><span><b>${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.sz ? esc(x.sz) + " · " : ""}${esc(x.type)}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">All your units are placed.</p>`}`;
+    mid = `<div class="sk-lh">Still to place <small>${L.length}</small></div>${L.length ? `<div class="sk-lact">${L.map(x => `<button class="sk-lu ${KP.place && KP.place.id === x.id ? "on" : ""}" data-kpdep="${x.id}" ${g.phase === "deploy" && g.depSide === 0 ? "" : "disabled"}>${pcPic(x.img, 0)}<span><b>${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.sz ? esc(x.sz) + " · " : ""}${esc(x.type)}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">All your units are placed.</p>`}`;
   } else mid = kpRosterHtml();
   const c = `<div class="sk-lh">Battle log</div><ol class="sk-llog">${g.log.slice(-150).reverse().map(l => `<li class="ls${l.s}">${l.r ? `<small>T${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol>`;
   return `<aside class="sk-left"><section class="sk-lb sk-lb1">${a}</section><section class="sk-lb sk-lb2">${mid}</section><section class="sk-lb sk-lb3">${c}</section></aside>`;
 }
 function kpRosterHtml() {
   const g = KP.g;
-  return [0, 1].map(s => `<div class="sk-lh">${s ? "AI army" : "Your army"} <small>${g.units.filter(x => x.side === s && kpIn(x)).length}</small></div><div class="sk-lact">${g.units.filter(x => x.side === s && kpIn(x)).map(x => `<button class="sk-lu${KP.sel === x.id ? " on" : ""}" data-kpsel="${x.id}"><span><b class="s${s}">${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.sz ? esc(x.sz) + " · " : ""}Nerve ${esc(x.ne)} · damage ${x.dmg}${x.wav ? " · wavering" : x.dis ? " · disordered" : ""}</small></span></button>`).join("")}</div>`).join("");
+  return [0, 1].map(s => `<div class="sk-lh">${s ? "AI army" : "Your army"} <small>${g.units.filter(x => x.side === s && kpIn(x)).length}</small></div><div class="sk-lact">${g.units.filter(x => x.side === s && kpIn(x)).map(x => `<button class="sk-lu${KP.sel === x.id ? " on" : ""}" data-kpsel="${x.id}">${pcPic(x.img, s)}<span><b class="s${s}">${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.sz ? esc(x.sz) + " · " : ""}Nerve ${esc(x.ne)} · damage ${x.dmg}${x.wav ? " · wavering" : x.dis ? " · disordered" : ""}</small></span></button>`).join("")}</div>`).join("");
 }
 function kpLeftFit() {
   const b = document.querySelector("#kp .sk-game .sk-body");
@@ -16975,7 +17011,7 @@ function kpRegen(u) {
   const s = u.R.map(x => x.match(/^Regeneration \((\d)\+\)$/)).find(Boolean);
   if (!s || !u.dmg) return;
   const D = Array.from({length: u.dmg}, () => kpRoll(6)), n = D.filter(v => v >= +s[1]).length;
-  kpQ(`${kpNm(u)} regenerates on ${s[1]}+`, D.map(v => pcDie("d6", v, u.side ? "A" : "S", v >= +s[1])));
+  kpQ(`${kpNm(u)} regenerates on ${s[1]}+`, D.map(v => pcDie("d6", v, u.side ? "A" : "S", v >= +s[1])), null, [u.id]);
   u.dmg -= n;
   kpLog(`${kpNm(u)} regenerates ${n} damage.`, u.side);
 }
@@ -16983,7 +17019,7 @@ function kpDoCharge(u, c) {
   const t = kpUnit(c.t);
   if (kpHas(u, "Yellow Bellied") && c.face === "front" && !c.ctr && !kpInd(t) && !kpEng(t)) {
     const r = kpRoll(6);
-    kpQ(`${kpNm(u)}, Yellow Bellied: a 1 stops the charge`, [pcDie("d6", r, u.side ? "A" : "S", r > 1)]);
+    kpQ(`${kpNm(u)}, Yellow Bellied: a 1 stops the charge`, [pcDie("d6", r, u.side ? "A" : "S", r > 1)], null, [u.id, t.id]);
     if (r === 1) { u.ord = "halt"; kpLog(`${kpNm(u)} loses its nerve and Halts instead of charging.`, u.side); return; }
   }
   kpRegen(u);
@@ -17000,21 +17036,21 @@ const kpNeedDmg = (de, plus, nat6) => { const n = de - plus; return n > 6 ? (nat
 const kpHitNeed = n => ({need: Math.min(6, Math.max(2, n)), half: n > 6});
 const kpBlastAvg = b => { if (!b) return 1; const m = b.match(/^D(\d)(?:\+(\d))?$/); return (m[1] === "3" ? 2 : 3.5) + +(m[2] || 0); };
 function kpBlast(b) { const m = b.match(/^D(\d)(?:\+(\d))?$/), r = kpRoll(6); return [r, (m[1] === "3" ? Math.ceil(r / 2) : r) + +(m[2] || 0)]; }
-function kpRollHits(who, S, col) {
+function kpRollHits(who, S, col, pr) {
   const H = [];
   for (let i = 0; i < S.n; i++) H.push(kpRoll(6));
   let ok = H.filter(v => v >= S.need).length;
-  if (S.n) kpQ(`${who}: hit on ${S.need}+`, H.map(v => pcDie("d6", v, col, v >= S.need)));
+  if (S.n) kpQ(`${who}: hit on ${S.need}+`, H.map(v => pcDie("d6", v, col, v >= S.need)), null, pr);
   const rr = S.el ? H.filter(v => v === 1).length : S.r1 && ok < H.length ? 1 : 0;
-  if (rr) { const R = Array.from({length: rr}, () => kpRoll(6)); kpQ(`${who}: ${S.el ? "Elite re-rolls 1s" : "one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.need))); ok += R.filter(v => v >= S.need).length; }
+  if (rr) { const R = Array.from({length: rr}, () => kpRoll(6)); kpQ(`${who}: ${S.el ? "Elite re-rolls 1s" : "one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.need)), null, pr); ok += R.filter(v => v >= S.need).length; }
   let hits = ok;
-  if (S.bl && ok) { const B = Array.from({length: ok}, () => kpBlast(S.bl)); hits = B.reduce((s, b) => s + b[1], 0); kpQ(`${who}: Blast (${S.bl}) for each hit`, B.map(b => pcDie("d6", b[0], "W")), kpPl(hits, "hit")); }
+  if (S.bl && ok) { const B = Array.from({length: ok}, () => kpBlast(S.bl)); hits = B.reduce((s, b) => s + b[1], 0); kpQ(`${who}: Blast (${S.bl}) for each hit`, B.map(b => pcDie("d6", b[0], "W")), kpPl(hits, "hit"), pr); }
   if (!hits || S.dn > 6) return {hits, dmg: 0};
   const D = Array.from({length: hits}, () => kpRoll(6));
   let dmg = D.filter(v => v >= S.dn).length;
-  kpQ(`${who}: ${kpPl(hits, "hit")}, damage on ${S.dn}+`, D.map(v => pcDie("d6", v, col, v >= S.dn)));
+  kpQ(`${who}: ${kpPl(hits, "hit")}, damage on ${S.dn}+`, D.map(v => pcDie("d6", v, col, v >= S.dn)), null, pr);
   const vr = S.vi ? D.filter(v => v === 1).length : S.d1 && dmg < hits ? 1 : 0;
-  if (vr) { const R = Array.from({length: vr}, () => kpRoll(6)); kpQ(`${who}: ${S.vi ? "Vicious re-rolls 1s" : "one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.dn))); dmg += R.filter(v => v >= S.dn).length; }
+  if (vr) { const R = Array.from({length: vr}, () => kpRoll(6)); kpQ(`${who}: ${S.vi ? "Vicious re-rolls 1s" : "one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.dn)), null, pr); dmg += R.filter(v => v >= S.dn).length; }
   return {hits, dmg};
 }
 function kpExp(S) {
@@ -17055,9 +17091,9 @@ function kpFire(u, s) {
   const g = KP.g, q = u.guns[s.q], v = kpUnit(s.v), col = u.side ? "A" : "S";
   if (kpInd(u)) { const a = kpDir(v.x - u.x, v.y - u.y); if (!kpRestWhy(u, u.x, u.y, a)) u.a = a; }
   let n = q.n1;
-  if (q.d6) { const r = kpRoll(6); n += r; kpQ(`${kpNm(u)}: D6 extra attacks`, [pcDie("d6", r, "W")]); }
+  if (q.d6) { const r = kpRoll(6); n += r; kpQ(`${kpNm(u)}: D6 extra attacks`, [pcDie("d6", r, "W")], null, [u.id, v.id]); }
   if (s.half) n = Math.floor(n / 2);
-  const r = kpRollHits(kpNm(u), Object.assign({}, s, {n}), col);
+  const r = kpRollHits(kpNm(u), Object.assign({}, s, {n}), col, [u.id, v.id]);
   u.shot = true;
   if (!u.ord) u.ord = "halt";
   if (q.once) u.used[q.n] = 1;
@@ -17083,7 +17119,7 @@ function kpNerve(v, by, melee, dev) {
     if (a + b === 12 && r < 1 && wa != null) r = 1;
     if (a + b === 2) r = 0;
     const need = Math.max(3, ro - v.dmg - m);
-    kpQ(`${lab}: ${need > 12 ? "cannot rout" : `routs on ${need}+`}`, [pcDie("d6", a, col), pcDie("d6", b, col)], `${a} + ${b} = ${a + b}: ${["Steady", "Wavering", "Routed"][r]}`);
+    kpQ(`${lab}: ${need > 12 ? "cannot rout" : `routs on ${need}+`}`, [pcDie("d6", a, col), pcDie("d6", b, col)], `${a} + ${b} = ${a + b}: ${["Steady", "Wavering", "Routed"][r]}`, [null, v.id]);
     kpLog(`${lab}: 2D6 ${a + b} + ${v.dmg} damage${m ? ` ${m > 0 ? "+" : "−"} ${Math.abs(m)}` : ""} = ${t} against ${wa == null ? "-" : wa}/${ro}: ${["Steady", "Wavering", "Rout"][r]}.`, v.side);
     return r;
   };
@@ -17173,7 +17209,7 @@ function kpSurge(v, n) {
 function kpCast(u, c) {
   const q = u.guns[c.q], v = kpUnit(c.v), col = u.side ? "A" : "S";
   if (kpInd(u)) { const a = kpDir(v.x - u.x, v.y - u.y); if (!kpRestWhy(u, u.x, u.y, a)) u.a = a; }
-  const h = kpRollHits(`${kpNm(u)}, ${q.n}`, {n: q.n1, need: 4, el: kpEff(u, "Elite"), dn: 9}, col).hits;
+  const h = kpRollHits(`${kpNm(u)}, ${q.n}`, {n: q.n1, need: 4, el: kpEff(u, "Elite"), dn: 9}, col, [u.id, v.id]).hits;
   u.shot = true;
   if (!u.ord) u.ord = "halt";
   let t = "no effect";
@@ -17210,10 +17246,10 @@ function kpFight(tid) {
   L.forEach(u => {
     const S = kpStrike(u, t, u.ch, L.length === 1), col = u.side ? "A" : "S";
     let n = u.att;
-    if (u.ad6) { const r = kpRoll(6); n += r; kpQ(`${kpNm(u)}: D6 extra attacks`, [pcDie("d6", r, "W")]); }
+    if (u.ad6) { const r = kpRoll(6); n += r; kpQ(`${kpNm(u)}: D6 extra attacks`, [pcDie("d6", r, "W")], null, [u.id, tid]); }
     n *= S.k;
     if (S.half) n = Math.floor(n / 2);
-    const r = kpRollHits(kpNm(u), Object.assign(S, {n}), col);
+    const r = kpRollHits(kpNm(u), Object.assign(S, {n}), col, [u.id, tid]);
     tot += r.dmg;
     const ll = Math.min(kpNum(u, "Lifeleech"), r.dmg, u.dmg);
     if (ll) u.dmg -= ll;
@@ -17246,7 +17282,7 @@ function kpRegroup(u, how, arg) {
   const g = KP.g, col = u.side ? "A" : "S";
   if (how === "face") { u.a = arg; kpNudge(u); kpLog(`${kpNm(u)} regroups and ${arg === u.a0 ? "holds" : "turns"}.`, u.side); return null; }
   const r = kpRoll(6), d = how === "fwd" ? r : Math.ceil(r / 2), F = apFwd(u.a), s = how === "fwd" ? 1 : -1;
-  kpQ(`${kpNm(u)} regroups ${how === "fwd" ? "forward D6" : "back D3"}`, [pcDie("d6", r, col)], `${d}"`);
+  kpQ(`${kpNm(u)} regroups ${how === "fwd" ? "forward D6" : "back D3"}`, [pcDie("d6", r, col)], `${d}"`, [u.id]);
   kpLog(`${kpNm(u)} regroups ${how === "fwd" ? "forward" : "back"} ${d}".`, u.side);
   if (how === "fwd" && g.rg && g.rg.ind) {
     const S = kpRectC(u.x, u.y, u.a, u.w / 2, u.d / 2 + d, 0), e = kpFoes(u).filter(v => apOverlap(S, kpCorners(v), -0.02)).sort((p, q) => kpLD(u, p) - kpLD(u, q))[0];
@@ -17291,7 +17327,7 @@ function kpTurn(side) {
   kpLog(`${side ? "AI" : "Your"} turn ${g.turn}.`, side);
   g.units.filter(u => u.side === side && kpIn(u) && u.wav && kpEff(u, "Headstrong")).forEach(u => {
     const r = kpRoll(6);
-    kpQ(`${kpNm(u)}, Headstrong: 4+ stops wavering`, [pcDie("d6", r, side ? "A" : "S", r >= 4)]);
+    kpQ(`${kpNm(u)}, Headstrong: 4+ stops wavering`, [pcDie("d6", r, side ? "A" : "S", r >= 4)], null, [u.id]);
     if (r >= 4) u.wav = false;
     kpLog(`${kpNm(u)} Headstrong: rolled ${r}, ${r >= 4 ? "only Disordered" : "still Wavering"}.`, side);
   });
@@ -17585,7 +17621,8 @@ const FP_UPDATES = [
   ["v1.146", "An AI that plays its best ideas ahead before it chooses, Easy, Normal and Hard, and a win-rate simulator"],
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["v1.151", "New arena look: sharper ground with paths and scorch marks, a metal frame with lit edges, lights on the towers and larger level names. Model names sit on blue or red plates that stay readable on a phone, and shots show tracers and impacts."],
-  ["v1.153", "Measure button in the top bar: tap two cubes or models to see the Range between them in cubes, counted as the rulebook does, with height"]
+  ["v1.153", "Measure button in the top bar: tap two cubes or models to see the Range between them in cubes, counted as the rulebook does, with height"],
+  ["v1.154", "Model pictures at the sides, as in Epic Warpath: in both Fireteam lists, and left and right of the dice with the attacker on the left and its target on the right"]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -17987,14 +18024,14 @@ function fpRollSet(S) {
   while (x > 0 && heads.length < 40) { const L = []; for (let i = 0; i < x; i++) L.push(fpRoll(8)); heads.push(...L); s += L.filter(v => v >= need).length; x = L.filter(v => v >= Math.max(hs, need)).length; }
   return {base, re, heads, s, need};
 }
-function fpTest(lab, A, as, D, ds, dl) {
+function fpTest(lab, A, as, D, ds, dl, pr) {
   const a = fpRollSet(A), d = D ? fpRollSet(D) : null, by = (r, L, side) => L.slice().sort((p, q) => q - p).map(v => fpD8(v, side, v >= r.need));
-  fpQ(`${lab}: ${A.n} dice, ${A.need}+`, () => by(a, a.base, as));
-  if (a.re.length) fpQ(`${lab}: re-roll ${a.re.length}, ${A.need}+`, () => by(a, a.re, as));
-  if (a.heads.length) fpQ(`${lab}: extra dice from headshots, ${A.need}+`, () => by(a, a.heads, as));
+  fpQ(`${lab}: ${A.n} dice, ${A.need}+`, () => by(a, a.base, as), {pr});
+  if (a.re.length) fpQ(`${lab}: re-roll ${a.re.length}, ${A.need}+`, () => by(a, a.re, as), {pr});
+  if (a.heads.length) fpQ(`${lab}: extra dice from headshots, ${A.need}+`, () => by(a, a.heads, as), {pr});
   const dn = dl || (ds ? "The AI rolls against it" : "You roll against it");
-  if (d) fpQ(`${dn}: ${D.n} dice, ${D.need}+`, () => by(d, d.base, ds));
-  if (d && d.heads.length) fpQ(`${dn}: extra dice from headshots, ${D.need}+`, () => by(d, d.heads, ds));
+  if (d) fpQ(`${dn}: ${D.n} dice, ${D.need}+`, () => by(d, d.base, ds), {pr});
+  if (d && d.heads.length) fpQ(`${dn}: extra dice from headshots, ${D.need}+`, () => by(d, d.heads, ds), {pr});
   return [a.s, d ? d.s : 0];
 }
 function* fpDice(title, sub) { yield {k: "dice", title, sub}; }
@@ -18028,7 +18065,8 @@ function fpRun(v) {
       let gone = false;
       const go = () => { if (gone) return; gone = true; FP.fx = null; fpRun(); };
       const n = FP.g.n;
-      if (!pcDice(() => rq.map(q => ({label: q.lab, dice: q.mk(), who: q.who, res: q.res})).filter(q => q.dice.length), `<b>${esc(y.title || "Dice")}</b><small>${esc(y.sub || "")}</small>`, null, () => { if (FP.g && FP.g.n === n) go(); }, "hf")) { clearTimeout(FP.timer); FP.timer = setTimeout(go, 420); }
+      const pics = pcSides(rq, id => { const u = FP.g.units.find(v => v.id === id); return u && {img: u.img, side: u.side, lbl: u.lb, nm: u.nm, cls: "pc-t"}; });
+      if (!pcDice(() => rq.map((q, i) => ({label: q.lab, dice: q.mk(), who: q.who, res: q.res, pics: pics[i]})).filter(q => q.dice.length), `<b>${esc(y.title || "Dice")}</b><small>${esc(y.sub || "")}</small>`, null, () => { if (FP.g && FP.g.n === n) go(); }, "hf")) { clearTimeout(FP.timer); FP.timer = setTimeout(go, 420); }
       return;
     }
   }
@@ -18110,7 +18148,7 @@ function fpFBlock(a, b) {
 function* fpForced(t, dx, dy, why) {
   const g = FP.g, a = t.c, b = fpNb(a, dx, dy);
   if (fpFBlock(a, b)) {
-    const [x, y] = fpTest(`${fpNm(t)} slams into the wall`, {n: 4, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side, `${fpNm(t)} resists`);
+    const [x, y] = fpTest(`${fpNm(t)} slams into the wall`, {n: 4, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side, `${fpNm(t)} resists`, [null, t.id]);
     yield* fpDice(`${fpNm(t)} hits the wall`, x > y ? `${x - y} hit${x - y === 1 ? "" : "s"}` : "Unhurt");
     if (x > y) { fpLog(`${why}: ${fpNm(t)} slams into a wall.`, 1 - t.side); yield* fpDamage(t, x - y, {ap: 0, K: {}, cc: true}, {fall: 1}); fpPin(t); }
     else fpLog(`${why}: ${fpNm(t)} is stopped by a wall, unhurt.`, 1 - t.side);
@@ -18123,7 +18161,7 @@ function* fpForced(t, dx, dy, why) {
   yield fpPace(260);
   const f = g.H[a] - g.H[b];
   if (f >= 2 && !fpFly(t)) {
-    const [x, y] = fpTest(`${fpNm(t)} falls ${f} cubes`, {n: f === 2 ? 4 : f === 3 ? 5 : 6, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side, `${fpNm(t)} resists`);
+    const [x, y] = fpTest(`${fpNm(t)} falls ${f} cubes`, {n: f === 2 ? 4 : f === 3 ? 5 : 6, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side, `${fpNm(t)} resists`, [null, t.id]);
     yield* fpDice(`${fpNm(t)} falls`, x > y ? `${x - y} hit${x - y === 1 ? "" : "s"}` : "Unhurt but Pinned");
     fpLog(`${fpNm(t)} falls ${f} cubes.`, 1 - t.side);
     if (x > y) yield* fpDamage(t, x - y, {ap: 0, K: {}, cc: true}, {fall: 1});
@@ -18183,7 +18221,7 @@ function* fpAssault(a, d, o) {
   const dd = yield* fpAddDice(d.side, `${fpNm(a)} attacks ${fpNm(d)} (${S1.A.n} dice, ${S1.A.need}+). Add dice to your ${S1.D.n} Survive dice?`, d.c, n => fpAIDef(S1, d, w, n));
   S1.D.n += dd;
   FP.fx = {a: a.c, b: d.c, s: a.side, cc: 1, id: a.id, t: d.id};
-  const [x, y] = fpTest(`${fpNm(a)}, ${w.n}`, S1.A, a.side, S1.D, d.side, `${fpNm(d)} fights back`);
+  const [x, y] = fpTest(`${fpNm(a)}, ${w.n}`, S1.A, a.side, S1.D, d.side, `${fpNm(d)} fights back`, [a.id, d.id]);
   yield* fpDice(`${fpNm(a)} fights ${fpNm(d)}`, x > y ? `${x} against ${y}: ${x - y} hit${x - y === 1 ? "" : "s"}` : `${x} against ${y}: no hits`);
   fpLog(`${fpNm(a)} attacks ${fpNm(d)} with ${w.n} (${S1.P.map(p => `${p[0]} ${p[1] > 0 && p !== S1.P[0] ? "+" : ""}${p[1]}`).join(", ")}): ${x} against ${y}.`, a.side);
   if (x > y) {
@@ -18201,7 +18239,7 @@ function* fpNadeEnd(a) {
   yield* fpThrow(L.filter(fpOn), "Plasma grenade");
 }
 function* fpThrow(L, why) {
-  for (const t of L) if (fpOn(t)) { const r = fpRoll(8); fpQ(`${fpNm(t)} is thrown: roll for direction`, () => [fpD8(r, 1 - t.side, true)]); yield* fpDice(`${why}`, `${fpNm(t)} is thrown`); const [dx, dy] = FP_DIR[r - 1]; yield* fpForced(t, dx, dy, why); fpPin(t); }
+  for (const t of L) if (fpOn(t)) { const r = fpRoll(8); fpQ(`${fpNm(t)} is thrown: roll for direction`, () => [fpD8(r, 1 - t.side, true)], {pr: [null, t.id]}); yield* fpDice(`${why}`, `${fpNm(t)} is thrown`); const [dx, dy] = FP_DIR[r - 1]; yield* fpForced(t, dx, dy, why); fpPin(t); }
   for (const t of L) yield* fpClash(t);
 }
 function* fpKnock(a, d, dir) {
@@ -18233,7 +18271,7 @@ function* fpEvade(t) {
 }
 function* fpAfterShot(u, w, t, wasC, o) {
   if (w.K.cont && fpOn(u)) {
-    const [s] = fpTest(`${fpNm(u)}, Continuous Fire: 2 successes needed`, {n: 3, need: u.sv, hs: 8}, u.side);
+    const [s] = fpTest(`${fpNm(u)}, Continuous Fire: 2 successes needed`, {n: 3, need: u.sv, hs: 8}, u.side, null, null, null, [u.id, t.id]);
     yield* fpDice(`${w.n} may overheat`, s >= 2 ? "It holds" : "1 wound");
     if (s < 2) { fpLog(`${w.n} overheats: ${fpNm(u)} takes 1 wound.`, 1 - u.side); yield* fpWound(u, 1, {}); }
   }
@@ -18249,7 +18287,7 @@ function* fpShoot(u, w, t, mode, o) {
   S.D.n += dd;
   if (!S.bl && !w.K.lunge) w.used++;
   u.hid = false;
-  const [x, y] = fpTest(`${fpNm(u)}, ${w.n}`, S.A, u.side, S.D, t.side, `${fpNm(t)} defends`);
+  const [x, y] = fpTest(`${fpNm(u)}, ${w.n}`, S.A, u.side, S.D, t.side, `${fpNm(t)} defends`, [u.id, t.id]);
   yield* fpDice(`${fpNm(u)} ${S.bl ? "blazes away at" : "shoots"} ${fpNm(t)}`, x > y ? S.bl ? `${x} against ${y}: Pinned` : `${x} against ${y}: ${x - y} hit${x - y === 1 ? "" : "s"}` : `${x} against ${y}: no effect`);
   fpLog(`${fpNm(u)} ${S.bl ? "blazes away at" : "shoots"} ${fpNm(t)} with ${w.n} (${S.P.map((p, i) => `${p[0]} ${i && p[1] > 0 ? "+" : ""}${p[1]}`).join(", ")}): ${x} against ${y}.`, u.side);
   g.moved = null;
@@ -18285,12 +18323,12 @@ function* fpExplode(u, w, cell) {
   u.hid = false;
   FP.fx = {a: u.c, b: cell, s: u.side, id: u.id, arc: w.K.gren};
   yield fpPace(fpAI(u.side) ? 500 : 120);
-  const [s] = fpTest(`${fpNm(u)}, ${w.n}: 1 success to land it`, {n: 3, need: u.ra, hs: 8}, u.side);
+  const [s] = fpTest(`${fpNm(u)}, ${w.n}: 1 success to land it`, {n: 3, need: u.ra, hs: 8}, u.side, null, null, null, [u.id]);
   yield* fpDice(`${fpNm(u)} fires ${w.n}`, s ? "On target" : "It scatters");
   fpLog(`${fpNm(u)} fires ${w.n} at ${fpGrid(cell)}: ${s ? "on target" : "it scatters"}.`, u.side);
   if (!s) {
     const r = fpRoll(8), [dx, dy] = FP_DIR[r - 1], b = fpNb(cell, dx, dy);
-    fpQ("Scatter: roll for direction", () => [fpD8(r, u.side, true)]);
+    fpQ("Scatter: roll for direction", () => [fpD8(r, u.side, true)], {pr: [u.id]});
     yield* fpDice("Scatter", b < 0 && !w.K.gren ? "It misses the arena" : "");
     if (w.K.gren && !w.K.expl) { if (!fpFBlock(cell, b)) c = b; else fpLog("It bounces off the wall and stays.", u.side); }
     else if (b < 0) { fpLog(`${w.n} misses the arena.`, u.side); FP.fx = null; return; }
@@ -18305,12 +18343,12 @@ function* fpExplode(u, w, cell) {
   const V = g.units.filter(v => v.c === c), n = w.K.frag || w.K.impl || 0;
   if (!V.length) { fpNote("Nobody is hit", u.side, "💥"); yield fpPace(400); FP.fx = null; return; }
   const a = fpRollSet({n, need: 4, hs: 8}), R = V.map(t => ({t, d: fpRollSet({n: 3, need: t.sv, hs: 8})}));
-  const one = (lab, nn, need, d, side) => {
-    fpQ(`${lab}: ${nn} dice, ${need}+`, () => d.base.map(v => fpD8(v, side, v >= need)), {who: side});
-    if (d.heads.length) fpQ(`${lab}: extra dice from headshots, ${need}+`, () => d.heads.map(v => fpD8(v, side, v >= need)), {who: side});
+  const one = (lab, nn, need, d, side, pr) => {
+    fpQ(`${lab}: ${nn} dice, ${need}+`, () => d.base.map(v => fpD8(v, side, v >= need)), {who: side, pr});
+    if (d.heads.length) fpQ(`${lab}: extra dice from headshots, ${need}+`, () => d.heads.map(v => fpD8(v, side, v >= need)), {who: side, pr});
   };
-  one(w.K.frag ? "Frag" : "Implosion", n, 4, a, u.side);
-  R.forEach(q => one(`${fpNm(q.t)} tries to survive`, 3, q.t.sv, q.d, q.t.side));
+  one(w.K.frag ? "Frag" : "Implosion", n, 4, a, u.side, [u.id, V.length === 1 ? V[0].id : null]);
+  R.forEach(q => one(`${fpNm(q.t)} tries to survive`, 3, q.t.sv, q.d, q.t.side, [u.id, q.t.id]));
   yield* fpDice(`${w.n} goes off`, R.map(q => `${fpNm(q.t)}: ${Math.max(0, a.s - q.d.s)} hits`).join(", "));
   for (const q of R) { const h = a.s - q.d.s; if (h > 0) yield* fpDamage(q.t, h, {...w, cc: false}, {by: u}); else fpLog(`${fpNm(q.t)} avoids the blast (${a.s} against ${q.d.s}).`, q.t.side); if (g.over) return; }
   if (w.K.frag) yield* fpThrow(V.filter(fpOn), w.n);
@@ -18693,7 +18731,7 @@ fpCmdObj = function* (c, u, A) {
   A.sh.push("throw");
   o.by = null; u.carry = null;
   FP.fx = {a: u.c, b: c.to, s: u.side, id: u.id, arc: 1};
-  const [n] = fpTest(`${fpNm(u)} throws the Power Seed: 2 successes needed`, {n: 3, need: u.ra, hs: 8}, u.side);
+  const [n] = fpTest(`${fpNm(u)} throws the Power Seed: 2 successes needed`, {n: 3, need: u.ra, hs: 8}, u.side, null, null, null, [u.id]);
   yield* fpDice(`${fpNm(u)} throws a Power Seed to ${fpGrid(c.to)}`, n >= 2 ? "It lands there" : "It Scatters");
   fpLog(`${fpNm(u)} throws a Power Seed at ${fpGrid(c.to)}: ${n >= 2 ? "it lands" : "it misses"}.`, u.side);
   if (n >= 2) { o.c = c.to; fpSeeds(); } else { fpScatObj(o, c.to); yield* fpDice("The Power Seed Scatters", ""); }
@@ -19553,14 +19591,14 @@ function fpCardHtml(u) {
   if (u.cr) c.push(["Crouched"]);
   if (u.done) c.push(["Activated"]);
   if (u.k) c.push([`${u.k} kill${u.k === 1 ? "" : "s"}`]);
-  return `<div class="sk-lsu">${u.img ? `<span class="sk-pic big s${u.side} fp-pic"><img src="${esc(u.img)}" alt="" onerror="this.remove()"></span>` : ""}<div><b class="s${u.side}">${esc(u.nm)}</b><small>${u.side ? "AI" : "Yours"} · ${fpOn(u) ? `${fpGrid(u.c)}, level ${FP.g.H[u.c] + 1}` : "off the arena"}</small></div></div>
+  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.nm)}</b><small>${u.side ? "AI" : "Yours"} · ${fpOn(u) ? `${fpGrid(u.c)}, level ${FP.g.H[u.c] + 1}` : "off the arena"}</small></div></div>
     <div class="sk-stats fp-stats">${[["SP", u.sp.join("-")], ["RA", u.ra + "+"], ["FI", u.fi + "+"], ["SV", u.sv + "+"], ["AR", fpAr(u) || "-"], ["HP", `${Math.max(0, u.hp - u.wd)}/${u.hp}`]].map(([n, v]) => `<div>${n}<b>${esc(v)}</b></div>`).join("")}</div>
     <div class="sk-conds"><span class="sk-cond">Shields ${u.es}/${u.esm}${u.os ? " +1" : ""}</span><span class="sk-cond${S[1] ? " bad" : ""}">${S[0]}</span>${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
     ${u.R.length ? `<p class="kp-sp"><b>Keywords:</b> ${u.R.map(k => FP_NOTUSED.includes(k) ? `<s title="Not used: Mantic has not published the text">${esc(k)}</s>` : esc(k)).join(", ")}</p>` : ""}${fpWs(u).map(fpWLine).join("")}${u.items.length || (u.pk || []).length ? `<p class="kp-sp"><b>Carries:</b> ${u.items.map(i => esc(FP_IT[i.k][1])).concat((u.pk || []).map(p => `${esc(p.n)} (picked up)`)).join(", ")}</p>` : ""}${fpCardMore(u)}`;
 }
 function fpRosterHtml() {
   const g = FP.g;
-  return [0, 1].map(s => `<div class="sk-lh">${s ? "AI Fireteam" : "Your Fireteam"} <small>${fpLeft(s)} to act</small></div><div class="sk-lact">${fpSide(s).map(u => `<button class="sk-lu${FP.sel === u.id ? " on" : ""}${u.done ? " fp-dn" : ""}" data-fp="sel" data-u="${u.id}"><span><b class="s${s}">${esc(u.lb)}</b><small>${fpOn(u) ? `Health ${u.hp - u.wd}/${u.hp} · shields ${fpEs(u)}${u.pin ? " · Pinned" : ""}` : g.round ? "respawning" : "not placed yet"}${u.done ? " · done" : ""}${u.k ? ` · ${u.k} kills` : ""}</small></span></button>`).join("")}</div>`).join("");
+  return [0, 1].map(s => `<div class="sk-lh">${s ? "AI Fireteam" : "Your Fireteam"} <small>${fpLeft(s)} to act</small></div><div class="sk-lact">${fpSide(s).map(u => `<button class="sk-lu${FP.sel === u.id ? " on" : ""}${u.done ? " fp-dn" : ""}" data-fp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${fpOn(u) ? `Health ${u.hp - u.wd}/${u.hp} · shields ${fpEs(u)}${u.pin ? " · Pinned" : ""}` : g.round ? "respawning" : "not placed yet"}${u.done ? " · done" : ""}${u.k ? ` · ${u.k} kills` : ""}</small></span></button>`).join("")}</div>`).join("");
 }
 function fpLeftHtml() {
   const g = FP.g, u = fpSel();
@@ -19951,7 +19989,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.153", shown = false, last = 0;
+  var cur = "1.154", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();

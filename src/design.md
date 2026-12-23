@@ -1075,3 +1075,14 @@ Ian asked (23 Dec 2026) for a measuring button in every Play AI mode. UI only. I
 - Taps snap to a unit within 3 px (mouse) or 9 px (touch). With a mouse the line follows the pointer until the second tap.
 - The hint bar sits at the bottom and moves to the top after a tap in the lowest 30% of the board (back after one in the top 30%), so it does not hide what is being measured on phones. It lets taps through except on Done.
 - When the Settings menu is open the first tap goes to the mode, which closes the menu.
+
+## Play AI model pictures (v1.154)
+
+Ian asked (23 Dec 2026) for model pictures at the sides in every Play AI mode, as Epic Warpath has. UI only.
+
+- Shared helpers in play_core.js: pcPic(src, side, cls) is the round picture, pcBig is the large one for the chosen unit (nothing when there is no picture), pcSides(rq, find) turns the queued rolls into the left and right cards that showPics draws. In lists a unit without a picture keeps an empty circle so the names stay in line; beside the dice it keeps its name card only.
+- Each queued roll may carry pr: [left id, right id]. Attacker left, target right, for every roll of the same attack, also when the target rolls. A roll that names one unit takes over the previous pair when that unit was in it (critical hits, fires and nerve tests after a shot). Rolls about no unit (wind, roll-offs, Command Dice) have no pr.
+- pr is passed by: apSkill (last argument) and the AP.rq.push calls, kpQ (fourth argument) and kpRollHits, fpQ (o.pr) and fpTest (last argument). New rolls should pass it too.
+- Pictures: Armada uses b.cut (transparent cutout) or b.img through apImg, class pc-c (whole ship on a sea-blue circle). Historical uses u.img. Halo uses the picture of the chosen loadout, class pc-t (kept at the head end). pc-f switches off the zoom Epic Warpath uses for its store photos.
+- Armada's turn panel now lists both fleets with damage (apRosterHtml, data-apsel picks a ship as a tap on the map does), above the scenario text. Before it only listed ship initials.
+- Guess: "on the sides" means both the left panel and the two cards beside the dice.

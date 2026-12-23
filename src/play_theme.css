@@ -334,3 +334,9 @@
 .pc-mbar.up{bottom:auto;top:10px}
 .sk-board:has(.pc-mbar:not(.up)) .sk-vreset{bottom:auto;top:10px}
 @media (max-height:520px){.pc-mbar{font-size:13.5px;padding:4px 5px 4px 11px;bottom:6px;gap:8px}.pc-mbar.up{bottom:auto;top:6px}.pc-mbar small{display:none}.pc-mbar .tbtn{font-size:14px;padding:5px 10px}}
+
+.sk-pic.pc-f img{transform:none;background:none}
+.sk-pic.pc-t img{object-position:50% 0}
+.sk-pic.pc-c{background:radial-gradient(circle at 50% 40%,#3f7f97,#12303f)}
+.sk-pic.pc-c img{object-fit:contain;padding:5%;box-sizing:border-box}
+@media (min-width:761px) and (min-height:521px){.sk-rpic small{font-size:14px}}

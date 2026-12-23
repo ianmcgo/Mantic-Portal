@@ -29,7 +29,6 @@
 .fp .fp-free{border-color:#ffd75e;color:#ffe9a8}
 .fp .tbtn.on{background:#e9d27a;color:#111}
 .fp .fp-stats{grid-template-columns:repeat(6,1fr)}
-.fp .fp-pic img{transform:none;object-position:50% 0}
 .fp .fp-dn{opacity:.6}
 .fp .fp-est{font-style:normal;font-size:10px;color:#f0c27a;border:1px solid #a8742c;border-radius:4px;padding:0 3px}
 .fp .fp-pool{display:inline-flex;align-items:center;gap:3px;font-size:12px;margin-left:10px;white-space:nowrap}
