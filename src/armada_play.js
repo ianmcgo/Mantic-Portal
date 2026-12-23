@@ -25,6 +25,7 @@ const AP_SCN_TXT = {
   6: "Like Maritime Patrol, with a rain squall in each half. The wind turns one point clockwise every turn instead of rolling. Squalls drift D6+2\" each turn, block sight and slow ships inside to battle speed. Lightning can strike ships in a squall (D10 of 9 or 10: catches fire)."
 };
 const AP_UPDATES = [
+  ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole sea button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
   ["v1.149", "New sea: painted water with shallows, islands with beaches and trees, rocks and harbours. Ships are drawn with hull, deck, guns, sails and a wake that grows with speed. Names sit beside the ship with a bar for the structure left, and a compass shows the wind."],
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["v1.129", "Master Gunner and Lucky Crew: after your shooting dice land, a popup offers to re-roll the misses (Master Gunner) or every die (Lucky Crew), once per game each. The AI uses them too. Lucky Crew on skill tests and boarding actions is not in yet."],
@@ -38,7 +39,7 @@ const AP_UPDATES = [
   ["v1.121", "Ships move: wind roll, wind-order activations, speeds, move steps, turning, oars and engines, squadrons, collisions and evading, sandbanks, shores, rocks, leaving and returning to the table. The AI sails its ships. Shooting comes next."],
   ["v1.120", "Armada Play AI opens: pick two fleets, a Map Pack sea, roll off and deploy ship by ship."],
   ["v1.153", "Measure button in the top bar: tap a ship or any spot, then a second one, to see the distance in inches. Ships are measured from the closest edges of their bases"],
-  ["v1.154", "Ship pictures at the sides, as in Epic Warpath: beside the chosen ship, in the deployment list, in a new list of both fleets (tap one to choose it), and left and right of the dice with the attacker on the left and its target on the right"]
+  ["v1.156", "Ship pictures at the sides, as in Epic Warpath: beside the chosen ship, in the deployment list, in a new list of both fleets (tap one to choose it), and left and right of the dice with the attacker on the left and its target on the right"]
 ];
 const AP_PLANNED = ["Lucky Crew re-rolls for skill tests and boarding actions (shooting works)", "Magic, once the spell cards are in the app"];
 const AP = {rq: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, side: false};
@@ -414,9 +415,9 @@ function apApplyView() {
     svg.setAttribute("viewBox", pcVB(AP, AP_W, AP_H));
     svg.style.setProperty("--lz", pcLz(svg, .8, 13, AP_W));
     document.querySelectorAll("#ap .sk-float").forEach(x => x.remove());
-    apFloat();
     const r = document.querySelector("#ap .sk-vreset");
     if (r) r.hidden = !AP.view;
+    apFloat();
   });
 }
 function apZoomAt(cx, cy, f) { if (pcZoomAt(AP, document.getElementById("apSvg"), AP_W, AP_H, cx, cy, f)) apApplyView(); }
@@ -607,7 +608,7 @@ function apSvg() {
   out.push(apPreviewSvg());
   if (pl && pl.x != null) out.push(pcTag(pl.x, pl.y - apLen(apUnit(pl.id)) / 2 - .6, esc(apUnit(pl.id).lbl), "fire"));
   out.push(`<rect x="0" y="0" width="${AP_W}" height="${AP_H}" class="ap-frame"/>`, apLabels(boxes, K));
-  return `<svg id="apSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(AP, AP_W, AP_H)}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${out.join("")}</svg>`;
+  return `<svg id="apSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(AP, AP_W, AP_H)}" preserveAspectRatio="${pcPar()}" xmlns="http://www.w3.org/2000/svg">${out.join("")}</svg>`;
 }
 
 function apFloatSpec() {
@@ -688,8 +689,7 @@ function apFloat() {
   const left = Math.max(4, Math.min(px - w / 2, board.clientWidth - w - 4));
   let top = py + 6;
   if (top + h > board.clientHeight - 4) top = m.d * (f.y - f.r) + m.f - br.top - h - 6;
-  d.style.left = left + "px";
-  d.style.top = Math.max(2, top) + "px";
+  pcPlace(board, svg, d, f.h, left, top);
 }
 
 function apArcTxt(b) {
@@ -733,7 +733,7 @@ function apLeftFit() {
   const body = document.querySelector("#ap .sk-game .sk-body");
   if (!body) return;
   const W = body.clientWidth, H = body.clientHeight, small = H < 520;
-  const L = Math.round(Math.max(small ? 170 : 240, Math.min(small ? 300 : 440, W - H * (AP_W + 1) / (AP_H + 1))));
+  const L = Math.round(Math.max(small ? 170 : 240, Math.min(small ? 300 : 440, pcRoom(W, H * (AP_W + 1) / (AP_H + 1)))));
   body.style.setProperty("--skl", L + "px");
 }
 
@@ -802,9 +802,9 @@ function apRender() {
   const g = AP.g, keep = [".sk-lb1", ".sk-lb2"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-ap="close">⏏ Exit to builder</button></div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚓ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${[2, 3, 4, 7, 9].includes(g.scn) ? "VP" : g.scn === 10 ? "captured" : g.scn === 8 ? "loot" : g.scn === 5 ? "won" : "pts"}</span>${g.wind != null ? `<span class="sk-tvp">🌬 Wind from the ${AP_WIND[g.wind]}</span>` : ""}<span class="sk-tsp"></span>${pcMeasBtn(AP)}<button class="tbtn${AP.menu ? " on" : ""}" data-ap="menu" aria-haspopup="menu" aria-expanded="${AP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(AP_SCN[g.scn || 1])}${g.fw ? " · Full Wind" : ""}</span><span class="sk-bphase">${esc(apBarPhase())}</span><span class="sk-bturn${g.phase === "deploy" ? ` s${g.depSide ? 1 : 0}` : g.act && apUnit(g.act.id) ? ` s${apUnit(g.act.id).side}` : ""}">${esc(apTurnTxt())}</span><span class="sk-tsp"></span></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(AP_SCN[g.scn || 1])}${g.fw ? " · Full Wind" : ""}</span><span class="sk-bphase">${esc(apBarPhase())}</span><span class="sk-bturn${g.phase === "deploy" ? ` s${g.depSide ? 1 : 0}` : g.act && apUnit(g.act.id) ? ` s${apUnit(g.act.id).side}` : ""}">${esc(apTurnTxt())}</span><span class="sk-tsp"></span><button class="tbtn sk-vreset" data-ap="vreset" ${AP.view ? "" : "hidden"} title="Show the whole sea">⟲ Whole sea</button></div>` : "";
   const menu = g && AP.menu ? apMenuHtml() : "";
-  el.innerHTML = `<input type="file" id="apFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${apLeftHtml()}<div class="sk-board">${apSvg()}${apRose(g)}<button class="tbtn sk-vreset" data-ap="vreset" ${AP.view ? "" : "hidden"} title="Show the whole sea">⟲ Whole sea</button></div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${apSetupHtml()}</div></div>`) + rot;
+  el.innerHTML = `<input type="file" id="apFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${apLeftHtml()}<div class="sk-board">${apSvg()}${apRose(g)}</div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${apSetupHtml()}</div></div>`) + rot;
   const svg = el.querySelector("#apSvg");
   apLeftFit();
   [".sk-lb1", ".sk-lb2"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i]) e.scrollTop = keep[i]; });

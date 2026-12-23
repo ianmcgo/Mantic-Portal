@@ -1641,7 +1641,6 @@ body.sk-on{overflow:hidden}
 .pc-mbar b{color:#ffe066;font-size:1.2em}.pc-mbar small{color:#bcc6d3;margin-left:6px}
 .pc-mbar .tbtn{flex:none;pointer-events:auto}
 .pc-mbar.up{bottom:auto;top:10px}
-.sk-board:has(.pc-mbar:not(.up)) .sk-vreset{bottom:auto;top:10px}
 @media (max-height:520px){.pc-mbar{font-size:13.5px;padding:4px 5px 4px 11px;bottom:6px;gap:8px}.pc-mbar.up{bottom:auto;top:6px}.pc-mbar small{display:none}.pc-mbar .tbtn{font-size:14px;padding:5px 10px}}
 
 .sk-pic.pc-f img{transform:none;background:none}
@@ -1649,6 +1648,25 @@ body.sk-on{overflow:hidden}
 .sk-pic.pc-c{background:radial-gradient(circle at 50% 40%,#3f7f97,#12303f)}
 .sk-pic.pc-c img{object-fit:contain;padding:5%;box-sizing:border-box}
 @media (min-width:761px) and (min-height:521px){.sk-rpic small{font-size:14px}}
+.sk .sk-float.pc-nar{min-width:0;max-width:none;animation:none}
+.sk .sk-float.pc-nar>.tbtn{flex:1 1 auto;white-space:normal;min-width:0}
+.sk .sk-float.pc-fold{min-width:0;padding:4px;animation:none}
+.sk .pc-min{position:absolute;right:-6px;top:-16px;width:36px;height:32px;padding:0;border-radius:10px;border:1px solid var(--acc);background:#1b1611;color:#fff;font:700 17px/1 sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.6)}
+.sk .pc-min.lo{top:auto;bottom:-16px}
+.sk .sk-float.pc-tight{gap:4px;padding:5px}
+.sk .sk-float.pc-tight .tbtn{font-size:13px;padding:5px 6px;line-height:1.15}
+.sk .sk-float.pc-nar .sk-fmbar{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;width:100%}
+.sk .sk-float.pc-nar .sk-fmbar small{flex-basis:100%;text-align:center}
+.sk .sk-float.pc-nar .sk-fmbar .tbtn{flex:1 1 auto;padding:7px 5px;margin:0;white-space:normal}
+.sk .sk-float.pc-tight .sk-fmbar small{display:none}
+.pc-mbar.side{left:auto;right:4px;transform:none;flex-direction:column;text-align:center;padding:7px 6px;gap:6px}
+.sk .sk-bbar .sk-vreset{position:static;box-shadow:none;flex:none}
+.sk .sk-bbar .sk-float.pc-bar{position:static;flex:none;flex-wrap:nowrap;width:auto;min-width:0;max-width:none;margin:0;padding:0;gap:5px;background:none;border:0;box-shadow:none;animation:none;transform:none}
+.sk .sk-float.pc-bar .tbtn{flex:none;font-size:13.5px;padding:5px 8px;min-height:32px;line-height:1.1}
+.sk .sk-float.pc-bar>.sk-fwhy,.sk .sk-float.pc-bar>.sk-flbl,.sk .sk-float.pc-bar>.sk-fhint{flex:none;width:max-content;min-width:0;max-width:250px;font-size:12.5px;line-height:1.15;text-align:right}
+.sk .sk-float.pc-bar .sk-fmbar{flex-wrap:nowrap}.sk .sk-float.pc-bar .sk-fmbar small{display:none}
+@media (max-height:520px){.sk .sk-bbar{min-height:42px;padding:3px 8px;gap:7px}.sk .sk-bbar .sk-vreset{font-size:13.5px;padding:5px 8px;min-height:32px}}
+.sk-bbar.b1 .sk-bround,.sk-bbar.b2 .sk-bphase,.sk-bbar.b2 .pc-track,.sk-bbar.b2 .sk-bturn{display:none}
 
 .dmenu.ar5{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .dmenu.ar5 .dbig{min-height:70px;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;align-items:center;justify-items:start;column-gap:10px;row-gap:0;padding:10px;text-align:left}
@@ -1730,7 +1748,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.154 · 23 Dec 2026 07:17 UTC</span><br>
+    <span class="ver-foot">v1.156 · 23 Dec 2026 07:19 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1842,7 +1860,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.154 · 23 Dec 2026 07:17 UTC";
+const APP_VERSION = "v1.156 · 23 Dec 2026 07:19 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -1876,7 +1894,7 @@ function renderGame() {
   $("#wikiLink").textContent = "📚 " + wl[1];
   $("#wikiLink").style.display = g.wiki === false ? "none" : "";
   $("#gameSel").value = game;
-  $("#btnSkirm").style.display = ["ew", "ar", "kh"].includes(game) ? "" : "none";
+  $("#btnSkirm").style.display = ["ew", "ar", "kh", "hf"].includes(game) ? "" : "none";
   $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf && !g.kh);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
   $("#app").classList.toggle("nodice", g.dice === false);
@@ -6753,6 +6771,8 @@ function pcMeas(svg, C, o) {
   b.className = "pc-mbar";
   b.innerHTML = `<span role="status" aria-live="polite"></span><button class="tbtn" data-pcm="off">✓ Done</button>`;
   svg.parentNode.appendChild(b);
+  const gap = pcGap(svg, svg.parentNode);
+  if (pcShort() && gap >= 130) { b.classList.add("side"); b.style.width = gap - 8 + "px"; }
   svg.classList.add("pc-measuring");
   svg.addEventListener("click", ev => {
     if (C.menu || !C.meas) return;
@@ -6783,6 +6803,107 @@ window.addEventListener("keydown", ev => {
   ev.stopImmediatePropagation();
   pcMeasSet(false);
 }, true);
+
+const PC_FOLD = {h: ""};
+const PC_SOLID = ".sk-u,.kp-u,.ap-ship,.ap-kraken,.fp-u,.pc-lb", PC_SOFT = ".fp-rch,.kp-tgt,.ap-rose,.sk-note,.sk-objp";
+function pcShort() { return innerHeight <= 520; }
+function pcRoom(W, mapW) { const r = W - mapW; return pcShort() && r - 140 >= 190 ? r - 140 : r; }
+function pcGap(svg, board) { const m = svg.getScreenCTM(), v = svg.viewBox.baseVal; return m ? board.clientWidth - (m.a * (v.x + v.width) + m.e - board.getBoundingClientRect().left) : 0; }
+function pcPar() { return pcShort() ? "xMinYMid meet" : "xMidYMid meet"; }
+
+function pcCover(O, l, t, w, h) {
+  let c = 0;
+  for (const o of O) {
+    const a = Math.min(l + w, o.r) - Math.max(l, o.l), b = Math.min(t + h, o.b) - Math.max(t, o.t);
+    if (a > 0 && b > 0) c += o.w * (.15 + a * b / o.a);
+  }
+  return c;
+}
+
+function pcBar(board, d) {
+  const bar = board.closest(".sk-game").querySelector(".sk-bbar");
+  if (!bar) return false;
+  d.classList.add("pc-bar");
+  bar.insertBefore(d, bar.querySelector(".sk-vreset"));
+  for (const n of [0, 1, 2]) {
+    bar.classList.toggle("b1", n > 0); bar.classList.toggle("b2", n > 1);
+    if (bar.scrollWidth <= bar.clientWidth && d.offsetHeight <= 42) return true;
+  }
+  bar.classList.remove("b1", "b2");
+  d.classList.remove("pc-bar");
+  board.appendChild(d);
+  return false;
+}
+
+function pcPlace(board, svg, d, html, left, top) {
+  if (pcShort() && pcBar(board, d)) return;
+  const br = board.getBoundingClientRect(), sx = board.scrollLeft, sy = board.scrollTop, W = board.clientWidth, H = board.clientHeight, short = pcShort(), dock = left == null, O = [];
+  const add = (sel, k) => board.querySelectorAll(sel).forEach(e => {
+    const q = e.getBoundingClientRect(), l = Math.max(0, q.left - br.left) - 2, t = Math.max(0, q.top - br.top) - 2, r = Math.min(W, q.right - br.left) + 2, b = Math.min(H, q.bottom - br.top) + 2;
+    if (r - l > 5 && b - t > 5) O.push({l, t, r, b, a: (r - l) * (b - t), w: k * (e.matches(".sel,.act,.ghost") ? 2 : 1)});
+  });
+  add(PC_SOLID, 1); add(PC_SOFT, .4);
+  const put = (l, t) => { d.style.left = l + sx + "px"; d.style.top = t + sy + "px"; d.style.bottom = "auto"; d.style.transform = "none"; };
+  const best = () => {
+    const w = d.offsetWidth, h = d.offsetHeight, X = Math.max(4, W - w - 4), Y = Math.max(2, H - h - 4);
+    const l0 = Math.max(4, Math.min(dock ? (W - w) / 2 : left + d.pcw / 2 - sx - w / 2, X)), t0 = Math.max(2, Math.min(dock ? Y : top - sy, Y)), st = short ? 8 : 14, D = Math.hypot(W, H);
+    let B = {c: pcCover(O, l0, t0, w, h), l: l0, t: t0}; B.s = B.c;
+    if (B.c) for (let t = 2; ; t = Math.min(Y, t + st)) {
+      for (let l = 4; ; l = Math.min(X, l + st)) {
+        const c = pcCover(O, l, t, w, h), s = c + .6 * Math.hypot(l - l0, t - t0) / D;
+        if (s < B.s) B = {c, s, l, t};
+        if (l >= X) break;
+      }
+      if (t >= Y) break;
+    }
+    return B;
+  };
+  const show = () => {
+    d.classList.remove("pc-nar", "pc-tight", "pc-fold"); d.style.width = "";
+    d.style.left = "0"; d.style.transform = "none";
+    if (short && PC_FOLD.h === html) {
+      d.classList.add("pc-fold");
+      d.innerHTML = `<button class="tbtn" type="button" aria-expanded="false">▴ Show options</button>`;
+      d.firstChild.addEventListener("click", ev => { ev.stopPropagation(); PC_FOLD.h = ""; d.innerHTML = html; show(); });
+      d.pcw = d.offsetWidth;
+      const B = best(); put(B.l, B.t);
+      return;
+    }
+    d.pcw = d.offsetWidth;
+    const gap = pcGap(svg, board), x1 = W - gap;
+    let B = null;
+    const side = short && gap >= 130 && (dock || d.offsetWidth * d.offsetHeight > 14000);
+    if (!side) B = best();
+    if (short && gap >= 130 && (side || B.c)) {
+      d.classList.add("pc-nar"); d.style.width = gap - 8 + "px";
+      if (d.offsetHeight > H - 4) d.classList.add("pc-tight");
+      const h = d.offsetHeight, l = x1 + 4;
+      const t = Math.max(2, dock ? H - h - 6 : Math.min(top - sy, H - h - 4)), c = pcCover(O, l, t, gap - 8, h);
+      if (h <= H - 4 && (!B || c < B.c)) B = {c, l, t};
+      else { d.classList.remove("pc-nar", "pc-tight"); d.style.width = ""; B = B || best(); }
+      if (side && B.c) {
+        const k = [...d.classList];
+        d.classList.remove("pc-nar", "pc-tight"); d.style.width = "";
+        const q = best();
+        if (q.c < B.c) B = q; else { d.className = k.join(" "); d.style.width = gap - 8 + "px"; }
+      }
+    }
+    if (short && B.c && !d.classList.contains("pc-nar")) {
+      d.classList.add("pc-tight");
+      const q = best();
+      if (q.c < B.c) B = q; else d.classList.remove("pc-tight");
+    }
+    put(B.l, B.t);
+    if (short && B.c > .2) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "pc-min"; b.textContent = "▾"; b.setAttribute("aria-label", "Hide this popup to see the map");
+      b.addEventListener("click", ev => { ev.stopPropagation(); PC_FOLD.h = html; show(); });
+      d.appendChild(b);
+      if (B.t < 16) b.classList.add("lo");
+    }
+  };
+  show();
+}
 
 const SK_LS = "ewp_skirmish_v1";
 const SK_W = 72, SK_H = 48, SK_DZ = 9;
@@ -10521,9 +10642,9 @@ function skApplyView() {
     svg.setAttribute("viewBox", skVB());
     svg.style.setProperty("--lz", pcLz(svg, .82, 13, SK_W));
     document.querySelectorAll("#sk .sk-float").forEach(x => x.remove());
-    skFloat();
     const r = document.querySelector("#sk .sk-vreset");
     if (r) r.hidden = !SK.view;
+    skFloat();
   });
 }
 
@@ -10572,6 +10693,7 @@ function skDragEnd(svg, drop) {
 }
 
 const SK_UPDATES = [
+  ["1.154", "23 Dec 2026", "On phones the options now sit in the bottom bar instead of over the map, with the Whole table button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
   ["1.153", "23 Dec 2026", "Measuring redone and now the same in every Play AI mode. Press Measure, tap a unit or spot, then a second one. Between units it measures the closest bases (or building edges), as shooting does, and the line shows live with a mouse."],
   ["1.148", "23 Dec 2026", "New map look: sharper terrain with tank tracks and shell holes, team colours under every unit, unit names that stay on top and stay readable on phones, moving shot tracers, and the round's phases shown along the bottom."],
   ["1.147", "23 Dec 2026", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
@@ -11434,7 +11556,7 @@ function skSvg() {
     out.push(`</g>`);
   });
   out.push(...top, ...labs);
-  return `<svg id="skSvg" style="--lz:${K.toFixed(3)}" viewBox="${skVB()}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Battlefield"><defs>${skTile() ? `<pattern id="skSurrP" patternUnits="userSpaceOnUse" width="10" height="10"><image href="${skTile()}" width="10" height="10"/></pattern>` : ""}<clipPath id="skClip"><rect x="0" y="0" width="${SK_W}" height="${SK_H}"/></clipPath><radialGradient id="skShineG" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>${PC_TMG("skTm")}<radialGradient id="skGlowG"><stop offset=".3" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>${SK_GLYPH}</defs>${out.join("")}</svg>`;
+  return `<svg id="skSvg" style="--lz:${K.toFixed(3)}" viewBox="${skVB()}" preserveAspectRatio="${pcPar()}" role="img" aria-label="Battlefield"><defs>${skTile() ? `<pattern id="skSurrP" patternUnits="userSpaceOnUse" width="10" height="10"><image href="${skTile()}" width="10" height="10"/></pattern>` : ""}<clipPath id="skClip"><rect x="0" y="0" width="${SK_W}" height="${SK_H}"/></clipPath><radialGradient id="skShineG" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>${PC_TMG("skTm")}<radialGradient id="skGlowG"><stop offset=".3" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>${SK_GLYPH}</defs>${out.join("")}</svg>`;
 }
 
 function skRender() {
@@ -11447,8 +11569,8 @@ function skRender() {
   const fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> VP</span><span class="sk-tvp" title="Command Points: you · AI">CP <i class="s0">${g.cp[0]}</i> · <i class="s1">${g.cp[1]}</i></span>${g.round && g.phase !== "tokens" ? `<span class="sk-tini s${g.init}" title="${g.iroll ? `Initiative roll: you ${g.iroll[0]}, AI ${g.iroll[1]}` : ""}">⚑ Initiative: ${g.init === 0 ? "You" : "AI"}</span>` : ""}${skToolMain()}${pcMeasBtn(SK)}<span class="sk-tsp"></span><button class="tbtn${SK.side ? " on" : ""}" data-sk="side">☰ Unit info</button><button class="tbtn${SK.menu ? " on" : ""}" data-sk="menu" aria-haspopup="menu" aria-expanded="${SK.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const menu = g && SK.menu ? skMenuHtml() : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}` : "Setup"}</span>${skTrack()}<span class="sk-bturn ${skTurnCls()}">${esc(skTurnTxt())}</span><span class="sk-tsp"></span></div>` : "";
-  el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.side ? " side" : ""}">${skLeftHtml()}<div class="sk-board">${skSvg()}<button class="tbtn sk-vreset" data-sk="vreset" ${SK.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div><div class="sk-panel">${skPanelHtml()}</div></div>${bot}${menu}${SK.legend ? skLegendHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}` : "Setup"}</span>${skTrack()}<span class="sk-bturn ${skTurnCls()}">${esc(skTurnTxt())}</span><span class="sk-tsp"></span><button class="tbtn sk-vreset" data-sk="vreset" ${SK.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
+  el.innerHTML = `<input type="file" id="skFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body${SK.side ? " side" : ""}">${skLeftHtml()}<div class="sk-board">${skSvg()}</div><div class="sk-panel">${skPanelHtml()}</div></div>${bot}${menu}${SK.legend ? skLegendHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${skSetupHtml()}</div></div>`) + rot;
   const p = el.querySelector(".sk-panel");
   if (p) p.scrollTop = scroll;
   const svg = el.querySelector("#skSvg");
@@ -11504,7 +11626,7 @@ function skLeftFit() {
   const body = document.querySelector("#sk .sk-game .sk-body");
   if (!body) return;
   const W = body.clientWidth, H = body.clientHeight, small = H < 520;
-  const L = Math.round(Math.max(small ? 170 : 240, Math.min(small ? 300 : 440, W - H * (SK_W + 1) / (SK_H + 1))));
+  const L = Math.round(Math.max(small ? 170 : 240, Math.min(small ? 300 : 440, pcRoom(W, H * (SK_W + 1) / (SK_H + 1)))));
   body.style.setProperty("--skl", L + "px");
 }
 
@@ -11637,8 +11759,7 @@ function skFloat() {
   const svgBottom = Math.min(m.d * 48.5 + m.f - br.top + board.scrollTop, board.scrollTop + board.clientHeight);
   if (f.edge) { const pyc = m.d * f.y + m.f - br.top + board.scrollTop; top = pyc > board.scrollTop + board.clientHeight / 2 ? board.scrollTop + 8 : svgBottom - h - 8; }
   else if (top + h > svgBottom) top = m.d * (f.y - f.r) + m.f - br.top + board.scrollTop - h - 6;
-  d.style.left = left + "px";
-  d.style.top = Math.max(board.scrollTop + 2, top) + "px";
+  pcPlace(board, svg, d, f.h, left, top);
 }
 
 function skPt(ev) {
@@ -11957,6 +12078,7 @@ const AP_SCN_TXT = {
   6: "Like Maritime Patrol, with a rain squall in each half. The wind turns one point clockwise every turn instead of rolling. Squalls drift D6+2\" each turn, block sight and slow ships inside to battle speed. Lightning can strike ships in a squall (D10 of 9 or 10: catches fire)."
 };
 const AP_UPDATES = [
+  ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole sea button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
   ["v1.149", "New sea: painted water with shallows, islands with beaches and trees, rocks and harbours. Ships are drawn with hull, deck, guns, sails and a wake that grows with speed. Names sit beside the ship with a bar for the structure left, and a compass shows the wind."],
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["v1.129", "Master Gunner and Lucky Crew: after your shooting dice land, a popup offers to re-roll the misses (Master Gunner) or every die (Lucky Crew), once per game each. The AI uses them too. Lucky Crew on skill tests and boarding actions is not in yet."],
@@ -11970,7 +12092,7 @@ const AP_UPDATES = [
   ["v1.121", "Ships move: wind roll, wind-order activations, speeds, move steps, turning, oars and engines, squadrons, collisions and evading, sandbanks, shores, rocks, leaving and returning to the table. The AI sails its ships. Shooting comes next."],
   ["v1.120", "Armada Play AI opens: pick two fleets, a Map Pack sea, roll off and deploy ship by ship."],
   ["v1.153", "Measure button in the top bar: tap a ship or any spot, then a second one, to see the distance in inches. Ships are measured from the closest edges of their bases"],
-  ["v1.154", "Ship pictures at the sides, as in Epic Warpath: beside the chosen ship, in the deployment list, in a new list of both fleets (tap one to choose it), and left and right of the dice with the attacker on the left and its target on the right"]
+  ["v1.156", "Ship pictures at the sides, as in Epic Warpath: beside the chosen ship, in the deployment list, in a new list of both fleets (tap one to choose it), and left and right of the dice with the attacker on the left and its target on the right"]
 ];
 const AP_PLANNED = ["Lucky Crew re-rolls for skill tests and boarding actions (shooting works)", "Magic, once the spell cards are in the app"];
 const AP = {rq: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, side: false};
@@ -12346,9 +12468,9 @@ function apApplyView() {
     svg.setAttribute("viewBox", pcVB(AP, AP_W, AP_H));
     svg.style.setProperty("--lz", pcLz(svg, .8, 13, AP_W));
     document.querySelectorAll("#ap .sk-float").forEach(x => x.remove());
-    apFloat();
     const r = document.querySelector("#ap .sk-vreset");
     if (r) r.hidden = !AP.view;
+    apFloat();
   });
 }
 function apZoomAt(cx, cy, f) { if (pcZoomAt(AP, document.getElementById("apSvg"), AP_W, AP_H, cx, cy, f)) apApplyView(); }
@@ -12539,7 +12661,7 @@ function apSvg() {
   out.push(apPreviewSvg());
   if (pl && pl.x != null) out.push(pcTag(pl.x, pl.y - apLen(apUnit(pl.id)) / 2 - .6, esc(apUnit(pl.id).lbl), "fire"));
   out.push(`<rect x="0" y="0" width="${AP_W}" height="${AP_H}" class="ap-frame"/>`, apLabels(boxes, K));
-  return `<svg id="apSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(AP, AP_W, AP_H)}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${out.join("")}</svg>`;
+  return `<svg id="apSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(AP, AP_W, AP_H)}" preserveAspectRatio="${pcPar()}" xmlns="http://www.w3.org/2000/svg">${out.join("")}</svg>`;
 }
 
 function apFloatSpec() {
@@ -12620,8 +12742,7 @@ function apFloat() {
   const left = Math.max(4, Math.min(px - w / 2, board.clientWidth - w - 4));
   let top = py + 6;
   if (top + h > board.clientHeight - 4) top = m.d * (f.y - f.r) + m.f - br.top - h - 6;
-  d.style.left = left + "px";
-  d.style.top = Math.max(2, top) + "px";
+  pcPlace(board, svg, d, f.h, left, top);
 }
 
 function apArcTxt(b) {
@@ -12665,7 +12786,7 @@ function apLeftFit() {
   const body = document.querySelector("#ap .sk-game .sk-body");
   if (!body) return;
   const W = body.clientWidth, H = body.clientHeight, small = H < 520;
-  const L = Math.round(Math.max(small ? 170 : 240, Math.min(small ? 300 : 440, W - H * (AP_W + 1) / (AP_H + 1))));
+  const L = Math.round(Math.max(small ? 170 : 240, Math.min(small ? 300 : 440, pcRoom(W, H * (AP_W + 1) / (AP_H + 1)))));
   body.style.setProperty("--skl", L + "px");
 }
 
@@ -12734,9 +12855,9 @@ function apRender() {
   const g = AP.g, keep = [".sk-lb1", ".sk-lb2"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-ap="close">⏏ Exit to builder</button></div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚓ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${[2, 3, 4, 7, 9].includes(g.scn) ? "VP" : g.scn === 10 ? "captured" : g.scn === 8 ? "loot" : g.scn === 5 ? "won" : "pts"}</span>${g.wind != null ? `<span class="sk-tvp">🌬 Wind from the ${AP_WIND[g.wind]}</span>` : ""}<span class="sk-tsp"></span>${pcMeasBtn(AP)}<button class="tbtn${AP.menu ? " on" : ""}" data-ap="menu" aria-haspopup="menu" aria-expanded="${AP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(AP_SCN[g.scn || 1])}${g.fw ? " · Full Wind" : ""}</span><span class="sk-bphase">${esc(apBarPhase())}</span><span class="sk-bturn${g.phase === "deploy" ? ` s${g.depSide ? 1 : 0}` : g.act && apUnit(g.act.id) ? ` s${apUnit(g.act.id).side}` : ""}">${esc(apTurnTxt())}</span><span class="sk-tsp"></span></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(AP_SCN[g.scn || 1])}${g.fw ? " · Full Wind" : ""}</span><span class="sk-bphase">${esc(apBarPhase())}</span><span class="sk-bturn${g.phase === "deploy" ? ` s${g.depSide ? 1 : 0}` : g.act && apUnit(g.act.id) ? ` s${apUnit(g.act.id).side}` : ""}">${esc(apTurnTxt())}</span><span class="sk-tsp"></span><button class="tbtn sk-vreset" data-ap="vreset" ${AP.view ? "" : "hidden"} title="Show the whole sea">⟲ Whole sea</button></div>` : "";
   const menu = g && AP.menu ? apMenuHtml() : "";
-  el.innerHTML = `<input type="file" id="apFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${apLeftHtml()}<div class="sk-board">${apSvg()}${apRose(g)}<button class="tbtn sk-vreset" data-ap="vreset" ${AP.view ? "" : "hidden"} title="Show the whole sea">⟲ Whole sea</button></div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${apSetupHtml()}</div></div>`) + rot;
+  el.innerHTML = `<input type="file" id="apFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${apLeftHtml()}<div class="sk-board">${apSvg()}${apRose(g)}</div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${apSetupHtml()}</div></div>`) + rot;
   const svg = el.querySelector("#apSvg");
   apLeftFit();
   [".sk-lb1", ".sk-lb2"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i]) e.scrollTop = keep[i]; });
@@ -15594,7 +15715,8 @@ const KP_UPDATES = [
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["v1.150", "New battlefield: painted grass, hills, woods, wheat fields, tiled houses, walls and hedges. Units show their soldiers from above, with spears, pikes, bows, horses and chariots. Each unit has an upright name with its damage beside it, and the turn's phases show along the bottom."],
   ["v1.153", "Measure button in the top bar: tap a unit or any spot, then a second one, to see the distance in inches. Units are measured from their closest edges, and the distance from the first unit's leader point (used for shooting) is shown too"],
-  ["v1.154", "Unit pictures at the sides, as in Epic Warpath: in the list of units to place, in both army lists, and left and right of the dice with the attacker on the left and its target on the right"]
+  ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole table button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
+  ["v1.156", "Unit pictures at the sides, as in Epic Warpath: in the list of units to place, in both army lists, and left and right of the dice with the attacker on the left and its target on the right"]
 ];
 const KP_PLANNED = [];
 const KP = {rq: [], notes: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, place: null};
@@ -16091,9 +16213,9 @@ function kpApplyView() {
     svg.setAttribute("viewBox", pcVB(KP, KP.g.W, KP.g.H));
     svg.style.setProperty("--lz", pcLz(svg, .82, 13, KP.g.W));
     document.querySelectorAll("#kp .sk-float").forEach(x => x.remove());
-    kpFloat();
     const r = document.querySelector("#kp .sk-vreset");
     if (r) r.hidden = !KP.view;
+    kpFloat();
   });
 }
 function kpZoomAt(cx, cy, f) { if (pcZoomAt(KP, document.getElementById("kpSvg"), KP.g.W, KP.g.H, cx, cy, f)) kpApplyView(); }
@@ -16342,7 +16464,7 @@ function kpSvg() {
   const pl = KP.place;
   if (pl && pl.x != null) o.push(kpUnitSvg(kpUnit(pl.id), pl.x, pl.y, pl.a, "ghost" + (pl.why ? " bad" : "")), pcTag(pl.x, pl.y - kpRad(kpUnit(pl.id)) - .5, `${esc(kpUnit(pl.id).lbl)} ${esc(kpUnit(pl.id).nm)}`, "fire"));
   o.push(`<rect width="${W}" height="${H}" class="kp-frame"/>`, kpLabels(K));
-  return `<svg id="kpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(KP, W, H)}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${o.join("")}</svg>`;
+  return `<svg id="kpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(KP, W, H)}" preserveAspectRatio="${pcPar()}" xmlns="http://www.w3.org/2000/svg">${o.join("")}</svg>`;
 }
 
 const kpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-kp="${k}"${d || ""}>${t}</button>`;
@@ -16419,7 +16541,7 @@ function kpFloat() {
   if (!board || !svg || KP.meas) return;
   const f = kpFloatSpec(), m = svg.getScreenCTM();
   if (!f || !m) return;
-  if (f.dock) { const e = document.createElement("div"); e.className = "sk-float kp-dock"; e.innerHTML = f.h; board.appendChild(e); return; }
+  if (f.dock) { const e = document.createElement("div"); e.className = "sk-float kp-dock"; e.innerHTML = f.h; board.appendChild(e); pcPlace(board, svg, e, f.h); return; }
   const br = board.getBoundingClientRect(), d = document.createElement("div");
   d.className = "sk-float";
   d.innerHTML = f.h;
@@ -16427,8 +16549,7 @@ function kpFloat() {
   const w = d.offsetWidth, h = d.offsetHeight, px = m.a * f.x + m.e - br.left;
   let top = m.d * (f.y + f.r) + m.f - br.top + 6;
   if (top + h > board.clientHeight - 4) top = m.d * (f.y - f.r) + m.f - br.top - h - 6;
-  d.style.left = Math.max(4, Math.min(px - w / 2, board.clientWidth - w - 4)) + "px";
-  d.style.top = Math.max(2, Math.min(top, board.clientHeight - h - 4)) + "px";
+  pcPlace(board, svg, d, f.h, px - w / 2, top);
 }
 
 function kpCardHtml(u) {
@@ -16464,7 +16585,7 @@ function kpLeftFit() {
   const b = document.querySelector("#kp .sk-game .sk-body");
   if (!b) return;
   const W = b.clientWidth, H = b.clientHeight, small = H < 520, g = KP.g;
-  b.style.setProperty("--skl", Math.round(Math.max(small ? 170 : 240, Math.min(small ? 260 : 380, W - H * (g.W + 1) / (g.H + 1)))) + "px");
+  b.style.setProperty("--skl", Math.round(Math.max(small ? 170 : 240, Math.min(small ? 260 : 380, pcRoom(W, H * (g.W + 1) / (g.H + 1))))) + "px");
 }
 function kpMenuHtml() {
   const fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-kp="${k}">${t}</button>`;
@@ -16581,8 +16702,8 @@ function kpRender() {
   const g = KP.g, keep = [".sk-lb1", ".sk-lb2"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${kpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${kpVpUnit()}</span><span class="sk-tsp"></span>${pcMeasBtn(KP)}<button class="tbtn${KP.menu ? " on" : ""}" data-kp="menu" aria-haspopup="menu" aria-expanded="${KP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(KP_SCN[g.scn])}</span>${["move", "shoot", "melee"].includes(g.phase) ? pcTrack([["move", "Move"], ["shoot", "Shoot"], ["melee", "Melee"]], g.phase) : `<span class="sk-bphase">${KP_PH[g.phase] || ""}</span>`}<span class="sk-bturn s${g.side}">${kpTurnTxt()}</span><span class="sk-tsp"></span></div>` : "";
-  el.innerHTML = `<input type="file" id="kpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${kpLeftHtml()}<div class="sk-board">${kpSvg()}${kpNotesHtml()}<button class="tbtn sk-vreset" data-kp="vreset" ${KP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div></div>${bot}${KP.menu ? kpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${kpSetupHtml()}</div></div>`) + rot;
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(KP_SCN[g.scn])}</span>${["move", "shoot", "melee"].includes(g.phase) ? pcTrack([["move", "Move"], ["shoot", "Shoot"], ["melee", "Melee"]], g.phase) : `<span class="sk-bphase">${KP_PH[g.phase] || ""}</span>`}<span class="sk-bturn s${g.side}">${kpTurnTxt()}</span><span class="sk-tsp"></span><button class="tbtn sk-vreset" data-kp="vreset" ${KP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
+  el.innerHTML = `<input type="file" id="kpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${kpLeftHtml()}<div class="sk-board">${kpSvg()}${kpNotesHtml()}</div></div>${bot}${KP.menu ? kpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${kpSetupHtml()}</div></div>`) + rot;
   kpLeftFit();
   [".sk-lb1", ".sk-lb2"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i]) e.scrollTop = keep[i]; });
   const svg = el.querySelector("#kpSvg");
@@ -17622,7 +17743,8 @@ const FP_UPDATES = [
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["v1.151", "New arena look: sharper ground with paths and scorch marks, a metal frame with lit edges, lights on the towers and larger level names. Model names sit on blue or red plates that stay readable on a phone, and shots show tracers and impacts."],
   ["v1.153", "Measure button in the top bar: tap two cubes or models to see the Range between them in cubes, counted as the rulebook does, with height"],
-  ["v1.154", "Model pictures at the sides, as in Epic Warpath: in both Fireteam lists, and left and right of the dice with the attacker on the left and its target on the right"]
+  ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole arena button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
+  ["v1.156", "Model pictures at the sides, as in Epic Warpath: in both Fireteam lists, and left and right of the dice with the attacker on the left and its target on the right"]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -19498,7 +19620,7 @@ function fpSvg() {
   const K = pcLz(document.getElementById("fpSvg"), 0.82, 14.5, W);
   o.push(fpLabels(K));
   if (FP.drag && FP.drag.pv) o.push(`<circle cx="${fpF(FP.drag.pv.x)}" cy="${fpF(FP.drag.pv.y)}" r="1.8" class="fp-ghost"/>`);
-  return `<svg id="fpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(FP, W, W)}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${o.join("")}</svg>`;
+  return `<svg id="fpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(FP, W, W)}" preserveAspectRatio="${pcPar()}" xmlns="http://www.w3.org/2000/svg">${o.join("")}</svg>`;
 }
 const fpDiceTog = (L, sel, k) => L.map((f, i) => `<button class="fp-cd${sel.includes(i) ? " on" : ""}" data-fp="${k}" data-i="${i}" aria-pressed="${sel.includes(i)}" title="${FP_FACE[f][1]}"><b>${FP_FACE[f][0]}</b><small>${FP_FACE[f][1]}</small></button>`).join("");
 function fpFloatSpec() {
@@ -19572,14 +19694,13 @@ function fpFloat() {
   d.className = "sk-float" + (f.dock ? " kp-dock" : "") + (f.col ? " fp-col" : "");
   d.innerHTML = f.h;
   board.appendChild(d);
-  if (f.dock) return;
+  if (f.dock) { pcPlace(board, svg, d, f.h); return; }
   const br = board.getBoundingClientRect(), w = d.offsetWidth, h = d.offsetHeight, px = m.a * f.x + m.e - br.left;
   let top = m.d * (f.y + f.r) + m.f - br.top + 6;
   if (top + h > board.clientHeight - 4) top = m.d * (f.y - f.r) + m.f - br.top - h - 6;
   let left = px - w / 2;
   if (top < 2) { top = Math.max(2, Math.min(m.d * f.y + m.f - br.top - h / 2, board.clientHeight - h - 4)); left = px + m.a * f.r + 6; if (left + w > board.clientWidth - 4) left = px - m.a * f.r - w - 6; }
-  d.style.left = Math.max(4, Math.min(left, board.clientWidth - w - 4)) + "px";
-  d.style.top = Math.max(2, Math.min(top, board.clientHeight - h - 4)) + "px";
+  pcPlace(board, svg, d, f.h, left, top);
 }
 const FP_SRC = {card: ["Published card", ""], part: ["Partly estimated", "bad"], est: ["Estimated", "bad"], own: ["Your numbers", ""]};
 const fpWLine = w => `<p class="kp-sp"><b>${esc(w.n)}</b>${w.est ? " <i class=\"fp-est\">est.</i>" : ""}: ${w.cc ? "CC" : "R" + w.r}, AP ${w.ap || "-"}${w.k ? `, ${esc(w.k)}` : ""}${w.K.uses ? ` (${w.K.uses - w.used} left)` : ""}</p>`;
@@ -19682,8 +19803,8 @@ function fpRender() {
   const g = FP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${fpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${fpVpUnit()}</span><span class="sk-tsp"></span>${pcMeasBtn(FP)}<button class="tbtn${FP.menu ? " on" : ""}" data-fp="menu" aria-haspopup="menu" aria-expanded="${FP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}${g.maxR ? ` of ${g.maxR}` : ""}` : "Setup"} · ${esc(FP_SCN[g.scn])}</span>${FP_PH[g.phase] ? `<span class="sk-bphase">${FP_PH[g.phase]}</span>` : ""}${g.phase === "turn" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI Turn" : "Your Turn"}</span>` : ""}<span class="sk-tsp"></span>${g.round ? fpPool(0) + fpPool(1) : ""}</div>` : "";
-  el.innerHTML = `<input type="file" id="fpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${fpLeftHtml()}<div class="sk-board">${fpSvg()}${fpNotesHtml()}<button class="tbtn sk-vreset" data-fp="vreset" ${FP.view ? "" : "hidden"} title="Show the whole arena">⟲ Whole arena</button></div></div>${bot}${FP.menu ? fpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${fpSetupHtml()}</div></div>`) + rot;
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}${g.maxR ? ` of ${g.maxR}` : ""}` : "Setup"} · ${esc(FP_SCN[g.scn])}</span>${FP_PH[g.phase] ? `<span class="sk-bphase">${FP_PH[g.phase]}</span>` : ""}${g.phase === "turn" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI Turn" : "Your Turn"}</span>` : ""}<span class="sk-tsp"></span>${g.round ? fpPool(0) + fpPool(1) : ""}<button class="tbtn sk-vreset" data-fp="vreset" ${FP.view ? "" : "hidden"} title="Show the whole arena">⟲ Whole arena</button></div>` : "";
+  el.innerHTML = `<input type="file" id="fpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${fpLeftHtml()}<div class="sk-board">${fpSvg()}${fpNotesHtml()}</div></div>${bot}${FP.menu ? fpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${fpSetupHtml()}</div></div>`) + rot;
   fpLeftFit();
   [".sk-lb1", ".sk-lb2", ".sk-panel"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i]) e.scrollTop = keep[i]; });
   const svg = el.querySelector("#fpSvg");
@@ -19698,7 +19819,7 @@ function fpLeftFit() {
   const b = document.querySelector("#fp .sk-game .sk-body");
   if (!b) return;
   const W = b.clientWidth, H = b.clientHeight, small = H < 520;
-  b.style.setProperty("--skl", Math.round(Math.max(small ? 170 : 240, Math.min(small ? 280 : 400, W - H))) + "px");
+  b.style.setProperty("--skl", Math.round(Math.max(small ? 170 : 240, Math.min(small ? 280 : 400, pcRoom(W, H)))) + "px");
 }
 function fpApplyView() {
   if (FP.vRaf) return;
@@ -19709,9 +19830,9 @@ function fpApplyView() {
     svg.setAttribute("viewBox", pcVB(FP, FP_W, FP_W));
     svg.style.setProperty("--lz", pcLz(svg, 0.82, 14.5, FP_W));
     document.querySelectorAll("#fp .sk-float").forEach(x => x.remove());
-    fpFloat();
     const r = document.querySelector("#fp .sk-vreset");
     if (r) r.hidden = !FP.view;
+    fpFloat();
   });
 }
 function fpZoomAt(cx, cy, f) { if (pcZoomAt(FP, document.getElementById("fpSvg"), FP_W, FP_W, cx, cy, f)) fpApplyView(); }
@@ -19989,7 +20110,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.154", shown = false, last = 0;
+  var cur = "1.156", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();

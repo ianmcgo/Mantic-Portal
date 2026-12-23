@@ -783,7 +783,7 @@ function renderGame() {
   $("#wikiLink").textContent = "📚 " + wl[1];
   $("#wikiLink").style.display = g.wiki === false ? "none" : "";
   $("#gameSel").value = game;
-  $("#btnSkirm").style.display = ["ew", "ar", "kh"].includes(game) ? "" : "none";
+  $("#btnSkirm").style.display = ["ew", "ar", "kh", "hf"].includes(game) ? "" : "none";
   $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf && !g.kh);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
   $("#app").classList.toggle("nodice", g.dice === false);

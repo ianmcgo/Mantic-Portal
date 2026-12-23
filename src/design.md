@@ -347,7 +347,7 @@
 - Guesses: Avery Johnson and Sangheili General have no lore in the sources, so their pages are short. Rulebook references link to the Spartan Edition starter set store page (the 2024 book is not sold on its own). Phoenix units are Fireteam Phoenix, the resin show-season set.
 
 ## Play against the AI (v1.47, phase 1 of 3)
-- Files: `src/skirmish.js` and `src/skirmish.css`, injected by `build.py` at `__SKIRMISH_JS__` (just before `load()` in app.html) and `__SKIRMISH_CSS__`. Opened by the header button `#btnSkirm` (⚔ Play AI), shown only when the game is Epic Warpath; on phones it is ordered after Print.
+- Files: `src/skirmish.js` and `src/skirmish.css`, injected by `build.py` at `__SKIRMISH_JS__` (just before `load()` in app.html) and `__SKIRMISH_CSS__`. Opened by the header button `#btnSkirm` (⚔ Play AI), shown only for games listed in renderGame (`["ew", "ar", "kh", "hf"]`); a new Play AI mode must be added there as well as in the button's onclick (Halo was missing from v1.143 to v1.153, so its mode had no way in). Test new modes by pressing the button, not by calling the open function; on phones it is ordered after Print.
 - Everything is prefixed `sk`. State is `SK.g` (saved to localStorage `ewp_skirmish_v1` after every step, resumable from the setup screen). `SK.cache` holds parsed unit data by unit id (`skQ`), rebuilt on load.
 - Setup picks two saved Epic Warpath lists (same list allowed). Command Transports ticked on an HQ become their own unit. Labels are initials (e.g. HWO), numbered when repeated.
 - Scenario is fixed: 72x48 table, deployment 9" deep on the long edges (Deployment 1-2), three Static Objectives on the centre line 12" apart, Scoring 1-2 (3 VP Rounds 1-3, 5 VP from Round 4), 5 rounds plus 5+ for Round 6. Terrain is random but point-mirrored: woods, ruins, craters and solid buildings (H6, impassable).
@@ -1076,7 +1076,19 @@ Ian asked (23 Dec 2026) for a measuring button in every Play AI mode. UI only. I
 - The hint bar sits at the bottom and moves to the top after a tap in the lowest 30% of the board (back after one in the top 30%), so it does not hide what is being measured on phones. It lets taps through except on Done.
 - When the Settings menu is open the first tap goes to the mode, which closes the menu.
 
-## Play AI model pictures (v1.154)
+### Play AI popups on small screens (v1.154)
+
+Ian (23 Dec 2026): the on-map popup hid units on a phone unless he zoomed, and he wants the options and the Whole table button in the bottom bar.
+
+- Every mode's float function computes its default spot, then calls pcPlace (play_core.js), which decides the final place. No left/top means a docked popup.
+- Short screens (pcShort, height 520 or less), in order: 1) pcBar puts it in .sk-bbar if it fits on one line; .b1 hides the round text and .b2 also the phase and turn while it is there. 2) The strip right of the map, as a narrow column (.pc-nar, .pc-tight). 3) The spot on the map that covers the fewest units (pcCover), with a fold button (.pc-min) if units are still covered. PC_FOLD remembers the folded popup by its html, so a new popup always opens.
+- Larger screens keep the popup beside the unit and only move it when it would cover a unit or name.
+- pcPar aligns the map left on short screens and pcRoom narrows the left panel so the strip is at least 130 px, when the panel can keep 190 px.
+- The Whole table/sea/arena button (.sk-vreset) is in the bottom bar on every screen size. The ApplyView functions must set its hidden state before drawing the popup, because it takes room in the bar.
+- The Measure bar uses the strip too (.pc-mbar.side).
+- New unit or target shapes on a map must match PC_SOLID or PC_SOFT, or popups will cover them.
+
+## Play AI model pictures (v1.156)
 
 Ian asked (23 Dec 2026) for model pictures at the sides in every Play AI mode, as Epic Warpath has. UI only.
 

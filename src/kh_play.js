@@ -26,7 +26,8 @@ const KP_UPDATES = [
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["v1.150", "New battlefield: painted grass, hills, woods, wheat fields, tiled houses, walls and hedges. Units show their soldiers from above, with spears, pikes, bows, horses and chariots. Each unit has an upright name with its damage beside it, and the turn's phases show along the bottom."],
   ["v1.153", "Measure button in the top bar: tap a unit or any spot, then a second one, to see the distance in inches. Units are measured from their closest edges, and the distance from the first unit's leader point (used for shooting) is shown too"],
-  ["v1.154", "Unit pictures at the sides, as in Epic Warpath: in the list of units to place, in both army lists, and left and right of the dice with the attacker on the left and its target on the right"]
+  ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole table button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
+  ["v1.156", "Unit pictures at the sides, as in Epic Warpath: in the list of units to place, in both army lists, and left and right of the dice with the attacker on the left and its target on the right"]
 ];
 const KP_PLANNED = [];
 const KP = {rq: [], notes: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, place: null};
@@ -523,9 +524,9 @@ function kpApplyView() {
     svg.setAttribute("viewBox", pcVB(KP, KP.g.W, KP.g.H));
     svg.style.setProperty("--lz", pcLz(svg, .82, 13, KP.g.W));
     document.querySelectorAll("#kp .sk-float").forEach(x => x.remove());
-    kpFloat();
     const r = document.querySelector("#kp .sk-vreset");
     if (r) r.hidden = !KP.view;
+    kpFloat();
   });
 }
 function kpZoomAt(cx, cy, f) { if (pcZoomAt(KP, document.getElementById("kpSvg"), KP.g.W, KP.g.H, cx, cy, f)) kpApplyView(); }
@@ -774,7 +775,7 @@ function kpSvg() {
   const pl = KP.place;
   if (pl && pl.x != null) o.push(kpUnitSvg(kpUnit(pl.id), pl.x, pl.y, pl.a, "ghost" + (pl.why ? " bad" : "")), pcTag(pl.x, pl.y - kpRad(kpUnit(pl.id)) - .5, `${esc(kpUnit(pl.id).lbl)} ${esc(kpUnit(pl.id).nm)}`, "fire"));
   o.push(`<rect width="${W}" height="${H}" class="kp-frame"/>`, kpLabels(K));
-  return `<svg id="kpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(KP, W, H)}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${o.join("")}</svg>`;
+  return `<svg id="kpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(KP, W, H)}" preserveAspectRatio="${pcPar()}" xmlns="http://www.w3.org/2000/svg">${o.join("")}</svg>`;
 }
 
 const kpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-kp="${k}"${d || ""}>${t}</button>`;
@@ -851,7 +852,7 @@ function kpFloat() {
   if (!board || !svg || KP.meas) return;
   const f = kpFloatSpec(), m = svg.getScreenCTM();
   if (!f || !m) return;
-  if (f.dock) { const e = document.createElement("div"); e.className = "sk-float kp-dock"; e.innerHTML = f.h; board.appendChild(e); return; }
+  if (f.dock) { const e = document.createElement("div"); e.className = "sk-float kp-dock"; e.innerHTML = f.h; board.appendChild(e); pcPlace(board, svg, e, f.h); return; }
   const br = board.getBoundingClientRect(), d = document.createElement("div");
   d.className = "sk-float";
   d.innerHTML = f.h;
@@ -859,8 +860,7 @@ function kpFloat() {
   const w = d.offsetWidth, h = d.offsetHeight, px = m.a * f.x + m.e - br.left;
   let top = m.d * (f.y + f.r) + m.f - br.top + 6;
   if (top + h > board.clientHeight - 4) top = m.d * (f.y - f.r) + m.f - br.top - h - 6;
-  d.style.left = Math.max(4, Math.min(px - w / 2, board.clientWidth - w - 4)) + "px";
-  d.style.top = Math.max(2, Math.min(top, board.clientHeight - h - 4)) + "px";
+  pcPlace(board, svg, d, f.h, px - w / 2, top);
 }
 
 function kpCardHtml(u) {
@@ -896,7 +896,7 @@ function kpLeftFit() {
   const b = document.querySelector("#kp .sk-game .sk-body");
   if (!b) return;
   const W = b.clientWidth, H = b.clientHeight, small = H < 520, g = KP.g;
-  b.style.setProperty("--skl", Math.round(Math.max(small ? 170 : 240, Math.min(small ? 260 : 380, W - H * (g.W + 1) / (g.H + 1)))) + "px");
+  b.style.setProperty("--skl", Math.round(Math.max(small ? 170 : 240, Math.min(small ? 260 : 380, pcRoom(W, H * (g.W + 1) / (g.H + 1))))) + "px");
 }
 function kpMenuHtml() {
   const fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-kp="${k}">${t}</button>`;
@@ -1013,8 +1013,8 @@ function kpRender() {
   const g = KP.g, keep = [".sk-lb1", ".sk-lb2"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${kpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${kpVpUnit()}</span><span class="sk-tsp"></span>${pcMeasBtn(KP)}<button class="tbtn${KP.menu ? " on" : ""}" data-kp="menu" aria-haspopup="menu" aria-expanded="${KP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(KP_SCN[g.scn])}</span>${["move", "shoot", "melee"].includes(g.phase) ? pcTrack([["move", "Move"], ["shoot", "Shoot"], ["melee", "Melee"]], g.phase) : `<span class="sk-bphase">${KP_PH[g.phase] || ""}</span>`}<span class="sk-bturn s${g.side}">${kpTurnTxt()}</span><span class="sk-tsp"></span></div>` : "";
-  el.innerHTML = `<input type="file" id="kpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${kpLeftHtml()}<div class="sk-board">${kpSvg()}${kpNotesHtml()}<button class="tbtn sk-vreset" data-kp="vreset" ${KP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div></div>${bot}${KP.menu ? kpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${kpSetupHtml()}</div></div>`) + rot;
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(KP_SCN[g.scn])}</span>${["move", "shoot", "melee"].includes(g.phase) ? pcTrack([["move", "Move"], ["shoot", "Shoot"], ["melee", "Melee"]], g.phase) : `<span class="sk-bphase">${KP_PH[g.phase] || ""}</span>`}<span class="sk-bturn s${g.side}">${kpTurnTxt()}</span><span class="sk-tsp"></span><button class="tbtn sk-vreset" data-kp="vreset" ${KP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
+  el.innerHTML = `<input type="file" id="kpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${kpLeftHtml()}<div class="sk-board">${kpSvg()}${kpNotesHtml()}</div></div>${bot}${KP.menu ? kpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${kpSetupHtml()}</div></div>`) + rot;
   kpLeftFit();
   [".sk-lb1", ".sk-lb2"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i]) e.scrollTop = keep[i]; });
   const svg = el.querySelector("#kpSvg");
