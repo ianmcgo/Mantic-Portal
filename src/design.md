@@ -1168,6 +1168,16 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - src/kow_builder.js/.css: k4Profile(list, unit) = effective stats, k4Unlock/k4Battalions = Battalion check. Printing uses khPrintShell from kh_builder.js, shared with Historical.
 - Guesses: the 21 army names; only the sample units have stats; which sizes are Core or Auxiliary where the book does not say; Butcher Fleshripper counts as Commander; Riverguard and Dambuster photos matched by eye; Thuul and Naiad Ensnarers typed as Infantry; artefacts are not limited to one per army. Mantic says the Arrogance book will replace the Battalion rules; the Summary tab says so.
 
+### Siege (Beta) and dice roller (v1.166)
+- src/kow_siege.py: the Siege (Beta) chapter from Mantic's Siege Rules (Beta) PDF, plus FORTS (name, Ht, De, Ne, note), which build.py also puts in K4.forts for the dice roller. src/kow_siege_img.py <pdf> takes the 4 paintings out of the PDF without the watermark.
+- The Beta contradicts itself on Siege Artillery (75 or 80 points) and gives no points for Wall Trap; the chapter says so. Siege units are not in the army builder.
+- src/kow_dice.js, prefix k4d, injected at __K4_DICE_JS__ after kh_dice.js. It reuses khdRollPool, khdAtt, KHD_MAX3D and the Armada helpers (arDie, arRollExpr, arD3, arPl, arSg, AR_ICO, ar-* styles), so keep those working. State ewp_k4_dice_v1, log ewp_k4_dice_log_v1.
+- Order of maths: Devastated halves the unit's Attacks, Rampage is added, flank or rear multiplies, then half the dice if more than 6 is needed. Whether Rampage is halved too is a guess (it is not).
+- k4dNerveRes(a, b, {dmg, ne, af}, add) is the Nerve table; Play AI should reuse it.
+- K4D_SIEGE lists the siege rolls; add a row to add one.
+- Guesses: Elite, Blast, Brutal, Ensnare and Stealthy work as in Historical, because the starter rules do not explain them. Shattering is not applied.
+- Checked by simulation: 10 attack set-ups and 6 Nerve cases match the worked-out odds.
+
 ## Kings of War: Champions (v1.164 on)
 - Game id "kc", prefix kc, title word "Company Builder". Saved lists: ewp_kc_lists_v1 / ewp_kc_current_v1. No dice roller: the cards do not say how hits, damage and Nerve are rolled. Set `dice` in GAMES and add one when Ian uploads the rules.
 - Sources: Ian's unit card PDFs v1.1 (MGKWA114 The Bloody Cardinal, MGKWB114 Sallustis). "No points, no list building, fixed box" comes from Mantic's articles "What Is Kings of War: Champions?" and "Get Started Now!". Rule texts are short rewrites, every number kept; the Card button shows the printed wording.

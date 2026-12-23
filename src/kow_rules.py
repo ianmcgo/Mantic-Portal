@@ -1,9 +1,17 @@
+from kow_siege import FORTS, siege
+
+
 def s(t, p, l, *h):
     return {"m": "", "t": t, "p": "P" + str(p) if p else "", "l": l, "h": "".join(h)}
 
 
+def cell(tag, x):
+    x = str(x)
+    return "<" + tag + (' class="nw"' if len(x) <= 5 else "") + ">" + x + "</" + tag + ">"
+
+
 def tbl(head, rows):
-    return '<table class="kow-t"><tr>' + "".join("<th>" + x + "</th>" for x in head) + "</tr>" + "".join("<tr>" + "".join("<td>" + str(c) + "</td>" for c in r) + "</tr>" for r in rows) + "</table>"
+    return '<table class="kow-t"><tr>' + "".join(cell("th", x) for x in head) + "</tr>" + "".join("<tr>" + "".join(cell("td", c) for c in r) + "</tr>" for r in rows) + "</table>"
 
 
 def ul(*items):
@@ -246,6 +254,7 @@ def kow_rules():
         {"t": "Magic", "s": MAGIC},
         {"t": "Army Building", "s": ARMY},
         {"t": "Playing a Game", "s": GAME},
+        {"t": "Siege (Beta)", "s": siege(s, p, ul, ol, tbl, pic)},
         {"t": "FAQ and Errata v1.2", "s": BASEFAQ}]}
 
 

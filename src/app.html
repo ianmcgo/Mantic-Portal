@@ -776,7 +776,7 @@ const GAMES = {
   dz: {name: "Deadzone", ready: false, rules: true, teams: true},
   ar: {name: "Armada", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
   hf: {name: "Halo: Flashpoint", owner: "Mantic Games and Microsoft", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
-  k4: {name: "Kings of War", ready: false, rules: true, k4: true, dice: false, wiki: ["pannithor.html", "Pannithor"]},
+  k4: {name: "Kings of War", ready: false, rules: true, k4: true, wiki: ["pannithor.html", "Pannithor"]},
   kc: {name: "Kings of War: Champions", ready: false, rules: true, kc: true, dice: false, wiki: ["pannithor.html", "Pannithor"], kind: "Company Builder"},
   kh: {name: "Kings of War: Historical", ready: false, rules: true, wiki: false, kh: true}
 };
@@ -3486,7 +3486,7 @@ function rollRecon() {
 }
 
 let dlog = [], dlogFor = null;
-const logKey = () => game === "dz" ? "ewp_dz_dice_log_v1" : game === "ar" ? "ewp_ar_dice_log_v1" : game === "kh" ? "ewp_kh_dice_log_v1" : game === "hf" ? "ewp_hf_dice_log_v1" : "ewp_dice_log_v1";
+const logKey = () => game === "dz" ? "ewp_dz_dice_log_v1" : game === "ar" ? "ewp_ar_dice_log_v1" : game === "k4" ? "ewp_k4_dice_log_v1" : game === "kh" ? "ewp_kh_dice_log_v1" : game === "hf" ? "ewp_hf_dice_log_v1" : "ewp_dice_log_v1";
 function loadLog() { if (dlogFor === game) return; dlogFor = game; try { dlog = JSON.parse(store(true, logKey()) || "[]"); } catch (e) { dlog = []; } }
 loadLog();
 const saveLog = () => store(false, logKey(), JSON.stringify(dlog.slice(0, 60)));
@@ -3586,6 +3586,7 @@ function rollAgain(kind, arg) {
   if (kind === "sk") { if (arg && arg.again) arg.again(); return; }
   if (kind === "ar") { if (ard.lastRoll) arDo(ard.lastRoll); return; }
   if (kind === "kh") { if (khd.last) khdDo(khd.last); return; }
+  if (kind === "k4") { if (k4d.last) k4dDo(k4d.last); return; }
   if (kind === "ew") { if (ewd.last && ewd.spec && ewd.spec.again) ewdDo(ewd.last); return; }
   doRoll(kind === "refail" || kind === "re1" ? "d8" : kind === "cmdOne" ? "cmd" : kind === "dzre" ? "dzcmd" : kind);
 }
@@ -3664,6 +3665,7 @@ function renderDice() {
   if (game === "dz") { renderDzDice(); return; }
   if (game === "ar") { renderArDice(); return; }
   if (game === "kh") { renderKhDice(); return; }
+  if (game === "k4") { renderK4Dice(); return; }
   if (game === "ew" && renderEwDice()) return;
   if (game === "hf") { renderHfDice(); return; }
   const back = t => `<div class="dsec dback"><button class="ibtn" data-view="menu">‹ Back</button><h3 style="margin:0">${t}</h3></div>`;
@@ -3717,6 +3719,7 @@ $("#diceBody").addEventListener("click", e => {
   if (ro) { e.preventDefault(); const ci = RCH.findIndex(c => c.t.toLowerCase() === ro.dataset.openrules); openRules(ci); return; }
   if (game === "ar" && arDiceClick(e)) return;
   if (game === "kh" && khDiceClick(e)) return;
+  if (game === "k4" && k4DiceClick(e)) return;
   if (game === "ew" && ewDiceClick(e)) return;
   if (game === "hf" && hfDiceClick(e)) return;
   const b = e.target.closest("button,[data-lcr],.lscn");
@@ -3745,6 +3748,7 @@ $("#diceBody").addEventListener("click", e => {
 $("#diceBody").addEventListener("change", e => {
   if (game === "ar" && arDiceChange(e)) return;
   if (game === "kh" && khDiceChange(e)) return;
+  if (game === "k4" && k4DiceChange(e)) return;
   if (game === "ew" && ewDiceChange(e)) return;
   if (game === "hf" && hfDiceChange(e)) return;
   if (e.target.id === "dExplode") dice.explode = e.target.checked;
@@ -4455,6 +4459,7 @@ function rollSpecs(kind, arg) {
   if (kind === "sk") return arg.build();
   if (kind === "ar") return ard.spec;
   if (kind === "kh") return khd.spec;
+  if (kind === "k4") return k4d.spec;
   if (kind === "ew") return ewdRollSpec();
   const d8face = v => R3.geo.d8vals.indexOf(v);
   if (kind === "d8" || kind === "refail") {
@@ -4580,7 +4585,7 @@ const RULESETS = {
   dz: {rules: __DZRULES__, ext: false, ref: false, intro: "Deadzone rules, summarised with page references. Work in progress: more chapters are added as the rulebook is transcribed."},
   ff: {rules: __FFRULES__, ext: false, ref: false, intro: "Firefight rules, summarised with page references. Work in progress: only the Missions pages are in so far."},
   hf: {rules: __HFRULES__, ext: false, ref: false, intro: "Halo: Flashpoint 2024 rulebook (first edition), rewritten in short form with page references. Every number and table is kept. Mantic's 1.5 update (September 2026) is not included. The last three chapters cover tournament play and map making, from Mantic's Organised Play Season 1 kit and Map Generator guide."},
-  k4: {rules: __K4RULES__, ext: false, ref: false, intro: "Kings of War 4th edition starter rules, rewritten in short form with page references and the pictures of the mini rulebook. FAQ and Errata v1.2 (December 2026) is worked in."},
+  k4: {rules: __K4RULES__, ext: false, ref: false, intro: "Kings of War 4th edition starter rules, rewritten in short form with page references and the pictures of the mini rulebook. FAQ and Errata v1.2 (December 2026) is worked in, and the Siege Rules (Beta) have their own chapter."},
   kc: {rules: __KCRULES__, ext: false, ref: false, intro: "The full rules are coming. For now this holds what the unit cards explain, in short form."},
   kh: {rules: __KHRULES__, ext: false, ref: false, intro: "Kings of War: Historical, rewritten in short form with page references. Every number and table is kept, with all eight scenarios, the Veteran Abilities and the spell list."},
   ar: {rules: __ARRULES__, ext: false, ref: false, intro: "Armada rulebook rewritten in short form with page references, all ten scenarios with their set-up maps, the Seas Aflame supplement (fliers, coastal defences, new upgrades, ten more scenarios and campaigns, marked SA), a Keywords glossary, and the 18 Map Pack layouts redrawn."}
@@ -4695,6 +4700,7 @@ const AR_MAPS = __ARMAPS__;
 __ARMADA_PLAY_JS__
 __AR_DICE_JS__
 __KH_DICE_JS__
+__K4_DICE_JS__
 __EW_DICE_JS__
 __KH_PLAY_JS__
 __HF_PLAY_JS__
