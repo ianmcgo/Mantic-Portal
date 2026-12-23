@@ -1,7 +1,9 @@
 import base64, html, json, os
 
 from armada_build_shapes import KEY, shape
+from armada_faq import faq_chapter
 from armada_solo import solo_chapter
+from armada_tourn import add_roster, tourn_chapter
 
 
 def map_svg(fs, label):
@@ -83,6 +85,9 @@ def keyword_chapter(r, base_dir):
 def armada_rules(base_dir):
     r = json.load(open(os.path.join(base_dir, 'armada_rules.json'), encoding='utf-8'))
     embed_scen(r, base_dir)
+    add_roster(r['c'])
+    r['c'].append(faq_chapter())
+    r['c'].append(tourn_chapter(r['c']))
     r['c'].append(keyword_chapter(r, base_dir))
     maps = json.load(open(os.path.join(base_dir, 'armada_maps.json'), encoding='utf-8'))
     r['c'].append(map_chapter(maps, r['scen']))

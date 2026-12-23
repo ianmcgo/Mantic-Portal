@@ -1924,7 +1924,7 @@ function arListCards(fid) {
 
 function arHome() {
   return `<h2>Armada fleet builder</h2>
-    <div class="dz-actions"><button class="dz-btn primary" data-arnew>New fleet</button> <button class="dz-btn" data-openrules="building a fleet">📖 Fleet rules</button> <a class="dz-btn" href="pannithor.html">📚 Pannithor wiki</a></div>
+    <div class="dz-actions"><button class="dz-btn primary" data-arnew>New fleet</button> <button class="dz-btn" data-openrules="building a fleet">📖 Fleet rules</button> <button class="dz-btn" data-openrules="tournament play">🏆 Tournament Play</button> <a class="dz-btn" href="pannithor.html">📚 Pannithor wiki</a></div>
     <p class="dz-note">Choose a faction to build a fleet. Factions marked "No ships yet" are waiting on ship data.</p>
     <h3 class="dz-h3">Factions</h3>
     <div class="dz-grid">${AR_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${arFacColor(f.id)}" data-arfac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${arCat(f.id).length ? `${arCat(f.id).filter(b => !/Fortification|Generic/.test(b.type)).length} ${f.id === "sea-monsters" ? "monsters" : "ships and fliers"}` : "No ships yet"} · ${arListsOf(f.id).length} fleets</span></button>`).join("")}</div>
@@ -2059,7 +2059,7 @@ function arSummaryHtml(l) {
     ${arMonsters(l) ? `<p class="dz-note" style="margin-top:10px">${esc(AR_SM_NOTE)}</p>` : `<p class="dz-note" style="margin-top:10px">Support / flier / fort slots used: ${arSlotUse(l)} of ${mbs * 2} · Minimum units: ${Math.floor(arLimitOf(l) / 50)}</p>`}
     <div class="side-sec"><h3>Fleet check</h3>${iss.length ? iss.map(t => `<p class="dz-note dz-over">${esc(t)}</p>`).join("") : `<p class="dz-note">No problems found.</p>`}</div>
     <div class="side-sec"><h3>Game size</h3><p class="dz-note">Small games are 100 to 150 points a side, normal games 200 to 250, and large games 500 or more.</p></div>
-    <div class="side-sec"><h3>Rules</h3><button class="tbtn" data-openrules="building a fleet">📖 Building a Fleet</button> <button class="tbtn" data-openrules="map pack">🗺 Map Pack</button> <button class="tbtn" data-openrules="solo play">🧭 Solo Play</button></div>`;
+    <div class="side-sec"><h3>Rules</h3><button class="tbtn" data-openrules="building a fleet">📖 Building a Fleet</button> <button class="tbtn" data-openrules="map pack">🗺 Map Pack</button> <button class="tbtn" data-openrules="solo play">🧭 Solo Play</button> <button class="tbtn" data-openrules="tournament play">🏆 Tournament Play</button> <button class="tbtn" data-openrules="faq and errata">❓ FAQ</button></div>`;
 }
 
 function arBarHtml(l) {
@@ -2168,6 +2168,34 @@ function arPrint(l) {
   ${rows}
   <div class="foot">Weapon dice: H Heavy, L Light, C Close, IDW Indirect · Armada Fleet Builder · Created by Ian McGonigal · Rules © Mantic Games</div>
   </body></html>`);
+  w.document.close();
+  setTimeout(() => { w.focus(); w.print(); }, 300);
+}
+function arRosterPrint(k) {
+  const w = window.open("", "_blank");
+  if (!w) { toast("Allow pop-ups to print the roster"); return; }
+  const td = n => "<td></td>".repeat(n), rows = (n, c) => ("<tr>" + td(c) + "</tr>").repeat(n);
+  const grand = `<table class="nm"><tr><th>Grand Fleet name</th><td></td><th>Admiral</th><td></td></tr></table>
+  <h2>Ships and fliers</h2><table><tr><th rowspan="2" style="width:17%">Type</th><th rowspan="2" style="width:7%">Cost</th><th rowspan="2" style="width:20%">Name</th><th rowspan="2" style="width:7%">CEXP</th><th colspan="3">Crew level</th><th colspan="4">Damage</th></tr><tr><th>Inexp.</th><th>Regular</th><th>Veteran</th><th>Fit</th><th>Light</th><th>Heavy</th><th>Cat.</th></tr>${rows(14, 11)}</table>
+  <table class="tot"><tr><th>Starting total cost of ships</th><td></td></tr><tr><th>Fleet Status<small>1 point for each XL, L or M ship with a regular crew, 2 for each with a veteran crew</small></th><td></td></tr></table>
+  <h2>Spellcasters</h2><table><tr><th style="width:30%">Tier</th><th>Name</th><th style="width:15%">Cost</th></tr>${rows(2, 3)}</table><table class="tot"><tr><th>Starting total cost of spellcasters</th><td></td></tr></table>
+  <h2>Ship and magical upgrades</h2><table><tr><th style="width:36%">Type</th><th>Standard or magical</th><th>Cost (each)</th><th>Quantity held</th><th style="width:15%">Total cost</th></tr>${rows(9, 5)}</table>
+  <table class="tot"><tr><th>Starting total cost of upgrades</th><td></td></tr><tr><th>Starting total cost of Grand Fleet</th><td></td></tr><tr><th>Campaign Gold</th><td></td></tr></table>`;
+  const battle = `<table class="nm"><tr><th>Battle Fleet name</th><td></td><th>Admiral</th><td></td></tr></table>
+  <h2>Ships and fliers</h2><table class="tall"><tr><th rowspan="2" style="width:20%">Type</th><th rowspan="2" style="width:7%">Cost</th><th rowspan="2" style="width:18%">Name</th><th colspan="2">Upgrades</th><th rowspan="2" style="width:9%">Crew level</th><th rowspan="2" style="width:10%">Damage</th><th rowspan="2" style="width:8%">Cost</th></tr><tr><th>Type</th><th style="width:7%">Cost</th></tr>${rows(12, 8)}</table>
+  <h2>Spellcasters</h2><table><tr><th>Tier</th><th>Cost</th></tr>${rows(2, 2)}</table><table class="tot"><tr><th>Total cost</th><td></td></tr></table>`;
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Armada ${k === "grand" ? "Grand Fleet" : "Battle Fleet"} roster</title><style>
+  @page{margin:.35in}
+  body{font:11px/1.3 Arial,Helvetica,sans-serif;color:#111;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{font:700 13px Georgia,serif;letter-spacing:.06em;text-transform:uppercase;margin:9px 0 3px}
+  table{border-collapse:collapse;width:100%;table-layout:fixed}
+  th,td{border:1px solid #555;padding:3px 4px;text-align:center}
+  th{background:#dfe6ea;font-size:9.5px}
+  td{height:15px}
+  .tall td{height:38px}
+  .nm th{background:#0e3f4a;color:#fff;font-size:12px;width:17%}.nm td{height:24px}
+  .tot{margin-top:-1px}.tot th{text-align:left;font-size:10.5px}.tot td{width:15%}.tot small{display:block;font-weight:400}
+  </style></head><body>${k === "grand" ? grand : battle}</body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 300);
 }
@@ -4588,7 +4616,7 @@ const RULESETS = {
   k4: {rules: __K4RULES__, ext: false, ref: false, intro: "Kings of War 4th edition starter rules, rewritten in short form with page references and the pictures of the mini rulebook. FAQ and Errata v1.2 (December 2026) is worked in, and the Siege Rules (Beta) have their own chapter."},
   kc: {rules: __KCRULES__, ext: false, ref: false, intro: "The full rules are coming. For now this holds what the unit cards explain, in short form."},
   kh: {rules: __KHRULES__, ext: false, ref: false, intro: "Kings of War: Historical, rewritten in short form with page references. Every number and table is kept, with all eight scenarios, the Veteran Abilities and the spell list."},
-  ar: {rules: __ARRULES__, ext: false, ref: false, intro: "Armada rulebook rewritten in short form with page references, all ten scenarios with their set-up maps, the Seas Aflame supplement (fliers, coastal defences, new upgrades, ten more scenarios and campaigns, marked SA), a Keywords glossary, and the 18 Map Pack layouts redrawn."}
+  ar: {rules: __ARRULES__, ext: false, ref: false, intro: "Armada rulebook rewritten in short form with page references, all ten scenarios with their set-up maps, the Seas Aflame supplement (fliers, coastal defences, new upgrades, ten more scenarios and campaigns, marked SA), the Errata &amp; FAQ v1.1 (worked into every chapter and listed in full), tournament play and scoring, a Keywords glossary, and the 18 Map Pack layouts redrawn."}
 };
 const NO_RULES = {v: "", c: []};
 let rd = {ch: -1, q: ""};
@@ -4676,8 +4704,9 @@ function renderReader() {
 }
 
 $("#reader").addEventListener("click", e => {
-  const t = e.target.closest("[data-rch],[data-go],[data-rclose],[data-qrprint]");
+  const t = e.target.closest("[data-rch],[data-go],[data-rclose],[data-qrprint],[data-arroster]");
   if (!t) return;
+  if (t.dataset.arroster) { arRosterPrint(t.dataset.arroster); return; }
   if (t.dataset.qrprint !== undefined) { closeRules(); runPrint({ref: 1}); return; }
   if (t.dataset.rclose !== undefined) { closeRules(); return; }
   if (t.dataset.rch !== undefined) { rd.ch = +t.dataset.rch; rd.q = ""; $("#rdSearch").value = ""; renderReader(); $("#rdMain").scrollTop = 0; return; }
