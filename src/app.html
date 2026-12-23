@@ -1607,7 +1607,7 @@ function hfListCards(fid) {
 const hfFacSub = f => `${f.det ? "Detachment · " : ""}${hfCat(f.id).length} units`;
 function hfHome() {
   return `<h2>Halo: Flashpoint Fireteam builder</h2>
-    <div class="dz-actions"><button class="dz-btn primary" data-hfnew>New Fireteam</button> <button class="dz-btn" data-openrules="advanced rules">📖 Fireteam rules</button></div>
+    <div class="dz-actions"><button class="dz-btn primary" data-hfnew>New Fireteam</button> <button class="dz-btn" data-openrules="advanced rules">📖 Fireteam rules</button> <button class="dz-btn" data-openrules="tournament play">🏆 Tournament Play</button></div>
     <p class="dz-note">Built with the 2024 rulebook's Fireteam rules: 4 models from one faction, and a Legend takes the place of 2 models (one of each Legend per Fireteam). The unit list and pictures come from Mantic's Halo Index, so it includes units released after the 2024 rulebook.</p>
     <h3 class="dz-h3">Factions</h3>
     <div class="dz-grid">${HF_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${hfFacColor(f.id)}" data-hffac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${hfFacSub(f)}</span><span>${hfListsOf(f.id).length} Fireteams</span></button>`).join("")}</div>
@@ -1670,6 +1670,7 @@ function hfSummaryHtml(l) {
   return `<p class="dz-note">${esc(hfFacName(l.faction || null))} · ${hfCount(l)} / ${hfSizeOf(l)} models</p>
     <div class="side-sec"><h3>Fireteam rules (2024)</h3><p class="dz-note">Each player fields the same number of models, normally 4, all from one faction. A profile with Legend in its name counts as 2 models and only one of each Legend may be taken. Both players may take the same Legend.</p><button class="tbtn" data-openrules="advanced rules">📖 Advanced Fireteam building</button></div>
     <div class="side-sec"><h3>Scenarios</h3><p class="dz-note">Slayer, Oddball, Capture the Flag, Strongholds, Stockpile and the training game.</p><button class="tbtn" data-openrules="scenarios">📖 Scenarios</button></div>
+    <div class="side-sec"><h3>Tournaments</h3><p class="dz-note">Organised Play Season 1: event rules, scoring, Achievements and eight tournament scenarios with maps.</p><button class="tbtn" data-openrules="tournament play">📖 Tournament Play</button></div>
     <div class="side-sec"><h3>Unit stats</h3><p class="dz-note">Stats and weapon profiles are on each unit's profile card. They are not in the app because Mantic only shows them on the Halo Index after signing in.</p></div>
     <p class="dz-note ${st.cls === "bad" ? "dz-over" : ""}">${esc(st.txt)}.</p>`;
 }
@@ -4551,7 +4552,7 @@ const RULESETS = {
   ew: {rules: __RULES__, ext: true, ref: true, intro: "From the Mantic Companion online rules, with FAQ &amp; Errata v1.2 keyword changes."},
   dz: {rules: __DZRULES__, ext: false, ref: false, intro: "Deadzone rules, summarised with page references. Work in progress: more chapters are added as the rulebook is transcribed."},
   ff: {rules: __FFRULES__, ext: false, ref: false, intro: "Firefight rules, summarised with page references. Work in progress: only the Missions pages are in so far."},
-  hf: {rules: __HFRULES__, ext: false, ref: false, intro: "Halo: Flashpoint 2024 rulebook (first edition), rewritten in short form with page references. Every number and table is kept. Mantic's 1.5 update (September 2026) is not included."},
+  hf: {rules: __HFRULES__, ext: false, ref: false, intro: "Halo: Flashpoint 2024 rulebook (first edition), rewritten in short form with page references. Every number and table is kept. Mantic's 1.5 update (September 2026) is not included. The last three chapters cover tournament play and map making, from Mantic's Organised Play Season 1 kit and Map Generator guide."},
   kh: {rules: __KHRULES__, ext: false, ref: false, intro: "Kings of War: Historical, rewritten in short form with page references. Every number and table is kept, with all eight scenarios, the Veteran Abilities and the spell list."},
   ar: {rules: __ARRULES__, ext: false, ref: false, intro: "Armada rulebook rewritten in short form with page references, all ten scenarios with their set-up maps, the Seas Aflame supplement (fliers, coastal defences, new upgrades, ten more scenarios and campaigns, marked SA), a Keywords glossary, and the 18 Map Pack layouts redrawn."}
 };

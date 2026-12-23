@@ -1087,3 +1087,15 @@ Ian (23 Dec 2026): the on-map popup hid units on a phone unless he zoomed, and h
 - The Whole table/sea/arena button (.sk-vreset) is in the bottom bar on every screen size. The ApplyView functions must set its hidden state before drawing the popup, because it takes room in the bar.
 - The Measure bar uses the strip too (.pc-mbar.side).
 - New unit or target shapes on a map must match PC_SOLID or PC_SOFT, or popups will cover them.
+
+## Halo: Flashpoint tournament play and map guide (v1.158, phase 1 of 2)
+
+Ian (23 Dec 2026) sent two Mantic PDFs: Organised Play Season 1 kit guide (16 pages, 2025) and Map Generator (7 pages, 2026). He wants tournament play in the rules, a map generator, and the pictures used.
+
+- Rules: src/halo_op.py adds three chapters after the 2024 rulebook ones: Tournament Play (kit pp. 2-7), Tournament Scenarios (pp. 8-15), Map Generator Guide (map guide pp. 2-6). Rewritten in new words, every number kept. Page tags say "Season 1 kit p." or "Map guide p." so they are not mixed up with the 2024 rulebook.
+- Pictures: src/halo_op_img.py <map guide pdf> <kit pdf> cuts src/maps/hf-op-*.jpg and hf-mg-*.jpg (rules) and images/halo/mapgen/*.webp (map generator pieces). It needs numpy, Pillow and poppler. Run it only to change a picture.
+- The empty board (board.webp) is rebuilt from the guide's Segment picture: the light overlay on two Segments is undone by a linear fit against the two example maps.
+
+Guesses:
+- Siege spawn cubes are marked 1-4 and 5-6 on Mantic's map although the roll is a D8. The second is read as 5-8.
+- The Achievements named Capture the Flag and Oddball Reloaded are taken to belong to Illusion and Husky Oddball.
