@@ -1404,3 +1404,18 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - The rulebook has hardly any story text, so the story and the biographies come from Mantic's own articles and from the mission texts in its free alpha rules.
 - Guesses: X-02-A is a Chovar (shape, psychic powers, and p. 27 names the Chovar as a Large creature). The unnamed plague boss is the Aberration (same miniature as in Deadzone). The rulebook spells Koyner's name Lukas, the article Lucas; Lukas is used.
 - The Books page named the core box "The Eden Uprising". Mantic's articles call it The Eiras Contract, so that line was corrected.
+
+## Deadzone Play AI (v1.190 on)
+
+- Ian: Deadzone second edition rules plus errata until the third edition book is uploaded. Files: `src/dz_play.js`, `src/dz_play.css` (prefix `zp`, state `ZP`, match in `ZP.g`, storage `ewp_dz_play_v1` and `ewp_dz2_teams_v1`), look in `.sk.zp` of `src/play_theme.css`, unit data in `src/dz2_data.py`. Opened from `#btnSkirm` when the game is `dz`.
+- The screen, map drag and zoom, popups, side pictures and save code started as a copy of `src/hf_play.js` with `fp` renamed to `zp`. A fix to shared behaviour in one usually belongs in the other.
+- Data: `build.py` runs `dz2_data()` and puts the result in the script at `__DZ2__`: factions, units (stats, points, Buckets, weapons, keywords), items, Leader specials, Mercs and Nexus Psi. `PIC_ALIAS` and `PIC_URL` map second edition names to `images/units/`. No picture exists for Creeper, Rebel Sniper, Recon Drone and Sentry Gun, so they show initials.
+- The app's list builder and `dz_teams.json` are third edition. They are not used here, points and stats differ.
+- Engine: `zpMain` is a generator that can restart from the plain JSON in `ZP.g`, so save, reload and undo need no extra state. Random numbers come from `g.rs`.
+- Errata 1.2 was written for the third edition. Only entries that match a second edition rule are applied.
+- Judgement calls where the book is silent are in `ZP_NOTES`, shown to the player under Settings.
+- Command Dice use die kind `dzp` in `src/play_core.js`, painted from the `DZ_DICE` pictures.
+- AI: scores each action by expected result, Normal and Hard add a look-ahead. All levels make mistakes, `SK_DIF` sets how often. Longest thinking time measured: 0.6 s, 1.1 s with roaming zombies.
+- Balance, about 290 AI against AI games with the ready-made teams: Marauders 70% wins, Plague 66%, Enforcers 54%, Forge Fathers 48%, Asterians 44%, Rebs 39%, Veer-myn 19%. First player wins about half. Games last about 4 Rounds.
+- Headless runs: `ZP.auto`, `ZP.fast`, `ZP.nosave` and `zpPump(ms)`. Reset all three before a normal game.
+- Third edition swap: replace the factions, weapons and items in `dz2_data.py`, the numbers in `ZP_R`, missions in `ZP_SCN` / `ZP_MAP`, then the action functions whose rules changed. The screen reads names and stats from the data.

@@ -364,3 +364,19 @@
 .ap .ap-sasec{fill:none;stroke:rgba(255,255,255,.45);stroke-width:.1;stroke-dasharray:.8 .5}.ap .ap-satxt{font:700 1.15px var(--title);fill:rgba(255,255,255,.88);text-anchor:middle;paint-order:stroke;stroke:rgba(0,20,36,.7);stroke-width:.25px;pointer-events:none;transform-box:fill-box;transform-origin:center;transform:scale(min(var(--lz,1),1.7))}.ap .ap-sabox{fill:rgba(255,214,92,.16);stroke:#ffd65c;stroke-width:.1;stroke-dasharray:.6 .35}.ap .ap-saring{fill:rgba(255,96,32,.08);stroke:#ff7a3d;stroke-width:.1;stroke-dasharray:.5 .4}
 .ap .ap-ship.nb .ap-hull{fill:#6b5a45}.ap .ap-ship.nb .ap-base{stroke:#ffd65c;fill:rgba(255,214,92,.16)}.ap .ap-ship.nb .ap-sail{fill:#cfc4ae}.ap .ap-ship.nb.ghost{opacity:.82}.ap .ap-ship.nb.ghost .ap-hull{fill:#4f8f86}.ap .ap-ship.nb.ghost .ap-deck{fill:#9fe6d6}.ap .ap-ship.nb.ghost .ap-sail{fill:#d6fff5}.ap .ap-ship.nb.ghost .ap-base{stroke:#7dffe0;fill:rgba(125,255,224,.2)}
 .ap .ap-ship.nb.hulk .ap-hull{fill:#4d5b2a}.ap .ap-ship.nb.hulk .ap-deck{fill:#8c7a4a}.ap .ap-ship.nb.hulk .ap-sail{fill:#a9c25a}.ap .ap-ship.nb.hulk .ap-base{stroke:#c6f05a;fill:rgba(198,240,90,.18)}.ap .ap-ship.nb.tower.s0 .ap-base{stroke:#9ad0ff;fill:rgba(63,151,255,.35)}.ap .ap-ship.nb.tower.s1 .ap-base{stroke:#ffaa9e;fill:rgba(255,85,69,.35)}
+.sk.zp{--acc:#ffa53d;--acc2:#7a4312;--title:var(--head);--panel:#1b1c1f;--panel2:#26282c;--line:#3a3d43;--line2:#5b5f67;--pbg:linear-gradient(180deg,rgba(44,46,51,.94),rgba(22,23,26,.95));background:radial-gradient(1200px 700px at 50% -10%,#4a4138,#0d0d0f 70%)}
+.sk.zp .tbtn:not(.primary):not(.on){background:linear-gradient(180deg,#4a4d54,#26282d);border-color:#74787f}
+.zp .zp-halo{fill:none;stroke:#2f86e6;stroke-width:.5;opacity:.5}.zp .zp-u.s1 .zp-halo{stroke:#e2402f}
+.zp .zp-u.todo .zp-halo{stroke:#ffd75e;opacity:.6}.zp .zp-u.act .zp-halo,.zp .zp-u.sel .zp-halo{stroke:#fff;opacity:.6}
+.zp .zp-ring{stroke-width:.24}
+.zp .zp-u.done image{opacity:.55}
+.zp .zp-sh.on{fill:#7fe0ff;stroke:#fff;stroke-width:.09}
+.zp .zp-z{transform:scale(min(var(--lz,1),1.45))}
+.zp .zp-nm text{font-family:var(--head);font-weight:700;fill:#fff;text-anchor:middle}
+.zp .zp-nm rect{stroke-width:.08}.zp .zp-nm.s0 rect{fill:#124686;stroke:#9ed0ff}.zp .zp-nm.s1 rect{fill:#861f16;stroke:#ffb5aa}
+.zp .zp-nm.todo rect{stroke:#ffe08a;stroke-width:.13}.zp .zp-nm.on rect,.zp .zp-nm.act rect{stroke:#fff;stroke-width:.15}.zp .zp-nm.done{opacity:.8}
+.zp .zp-odd{font-size:1.3px;transform-box:fill-box;transform-origin:50% 100%;transform:scale(min(var(--lz,1),1.7))}
+.zp .zp-wn{transform-box:fill-box;transform-origin:100% 0;transform:scale(min(var(--lz,1),1.5));font-size:.8px}
+.zp .zp-wm .zp-wn,.zp .zp-wm text.zp-wn{transform:none}
+.zp .zp-res path{stroke:#e9f7ff;stroke-width:.14}
+.zp .zp-u.s2 .zp-halo{stroke:#6fc04a;opacity:.4}.zp .zp-nm.s2 rect{fill:#2c5a22;stroke:#b7f09a}
