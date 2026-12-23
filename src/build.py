@@ -113,6 +113,9 @@ html = html.replace('__HFRULES__', json.dumps(embed_maps(hf_rules), ensure_ascii
 from kowh_rules import kowh_rules
 html = html.replace('__KH_PLAY_CSS__', open(os.path.join(base_dir, 'kh_play.css'), encoding='utf-8').read()).replace('__KH_PLAY_JS__', open(os.path.join(base_dir, 'kh_play.js'), encoding='utf-8').read())
 from kowh_data import app_data
+hm_dir = os.path.join(base_dir, '..', 'images', 'halo', 'mapgen')
+hm_img = {f[:-5]: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(hm_dir, f), 'rb').read()).decode('ascii') for f in sorted(os.listdir(hm_dir)) if f.endswith('.webp')}
+html = html.replace('__HF_MAP_CSS__', open(os.path.join(base_dir, 'hf_map.css'), encoding='utf-8').read()).replace('__HF_MAP_JS__', open(os.path.join(base_dir, 'hf_map.js'), encoding='utf-8').read().replace('__HFMAPIMG__', json.dumps(hm_img, separators=(',', ':'))))
 hf_stats = json.dumps(json.load(open(os.path.join(base_dir, 'hf_stats.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':'))
 html = html.replace('__HF_PLAY_CSS__', open(os.path.join(base_dir, 'hf_play.css'), encoding='utf-8').read()).replace('__HF_PLAY_JS__', open(os.path.join(base_dir, 'hf_play.js'), encoding='utf-8').read().replace('__HFSTATS__', hf_stats))
 html = html.replace('__KH_CSS__', open(os.path.join(base_dir, 'kh_builder.css'), encoding='utf-8').read()).replace('__KH_DICE_JS__', open(os.path.join(base_dir, 'kh_dice.js'), encoding='utf-8').read()).replace('__KH_JS__', open(os.path.join(base_dir, 'kh_builder.js'), encoding='utf-8').read())
