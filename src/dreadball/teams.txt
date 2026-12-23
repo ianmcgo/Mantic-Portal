@@ -87,7 +87,7 @@ X|0|0|1|0
 V|Guard|Agility;Speed or Skill;Pile-Driver;Ram;Can't Feel a Thing;Threatening
 V|Jack|Agility;Speed or Skill;Brush Aside;Shove;Can't Feel a Thing;Pummel
 
-# kolossals|Koeputki Kolossals|Zees|#2fa36b|zees
+# kolossals|Koeputki Kolossals|Zees|#2fa36b|zee
 L|Farbiketek scientists taught cloned apes to play while they were marooned on a moon. By the time rescue came, only two well-drilled teams of Zees were left among the bones. BioNod has been turning out clones for the leagues ever since.
 Y|Ten cheap, identical Jacks and a great deal of cheating. More of them may be on the pitch than the Ref can count.
 P|j|Jack||5|53454|85|10|It Wasn't Me;Runaround
@@ -175,7 +175,7 @@ V|Guard|Speed;Agility or Skill;Pile-Driver;Pummel;Threatening;Can't Feel a Thing
 V|Jack|Agility or Speed;Strength or Skill;Extended Interference;Grizzled;Backstab;Stubborn
 V|Striker|Agility or Speed;Skill;Quick Recovery;Take a Dive;Lucky;Stubborn
 
-# nebulas|Bremlin Nebulas|Kalyshi|#7b3fb0|asterians
+# nebulas|Bremlin Nebulas|Kalyshi|#7b3fb0|kalyshi
 L|The posters call them captured Asterian pirates. In truth they are Kalyshi, Asterians who chose to learn from their neighbours, and the sport has shown them far more of humanity than raiding shipping lanes ever could.
 Y|Acrobats and backstabbers. Superb on the ball and very easy to hurt.
 P|j|Jack||6|53445|105|4|Acrobatic;Backstab
