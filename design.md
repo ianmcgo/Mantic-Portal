@@ -384,3 +384,4 @@ Each game with a rulebook has an entry in `RULESETS` in `src/app.html`. The entr
 - No link: Epic Warpath and Deadzone army data (two books), Armada rules summary (fan summary, not a Mantic book), General knowledge, Mantic book pages via web search titles, two Mantic articles not found on the site ("Kings of War: Vanguard – Who are the Nightstalkers?", "New To Armada – Two Player Set – Learn The Lore"), picture seas-aflame.webp.
 - Kings of War background book in the Pannithor wiki (v1.165 on): see src/design.md "Kings of War background book in the Pannithor wiki".
 - Armada FAQ, tournament play, campaign rosters and Play AI update (v1.168): see src/design.md "Armada FAQ v1.1, tournament guide, campaign rosters".
+- Armada Play AI, Seas Aflame phases (v1.172 on): fliers in src/armada_air.js; see src/design.md "Armada Play AI: Seas Aflame".

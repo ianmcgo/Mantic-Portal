@@ -1228,3 +1228,12 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Guesses: no turn when staying anchored after disengaging; Additional Weaponry adds the first type the ship has in the order H, L, C, IDW, and the front/rear one goes to the position with more weapons; Unstable Magic Powder counts only red dice as hits and misses; chain shot's extra damage also applies to indirect hits.
 - Still outside the Play AI: fliers, fortifications, the ten Seas Aflame scenarios, magic (no spell cards), Lucky Crew on skill tests and boarding.
 - play_core.js `pcPlace`: a popup too tall for the narrow side strip kept the strip's width and ran off the screen on phones; it now goes back to normal width.
+
+## Armada Play AI: Seas Aflame (v1.172 on, 3 phases)
+
+Phase 1, fliers (v1.172). Code in src/armada_air.js (prefix apFl), appended to armada_play.js by build.py. armada_play.js calls it through apFl(u) checks.
+- Activation: apActStart sends fliers to apFlBegin (nerve test if crippled) and apFlReady. State in g.act.fl: M, left, seg (straight inches since the last turn), tot, att, hov, plan (AI). Phases fly, fturn, fhov, fdef (your flier is attacked and you choose fight or dodge).
+- apFlTargets lists enemies straight ahead that can be cleared this move, with the distance where the flier stops to attack: clear of the target and, if the move allows, 4" since the last turn so it may turn afterwards.
+- AI: apFlPlan tries up to three legs with turns between, scores apFlVal (damage dealt against damage taken, by points per structure point) and where it ends (apFlPos).
+- Ships ignore fliers for collisions, sight lines, closest target and AI positioning. apFlSlide moves a flier aside when a ship ends on it.
+- Guesses: fliers do not block sight; wind, becalmed, swell, gale, squalls, lightning, the vortex, the kraken, explosions and drifting shots do not touch them; they cannot attack the kraken or surrendered ships; retaliation uses the printed Crew Strength (halved if crippled) without Corsairs or Ogres; surrendered ships next to the target do not fire back; a move that ends off the table leaves like a ship; fliers may deploy over terrain; Flock of Giant Parrots has no turn colour in the data and gets 30 degrees; in Attack Waves a flier does not score by leaving, but a lost one gives 1 VP.
