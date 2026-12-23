@@ -1,0 +1,210 @@
+# Getting Started
+## What All Out War is|2
+!map1|Tutorial Part 1, as set up in the guide
+The Walking Dead: All Out War is a skirmish game set in the world of the comic. Each player leads a small group of Survivors who are after the same supplies, while a horde of Walkers belongs to nobody and attacks everybody. Every loud step and every gunshot brings the dead closer.
+These chapters retell Mantic's Quick Start Guide, which comes in the starter set, in new words. The turn sheet on its page 2 adds rules that the two tutorials leave out, such as Panic, Hide and Bitten, and those are worked in here too.
+> **Rules version:** the guide prints no version number. It belongs to the first edition starter set of 2016. The full rulebook is not in the app yet. The guide itself warns that some of its rules may differ slightly from the main rulebook.
+## What you need|1
+- **A table:** 10 x 10 inches for the first tutorial and 20 x 20 inches for the second.
+- **Models:** 6 Survivors (Rick, Carl, Derek, Liam, Sandra and Patrick) and 12 Walkers.
+- **Scenery:** 4 cars and 6 barriers.
+- **Cards:** 6 Survivor cards, a Walker card, 15 Event cards, 16 Supply cards and 8 Equipment cards.
+- **Tools:** the Threat Tracker, the Kill Zone template, the range ruler, the Initiative token, 9 supply counters, and counters for health and activation.
+- **11 dice.** The dice roller in this app has them all.
+## The dice|1
+DICE
+- Each symbol on a die is worth 1. Add up all the dice of a side to get its total.
+- A face with **!** is a **Headshot**. The ! adds nothing to the total, but it is the only thing that puts a Walker down for good.
+- The **black die** answers yes or no: a shield is a success and a blank is a failure.
+- The **yellow die** is the Panic die.
+> **Where the faces come from:** the guide has no list of faces. Red, white, blue and black follow Mantic's own questions and answers page from February 2016. The red 2 has a ! because the guide's pictures show it. The Panic die has five known results, and which one takes the sixth face is a guess here (Terrified!).
+## Reading a Survivor card|6
+!cards|Patrick's card and the Walker card
+- **Points:** what the Survivor costs.
+- **Type:** Tactician, Bruiser, Runner or Support. Some rules only work for one type.
+- **Melee, Shoot and Defense:** the dice rolled for each. A dash means none.
+- **Nerve:** Low, Medium or High. A Survivor may Panic when the Threat is above it.
+- **Health:** the damage it can take. Move the counter one space for each point.
+- **Special rules** always work. The **Leader Ability** works when this Survivor leads the group.
+- **Slots round the edge:** Head, Body, two Items and a Pack, for equipment cards.
+# The Turn
+## Four phases|2
+|Phase|What happens|
+|1. Action|Players take turns to activate one Survivor at a time, each with up to 2 different actions|
+|2. Event|Walkers attack anyone in their Kill Zone, then an Event card is drawn|
+|3. Melee|All fights in base contact are resolved|
+|4. End|Walkers may stand up, Bitten Survivors may get worse, and victory is checked|
+## Initiative|11
+One player holds the Initiative token. That player activates first in the Action phase, moves Walkers first in the Event phase and picks the order of the fights in the Melee phase. The token passes to the other player at the end of every turn.
+## The Threat Tracker|4
+!dial|The Threat Tracker
+|Threat|Band|
+|1 to 3|All Quiet|
+|4 to 8|Low|
+|9 to 13|Medium|
+|14 to 17|High|
+|18|The maximum|
+The Threat only goes one way unless somebody holds their nerve. It goes up by 1:
+- each time MAYHEM is made,
+- at the start of the Melee phase if anyone is in a melee,
+- when an Event card, a Lurker or a Scream! or Berserk! result says so.
+## End phase|8
+- Roll the black die for each **prone Walker**. On a shield it stands up.
+- Roll the black die for each **Bitten Survivor**. On a blank it loses 1 health.
+- Resolve anything that happens at the end of the turn.
+- Check whether somebody has won.
+- Pass the Initiative token and start a new turn.
+# Actions
+## Activating a Survivor|3
+A Survivor may take up to **2 actions**, and they must be **different**. Two Moves in one turn are not allowed.
+If a Survivor touches an enemy at any point it stops, and it may take no more actions this turn.
+## Move|3
+|Move|Up to|Noise|
+|Sneak|4"|None|
+|Run|8"|Makes NOISE|
+The path does not have to be straight. A Survivor may not move through other models or scenery.
+**Climb Test:** the turn sheet lets a model try to climb. Roll the black die: a shield is a success and a blank ends the Move. Runners always pass. The guide does not explain it further.
+## Search|8
+A Survivor may search **one supply counter** in base contact with it. Neither the Survivor nor the counter may be touching an enemy.
+- Put the counter on the Survivor's card.
+- Draw the top Supply card, unless the counter lies with its Searched side up.
+- An **Incident!** card happens at once. Any other card is equipment to keep.
+When a Survivor dies its counters drop where it stood, Searched side up. Anyone may pick them up with a Search, but they give no new card.
+## Shoot|11
+This needs a loaded Ranged Weapon, and the Survivor may not be Panicking. See the Shooting chapter.
+## Hide|2
+Lay the Survivor prone. It must touch scenery and have no enemies in its Kill Zone. Scenery blocks the line of sight to a prone model, so nobody can shoot it across that scenery. It needs a Stand Up action to get going again.
+## Hold Your Nerve|12
+Roll the black die. On a shield the Threat goes down by 1. A Panicking Survivor may not do this.
+## Other actions|2
+- **Stand Up:** a prone Survivor stands.
+- **Swap Items:** move cards between this Survivor's slots, and give cards to friendly Survivors in its Kill Zone.
+- **Make NOISE:** the Survivor makes NOISE on purpose, to draw a Walker.
+- **Special action:** one that a card describes.
+## Panic|2
+Check before you activate a Survivor. If the Threat is above its Nerve, it Panics: roll the yellow die.
+|Result|What happens|
+|Flee!|Run 8" in a straight line, directly away from the nearest enemy. No more actions|
+|Terrified!|Take only one action this turn|
+|Quiet!|Take only one action, and it may not make NOISE or MAYHEM|
+|Scream!|Make NOISE, then take one more action. The Threat goes up by 1|
+|Berserk!|Act normally, and add 1 red die to melee attacks. The Threat goes up by 1|
+> **Nerve and the bands:** the guide does not say how a word such as Low compares with the Threat. This app reads it as the same names on the tracker, so Low Nerve Panics from 9, Medium Nerve from 14, and High Nerve only at 18.
+# NOISE and Walkers
+## NOISE and MAYHEM|3
+- **NOISE:** the **closest eligible Walker** within 10" moves 6" straight towards it.
+- **MAYHEM:** the Threat goes up by 1, then **every eligible Walker** within 10" moves 6" straight towards it. Guns make MAYHEM (p. 12).
+Both happen straight after the action that caused them, before anything else. That can stop a Survivor from taking its second action.
+An **eligible** Walker is standing, touches no Survivor, and is at least partly in range.
+## How Walkers move|5
+- Walkers always shamble **6" in a straight line**.
+- They stop when they touch a Survivor.
+- They move through other Walkers and over supply counters, but never end on top of them.
+- They stop at scenery. A Walker that already touches scenery when it starts goes around it by the shortest way (p. 11).
+- You may shuffle models a little so that more Walkers can reach a Survivor, as long as there is room.
+## Kill Zones|4
+!event1|The Event phase of the first tutorial
+Every standing Walker that is not in a fight checks its Kill Zone at the start of the Event phase. If any Survivor is at least partly under the template, the Walker moves into contact with the nearest one, however quiet it was.
+> **Size:** the guide prints no number. Measured on its diagrams, the template is about 5" across, so it reaches about 2" past the edge of the base. This app uses that.
+## Event cards|4
+After the Kill Zones, draw one Event card.
+- First raise the Threat, if the card says so. That can lift it into the next band.
+- Then read the part of the card for the band the Threat is in now.
+- When both players move Walkers they take turns, starting with the player with Initiative.
+- Each Walker moves only once for each card, and that includes Walkers that just came in.
+- If there are not enough eligible Walkers, each move left over brings a new Walker onto the table instead.
+- **Walkers entering** go on any table edge, but not in the Kill Zone of a Survivor.
+# Shooting
+## Range and line of sight|11
+- Every weapon in the guide has a range of **10"**, measured from base edge to base edge.
+- The target must not be in a fight, unless you shoot into melee (see below).
+- Draw a straight line from the centre of one base to the centre of the other. If it crosses the base of another **standing model**, there is no shot.
+- Scenery does not block the line to a standing model, but it gives cover. It does block the line to a **prone** model (p. 2).
+## The attack|11
+- The shooter rolls the dice on the weapon card and the dice of its **Shoot** value together.
+- The target rolls its **Defense** dice, and 1 red die for each **barrier** and 1 white die for each **car** that the shot passes over.
+- If the shooter's total is higher, the target takes the difference as damage. If not, nothing happens.
+- Headshots count as in melee.
+- Then the shot makes its MAYHEM.
+## Out of ammo|11
+If the attack roll shows any **!**, roll the black die. On a blank that was the last round. The shot counts, but the weapon cannot fire again until it is reloaded.
+## Shooting into melee|2
+A Survivor may shoot at a model that is in a fight. Roll the black die before the attack. On a shield the shot goes at the target you chose. On a blank your opponent picks who in that fight is hit.
+# Melee
+## Setting up the fights|6
+- If anyone is in a melee, the Threat goes up by 1 first.
+- Split big fights so that at least one side of each has only **one model**. Everyone in contact must fight.
+- The player with Initiative picks the order.
+- **Handguns** may be fired in melee before the dice are rolled. Treat it as a Shoot action, with its MAYHEM. If the shooter is still in the melee afterwards it may only defend.
+## Attack or defend|6
+Each side picks one or the other before any dice are rolled. The player with Initiative picks first. Every model on a side does the same.
+- **Attack:** roll the Melee dice. Only an attack can hurt anyone.
+- **Defend:** roll the Defense dice. Winning does no damage, but it keeps you alive.
+- A model with no Melee dice must defend. So must a **prone** model.
+- **Walkers always attack.**
+- A Survivor that defends across a **barrier** adds 1 red die.
+- A Survivor uses only **one Melee Weapon** at a time (p. 8).
+## Outnumbering|6
+|Walkers|Red dice|
+|1|1|
+|2|3|
+|3|6|
+|4|10|
+|5|15|
+Each further Walker adds one die more than the last, up to 5.
+## Who wins|7
+Add up the symbols. The higher total wins. On a draw, Survivors beat Walkers, and the player with Initiative beats the other player.
+- **Push back:** all the losers move 1" directly away. If they have no room, the winners move back instead.
+- If the winners **attacked**, the losers take the difference as damage, shared out as the winner likes.
+- If the winners **defended**, there is no damage.
+## Damage and Headshots|7
+- A **Walker** that takes any damage is laid **prone**. If the attack shows a **!**, it is removed from the table instead.
+- A **prone Walker** that takes damage is always removed (p. 8).
+- Each enemy model can be given only one ! in a melee.
+- Against **Survivors** each ! adds 1 more damage.
+- A **Survivor** at 0 health is dead. Put a prone Walker in its place, unless a ! killed it.
+## Bitten|2
+If Walkers do damage and roll any **!**, the Survivor is **Bitten**. Turn its health counter over. In each End phase it rolls the black die and loses 1 health on a blank.
+!turn2c|The Melee phase of turn 2 in the tutorial
+# Groups and Equipment
+## Building a group|2
+> The guide and the free cards do not explain how to build a group. What is known comes from Mantic's news pages of 2016: a group is built around a Leader, any character can lead, and Derek, Liam, Patrick and Sandra are neutral, so they can join any group.
+The builder in this app uses those ideas with a points limit you choose. Each named character can be in a group once.
+## The Survivors|1
+CHARS
+## The Walker|1
+A Walker is worth 15 points, with 1 red die for Melee and 1 red die for Defense.
+## Equipment cards|1
+EQ
+> **Missing:** the points of the two revolvers cannot be read in the guide, so the builder counts them as 0 and says so. What Amputate, Dual Wield and Reliable do is not in these documents. The starter set has 8 Equipment cards, and only these six can be read.
+## Supply cards|1
+SUP
+## Event cards|1
+EV
+A line marked with a star is a card with the tutorial symbol. The guide shows five different Event cards and says the deck has 15.
+# Tutorials and Solo Play
+## Part 1: Learning to Survive|2
+!map1|Set-up of Part 1
+For one player, or two playing together. Sandra and Patrick look for food in a warehouse full of Walkers.
+- A **10 x 10 inch** table, 3 Walkers and 3 supply counters, placed as shown.
+- The Threat starts at **4**.
+- Use only the Event and Supply cards with the tutorial symbol.
+- Walkers moved by Event cards always go towards the nearest Survivor.
+- **You win** if the Survivors hold all three counters at the end of a turn, even if one of them has died.
+## An example turn|9
+!turn2a|Turn 2, Action phase
+!turn2b|Turn 2, Event phase
+Sandra searches her counter and finds a Hockey Stick, then Sneaks. Patrick Runs, which draws a Walker, and searches. He finds a Lurker, which hits him for 2 damage. Then a Walker steps into contact with him, and Pandemonium brings two more onto the table.
+## Part 2: Surviving on Your Own|10
+!map2|Set-up of Part 2
+For two players. One has Rick and Carl, the other has Derek, Sandra and Patrick.
+- A **20 x 20 inch** table with 4 cars, 6 barriers, 9 supply counters and 7 Walkers. The cars, counters and Walkers go in the middle 10 inches.
+- Rick has a 9mm Pistol. Carl has a .22 Revolver and the Lucky Hat. Derek has a .38 Revolver and Patrick a Baseball Bat.
+- The Threat starts at **1** and Rick's player has Initiative.
+- Use the full decks.
+- The game ends when the Threat reaches its **maximum**. The player with the most supply counters wins, and equal numbers are a draw.
+- If one side is wiped out before that, the other wins.
+## Going solo|2
+- The single player always has Initiative, and is both "the player" and "the opponent" when a card or rule names them.
+- The Threat goes up by 1 at the end of every turn.
+- When an Event card moves Walkers in a direction of a player's choice, they move towards the nearest Survivor instead.

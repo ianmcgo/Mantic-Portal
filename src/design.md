@@ -1340,3 +1340,14 @@ Phase 3a, five Seas Aflame scenarios (v1.179). Code in src/armada_seas.js (prefi
 - Builder picture matches made from equal stats: Stage 2a 'leaper' = 2A, Enforcer Operative = Enforcer, Pathfinder Infiltrator = Pathfinder Specialist on bike, Neuro-linked Chovar = Chovar Psychic, Rebel Cell Leader = Rebel Commander.
 - Wiki choices: `Nexus Psi` is now the planet page and the outbreak keeps its own page. Gail and Gayle Simmonds, and Rieker and Reiker City, are the same; both spellings link. The mercenary The Survivor is taken to be Slobodan Chovyek. Bursters are Stage 2B in this book, but the Warpath Sourcebook lists the two apart, so both pages stay.
 - Rules from Nexus Psi (zombie rules, elite lists, campaigns, exploration table) belong to the Deadzone Play AI work, not to these files.
+
+## The Walking Dead: All Out War (v1.186 on)
+
+- Sources, both uploaded by Ian on 23 Dec 2026: Quick Start Guide PDF and Blank Character Cards PDF. No rules version is printed in either, so `ver` is empty and `verNote` says so. No full rulebook yet.
+- Game id `aw`. Files: `src/aow/data.json` (characters, equipment, supply and event cards, die faces), `src/aow/rules.txt` (reader text, placeholders DICE CHARS EQ SUP EV), `src/aow_data.py`, `src/aw_builder.js/.css`, `src/aw_dice.js`. Pictures in `images/aow/` were cut out of the Quick Start Guide.
+- Die faces come from the guide's dice picture. Guesses: the last red face is `2!`, the sixth Panic face is a second `Terrified!`.
+- The points of the .22 Revolver are hidden in the guide, so it counts 0 and says so (`np`).
+- Keywords without rules text in the guide: Reliable, Dual Wield, Amputate. The Bandages card has a name but no readable text.
+- Own Survivors use the blank card's fields and are saved under `ewp_aw_own_v1`. The guide has no group building rules, so the points limit is only the player's choice.
+- To add characters or equipment: add a row to `chars` or `eq` in data.json and a cutout to `images/aow/`. Nothing else needs code.
+- Dice: kinds `awR awW awB awK awY` in play_core.js (`pcVgF`, `awPaintF`, `awFaceSvg`), floor theme `aw`. The roller is in `src/aw_dice.js`, state `awd`, saved under `ewp_aw_dice_v1`.
