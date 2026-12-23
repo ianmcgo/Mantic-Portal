@@ -25,6 +25,7 @@ const AP_SCN_TXT = {
   6: "Like Maritime Patrol, with a rain squall in each half. The wind turns one point clockwise every turn instead of rolling. Squalls drift D6+2\" each turn, block sight and slow ships inside to battle speed. Lightning can strike ships in a squall (D10 of 9 or 10: catches fire)."
 };
 const AP_UPDATES = [
+  ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["v1.129", "Master Gunner and Lucky Crew: after your shooting dice land, a popup offers to re-roll the misses (Master Gunner) or every die (Lucky Crew), once per game each. The AI uses them too. Lucky Crew on skill tests and boarding actions is not in yet."],
   ["v1.128", "Upgrades, captains and special rules that have rule text now work in battle: Boarding Nets, Grappling Hooks, Master Carpenter, Sturdy Construction, Swivel Guns, Fire-oil, Brew of Strength, Crystal Keel, Headstrong, Corsairs, Red Hot Shot, Trapper, Kindred Bond and more. Once-per-game items are popup buttons: Hex, Mind Fog and Ocarina at the start of a turn, Sails of Honeymaze with the speed, Enthral Scroll in the shooting popup, Katrina's free move step before turn 1. Each ship card and the setup screen list the rules not in the Play AI yet."],
   ["v1.127", "The last four scenarios. Capture the Kraken: the kraken roams, attacks ships near its path, and you score VP for damage done to it. Hunt the Flagship: escort or catch a flagship that must escape off the east edge. Attack Waves: half the attackers wait in the reserve while militia guns fire from the shore. Flotsam and Jetsam: pick up drifting loot counters and steal them by boarding."],
@@ -210,7 +211,7 @@ function apRollOff() {
   apSave();
   const waves = () => rolls.map((r, i) => ({label: i ? "Tie, roll again" : "Deployment roll-off (D6)", split: 1, dice: [pcDie("d6", r[0], "S", r[0] > r[1]), pcDie("d6", r[1], "A", r[1] > r[0])]}));
   apRender();
-  if (!pcDice(waves, `<b>${g.rollWin ? "AI wins" : "You win"}</b><small>You ${a} · AI ${b}</small>`, null, after)) after();
+  if (!pcDice(waves, `<b>${g.rollWin ? "AI wins" : "You win"}</b><small>You ${a} · AI ${b}</small>`, null, after, "ar")) after();
 }
 
 function apPickZone(z) {
@@ -659,7 +660,7 @@ function apFlagHtml(l, t) {
 
 function apSetupHtml() {
   const ls = apLists();
-  if (!ls.length) return `<div class="sk-setup"><h2>Armada: play against the AI</h2><p>Build and save an Armada fleet first (with at least one ship that is not a flier or fortification). Then come back here to pick it and an opponent fleet.</p><p><button class="tbtn" data-ap="mload">📂 Load a saved match</button> <button class="tbtn" data-ap="close">Back to the builder</button></p></div>`;
+  if (!ls.length) return pcEmpty("Armada", "Build and save an Armada fleet first (with at least one ship that is not a flier or fortification). Then come back here to pick it and an opponent fleet.", `<button class="tbtn" data-ap="mload">📂 Load a saved match</button><button class="tbtn" data-ap="close">Back to the builder</button>`);
   const S = AP.setup;
   if (!ls.some(l => l.id === S.p)) { let c = null; try { c = store(true, AR_CUR); } catch (e) {} S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
   if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
@@ -667,25 +668,24 @@ function apSetupHtml() {
   const opt = id => ls.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(fname(l.faction))} · ${arPts(l)} pts</option>`).join("");
   const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), sv = AP.saved;
   const scn = AP_SCN_OK.includes(+S.scn) ? +S.scn : S.scn === "r" ? "r" : 1, maps = apMaps(scn === "r" ? 1 : scn);
+  const pics = l => l.units.map(e => (arBase(e) || {}).img), inf = l => `${esc(fname(l.faction))} · ${l.units.length} ships · ${arPts(l)} pts`;
   return `<div class="sk-setup">
-    <h2>Armada: play against the AI <small>Early access</small></h2>
-    <p class="sk-muted">Pick your fleet and the AI's fleet. The game uses the Armada rulebook: ships act one at a time in wind order, each moving, shooting and boarding in turn. Moving, shooting, damage, fire, nerve, boarding, crew levels, the tactical AI, all ten scenarios, the Full Wind rules and the upgrades and special rules that have rule text all work. Rules with no text in the app yet are listed under Scenario below and on each ship's card; those ships play without them.</p>
+    ${pcHero("Armada", "Play against the AI", "Take your fleet to sea. Ships act one at a time in wind order, moving, firing and boarding by the Armada rulebook.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-ap="resume">Resume</button> <button class="tbtn" data-ap="discard">Discard</button></div>` : ""}
-    <div class="sk-pick"><label>Your fleet<select id="apP">${opt(S.p)}</select></label><label>AI opponent's fleet<select id="apO">${opt(S.o)}</select></label>
+    ${pcVs(pcArmy(0, "Your fleet", `<select id="apP">${opt(S.p)}</select>`, inf(pl), pics(pl)), pcArmy(1, "AI opponent's fleet", `<select id="apO">${opt(S.o)}</select>`, inf(ol), pics(ol)))}
+    <div class="sk-pick">
       <label>Scenario<select id="apScn">${AP_SCN_OK.map(n => `<option value="${n}" ${scn === n ? "selected" : ""}>${n}. ${esc(AP_SCN[n])}</option>`).join("")}<option value="r" ${scn === "r" ? "selected" : ""}>Roll one of these</option></select></label>
       <label class="sk-chk"><input type="checkbox" id="apFW" ${S.fw ? "checked" : ""} ${scn === 10 ? "disabled" : ""}> Full Wind rules <small>(optional, rulebook p38)</small></label>
       <label>Sea (Map Pack)<select id="apMap"><option value="r" ${!S.map || S.map === "r" ? "selected" : ""}>Roll a suitable map</option>${maps.map(m => `<option value="${m.n}" ${String(S.map) === String(m.n) ? "selected" : ""}>Map ${m.n}${scn !== "r" && m.s[String(scn)] === 2 ? " (ideal)" : ""}${m.note ? " · " + esc(m.note.slice(0, 40)) : ""}</option>`).join("")}</select></label>
       <label>AI skill<select id="apDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label></div>
-    <p class="sk-muted">You can pick the same fleet for both sides for a mirror match.</p>
-    <p><button class="tbtn primary sk-big" data-ap="start">Set up the battle</button> <button class="tbtn" data-ap="mload">📂 Load a saved match</button> <button class="tbtn" data-ap="close">Back to the builder</button></p>
-    <h3>Win-rate simulator</h3>
-    <p class="sk-muted">The AI (on Hard) plays both fleets against each other on the chosen sea. Who deploys first swaps every game. Use it to see how your fleet does against the opponent before you play.</p>
+    <div class="pc-go"><button class="tbtn primary sk-big" data-ap="start">Set up the battle</button><button class="tbtn" data-ap="mload">📂 Load a saved match</button><button class="tbtn" data-ap="close">Back to the builder</button></div>
+    ${pcSec("arscn", "The scenario", `<p class="sk-muted">${scn === "r" ? `A scenario is rolled from ${AP_SCN_OK.map(n => esc(AP_SCN[n])).join(", ")}.` : `<b>${scn}. ${esc(AP_SCN[scn])}</b> (48" × 48" sea): ${esc(AP_SCN_TXT[scn])}`} </p>`, true)}
+    ${pcSec("arsim", "Win-rate simulator", `<p class="sk-muted">The AI (on Hard) plays both fleets against each other on the chosen sea. Who deploys first swaps every game. Use it to see how your fleet does against the opponent before you play.</p>
     <div class="sk-pick"><label>Games<select id="apSimN">${[10, 20, 50, 100].map(n => `<option value="${n}" ${(S.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
     <p>${AP.sim ? `<button class="tbtn" data-ap="simstop">■ Stop</button>` : `<button class="tbtn" data-ap="simrun">▶ Run simulation</button>`}</p>
-    <div id="apSimOut">${apSimHtml()}</div>
-    <h3>Scenario</h3>
-    <p class="sk-muted">${scn === "r" ? `A scenario is rolled from ${AP_SCN_OK.map(n => esc(AP_SCN[n])).join(", ")}.` : `<b>${scn}. ${esc(AP_SCN[scn])}</b> (48" × 48" sea): ${esc(AP_SCN_TXT[scn])}`} </p>
-    <div class="sk-flags">${pl ? apFlagHtml(pl, "Your fleet") : ""}${ol ? apFlagHtml(ol, "AI fleet") : ""}</div>
+    <div id="apSimOut">${apSimHtml()}</div>`, !!AP.sim)}
+    ${pcSec("arflag", "Special rules in these two fleets", `<div class="sk-flags">${pl ? apFlagHtml(pl, "Your fleet") : ""}${ol ? apFlagHtml(ol, "AI fleet") : ""}</div>`)}
+    ${pcSec("arrul", "About this mode", `<p class="sk-muted">Pick your fleet and the AI's fleet. The game uses the Armada rulebook: ships act one at a time in wind order, each moving, shooting and boarding in turn. Moving, shooting, damage, fire, nerve, boarding, crew levels, the tactical AI, all ten scenarios, the Full Wind rules and the upgrades and special rules that have rule text all work. Rules with no text in the app yet are listed under Special rules above and on each ship's card; those ships play without them. You can pick the same fleet for both sides for a mirror match.</p>`)}
   </div>`;
 }
 
@@ -1097,7 +1097,7 @@ function apShow(cb, title, sub) {
   const rq = AP.rq.slice(); AP.rq = [];
   if (!rq.length || AP.fast || !AP.show) { cb(); return; }
   apSave(); apRender();
-  if (!pcDice(() => rq.map(r => ({label: r.lab, dice: r.dice})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb)) cb();
+  if (!pcDice(() => rq.map(r => ({label: r.lab, dice: r.dice, res: r.res})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "ar")) cb();
 }
 
 function apBeginTurn() {
@@ -1935,7 +1935,7 @@ function apIgnite(v) {
 
 function apDrift(u, v) {
   const g = AP.g, d = apRoll(6), t = Math.random() * Math.PI * 2, L = d + 2;
-  AP.rq.push({lab: `${u.lbl} indirect miss drifts D6+2 = ${L}"`, dice: [pcDie("d6", d, "W")]});
+  AP.rq.push({lab: `${u.lbl} indirect miss drifts D6+2`, res: `${d} + 2 = ${L}"`, dice: [pcDie("d6", d, "W")]});
   const x = v.x + Math.sin(t) * L, y = v.y - Math.cos(t) * L;
   const w = g.units.find(s => apIn(s) && apInPoly([x, y], apCorners(s)));
   if (!w) { apLog(g, `An indirect shot from ${u.lbl} drifts ${L}" into the sea.`, u.side); return; }
@@ -2390,14 +2390,14 @@ function apSquallMove() {
     let ang, dist;
     if (t.edge) {
       const d = apRoll(10); dist = d + 8; ang = Math.atan2(AP_W / 2 - t.f[1], -(AP_H / 2 - t.f[2]));
-      AP.rq.push({lab: `Squall ${n + 1} drifts back from the edge D10+8 = ${dist}" towards the centre`, dice: [pcDie("d10", d, "W")]});
+      AP.rq.push({lab: `Squall ${n + 1} drifts back from the edge towards the centre (D10+8)`, res: `${d} + 8 = ${dist}"`, dice: [pcDie("d10", d, "W")]});
       t.edge = false;
     } else {
       const rr = [apRoll(10)];
       while (rr[rr.length - 1] >= 9 && rr.length < 12) rr.push(apRoll(10));
       const r = rr[rr.length - 1], d6 = apRoll(6);
       dist = d6 + 2; ang = (r - 1) * Math.PI / 4;
-      AP.rq.push({lab: `Squall ${n + 1}: D10 direction (1 north, clockwise, 9-10 re-rolled) and D6+2 = ${dist}"`, dice: rr.map(v => pcDie("d10", v, "W")).concat([pcDie("d6", d6, "W")])});
+      AP.rq.push({lab: `Squall ${n + 1} direction (D10: 1 north, clockwise, 9-10 re-rolled)`, res: `Drifts ${AP_WIND[r - 1]}`, dice: rr.map(v => pcDie("d10", v, "W"))}, {lab: `Squall ${n + 1} distance (D6+2)`, res: `${d6} + 2 = ${dist}"`, dice: [pcDie("d6", d6, "W")]});
     }
     const dx = Math.sin(ang), dy = -Math.cos(ang);
     let m = 0;
@@ -2722,12 +2722,12 @@ function apKrakenMove() {
   let ang, dist;
   if (k.edge) {
     const d = apRoll(10); dist = d + 8; ang = Math.atan2(AP_W / 2 - k.x, -(AP_H / 2 - k.y)) * 180 / Math.PI;
-    AP.rq.push({lab: `Kraken at the edge turns back: D10+8 = ${dist}" towards the centre`, dice: [pcDie("d10", d, "W")]});
+    AP.rq.push({lab: "Kraken at the edge turns back towards the centre (D10+8)", res: `${d} + 8 = ${dist}"`, dice: [pcDie("d10", d, "W")]});
     k.edge = false;
   } else {
     const r = apRoll(10), d = apRoll(6);
     dist = d + 4; ang = r >= 9 ? g.wind * 45 : (r - 1) * 45;
-    AP.rq.push({lab: `Kraken moves: D10 direction (1 north, clockwise, 9-10 towards the wind) and D6+4 = ${dist}"`, dice: [pcDie("d10", r, "W"), pcDie("d6", d, "W")]});
+    AP.rq.push({lab: "Kraken direction (D10: 1 north, clockwise, 9-10 towards the wind)", res: `Heads ${AP_WIND[r >= 9 ? g.wind : r - 1]}`, dice: [pcDie("d10", r, "W")]}, {lab: "Kraken distance (D6+4)", res: `${d} + 4 = ${dist}"`, dice: [pcDie("d6", d, "W")]});
   }
   const hit = new Set();
   const attack = () => g.units.forEach(v => {

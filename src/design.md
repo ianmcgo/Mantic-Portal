@@ -1021,3 +1021,16 @@ Guesses:
 - Measured with equal Fireteams over all 5 scenarios: Normal beat Easy 61-14-5, Hard beat Normal 40-27-13, Hard beat Easy 51-6-3. Against the plain scoring at the same mistake rate the look-ahead won about 80%. Heavier fear of enemy fire made the AI worse, because dead models come back.
 - Simulator: fpSimRun, fpSimNext, fpSimStop, fpSimHtml (state FP.sim, last result FP.simRes). The Fireteams swap sides each game. Changing a setup option stops it.
 - Balance: the ready-made teams are far from even (AI against AI, 40 games each): elites beat Spartans about 33 to 5 and brutes 37 to 1, Spartans beat brutes 34 to 2 and ODST 39 to 0. The 2024 rulebook has no points and part of the stats are estimates. The default opponent is therefore the brute team.
+
+## Play AI look (v1.147 on)
+
+Ian asked (23 Dec 2026) for better graphics, more readable text and every roll shown on its own in all four Play AI modes. UI only: no rule or AI change.
+
+### Phase 1: shared look, setup screens, dice (v1.147)
+
+- play_theme.css is injected last (__PLAY_THEME_CSS__), so it overrides skirmish.css, armada_play.css, kh_play.css and hf_play.css. Colors come from tokens on the mode root: --acc, --acc2, --pbg, --line2, --p0 (you), --p1 (AI), --title (heading font, Cinzel for Armada and Historical). Phone sizes sit in the max-height:520px block at the end.
+- Setup screens use pcHero, pcVs, pcArmy, pcSec and pcEmpty from play_core.js. PC_OPEN remembers which folded sections are open across re-renders.
+- Dice: play3D kind "sk" goes to pcRollSteps, which plays each wave ({label, dice, who, res}) alone, waits about 1.7 s after it lands (tap = next), then lists all waves (pcMini) and calls finishRoll as before. "Skip to results" sets R3.all. who: 0 you, 1 AI, -1 none; left out, pcWho reads it from the die color. res: result line; left out, pcWaveRes derives it. Captions must not give the result away, that is what res is for.
+- Tables under the dice: PC_FLOOR (ew, ar, kh, hf), picked by the theme argument of pcDice.
+- fpTest queues attacker dice, re-rolls, headshot dice and defender dice as separate waves. Queue order does not change the random stream, because the values are rolled before the waves are built.
+- Guess: head-to-head roll-offs with one die each (Initiative) stay one roll with both dice, because Ian asked for the two dice side by side in v1.54.

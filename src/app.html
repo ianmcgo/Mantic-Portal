@@ -7,7 +7,7 @@
 <meta name="description" content="A fast, offline-friendly army list builder for Epic Warpath with company slot tracking, validation, printing and sharing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0f1216;--panel:#171b21;--panel2:#1d222a;--line:#2a313b;--line2:#353e4a;
@@ -673,6 +673,7 @@ __SKIRMISH_CSS__
 __ARMADA_PLAY_CSS__
 __KH_PLAY_CSS__
 __HF_PLAY_CSS__
+__PLAY_THEME_CSS__
 __AR_DICE_CSS__
 </style>
 </head>
@@ -4039,6 +4040,7 @@ function setupScene() {
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   R3.scene.add(floor);
+  R3.floor = floor; R3.grassTx = ftx;
   const resize = () => {
     const w = window.innerWidth, h = window.innerHeight;
     R3.ren.setSize(w, h, false);
@@ -4048,7 +4050,8 @@ function setupScene() {
   window.addEventListener("resize", resize);
   R3.resize = resize;
   el.addEventListener("pointerdown", e => {
-    if (e.target.closest(".r3-bar")) return;
+    if (e.target.closest(".r3-bar,.r3h-btn,.r3h-rec")) return;
+    if (R3.hold) { R3.hold(); return; }
     if (R3.el.querySelector(".r3-bar.on")) { pickReroll(e); return; }
     R3.skip = true;
   });
@@ -4087,15 +4090,14 @@ function makeDie(spec) {
     mesh = new THREE.Mesh(R3.geo.d10, pcDieMats("d10", spec.col || PC_DCOL.W));
     frames = R3.geo.d10F; rest = R3.geo.d10.userData.rest;
   } else if (spec.kind === "d6" || spec.kind === "hfc") {
-    mesh = new THREE.Mesh(R3.geo.box, pcDieMats(spec.kind, spec.col || PC_DCOL.W));
+    mesh = new THREE.Mesh(R3.kind === "sk" ? pcRoundBox() : R3.geo.box, pcDieMats(spec.kind, spec.col || PC_DCOL.W));
     frames = R3.geo.boxF; rest = 0.725;
   } else {
-    mesh = new THREE.Mesh(R3.geo.box, R3.mats["cmd" + spec.color]);
+    mesh = new THREE.Mesh(R3.kind === "sk" ? pcRoundBox() : R3.geo.box, R3.mats["cmd" + spec.color]);
     frames = R3.geo.boxF; rest = 0.725;
   }
   mesh.castShadow = true;
-  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 20), R3.mats.edge);
-  mesh.add(edges);
+  if (mesh.geometry !== R3.geo.boxR) mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 20), R3.mats.edge));
   const ring = new THREE.Mesh(new THREE.RingGeometry(1.08, 1.26, 56), R3.mats.ring.clone());
   ring.renderOrder = -1;
   ring.material.depthWrite = false;
@@ -4417,7 +4419,7 @@ function closeRoll3D() {
   R3.sim = null;
   R3.pulse = null;
   clearDice();
-  R3.busy = false;
+  R3.busy = false; R3.hold = null;
   renderDice();
   if (R3.onClose) { const f = R3.onClose; R3.onClose = null; f(); }
 }
@@ -4495,6 +4497,9 @@ async function play3D(kind, arg) {
   R3.el.querySelector(".r3-banner").classList.toggle("skb", kind === "sk");
   R3.resize();
   const spec = rollSpecs(kind, arg);
+  pcFloor(kind === "sk" ? arg.theme || "ew" : "");
+  if (kind === "sk") { await pcRollSteps(spec, arg); return; }
+  pcHudOff();
   const total = spec.waves.reduce((a, w) => a + w.dice.length, 0);
   const s = total > 30 ? 0.62 : total > 16 ? 0.78 : total <= 2 ? 1.7 : total <= 4 ? 1.3 : 1;
   R3.skip = false;
@@ -4518,6 +4523,10 @@ async function play3D(kind, arg) {
     if (w.split) rows.push(R3.dice.slice(before, before + w.split), R3.dice.slice(before + w.split)); else rows.push(R3.dice.slice(before));
     await lineUp(s, rows);
   }
+  finishRoll(kind, arg, spec);
+}
+
+function finishRoll(kind, arg, spec) {
   lightRings();
   playChime(spec.good);
   setHint();

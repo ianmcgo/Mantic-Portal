@@ -22,7 +22,8 @@ const KP_UPDATES = [
   ["v1.139", "Setup, battlefield with terrain, deployment"],
   ["v1.140", "First full game: orders, charges, shooting, melee and Nerve against a basic AI"],
   ["v1.141", "Tactical AI that looks ahead, Easy, Normal and Hard, and a win-rate simulator"],
-  ["v1.142", "All eight scenarios, spells, Vanguard, Elite Scouting, Raiding Party, Art of War and Flank Refusal"]
+  ["v1.142", "All eight scenarios, spells, Vanguard, Elite Scouting, Raiding Party, Art of War and Flank Refusal"],
+  ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."]
 ];
 const KP_PLANNED = [];
 const KP = {rq: [], notes: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, place: null};
@@ -175,12 +176,12 @@ function kpNote(t, side, icon) { if (KP.fast) return; KP.notes.push({t, s: side,
 function kpSave() { if (KP.nosave) return; try { localStorage.setItem(KP_LS, JSON.stringify(KP.g)); } catch (e) {} }
 function kpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(KP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
-function kpQ(lab, dice) { if (!KP.fast) KP.rq.push({lab, dice}); }
+function kpQ(lab, dice, res) { if (!KP.fast) KP.rq.push({lab, dice, res}); }
 function kpShow(cb, title, sub) {
   const rq = KP.rq.slice(); KP.rq = [];
-  if (!rq.length || KP.fast || !KP.show || rq.reduce((s, r) => s + r.dice.length, 0) > KHD_MAX3D) { cb(); return; }
+  if (!rq.length || KP.fast || !KP.show || rq.some(r => r.dice.length > KHD_MAX3D)) { cb(); return; }
   kpSave(); kpRender();
-  if (!pcDice(() => rq.map(r => ({label: r.lab, dice: r.dice})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb)) cb();
+  if (!pcDice(() => rq.map(r => ({label: r.lab, dice: r.dice, res: r.res})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "kh")) cb();
 }
 function kpRollOff(what) {
   const w = [];
@@ -230,7 +231,7 @@ function kpObjSpots() {
 function kpObjStart() {
   const g = KP.g;
   if (g.scn === 5) { g.loot = [{x: g.W / 2, y: g.H / 2}]; g.objN = 2; }
-  else { const d = kpRoll(6); g.objN = Math.ceil(d / 2) + 4; kpQ(`D3+4 markers: ${g.objN}`, [pcDie("d6", d, "W")]); }
+  else { const d = kpRoll(6); g.objN = Math.ceil(d / 2) + 4; kpQ("How many markers? (D3+4)", [pcDie("d6", d, "W")], `${g.objN} markers`); }
   const w = kpRollOff("Who places the first marker?");
   g.objS = w.win; g.objT = g.objN;
   kpLog(`${g.scn === 5 ? "One loot counter lies in the centre, two more are placed" : `${g.objN} markers are placed`}. ${w.win ? "The AI places" : "You place"} the first one.`, w.win);
@@ -788,17 +789,18 @@ function kpTurnTxt() {
 }
 function kpSetupHtml() {
   const ls = kpLists();
-  if (!ls.length) return `<div class="sk-setup"><h2>Historical: play against the AI</h2><p>Build and save an army first. Then come back here to pick it and an opponent.</p><p>${kpBtn("mload", "📂 Load a saved match")} ${kpBtn("close", "Back to the builder")}</p></div>`;
+  if (!ls.length) return pcEmpty("Kings of War: Historical", "Build and save an army first. Then come back here to pick it and an opponent.", kpBtn("mload", "📂 Load a saved match") + kpBtn("close", "Back to the builder"));
   const S = KP.setup, sv = KP.saved;
   if (!ls.some(l => l.id === S.p)) { const c = store(true, KH_CUR); S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
   if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
   const opt = id => ls.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(khFacName(l.faction))} · ${khPts(l)} pts</option>`).join("");
   const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), scn = KP_SCN_OK.includes(+S.scn) ? +S.scn : S.scn === "r" ? "r" : 1;
   const size = Math.max(khLimitOf(pl), khLimitOf(ol)), dif = Math.abs(khPts(pl) - khPts(ol));
-  return `<div class="sk-setup"><h2>Historical: play against the AI <small>Early access</small></h2>
-    <p class="sk-muted">Pick your army and the AI's army. The game follows the Kings of War: Historical rules in this app.</p>
+  const pics = l => l.units.map(e => { const p = khProfile(l, e); return p && p.b.img; }), inf = l => `${esc(khFacName(l.faction))} · ${l.units.length} units · ${khPts(l)} pts`;
+  return `<div class="sk-setup">${pcHero("Kings of War: Historical", "Play against the AI", "Line up two armies of the ancient and medieval world and fight a full battle by the Kings of War: Historical rules in this app.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${kpBtn("resume", "Resume", "", "primary")} ${kpBtn("discard", "Discard")}</div>` : ""}
-    <div class="sk-pick"><label>Your army<select id="kpP">${opt(S.p)}</select></label><label>AI opponent's army<select id="kpO">${opt(S.o)}</select></label>
+    ${pcVs(pcArmy(0, "Your army", `<select id="kpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, "AI opponent's army", `<select id="kpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
+    <div class="sk-pick">
       <label>Scenario<select id="kpScn">${KP_SCN_OK.map(n => `<option value="${n}" ${scn === n ? "selected" : ""}>${n}. ${esc(KP_SCN[n])}</option>`).join("")}${KP_SCN_OK.length > 1 ? `<option value="r" ${scn === "r" ? "selected" : ""}>Roll on the Scenario Charts</option>` : ""}</select></label>
       <label>Terrain<select id="kpTer">${[["l", "Light"], ["n", "Normal"], ["h", "Heavy"]].map(([k, t]) => `<option value="${k}" ${(S.ter || "n") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
       ${scn === 7 || scn === 8 || scn === "r" ? `<label>${scn === "r" ? "In scenarios 7 and 8 you" : "You"}<select id="kpRole">${[["", "Take the side that fits the points"], ["a", "Attack"], ["d", "Defend"]].map(([k, t]) => `<option value="${k}" ${(S.role || "") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}
@@ -807,13 +809,12 @@ function kpSetupHtml() {
     ${scn > 6 ? `<p class="sk-muted">The book gives the ${scn === 7 ? "defender" : "attacker"} 75% of the other army's points.</p>` : ""}
     ${kpFlags(pl).concat(kpFlags(ol)).length ? `<p class="sk-warnline">Not used in Play AI yet: ${esc([...new Set(kpFlags(pl).concat(kpFlags(ol)))].join(", "))}.</p>` : ""}
     ${!(scn > 6) && dif > size * 0.1 ? `<p class="sk-warnline">These armies are ${dif} points apart, so the fight will not be even.</p>` : ""}
-    <p>${kpBtn("start", "Set up the battle", "", "primary sk-big")} ${kpBtn("mload", "📂 Load a saved match")} ${kpBtn("close", "Back to the builder")}</p>
-    ${kpSimSetup()}
-    <h3>Scenario</h3><p class="sk-muted">${scn === "r" ? "Rolled on the book's two Scenario Charts." : `<b>${scn}. ${esc(KP_SCN[scn])}</b> ${esc(KP_SCN_TXT[scn])}`}</p></div>`;
+    <div class="pc-go">${kpBtn("start", "Set up the battle", "", "primary sk-big")}${kpBtn("mload", "📂 Load a saved match")}${kpBtn("close", "Back to the builder")}</div>
+    ${pcSec("khscn", "The scenario", `<p class="sk-muted">${scn === "r" ? "Rolled on the book's two Scenario Charts." : `<b>${scn}. ${esc(KP_SCN[scn])}</b> ${esc(KP_SCN_TXT[scn])}`}</p>`, true)}
+    ${pcSec("khsim", "Win-rate simulator", kpSimSetup(), !!KP.sim)}</div>`;
 }
 const kpDifHtml = () => `<label>AI skill<select id="kpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(KP.setup.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`;
-const kpSimSetup = () => `<h3>Win-rate simulator</h3>
-    <p class="sk-muted">The AI plays both armies against each other at the skill picked above. Who sets up first swaps every game. Use it to see how your army does against the opponent before you play.</p>
+const kpSimSetup = () => `<p class="sk-muted">The AI plays both armies against each other at the skill picked above. Who sets up first swaps every game. Use it to see how your army does against the opponent before you play.</p>
     <div class="sk-pick"><label>Games<select id="kpSimN" ${KP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(KP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
     <p>${KP.sim ? kpBtn("simstop", "■ Stop") : kpBtn("simrun", "▶ Run simulation")}</p><div id="kpSimOut">${kpSimHtml()}</div>`;
 function kpSimRun(n) {
@@ -1341,7 +1342,7 @@ function kpRollHits(who, S, col) {
   const rr = S.el ? H.filter(v => v === 1).length : S.r1 && ok < H.length ? 1 : 0;
   if (rr) { const R = Array.from({length: rr}, () => kpRoll(6)); kpQ(`${who}: ${S.el ? "Elite re-rolls 1s" : "one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.need))); ok += R.filter(v => v >= S.need).length; }
   let hits = ok;
-  if (S.bl && ok) { const B = Array.from({length: ok}, () => kpBlast(S.bl)); hits = B.reduce((s, b) => s + b[1], 0); kpQ(`${who}: Blast (${S.bl}), ${hits} hits`, B.map(b => pcDie("d6", b[0], "W"))); }
+  if (S.bl && ok) { const B = Array.from({length: ok}, () => kpBlast(S.bl)); hits = B.reduce((s, b) => s + b[1], 0); kpQ(`${who}: Blast (${S.bl}) for each hit`, B.map(b => pcDie("d6", b[0], "W")), kpPl(hits, "hit")); }
   if (!hits || S.dn > 6) return {hits, dmg: 0};
   const D = Array.from({length: hits}, () => kpRoll(6));
   let dmg = D.filter(v => v >= S.dn).length;
@@ -1416,7 +1417,7 @@ function kpNerve(v, by, melee, dev) {
     if (a + b === 12 && r < 1 && wa != null) r = 1;
     if (a + b === 2) r = 0;
     const need = Math.max(3, ro - v.dmg - m);
-    kpQ(`${lab}: ${need > 12 ? "cannot rout" : `routs on ${need}+`}, ${["Steady", "Wavering", "Routed"][r]}`, [pcDie("d6", a, col), pcDie("d6", b, col)]);
+    kpQ(`${lab}: ${need > 12 ? "cannot rout" : `routs on ${need}+`}`, [pcDie("d6", a, col), pcDie("d6", b, col)], `${a} + ${b} = ${a + b}: ${["Steady", "Wavering", "Routed"][r]}`);
     kpLog(`${lab}: 2D6 ${a + b} + ${v.dmg} damage${m ? ` ${m > 0 ? "+" : "−"} ${Math.abs(m)}` : ""} = ${t} against ${wa == null ? "-" : wa}/${ro}: ${["Steady", "Wavering", "Rout"][r]}.`, v.side);
     return r;
   };
@@ -1579,7 +1580,7 @@ function kpRegroup(u, how, arg) {
   const g = KP.g, col = u.side ? "A" : "S";
   if (how === "face") { u.a = arg; kpNudge(u); kpLog(`${kpNm(u)} regroups and ${arg === u.a0 ? "holds" : "turns"}.`, u.side); return null; }
   const r = kpRoll(6), d = how === "fwd" ? r : Math.ceil(r / 2), F = apFwd(u.a), s = how === "fwd" ? 1 : -1;
-  kpQ(`${kpNm(u)} regroups ${how === "fwd" ? "forward D6" : "back D3"}: ${d}"`, [pcDie("d6", r, col)]);
+  kpQ(`${kpNm(u)} regroups ${how === "fwd" ? "forward D6" : "back D3"}`, [pcDie("d6", r, col)], `${d}"`);
   kpLog(`${kpNm(u)} regroups ${how === "fwd" ? "forward" : "back"} ${d}".`, u.side);
   if (how === "fwd" && g.rg && g.rg.ind) {
     const S = kpRectC(u.x, u.y, u.a, u.w / 2, u.d / 2 + d, 0), e = kpFoes(u).filter(v => apOverlap(S, kpCorners(v), -0.02)).sort((p, q) => kpLD(u, p) - kpLD(u, q))[0];
