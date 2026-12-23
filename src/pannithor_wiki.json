@@ -65,12 +65,14 @@
    "kind": "topic",
    "ew": null,
    "dz": null,
-   "text": "Pannithor is the fantasy world of Kings of War, Armada and Mantic's other fantasy games. Its known lands include Mantica, ringed by seas such as the Infant Sea, the Frozen Sea, the Low Sea of Carrog and the Garric Gulf. Humans, dwarfs, elves, orcs, the undead and stranger peoples all fight over its coasts and oceans.\n\n## The world at sea\n\nAlmost every power of Pannithor puts ships on the water. Basilea claims the finest human navy, the dwarfs sail steam-driven ironclads, the elves build graceful multi-hulled ships, and the orcs bolt together whatever floats. Beneath the waves the Trident Realm treats every surface ship as a trespasser.\n\nSince the opening of Halpi's Rift, wild magic has spilled across land and sea. Ghost ships have become common, Abyssal incursions trouble the deep, and naval battles are fought more often than ever.\n\n## The gods\n\nPannithor's peoples look to rival powers. The Shining Ones are worshipped above all by Basilea. The Wicked Ones are served by the Twilight Kin. Older legends tell of the God War, when the Dark Smith twisted living things, including the creatures of the sea who became the Neriticans of the Trident Realm.\n\n## World of Pannithor lore\n\nPannithor means the whole world; the best known part of it is Mantica, the old homeland of the noble races, which has suffered most because the Abyss lies within it. The book warns that the world is far larger than most people think, and that old texts describe other scars in the land that sound uncomfortably like the Abyss.\n\nThe world is about as old as anyone can guess: made by the Primogenitors, remade by the wars of the Celestians, frozen by Winter and drowned when she died. The full story is on the page \"The World of Pannithor: an age-by-age history\".",
+   "text": "Pannithor is the fantasy world of Kings of War, Armada and Mantic's other fantasy games. Its known lands include Mantica, ringed by seas such as the Infant Sea, the Frozen Sea, the Low Sea of Carrog and the Garric Gulf. Humans, dwarfs, elves, orcs, the undead and stranger peoples all fight over its coasts and oceans.\n\n## The world at sea\n\nAlmost every power of Pannithor puts ships on the water. Basilea claims the finest human navy, the dwarfs sail steam-driven ironclads, the elves build graceful multi-hulled ships, and the orcs bolt together whatever floats. Beneath the waves the Trident Realm treats every surface ship as a trespasser.\n\nSince the opening of Halpi's Rift, wild magic has spilled across land and sea. Ghost ships have become common, Abyssal incursions trouble the deep, and naval battles are fought more often than ever.\n\n## The gods\n\nPannithor's peoples look to rival powers. The Shining Ones are worshipped above all by Basilea. The Wicked Ones are served by the Twilight Kin. Older legends tell of the God War, when the Dark Smith twisted living things, including the creatures of the sea who became the Neriticans of the Trident Realm.\n\n## World of Pannithor lore\n\nPannithor means the whole world; the best known part of it is Mantica, the old homeland of the noble races, which has suffered most because the Abyss lies within it. The book warns that the world is far larger than most people think, and that old texts describe other scars in the land that sound uncomfortably like the Abyss.\n\nThe world is about as old as anyone can guess: made by the Primogenitors, remade by the wars of the Celestians, frozen by Winter and drowned when she died. The full story is on the page \"The World of Pannithor: an age-by-age history\".\n\n## 4th edition mini rulebook lore\n\nThe 4th edition opens on a world that has forgotten what balance was. Nobody alive remembers much besides war, and the few near-immortals who do recall better days say nothing about them. The earth itself is sick, tainted by the sorcery of a great conflict long ago, and the wise expect worse to come.\n\nThe old treaties between Men, Elves and Dwarfs are dead. Their kingdoms fight one another over ruins and new land, the great empires of the past lie under the sea or the sand, and krakens and shambling dead live in the old palaces. Meanwhile dark legions, driven on by the Wicked Ones, march on human kingdoms, elven kindreds and dwarf holds alike, and the followers of the Shining Ones cling to a way of life that is almost gone.\n\nThe world map of this edition splits the known world into six parts, see the page \"The Six Divisions of Pannithor\". How its peoples line up is told on \"Good, Neutral and Evil\".",
    "src": [
     "Mantic Games website, \"What is Armada?\"",
     "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\"",
     "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
-    "Kings of War: The World of Pannithor (Mantic Games), pp. 6-8"
+    "Kings of War: The World of Pannithor (Mantic Games), pp. 6-8",
+    "Kings of War 4th edition mini rulebook (Mantic Games), p. 42",
+    "Kings of War 4th edition mini rulebook (Mantic Games), pp. 46-47"
    ],
    "tag": "",
    "aliases": []
@@ -840,12 +842,13 @@
    "kind": "event",
    "ew": null,
    "dz": null,
-   "text": "The opening of Halpi's Rift flooded Pannithor with wild magic. Since then the dead rest uneasily and ghost fleets have multiplied, and the Trident Realm has suffered Abyssal incursions from below.\n\n## Kings of War lore\n\nIts shockwaves reached the far east, where fractures flared and demons and monsters broke into the world. The Xirkaali blamed reckless western magic and marched west.\n\n## Seas Aflame lore\n\nSeas Aflame: Halpi's Rift, the Nexus of Power, was uncovered by the Abyssal Dwarf Dravak Dalken deep in the Halpi Mountains. It burst out in a torrent of magic that wasted the land for leagues and threw a many-coloured beam into the sky seen across Mantica. It multiplies spellcasters' power at a terrible cost, cracking the veil between worlds. Talannar and the Northern Alliance are gathering unlikely allies to cap it, but it has also woken a secret Talannar kept in the north, and drawn the gaze of a hungry new threat far to the east.",
+   "text": "The opening of Halpi's Rift flooded Pannithor with wild magic. Since then the dead rest uneasily and ghost fleets have multiplied, and the Trident Realm has suffered Abyssal incursions from below.\n\n## Kings of War lore\n\nIts shockwaves reached the far east, where fractures flared and demons and monsters broke into the world. The Xirkaali blamed reckless western magic and marched west.\n\n## Seas Aflame lore\n\nSeas Aflame: Halpi's Rift, the Nexus of Power, was uncovered by the Abyssal Dwarf Dravak Dalken deep in the Halpi Mountains. It burst out in a torrent of magic that wasted the land for leagues and threw a many-coloured beam into the sky seen across Mantica. It multiplies spellcasters' power at a terrible cost, cracking the veil between worlds. Talannar and the Northern Alliance are gathering unlikely allies to cap it, but it has also woken a secret Talannar kept in the north, and drawn the gaze of a hungry new threat far to the east.\n\n## 4th edition mini rulebook lore\n\nThe mini rulebook calls the rift an unstable font of raw magic beneath the Halpi Mountains. Every great power fought to control or contain it, until an alliance of the forces of light capped and bound it. They still stand guard over it today, while archmages and scholars argue whether its power could be put to good use or can only bring ruin.",
    "src": [
     "Mantic Games website, \"Ghosts and Pirates – New Ways To Play Armada – Seas Of Dread Supplement\"",
     "Mantic Games website, \"Deep Dive Into The Lore – Armada – Trident Realm Of Neritica\"",
     "Mantic Games website, \"Xirkaali Empire: Introduction and Pre-Orders\"",
-    "Armada: Seas Aflame (Mantic Games), p. 55"
+    "Armada: Seas Aflame (Mantic Games), p. 55",
+    "Kings of War 4th edition mini rulebook (Mantic Games), p. 45"
    ],
    "tag": "",
    "aliases": [
@@ -10232,13 +10235,14 @@
    "kind": "event",
    "ew": null,
    "dz": null,
-   "text": "The war that drives the Kings of War 4th edition story. After the Abyssal Dwarfs opened Halpi's Rift, wild magic surged east, and the Xirkaali Empire marched west to contain it. Their four Claws of War offer the peoples of Mantica a stark choice: submit or be destroyed.\n\nThe invasion has driven the Southern Kindred of the elves from much of Vieshlar, but the Northern Kindred's professional armies, the Sea Kindred and the Trident Realm have slowed it, and a great Xirkaali fleet is preparing to strike at Walldeep. Elves, Trident Realm and halflings fought back at Callenspire, and the Salamanders fight it in their own lands far to the east. Rather than uniting against it, Pannithor is fracturing. The Twilight Kin may be steering parts of the Xirkaali campaign.",
+   "text": "The war that drives the Kings of War 4th edition story. After the Abyssal Dwarfs opened Halpi's Rift, wild magic surged east, and the Xirkaali Empire marched west to contain it. Their four Claws of War offer the peoples of Mantica a stark choice: submit or be destroyed.\n\nThe invasion has driven the Southern Kindred of the elves from much of Vieshlar, but the Northern Kindred's professional armies, the Sea Kindred and the Trident Realm have slowed it, and a great Xirkaali fleet is preparing to strike at Walldeep. Elves, Trident Realm and halflings fought back at Callenspire, and the Salamanders fight it in their own lands far to the east. Rather than uniting against it, Pannithor is fracturing. The Twilight Kin may be steering parts of the Xirkaali campaign.\n\n## 4th edition mini rulebook lore\n\nBy its own account the Empire does not march for conquest but for stability: to secure arcane sites, put down dangerous magic and bring order. Its code of honour demands that peace, on terms of submission, is offered three times. Only a nation that refuses all three offers is brought to heel by the Claws.",
    "src": [
     "Mantic Games website, \"The Year in Pannithor\"",
     "Mantic Games website, \"Kings of War: The Next Chapter\"",
     "Mantic Games website, \"Xirkaali Empire: Introduction and Pre-Orders\"",
     "Mantic Games website, \"Arrogance Army Focus: Xirkaali\"",
-    "Mantic Games website, \"Kings of War 4th Edition: The Lore of a New Edition\""
+    "Mantic Games website, \"Kings of War 4th Edition: The Lore of a New Edition\"",
+    "Kings of War 4th edition mini rulebook (Mantic Games), p. 45"
    ],
    "tag": "Xirkaali Empire",
    "aliases": [
@@ -15000,6 +15004,45 @@
    "kb": 1,
    "fac": [
     "salamanders"
+   ]
+  },
+  {
+   "title": "Good, Neutral and Evil",
+   "slug": "good-neutral-and-evil",
+   "kind": "topic",
+   "ew": null,
+   "dz": null,
+   "text": "Kings of War sorts the peoples of Pannithor into three broad camps. They are leanings rather than alliances, and armies of the same camp often fight each other.\n\n## The forces of good\n\nThe Noble Peoples agree on one thing only: that the Time of Light was good. Since then, through the God War, the Time of Ice, the Winter War and the Age of Conflict, evil has spread steadily, and the forces of good are all that stands in its way. They want it driven out and the world restored. Even so, some hearts among them are tempted by the dark; what counts is that each people as a whole pulls towards the light.\n\n## The neutral forces\n\nBeing neutral is not the same as refusing to choose. For these peoples good and evil are hardly ideas at all, and some of their languages have no words for them. Something else drives each of them:\n\n- **Forces of Nature:** the balance and harmony of the natural world.\n- **Ogres:** coin, and the reputation that earns more of it.\n- **Halflings:** the safety of their homelands, whatever it takes.\n\nA neutral army can turn up on either side of a battle and may change sides when its own principles call for it.\n\n## The forces of evil\n\nGood hearts may waver towards the dark, but the reverse almost never happens. The little goodness that exists among the evil peoples is hunted down and stamped out. They are cruel and malicious nearly to the last, bring chaos and suffering wherever they go, and see that as their glory and the source of their power. They have come so far that many in Pannithor think they can no longer be stopped.",
+   "src": [
+    "Kings of War 4th edition mini rulebook (Mantic Games), pp. 43-45"
+   ],
+   "tag": "",
+   "aliases": [
+    "Good, Neutral and Evil",
+    "Forces of Good",
+    "Forces of Evil",
+    "Neutral Forces"
+   ]
+  },
+  {
+   "title": "The Six Divisions of Pannithor",
+   "slug": "the-six-divisions-of-pannithor",
+   "kind": "topic",
+   "ew": null,
+   "dz": null,
+   "text": "The world map of the 4th edition, titled The Complete Geography of Pannithor, says that great mariners have agreed to divide the known world into six parts.\n\n- **Nordgared:** the vast frozen lands of the north, with the Winterlands and the Frostpeaks.\n- **Mantica and Barica:** the central belt around the Infant Sea. Upper Mantica holds Primovantor, Basilea and the City of the Golden Horn, Tragar, Halpi and Abercarr, with the Abyss cutting through its north. Lower Mantica holds Elvenholme and the deserts of Ophidia.\n- **Orindral:** the eastern landmass from Khyrathor to the sea, home of the Xirkaali.\n- **Kolvarya:** the great subcontinent from Viesha to the south.\n- **Vest-Ilyos:** the many scattered islands far to the west.\n- **Sathgared:** the polar land at the southern end of the world.\n\n## Seas\n\nThe Endless Sea lies to the west of Mantica and the Infant Sea in its middle. The Frozen, Icebite and Crystal Seas wash the ice of Nordgared, and the Wild North Sea lies east of it. In the east are the Sea of Sorrow, the Sandstone Sea, the Shallow Sea, the Scarlet Sea and the Umbra Deeps, and in the south the Westwind Sea and the Coral Reach.",
+   "src": [
+    "Kings of War 4th edition mini rulebook (Mantic Games), pp. 46-47"
+   ],
+   "tag": "",
+   "aliases": [
+    "The Six Divisions of Pannithor",
+    "Six Divisions",
+    "Orindral",
+    "Kolvarya",
+    "Vest-Ilyos",
+    "Sathgared",
+    "Nordgared"
    ]
   }
  ]

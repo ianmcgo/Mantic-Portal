@@ -1188,6 +1188,10 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Guesses: table size by points (500 or less 3x3, 1,000 or less 4x4, more 6x4; the book only names 2,000 points and starter armies), move-pivot-move-pivot is not offered for Advance, Back and Sidestep pivot at the end.
 - Test: set `P4.auto` and `P4.fast`, call `k4pNew` and `k4pEdgeRoll`, then step with `k4pPump(n)`.
 
+### Mini rulebook lore in the Pannithor wiki (v1.170)
+- `src/pn_kow4.py` holds the text and pictures of mini rulebook pp. 42-47 and can be run again at any time (after `pn_kow.py` and `pn_kowbook.py`, before build.py). Two new pages, "Good, Neutral and Evil" and "The Six Divisions of Pannithor", and a section "4th edition mini rulebook lore" on Pannithor, Halpi's Rift and Xirkaali Invasion. Only what the wiki did not already say was added.
+- Pictures `images/pannithor/kow4-*.webp`, cropped inside the thin white page frame of the book. The places and seas on the Six Divisions page are read off the map by eye. The caption "A harbour city of the Noble Peoples" and "A burning land of the forces of evil" are guesses, the book gives no captions.
+
 ## Kings of War: Champions (v1.164 on)
 - Game id "kc", prefix kc, title word "Company Builder". Saved lists: ewp_kc_lists_v1 / ewp_kc_current_v1. No dice roller: the cards do not say how hits, damage and Nerve are rolled. Set `dice` in GAMES and add one when Ian uploads the rules.
 - Sources: Ian's unit card PDFs v1.1 (MGKWA114 The Bloody Cardinal, MGKWB114 Sallustis). "No points, no list building, fixed box" comes from Mantic's articles "What Is Kings of War: Champions?" and "Get Started Now!". Rule texts are short rewrites, every number kept; the Card button shows the printed wording.
