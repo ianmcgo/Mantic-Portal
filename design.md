@@ -60,7 +60,9 @@ The unit picker runs each unit through the same rules *before* you add it: units
 
 ## Rules links
 
-The Summary panel's **Rules** section, the footer and the printout link to:
+Since v1.160 (Ian, 23 Dec 2026: "not needed") neither the page footer nor the printout footer has these links. The footer credit (`#footCredit`) is written by renderGame from `GAMES[game].name`, `owner` (default Mantic Games; Halo adds Microsoft) and `source`. The wikis never had them.
+
+The Epic Warpath Summary panel's **Rules** section and the Rules reader's Contents still link to:
 - **Rulebook PDF**: the rulebook PDF hosted on Mantic's own site (`manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf`), opened directly.
 - **FAQ & Errata PDF**: free from Mantic's store.
 - **Free online rules**: the Mantic Companion rules (free account required).
