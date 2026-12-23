@@ -72,6 +72,11 @@
    "images/wiki/dz2-flyer-sketch.webp",
    "Sketch of an Asterian flyer",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 74"
+  ],
+  [
+   "images/dreadball/team-starhawks.webp",
+   "Shan-Meeg Starhawks",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "enforcers": [
@@ -315,6 +320,11 @@
    "images/wiki/dz2-cannon-sketch.webp",
    "Sketch of a heavy weapon",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 99"
+  ],
+  [
+   "images/dreadball/team-delvers.webp",
+   "Midgard Delvers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "gcps": [
@@ -467,6 +477,11 @@
    "images/wiki/dz2-marauder-gun-sketch.webp",
    "Sketch of a Marauder pistol",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 82"
+  ],
+  [
+   "images/dreadball/team-smackers.webp",
+   "Greenmoon Smackers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "mazon-labs": [
@@ -614,12 +629,22 @@
    "images/wiki/dz2-rebs-art.webp",
    "Rebs raid a warehouse",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 90"
+  ],
+  [
+   "images/dreadball/team-rebs.webp",
+   "The Unincorporated",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "the-nameless": [
   [
    "images/units/project-oberon.webp",
    "Oberon"
+  ],
+  [
+   "images/dreadball/team-ancients.webp",
+   "Kalimarin Ancients",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "the-plague": [
@@ -804,6 +829,11 @@
    "images/wiki/dz2-veer-myn-raid.webp",
    "A Veer-myn brood attacks",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 105"
+  ],
+  [
+   "images/dreadball/team-stealers.webp",
+   "Skittersneak Stealers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "aberration": [
@@ -1053,6 +1083,11 @@
    "images/wiki/dz2-teraton-sketch.webp",
    "Sketch of a Teraton",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 89"
+  ],
+  [
+   "images/dreadball/team-avalanchers.webp",
+   "Ukomo Avalanchers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "yndij": [
@@ -1064,6 +1099,11 @@
    "images/wiki/np-last-stand.webp",
    "A Yndij Reb surrounded by zombies",
    "Deadzone: Nexus Psi (Mantic Games, 2016), p. 4"
+  ],
+  [
+   "images/dreadball/team-treesharks.webp",
+   "Ninth Moon Tree Sharks",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "grogan": [
@@ -1076,6 +1116,11 @@
   [
    "images/units/judwan-medic.webp",
    "Judwan Medic"
+  ],
+  [
+   "images/dreadball/team-mystics.webp",
+   "Pelgar Mystics",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "chovar": [
@@ -1097,6 +1142,16 @@
   [
    "images/units/sphyr-loader.webp",
    "Sphyr Loader"
+  ],
+  [
+   "images/dreadball/team-oceanics.webp",
+   "Nemion Oceanics",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/art-sphyr.webp",
+   "A Sphyr DreadBall player",
+   "DreadBall Update (Mantic Games, 26 September 2021)"
   ]
  ],
  "sorak": [
@@ -1309,6 +1364,11 @@
    "images/wiki/dz2-kalyshi-art.webp",
    "Two fighters duel in a hangar",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 23"
+  ],
+  [
+   "images/dreadball/team-nebulas.webp",
+   "Bremlin Nebulas",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "brokkrs": [
@@ -1330,6 +1390,11 @@
    "images/wiki/dz2-brokkr-sketch.webp",
    "Sketch of a Brokkr and a bomb bot",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 101"
+  ],
+  [
+   "images/dreadball/team-rockslides.webp",
+   "Rotatek Rockslides",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "steel-warriors": [
@@ -1886,6 +1951,26 @@
   [
    "images/units/zee-scavenger.webp",
    "Zee Scavenger"
+  ],
+  [
+   "images/dreadball/team-kolossals.webp",
+   "The Koeputki Kolossals",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/riller.webp",
+   "Riller",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/kolossals-j1.webp",
+   "A Zee Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/team-kolossals.webp",
+   "Koeputki Kolossals",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "survey-drone": [
@@ -1981,6 +2066,31 @@
    "images/wiki/dreadball.webp",
    "DreadBall",
    "Mantic Games website (manticgames.com), picture dreadball-header-image2-copy.webp"
+  ],
+  [
+   "images/dreadball/cover.webp",
+   "DreadBall Second Edition cover",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/art-tackle.webp",
+   "A Corporation player is caught by an Orc Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/art-teams.webp",
+   "Players of many races share the pitch",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/art-photo-romeo.webp",
+   "Romeo Blue goes for the ball between two Tree Sharks",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/art-ball-high.webp",
+   "A Striker lifts the ball",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "epic-warpath": [
@@ -2029,6 +2139,11 @@
    "images/wiki/matsudan.webp",
    "Matsudan warrior",
    "Mantic Games website (manticgames.com), picture Matsudan-warrior-with-rotary-weapon-isolated_CLIPPED.webp"
+  ],
+  [
+   "images/dreadball/team-tectonics.webp",
+   "Matsudo Tectonics",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "nightstalkers": [
@@ -2445,6 +2560,11 @@
    "images/wiki/crystallans.webp",
    "Crystallan DreadBall team",
    "Mantic Games website (manticgames.com), picture crystallans-team_rework-2.jpg"
+  ],
+  [
+   "images/dreadball/team-shards.webp",
+   "Sulentic Shards",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "krastavor": [
@@ -2459,6 +2579,11 @@
    "images/wiki/ada-lorana.webp",
    "Ada-Lorana DreadBall team",
    "Mantic Games website (manticgames.com), picture glambek-ghosts-ada-lorana-team-e1470148012202.jpeg"
+  ],
+  [
+   "images/dreadball/team-ghosts.webp",
+   "Glambek Ghosts",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "koris": [
@@ -2466,6 +2591,11 @@
    "images/wiki/koris.webp",
    "Koris",
    "Mantic Games website (manticgames.com), picture koris-web-iso.jpg"
+  ],
+  [
+   "images/dreadball/team-wanderers.webp",
+   "Wu-Ling Wanderers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "zzor": [
@@ -2473,6 +2603,11 @@
    "images/wiki/zzor.webp",
    "Z'zor",
    "Mantic Games website (manticgames.com), picture zzor-product-shot-1kx1k.jpg"
+  ],
+  [
+   "images/dreadball/team-chiefs.webp",
+   "Locust City Chiefs",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "munchubentu-alpha-simians": [
@@ -2577,6 +2712,41 @@
    "images/wiki/kalimarin-ancients.webp",
    "Kalimarin Ancients",
    "Mantic Games website (manticgames.com), picture Kalimarin-Ancients.jpeg"
+  ],
+  [
+   "images/dreadball/team-ancients.webp",
+   "Kalimarin Ancients",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/ancients-g1.webp",
+   "Feromite Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/ancients-g2.webp",
+   "Feromite Guard (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/ancients-u1.webp",
+   "Undulan Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/ancients-u2.webp",
+   "Undulan Guard (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/ancients-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/ancients-s2.webp",
+   "Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
  "orc-commandos": [
@@ -3077,6 +3247,1615 @@
    "images/starsaga/monarch.webp",
    "Enforcer ES435, codename Monarch",
    "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "dreadball-teams": [
+  [
+   "images/dreadball/art-teams.webp",
+   "Players of many races",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/art-photo-ghosts.webp",
+   "The Glambek Ghosts meet the Sulentic Shards",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/art-photo-line.webp",
+   "Two teams face each other over the ball",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "dreadball-players": [
+  [
+   "images/dreadball/art-photo-clash.webp",
+   "Yndij and Neo-bot players",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "core-world-series-championship-l": [
+  [
+   "images/dreadball/art-hm1-logos.webp",
+   "The two finalists",
+   "Historic DreadBall Match 1: Neo-bots vs Yndij (Mantic Games)"
+  ],
+  [
+   "images/dreadball/art-hm1-yndij.webp",
+   "A Yndij of the Ninth Moon",
+   "Historic DreadBall Match 1: Neo-bots vs Yndij (Mantic Games)"
+  ],
+  [
+   "images/dreadball/art-hm1-neobot.webp",
+   "Neo-bot design",
+   "Historic DreadBall Match 1: Neo-bots vs Yndij (Mantic Games)"
+  ]
+ ],
+ "yuri-mitrenko": [
+  [
+   "images/dreadball/romeo.webp",
+   "Romeo Blue, captain of his team",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/art-hm1-neobot.webp",
+   "Neo-bot design",
+   "Historic DreadBall Match 1: Neo-bots vs Yndij (Mantic Games)"
+  ]
+ ],
+ "renaldo-abominava": [
+  [
+   "images/dreadball/burke.webp",
+   "Frank Burke, one of his patients",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/revenants-g1.webp",
+   "A Cyborg Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "dr-kain": [
+  [
+   "images/dreadball/davitz.webp",
+   "'Deadman' Davitz",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/kryptics-g1.webp",
+   "A mutant Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "kraato-gon": [
+  [
+   "images/dreadball/brutes-g1.webp",
+   "A Mechanite Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/art-lydia.webp",
+   "Lydia Winger in her loading suit",
+   "DreadBall Update (Mantic Games, 26 September 2021)"
+  ]
+ ],
+ "mechanites": [
+  [
+   "images/dreadball/team-brutes.webp",
+   "The Ro-Tek Brutes",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/part-tank.webp",
+   "Tank tracks",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/part-quadlegs.webp",
+   "Quad legs",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/part-wrecking.webp",
+   "Wrecking ball",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "neo-bots": [
+  [
+   "images/dreadball/team-allstars.webp",
+   "The Draconis All-Stars",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/art-hm1-neobot.webp",
+   "Neo-bot design",
+   "Historic DreadBall Match 1: Neo-bots vs Yndij (Mantic Games)"
+  ],
+  [
+   "images/dreadball/allstars-s1.webp",
+   "A Neo-bot Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "meta-bots": [
+  [
+   "images/dreadball/team-chargers.webp",
+   "The Chromium Chargers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/firewall.webp",
+   "DBR7 'Firewall'",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "hobgoblins": [
+  [
+   "images/dreadball/team-smackers.webp",
+   "Their Marauder cousins, the Greenmoon Smackers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/graggot.webp",
+   "Graggot",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/roses-j1.webp",
+   "A Hobgoblin Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "mutants": [
+  [
+   "images/dreadball/team-kryptics.webp",
+   "The Kovoss Kryptics",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/kryptics-j1.webp",
+   "A mutant Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/davitz.webp",
+   "'Deadman' Davitz",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "martians": [
+  [
+   "images/dreadball/redplanets-g1.webp",
+   "A Martian Guard",
+   "DreadBall Martian Team and Red Planets Team Coach sheets (Mantic Games)"
+  ],
+  [
+   "images/dreadball/redplanets-j1.webp",
+   "A Martian Jack",
+   "DreadBall Martian Team and Red Planets Team Coach sheets (Mantic Games)"
+  ],
+  [
+   "images/dreadball/redplanets-s1.webp",
+   "A Martian Striker",
+   "DreadBall Martian Team and Red Planets Team Coach sheets (Mantic Games)"
+  ]
+ ],
+ "dreadball-xtreme": [
+  [
+   "images/dreadball/team-rejects.webp",
+   "The Renton Rejects",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rejects-j1.webp",
+   "An Avaran Treebeast",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rejects-s1.webp",
+   "A Jetari thrower",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "trontek-29ers": [
+  [
+   "images/dreadball/trontek-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/trontek-g2.webp",
+   "Guard (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/trontek-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/trontek-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/trontek-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/trontek-s2.webp",
+   "Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "greenmoon-smackers": [
+  [
+   "images/dreadball/team-smackers.webp",
+   "Greenmoon Smackers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/smackers-g1.webp",
+   "Orc Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/smackers-g2.webp",
+   "Orc Guard (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/smackers-j1.webp",
+   "Goblin Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/smackers-j2.webp",
+   "Goblin Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/smackers-j3.webp",
+   "Goblin Jack (pose 3)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/smackers-j4.webp",
+   "Goblin Jack (pose 4)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "midgard-delvers": [
+  [
+   "images/dreadball/team-delvers.webp",
+   "Midgard Delvers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/delvers-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/delvers-g2.webp",
+   "Guard (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/delvers-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/delvers-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/delvers-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/delvers-s2.webp",
+   "Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "skittersneak-stealers": [
+  [
+   "images/dreadball/team-stealers.webp",
+   "Skittersneak Stealers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/stealers-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/stealers-g2.webp",
+   "Guard (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/stealers-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/stealers-s2.webp",
+   "Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/stealers-s3.webp",
+   "Striker (pose 3)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/stealers-s4.webp",
+   "Striker (pose 4)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "void-sirens": [
+  [
+   "images/dreadball/team-sirens.webp",
+   "Void Sirens",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/sirens-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/sirens-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/sirens-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/sirens-j3.webp",
+   "Jack (pose 3)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/sirens-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/sirens-s2.webp",
+   "Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "pelgar-mystics": [
+  [
+   "images/dreadball/team-mystics.webp",
+   "Pelgar Mystics",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/mystics-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/mystics-s2.webp",
+   "Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/mystics-s3.webp",
+   "Striker (pose 3)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/mystics-s4.webp",
+   "Striker (pose 4)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/mystics-s5.webp",
+   "Striker (pose 5)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/mystics-s6.webp",
+   "Striker (pose 6)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "chromium-chargers": [
+  [
+   "images/dreadball/team-chargers.webp",
+   "Chromium Chargers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/chargers-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/chargers-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/chargers-g1.webp",
+   "Guard form",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/chargers-g2.webp",
+   "Guard form (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/chargers-s1.webp",
+   "Striker form",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/chargers-s2.webp",
+   "Striker form (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "locust-city-chiefs": [
+  [
+   "images/dreadball/team-chiefs.webp",
+   "Locust City Chiefs",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/chiefs-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/chiefs-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/chiefs-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/chiefs-j3.webp",
+   "Jack (pose 3)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/chiefs-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/chiefs-s2.webp",
+   "Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "ukomo-avalanchers": [
+  [
+   "images/dreadball/team-avalanchers.webp",
+   "Ukomo Avalanchers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/avalanchers-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/avalanchers-g2.webp",
+   "Guard (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/avalanchers-g3.webp",
+   "Guard (pose 3)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/avalanchers-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/avalanchers-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/avalanchers-j3.webp",
+   "Jack (pose 3)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "koeputki-kolossals": [
+  [
+   "images/dreadball/team-kolossals.webp",
+   "Koeputki Kolossals",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/kolossals-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/kolossals-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/kolossals-j3.webp",
+   "Jack (pose 3)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/kolossals-j4.webp",
+   "Jack (pose 4)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/kolossals-j5.webp",
+   "Jack (pose 5)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/kolossals-j6.webp",
+   "Jack (pose 6)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/kolossals-j7.webp",
+   "Jack (pose 7)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/kolossals-j8.webp",
+   "Jack (pose 8)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "shan-meeg-starhawks": [
+  [
+   "images/dreadball/team-starhawks.webp",
+   "Shan-Meeg Starhawks",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/starhawks-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/starhawks-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/starhawks-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/starhawks-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/starhawks-s2.webp",
+   "Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/starhawks-s3.webp",
+   "Striker (pose 3)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "the-unincorporated": [
+  [
+   "images/dreadball/team-rebs.webp",
+   "The Unincorporated",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rebs-g1.webp",
+   "Rin Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rebs-a1.webp",
+   "Gaelian Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rebs-j1.webp",
+   "Sorak Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rebs-s1.webp",
+   "Ralarat Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "nemion-oceanics": [
+  [
+   "images/dreadball/team-oceanics.webp",
+   "Nemion Oceanics",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/oceanics-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/oceanics-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/oceanics-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/oceanics-s2.webp",
+   "Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "rallion-roses": [
+  [
+   "images/dreadball/roses-g1.webp",
+   "Hulk Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/roses-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/roses-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/roses-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "rotatek-rockslides": [
+  [
+   "images/dreadball/team-rockslides.webp",
+   "Rotatek Rockslides",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rockslides-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rockslides-g2.webp",
+   "Guard (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rockslides-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rockslides-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "long-rock-lifers": [
+  [
+   "images/dreadball/team-lifers.webp",
+   "Long Rock Lifers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/lifers-g1.webp",
+   "Grogan Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/lifers-j1.webp",
+   "Human Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/lifers-j2.webp",
+   "Human Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/lifers-s1.webp",
+   "Human Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/lifers-s2.webp",
+   "Human Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "bremlin-nebulas": [
+  [
+   "images/dreadball/team-nebulas.webp",
+   "Bremlin Nebulas",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/nebulas-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/nebulas-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/nebulas-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/nebulas-s2.webp",
+   "Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "glambek-ghosts": [
+  [
+   "images/dreadball/team-ghosts.webp",
+   "Glambek Ghosts",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/ghosts-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/ghosts-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/ghosts-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/ghosts-s2.webp",
+   "Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "sulentic-shards": [
+  [
+   "images/dreadball/team-shards.webp",
+   "Sulentic Shards",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/shards-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/shards-g2.webp",
+   "Guard (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/shards-g3.webp",
+   "Guard (pose 3)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/shards-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/shards-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "fran-taar-philosophers": [
+  [
+   "images/dreadball/team-philosophers.webp",
+   "Fran-Taar Philosophers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/philosophers-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/philosophers-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/philosophers-j3.webp",
+   "Jack (pose 3)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/philosophers-j4.webp",
+   "Jack (pose 4)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "tsudoshans": [
+  [
+   "images/dreadball/team-philosophers.webp",
+   "Fran-Taar Philosophers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "wu-ling-wanderers": [
+  [
+   "images/dreadball/team-wanderers.webp",
+   "Wu-Ling Wanderers",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/wanderers-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/wanderers-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/wanderers-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/wanderers-j3.webp",
+   "Jack (pose 3)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/wanderers-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "draconis-all-stars": [
+  [
+   "images/dreadball/team-allstars.webp",
+   "Draconis All-Stars",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/allstars-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/allstars-g2.webp",
+   "Guard (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/allstars-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/allstars-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/allstars-s2.webp",
+   "Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "ninth-moon-tree-sharks": [
+  [
+   "images/dreadball/team-treesharks.webp",
+   "Ninth Moon Tree Sharks",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/treesharks-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/treesharks-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/treesharks-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/treesharks-s1.webp",
+   "Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/treesharks-s2.webp",
+   "Striker (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "matsudo-tectonics": [
+  [
+   "images/dreadball/team-tectonics.webp",
+   "Matsudo Tectonics",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/tectonics-g1.webp",
+   "Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/tectonics-g2.webp",
+   "Guard (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/tectonics-j1.webp",
+   "Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/tectonics-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/tectonics-j3.webp",
+   "Jack (pose 3)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "new-eden-revenants": [
+  [
+   "images/dreadball/team-revenants.webp",
+   "New Eden Revenants",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/revenants-g1.webp",
+   "Orc Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/revenants-u1.webp",
+   "Undulan Guard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/revenants-j1.webp",
+   "Human Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/revenants-a1.webp",
+   "Human Interceptor Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/revenants-s1.webp",
+   "Judwan Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/revenants-k1.webp",
+   "Kalyshi Striker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "kovoss-kryptics": [
+  [
+   "images/dreadball/team-kryptics.webp",
+   "Kovoss Kryptics",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "ro-tek-brutes": [
+  [
+   "images/dreadball/team-brutes.webp",
+   "Ro-Tek Brutes",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "renton-rejects": [
+  [
+   "images/dreadball/team-rejects.webp",
+   "Renton Rejects",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rejects-g1.webp",
+   "Jetari GL14 \"Brawler\"",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rejects-a1.webp",
+   "Pusk Rampager",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rejects-j1.webp",
+   "Avaran Treebeast",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rejects-b1.webp",
+   "Yxaal Bloodsucker",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rejects-c1.webp",
+   "Zee Buccaneer",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rejects-c2.webp",
+   "Zee Buccaneer (pose 2)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rejects-s1.webp",
+   "Jetari SL22 \"Thrower\"",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rejects-d1.webp",
+   "Vlorox Spinpede",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/rejects-e1.webp",
+   "Yndij Reaver",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "red-planets": [
+  [
+   "images/dreadball/redplanets-g1.webp",
+   "Guard",
+   "DreadBall Martian Team and Red Planets Team Coach sheets (Mantic Games)"
+  ],
+  [
+   "images/dreadball/redplanets-j1.webp",
+   "Jack",
+   "DreadBall Martian Team and Red Planets Team Coach sheets (Mantic Games)"
+  ],
+  [
+   "images/dreadball/redplanets-j2.webp",
+   "Jack (pose 2)",
+   "DreadBall Martian Team and Red Planets Team Coach sheets (Mantic Games)"
+  ],
+  [
+   "images/dreadball/redplanets-s1.webp",
+   "Striker",
+   "DreadBall Martian Team and Red Planets Team Coach sheets (Mantic Games)"
+  ]
+ ],
+ "lucky-logan": [
+  [
+   "images/dreadball/logan.webp",
+   "'Lucky' Logan",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "slippery-joe": [
+  [
+   "images/dreadball/joe.webp",
+   "Slippery Joe",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "gorim-ironstone": [
+  [
+   "images/dreadball/gorim.webp",
+   "Gorim Ironstone",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "reek-payback-rolat": [
+  [
+   "images/dreadball/reek.webp",
+   "Reek 'Payback' Rolat",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "wildcard": [
+  [
+   "images/dreadball/wildcard.webp",
+   "Wildcard",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "mee-kel": [
+  [
+   "images/dreadball/meekel.webp",
+   "Mee-kel",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "dbr7-firewall": [
+  [
+   "images/dreadball/firewall.webp",
+   "DBR7 'Firewall'",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "ludwig": [
+  [
+   "images/dreadball/ludwig.webp",
+   "Ludwig",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "kal-terza": [
+  [
+   "images/dreadball/kal.webp",
+   "Kal Terza",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "riller": [
+  [
+   "images/dreadball/riller.webp",
+   "Riller",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "john-doe": [
+  [
+   "images/dreadball/johndoe.webp",
+   "John Doe",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "mellisandra": [
+  [
+   "images/dreadball/mellisandra.webp",
+   "Mellisandra",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "galdo": [
+  [
+   "images/dreadball/galdo.webp",
+   "Galdo",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "irsala": [
+  [
+   "images/dreadball/irsala.webp",
+   "Irsala",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "graggot": [
+  [
+   "images/dreadball/graggot.webp",
+   "Graggot",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "the-excavator": [
+  [
+   "images/dreadball/excavator.webp",
+   "The Excavator",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "brickbat-vognar": [
+  [
+   "images/dreadball/brickbat.webp",
+   "'Brickbat' Vognar",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "kailasa": [
+  [
+   "images/dreadball/kailasa.webp",
+   "Kailasa",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "phantasm": [
+  [
+   "images/dreadball/phantasm.webp",
+   "Phantasm",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "crypt-dreadball": [
+  [
+   "images/dreadball/crypt.webp",
+   "Crypt",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "mzei-kein": [
+  [
+   "images/dreadball/mzei.webp",
+   "M'zei Kein",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "kryphos": [
+  [
+   "images/dreadball/kryphos.webp",
+   "Kryphos",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "romeo-blue": [
+  [
+   "images/dreadball/romeo.webp",
+   "Romeo Blue",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "nahuatl": [
+  [
+   "images/dreadball/nahuatl.webp",
+   "Na'huatl",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "raiden-dreadball": [
+  [
+   "images/dreadball/raiden.webp",
+   "Raiden",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "frank-burke": [
+  [
+   "images/dreadball/burke.webp",
+   "Frank Burke",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "deadman-davitz": [
+  [
+   "images/dreadball/davitz.webp",
+   "'Deadman' Davitz",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "brute-force": [
+  [
+   "images/dreadball/bruteforce.webp",
+   "Brute Force",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/art-lydia.webp",
+   "Lydia Winger in her loading suit",
+   "DreadBall Update (Mantic Games, 26 September 2021)"
+  ]
+ ],
+ "asylum": [
+  [
+   "images/dreadball/asylum.webp",
+   "Asylum",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "buzzcut": [
+  [
+   "images/dreadball/buzzcut.webp",
+   "Buzzcut",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "the-enforcer-dreadball": [
+  [
+   "images/dreadball/enforcer.webp",
+   "The Enforcer",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "grak": [
+  [
+   "images/dreadball/grak.webp",
+   "Grak",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "lyra-the-fixer": [
+  [
+   "images/dreadball/lyra.webp",
+   "Lyra the Fixer",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "nightshade": [
+  [
+   "images/dreadball/nightshade.webp",
+   "Nightshade",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "number-88": [
+  [
+   "images/dreadball/number88.webp",
+   "Number 88",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "the-praetorian": [
+  [
+   "images/dreadball/praetorian.webp",
+   "The Praetorian",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "rico-van-dien": [
+  [
+   "images/dreadball/rico.webp",
+   "Rico Van Dien",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "schn-rkel-the-avenger": [
+  [
+   "images/dreadball/schnorkel.webp",
+   "Schnörkel the Avenger",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "wyn-grethzki": [
+  [
+   "images/dreadball/wyn.webp",
+   "Wyn Greth'zki",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "yurik-painmaster-yurikson": [
+  [
+   "images/dreadball/yurik.webp",
+   "Yurik 'Painmaster' Yurikson",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "alpha-simian": [
+  [
+   "images/dreadball/alphasimian.webp",
+   "Alpha Simian",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "barricade": [
+  [
+   "images/dreadball/barricade.webp",
+   "Barricade",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "big-mech": [
+  [
+   "images/dreadball/bigmech.webp",
+   "Big Mech",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "dozer": [
+  [
+   "images/dreadball/dozer.webp",
+   "Dozer",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "the-nameless-spawn": [
+  [
+   "images/dreadball/spawn.webp",
+   "The Nameless Spawn",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "synechdoche": [
+  [
+   "images/dreadball/synechdoche.webp",
+   "Synechdoche",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "brank-boom-fist": [
+  [
+   "images/dreadball/brank.webp",
+   "Brank 'Boom-Fist'",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "skarathron": [
+  [
+   "images/dreadball/skarathron.webp",
+   "Skarathron",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "karadon": [
+  [
+   "images/dreadball/karadon.webp",
+   "Karadon",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "alo-khan": [
+  [
+   "images/dreadball/alokhan.webp",
+   "Alo-khan",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "blitz-dreadball": [
+  [
+   "images/dreadball/blitz.webp",
+   "Blitz",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "eclipse-dreadball": [
+  [
+   "images/dreadball/eclipse.webp",
+   "Eclipse",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "ekoo": [
+  [
+   "images/dreadball/ekoo.webp",
+   "Eko'o",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "gemini": [
+  [
+   "images/dreadball/gemini.webp",
+   "Gemini",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "hexan": [
+  [
+   "images/dreadball/hexan.webp",
+   "Hexan",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "kreed": [
+  [
+   "images/dreadball/kreed.webp",
+   "Kreed",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "slalaran-vesh": [
+  [
+   "images/dreadball/slalaran.webp",
+   "Slalaran Vesh",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "0rabb1": [
+  [
+   "images/dreadball/orabb1.webp",
+   "0rabb1",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "drake-dreadball": [
+  [
+   "images/dreadball/drake.webp",
+   "Drake",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "jnotheen-kwik": [
+  [
+   "images/dreadball/jnotheen.webp",
+   "J'Notheen Kwik",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "the-pathfinder-dreadball": [
+  [
+   "images/dreadball/pathfinder.webp",
+   "The Pathfinder",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "ragnar-k": [
+  [
+   "images/dreadball/ragnarok.webp",
+   "Ragnarök",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "seth-the-reaver-kaioh": [
+  [
+   "images/dreadball/kaioh.webp",
+   "Seth 'The Reaver' Kaioh",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "shawn-patient-zero-grubaugh": [
+  [
+   "images/dreadball/grubaugh.webp",
+   "Shawn \"Patient Zero\" Grubaugh",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "thunder-chris": [
+  [
+   "images/dreadball/thunder.webp",
+   "Thunder Chris",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "the-veteran-dreadball": [
+  [
+   "images/dreadball/veteran.webp",
+   "'The Veteran'",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "ateo-adysi": [
+  [
+   "images/dreadball/ateo.webp",
+   "A'teo Adysi",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "gulab-rgh-tk": [
+  [
+   "images/dreadball/spawn.webp",
+   "The Nameless Spawn",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ]
 }

@@ -7,7 +7,7 @@
 
 ## Deadzone optional missions
 
-- Chapter "Optional Missions (classic)" sits right after Scenarios in src/deadzone_rules.json. Source: Ian's upload Deadzone-Rulebook-15-06-edited-edited.pdf, pages 40-43 of an older Deadzone edition (d8 mission roll, 12 VP target). Page refs (p.40-43) are that book's pages, not the 3rd edition book.
+- Chapter "Missions" (called "Optional Missions (classic)" before v1.192) comes from the second edition book, pages 40-43 (d8 mission roll, 12 VP target). It is stored in src/deadzone_rules.json and moved to the version 2 chapters by src/dz2_rules.py.
 - Content: About, Selecting a mission, Search and Destroy, Classic Scour, Classic Breakthrough, Alternative missions, Larger Games, New Recon Effects, Secret Missions plus one table per mission (level 2), Keeping missions secret. Rules text follows the printed wording; flavour is lightly trimmed.
 - Sections carry "o": 1. secHead() shows an OPTIONAL badge (.o-badge) for them. Two source errors were resolved by Ian's request ("use logic") and marked in a p.srcnote "Corrected" box:
   - Larger Games: the printed table lists mission names instead of VP targets; replaced with 12 VP per 100 points (150=18, 200=24, 250=30, 300=36). Reason: keeps the stated 12 VP at 100 points ratio. A guess, not from the book.
@@ -1341,7 +1341,7 @@ Phase 3a, five Seas Aflame scenarios (v1.179). Code in src/armada_seas.js (prefi
 - Wiki choices: `Nexus Psi` is now the planet page and the outbreak keeps its own page. Gail and Gayle Simmonds, and Rieker and Reiker City, are the same; both spellings link. The mercenary The Survivor is taken to be Slobodan Chovyek. Bursters are Stage 2B in this book, but the Warpath Sourcebook lists the two apart, so both pages stay.
 - Rules from Nexus Psi (zombie rules, elite lists, campaigns, exploration table) belong to the Deadzone Play AI work, not to these files.
 
-## DreadBall (v1.188 on)
+## DreadBall (v1.189 on)
 Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook plus the Update of 26 September 2021. Everything is typed by hand into `src/dreadball/*.txt` and turned into data by `src/db_data.py`, which stops the build when an ability has no text, a Player has no picture or an advancement table is not six rows.
 - `teams.txt`: `# id|name|race|color|race wiki slug`, `L|` lore summary, `Y|` play style, `P|key|role|name|Move|five stats|cost|recommended|abilities`, `X|cards|dice|assistants|cheerleaders`, `V|role|six results`, `T|team rule`, `B|parts id` for the two build-your-own teams (Kovoss Kryptics, Ro-Tek Brutes, parts in `parts.txt`).
 - `people.txt`: `C` captains and `M` MVPs, page number, one or two lines of lore, other forms after the last bar.
@@ -1405,6 +1405,12 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - Guesses: X-02-A is a Chovar (shape, psychic powers, and p. 27 names the Chovar as a Large creature). The unnamed plague boss is the Aberration (same miniature as in Deadzone). The rulebook spells Koyner's name Lukas, the article Lucas; Lukas is used.
 - The Books page named the core box "The Eden Uprising". Mantic's articles call it The Eiras Contract, so that line was corrected.
 
+### DreadBall in the Warpath Wiki (v1.193)
+- `src/wiki_dreadball.py` writes the wiki part and can be rerun (it removes its own work first). Order: `wiki_images.py`, the other wiki scripts, `wiki_dreadball.py`, `ref_links.py`, `build.py`. When main's wiki JSON moved: take main's files and rerun it.
+- One page per team (`teams.txt`) and one per captain and MVP (`people.txt`) are generated. Hand-written pages are in `src/dreadball/wiki.txt`: `% new | title | kind | aliases | sources | pictures`, `% add | slug | sources | pictures`, `% set` replaces the whole text (used for the DreadBall page, whose old text was mostly empty headings). `@teams` and `@players` put the picture list there (`roster` with the heading `rosterT`).
+- Pages carry `db: 1`; player pages carry `dbp` (id in people.txt), which `db_data.py` uses for the wiki button in the builder. Players with a common word as name (PLAIN) have no aliases, so other pages do not link to them by accident.
+- Art: `src/db_wiki_img.py rulebook.pdf update.pdf hm1.pdf` writes `cover.webp` and `art-*.webp`.
+- `[[dreadball]]` in a text is the button to the DreadBall section.
 ## Deadzone Play AI (v1.190 on)
 
 - Ian: Deadzone second edition rules plus errata until the third edition book is uploaded. Files: `src/dz_play.js`, `src/dz_play.css` (prefix `zp`, state `ZP`, match in `ZP.g`, storage `ewp_dz_play_v1` and `ewp_dz2_teams_v1`), look in `.sk.zp` of `src/play_theme.css`, unit data in `src/dz2_data.py`. Opened from `#btnSkirm` when the game is `dz`.
@@ -1420,7 +1426,16 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - Headless runs: `ZP.auto`, `ZP.fast`, `ZP.nosave` and `zpPump(ms)`. Reset all three before a normal game.
 - Third edition swap: replace the factions, weapons and items in `dz2_data.py`, the numbers in `ZP_R`, missions in `ZP_SCN` / `ZP_MAP`, then the action functions whose rules changed. The screen reads names and stats from the data.
 
-## Firefight rules and rosters (v1.191)
+### Version 2 and Nexus Psi in the rules reader (v1.192)
+
+- `src/dz2_rules.py` holds the text in short markdown (`# title | page`, `- ` lists, `|` tables, `!` notes, `[key]` maps) and `add()` puts the chapters around the ones of `deadzone_rules.json` at build time. Order: Version 2, Nexus Psi, Version 3.
+- Chapter field `e` is the edition. The reader shows it as a heading in the contents and the side list (`rdEd`), above the chapter title and in search results. Other games have no `e` and look as before.
+- Chapter titles are looked up by `data-openrules`, and the builder links to "scenarios" (version 3) and "missions" (version 2). Keep those titles.
+- Maps are inline SVG from `grid()`, read from the book's mission pictures.
+- The text is rewritten in short words, numbers kept. Guesses are marked in notes: 16 points in the mercenary fee table, the Plague objective timing in Message Received, and the Enforcers' campaign result line.
+- When third edition arrives: extend the Version 3 chapters in `deadzone_rules.json`, move them first in `add()`, and change `GAMES.dz` `ver` and `verNote`.
+
+## Firefight rules and rosters (v1.193)
 
 Sources Ian uploaded on 23 Dec 2026, by age: 2016 Warpath Firefight book (two PDFs, lore and pictures only) < beta 0.4 rules and list sheet (Oct 2021) < Firefight Free Rules (2022, finished second edition core) < the app's `ff_units.json` from the Mantic Companion. Units were not changed, because the uploaded lists are older.
 
