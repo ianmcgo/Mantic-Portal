@@ -358,3 +358,4 @@
 .sk .sk-float.pc-bar .sk-fmbar{flex-wrap:nowrap}.sk .sk-float.pc-bar .sk-fmbar small{display:none}
 @media (max-height:520px){.sk .sk-bbar{min-height:42px;padding:3px 8px;gap:7px}.sk .sk-bbar .sk-vreset{font-size:13.5px;padding:5px 8px;min-height:32px}}
 .sk-bbar.b1 .sk-bround,.sk-bbar.b2 .sk-bphase,.sk-bbar.b2 .pc-track,.sk-bbar.b2 .sk-bturn{display:none}
+.ap .ap-wing{stroke:#1c1008;stroke-width:.05;fill:#bcd9ff}.ap .ap-ship.s1 .ap-wing{fill:#ffc2b4}.ap .ap-ship.fly .ap-shd{opacity:.6}.ap .ap-ship.fly .ap-base{stroke-dasharray:.22 .14}
