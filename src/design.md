@@ -1405,7 +1405,7 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - Guesses: X-02-A is a Chovar (shape, psychic powers, and p. 27 names the Chovar as a Large creature). The unnamed plague boss is the Aberration (same miniature as in Deadzone). The rulebook spells Koyner's name Lukas, the article Lucas; Lukas is used.
 - The Books page named the core box "The Eden Uprising". Mantic's articles call it The Eiras Contract, so that line was corrected.
 
-### DreadBall in the Warpath Wiki (v1.191)
+### DreadBall in the Warpath Wiki (v1.193)
 - `src/wiki_dreadball.py` writes the wiki part and can be rerun (it removes its own work first). Order: `wiki_images.py`, the other wiki scripts, `wiki_dreadball.py`, `ref_links.py`, `build.py`. When main's wiki JSON moved: take main's files and rerun it.
 - One page per team (`teams.txt`) and one per captain and MVP (`people.txt`) are generated. Hand-written pages are in `src/dreadball/wiki.txt`: `% new | title | kind | aliases | sources | pictures`, `% add | slug | sources | pictures`, `% set` replaces the whole text (used for the DreadBall page, whose old text was mostly empty headings). `@teams` and `@players` put the picture list there (`roster` with the heading `rosterT`).
 - Pages carry `db: 1`; player pages carry `dbp` (id in people.txt), which `db_data.py` uses for the wiki button in the builder. Players with a common word as name (PLAIN) have no aliases, so other pages do not link to them by accident.
@@ -1434,3 +1434,18 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - Maps are inline SVG from `grid()`, read from the book's mission pictures.
 - The text is rewritten in short words, numbers kept. Guesses are marked in notes: 16 points in the mercenary fee table, the Plague objective timing in Message Received, and the Enforcers' campaign result line.
 - When third edition arrives: extend the Version 3 chapters in `deadzone_rules.json`, move them first in `add()`, and change `GAMES.dz` `ver` and `verNote`.
+
+## Firefight rules and rosters (v1.193)
+
+Sources Ian uploaded on 23 Dec 2026, by age: 2016 Warpath Firefight book (two PDFs, lore and pictures only) < beta 0.4 rules and list sheet (Oct 2021) < Firefight Free Rules (2022, finished second edition core) < the app's `ff_units.json` from the Mantic Companion. Units were not changed, because the uploaded lists are older.
+
+- Text: `src/firefight/rules.txt` (chapters), `extra.txt` (beta missions, more players, Command Protocols), `keywords.txt` (`Name|src|text`), `orders.txt` (`@faction`, then `Name|cost|src|text`), `command.txt` (`Name|src|text`). `src` is empty = free rules, B = beta 0.4, M = Mantic posts, G = guess, N = no text.
+- `src/ff_rules.py` turns them into reader chapters and the `__FFREF__` lookup used by tappable keywords and orders. When the official second edition book arrives, edit the text files and rebuild. No code change is needed.
+- Figures: `images/firefight/rules/`, cut from the Free Rules.
+- Builder checks: `ffSlots`, `ffCopies`, `ffIssues`, `ffAddBlock`. Copy limits are from a Mantic post: under 1,000 1, 1,000 2, 1,500 3, 2,000 4, then 1 more per 500. The 2,000 step is read from "one more per 500". One Troop may unlock both a Specialist and count toward Support (interpretation).
+- Vanguard blue Power Die is now 1,1,2,2,2,3. The same dice are Firefight's Command Dice and their faces are printed in the free rules and dice nets.
+
+Roster pictures, `src/ff_images.json`. Order of choice: the uploaded books, Mantic's Firefight store photos, Mantic's Epic Warpath photos of the same vehicle or troop (some are grey renders), a stand-in. Pack photos were cut to one model.
+- Stand-ins (same model or closest model, guesses): Matsuyamori = Toshiyori, Xyressa Dawnstrike = Kalyshi Deathstrike, Matsudan Assault Gravbike = Gravbike, Matsudan Combat/Fire/Support/Heavy Assault Teams = Deadzone Matsudan models, both Daidarabotchi mechs = the Epic Warpath Daidarabotchi, Black Talon Prime, Assault Enforcer Captain, Jetbike Lieutenant, Sniper Team, Thorgarim Huscarl, GCPS Forward Observer, Medic, Ranger Lieutenant and Tank Hunters, Engineer Heavy Weapons, all Black Wing units = the GCPS model, Raptor Warlord, Gooyangii Deadeye, Ravagers, Dread Fiend, Plague Wolverines, Blitzers, Barbtail, Despoiler and Propagator, Master Creeper, both Crones, both Volt units, Scurrier, Overcharger.
+- Nameless guesses from group photos: Psychotroid, Goliath, Gunslingers.
+- No picture found: Marionette Phantom, Osanshouo Predator, Silas Vance, Nyx Shadowclaw, Salvage Engineers, Cyborg Prime, Facility Purge Unit, Jetari Sentinels, Calamiton, Caratids, Culictocite, Void Talon, Portal of Despair, Void Lurker, Kraaw, Technorati Engineer, Thralls.

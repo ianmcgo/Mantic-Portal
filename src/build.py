@@ -33,8 +33,10 @@ def embed_maps(rules):
 from dz2_rules import add as dz2_add
 dz_rules = dz2_add(embed_maps(json.load(open(os.path.join(base_dir, 'deadzone_rules.json')))))
 html = html.replace('__DZRULES__', json.dumps(dz_rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
-ff_rules = embed_maps(json.load(open(os.path.join(base_dir, 'firefight_rules.json'), encoding='utf-8')))
 ff_units = json.load(open(os.path.join(base_dir, 'ff_units.json'), encoding='utf-8'))
+from ff_rules import ff_rules as ff_rules_all, ff_ref
+ff_rules = ff_rules_all(embed_maps(json.load(open(os.path.join(base_dir, 'firefight_rules.json'), encoding='utf-8'))), ff_units)
+html = html.replace('__FFREF__', json.dumps(ff_ref(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 ff_imgs = json.load(open(os.path.join(base_dir, 'ff_images.json'), encoding='utf-8'))
 for fid, units in ff_units.items():
     for u in units:

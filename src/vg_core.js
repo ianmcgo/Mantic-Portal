@@ -1,4 +1,4 @@
-const VG_PF = {R: [0, 0, 1, 1, 1, 2], W: [0, 1, 1, 1, 2, 2], B: [0, 1, 1, 2, 2, 3]};
+const VG_PF = {R: [0, 0, 1, 1, 1, 2], W: [0, 1, 1, 1, 2, 2], B: [1, 1, 2, 2, 2, 3]};
 const VG_PCOL = {R: ["#c8372d", "#ffffff"], W: ["#f1ead8", "#1a1a1a"], B: ["#2f6fc0", "#ffffff"]};
 const VG_CS = ["Crushing Strength", "Piercing", "Regenerate"];
 const vgNum = s => { const m = /(\d+)/.exec(String(s)); return m ? +m[1] : 0; };
