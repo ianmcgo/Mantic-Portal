@@ -936,6 +936,11 @@ Armada no longer shows the Epic Warpath roller (D8, Command, Target, EW Scenario
 - No fitting photo in the book, left blank on purpose: 45 of 113 Theme units (all Aztecs, most Living Legends), Mortar, Organ Gun and 10 mythical units. To add one: put a webp in images/kowh and its name in kh_images.json (a rerun of kh_images.py rewrites that file and deletes pictures it does not know, so add it to PICS and THEME too if you rerun).
 - Never printed.
 
+### Collapsible units (v1.152)
+- Units tab: khUnitRow wraps each khUnitHtml card in a `details.dz-addunit[data-khunit=index]` with the Epic Warpath style row (thumbnail, name, size, type, chosen options, points, remove). All start closed, as in Epic Warpath. The whole card folds, not only the picture.
+- Open rows are kept in khOpenUnits, a WeakSet of the unit objects, so they survive re-renders and removals but not a page reload (same as Epic Warpath openCards). Edits must keep changing the unit object in place (khChange does).
+- Play AI screens have no fold control in Epic Warpath either, so Historical Play AI is unchanged.
+
 ## Historical Play AI (v1.139 on, 4 phases)
 - Files: src/kh_play.js (prefix kp, state KP.g saved to localStorage ewp_kh_play_v1, 3D dice switch in :dice, open flag in :open) and src/kh_play.css (kp-* map classes; screen reuses the Warpath .sk layout on root #kp.sk.kp). Injected by build.py at __KH_PLAY_JS__ / __KH_PLAY_CSS__. Uses play_core.js (pc*) and the pure geometry helpers of armada_play.js (apFwd, apRt, apOverlap, apPolyD, apInPoly, apSegPoly, apBB, apHull), so keep those when editing Armada. Header Play AI button opens it when the game is "kh".
 - Units are inches, y down. Heading a is degrees, 0 = towards the top, clockwise. A unit is self-contained (kpMk copies the builder's khProfile): w/d footprint, fl/rk files and ranks, mw/md base size, ht height, R cleaned rule names, guns (every ranged attack: n name, r range, n1+d6 dice, ra, pi Piercing, bl Blast, ind, rel, nomv = no moving penalty, fix = always 4+, once), wa/ro Nerve, dmg.
