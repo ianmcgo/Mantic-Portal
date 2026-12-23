@@ -304,3 +304,18 @@
 .kp .kp-dist{font-size:1.6px}
 .kp .kp-tgt{stroke-width:.26}.kp .kp-way{stroke-width:.2}.kp .kp-arc{stroke-width:.13}
 .kf-be2{fill:none;stroke:#7d5432;stroke-width:.08;stroke-linecap:round}
+
+.fp .fp-halo{fill:none;stroke:#2f86e6;stroke-width:.5;opacity:.5}.fp .fp-u.s1 .fp-halo{stroke:#e2402f}
+.fp .fp-u.todo .fp-halo{stroke:#ffd75e;opacity:.6}.fp .fp-u.act .fp-halo,.fp .fp-u.sel .fp-halo{stroke:#fff;opacity:.6}
+.fp .fp-ring{stroke-width:.24}
+.fp .fp-u.done image{opacity:.55}
+.fp .fp-sh.on{fill:#7fe0ff;stroke:#fff;stroke-width:.09}
+.fp .fp-z{transform:scale(min(var(--lz,1),1.45))}
+.fp .fp-nm text{font-family:var(--head);font-weight:700;fill:#fff;text-anchor:middle}
+.fp .fp-nm rect{stroke-width:.08}.fp .fp-nm.s0 rect{fill:#124686;stroke:#9ed0ff}.fp .fp-nm.s1 rect{fill:#861f16;stroke:#ffb5aa}
+.fp .fp-nm.todo rect{stroke:#ffe08a;stroke-width:.13}.fp .fp-nm.on rect,.fp .fp-nm.act rect{stroke:#fff;stroke-width:.15}.fp .fp-nm.done{opacity:.8}
+.fp .fp-odd{font-size:1.3px;transform-box:fill-box;transform-origin:50% 100%;transform:scale(min(var(--lz,1),1.7))}
+.fp .fp-wn{transform-box:fill-box;transform-origin:100% 0;transform:scale(min(var(--lz,1),1.5));font-size:.8px}
+.fp .fp-wm .fp-wn,.fp .fp-wm text.fp-wn{transform:none}
+.fp .fp-res path{stroke:#e9f7ff;stroke-width:.14}
+.sk .sk-float>.sk-fwhy:only-child{width:max-content;min-width:0;max-width:min(440px,100%)}
