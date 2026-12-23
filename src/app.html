@@ -709,8 +709,7 @@ __EW_DICE_CSS__
   <footer>
     <span class="ver-foot">__VERSION__</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
-    <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
-    Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
+    <span id="footCredit"></span>
   </footer>
   <nav class="tabs" id="tabs">
     <button data-t="list" class="on">Units</button>
@@ -766,11 +765,11 @@ function store(get, key, val) {
 }
 
 const GAMES = {
-  ew: {name: "Epic Warpath", ready: true, rules: true},
+  ew: {name: "Epic Warpath", ready: true, rules: true, source: "Data from the Epic Warpath Rulebook (1st Edition)."},
   ff: {name: "Firefight", ready: false, rules: true, ff: true},
   dz: {name: "Deadzone", ready: false, rules: true, teams: true},
   ar: {name: "Armada", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
-  hf: {name: "Halo: Flashpoint", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
+  hf: {name: "Halo: Flashpoint", owner: "Mantic Games and Microsoft", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
   kh: {name: "Kings of War: Historical", ready: false, rules: true, wiki: false, kh: true}
 };
 let game = GAMES[store(true, "ewp.game")] ? store(true, "ewp.game") : "ew";
@@ -784,6 +783,7 @@ function renderGame() {
   $("#wikiLink").textContent = "📚 " + wl[1];
   $("#wikiLink").style.display = g.wiki === false ? "none" : "";
   $("#gameSel").value = game;
+  $("#footCredit").textContent = `Unofficial fan tool. ${g.name} and all related content © ${g.owner || "Mantic Games"}.${g.source ? " " + g.source : ""}`;
   $("#btnSkirm").style.display = ["ew", "ar", "kh", "hf"].includes(game) ? "" : "none";
   $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf && !g.kh);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
@@ -3246,8 +3246,7 @@ function rosterHtml(opts) {
   h += `<!--S:orders--><h3>Strategic Orders</h3><table class="pr-orders"><tr><th>Order</th><th>CP</th><th>When</th><th>Effect</th></tr>${f.orders.map(([n, c, w, e]) => `<tr><td class="nm">${esc(n)}</td><td class="c">${esc(c)}</td><td>${esc(w)}</td><td>${esc(e)}</td></tr>`).join("")}</table>`;
   if (opts && opts.tactical) h += `<!--S:tactical--><h3>Tactical Orders (any friendly Unit In Play)</h3><table class="pr-orders"><tr><th>Order</th><th>CP</th><th>When</th><th>Effect</th></tr>${TACTICAL.map(o => `<tr><td class="nm">${esc(o.n)}</td><td class="c">${esc(o.c)}</td><td>${esc(o.w)}</td><td>${esc(o.e)}</td></tr>`).join("")}</table>`;
   h += `<!--S:keywords--><h2>Keywords Used</h2><div class="pr-kw">${usedGlossary().map(([n, x]) => `<div><b>${esc(n)}:</b> ${esc(x)}</div>`).join("")}</div>`;
-  h += `<!--S:foot--><div class="pr-foot">Full rules: Epic Warpath Rulebook PDF ${RULES_URL} · Free online rules ${COMPANION_URL}</div>`;
-  h += `<div class="pr-foot">Epic Warpath Army Builder · Created by Ian McGonigal · Rules © Mantic Games, FAQ &amp; Errata v1.2 applied</div></div>`;
+  h += `<!--S:foot--><div class="pr-foot">Epic Warpath Army Builder · Created by Ian McGonigal · Rules © Mantic Games, FAQ &amp; Errata v1.2 applied</div></div>`;
   const on = {head: opts.rHead, roster: opts.rRoster, profiles: opts.rProfiles, rules: opts.rRules, orders: opts.rOrders, tactical: opts.tactical, keywords: opts.rKeywords, foot: 1};
   const parts = h.split(/<!--S:(\w+)-->/);
   let out = parts[0];
