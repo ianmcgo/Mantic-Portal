@@ -359,3 +359,4 @@
 @media (max-height:520px){.sk .sk-bbar{min-height:42px;padding:3px 8px;gap:7px}.sk .sk-bbar .sk-vreset{font-size:13.5px;padding:5px 8px;min-height:32px}}
 .sk-bbar.b1 .sk-bround,.sk-bbar.b2 .sk-bphase,.sk-bbar.b2 .pc-track,.sk-bbar.b2 .sk-bturn{display:none}
 .ap .ap-wing{stroke:#1c1008;stroke-width:.05;fill:#bcd9ff}.ap .ap-ship.s1 .ap-wing{fill:#ffc2b4}.ap .ap-ship.fly .ap-shd{opacity:.6}.ap .ap-ship.fly .ap-base{stroke-dasharray:.22 .14}
+.ap .ap-wall{fill:#a39a8a;stroke:#2b2620;stroke-width:.05}.ap .ap-yard2{fill:#6f6557}.ap .ap-tow{fill:#bdb4a3;stroke:#2b2620;stroke-width:.05}.ap .ap-tow.in{fill:#7b7264}.ap .ap-bar{fill:#2e3238;stroke:#0d0f12;stroke-width:.04}.ap .ap-fflag{stroke:#1c1008;stroke-width:.05;fill:#2f8bff}.ap .ap-ship.s1 .ap-fflag{fill:#e2402f}.ap .ap-fdot{fill:#ffe27a;stroke:#3b2c00;stroke-width:.04;opacity:.85}
