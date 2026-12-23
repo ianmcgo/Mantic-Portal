@@ -18,12 +18,13 @@ function apFtWhy(u, x, y, a) {
   const Z = apZones(g)[u.side];
   if (!Z.some(z => P.every(p => apInZ(p, z) || z.some((q, i) => apSegD(p, q, z[(i + 1) % z.length]) <= 12)))) return "It must be wholly within 12\" of your deployment zone.";
   const h = apFtHost(P);
+  if (apSA(g) && apSA(g).ftBad && apSA(g).ftBad(P)) return "This scenario keeps that spot clear.";
   if (h < 0 && !sea) return "It must stand on or touch a sandbank, an island or the shore.";
   if (g.ter.some((t, i) => i !== h && t.k !== "q" && apPolyD(P, t.poly) < 3)) return `It must be 3" away from ${sea && h < 0 ? "terrain" : "other terrain"}.`;
   for (const v of g.units) {
     if (v === u || v.x == null || v.dead) continue;
     const d = apPolyD(P, apCorners(v));
-    if (apFt(v)) { if (v.side === u.side && d < 3) return "It must be 3\" away from your other fortifications."; if (v.side !== u.side && d < 12) return "It must be 12\" away from an enemy fortification."; }
+    if (apFt(v) && !v.nb) { if (v.side === u.side && d < 3) return "It must be 3\" away from your other fortifications."; if (v.side !== u.side && d < 12) return "It must be 12\" away from an enemy fortification."; }
     else if (d < 0.05) return `Too close to ${v.lbl}.`;
   }
   return "";
@@ -150,7 +151,7 @@ function apFtEnd() {
   const g = AP.g;
   if (g.ftT !== g.turn) {
     g.ftT = g.turn;
-    const L = [0, 1].map(s => g.units.filter(u => u.side === s && apFt(u) && apActive(u)));
+    const L = [0, 1].map(s => g.units.filter(u => u.side === s && apFt(u) && (apActive(u) || apTowerUp(u))));
     let f = 0;
     if (L[0].length && L[1].length) { const r = apRoll(6); f = r <= 3 ? 0 : 1; apLog(g, `End phase: a die decides which fortification goes first (${r}): ${f ? "the AI's" : "yours"}.`); }
     g.ftq = [];
@@ -166,7 +167,7 @@ function apFtNext() {
   g.act = null;
   while (g.ftq.length) {
     const u = apUnit(g.ftq.shift());
-    if (!u || !apActive(u)) continue;
+    if (!u || !(apActive(u) || apTowerUp(u))) continue;
     u.fd = {};
     g.act = {id: u.id, ph: "start", i: 0, n: 0, stop: true};
     AP.sel = u.id;

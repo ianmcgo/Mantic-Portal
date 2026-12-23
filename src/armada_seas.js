@@ -1,17 +1,21 @@
-Object.assign(AP_SCN, {11: "Blockade", 12: "Smugglers' Run", 13: "Prize Salvage", 14: "Trapped!", 15: "A Daring Rescue", 17: "Coastal Raid", 18: "In Hot Water", 20: "The Haunted Isles"});
+Object.assign(AP_SCN, {11: "Blockade", 12: "Smugglers' Run", 13: "Prize Salvage", 14: "Trapped!", 15: "A Daring Rescue", 16: "Capture the Fort", 17: "Coastal Raid", 18: "In Hot Water", 19: "The Hunt for Dread Orctober", 20: "The Haunted Isles"});
 Object.assign(AP_SCN_TXT, {
   11: "Zones 6\" deep along the whole north and south edges. The sea is split into six sections, three across and two deep, with no terrain in the two central ones. At the end of turn 8 add up the Crew Strength of ships that have not surrendered in each section (halved if crippled). The higher total claims it: 2 VP for a central section, 1 VP for an outer one.",
   12: "Corner zones in the south-west and south-east, 18\" apart. The Rendezvous is 24\" wide and 6\" deep in the middle of the north edge. Each side hides five loot counters (2, 1, 1, 0, 0) on its ships, two at most on a ship; a destroyed ship's loot is lost. At the end of turn 8 the loot on ships at least partly inside the Rendezvous counts, and the higher total wins. Wind from the south.",
   13: "An abandoned ship drifts in the exact centre with an artefact aboard. Grapple it, then pass a skill test to find the artefact. If enemies are grappled to it too, win a boarding action first and search at -1. A carrier that loses a boarding action hands the artefact to the winner; if it is destroyed the counter drops in the sea, and any ship (not a squadron) that ends a move step within 2\" picks it up. Whoever carries it at the end of turn 8 wins; if nobody does, it is a draw.",
   14: "The roll-off winner chooses to attack or defend. The defender deploys the whole fleet in the centre, then each attacker rolls a D6: 1-3 it deploys on the west edge, 4-6 on the east edge. At the end of turn 8 the attacker wins if the defender's destroyed and surrendered ships add up to at least 70% of the game size; otherwise the defender wins. Wind from the north or south.",
   15: "The roll-off winner chooses to attack or defend. One defending ship carries a captured captain west from the east edge. Half the attackers start in the western corners (D6: 1-3 north-west, 4-6 south-west), the rest arrive the same way at the start of turn 3. The carrier cannot be shot at. After each boarding action against it the boarder takes a skill test (+1 if it won, -1 if it lost) to take the captain. The defender wins at once if the carrier leaves by the west edge between the dashed lines, the attacker by the east edge. Otherwise after turn 8: 5 VP for holding the captain, plus 6 / 3 / 1 VP for each enemy XL / L or M / smaller ship lost. Wind from the east.",
+  16: "An abandoned fort stands on the central island. The first ship to end its activation anchored within 4\" of it puts its crew ashore: the side holds the Fort, and that ship has Crew Strength 0 and may only turn on the spot until the crew return. A ship anchored within 4\" of an enemy-held Fort may storm it as its only action: both sides roll their Crew Strength and the higher damage holds the Fort. The losing crew take a nerve test at +1 to get back to their ship, or it is left with no crew. In the end phase the holder fires the Fort's guns (3H 4L) at -1, more if it was fought over this turn. Boarding a ship with no crew does 6 damage a hit. Whoever holds the Fort at the end of turn 8 wins.",
   17: "The roll-off winner chooses to attack or defend. Two islands mark an estuary mouth in the middle of the north edge. The defender starts anchored, split between the two north corners, with forts on the islands; the attacker starts on the south edge at steady speed. Attacking ships that leave the table between the islands score by size (XL 6, L/M 3, S/T or flier 1), and the defender scores the same for every attacker destroyed or surrendered. Wind from the south. The defender should spend at least 20% of the fleet on fortifications.",
   18: "A volcano sits in the centre and ten sailors cling to wreckage in the 12\" corridor from west to east. A ship picks up one sailor within 3\" at the end of its activation. From turn 2, before the wind roll, every ship within 12\" of the volcano rolls a D10: 8+ is lava for D6 damage, and a damage roll of 1 also sets it on fire. A ship that surrenders or is lost to boarding hands its sailors over; otherwise they go back in the sea. 8 turns: most sailors wins.",
+  19: "A giant orc hulk crosses the table from west to east, 6\" at the very end of each turn. It cannot be sunk, slowed or shot. Grapple it and board: each full 5 boarding damage a side does in a turn is 1 VP, 5 at most a turn, and its goblins (Crew Strength 4) fight back. When it moves it breaks every grapple, ships in its path must evade or suffer a collision from an extra large ship, and then it fires at the closest ship in each arc (1C front and rear, 5C broadsides). You also score 1 / 3 / 5 VP for each enemy M / L / XL ship lost. Most VP after turn 8 wins.",
   20: "A treasure island sits in the centre and two ghost ships guard it. In each end phase small and tiny ships within 3\" of it dig up 3 VP (6 at most), larger ships within 5\" dig up 1. A ship within 1\" of a larger friend may hand its VP over instead of shooting. Then each ghost ship turns to the closest ship and moves 8\" straight through everything: ships it touches take D6 damage, +1 per VP carried. Within 4\" of a ghost ship, shooting, boarding and skill tests are at -1. After turn 8 count the VP on your medium and larger ships, plus 3 VP for each enemy L or XL ship lost and 1 for each smaller one."
 });
-const AP_SA_OK = [11, 12, 13, 14, 15, 17, 18, 20];
+const AP_SA_OK = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
 const AP_NB = {
   prize: {id: "nbp", name: "Abandoned ship", type: "Neutral", size: "L", stats: {M: 0, Nv: 9999, SP: 99999, CS: 0}, arcs: {}, special: []},
+  hulk: {id: "nbh", name: "Dread Orctober", type: "Neutral", size: "XL", stats: {M: 6, Nv: 9999, SP: 99999, CS: 4}, arcs: {front: ["1C"], rear: ["1C"], broadside: ["5C"]}, special: []},
+  tower: {id: "nbt", name: "The Fort", type: "Fortification", size: "L", stats: {M: 0, Nv: 9999, SP: 99999, CS: 0}, arcs: {all: ["3H", "4L"]}, special: []},
   ghost: {id: "nbg", name: "Ghost ship", type: "Neutral", size: "M", stats: {M: 8, Nv: 9999, SP: 99999, CS: 0}, arcs: {}, special: []}
 };
 const AP_LOOTS = [2, 1, 1, 0, 0];
@@ -56,6 +60,16 @@ const AP_SA = {
     done: g => g.capEsc != null,
     svg: () => `<path d="M0,18H48M0,30H48" class="ap-sasec"/><text x="6.6" y="29" class="ap-satxt">⇦ Defender</text><text x="41.4" y="19.6" class="ap-satxt">Attacker ⇨</text>`
   },
+  16: {
+    fixed: true, wind: {lo: 5, hi: 1}, unit: "Fort",
+    zones: () => AP_SA[20].zones(), names: ["South-east corner", "North-west corner"],
+    bad: P => apPolyD(P, apTerPoly(["i", 24, 24, 6])) < 6,
+    ftBad: P => apPolyD(P, apTerPoly(["i", 24, 24, 6])) < 6,
+    add: [["i", 24, 24, 6]],
+    ter: g => { g.tf = {own: null, cs: 0}; g.units.push(apNbUnit("tower", "TF", 24, 24, 0, {host: g.ter.findIndex(t => t.f[1] === 24 && t.f[2] === 24)})); },
+    pos: apSfPos, score: apSfScore, act: apSfClaim,
+    svg: g => `<circle cx="24" cy="24" r="7" class="ap-saring"/>`
+  },
   17: {
     fixed: true, att: true, alt: true, wind: {fix: 4}, unit: "VP", esc: "n",
     zones: () => [[apRect(12, 42, 24, 6)], [apRect(0, 0, 9, 9), apRect(39, 0, 9, 9)]], names: ["Attack", "Defend"],
@@ -74,6 +88,15 @@ const AP_SA = {
     pos: (u, x, y) => apLootPull(u, x, y) - (Math.hypot(x - 24, y - 24) < 15 ? 1.5 : 0),
     score: apVolcScore,
     svg: () => `<circle cx="24" cy="24" r="15" class="ap-saring"/><text x="24" y="24.6" class="ap-satxt">🌋</text>`
+  },
+  19: {
+    unit: "VP",
+    zones: () => [[apRect(12, 42, 24, 6)], [apRect(12, 0, 24, 6)]], names: ["South", "North"],
+    bad: P => apOverlap(P, apRect(0, 20, 48, 8)),
+    ftBad: P => apOverlap(P, apRect(0, 20, 48, 8)),
+    ter: g => { const h = apNbUnit("hulk", "HK", 0, 24, 90, {ground: true}); h.x = apLen(h) / 2 + 0.01; g.units.push(h); },
+    pos: apHulkPos, score: apHulkScore, end: apHulkEnd, grapAI: apHulkGrapAI,
+    svg: () => `<path d="M0,24H48" class="ap-sasec"/>`
   },
   20: {
     fixed: true, wind: {lo: 5, hi: 1}, unit: "VP",
@@ -278,20 +301,27 @@ function apSaBox(g) {
   if (g.scn === 14 && g.att != null) x += `<p class="sk-muted">${esc(apTrapScore().txt.replace(/ (You win!|The AI wins\.)$/, ""))}</p>`;
   if (g.scn === 13) { const h = apArtHolder(); x += `<p class="sk-muted">${g.pz ? "The artefact is still on the abandoned ship." : h ? `<b class="s${h.side}">${esc(h.lbl)}</b> ${esc(h.nm)} carries the artefact.` : g.artxy ? "The artefact is floating in the sea." : "The artefact is lost."}</p>`; }
   if (g.scn === 15 && g.att != null) { const c = g.units.find(u => u.capt), R = g.units.filter(u => u.res && u.x == null); x += `<p class="sk-muted">${g.capDead ? "The captain is dead." : c ? `<b class="s${c.side}">${esc(c.lbl)}</b> ${esc(c.nm)} holds the captain.` : "No ship holds the captain yet."}${R.length ? ` Arriving on turn 3: ${R.map(u => esc(u.lbl)).join(", ")}.` : ""}</p>`; }
+  if (g.scn === 16) { const f = g.tf, h = apUnit(f.uid); x += `<p class="sk-muted">${f.own == null ? "Nobody holds the Fort." : `${f.own ? "The AI holds" : "You hold"} the Fort with Crew Strength ${f.cs}${h ? ` from <b class="s${h.side}">${esc(h.lbl)}</b>` : ""}.`}</p>`; }
+  if (g.scn === 19) x += `<p class="sk-muted">Boarding damage to the hulk this turn: you ${(g.kt || [0, 0])[0]}, AI ${(g.kt || [0, 0])[1]}. VP from the hulk so far: you ${g.svp[0]}, AI ${g.svp[1]}.</p>`;
   if (g.scn === 20) { const L = g.units.filter(u => u.loot && apIn(u)); x += L.length ? `<p class="sk-muted">Treasure aboard: ${L.map(u => `<b class="s${u.side}">${esc(u.lbl)}</b> ${u.loot}`).join(", ")}</p>` : ""; }
   if (g.scn === 18) { const L = g.units.filter(u => u.lt && u.lt.length && !u.dead); x += `<p class="sk-muted">Sailors aboard: ${L.length ? L.map(u => `<b class="s${u.side}">${esc(u.lbl)}</b> ${u.lt.length}`).join(", ") : "none yet"}.</p>`; }
   return x;
 }
 
 function apNbUnit(k, id, x, y, a, o) {
-  const l = k === "prize" ? "the abandoned ship" : k === "ghost" ? `ghost ship ${id.slice(1)}` : "the hulk";
+  const l = k === "prize" ? "the abandoned ship" : k === "ghost" ? `ghost ship ${id.slice(1)}` : k === "tower" ? "the Fort" : "the hulk";
   return Object.assign({id: "nb" + id, side: 2, kr: true, nb: k, cid: k, fac: "", e: null, crew: 0, cn: "", nm: "", ini: l, lbl: l, x, y, a, sp: 0, dmg: 0, act: false}, o || {});
 }
 function apNbGrap(v) { return v.nb === "prize" ? !!AP.g.pz : v.nb === "hulk"; }
-function apNbDamage() {}
+function apNbDamage(u, n, brd) {
+  const g = AP.g, s = g.kAtk;
+  if (u.nb !== "hulk" || !brd || !(s === 0 || s === 1)) return;
+  g.kt[s] += n;
+  apLog(g, `The hulk takes ${n} boarding damage; ${s ? "the AI has" : "you have"} done ${g.kt[s]} this turn.`, s);
+}
 function apNbSvg(u) {
   const C = apCorners(u), y = u.nb === "prize" ? Math.min(...C.map(p => p[1])) - 0.7 : Math.max(...C.map(p => p[1])) + 1.1;
-  return apShipSvg(u, u.x, u.y, u.a, "nb " + u.nb) + `<text x="${u.x.toFixed(2)}" y="${y.toFixed(2)}" class="ap-satxt nb">${u.nb === "prize" ? AP.g.pz ? "Abandoned 🏺" : "Abandoned" : "👻 Ghost"}</text>`;
+  return apShipSvg(u, u.x, u.y, u.a, "nb " + u.nb) + `<text x="${u.x.toFixed(2)}" y="${y.toFixed(2)}" class="ap-satxt nb">${u.nb === "tower" ? AP.g.tf.own == null ? "The Fort" : AP.g.tf.own ? "AI Fort" : "Your Fort" : u.nb === "hulk" ? "Dread Orctober" : u.nb === "prize" ? AP.g.pz ? "Abandoned 🏺" : "Abandoned" : "👻 Ghost"}</text>`;
 }
 
 function apArtHolder() { return AP.g.units.find(u => u.art && !u.dead && !u.wreck); }
@@ -549,4 +579,200 @@ function apHauntScore() {
     else if (z >= 3 && apIn(u) && !apFl(u)) pts[u.side] += u.loot || 0;
   });
   return apSaResult(pts);
+}
+
+function apTower() { return AP.g.units.find(u => u.nb === "tower"); }
+function apTowerUp(u) { return u.nb === "tower" && AP.g.tf.own != null; }
+function apTowerMods(add) {
+  const g = AP.g, f = g.tf;
+  add(-1, "crew new to the guns");
+  if (f.chT === g.turn) add(-2, "the Fort changed hands");
+  else if (f.defT === g.turn) add(-1, "the Fort was defended");
+}
+function apSfD(u) { const I = AP.g.ter.find(t => t.k === "i" && t.f[1] === 24 && t.f[2] === 24); return apPolyD(apCorners(u), I.poly); }
+function apSfReady(u) { return apActive(u) && !apNs(u) && !apSq(u) && u.sp === 0 && !apGd(u) && apCS(u) > 0 && apSfD(u) <= 4; }
+function apSfSet(u, cs) {
+  const g = AP.g, T = apTower();
+  if (u) { u.ash = true; g.tf = {own: u.side, cs, uid: u.id, crew: u.crew || 0, chT: g.turn}; T.side = u.side; T.crew = u.crew || 0; }
+  else { g.tf = {own: null, cs: 0}; T.side = 2; T.crew = 0; }
+}
+function apSfClaim(u) {
+  const g = AP.g;
+  if (g.tf.own != null || u.sfT === g.turn || !apSfReady(u)) return;
+  apSfSet(u, apCS(u));
+  apLog(g, `${u.lbl} ${u.nm} puts its crew ashore and takes the empty Fort (Crew Strength ${g.tf.cs}).`, u.side);
+}
+function apSfStart(u) {
+  const g = AP.g, A = g.act;
+  A.sf = true;
+  if (u.ash) {
+    if (apIsAI(u)) { apSfStay(u); return true; }
+    A.ph = "sfort"; apSave(); apRender();
+    return true;
+  }
+  if (g.tf.own !== 1 - u.side || u.sfT === g.turn || !apSfReady(u)) return false;
+  if (apIsAI(u)) { if (apSfBase(u) < g.tf.cs - 1 && g.turn < g.maxTurn - 1) return false; apSfStorm(u); return true; }
+  A.ph = "sfort"; apSave(); apRender();
+  return true;
+}
+function apSfBase(u) { const c = +(apB(u).stats.CS || 0); return apCrippled(u) ? Math.ceil(c / 2) : c; }
+function apSfFloat(u) {
+  const g = AP.g, f = g.tf, w = (n, c) => `${n} dice${c === 2 ? " at +1" : c === 1 ? " at −1" : ""}`;
+  return {x: u.x, y: u.y, r: apLen(u) / 2 + 0.3, h: u.ash
+    ? `<span class="sk-fwhy">${esc(u.lbl)} ${esc(u.nm)}'s crew hold the Fort, so it may only turn on the spot. Or call them back: the Fort is empty again and the ship does nothing else.</span>${apGd(u) || u.ground ? "" : `<button class="tbtn" data-ap="sfturn">↻ Turn</button>`}<button class="tbtn" data-ap="sfback">⛵ Crew back aboard</button><button class="tbtn primary" data-ap="sfstay">Stay</button>`
+    : `<span class="sk-fwhy">Storm the Fort with ${esc(u.lbl)}? Its only action this turn: ${w(apSfBase(u), u.crew)} against ${w(f.cs, f.crew)}.</span><button class="tbtn primary" data-ap="sfstorm">⚔ Storm the Fort</button><button class="tbtn" data-ap="sfgo">Sail on instead</button>`};
+}
+function apSfClick(k, u) {
+  const g = AP.g, A = g.act;
+  if (k === "sfgo" && !u.ash) { A.ph = "start"; apActStart(u); }
+  else if (k === "sfstorm" && !u.ash) apSfStorm(u);
+  else if (k === "sfstay" && u.ash) apSfStay(u);
+  else if (k === "sfturn" && u.ash && !apGd(u) && !u.ground) { A.anch = true; A.nosr = true; A.n = 0; A.i = 0; A.ph = "turn"; apSave(); apRender(); }
+  else if (k === "sfback" && u.ash) {
+    u.ash = false; u.sfT = g.turn; apSfSet(null);
+    apLog(g, `${u.lbl}'s crew leave the Fort and return aboard. The Fort is empty.`, u.side);
+    A.ph = "done"; A.stop = true; apAfterMove(u);
+  }
+}
+function apSfStay(u) { const A = AP.g.act; A.ph = "done"; A.stop = true; apLog(AP.g, `${u.lbl} stays anchored while its crew hold the Fort.`, u.side); apAfterMove(u); }
+function apSfLose(s, why) {
+  const g = AP.g, gone = s.dead || s.wreck, ok = !gone && apSkill(s, 1, why);
+  s.ash = false; s.sfT = g.turn;
+  if (gone) { apLog(g, `${s.lbl} is gone, so its crew are captured on the island.`, s.side); return; }
+  if (!ok) s.cs0 = true;
+  apLog(g, ok ? `${s.lbl}'s crew get back to their ship.` : `${s.lbl}'s crew are captured. The ship is left without a crew (Crew Strength 0).`, s.side);
+}
+function apSfStorm(u) {
+  const g = AP.g, A = g.act, f = g.tf, h = apUnit(f.uid);
+  A.ph = "done"; A.stop = true;
+  const roll = (s, n, c, who) => {
+    const m = c === 2 ? 1 : c === 1 ? -1 : 0, R = Array.from({length: n}, () => apRoll(10));
+    AP.rq.push({pr: [u.id, h && h.id], lab: `${who}: ${n} D10 (Crew Strength), 6+ = 2 damage, 10 = 4${m ? ` (${m > 0 ? "+1 veteran" : "−1 inexperienced"})` : ""}`, dice: R.map(r => pcDie("d10", r, s ? "A" : "S", r + m >= 6))});
+    return R.reduce((t, r) => t + (r + m >= 6 ? (r === 10 ? 4 : 2) : 0), 0);
+  };
+  const n = apSfBase(u), du = roll(u.side, n, u.crew, `${u.lbl} storms the Fort`), dv = roll(f.own, f.cs, f.crew, "The Fort's crew fight back");
+  u.sfT = g.turn;
+  apLog(g, `${u.lbl} ${u.nm} storms the Fort: ${du} damage against ${dv}. No ship is damaged.`, u.side);
+  const quit = (s, d) => {
+    if (d < 10 || apSkill(s, 2, "took 10 or more damage: nerve test to keep the Fort")) return;
+    const lost = s.dead || s.wreck;
+    s.ash = false; s.sfT = g.turn; apSfSet(null);
+    apLog(g, `The crew give up the Fort and ${lost ? "are lost on the island" : `return to ${s.lbl}`}. The Fort is empty.`, s.side);
+  };
+  if (du > dv) {
+    apSfLose(h, "driven out of the Fort: nerve test to get back aboard");
+    apSfSet(u, apCS(u));
+    apLog(g, `${u.lbl}'s crew take the Fort!`, u.side);
+    quit(u, dv);
+  } else {
+    f.defT = g.turn;
+    if (dv > du) { apLog(g, "The defenders hold the Fort.", f.own); apSfLose(u, "beaten back from the Fort: nerve test to get back aboard"); quit(h, du); }
+    else apLog(g, "Neither side wins, so the defenders keep the Fort.", f.own);
+  }
+  apShow(() => apAfterMove(u), `${u.lbl} storms the Fort`, "");
+}
+function apSfPos(u, x, y, a, sp) {
+  const g = AP.g, f = g.tf;
+  if (apNs(u) || apSq(u) || apCS(u) === 0) return 0;
+  const I = g.ter.find(t => t.k === "i" && t.f[1] === 24 && t.f[2] === 24), d = apPolyD(apCorners(u, x, y, a), I.poly), M = apSt(u, "M");
+  if (f.own === u.side) return -Math.min(4, Math.max(0, d - 8) * 0.3);
+  const v = (f.own == null || apSfBase(u) >= f.cs - 1 ? 1 : 0.5) * (apCrippled(u) ? 0.5 : 1);
+  if (d <= 3.9 && sp === 0) return 40 * v;
+  if (sp === 1 && d <= 4.5 + M * 1.6) {
+    const n = apFwdPos(x, y, a, M), e = apPolyD(apCorners(u, n.x, n.y, a), I.poly);
+    if (e <= 3.9 && !apPathScan(u, x, y, a, M, []).hit) return 24 * v;
+    return 4 * v;
+  }
+  return -Math.min(30, Math.abs(d - 6) * 1.1) * v;
+}
+function apSfScore() {
+  const g = AP.g, o = (g.tf || {}).own, pts = [0, 0];
+  if (o != null) pts[o] = 1;
+  return apSaResult(pts, o == null ? "Nobody holds the Fort." : o ? "The AI holds the Fort." : "You hold the Fort.");
+}
+
+function apHulk() { return AP.g.units.find(u => u.nb === "hulk" && apIn(u)); }
+function apHulkOnly(u, v) {
+  const h = apHulk();
+  return !!h && v.grap.every(id => id === h.id) && !(h.grap || []).some(id => (apUnit(id) || {}).side === u.side);
+}
+function apHulkShove(v, h, x1) {
+  const g = AP.g, x0 = h.x - apLen(h) / 2, P = apRect(x0, h.y - apWid(h) / 2, x1 - x0, apWid(h));
+  for (let r = 0.05; r < 16; r += 0.1) for (let i = 0; i < 36; i++) {
+    const t = i / 36 * Math.PI * 2, x = v.x + Math.cos(t) * r, y = v.y + Math.sin(t) * r, C = apCorners(v, x, y, v.a);
+    if (apOffTable(C) || apOverlap(C, P) || g.units.some(w => w !== v && w !== h && apIn(w) && !apFl(w) && apOverlap(C, apCorners(w))) || g.ter.some(q => apSolid(q) && apOverlap(C, q.poly))) continue;
+    v.x = x; v.y = y;
+    return r;
+  }
+  return 0;
+}
+function apHulkEnd() {
+  const g = AP.g, h = apHulk();
+  [0, 1].forEach(s => { const v = Math.min(5, Math.floor((g.kt || [0, 0])[s] / 5)); if (v) { g.svp[s] += v; apLog(g, `${s ? "The AI scores" : "You score"} ${v} VP for ${g.kt[s]} boarding damage to the hulk.`, s); } });
+  if (!h) return;
+  apUngrap(h);
+  const end = h.x + 6 + apLen(h) / 2, seen = new Set();
+  let m = 0;
+  while (m < 6 - 1e-6) {
+    const st = Math.min(0.1, 6 - m);
+    h.x += st; m += st;
+    if (apOffTable(apCorners(h))) { h.off = {x: h.x, y: h.y, t: g.turn, esc: true}; break; }
+    const v = g.units.find(w => w !== h && !seen.has(w.id) && apIn(w) && !apNs(w) && apOverlap(apCorners(h), apCorners(w)));
+    if (!v) continue;
+    seen.add(v.id);
+    if (!v.wreck && !v.ground && !apGd(v) && apSkill(v, apSize(v) <= 3 ? 3 : 1, "evades the hulk", null, h)) apLog(g, `${v.lbl} evades the hulk.`, v.side);
+    else {
+      const t = apD(1 + Math.max(0, 5 - apSize(v)), 10, v, "is rammed by the hulk: collision dice", "W").reduce((q, r) => q + r, 0);
+      apLog(g, `The hulk ploughs into ${v.lbl} ${v.nm}.`, v.side);
+      g.kAtk = null;
+      apDamage(v, t, "rammed by the hulk");
+      if (!v.dead) apSlow(v);
+    }
+    if (!v.dead && apIn(v) && apOverlap(apCorners(v), apRect(h.x, h.y - apWid(h) / 2, end - h.x, apWid(h)))) { const r = apHulkShove(v, h, end); if (r) { if (apGd(v)) apUngrap(v); apLog(g, `${v.lbl} is pushed ${r.toFixed(1)}" out of the way.`, v.side); } }
+  }
+  apLog(g, h.off ? "The hulk sails off the east edge and is gone." : `The hulk ploughs on ${m.toFixed(1)}" to the east.`, 2);
+  if (h.off) return;
+  h.fd = {};
+  apPosns(h).forEach(p => {
+    let b = null;
+    g.units.forEach(v => {
+      if (v === h || !apIn(v) || v.wreck || apNs(v) || Math.hypot(v.x - h.x, v.y - h.y) > p.mr + 7) return;
+      const s = apSight(h, p.k, v);
+      if (s && s.d <= p.mr && (!b || s.d < b.d)) b = {v: v.id, d: s.d, part: s.part};
+    });
+    if (!b) return;
+    const v = apUnit(b.v);
+    if (apGd(v) && !apSkill(h, 0, `fires into the grapple around ${v.lbl}`, "W", v)) return;
+    apFire(h, p.k, v, b, false, false);
+  });
+}
+function apHulkPos(u, x, y, a, sp) {
+  const h = apHulk();
+  if (!h || apNs(u) || apSq(u)) return 0;
+  const cs = apCS(u), w = (cs >= 5 ? 1 : cs >= 3 ? 0.6 : 0.15) * (apCrippled(u) ? 0.4 : 1);
+  const now = apReachPos(u, x, y, a, sp, apCorners(h), 2.9);
+  if (now > 0) return now * w;
+  const f = Math.min(AP_W - 4, h.x + (AP.g.turn < AP.g.maxTurn ? 6 : 0));
+  return apReachPos(u, x, y, a, 1, [[f, 24], [f + 0.01, 24], [f, 24.01]], 5) * w - (Math.abs(y - 24) < 1.8 && x > h.x && x < h.x + 11 ? 6 : 0);
+}
+function apHulkGrapAI(u, L) {
+  const h = L.find(v => v.nb === "hulk"), cs = apCS(u);
+  if (!h || cs < 2 || AP.g.kt[u.side] >= 25) return undefined;
+  return apCrippled(u) && u.dmg + 6 >= apSt(u, "SP") ? undefined : h;
+}
+function apHulkScore() {
+  const g = AP.g, pts = (g.svp || [0, 0]).slice();
+  g.units.forEach(u => { if (u.side > 1 || apNs(u) || !apGone(g, u)) return; const z = apSize(u); pts[1 - u.side] += z === 5 ? 5 : z === 4 ? 3 : z === 3 ? 1 : 0; });
+  return apSaResult(pts);
+}
+
+function apNbPanel(u) {
+  const g = AP.g, t = g.tf, w = ["You", "The AI"], ch = x => `<span class="sk-cond">${x}</span>`;
+  const T = {
+    tower: () => [t.own == null ? "Nobody holds it" : `${w[t.own]} hold${t.own ? "s" : ""} it`, [ch(`Crew ${t.own == null ? 0 : t.cs}`), ch("All arcs: 3H, 4L")], "Anchor within 4\" to put a crew ashore or storm it. A held Fort fires in the end phase. It cannot be shot at."],
+    hulk: () => ["Neutral, extra large", [ch("Moves 6\" east each end phase"), ch(`Boarding damage this turn: you ${(g.kt || [0, 0])[0]}, AI ${(g.kt || [0, 0])[1]}`)], "Grapple it to fight its crew (Crew Strength 4). It rams what is in its way and then fires at ships in its arcs."],
+    prize: () => ["Neutral, abandoned", [ch(g.pz ? "Artefact still aboard" : "Already searched")], "Grapple it and search it for the artefact."],
+    ghost: () => ["Neutral", [ch("Moves each end phase")], "Ghost ships cannot be damaged."]
+  }[u.nb]();
+  return `<div class="sk-lsu"><div><b>${esc(apB(u).name)}</b><small>${T[0]}</small></div></div><div class="sk-conds">${T[1].join("")}</div><p class="sk-muted">${T[2]}</p>`;
 }

@@ -138,7 +138,7 @@ function apFlRet(u, v) {
   const cs = L.reduce((t, w) => { const c = apFlCS(w); return t + c; }, 0);
   return {L, cs: apGd(v) ? Math.ceil(cs / 2) : cs};
 }
-function apFlCS(w) { const b = apB(w), c = b ? +(b.stats.CS || 0) : 0; return apCrippled(w) ? Math.ceil(c / 2) : c; }
+function apFlCS(w) { if (w.ash || w.cs0) return 0; const b = apB(w), c = b ? +(b.stats.CS || 0) : 0; return apCrippled(w) ? Math.ceil(c / 2) : c; }
 function apFlDice(u, n, need, col) { const R = []; for (let i = 0; i < n; i++) R.push(apRoll(10)); return {R, h: R.filter(r => r === 10 || r >= need).length, dmg: R.reduce((t, r) => t + (r === 10 ? 4 : r >= need ? 2 : 0), 0), dice: R.map(r => pcDie("d10", r, col, r === 10 || r >= need))}; }
 function apFlAttack(u, v) {
   const g = AP.g, A = g.act;
