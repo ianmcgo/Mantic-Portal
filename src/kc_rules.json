@@ -1,0 +1,10 @@
+{
+ "v": "Kings of War: Champions",
+ "c": [
+  {"t": "Getting Started", "s": [
+   {"m": "", "t": "Full rules are coming", "p": "", "l": 1, "h": "<p class=\"k4-soon\"><b>The rulebook is not in the app yet.</b> Turn order, movement, combat, Nerve, terrain and scenarios go in here once the rules are uploaded. The next chapters hold what the unit cards explain: special rules, Champion Rules and Faction Orders.</p>"},
+   {"m": "", "t": "The game in short", "p": "", "l": 1, "h": "<p>Kings of War: Champions is Mantic's small rank-and-flank game in the world of Pannithor. Each player leads one Champion and the few units of that Champion's Company. A game takes about an hour.</p><p>There are no points and no list building: a Company is one box with fixed units, and the rules for each unit are on its card.</p>"},
+   {"m": "", "t": "Reading a unit card", "p": "", "l": 1, "h": "<p>Each card shows the base size in millimetres, the type (Champion, Core or Support) and seven stats: Sp, Me, Sh, De, US (Unit Strength), Att and Ne (Nerve). A dash means the unit does not have that stat. Below them are the special rules, any Ranged Attack, and the Champion Rule on a Champion's card.</p>"}
+  ]}
+ ]
+}
