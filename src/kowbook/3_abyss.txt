@@ -1,0 +1,160 @@
+% add forces-of-the-abyss | 228-243
+The Abyss is a vast wound in the earth north-east of the Infant Sea, under a night that never ends. It is not only a place. The wall between worlds is thin there, and the deeper parts lie outside the mortal world altogether.
+
+### The seven circles
+
+The demons live in seven circles. The nearer a circle is to the surface, the larger it is and the weaker its people. Most of what mortals know about them comes from the Book of Malborgia. The Circles of the Abyss have a page of their own.
+
+### The call to war
+
+When the archfiends give the signal, bridges of shadow form between the circles and the molochs herd the demons together. Ash and raw magic burst out of the pit. Crops die where the army walks, and it can only be driven back at great cost.
+
+### The Abyssal Crusade
+
+The necromancer Mortibris opened the Portal of Khul-Harakh and brought Ba'el back into the world. That woke the whole network of Portals Beneath the World, so that demons may now break out almost anywhere. The Green Lady and the thuul drowned the Abyss and stopped the last great attack. The fire at its heart was not put out, and it is stirring again.
+
+% add abyssals | 229-242
+Abyssals are not born. They are thoughts of the Father of Lies given bodies, ranked in a mocking copy of the armies of the Shining Ones. Many can grow back lost limbs, or even a lost head, in the middle of a fight.
+
+A lower abyssal who is cunning and violent enough can rise to become a guard, then a champion. One who cannot may join itself to a beast and become a harbinger.
+
+% add wicked-ones | 230
+There are twenty-seven Wicked Ones: Oskan and twenty-six others. They live in the Eternal Dark of the Seventh Circle, each in a realm that changes to suit its owner. One is a city of flesh, others are plains of gems, palaces of bone, or a land of dog-headed spiders. Domivar's curse means none of them can ever leave. They are fed by prayer just as the Shining Ones are.
+
+% add oskan | 230-231
+The Book of Malborgia places Oskan at the bottom of the Abyss, plotting with his twenty-six Abyssal Lords. One archfiend, the Lord of Lies, is so cunning that many believe Oskan uses it as a body to walk outside his prison for a while.
+
+% add garkan | 230
+Garkan the Black is one of the twenty-seven Wicked Ones in the Seventh Circle. The orcs are his best known work.
+
+% add ba-el | 238, 242-243
+After the God War Ba'el was among the greatest warlords of the Abyss, and whole civilisations vanished in front of him. Valandor finally bound him under the ruins of the last one he destroyed, the Du'lan Var. A few forbidden cults say Valandor could not kill him because the two were somehow one. Valandor meant to come back and finish the work, but the Great Flood took him first.
+
+The necromancer Mortibris called up a manifestation of Ba'el and thought he controlled it. He did not. That body has been destroyed many times since, but wherever people are slaughtered in the name of the Abyss he can appear again. It may be only a matter of time before he is completely free.
+
+% add mortibris | 243
+Mortibris was not the first necromancer to meddle with the Portals Beneath the World, but his search for the Portal of Khul-Harakh began the dark times. Opening it woke the whole network, brought Ba'el back and set off the Abyssal Crusade.
+
+% add ariagful | 230-241
+Ariagful's forges burn in the Seventh Circle, but her children walk the seas of fire in the Fourth. Sometimes she notices a promising flamebearer and blesses it. The gift fills it with power and breaks its mind.
+
+% new place | Circles of the Abyss | Circles of the Abyss; Seven Circles; First Circle; Second Circle; Third Circle; Fourth Circle; Fifth Circle; Sixth Circle; Seventh Circle; Eternal Dark | 230-233, 240-242
+The Abyss has seven circles, counted from the surface down.
+
+### First Circle
+
+The largest, half in the mortal world. Lower abyssals and gargoyles are born from its volcanic pits, and imps run through its caves trying not to be eaten.
+
+### Second Circle
+
+A burnt wasteland under a sky of liquid fire. Here the Great Abyssal Hunt goes on for ever. Hellequins and three-headed hellhounds chase the tortured souls of mortals, tear them apart, and wait for them to be brought back so it can start again.
+
+### Third Circle
+
+A maze of living stone where the succubi run the torture chambers. The chroneas twist time so that the pain never has to end.
+
+### Fourth Circle
+
+The circle of fire. Efreets work its forges and make weapons for the armies of the Abyss, along with gifts meant to corrupt whoever accepts them.
+
+### Fifth Circle
+
+The realm of the abyssal champions, who build fortresses with slave labour and knock down each other's in a war without end.
+
+### Sixth Circle
+
+The home of the archfiends, the generals of the Abyss, and of the fiends and molochs who serve them. They keep looking for ways into other worlds.
+
+### Seventh Circle
+
+The Eternal Dark, where the Wicked Ones are imprisoned.
+
+% new item | Book of Malborgia | Book of Malborgia; Malborgia | 230-233
+A book about the Abyss and its circles, written in the voice of someone who admires what lives there. It says that to be tortured there is a joy, since it serves the Abyssal Lords. Much of what mortals believe about the lower circles comes from it.
+
+% new place | Southern Rift | Southern Rift | 234
+South of the Cracked Lands is a broken landscape of dry stone and craters. Some say a comet destroyed a kingdom there during the God War. The few travellers who got further came home changed, and speak of hills covered in green jungle.
+
+The jungle is not healthy. Its animals have too many eyes, its leaves drip venom and its roots drink blood. In the middle is a chasm that falls away into hot darkness. It is one of the Portals Beneath the World that has been left to grow, and it may become a second Abyss.
+
+% new item | Portals Beneath the World | Portals Beneath the World; Portal Beneath the World; Portal of Khul-Harakh; Khul-Harakh | 234, 243
+A network of magical gates hidden under Pannithor. A portal that is left alone feeds on the magic of the land, twists everything around it, and in time becomes a great rift through which demons and nightstalkers can come.
+
+Mortibris opened the Portal of Khul-Harakh, and the rest of the network woke with it. Since then the Abyss can strike almost anywhere.
+
+% new event | Abyssal Crusade | Abyssal Crusade; Age of Conflict | 243
+Long after the God War and Winter's flood, Pannithor had found an uneasy balance. Mortibris ended it. When he opened the Portal of Khul-Harakh and let Ba'el loose, the Abyss boiled over and the Wicked Ones gave Ba'el their favour.
+
+The war set everyone against each other. Basilea and the dwarfs of Golloch grew more suspicious, the elves of Walldeep came out from behind their walls, Ophidia was pulled into politics it did not want, and orcs, Abyssal Dwarfs and Twilight Kin all saw their chance. Scholars had called the years before it the Age of Conflict, and soon felt they had used the name too early.
+
+The Green Lady and the thuul mythicans finally put out the fires of the Abyss, though only for a time.
+
+% new event | The Descent of Gnatius | High Paladin Gnatius; Gnatius; Vaelleri; Zhortan | 236-237
+A story about High Paladin Gnatius of the House of Embers. After a costly win over demons in a snowy ruin, he and Sister Vaelleri led their men down a trapdoor to look for the sorcerer Zhortan. In the tunnels the men disappeared one by one, and nobody remembered them. Neither could Gnatius be sure any more what his quest had been.
+
+Behind the last door he found not a sorcerer but a burning plain, and a voice that told him he had failed to reach the next circle and would be allowed to try again. Now an old man, he attacked in fury. Then he was kneeling in the snow, thanking the Shining Ones for his victory, with Vaelleri at his side telling him they must not stay.
+
+% new person | Drech'nok the Destroyer | Drech'nok; Drech'nok the Destroyer | 238
+One of the most powerful warriors of the Abyss, known even there for cruelty. Valandor sealed him in a sarcophagus and buried it deep in the earth during the war with Winter. Centuries later a dwarf mining party broke it open with a drill, and he killed them all. His long imprisonment has left him in a blind rage that never stops.
+
+% new person | Mau'ti-bu-su | Mau'ti-bu-su | 242
+A demon who can take the form of a beautiful young woman. She stays on the battlefield after the fighting to find those who are barely alive, and makes dying take as long as she can, sometimes years. Even then their souls remain her slaves.
+
+% new person | Scudku-z'luk | Scudku-z'luk; Demon Prince of Rats | 241
+A demon prince of rats, made by a ritual of the Gnorr. He has carved out his own realm in the Fifth Circle, and the abyssal champions hate him as an upstart. They have not dared to destroy him, because the Wicked Ones seem to approve.
+
+% new person | Akshun'arha | Akshun'arha; Mother of Vampires | 220, 230
+A Wicked One known as the Mother of Vampires and the carrion goddess. She is now only a wraith, because she hid her power in the mummified bodies of Ophidians, who became the first vampires. Some believe her servants woke the Empire of Dust.
+
+% new person | Archfiend Anag'rha'su | Anag'rha'su; Anag'rha'su the World-Render; World-Render | 228
+Archfiend of the Abyss, called the World-Render. The book shows a portrait of the demon and says nothing more.
+
+% unit forces-of-the-abyss | Lower Abyssals and Abyssal Guard | Lower Abyssal; Lower Abyssals; Abyssal Guard; Diaboli | 240
+The red-skinned foot soldiers of the Abyss, also called diaboli. They are only half solid. Cut off an arm and another grows. The ones who fight their way to the top earn ceremonial armour and better weapons as abyssal guards.
+
+% unit forces-of-the-abyss | Flamebearers and Warlocks | Flamebearer; Flamebearers; Abyssal Warlock; Abyssal Warlocks | 232, 241
+Flamebearers are lower abyssals who serve the efreets and learn to throw fire. The ground burns under a crowd of them. Those Ariagful blesses become warlocks, powerful and quite mad, who have to be carried into battle and pointed at the enemy.
+
+% unit forces-of-the-abyss | Imps | Imp; Imps | 240
+Small, spiteful demons kept as servants, pets or snacks. One is a nuisance. A few hundred can pull down something many times their size.
+
+% unit forces-of-the-abyss | Abyssal Ghouls | Abyssal Ghoul; Abyssal Ghouls | 240
+These were once people: wounded soldiers left behind, survivors of raids, or those who followed voices in the night. They haunt the wastes of Tragar and eat whatever they find. Demons think of them as useful because nobody minds losing them.
+
+% unit forces-of-the-abyss | Tortured Souls | Tortured Soul; Tortured Souls | 240
+Mortals who thought they could resist the Abyss, now the prey of the Great Abyssal Hunt. In war they are driven ahead of the hunters. They drink the souls of anyone they catch, hoping to buy their freedom, until the hounds drag them back.
+
+% unit forces-of-the-abyss | Hellhounds | Hellhound; Hellhounds | 240
+Three-headed demon dogs of the Second Circle. They hunt the tortured souls and wound them for their masters to finish, and will bite friend or enemy.
+
+% unit forces-of-the-abyss | Hellequins | Hellequin; Hellequins; Abyssal Horsemen; Hellequin Blood-Masque; Hellequin Blood-Masques | 233, 240
+Armoured knights of the Abyss with long lances or hell-forged axes. They were once mortal and gave up everything for power, and they believe they are the favourites of the Wicked Ones. In truth they are slaves like any other. Their lords, the blood-masques, lead the hunt.
+
+% unit forces-of-the-abyss | Succubi | Succubus; Succubi; Succubi Lurker; Lurkers; Seductress; Seductresses; Larvae; Temptress | 240-241
+The succubi of the Third Circle feed on pain. They draw their victims in and then cut them apart. Seductresses rule their covens. Lurkers hide in shadows until nobody is watching. Those who have not fed for too long become larvae, starving things that attack in crowds.
+
+% unit forces-of-the-abyss | Chroneas | Chroneas | 233, 241
+Huge black-skinned beings said to be as old as the world. Time runs differently near them. In the Third Circle they make each torture last for ever, and in battle they age their enemies to dust in a heartbeat.
+
+% unit forces-of-the-abyss | Efreet | Efreet; Efreets | 232, 241
+The master smiths of the Abyss, filled with magical fire and carried on pillars of flame. They make the finest and most dangerous weapons in existence, and on a battlefield they enjoy a chance to show off.
+
+% unit forces-of-the-abyss | Abyssal Champion | Abyssal Champion; Abyssal Champions | 232, 241
+Lower abyssals, and a few mortals, who have been noticed by the archfiends and raised far above the rest. They treat their old companions cruelly. When there is no war with mortals they fight each other.
+
+% unit forces-of-the-abyss | Abyssal Harbinger | Abyssal Harbinger; Abyssal Harbingers; Harbinger; Harbingers | 233, 241
+A lower abyssal with more ambition than patience, who has made a bargain with a beast and become one creature with it. Harbingers are used as fast scouts and hope to earn a place in the Second Circle.
+
+% unit forces-of-the-abyss | Molochs and Despoilers | Moloch; Molochs; Despoiler; Despoilers | 241-242
+Molochs are ogre-sized brutes who can barely hold back their rage. They herd the other demons to war. Despoilers are the bodies of demons who failed a fiend, melted together as a punishment, killed in battle and then reborn the same way.
+
+% unit forces-of-the-abyss | Abyssal Fiend | Abyssal Fiend; Abyssal Fiends; Fiends | 241-242
+The dark princes who run the Abyss from day to day. Nothing is forged and nobody is tortured without a fiend knowing. All demons fear them except the archfiends.
+
+% unit forces-of-the-abyss | Archfiend of the Abyss | Archfiend; Archfiend of the Abyss; Lord of Lies | 231-232, 241
+Winged giants of the Sixth Circle and generals of the demon armies, the only ones who may speak to the Wicked Ones directly. Unlike their masters they can leave the Abyss when the signs are right.
+
+Nobody knows how many there are. Their true names are hidden, and for good reason: calling an archfiend by name can tear a hole in the world.
+
+% unit forces-of-the-abyss | Well of Souls | Well of Souls | 242
+The screaming emptiness at the heart of the Abyss, in a form that can cross a battlefield. It pulls the souls out of the living. Nobody can say whether it thinks.

@@ -1,0 +1,90 @@
+% add goblins | 244-252
+Goblins are cousins of the orcs. An unkind theory says Garkan made them from whatever was left over, and goblins, who build everything from scraps, might take it as a compliment. They are about as tall as a dwarf but thin, with huge ears and noses and red eyes.
+
+### Clans and kings
+
+There is no goblin kingdom. Clans live in tunnels everywhere, each with a leader who calls himself king and spends his short reign hiding from the others. Nobody can count them. Every time a clan runs out of food it comes to the surface and strips the land bare, crops, tools, building stone and all.
+
+King is a word for any goblin ruler, since nobody can tell males from females. Queen Grizzle of Glimmer fired herself from her own sharpstick thrower, was trampled by a slasher and was then blown up by a banggit.
+
+### Life underground
+
+Their burrows have no plan. Tunnels stop halfway or lead back to where they began, because somebody thought of something better to do. In the middle is one great hall where everyone sleeps in a heap, with the king in the centre so that an attacker has to climb over all the others first. The workshops are kept well away from it, in case of explosions.
+
+### Goblins at war
+
+Goblins like raids and moonlight, not battles. When there are enough of them, though, they forget to be afraid and pour forward screaming. Many are stabbed by friends on the way. If the clans ever stayed united for long, Pannithor would have a serious problem. Luckily they never do.
+
+% new person | Grogger Split-tooth | Grogger; Grogger Split-tooth | 246
+Grogger started out commanding a regiment of rabble and came nearer than any goblin to being a true king. By his own account, other goblins actually listen to him.
+
+During the war against the Abyss he almost conquered the Forest of Galahir, and only a desperate defence by the Forces of Nature stopped him. He has been planning his revenge ever since, and Galahir comes first.
+
+% new person | Kuzlo and Madfall | Kuzlo; Madfall; Kuzlo & Madfall; Wailing Spires | 252
+Kuzlo is a goblin wiz who rides Madfall, one of the giant reptiles from the caves under the Wailing Spires. He nearly threw the egg into a potion. He meant to use the hatchling as an ingredient later, but found that it liked eating his enemies. Between his magic and its appetite they are dangerous to both sides.
+
+% new person | Magwa and Jo'os | Magwa; Jo'os; Magwa & Jo'os | 252
+Magwa was the runt of his clan and everyone kicked him, until he caught Jo'os, the biggest and nastiest mawbeast any of them had seen. Now they do as he says. Other mawbeasts follow Jo'os, so he has a pack as well.
+
+% new person | Durgurt the Brute | Durgurt; Durgurt the Brute; King Gropp | 250
+A giant so large that when a dwarf bombard finally shot him down he fell on the goblin army he was fighting for and wiped it out, King Gropp included.
+
+% new species | Mawbeasts | Mawbeast; Mawbeasts; Mawpup; Mawpups | 249-250
+Balls of dirty fur and teeth that roam the steppe in packs and eat anything slower than they are, other mawbeasts included. With drugged meat and a stick across the nose a goblin can train one well enough to ride it.
+
+% new species | Trolls | Troll; Trolls | 249
+Big, stupid creatures who live alone in caves and eat livestock. The noise of an orc or goblin army brings them out in the hope of a meal. Sometimes the meal is the enemy, and sometimes it is a goblin.
+
+% new species | Slashers | Slasher; Slashers | 250
+Powerful reptiles that live in caves and are tamed, at great cost, by goblins and orcs. The behemoths of the Empire of Dust may be the bones of a distant relative.
+
+% unit goblins | Goblin Rabble | Rabble; Goblin Rabble | 249
+A mob with whatever weapons it has found. Packed together, goblins catch a kind of battle fever and attack with real enthusiasm. They run away with just as much.
+
+% unit goblins | Goblin Spitters | Spitter; Spitters; Goblin Spitters | 249
+Archers who hit things mostly by shooting hundreds of arrows at once. It is a popular job, because it is done at a distance.
+
+% unit goblins | Goblin Sharpsticks | Sharpstick; Sharpsticks; Goblin Sharpsticks | 249
+Goblins who have learned which end of a spear is the pointed one. By goblin standards that makes them trained soldiers.
+
+% unit goblins | Luggits | Luggit; Luggits | 249
+Now and then a goblin grows nearly as big as a man. The extra size seems to be paid for in brains, but a luggit can swing a very large weapon.
+
+% unit goblins | Fleabag Riders | Fleabag Rider; Fleabag Riders; Fleabag Rider Sniffs; Fleabag Chariot; Fleabag Chariots | 249-250
+Goblins on barely tamed mawbeasts. They charge flanks, and the scouts called sniffs shoot with their eyes shut. Others pile into a cart, tie mawbeasts to the front and hope. Most chariots end in the enemy line, off a cliff or in a bog.
+
+% unit goblins | Mawbeast Pack | Mawbeast Pack; Mawbeast Packs | 250
+Mawbeasts that nobody could tame. Goblins tried cooking them, regretted it, and now simply drive them at the enemy.
+
+% unit goblins+orcs | Trolls and Troll Bruisers | Troll Bruiser; Troll Bruisers | 249
+Trolls are led by a bruiser, a troll with an unusual interest in war. He roars orders nobody understands and hits the others on the head if they are slow.
+
+% unit goblins | Goblin Slasher | Goblin Slasher | 250
+A reptile dragged blinking from its cave, with a sharpstick thrower strapped to its back. The goblins sent in first to catch it seldom come out.
+
+% unit goblins | Mincer | Mincer; Mincers | 250
+A tunnelling machine used to dig out new warrens under other people's cities. Built to survive explosions and cave-ins, it does well in battle too.
+
+% unit goblins | Big Rocks and Sharpstick Throwers | Big Rocks Thrower; Big Rocks Throwers; Sharpstick Thrower; Sharpstick Throwers | 250
+Crude machines that throw boulders and huge harpoons. Goblins love them because they work from so far away.
+
+% unit goblins | War-Trombone | War-Trombone; War Trombone; War Trombones; War-Trombones | 250
+An ogre blunderbuss on wheels, since no goblin can lift one. It is loaded with old bullets, nails, bits of armour and mawbeast dung.
+
+% unit goblins | Mawpup Launcher | Mawpup Launcher; Mawpup Launchers | 251
+A war machine that fires young mawbeasts. People who have met one tend to spend the rest of the battle looking up.
+
+% unit goblins | Banggits and Goblin Blaster | Banggit; Banggits; Goblin Blaster; Goblin Blasters | 251
+Banggits are goblins who love explosives and often die of them. Their masterpiece is the blaster, a cart full of the worst powder they can make, pushed at the enemy by two animals nobody has warned.
+
+% unit goblins | Winggit | Winggit; Winggits | 251
+A flying machine of wood, scrap and stubbornness. It should not be able to leave the ground. When it does, it drops bombs.
+
+% unit goblins | Goblin King and Biggits | Biggit; Biggits; Goblin King; Flaggit; Flaggits; Goblin Flaggit | 251-252
+Biggits are the nastiest goblins around and lead from behind, with a lot of pointing. The most successful, or the last alive, becomes king. Flaggits carry the army's magic banner, which mostly means running away and screaming, and many goblins would honestly prefer that job.
+
+% unit goblins | Goblin Wiz | Wiz; Goblin Wiz | 247, 251
+Goblins have no gift for magic. A wiz is one who played with a stolen spellbook or potion and lived. The others make him sleep in a separate cave, and in battle leave plenty of room around him in case he explodes.
+
+% unit goblins | Stinggits | Stinggit; Stinggits | 252
+Hired killers so sneaky that even other goblins remark on it. A stinggit is useful to anyone who wants to be king, provided the target cannot pay more.

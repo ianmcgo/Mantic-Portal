@@ -119,6 +119,31 @@
    "images/pannithor/empire-of-dust-rb.webp",
    "Empire of Dust fleet",
    "Armada rulebook (Mantic Games), p. 85"
+  ],
+  [
+   "images/pannithor/kb-nercophys.webp",
+   "Nercophys, High Priest to Khotem the Ever-Living",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 216"
+  ],
+  [
+   "images/pannithor/kb-ahmunite-guard.webp",
+   "An armoured warrior of the Ahmunites",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 217"
+  ],
+  [
+   "images/pannithor/kb-dust-army.webp",
+   "The army of the Empire of Dust",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 219"
+  ],
+  [
+   "images/pannithor/kb-dust-gate.webp",
+   "Sketch of an Ahmunite tomb gate",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 221"
+  ],
+  [
+   "images/pannithor/kb-dust-battle.webp",
+   "Ahmunite dead at war under a dark sky",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 224"
   ]
  ],
  "twilight-kin": [
@@ -255,6 +280,21 @@
    "images/pannithor/trident-realm.webp",
    "Trident Realm starter fleet",
    "Mantic Games website (manticgames.com), picture ar-trident-realm-starter-fleet-1.png"
+  ],
+  [
+   "images/pannithor/kb-nemon.webp",
+   "Nemon, Placoderm of Medu'Syth",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 192"
+  ],
+  [
+   "images/pannithor/kb-sea-battle.webp",
+   "The armies of the Trident Realm at war",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 197"
+  ],
+  [
+   "images/pannithor/kb-undersea-city.webp",
+   "A city of the Trident Realm",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 203"
   ]
  ],
  "abyssal-dwarfs": [
@@ -262,6 +302,26 @@
    "images/pannithor/abyssal-dwarfs.webp",
    "Abyssal Dwarf Hellfane",
    "Mantic Games website (manticgames.com), picture Hellfane-isolated_WEB-2.webp"
+  ],
+  [
+   "images/pannithor/kb-karaz.webp",
+   "Karaz, Blacksoul Champion of the Legions of Diew",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 204"
+  ],
+  [
+   "images/pannithor/kb-abyssal-dwarf.webp",
+   "An Abyssal Dwarf with a flame weapon",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 205"
+  ],
+  [
+   "images/pannithor/kb-abyssal-dwarf-battle.webp",
+   "Abyssal Dwarfs and gargoyles in battle",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 209"
+  ],
+  [
+   "images/pannithor/kb-map-tragar.webp",
+   "Map of the Abyss and Tragar",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 210-211"
   ]
  ],
  "forces-of-the-abyss": [
@@ -269,6 +329,16 @@
    "images/pannithor/forces-of-the-abyss.webp",
    "Forces of the Abyss ship concept art",
    "Mantic Games website (manticgames.com), picture fota-xl-768x432.webp"
+  ],
+  [
+   "images/pannithor/kb-anagrhasu.webp",
+   "Anag'rha'su the World-Render, Archfiend of the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 228"
+  ],
+  [
+   "images/pannithor/kb-abyss-edge.webp",
+   "Looking out over the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 230"
   ]
  ],
  "ratkin": [
@@ -328,6 +398,11 @@
    "images/armada/abyssal-dwarfs-hellfane.webp",
    "Hellfane (Abyssal Dwarfs)",
    "Mantic Games website (manticgames.com), picture Hellfane-isolated_WEB.webp"
+  ],
+  [
+   "images/pannithor/kb-golem.webp",
+   "Sketch of an obsidian golem",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 206"
   ]
  ],
  "angkor": [
@@ -652,6 +727,26 @@
    "images/pannithor/goblins.webp",
    "Goblin regiment",
    "Mantic Games website (manticgames.com), picture goblin-regiment-colourshot.webp"
+  ],
+  [
+   "images/pannithor/kb-grizgul.webp",
+   "Grizgul Eye-Poker, Master Spitter of the Shadow Stabbers",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 244"
+  ],
+  [
+   "images/pannithor/kb-goblin-king.webp",
+   "A goblin leader in heavy armour",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 246"
+  ],
+  [
+   "images/pannithor/kb-goblin-raid.webp",
+   "Goblins and fleabag riders attack by night",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 248"
+  ],
+  [
+   "images/pannithor/kb-goblin-siege.webp",
+   "Goblins attack an elven city",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 251"
   ]
  ],
  "riftforged-orcs": [
@@ -687,6 +782,11 @@
    "images/pannithor/naiads.webp",
    "Naiads fighting goblins",
    "Mantic Games website (manticgames.com), picture naiads-goblin-600x400.jpg"
+  ],
+  [
+   "images/pannithor/kb-naiad-sketch.webp",
+   "Concept drawings of naiads",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 194"
   ]
  ],
  "snow-trolls": [
@@ -711,6 +811,11 @@
    "images/pannithor/obsidian-golems.webp",
    "Greater Obsidian Golem",
    "Mantic Games website (manticgames.com), picture abyssal-dwarfs-greater-obsidian-golem.webp"
+  ],
+  [
+   "images/pannithor/kb-golem.webp",
+   "Sketch of an obsidian golem",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 206"
   ]
  ],
  "xirkaali-empire": [
@@ -771,6 +876,11 @@
    "images/pannithor/immortal-guard.webp",
    "Abyssal Dwarf Immortal Guardian",
    "Mantic Games website (manticgames.com), picture VAN-Abyssal-Dwarf-Immortal-Guardian-right-isolated_WEB.png"
+  ],
+  [
+   "images/pannithor/kb-dark-warrior.webp",
+   "A horned warrior in black armour, from the Abyssal Dwarf chapter",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 214"
   ]
  ],
  "ironcasters": [
@@ -778,6 +888,11 @@
    "images/pannithor/ironcasters.webp",
    "Supreme Ironcaster",
    "Mantic Games website (manticgames.com), picture Supreme-Ironcaster-Colour.jpeg"
+  ],
+  [
+   "images/pannithor/kb-abyssal-dwarf.webp",
+   "An Abyssal Dwarf with a flame weapon",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 205"
   ]
  ],
  "flame-belchers": [
@@ -897,6 +1012,11 @@
    "images/armada/forces-of-the-abyss-tortured-souls.webp",
    "Tortured Souls (Forces of the Abyss)",
    "Mantic Companion (companion.manticgames.com), picture Abyss-M-TorturedSouls-TOPDOWN.webp"
+  ],
+  [
+   "images/pannithor/kb-abyss-prisoners.webp",
+   "Prisoners driven through the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 242"
   ]
  ],
  "abyssal-flamebearer": [
@@ -1612,16 +1732,6 @@
  ],
  "pannithor": [
   [
-   "images/pannithor/kb-map-historic.webp",
-   "A map of historic Pannithor",
-   "Kings of War: The World of Pannithor (Mantic Games), pp. 10-11"
-  ],
-  [
-   "images/pannithor/kb-map-pannithor.webp",
-   "Map of Pannithor after the flooding of the Abyss",
-   "Kings of War: The World of Pannithor (Mantic Games), pp. 26-27"
-  ],
-  [
    "images/pannithor/kow4-world-map.webp",
    "The 4th edition world map of Pannithor",
    "Kings of War 4th edition mini rulebook (Mantic Games), pp. 46-47"
@@ -1630,6 +1740,62 @@
    "images/pannithor/kow4-pannithor-valley.webp",
    "A quiet valley of Pannithor",
    "Kings of War 4th edition mini rulebook (Mantic Games), p. 42"
+  ],
+  [
+   "images/pannithor/kb-map-historic.webp",
+   "A map of historic Pannithor",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 10-11"
+  ],
+  [
+   "images/pannithor/kb-map-pannithor.webp",
+   "Map of Pannithor after the flooding of the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 26-27"
+  ]
+ ],
+ "forces-of-nature": [
+  [
+   "images/pannithor/kow4-nature-host.webp",
+   "A host of the Forces of Nature",
+   "Kings of War 4th edition mini rulebook (Mantic Games), p. 44"
+  ],
+  [
+   "images/pannithor/kb-deeproot.webp",
+   "Deeproot, Forest Warden of Galahir",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 108"
+  ],
+  [
+   "images/pannithor/kb-gladewalker.webp",
+   "A forest spirit with a smoking staff",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 109"
+  ],
+  [
+   "images/pannithor/kb-nature-battle.webp",
+   "Forces of Nature in battle at the water's edge",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 110"
+  ]
+ ],
+ "the-six-divisions-of-pannithor": [
+  [
+   "images/pannithor/kow4-world-map.webp",
+   "The Complete Geography of Pannithor, the 4th edition world map",
+   "Kings of War 4th edition mini rulebook (Mantic Games), pp. 46-47"
+  ]
+ ],
+ "good-neutral-and-evil": [
+  [
+   "images/pannithor/kow4-good-harbour.webp",
+   "A harbour city of the Noble Peoples",
+   "Kings of War 4th edition mini rulebook (Mantic Games), p. 43"
+  ],
+  [
+   "images/pannithor/kow4-nature-host.webp",
+   "Neutral peoples gather under the Forces of Nature",
+   "Kings of War 4th edition mini rulebook (Mantic Games), p. 44"
+  ],
+  [
+   "images/pannithor/kow4-abyss-lava.webp",
+   "A burning land of the forces of evil",
+   "Kings of War 4th edition mini rulebook (Mantic Games), p. 45"
   ]
  ],
  "the-world-of-pannithor-an-age-by-age-history": [
@@ -2057,28 +2223,6 @@
    "images/pannithor/kb-deeproot.webp",
    "Deeproot, Forest Warden of Galahir",
    "Kings of War: The World of Pannithor (Mantic Games), p. 108"
-  ]
- ],
- "forces-of-nature": [
-  [
-   "images/pannithor/kb-deeproot.webp",
-   "Deeproot, Forest Warden of Galahir",
-   "Kings of War: The World of Pannithor (Mantic Games), p. 108"
-  ],
-  [
-   "images/pannithor/kb-gladewalker.webp",
-   "A forest spirit with a smoking staff",
-   "Kings of War: The World of Pannithor (Mantic Games), p. 109"
-  ],
-  [
-   "images/pannithor/kb-nature-battle.webp",
-   "Forces of Nature in battle at the water's edge",
-   "Kings of War: The World of Pannithor (Mantic Games), p. 110"
-  ],
-  [
-   "images/pannithor/kow4-nature-host.webp",
-   "A host of the Forces of Nature",
-   "Kings of War 4th edition mini rulebook (Mantic Games), p. 44"
   ]
  ],
  "gladewalker-druids": [
@@ -2536,28 +2680,420 @@
    "Kings of War: The World of Pannithor (Mantic Games), p. 191"
   ]
  ],
- "the-six-divisions-of-pannithor": [
+ "placoderms": [
   [
-   "images/pannithor/kow4-world-map.webp",
-   "The Complete Geography of Pannithor, the 4th edition world map",
-   "Kings of War 4th edition mini rulebook (Mantic Games), pp. 46-47"
+   "images/pannithor/kb-nemon.webp",
+   "Nemon, Placoderm of Medu'Syth",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 192"
+  ],
+  [
+   "images/pannithor/kb-placoderm.webp",
+   "A placoderm warrior",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 193"
   ]
  ],
- "good-neutral-and-evil": [
+ "placoderm-defenders": [
   [
-   "images/pannithor/kow4-good-harbour.webp",
-   "A harbour city of the Noble Peoples",
-   "Kings of War 4th edition mini rulebook (Mantic Games), p. 43"
+   "images/pannithor/kb-placoderm.webp",
+   "A placoderm warrior",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 193"
+  ]
+ ],
+ "eckter": [
+  [
+   "images/pannithor/kb-placoderm.webp",
+   "A placoderm warrior",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 193"
+  ]
+ ],
+ "naiad-centurions-and-envoys": [
+  [
+   "images/pannithor/kb-naiad-sketch.webp",
+   "Concept drawings of naiads",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 194"
+  ]
+ ],
+ "the-siren": [
+  [
+   "images/pannithor/kb-naiad-sketch.webp",
+   "Concept drawings of naiads",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 194"
+  ]
+ ],
+ "thuul": [
+  [
+   "images/pannithor/kb-thuul.webp",
+   "Concept drawing of a thuul",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 195"
+  ]
+ ],
+ "thuul-mythicans": [
+  [
+   "images/pannithor/kb-thuul.webp",
+   "Concept drawing of a thuul",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 195"
+  ]
+ ],
+ "riverguard": [
+  [
+   "images/pannithor/kb-riverguard.webp",
+   "Concept drawing of a riverguard",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 196"
+  ]
+ ],
+ "riverguard-clutches": [
+  [
+   "images/pannithor/kb-riverguard.webp",
+   "Concept drawing of a riverguard",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 196"
+  ]
+ ],
+ "trident-king": [
+  [
+   "images/pannithor/kb-sea-battle.webp",
+   "The armies of the Trident Realm at war",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 197"
+  ]
+ ],
+ "naiad-wyrmriders": [
+  [
+   "images/pannithor/kb-sea-battle.webp",
+   "The armies of the Trident Realm at war",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 197"
+  ]
+ ],
+ "medu-syth": [
+  [
+   "images/pannithor/kb-undersea-city.webp",
+   "A city of the Trident Realm",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 203"
+  ]
+ ],
+ "ilythish": [
+  [
+   "images/pannithor/kb-undersea-city.webp",
+   "A city of the Trident Realm",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 203"
+  ]
+ ],
+ "myrrhimm": [
+  [
+   "images/pannithor/kb-undersea-city.webp",
+   "A city of the Trident Realm",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 203"
+  ]
+ ],
+ "blacksouls": [
+  [
+   "images/pannithor/kb-karaz.webp",
+   "Karaz, Blacksoul Champion of the Legions of Diew",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 204"
+  ]
+ ],
+ "overmaster-and-iron-caster": [
+  [
+   "images/pannithor/kb-abyssal-dwarf.webp",
+   "An Abyssal Dwarf with a flame weapon",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 205"
+  ]
+ ],
+ "gargoyles": [
+  [
+   "images/pannithor/kb-abyssal-dwarf-battle.webp",
+   "Abyssal Dwarfs and gargoyles in battle",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 209"
+  ]
+ ],
+ "ba-su-su-the-vile": [
+  [
+   "images/pannithor/kb-abyssal-dwarf-battle.webp",
+   "Abyssal Dwarfs and gargoyles in battle",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 209"
+  ]
+ ],
+ "tragar": [
+  [
+   "images/pannithor/kb-map-tragar.webp",
+   "Map of the Abyss and Tragar",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 210-211"
+  ]
+ ],
+ "circles-of-the-abyss": [
+  [
+   "images/pannithor/kb-map-tragar.webp",
+   "Map of the Abyss and Tragar",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 210-211"
   ],
   [
-   "images/pannithor/kow4-nature-host.webp",
-   "Neutral peoples gather under the Forces of Nature",
-   "Kings of War 4th edition mini rulebook (Mantic Games), p. 44"
+   "images/pannithor/kb-abyss-edge.webp",
+   "Looking out over the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 230"
   ],
   [
-   "images/pannithor/kow4-abyss-lava.webp",
-   "A burning land of the forces of evil",
-   "Kings of War 4th edition mini rulebook (Mantic Games), p. 45"
+   "images/pannithor/kb-abyss-pit.webp",
+   "Inside the pits of the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 235"
+  ],
+  [
+   "images/pannithor/kb-abyss-prisoners.webp",
+   "Prisoners driven through the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 242"
+  ]
+ ],
+ "decimators": [
+  [
+   "images/pannithor/kb-thunderpipe.webp",
+   "Sketch of a thunderpipe",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 212"
+  ]
+ ],
+ "abyssal-dwarf-war-engines": [
+  [
+   "images/pannithor/kb-war-engine.webp",
+   "Sketch of an Abyssal Dwarf war engine firing",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 213"
+  ]
+ ],
+ "cursed-high-priest": [
+  [
+   "images/pannithor/kb-nercophys.webp",
+   "Nercophys, High Priest to Khotem the Ever-Living",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 216"
+  ],
+  [
+   "images/pannithor/kb-dust-battle.webp",
+   "Ahmunite dead at war under a dark sky",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 224"
+  ]
+ ],
+ "royal-guard": [
+  [
+   "images/pannithor/kb-ahmunite-guard.webp",
+   "An armoured warrior of the Ahmunites",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 217"
+  ]
+ ],
+ "pharaoh": [
+  [
+   "images/pannithor/kb-pharaoh-skull.webp",
+   "Sketch of a crowned Ahmunite skull",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 218"
+  ]
+ ],
+ "curse-of-ahmun": [
+  [
+   "images/pannithor/kb-dust-army.webp",
+   "The army of the Empire of Dust",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 219"
+  ]
+ ],
+ "zhar-teph": [
+  [
+   "images/pannithor/kb-dust-army.webp",
+   "The army of the Empire of Dust",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 219"
+  ]
+ ],
+ "ahmunite-skeletons": [
+  [
+   "images/pannithor/kb-dust-models.webp",
+   "Empire of Dust miniatures in ranks",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 220"
+  ]
+ ],
+ "nehkesharr": [
+  [
+   "images/pannithor/kb-dust-gate.webp",
+   "Sketch of an Ahmunite tomb gate",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 221"
+  ]
+ ],
+ "enslaved-guardians": [
+  [
+   "images/pannithor/kb-enslaved-guardian.webp",
+   "A jackal-headed guardian of the Empire of Dust",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 222"
+  ]
+ ],
+ "incantation-of-cleansing": [
+  [
+   "images/pannithor/kb-dust-battle.webp",
+   "Ahmunite dead at war under a dark sky",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 224"
+  ]
+ ],
+ "ophidia": [
+  [
+   "images/pannithor/kb-map-ophidia.webp",
+   "Map of Ophidia",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 226-227"
+  ]
+ ],
+ "archfiend-anag-rha-su": [
+  [
+   "images/pannithor/kb-anagrhasu.webp",
+   "Anag'rha'su the World-Render, Archfiend of the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 228"
+  ]
+ ],
+ "archfiend-of-the-abyss": [
+  [
+   "images/pannithor/kb-anagrhasu.webp",
+   "Anag'rha'su the World-Render, Archfiend of the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 228"
+  ],
+  [
+   "images/pannithor/kb-archfiend-model.webp",
+   "Miniature of an archfiend",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 239"
+  ]
+ ],
+ "lower-abyssals-and-abyssal-guard": [
+  [
+   "images/pannithor/kb-abyssal-guard.webp",
+   "An armed abyssal",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 229"
+  ],
+  [
+   "images/pannithor/kb-abyss-horde.webp",
+   "Sketch of a horde of abyssals",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 231"
+  ]
+ ],
+ "abyssals": [
+  [
+   "images/pannithor/kb-abyssal-guard.webp",
+   "An armed abyssal",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 229"
+  ],
+  [
+   "images/pannithor/kb-abyss-horde.webp",
+   "Sketch of a horde of abyssals",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 231"
+  ]
+ ],
+ "book-of-malborgia": [
+  [
+   "images/pannithor/kb-abyss-skulls.webp",
+   "Sketch of skulls and tentacles from the Abyss chapter",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 233"
+  ]
+ ],
+ "the-descent-of-gnatius": [
+  [
+   "images/pannithor/kb-abyss-duel.webp",
+   "A Basilean champion faces a winged demon",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 234"
+  ]
+ ],
+ "molochs-and-despoilers": [
+  [
+   "images/pannithor/kb-abyss-duel.webp",
+   "A Basilean champion faces a winged demon",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 234"
+  ]
+ ],
+ "wicked-ones": [
+  [
+   "images/pannithor/kb-abyss-pit.webp",
+   "Inside the pits of the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 235"
+  ]
+ ],
+ "ba-el": [
+  [
+   "images/pannithor/kb-bael.webp",
+   "Ba'el",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 238"
+  ]
+ ],
+ "drech-nok-the-destroyer": [
+  [
+   "images/pannithor/kb-drechnok.webp",
+   "Drech'nok the Destroyer",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 238"
+  ]
+ ],
+ "abyssal-crusade": [
+  [
+   "images/pannithor/kb-abyss-prisoners.webp",
+   "Prisoners driven through the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 242"
+  ]
+ ],
+ "goblin-spitters": [
+  [
+   "images/pannithor/kb-grizgul.webp",
+   "Grizgul Eye-Poker, Master Spitter of the Shadow Stabbers",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 244"
+  ],
+  [
+   "images/pannithor/kb-goblin-archer.webp",
+   "A goblin archer",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 245"
+  ]
+ ],
+ "goblin-king-and-biggits": [
+  [
+   "images/pannithor/kb-goblin-king.webp",
+   "A goblin leader in heavy armour",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 246"
+  ]
+ ],
+ "grogger-split-tooth": [
+  [
+   "images/pannithor/kb-goblin-king.webp",
+   "A goblin leader in heavy armour",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 246"
+  ]
+ ],
+ "stinggits": [
+  [
+   "images/pannithor/kb-goblin-stabber.webp",
+   "A goblin with two knives",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 247"
+  ]
+ ],
+ "fleabag-riders": [
+  [
+   "images/pannithor/kb-goblin-raid.webp",
+   "Goblins and fleabag riders attack by night",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 248"
+  ]
+ ],
+ "mawbeasts": [
+  [
+   "images/pannithor/kb-goblin-raid.webp",
+   "Goblins and fleabag riders attack by night",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 248"
+  ]
+ ],
+ "goblin-rabble": [
+  [
+   "images/pannithor/kb-goblin-totem.webp",
+   "Sketch of a goblin totem",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 249"
+  ]
+ ],
+ "goblin-wiz": [
+  [
+   "images/pannithor/kb-goblin-trolls.webp",
+   "Goblins and trolls in battle with wizardry behind them",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 253"
+  ]
+ ],
+ "trolls": [
+  [
+   "images/pannithor/kb-goblin-trolls.webp",
+   "Goblins and trolls in battle with wizardry behind them",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 253"
+  ]
+ ],
+ "trolls-and-troll-bruisers": [
+  [
+   "images/pannithor/kb-goblin-trolls.webp",
+   "Goblins and trolls in battle with wizardry behind them",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 253"
   ]
  ]
 }

@@ -1,0 +1,43 @@
+% pic placoderms trident-realm | kb-nemon | Nemon, Placoderm of Medu'Syth | 1 | 27 | 0.13 0.395 0.845 0.873
+% pic placoderm-defenders placoderms eckter | kb-placoderm | A placoderm warrior | 1 | 28 | fig 1
+% pic naiad-centurions-and-envoys naiads the-siren | kb-naiad-sketch | Concept drawings of naiads | 1 | 29 | fig 1
+% pic thuul thuul-mythicans | kb-thuul | Concept drawing of a thuul | 1 | 30 | fig 2
+% pic riverguard riverguard-clutches | kb-riverguard | Concept drawing of a riverguard | 1 | 31 | 0.58 0.09 0.98 0.39
+% pic trident-realm trident-king naiad-wyrmriders | kb-sea-battle | The armies of the Trident Realm at war | 1 | 32 | 0.05 0.09 0.94 0.95
+% pic medu-syth trident-realm ilythish myrrhimm | kb-undersea-city | A city of the Trident Realm | 1 | 38 | 0.05 0.09 0.94 0.95
+% pic blacksouls abyssal-dwarfs | kb-karaz | Karaz, Blacksoul Champion of the Legions of Diew | 1 | 39 | 0.13 0.395 0.845 0.862
+% pic abyssal-dwarfs overmaster-and-iron-caster ironcasters | kb-abyssal-dwarf | An Abyssal Dwarf with a flame weapon | 1 | 40 | fig 1
+% pic obsidian-golems hellfane | kb-golem | Sketch of an obsidian golem | 1 | 41 | fig 1
+% pic abyssal-dwarfs gargoyles ba-su-su-the-vile | kb-abyssal-dwarf-battle | Abyssal Dwarfs and gargoyles in battle | 1 | 44 | fig 1
+% pic tragar abyssal-dwarfs circles-of-the-abyss | kb-map-tragar | Map of the Abyss and Tragar | 1 | 45 | 
+% pic decimators | kb-thunderpipe | Sketch of a thunderpipe | 1 | 46 | fig 1
+% pic abyssal-dwarf-war-engines | kb-war-engine | Sketch of an Abyssal Dwarf war engine firing | 1 | 47 | fig 1
+% pic immortal-guard | kb-dark-warrior | A horned warrior in black armour, from the Abyssal Dwarf chapter | 1 | 48 | fig 1
+% pic cursed-high-priest empire-of-dust | kb-nercophys | Nercophys, High Priest to Khotem the Ever-Living | 1 | 50 | 0.13 0.395 0.845 0.873
+% pic royal-guard empire-of-dust | kb-ahmunite-guard | An armoured warrior of the Ahmunites | 1 | 51 | fig 1
+% pic pharaoh | kb-pharaoh-skull | Sketch of a crowned Ahmunite skull | 1 | 52 | fig 1
+% pic empire-of-dust curse-of-ahmun zhar-teph | kb-dust-army | The army of the Empire of Dust | 1 | 53 | 
+% pic ahmunite-skeletons | kb-dust-models | Empire of Dust miniatures in ranks | 1 | 54 | fig 1
+% pic nehkesharr empire-of-dust | kb-dust-gate | Sketch of an Ahmunite tomb gate | 1 | 55 | fig 1
+% pic enslaved-guardians | kb-enslaved-guardian | A jackal-headed guardian of the Empire of Dust | 1 | 56 | fig 1
+% pic empire-of-dust incantation-of-cleansing cursed-high-priest | kb-dust-battle | Ahmunite dead at war under a dark sky | 1 | 58 | fig 1
+% pic ophidia | kb-map-ophidia | Map of Ophidia | 1 | 60 | 
+% pic archfiend-anag-rha-su forces-of-the-abyss archfiend-of-the-abyss | kb-anagrhasu | Anag'rha'su the World-Render, Archfiend of the Abyss | 1 | 61 | 0.13 0.395 0.845 0.862
+% pic lower-abyssals-and-abyssal-guard abyssals | kb-abyssal-guard | An armed abyssal | 1 | 62 | fig 1
+% pic forces-of-the-abyss circles-of-the-abyss | kb-abyss-edge | Looking out over the Abyss | 1 | 63 | fig 1
+% pic lower-abyssals-and-abyssal-guard abyssals | kb-abyss-horde | Sketch of a horde of abyssals | 1 | 64 | fig 1
+% pic book-of-malborgia | kb-abyss-skulls | Sketch of skulls and tentacles from the Abyss chapter | 1 | 66 | fig 1
+% pic the-descent-of-gnatius molochs-and-despoilers | kb-abyss-duel | A Basilean champion faces a winged demon | 1 | 67 | fig 1
+% pic circles-of-the-abyss wicked-ones | kb-abyss-pit | Inside the pits of the Abyss | 1 | 68 | fig 1
+% pic ba-el | kb-bael | Ba'el | 1 | 71 | 0.6 0.27 0.94 0.59
+% pic drech-nok-the-destroyer | kb-drechnok | Drech'nok the Destroyer | 1 | 71 | 0.6 0.63 0.94 0.96
+% pic archfiend-of-the-abyss | kb-archfiend-model | Miniature of an archfiend | 1 | 72 | fig 1
+% pic tortured-souls circles-of-the-abyss abyssal-crusade | kb-abyss-prisoners | Prisoners driven through the Abyss | 1 | 75 | fig 1
+% pic goblins goblin-spitters | kb-grizgul | Grizgul Eye-Poker, Master Spitter of the Shadow Stabbers | 1 | 77 | 0.13 0.395 0.845 0.862
+% pic goblin-spitters | kb-goblin-archer | A goblin archer | 1 | 78 | fig 1
+% pic goblin-king-and-biggits grogger-split-tooth goblins | kb-goblin-king | A goblin leader in heavy armour | 1 | 79 | fig 1
+% pic stinggits | kb-goblin-stabber | A goblin with two knives | 1 | 80 | fig 1
+% pic fleabag-riders mawbeasts goblins | kb-goblin-raid | Goblins and fleabag riders attack by night | 1 | 81 | fig 1
+% pic goblin-rabble | kb-goblin-totem | Sketch of a goblin totem | 1 | 82 | fig 1
+% pic goblins | kb-goblin-siege | Goblins attack an elven city | 1 | 84 | fig 1
+% pic goblin-wiz trolls trolls-and-troll-bruisers | kb-goblin-trolls | Goblins and trolls in battle with wizardry behind them | 1 | 86 | 

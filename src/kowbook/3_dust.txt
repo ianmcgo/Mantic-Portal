@@ -1,0 +1,81 @@
+% add empire-of-dust | 216-225
+The Ahmunites came from beyond the Cracked Lands in the Time of Light and grew rich and strong. Their mistake began as an honour. Loyal warriors were allowed to go on serving after death, in a rite the priests called Purification.
+
+### City of the dead
+
+In time Nehkesharr was as much a tomb as a capital. The priests, who controlled the dead, held the real power, and every great family kept an undead army of its own. The northern provinces, the sepats, wanted no part of it and fled to the river Hokh-man, now the Ophid, where they founded Ophidia.
+
+War followed. The god-kings of Ophidia called up djinn, buried their old homeland under sand and plagues of insects, and left its people condemned to undeath.
+
+### The return
+
+Tomb robbers may have broken the seals, or perhaps servants of Akshun'arha did it on purpose. Whatever the cause, the Great Pharaoh Zhar-Teph rose and brought the scattered dead together. His priests spoke the Incantation of Cleansing. The rivers ran red and the sky burned for seven days and nights.
+
+Ships of bone put to sea and were stopped by the Trident Realm and a kraken. On land, ancient standing stones carry the power of the priests across the desert. The Ahmunites mean to turn the whole world into one empire of dust, starting with Ophidia.
+
+### The army
+
+Skeletons fill the ranks and need no food, pay or courage. Behind them come mummies, bone giants, statues that walk, and djinn locked in bronze.
+
+% add nehkesharr | 217-221
+The capital of the Ahmunites was given over more and more to the dead, until the living were guests in it. After the curse it lay lost in the desert. A Twilight Kin warband that marched out of the Pit of Leith crossed the sands, was attacked by walking statues at Sekhaat, and saw the city. One of them came back, raving.
+
+% add djinn | 219, 224
+Some djinn that served the Ophidians were caught by the priests of the Empire of Dust and sealed inside bodies of bronze. If the body is broken the djinn is free, and it does not forget.
+
+% add idol-of-shobik | 225
+In the army of the Empire of Dust an idol is both weapon and shrine. The dead around it fight with new strength because their god is seen to walk among them.
+
+% add ophidia | 217-219
+Ophidia was founded by the northern provinces, or sepats, of the Ahmunites, who fled along the river Hokh-man, now called the Ophid. Their princes became the first god-kings. They kept the art of necromancy but put it under strict laws. The Empire of Dust sees them as its first enemy.
+
+% new person | Zhar-Teph | Zhar-Teph; Great Pharaoh Zhar-Teph; Great Pharaoh | 220
+The Great Pharaoh who united the waking dead of the Ahmunites and gave the Empire of Dust a single will. In life he could barely control his rivals. In death none of them can disobey him. Under him the Incantation of Cleansing was performed, and every living thing within a hundred leagues was killed to join his army.
+
+% new person | Apaphys, Champion of Death | Apaphys; Apaphys, Champion of Death; Champion of Death; N'Jem D'ru | 225
+Apaphys was a thirteenth child whose parents were killed by dead men who had not wished to rise. He sold his own body to Soppdu, a corrupt djinn of war, in return for immortality. The djinn took the place of his soul, and now rides the world in his rotting body on the wyrm N'Jem D'ru.
+
+% new event | Curse of Ahmun | Curse of Ahmun; Fall of Ahmun | 218-219
+The end of the living Ahmunite Empire. The god-kings of Ophidia, driven to it by war with their old homeland, called on djinn to raise a great sandstorm and swarms of insects. When it passed the cities were buried, and everyone in them had been condemned to undeath.
+
+% new event | Incantation of Cleansing | Incantation of Cleansing | 220
+The rite with which the priests of the Empire of Dust announced their return. Rivers ran red, as if with the blood of Shobik, and fire filled the sky for seven days and nights.
+
+% unit empire-of-dust | Ahmunite Skeletons | Ahmunite Skeletons; Skeleton Deadeyes; Deadeyes; Skeleton Horse Archers | 222
+Once the soldiers of a proud empire, still in their blue and gold. They fight in ranks with swords, spears and bows. Deadeyes use crossbows in close formation, a weapon that may have been invented in the old empire. Mounted archers drive the enemy towards the waiting spears, as they did in life.
+
+% unit empire-of-dust | Royal Guard | Ahmunite Royal Guard; Royal Guard; Royal Guardsmen; Royal Guard Cavalry; Royal Guard Chariots | 223
+Many of the guards were once a pharaoh's rivals, murdered on his orders and then made to protect him for ever. They fight with glaives, on horseback or in chariots.
+
+% unit empire-of-dust | Mummies | Mummy; Mummies | 223
+The priests broke into the tombs of old kings and nobles and raised them too. Something in the embalming makes mummies slow but unnaturally strong. They serve until their bodies are destroyed, and only then find rest.
+
+% unit empire-of-dust | Balefire Catapult | Balefire Catapult; Balefire Catapults | 222
+A catapult that throws burning, screaming skulls. Living crews feared it as much as the enemy did, so they were replaced with skeletons.
+
+% unit empire-of-dust | Scavengers and Swarms | Scavengers; Ahmunite Scavengers; Insect Swarms; Swarm of Scarabs | 224
+The carrion birds of the south have eaten so much dead and undead flesh that it has changed them, and their bones now grow out through the skin as spines. Priests also raise swarms of insects and small reptiles, a practice older than the curse.
+
+% unit empire-of-dust | Reanimated Behemoth | Reanimated Behemoth; Reanimated Behemoths | 224
+The skeletons of giant lizards related to the slashers. A great herd of them once died trying to cross the sands. The magic that raised them draws the life out of anything nearby.
+
+% unit empire-of-dust | Bone Giant | Bone Giant; Bone Giants | 224
+Giants rarely wander into the southern deserts, and those that do tend to die there. The priests raise their skeletons to fight for the empire.
+
+% unit empire-of-dust | Undead Wyrms and Worms | Undead Wyrm; Undead Wyrms; Undead Worm; Undead Worms | 224
+The flying wyrms of the southern deserts are too dangerous to tame alive, so they are raised dead as mounts for champions. Young ones have no wings yet. These burrow through the sand and burst out under their prey.
+
+% unit empire-of-dust | Monolith | Monolith; Monoliths; Ahmunite Monolith | 221, 224
+Ancient tapered standing stones scattered across the southern deserts. Elven scholars think they form a kind of grid for magic, though nobody knows how it works. In battle the carvings glow and feed the spells of the empire's priests.
+
+% unit empire-of-dust | Enslaved Guardians | Enslaved Guardian; Enslaved Guardians; Greater Enslaved Guardian | 224
+Djinn locked in bodies of bronze. They are far taller than a man and carry huge axes or bolt throwers full of djinn magic, and they can call up sandstorms. They never stop raging against it. If one gets loose it goes looking for the priest who bound it.
+
+% unit empire-of-dust | Soul Snare | Soul Snare; Soul Snares | 224
+The worst spell the high priests know: a floating storm of evil magic that tears out the souls of the living and feeds them to the army. Survivors are often left unable to speak. Luckily it soon collapses.
+
+% unit empire-of-dust | Pharaoh | Ahmunite Pharaoh; Ahmunite Pharaohs; Pharaoh | 225
+The kings of Ahmun, who overcame death by will alone. It is that same will that holds their people together, and nobody, friend or enemy, finds it easy to disobey them.
+
+% unit empire-of-dust | Cursed High Priest | Cursed High Priest; Cursed High Priests | 225
+The priests held the real power in life and have kept it in death. It is their magic that keeps every other warrior on its feet.
