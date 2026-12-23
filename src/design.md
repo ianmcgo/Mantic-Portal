@@ -1052,3 +1052,9 @@ Ian asked (23 Dec 2026) for better graphics, more readable text and every roll s
 - kpPaintLand paints the table once per map (KP.landImg). A thin outline of the real terrain polygon (.kp-edge) stays on top, because the polygon is what the rules use.
 - Soldiers are shared SVG groups in KP_FIGS (kfSw sword, kfSp spear, kfPk pike, kfBw missile, kfCv cavalry, kfCh chariot, kfEl elephant, kfEn bolt thrower or catapult, kfCn gun, kfDg dogs, kfBe beast). kpFig picks one from the unit's type and name, so the match is a guess by name and has no rules meaning.
 - kpLabels draws upright names with damage. The full name shows only while the label scale is under 1.5 (desktop or zoomed); phones show the unit number.
+
+### Phase 5: Halo arena (v1.151)
+
+- fpPaint now paints at pcSharp scale (shadow sizes are multiplied by the same factor, because canvas shadows ignore the transform). Added frame, lit border, paths, scorch marks, tower lights.
+- fpLabels draws the model names last, above every token, with pcSpot and --lz. Two models in one cube can push a name above the token or to a side.
+- Small markers (.fp-z: status, Weapon Drops, Items) grow with --lz up to 1.45 so they stay inside their cube.

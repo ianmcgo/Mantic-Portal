@@ -1617,6 +1617,21 @@ body.sk-on{overflow:hidden}
 .kp .kp-tgt{stroke-width:.26}.kp .kp-way{stroke-width:.2}.kp .kp-arc{stroke-width:.13}
 .kf-be2{fill:none;stroke:#7d5432;stroke-width:.08;stroke-linecap:round}
 
+.fp .fp-halo{fill:none;stroke:#2f86e6;stroke-width:.5;opacity:.5}.fp .fp-u.s1 .fp-halo{stroke:#e2402f}
+.fp .fp-u.todo .fp-halo{stroke:#ffd75e;opacity:.6}.fp .fp-u.act .fp-halo,.fp .fp-u.sel .fp-halo{stroke:#fff;opacity:.6}
+.fp .fp-ring{stroke-width:.24}
+.fp .fp-u.done image{opacity:.55}
+.fp .fp-sh.on{fill:#7fe0ff;stroke:#fff;stroke-width:.09}
+.fp .fp-z{transform:scale(min(var(--lz,1),1.45))}
+.fp .fp-nm text{font-family:var(--head);font-weight:700;fill:#fff;text-anchor:middle}
+.fp .fp-nm rect{stroke-width:.08}.fp .fp-nm.s0 rect{fill:#124686;stroke:#9ed0ff}.fp .fp-nm.s1 rect{fill:#861f16;stroke:#ffb5aa}
+.fp .fp-nm.todo rect{stroke:#ffe08a;stroke-width:.13}.fp .fp-nm.on rect,.fp .fp-nm.act rect{stroke:#fff;stroke-width:.15}.fp .fp-nm.done{opacity:.8}
+.fp .fp-odd{font-size:1.3px;transform-box:fill-box;transform-origin:50% 100%;transform:scale(min(var(--lz,1),1.7))}
+.fp .fp-wn{transform-box:fill-box;transform-origin:100% 0;transform:scale(min(var(--lz,1),1.5));font-size:.8px}
+.fp .fp-wm .fp-wn,.fp .fp-wm text.fp-wn{transform:none}
+.fp .fp-res path{stroke:#e9f7ff;stroke-width:.14}
+.sk .sk-float>.sk-fwhy:only-child{width:max-content;min-width:0;max-width:min(440px,100%)}
+
 .dmenu.ar5{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .dmenu.ar5 .dbig{min-height:70px;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;align-items:center;justify-items:start;column-gap:10px;row-gap:0;padding:10px;text-align:left}
 .dmenu.ar5 .dbig svg{width:40px;height:40px;grid-row:1/span 2}
@@ -1697,7 +1712,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.150 · 23 Dec 2026 06:07 UTC</span><br>
+    <span class="ver-foot">v1.151 · 23 Dec 2026 06:10 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1809,7 +1824,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.150 · 23 Dec 2026 06:07 UTC";
+const APP_VERSION = "v1.151 · 23 Dec 2026 06:10 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -17446,7 +17461,8 @@ const FP_UPDATES = [
   ["v1.144", "Items and Weapon Drops: 13 Items, picking up, dropping and using them, weapons from drops, and respawning with a weapon"],
   ["v1.145", "Oddball, Capture the Flag, Strongholds, Stockpile and the Recon test"],
   ["v1.146", "An AI that plays its best ideas ahead before it chooses, Easy, Normal and Hard, and a win-rate simulator"],
-  ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."]
+  ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
+  ["v1.151", "New arena look: sharper ground with paths and scorch marks, a metal frame with lit edges, lights on the towers and larger level names. Model names sit on blue or red plates that stay readable on a phone, and shots show tracers and impacts."]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -18457,9 +18473,9 @@ function fpItemSvg() {
   const g = FP.g, o = [], n = {};
   g.shr.forEach(c => o.push(`<g class="fp-fog"><rect x="${fpCx(c) - 3}" y="${fpCy(c) - 3}" width="6" height="6"/><circle cx="${fpCx(c) - 1}" cy="${fpCy(c)}" r="1.7"/><circle cx="${fpCx(c) + 1.1}" cy="${fpCy(c) - 0.5}" r="1.5"/></g>`));
   Object.keys(g.bar).forEach(c => o.push(`<rect x="${fpCx(+c) - 2.75}" y="${fpCy(+c) - 2.75}" width="5.5" height="5.5" rx="1" class="fp-bar"/><text x="${fpCx(+c) + 2.2}" y="${fpCy(+c) + 2.4}" class="fp-odd">⛨${g.bar[c]}</text>`));
-  g.wm.forEach(m => { const x = fpCx(m.c) + 1.95, y = fpCy(m.c) - 2.15; o.push(`<g transform="translate(${x} ${y})" class="fp-wm${m.w ? " on" : ""}"><rect x="-.95" y="-.72" width="1.9" height="1.44" rx=".3"/><text y=".3">${m.d.join("-")}</text>${m.w ? `<text class="fp-wn" x=".95" y="1.5">${esc(fpShort(m.w))}</text>` : ""}</g>`); });
+  g.wm.forEach(m => { const x = fpCx(m.c) + 1.95, y = fpCy(m.c) - 2.15; o.push(`<g transform="translate(${x} ${y})" class="fp-wm${m.w ? " on" : ""}"><g class="fp-z"><rect x="-.95" y="-.72" width="1.9" height="1.44" rx=".3"/><text y=".3">${m.d.join("-")}</text>${m.w ? `<text class="fp-wn" x=".95" y="1.5">${esc(fpShort(m.w))}</text>` : ""}</g></g>`); });
   g.lw.forEach(w => { const k = "l" + w.c, i = n[k] = (n[k] || 0) + 1; o.push(`<text x="${fpCx(w.c) + 2.9}" y="${fpCy(w.c) - 0.2 + i * 0.75}" class="fp-wn">${esc(fpShort(w.n))}</text>`); });
-  g.it.forEach(t => { const i = n[t.c] = (n[t.c] || 0) + 1, x = fpCx(t.c) - 3.1 + Math.min(i, 4) * 0.95, y = fpCy(t.c) - 2.25; o.push(`<g transform="translate(${fpF(x)} ${fpF(y)})" class="fp-it${t.up ? " up" : ""}"><path d="M0,-.68 L.59,-.34 L.59,.34 L0,.68 L-.59,.34 L-.59,-.34 Z"/><text y=".28">${t.up || (t.seen || []).includes(0) ? FP_IT[t.k][0] : "?"}</text></g>`); });
+  g.it.forEach(t => { const i = n[t.c] = (n[t.c] || 0) + 1, x = fpCx(t.c) - 3.1 + Math.min(i, 4) * 0.95, y = fpCy(t.c) - 2.25; o.push(`<g transform="translate(${fpF(x)} ${fpF(y)})" class="fp-it${t.up ? " up" : ""}"><g class="fp-z"><path d="M0,-.68 L.59,-.34 L.59,.34 L0,.68 L-.59,.34 L-.59,-.34 Z"/><text y=".28">${t.up || (t.seen || []).includes(0) ? FP_IT[t.k][0] : "?"}</text></g></g>`); });
   [0, 1].forEach(s => fpRes(s).forEach((r, i) => { if (g.rw[s][i].length) o.push(`<text x="${fpCx(r.c)}" y="${fpCy(r.c) + 2.5}" class="fp-wn m">${g.rw[s][i].map(w => esc(fpShort(w.n))).join(", ")}</text>`); }));
   return o.join("");
 }
@@ -19191,25 +19207,33 @@ function fpSlots() {
 function fpPaint() {
   const g = FP.g, sig = g.H.join("") + JSON.stringify(g.E);
   if (FP.bg && FP.bgS === sig) return FP.bg;
-  const Q = 24, n = FP_W * Q, cv = document.createElement("canvas"), x = cv.getContext("2d"), R = pcRng(7), S = FP_S * Q, O = FP_O * Q;
-  cv.width = cv.height = n;
-  x.fillStyle = "#0b1016"; x.fillRect(0, 0, n, n);
+  const Q = 24, n = FP_W * Q, cv = document.createElement("canvas"), x = cv.getContext("2d"), R = pcRng(7), S = FP_S * Q, O = FP_O * Q, Z = pcSharp();
+  cv.width = cv.height = Math.round(n * Z); x.scale(Z, Z);
+  const fr = x.createLinearGradient(0, 0, n, n);
+  fr.addColorStop(0, "#31424f"); fr.addColorStop(0.5, "#17222b"); fr.addColorStop(1, "#0a1117");
+  x.fillStyle = fr; x.fillRect(0, 0, n, n);
+  for (let i = 0; i < 900; i++) { x.fillStyle = R() < 0.5 ? "rgba(255,255,255,.035)" : "rgba(0,0,0,.12)"; x.fillRect(R() * n, R() * n, 10 + R() * 60, 1); }
+  x.strokeStyle = "rgba(0,0,0,.55)"; x.lineWidth = 2;
+  for (let i = 0; i <= 8; i++) { const a = O + i * S; x.beginPath(); x.moveTo(a, 0); x.lineTo(a, O); x.moveTo(a, n - O); x.lineTo(a, n); x.moveTo(0, a); x.lineTo(O, a); x.moveTo(n - O, a); x.lineTo(n, a); x.stroke(); }
+  x.strokeStyle = "#5f7887"; x.lineWidth = 3; x.strokeRect(1.5, 1.5, n - 3, n - 3);
   const gr = x.createLinearGradient(O, O, n - O, n - O);
-  gr.addColorStop(0, "#6d6a3c"); gr.addColorStop(0.5, "#7a7238"); gr.addColorStop(1, "#5f6238");
+  gr.addColorStop(0, "#7f8a46"); gr.addColorStop(0.5, "#8d8246"); gr.addColorStop(1, "#616b38");
   x.fillStyle = gr; x.fillRect(O, O, S * 8, S * 8);
   x.save(); x.beginPath(); x.rect(O, O, S * 8, S * 8); x.clip();
   const col = ["#8a7a3e", "#4f5c30", "#6b5a34", "#8f8a55", "#49502b", "#77603a"];
   for (let i = 0; i < 460; i++) { x.globalAlpha = 0.05 + R() * 0.12; x.fillStyle = col[Math.floor(R() * 6)]; x.beginPath(); x.ellipse(O + R() * S * 8, O + R() * S * 8, 12 + R() * 80, 8 + R() * 46, R() * 3, 0, 7); x.fill(); }
+  for (let k = 0; k < 3; k++) { let a = O, b = O + S * (1.2 + k * 2.7) + R() * S, d = R() - 0.5; x.globalAlpha = 1; x.beginPath(); x.moveTo(a, b); while (a < O + S * 8) { d = Math.max(-0.8, Math.min(0.8, d + R() * 0.5 - 0.25)); a += 24; b += Math.sin(d) * 24; x.lineTo(a, b); } x.lineJoin = x.lineCap = "round"; x.strokeStyle = "rgba(150,122,78,.2)"; x.lineWidth = 58; x.stroke(); x.strokeStyle = "rgba(186,156,104,.22)"; x.lineWidth = 34; x.stroke(); }
+  for (let i = 0; i < 9; i++) { const a = O + R() * S * 8, b = O + R() * S * 8, q = 22 + R() * 34, e = x.createRadialGradient(a, b, 0, a, b, q); e.addColorStop(0, "rgba(22,18,12,.6)"); e.addColorStop(0.5, "rgba(34,28,18,.32)"); e.addColorStop(1, "rgba(34,28,18,0)"); x.globalAlpha = 1; x.fillStyle = e; x.beginPath(); x.arc(a, b, q, 0, 7); x.fill(); }
   for (let i = 0; i < 5200; i++) { x.globalAlpha = 0.12 + R() * 0.3; x.fillStyle = R() < 0.5 ? "#3c3a20" : "#b3a668"; const q = 1 + R() * 2.4; x.fillRect(O + R() * S * 8, O + R() * S * 8, q, q); }
   for (let i = 0; i < 150; i++) { const a = O + R() * S * 8, b = O + R() * S * 8, q = 2 + R() * 6; x.globalAlpha = 0.5; x.fillStyle = "#33311c"; x.beginPath(); x.ellipse(a + 1.5, b + 2, q, q * 0.7, 0, 0, 7); x.fill(); x.globalAlpha = 0.85; x.fillStyle = R() < 0.5 ? "#8d8a72" : "#716c50"; x.beginPath(); x.ellipse(a, b, q, q * 0.7, R(), 0, 7); x.fill(); }
   for (let i = 0; i < 210; i++) { const a = O + R() * S * 8, b = O + R() * S * 8; x.globalAlpha = 0.55; x.strokeStyle = R() < 0.6 ? "#4d6a2c" : "#7d8d3a"; x.lineWidth = 1.4; for (let k = 0; k < 5; k++) { x.beginPath(); x.moveTo(a + k * 2 - 5, b); x.quadraticCurveTo(a + k * 2.6 - 6, b - 6, a + (k - 2) * 4, b - 8 - R() * 6); x.stroke(); } }
   x.restore();
   x.globalAlpha = 1;
-  x.strokeStyle = "rgba(235,240,220,.28)"; x.lineWidth = 1.5;
+  x.strokeStyle = "rgba(235,248,240,.42)"; x.lineWidth = 1.5;
   for (let i = 0; i <= 8; i++) { x.beginPath(); x.moveTo(O + i * S, O); x.lineTo(O + i * S, O + 8 * S); x.moveTo(O, O + i * S); x.lineTo(O + 8 * S, O + i * S); x.stroke(); }
   const H = (a, b) => { const c = fpCell(a, b); return c < 0 ? 0 : g.H[c]; };
   for (let lv = 1; lv <= 3; lv++) {
-    x.save(); x.shadowColor = "rgba(0,0,0,.75)"; x.shadowBlur = 16; x.shadowOffsetX = 7; x.shadowOffsetY = 9; x.fillStyle = "#222b33"; x.beginPath();
+    x.save(); x.shadowColor = "rgba(0,0,0,.75)"; x.shadowBlur = (16) * Z; x.shadowOffsetX = (7) * Z; x.shadowOffsetY = (9) * Z; x.fillStyle = "#222b33"; x.beginPath();
     for (let c = 0; c < 64; c++) if (g.H[c] >= lv) x.rect(O + fpX(c) * S, O + fpY(c) * S, S, S);
     x.fill(); x.restore();
     for (let c = 0; c < 64; c++) if (g.H[c] === lv) {
@@ -19230,27 +19254,42 @@ function fpPaint() {
         x.fillRect(dx > 0 ? px - t : px, dy > 0 ? py - t : py, w || t, h || t);
         if (tw) { x.save(); x.beginPath(); x.rect(dx > 0 ? px - t * 2.2 : dx < 0 ? px + t : px, dy > 0 ? py - t * 2.2 : dy < 0 ? py + t : py, w || t * 1.2, h || t * 1.2); x.clip(); x.fillStyle = "#d99a1f"; x.fillRect(a, b, S, S); x.strokeStyle = "#1f1a10"; x.lineWidth = 6; for (let i = -S; i < S * 2; i += 17) { x.beginPath(); x.moveTo(a + i, b); x.lineTo(a + i + S, b + S); x.stroke(); } x.restore(); }
       });
-      x.fillStyle = "rgba(10,16,20,.55)"; x.font = `700 ${S * 0.13}px Barlow Condensed, sans-serif`; x.textAlign = "right"; x.textBaseline = "bottom"; x.fillText(`LEVEL ${lv + 1}`, a + S - 18, b + S - 16);
+      x.fillStyle = "rgba(8,14,20,.82)"; x.font = `700 ${S * 0.17}px Barlow Condensed, sans-serif`; x.textAlign = "right"; x.textBaseline = "bottom"; x.fillText(`LEVEL ${lv + 1}`, a + S - (tw ? S * 0.17 : 18), b + S - (tw ? S * 0.16 : 16));
     }
   }
+  for (let c = 0; c < 64; c++) if (g.H[c] > 1) {
+    const a = O + fpX(c) * S, b = O + fpY(c) * S;
+    [[0.2, 0.2], [0.8, 0.2]].forEach(k => { const u = a + S * k[0], v = b + S * k[1], e = x.createRadialGradient(u, v, 0, u, v, 15); e.addColorStop(0, "rgba(170,245,255,.95)"); e.addColorStop(0.22, "rgba(80,215,255,.7)"); e.addColorStop(1, "rgba(60,190,255,0)"); x.fillStyle = e; x.fillRect(u - 15, v - 15, 30, 30); });
+  }
+  const li = x.createLinearGradient(O, O, n - O, n - O);
+  li.addColorStop(0, "rgba(255,244,200,.2)"); li.addColorStop(0.5, "rgba(255,244,200,0)"); li.addColorStop(1, "rgba(8,20,46,.3)");
+  x.fillStyle = li; x.fillRect(O, O, S * 8, S * 8);
+  [[14, 0.16], [8, 0.3], [3, 1]].forEach(k => { x.strokeStyle = `rgba(110,226,255,${k[1]})`; x.lineWidth = k[0]; x.strokeRect(O - 3, O - 3, S * 8 + 6, S * 8 + 6); });
   Object.entries(g.E).forEach(([k, t]) => {
     const [d, a, b] = k.split(":"), px = O + a * S, py = O + b * S, L = S * 0.9, m = S * 0.05, th = t === 2 ? 15 : 11, v = d === "v";
-    x.save(); x.shadowColor = "rgba(0,0,0,.7)"; x.shadowBlur = t === 2 ? 14 : 7; x.shadowOffsetX = t === 2 ? 8 : 3; x.shadowOffsetY = t === 2 ? 10 : 4;
+    x.save(); x.shadowColor = "rgba(0,0,0,.7)"; x.shadowBlur = (t === 2 ? 14 : 7) * Z; x.shadowOffsetX = (t === 2 ? 8 : 3) * Z; x.shadowOffsetY = (t === 2 ? 10 : 4) * Z;
     x.fillStyle = t === 2 ? "#4b6450" : "#b88a34"; x.fillRect(v ? px - th / 2 : px + m, v ? py + m : py - th / 2, v ? th : L, v ? L : th); x.restore();
     x.fillStyle = t === 2 ? "#8fb096" : "#e6c274"; x.fillRect(v ? px - th / 2 : px + m, v ? py + m : py - th / 2, v ? 4 : L, v ? L : 4);
     x.fillStyle = t === 2 ? "#26352a" : "#4a3714"; for (let i = 0; i <= 4; i++) x.fillRect(v ? px - th / 2 : px + m + (L - 5) * i / 4, v ? py + m + (L - 5) * i / 4 : py - th / 2, v ? th : 5, v ? 5 : th);
   });
-  x.fillStyle = "rgba(220,230,240,.45)"; x.font = `600 ${O * 0.34}px Barlow Condensed, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
-  for (let i = 0; i < 8; i++) { x.fillText("ABCDEFGH"[i], O + (i + 0.5) * S, n - O * 0.18); x.fillText(String(i + 1), O * 0.18, O + (i + 0.5) * S); }
+  x.fillStyle = "#d9f3ff"; x.font = `700 ${O * 0.42}px Barlow Condensed, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
+  for (let i = 0; i < 8; i++) { x.fillText("ABCDEFGH"[i], O + (i + 0.5) * S, n - O * 0.15); x.fillText(String(i + 1), O * 0.15, O + (i + 0.5) * S); }
   FP.bgS = sig;
-  return FP.bg = cv.toDataURL("image/jpeg", 0.86);
+  return FP.bg = cv.toDataURL("image/jpeg", 0.88);
 }
 function fpTokSvg(u, p, cls) {
   const [x, y, r] = p, id = `fpc${u.id}`, n = u.esm + (u.os || 0), hp = u.hp - u.wd, lit = [];
-  for (let i = 0; i < n; i++) { const a = (-90 - (n - 1) * 13 + i * 26) * Math.PI / 180; lit.push(`<circle cx="${fpF(Math.cos(a) * (r + 0.42))}" cy="${fpF(Math.sin(a) * (r + 0.42))}" r=".27" class="fp-sh${i < u.es + (u.os || 0) ? " on" : ""}"/>`); }
+  for (let i = 0; i < n; i++) { const a = (-90 - (n - 1) * 13 + i * 26) * Math.PI / 180; lit.push(`<circle cx="${fpF(Math.cos(a) * (r + 0.42))}" cy="${fpF(Math.sin(a) * (r + 0.42))}" r=".34" class="fp-sh${i < u.es + (u.os || 0) ? " on" : ""}"/>`); }
   const bw = r * 1.7, hb = `<rect x="${fpF(-bw / 2)}" y="${fpF(r + 0.12)}" width="${fpF(bw)}" height=".42" rx=".12" class="fp-hpb"/><rect x="${fpF(-bw / 2)}" y="${fpF(r + 0.12)}" width="${fpF(bw * Math.max(0, hp) / u.hp)}" height=".42" rx=".12" class="fp-hp${hp <= u.hp / 3 ? " low" : hp < u.hp ? " mid" : ""}"/>`;
   const st = (u.pin ? "⬇" : "") + (u.cr ? "⌄" : "") + (u.hid ? "👁" : "") + fpCarryI(u);
-  return `<g class="fp-u s${u.side} ${cls || ""}${FP.sel === u.id ? " sel" : ""}${u.pin ? " pin" : ""}" transform="translate(${fpF(x)} ${fpF(y)})" data-u="${u.id}"><clipPath id="${id}"><circle r="${fpF(r - 0.12)}"/></clipPath><ellipse cx=".25" cy=".35" rx="${fpF(r + 0.1)}" ry="${fpF(r + 0.1)}" class="fp-shd"/><circle r="${r}" class="fp-base"/>${u.img ? `<g clip-path="url(#${id})"><image href="${esc(u.img)}" x="${fpF(-r * 1.25)}" y="${fpF(-r * 1.12)}" width="${fpF(r * 2.5)}" height="${fpF(r * 3)}" preserveAspectRatio="xMidYMin slice"/></g>` : `<text class="fp-ini" y=".5">${esc(u.lb.slice(0, 2))}</text>`}<circle r="${r}" class="fp-ring"/>${lit.join("")}${hb}<text class="fp-lb" y="${fpF(r + 1.18)}" style="font-size:${r > 1.5 ? 0.82 : 0.66}px">${esc(u.lb)}</text>${st ? `<g transform="translate(${fpF(r * 0.78)} ${fpF(r * 0.45)})"><circle r=".6" class="fp-stb${u.pin ? " p" : ""}"/><text class="fp-stt" y=".3">${[...st].slice(0, 2).join("")}</text></g>` : ""}</g>`;
+  return `<g class="fp-u s${u.side} ${cls || ""}${FP.sel === u.id ? " sel" : ""}${u.pin ? " pin" : ""}" transform="translate(${fpF(x)} ${fpF(y)})" data-u="${u.id}"><clipPath id="${id}"><circle r="${fpF(r - 0.12)}"/></clipPath><ellipse cx=".25" cy=".35" rx="${fpF(r + 0.1)}" ry="${fpF(r + 0.1)}" class="fp-shd"/><circle r="${r}" class="fp-base"/><circle r="${fpF(r + 0.34)}" class="fp-halo"/>${u.img ? `<g clip-path="url(#${id})"><image href="${esc(u.img)}" x="${fpF(-r * 1.25)}" y="${fpF(-r * 1.12)}" width="${fpF(r * 2.5)}" height="${fpF(r * 3)}" preserveAspectRatio="xMidYMin slice"/></g>` : `<text class="fp-ini" y=".5">${esc(u.lb.slice(0, 2))}</text>`}<circle r="${r}" class="fp-ring"/>${lit.join("")}${hb}${st ? `<g transform="translate(${fpF(r * 0.78)} ${fpF(r * 0.45)})"><g class="fp-z"><circle r=".6" class="fp-stb${u.pin ? " p" : ""}"/><text class="fp-stt" y=".3">${[...st].slice(0, 2).join("")}</text></g></g>` : ""}</g>`;
+}
+function fpLabels(K) {
+  const g = FP.g, B = [], f = 0.82;
+  return g.units.filter(fpOn).sort((a, b) => (b.id === FP.sel) - (a.id === FP.sel)).map(u => {
+    const [x, y, r] = FP.sl.get(u.id), w = u.lb.length * 0.44 * f + 0.75, h = f * 1.3, p = pcSpot(B, x, y - r - 0.5, y + r + 0.35, w * K, h * K, FP_W, FP_W);
+    return `<g class="pc-lb fp-nm s${u.side} ${fpUcls(u)}${u.id === FP.sel ? " on" : ""}" style="transform:translate(${fpF(p.x)}px,${fpF(p.y)}px) scale(var(--lz,1))"><rect x="${fpF(-w / 2)}" y="${fpF(-h / 2)}" width="${fpF(w)}" height="${fpF(h)}" rx=".28"/><text y="${fpF(f * 0.35)}" font-size="${f}">${esc(u.lb)}</text></g>`;
+  }).join("");
 }
 const fpCarryI = u => u.flag ? "⚑" : u.carry ? u.carry.ball ? "💀" : "⬢" : "";
 function fpUcls(u) {
@@ -19283,20 +19322,22 @@ function fpOverSvg() {
     const p = (f.id && FP.sl.get(f.id)) || [fpCx(f.a), fpCy(f.a)], q = (f.t && FP.sl.get(f.t)) || [fpCx(f.b), fpCy(f.b)];
     if (f.boom) o.push(`<circle cx="${fpCx(f.b)}" cy="${fpCy(f.b)}" r="2.9" class="fp-boom"/><circle cx="${fpCx(f.b)}" cy="${fpCy(f.b)}" r="1.5" class="fp-boom in"/>`);
     else if (f.arc) o.push(`<path d="M${fpF(p[0])},${fpF(p[1])} Q${fpF((p[0] + q[0]) / 2)},${fpF((p[1] + q[1]) / 2 - 6)} ${fpF(q[0])},${fpF(q[1])}" class="fp-fx s${f.s}"/>`);
-    else o.push(`<line x1="${fpF(p[0])}" y1="${fpF(p[1])}" x2="${fpF(q[0])}" y2="${fpF(q[1])}" class="fp-fx s${f.s}${f.cc ? " cc" : ""}"/>`);
+    else o.push(`<line x1="${fpF(p[0])}" y1="${fpF(p[1])}" x2="${fpF(q[0])}" y2="${fpF(q[1])}" class="fp-fx s${f.s}${f.cc ? " cc" : ""}"/>${f.cc ? "" : `<line x1="${fpF(p[0])}" y1="${fpF(p[1])}" x2="${fpF(q[0])}" y2="${fpF(q[1])}" class="pc-tr s${f.s}"/>`}<circle cx="${fpF(q[0])}" cy="${fpF(q[1])}" r="2" class="pc-hit"/>`);
   }
   return o.join("");
 }
 function fpSvg() {
   const g = FP.g, W = FP_W, o = [`<image href="${fpPaint()}" x="0" y="0" width="${W}" height="${W}"/>`];
-  [0, 1].forEach(s => fpRes(s).forEach(r => { const x = fpCx(r.c), y = fpCy(r.c), a = {t: 180, b: 0, l: 90, r: -90}[r.s], [px, py] = r.s === "t" ? [x, FP_O - 1.15] : r.s === "b" ? [x, W - FP_O + 1.15] : r.s === "l" ? [FP_O - 1.15, y] : [W - FP_O + 1.15, y]; o.push(`<g transform="translate(${px} ${py})" class="fp-res s${s}"><path d="M0,-1 L2.1,1 L-2.1,1 Z" transform="rotate(${a})"/><text y=".42">R</text></g>`); }));
+  [0, 1].forEach(s => fpRes(s).forEach(r => { const x = fpCx(r.c), y = fpCy(r.c), a = {t: 180, b: 0, l: 90, r: -90}[r.s], [px, py] = r.s === "t" ? [x, FP_O - 1.15] : r.s === "b" ? [x, W - FP_O + 1.15] : r.s === "l" ? [FP_O - 1.15, y] : [W - FP_O + 1.15, y]; o.push(`<g transform="translate(${px} ${py})" class="fp-res s${s}"><path d="M0,-1 L1.9,.7 L-1.9,.7 Z" transform="rotate(${a})"/><text y=".42">R</text></g>`); }));
   o.push(fpObjSvg(), fpItemSvg());
   FP.sl = fpSlots();
   const ov = fpOverSvg();
   o.push(`<g class="fp-low">${ov}</g>`);
   g.units.filter(fpOn).sort((a, b) => (a.id === FP.sel) - (b.id === FP.sel)).forEach(u => o.push(fpTokSvg(u, FP.sl.get(u.id), fpUcls(u))));
+  const K = pcLz(document.getElementById("fpSvg"), 0.82, 14.5, W);
+  o.push(fpLabels(K));
   if (FP.drag && FP.drag.pv) o.push(`<circle cx="${fpF(FP.drag.pv.x)}" cy="${fpF(FP.drag.pv.y)}" r="1.8" class="fp-ghost"/>`);
-  return `<svg id="fpSvg" viewBox="${pcVB(FP, W, W)}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${o.join("")}</svg>`;
+  return `<svg id="fpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(FP, W, W)}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${o.join("")}</svg>`;
 }
 const fpDiceTog = (L, sel, k) => L.map((f, i) => `<button class="fp-cd${sel.includes(i) ? " on" : ""}" data-fp="${k}" data-i="${i}" aria-pressed="${sel.includes(i)}" title="${FP_FACE[f][1]}"><b>${FP_FACE[f][0]}</b><small>${FP_FACE[f][1]}</small></button>`).join("");
 function fpFloatSpec() {
@@ -19498,6 +19539,7 @@ function fpApplyView() {
     const svg = document.getElementById("fpSvg");
     if (!svg) return;
     svg.setAttribute("viewBox", pcVB(FP, FP_W, FP_W));
+    svg.style.setProperty("--lz", pcLz(svg, 0.82, 14.5, FP_W));
     document.querySelectorAll("#fp .sk-float").forEach(x => x.remove());
     fpFloat();
     const r = document.querySelector("#fp .sk-vreset");
@@ -19779,7 +19821,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.150", shown = false, last = 0;
+  var cur = "1.151", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
