@@ -1,0 +1,136 @@
+# abyss|Forces of the Abyss|#d0402f|forces-of-the-abyss
+L|The Abyss is a realm apart, full of wicked beings that never stop fighting one another. When they are turned on the outside world every civilised race suffers, because Abyssals have no allies. Great invasions are rare, but a demon horde on foot and on the wing is only ever stopped at a terrible cost.
+A|Fury (1)|Use when an Abyssal model Retaliates. It rolls 2 more dice. It may even be used on a model that is already Activated and Fatigued: that model may then Retaliate, but without the 2 extra dice. Any number of times per Round.
+S|Torment (short)|Range 6". No roll to hit. The target takes 2 Nerve tests and suffers a wound for each one it fails, with no Armour roll.
+S|Immolation (long)|Range 6". No roll to hit. The target takes 1 automatic hit. If it causes a wound, it takes another hit, and so on until the target dies or passes an Armour roll.
+# basilea|Basileans|#6fa8ff|basileans
+L|In a world full of evil, golden Basilea is a beacon for mankind. Its holy crusaders march out to hunt the servants of the Abyss. The Sisterhood and the scholar-warriors of the Paladins keep the faith strong, with loyal Men-at-Arms and huge Ogre Palace Guard at their side.
+A|Iron Resolve (2)|Use when a Basilean model takes 1 or more hits from an attack or spell. All its Armour rolls against that attack are made at an unmodified 3+. Any number of times, but only once per model per Round.
+S|Blessed Light (long)|Range 12". Choose a friendly model. No roll. The next time it is the target of an attack, the attacker must re-roll every die that hit and keep the new results.
+S|Divine Flame (long)|Range 6". Choose a friendly model that has a Melee stat. No roll. It may make a 2D8 Melee attack at Me 3+, with its own Crushing Strength, on an enemy it is Engaged with or within 1" of. Boosted (1 Power): it may make a second such attack on a different enemy.
+# dwarfs|Dwarfs|#c98a3a|dwarfs
+L|Short, and as hard to move as the mountains they live in, the Dwarfs are a proud and noble people who set great store by custom and family. Only a fool doubts their skill at war. When Dwarfs march, they march to win.
+A|Tactical Redeployment (2)|Choose a Dwarf Command model. Every Dwarf within 9", itself included, that is standing and not Engaged may move up to 3" at once. They are not marked as Activated. Every model that was allowed to move then gets a free Brace.
+A|Bullheaded|Dwarfs add 1 to their Headstrong rolls, so Fatigue goes away on a 5+.
+S|Earthquake (long)|Breath 6". Every model under the attack rolls a die. On its Sp or less it is Knocked-down and makes one Armour roll to avoid a wound. Steady models may re-roll.
+S|Forged Anew (short)|Range 6", 2D8. Cast on the caster or one friendly model, even if Engaged. For each 7+, its Ar gets 1 better until the end of the Round, to a best of 3+.
+# nalliance|Northern Alliance|#9fd6e8|northern-alliance
+L|In the frozen Winterlands, the exiled prince Talannar has carved a young realm out of ice and rock. He gathered the outcasts and the homeless of many peoples under one banner. What they are really after nobody outside knows, for little news gets out of Chill, his fortress city.
+A|Hardy Veterans (1)|Use when a model would be Knocked-down. It has Steady for this attack, or may re-roll if it already has Steady. Any number of times per Round.
+A|Talannar's Pack|This Warband may take 1 more Large model than the size of the game normally allows.
+S|Hold Fast (short)|Range 9". Target a friendly model, even if Engaged. No roll. Until the end of the Round it adds 1 to its Nerve tests and 1 die to its Armour rolls. Boosted (long action): +2 and 2 dice instead.
+S|Winter's Bite (long)|Range 12", 3D8. If the target suffers any wounds, it is Knocked-down and Fatigued.
+# nature|Forces of Nature|#57b05a|forces-of-nature
+L|When the balance of the world itself is in danger, the Druids call and every kind of creature answers, from savage Salamanders to slow Forest Shamblers. The ground shakes and the forests stir when nature goes to war.
+A|Forest Dwellers (1)|Until the end of the Round every model in this Warband has Pathfinder.
+A|Lurker|During deployment, pick one Support model to be the Lurker and write down a terrain piece (not Impassable, not in a deployment zone) where it hides. Set it aside. In any of your Turns it may come out for free: activate it, placed in or within 1" of the terrain and at least 3" from enemies, already Fatigued.
+A|Ambush (1)|In any Turn, if an enemy ends its move or action within 6" of, or in, the Lurker's terrain, the Lurker appears Engaged with it in any arc. It gets a free Melee attack without the charge bonus and is then Fatigued. It may activate later. If the Lurker lives, the enemy's Turn ends.
+S|Vengeful Flock (long)|Range 6". Roll a die for one enemy model. 1-4: it and every model within 2" take a 2D8 Melee attack at 6+. 5-6: the same at 5+. 7-8: the target alone takes 3D8 at 3+, and if it lives you move it 6" and place it Knocked-down and Fatigued, not on Impassable Terrain or within 1" of a model.
+S|Barrier of Vines (long)|Range 12". Place a 1" x 6" marker in Open Ground, clear of models. It is Height 10 Impassable Terrain that blocks LOS. It goes away on a 5+ in each End Phase. One per caster at a time.
+# goblins|Goblins|#8bbf3c|goblins
+L|Small, nasty and spiteful, Goblins are often taken for a weaker kind of Orc. They are nothing of the sort: smaller, yes, but far cleverer and quicker with their hands. They may lose a fair fight, so they do not fight fair, and those who laugh at a small band of them soon regret it.
+A|Flee! (1)|Use when an enemy says it will Engage a Goblin that is not Activated, Fatigued or Engaged. The Goblin first makes a free Walk straight away from the enemy, as far as it can, and is Fatigued. If the enemy can no longer reach it, that enemy may Walk (if it has not already) and its activation ends. Any number of times per Round.
+S|Slink (short)|Range 6", 1D8 at -1 to hit. Target a friendly Goblin. On a hit, take away its Activation token: it can activate again in a later Turn. Boosted (long action): the book says 3D8 rather than 2D8.
+S|Shrivel (short)|Range 9", 2D8. For each hit, the target has -1 on its Melee and Ranged attacks until the end of the Round.
+# trident|Trident Realm|#33a9b8|trident-realm
+L|The kingdoms under the sea are proud, guard their borders jealously and need little reason to fight. Lords who hold land by the coast do well to tread softly near the water. When the Trident Realm wakes, storms rise and the tide draws back to show the Neritican host, armour dripping, ready for war.
+A|Rising Tides (1)|Use when you activate a model. It either adds 2 to its Sp until the end of the Round, or stands up for free if it is Knocked-down. Any number of times per Round.
+S|Crushing Pressure (long)|Range 6", 3D8, Piercing (1). If the target suffers any wounds, it cannot Walk or Run for the rest of the Round.
+S|Riptide (long)|Range 9". Target an enemy, even if Engaged. Move it 3" straight away from the caster, with Armour rolls for breaking away as normal. It then takes a Nerve test and is Knocked-down if it fails. Steady works as normal.
+# nightstalkers|Nightstalkers|#9a6bd0|nightstalkers
+L|Nightstalkers are the bad dreams and terrors of mortals given a body. They hide in shadow and feed on fear, hatred and pride. When a shadow-host breaks into the waking world, purple lightning plays around the portal, ghostly hounds bay ahead of it, and the screams of the Banshees freeze the blood.
+A|Dread (1)|Choose one of your Nightstalkers that is not Fatigued and one enemy within 3" of it. The enemy takes a Nerve test at -1. If it fails, it is marked as Activated. Once in each of your Turns, not once per Round.
+S|Horrify (short)|Range 6". No roll and no LOS needed. The target takes a Fallback Check at -1. Boosted (long action): -2, and a failure cannot be re-rolled.
+S|Fear the Darkness (long)|Range 12", 1D8. No LOS needed. On a hit there are no wounds: the target is marked Activated and Fatigued and takes a Nerve test. If it fails, it is Knocked-down.
+# undead|Undead|#8fae9b|undead
+L|The dead find no peace while there are those willing to use them as puppets. Skeletons on foot and on horseback come on without a sound and without mercy, and even brave men turn pale. Worst of all, the newly fallen rise again to attack the friends they died beside.
+A|Surge (2)|Choose a Command model. Every friendly Undead Warrior and Grunt within 9" of it may make a free Walk, even if Activated or Fatigued. Use it before or after an activation, not in the middle of one (FAQ 8.15).
+A|Deathless Bond|This Warband is not broken by losing half its models. It is broken when its last Command model is killed.
+A|Back from the Grave|While the Warband is not broken, a standing Undead model within 6" of another friendly Command model that goes to 0 wounds is always Down But Not Out, Grunts included. A Knocked-down one that is brought to 0 in Melee is removed as normal. Once the Warband is broken, every Undead model at 0 wounds is removed. A lone Necromancer does not help itself (FAQ 8.6).
+S|Curse of Ages (long)|No roll. Until the end of the Round every enemy within 6" of the caster has -1 on Melee and Ranged attacks. The caster is Fatigued.
+S|Ectoplasmic Blast (long)|Breath 9", 1D8, Piercing (1).
+# adwarfs|Abyssal Dwarfs|#b0432e|abyssal-dwarfs
+L|Cruel mirror images of their mountain kin, the Abyssal Dwarfs swell their ranks with slaves and drown their enemies in fire from dark machines. When the hordes of Tragar march, the earth shakes under thousands of boots and the air hums with strange weapons and black magic.
+A|Fragstim (2)|Use when an Abyssal Dwarf first activates in the Round. It may Run as a short action this Turn. When its activation ends, roll a die: on a 5+ it suffers a wound. Any number of times per Round.
+A|Feet Firmly on the Ground|Abyssal Dwarfs may not be given a Mount.
+A|Unworthy Sacrifice|Before rolling for Power, you may kill one friendly Slave within 6" of a friendly Command model. Add 1 Red Power Die plus 1 for each wound the Slave had left, for this Round only. This comes before the check for a broken Warband (FAQ 8.16).
+A|Enslaved|Slaves do not count when you check if the Warband is broken: it breaks below half of its other models. If you start a Round with more Slaves than other models, the Slaves are broken for that Round. A Slave that fails a Fallback Check is removed.
+S|Slave to the Flame (long)|Range 6". The target takes 1 automatic hit with Piercing (3). If it lives, it must be the first model of its Warband to activate next Round. The caster is Fatigued.
+S|Iron Slam (long)|Range 9", 3D8, Piercing (n), where n is the number of hits scored. If the target suffers any wounds, it is Knocked-down.
+# ogres|Ogres|#cf9a55|ogres
+L|Ogres fight for whoever pays best. They are so big and so tough that they might have been made for war, and many a war went to the side that hired more of them. A whole Company of Ogres is a rare thing. Nobody has ever written of an army that held against one, perhaps because nobody was left to write it.
+A|Tribal Defiance (2)|Use during one of your activations. Until the end of the Round every friendly Ogre rolls 1 more die, for free, each time it makes Armour rolls against an attack.
+A|High & Mighty|There is no limit on Large Ogres. Grunts count towards the minimum of 5 but do not unlock Support, Spellcaster or Command models. The Warband may take 1 more Support or Spellcaster than normal.
+A|Intimidating|When an Ogre is attacked in Melee or touches an Objective, it may pick one non-Large model Engaged with it. That model is ignored for outnumbering or for claiming the Objective.
+S|Battle Fury (long)|Range 9". Target a friendly model that is Engaged and standing. No roll (FAQ errata). It may make a free Melee action at once, even if Activated or Fatigued.
+S|Might of the Tribes (long)|Range 9". Target a friendly model, even if Engaged. Until the end of the Round it may re-roll failed Armour rolls, and Crushing Strength and Piercing against it are never more than (1).
+# ratkin|Ratkin|#b98f6b|ratkin
+L|Rats live everywhere and survive anything. Bharzak the Grim, once overmaster of the Gift-Piers of Zarak, shut himself away and came back with something new at his heels: a horde of rats crossed with dwarfs, humans, elves and goblins. Born as slaves, the Ratkin watched their masters from the shadows and learned from them, cruelty first and war machines second. Now they mean to show what they know.
+A|Endless Swarm|During deployment, place three 25mm Nest Entrance tokens at once, counting as one model. They may not be within 6" of an objective or each other, or in the enemy deployment area. They are Impassable, Height 0. When a friendly Ratkin Grunt is removed, roll a die: on a 5+ it comes back beside a Nest Entrance, Activated and Fatigued, not touching an enemy. An enemy touching a token may remove it with a long action. Grunts still count as killed for victory points.
+A|Pack Mentality|On a Fallback Check a Ratkin adds 1 for each other friendly Ratkin within 6" that is not a Grunt and has not failed its own check this Round. A natural 1 still fails.
+A|Display of Weakness (2)|Use at the start of a Turn. Until the end of the Round all Ratkin have Sneaky.
+S|Vermin Swarm (long)|Range 6". Cast on a friendly model or the caster, even if Engaged. Every enemy Engaged with it must fall back 3" at once, with no attacks for breaking away. Knocked-down models move too and stay down.
+S|Lair (long)|Breath 6". Every model under it rolls a die and adds its Sp. On 8 or less, or a natural 1, it loses a wound with no Armour roll.
+# salamanders|Salamanders|#e0703a|salamanders
+L|In the quiet years after the God War and before the Time of Ice, the Clan Lords built a rich empire in the jungles and green plains of the equator. Their clans took to the sea and, against all odds, became a feared naval power. Salamanders are born warriors, yet they rarely fight for gain. They fight to rid the world of evil, as Kthorlaq, their greatest leader, once did, and often stand beside the Forces of Nature.
+A|Building Inferno|Up to 3 unspent Power carry over to the next Round.
+A|Kthorlaq's Hand (1)|Use when a Salamander rolls to hit in Melee or at Range, after any other re-rolls. Re-roll one die that missed. A die is never re-rolled twice.
+A|Efficient Command|Standard Group Actions cost 1 Power less when the group leader is a Salamander Command model. Group Actions from unit cards are not cheaper.
+S|Feel the Burn (short)|Range 9". Target a friendly Salamander, even if Engaged. Roll 2D8 at -2. On any hit it gains Crushing Strength (2), or adds 2 to the Crushing Strength it has, until the end of the Round.
+S|Shimmer (long)|Range 9". Until the end of the Round, enemies have -1 to hit the caster and friendly models within 9" of it with all attacks.
+# halflings|Halflings|#7fc06a|halflings
+L|Halflings will tell you themselves that they are no soldiers. They would rather tinker in a workshop, bring in a good harvest and sit down with friends to a meal, an ale and a pipe. Outsiders who take that for weakness make a deadly mistake. In defence of home and hearth, halflings are cold, practical and quite without mercy.
+A|Spellward|Spells aimed at a Halfling, by friend or foe, have 1 more off the roll to hit. A natural 8 still hits.
+A|Relentless (1)|Use after a Halfling hits an already wounded enemy in Melee, before the Armour rolls. The enemy must re-roll up to 3 successful Armour dice. Natural 8s and their bonus dice are safe.
+S|Gastromancy (short)|Range 6", 3D8. Target a friendly Halfling, even if Engaged. Pick one, then roll. A: +1 Sp for each hit. B: for each hit it may recover 1 wound when a Melee attack of its own wounds a model. C: Inspiring with 1 hit, Very Inspiring with 2 or more. It lasts until the end of the Round. Boosted (1 Power) adds choice D: Smash with 1 hit, Pound with 2 or more.
+# elves|Elves|#7bd0a8|elves
+L|The Elves are among the oldest civilised peoples and have mastered war as they master everything they put their minds to. They seldom field great numbers. They seldom need to: drilled without mercy and deadly with the bow, their few make short work of many.
+A|Preternatural Agility (3)|Until the end of the Round every Elf in the Warband has Parry and Dodge.
+S|Enchant Weapons (short)|Range 12", 1D8. Target a friendly model that is not Activated, even if Engaged. On a hit it has +1 on all its Melee and Ranged attack rolls in its next Turn.
+S|Astral Mirror (long)|Range 9". Target an enemy Spellcaster. For the rest of the Round each spell it casts fails on a 6+, and it must then pass an Armour roll or suffer a wound. The action and Power are still spent.
+# dust|Empire of Dust|#d8b45a|empire-of-dust
+L|An ancient empire that paid for its pride. The Ophidians broke the Ahmunites, took their power and their lives, and left them cursed. Now their dead walk the burning southern sands, driven by hate and dark necromancy, at war with the living and the dead alike.
+A|Entomb|During deployment you may set aside up to half of the models with Entomb, rounding up. They wait underground and can only arrive with Attack From Below. Those that never arrive count as killed at the end.
+A|Attack From Below (X)|Once in any of your Turns. For each Power spent, place one Entombed model in Open Ground within 9" of a friendly Empire of Dust Command model (not one that arrived this Round) and more than 3" from enemies. It is Activated. You still activate as normal. Once per Turn, not once per Round.
+A|Deathless Bond|This Warband is not broken by losing half its models. It is broken when its last Command model is killed.
+A|Back from the Grave|While the Warband is not broken, a standing Undead model within 6" of another friendly Command model that goes to 0 wounds is always Down But Not Out, Grunts included. A Knocked-down one brought to 0 in Melee is removed as normal. Once the Warband is broken, every Undead model at 0 wounds is removed.
+S|Weakness (long)|Range 9", 2D8. On any hit the target rolls at most 2D8 for its attacks until the end of the Round. Boosted (1 Power): its Sp is also halved, rounding down, and it loses Crushing Strength.
+S|Sand Storm (long)|Range 12", 3D8, Piercing (1). If the target suffers any wounds, it is Fatigued.
+# orcs|Orcs|#5f9e3a|orcs
+L|An evil god bred the Orcs for war, and war is all they do. In centuries they have made no culture worth the name, because they fight whatever is closest, each other included. That is lucky for everyone else. When enough of them do gather under one leader, almost nothing can stop them.
+A|Green Tide (2)|A Group Assault. Until the end of the Turn every Orc in the group gains Crushing Strength (1), or adds 1 to what it has. Orclings are not Orcs for this rule (FAQ 8.1).
+S|Green Rage (short)|Range 12", 1D8. Target a friendly model that is not Activated, Fatigued or Engaged. On a hit it must Run at once to Engage an enemy, with the free attack for a Charge. It is then Fatigued, not Activated. If it cannot reach an enemy, it Walks towards the closest one.
+S|Godfuel (short)|Roll 4D8. For each 5+, remove a Fatigue token from a friendly model within 6". The caster is then Fatigued.
+# tkin|Twilight Kin|#b06ad0|twilight-kin
+L|Most Elves choose good, but some walk a road of pride, vice and cruelty. The Twilight Kin live under the sands at the Mouth of Leith, in the Pit of Despair, where endless caves run down to the sea and their slave ships lie. Life underground has left them pale or even blue of skin, bitter and gloomy, and they shun the sun. The Wicked Ones push them ever deeper into madness, while the Nightstalkers haunt them and give them their dark purpose.
+A|Bitter and Twisted (2)|Until the end of the Round every Elf in the Warband has Vicious.
+S|Weeping Sores (short)|Range 12", 1D8. Hits and wounds as normal. If it causes a wound, the target also has -1 on its attacks for the rest of the Round.
+S|Summon the Reaper (long)|Range 6". Choose any enemy in range, even out of LOS or Engaged. Place a Nightstalker Reaper within 3" of it and not within 1" of other models. It may activate in a later Turn. It is part of your Warband but does not count for breaking. In each End Phase it leaves on a 1 or 2. One per caster.
+# rhordia|League of Rhordia|#d9a441|league-of-rhordia
+L|Rhordia sees itself as the true heir of the old republic, free of Basilea's zeal for the Shining Ones and proud to stand on its own feet. It trusts reason, science and gunpowder. Without Basilean haughtiness it makes friends easily, halflings and dwarfs above all, and its people are free to think for themselves.
+A|In Rhor's Name! (2)|Use when a friendly Human or Halfling makes an Armour roll. A Human re-rolls every failed die and loses any Fatigue. A Halfling killed in Melee may take the Down But Not Out test even if it was Knocked-down, and if it passes it is Fatigued but stays standing. More than once per Round.
+S|Celestial Screen (short)|Range 6". Target a friendly model, even if Engaged. No roll. Its Ar is 1 better until the end of the Round, to a best of 2+.
+S|Illusory Bombard (long)|Range 9", 2D8, Piercing (1), Area Effect (2" / 1D8).
+# brotherhood|Brotherhood|#8d9bd8|the-brotherhood
+L|The Brotherhood lives on a war footing that never ends. Everyone has a part in the Eternal Watch, the first line against the Abyss as it pushes south. If they rest, Orcs, Abyssal Dwarfs or the Abyssals themselves will sweep them away. Even the poorest peasant is trained, and every home keeps weapons ready.
+A|Knightly Valour|Only Knights and Spellcasters count when you check if the Warband is broken. It breaks when more than half of them have been killed.
+A|Impetuous (2)|Use when you activate a Command model. Until the end of the Round, Knights that start an activation within 6" of it add 2 to their Sp, to a most of 10.
+S|Mist of Faith (short)|Range 6". No roll. Until the end of the Round, attacks on friendly models within 6" of the caster have -1 to hit. Two casters do not add up (FAQ 6.10). Boosted (long action): -2.
+S|Water's Blessing (long)|Range 6", 3D8. Target a friendly model. On any hit it gains Pathfinder, Vicious and 1 more Melee die until the end of the Round.
+# kom|Kingdoms of Men|#c8b28a|kingdoms-of-men
+L|Mankind is the largest of the Noble Peoples and the hardest to sum up. Men can be black-hearted or pure, and in the great wars they have stood on both sides of the same field. They fight beside Elves and Dwarfs and against them, but most of all they fight each other, out of greed, hate, honour or a simple mistake. Their hot blood is a curse as often as it is a gift.
+A|Strength of Men (1)|Use when any model in this Warband fails a Nerve test. It may re-roll the test. If it passes and is in range of Inspiring, it also gains Crushing Strength (1), or adds 1 to what it has, until the end of the Round. Inspiring does not give a second re-roll.
+S|Instill Courage (short)|Range 9". No roll. A friendly model gains Stubborn and Steady until the end of the Round.
+S|Adrenaline Shot (short)|Range 9", 2D8. Target a friendly model. For each hit its Ne and Ar get 1 better, to a best of 3+, until the end of the Round.
+# varangur|Varangur|#a9b7c4|varangur
+L|When other men fled south to the Republic of Primovantor in the Age of Ice, the Varangur stayed in their great halls and made the cold their own. Only Dwarfs are more stubborn. Their clans train on each other and in raids on the realms to the south, and little by little they are spreading into the world.
+A|Gifts of Korgaan|When you add a model you may buy it one gift. Brand of the Warrior: Bloodlust, 4 points. Guise of the Deceiver: Headstrong, 3 points. Mask of the Reaper: Regenerate (7+), 5 points. In a campaign a gift also costs 1 CG and is permanent.
+S|Shattering Blow (long)|Range 6", 1D8. On a hit the target rolls a die instead of taking a wound. Under its Ar (without Brace), its Ar is 1 worse for the rest of the game. This can happen more than once.
+S|Rage of Korgaan (long)|Range 9", 1D8. On a hit, mark the target instead of wounding it. A Good or Neutral model takes 2 automatic hits in the End Phase, with Armour rolls. An Evil model cannot Shoot, Run or Retaliate until the marker goes in the End Phase.
+# herd|The Herd|#b5854b|the-herd
+L|The Herd are the beasts of the land and the guardians of the Mother. When danger is great enough, every kind of beastman comes together, from Minotaurs and Owlbears to Fauns and Satyrs. Their shamans, bound closest to the Mother and the Father, speak with all animals and counsel the Great Chieftains, and only they can call the Herd to war.
+A|Kyron's Hunt (2)|A Group Action. Each member of the group Runs with Pathfinder. They must end within 3" of each other and may not Engage enemies. Any number of times per Round.
+S|Kyron's Curse (short)|Range 9", 3D8. For each hit the target's Sp is 2 lower, to a least of 0, until the end of the Round.
+S|Stampede (short)|Range 9". Target a friendly model that is not Activated. No roll. It takes a Nerve test at +1. If it fails, it is Fatigued. If it passes, it must Run and Engage the closest enemy, with the attack for a Charge, and is then Fatigued but not Activated. If it cannot reach, it moves as far as it can.
+# mercs|Mercenaries|#d7d0c0|
+L|Swords for hire, exiles, monsters and a bard or two. Each of these has a name, a price and a story, and any Warband can have one of them for the night if the coin is right.

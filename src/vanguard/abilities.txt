@@ -1,0 +1,207 @@
+Firebolt|A ranged attack with Range 9" and Piercing (1).
+Leaping Firebolt (1)|Use when shooting with Firebolt. Its range goes from 9" to 12". It keeps Piercing (1).
+Fatal Attraction|Enemy models within 3" of a model with this rule have -1 to their Melee attack rolls.
+Demonic Roar (1)|Use when this model is the target of a Melee attack, before the roll. The attacker takes a Nerve test at -1. If it fails, its Me becomes 7+ for the rest of the Turn.
+Expert Rider|The +1 to hit from Cavalry also works against targets of the same Height.
+Range Boost (2)|Use just before a spell is cast. If the spell lists a Range, that range is 6" longer.
+Range Boost (1)|Use just before a spell is cast. If the spell lists a Range, that range is 3" longer.
+Confuse (1)|Use at any time. Attackers get no Outnumbering bonus against this model for the rest of the Round.
+Spear|While this model is not Engaged but is within 2" of an Engaged friend, that friend rolls 1 more die in Melee. A friend can gain only 1 die this way, however many spears are near. In a Group Assault, a spear model may end within 2" of an Engaged group member instead of Engaging an enemy itself. The spear must be able to see the enemy (FAQ 4.5).
+Evade (1)|Use when this model Breaks Away. No enemy gets a free attack on it, and it may Brace at the end.
+Helping Hand|The first time this model activates in a Round, roll a die. On a 7+ your warband gains 1 Power.
+Sharp Shooter (1)|Use when shooting with the Bow, before rolling. Hits have Piercing (1).
+Extend Protection (1)|Use when casting Shield. One friend within 6" gets the same effect, even if it is Engaged.
+Reactive Bite|This model rolls 1 more die when it Retaliates.
+Rally on Me! (2)|Group Action. The group may Break Away with no attacks against it. Everyone ends within 3" of this model and then Braces.
+Smite! (2)|Use at any time. This model's next Melee attack this Round has Crushing Strength (4).
+Blessing of the Gods (2)|Once per game, when this model activates. It Walks and becomes Activated and Fatigued. Up to 3 Basilean models within 6" that are not Fatigued lose their Activated token and may act again this Round.
+Combined Fire|In a Group Shoot, this model rolls 1 more die if another model of the same type in the group shoots at the same target.
+Hammer and Anvil|While Engaged with the same enemy as a friendly Shieldbreaker, this model has Swarm.
+Shieldbreaker Hammer|Re-roll one Melee die that missed.
+Frenzy (1)|Use before rolling a Melee attack that is not a Retaliation. Roll 2 more dice. The normal +1 Die cannot be bought for the same roll.
+Concentrated Fire|Once per game, as a long action, shoot the Dwarf Flame Thrower with Range 9" and Piercing (2) instead. This model is then Fatigued.
+Cumbersome|This model cannot Climb and cannot have a Mount.
+Battledrill|In a Melee attack that is not a Retaliation, this model hits on 5+ whatever the modifiers. Every hit counts as an exploding 8, so it gives one more die.
+Tremor Stomp (2)|A short action on this model's Turn that works like the normal Shockwave spell. It is not a spell. The model may be Engaged but must be standing. Models pushed out of contact take no attacks for leaving.
+Frosthammer|Crushing Strength (1), but Ar gets worse by 1 (5+ becomes 6+).
+Vicious Swipe|Enemies that Break Away from this model have -1 on their Armour rolls.
+Rapid Fire (2)|Use before a ranged attack. Shoot once each at two different targets that are within 3" of each other. Not in a Group or Fatigue Action.
+Frost-Trident|A model wounded by this weapon in Melee is pinned until the end of its next activation. Its Sp is 0 and it cannot Break Away.
+Blade Master (2)|Use before a Melee attack or Retaliation. Split the attack dice between any Engaged enemies in the front arc. Only one of them may Retaliate, after all the attacks.
+Lash (1)|Use when casting Lightning Bolt. It takes a short action instead of a long one.
+Head Swing (1)|Use in place of the Melee roll, not when Retaliating. Every Engaged enemy takes a Nerve test at -1. A model that fails is Knocked-down and Fatigued. Then enemies may Retaliate as normal.
+Ice Blast (1)|Use when this model knocks an enemy down in Melee. The enemy takes a Nerve test and is Fatigued if it fails.
+Icy Breath (2)|Use with a Shoot action. Ranged attack at Ra 5+: 3D8, Range 9", Breath, Piercing (1).
+Ordeal of Fire (2)|Once per game, during this model's activation, even if it is Engaged or Knocked-down. Every model within 2" takes 2 automatic hits with Piercing (1). Friendly Salamanders and Fire Elementals are immune.
+Trident|A model hit by this weapon in Melee is Fatigued.
+Harpoon-gun|Range 9", Piercing (1).
+Net|This model rolls 1 more Melee die against a model that is Breaking Away from it.
+Ensnare|Melee attacks against this model's front arc have -1 to hit.
+Entangle (1)|Use when this model is attacked in Melee. It has Parry against that attack.
+Centaur Bow|Hits from this bow have Piercing equal to the number of dice that missed in the same roll.
+His Master's Voice (1)|Activate up to two Wild Companions that are within 3" of a friendly Command or Spellcaster model, at the same time but each on its own. This can be used as well as the normal +1 Model Activation.
+Point to Prove|Within 6" of a friendly Centaur Chief, this model always gets Down But Not Out when it drops to 0 wounds, although it is a Grunt.
+Elemental Fire|Ranged attack with a Shoot action: Range 9", 3D8, Breath. It always hits on 5+, whatever the modifiers.
+Nature's Inferno (2)|Use before rolling for Elemental Fire. The attack has Piercing (1).
+Nature's Defence (2)|Use when an enemy within 9" casts a spell, after it is boosted. Roll a die: on 5+ the spell fails. The action and Power are still spent.
+Cackle! (1)|Use when this model activates. It may cast the same spell twice this Turn, if it has the actions.
+Poison Blades (1)|Use before a ranged attack with this model's thrown blades. The attack has Piercing (1).
+Agile Feint (2)|Use after this model's Melee attack and any Retaliation. It may make a free Break Away action.
+Escape! (2)|Works like the Goblin ability Flee!, but this model may use it even if it is Activated or Fatigued. Once per Round.
+Howl! (1)|Use when this model activates or ends its actions. Friendly Mawbeasts within 6" that are not Fatigued or Activated may Walk straight towards it. They do not become Activated. A Mawbeast can answer only one Howl! per Round.
+Dodgy Grenades (X)|Pay X Power. Ranged attack: Range 6", Piercing (X), Area Effect (2" / 1D8 / Piercing (X)). First roll a die and add X. On 8 or more the grenade goes off early: this model takes 1 hit with Piercing (X) and the attack fails.
+Puppy Yelp! (1)|Use after a shot from the Mawpup Launcher. Friendly Mawbeasts within 6" of the target that are not Fatigued or Activated may Walk straight towards it without becoming Activated.
+Pup and Over|This model has Marksman when it shoots at a target within 9" of a friendly Winggit.
+Rabble Rouser|Other friendly Goblin models within 6" have their Ne improved by 1 (6+ becomes 5+).
+Crafty Tactics (1)|Use in any of your Turns while this model is not Fatigued. A friend within 6" loses its Fatigued token.
+Dastardly Traps|Short action: place a 25mm trap marker within 6", in Open Ground or Difficult Terrain, at least 6" from other traps and 3" from enemies. The first enemy to move within 3" of it takes a 2D8 attack at Me 5+ with Crushing Strength (1) and is Fatigued if it is wounded. The trap is then removed. At most 4 traps on the table. A model that survives standing may finish its action (FAQ 9.4).
+Eye in the Sky|Other friends that shoot at an enemy within 9" of this model always have Clear LOS, unless LOS is Blocked.
+Implacable|This model can never be Knocked-down.
+Alpha Howl! (2)|Group Assault led by this model. The whole group has Bloodlust until the end of the Turn.
+Pack Leader|Your warband may take two more Mawbeast models than the normal limit.
+Bounder (1)|Use when this model activates. It has Fly until the end of the Round.
+Death from Above|If this model uses Bounder and Charges in the same Round, that Melee attack has Crushing Strength (2).
+Evasion (1)|Use when this model activates. It has Dodge and Parry until the end of the Round.
+Battle Rage (2)|This model may Engage an enemy with its follow-up move and attack it at once, without the bonus die for charging. It is then Fatigued.
+Kyron's Blessing|Within 6" of a friendly Water Elemental, this model's Ar is improved by 1 (6+ becomes 5+).
+Defensive Toxins|In the End Phase, every enemy Engaged with this model takes 1 hit with Crushing Strength (2).
+Tongue Lash (2)|Use on your Turn. Ranged attack: Range 9", 2D8. A model that is hit takes no wounds. It is pulled straight into contact with this model's front and is Fatigued. No effect on Large models, or if there is no room.
+Elemental Mastery|Your warband may take one more Water Elemental than its limit of Large models allows, however many Aquamages it has (FAQ 8.14). This model casts Riptide as a short action.
+Fluid Defence|Friendly Warriors within 2" have Parry.
+Slamback (1)|Use when this model declares a Retaliation, before rolling. Its hits have Crushing Strength (2).
+Slamback (1)@Battle-Captain|Use when this model declares a Retaliation, before rolling. Its hits have +1 Crushing Strength.
+Kraken's Call|Friends within 6" have Unbreakable and Bloodlust.
+Bane Chant|Other friendly Nightstalkers within 6" have Vicious.
+Soul Thirst (short)|A short action. Until the end of the Round, other friendly Nightstalkers within 6" roll 1 more Melee die.
+Draw Dark Power (1)|Use with a Cast action. A long spell is cast as a short action.
+All-seeing|This model sees and casts in every direction, its rear arc included.
+Cause Fear (2)|Use when this model activates. Every enemy within 6" takes a Nerve test and is Fatigued if it fails.
+Wail (2)|Use when this model activates. Every standing enemy within 6" takes a Nerve test. One that fails Walks straight away from this model as far as it can. Models that are Engaged or cannot Walk are not affected (FAQ 8.5).
+Raise Dead (long)|Place a new Skeleton (not an Archer) within 3" of the caster and more than 1" from enemies. It is Activated and is part of your warband for this game only.
+Chilling Strike (1)|Use when this model wounds an enemy with its Eldritch Warbow. The enemy takes a Nerve test. If it fails, it is moved 2" straight away and is Fatigued.
+Leech (2)|Use when this model kills an enemy in Melee. It recovers 1 wound, or 2 if the enemy was Command or Large.
+Leech (n)|Use when this model kills an enemy in Melee. It recovers 1 wound, or up to 2 if the enemy was Command or Large.
+Ankle Biter (1)|Use when an enemy Retaliates against this model. If this model is still alive afterwards, the enemy takes 1 automatic hit with Crushing Strength (2).
+Ancient Fury (2)|Use before a Run. This model may move up to three times its Sp. If it Charges, it has Smash in the free Melee attack.
+Shallow Graves (short)|A short action: place a 25mm grave marker within 4", in LOS and not on Impassable Terrain or a model. When a friendly Necromancer casts Raise Dead, the Skeleton may appear within 3" of the marker instead, and the marker is then removed.
+Braaains (2)|Use when this model activates. Place a new Zombie within 3" of a grave marker, with the Raise Dead rules. The marker stays (FAQ 8.8).
+Tormentor Flails (n)|Use in the End Phase, for 1 or more Power. Every enemy within 3" and in LOS takes a Melee attack with n dice and cannot Retaliate.
+Chilling Presence|An enemy that activates within 3" must first make a Fallback Check, as if its warband were broken.
+He Slimed Me (2)|A short action: cast Ectoplasmic Blast at Ra 5+.
+Infernal Influence (1)|Use before or after one of this model's actions. Friendly Abyssal Dwarfs within 6" that are standing and not Engaged may each move up to 2".
+Lust for Power|Enemies Engaged with this model give their warband no Power Dice at the start of the Round. You gain 1 red Power Die for each of them.
+Stay in Line!|Within 6" of a friendly Slave Driver, this model passes every Nerve test.
+Tenacious|Every Melee hit counts as an exploding 8, so it gives one more die.
+Heavy Crossbow|A model wounded by this weapon is Fatigued.
+Power Hex|At the start of the Round, each enemy within 6" that gives Power Dice has one of them downgraded: blue to white, white to red, and red is lost. Lust for Power is worked out first.
+Magma Blast|Once per game, as a long action: Walk and shoot in either order. The shot is Range 6", 3D8, Breath, Piercing (1). This model is then Fatigued.
+Hard as Nails (2)|Use when this model fails Armour rolls. Re-roll all the failed dice. Each 5+ saves a wound. 8s do not explode.
+Gift of Immortality (1)|Re-roll any one die this model rolled.
+Unnatural Immunity|This model is never wounded by using Fragstim.
+Ratkin Shield (1)|Use when a friendly Abyssal Dwarf Command model within 3" is wounded. This model takes one of the wounds and is removed.
+Worthless|This model cannot claim objectives or score, and gives the enemy no points.
+Slaver's Whip (X)|Use during this model's activation, for 1 or more Power. A free ranged attack: Range 6", X+2 dice, Piercing (1). An enemy that is wounded rolls a die and is Fatigued on 4+. The model may still take a Shoot or Cast action (FAQ 8.3).
+Here You Go Boss (1)|Use while this model is standing, not Activated, not Engaged and within 3" of a friendly Ogre. This model becomes Activated. The Ogre has 6th Sense, Marksman, Vicious or Regenerate (5+) for this Turn.
+Bounty (2)|Once per game, as a long action: mark an enemy within 12" and in LOS. All friendly Ogres roll 1 more die in Melee against it for the rest of the game.
+Bounty (2)@The Bo'sun*|Once per game, as a short action: mark an enemy within 12" and in LOS. All friendly Ogres roll 1 more die in Melee against it for the rest of the game.
+Fanatical Acolytes|When this model casts a spell, it may re-roll one die for each standing Berserker Brave or Berserker Bully within 6".
+Defensive Slam (2)|Use when this model attacks in Melee. The target cannot Retaliate against it this Turn.
+Through the Legs|Friendly Ogres do not block this model's LOS when it Charges.
+Point Blank (1)|Use before a Melee attack. This model fires its Sawn-off at an enemy it is Engaged with instead. It gets no bonus die for charging, and it counts as a ranged attack.
+Tribal Authority (1)|Use at the start of this model's activation. It may cast one Ogre faction spell this Turn.
+Seize the Moment (2)|Once per game, right after rolling for Power. The warband that finished last in the previous Round takes the first Turn.
+Master Tactician|After both sides have deployed, you may set up to 2 of your models again. If both sides have this rule, they take turns, starting with the side that finished deploying first.
+Siege Mentality (1)|Use during this model's activation. For the rest of the Round, friends within 3" have Dodge.
+Screech Song|Enemies within 6" of a model with this rule have -1 on their Armour rolls.
+Wild Attack (n)|Use before a Melee attack. Each Power spent adds 1 to Crushing Strength for this attack. The model is then Activated and Fatigued.
+Limited Capability|This model may only be given Melee equipment.
+Go Long (n)|Use before shooting the Blight Cannon, for up to 3 Power. Each Power adds 3" to the range and makes Ra worse by 1.
+Insane Power Surge (n)|As a long Cast action, spend n Power and cast n different spells, one after the other. Spells can be boosted only with Power. The model is then Activated and Fatigued. Roll n dice: each 5+ gives it a wound with no Armour roll.
+Unstable Magic (n)|Pay n Power when this model activates. Its first spell this Turn has n more dice. After casting it is Activated and Fatigued. Roll n dice: each 6+ gives it a wound with no Armour roll.
+Eye of the Abyss|Declare it when rolling for Power. This model gives no Power Dice this Round, and one more white Power Die in the next one.
+Inspire Fear|Friendly Grunts and Warriors within 3" have Bloodlust.
+Message from the Nest|If this model starts the Round within 3" of a Nest Entrance, its white Power Die becomes blue.
+Will of the Brood|If this model starts the Round within 6" of the Birthing Daughter, one of its red Power Dice becomes white.
+Shifting Scales (1)|Use when this model activates. It has Dodge and Parry until the end of the Round.
+Two-handed Weapon|Crushing Strength goes up by 1, but Ar gets worse by 1 (5+ becomes 6+).
+Rekindle the Embers|Within 6" of a friendly Fire Elemental or Mage-Priest, this model has Bloodlust.
+Brothers in Arms|This model rolls 1 more Melee die while it is part of a Shield Wall.
+Poison Darts|A model wounded by the Blowpipe is Fatigued.
+Blazing Brands|While Firebrand is in the same warband, this model has Stubborn.
+Gun Smoke (1)|Use when shooting a pistol, before rolling. This model has Stealthy and Dodge until the end of the Round, hit or miss.
+Savage Roar (2)|Use when this model is attacked in Melee, before the roll. The attacker's Crushing Strength is 1 lower for that attack.
+Simmering Rage|This model has +1 Crushing Strength for each wound it has suffered.
+Savage Impact (1)|Use before a Charge. If the free Melee attack wounds the target but does not kill it, the target is pushed back 3". This model may follow and stay Engaged.
+Acid Spit|A ranged attack with Range 9" and Piercing (1).
+Leap of Death (3)|Use with a Run that does not Engage. This model has Fly for the Turn. After the Run it makes a free ranged attack from its front and its rear edge: Range 6", Breath, Piercing (1).
+Elemental Fuel|Within 6" of a friendly Fire Elemental, this model's Special Abilities cost 1 less Power.
+Inner Fire (2)|Use when this model activates. Its Ar is improved by 2 until the end of the Round, to 3+ at best.
+Healing Flame (3)|A long action. Roll a die for each friend within 6": on 6+ it recovers a wound.
+Shield Wall (2)|Works like a Group Assault led by this model, with only Command, Warrior and Support models. Enemies that Retaliate against it have -2 to hit.
+Riposte|If every die of a Melee attack against this model misses, it may Retaliate for free, without becoming Fatigued or Activated.
+Fancy Swordplay|Melee attacks against this model have -1 to hit.
+Salamander Legend|In a Salamander warband, Firebrand does not count as a Mercenary. In campaigns she counts as Rank 5.
+Evasive Manoeuvres (2)|Group Action for Command, Warrior and Grunt models led by this model. Each makes a Run with +1 Sp and has Dodge until the end of the Round. The Run cannot Engage, and everyone ends within 6" of each other.
+Sure Grip|This model does not drop objectives when it is Knocked-down, only when it is killed.
+Tinker (1)|A short action: a friend within 3" with a Halfling ranged weapon has +1 to hit with it until the end of the Round. This model may choose itself.
+Messy Eater|An enemy this model drops to 0 wounds in Melee has a further -1 on its Nerve test.
+Brutal (2)|Use when this model wounds an enemy in Melee. The enemy takes a Nerve check. If it fails, it must Fallback! at once, and this model attacks it as it Breaks Away.
+Delicate Constitution|When this model casts Gastromancy on a friend, each natural 1 also causes a hit on that friend, after the spell takes effect. Armour rolls are made as normal.
+Quick Learner|Campaign rule: this model can pay 1 XP to lose Delicate Constitution for good.
+Mum Packed Lunch|Healing Herbs are a Common item costing 2 points for a warband with this model (2 CG in campaigns).
+Exemplary Host|This model has Vicious and Bloodlust in Melee against Command and Support models.
+Signature Dish|A warband with this model may take one Signature Dish for 4 points (6 CG in campaigns). It works like a Healing Potion, but is Rare instead of Unique.
+Infernal Aura (1)|Use the first time this model activates in a Round. The enemy loses 1 Power.
+Weak Point|When the Throwing Stars wound an enemy, roll a die. On an 8 it takes one more wound.
+Fusillade (3)|Use with a Shoot action. Shoot twice, from the same or different base edges. This model's Turn then ends and it is Fatigued.
+Dark Magic (1)|Use the first time this model activates in a Round. The enemy cannot spend Power in its next Turn.
+The Beast Awakes|The first time this model drops to 0 wounds, it turns into the Beast of Wulfrik's Deep instead. It has full wounds and the stats of the Undead Werewolf, but keeps its own Class and Alignment.
+Unnatural Fire|Ranged attack with a Shoot action: Range 9", 3D8, Breath. It always hits on 5+, whatever the modifiers.
+Death's Embrace (2)|Use before rolling for Unnatural Fire. The attack has Piercing (1).
+Disengage|This model has +3 on its Armour rolls against attacks made as it Breaks Away.
+Debilitate (1)|Use when this model wounds an enemy in any way. The enemy is Fatigued.
+Sick 'em|When this model activates, place the Mawpup marker within 6". This model rolls 1 more Melee die and has Vicious against an enemy touching the marker. Models may move over the marker but not stop on it.
+Cannonball (2)|A long action. This model flies 12" straight ahead, or as near to that as it can land. Each model it passes over takes 2 hits with Crushing Strength (2). Terrain does not stop it, but if it passes over any terrain with Height it takes 1 hit with Crushing Strength (1).
+Ballad of Bulwell (1)|Use during this model's activation. Every model within 3", friend or enemy, is Fatigued.
+Melodius Mellifluence (1)|Use when an enemy within 3" passes a Nerve test. The test must be re-rolled, unless it was already re-rolled. If the re-roll fails, Inspiring cannot be used on it.
+Runic Armour (1)|Use when this model is attacked in Melee. Its Ar is improved by 1 (4+ becomes 3+).
+Forgebreaker|Rordin always carries this weapon and its effect is already in the stats. No other model may take it while Rordin is in play.
+Gobble|If this model scores 4 hits in one Melee attack on a Grunt or Warrior of Height 2 or less, the target is removed with no Armour roll.
+Spell Siphon (2)|This model may cast one spell known by an enemy Spellcaster within 9" and in LOS, as printed and without boosts. The enemy keeps the spell.
+Skullhunter|A model wounded by this weapon in Melee is Fatigued. It can also be thrown: Range 6", Piercing (1).
+Blaaaaainzzzz|When this model kills an enemy Warrior in Melee, roll a die. On 4+ put a standing, Activated Zombie of your warband in its place.
+Book of Ophidian Secrets|An equipment card that is not in Mantic's free PDFs. No other model may take it while Jarvis is in play.
+Barrow Guard (2)|Use when an enemy declares a Charge against this model. An Activated Wraith is placed in the way and must be charged instead if it can be. It goes away at the end of the Round.
+Flask of Fading Souls (X)|Use when this model would drop to 0 wounds. Spend X Power to pass X wounds to friends within 6", with no saves.
+Bounty Hunter|This model loses its Fatigued token whenever it kills a model.
+Dread Presence (1)|Use when this model activates. An enemy within 4" takes a Nerve test at -1. If it fails, it is Activated.
+Herja's Legacy (1)|Use when this model first activates in a Round. It has +2 Sp and Fly until the end of your Turn. Not with a Mount.
+Korgaan's Lash|Range 3". An enemy this weapon wounds is Fatigued.
+Nemesis|A model Retaliating against this model cannot spend Power on that attack.
+Cold Hatred|This model cannot join a Forces of the Abyss warband.
+Protect (n)|Use at any time, for up to as many Power as this model has wounds left. That many wounds just caused on a friendly Elf within 3" go to this model instead.
+They're Inside My Armour! (2)|Use when this model hits in Melee. The target gets no Armour roll against those hits.
+Curse (1)|Use when an enemy wounds this model. Until the end of the Round that enemy has -1 on its attack, Armour and Nerve rolls.
+Directed Effort|Friendly Empire of Dust Skeletons and Revenants roll 1 more Melee die in any Group Action with this model.
+Djinn Unleashed|When this model is killed, every other model within 3" must pass an Armour roll or take a wound.
+Savage (2)|Use after Armour rolls when this model does not kill its target in Melee. The target is Knocked-down. No effect on Large models.
+Gore (1)|Use in a Melee attack. This model has Bloodlust this Turn, and it gives 2 dice instead of 1.
+Whirlwind of Steel|Melee attacks against this model have -1 to hit, even while it is Knocked-down.
+Bow|Range 12".
+Halberd|Crushing Strength (1) and Vicious in the free Melee attack after a Charge. Enemy Cavalry get no +1 to hit against this model's front arc.
+The Binding (1)|Use when this model takes a Fatigue Action, as well as that action. It recovers 1 wound.
+Musket|Range 12", Marksman, Piercing (2), Reload.
+Unleash the Dogs of War (3)|Use when this model activates. Place a new House Guard within 3" and more than 1" from enemies. It is Activated and counts as part of your warband for this game.
+Group Defence (1)|Group Defence costs 1 Power instead of 2 for three Villein Spearmen who end the action in base contact.
+Earth Shaking Charge (2)|Use when this model Charges. The enemy takes a Nerve test at -2. If it fails, it is Fatigued and cannot Retaliate.
+Lead by Example (2)|Use when this model kills an enemy in Melee. Friendly Human Knights within 6" may lose their Fatigued tokens.
+Heavy Weapon|Crushing Strength goes up by 1 in Melee.
+For the Kingdom! (1)|Use in one of your Turns. Friendly Humans within 9" that are standing and not Engaged may each Walk straight towards this model. The move cannot Engage.
+Devastating Charge|Crushing Strength (2) in the free Melee attack after a Charge.
+Large Shield|This model has Defender.
+Poisoned Throwing Weapon|Range 6", Piercing (1).
+Famulus (2)|Use before rolling for a spell that hits on this model's Ra. Re-roll every die that misses.
+Strength of Korgaan (2)|Use when this model would be Knocked-down. It stays standing, but other effects still apply.
+Vengeful Spirits|When this model is killed, each enemy Engaged with it takes a Nerve test. One that fails takes a wound with no Armour roll.
+Nature's Boon (1)|Use with a Cast action. A long spell is cast as a short action.
+Entomb|Up to half of your models with this rule (rounded up) may start the game buried. They arrive with Attack from Below. Any still buried at the end of the game count as killed.
