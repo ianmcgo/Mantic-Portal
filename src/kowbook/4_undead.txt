@@ -1,0 +1,115 @@
+% add undead | 306-318
+There are parts of Pannithor where no body should be buried without taking precautions. In the lands between the Successor Kingdoms, where Domivar spilled the blood of the Wicked Ones, people cut off the head and drive a stake of ironwood through the heart.
+
+### The art
+
+Necromancy pulls a soul from its rest and locks it in its own dead body, where it can only watch. If the body is destroyed the soul may never find its way back. The art is punished with death everywhere except in Ophidia, and there is still no shortage of students, because it promises a life without end. Most fail, go mad, or are lost in the cold darkness called the Utterdark.
+
+It is mostly humans who try. The older peoples know better.
+
+It is also difficult to hide, since every dead rat and dog nearby wakes up too.
+
+### The armies
+
+An undead army is slow but never stops, and every battle makes it larger. Vampires march by day under storm clouds, or in coffins on carts. A clever general looks for one big battle, or sends an assassin after the necromancer. If the necromancer dies, the whole army falls down.
+
+### Names to fear
+
+Besides Mhorgoth and Lady Ilona there is Balor, a Dragon-King of old, who destroyed the elven realm of the Moonlit Glades and rides the undead dragon Gharamesh. Worjech the Tainted marches out of the north with dead northmen. And it is said that one of the liche-kings is back and is looking towards Basilea.
+
+% add vampires | 309-310
+Akshun'arha could not beat the Shining Ones in the God War, so she decided to outlast them. She taught necromancy to the mages of Ophidia, and in return they put her essence into thirteen sacrificed nobles and hid them under a pyramid.
+
+Raiders from the north found the tomb and destroyed ten of them. The last three woke too early, mad and starving, drank the blood of the raiders and ran off to the ends of the earth. All vampires come from them. A trace of Akshun'arha in their blood makes them natural necromancers.
+
+Many vampires still have some conscience, and it torments them until they lose their minds. People seek out the curse all the same, and call it the Blood Gift.
+
+% add akshun-arha | 309-310
+In the God War she had herself divided among thirteen Ophidian nobles to hide from Domivar. Ten were destroyed by raiders. The other three became the first vampires.
+
+% add ophidia | 309
+In Ophidia necromancy is an honoured profession. The living and the dead serve side by side in its armies, and the dead raise its buildings. God-kings are laid under three-sided pyramids of obsidian, along with servants mummified alive, and are expected back. To the Ophidians death is only the beginning, and they do not see why others make such a fuss. Vampires and ghouls both came out of their search for eternal life.
+
+% add mhorgoth-the-faceless | 311, 318
+Mhorgoth began as a golden-haired, cheerful human boy with an amazing gift for magic. The northern elves took him in, partly to teach him and partly to watch him. Then one after another he lost everyone he loved, and he became bitter.
+
+When the elves found out that he was studying necromancy he ran, taking his book of spells. They caught him and reluctantly condemned him to burn in the Eternal Flames. As his flesh burned he let loose all of his power, and killed every living thing within a mile. He could not stand the sight of his own face, so he made an iron mask and hammered it on while the skin was raw.
+
+For two hundred years he hid. Then he came back with the largest undead army the world had seen and a single aim: to kill everything that lives and fill the world with the dead. Lately he has been seen less, as if he were busy with something big.
+
+% add morgoth | 311, 318
+Morgoth is another spelling of Mhorgoth the Faceless, and the background book uses both. The story of how he became the Faceless is told on the page Mhorgoth the Faceless.
+
+% add mortibris | 312
+Mortibris studied with the Order of the Ardent Light in the City of the Golden Horn before he turned to necromancy. He hunted for the Tome of Valandor and learned from it how to free Ba'el, whom this chapter calls Valandor's dark half. He also tried to bring back the Shadow King. A small band chosen by the rulers in Basilea found a starmetal amulet holding the last of Valandor's spirit, which rose and beat Ba'el and was then spent. The body of Mortibris was never found.
+
+% new person | G'laron-tza, the Shadow King | G'laron-tza; Shadow King; The Shadow King; Prince Glarion; Shadowfort | 312
+Once he was Prince Glarion. As the necromancer G'laron-tza he terrorised the land from his Shadowfort for a hundred years before he was banished. Mortibris later tried to free him and make him a servant.
+
+% new person | Lady Ilona | Lady Ilona; Ilona | 318
+Ilona was known as cruel and vain while she was still alive. On the day she became a vampire she killed her own family to have the realm to herself. She despises other vampires as much as everyone else, and her silvered greatsword is enchanted to kill them. What she wants is to be the only thing left in the world.
+
+% new person | Jarvis | Jarvis; Jarvis, Ophidia-Obsessed Academic | 318
+A necromancer who is trying hard not to become evil. In the war against the Abyss he raised only those souls who were willing to fight for good, and led them with a mix of pride and disgust. Since then he has travelled in search of Ophidian secrets, and is sure that he is close to finding out about a certain league. The darkness never stops pulling at him.
+
+% new person | Balor | Balor; Gharamesh; Dragon-King Balor; Moonlit Glades | 313
+One of the Dragon-Kings of old, now undead. He destroyed the elven realm of the Moonlit Glades and flies on the dead dragon Gharamesh, killing for Mhorgoth.
+
+% new person | Worjech the Tainted | Worjech; Worjech the Tainted | 313
+An undead lord who marches from the frozen north with an army of dead northmen. Nobody knows what he wants.
+
+% new person | Felkhan the Lost | Felkhan; Felkhan the Lost | 306
+A wight enslaved to the legions of Mhorgoth. The book has a portrait and nothing more.
+
+% new species | Ghouls | Ghoul; Ghouls; Corpse-Mother; Corpse-Mothers; Ghasts; Ghast | 310, 315
+Ghouls are not dead. The first were servants of the necromancer-priests of Ophidia, changed by living near so much dark magic. They lost their hair, then their wits, and in the end could eat nothing but the dead.
+
+Today they live wherever people are buried, from the catacombs of Basilea to Sathoi. In the north they are so common that the dead have to be burned. Each clan obeys a corpse-mother, a huge old female who eats first and is treated almost as a goddess. Ghasts, who have eaten the most and lost the most of themselves, lead the hunt.
+
+% new species | Werewolves | Werewolf; Werewolves; Lykanis | 316
+People under the curse of lycanthropy, who turn into giant wolves that most weapons cannot hurt. Each pack has an alpha, the lykanis, who holds the place by being the fastest and most savage.
+
+% unit undead | Skeleton Warriors and Archers | Skeleton Warriors; Undead Skeletons; Skeleton Archers; Skeleton Spearmen | 312, 315
+The bulk of an undead army, raised from old battlefields with rusty weapons and witch-fire in their eyes. Cut one in half and it keeps crawling. The skull has to be smashed, and even then a spell can put it together again. Good archers are rare, and are usually dead elves.
+
+% unit undead | Revenants | Revenant; Revenants; Revenant Cavalry; Revenant Knights | 313, 315
+Heroes and guards of old times, buried in armour under curses meant to protect them. The curses also kept part of their soul in the body, and it has turned to spite. They fight on foot or on armoured skeleton horses.
+
+% unit undead | Zombies | Zombie; Zombies | 313, 315
+The newly dead, often raised before the soul has left, so that they have to watch themselves kill their friends. Only destroying the head stops them.
+
+% unit undead | Zombie Trolls | Zombie Troll; Zombie Trolls | 315
+Trolls heal so well that they are difficult to kill and harder to raise. They no longer heal once they are dead, but they are as strong as ever.
+
+% unit undead | Goreblight | Goreblight; Goreblights | 315
+Failed experiments that were still moving, sewn into a single heap of flesh. Few soldiers stay in line when one comes at them.
+
+% unit undead | Ghoul Packs | Ghoul Pack; Ghoul Packs | 315
+Ghouls follow necromancers willingly, for the smell of death and the food. They go for the weakest prey first.
+
+% unit undead | Deathpack | Deathpack; Deathpacks | 315
+A mass of undead animals, all teeth and bone, driven into battle by a handler.
+
+% unit undead | Soul Reavers | Soul Reaver; Soul Reavers; Soul Reaver Cavalry; Soul Reaver Infantry | 316
+Proud knights who took the vampire's curse and are still trying to prove they are better than everybody. Not many people can stand up to their charge.
+
+% unit undead | Wraiths | Wraith; Wraiths | 316
+Souls of a vampire's or necromancer's greatest enemies, forced to serve. They look like hooded figures with scythes, pass through walls and arrows, and kill with a touch.
+
+% unit undead | Wights | Wight; Wights | 316
+Warrior-kings of ancient times who are now pure spirit. They have grown to the size of ogres on the strength of their own legend.
+
+% unit undead | Vampire Lord | Vampire Lord; Vampire Lords; Vampire on Undead Dragon; Undead Pegasus; Undead Dragon | 316
+The strongest and most bloodthirsty vampires, great fighters and necromancers as well. Many ride an undead pegasus or dragon.
+
+% unit undead | Necromancer | Necromancer; Necromancers | 317
+Somebody for whom conscience is a distant memory. Those who are careless end up as servants of a stronger necromancer.
+
+% unit undead | Liche King | Liche King; Liche Kings; Liche-Kings; Liche-King | 316
+Ancient kings who kept themselves alive with forbidden magic until their bodies wasted away. They float over the battlefield in rich robes, the most skilled of all undead sorcerers, and can raise a regiment with a gesture.
+
+% unit undead | Revenant King | Revenant King; Revenant Kings; Undead Great Flying Wyrm | 317
+A buried king raised to lead the dead. He remembers how to fight a battle, but little else, and there is always a master who called him back. Some were buried with their wyrms and still ride them.
+
+% unit undead | Cursed Pharaoh | Cursed Pharaoh; Cursed Pharaohs | 317
+Rulers of the old southern lands, held together by will and anger. They take revenge on anyone who enters their realm.
