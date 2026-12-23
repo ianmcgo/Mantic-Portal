@@ -131,7 +131,18 @@ function pcDiceAssets() {
 }
 
 const pcVgF = k => /^vg[RWB]$/.test(k) ? VG_PF[k[2]] : /^aw[RWBKY]$/.test(k) ? AW_PF[k[2]] : null;
-const pcCube = k => k === "d6" || k === "hfc" || !!pcVgF(k);
+const pcCube = k => k === "d6" || k === "hfc" || k === "dzp" || !!pcVgF(k) || k === "ssA" || k === "ssD";
+const PC_DZC = ["+1 Model", "Dice", "Move", "Shoot", "Fight", "Splat"];
+const pcDzImg = i => DZ_DICE.faces[i].img;
+function pcDzPaint(x, i, ink) {
+  const m = dzImg(pcDzImg(i)).im, t = document.createElement("canvas");
+  t.width = t.height = 256;
+  const c = t.getContext("2d");
+  c.fillStyle = ink; c.fillRect(0, 0, 256, 256);
+  c.globalCompositeOperation = "destination-in";
+  c.drawImage(m, 36, 36, 184, 184);
+  x.drawImage(t, 0, 0);
+}
 const PC_HFC = ["M", "D", "A", "S", "F", "O"];
 const PC_HFS = {
   M: ["M4 17 7 16C9 9 17 5 26 6 34 7 40 14 46 18V20H30L28 25 32 30 38 32 37 40 32 43C27 36 20 34 14 33V30L6 29 7 23 3 22Z", "M37 20C39 24 39 28 37 32"],
@@ -158,11 +169,13 @@ function pcDieMats(kind, col) {
   R3.mats.pc = R3.mats.pc || {};
   if (R3.mats.pc[k]) return R3.mats.pc[k];
   const std = tx => new THREE.MeshStandardMaterial({map: tx, roughness: 0.3, metalness: 0.08});
-  const vals = kind === "d10" ? PC_D10V : kind === "hfc" ? PC_HFC : pcVgF(kind) || [1, 2, 3, 4, 5, 6];
+  const vals = kind === "d10" ? PC_D10V : kind === "hfc" ? PC_HFC : kind === "dzp" ? PC_DZC : pcVgF(kind) || (SS_COL[kind] ? [0, 1, 2, 3, 4, 5] : [1, 2, 3, 4, 5, 6]);
   const cy = kind === "d10" ? 112 : 132, fs = kind === "d10" ? 72 : 120;
-  R3.mats.pc[k] = vals.map(v => std(faceCanvas(col[0], col[1], x => {
+  R3.mats.pc[k] = vals.map((v, i) => std(faceCanvas(col[0], col[1], x => {
     pcDieShade(x);
     if (kind === "hfc") { pcHfPaint(x, v, col[1]); return; }
+    if (kind === "dzp") { pcDzPaint(x, i, col[1]); return; }
+    if (SS_COL[kind]) { ssFacePath(x, kind, SS_FACES[v]); return; }
     if (kind[0] === "a") { awPaintF(x, kind[2], v, col[1]); return; }
     if (pcVgF(kind)) { vgPaintP(x, v, col[1]); return; }
     x.font = `bold ${fs}px Barlow Condensed, Arial Narrow, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
@@ -200,6 +213,13 @@ function pcRoundBox() {
 }
 
 const PC_FLOOR = {
+  dz: {bg: 0x15120f, paint: (x, N, R) => {
+    x.fillStyle = "#54504a"; x.fillRect(0, 0, N, N);
+    for (let i = 0; i < 30000; i++) { x.fillStyle = `rgba(${R() < .5 ? "18,17,16" : "176,168,152"},${.05 + R() * .13})`; x.fillRect(R() * N, R() * N, 1 + R() * 3, 1 + R() * 3); }
+    for (let i = 0; i < 26; i++) { const a = R() * N, b = R() * N, q = 40 + R() * 130, g = x.createRadialGradient(a, b, 0, a, b, q); g.addColorStop(0, "rgba(16,13,11,.5)"); g.addColorStop(1, "rgba(16,13,11,0)"); x.fillStyle = g; x.fillRect(a - q, b - q, q * 2, q * 2); }
+    const s = N / 4; x.strokeStyle = "rgba(0,0,0,.6)"; x.lineWidth = 5; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(i * s, 0); x.lineTo(i * s, N); x.moveTo(0, i * s); x.lineTo(N, i * s); x.stroke(); }
+    x.strokeStyle = "rgba(10,9,8,.55)"; for (let i = 0; i < 16; i++) { let a = R() * N, b = R() * N, d = R() * 6.3; x.lineWidth = 1 + R() * 2.2; x.beginPath(); x.moveTo(a, b); for (let k = 0; k < 14; k++) { d += R() * 1.2 - .6; a += Math.cos(d) * 18; b += Math.sin(d) * 18; x.lineTo(a, b); } x.stroke(); }
+  }},
   ar: {bg: 0x1a120b, paint: (x, N, R) => {
     const n = 8, h = N / n;
     for (let i = 0; i < n; i++) {
@@ -239,6 +259,7 @@ const PC_FLOOR = {
     }
     for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(${R() < .6 ? "12,9,6" : "200,180,140"},${.05 + R() * .16})`; x.fillRect(R() * N, R() * N, 1 + R() * 2, 1 + R() * 2); }
   }},
+  ss: {bg: 0x070b12, paint: (x, N, R) => PC_FLOOR.hf.paint(x, N, R)},
   aw: {bg: 0x101010, paint: (x, N, R) => {
     x.fillStyle = "#3b3c3d"; x.fillRect(0, 0, N, N);
     for (let i = 0; i < 26000; i++) { const v = R() < .5 ? 20 : 120 + R() * 60; x.fillStyle = `rgba(${v},${v},${v},${.08 + R() * .2})`; x.fillRect(R() * N, R() * N, 1 + R() * 2.4, 1 + R() * 2.4); }
@@ -311,7 +332,7 @@ function pcLab(t) { return esc(t).replace(/(\d+\+|a natural 8)(?! needed\)| dama
 
 function pcMini(d) {
   const c = d.col || (d.kind === "cmd" ? DIE_COL[d.color] : PC_DCOL.W);
-  return `<b class="r3h-d ${d.kind}${d.hit ? " ok" : d.dim ? " no" : ""}" style="--b:${c[0]};--f:${c[1]}">${d.kind === "hfc" ? pcHfSym(PC_HFC[d.face]) : d.kind[0] === "a" ? awFaceSvg(d.kind[2], AW_PF[d.kind[2]][d.face]) : pcVgF(d.kind) ? vgSwords(d.v) : esc(String(d.v == null ? "" : d.v))}</b>`;
+  return `<b class="r3h-d ${d.kind}${d.hit ? " ok" : d.dim ? " no" : ""}" style="--b:${c[0]};--f:${c[1]}">${d.kind === "hfc" ? pcHfSym(PC_HFC[d.face]) : d.kind === "dzp" ? `<i class="zp-mi zp-m${d.face}"></i>` : d.kind[0] === "a" ? awFaceSvg(d.kind[2], AW_PF[d.kind[2]][d.face]) : SS_COL[d.kind] ? ssSym(d.kind, d.v) : pcVgF(d.kind) ? vgSwords(d.v) : esc(String(d.v == null ? "" : d.v))}</b>`;
 }
 
 function pcHud() {
@@ -570,7 +591,7 @@ window.addEventListener("keydown", ev => {
 }, true);
 
 const PC_FOLD = {h: ""}, PC_SLIDE = {h: "", no: ""}, PC_STRIP = 112;
-const PC_SOLID = ".sk-u,.kp-u,.ap-ship,.ap-kraken,.fp-u,.vp-u,.pc-lb", PC_SOFT = ".fp-rch,.vp-tgt,.kp-tgt,.ap-rose,.sk-note,.sk-objp";
+const PC_SOLID = ".sk-u,.kp-u,.ap-ship,.ap-kraken,.fp-u,.zp-u,.vp-u,.pc-lb", PC_SOFT = ".fp-rch,.zp-rch,.vp-tgt,.kp-tgt,.ap-rose,.sk-note,.sk-objp";
 function pcShort() { return innerHeight <= 520; }
 function pcRoom(W, mapW) { const r = W - mapW; return pcShort() && r - 140 >= 190 ? r - 140 : r; }
 function pcGap(svg, board) { const m = svg.getScreenCTM(), v = svg.viewBox.baseVal; return m ? board.clientWidth - (m.a * (v.x + v.width) + m.e - board.getBoundingClientRect().left) : 0; }

@@ -30,10 +30,13 @@ def embed_maps(rules):
                 sec['h'] = '<figure class="dzmap"><img src="' + uri + '" alt="Battlefield map for ' + sec['t'].replace('"', '') + '"></figure>' + sec['h']
                 del sec['img']
     return rules
-dz_rules = embed_maps(json.load(open(os.path.join(base_dir, 'deadzone_rules.json'))))
+from dz2_rules import add as dz2_add
+dz_rules = dz2_add(embed_maps(json.load(open(os.path.join(base_dir, 'deadzone_rules.json')))))
 html = html.replace('__DZRULES__', json.dumps(dz_rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
-ff_rules = embed_maps(json.load(open(os.path.join(base_dir, 'firefight_rules.json'), encoding='utf-8')))
 ff_units = json.load(open(os.path.join(base_dir, 'ff_units.json'), encoding='utf-8'))
+from ff_rules import ff_rules as ff_rules_all, ff_ref
+ff_rules = ff_rules_all(embed_maps(json.load(open(os.path.join(base_dir, 'firefight_rules.json'), encoding='utf-8'))), ff_units)
+html = html.replace('__FFREF__', json.dumps(ff_ref(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 ff_imgs = json.load(open(os.path.join(base_dir, 'ff_images.json'), encoding='utf-8'))
 for fid, units in ff_units.items():
     for u in units:
@@ -119,6 +122,9 @@ html = html.replace('__HF_MAP_CSS__', open(os.path.join(base_dir, 'hf_map.css'),
 hf_stats = json.dumps(json.load(open(os.path.join(base_dir, 'hf_stats.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':'))
 html = html.replace('__HF_DICE_CSS__', open(os.path.join(base_dir, 'hf_dice.css'), encoding='utf-8').read()).replace('__HF_DICE_JS__', open(os.path.join(base_dir, 'hf_dice.js'), encoding='utf-8').read())
 html = html.replace('__HF_PLAY_CSS__', open(os.path.join(base_dir, 'hf_play.css'), encoding='utf-8').read()).replace('__HF_PLAY_JS__', open(os.path.join(base_dir, 'hf_play.js'), encoding='utf-8').read().replace('__HFSTATS__', hf_stats))
+from dz2_data import dz2_data
+dz_play_js = open(os.path.join(base_dir, 'dz_play.js'), encoding='utf-8').read().replace('__DZ2__', json.dumps(dz2_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+html = html.replace('__DZ_PLAY_CSS__', open(os.path.join(base_dir, 'dz_play.css'), encoding='utf-8').read()).replace('__DZ_PLAY_JS__', dz_play_js)
 html = html.replace('__KH_CSS__', open(os.path.join(base_dir, 'kh_builder.css'), encoding='utf-8').read()).replace('__KH_DICE_JS__', open(os.path.join(base_dir, 'kh_dice.js'), encoding='utf-8').read()).replace('__KH_JS__', open(os.path.join(base_dir, 'kh_builder.js'), encoding='utf-8').read())
 html = html.replace('__KHDATA__', json.dumps({**app_data(), 'pics': json.load(open(os.path.join(base_dir, 'kh_images.json'), encoding='utf-8'))}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from kow_rules import kow_rules, SR as K4_SR, FORTS as K4_FORTS, BASES as K4_BASES, HEIGHTS as K4_HEIGHTS
@@ -141,7 +147,16 @@ html = html.replace('__VG_CSS__', open(os.path.join(base_dir, 'vg_builder.css'),
 html = html.replace('__VG_PLAY_CSS__', open(os.path.join(base_dir, 'vg_play.css'), encoding='utf-8').read()).replace('__VG_PLAY_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('vg_play.js', 'vg_play_rules.js', 'vg_play_ab.js', 'vg_play_run.js', 'vg_play_ai.js', 'vg_play_ui.js')))
 html = html.replace('__VG_DICE_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('vg_core.js', 'vg_dice.js')))
 html = html.replace('__VGDATA__', json.dumps(vg_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+from ss_data import ss_data, ss_rules
+html = html.replace('__SS_CSS__', open(os.path.join(base_dir, 'ss_builder.css'), encoding='utf-8').read()).replace('__SS_JS__', open(os.path.join(base_dir, 'ss_builder.js'), encoding='utf-8').read())
+html = html.replace('__SS_DICE_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('ss_core.js', 'ss_dice.js')))
+html = html.replace('__SSDATA__', json.dumps(ss_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+html = html.replace('__SSRULES__', json.dumps(ss_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__VGRULES__', json.dumps(vg_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+from db_data import db_data, db_rules
+html = html.replace('__DB_CSS__', open(os.path.join(base_dir, 'db_builder.css'), encoding='utf-8').read()).replace('__DB_JS__', open(os.path.join(base_dir, 'db_builder.js'), encoding='utf-8').read())
+html = html.replace('__DBDATA__', json.dumps(db_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+html = html.replace('__DBRULES__', json.dumps(db_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from aow_data import aow_data, aow_rules
 aw_src = lambda *fs: ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in fs)
 html = html.replace('__AW_CSS__', aw_src('aw_builder.css')).replace('__AW_JS__', aw_src('aw_builder.js'))

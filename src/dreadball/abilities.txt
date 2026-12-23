@@ -1,0 +1,76 @@
+A Safe Pair of Hands|+1 to Catch tests.
+Acrobatic|When this Player doubles a Dodge, they may make a free Run instead of the usual one-hex step.
+Adaptable|May use any Action card whatever role is printed on it, and gains that role's bonus while doing so.
+Advanced Analysis|The coach may spend an Action on this Player to draw a DreadBall card, even past the limit for the Rush, or to use any Coaching Assistant ability.
+Alert|When an opponent moves into an adjacent hex, this Player may turn to face them at once, before the rest of that Action.
+Backflip|Stand Up tests succeed without a roll and count as doubled.
+Backstab|+1 when Slamming a target that is not threatening this Player.
+Barricades|+1 to Armour Checks when attacked from the front arc.
+Boost|+1 to Dash tests.
+Brush Aside|May try to push through an opponent while moving, with a Strength (123) test: -1 against a Guard, -1 for each other opponent threatening. Pass: push the opponent aside and carry on. Doubled: the opponent must also pass an Agility test or fall. Fail: the opponent turns to face you and the Action ends.
+Can't Catch Me Now|If this Player doubles a Dodge against a Steal, they may take a free Run or Throw after the one-hex step.
+Can't Feel a Thing|+1 to Armour Checks.
+Clearing Pass|In place of a Punt, may Throw to a teammate at -1.
+Comin' Through|+1 to Brush Aside tests.
+Deadeye|+1 to every Throw test.
+Defender|An opponent making a Strike from the same Strike Zone, in this Player's front arc, counts as threatened by them even when they are not adjacent.
+Dirty Tricks|The coach may spend an Action on this Player to draw two event cards and play one of them. If event cards are not in use, this Player may commit one Foul each Rush that the Ref cannot spot.
+Driller|Opponents take -1 on the Armour Check after being Slammed by this Player.
+Duck and Weave|+1 to Dodge tests.
+Extended Interference|May Run Interference with any blue Action card, whatever role or Action is printed on it, and may Dash while doing it.
+Fan Favourite|The first time each Rush that this Player doubles a test, make one extra Fan Check.
+Feint|An Action against an adjacent opponent in the front arc: Speed (X), +2 for Judwan, +1 if you began the Action adjacent, -1 for each other opponent threatening. Win: move the loser one hex, facing any way. Doubled: put them prone as well, and take a free Run if you have not Run already.
+Fragile|-1 to Armour Checks.
+Gotcha|Counts as two threatening Players on its own, so it gives the full -2. If it also Restrains, the modifier is -3.
+Grapple|In place of a normal Slam, may wrestle the target. It is rolled as a Slam, but the winner swings the loser round to one side instead of driving them back.
+Grenadier|Once per match, throw a grenade as a DodgeBall Foul. If it hits, the target and everyone adjacent fall prone and take 2 damage. If it misses, scatter it and it goes off where it stops.
+Grizzled|Opponents take -1 when they Slam this Player.
+Harmonics|In its own Actions this Player adds one die for each friend with Harmonics within 3 hexes, up to three dice.
+Honourable|Will never commit a Foul.
+Illegal|Carries a hidden weapon. It gives +1 to a Slam, but using it is a Foul. A Jack or Striker may also Shoot: a throw at an opponent, without the ball, treated like DodgeBall with +1. One token per Rush per team may be spent on Shooting.
+It Wasn't Me|While at least four of these Players are on the pitch, the team gets +1 to Distract tests and chooses which of the distracting Players is sent off for a spotted Foul. The Ref makes only one test per Rush for Sneaking.
+Jump|An alternative to an Evade during a Run or Sprint: leap over one adjacent Player and land two hexes on. It is an Agility (123) test, and it can be Restrained.
+Keeper|Never Throws, Catches or Picks Up the ball, but may Punt it. Opponents take -1 on Strikes made in this Player's front arc from the Strike Zone it stands in. Taking up the Keeper role costs 1 Move and gives 1 better Armour.
+Klutz|Every 1 this Player rolls in a test cancels one success.
+Launcher|In place of a Punt, may throw the ball at an opponent as a DodgeBall with +1.
+Linked|When you play an Action card on this Player in your own Rush, another Linked Player may first make a free Run.
+Lucky|Once per Rush, re-roll one die of this Player's test.
+Martial Artist|Slams and Steals from the rear arc are made at -1. If this Player doubles an Evade, one opponent they are leaving falls prone.
+Mighty|+1 to Slams and Armour Checks against anyone who is not a Giant.
+Mind Control|An Action in place of moving: Skill (X) against any opponent on the pitch, who resists with Skill (-2 within 3 hexes, -1 at 4 to 6). Win: take one Action with that opponent, though never a Strike in their own zone.
+Nemesis|While 'Lucky' Logan is on the pitch, this Player must spend at least one token each Rush going after him. After taking Logan off the pitch he has Lucky until Logan returns.
+Pacifist|Never Slams, Restrains or throws a DodgeBall, whatever another rule allows.
+Peer Pressure|+1 on Throw, Slam and Steal tests for every other Hobgoblin threatening the target. If the test scores no success at all, this Player falls prone and a friend may take a free Action.
+Phaser|Unless carrying the ball, may turn insubstantial for a Run, Sprint or Stand Up. It then ignores threat hexes, never Evades and passes through Players, turning each opponent it crosses to face any way. Ending on a Player counts as a Slam from the rear, and the Phaser then goes to the Subs' Bench. Everyone in a Slam with a solid Phaser takes -1 Strength.
+Pile-Driver|After winning a Slam, may put the loser prone where they stand instead of pushing them. Doubled: they also make an Armour Check at -1.
+Portal|An Action that places a portal counter in an adjacent empty hex, never in a Strike Zone, an Entry Area or on the centreline. At most three may be out. Anyone who enters one tests on 4+ (1), with +2 for Koris. Pass: the opponent picks which portal they leave by. Doubled: you pick, and take a free Action. Fail: lost for the rest of the match.
+Portal Master|As Portal, but may place up to two portals in one Action, each up to 3 hexes away.
+Power of Crystallis|Gives two Harmonics dice instead of one to a Crystallan within 3 hexes, and raises the limit to four.
+Pummel|If the Slam does not knock the target down and it is still in this Player's threat hexes, make one more free Slam against it.
+Pursuit of Justice|If the Ref fails to send off an opponent who fouled within 5 hexes, this Player makes a free Slam on them.
+Push|Pick a Player or loose ball in the front arc, up to 9 hexes away, and make a Skill (123) test, -1 for each opponent threatening. Pass: move it one hex and face it any way. Doubled: two hexes and a Fan Check. Tripled: the target also falls prone. Fail: the opposing coach moves this Player one hex. It can be used as Run Interference.
+Quick Recovery|Injuries always put this Player in section 1 of the Sin Bin, unless they are out of the game altogether.
+Ram|May push the target one hex and follow before the Slam is rolled, so a target can be driven back twice.
+Reach|May Slam, Steal or Pick Up from two hexes away when the path is clear. The target may only Dodge, unless it also has Reach.
+Resources|The team has one extra DreadBall Card on its roster for the match.
+Rolling|May Sprint three times its Move instead of twice, but with only one turn.
+Runaround|Two different Players with this ability may each Run for a single Action Token.
+Shell|+1 to Armour Checks when hit from the rear arc.
+Shock Collar|A Coaching Assistant may set the collar off in your Rush, even on a prone Player. Roll on 5+ for the wearer (+2) and for every adjacent Player: pass and they fall prone, doubled and they also make an Armour Check.
+Shove|+2 to Slams, but the Slam can only push. It cannot knock down or hurt.
+Show Off|-1 to Strikes. When one succeeds, make an extra Fan Check.
+Slaughter|After injuring someone with Illegal, may at once make a second Illegal Slam or Shoot. The Ref makes only one test for both.
+Slice and Dice|Opponents take -1 to the Armour Check after a Slam by this Player.
+Snacker|On doubling a Slam, may swallow the target. It leaves the pitch, and this Player acts as a Keeper with a slower, tougher set of stats while it is inside.
+Steady|Is never knocked prone by a Slam. It can still be pushed or hurt, and can still fall in its own Dash or Evade.
+Stench|Adjacent opponents take -1 on every test. Two stenches are no worse than one.
+Strong Tail|Slams and Steals from the rear arc are made at -1. If this Player triples an Evade, one opponent they are leaving falls prone.
+Stubborn|Ignores one threatening opponent in every Slam it takes part in.
+Take a Dive|While moving through an opponent's threat hex, may fall prone and end the Action. The coach then calls a Foul on an opponent who was threatening the diver, and the Ref must decide.
+Teleport|In place of a Run, move up to 4 hexes straight to a free hex with no Dash, even when prone. When Slammed from the rear or hit by the ball, may teleport to get clear, but the opponent picks the hex.
+Threatening|Always counts as threatening when a modifier for that exists, even where the target of an Action would not.
+Toxic|Opponents take 1 extra damage when this Player injures them.
+Toxic Immunity|Ignores Toxic and Stench.
+Transform|As an Action, change role with a test on 4+. A Jack becomes a Guard or a Striker, and either of those becomes a Jack. Doubled: take a free Action.
+Uncontrolled|If an opponent is in its threat hexes when its Action begins, it must Slam them, even if they are prone, with +1. It always adds its die to Distract tests when in range.
+Won't Stay Down|+1 to Stand Up tests.

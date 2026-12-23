@@ -575,7 +575,7 @@ function* awpFight(f) {
   for (const s of [g.ini, 1 - g.ini]) for (const u of P.flat().filter(q => q.side === s && !q.prone && !q.fired && !q.dead)) {
     const q = awpGun(u), E = (P[0][0] === u ? P[1] : P[0]).filter(v => !v.dead);
     if (!q || u.out || u.panic || !E.length) continue;
-    const c = yield {k: "ask", side: s, q: `${u.lb} may fire the ${q.n} first. It makes MAYHEM, and then ${u.lb} can only defend.`, hl: E.map(v => v.id), opts: E.map(v => ({t: `🎯 ${v.lb}, ${Math.round(awpOdds(u.S + q.s, awpDef(v), 0).hit * 100)}%`, v: v.id})).concat([{t: "Do not shoot", v: 0, cls: "primary"}]), ai: () => awpAIGun(u, E)};
+    const c = yield {k: "ask", side: s, q: `${u.lb}: fire first? MAYHEM, then only defends`, hl: E.map(v => v.id), opts: E.map(v => ({t: `🎯 ${v.lb}, ${Math.round(awpOdds(u.S + q.s, awpDef(v), 0).hit * 100)}%`, v: v.id})).concat([{t: "No", v: 0, cls: "primary"}]), ai: () => awpAIGun(u, E)};
     if (!c) continue;
     u.fired = 1;
     yield* awpFire(u, awpU(c), {mel: 1});

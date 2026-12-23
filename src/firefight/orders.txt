@@ -1,0 +1,31 @@
+@enforcers||
+Coordinated Fire|1||All Genling weapons in the unit gain Marksman and 1 more AP in a Shoot action.
+Firestorm|1||The unit's weapons gain Weight of Fire (2) and Vicious (Shoot) in a Shoot action. **Boosted (+1):** ranged weapons also gain 1 more AP.
+Go, Go, Go|2||As a long action, the unit can Advance, Shoot and Advance again, in that order.
+@marauders||
+Gora Endures|1||The unit gains Weight of Fire (1) and Vicious (Shoot) in Shoot actions. Its rifles, sniper rifles and shotguns also gain AP1.
+No Questions Asked|1||For Commandos, Brawlers, Skyscrapers, Ripper Maulers or Gruntbots. The unit Sprints 3" farther and has 1 more AP in Assault. **Boosted (+1):** it gains another 1 AP and Vicious (Assault).
+Every Penny Counts|1||After a Blaze Away, the unit can Blaze Away again at once. It can pick the same target, or another in range and sight within 9" of the first.
+@asterians|B|
+Energise|2|B|The unit gets back all the shields it has lost.
+Noh Charger|1|B|Noh Rifles and Twin Noh Rifles gain either 1 extra die or AP1 in a Shoot action. **Boosted (+1):** they gain both.
+Reposition|1|B|A Construct or Walker unit gains Teleport until the end of the Round.
+@forge-fathers|B|
+For the Forge Star|1|B|The unit gains Weight of Fire (2) and Marksman.
+'Tis But a Scratch|1|B|The unit can Hit the Dirt as a free action and gains Resilient (1) until the end of the Round. **Boosted (+1):** it also gains Regeneration (6+) until the end of the Round.
+Hammer Time|1|B|The unit gains Frenzy (2) and 1 more AP in Assault.
+@gcps|B|
+Focus Fire|1|B|The unit gains Weight of Fire (2) and Marksman.
+Fire and Manoeuvre|1|B|As a long action, the unit can Advance, Blaze Away and Hit the Dirt. **Boosted (+1):** the Blaze Away hits on 6+.
+Covering Fire|1|B|When the unit Blazes Away, another friendly unit within 6" that is not Pinned can Advance at once. It cannot Assault, and this does not use its activation.
+@plague|B|
+Infection|2|B|A Troop or Specialist unit gets back D4 Health Points. It cannot grow past its starting size.
+Transfixed by Fear|2|B|When the unit Charges, its target is Pinned.
+Thirst for Blood|1|B|After winning an Assault, the unit can use its 3" move to reach another enemy and fight again at once, with no modifiers. **Boosted (+1):** the second fight counts as a Hindered Charge.
+@veer-myn|B|
+Teeth and Claws|1|B|The unit gains Frenzy (2) and Vicious (Assault).
+Protect the Nest|1|B|The unit can Charge as a short action, but cannot also Advance. **Boosted (+1):** the Charge is never Hindered.
+Burrowing Attack|1|B|A Hindered Charge counts as a normal Charge.
+@mazon-labs|N|
+@nameless|N|
+@nightstalkers|N|

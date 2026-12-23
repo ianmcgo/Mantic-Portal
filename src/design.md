@@ -7,7 +7,7 @@
 
 ## Deadzone optional missions
 
-- Chapter "Optional Missions (classic)" sits right after Scenarios in src/deadzone_rules.json. Source: Ian's upload Deadzone-Rulebook-15-06-edited-edited.pdf, pages 40-43 of an older Deadzone edition (d8 mission roll, 12 VP target). Page refs (p.40-43) are that book's pages, not the 3rd edition book.
+- Chapter "Missions" (called "Optional Missions (classic)" before v1.192) comes from the second edition book, pages 40-43 (d8 mission roll, 12 VP target). It is stored in src/deadzone_rules.json and moved to the version 2 chapters by src/dz2_rules.py.
 - Content: About, Selecting a mission, Search and Destroy, Classic Scour, Classic Breakthrough, Alternative missions, Larger Games, New Recon Effects, Secret Missions plus one table per mission (level 2), Keeping missions secret. Rules text follows the printed wording; flavour is lightly trimmed.
 - Sections carry "o": 1. secHead() shows an OPTIONAL badge (.o-badge) for them. Two source errors were resolved by Ian's request ("use logic") and marked in a p.srcnote "Corrected" box:
   - Larger Games: the printed table lists mission names instead of VP targets; replaced with 12 VP per 100 points (150=18, 200=24, 250=30, 300=36). Reason: keeps the stated 12 VP at 100 points ratio. A guess, not from the book.
@@ -1341,6 +1341,51 @@ Phase 3a, five Seas Aflame scenarios (v1.179). Code in src/armada_seas.js (prefi
 - Wiki choices: `Nexus Psi` is now the planet page and the outbreak keeps its own page. Gail and Gayle Simmonds, and Rieker and Reiker City, are the same; both spellings link. The mercenary The Survivor is taken to be Slobodan Chovyek. Bursters are Stage 2B in this book, but the Warpath Sourcebook lists the two apart, so both pages stay.
 - Rules from Nexus Psi (zombie rules, elite lists, campaigns, exploration table) belong to the Deadzone Play AI work, not to these files.
 
+## DreadBall (v1.189 on)
+Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook plus the Update of 26 September 2021. Everything is typed by hand into `src/dreadball/*.txt` and turned into data by `src/db_data.py`, which stops the build when an ability has no text, a Player has no picture or an advancement table is not six rows.
+- `teams.txt`: `# id|name|race|color|race wiki slug`, `L|` lore summary, `Y|` play style, `P|key|role|name|Move|five stats|cost|recommended|abilities`, `X|cards|dice|assistants|cheerleaders`, `V|role|six results`, `T|team rule`, `B|parts id` for the two build-your-own teams (Kovoss Kryptics, Ro-Tek Brutes, parts in `parts.txt`).
+- `people.txt`: `C` captains and `M` MVPs, page number, one or two lines of lore, other forms after the last bar.
+- `abilities.txt`: short summaries. Update wording wins over the rulebook. `rules.txt`: same markup as Vanguard, plus `PITCH` (own SVG diagram from `cells()`) and `ABILITIES`.
+- Check on the data: every recommended team adds up to 970 to 1000 mc, which is where the 1000 mc budget comes from (guess, the free book names no budget).
+- Pictures: `src/db_img.py book.pdf martian.pdf` cuts the miniatures (image and mask pairs) out of the PDFs into images/dreadball. It takes about 4 minutes. FIGS lists the picture order per page and role.
+- Wiki link of a team: its own page when the wiki has one, else the race page.
+- Left out on purpose: the text of the 280 captain cards (the app says a captain brings a deck), and the parts missing from the free documents: league rules, event cards, Coaching Assistant abilities, Punt test, main deck list.
+- Guesses: Entry Area is the Entry Hex plus its neighbours, one Captain per team and only of the same team, transfers use the 14 Player limit only, examples of the Kryptics and Brutes fill their "team from the examples".
+- `dice: false` in GAMES hides the dice button.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Star Saga (v1.187 on)
+
+- Ian asked 23 Dec 2026: Star Saga section with the usual UI, rules, rosters from the book's pictures, lore and pictures in the Warpath Wiki, and a Play AI. Game id `ss`, hash `#starsaga`, wiki is the Warpath Wiki.
+- Files: `starsaga/rules.txt` (10 chapters; `# chapter`, `## section|page`, `!picture|caption`, `|table|`, `> ` notice, SKILLS/GEAR/NEXUS placeholders), `starsaga/units.json` (units, skills, gear, nexus cards), `ss_data.py` (loader, stops the build on a missing picture, drops wiki links to pages that do not exist), `ss_images.py <pdf>` (cuts every picture from the rulebook PDF, about 2 minutes), `ss_core.js` (dice faces, blocking), `ss_builder.js/.css`, `ss_dice.js`.
+- Unit fields: `s` Move, Shoot, Assault, Defence and Tech (mercenaries) or Health (minions); `h` health track as [shield, green, red]; `c` credits or reinforcement cost; `g`/`k` on a list entry are bought gear and skills.
+- Dice kinds `ssA` (red attack) and `ssD` (blue defence) live in play_core.js next to `hfc`. A die's `face` is 0 to 5, `SS_FACES` gives its value.
+- `vg_data.block` takes the figure function as a second argument so both games share the rules format.
+- Source: core rulebook only. The Mission Book, most Nexus, skill and equipment cards, the Marine card and the plague creature's boss card are not in it.
+- From Mantic's free Kickstarter alpha rules, marked where used: dice faces (1 blank, 2 small, 2 big, 1 critical) and the Corporation Marine's profile (5, 2, 2, 2, Health 2, cost 3).
+- Read from small card pictures, so could be off: Dr Koyner's Move 5, and which of the 4, 6 and 8 credit costs belongs to Adrenaline Shot, Diffraction Field and Night Visor. Short range is taken as 4 3/4 squares, from the ruler picture.
+- Skills are priced at the printed cost (a new team). The campaign prices (double or triple) are explained, not calculated.
+
 ## The Walking Dead: All Out War (v1.186 on)
 
 - Sources, both uploaded by Ian on 23 Dec 2026: Quick Start Guide PDF and Blank Character Cards PDF. No rules version is printed in either, so `ver` is empty and `verNote` says so. No full rulebook yet.
@@ -1371,4 +1416,57 @@ Readings and guesses, to check against the full rulebook:
 - A counter in a car is searched by touching the car.
 - Left out: barrier defence bonus, climbing, Bandages, Amputate, Dual Wield, Reliable. Rule text on the player's own Survivors is shown but has no effect.
 
-Tests (Chromium): 60 AI against AI games per pairing, all finished with no overlaps. Rick and Carl against Derek's group on Normal 21 to 31 with 8 draws; Normal Scavengers lost 6 to 49 against the larger Whole Crew on Hard, but that is mostly group size (the same Hard group beat Easy 42 to 12), so the skill levels have not been compared like for like. Solo: a simple script that runs for the counters wins 131 of 200. Random click bot: 0 errors, 0 stuck, desktop and phone landscape.
+Tests (Chromium): 60 AI against AI games per pairing, all finished with no overlaps. Rick and Carl against Derek's group on Normal 21 to 31 with 8 draws; Mirror match with Derek's group on both sides: Hard beat Normal 30 to 24 with 6 draws, Normal beat Easy 37 to 14 with 9 draws. Solo: a simple script that runs for the counters wins 131 of 200. Random click bot: 0 errors, 0 stuck, desktop and phone landscape.
+
+### Star Saga lore in the Warpath Wiki (v1.188)
+
+- Text and picture list: `starsaga/wiki.txt`. `% new | title | kind | aliases | sources | pictures` makes a page (marked `ss: 1`), `% add | slug | sources | pictures` adds a "## From Star Saga" part to an existing one. Pictures are `name~caption`: a plain name is `images/starsaga/rules/`, `=name` is `images/starsaga/`. Source letters are in `wiki_starsaga.py`.
+- Order: `wiki_images.py` first (it rewrites wiki_images.json), then `wiki_starsaga.py`, `ref_links.py`, `build.py`. `wiki_starsaga.py` can be rerun.
+- The rulebook has hardly any story text, so the story and the biographies come from Mantic's own articles and from the mission texts in its free alpha rules.
+- Guesses: X-02-A is a Chovar (shape, psychic powers, and p. 27 names the Chovar as a Large creature). The unnamed plague boss is the Aberration (same miniature as in Deadzone). The rulebook spells Koyner's name Lukas, the article Lucas; Lukas is used.
+- The Books page named the core box "The Eden Uprising". Mantic's articles call it The Eiras Contract, so that line was corrected.
+
+### DreadBall in the Warpath Wiki (v1.193)
+- `src/wiki_dreadball.py` writes the wiki part and can be rerun (it removes its own work first). Order: `wiki_images.py`, the other wiki scripts, `wiki_dreadball.py`, `ref_links.py`, `build.py`. When main's wiki JSON moved: take main's files and rerun it.
+- One page per team (`teams.txt`) and one per captain and MVP (`people.txt`) are generated. Hand-written pages are in `src/dreadball/wiki.txt`: `% new | title | kind | aliases | sources | pictures`, `% add | slug | sources | pictures`, `% set` replaces the whole text (used for the DreadBall page, whose old text was mostly empty headings). `@teams` and `@players` put the picture list there (`roster` with the heading `rosterT`).
+- Pages carry `db: 1`; player pages carry `dbp` (id in people.txt), which `db_data.py` uses for the wiki button in the builder. Players with a common word as name (PLAIN) have no aliases, so other pages do not link to them by accident.
+- Art: `src/db_wiki_img.py rulebook.pdf update.pdf hm1.pdf` writes `cover.webp` and `art-*.webp`.
+- `[[dreadball]]` in a text is the button to the DreadBall section.
+## Deadzone Play AI (v1.190 on)
+
+- Ian: Deadzone second edition rules plus errata until the third edition book is uploaded. Files: `src/dz_play.js`, `src/dz_play.css` (prefix `zp`, state `ZP`, match in `ZP.g`, storage `ewp_dz_play_v1` and `ewp_dz2_teams_v1`), look in `.sk.zp` of `src/play_theme.css`, unit data in `src/dz2_data.py`. Opened from `#btnSkirm` when the game is `dz`.
+- The screen, map drag and zoom, popups, side pictures and save code started as a copy of `src/hf_play.js` with `fp` renamed to `zp`. A fix to shared behaviour in one usually belongs in the other.
+- Data: `build.py` runs `dz2_data()` and puts the result in the script at `__DZ2__`: factions, units (stats, points, Buckets, weapons, keywords), items, Leader specials, Mercs and Nexus Psi. `PIC_ALIAS` and `PIC_URL` map second edition names to `images/units/`. No picture exists for Creeper, Rebel Sniper, Recon Drone and Sentry Gun, so they show initials.
+- The app's list builder and `dz_teams.json` are third edition. They are not used here, points and stats differ.
+- Engine: `zpMain` is a generator that can restart from the plain JSON in `ZP.g`, so save, reload and undo need no extra state. Random numbers come from `g.rs`.
+- Errata 1.2 was written for the third edition. Only entries that match a second edition rule are applied.
+- Judgement calls where the book is silent are in `ZP_NOTES`, shown to the player under Settings.
+- Command Dice use die kind `dzp` in `src/play_core.js`, painted from the `DZ_DICE` pictures.
+- AI: scores each action by expected result, Normal and Hard add a look-ahead. All levels make mistakes, `SK_DIF` sets how often. Longest thinking time measured: 0.6 s, 1.1 s with roaming zombies.
+- Balance, about 290 AI against AI games with the ready-made teams: Marauders 70% wins, Plague 66%, Enforcers 54%, Forge Fathers 48%, Asterians 44%, Rebs 39%, Veer-myn 19%. First player wins about half. Games last about 4 Rounds.
+- Headless runs: `ZP.auto`, `ZP.fast`, `ZP.nosave` and `zpPump(ms)`. Reset all three before a normal game.
+- Third edition swap: replace the factions, weapons and items in `dz2_data.py`, the numbers in `ZP_R`, missions in `ZP_SCN` / `ZP_MAP`, then the action functions whose rules changed. The screen reads names and stats from the data.
+
+### Version 2 and Nexus Psi in the rules reader (v1.192)
+
+- `src/dz2_rules.py` holds the text in short markdown (`# title | page`, `- ` lists, `|` tables, `!` notes, `[key]` maps) and `add()` puts the chapters around the ones of `deadzone_rules.json` at build time. Order: Version 2, Nexus Psi, Version 3.
+- Chapter field `e` is the edition. The reader shows it as a heading in the contents and the side list (`rdEd`), above the chapter title and in search results. Other games have no `e` and look as before.
+- Chapter titles are looked up by `data-openrules`, and the builder links to "scenarios" (version 3) and "missions" (version 2). Keep those titles.
+- Maps are inline SVG from `grid()`, read from the book's mission pictures.
+- The text is rewritten in short words, numbers kept. Guesses are marked in notes: 16 points in the mercenary fee table, the Plague objective timing in Message Received, and the Enforcers' campaign result line.
+- When third edition arrives: extend the Version 3 chapters in `deadzone_rules.json`, move them first in `add()`, and change `GAMES.dz` `ver` and `verNote`.
+
+## Firefight rules and rosters (v1.193)
+
+Sources Ian uploaded on 23 Dec 2026, by age: 2016 Warpath Firefight book (two PDFs, lore and pictures only) < beta 0.4 rules and list sheet (Oct 2021) < Firefight Free Rules (2022, finished second edition core) < the app's `ff_units.json` from the Mantic Companion. Units were not changed, because the uploaded lists are older.
+
+- Text: `src/firefight/rules.txt` (chapters), `extra.txt` (beta missions, more players, Command Protocols), `keywords.txt` (`Name|src|text`), `orders.txt` (`@faction`, then `Name|cost|src|text`), `command.txt` (`Name|src|text`). `src` is empty = free rules, B = beta 0.4, M = Mantic posts, G = guess, N = no text.
+- `src/ff_rules.py` turns them into reader chapters and the `__FFREF__` lookup used by tappable keywords and orders. When the official second edition book arrives, edit the text files and rebuild. No code change is needed.
+- Figures: `images/firefight/rules/`, cut from the Free Rules.
+- Builder checks: `ffSlots`, `ffCopies`, `ffIssues`, `ffAddBlock`. Copy limits are from a Mantic post: under 1,000 1, 1,000 2, 1,500 3, 2,000 4, then 1 more per 500. The 2,000 step is read from "one more per 500". One Troop may unlock both a Specialist and count toward Support (interpretation).
+- Vanguard blue Power Die is now 1,1,2,2,2,3. The same dice are Firefight's Command Dice and their faces are printed in the free rules and dice nets.
+
+Roster pictures, `src/ff_images.json`. Order of choice: the uploaded books, Mantic's Firefight store photos, Mantic's Epic Warpath photos of the same vehicle or troop (some are grey renders), a stand-in. Pack photos were cut to one model.
+- Stand-ins (same model or closest model, guesses): Matsuyamori = Toshiyori, Xyressa Dawnstrike = Kalyshi Deathstrike, Matsudan Assault Gravbike = Gravbike, Matsudan Combat/Fire/Support/Heavy Assault Teams = Deadzone Matsudan models, both Daidarabotchi mechs = the Epic Warpath Daidarabotchi, Black Talon Prime, Assault Enforcer Captain, Jetbike Lieutenant, Sniper Team, Thorgarim Huscarl, GCPS Forward Observer, Medic, Ranger Lieutenant and Tank Hunters, Engineer Heavy Weapons, all Black Wing units = the GCPS model, Raptor Warlord, Gooyangii Deadeye, Ravagers, Dread Fiend, Plague Wolverines, Blitzers, Barbtail, Despoiler and Propagator, Master Creeper, both Crones, both Volt units, Scurrier, Overcharger.
+- Nameless guesses from group photos: Psychotroid, Goliath, Gunslingers.
+- No picture found: Marionette Phantom, Osanshouo Predator, Silas Vance, Nyx Shadowclaw, Salvage Engineers, Cyborg Prime, Facility Purge Unit, Jetari Sentinels, Calamiton, Caratids, Culictocite, Void Talon, Portal of Despair, Void Lurker, Kraaw, Technorati Engineer, Thralls.

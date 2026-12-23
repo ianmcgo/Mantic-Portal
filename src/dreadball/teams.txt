@@ -1,0 +1,307 @@
+# trontek|Trontek 29ers|Human Corporation|#2f6fc4|corporation
+L|The house team of the Trontek corporation, whose sports channels first carried DreadBall to the wider galaxy and whose factories made nearly all of its armour for eighty years. Many star players still trust Trontek kit above any other.
+Y|The all-rounders. They can throw, pass and hit without being the best at any one job, which makes them a good first team.
+P|g|Guard||5|44444|100|2|
+P|j|Jack||5|44444|80|3|
+P|s|Striker||5|44445|95|3|
+X|3|1|0|0
+V|Guard|Agility or Speed;Strength or Skill;Stubborn;Can't Feel a Thing;Shove;Lucky
+V|Jack|Agility or Speed;Strength or Skill;Duck and Weave;Extended Interference;Jump;Lucky
+V|Striker|Agility or Speed;Skill;Feint;Quick Recovery;Boost;Lucky
+
+# smackers|Greenmoon Smackers|Marauders|#5a9b2f|marauders
+L|These Orcs and Goblins began as pirates near Lanthis IV. A stolen ship came with recordings of DreadBall, the crew took up the game out of boredom, and their raids on sports equipment brought them to Digby's attention and then to the big leagues.
+Y|A hitting team. Orc Guards clear the pitch while quick Goblin Jacks run in the points. There are no Strikers.
+P|g|Guard|Orc Guard|5|34454|125|3|
+P|j|Jack|Goblin Jack|5|53344|90|5|
+X|1|2|0|0
+V|Guard|Speed;Agility or Skill;Can't Feel a Thing;Pile-Driver;Brush Aside;Threatening
+V|Jack|Skill;Strength;Illegal;Take a Dive;Duck and Weave;Backstab
+
+# delvers|Midgard Delvers|Forge Fathers|#3b74c9|forge-fathers
+L|The Forge Fathers entered the leagues as part of a bargain over mining rights. Reserved as they are, several clans now follow the sport closely, and the Delvers' Forge Lord has rewarded their wins well.
+Y|Slow, strong and hard to hurt. They win by holding the middle and grinding forward.
+P|g|Guard||4|34543|130|3|
+P|j|Jack||4|34543|95|3|
+P|s|Striker||4|34544|100|2|
+X|1|1|0|0
+V|Guard|Agility or Skill;Stubborn;Pile-Driver;Quick Recovery;Can't Feel a Thing;Ram
+V|Jack|Agility or Skill;Stubborn;Grapple;Shove;Can't Feel a Thing;Duck and Weave
+V|Striker|Agility or Skill;Stubborn;Brush Aside;Quick Recovery;Lucky;Grizzled
+
+# stealers|Skittersneak Stealers|Veer-myn|#e07b2a|veer-myn
+L|The best known Veer-myn side, twice winners of the Thudweiser League and holders of more awards for fouling than anybody else. Poor depth perception makes them bad catchers, so they prefer to take the ball out of an opponent's hands.
+Y|A fast running game. Six quick Strikers steal the ball and sprint for the line.
+P|g|Guard||6|44354|125|2|
+P|s|Striker||6|43355|100|6|
+X|0|3|0|0
+V|Guard|Strength;Agility or Skill;Backstab;Strong Tail;Illegal;Stench
+V|Striker|Move;Skill;Take a Dive;Strong Tail;Duck and Weave;Feint
+
+# sirens|Void Sirens|Human Corporation|#d8338f|corporation
+L|A side in the interceptor style: lighter and faster than a normal Corporation team. The style was proved in 973 AE, when Sil Clapper's AlphaCom Interceptors beat the Trontek 29ers in the final of the Fargone Classic.
+Y|They break up the other team's plays. Every Jack can interfere with any Action card.
+P|g|Guard||5|44444|110|1|
+P|j|Jack||5|44444|95|4|Extended Interference
+P|s|Striker||5|44445|95|3|
+X|1|3|0|0
+V|Guard|Agility or Speed;Strength or Skill;Can't Feel a Thing;Grapple;Stubborn;Alert
+V|Jack|Agility or Speed;Strength or Skill;Lucky;Jump;Stubborn;Choose
+V|Striker|Agility or Speed;Skill;Duck and Weave;Feint;Stubborn;Boost
+
+# mystics|Pelgar Mystics|Judwan|#2f9c8a|judwan
+L|The Judwan are a peaceful people whose rich homeworld was taken from them by corporate industry. DreadBall gives the scattered survivors a purpose and pays toward their hope of going home to Pelgar. They play without ever striking an opponent, using the flowing non-contact forms of Mu'shen'wan.
+Y|Strikers only, and none of them will hurt anyone. They trick opponents out of the way and throw from range.
+P|s|Striker||5|44345|145|6|Pacifist;Feint
+X|1|1|0|0
+V|Striker|Agility;Skill;Take a Dive;Duck and Weave;Reach;Backflip
+
+# chargers|Chromium Chargers|Meta-bots|#e08a1e|
+L|Robots were kept out of the early sport, then let in under strict limits on armour and weapons. The Chargers slipped past those limits by changing shape in the middle of a match.
+Y|Every player starts as a fast Jack and can turn into a Guard or a Striker when needed.
+P|j|Jack||6|44444|145|6|Transform
+P|g|Guard|Guard form|5|35444|0|0|Transform
+P|s|Striker|Striker form|5|53445|0|0|Transform
+X|1|1|0|0
+V|Guard|Brush Aside;Pummel;Can't Feel a Thing;Stubborn;Threatening;Choose
+V|Jack|Agility or Speed;Strength or Skill;Linked;Grapple;Extended Interference;Choose
+V|Striker|Backflip;Duck and Weave;Alert;Quick Recovery;Feint;Choose
+
+# chiefs|Locust City Chiefs|Z'zor|#c8792a|zzor
+L|Crowds love the Z'zor and squirm at them in equal measure. They look like common insects grown to the size of a person, and their Guards are among the most dangerous in the game.
+Y|A tough team with a frightening Guard and fast, thick-skinned Jacks around it.
+P|g|Guard||5|34454|170|1|Can't Feel a Thing;Threatening
+P|j|Jack||5|44444|105|5|Boost;Can't Feel a Thing
+P|s|Striker||6|44455|90|2|Can't Feel a Thing
+X|1|1|0|0
+V|Guard|Agility;Speed or Skill;Linked;Toxic;Pummel;Mighty
+V|Jack|Agility or Speed;Strength or Skill;Linked;Extended Interference;Reach;Gotcha
+V|Striker|Agility or Speed;Skill;Linked;Feint;Reach;Alert
+
+# avalanchers|Ukomo Avalanchers|Teraton|#3d7f5a|teratons
+L|Teratons are respected thinkers all over corporate space, and the pitch is where they let their wild side out. Their short-range teleport, left over from an age when they were prey on Tortugoa, makes huge players appear where nobody expects them.
+Y|Big Guards and Jacks that blink across the pitch and hit from the side.
+P|g|Guard||5|35544|130|4|Shell;Teleport
+P|j|Jack||5|35544|100|4|Shell;Teleport
+X|0|0|1|0
+V|Guard|Agility;Speed or Skill;Pile-Driver;Ram;Can't Feel a Thing;Threatening
+V|Jack|Agility;Speed or Skill;Brush Aside;Shove;Can't Feel a Thing;Pummel
+
+# kolossals|Koeputki Kolossals|Zees|#2fa36b|zee
+L|Farbiketek scientists taught cloned apes to play while they were marooned on a moon. By the time rescue came, only two well-drilled teams of Zees were left among the bones. BioNod has been turning out clones for the leagues ever since.
+Y|Ten cheap, identical Jacks and a great deal of cheating. More of them may be on the pitch than the Ref can count.
+P|j|Jack||5|53454|85|10|It Wasn't Me;Runaround
+X|2|0|0|0
+V|Jack|Strength;Skill;Speed;Extended Interference;Illegal;Feint
+T|Monkey Business|The team cannot buy Coaching Dice. At the start of each of its Rushes, before any test to Spot a Sneak, it discards the Coaching Dice it holds and takes one for every Player it has on the pitch above six. Dice won from Fan Checks are kept only until the next such discard.
+
+# ancients|Kalimarin Ancients|Nameless|#6b3fa0|the-nameless
+L|Nobody is sure why the Nameless wish to play DreadBall, but many of them do. Specialists who can follow their clicks and shrieks act as agents and sign the contracts with sponsors.
+Y|Two kinds of Guard: hulking Feromites that stay on their feet, and Undulans whose long arms hold players in place.
+P|g|Guard|Feromite Guard|5|35454|150|2|Steady
+P|u|Guard|Undulan Guard|4|44454|135|2|Gotcha;Reach
+P|s|Striker||6|45445|95|4|
+X|0|1|0|0
+V|Feromite Guard|Speed;Agility or Skill;Can't Feel a Thing;Threatening;Pummel;Brush Aside
+V|Undulan Guard|Agility or Speed;Strength or Skill;Alert;Threatening;Grapple;Backstab
+V|Striker|Agility or Speed;Skill;Reach;Threatening;Stench;Boost
+
+# starhawks|Shan-Meeg Starhawks|Asterian|#8cc21f|asterians
+L|To some people the Asterians are graceful aliens with beautiful songs, and to others they are killers. Their DreadBall teams show both sides: lovely to watch, and happy to fake an injury to get an opponent sent off.
+Y|Quick, accurate and easily broken. They dodge what they can and dive when they cannot.
+P|g|Guard||6|44344|120|1|Duck and Weave;Fragile
+P|j|Jack||6|54344|100|3|Duck and Weave;Fragile;Take a Dive
+P|s|Striker||6|54335|145|4|Duck and Weave;Fragile;Show Off
+X|0|0|0|0
+V|Guard|Agility or Skill;Pummel;Illegal;Backstab;Boost;Remove Fragile
+V|Jack|Agility;Skill;Illegal;Backstab;Shove;Backflip
+V|Striker|Agility;Move;Illegal;Backflip;Feint;Alert
+
+# rebs|The Unincorporated|Rebs|#8a7a4a|rebs
+L|Digby took a real risk by letting the Rebellion play in official leagues. The Council gained too: young fighters are drawn away by fame, and the cause shrinks to one more team on the screen.
+Y|One of everything. Four races with different gifts, rewarded for all taking part.
+P|g|Guard|Rin Guard|5|44454|115|2|Pummel
+P|a|Jack|Gaelian Jack|7|45444|125|2|Ram;Shove
+P|j|Jack|Sorak Jack|5|43444|110|2|A Safe Pair of Hands
+P|s|Striker|Ralarat Striker|5|54435|150|2|Jump
+X|0|0|0|0
+V|Rin Guard|Agility or Speed;Strength or Skill;Quick Recovery;Can't Feel a Thing;Stubborn;Threatening
+V|Gaelian Jack|Agility or Speed;Strength or Skill;Grapple;Brush Aside;Feint;Grizzled
+V|Sorak Jack|Speed;Strength or Skill;Strong Tail;Extended Interference;Take a Dive;Jump
+V|Ralarat Striker|Speed;Agility;Backflip;Duck and Weave;Quick Recovery;Feint
+T|Anarchic Rebellion|A Player may have only one Action Token each Rush, but up to three Action cards. If Players of three or more races took Actions in the Rush, draw a free DreadBall card when it ends, or two cards if all five races of the team did. Transfers cost this team only 20mc extra.
+
+# oceanics|Nemion Oceanics|Sphyr|#3aa0c9|sphyr
+L|Sphyria was almost all ocean until a clerical mistake at Accutek picked it as a weapons test site. Some survivors joined the Rebellion. Others found that DreadBall let them meet, raise money and gather news for a fight of their own.
+Y|Steady all-rounders whose tails guard their backs, with four sharp Strikers.
+P|g|Guard||5|44444|120|2|Alert;Strong Tail
+P|j|Jack||5|44444|100|2|Alert;Strong Tail
+P|s|Striker||5|43445|140|4|Alert;Strong Tail
+X|0|0|0|0
+V|Guard|Move or Speed;Strength or Agility;Threatening;Stubborn;Can't Feel a Thing;Backstab
+V|Jack|Move or Speed;Skill or Agility;Backstab;Stubborn;Extended Interference;Backflip
+V|Striker|Move or Speed;Skill;Feint;Stubborn;Boost;Backflip
+
+# roses|Rallion Roses|Hobgoblins|#c23a3a|hobgoblins
+L|The league laughed the Hobgoblins out of the building when they first applied. Years on the Xtreme circuit taught them to turn spite, teamwork and a truly awful smell into a playing style, and later the doors opened.
+Y|A gang around one enormous Hulk. Hobgoblins are braver, and nastier, in a group.
+P|g|Guard|Hulk Guard|5|35554|200|1|Brush Aside;Mighty;Steady
+P|j|Jack||5|44454|95|4|Peer Pressure
+P|s|Striker||5|44455|100|2|Peer Pressure
+X|0|2|0|2
+V|Guard|Agility or Speed;Stubborn;Can't Feel a Thing;Ram;Threatening;Pile-Driver
+V|Jack|Agility or Speed;Strength or Skill;Stench;Illegal;Backstab;Lucky
+V|Striker|Agility or Speed;Skill;Stench;Take a Dive;Lucky;Backflip
+
+# rockslides|Rotatek Rockslides|Brokkrs|#d9552a|brokkrs
+L|Brokkrs are hotter tempered than other Forge Fathers, which suits both prospecting and DreadBall. They play as if they have a lost place in the universe to win back.
+Y|Nobody knocks them down. A wall of Guards walks the ball forward.
+P|g|Guard||4|35444|130|4|Grizzled;Steady
+P|j|Jack||4|35444|95|2|Grizzled;Steady
+P|s|Striker||4|35445|95|2|Grizzled;Steady
+X|0|2|0|0
+V|Guard|Move;Agility or Skill;Can't Feel a Thing;Quick Recovery;Pummel;Ram
+V|Jack|Move;Agility or Skill;Shove;Quick Recovery;Brush Aside;Illegal
+V|Striker|Move;Agility or Skill;Stubborn;Quick Recovery;Brush Aside;Illegal
+
+# lifers|Long Rock Lifers|Convicts|#d86a22|
+L|Sold as a band of reformed criminals, coached by a strange figure called the Warden. Fans still argue over whether the prison stories are true. The violence certainly is.
+Y|Cheap players, hidden weapons and shock collars that keep them eager.
+P|g|Guard|Grogan Guard|5|34455|140|2|Illegal;Shock Collar
+P|j|Jack|Human Jack|5|44455|70|3|Illegal;Shock Collar
+P|s|Striker|Human Striker|5|44446|100|3|Illegal;Shock Collar
+X|0|1|2|0
+V|Guard|Speed;Agility or Skill;Pile-Driver;Pummel;Threatening;Can't Feel a Thing
+V|Jack|Agility or Speed;Strength or Skill;Extended Interference;Grizzled;Backstab;Stubborn
+V|Striker|Agility or Speed;Skill;Quick Recovery;Take a Dive;Lucky;Stubborn
+
+# nebulas|Bremlin Nebulas|Kalyshi|#7b3fb0|kalyshi
+L|The posters call them captured Asterian pirates. In truth they are Kalyshi, Asterians who chose to learn from their neighbours, and the sport has shown them far more of humanity than raiding shipping lanes ever could.
+Y|Acrobats and backstabbers. Superb on the ball and very easy to hurt.
+P|j|Jack||6|53445|105|4|Acrobatic;Backstab
+P|s|Striker||6|53446|145|4|Acrobatic;Jump
+X|0|0|0|0
+V|Jack|Speed;Strength or Skill;Illegal;Feint;Shove;Quick Recovery
+V|Striker|Move or Speed;Skill;Quick Recovery;Feint;Duck and Weave;Boost
+
+# ghosts|Glambek Ghosts|Ada-Lorana|#3f8fd0|ada-lorana
+L|The Ada-Lorana can step through solid matter, though they must turn solid to hold a ball, so a hit still hurts them. A few superstitious teams have given up a match sooner than face what they take for the dead.
+Y|They walk through opponents and follow every rule to the letter.
+P|g|Guard||5|44344|145|1|Honourable;Phaser
+P|j|Jack||5|44344|125|2|Honourable;Phaser
+P|s|Striker||5|44344|160|3|Honourable;Phaser
+X|1|1|0|0
+V|Guard|Agility;Strength or Skill;Stubborn;Can't Feel a Thing;Pummel;Quick Recovery
+V|Jack|Agility;Strength or Skill;Stubborn;Extended Interference;Shove;Quick Recovery
+V|Striker|Agility;Skill;Stubborn;Boost;Alert;Grizzled
+
+# shards|Sulentic Shards|Crystallans|#4a7fb5|crystallans
+L|Crystallis was blown apart in a war with the Forge Fathers, and its people became wanderers with pieces of their world fused into them. The Shards have no sponsor. They pay their own way, which after such a history is easy to understand.
+Y|Walking rock. They hit harder the closer they stand together.
+P|g|Guard||4|35543|130|5|Harmonics
+P|j|Jack||4|35543|90|3|Harmonics
+X|1|0|0|0
+V|Guard|Quick Recovery;Linked;Brush Aside;Can't Feel a Thing;Threatening;Choose
+V|Jack|Move or Skill;Linked;Alert;Can't Feel a Thing;Grizzled;Choose
+
+# philosophers|Fran-Taar Philosophers|Tsudochan|#b98a2f|tsudoshans
+L|The Tsudochan are travelling preachers who use hidden devices to seem able to move things by thought. Talent scouts asked a troupe of them to move a silver ball past some people who wanted it. The monks soon guessed what the test was for, and signed with the publisher Fran-Taar.
+Y|A team of Jacks that shoves everybody about from a distance.
+P|j|Jack||5|54444|100|8|Push
+X|2|1|0|0
+V|Jack|Agility or Speed;Strength or Skill;Stubborn;Linked;Backflip;Choose
+
+# wanderers|Wu-Ling Wanderers|Koris|#a03a3a|koris
+L|The Koris open wormholes, which they call spinning portals, and hardly ever tell the truth about it or about anything else. Stories of trickster gods on many worlds may well have begun with them.
+Y|They drop portals around the pitch and pop out where they please.
+P|g|Guard||4|44444|105|2|Shove
+P|j|Jack||4|44444|125|5|Portal
+P|s|Striker||4|44445|85|1|
+X|1|0|0|0
+V|Guard|Agility or Speed;Strength or Skill;Illegal;Grapple;Pummel;Gotcha
+V|Jack|Agility or Speed;Strength or Skill;Illegal;Shove;Backstab;Gotcha
+V|Striker|Move;Agility or Speed;Skill;Illegal;Lucky;Feint
+
+# allstars|Draconis All-Stars|Neo-bots|#c22436|
+L|Yuri Mitrenko lost his job as a referee to Digby's robots and spent ten years on his revenge. He came back with a robot team whose minds are built from two generations of great players' data, in bodies that never tire.
+Y|Well-drilled machines that move in pairs.
+P|g|Guard||5|44444|120|3|Linked
+P|j|Jack||5|44444|110|2|Linked
+P|s|Striker||5|44445|115|3|Linked
+X|1|0|0|0
+V|Guard|Agility or Speed;Strength or Skill;Alert;Can't Feel a Thing;Pile-Driver;Quick Recovery
+V|Jack|Agility or Speed;Strength or Skill;Alert;Extended Interference;Shove;Quick Recovery
+V|Striker|Agility or Speed;Skill;Alert;Duck and Weave;Feint;Boost
+
+# treesharks|Ninth Moon Tree Sharks|Yndij|#2e9440|yndij
+L|Corporate news likes to call every Yndij a traitor. The Tree Sharks answer by winning. They play in kit modelled on their ancestors' armour, and use their fame and wages to argue for fair treatment.
+Y|Very fast and agile, with strong Strikers. They strike before the defence is set.
+P|g|Guard||6|43444|135|1|
+P|j|Jack||6|43444|115|3|
+P|s|Striker||6|43445|130|4|
+X|0|0|0|0
+V|Guard|Speed;Strength or Skill;Stubborn;Duck and Weave;Strong Tail;Alert
+V|Jack|Speed;Strength or Skill;Extended Interference;Duck and Weave;Strong Tail;Alert
+V|Striker|Speed;Skill;Backflip;Duck and Weave;Strong Tail;Alert
+
+# tectonics|Matsudo Tectonics|Matsudan|#c7b02a|matsudan
+L|The lizard folk of Neo Matsudo hold honour above all and love contests of strength, much like the sumo and sirum of old Earth. Their homeworld came peacefully into the GCPS under House Kajima, whose coaches soon saw what such large players could do.
+Y|Enormous wrestlers who cannot be tipped over and never cheat.
+P|g|Guard||4|34534|140|3|Grapple;Honourable;Steady
+P|j|Jack||4|34534|125|4|Grapple;Honourable;Steady
+X|1|0|0|0
+V|Guard|Speed;Agility;Threatening;Pile-Driver;Alert;Ram
+V|Jack|Speed;Agility;Brush Aside;Shove;Alert;Backflip
+
+# revenants|New Eden Revenants|Cyborgs|#c03aa5|cyborgs
+L|The biochemist Renaldo Abominava faces many warrants for his experiments. His cyborg team is said to be made from legally bought bodies, and some of its players look very like stars who died. The crowds are too happy to ask many questions.
+Y|Dead players from many races, rebuilt. Slower than they were, and very hard to keep down.
+P|g|Guard|Orc Guard|4|35454|125|2|Quick Recovery;Won't Stay Down
+P|u|Guard|Undulan Guard|3|45454|135|1|Gotcha;Quick Recovery;Reach;Won't Stay Down
+P|j|Jack|Human Jack|4|45444|80|2|Quick Recovery;Won't Stay Down
+P|a|Jack|Human Interceptor Jack|4|45444|95|1|Extended Interference;Quick Recovery;Won't Stay Down
+P|s|Striker|Judwan Striker|4|45345|145|1|Feint;Quick Recovery;Won't Stay Down
+P|k|Striker|Kalyshi Striker|5|54446|145|1|Acrobatic;Jump;Quick Recovery;Won't Stay Down
+X|0|1|0|0
+V|All roles|Threatening;Grizzled;Stench;Can't Feel a Thing;Linked;Choose
+T|Back From The Dead|The team never hires transfers in the normal way. It may take Players from any other team at no extra cost, up to the number in that team's recommended roster. Each one gets Move and Agility 1 worse, loses Pacifist or Honourable, and gains Quick Recovery and Won't Stay Down. Loans and MVPs are allowed as usual, up to four in the team.
+
+# kryptics|Kovoss Kryptics|Mutants|#7fa02a|mutants
+L|Dr Kain grows his players to order, and no two are alike. Even so, the shape of their armour and one or two familiar faces make fans wonder where the good doctor finds his materials.
+Y|Build your own monsters. Every Player starts plain and gets a role and one or more mutations.
+B|kryptics
+X|0|0|0|0
+V|All roles|Speed or Agility;Strength or Skill;Threatening;Stench;Shock Collar;Choose
+
+# brutes|Ro-Tek Brutes|Mechanites|#5f8f8a|mechanites
+L|Kraato Gon, a Teraton engineer, designed the Mechanite kit so that robots could be stripped and rebuilt between matches. A coach with a spanner may field a different team every week.
+Y|Bolt your own robots together from legs, bodies, heads and arms.
+B|brutes
+X|0|0|0|0
+V|All roles|Speed or Agility;Strength or Skill;Linked;Grapple or Shock Collar;Pummel or Stubborn;Choose
+T|We Can Rebuild Them|In a league, if every coach agrees, a team of another kind may bolt one Mechanite part onto a Player for 60mc. The cost counts toward the Player's value, a Player can have only one such part, and no stat may become better than 3+. The Revenants may also do this when they first build their team.
+
+# rejects|Renton Rejects|Xtreme|#a02a2a|
+L|Players from the outlawed Xtreme circuit who have been allowed, more or less, to join the proper leagues: training robots, pirates, a walking tree, a blood drinker and a few animals.
+Y|Nine players of eight kinds. Hard to learn, but there is a tool for every job.
+P|g|Guard|Jetari GL14 "Brawler"|4|34454|140|1|Can't Feel a Thing;Grizzled
+P|a|Guard|Pusk Rampager|4|44464|125|1|Quick Recovery;Ram
+P|j|Jack|Avaran Treebeast|3|35544|80|1|Can't Feel a Thing;Reach
+P|b|Jack|Yxaal Bloodsucker|6|44354|115|1|Steady;Toxic
+P|c|Jack|Zee Buccaneer|5|54355|60|2|Duck and Weave;Runaround
+P|s|Striker|Jetari SL22 "Thrower"|5|54435|115|1|A Safe Pair of Hands
+P|d|Striker|Vlorox Spinpede|4|33544|115|1|Can't Feel a Thing;Rolling
+P|e|Striker|Yndij Reaver|6|43445|160|1|Backflip;Jump
+X|0|0|0|0
+V|All roles|Agility or Speed;Strength or Skill;Stench;Threatening;Lucky;Choose
+
+# redplanets|Red Planets|Martians|#3f8f4a|martians
+L|A small Martian strike force fell through a tear in space into a galaxy crowded with humans. It planned to conquer them from inside their favourite sport. Then the Martians began to enjoy it, and now they only want to win the league.
+Y|Weak bodies and forbidden weapons. They shoot their way to the Strike Zone.
+P|g|Guard||5|44454|120|2|Fragile;Illegal;Slaughter
+P|j|Jack||5|44454|85|4|Fragile;Illegal;Slaughter
+P|s|Striker||5|44455|95|2|Fragile;Illegal;Slaughter
+X|0|3|1|0
+V|Guard|Agility or Speed;Strength or Skill;Toxic;Remove Fragile;Stubborn;Choose
+V|Jack|Agility or Speed;Strength or Skill;Toxic;Backstab;Lucky;Choose
+V|Striker|Agility or Speed;Skill;Toxic;Duck and Weave;Feint;Choose

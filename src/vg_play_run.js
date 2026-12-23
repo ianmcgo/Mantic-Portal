@@ -129,7 +129,7 @@ function* vpPower() {
     L.filter(u => vpA(u, "Lust for Power")).forEach(u => vpFoes(u).forEach(v => { if (v.pd && vpTouch(u, v)) D.push("R"); }));
     const R = D.map(c => ({c, i: vpRoll(6) - 1})), val = () => R.reduce((a, d) => a + VG_PF[d.c][d.i], 0), show = Q => () => Q.map(d => vgPDie(d.c, d.i));
     vpQ(`${s ? "The AI rolls" : "You roll"} for Power`, show(R.map(d => ({...d}))), {res: `${val()} Power`, who: s});
-    const cm = L.filter(u => vpIs(u, "Command")).length, avg = {R: 5 / 6, W: 7 / 6, B: 1.5}, low = R.filter(d => VG_PF[d.c][d.i] < avg[d.c]).sort((a, b) => (avg[b.c] - VG_PF[b.c][b.i]) - (avg[a.c] - VG_PF[a.c][a.i])).slice(0, cm);
+    const cm = L.filter(u => vpIs(u, "Command")).length, avg = {R: 5 / 6, W: 7 / 6, B: 11 / 6}, low = R.filter(d => VG_PF[d.c][d.i] < avg[d.c]).sort((a, b) => (avg[b.c] - VG_PF[b.c][b.i]) - (avg[a.c] - VG_PF[a.c][a.i])).slice(0, cm);
     if (low.length) {
       yield* vpDice(`Power for Round ${g.round}`, "");
       if (yield {k: "ask", side: s, q: `You rolled ${val()} Power. Your Command model${cm > 1 ? "s" : ""} may re-roll ${cm > 1 ? `up to ${cm} dice` : "1 die"}.`, opts: [{t: `🎲 Re-roll the ${low.length > 1 ? `${low.length} lowest dice` : "lowest die"}`, v: 1, cls: "primary"}, {t: "Keep it", v: 0}], ai: 1}) { low.forEach(d => { d.i = vpRoll(6) - 1; }); vpQ(`${s ? "The AI re-rolls" : "You re-roll"} ${low.length} Power ${low.length > 1 ? "Dice" : "Die"}`, show(low.map(d => ({...d}))), {who: s, res: `${val()} Power in all`}); }

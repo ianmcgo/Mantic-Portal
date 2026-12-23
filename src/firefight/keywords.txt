@@ -1,0 +1,80 @@
+Advanced Training||The unit can use Faction Orders outside 12" of a Command unit, or even after every friendly Command unit is gone.
+Aerial Deployment|B|At the start, the unit can deploy as if it had Scout. From Reserve, it can use a short action to land in any Open Terrain or on a roof, more than 6" from enemy units. It cannot Assault in the Round it lands.
+Anti-Aircraft|B|Ignores the -1 to hit flyers. Damage from it Pins a flying Vehicle.
+Anti-Grav||The unit can Sprint over Obstacles and through Difficult Terrain of Height 2 or less, and its Charges over them are not Hindered. It gets out of flying transports more easily.
+Anti-Tank||Damage from this weapon Pins a Vehicle. It ignores Heavy Armour and Defensible.
+AP||Armor Piercing. Lowers the target's Armor by this much when you roll to damage.
+Aura|B|The unit gives the keyword in brackets to friendly units in range. It is always on if it is printed in the unit's keywords.
+Auxiliary|M|A Troop unit with this keyword does not unlock other units when you build a Strike Force.
+Beast||The unit cannot claim Objectives.
+Blast|B|Each hit becomes the number of hits in brackets. Blast (D2) turns one hit into 1 or 2.
+Blaze Away||The weapon can be used for a Blaze Away action or for Suppressive Fire.
+Bulky||The unit cannot enter buildings or ride in transports. It cannot Hit the Dirt.
+Capacity||How many models can ride inside. Models of Height 3 or more take two spaces.
+Construct|B|The unit cannot be Pinned, and cannot use Resilient or be healed by a Medic.
+Controlled Fire||The unit can use the Controlled Fire Assault Reaction: a Shoot action at -1 to hit against the attacker.
+Counter Charge||The unit can use the Counter Charge Assault Reaction and strike at the same time as a Charging enemy.
+Defensible||Armor is 1 better against Shoot and Blaze Away. Indirect, It Burns! and Anti-Tank weapons ignore this.
+Designation|M|A label. Some Orders and rules only work on units with a certain Designation.
+Devastating|G|No free text. Best guess: each point of damage that gets through becomes the number in brackets.
+Disruption|N|No free text found for this keyword.
+Drone||The unit has a support drone. It adds its bonus or weapon while the unit is alive, and does not count as a casualty.
+Elite|G|No free text. Best guess: re-roll one failed die each time the unit rolls to hit.
+Elusive|G|No free text. Best guess: each time the unit is shot at, the shooter re-rolls this many successful hits.
+Evade||The unit can use the Evade Assault Reaction: pass a Nerve test to step away from the attacker.
+Fast|B|The unit moves 12" with an Advance or 18" with a Sprint.
+Fly||The unit moves over anything. Shooting at a flying Vehicle is at -1 to hit.
+Frenzy|B|Re-roll this many dice that miss in an Assault.
+Handler|N|No free text found. It appears to let a model look after an animal or drone.
+Headstrong|B|When the unit activates while Pinned, roll a die. On 5+ the Pin Marker comes off for free and the unit acts as normal.
+Heavy Armour|B|Every damage roll that gets through must be rolled again, and only 5+ counts. Anti-Tank weapons ignore this.
+Horde|B|+1 to hit in Assault while the unit has 10 or more models.
+Increased Logistics|G|No free text. Its name and brackets suggest that it lets you take more units of that type.
+Indirect|B|The weapon can hit targets out of sight. Cover from things in the way does not count, but cover from a building does.
+Inspiring||This unit and friendly units within 6" can re-roll failed Nerve tests. With "(self)", it only works on this unit.
+Invigorated|B|When it activates, the unit can choose to Advance 9" or gain Frenzy (1). At the end, roll a die. On 5+ it takes 1 point of damage.
+It Burns!|B|Always hits on 4+, whatever the modifiers. If it hits, the target takes a Nerve test with no modifiers and is Activated if it fails.
+Knockback|G|No free text. Best guess: an enemy that loses an Assault to this weapon is driven back farther than usual.
+Marksman|B|Re-roll natural 1s to hit in a Shoot action.
+Medic|B|Friendly Troop and Specialist units within 6" have Resilient (1). As a short action, choose one of them in range and roll a die. On 5+ it gets 1 Health Point back.
+Mindthirst|N|No free text found for this Nightstalker keyword.
+Mines|N|No free text found for this keyword.
+One-Shot|G|No free text. The name suggests that the weapon can be fired once per game.
+Overwhelm|G|No free text. Best guess: when the unit Charges, it rolls this many extra dice, or hits on this roll, by sheer weight.
+Pinning||A unit hit by this weapon in a Shoot action is Pinned, even if it takes no damage.
+Protection|B|The first point of damage from each Shoot or Blaze Away can be passed to a friendly unit within 6".
+Psychic||The attack does not need Line of Sight. Cover and Stealthy do not help the target.
+Rapid Redeployment|N|No free text found for this keyword.
+Regeneration|B|When the unit activates, roll a die. If it equals or beats the number in brackets, 1 Health Point comes back. The newer unit lists give no number, so this app uses 5+ as a guess.
+Resilient||When the unit is damaged, its owner can make the attacker re-roll this many of the dice that caused damage. Not for Constructs or Vehicles.
+Rush|B|The unit moves 15" with a Sprint.
+Scout||After deployment and before Round 1, the unit makes a free Advance or Sprint. Terrain does not slow it. If both sides have Scouts, roll off and take turns.
+Seismic|G|No free text. Found on heavy explosives. Best guess: it works better against buildings and units inside them.
+Shield|B|The unit ignores this many hits from Shoot and Assault. Each hit ignored uses up one shield. Shields work after re-rolls and Blast.
+Shield Generator|B|In the End Phase, roll a die for each shield the unit has lost. Each 5+ brings one back.
+Slow|B|The unit can Sprint no more than 9".
+Slow Reload|B|Shooting with this weapon is a long action, so the unit cannot move and shoot.
+Small Unit||Shoot actions against the unit are at -1 to hit. A number in brackets means it only counts while the unit has that many models or fewer.
+Smoke|B|If the shot hits, place a smoke marker 6" by 3" and Height 3. It blocks sight to units behind it and gives cover to units in it. In each End Phase, it clears on 5+.
+Sniper Scope|B|+1 to hit in a Shoot action. If it kills a model, the shooter picks which one, though not the Leader, and the target is Pinned.
+Special||This weapon has its own rule, printed beside it.
+Stealthy||Shoot actions against the unit are at -1 to hit.
+Subterranean Deployment|B|From Reserve, the unit can use a short action to come up in any Open Terrain more than 6" from enemy units. It cannot Assault in that Round.
+Suppressive Fire||The unit can use the Suppressive Fire Assault Reaction: a Blaze Away against the attacker.
+Sure-Footed|G|No free text. Best guess: Difficult Terrain and Obstacles do not slow the unit or Hinder its Charges.
+Tactician||Adds the Command Dice shown to your pool while the unit is In Play.
+Target Lock|G|No free text. Best guess: the weapon ignores one -1 modifier to hit.
+Targeting Systems||The unit can split its Shoot action between two targets. Choose which weapons fire at which target before you roll. It does not work in Assault Reactions.
+Teleport|B|When it Sprints, the unit ignores terrain and other units on the way.
+Terrifying|B|When the unit Charges, its target is Pinned before it can react.
+Toxic|B|For each point of damage this weapon causes, roll a die. Each 6+ causes 1 more.
+Tracked||The unit treats Difficult Terrain and Obstacles as Open Terrain.
+Trademark|M|A label for weapons that are typical of the faction. Some Faction Orders only improve Trademark weapons.
+Unflinching|B|The unit can Charge while Pinned, as its only action. It keeps the Pin Marker and the -1 to hit.
+Vehicle||The unit follows the rules in Vehicles and Transports.
+Very Inspiring|B|This unit and friendly units within 9" can re-roll failed Nerve tests.
+Vicious (Assault)||Re-roll natural 1s to damage in an Assault.
+Vicious (Shoot)|B|Re-roll natural 1s to damage in a Shoot action.
+Walker||The unit ignores Obstacles when it moves and Charges. Difficult Terrain still counts.
+Weight of Fire|B|Re-roll this many dice that miss in a Shoot action.
+Wheeled||The unit cannot cross Difficult Terrain or Obstacles. The beta rules let it use the Fast speeds if it moves in a straight line.

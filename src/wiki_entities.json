@@ -511,13 +511,14 @@
   "units": [
    "Aberration"
   ],
-  "text": "Second edition Deadzone rulebook: Aberrations have the shape of a Stage 1A but are larger and far more aggressive. They do not spread the Plague, and seem to want nothing but to kill. One rogue Aberration was found lurking in a ruined tenement on Nexus Psi.",
+  "text": "Second edition Deadzone rulebook: Aberrations have the shape of a Stage 1A but are larger and far more aggressive. They do not spread the Plague, and seem to want nothing but to kill. One rogue Aberration was found lurking in a ruined tenement on Nexus Psi.\n\n## From Star Saga\n\nAn Aberration is one of the great dangers loose in the Mazon base on Eiras. It stands far taller than any person in the base.",
   "ew": null,
   "dz": null,
   "src": [
    "Epic Warpath army data",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 51",
-   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 48"
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 48",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ],
   "fac": [
    "the-plague",
@@ -2358,11 +2359,12 @@
   "aliases": [
    "Renaldo Abominava"
   ],
-  "text": "Renaldo Abominava is a bio-scientist recently taken on by Mazon Labs. His dubious procedures created the Reanimation Division, which uses cybernetic implants to turn subjects into mindless soldiers that follow orders without hesitation.",
+  "text": "Renaldo Abominava is a bio-scientist recently taken on by Mazon Labs. His dubious procedures created the Reanimation Division, which uses cybernetic implants to turn subjects into mindless soldiers that follow orders without hesitation.\n\n## From DreadBall\n\nRenaldo Abominava is a biochemist wanted in many systems for his experiments. He owns the New Eden Revenants, a team of cyborgs. He says that every body was legally bought. Fans keep noticing how much some of his players look like stars who have died. He also rebuilt Frank Burke, a dealer in stolen body parts.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Universe Wiki lore"
+   "Warpath Universe Wiki lore",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -2372,11 +2374,12 @@
   "aliases": [
    "Commander Graves"
   ],
-  "text": "Commander Graves is a stoic Mazon Labs veteran from the Eiras complex. Mazon Life's bio-engineering keeps him alive as he infiltrates, or even starts, Deadzones for Mazon's goals.",
+  "text": "Commander Graves is a stoic Mazon Labs veteran from the Eiras complex. Mazon Life's bio-engineering keeps him alive as he infiltrates, or even starts, Deadzones for Mazon's goals.\n\n## From Star Saga\n\nGuard Commander Graves is head of security in the Mazon base on Eiras. While he lives the guards are always a step ahead: he can call another one to his side, or read the situation and change the plan. He has a bionic arm that turns aside blows, and carries a laser pistol.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Universe Wiki lore"
+   "Warpath Universe Wiki lore",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -2386,11 +2389,13 @@
   "aliases": [
    "Koyner"
   ],
-  "text": "Dr. Koyner is a Mazon Labs genius from the Eiras complex. Like Commander Graves, he is kept alive by Mazon Life's bio-engineering and works in Deadzones to further Mazon's aims.",
+  "text": "Dr. Koyner is a Mazon Labs genius from the Eiras complex. Like Commander Graves, he is kept alive by Mazon Life's bio-engineering and works in Deadzones to further Mazon's aims.\n\n## From Star Saga\n\nDr Lukas Koyner is the chief scientist of the Mazon base on Eiras. His work on Vector-P is part of Project Gorgon, the Council of Seven's secret study of the Plague. He is brilliant and close to a breakthrough, but he is also greedy, and was caught discussing its sale. The Council decided to have him removed.\n\nHe fights with a surgeon's precision. He puts enemies to sleep with anaesthetics, treats his own wounds, gives his guards shots of adrenaline, and turns those nearest him into Plague Victims with a fast-acting serum.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Universe Wiki lore"
+   "Warpath Universe Wiki lore",
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -2444,14 +2449,16 @@
   "aliases": [
    "Wrath"
   ],
-  "text": "Wrath is a rogue Judwan assassin. In 986 AE, while under Enforcer control, he killed a member of the Council of Seven, and he has since escaped. He also appears as a mercenary model in Deadzone.\n\nWarpath sourcebook: He was taken from Pelgar as a child and conditioned. At his first demonstration he killed his targets and then everyone in sight, including a Councillor, and escaped the Black Site.\n\nSecond edition Deadzone rulebook: Wrath came out of a programme for making assassins, and now wants revenge for what it did to him. He will work for anyone except the Enforcers.",
+  "text": "Wrath is a rogue Judwan assassin. In 986 AE, while under Enforcer control, he killed a member of the Council of Seven, and he has since escaped. He also appears as a mercenary model in Deadzone.\n\nWarpath sourcebook: He was taken from Pelgar as a child and conditioned. At his first demonstration he killed his targets and then everyone in sight, including a Councillor, and escaped the Black Site.\n\nSecond edition Deadzone rulebook: Wrath came out of a programme for making assassins, and now wants revenge for what it did to him. He will work for anyone except the Enforcers.\n\n## From Star Saga\n\nWrath is the only Judwan ever recorded as capable of violence. He was taken from his home and pod when young and put through training much like that of the Enforcers. At his first demonstration he broke his restraints and killed his guards and the member of the Council of Seven who was watching.\n\nHe still carries the golden jian sword he took from the dead Councillor and wears the armour of that day. As a soldier of fortune he can seem reckless or unstable, but there is a method in it: he wants the truth of what was done to him, and revenge on those who did it. Blaine hired him for the job on Eiras.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Universe Wiki lore",
    "Warpath Sourcebook, The GCPS Today chapter (pp. 4–17)",
    "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 92"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 92",
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ],
   "fac": [
    "mercs"
@@ -2564,12 +2571,13 @@
   "aliases": [
    "Jesus Ortiz"
   ],
-  "text": "Jesus Ortiz invented DreadBall in 896 AE and heads the DreadBall Governing Body.\n\nWarpath sourcebook: Head of the DGB for nearly fifty years thanks to regenics. He invented DreadBall in 896 AE, owns parts of a dozen teams, and critics tend to disappear.",
+  "text": "Jesus Ortiz invented DreadBall in 896 AE and heads the DreadBall Governing Body.\n\nWarpath sourcebook: Head of the DGB for nearly fifty years thanks to regenics. He invented DreadBall in 896 AE, owns parts of a dozen teams, and critics tend to disappear.\n\n## From DreadBall\n\nBefore DreadBall, Ortiz was a Senior Flank Commander. He meant the game to keep his troopers happy and ready for a fight, and says he never expected it to spread. He has promised to keep the sport pure for as long as he is in charge.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Universe Wiki lore",
-   "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)"
+   "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -3294,11 +3302,13 @@
   "aliases": [
    "Eiras"
   ],
-  "text": "Eiras is home to a Mazon complex used to experiment with Vector-P, scene of a disaster beneath its surface. Commander Graves and Dr. Koyner came from its management. The Eiras Contract is also the name of a Star Saga expansion.",
+  "text": "Eiras is home to a Mazon complex used to experiment with Vector-P, scene of a disaster beneath its surface. Commander Graves and Dr. Koyner came from its management. The Eiras Contract is also the name of a Star Saga expansion.\n\n## From Star Saga\n\nA research base called Delta Complex is hidden beneath the surface. It belongs to Mazon Labs. Dr Lukas Koyner worked on Vector-P in its lower levels until the team of The Eiras Contract broke in.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Universe Wiki lore"
+   "Warpath Universe Wiki lore",
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Kickstarter alpha rules, missions A, B and 1 (Mantic Games)"
   ]
  },
  {
@@ -3589,7 +3599,6 @@
   "kind": "species",
   "aliases": [
    "Goblins",
-   "Hobgoblins",
    "Goblin"
   ],
   "text": "Goblins and Hobgoblins fight alongside the Orcs in the Marauders, together with Mawbeasts and Hulks.",
@@ -3607,7 +3616,7 @@
    "Teratons",
    "Teraton"
   ],
-  "text": "Teratons were brought into the GCPS during the Fourth Sphere expansion. Many have suffered under corporate rule, and Teraton warriors fight for the Rebellion.\n\nWarpath sourcebook: Their chemical and electronic expertise sped up human genetic engineering in the Fourth Sphere.\n\nSecond edition Deadzone rulebook: Most Teratons are peaceful, but some feel that they must strike back at the GCPS for its crimes against their people. With their size and strength, that tends to hurt.\n\nTeraton Shock Troopers work as mercenaries. They know that they are built far tougher than most, and are never afraid to draw enemy fire.",
+  "text": "Teratons were brought into the GCPS during the Fourth Sphere expansion. Many have suffered under corporate rule, and Teraton warriors fight for the Rebellion.\n\nWarpath sourcebook: Their chemical and electronic expertise sped up human genetic engineering in the Fourth Sphere.\n\nSecond edition Deadzone rulebook: Most Teratons are peaceful, but some feel that they must strike back at the GCPS for its crimes against their people. With their size and strength, that tends to hurt.\n\nTeraton Shock Troopers work as mercenaries. They know that they are built far tougher than most, and are never afraid to draw enemy fire.\n\n## From DreadBall\n\nIn DreadBall the best known Teraton side is the Ukomo Avalanchers. Big Guards and Jacks that blink across the pitch and hit from the side.",
   "ew": null,
   "dz": null,
   "src": [
@@ -3616,7 +3625,8 @@
    "Warpath Sourcebook, The GCPS Today chapter (pp. 4–17)",
    "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
    "Warpath Sourcebook, The GCPS chapter (pp. 118–139)",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 88, 94"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 88, 94",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ],
   "fac": [
    "rebs",
@@ -3635,13 +3645,14 @@
   "aliases": [
    "Yndij"
   ],
-  "text": "Yndij are a species of hunters, many of whom fight for the Rebellion.\n\nSecond edition Deadzone rulebook: Yndij are excellent natural scouts and saboteurs who use hunting and tracking skills handed down through endless generations. They take orders only from their own kind. A Yndij leader can hide so well that nobody can find a target.",
+  "text": "Yndij are a species of hunters, many of whom fight for the Rebellion.\n\nSecond edition Deadzone rulebook: Yndij are excellent natural scouts and saboteurs who use hunting and tracking skills handed down through endless generations. They take orders only from their own kind. A Yndij leader can hide so well that nobody can find a target.\n\n## From DreadBall\n\nIn DreadBall the best known Yndij side is the Ninth Moon Tree Sharks. Very fast and agile, with strong Strikers. They strike before the defence is set.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Universe Wiki lore",
    "Deadzone Rulebook",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 85-86"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 85-86",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ],
   "fac": [
    "rebs"
@@ -3680,14 +3691,15 @@
   "aliases": [
    "Judwan"
   ],
-  "text": "Judwan are the species of the assassin Wrath. Nolan, the Reb killed in the Rebs short story, was also a Judwan.\n\nWarpath sourcebook: They follow the pacifist Mu'Shen'Wan, and many abducted young play DreadBall or serve the Rebs as medics.\n\nSecond edition Deadzone rulebook: Their philosophy rules out violence, but some Judwan still feel that they must help the Rebellion in any way they can, usually as medics.",
+  "text": "Judwan are the species of the assassin Wrath. Nolan, the Reb killed in the Rebs short story, was also a Judwan.\n\nWarpath sourcebook: They follow the pacifist Mu'Shen'Wan, and many abducted young play DreadBall or serve the Rebs as medics.\n\nSecond edition Deadzone rulebook: Their philosophy rules out violence, but some Judwan still feel that they must help the Rebellion in any way they can, usually as medics.\n\n## From DreadBall\n\nIn DreadBall the best known Judwan side is the Pelgar Mystics. Strikers only, and none of them will hurt anyone. They trick opponents out of the way and throw from range.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Universe Wiki lore",
    "Warpath Sourcebook, The GCPS Today chapter (pp. 4–17)",
    "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 87"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 87",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ],
   "fac": [
    "rebs"
@@ -3741,12 +3753,14 @@
   "aliases": [
    "Sphyr"
   ],
-  "text": "The Sphyr are one of the species who have suffered under the GCPS and joined the Rebellion.\n\nSecond edition Deadzone rulebook: Methodical and not given to flights of fancy, Sphyr make excellent weapon loaders. They also enjoy helping big shells and rockets land on the kind of people who destroyed their homeworld.\n\nSphyr Lancers carry the traditional Mata Magma Lance. Forge Fathers designed it, and it is as devastating on land as in the Sphyr's own waters.",
+  "text": "The Sphyr are one of the species who have suffered under the GCPS and joined the Rebellion.\n\nSecond edition Deadzone rulebook: Methodical and not given to flights of fancy, Sphyr make excellent weapon loaders. They also enjoy helping big shells and rockets land on the kind of people who destroyed their homeworld.\n\nSphyr Lancers carry the traditional Mata Magma Lance. Forge Fathers designed it, and it is as devastating on land as in the Sphyr's own waters.\n\n## From DreadBall\n\nIn DreadBall the best known Sphyr side is the Nemion Oceanics. Steady all-rounders whose tails guard their backs, with four sharp Strikers.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Universe Wiki lore",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 86, 88"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 86, 88",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)",
+   "DreadBall Update (Mantic Games, 26 September 2021)"
   ],
   "fac": [
    "rebs"
@@ -3831,12 +3845,13 @@
    "Crystallans",
    "Crystallis"
   ],
-  "text": "The Crystallans have been hostile to the Forge Fathers since an incident that destroyed their home planet.\n\nWarpath sourcebook: Their world Crystallis was being mined by the Forge Fathers when they fired the Phase Flare, a power machine the Ada-Lorana had given them. It drove the Dwarfs off but destroyed the planet. Survivors live fused into its shards and want revenge on both.",
+  "text": "The Crystallans have been hostile to the Forge Fathers since an incident that destroyed their home planet.\n\nWarpath sourcebook: Their world Crystallis was being mined by the Forge Fathers when they fired the Phase Flare, a power machine the Ada-Lorana had given them. It drove the Dwarfs off but destroyed the planet. Survivors live fused into its shards and want revenge on both.\n\n## From DreadBall\n\nIn DreadBall the best known Crystallans side is the Sulentic Shards. Walking rock. They hit harder the closer they stand together.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Universe Wiki lore",
-   "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)"
+   "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -3846,11 +3861,12 @@
   "aliases": [
    "Tsudoshans"
   ],
-  "text": "The Tsudoshans are a civilisation that, like the Forge Fathers and Asterians, woke up to the danger that rapid human expansion posed to the galaxy.",
+  "text": "The Tsudoshans are a civilisation that, like the Forge Fathers and Asterians, woke up to the danger that rapid human expansion posed to the galaxy.\n\n## From DreadBall\n\nIn DreadBall the best known Tsudochan side is the Fran-Taar Philosophers. A team of Jacks that shoves everybody about from a distance.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Universe Wiki lore"
+   "Warpath Universe Wiki lore",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -3860,11 +3876,12 @@
   "aliases": [
    "Z'zor"
   ],
-  "text": "The Z'zor are a biohazard serious enough to have their own variant of Containment Protocol.",
+  "text": "The Z'zor are a biohazard serious enough to have their own variant of Containment Protocol.\n\n## From DreadBall\n\nIn DreadBall the best known Z'zor side is the Locust City Chiefs. A tough team with a frightening Guard and fast, thick-skinned Jacks around it.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Universe Wiki lore"
+   "Warpath Universe Wiki lore",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -3989,12 +4006,14 @@
    "Blaine",
    "Warmonger Blaine"
   ],
-  "text": "A mysterious go-between, not human, used by the original group of seven. Blaine walked into a Romasko Holdings board meeting past every alarm and offered unlimited funds, then vanished when the money stopped, setting off the Mandrake Rebellion.\n\nSecond edition Deadzone rulebook: In Deadzones Blaine is a mercenary who uses extraordinary stealth to make a close kill and slip away, always leaving a trail of blood. For fast, unseen travel to and from a job he likes an XG-65 jet bike.",
+  "text": "A mysterious go-between, not human, used by the original group of seven. Blaine walked into a Romasko Holdings board meeting past every alarm and offered unlimited funds, then vanished when the money stopped, setting off the Mandrake Rebellion.\n\nSecond edition Deadzone rulebook: In Deadzones Blaine is a mercenary who uses extraordinary stealth to make a close kill and slip away, always leaving a trail of blood. For fast, unseen travel to and from a job he likes an XG-65 jet bike.\n\n## From Star Saga\n\nIn Star Saga Blaine is the man behind the team. Through a network of underground contacts he takes the job on Eiras and picks the six who will do it, unaware that the real client is the Council of Seven. His plans have holes: neither the false credentials nor the keycards work.\n\nHe stays in touch between missions. The team passes him stolen technology to sell, secrets he can use for blackmail, or plain cash, and he sends supplies in return. He has no time for trivial information.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, The Mandrake Rebellion chapter (pp. 32–45)",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 93-94"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 93-94",
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ],
   "fac": [
    "mercs"
@@ -4624,11 +4643,12 @@
   "aliases": [
    "Gulab-rgh'tk"
   ],
-  "text": "A DreadBall player from the Nameless Federation.",
+  "text": "A DreadBall player from the Nameless Federation.\n\n## From DreadBall\n\nOn the pitch he is called the Nameless Spawn. He is an enormous Orthoc who came to a terraforming conference as a delegate, where Pableau Ortiz saw a player in him.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)"
+   "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -5181,12 +5201,13 @@
   "aliases": [
    "Ada-Lorana"
   ],
-  "text": "Beings of pure energy who can control their state and phase through walls. They acted as peacekeepers long before humanity reached the stars. Their GCPS Taskforce gathers evidence against the GCPS's leaders, partly through DreadBall players. They also gave the Crystallans the Phase Flare.",
+  "text": "Beings of pure energy who can control their state and phase through walls. They acted as peacekeepers long before humanity reached the stars. Their GCPS Taskforce gathers evidence against the GCPS's leaders, partly through DreadBall players. They also gave the Crystallans the Phase Flare.\n\n## From DreadBall\n\nIn DreadBall the best known Ada-Lorana side is the Glambek Ghosts. They walk through opponents and follow every rule to the letter.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, The GCPS Today chapter (pp. 4–17)",
-   "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)"
+   "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -5196,12 +5217,13 @@
   "aliases": [
    "Koris"
   ],
-  "text": "Alien race met in the Hexagon wormhole region to the galactic east. A Koris eye was grafted into the first Ichiban Troopers; it rejected its hosts and drove them mad.",
+  "text": "Alien race met in the Hexagon wormhole region to the galactic east. A Koris eye was grafted into the first Ichiban Troopers; it rejected its hosts and drove them mad.\n\n## From DreadBall\n\nIn DreadBall the best known Koris side is the Wu-Ling Wanderers. They drop portals around the pitch and pop out where they please.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
-   "Warpath Sourcebook, Enforcers chapter (pp. 72–99)"
+   "Warpath Sourcebook, Enforcers chapter (pp. 72–99)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -6192,11 +6214,12 @@
   "aliases": [
    "896 AE"
   ],
-  "text": "Jesus Ortiz invented DreadBall as a pastime in 896 AE. It became the GCPS's favourite sport, and Ortiz now runs the DGB.",
+  "text": "Jesus Ortiz invented DreadBall as a pastime in 896 AE. It became the GCPS's favourite sport, and Ortiz now runs the DGB.\n\n## From DreadBall\n\nThe first matches were played in drop hangar 91 of the Corporation warship Dread. The players wore decommissioned armour and used dismantled cluster munitions as a ball. The titanium ball, the glove and the great arenas came later.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)"
+   "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -6619,12 +6642,13 @@
   "aliases": [
    "Trontek"
   ],
-  "text": "A corporation founded in the early expansion. Trontek has cornered the market in cheap, reliable, mass-produced military transport, such as the Mule.",
+  "text": "A corporation founded in the early expansion. Trontek has cornered the market in cheap, reliable, mass-produced military transport, such as the Mule.\n\n## From DreadBall\n\nTrontek's channels first carried DreadBall to the wider galaxy, and for about eighty years its factories made nearly all the armour worn in the sport. Its house team is the Trontek 29ers, and the Core World Series carries its name.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
-   "Warpath Sourcebook, The GCPS chapter (pp. 118–139)"
+   "Warpath Sourcebook, The GCPS chapter (pp. 118–139)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -6635,13 +6659,14 @@
    "Reiker Corporation",
    "Reiker"
   ],
-  "text": "The GCPS's main licensee of Fourth and Fifth Sphere planets, formed from several early companies. It has the most contact with other races and employs more non-human soldiers than any other military, such as Teraton Commandos fighting beside Marines.\n\nDeadzone: Nexus Psi: Reiker paid for most of the colony on Nexus Psi. The Council was wary enough of the deal to overturn its rights to the planet at first, and gave way only after a tense legal fight. Its offices there held plans for sub-licensing the world to other companies.",
+  "text": "The GCPS's main licensee of Fourth and Fifth Sphere planets, formed from several early companies. It has the most contact with other races and employs more non-human soldiers than any other military, such as Teraton Commandos fighting beside Marines.\n\nDeadzone: Nexus Psi: Reiker paid for most of the colony on Nexus Psi. The Council was wary enough of the deal to overturn its rights to the planet at first, and gave way only after a tense legal fight. Its offices there held plans for sub-licensing the world to other companies.\n\n## From Star Saga\n\nCaptain Erika Dulinsky, the mercenary, was a decorated officer of Reiker's forces until she left under circumstances the corporation keeps classified.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
    "Warpath Sourcebook, The GCPS chapter (pp. 118–139)",
-   "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 5, 7, 47-48"
+   "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 5, 7, 47-48",
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
   ]
  },
  {
@@ -7073,12 +7098,13 @@
    "DGB",
    "Digby"
   ],
-  "text": "The DGB, nicknamed Digby, runs DreadBall and is headed by its inventor Jesus Ortiz. It spends heavily to keep the sport's clean image. It took the risky decision to let a Rebellion team play in official leagues.",
+  "text": "The DGB, nicknamed Digby, runs DreadBall and is headed by its inventor Jesus Ortiz. It spends heavily to keep the sport's clean image. It took the risky decision to let a Rebellion team play in official leagues.\n\n## From DreadBall\n\nDigby replaced its living referees with robots, and Yuri Mitrenko lost his job in the process. It bans what it calls unfair machines, limits the armour and weapons of robot players, and keeps an eye on teams with odd origins. It also knows what sells: it bought the robot Keeper 'Firewall' for the publicity.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
-   "Warpath Universe Wiki lore"
+   "Warpath Universe Wiki lore",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -7088,11 +7114,12 @@
   "aliases": [
    "Kalimarin Ancients"
   ],
-  "text": "A Nameless DreadBall team. Its fans chant a phrase that Argolian experts translate as a call for an Ancient God to destroy everyone. The team says it is just a friendly cheer used all over the Nameless Federation.",
+  "text": "A Nameless DreadBall team. Its fans chant a phrase that Argolian experts translate as a call for an Ancient God to destroy everyone. The team says it is just a friendly cheer used all over the Nameless Federation.\n\n## From DreadBall\n\nNobody is sure why the Nameless wish to play DreadBall, but many of them do. Specialists who can follow their clicks and shrieks act as agents and sign the contracts with sponsors.\n\n### On the pitch\n\nTwo kinds of Guard: hulking Feromites that stay on their feet, and Undulans whose long arms hold players in place.\n\nIts players:\n- Feromite Guard (Guard)\n- Undulan Guard (Guard)\n- Strikers\n\n### Captain\n\n**John Doe.** The first Nameless most fans ever saw. Away from the pitch he visits hospitals and helps charities, which did much to open the leagues to his kind.\n\n[[dreadball]]",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)"
+   "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -7131,14 +7158,15 @@
    "Marine Corps",
    "Marines"
   ],
-  "text": "The largest corps of the corporate armies, below the Command. Marines are drawn from every sphere, and those from the hard outer worlds are the toughest. Corporations hire them in vast numbers.",
+  "text": "The largest corps of the corporate armies, below the Command. Marines are drawn from every sphere, and those from the hard outer worlds are the toughest. Corporations hire them in vast numbers.\n\n## From Star Saga\n\nCorporation Marines are among the reinforcements that the Mazon base on Eiras can call on against intruders.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, The GCPS Today chapter (pp. 4–17)",
    "Warpath Sourcebook, The Mandrake Rebellion chapter (pp. 32–45)",
    "Warpath Sourcebook, The GCPS chapter (pp. 118–139)",
-   "Warpath Sourcebook, The Marauders chapter (pp. 140–153)"
+   "Warpath Sourcebook, The Marauders chapter (pp. 140–153)",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -7162,11 +7190,12 @@
   "aliases": [
    "Rangers"
   ],
-  "text": "Specialist soldiers of the Special Operations Corps, picked for exceptional skill and given expensive armour to protect the corporation's investment.",
+  "text": "Specialist soldiers of the Special Operations Corps, picked for exceptional skill and given expensive armour to protect the corporation's investment.\n\n## From Star Saga\n\nRangers are the most dangerous of the ordinary soldiers in the Mazon base on Eiras. They see in the dark and rarely waste a shot from their laser rifles.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Sourcebook, The GCPS chapter (pp. 118–139)"
+   "Warpath Sourcebook, The GCPS chapter (pp. 118–139)",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -7617,12 +7646,13 @@
   "aliases": [
    "Kalyshi"
   ],
-  "text": "The tu'var ho'kalysh, Asterians who reject much machine aid and march to war painted and tattooed with powered ancestral weapons. They dance the Yahkan before battle. The Tesseract says their inclusion is essential to unity, and some clans have tried to join the GCPS.\n\nSecond edition Deadzone rulebook: Wild cousins of the Asterians who live for raw sensation. They throw themselves into battle with a thrill that their restrained kin find distasteful.",
+  "text": "The tu'var ho'kalysh, Asterians who reject much machine aid and march to war painted and tattooed with powered ancestral weapons. They dance the Yahkan before battle. The Tesseract says their inclusion is essential to unity, and some clans have tried to join the GCPS.\n\nSecond edition Deadzone rulebook: Wild cousins of the Asterians who live for raw sensation. They throw themselves into battle with a thrill that their restrained kin find distasteful.\n\n## From DreadBall\n\nIn DreadBall the best known Kalyshi side is the Bremlin Nebulas. Acrobats and backstabbers. Superb on the ball and very easy to hurt.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, Asterians chapter (pp. 54–71)",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 74"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 74",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ],
   "fac": [
    "asterians"
@@ -7740,13 +7770,14 @@
    "Brokkr",
    "Brokkvalheim"
   ],
-  "text": "Officially the lowest caste of Forge Fathers, miners and scrappers. In truth they are what is left of Clan Brokkvalheim, which left the Star Realm for the freer GCPS. They ride Valkyr warbikes.\n\n## From the second edition Deadzone rulebook\n\nHot-tempered, and coarse in the eyes of other Forge Fathers, Brokkrs are as good with a weapon as with a tool or a bargain. They travel as engineers and prospectors, and seldom have any link to the Star Realm on their business that can be proved.\n\nBy human standards every Brokkr is an engineer, though some are better than others. They mostly like to fight up close with small arms or whatever tool is at hand, but some will pick up a big gun.",
+  "text": "Officially the lowest caste of Forge Fathers, miners and scrappers. In truth they are what is left of Clan Brokkvalheim, which left the Star Realm for the freer GCPS. They ride Valkyr warbikes.\n\n## From the second edition Deadzone rulebook\n\nHot-tempered, and coarse in the eyes of other Forge Fathers, Brokkrs are as good with a weapon as with a tool or a bargain. They travel as engineers and prospectors, and seldom have any link to the Star Realm on their business that can be proved.\n\nBy human standards every Brokkr is an engineer, though some are better than others. They mostly like to fight up close with small arms or whatever tool is at hand, but some will pick up a big gun.\n\n## From DreadBall\n\nIn DreadBall the best known Brokkrs side is the Rotatek Rockslides. Nobody knocks them down. A wall of Guards walks the ball forward.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, Forge Fathers chapter (pp. 100–117)",
    "Warpath Sourcebook, The Marauders chapter (pp. 140–153)",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 66, 68-69"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 66, 68-69",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ],
   "fac": [
    "forge-fathers"
@@ -8226,13 +8257,14 @@
    "Stage 3Z",
    "3Zs"
   ],
-  "text": "The mindless, brain-dead infected that mark Plague outbreaks.\n\n## From Deadzone: Nexus Psi\n\nThose infected by a Stage 2 who do not become 3As become 3Zs. Some of them were Stage 3s that died and rose again. They have almost no thought beyond a hunger that can never be satisfied, and attack anything they see, yet strangely leave one another alone. A horde will strip a town of life like wildfire and then move on.\n\nA few have enough mind left to follow a very simple order from other Plague creatures. The rest are drawn by noise and movement and always take the shortest way, even into a dead end, which a careful survivor can use. They do not carry the infection.",
+  "text": "The mindless, brain-dead infected that mark Plague outbreaks.\n\n## From Deadzone: Nexus Psi\n\nThose infected by a Stage 2 who do not become 3As become 3Zs. Some of them were Stage 3s that died and rose again. They have almost no thought beyond a hunger that can never be satisfied, and attack anything they see, yet strangely leave one another alone. A horde will strip a town of life like wildfire and then move on.\n\nA few have enough mind left to follow a very simple order from other Plague creatures. The rest are drawn by noise and movement and always take the shortest way, even into a dead end, which a careful survivor can use. They do not carry the infection.\n\n## From Star Saga\n\nThe Plague Victims of the Mazon base on Eiras are escaped test subjects. They have no weapons but their hands and teeth, and a dose of Dr Lukas Koyner's serum is enough to make a new one out of a living person.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, The Plague chapter (pp. 154–173)",
    "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 6, 22-24",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 50"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 50",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ],
   "fac": [
    "the-plague"
@@ -9269,13 +9301,15 @@
   "aliases": [
    "Lucky Logan"
   ],
-  "text": "Lucky Logan is a DreadBall star famous enough that a ball signed at ZlurpCup XVIII is worth real money to a collector. One was found on Nexus Psi in the office of a Reiker Corporation executive.",
+  "text": "Lucky Logan is a DreadBall star famous enough that a ball signed at ZlurpCup XVIII is worth real money to a collector. One was found on Nexus Psi in the office of a Reiker Corporation executive.\n\n## From DreadBall\n\nCaptain of the Trontek 29ers through three unbeaten seasons. Slams miss him by a hair, his own shots just creep in, and no injury ever seems to last.\n\n'Lucky' Logan plays as a Jack and captains the Trontek 29ers. Special abilities: Fan Favourite, Lucky.\n\n[[dreadball]]",
   "ew": null,
   "dz": null,
   "src": [
-   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 47"
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 47",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ],
-  "np": 1
+  "np": 1,
+  "dbp": "logan"
  },
  {
   "title": "Enforcer Recon Units",
@@ -9926,11 +9960,12 @@
    "Zee Scavenger",
    "Zee Scavengers"
   ],
-  "text": "Zees are tiny monkeys made by genetic engineering, and natural thieves. If something is not screwed down they will take it. If it is, they will take the screws too. The Rebs use them as scavengers.",
+  "text": "Zees are tiny monkeys made by genetic engineering, and natural thieves. If something is not screwed down they will take it. If it is, they will take the screws too. The Rebs use them as scavengers.\n\n## From DreadBall\n\nThe Zees of DreadBall are cloned apes. Farbiketek scientists marooned on a moon passed the time by teaching them DreadBall. When help came, two well-drilled teams of Zees were all that was left. BioNod now breeds them for the leagues. They are cheap, they all play alike, and they cheat without shame.\n\nIn DreadBall the best known Zees side is the Koeputki Kolossals. Ten cheap, identical Jacks and a great deal of cheating. More of them may be on the pitch than the Ref can count.",
   "ew": null,
   "dz": null,
   "src": [
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 87"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 87",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ],
   "np": 1,
   "fac": [
@@ -10184,5 +10219,2530 @@
   "dzu": [
    "Rebel Bounty Hunter Hund"
   ]
+ },
+ {
+  "title": "The Eiras Contract",
+  "slug": "the-eiras-contract",
+  "kind": "event",
+  "aliases": [
+   "The Eiras Contract",
+   "Eiras Contract"
+  ],
+  "text": "The Eiras Contract is the job that brings six mercenaries together in Star Saga. Blaine is offered a simple piece of work: data on a vaccine was stolen from a client corporation and taken to a research base hidden under the surface of Eiras. The team must bring the data back and destroy every record that it was ever there.\n\n## What went wrong\n\nThe team's false credentials fail at the main entrance to Delta Complex. Captain Erika Dulinsky drops in alone through the ventilation system, hacks a terminal and opens Security Checkpoint B from the inside, while Curby, Francesco 'The Devil' Selvaggio and Wrath fight their way to the other side of the door as the alarm sounds.\n\nBlaine's keycards do not work on the elevators either. The team searches the floor for a cargo lift, passes an armoury and a laboratory with notes on Egret's Disease, and learns from a server room that the lift does not even stop there. They break through the wall of corridor 319 and climb down the shaft into the dark.\n\n## Who really paid\n\nDeeper in, the team finds that the base belongs to Mazon Labs and that its chief scientist, Dr Lukas Koyner, is working on something called Vector-P. Neither they nor Blaine know that the client is an agent of the Council of Seven. Koyner's work is part of Project Gorgon, and he has been caught talking about selling it. The Council wants him dead and his work moved, but cannot be seen to attack one of its own great corporations. The mercenaries are there to do the killing and to take the blame.\n\nIt ends in a last fight with Koyner, and then with Monarch.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Kickstarter alpha rules, missions A, B and 1 (Mantic Games)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Delta Complex",
+  "slug": "delta-complex",
+  "kind": "place",
+  "aliases": [
+   "Delta Complex"
+  ],
+  "text": "Delta Complex is the Mazon Labs research base under the surface of Eiras, where Star Saga: The Eiras Contract takes place.\n\nIts main entrance opens from a landing bay and leads to storage rooms and Security Checkpoint B, whose inner door can only be opened from the inside. Beyond it lie an armoury, laboratories, server rooms and the elevators to the lower levels, where Dr Lukas Koyner works on Vector-P. Doors, alarms and lifts are run from terminals behind a firewall.\n\nCommander Graves runs its security. Its staff are Lab Technicians and Security Guards, with Corporation Marines and Rangers for when things go badly.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Star Saga Kickstarter alpha rules, missions A, B and 1 (Mantic Games)",
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Vector-P",
+  "slug": "vector-p",
+  "kind": "item",
+  "aliases": [
+   "Vector-P"
+  ],
+  "text": "Vector-P is the work of Dr Lukas Koyner in the lower levels of Delta Complex on Eiras. It belongs to Project Gorgon, the Council of Seven's secret attempt to control the Plague and make use of it. Koyner came close to a breakthrough, and many buyers would have paid for it.\n\nThe victims of the work are still in the base. Koyner can turn a member of his own staff into one with a fast-acting serum.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Warpath Universe Wiki lore"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Project Gorgon",
+  "slug": "project-gorgon",
+  "kind": "group",
+  "aliases": [
+   "Project Gorgon"
+  ],
+  "text": "Project Gorgon is the most secret research group of the Council of Seven. Its task is to think the unthinkable, and that includes learning to control the Plague and use it. The work of Dr Lukas Koyner on Vector-P was part of it, hidden inside a Mazon Labs base on Eiras.\n\nWhen Koyner tried to sell his results, the Council chose to have him killed by hired mercenaries who could also take the blame.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Egret's Disease",
+  "slug": "egrets-disease",
+  "kind": "item",
+  "aliases": [
+   "Egret's Disease",
+   "Egret’s Disease"
+  ],
+  "text": "Egret's Disease is a phrase on the glowing wall panels of a small laboratory in Delta Complex, next to diagrams that look like human DNA. The mercenaries who read it are no scientists and could not make out the rest.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Star Saga Kickstarter alpha rules, missions A, B and 1 (Mantic Games)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Captain Erika Dulinsky",
+  "slug": "captain-erika-dulinsky",
+  "kind": "person",
+  "aliases": [
+   "Captain Erika Dulinsky",
+   "Erika Dulinsky",
+   "Captain Dulinsky",
+   "Dulinsky"
+  ],
+  "text": "Captain Erika Dulinsky leads by habit. She was an officer in the armed forces of the Reiker Corporation and served on a dozen worlds in three campaigns, with honour by all accounts. Her best known deed was to drag a dozen wounded marines out of the fire of an Orc heavy gun, then go back with her men's grenades and destroy it, and two more like it.\n\nWhy Reiker let her go is not clear, and her records are sealed. Some say insubordination. Others say she saw that a mercenary earns more. Her leadership, her head for tactics and her calm under fire are in high demand among hired soldiers.\n\nOn Eiras she goes in alone through the ventilation system to open the way for the others.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Francesco 'The Devil' Selvaggio",
+  "slug": "francesco-the-devil-selvaggio",
+  "kind": "person",
+  "aliases": [
+   "Francesco 'The Devil' Selvaggio",
+   "Francesco Selvaggio",
+   "Selvaggio"
+  ],
+  "text": "Francesco Selvaggio was once a decent soldier, capable but not very disciplined. He served several corporations and rose no higher than sergeant with Klinser Corp in its war on Stone's World, where he was a special forces operator with a taste for knife work and demolitions.\n\nHe earned the name The Devil in the fire-bombing that laid waste to New Rhodes, the twin city of Argo. Klinser dismissed him shortly before its final push into Argo City. One rumour says he was flying looted art out of Argo, another that he was moving refugees off the world.\n\nSince then he has worked for anyone with credits, from rebels to corporate snatch teams or worse. On Eiras he carries a flamethrower and a propane bomb.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Curby",
+  "slug": "curby",
+  "kind": "person",
+  "aliases": [
+   "Curby",
+   "BO7153",
+   "C.U.R. BO7153",
+   "Combat Utility Robot",
+   "Combat Utility Robots"
+  ],
+  "text": "Curby, properly C.U.R. BO7153, is a Combat Utility Robot in the team that Blaine sends to Eiras. It floats, sees in the dark, talks to terminals and can give an attacker an electric shock.\n\n## Combat Utility Robots\n\nCombat Utility Robots are found all over corporate space as modular support for living soldiers. Designs differ from maker to maker, but all are built to be adapted. Some clear bombs, some haul gear, and medical units are popular in the worst warzones. Models with breaching tools, for doors or for computers, are used more and more to clear bunkers and in fights between ships.\n\nThey have limited intelligence. They follow spoken and visual orders and think mostly about the task at hand, though older or battle-damaged units are known for odd habits.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Alyse",
+  "slug": "alyse",
+  "kind": "person",
+  "aliases": [
+   "Alyse"
+  ],
+  "text": "Alyse is a Kayowan thief and fighter. Like most of her people she has lived much of her life in the shadows, but not out of fear. As a young adult she joined the Rigel Syndicate, one of the most notorious blade gangs of the Third Sphere, and trained under the legendary Master Tung. She drains the life force of her enemies and uses it to heal herself and her friends.\n\nShe looks on the rest of the Kayowa with pity and disdain. They hide behind prosthetics or far from other races, while she has accepted what she is. Others may distrust her, but Blaine had no doubt that the job on Eiras needed her.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Kayowa",
+  "slug": "kayowa",
+  "kind": "species",
+  "aliases": [
+   "Kayowa",
+   "Kayowan",
+   "Kayowans"
+  ],
+  "text": "The Kayowa are a race able to drain the life force of others, and to heal with what they take. Other races distrust them for it. Most hide their features with prosthetics or live in seclusion. Alyse, a thief of the Rigel Syndicate, is one of the few who does not hide.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Rigel Syndicate",
+  "slug": "rigel-syndicate",
+  "kind": "group",
+  "aliases": [
+   "Rigel Syndicate"
+  ],
+  "text": "The Rigel Syndicate is one of the most notorious blade gangs of the Third Sphere. Its people learn theft and knife fighting, and Alyse trained there under Master Tung.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Master Tung",
+  "slug": "master-tung",
+  "kind": "person",
+  "aliases": [
+   "Master Tung"
+  ],
+  "text": "Master Tung is a legendary teacher of the Rigel Syndicate, a blade gang of the Third Sphere. Alyse was one of his pupils.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Ogan Helkkare",
+  "slug": "ogan-helkkare",
+  "kind": "person",
+  "aliases": [
+   "Ogan Helkkare",
+   "Helkkare"
+  ],
+  "text": "Ogan Helkkare is a rare thing, a Forge Father who has made his home among the humans of the GCPS. From his workshops on Gelgar II he builds everything from weapons to engine parts. He grumbles that neither the materials nor the machines are fit for the work, yet what he makes by hand easily beats anything from a corporate factory.\n\nHe would gladly go back to life aboard a Ward ship, but he is an exile. His clan cast him out for his part in the collapse of a Forge Star that was being built. Helkkare is not the name he was born with. He was a Krestursson, cousin to Lord Ingulf Krestursson, and some might once have called him the rightful heir of Lord Maggnus Krestursson. A Helkkare is nothing and holds no titles.\n\nIn the field he sets up sentry guns and force fields.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Gelgar II",
+  "slug": "gelgar-ii",
+  "kind": "place",
+  "aliases": [
+   "Gelgar II"
+  ],
+  "text": "Gelgar II is a world of the GCPS where the exiled Forge Father Ogan Helkkare has his workshops.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Klinser Corp",
+  "slug": "klinser-corp",
+  "kind": "group",
+  "aliases": [
+   "Klinser Corp",
+   "Klinser Corporation",
+   "Klinser"
+  ],
+  "text": "Klinser Corp is a corporation whose forces fought a war on Stone's World. The campaign was thorough to the point of cruelty, and it worked. Francesco 'The Devil' Selvaggio served in its special forces as a sergeant until he was dismissed just before the final push into Argo City.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Stone's World",
+  "slug": "stones-world",
+  "kind": "place",
+  "aliases": [
+   "Stone's World",
+   "Argo City",
+   "New Rhodes"
+  ],
+  "text": "Stone's World is a planet where Klinser Corp fought a hard and controversial war. Its twin cities were Argo City and New Rhodes. New Rhodes was laid waste by fire-bombing, and Argo City fell to the last push. Francesco 'The Devil' Selvaggio took part in the bombing, and is said to have flown stolen art, or refugees, out of Argo.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Lab Technicians",
+  "slug": "lab-technicians",
+  "kind": "group",
+  "aliases": [
+   "Lab Technicians",
+   "Lab Technician"
+  ],
+  "text": "Lab Technicians are the scientific staff of the Mazon Labs base on Eiras. They carry no weapon and are no soldiers, but they will still fight intruders who come too close. Dr Lukas Koyner is not above using them as test subjects.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Star Saga Kickstarter alpha rules, missions A, B and 1 (Mantic Games)",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Mazon Security Guards",
+  "slug": "mazon-security-guards",
+  "kind": "group",
+  "aliases": [
+   "Mazon Security Guards",
+   "Mazon Security Guard"
+  ],
+  "text": "Security Guards keep watch over the Mazon Labs base on Eiras under Commander Graves. They carry laser carbines. In the first fight at Security Checkpoint B, one of them reaches the red alarm button and brings the rest of the base down on the mercenaries.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Star Saga Kickstarter alpha rules, missions A, B and 1 (Mantic Games)",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "X-02-A",
+  "slug": "x-02-a",
+  "kind": "person",
+  "aliases": [
+   "X-02-A",
+   "Organic Data Storage Unit X-02-A",
+   "Organic Data Storage Unit"
+  ],
+  "text": "Organic Data Storage Unit X-02-A is a living creature wired up as a computer memory in the Mazon base on Eiras. Metal arms and cables have been added among its own tentacles.\n\nIt sees in every direction at once, strikes at everything around it, friend or foe, and can attack a mind without needing to see its target. From its shape and its powers it is almost certainly a Chovar, though its card does not say so.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Monarch",
+  "slug": "monarch",
+  "kind": "person",
+  "aliases": [
+   "Monarch",
+   "ES435",
+   "Enforcer ES435"
+  ],
+  "text": "Enforcer ES435, codename Monarch, is the last enemy of the team in The Eiras Contract. She arrives after Dr Lukas Koyner has been dealt with.\n\nHer armour's display lets her pick a shot to slow a target, follow it behind cover or strike a weak point. She sees in the dark, moves and fires in any order, and can lie in wait on overwatch and act in the middle of an enemy's turn.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "So Hin",
+  "slug": "so-hin",
+  "kind": "person",
+  "aliases": [
+   "So Hin"
+  ],
+  "text": "So Hin is an Asterian Kalyshi who works as a mercenary. They joined the Star Saga team in the expansion Terror in the Deep, set against the Nameless.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"12 Days of Christmas: Star Saga expands in 2018\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Ota Sora",
+  "slug": "ota-sora",
+  "kind": "person",
+  "aliases": [
+   "Ota Sora"
+  ],
+  "text": "Ota Sora is a Matsudan warrior and mercenary from the Star Saga expansion Terror in the Deep, set against the Nameless.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"12 Days of Christmas: Star Saga expands in 2018\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "DreadBall Teams",
+  "slug": "dreadball-teams",
+  "kind": "topic",
+  "aliases": [
+   "DreadBall Teams"
+  ],
+  "text": "There are thousands of DreadBall teams. These are the thirty with rules in the free Second Edition documents. Each one stands for a race or a style of play, and any number of other clubs play the same way.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "rosterT": "The teams",
+  "roster": [
+   [
+    "Trontek 29ers",
+    "Human Corporation",
+    "images/dreadball/trontek-g1.webp"
+   ],
+   [
+    "Greenmoon Smackers",
+    "Marauders",
+    "images/dreadball/team-smackers.webp"
+   ],
+   [
+    "Midgard Delvers",
+    "Forge Fathers",
+    "images/dreadball/team-delvers.webp"
+   ],
+   [
+    "Skittersneak Stealers",
+    "Veer-myn",
+    "images/dreadball/team-stealers.webp"
+   ],
+   [
+    "Void Sirens",
+    "Human Corporation",
+    "images/dreadball/team-sirens.webp"
+   ],
+   [
+    "Pelgar Mystics",
+    "Judwan",
+    "images/dreadball/team-mystics.webp"
+   ],
+   [
+    "Chromium Chargers",
+    "Meta-bots",
+    "images/dreadball/team-chargers.webp"
+   ],
+   [
+    "Locust City Chiefs",
+    "Z'zor",
+    "images/dreadball/team-chiefs.webp"
+   ],
+   [
+    "Ukomo Avalanchers",
+    "Teraton",
+    "images/dreadball/team-avalanchers.webp"
+   ],
+   [
+    "Koeputki Kolossals",
+    "Zees",
+    "images/dreadball/team-kolossals.webp"
+   ],
+   [
+    "Kalimarin Ancients",
+    "Nameless",
+    "images/dreadball/team-ancients.webp"
+   ],
+   [
+    "Shan-Meeg Starhawks",
+    "Asterian",
+    "images/dreadball/team-starhawks.webp"
+   ],
+   [
+    "The Unincorporated",
+    "Rebs",
+    "images/dreadball/team-rebs.webp"
+   ],
+   [
+    "Nemion Oceanics",
+    "Sphyr",
+    "images/dreadball/team-oceanics.webp"
+   ],
+   [
+    "Rallion Roses",
+    "Hobgoblins",
+    "images/dreadball/roses-g1.webp"
+   ],
+   [
+    "Rotatek Rockslides",
+    "Brokkrs",
+    "images/dreadball/team-rockslides.webp"
+   ],
+   [
+    "Long Rock Lifers",
+    "Convicts",
+    "images/dreadball/team-lifers.webp"
+   ],
+   [
+    "Bremlin Nebulas",
+    "Kalyshi",
+    "images/dreadball/team-nebulas.webp"
+   ],
+   [
+    "Glambek Ghosts",
+    "Ada-Lorana",
+    "images/dreadball/team-ghosts.webp"
+   ],
+   [
+    "Sulentic Shards",
+    "Crystallans",
+    "images/dreadball/team-shards.webp"
+   ],
+   [
+    "Fran-Taar Philosophers",
+    "Tsudochan",
+    "images/dreadball/team-philosophers.webp"
+   ],
+   [
+    "Wu-Ling Wanderers",
+    "Koris",
+    "images/dreadball/team-wanderers.webp"
+   ],
+   [
+    "Draconis All-Stars",
+    "Neo-bots",
+    "images/dreadball/team-allstars.webp"
+   ],
+   [
+    "Ninth Moon Tree Sharks",
+    "Yndij",
+    "images/dreadball/team-treesharks.webp"
+   ],
+   [
+    "Matsudo Tectonics",
+    "Matsudan",
+    "images/dreadball/team-tectonics.webp"
+   ],
+   [
+    "New Eden Revenants",
+    "Cyborgs",
+    "images/dreadball/team-revenants.webp"
+   ],
+   [
+    "Kovoss Kryptics",
+    "Mutants",
+    "images/dreadball/team-kryptics.webp"
+   ],
+   [
+    "Ro-Tek Brutes",
+    "Mechanites",
+    "images/dreadball/team-brutes.webp"
+   ],
+   [
+    "Renton Rejects",
+    "Xtreme",
+    "images/dreadball/team-rejects.webp"
+   ],
+   [
+    "Red Planets",
+    "Martians",
+    "images/dreadball/redplanets-g1.webp"
+   ]
+  ]
+ },
+ {
+  "title": "DreadBall Players",
+  "slug": "dreadball-players",
+  "kind": "topic",
+  "aliases": [
+   "DreadBall Players"
+  ],
+  "text": "The best known names in the sport. Captains lead one team. MVPs sell their skills to any coach with the money, and a few of them are giants who take up far more than their share of the pitch.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "rosterT": "The players",
+  "roster": [
+   [
+    "Lucky Logan",
+    "Jack, captain of the Trontek 29ers",
+    "images/dreadball/logan.webp"
+   ],
+   [
+    "Slippery Joe",
+    "Striker, captain of the Greenmoon Smackers",
+    "images/dreadball/joe.webp"
+   ],
+   [
+    "Gorim Ironstone",
+    "Striker, captain of the Midgard Delvers",
+    "images/dreadball/gorim.webp"
+   ],
+   [
+    "Reek 'Payback' Rolat",
+    "Guard, captain of the Skittersneak Stealers",
+    "images/dreadball/reek.webp"
+   ],
+   [
+    "Wildcard",
+    "Jack, captain of the Void Sirens",
+    "images/dreadball/wildcard.webp"
+   ],
+   [
+    "Mee-kel",
+    "Striker, captain of the Pelgar Mystics",
+    "images/dreadball/meekel.webp"
+   ],
+   [
+    "DBR7 'Firewall'",
+    "Guard, captain of the Chromium Chargers",
+    "images/dreadball/firewall.webp"
+   ],
+   [
+    "Ludwig",
+    "Jack, captain of the Locust City Chiefs",
+    "images/dreadball/ludwig.webp"
+   ],
+   [
+    "Kal Terza",
+    "Guard, captain of the Ukomo Avalanchers",
+    "images/dreadball/kal.webp"
+   ],
+   [
+    "Riller",
+    "Jack, captain of the Koeputki Kolossals",
+    "images/dreadball/riller.webp"
+   ],
+   [
+    "John Doe",
+    "Guard, captain of the Kalimarin Ancients",
+    "images/dreadball/johndoe.webp"
+   ],
+   [
+    "Mellisandra",
+    "Jack, captain of the Shan-Meeg Starhawks",
+    "images/dreadball/mellisandra.webp"
+   ],
+   [
+    "Galdo",
+    "Jack, captain of the The Unincorporated",
+    "images/dreadball/galdo.webp"
+   ],
+   [
+    "Irsala",
+    "Jack, captain of the Nemion Oceanics",
+    "images/dreadball/irsala.webp"
+   ],
+   [
+    "Graggot",
+    "Jack, captain of the Rallion Roses",
+    "images/dreadball/graggot.webp"
+   ],
+   [
+    "The Excavator",
+    "Guard, captain of the Rotatek Rockslides",
+    "images/dreadball/excavator.webp"
+   ],
+   [
+    "'Brickbat' Vognar",
+    "Guard, captain of the Long Rock Lifers",
+    "images/dreadball/brickbat.webp"
+   ],
+   [
+    "Kailasa",
+    "Guard, captain of the Bremlin Nebulas",
+    "images/dreadball/kailasa.webp"
+   ],
+   [
+    "Phantasm",
+    "Jack, captain of the Glambek Ghosts",
+    "images/dreadball/phantasm.webp"
+   ],
+   [
+    "Crypt (DreadBall)",
+    "Guard, captain of the Sulentic Shards",
+    "images/dreadball/crypt.webp"
+   ],
+   [
+    "M'zei Kein",
+    "Guard, captain of the Fran-Taar Philosophers",
+    "images/dreadball/mzei.webp"
+   ],
+   [
+    "Kryphos",
+    "Jack, captain of the Wu-Ling Wanderers",
+    "images/dreadball/kryphos.webp"
+   ],
+   [
+    "Romeo Blue",
+    "Jack, captain of the Draconis All-Stars",
+    "images/dreadball/romeo.webp"
+   ],
+   [
+    "Na'huatl",
+    "Striker, captain of the Ninth Moon Tree Sharks",
+    "images/dreadball/nahuatl.webp"
+   ],
+   [
+    "Raiden (DreadBall)",
+    "Jack, captain of the Matsudo Tectonics",
+    "images/dreadball/raiden.webp"
+   ],
+   [
+    "Frank Burke",
+    "Jack, captain of the New Eden Revenants",
+    "images/dreadball/burke.webp"
+   ],
+   [
+    "'Deadman' Davitz",
+    "Guard, captain of the Kovoss Kryptics",
+    "images/dreadball/davitz.webp"
+   ],
+   [
+    "Brute Force",
+    "Guard, captain of the Ro-Tek Brutes",
+    "images/dreadball/bruteforce.webp"
+   ],
+   [
+    "Asylum",
+    "MVP, Guard",
+    "images/dreadball/asylum.webp"
+   ],
+   [
+    "Buzzcut",
+    "MVP, Guard",
+    "images/dreadball/buzzcut.webp"
+   ],
+   [
+    "The Enforcer (DreadBall)",
+    "MVP, Guard",
+    "images/dreadball/enforcer.webp"
+   ],
+   [
+    "Grak",
+    "MVP, Guard",
+    "images/dreadball/grak.webp"
+   ],
+   [
+    "Lyra the Fixer",
+    "MVP, Jack",
+    "images/dreadball/lyra.webp"
+   ],
+   [
+    "Nightshade",
+    "MVP, Striker",
+    "images/dreadball/nightshade.webp"
+   ],
+   [
+    "Number 88",
+    "MVP, Jack",
+    "images/dreadball/number88.webp"
+   ],
+   [
+    "The Praetorian",
+    "MVP, Striker",
+    "images/dreadball/praetorian.webp"
+   ],
+   [
+    "Rico Van Dien",
+    "MVP, Striker",
+    "images/dreadball/rico.webp"
+   ],
+   [
+    "Schnörkel the Avenger",
+    "MVP, Guard",
+    "images/dreadball/schnorkel.webp"
+   ],
+   [
+    "Wyn Greth'zki",
+    "MVP, Striker",
+    "images/dreadball/wyn.webp"
+   ],
+   [
+    "Yurik 'Painmaster' Yurikson",
+    "MVP, Guard",
+    "images/dreadball/yurik.webp"
+   ],
+   [
+    "Alpha Simian",
+    "Giant MVP, Jack",
+    "images/dreadball/alphasimian.webp"
+   ],
+   [
+    "Barricade",
+    "Giant MVP, Guard",
+    "images/dreadball/barricade.webp"
+   ],
+   [
+    "Big Mech",
+    "Giant MVP, Jack",
+    "images/dreadball/bigmech.webp"
+   ],
+   [
+    "Dozer",
+    "Giant MVP, Guard",
+    "images/dreadball/dozer.webp"
+   ],
+   [
+    "The Nameless Spawn",
+    "Giant MVP, Guard",
+    "images/dreadball/spawn.webp"
+   ],
+   [
+    "Synechdoche",
+    "Giant MVP, Jack",
+    "images/dreadball/synechdoche.webp"
+   ],
+   [
+    "Brank 'Boom-Fist'",
+    "Giant MVP, Guard",
+    "images/dreadball/brank.webp"
+   ],
+   [
+    "Skarathron",
+    "Giant MVP, Jack",
+    "images/dreadball/skarathron.webp"
+   ],
+   [
+    "Karadon",
+    "Giant MVP, Guard",
+    "images/dreadball/karadon.webp"
+   ],
+   [
+    "Alo-khan",
+    "MVP, Guard",
+    "images/dreadball/alokhan.webp"
+   ],
+   [
+    "Blitz (DreadBall)",
+    "MVP, Jack",
+    "images/dreadball/blitz.webp"
+   ],
+   [
+    "Eclipse (DreadBall)",
+    "MVP, Jack",
+    "images/dreadball/eclipse.webp"
+   ],
+   [
+    "Eko'o",
+    "MVP, Guard",
+    "images/dreadball/ekoo.webp"
+   ],
+   [
+    "Gemini",
+    "MVP, Guard",
+    "images/dreadball/gemini.webp"
+   ],
+   [
+    "Hexan",
+    "MVP, Jack",
+    "images/dreadball/hexan.webp"
+   ],
+   [
+    "Kreed",
+    "MVP, Jack",
+    "images/dreadball/kreed.webp"
+   ],
+   [
+    "Slalaran Vesh",
+    "MVP, Jack",
+    "images/dreadball/slalaran.webp"
+   ],
+   [
+    "0rabb1",
+    "MVP, Guard",
+    "images/dreadball/orabb1.webp"
+   ],
+   [
+    "Drake (DreadBall)",
+    "MVP, Guard",
+    "images/dreadball/drake.webp"
+   ],
+   [
+    "J'Notheen Kwik",
+    "MVP, Guard",
+    "images/dreadball/jnotheen.webp"
+   ],
+   [
+    "The Pathfinder (DreadBall)",
+    "MVP, Striker",
+    "images/dreadball/pathfinder.webp"
+   ],
+   [
+    "Ragnarök",
+    "MVP, Guard",
+    "images/dreadball/ragnarok.webp"
+   ],
+   [
+    "Seth 'The Reaver' Kaioh",
+    "MVP, Guard",
+    "images/dreadball/kaioh.webp"
+   ],
+   [
+    "Shawn 'Patient Zero' Grubaugh",
+    "MVP, Jack",
+    "images/dreadball/grubaugh.webp"
+   ],
+   [
+    "Thunder Chris",
+    "MVP, Jack",
+    "images/dreadball/thunder.webp"
+   ],
+   [
+    "The Veteran (DreadBall)",
+    "MVP, Striker",
+    "images/dreadball/veteran.webp"
+   ],
+   [
+    "A'teo Adysi",
+    "MVP, Striker",
+    "images/dreadball/ateo.webp"
+   ]
+  ]
+ },
+ {
+  "title": "The Dread",
+  "slug": "the-dread",
+  "kind": "vehicle",
+  "aliases": [
+   "The Dread",
+   "warship Dread",
+   "Corporation warship Dread"
+  ],
+  "text": "The Dread is the Corporation warship on which DreadBall was born. Its drop hangar 91, a bare steel shell, held the first matches between Jesus Ortiz's troopers.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Core World Series Championship L",
+  "slug": "core-world-series-championship-l",
+  "kind": "event",
+  "aliases": [
+   "Core World Series Championship L",
+   "Core World Series",
+   "CWS Championship L"
+  ],
+  "text": "The fiftieth Trontek Core World Series final, played in 956 AE, is one of the most studied matches in DreadBall. It set the Draconis All-Stars against the Ninth Moon Tree Sharks.\n\n## Two teams with a grudge\n\nThe Tree Sharks were coached by A'teo Adysi, who had just stopped playing. They won all season and drew huge crowds, yet the sponsors' money stayed away, and many fans believed that the GCPS was behind it. Their captain had been assassinated as well.\n\nThe All-Stars were new. Their maker, Yuri Mitrenko, was a referee until Digby put robots in his place in 946 AE. His red machines moved like famous players of the past, and he would not say why.\n\n## The last two Rushes\n\nThe score was level going into the thirteenth Rush. The robot Striker Gipsy Sage took the ball, found a gap and made a 3-point Strike. Watching this, A'teo understood what had puzzled him all season: Mitrenko had programmed Gipsy Sage to play like a younger A'teo Adysi.\n\nThe Tree Sharks had one Rush left and needed four points. Two robots, Widow Lake and Jackal Wine, stood in the way. The Guard Da'Nogo flattened Jackal Wine, then hit Widow Lake from behind and was sent off for it. Through that gap the captain Na'huatl scored from the bonus hex, and the Tree Sharks won by a single point.\n\n## Afterwards\n\nMitrenko had sworn to come back to the final, and he kept his word. The next season his All-Stars beat the Trontek 29ers in Championship LI.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Historic DreadBall Match 1: Neo-bots vs Yndij (Mantic Games)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Yuri Mitrenko",
+  "slug": "yuri-mitrenko",
+  "kind": "person",
+  "aliases": [
+   "Yuri Mitrenko",
+   "Mitrenko"
+  ],
+  "text": "Yuri Mitrenko was a respected DreadBall referee until 946 AE, when Digby replaced its officials with robots. He left the pitch promising revenge. Ten years later he returned as the owner of the Draconis All-Stars, a team of Neo-bots whose minds he built from records of great players. He took them to the Core World Series final in their first season and won it in their second.\n\nHe has less control than he would like. His captain, Romeo Blue, rewrites its own code faster than Mitrenko can correct it.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)",
+   "Historic DreadBall Match 1: Neo-bots vs Yndij (Mantic Games)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Dr Kain",
+  "slug": "dr-kain",
+  "kind": "person",
+  "aliases": [
+   "Dr Kain",
+   "Doctor Kain"
+  ],
+  "text": "Dr Kain grows mutants to order and enters them as the Kovoss Kryptics. No two are the same. One of them, 'Deadman' Davitz, is very like a Trontek Guard who was torn apart on the pitch. Asking the doctor about it a second time is thought unwise.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Kraato Gon",
+  "slug": "kraato-gon",
+  "kind": "person",
+  "aliases": [
+   "Kraato Gon"
+  ],
+  "text": "Kraato Gon is a Teraton engineer. He designed the Mechanites, robots made from parts that can be swapped between matches, and runs the Ro-Tek Brutes. His mechanic, Lydia Winger, now captains the team as Brute Force.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Mechanites",
+  "slug": "mechanites",
+  "kind": "species",
+  "aliases": [
+   "Mechanites",
+   "Mechanite"
+  ],
+  "text": "Mechanites are DreadBall robots built from a kit by the Teraton engineer Kraato Gon. Legs, wheels or tracks go under a body, with a choice of heads and arms on top. A coach can take a player apart after one match and send out something quite different in the next.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Neo-bots",
+  "slug": "neo-bots",
+  "kind": "species",
+  "aliases": [
+   "Neo-bots",
+   "Neo-bot"
+  ],
+  "text": "Neo-bots are the DreadBall robots of Yuri Mitrenko. Two generations of great players' records went into their minds, and their bodies do not tire. They move in pairs, as if each knows what the other will do. Some have names and a following of their own, such as Romeo Blue, Whiskey Rose, Gipsy Sage, Widow Lake and Jackal Wine.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)",
+   "Historic DreadBall Match 1: Neo-bots vs Yndij (Mantic Games)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Meta-bots",
+  "slug": "meta-bots",
+  "kind": "species",
+  "aliases": [
+   "Meta-bots",
+   "Meta-bot"
+  ],
+  "text": "Meta-bots are robots that change shape. DreadBall let robots in only with strict limits on armour and weapons. A Meta-bot obeys those limits as a Jack when it is checked, then turns into a Guard or a Striker in the middle of play.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Hobgoblins",
+  "slug": "hobgoblins",
+  "kind": "species",
+  "aliases": [
+   "Hobgoblins",
+   "Hobgoblin"
+  ],
+  "text": "Hobgoblins are Marauders. They were laughed at when they first asked to join the DreadBall leagues, so they learned the game on the Xtreme circuit instead. They play as a gang around one huge Hulk, and their smell is a weapon in itself.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Mutants",
+  "slug": "mutants",
+  "kind": "species",
+  "aliases": [
+   "Mutants"
+  ],
+  "text": "The mutants of DreadBall are Dr Kain's work. He grows each one to order, with claws, extra limbs or stranger things, so no two players of the Kovoss Kryptics look the same.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Martians",
+  "slug": "martians",
+  "kind": "species",
+  "aliases": [
+   "Martians",
+   "Martian"
+  ],
+  "text": "The Martians rule an empire in another universe and have fought its humans for ages. One small strike force was hunting the mercenary Blaine when it fell through a tear in space and came out in the Warpath galaxy, which turned out to be full of humans too.\n\nThe force was far too small for a war. Its commander saw that these humans worshipped DreadBall, and decided to climb to the top of the sport and rule from there. It has not gone to plan. The Martians enjoy the game so much that the Red Planets now care only about winning the league. Their weapons and their temper have earned them one of the worst records for fouls that Digby has ever kept.\n\nA Supreme Regent watches from the side of the pitch. He is too grand to play, but any opponent who strays near the dugout may end up as his prisoner.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)",
+   "DreadBall Martian Team and Red Planets Team Coach sheets (Mantic Games)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "DreadBall Xtreme",
+  "slug": "dreadball-xtreme",
+  "kind": "game",
+  "aliases": [
+   "DreadBall Xtreme"
+  ],
+  "text": "DreadBall Xtreme is the outlawed side of the sport, played far from Digby's referees. Pirates, convicts, animals and training robots all take part. Some of its players have come over to the proper leagues, more or less with permission, as the Renton Rejects, and Mellisandra, Frank Burke and the Hobgoblins all learned their trade there.\n\nIt is also the name of Mantic's 2014 spin-off board game, whose rules are not in the app.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Trontek 29ers",
+  "slug": "trontek-29ers",
+  "kind": "group",
+  "aliases": [
+   "Trontek 29ers",
+   "29ers"
+  ],
+  "text": "The house team of the Trontek corporation, whose sports channels first carried DreadBall to the wider galaxy and whose factories made nearly all of its armour for eighty years. Many star players still trust Trontek kit above any other.\n\n## On the pitch\n\nThe all-rounders. They can throw, pass and hit without being the best at any one job, which makes them a good first team.\n\n## Captain\n\n**'Lucky' Logan.** Captain of the Trontek 29ers through three unbeaten seasons. Slams miss him by a hair, his own shots just creep in, and no injury ever seems to last.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Greenmoon Smackers",
+  "slug": "greenmoon-smackers",
+  "kind": "group",
+  "aliases": [
+   "Greenmoon Smackers"
+  ],
+  "text": "These Orcs and Goblins began as pirates near Lanthis IV. A stolen ship came with recordings of DreadBall, the crew took up the game out of boredom, and their raids on sports equipment brought them to Digby's attention and then to the big leagues.\n\n## On the pitch\n\nA hitting team. Orc Guards clear the pitch while quick Goblin Jacks run in the points. There are no Strikers.\n\nIts players:\n- Orc Guard (Guard)\n- Goblin Jack (Jack)\n\n## Captain\n\n**Slippery Joe.** A flashy Goblin with a deadly throw and a moustache that nobody believes is real. He led the Smackers in their first season.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Midgard Delvers",
+  "slug": "midgard-delvers",
+  "kind": "group",
+  "aliases": [
+   "Midgard Delvers"
+  ],
+  "text": "The Forge Fathers entered the leagues as part of a bargain over mining rights. Reserved as they are, several clans now follow the sport closely, and the Delvers' Forge Lord has rewarded their wins well.\n\n## On the pitch\n\nSlow, strong and hard to hurt. They win by holding the middle and grinding forward.\n\n## Captain\n\n**Gorim Ironstone.** An old soldier who still calls the other team \"the enemy\". He plays in the open-faced helmet he was given when he started, and the league has stopped arguing.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Skittersneak Stealers",
+  "slug": "skittersneak-stealers",
+  "kind": "group",
+  "aliases": [
+   "Skittersneak Stealers"
+  ],
+  "text": "The best known Veer-myn side, twice winners of the Thudweiser League and holders of more awards for fouling than anybody else. Poor depth perception makes them bad catchers, so they prefer to take the ball out of an opponent's hands.\n\n## On the pitch\n\nA fast running game. Six quick Strikers steal the ball and sprint for the line.\n\n## Captain\n\n**Reek 'Payback' Rolat.** A Veer-myn a head taller than the rest, in armour made to his own order. The small Strikers get hit all match long, and Reek hands out the change.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Void Sirens",
+  "slug": "void-sirens",
+  "kind": "group",
+  "aliases": [
+   "Void Sirens"
+  ],
+  "text": "A side in the interceptor style: lighter and faster than a normal Corporation team. The style was proved in 973 AE, when Sil Clapper's AlphaCom Interceptors beat the Trontek 29ers in the final of the Fargone Classic.\n\n## On the pitch\n\nThey break up the other team's plays. Every Jack can interfere with any Action card.\n\n## Captain\n\n**Wildcard.** A star of adverts as much as of the arena. She looks half asleep when her side is winning and wakes up the moment it is not.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Pelgar Mystics",
+  "slug": "pelgar-mystics",
+  "kind": "group",
+  "aliases": [
+   "Pelgar Mystics"
+  ],
+  "text": "The Judwan are a peaceful people whose rich homeworld was taken from them by corporate industry. DreadBall gives the scattered survivors a purpose and pays toward their hope of going home to Pelgar. They play without ever striking an opponent, using the flowing non-contact forms of Mu'shen'wan.\n\n## On the pitch\n\nStrikers only, and none of them will hurt anyone. They trick opponents out of the way and throw from range.\n\n## Captain\n\n**Mee-kel.** Heir to the lost Judwan throne, and the reason his people held together in exile. His mourning hood makes him easy for Guards to pick out, and he wears it anyway.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Chromium Chargers",
+  "slug": "chromium-chargers",
+  "kind": "group",
+  "aliases": [
+   "Chromium Chargers"
+  ],
+  "text": "Robots were kept out of the early sport, then let in under strict limits on armour and weapons. The Chargers slipped past those limits by changing shape in the middle of a match.\n\n## On the pitch\n\nEvery player starts as a fast Jack and can turn into a Guard or a Striker when needed.\n\nIts players:\n- Jacks\n- Guard form (Guard)\n- Striker form (Striker)\n\n## Captain\n\n**DBR7 'Firewall'.** The only robot Keeper of its kind to see play. Its maker, Mutsunembu, left the business, Digby bought the machine for publicity, and it settled with the Chargers.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Locust City Chiefs",
+  "slug": "locust-city-chiefs",
+  "kind": "group",
+  "aliases": [
+   "Locust City Chiefs"
+  ],
+  "text": "Crowds love the Z'zor and squirm at them in equal measure. They look like common insects grown to the size of a person, and their Guards are among the most dangerous in the game.\n\n## On the pitch\n\nA tough team with a frightening Guard and fast, thick-skinned Jacks around it.\n\n## Captain\n\n**Ludwig.** He caught the launch in his first match and flew it straight to the Strike Zone. The league now makes him wear restraints, so he only flutters.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Ukomo Avalanchers",
+  "slug": "ukomo-avalanchers",
+  "kind": "group",
+  "aliases": [
+   "Ukomo Avalanchers"
+  ],
+  "text": "Teratons are respected thinkers all over corporate space, and the pitch is where they let their wild side out. Their short-range teleport, left over from an age when they were prey on Tortugoa, makes huge players appear where nobody expects them.\n\n## On the pitch\n\nBig Guards and Jacks that blink across the pitch and hit from the side.\n\n## Captain\n\n**Kal Terza.** Once a fine Jack, until three Orcs wrecked his shell and his throwing arm. He came back in heavy armour as a Keeper so that nobody else on his team would suffer the same.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Koeputki Kolossals",
+  "slug": "koeputki-kolossals",
+  "kind": "group",
+  "aliases": [
+   "Koeputki Kolossals"
+  ],
+  "text": "Farbiketek scientists taught cloned apes to play while they were marooned on a moon. By the time rescue came, only two well-drilled teams of Zees were left among the bones. BioNod has been turning out clones for the leagues ever since.\n\n## On the pitch\n\nTen cheap, identical Jacks and a great deal of cheating. More of them may be on the pitch than the Ref can count.\n\n## Captain\n\n**Riller.** The last survivor of a faulty batch of clones, and certain that this proves he is a genius. Gifted for a Zee, and very hard to work with.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Shan-Meeg Starhawks",
+  "slug": "shan-meeg-starhawks",
+  "kind": "group",
+  "aliases": [
+   "Shan-Meeg Starhawks"
+  ],
+  "text": "To some people the Asterians are graceful aliens with beautiful songs, and to others they are killers. Their DreadBall teams show both sides: lovely to watch, and happy to fake an injury to get an opponent sent off.\n\n## On the pitch\n\nQuick, accurate and easily broken. They dodge what they can and dive when they cannot.\n\n## Captain\n\n**Mellisandra.** Enforcers locked her away for piracy, and she came back into view on the Xtreme circuit. Her combat training brings applause now instead of arrest.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "The Unincorporated",
+  "slug": "the-unincorporated",
+  "kind": "group",
+  "aliases": [
+   "The Unincorporated"
+  ],
+  "text": "Digby took a real risk by letting the Rebellion play in official leagues. The Council gained too: young fighters are drawn away by fame, and the cause shrinks to one more team on the screen.\n\n## On the pitch\n\nOne of everything. Four races with different gifts, rewarded for all taking part.\n\nIts players:\n- Rin Guard (Guard)\n- Gaelian Jack (Jack)\n- Sorak Jack (Jack)\n- Ralarat Striker (Striker)\n\n## Captain\n\n**Galdo.** A Kraaw gambler whose creditors took payment out of his body. Someone unknown paid for his implants. He will not fly again, but he can play.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Nemion Oceanics",
+  "slug": "nemion-oceanics",
+  "kind": "group",
+  "aliases": [
+   "Nemion Oceanics"
+  ],
+  "text": "Sphyria was almost all ocean until a clerical mistake at Accutek picked it as a weapons test site. Some survivors joined the Rebellion. Others found that DreadBall let them meet, raise money and gather news for a fight of their own.\n\n## On the pitch\n\nSteady all-rounders whose tails guard their backs, with four sharp Strikers.\n\n## Captain\n\n**Irsala.** A Sephalin, from a line of hunters who charm their prey and then sting it. Critics called her a pretty face until they saw her play.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Rallion Roses",
+  "slug": "rallion-roses",
+  "kind": "group",
+  "aliases": [
+   "Rallion Roses"
+  ],
+  "text": "The league laughed the Hobgoblins out of the building when they first applied. Years on the Xtreme circuit taught them to turn spite, teamwork and a truly awful smell into a playing style, and later the doors opened.\n\n## On the pitch\n\nA gang around one enormous Hulk. Hobgoblins are braver, and nastier, in a group.\n\nIts players:\n- Hulk Guard (Guard)\n- Jacks\n- Strikers\n\n## Captain\n\n**Graggot.** A demolition man who kept losing limbs to his own work. His old guild gladly paid for new ones. He has moved on from bombs to hidden blades.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Rotatek Rockslides",
+  "slug": "rotatek-rockslides",
+  "kind": "group",
+  "aliases": [
+   "Rotatek Rockslides"
+  ],
+  "text": "Brokkrs are hotter tempered than other Forge Fathers, which suits both prospecting and DreadBall. They play as if they have a lost place in the universe to win back.\n\n## On the pitch\n\nNobody knocks them down. A wall of Guards walks the ball forward.\n\n## Captain\n\n**The Excavator.** A mining machine with a shirt number. Rival teams complain that a small tank is not a player, and the league points at the ticket sales.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Long Rock Lifers",
+  "slug": "long-rock-lifers",
+  "kind": "group",
+  "aliases": [
+   "Long Rock Lifers"
+  ],
+  "text": "Sold as a band of reformed criminals, coached by a strange figure called the Warden. Fans still argue over whether the prison stories are true. The violence certainly is.\n\n## On the pitch\n\nCheap players, hidden weapons and shock collars that keep them eager.\n\nIts players:\n- Grogan Guard (Guard)\n- Human Jack (Jack)\n- Human Striker (Striker)\n\n## Captain\n\n**'Brickbat' Vognar.** The Warden bought his contract cheaply from a private prison. He keeps a cool head in a brawl, and is supposedly serving life for breach of copyright.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Bremlin Nebulas",
+  "slug": "bremlin-nebulas",
+  "kind": "group",
+  "aliases": [
+   "Bremlin Nebulas"
+  ],
+  "text": "The posters call them captured Asterian pirates. In truth they are Kalyshi, Asterians who chose to learn from their neighbours, and the sport has shown them far more of humanity than raiding shipping lanes ever could.\n\n## On the pitch\n\nAcrobats and backstabbers. Superb on the ball and very easy to hurt.\n\n## Captain\n\n**Kailasa.** A matriarch who brought the Kalyshi into the sport. She leaves the ball to others and goes hunting.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Glambek Ghosts",
+  "slug": "glambek-ghosts",
+  "kind": "group",
+  "aliases": [
+   "Glambek Ghosts"
+  ],
+  "text": "The Ada-Lorana can step through solid matter, though they must turn solid to hold a ball, so a hit still hurts them. A few superstitious teams have given up a match sooner than face what they take for the dead.\n\n## On the pitch\n\nThey walk through opponents and follow every rule to the letter.\n\n## Captain\n\n**Phantasm.** An Ada-Lorana chasing one particular criminal, whose name it will not give. It appears out of nowhere, takes the ball and obeys every rule.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Sulentic Shards",
+  "slug": "sulentic-shards",
+  "kind": "group",
+  "aliases": [
+   "Sulentic Shards"
+  ],
+  "text": "Crystallis was blown apart in a war with the Forge Fathers, and its people became wanderers with pieces of their world fused into them. The Shards have no sponsor. They pay their own way, which after such a history is easy to understand.\n\n## On the pitch\n\nWalking rock. They hit harder the closer they stand together.\n\n## Captain\n\n**Crypt.** A general who blamed himself for the fall of Crystallis and sank into prize fighting. Meeting a team of his own people gave him a purpose again.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Fran-Taar Philosophers",
+  "slug": "fran-taar-philosophers",
+  "kind": "group",
+  "aliases": [
+   "Fran-Taar Philosophers"
+  ],
+  "text": "The Tsudochan are travelling preachers who use hidden devices to seem able to move things by thought. Talent scouts asked a troupe of them to move a silver ball past some people who wanted it. The monks soon guessed what the test was for, and signed with the publisher Fran-Taar.\n\n## On the pitch\n\nA team of Jacks that shoves everybody about from a distance.\n\n## Captain\n\n**M'zei Kein.** Warrior, then monk, then ball player, and still all three. Coaches who study his old matches find that he plays the next one in another style.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Wu-Ling Wanderers",
+  "slug": "wu-ling-wanderers",
+  "kind": "group",
+  "aliases": [
+   "Wu-Ling Wanderers"
+  ],
+  "text": "The Koris open wormholes, which they call spinning portals, and hardly ever tell the truth about it or about anything else. Stories of trickster gods on many worlds may well have begun with them.\n\n## On the pitch\n\nThey drop portals around the pitch and pop out where they please.\n\n## Captain\n\n**Kryphos.** The Koris have no rulers, but the best portal spinners gather followers. Fans either adore this unsettling creature or cannot look at him.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Draconis All-Stars",
+  "slug": "draconis-all-stars",
+  "kind": "group",
+  "aliases": [
+   "Draconis All-Stars"
+  ],
+  "text": "Yuri Mitrenko lost his job as a referee to Digby's robots and spent ten years on his revenge. He came back with a robot team whose minds are built from two generations of great players' data, in bodies that never tire.\n\n## On the pitch\n\nWell-drilled machines that move in pairs.\n\n## Captain\n\n**Romeo Blue.** Something in his code lets him leave the script. His maker Mitrenko cannot find the fault, and Romeo writes new code faster than it can be removed.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Ninth Moon Tree Sharks",
+  "slug": "ninth-moon-tree-sharks",
+  "kind": "group",
+  "aliases": [
+   "Ninth Moon Tree Sharks"
+  ],
+  "text": "Corporate news likes to call every Yndij a traitor. The Tree Sharks answer by winning. They play in kit modelled on their ancestors' armour, and use their fame and wages to argue for fair treatment.\n\n## On the pitch\n\nVery fast and agile, with strong Strikers. They strike before the defence is set.\n\n## Captain\n\n**Na'huatl.** He became captain after the last one was assassinated, and speaks for Yndij everywhere. His gloating victory dances win over crowds and enrage opponents.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Matsudo Tectonics",
+  "slug": "matsudo-tectonics",
+  "kind": "group",
+  "aliases": [
+   "Matsudo Tectonics"
+  ],
+  "text": "The lizard folk of Neo Matsudo hold honour above all and love contests of strength, much like the sumo and sirum of old Earth. Their homeworld came peacefully into the GCPS under House Kajima, whose coaches soon saw what such large players could do.\n\n## On the pitch\n\nEnormous wrestlers who cannot be tipped over and never cheat.\n\n## Captain\n\n**Raiden.** Banished for attacking a House Kajima settlement, and spared on condition that he play DreadBall and never go home. No player has a worse record for dismembering people.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "New Eden Revenants",
+  "slug": "new-eden-revenants",
+  "kind": "group",
+  "aliases": [
+   "New Eden Revenants"
+  ],
+  "text": "The biochemist Renaldo Abominava faces many warrants for his experiments. His cyborg team is said to be made from legally bought bodies, and some of its players look very like stars who died. The crowds are too happy to ask many questions.\n\n## On the pitch\n\nDead players from many races, rebuilt. Slower than they were, and very hard to keep down.\n\nIts players:\n- Orc Guard (Guard)\n- Undulan Guard (Guard)\n- Human Jack (Jack)\n- Human Interceptor Jack (Jack)\n- Judwan Striker (Striker)\n- Kalyshi Striker (Striker)\n\n## Captain\n\n**Frank Burke.** A dealer in stolen body parts whose client sold him to the Xtreme circuit with a bomb round his neck. The bomb went off in the end. Abominava put him back together.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Kovoss Kryptics",
+  "slug": "kovoss-kryptics",
+  "kind": "group",
+  "aliases": [
+   "Kovoss Kryptics"
+  ],
+  "text": "Dr Kain grows his players to order, and no two are alike. Even so, the shape of their armour and one or two familiar faces make fans wonder where the good doctor finds his materials.\n\n## On the pitch\n\nBuild your own monsters. Every Player starts plain and gets a role and one or more mutations.\n\n## Captain\n\n**'Deadman' Davitz.** He looks a great deal like Gregor \"The Big D\" Davitz, a Trontek Guard whom three Orcs pulled apart. Nobody asks Dr Kain about it twice.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Ro-Tek Brutes",
+  "slug": "ro-tek-brutes",
+  "kind": "group",
+  "aliases": [
+   "Ro-Tek Brutes"
+  ],
+  "text": "Kraato Gon, a Teraton engineer, designed the Mechanite kit so that robots could be stripped and rebuilt between matches. A coach with a spanner may field a different team every week.\n\n## On the pitch\n\nBolt your own robots together from legs, bodies, heads and arms.\n\n## Captain\n\n**Brute Force.** Lydia Winger was Kraato Gon's mechanic. She ran on in a loading suit to fix an oil leak in the middle of a match, and never wanted to watch from the side again.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Renton Rejects",
+  "slug": "renton-rejects",
+  "kind": "group",
+  "aliases": [
+   "Renton Rejects"
+  ],
+  "text": "Players from the outlawed Xtreme circuit who have been allowed, more or less, to join the proper leagues: training robots, pirates, a walking tree, a blood drinker and a few animals.\n\n## On the pitch\n\nNine players of eight kinds. Hard to learn, but there is a tool for every job.\n\nIts players:\n- Jetari GL14 \"Brawler\" (Guard)\n- Pusk Rampager (Guard)\n- Avaran Treebeast (Jack)\n- Yxaal Bloodsucker (Jack)\n- Zee Buccaneer (Jack)\n- Jetari SL22 \"Thrower\" (Striker)\n- Vlorox Spinpede (Striker)\n- Yndij Reaver (Striker)\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Red Planets",
+  "slug": "red-planets",
+  "kind": "group",
+  "aliases": [
+   "Red Planets"
+  ],
+  "text": "A small Martian strike force fell through a tear in space into a galaxy crowded with humans. It planned to conquer them from inside their favourite sport. Then the Martians began to enjoy it, and now they only want to win the league.\n\n## On the pitch\n\nWeak bodies and forbidden weapons. They shoot their way to the Strike Zone.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Martian Team and Red Planets Team Coach sheets (Mantic Games)"
+  ],
+  "db": 1
+ },
+ {
+  "title": "Slippery Joe",
+  "slug": "slippery-joe",
+  "kind": "person",
+  "aliases": [],
+  "text": "A flashy Goblin with a deadly throw and a moustache that nobody believes is real. He led the Smackers in their first season.\n\nSlippery Joe plays as a Striker and captains the Greenmoon Smackers. Special abilities: A Safe Pair of Hands.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "joe"
+ },
+ {
+  "title": "Gorim Ironstone",
+  "slug": "gorim-ironstone",
+  "kind": "person",
+  "aliases": [
+   "Gorim Ironstone"
+  ],
+  "text": "An old soldier who still calls the other team \"the enemy\". He plays in the open-faced helmet he was given when he started, and the league has stopped arguing.\n\nGorim Ironstone plays as a Striker and captains the Midgard Delvers. Special abilities: Grizzled, Stubborn.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "gorim"
+ },
+ {
+  "title": "Reek 'Payback' Rolat",
+  "slug": "reek-payback-rolat",
+  "kind": "person",
+  "aliases": [],
+  "text": "A Veer-myn a head taller than the rest, in armour made to his own order. The small Strikers get hit all match long, and Reek hands out the change.\n\nReek 'Payback' Rolat plays as a Guard and captains the Skittersneak Stealers. Special abilities: Can't Feel a Thing.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "reek"
+ },
+ {
+  "title": "Wildcard",
+  "slug": "wildcard",
+  "kind": "person",
+  "aliases": [],
+  "text": "A star of adverts as much as of the arena. She looks half asleep when her side is winning and wakes up the moment it is not.\n\nWildcard plays as a Jack and captains the Void Sirens. Special abilities: Boost, Extended Interference, Fan Favourite.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "wildcard"
+ },
+ {
+  "title": "Mee-kel",
+  "slug": "mee-kel",
+  "kind": "person",
+  "aliases": [
+   "Mee-kel"
+  ],
+  "text": "Heir to the lost Judwan throne, and the reason his people held together in exile. His mourning hood makes him easy for Guards to pick out, and he wears it anyway.\n\nMee-kel plays as a Striker and captains the Pelgar Mystics. Special abilities: Defender, Feint, Pacifist.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "meekel"
+ },
+ {
+  "title": "DBR7 'Firewall'",
+  "slug": "dbr7-firewall",
+  "kind": "person",
+  "aliases": [],
+  "text": "The only robot Keeper of its kind to see play. Its maker, Mutsunembu, left the business, Digby bought the machine for publicity, and it settled with the Chargers.\n\nDBR7 'Firewall' plays as a Guard and captains the Chromium Chargers. Special abilities: Keeper, Steady.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "firewall"
+ },
+ {
+  "title": "Ludwig",
+  "slug": "ludwig",
+  "kind": "person",
+  "aliases": [],
+  "text": "He caught the launch in his first match and flew it straight to the Strike Zone. The league now makes him wear restraints, so he only flutters.\n\nLudwig plays as a Jack and captains the Locust City Chiefs. Special abilities: Can't Feel a Thing, Jump.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "ludwig"
+ },
+ {
+  "title": "Kal Terza",
+  "slug": "kal-terza",
+  "kind": "person",
+  "aliases": [
+   "Kal Terza"
+  ],
+  "text": "Once a fine Jack, until three Orcs wrecked his shell and his throwing arm. He came back in heavy armour as a Keeper so that nobody else on his team would suffer the same.\n\nKal Terza plays as a Guard and captains the Ukomo Avalanchers. Special abilities: Keeper, Shell, Stubborn, Teleport.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "kal"
+ },
+ {
+  "title": "Riller",
+  "slug": "riller",
+  "kind": "person",
+  "aliases": [
+   "Riller"
+  ],
+  "text": "The last survivor of a faulty batch of clones, and certain that this proves he is a genius. Gifted for a Zee, and very hard to work with.\n\nRiller plays as a Jack and captains the Koeputki Kolossals. Special abilities: It Wasn't Me, Runaround, Show Off, Take a Dive.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "riller"
+ },
+ {
+  "title": "John Doe",
+  "slug": "john-doe",
+  "kind": "person",
+  "aliases": [],
+  "text": "The first Nameless most fans ever saw. Away from the pitch he visits hospitals and helps charities, which did much to open the leagues to his kind.\n\nJohn Doe plays as a Guard and captains the Kalimarin Ancients. Special abilities: Fan Favourite, Gotcha, Reach.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "johndoe"
+ },
+ {
+  "title": "Mellisandra",
+  "slug": "mellisandra",
+  "kind": "person",
+  "aliases": [
+   "Mellisandra"
+  ],
+  "text": "Enforcers locked her away for piracy, and she came back into view on the Xtreme circuit. Her combat training brings applause now instead of arrest.\n\nMellisandra plays as a Jack and captains the Shan-Meeg Starhawks. Special abilities: Boost, Duck and Weave, Fragile, Illegal.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "mellisandra"
+ },
+ {
+  "title": "Galdo",
+  "slug": "galdo",
+  "kind": "person",
+  "aliases": [
+   "Galdo"
+  ],
+  "text": "A Kraaw gambler whose creditors took payment out of his body. Someone unknown paid for his implants. He will not fly again, but he can play.\n\nGaldo plays as a Jack and captains the The Unincorporated. Special abilities: Alert, Quick Recovery, Stubborn.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "galdo"
+ },
+ {
+  "title": "Irsala",
+  "slug": "irsala",
+  "kind": "person",
+  "aliases": [
+   "Irsala"
+  ],
+  "text": "A Sephalin, from a line of hunters who charm their prey and then sting it. Critics called her a pretty face until they saw her play.\n\nIrsala plays as a Jack and captains the Nemion Oceanics. Special abilities: Gotcha, Toxic.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "irsala"
+ },
+ {
+  "title": "Graggot",
+  "slug": "graggot",
+  "kind": "person",
+  "aliases": [
+   "Graggot"
+  ],
+  "text": "A demolition man who kept losing limbs to his own work. His old guild gladly paid for new ones. He has moved on from bombs to hidden blades.\n\nGraggot plays as a Jack and captains the Rallion Roses. Special abilities: Can't Feel a Thing, Illegal, Peer Pressure, Stench.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "graggot"
+ },
+ {
+  "title": "The Excavator",
+  "slug": "the-excavator",
+  "kind": "person",
+  "aliases": [],
+  "text": "A mining machine with a shirt number. Rival teams complain that a small tank is not a player, and the league points at the ticket sales.\n\nThe Excavator plays as a Guard and captains the Rotatek Rockslides. Special abilities: Can't Feel a Thing, Driller, Steady.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "excavator"
+ },
+ {
+  "title": "'Brickbat' Vognar",
+  "slug": "brickbat-vognar",
+  "kind": "person",
+  "aliases": [
+   "'Brickbat' Vognar"
+  ],
+  "text": "The Warden bought his contract cheaply from a private prison. He keeps a cool head in a brawl, and is supposedly serving life for breach of copyright.\n\n'Brickbat' Vognar plays as a Guard and captains the Long Rock Lifers. Special abilities: Illegal, Mighty, Shock Collar.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "brickbat"
+ },
+ {
+  "title": "Kailasa",
+  "slug": "kailasa",
+  "kind": "person",
+  "aliases": [
+   "Kailasa"
+  ],
+  "text": "A matriarch who brought the Kalyshi into the sport. She leaves the ball to others and goes hunting.\n\nKailasa plays as a Guard and captains the Bremlin Nebulas. Special abilities: Acrobatic, Backstab, Pile-Driver.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "kailasa"
+ },
+ {
+  "title": "Phantasm",
+  "slug": "phantasm",
+  "kind": "person",
+  "aliases": [],
+  "text": "An Ada-Lorana chasing one particular criminal, whose name it will not give. It appears out of nowhere, takes the ball and obeys every rule.\n\nPhantasm plays as a Jack and captains the Glambek Ghosts. Special abilities: Honourable, Phaser, Pursuit of Justice.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "phantasm"
+ },
+ {
+  "title": "Crypt (DreadBall)",
+  "slug": "crypt-dreadball",
+  "kind": "person",
+  "aliases": [],
+  "text": "A general who blamed himself for the fall of Crystallis and sank into prize fighting. Meeting a team of his own people gave him a purpose again.\n\nCrypt plays as a Guard and captains the Sulentic Shards. Special abilities: Harmonics, Power of Crystallis.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "crypt"
+ },
+ {
+  "title": "M'zei Kein",
+  "slug": "mzei-kein",
+  "kind": "person",
+  "aliases": [
+   "M'zei Kein"
+  ],
+  "text": "Warrior, then monk, then ball player, and still all three. Coaches who study his old matches find that he plays the next one in another style.\n\nM'zei Kein plays as a Guard and captains the Fran-Taar Philosophers. Special abilities: Martial Artist, Push.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "mzei"
+ },
+ {
+  "title": "Kryphos",
+  "slug": "kryphos",
+  "kind": "person",
+  "aliases": [
+   "Kryphos"
+  ],
+  "text": "The Koris have no rulers, but the best portal spinners gather followers. Fans either adore this unsettling creature or cannot look at him.\n\nKryphos plays as a Jack and captains the Wu-Ling Wanderers. Special abilities: Gotcha, Portal Master.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "kryphos"
+ },
+ {
+  "title": "Romeo Blue",
+  "slug": "romeo-blue",
+  "kind": "person",
+  "aliases": [
+   "Romeo Blue"
+  ],
+  "text": "Something in his code lets him leave the script. His maker Mitrenko cannot find the fault, and Romeo writes new code faster than it can be removed.\n\nRomeo Blue plays as a Jack and captains the Draconis All-Stars. Special abilities: Alert, Linked, Lucky.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "romeo"
+ },
+ {
+  "title": "Na'huatl",
+  "slug": "nahuatl",
+  "kind": "person",
+  "aliases": [
+   "Na'huatl",
+   "Na'hautl"
+  ],
+  "text": "He became captain after the last one was assassinated, and speaks for Yndij everywhere. His gloating victory dances win over crowds and enrage opponents.\n\nNa'huatl plays as a Striker and captains the Ninth Moon Tree Sharks. Special abilities: Backflip, Duck and Weave, Stubborn.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "nahuatl"
+ },
+ {
+  "title": "Raiden (DreadBall)",
+  "slug": "raiden-dreadball",
+  "kind": "person",
+  "aliases": [],
+  "text": "Banished for attacking a House Kajima settlement, and spared on condition that he play DreadBall and never go home. No player has a worse record for dismembering people.\n\nRaiden plays as a Jack and captains the Matsudo Tectonics. Special abilities: Grapple, Honourable, Mighty, Steady.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "raiden"
+ },
+ {
+  "title": "Frank Burke",
+  "slug": "frank-burke",
+  "kind": "person",
+  "aliases": [
+   "Frank Burke"
+  ],
+  "text": "A dealer in stolen body parts whose client sold him to the Xtreme circuit with a bomb round his neck. The bomb went off in the end. Abominava put him back together.\n\nFrank Burke plays as a Jack and captains the New Eden Revenants. Special abilities: Can't Feel a Thing, Illegal, Quick Recovery, Won't Stay Down.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "burke"
+ },
+ {
+  "title": "'Deadman' Davitz",
+  "slug": "deadman-davitz",
+  "kind": "person",
+  "aliases": [
+   "'Deadman' Davitz",
+   "Deadman Davitz"
+  ],
+  "text": "He looks a great deal like Gregor \"The Big D\" Davitz, a Trontek Guard whom three Orcs pulled apart. Nobody asks Dr Kain about it twice.\n\n'Deadman' Davitz plays as a Guard and captains the Kovoss Kryptics. Special abilities: Can't Feel a Thing, Grizzled.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "davitz"
+ },
+ {
+  "title": "Brute Force",
+  "slug": "brute-force",
+  "kind": "person",
+  "aliases": [
+   "Brute Force",
+   "Lydia Winger"
+  ],
+  "text": "Lydia Winger was Kraato Gon's mechanic. She ran on in a loading suit to fix an oil leak in the middle of a match, and never wanted to watch from the side again.\n\nBrute Force plays as a Guard and captains the Ro-Tek Brutes. Special abilities: Brush Aside, Steady.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "bruteforce"
+ },
+ {
+  "title": "Asylum",
+  "slug": "asylum",
+  "kind": "person",
+  "aliases": [],
+  "text": "Blake Ludovic was a star until a murder trial and a forced operation on his brain. Doctors call him cured. His opponents do not.\n\nAsylum plays as a Guard and signs for any team as an MVP. Special abilities: Pummel, Threatening.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "asylum"
+ },
+ {
+  "title": "Buzzcut",
+  "slug": "buzzcut",
+  "kind": "person",
+  "aliases": [],
+  "text": "A huge man with a simple plan: hurt people, and laugh when they try to do it back.\n\nBuzzcut plays as a Guard and signs for any team as an MVP. Special abilities: Grizzled, Ram.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "buzzcut"
+ },
+ {
+  "title": "The Enforcer (DreadBall)",
+  "slug": "the-enforcer-dreadball",
+  "kind": "person",
+  "aliases": [],
+  "text": "His life story changes with each telling. His armour, jump pack and all, looks very like the real thing.\n\nThe Enforcer plays as a Guard and signs for any team as an MVP. Special abilities: Backflip, Jump.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "enforcer"
+ },
+ {
+  "title": "Grak",
+  "slug": "grak",
+  "kind": "person",
+  "aliases": [],
+  "text": "From the Furon arena, in Tsudochan service. He takes his opponents one by one and is sent off almost every week.\n\nGrak plays as a Guard and signs for any team as an MVP. Special abilities: Pile-Driver, Uncontrolled.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "grak"
+ },
+ {
+  "title": "Lyra the Fixer",
+  "slug": "lyra-the-fixer",
+  "kind": "person",
+  "aliases": [
+   "Lyra the Fixer"
+  ],
+  "text": "The story goes that she was sent to kill a man at a DreadBall match, liked the game, and made him her sponsor in return for his life.\n\nLyra the Fixer plays as a Jack and signs for any team as an MVP. Special abilities: Backstab, Boost, Feint.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "lyra"
+ },
+ {
+  "title": "Nightshade",
+  "slug": "nightshade",
+  "kind": "person",
+  "aliases": [
+   "Nightshade"
+  ],
+  "text": "Lights fail, floor plates tip and targets jam whenever he plays. He is always shocked.\n\nNightshade plays as a Striker and signs for any team as an MVP. Special abilities: Dirty Tricks, Take a Dive.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "nightshade"
+ },
+ {
+  "title": "Number 88",
+  "slug": "number-88",
+  "kind": "person",
+  "aliases": [
+   "Number 88"
+  ],
+  "text": "No name, no interviews, and no trace between matches. The fastest thing on any pitch.\n\nNumber 88 plays as a Jack and signs for any team as an MVP. Special abilities: Acrobatic, Martial Artist.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "number88"
+ },
+ {
+  "title": "The Praetorian",
+  "slug": "the-praetorian",
+  "kind": "person",
+  "aliases": [],
+  "text": "It seems to be a Cypher, an Asterian war machine that has no business being in corporate space. It catches very well.\n\nThe Praetorian plays as a Striker and signs for any team as an MVP. Special abilities: A Safe Pair of Hands, Can't Feel a Thing.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "praetorian"
+ },
+ {
+  "title": "Rico Van Dien",
+  "slug": "rico-van-dien",
+  "kind": "person",
+  "aliases": [
+   "Rico Van Dien"
+  ],
+  "text": "Rich, handsome and unbearable. He plays a crowd as others play an instrument.\n\nRico Van Dien plays as a Striker and signs for any team as an MVP. Special abilities: Fan Favourite, Show Off.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "rico"
+ },
+ {
+  "title": "Schnörkel the Avenger",
+  "slug": "schn-rkel-the-avenger",
+  "kind": "person",
+  "aliases": [
+   "Schnörkel the Avenger"
+  ],
+  "text": "He says he is the last of his murdered race, though plenty of fellow Elastopods come to watch him. The crowd loves him for it.\n\nSchnörkel the Avenger plays as a Guard and signs for any team as an MVP. Special abilities: Fan Favourite, Gotcha, Klutz, Steady.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "schnorkel"
+ },
+ {
+  "title": "Wyn Greth'zki",
+  "slug": "wyn-grethzki",
+  "kind": "person",
+  "aliases": [
+   "Wyn Greth'zki"
+  ],
+  "text": "A research computer that was given legs on a whim and sold for parts. The Orino Rocks wanted an assistant coach, and got a player.\n\nWyn Greth'zki plays as a Striker and signs for any team as an MVP. Special abilities: Advanced Analysis, Alert.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "wyn"
+ },
+ {
+  "title": "Yurik 'Painmaster' Yurikson",
+  "slug": "yurik-painmaster-yurikson",
+  "kind": "person",
+  "aliases": [
+   "Yurik 'Painmaster' Yurikson"
+  ],
+  "text": "A Forge Father with a hidden past and a habit of leaving opponents scattered behind him.\n\nYurik 'Painmaster' Yurikson plays as a Guard and signs for any team as an MVP. Special abilities: Can't Feel a Thing, Quick Recovery, Steady.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "yurik"
+ },
+ {
+  "title": "Alpha Simian",
+  "slug": "alpha-simian",
+  "kind": "person",
+  "aliases": [
+   "Alpha Simian"
+  ],
+  "text": "A Munchu-Bentu ape whose trainers wanted a Striker. After enough bruises they let him do as he liked.\n\nAlpha Simian plays as a Jack and signs for any team as a giant MVP. Special abilities: Boost, Show Off, Threatening.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "alphasimian"
+ },
+ {
+  "title": "Barricade",
+  "slug": "barricade",
+  "kind": "person",
+  "aliases": [],
+  "text": "Josiah Zizz built it to clear city traffic. It rolls on wheels, carries two huge shields and does not slow down.\n\nBarricade plays as a Guard and signs for any team as a giant MVP. Special abilities: Barricades, Comin' Through, Ram.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "barricade"
+ },
+ {
+  "title": "Big Mech",
+  "slug": "big-mech",
+  "kind": "person",
+  "aliases": [
+   "Big Mech"
+  ],
+  "text": "Pilots are not allowed in walkers, so Blasmet fitted the brain of a cleaning robot. It mops the floor with people.\n\nBig Mech plays as a Jack and signs for any team as a giant MVP. Special abilities: Can't Feel a Thing, Stubborn.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "bigmech"
+ },
+ {
+  "title": "Dozer",
+  "slug": "dozer",
+  "kind": "person",
+  "aliases": [],
+  "text": "A Teraton demolition worker spotted by a minor league scout on Radnor. She went through the training robots in a few hours and has several championships now.\n\nDozer plays as a Guard and signs for any team as a giant MVP. Special abilities: Shell, Strong Tail, Teleport, Threatening.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "dozer"
+ },
+ {
+  "title": "The Nameless Spawn",
+  "slug": "the-nameless-spawn",
+  "kind": "person",
+  "aliases": [],
+  "text": "An enormous Orthoc who came to a terraforming conference as Delegate Gulab-rgh'tk. Pableau Ortiz saw a player, and changed the name.\n\nThe Nameless Spawn plays as a Guard and signs for any team as a giant MVP. Special abilities: Gotcha, Reach, Threatening.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "spawn"
+ },
+ {
+  "title": "Synechdoche",
+  "slug": "synechdoche",
+  "kind": "person",
+  "aliases": [
+   "Synechdoche"
+  ],
+  "text": "It hardly needs to move, because it makes other people move for it.\n\nSynechdoche plays as a Jack and signs for any team as a giant MVP. Special abilities: Mind Control.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "synechdoche"
+ },
+ {
+  "title": "Brank 'Boom-Fist'",
+  "slug": "brank-boom-fist",
+  "kind": "person",
+  "aliases": [
+   "Brank 'Boom-Fist'",
+   "Boom-Fist"
+  ],
+  "text": "A Forge Father player from the first years, entombed as an Iron Ancestor. When Giants were allowed to play he put himself back on the team sheet.\n\nBrank 'Boom-Fist' plays as a Guard and signs for any team as a giant MVP. Special abilities: Can't Feel a Thing, Keeper.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "brank"
+ },
+ {
+  "title": "Skarathron",
+  "slug": "skarathron",
+  "kind": "person",
+  "aliases": [
+   "Skarathron"
+  ],
+  "text": "A Krastovor from the Koris' own dimension, reared for the Xtreme circuit. It learned the game quickly and then ate its owner.\n\nSkarathron plays as a Jack and signs for any team as a giant MVP. Special abilities: A Safe Pair of Hands, Boost, Threatening.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "skarathron"
+ },
+ {
+  "title": "Karadon",
+  "slug": "karadon",
+  "kind": "person",
+  "aliases": [
+   "Karadon"
+  ],
+  "text": "One of the Sann-Gar, ancient hunters from the deeps of Sphyria. He scared the criminals of the Fourth Sphere for years, and often he need only stand there.\n\nKaradon plays as a Guard and signs for any team as a giant MVP. Special abilities: Alert, Keeper, Threatening.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "karadon"
+ },
+ {
+  "title": "Alo-khan",
+  "slug": "alo-khan",
+  "kind": "person",
+  "aliases": [
+   "Alo-khan"
+  ],
+  "text": "A Kalyshi rebel who died while piloting a stolen Cypher and woke up inside it. The two minds agree on little except DreadBall.\n\nAlo-khan plays as a Guard and signs for any team as an MVP. Special abilities: Can't Feel a Thing, Uncontrolled.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "alokhan"
+ },
+ {
+  "title": "Blitz (DreadBall)",
+  "slug": "blitz-dreadball",
+  "kind": "person",
+  "aliases": [],
+  "text": "The first of the Fyrit to play. He takes his fee in the gold of Magmarax and does not like questions about it.\n\nBlitz plays as a Jack and signs for any team as an MVP. Special abilities: Jump, Pummel.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "blitz"
+ },
+ {
+  "title": "Eclipse (DreadBall)",
+  "slug": "eclipse-dreadball",
+  "kind": "person",
+  "aliases": [],
+  "text": "A former Maenon soldier who trades in secrets. She plays now and then, when information is the prize.\n\nEclipse plays as a Jack and signs for any team as an MVP. Special abilities: Adaptable, Resources.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "eclipse"
+ },
+ {
+  "title": "Eko'o",
+  "slug": "ekoo",
+  "kind": "person",
+  "aliases": [
+   "Eko'o"
+  ],
+  "text": "A Yarasa hunter taken from Andromeda and shut in a private zoo until a Trontek scout walked past.\n\nEko'o plays as a Guard and signs for any team as an MVP. Special abilities: Backstab, Illegal, Jump.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "ekoo"
+ },
+ {
+  "title": "Gemini",
+  "slug": "gemini",
+  "kind": "person",
+  "aliases": [],
+  "text": "Two artificial minds fought each other to a standstill and woke as one. It plays through a pair of drones, Harmony and Melody, who are hired together.\n\nGemini plays as a Guard and signs for any team as an MVP. Special abilities: Can't Feel a Thing, Linked, Runaround.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "gemini"
+ },
+ {
+  "title": "Hexan",
+  "slug": "hexan",
+  "kind": "person",
+  "aliases": [],
+  "text": "Named after a creature in the settlers' tales of Visvera, which had three faces and showed travellers the wrong one.\n\nHexan plays as a Jack and signs for any team as an MVP. Special abilities: Toxic Immunity, Transform.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "hexan"
+ },
+ {
+  "title": "Kreed",
+  "slug": "kreed",
+  "kind": "person",
+  "aliases": [],
+  "text": "'Lucky' Logan has been cloned many times. The tenth was thought lost, came home years later, saw another Logan on the screen, and lost his mind.\n\nKreed plays as a Jack and signs for any team as an MVP. Special abilities: Illegal, Nemesis.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "kreed"
+ },
+ {
+  "title": "Slalaran Vesh",
+  "slug": "slalaran-vesh",
+  "kind": "person",
+  "aliases": [
+   "Slalaran Vesh",
+   "Big Slick"
+  ],
+  "text": "'Big Slick' is an Oozer who adores humans and an audience. The official leagues dislike his habit of swallowing players.\n\nSlalaran Vesh plays as a Jack and signs for any team as an MVP. Special abilities: Can't Feel a Thing, Show Off, Snacker.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "slalaran"
+ },
+ {
+  "title": "0rabb1",
+  "slug": "0rabb1",
+  "kind": "person",
+  "aliases": [
+   "0rabb1"
+  ],
+  "text": "A medical robot with something else living inside it. It still knows where everything in a body is.\n\n0rabb1 plays as a Guard and signs for any team as an MVP. Special abilities: Backstab, Can't Feel a Thing, Slice and Dice, Uncontrolled.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "orabb1"
+ },
+ {
+  "title": "Drake (DreadBall)",
+  "slug": "drake-dreadball",
+  "kind": "person",
+  "aliases": [],
+  "text": "A small dinosaur bred to sell breakfast cereal took a visiting boy for its mother. They have played together ever since.\n\nDrake plays as a Guard and signs for any team as an MVP. Special abilities: Lucky, Quick Recovery, Steady.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "drake"
+ },
+ {
+  "title": "J'Notheen Kwik",
+  "slug": "jnotheen-kwik",
+  "kind": "person",
+  "aliases": [
+   "J'Notheen Kwik"
+  ],
+  "text": "The pride of Aegir 4. Trained as a Striker but happiest in defence, so he became a Keeper who can really pass.\n\nJ'Notheen Kwik plays as a Guard and signs for any team as an MVP. Special abilities: Clearing Pass, Keeper, Strong Tail, Threatening.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "jnotheen"
+ },
+ {
+  "title": "The Pathfinder (DreadBall)",
+  "slug": "the-pathfinder-dreadball",
+  "kind": "person",
+  "aliases": [],
+  "text": "Nobody knows if he was truly an Enforcer. Nobody doubts the grenades that he keeps bringing.\n\nThe Pathfinder plays as a Striker and signs for any team as an MVP. Special abilities: Deadeye, Duck and Weave, Grenadier.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "pathfinder"
+ },
+ {
+  "title": "Ragnarök",
+  "slug": "ragnar-k",
+  "kind": "person",
+  "aliases": [
+   "Ragnarök"
+  ],
+  "text": "A Forge Father with a hammer built into his armour. The league says that the lightning is only a stage effect.\n\nRagnarök plays as a Guard and signs for any team as an MVP. Special abilities: Mighty, Quick Recovery, Reach, Steady.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "ragnarok"
+ },
+ {
+  "title": "Seth 'The Reaver' Kaioh",
+  "slug": "seth-the-reaver-kaioh",
+  "kind": "person",
+  "aliases": [
+   "Seth 'The Reaver' Kaioh",
+   "Seth Kaioh"
+  ],
+  "text": "Rumour makes him a GCPS colonel turned pirate. He plays in tiger-striped Peacekeeper armour, with a launcher on his wrist.\n\nSeth 'The Reaver' Kaioh plays as a Guard and signs for any team as an MVP. Special abilities: Keeper, Launcher, Steady.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "kaioh"
+ },
+ {
+  "title": "Shawn 'Patient Zero' Grubaugh",
+  "slug": "shawn-patient-zero-grubaugh",
+  "kind": "person",
+  "aliases": [
+   "Shawn 'Patient Zero' Grubaugh",
+   "Shawn Grubaugh"
+  ],
+  "text": "The youngest son of the Gruba-Tek family, an ordinary Jack until his brother built him a suit that every team then wanted.\n\nShawn \"Patient Zero\" Grubaugh plays as a Jack and signs for any team as an MVP. Special abilities: Boost, Can't Catch Me Now.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "grubaugh"
+ },
+ {
+  "title": "Thunder Chris",
+  "slug": "thunder-chris",
+  "kind": "person",
+  "aliases": [],
+  "text": "A star of a dead sport who was frozen after an injury and woke to find DreadBall in its place. He means to reach the top again.\n\nThunder Chris plays as a Jack and signs for any team as an MVP. Special abilities: Alert, Grizzled, Threatening.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "thunder"
+ },
+ {
+  "title": "The Veteran (DreadBall)",
+  "slug": "the-veteran-dreadball",
+  "kind": "person",
+  "aliases": [],
+  "text": "James Syler walked out on Trontek in the middle of a cup final and has played for anyone else since. By now he is mostly titanium.\n\n'The Veteran' plays as a Striker and signs for any team as an MVP. Special abilities: Duck and Weave, Grizzled, Quick Recovery.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "veteran"
+ },
+ {
+  "title": "A'teo Adysi",
+  "slug": "ateo-adysi",
+  "kind": "person",
+  "aliases": [
+   "A'teo Adysi"
+  ],
+  "text": "The first Yndij to seek his fortune in the Core. He arrived with nothing, joined a street game in Osiah City, and was signed.\n\nA'teo Adysi plays as a Striker and signs for any team as an MVP. Special abilities: Alert, Duck and Weave, Jump.\n\n[[dreadball]]",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  "db": 1,
+  "dbp": "ateo"
  }
 ]

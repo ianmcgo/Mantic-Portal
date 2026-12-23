@@ -1,4 +1,4 @@
-const AWP_UPDATES = [["v1.187", "All Out War Play AI: both tutorials from the Quick Start Guide, against an AI group or solo against the Walkers, with Easy, Normal and Hard and a win-rate simulator."]];
+const AWP_UPDATES = [["v1.194", "All Out War Play AI: both tutorials from the Quick Start Guide, against an AI group or solo against the Walkers, with Easy, Normal and Hard and a win-rate simulator."]];
 const AWP_PH = [["act", "Action"], ["event", "Event"], ["melee", "Melee"], ["end", "End"]];
 const awpF = n => (+n).toFixed(2);
 const awpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-awp="${k}"${d || ""}>${t}</button>`;

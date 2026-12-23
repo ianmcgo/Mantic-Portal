@@ -1,0 +1,122 @@
+% set | dreadball | R;U;H | cover~DreadBall Second Edition cover;art-tackle~A Corporation player is caught by an Orc Guard;art-teams~Players of many races share the pitch;art-photo-romeo~Romeo Blue goes for the ball between two Tree Sharks;art-ball-high~A Striker lifts the ball
+DreadBall is the most watched sport of the Galactic Co-Prosperity Sphere. Two teams put six players each on a neodurium pitch and fight over one small silver ball. Points come from Strikes, which are throws into a target in the other team's half. Play never stops to reset. As soon as one ball scores, the next is fired onto the pitch, while injured players are carried off and substitutes run on.
+
+## How it began
+
+In 896 AE Jesus Ortiz, then a Senior Flank Commander, made the game up to keep his troopers fit and out of trouble. The first matches were played in drop hangar 91 of the Corporation warship Dread, in old armour, with the casing of a taken-apart cluster bomb for a ball. A trooper's pastime became the galaxy's favourite show within one lifetime, helped by Trontek's sports channels. The DreadBall Governing Body, or Digby, still runs it under Ortiz.
+
+## The ball and the glove
+
+The ball is weapons-grade titanium with an anti-gravity pulsor inside, which makes its bounce hard to predict. A good thrower sends it off at more than 200 miles an hour, so it hurts. A fresh one is used each time.
+
+Players catch it in a DreadBall glove. Some races use holographic launchers with magnetic guides on the wrist. Others trust sharpened blades and scoops, and the skill of the wearer. A modern suit costs millions of credits and is scrap after two or three matches.
+
+## Who plays where
+
+- Guards are the biggest and best armoured. They seldom wear a glove, because their work is knocking people down.
+- Jacks do a bit of everything, and fans love them for trying.
+- Strikers score. They wear the least armour and are the first thing every Guard looks for.
+
+A robot referee watches each match, though it cannot see everything. The crowd likes a good foul as much as a good Strike.
+
+## Money
+
+Prices are given in millions of credits, because the big leagues do not notice anything smaller. Players are hired, transferred, rebuilt and sometimes cloned.
+
+## Competitions
+
+The very best contests are known as the Top 3. Play is sorted into Ultimate DreadBall, the Champions' Leagues, the Major Leagues and the Enthusiast Leagues. Named contests include the Core World Series, the Thudweiser League and the Fargone Classic. Outside the law there is DreadBall Xtreme.
+
+## Teams and players
+
+There are thousands of teams across the galaxy. The DreadBall Teams and DreadBall Players pages list the ones with rules.
+
+[[dreadball]]
+
+% new | DreadBall Teams | topic | DreadBall Teams | R | art-teams~Players of many races;art-photo-ghosts~The Glambek Ghosts meet the Sulentic Shards;art-photo-line~Two teams face each other over the ball
+There are thousands of DreadBall teams. These are the thirty with rules in the free Second Edition documents. Each one stands for a race or a style of play, and any number of other clubs play the same way.
+
+@teams
+
+% new | DreadBall Players | topic | DreadBall Players | R | art-photo-clash~Yndij and Neo-bot players
+The best known names in the sport. Captains lead one team. MVPs sell their skills to any coach with the money, and a few of them are giants who take up far more than their share of the pitch.
+
+@players
+
+% add | jesus-ortiz | R | -
+Before DreadBall, Ortiz was a Senior Flank Commander. He meant the game to keep his troopers happy and ready for a fight, and says he never expected it to spread. He has promised to keep the sport pure for as long as he is in charge.
+
+% add | invention-of-dreadball | R | -
+The first matches were played in drop hangar 91 of the Corporation warship Dread. The players wore decommissioned armour and used dismantled cluster munitions as a ball. The titanium ball, the glove and the great arenas came later.
+
+% add | digby | R | -
+Digby replaced its living referees with robots, and Yuri Mitrenko lost his job in the process. It bans what it calls unfair machines, limits the armour and weapons of robot players, and keeps an eye on teams with odd origins. It also knows what sells: it bought the robot Keeper 'Firewall' for the publicity.
+
+% add | trontek | R | -
+Trontek's channels first carried DreadBall to the wider galaxy, and for about eighty years its factories made nearly all the armour worn in the sport. Its house team is the Trontek 29ers, and the Core World Series carries its name.
+
+% new | The Dread | vehicle | warship Dread;Corporation warship Dread | R | -
+The Dread is the Corporation warship on which DreadBall was born. Its drop hangar 91, a bare steel shell, held the first matches between Jesus Ortiz's troopers.
+
+% new | Core World Series Championship L | event | Core World Series;CWS Championship L | H | art-hm1-logos~The two finalists;art-hm1-yndij~A Yndij of the Ninth Moon;art-hm1-neobot~Neo-bot design
+The fiftieth Trontek Core World Series final, played in 956 AE, is one of the most studied matches in DreadBall. It set the Draconis All-Stars against the Ninth Moon Tree Sharks.
+
+## Two teams with a grudge
+
+The Tree Sharks were coached by A'teo Adysi, who had just stopped playing. They won all season and drew huge crowds, yet the sponsors' money stayed away, and many fans believed that the GCPS was behind it. Their captain had been assassinated as well.
+
+The All-Stars were new. Their maker, Yuri Mitrenko, was a referee until Digby put robots in his place in 946 AE. His red machines moved like famous players of the past, and he would not say why.
+
+## The last two Rushes
+
+The score was level going into the thirteenth Rush. The robot Striker Gipsy Sage took the ball, found a gap and made a 3-point Strike. Watching this, A'teo understood what had puzzled him all season: Mitrenko had programmed Gipsy Sage to play like a younger A'teo Adysi.
+
+The Tree Sharks had one Rush left and needed four points. Two robots, Widow Lake and Jackal Wine, stood in the way. The Guard Da'Nogo flattened Jackal Wine, then hit Widow Lake from behind and was sent off for it. Through that gap the captain Na'huatl scored from the bonus hex, and the Tree Sharks won by a single point.
+
+## Afterwards
+
+Mitrenko had sworn to come back to the final, and he kept his word. The next season his All-Stars beat the Trontek 29ers in Championship LI.
+
+% new | Yuri Mitrenko | person | Mitrenko | R;H | romeo~Romeo Blue, captain of his team;art-hm1-neobot~Neo-bot design
+Yuri Mitrenko was a respected DreadBall referee until 946 AE, when Digby replaced its officials with robots. He left the pitch promising revenge. Ten years later he returned as the owner of the Draconis All-Stars, a team of Neo-bots whose minds he built from records of great players. He took them to the Core World Series final in their first season and won it in their second.
+
+He has less control than he would like. His captain, Romeo Blue, rewrites its own code faster than Mitrenko can correct it.
+
+% add | renaldo-abominava | R | burke~Frank Burke, one of his patients;revenants-g1~A Cyborg Guard
+Renaldo Abominava is a biochemist wanted in many systems for his experiments. He owns the New Eden Revenants, a team of cyborgs. He says that every body was legally bought. Fans keep noticing how much some of his players look like stars who have died. He also rebuilt Frank Burke, a dealer in stolen body parts.
+
+% new | Dr Kain | person | Doctor Kain | R | davitz~'Deadman' Davitz;kryptics-g1~A mutant Guard
+Dr Kain grows mutants to order and enters them as the Kovoss Kryptics. No two are the same. One of them, 'Deadman' Davitz, is very like a Trontek Guard who was torn apart on the pitch. Asking the doctor about it a second time is thought unwise.
+
+% new | Kraato Gon | person | - | R | brutes-g1~A Mechanite Guard;art-lydia~Lydia Winger in her loading suit
+Kraato Gon is a Teraton engineer. He designed the Mechanites, robots made from parts that can be swapped between matches, and runs the Ro-Tek Brutes. His mechanic, Lydia Winger, now captains the team as Brute Force.
+
+% new | Mechanites | species | Mechanite | R | team-brutes~The Ro-Tek Brutes;part-tank~Tank tracks;part-quadlegs~Quad legs;part-wrecking~Wrecking ball
+Mechanites are DreadBall robots built from a kit by the Teraton engineer Kraato Gon. Legs, wheels or tracks go under a body, with a choice of heads and arms on top. A coach can take a player apart after one match and send out something quite different in the next.
+
+% new | Neo-bots | species | Neo-bot | R;H | team-allstars~The Draconis All-Stars;art-hm1-neobot~Neo-bot design;allstars-s1~A Neo-bot Striker
+Neo-bots are the DreadBall robots of Yuri Mitrenko. Two generations of great players' records went into their minds, and their bodies do not tire. They move in pairs, as if each knows what the other will do. Some have names and a following of their own, such as Romeo Blue, Whiskey Rose, Gipsy Sage, Widow Lake and Jackal Wine.
+
+% new | Meta-bots | species | Meta-bot | R | team-chargers~The Chromium Chargers;firewall~DBR7 'Firewall'
+Meta-bots are robots that change shape. DreadBall let robots in only with strict limits on armour and weapons. A Meta-bot obeys those limits as a Jack when it is checked, then turns into a Guard or a Striker in the middle of play.
+
+% add | zee | R | team-kolossals~The Koeputki Kolossals;riller~Riller;kolossals-j1~A Zee Jack
+The Zees of DreadBall are cloned apes. Farbiketek scientists marooned on a moon passed the time by teaching them DreadBall. When help came, two well-drilled teams of Zees were all that was left. BioNod now breeds them for the leagues. They are cheap, they all play alike, and they cheat without shame.
+
+% new | Hobgoblins | species | Hobgoblin | R | team-smackers~Their Marauder cousins, the Greenmoon Smackers;graggot~Graggot;roses-j1~A Hobgoblin Jack
+Hobgoblins are Marauders. They were laughed at when they first asked to join the DreadBall leagues, so they learned the game on the Xtreme circuit instead. They play as a gang around one huge Hulk, and their smell is a weapon in itself.
+
+% new | Mutants | species | - | R | team-kryptics~The Kovoss Kryptics;kryptics-j1~A mutant Jack;davitz~'Deadman' Davitz
+The mutants of DreadBall are Dr Kain's work. He grows each one to order, with claws, extra limbs or stranger things, so no two players of the Kovoss Kryptics look the same.
+
+% new | Martians | species | Martian | R;V | redplanets-g1~A Martian Guard;redplanets-j1~A Martian Jack;redplanets-s1~A Martian Striker
+The Martians rule an empire in another universe and have fought its humans for ages. One small strike force was hunting the mercenary Blaine when it fell through a tear in space and came out in the Warpath galaxy, which turned out to be full of humans too.
+
+The force was far too small for a war. Its commander saw that these humans worshipped DreadBall, and decided to climb to the top of the sport and rule from there. It has not gone to plan. The Martians enjoy the game so much that the Red Planets now care only about winning the league. Their weapons and their temper have earned them one of the worst records for fouls that Digby has ever kept.
+
+A Supreme Regent watches from the side of the pitch. He is too grand to play, but any opponent who strays near the dugout may end up as his prisoner.
+
+% new | DreadBall Xtreme | game | - | R | team-rejects~The Renton Rejects;rejects-j1~An Avaran Treebeast;rejects-s1~A Jetari thrower
+DreadBall Xtreme is the outlawed side of the sport, played far from Digby's referees. Pirates, convicts, animals and training robots all take part. Some of its players have come over to the proper leagues, more or less with permission, as the Renton Rejects, and Mellisandra, Frank Burke and the Hobgoblins all learned their trade there.
+
+It is also the name of Mantic's 2014 spin-off board game, whose rules are not in the app.
