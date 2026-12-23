@@ -1063,3 +1063,15 @@ Ian asked (23 Dec 2026) for better graphics, more readable text and every roll s
 - fpPaint now paints at pcSharp scale (shadow sizes are multiplied by the same factor, because canvas shadows ignore the transform). Added frame, lit border, paths, scorch marks, tower lights.
 - fpLabels draws the model names last, above every token, with pcSpot and --lz. Two models in one cube can push a name above the token or to a side.
 - Small markers (.fp-z: status, Weapon Drops, Items) grow with --lz up to 1.45 so they stay inside their cube.
+
+## Play AI measuring tool (v1.153)
+
+Ian asked (23 Dec 2026) for a measuring button in every Play AI mode. UI only. It replaced the older Epic Warpath-only tool (v1.49).
+
+- One implementation at the end of play_core.js, styles at the end of play_theme.css (.pc-m*). State is C.meas on each mode's state object (SK, AP, KP, FP): null is off, {} waits for the start, {a} waits for the end, {a, b} is done. a and b hold {x, y, u}, u being a unit id. It is never saved.
+- Wiring per mode: pcMeasBtn(C) in the top bar and pcMeas(svg, C, o) after pcZoomBind. o has W, H, units(), shape(u), name(u), render(), and optionally note(a, b), pick(p) and tag(a, b). New modes need only those two calls and a "C.meas" guard in their float function.
+- shape(u) returns {c: [[x, y, r]]} (circles) or {p: [[x, y]]} (convex polygon); pcNear finds the closest pair of points. Epic Warpath: single bases for Line, Column and Free formations, one circle for Group, the building rectangle inside a building, all as in skFootD. Armada: apCorners. Historical: kpCorners, plus the distance from the first unit's leader point, which is what shooting uses. Halo: o.pick snaps to cubes and fpRange counts them, because the 2024 rulebook measures in cubes, not inches.
+- The tap listener runs in the capture phase and stops the event, so a mode's own board click never sees a tap while measuring. pcZoomBind skips unit dragging while C.meas is set; pan and zoom still work. Action popups are hidden until Done or Escape.
+- Taps snap to a unit within 3 px (mouse) or 9 px (touch). With a mouse the line follows the pointer until the second tap.
+- The hint bar sits at the bottom and moves to the top after a tap in the lowest 30% of the board (back after one in the top 30%), so it does not hide what is being measured on phones. It lets taps through except on Done.
+- When the Settings menu is open the first tap goes to the mode, which closes the menu.

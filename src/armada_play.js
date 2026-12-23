@@ -36,7 +36,8 @@ const AP_UPDATES = [
   ["v1.123", "Boarding actions: grapple within 3\", ships line up, crew dice, crushing blows, nerve tests for crippled losers, crewless wrecks, fighting on or disengaging, shooting into a grapple, several ships in one grapple. The AI boards when its crew is stronger."],
   ["v1.122", "Ships fight: fire arcs, line of sight, closest-target rule, all to-hit modifiers, point blank, raking, critical hits, indirect drift, fire as she bears (both kinds), fires and explosions, crippling, nerve tests, surrender, repairs, Maritime Patrol scoring and Surrender in Settings. The AI shoots too."],
   ["v1.121", "Ships move: wind roll, wind-order activations, speeds, move steps, turning, oars and engines, squadrons, collisions and evading, sandbanks, shores, rocks, leaving and returning to the table. The AI sails its ships. Shooting comes next."],
-  ["v1.120", "Armada Play AI opens: pick two fleets, a Map Pack sea, roll off and deploy ship by ship."]
+  ["v1.120", "Armada Play AI opens: pick two fleets, a Map Pack sea, roll off and deploy ship by ship."],
+  ["v1.153", "Measure button in the top bar: tap a ship or any spot, then a second one, to see the distance in inches. Ships are measured from the closest edges of their bases"]
 ];
 const AP_PLANNED = ["Lucky Crew re-rolls for skill tests and boarding actions (shooting works)", "Magic, once the spell cards are in the app"];
 const AP = {rq: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, side: false};
@@ -174,7 +175,7 @@ function apNew(pl, ol, opt) {
   apLog(g, `Scenario ${scn}, ${AP_SCN[scn]}, on Map Pack map ${g.map}${g.fw ? ", with the Full Wind rules" : ""}. ${scn === 9 ? "Pick the ship carrying your emissary." : "Roll off to choose deployment zones."}`);
   if (scn === 9) g.phase = "emis";
   if (scn === 5 || scn === 7) g.maxTurn = 10;
-  AP.g = g; AP.view = null; AP.sel = null;
+  AP.g = g; AP.view = null; AP.meas = null; AP.sel = null;
   apSave();
   return g;
 }
@@ -671,7 +672,7 @@ function apFloatSpec() {
 function apFloat() {
   const el = document.getElementById("ap"), svg = document.getElementById("apSvg");
   const board = el && el.querySelector(".sk-board");
-  if (!board || !svg) return;
+  if (!board || !svg || AP.meas) return;
   const f = apFloatSpec();
   if (!f) return;
   const m = svg.getScreenCTM(), br = board.getBoundingClientRect();
@@ -793,7 +794,7 @@ function apRender() {
   if (!el || !el.classList.contains("open") || AP.nosave) return;
   const g = AP.g;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-ap="close">⏏ Exit to builder</button></div></div>`;
-  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚓ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${[2, 3, 4, 7, 9].includes(g.scn) ? "VP" : g.scn === 10 ? "captured" : g.scn === 8 ? "loot" : g.scn === 5 ? "won" : "pts"}</span>${g.wind != null ? `<span class="sk-tvp">🌬 Wind from the ${AP_WIND[g.wind]}</span>` : ""}<span class="sk-tsp"></span><button class="tbtn${AP.menu ? " on" : ""}" data-ap="menu" aria-haspopup="menu" aria-expanded="${AP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
+  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚓ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${[2, 3, 4, 7, 9].includes(g.scn) ? "VP" : g.scn === 10 ? "captured" : g.scn === 8 ? "loot" : g.scn === 5 ? "won" : "pts"}</span>${g.wind != null ? `<span class="sk-tvp">🌬 Wind from the ${AP_WIND[g.wind]}</span>` : ""}<span class="sk-tsp"></span>${pcMeasBtn(AP)}<button class="tbtn${AP.menu ? " on" : ""}" data-ap="menu" aria-haspopup="menu" aria-expanded="${AP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(AP_SCN[g.scn || 1])}${g.fw ? " · Full Wind" : ""}</span><span class="sk-bphase">${esc(apBarPhase())}</span><span class="sk-bturn${g.phase === "deploy" ? ` s${g.depSide ? 1 : 0}` : g.act && apUnit(g.act.id) ? ` s${apUnit(g.act.id).side}` : ""}">${esc(apTurnTxt())}</span><span class="sk-tsp"></span></div>` : "";
   const menu = g && AP.menu ? apMenuHtml() : "";
   el.innerHTML = `<input type="file" id="apFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${apLeftHtml()}<div class="sk-board">${apSvg()}${apRose(g)}<button class="tbtn sk-vreset" data-ap="vreset" ${AP.view ? "" : "hidden"} title="Show the whole sea">⟲ Whole sea</button></div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${apSetupHtml()}</div></div>`) + rot;
@@ -802,6 +803,7 @@ function apRender() {
   if (svg) {
     svg.addEventListener("click", apBoardClick);
     pcZoomBind(svg, AP, {W: AP_W, H: AP_H, zoom: apZoomAt, pick: apDragPick, dragMove: apDragMove, dragEnd: apDragEnd, apply: apApplyView});
+    pcMeas(svg, AP, {W: AP_W, H: AP_H, units: () => AP.g.units.filter(apIn), shape: u => ({p: apCorners(u)}), name: u => u ? `${u.lbl} ${u.nm}` : "ship", render: apRender});
     apFloat();
   }
 }

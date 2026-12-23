@@ -17,7 +17,8 @@ const FP_UPDATES = [
   ["v1.145", "Oddball, Capture the Flag, Strongholds, Stockpile and the Recon test"],
   ["v1.146", "An AI that plays its best ideas ahead before it chooses, Easy, Normal and Hard, and a win-rate simulator"],
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
-  ["v1.151", "New arena look: sharper ground with paths and scorch marks, a metal frame with lit edges, lights on the towers and larger level names. Model names sit on blue or red plates that stay readable on a phone, and shots show tracers and impacts."]
+  ["v1.151", "New arena look: sharper ground with paths and scorch marks, a metal frame with lit edges, lights on the towers and larger level names. Model names sit on blue or red plates that stay readable on a phone, and shots show tracers and impacts."],
+  ["v1.153", "Measure button in the top bar: tap two cubes or models to see the Range between them in cubes, counted as the rulebook does, with height"]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -143,7 +144,7 @@ function fpNew(pl, ol, o) {
   g.rec = !!o.rec;
   g.barR = {};
   fpPlaceItems(o.items == null ? 8 : +o.items, M);
-  Object.assign(FP, {view: null, sel: null, mode: null, to: null, tgt: null, rq: [], notes: [], fx: null, los: null, ask: null, gen: null, add: 0, tog: []});
+  Object.assign(FP, {view: null, meas: null, sel: null, mode: null, to: null, tgt: null, rq: [], notes: [], fx: null, los: null, ask: null, gen: null, add: 0, tog: []});
   return g;
 }
 function fpEdges(ter) {
@@ -1959,7 +1960,7 @@ function fpFloatSpec() {
 }
 function fpFloat() {
   const el = document.getElementById("fp"), svg = document.getElementById("fpSvg"), board = el && el.querySelector(".sk-board");
-  if (!board || !svg) return;
+  if (!board || !svg || FP.meas) return;
   const f = fpFloatSpec(), m = svg.getScreenCTM();
   if (!f || !m || !f.h) return;
   const d = document.createElement("div");
@@ -2064,12 +2065,18 @@ function fpNotesHtml() {
   return L.length ? `<div class="sk-notes">${L.map(n => `<div class="sk-note ${n.i === "💀" ? "d" : "p"} s${n.s}" style="animation-delay:-${Date.now() - n.at}ms"><span class="sk-note-i">${n.i}</span>${esc(n.t)}</div>`).join("")}</div>` : "";
 }
 const fpVpUnit = () => ({1: `kills, first to ${FP.g.target}`, 2: "points, first to 11", 3: "captures, first to 3", 4: `VP, ${fpVpNeed()} wins`, 5: "Seeds, first to 5"}[FP.g.scn]);
+function fpMeasPick(p) {
+  const c = fpCell(Math.floor((p.x - FP_O) / FP_S), Math.floor((p.y - FP_O) / FP_S));
+  return c < 0 ? null : {x: fpCx(c), y: fpCy(c), c, box: FP_S, nm: fpGrid(c)};
+}
+function fpMeasTag(a, b) { const n = fpRange(a.c, b.c); return a.c === b.c ? "Same cube" : `${n} cube${n === 1 ? "" : "s"}`; }
+function fpMeasNote(a, b) { const h = FP.g.H[b.c] - FP.g.H[a.c]; return h ? ` (${Math.abs(h)} level${Math.abs(h) === 1 ? "" : "s"} ${h > 0 ? "up" : "down"})` : ""; }
 function fpRender() {
   const el = document.getElementById("fp");
   if (!el || !el.classList.contains("open") || FP.nosave) return;
   const g = FP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${fpBtn("close", "⏏ Exit to builder")}</div></div>`;
-  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${fpVpUnit()}</span><span class="sk-tsp"></span><button class="tbtn${FP.menu ? " on" : ""}" data-fp="menu" aria-haspopup="menu" aria-expanded="${FP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
+  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${fpVpUnit()}</span><span class="sk-tsp"></span>${pcMeasBtn(FP)}<button class="tbtn${FP.menu ? " on" : ""}" data-fp="menu" aria-haspopup="menu" aria-expanded="${FP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}${g.maxR ? ` of ${g.maxR}` : ""}` : "Setup"} · ${esc(FP_SCN[g.scn])}</span>${FP_PH[g.phase] ? `<span class="sk-bphase">${FP_PH[g.phase]}</span>` : ""}${g.phase === "turn" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI Turn" : "Your Turn"}</span>` : ""}<span class="sk-tsp"></span>${g.round ? fpPool(0) + fpPool(1) : ""}</div>` : "";
   el.innerHTML = `<input type="file" id="fpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${fpLeftHtml()}<div class="sk-board">${fpSvg()}${fpNotesHtml()}<button class="tbtn sk-vreset" data-fp="vreset" ${FP.view ? "" : "hidden"} title="Show the whole arena">⟲ Whole arena</button></div></div>${bot}${FP.menu ? fpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${fpSetupHtml()}</div></div>`) + rot;
   fpLeftFit();
@@ -2078,6 +2085,7 @@ function fpRender() {
   if (svg) {
     svg.addEventListener("click", fpBoardClick);
     pcZoomBind(svg, FP, {W: FP_W, H: FP_W, zoom: fpZoomAt, pick: fpDragPick, dragMove: fpDragMove, dragEnd: fpDragEnd, apply: fpApplyView});
+    pcMeas(svg, FP, {W: FP_W, H: FP_W, units: () => [], pick: fpMeasPick, tag: fpMeasTag, note: fpMeasNote, render: fpRender});
     fpFloat();
   }
 }
