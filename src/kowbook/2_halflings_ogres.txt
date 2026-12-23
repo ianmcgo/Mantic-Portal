@@ -1,0 +1,145 @@
+% add halflings | 153-172
+### What they are like
+
+Halflings stand around four feet tall and seldom live past their late fifties. The oldest known, Old Mother Chimesbury, reached 72. Nobody knows who made them. They had gods once, but have none now and cannot believe a god could die, so they say theirs have wandered off. "Missing gods!" is a common oath.
+
+They are friendly, generous and mostly want to be left alone. Anyone who threatens what they love finds out how savage they can be.
+
+### On the road
+
+They first appear in records more than three thousand years ago as small nomads with sheep and goats. With wheels came wagons, which they lived in and parked in a circle when in danger. Big camps for trade, sport and finding a husband or wife grew more and more common, until some families began planting crops and staying a season.
+
+### Rule by family
+
+Halflings never accepted kings. Families choose mayors and town councils, with one vote per household, and each shire sends members to an Assembly. It first met at Yangmere and has met at Hodenburg since 2325. The men argue in the council chamber; the grandmothers of the big families tend to settle what really matters.
+
+### Life in the Shires
+
+Grain, vegetables, orchards, vineyards, cheese and tobacco all do well in the Shires. The one thing missing is iron, which has to be bought. Villages are built as rings of round houses facing inward, a memory of the wagon circles, and forts called guardburgs watch the borders. During Winter's long war more than half the people died of hunger and sickness.
+
+### The tinkerers
+
+Afterwards halflings studied engineering in the League's cities and took to it quickly. Windmills, reapers, a canal from Tanmill to Hodenburg, cannon and walking iron beasts followed. Some learned to put magic into food, which they call gastromancy.
+
+### The army
+
+Most fighters are part-time volunteers in the trained bands, with a core of full-time stalwarts and armoured cavalry called juggers. Rifles have begun to replace the bow. Inventions from Ej let some of them fly, and forest trolls who like a fight and a good dinner join in. Since leaving the League the Shires rely only on themselves for defence.
+
+% new place | The Shires | The Shires; Halfling Shires | 155-166
+The homeland of the northern halflings, five shires on the Ardovikian Plain beside the League of Rhordia: Abbetshire, Tanshire, Daleshire, Southshire and Hoddingshire. Bron Abbet founded the first in 2180. The land is about sixty miles across and strangely fertile, with golden light even in winter, and even the arch-mages of the Euhedral Library cannot say why.
+
+Hodenburg is the capital and largest town. Yangmere, by its lake, was the first. Tanmill has the mines, foundries and gunpowder mill, and in the hills to its north is the Holdfast, Paddy Bobart's secret workshop. The Shires joined the League of Rhordia in 3722 and later left it for good.
+
+% new place | Ej | Ej; Halflings of Ej; People of Ej; Blades of Ej | 162, 171
+An elven city near the forest of Vieshlar, on the southern side of the Infant Sea. Halfling refugees from Winter's flood were taken in by the elves and settled beside it in 3017. The people of Ej are herders more than farmers, and mixed elven knowledge with their own tinkering to make balloons and mechanical wings for getting about the steep Blades of Ej.
+
+In 3255 a group of them reached Hodenburg after walking for almost two years. The journey became known as the Long Walk, and today elven ships make it much easier.
+
+% new event | War of the Shires | War of the Shires | 149, 163-166
+About a century after the Shires joined the League of Rhordia, the friendship soured. Humans complained about food prices, halflings about taxes, and new advisors kept appearing beside the League's barons. When violence against halflings spread, the Shires left and stopped selling food. Afraid of starving, the League invaded.
+
+The halflings had let their heavy troops disappear and were beaten south of Hodenburg, which was put under siege. Paddy Bobart had been building a new army in secret, and halflings from Ej arrived in a flying machine to help. Led by the young Aeron Cadwallader, and fed on Mama Beata's magic cooking, they broke the League at Picksbury and freed Hodenburg.
+
+Then both sides found out they had been tricked. Spies of Lord Darvled had stirred up the quarrel to prepare for an invasion, and his mercenaries were already around Eowolf. The Shires marched to help the people they had just been fighting, and won. The two are friends again, but the Shires have not rejoined. The book gives no name for this war, so the name used here is a description.
+
+% new person | Aeron Cadwallader | Aeron Cadwallader; Cadwallader | 163-166, 172
+The greatest halfling general. He was a cadet at the College of Warcraft in Eowolf and went home when the Shires left the League. Young as he was, he won at Picksbury, freed Hodenburg, and then saved Eowolf from Darvled's mercenaries. He has since rebuilt the whole army of the Shires.
+
+% new person | Paddy Bobart | Paddy Bobart; Bobart | 162-163, 171
+A legendary halfling engineer, first the apprentice of Percival Arbuckle. He improved the walking Iron Beast and founded a research centre in the hills north of Tanmill, the Holdfast. The army he quietly armed there saved the Shires when the League invaded.
+
+% new person | Percival Arbuckle | Percival Arbuckle; Arbuckle | 162, 171
+The first of the great halfling engineers. He made great advances in artillery and brought the idea of the dwarf Steel Behemoth to the Shires as the Iron Beast. His apprentice Paddy Bobart carried on his work.
+
+% new person | Mama Beata | Mama Beata | 163
+One of the first well-known gastromancers. Alchemists could always make a potion for one person; Mama Beata cooks magic for thousands. Her food gives halfling soldiers courage, strength and staying power, and she teaches others how it is done.
+
+% new person | Ally McSween | Ally McSween | 172
+A tiny halfling orphan who grew up on the streets among criminals. They stopped bullying her once they saw how useful small hands and light feet are. She became the most famous thief in Geneza, with expensive tastes, and works for whoever pays best, which has included the League of Infamy. Halfling children play at being her.
+
+% new person | Bron Abbet | Bron Abbet | 155-156
+The clan leader who was tired of wandering and founded Abbetshire in 2180, the first of the Shires. He always asked the town mayors before making a decision, and when he died nobody would let his sons inherit, so the Assembly was created.
+
+% unit halflings | Braves and Spearspikes | Braves; Halfling Braves; Spearspikes; Trained Bands | 151, 160-161, 170
+The trained bands are part-time soldiers in padded leather who divide their year between drill, patrols and their normal jobs. Spears suit small people best, since they keep the enemy at a distance. Others like swords, clubs or farm tools and slip in under an opponent's guard.
+
+% unit halflings | Stalwarts | Stalwarts; Halfling Stalwarts | 171
+Full-time halfling soldiers with metal armour, helmets and strong shields. They are the solid centre of the army.
+
+% unit halflings | Poachers and Feastmaster | Halfling Poachers; Feastmaster; Poachers | 170-171
+Swarms of scouts run ahead of a halfling army, led by a Feastmaster, to look for enemies and shoot dinner. Anything they catch goes in the pot. People have found some odd-looking meat in halfling pies.
+
+% unit halflings | Halfling Rifles | Halfling Rifles; Gun-dogs; Gundogs | 171
+Most halfling gunners carry light carbines and fight as fast skirmishers, called gun-dogs. The long rifles are a newer idea borrowed from the dwarfs. They are slow to load, so snipers use them.
+
+% unit halflings | Wild Runners | Wild Runners; Wild Runner | 170
+Light cavalry on miniature aralez, named after the long races recruits hold across the plains. They scout, shoot and guard the flanks.
+
+% unit halflings | Juggers | Juggers; Jugger | 171
+Armoured lancers on armoured aralez. Outsiders call them knights, though halflings have no nobles.
+
+% unit halflings | Ej Grenadiers and Aeronauts | Ej Grenadiers; Aeronauts; Aeronaut; Grenadiers | 171
+Grenadiers dive from the sky on mechanical wings, throw firebombs and then drop into the mess they made. Aeronauts float high above in hot-air balloons with bigger bombs. The balloons were first made to watch herds and rescue people from the cliffs of Ej.
+
+% unit halflings | Harvester | Harvester; Halfling Harvester | 171
+A rickety crop reaper sent to war, made of wood, metal and a troll. It cuts through enemy troops as it once did through wheat.
+
+% unit halflings | Iron Beast | Iron Beast; Iron Beasts | 171-172
+A huge four-legged steam machine with guns and tusks, steered from a little cabin on top. Percival Arbuckle copied the idea from the dwarf Steel Behemoth, and Paddy Bobart improved it.
+
+% unit halflings | Halfling Volley Gun and Howitzer | Volley Gun; Volley Guns; Halfling Howitzer; Howitzer | 172
+Artillery from the days of the alliance with the League. Volley guns shred anything close, and the howitzer throws exploding shells a long way.
+
+% unit halflings | Forest Trolls | Forest Troll; Forest Trolls | 172
+Most forest trolls of the Ardovikian Plain live in the Targun Deeps, but small tribes have moved near the Shires. The halflings trade them food for work, and the hardest parts of the Tanmill Canal were dug by trolls. Young trolls join the army for adventure and the enormous, stomach-turning feast afterwards.
+
+% unit halflings | Saucerers and Greedyguts | Saucerer; Saucerers; Sauceror; Saucerors; Greedyguts; Gastromancy; Gastromancer | 163, 172
+Saucerers cast battle spells and put magic into the army's food, an art called gastromancy. A few unlucky people get addicted, stuff themselves without stopping and swell into monsters that eat anything alive. These greedyguts are kept locked up until they can be let loose on an enemy.
+
+% add ogres | 181-190
+### The Thing
+
+Once a year ogres gather at the Thing, which is part festival and part parliament. Quarrels are settled, marriages and trades arranged, and mercenary captains come home to tell stories and find recruits. A few ogres each year feel the Calling, a need to leave the tribe for good and see the world, and the great captains come from among them. Others join for a few years, then go home to raise a family.
+
+### Where does the money go?
+
+Gold is useless on the steppe, yet ogres abroad care about nothing else, and some have earned a kingdom's worth many times over. Nobody knows what becomes of it. Some say it is buried. Others say they eat it, which has led to some very unpleasant treasure hunts.
+
+### Ogre armies
+
+Whole armies of ogres are rare, and gather when an employer refuses to pay or someone invades the steppe. Nothing much can stand in front of one. Warriors smash through the middle, chariots flatten what is left, and boomers and shooters fire from behind. Goblins and giants tag along. Once the point is made, the bands go their separate ways.
+
+### Who leads
+
+The strongest leads, and steps aside for anyone stronger, so there is little plotting. Warlords are veterans who travel between north and south all their lives. Most ogres find them impressive and a little odd: who would swap a nicely draughty cave for silk sheets and a door?
+
+% new person | Grokagamok | Grokagamok; Granite Fists | 185, 190
+Grokagamok is the most famous ogre mercenary alive, captain of the Granite Fists for thirty years. He is a head taller than other ogres, covered in so many scars that no unmarked skin is left, and carries an axe called the Amputator. His company has never been beaten.
+
+He has worked for all the noble races and some darker masters. He likes men best. Elves do not laugh at his jokes, dwarfs pay on time but give him a sore back from bending down, and orcs who failed to pay came to regret it. These days he mostly works for rich coastal cities north of the Infant Sea.
+
+Nobody ever leaves the Granite Fists, since no better post exists. What Grokagamok is saving his fortune for is anyone's guess. Buying a kingdom is one theory.
+
+% unit ogres | Ogre Warriors | Ogre Warriors; Ogre Braves; Ogre Warrior | 187
+Young ogres who have already survived a childhood hunting giant beasts. Their captain trains them and sells them iron armour out of their first pay. Some fight with sword and shield, others with two-handed "orc cleavers" that do what the name says. The veterans of Mosfitt's Iron Hammers prefer to crush.
+
+% unit ogres | Shooters and Boomers | Ogre Shooters; Ogre Boomers; Boomers; Boomer | 187
+Shooters carry crossbows the size of small siege engines that can knock a man ten feet backwards. Boomers carry blunderbusses that are more like cannon and turn everything in front of them to mince. Both are made by dwarfs, who love the ogres' deep pockets, and are handed down from parent to eldest child.
+
+% unit ogres | Siege Breakers | Siege Breakers; Siege Breaker | 188
+Rich veterans with tower shields and gate-breaking hammers. One set uses enough metal to armour a regiment of knights. A rumour says that a whole company of them goes about demanding money not to knock down castles, and the warlords do nothing to deny it.
+
+% unit ogres | Ogre Hunters | Ogre Hunters; Ogre Hunter | 188
+Trackers of the Mammoth Steppe who fight with the axes, spears and skinning knives they use on giant beasts.
+
+% unit ogres | Ogre Chariots | Ogre Chariots; Boomer Chariots; Ogre Chariot | 188
+No animal can carry an armoured ogre for long, or stand the smell, so ogres use orc-made chariots pulled by gores. Some boomers drive them too, firing on the move.
+
+% unit ogres+kingdoms-of-men | Mammoth | !Mammoths; Mammoth; Mammoths | 188
+Great beasts of the steppe, herded or ridden into battle. Most weapons only make them angrier.
+
+% unit ogres+goblins | Red Goblins | Red Goblins; Red Goblin | 183, 187-188
+Goblins who follow ogre companies for safety and wealth. They wear red rags so that the ogres can tell them from the enemy, and anyone who kicks one will regret it, as will a goblin who wears the red without permission. They do the chores, and in battle shoot bows, ride mawbeasts, put bolt throwers on slashers and push carts full of gunpowder. Their leaders, the biggits, believe they are in charge.
+
+% unit ogres | Ogre Warlord and Sergeants | Ogre Warlord; Ogre Warlords; Ogre Sergeant; Boomer Sergeant | 189
+Warlords are the biggest and toughest veterans, and a few are gifted enough to become generals in other nations' armies. Sergeants keep order, and boomer sergeants can shout over their own guns. A trusted sergeant may carry the company's best loot on a pole, which makes everyone else fight harder to get some.

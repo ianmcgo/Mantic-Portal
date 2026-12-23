@@ -108,7 +108,7 @@ Drakons, or cold drakes, are smaller cousins of dragons, tamed first by the East
 % unit elves | Elven Dragon Riders | Dragon Lords | 79, 87
 A few lords of the Dragon Kindred ride true dragons, by an ancient pact of magic, fire and blood. Seeing one arrive tells everyone which side is favoured.
 
-% unit elves | Tree Herders and Forest Shamblers | Tree Herders; Tree Herder; Forest Shamblers | 86, 117
+% unit sylvan-kin+forces-of-nature+the-herd | Tree Herders and Forest Shamblers | Tree Herders; Tree Herder; Forest Shamblers | 86, 117
 Tree herders are immense, impossibly old wooden giants who tend the magical forests, and some claim to be older than the noble races. In war they stride about waking the forest's defenders: slow, powerful shamblers of wood and earth, dryads and packs of spiteful sprites.
 
 % unit sylvan-kin | Boskwraiths and Archwraiths | Boskwraiths; Archwraith; Archwraiths | 93

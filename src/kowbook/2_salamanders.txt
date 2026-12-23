@@ -1,0 +1,100 @@
+% add salamanders | 121-129
+Salamanders are one of several reptilian peoples, but because outsiders meet them most, the whole race is often called by their name. The others are the arkosaurs, the ghekkotah and the rarely seen tyrants.
+
+### The first empire
+
+The Primogenitor Bhanek made the first reptilians, found them ugly and slow, and lost interest. The Shining Ones used them in the God War and then left them alone as well. So the reptilians made their own way, practical and fair-minded, without much need of gods.
+
+From rainforests far to the south-east they built an empire that reached the coasts, took to the sea as if born there, and traded as far as the lands now called Gaer Carrog. In their great cities every kind of reptilian lived side by side. Clans ruled, but merchants paid for everything, and a clan that ignored them was soon replaced.
+
+### The flight from Winter
+
+Winter's cold killed their crops and thickened their blood. Their seer-queen Kthorlaq ordered the people west, and fourteen cohorts stayed behind at Haelthorn to buy time with their lives. The survivors crossed frozen seas and the mountains of Abkhazla, where the dwarfs let them through but would not let them use the safer tunnels. At last they reached three smoking peaks Kthorlaq had seen in visions all her life, the Three Kings.
+
+There she gave herself up and became a shield of magic around the mountains. It held for decades. When Winter fell, the shield broke and the two magics ran together through the salamanders, who had gathered at the hot vents. It left them with Winter's killing cold in their blood and Kthorlaq's fire fighting it. However hot they burn, they never feel warm.
+
+### Fire and age
+
+Young salamanders burn hottest and can go months without a fire, so they fill the armies and travel as adventurers. With age their skin darkens and hardens and they need the heat more often. All of them try to return to the Three Kings, and at the end of their lives they lie down in the fire pits to become ash, passing on their strength to the next generation.
+
+### The sea and old debts
+
+After the flood they built new fleets and temple cities in the islands of the Infant Sea. Their navy hunts pirates and holds back the Ahmunite ghost ships and bone-hulks in the Straits of Madness. A force of salamanders is always kept in Galahir to repay their debt to the Green Lady.
+
+### The army
+
+Young unblooded, primes and ancients make up the ranks. Ghekkotah scout, rhinosaurs and raptors charge, and spitting lizards serve as artillery. Clan lords command, battle-captains lead whole divisions as they see fit, and heralds blow sacred horns to put the fire back into tired troops.
+
+% new person | Kthorlaq | Kthorlaq; Kthorlaq the Deliverer | 121-124
+Kthorlaq the Deliverer is the most honoured salamander who ever lived. She hatched from an unusually large pale egg with a red spiral on its side, a mark of greatness, among the royal eggs of the Fire Clan. She learned so fast that within a few years her tutors had nothing left to teach her, and elders came from other cities to ask her advice.
+
+She was also a seer. Her small predictions always came true, which worried people, because since childhood she had said that the clans would be reborn in the shadow of three kings of fire. When Winter came she led her people west until they saw the three smoking mountains from her dreams.
+
+What happened then is half legend. The reptilians say the marks on her hide shone white, and she vanished in a clap of thunder to become a shield over the peaks. For years afterwards the priests could hear her singing in the magic, more and more faintly. Salamanders believe the fire in their blood is her last blessing.
+
+% new place | Three Kings | Three Kings; The Three Kings | 122-128
+Three volcanic peaks that saved the reptilian people from Winter, now islands and the heart of the salamander homeland. Kthorlaq had foreseen them. Salamanders make pilgrimages here to renew their inner fire and reforge their weapons, and come back to die in the fire pits. Priests beneath the mountains carry out the Ordeal of Fire and call elementals from the lava. Jungle and plains around the peaks are home to the ghekkotah and to herds of raptors and rhinosaurs.
+
+% new place | Haelthorn | Haelthorn | 122
+A temple city on the western edge of the old reptilian empire. Fourteen cohorts from cities that had already fallen stood at its gates to delay Winter while everyone else escaped. They fought until one salamander was left, on a hill made of his dead friends, and Winter is said to have come out in person to kill him.
+
+% new topic | Ordeal of Fire | Ordeal of Fire | 126
+A secret ritual beneath the Three Kings for the greatest salamander warriors, and now and then for a youngster who has done something extraordinary. It stokes the fire inside them until their eyes glow and heat pours from cracks in their skin. They never need to return to the volcanoes to warm themselves again, but they burn through their lives much faster.
+
+Such champions are followed and admired, and their people will risk anything to bring their bodies home to the fires. So far not one has been left behind.
+
+% new species | Ghekkotah | Ghekkotah; Ghekkotahs | 125, 127-128
+The Ghekkotah are small, warm-blooded and brave reptilians who look like the vanished Gheko people. The magic that changed the salamanders did not touch them. They live in big family groups in the jungle around the Three Kings, and those hatched together stay loyal for life. The biggest of each brood become clutch wardens, who protect the tribe.
+
+They scout for the army, hunt around its edges and fly jrooka or, for the very best hunters, scorchwings. Their newest idea is a tamed slasher with a bolt thrower and crew on its back, which may have been copied from goblins.
+
+% new species | Arkosaurs | Arkosaurs; Arkosaur | 124-125
+Slender reptilians with smooth pale green or blue skin and sharp yellow eyes. They are the builders, merchants and administrators of the salamander empire and crew most of its ships. They are shy of outsiders and send salamanders to deal with matters on land. When they do go ashore they are spotless and polite. Their officers' uniforms mix styles borrowed from many other nations, which makes it hard to tell who is in charge.
+
+% new person | Artakl | Artakl | 127
+A ghekkotah hunter whose gift for hiding in shadow made her a deadly assassin. When the Green Lady asked the salamanders for help, the mage-priests and clan lords chose her, and she helped secure an artefact called the Eye of the Abyss. The story is now told in every jungle nursery.
+
+% add firebrand | 128
+Firebrand is a legendary corsair, known for wild bravery and narrow escapes, and the hero every other corsair wants to be. Stories about her go back centuries, and she vanishes for years before reappearing in some spectacular way. Most likely, when one Firebrand dies another takes the name.
+
+% add phoenixes | 128
+Every so often the great phoenixes of Mount Kolosu fly south to the salamander homeland and stay for months or years. Nobody knows whether they are born, or reborn, in the Three Kings. The ur-elohi Samacris, Mother of Phoenixes, may let salamander armies take them to war.
+
+% unit salamanders | Unblooded | Unblooded; Salamander Unblooded | 127
+Young salamanders, hot-headed in every sense. Until their training is finished they may not carry sparkstone weapons, so they fight with pairs of obsidian fist-blades sharpened by ember sprites.
+
+% unit salamanders | Salamander Primes and Ceremonial Guard | Salamander Primes; Salamander Prime; Ceremonial Guard; Ceremonial Palace Guard | 127
+Primes are warriors in the best years of their lives, with sparkstone swords and clubs that burn as they cut. Most hope to spend some time in the Ceremonial Guard, which protects the clan palaces and temples and takes turns at the front to stay sharp.
+
+% unit salamanders | Salamander Ancients | Salamander Ancients; Ancients; Salamander Ancient | 127, 129
+Veterans whose inner fire is burning low. They are stiff and slow, but nothing scares them. Some hold the line on foot and others are given the honour of riding rhinosaurs.
+
+% unit salamanders | Tyrants | Tyrants; Tyrant | 127
+Hulking reptilians built like ogres, with the temper of an orc. Winter almost wiped them out, but their numbers are slowly growing again.
+
+% unit salamanders | Ghekkotah Warriors and Clutch Wardens | Ghekkotah Warriors; Clutch Warden; Clutch Wardens; Ghekkotah Hunters; Ghekkotah Slasher | 127
+Young ghekkotah train beside the salamander army and fight in large family groups led by clutch wardens. Small bands of hunters harass the flanks, but the villages need the food they bring in, so there are never many.
+
+% unit salamanders | Corsairs | Salamander Corsairs; Corsairs; Corsair | 128
+The marines of the salamander navy, used to protect ships, storm others and raid smugglers, pirates and slavers. Some fight on land as skirmishers. Female salamanders rarely join the army but often become corsairs.
+
+% unit salamanders | Kaisenor Lancers | Kaisenor; Kaisenor Lancers; Kaisenor Raptors | 129
+Kaisenor raptors are fast pack hunters that came west with the reptilians. When Kthorlaq's shield broke, its magic ran through them, leaving red skin with yellow and orange bands and clever, burning eyes. They grow up wild so that they learn to hunt before they are caught and trained as mounts.
+
+% unit salamanders | Rhinosaur Cavalry | Rhinosaurs; Rhinosaur; Rhinosaur Cavalry | 129
+Solid, heavy grazing beasts from the plains of the Three Kings. Raptors leave them alone, because even a sick one hits back hard. Only ancient salamanders may ride them.
+
+% unit salamanders | Lekelidon and Komodon | Lekelidon; Lekelidons; Komodon; Komodons | 129
+The salamanders' living artillery. A lekelidon spits accurate jets of acid. A komodon lives high in the mountain passes and lobs poison over great distances, if you can get it to face the right way.
+
+% unit salamanders | Scorchwings | Scorchwings; Scorchwing | 128
+Scorchwings are bird-like fire elementals that burst from volcanic vents and squabble around the lava pools. Mage-priests can bind them for a while. A few elite ghekkotah hunters have tamed one, with an enchanted saddle and all their fingers still attached, and are called lords of the sky.
+
+% unit salamanders | Fire Drakes | Fire Drakes; Fire Drake | 128
+Thin, bad-tempered descendants of the first dragons that sleep around hot vents. Mage-priests who know the dragon tongue can tempt them to war with fresh meat, or worse. Very few still have wings.
+
+% unit salamanders | Clan Lord and Battle-Captain | Clan Lord; Clan Lords; Battle-Captain; Battle-Captains; Battle Captain | 129
+Clan lords are the supreme commanders, who lead from the front. Their deputies, the battle-captains, are given large parts of the army and trusted to use them as they think best.
+
+% unit salamanders | Mage-Priest | Mage-Priest; Mage-Priests; Mage Priest | 123, 128-129
+Mage-priests advise on government, diplomacy and war, and can speak with the elemental forces deep in the earth. Most are salamanders, but arkosaurs and ghekkotah have been seen in the robes. They tend the fire pits where elementals are born.

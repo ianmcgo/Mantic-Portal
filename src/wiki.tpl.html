@@ -306,7 +306,7 @@ function unitCard(u) {
   return `<a class="card ucard" href="#${u.slug}">${im ? `<img src="${esc(im[0])}" alt="" loading="lazy" onerror="this.remove()">` : ""}<b>${esc(u.title)}</b></a>`;
 }
 function troopsHtml(a) {
-  const us = ARTICLES.filter(u => u.fac === a.slug).sort(byTitle);
+  const us = ARTICLES.filter(u => (u.fac || []).includes(a.slug)).sort(byTitle);
   return us.length ? `<h2>Units and creatures</h2><div class="grid">${us.map(unitCard).join("")}</div>` : "";
 }
 function articleHtml(a) {
@@ -315,7 +315,7 @@ function articleHtml(a) {
   let body = a.text && a.text.trim() ? linkify(prose(a.text), a.slug) : ent ? `<p>${esc(autoIntro(a))}</p>` : `<p class="empty">No lore text yet.</p>`;
   body = body.replace("<p>[[shipcard]]</p>", () => a.card ? arCardHtml(a.card, {fac: a.card.fac, c: a.card.c}) + (a.card.special && a.card.special.length ? `<div class="arc-rules">${arDescList(a.card.special)}</div>` : "") : "");
   const extra = (a.kind === "faction" ? factionSections(a) : ent ? entitySections(a) : gameSections(a)) + (a.slug === "miniatures" ? miniList() : "");
-  const facOf = a.fac && BY_SLUG[a.fac] ? `<p class="kind">Army: <a class="wl" href="#${a.fac}">${esc(BY_SLUG[a.fac].title)}</a></p>` : "";
+  const facOf = a.fac ? `<p class="kind">Army: ${a.fac.map(s => `<a class="wl" href="#${s}">${esc(BY_SLUG[s].title)}</a>`).join(", ")}</p>` : "";
   const troops = troopsHtml(a);
   return `<h1>${esc(a.title)}</h1><div class="kind">${kind}</div>${facOf}${leadImg(a)}${body}${troops}${picturesHtml(a)}${extra}${refsHtml(a)}<p class="credit">${esc(CREDIT)}</p>`;
 }
@@ -407,8 +407,8 @@ function listHtml(k) {
   const [, label] = KINDS.find(x => x[0] === k);
   const items = ARTICLES.filter(a => inKind(a, k)).sort(byTitle);
   if (k === "unit") {
-    const facs = [...new Set(ARTICLES.filter(u => u.fac).map(u => u.fac))].map(s => BY_SLUG[s]).filter(Boolean).sort(byTitle);
-    return `<h1>${esc(label)}</h1><div class="kind">By army</div>${facs.map(f => `<h2><a class="wl" href="#${f.slug}">${esc(f.title)}</a></h2><div class="grid">${ARTICLES.filter(u => u.fac === f.slug).sort(byTitle).map(unitCard).join("")}</div>`).join("")}<p class="credit">${esc(CREDIT)}</p>`;
+    const facs = [...new Set(ARTICLES.flatMap(u => u.fac || []))].map(s => BY_SLUG[s]).filter(Boolean).sort(byTitle);
+    return `<h1>${esc(label)}</h1><div class="kind">By army</div>${facs.map(f => `<h2><a class="wl" href="#${f.slug}">${esc(f.title)}</a></h2><div class="grid">${ARTICLES.filter(u => (u.fac || []).includes(f.slug)).sort(byTitle).map(unitCard).join("")}</div>`).join("")}<p class="credit">${esc(CREDIT)}</p>`;
   }
   return `<h1>${esc(label)}</h1><div class="kind">Encyclopedia</div><div class="grid">${items.map(a => `<a class="card" href="#${a.slug}"><b>${esc(a.title)}</b></a>`).join("")}</div><p class="credit">${esc(CREDIT)}</p>`;
 }
