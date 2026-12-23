@@ -110,7 +110,7 @@ function vgUnitHtml(u, m) {
     ${u.k.map(k => vgP(k, vgRuleText(k))).join("")}
     ${m ? vgOptHtml(u, m) : u.o ? `<p class="hint">Can take: ${esc(u.o.map(o => `${o.n} (${o.p} pts)`).join(", "))}.</p>` : ""}
     ${u.lim ? `<p class="hint">At most ${u.lim} in a Warband.</p>` : ""}${u.star ? `<p class="hint">Named character. A Warband may have only one.</p>` : ""}
-    <div class="kc-acts"><button class="dz-btn small" data-vgcard="${esc(u.id)}${m ? "|" + esc(m.id) : ""}">Card</button>${vgWiki(vgFac(u.f).wiki, vgFac(u.f).n)}</div></article>`;
+    <div class="kc-acts"><button class="dz-btn small" data-vgcard="${esc(u.id)}${m ? "|" + esc(m.id) : ""}">Card</button>${vgWiki(u.w0, u.n)}${vgWiki(vgFac(u.f).wiki, vgFac(u.f).n)}</div></article>`;
 }
 function vgOptHtml(u, m) {
   const l = vgCurList(), gifts = l && l.faction === "varangur";

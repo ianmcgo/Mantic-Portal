@@ -44,6 +44,11 @@ def vg_data():
         if l and l[0] != '#':
             a = l.split('|')
             pics[a[0]] = (a[1], a[2] if len(a) > 2 else '')
+    names, wiki = {}, {f['id']: f['wiki'] for f in fac}
+    for a in json.load(open(os.path.join(BASE, 'pannithor_wiki.json'), encoding='utf-8'))['articles']:
+        if a['kind'] not in ('faction', 'game'):
+            for t in [a['title']] + (a.get('aliases') or []):
+                names.setdefault(t.lower(), a)
     fids = {f['id'] for f in fac}
     missing = set()
     for u in units:
@@ -60,6 +65,9 @@ def vg_data():
         pic = src[2:] if src.startswith('u:') else u['id']
         path = 'images/vanguard/%s.webp' % pic
         u['img'] = path if os.path.exists(os.path.join(ROOT, path)) else ''
+        a = names.get(u['n'].lower())
+        if a and not (a.get('fac') and wiki[u['f']] and wiki[u['f']] not in a['fac']):
+            u['w0'] = a['slug']
         if note:
             u['pn'] = note
     print('vanguard: %d units, %d without a picture; spells without text: %s' % (len(units), sum(not u['img'] for u in units), ', '.join(sorted(missing))))
