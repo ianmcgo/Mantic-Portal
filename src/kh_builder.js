@@ -18,6 +18,7 @@ const KH_ALLY = {
 };
 const KH_VET_FX = {"Bloodlust": {add: "Fury"}, "Disciplined": {add: "Headstrong"}, "Fleet of Foot": {sp: 1}, "Shock Troops": {add: "Brutal"}, "Ambushers": {add: "Pathfinder"}, "Pavises": {add: "Foulkon (2)", sp: -1}, "Weapon Masters": {add: "Elite"}, "Poisoned Weapons": {add: "Vicious"}, "Claymores": {cs: 1}, "Rangers": {add: "Vanguard"}, "Ornate Toughened Armour": {de: 1}, "Schiltrom": {add: "Phalanx"}};
 const khOpenAdd = new Set();
+const khOpenUnits = new WeakSet();
 let khLists = [];
 try { khLists = JSON.parse(store(true, KH_LS) || "[]"); } catch (e) { khLists = []; }
 const khSaveLists = () => store(false, KH_LS, JSON.stringify(khLists));
@@ -263,12 +264,18 @@ function khUnitHtml(l, u, idx) {
   const opts = b.opts.map((o, i) => box("o", i, (u.o || []).includes(i), o.t, o.p)).join("");
   const army = khArmyOptsFor(l, u).map(o => box("a", o.n, (u.a || []).includes(o.n), `${o.n}: ${o.t}`, o.p)).join("");
   const vet = khVetOk(b) ? `<label class="kh-f"><b>Veteran Ability</b> <select class="dz-input" data-khvet="${idx}"><option value="">None</option>${KH.veteran.map(v => { const w = khVetWhy(l, u, v, idx); return w && u.v !== v.n ? "" : `<option value="${esc(v.n)}"${u.v === v.n ? " selected" : ""}>${esc(v.n)} (+${v.p})</option>`; }).join("")}</select></label>${p.vet ? `<p class="dz-note">${esc(p.vet.n)}: ${esc(p.vet.t)}</p>` : ""}` : "";
-  return `<article class="dz-unit kh-unit">${khImg(b)}<header><h4>${esc(b.name)}</h4><span class="dz-pts">${khTags(b)}${esc(p.type)}${b.src !== "m" && b.src !== "t" ? " · " + KH_SRC[b.src] : ""}</span><span class="dz-pts">[${p.pts}]</span><button class="dz-btn small" data-khrm="${idx}">Remove</button></header>
+  return `<article class="dz-unit kh-unit">${khImg(b)}<header><h4>${esc(b.name)}</h4><span class="dz-pts">${khTags(b)}${esc(p.type)}${b.src !== "m" && b.src !== "t" ? " · " + KH_SRC[b.src] : ""}</span><span class="dz-pts">[${p.pts}]</span></header>
     ${size}
     <div class="dz-stats kh-stats">${KH_STATS.map(([k, n]) => `<div><b>${n}</b><span>${esc(p.r[k])}</span></div>`).join("")}</div>
     ${p.sp.length ? `<p><b>Special:</b> ${esc(p.sp.join(", "))}</p>` : ""}
     ${b.note ? `<p class="dz-note">${esc(b.note)}</p>` : ""}
     ${opts || army ? `<div class="kh-opts">${opts}${army}</div>` : ""}${vet}${khExplain(b, p.sp, l)}</article>`;
+}
+const khThumb = b => b.img ? `<img class="thumb" src="${esc(b.img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;thumb none&quot;></span>'">` : `<span class="thumb none"></span>`;
+function khUnitRow(l, u, idx) {
+  const p = khProfile(l, u), b = p.b;
+  const sub = [khSizeName(b, p.r), p.type].concat(khExtras(p), u.a || [], p.vet ? [p.vet.n] : []).filter(Boolean).map(esc).join(" · ");
+  return `<details class="dz-addunit" data-khunit="${idx}"${khOpenUnits.has(u) ? " open" : ""}><summary class="prow">${khThumb(b)}<div class="nm"><b>${esc(b.name)}</b><span class="sub">${sub}</span></div><span class="p">${p.pts}</span><button class="ibtn danger" data-khrm="${idx}" title="Remove" aria-label="Remove ${esc(b.name)}">✕</button></summary><div class="dz-addbody">${khUnitHtml(l, u, idx)}</div></details>`;
 }
 function khAddUnitHtml(l, b) {
   return `<article class="dz-unit kh-unit">${khImg(b)}<header><h4>${esc(b.name)}</h4><span class="dz-pts">${khTags(b)}${esc(b.type)}</span></header>
@@ -282,22 +289,21 @@ function khListPage(l) {
   const pts = khPts(l), lim = khLimitOf(l), st = khStatus(l);
   const groups = KH_GROUPS.map(([g, name, v]) => {
     const rows = l.units.map((u, i) => [u, i]).filter(([u]) => { const b = khB(l, u); return b && khGroupOf(b) === g; });
-    return rows.length ? `<div class="grp dz-grp"><i class="sw" style="background:var(${v})"></i>${name}</div>${rows.map(([u, i]) => khUnitHtml(l, u, i)).join("")}` : "";
+    return rows.length ? `<div class="grp dz-grp"><i class="sw" style="background:var(${v})"></i>${name}</div>${rows.map(([u, i]) => khUnitRow(l, u, i)).join("")}` : "";
   }).join("");
   const empty = tab === "list" && window.innerWidth <= 900 ? `No units yet.<br><br><button class="tbtn primary" data-khgoadd>Add units</button>` : "No units yet. Pick units from the Add Units list on the right.";
   return `<div class="panel"><div class="ph"><h2>Units</h2><span class="cpts">${pts} / ${lim} pts</span></div><div class="dz-body">
     <p class="dz-note">${esc(khFacName(l.faction))} · ${l.units.length} units</p>
     ${st.iss.map(x => `<p class="dz-note dz-over">${esc(x)}.</p>`).join("")}
-    ${l.units.length ? groups : `<p class="dz-note">${empty}</p>`}
+    ${l.units.length ? groups + `<p class="hint dz-pickhint">Tap a unit to show or hide its picture, stats, size and options.</p>` : `<p class="dz-note">${empty}</p>`}
     <div class="dz-actions"><button class="dz-btn danger" data-khdel="${esc(l.id)}">Delete army</button></div></div></div>`;
 }
 function khAddHtml(l) {
   const cat = khCat(l.faction);
   const row = b => {
     const why = khAddBlock(l, b, b.rows[0]);
-    const thumb = b.img ? `<img class="thumb" src="${esc(b.img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;thumb none&quot;></span>'">` : `<span class="thumb none"></span>`;
     const sub = `${b.src === "t" ? "Theme unit · " : ""}${khTags(b)}${b.rows[0].s === "1" ? esc(b.type) : b.rows.map(r => KH.sizes[r.s]).join(", ")}`;
-    return `<details class="dz-addunit" data-khbase="${esc(b.key)}"${khOpenAdd.has(b.key) ? " open" : ""}><summary class="prow${why ? " off" : ""}">${thumb}<div class="nm"><b>${esc(b.name)}</b><span class="sub">${sub}</span><span class="why">${esc(why)}</span></div><span class="p">${b.rows[0].pts}${b.rows.length > 1 ? "+" : ""}</span><button class="add" data-khadd="${esc(b.key)}|${b.rows[0].s}"${why ? ` disabled title="${esc(why)}"` : ` title="Add to army"`} aria-label="Add ${esc(b.name)}">+</button></summary><div class="dz-addbody">${khOpenAdd.has(b.key) ? khAddUnitHtml(l, b) : ""}</div></details>`;
+    return `<details class="dz-addunit" data-khbase="${esc(b.key)}"${khOpenAdd.has(b.key) ? " open" : ""}><summary class="prow${why ? " off" : ""}">${khThumb(b)}<div class="nm"><b>${esc(b.name)}</b><span class="sub">${sub}</span><span class="why">${esc(why)}</span></div><span class="p">${b.rows[0].pts}${b.rows.length > 1 ? "+" : ""}</span><button class="add" data-khadd="${esc(b.key)}|${b.rows[0].s}"${why ? ` disabled title="${esc(why)}"` : ` title="Add to army"`} aria-label="Add ${esc(b.name)}">+</button></summary><div class="dz-addbody">${khOpenAdd.has(b.key) ? khAddUnitHtml(l, b) : ""}</div></details>`;
   };
   const sec = (name, v, bs, note) => bs.length ? `<div class="grp dz-grp"><i class="sw" style="background:var(${v})"></i>${name}</div>${note ? `<p class="dz-note">${esc(note)}</p>` : ""}${bs.map(row).join("")}` : "";
   const main = cat.filter(b => b.src === "t" || b.src === "m");
@@ -307,7 +313,7 @@ function khAddHtml(l) {
     + (hero ? on ? sec(`Allies (${esc(khFacName(al.theme))})`, "--sup", cat.filter(b => b.src === "a"), al.text) : `<p class="hint dz-pickhint">Add ${esc(hero)} to unlock allies: ${esc(al.text[0].toLowerCase() + al.text.slice(1))}.</p>` : "")
     + `<div class="grp dz-grp"><i class="sw" style="background:var(--super)"></i>Mythical units</div><label class="kh-opt"><input type="checkbox" data-khmyth${l.myth ? " checked" : ""}> <span>Use Mythical units (only if your opponent agrees, at most 25% of the points)</span></label>`
     + (l.myth ? cat.filter(b => b.src === "y").map(row).join("") : "")
-    + `<p class="hint dz-pickhint">Tap a unit to see every size. + adds the smallest size; change the size and options on the Units tab.</p>`;
+    + `<p class="hint dz-pickhint">Tap a unit to see every size. + adds the smallest size; to change the size and options, tap the unit on the Units tab.</p>`;
 }
 function khSummaryHtml(l) {
   const c = khCounts(l), st = khStatus(l), lim = khLimitOf(l);
@@ -436,7 +442,7 @@ function khClick(e) {
     l.units.push({u: key, s, o: [], a: [], v: ""}); khTouch(l); toast(`${b.name} added`);
     return;
   }
-  if ((x = hit("data-khrm"))) { if (l) { l.units.splice(+x.dataset.khrm, 1); khTouch(l); } return; }
+  if ((x = hit("data-khrm"))) { e.preventDefault(); if (l) { l.units.splice(+x.dataset.khrm, 1); khTouch(l); } return; }
   if (hit("data-khgoadd")) { tab = "add"; renderKH(); window.scrollTo(0, 0); return; }
   if ((x = hit("data-khdel"))) {
     if (!confirm("Delete this army?")) return;
@@ -484,6 +490,11 @@ document.querySelector("main").addEventListener("change", e => {
 });
 document.querySelector("main").addEventListener("toggle", e => {
   const d = e.target;
+  if (d.matches && d.matches("details[data-khunit]")) {
+    const l = khCurList(), u = l && l.units[+d.dataset.khunit];
+    if (u) khOpenUnits[d.open ? "add" : "delete"](u);
+    return;
+  }
   if (!d.matches || !d.matches(".dz-addunit[data-khbase]")) return;
   if (d.open) {
     khOpenAdd.add(d.dataset.khbase);
