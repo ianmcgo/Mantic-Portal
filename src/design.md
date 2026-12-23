@@ -1178,6 +1178,16 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Guesses: Elite, Blast, Brutal, Ensnare and Stealthy work as in Historical, because the starter rules do not explain them. Shattering is not applied.
 - Checked by simulation: 10 attack set-ups and 6 Nerve cases match the worked-out odds.
 
+### Play AI bones (v1.169)
+- `src/kow_play.js`, prefix `k4p`, state `P4` (match in `P4.g`), storage `ewp_k4_play_v1`, overlay `#k4p` with class `sk kp` so it wears the Historical look. Opened from `#btnSkirm` when the game is `k4`.
+- Borrows drawing and geometry from kh_play.js (`kpUnitSvg`, `kpLabels`, `kpLandImg`, `kpTerrain`, `kpCorners`, `kpFaceOf`). Those that read `KP.g` run inside `k4pBorrow`, which lends them `P4.g` and puts `KP` back. `k4pOpen` empties `#kp` and `k4pClose` empties `#k4p` because both svgs define the same ids.
+- Bases and heights come from `BASES` and `HEIGHTS` in kow_rules.py through `K4.bases` and `K4.heights`. A unit in kow_units.json can override its base with `"base": "50x100"` and its height with the rule `Height (n)`. New units need nothing else to be playable.
+- Built: table edge roll, deployment (more than 12" from the centre line, alternating), first Turn roll, orders Halt, Change Facing, Advance (2 pivots), At the Double (1 pivot), Sidestep and Back (1 pivot), terrain, friends and enemies in the way, Fly, Pathfinder, Individual, War Engine, 6 Rounds and the 4+ roll for Round 7. `k4pTry` checks a move, `k4pStand` a resting place. There is no 1" rule in 4th edition, only no contact with enemies.
+- Not built, listed on screen from `K4P_PLANNED` and `K4P_NOTE`: Charge, Reform, Withdraw, Ranged, Combat, Nerve, spells, artefacts, scenarios, Siege (a disabled choice). Rules an army has that are not in `K4P_USED` are named on the set-up screen. When a phase is added, update those three constants. Terrain heights for LOS: woods and buildings 8, hills 3, fields, rocks, walls and hedges 1. `k4dNerveRes` in kow_dice.js already has the Nerve table.
+- AI: `k4pAIUnit` tries orders in 13 directions and 3 lengths and scores them with `k4pVal` (own charge distance, facing, flanks shown, friends blocked, terrain). Skill uses `SK_DIF`.
+- Guesses: table size by points (500 or less 3x3, 1,000 or less 4x4, more 6x4; the book only names 2,000 points and starter armies), move-pivot-move-pivot is not offered for Advance, Back and Sidestep pivot at the end.
+- Test: set `P4.auto` and `P4.fast`, call `k4pNew` and `k4pEdgeRoll`, then step with `k4pPump(n)`.
+
 ## Kings of War: Champions (v1.164 on)
 - Game id "kc", prefix kc, title word "Company Builder". Saved lists: ewp_kc_lists_v1 / ewp_kc_current_v1. No dice roller: the cards do not say how hits, damage and Nerve are rolled. Set `dice` in GAMES and add one when Ian uploads the rules.
 - Sources: Ian's unit card PDFs v1.1 (MGKWA114 The Bloody Cardinal, MGKWB114 Sallustis). "No points, no list building, fixed box" comes from Mantic's articles "What Is Kings of War: Champions?" and "Get Started Now!". Rule texts are short rewrites, every number kept; the Card button shows the printed wording.
