@@ -60,7 +60,7 @@ The unit picker runs each unit through the same rules *before* you add it: units
 
 ## Rules links
 
-Since v1.159 (Ian, 23 Dec 2026: "not needed") neither the page footer nor the printout footer has these links. The footer credit (`#footCredit`) is written by renderGame from `GAMES[game].name`, `owner` (default Mantic Games; Halo adds Microsoft) and `source`. The wikis never had them.
+Since v1.160 (Ian, 23 Dec 2026: "not needed") neither the page footer nor the printout footer has these links. The footer credit (`#footCredit`) is written by renderGame from `GAMES[game].name`, `owner` (default Mantic Games; Halo adds Microsoft) and `source`. The wikis never had them.
 
 The Epic Warpath Summary panel's **Rules** section and the Rules reader's Contents still link to:
 - **Rulebook PDF**: the rulebook PDF hosted on Mantic's own site (`manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf`), opened directly.
@@ -110,7 +110,7 @@ The fourth dice menu button, **Scenario**, follows the Battle Scenario steps in 
 
 ## Dice roller
 
-Armada has its own roller (Shoot, Critical, Wind, Skill Test, Boarding, Collision, Repair, Magic, Scenario, Dice) since v1.131: see src/design.md "v1.131 Armada dice roller". Deadzone has its own too. The rest of this section is the Epic Warpath roller.
+Armada has its own roller (Shoot, Critical, Wind, Skill Test, Boarding, Collision, Repair, Magic, Scenario, Dice) since v1.131: see src/design.md "v1.131 Armada dice roller". Deadzone has its own too. Halo: Flashpoint has its own since v1.159: see src/design.md "v1.159 Halo dice roller". The rest of this section is the Epic Warpath roller.
 
 Since v1.157 Epic Warpath opens on ten tiles: Shoot, Assault, Scatter, Nerve, Command, Initiative, Set-up, Scenario, Other Rolls and D8. See src/design.md "Epic Warpath dice roller (v1.157)". The D8, Command and Scenario screens and the 3D view below are shared, and Firefight and Halo still use the old four-button menu.
 
