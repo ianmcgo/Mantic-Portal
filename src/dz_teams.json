@@ -7919,7 +7919,7 @@
    },
    {
     "name": "Recon Drone",
-    "type": "Living Legend",
+    "type": "Troop",
     "stats": {
      "SP": "2/3",
      "RA": "5+",

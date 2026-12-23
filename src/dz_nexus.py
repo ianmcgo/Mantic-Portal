@@ -16,7 +16,7 @@ ADD = {
              'Rope-a-dope: spend an Army Special when an enemy enters a cube with one of your models that has not activated. That model moves one cube, needs no test to leave, and still counts as not activated. '
              'Recon Drone: add one Recon Drone to your deployment zone for free. ' + NOTE,
              3, 30, [('TAG Rifle', 'R6', '-', 'Tag, Holo Sight')]),
-        unit('Recon Drone', 'Living Legend', ['2/3', '5+', '6+', '4+', '-', '2', '1', '25mm'], 'Scout, Beast, Construct',
+        unit('Recon Drone', 'Troop', ['2/3', '5+', '6+', '4+', '-', '2', '1', '25mm'], 'Scout, Beast, Construct',
              'Costs nothing, and may only be taken with Recon Unit N32-19. Non-Lethal: the weapon does no damage, but its other effects still work. ' + NOTE,
              0, 0, [('Electro Shock', 'CC', '-', 'Knockback'), ('Rangefinder', 'R10', '-', 'Tag, Non-Lethal')]),
     ],
