@@ -7,7 +7,10 @@
   "Regeneration (n)": "Each time this unit receives a Movement order, Halt included, first roll one die for each point of damage on it. Every roll of n recovers one point of damage.",
   "Pathfinder": "This unit can move At The Double through Difficult Terrain as if it were Open Terrain. It is not Hindered when its Charge goes through, or ends over, Difficult Terrain.",
   "Elite": "When this unit rolls to hit with Melee attacks, it must re-roll every natural, unmodified 1.",
-  "Dead Eye": "When this unit rolls to damage with a Ranged attack, it must re-roll every natural, unmodified 1."
+  "Dead Eye": "When this unit rolls to damage with a Ranged attack, it must re-roll every natural, unmodified 1.",
+  "Fired up!": "When this unit rolls to hit with a Ranged attack, it may re-roll one die for each friendly unit within 6\" of it.",
+  "Jungle Fighters": "While this unit's base touches a terrain piece, it must re-roll every natural, unmodified 1 when it rolls to hit with Melee attacks.",
+  "Slow Burn": "Add the number of the current Round to this unit's Ne."
  },
  "companies": [
   {
@@ -307,10 +310,110 @@
    "faction": "Salamanders",
    "color": "#f0a040",
    "wiki": "z-akke",
-   "cards": "",
-   "pic": "images/pannithor/z-akke.webp",
-   "units": [],
-   "orders": []
+   "cards": "Company Box unit cards",
+   "units": [
+    {
+     "id": "z-akke",
+     "name": "Z'akke",
+     "type": "Champion",
+     "base": "40 x 40",
+     "sp": 5,
+     "me": "4+",
+     "sh": "4+",
+     "de": "5+",
+     "us": 1,
+     "att": "D3+4",
+     "ne": "14+",
+     "rules": [
+      "Fired up!",
+      "Inspiring"
+     ],
+     "lore": "A mage-priest of the Lava Tail clan who won Basilean help to cure a disease in his clan. Gentle by nature, he turns to furious violence to defend the good and the needy.",
+     "champ": {
+      "n": "Flame on!",
+      "t": "In the Champion Phase this unit can place a Fire token on another Friendly unit. In the Combat Phase, before it rolls to hit with a Melee attack, a unit can remove any number of its Fire tokens for +1 Att each, to a maximum of +3."
+     },
+     "ranged": [
+      {
+       "n": "Fireball",
+       "r": "12\"",
+       "k": [
+        "Piercing (1)"
+       ]
+      }
+     ],
+     "wiki": "z-akke",
+     "pic": "images/pannithor/z-akke.webp"
+    },
+    {
+     "id": "jandrixs-scouts",
+     "name": "Jandrix's Scouts",
+     "type": "Core",
+     "base": "100 x 40",
+     "sp": 5,
+     "me": "4+",
+     "sh": "-",
+     "de": "4+",
+     "us": 1,
+     "att": 10,
+     "ne": "13+",
+     "rules": [
+      "Jungle Fighters",
+      "Pathfinder"
+     ],
+     "lore": "Ghekkotah hunters and musicians who live apart from the great temple-cities. Small, but aggressive and deadly as a team."
+    },
+    {
+     "id": "valths-lancers",
+     "name": "Val'th's Lancers",
+     "type": "Support",
+     "base": "125 x 50",
+     "sp": 6,
+     "me": "4+",
+     "sh": "-",
+     "de": "5+",
+     "us": 2,
+     "att": 10,
+     "ne": "14+",
+     "rules": [
+      "Jungle Fighters",
+      "Crushing Strength (1)"
+     ],
+     "lore": "Gold Crest clan veterans of wars against Ahmunites and orcs, as lethal as the Kaisenor raptors they ride."
+    },
+    {
+     "id": "haelthorn-salamanders",
+     "name": "Haelthorn Salamanders",
+     "type": "Core",
+     "base": "125 x 50",
+     "sp": 4,
+     "me": "3+",
+     "sh": "-",
+     "de": "5+",
+     "us": 1,
+     "att": 8,
+     "ne": "11+",
+     "rules": [
+      "Jungle Fighters",
+      "Slow Burn"
+     ],
+     "lore": "Volunteers frozen in stasis at Haelthorn to face future threats. Their skin is smoother, and they lack the inner fire of today's salamanders."
+    }
+   ],
+   "orders": [
+    {
+     "n": "Ancient Rage",
+     "t": "When this unit rolls to damage with a Melee attack, it must re-roll every natural, unmodified 1."
+    },
+    {
+     "n": "Feed the Fire",
+     "t": "After this order is revealed, this unit can at once remove a Fire token to recover D3 points of damage."
+    },
+    {
+     "n": "Tip the Scales",
+     "t": "If this unit suffers a Rout result, the opponent must re-roll that Nerve test. The second result stands."
+    }
+   ]
   },
   {
    "id": "xorxoi-prowlmaster",
