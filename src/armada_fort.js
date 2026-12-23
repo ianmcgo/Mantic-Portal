@@ -40,6 +40,7 @@ function apFtBank(u) {
   const g = AP.g, Zs = apZones(g), C = [];
   for (let x = 3; x <= AP_W - 3; x += 1.5) for (let y = 3; y <= AP_H - 3; y += 1.5) for (const a of [0, 90]) {
     const f = ["s", x, y, a], P = apTerPoly(f);
+    if (apSA(g) && apSA(g).bad && apSA(g).bad(P, Zs.flat())) continue;
     if (apOffTable(P) || g.ter.some(t => apPolyD(P, t.poly) < 4) || Zs.some(zs => zs.some(z => apOverlap(P, z)))) continue;
     if (g.units.some(v => v.x != null && !v.dead && apPolyD(P, apCorners(v)) < (apFt(v) ? v.side === u.side ? 3 : 10 : 4))) continue;
     if ((g.fl || []).some(c => Math.hypot(c.x - x, c.y - y) < 3.5)) continue;
