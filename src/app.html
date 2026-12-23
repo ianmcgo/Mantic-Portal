@@ -389,7 +389,7 @@ body.noscroll{overflow:hidden}
 .rbody th{background:var(--panel2)}
 .rbody tr td:first-child{white-space:nowrap;font-weight:600}
 .rbody ul,.rbody ol{padding-left:22px}
-.rpager{display:flex;justify-content:space-between;gap:10px;margin-top:30px!important}
+.rpager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px!important}
 .rtoc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:14px}
 .rtc{display:grid;grid-template-columns:auto 1fr;gap:0 10px;text-align:left;border:1px solid var(--line2);background:var(--panel2);border-radius:10px;padding:12px}
 .rtc span{grid-row:span 2;font-family:var(--head);font-size:24px;color:var(--fac);font-weight:700}
@@ -602,6 +602,7 @@ __KH_CSS__
 __K4_CSS__
 __KC_CSS__
 __VG_CSS__
+__DB_CSS__
 __SS_CSS__
 __AW_CSS__
 .hf-pics{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 8px}.hf-pics figure{margin:0;width:118px;text-align:center}.hf-pics img{width:100%;height:150px;object-fit:contain;background:#000;border-radius:6px;display:block}.hf-pics figcaption{font-size:12px;color:var(--dim);margin-top:3px}.hf-unit .uimg img{max-height:200px}.hf-lo{display:flex;align-items:center;gap:8px;margin:6px 0}.hf-lo select{flex:1;min-width:0}
@@ -681,6 +682,7 @@ __SKIRMISH_CSS__
 __ARMADA_PLAY_CSS__
 __KH_PLAY_CSS__
 __HF_PLAY_CSS__
+__DZ_PLAY_CSS__
 __VG_PLAY_CSS__
 __AW_PLAY_CSS__
 __HF_MAP_CSS__
@@ -704,6 +706,7 @@ __HF_DICE_CSS__
       <option value="k4">Kings of War</option>
       <option value="kc">Kings of War: Champions</option>
       <option value="vg">Kings of War: Vanguard</option>
+      <option value="db">DreadBall</option>
       <option value="kh">Kings of War: Historical</option>
       <option value="aw">The Walking Dead: All Out War</option>
     </select>
@@ -790,10 +793,12 @@ const GAMES = {
   ss: {name: "Star Saga", ver: "v1.0", verNote: "1st edition core rulebook (2017). The Mission Book and the full card decks are not in the app yet.", ready: false, rules: true, ss: true, kind: "Crew Builder"},
   k4: {name: "Kings of War", ver: "v4.0", verNote: "4th edition mini rulebook, with FAQ and Errata v1.2 (December 2026).", ready: false, rules: true, k4: true, wiki: ["pannithor.html", "Pannithor"]},
   kc: {name: "Kings of War: Champions", ver: "", verNote: "unknown. The Champions rulebook is not in the app yet. The Sallustis and Bloody Cardinal unit cards are v1.1.", ready: false, rules: true, kc: true, dice: false, wiki: ["pannithor.html", "Pannithor"], kind: "Company Builder"},
+  db: {name: "DreadBall", ver: "v2.0", verNote: "Second Edition, free rulebook, with the Update of September 2021.", ready: false, rules: true, db: true, dice: false, wiki: ["wiki.html", "Warpath Wiki"], kind: "Team Builder"},
   vg: {name: "Kings of War: Vanguard", ver: "v1.5", verNote: "Free Rules 1.5, with FAQ v1.3. The full rulebook is not in the app yet.", ready: false, rules: true, vg: true, wiki: ["pannithor.html", "Pannithor"], kind: "Warband Builder"},
   kh: {name: "Kings of War: Historical", ver: "v2.0", verNote: "2016 book, made for the 2nd edition of Kings of War.", ready: false, rules: true, wiki: false, kh: true},
   aw: {name: "The Walking Dead: All Out War", ver: "", verNote: "unknown. The rules come from the Quick Start Guide of the 2016 starter set (1st edition), which prints no version number. The full rulebook is not in the app yet.", owner: "Mantic Games and Robert Kirkman, LLC", ready: false, rules: true, wiki: false, aw: true, kind: "Group Builder"}
 };
+if (location.hash === "#dreadball") { store(false, "ewp.game", "db"); history.replaceState(null, "", location.pathname + location.search); }
 if (location.hash === "#vanguard") { store(false, "ewp.game", "vg"); history.replaceState(null, "", location.pathname + location.search); }
 if (location.hash === "#starsaga") { store(false, "ewp.game", "ss"); history.replaceState(null, "", location.pathname + location.search); }
 const verTag = id => GAMES[id].ver || "(version unknown)";
@@ -811,8 +816,8 @@ function renderGame() {
   $("#wikiLink").style.display = g.wiki === false ? "none" : "";
   $("#gameSel").value = game;
   $("#footCredit").textContent = `Unofficial fan tool. ${g.name} and all related content © ${g.owner || "Mantic Games"}.${g.source ? " " + g.source : ""}`;
-  $("#btnSkirm").style.display = ["ew", "ar", "kh", "k4", "hf", "vg"].includes(game) ? "" : "none";
-  $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf && !g.kh && !g.k4 && !g.kc && !g.vg && !g.ss && !g.aw);
+  $("#btnSkirm").style.display = ["ew", "ar", "kh", "k4", "hf", "vg", "dz"].includes(game) ? "" : "none";
+  $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf && !g.kh && !g.k4 && !g.kc && !g.vg && !g.db && !g.ss && !g.aw);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
   $("#app").classList.toggle("nodice", g.dice === false);
   $("#app").classList.toggle("norules", !g.rules);
@@ -1200,6 +1205,7 @@ document.querySelector("main").addEventListener("click", e => {
   if (game === "k4") return k4Click(e);
   if (game === "kc") return kcClick(e);
   if (game === "vg") return vgClick(e);
+  if (game === "db") return dbClick(e);
   if (game === "ss") return ssClick(e);
   if (game === "aw") return awClick(e);
   const hit = k => e.target.closest(`[${k}]`);
@@ -1873,6 +1879,7 @@ __KH_JS__
 __K4_JS__
 __KC_JS__
 __VG_JS__
+__DB_JS__
 __SS_JS__
 __AW_JS__
 
@@ -2527,6 +2534,7 @@ function render() {
   if (GAMES[game].k4) { renderK4(); return; }
   if (GAMES[game].kc) { renderKC(); return; }
   if (GAMES[game].vg) { renderVG(); return; }
+  if (GAMES[game].db) { renderDB(); return; }
   if (GAMES[game].ss) { renderSS(); return; }
   if (GAMES[game].aw) { renderAW(); return; }
   if (GAMES[game].teams) { renderTeams(); return; }
@@ -3377,20 +3385,21 @@ $("#listName").addEventListener("input", e => {
   if (game === "hf") { const l = hfCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); hfSaveLists(); } return; }
   if (game === "k4") { const l = k4CurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); k4SaveLists(); } return; }
   if (game === "kc") { const l = kcCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); kcSaveLists(); } return; }
+  if (game === "db") { const l = dbCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); dbSaveLists(); } return; }
   if (game === "ss") { const l = ssCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); ssSaveLists(); } return; }
   if (game === "vg") { const l = vgCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); vgSaveLists(); } return; }
   if (game === "aw") { const l = awCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); awSaveLists(); } return; }
   if (game === "kh") { const l = khCurList(); if (l) { l.name = e.target.value; l.updated = Date.now(); khSaveLists(); } return; }
   cur.name = e.target.value; save();
 });
-$("#btnLists").onclick = () => game === "dz" ? dzOpenLists() : game === "ff" ? ffOpenLists() : game === "ar" ? arOpenLists() : game === "hf" ? hfOpenLists() : game === "kh" ? khOpenLists() : game === "k4" ? k4OpenLists() : game === "kc" ? kcOpenLists() : game === "vg" ? vgOpenLists() : game === "ss" ? ssOpenLists() : game === "aw" ? awOpenLists() : openLists();
-$("#btnExport").onclick = () => game === "dz" ? dzHeaderExport() : game === "ff" ? ffHeaderExport() : game === "ar" ? arHeaderExport() : game === "hf" ? hfHeaderExport() : game === "kh" ? khHeaderExport() : game === "k4" ? k4HeaderExport() : game === "kc" ? kcHeaderExport() : game === "vg" ? vgHeaderExport() : game === "ss" ? ssHeaderExport() : game === "aw" ? awHeaderExport() : openExport();
-$("#btnShare").onclick = () => game === "dz" ? dzHeaderShare() : game === "ff" ? ffHeaderShare() : game === "ar" ? arHeaderShare() : game === "hf" ? hfHeaderShare() : game === "kh" ? khHeaderShare() : game === "k4" ? k4HeaderShare() : game === "kc" ? kcHeaderShare() : game === "vg" ? vgHeaderShare() : game === "ss" ? ssHeaderShare() : game === "aw" ? awHeaderShare() : openShare();
-$("#btnPrint").onclick = () => game === "dz" ? dzHeaderPrint() : game === "ff" ? ffHeaderPrint() : game === "ar" ? arHeaderPrint() : game === "hf" ? hfHeaderPrint() : game === "kh" ? khHeaderPrint() : game === "k4" ? k4HeaderPrint() : game === "kc" ? kcHeaderPrint() : game === "vg" ? vgHeaderPrint() : game === "ss" ? ssHeaderPrint() : game === "aw" ? awHeaderPrint() : openPrintDialog();
+$("#btnLists").onclick = () => game === "db" ? dbOpenLists() : game === "dz" ? dzOpenLists() : game === "ff" ? ffOpenLists() : game === "ar" ? arOpenLists() : game === "hf" ? hfOpenLists() : game === "kh" ? khOpenLists() : game === "k4" ? k4OpenLists() : game === "kc" ? kcOpenLists() : game === "vg" ? vgOpenLists() : game === "ss" ? ssOpenLists() : game === "aw" ? awOpenLists() : openLists();
+$("#btnExport").onclick = () => game === "db" ? dbHeaderExport() : game === "dz" ? dzHeaderExport() : game === "ff" ? ffHeaderExport() : game === "ar" ? arHeaderExport() : game === "hf" ? hfHeaderExport() : game === "kh" ? khHeaderExport() : game === "k4" ? k4HeaderExport() : game === "kc" ? kcHeaderExport() : game === "vg" ? vgHeaderExport() : game === "ss" ? ssHeaderExport() : game === "aw" ? awHeaderExport() : openExport();
+$("#btnShare").onclick = () => game === "db" ? dbHeaderShare() : game === "dz" ? dzHeaderShare() : game === "ff" ? ffHeaderShare() : game === "ar" ? arHeaderShare() : game === "hf" ? hfHeaderShare() : game === "kh" ? khHeaderShare() : game === "k4" ? k4HeaderShare() : game === "kc" ? kcHeaderShare() : game === "vg" ? vgHeaderShare() : game === "ss" ? ssHeaderShare() : game === "aw" ? awHeaderShare() : openShare();
+$("#btnPrint").onclick = () => game === "db" ? dbHeaderPrint() : game === "dz" ? dzHeaderPrint() : game === "ff" ? ffHeaderPrint() : game === "ar" ? arHeaderPrint() : game === "hf" ? hfHeaderPrint() : game === "kh" ? khHeaderPrint() : game === "k4" ? k4HeaderPrint() : game === "kc" ? kcHeaderPrint() : game === "vg" ? vgHeaderPrint() : game === "ss" ? ssHeaderPrint() : game === "aw" ? awHeaderPrint() : openPrintDialog();
 document.querySelectorAll("#tabs button[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); window.scrollTo(0, 0); });
 document.querySelector("#tabs [data-dice]").onclick = () => openDice();
 $("#btnDice").onclick = () => openDice();
-$("#gameSel").onchange = e => { game = e.target.value; if (!GAMES[game].ready) document.querySelectorAll(".overlay").forEach(o => o.remove()); store(false, "ewp.game", game); if (game === "dz") dzNav = dzResumeNav(); if (game === "ff") ffNav = ffResumeNav(); if (game === "ar") arNav = arResumeNav(); if (game === "hf") hfNav = hfResumeNav(); if (game === "kh") khNav = khResumeNav(); if (game === "k4") k4Nav = k4ResumeNav(); if (game === "kc") kcNav = kcResumeNav(); if (game === "vg") vgNav = vgResumeNav(); if (game === "ss") ssNav = ssResumeNav(); if (game === "aw") awNav = awResumeNav(); render(); window.scrollTo(0, 0); };
+$("#gameSel").onchange = e => { game = e.target.value; if (!GAMES[game].ready) document.querySelectorAll(".overlay").forEach(o => o.remove()); store(false, "ewp.game", game); if (game === "db") dbNav = dbResumeNav(); if (game === "dz") dzNav = dzResumeNav(); if (game === "ff") ffNav = ffResumeNav(); if (game === "ar") arNav = arResumeNav(); if (game === "hf") hfNav = hfResumeNav(); if (game === "kh") khNav = khResumeNav(); if (game === "k4") k4Nav = k4ResumeNav(); if (game === "kc") kcNav = kcResumeNav(); if (game === "vg") vgNav = vgResumeNav(); if (game === "ss") ssNav = ssResumeNav(); if (game === "aw") awNav = awResumeNav(); render(); window.scrollTo(0, 0); };
 $("#closeDice").onclick = () => $("#drawer").classList.remove("open");
 
 
@@ -4694,6 +4703,7 @@ const RULESETS = {
   hf: {rules: __HFRULES__, ext: false, ref: false, intro: "Halo: Flashpoint 2024 rulebook (first edition), rewritten in short form with page references. Every number and table is kept. Mantic's 1.5 update (September 2026) is not included. The last three chapters cover tournament play and map making, from Mantic's Organised Play Season 1 kit and Map Generator guide."},
   k4: {rules: __K4RULES__, ext: false, ref: false, intro: "Kings of War 4th edition starter rules, rewritten in short form with page references and the pictures of the mini rulebook. FAQ and Errata v1.2 (December 2026) is worked in, and the Siege Rules (Beta) have their own chapter."},
   kc: {rules: __KCRULES__, ext: false, ref: false, intro: "The full rules are coming. For now this holds what the unit cards explain, in short form."},
+  db: {rules: __DBRULES__, ext: false, ref: false, intro: "A short guide to the free DreadBall Second Edition rulebook in new words, with page references and the Update of September 2021 worked in. The league rules, most event cards and the full card list are not in the free documents."},
   ss: {rules: __SSRULES__, ext: false, ref: false, intro: "Star Saga core rulebook (2017), rewritten in short form with page references and the pictures and diagrams of the book. Every number and table is kept. The Mission Book is not in the app yet, so only Mission A, which the rulebook teaches with, is here."},
   vg: {rules: __VGRULES__, ext: false, ref: false, intro: "Vanguard Free Rules 1.5, rewritten in short form with page references and pictures, with every ruling of FAQ v1.3 worked in. Campaigns, equipment, the other scenarios and the advanced spells come with the full rulebook."},
   aw: {rules: __AWRULES__, ext: false, ref: false, intro: "The Quick Start Guide of the 2016 starter set, rewritten in short form with page references, its pictures and every card that can be read in it. The guide prints no version number. The full rulebook is not in the app yet."},
@@ -4816,6 +4826,7 @@ __EW_DICE_JS__
 __KH_PLAY_JS__
 __K4_PLAY_JS__
 __HF_PLAY_JS__
+__DZ_PLAY_JS__
 __HF_MAP_JS__
 __HF_DICE_JS__
 __VG_DICE_JS__
@@ -4823,7 +4834,7 @@ __SS_DICE_JS__
 __VG_PLAY_JS__
 __AW_DICE_JS__
 __AW_PLAY_JS__
-$("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "k4" ? k4pOpen() : game === "hf" ? fpOpen() : game === "vg" ? vpOpen() : game === "aw" ? awpOpen() : skOpen();
+$("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "k4" ? k4pOpen() : game === "hf" ? fpOpen() : game === "vg" ? vpOpen() : game === "aw" ? awpOpen() : game === "dz" ? zpOpen() : skOpen();
 
 load();
 if (cur) render(); else { cur = newList("asterians"); render(); start(); }

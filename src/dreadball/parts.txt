@@ -1,0 +1,81 @@
+# kryptics|Mutations|5|45455|30
+R|g|Guard|60|Ar
+R|j|Jack|0|
+R|s|Striker|15|
+N|Every Player needs at least one mutation, and may take only one for each body part, except Internal, which may take two. No two Players in the team may be alike. A new team needs at least two of each role and may have at most 4 Guards, 6 Jacks and 4 Strikers.
+S|head|Head|1
+O|asterian|Asterian|Sk|40
+O|grogan|Grogan|Illegal|25
+O|judwan|Judwan|Feint|45
+O|nameless|Nameless|Toxic|15
+O|zzor|Z'zor|Alert|20
+S|arms|Arms|1
+O|judwan|Judwan|Reach|30
+O|nameless|Nameless|Gotcha|25
+O|teraton|Teraton|S|35
+O|zzor|Z'zor|A Safe Pair of Hands|15|js
+O|zzork|Z'zor Keeper|Keeper|20|g
+S|torso|Torso and legs|1
+O|skin|Toughened Skin|Ar|30
+O|yndij|Yndij|Mv|20
+S|extra|Additional|1
+O|wings|Kraaw Wings|Jump|25
+O|sphyr|Sphyr Tail|Strong Tail|15
+O|veer|Veer-myn Tail|A|25
+S|internal|Internal|2
+O|meta|Accelerated Metabolism|Sp|20
+O|focus|Augmented Focus|Sk|40
+O|chem|Chemical Conditioning|Linked|25
+O|muscle|Enhanced Muscle Density|Grizzled|20
+O|reflex|Enhanced Reflexes|A|25
+O|bone|Skeletal Reinforcement|Can't Feel a Thing|20
+O|regen|Regenerative Ability|Quick Recovery|25
+E|g|kryptics-g1|head:grogan arms:teraton torso:yndij
+E|g|kryptics-g2|head:nameless arms:nameless
+E|j|kryptics-j1|head:zzor arms:zzor
+E|j|kryptics-j2|extra:sphyr internal:reflex
+E|s|kryptics-s1|head:judwan arms:judwan
+E|s|kryptics-s2|head:asterian extra:veer
+
+# brutes|Components|4|55555|0
+R|g|Guard|40|Ar
+R|j|Jack|5|
+R|s|Striker|25|
+N|Every Player needs one set of legs, one body, one head and exactly two arms. Jacks and Strikers need at least one arm marked with a star. Take as many upgrades as you like. No stat may be better than 3+.
+S|legs|Legs|1!
+O|quadwheels|Quad Wheels|Mv;Steady|40
+O|mono|Mono Wheel|Mv;Sp|30
+O|quadlegs|Quad Legs|A;Stubborn|40
+O|birdlegs|Bird Legs|Mv;Mv;A|55
+O|armoured|Armoured Legs|Ar|25
+S|body|Body|1!
+O|bodya|Body A|S|35
+O|bodyb|Body B|Sp|20
+O|bodyc|Body C||5
+O|bodyd|Body D|S;Can't Feel a Thing|50
+S|head|Head|1!
+O|crane|Cranehead|Reach|30
+O|quadeye|Quadeye|Sk;Sp|55
+O|radar|Radar|Sk;A;Fragile|50
+O|slim|Slim|Sk|40
+O|tank|Tank||5
+S|arms|Arms|2!
+O|wrecking|Wrecking Ball|S|35
+O|aircannon|Air Cannon|Shove|20
+O|grab|Grab|Gotcha|25
+O|hammer|Hammer|Pile-Driver|25
+O|ram|Ram|Ram|25
+O|hand|Hand or Claw*||5
+O|launcher|Launcher*|Sk|40
+O|glove|Glove*|A Safe Pair of Hands|15
+S|up|Upgrades|4
+O|damage|Damage Control|Quick Recovery|25
+O|tactics|Tactics Upgrade|Extended Interference|20
+O|aware|Situational Awareness|Alert|20
+O|motion|Motion Focus|Boost|15
+E|g|brutes-g1|legs:birdlegs body:bodyb head:tank arms:wrecking arms:grab
+E|g|brutes-g2|legs:armoured body:bodyc head:radar arms:ram arms:hammer
+E|j|brutes-j1|legs:mono body:bodyd head:slim arms:hammer arms:hand
+E|j|brutes-j2|legs:quadwheels body:bodya head:crane arms:aircannon arms:launcher
+E|s|brutes-s1|legs:quadlegs body:bodyd head:quadeye arms:glove arms:hand
+E|s|brutes-s2|legs:birdlegs body:bodyb head:tank arms:glove arms:hand

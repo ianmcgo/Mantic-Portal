@@ -494,6 +494,11 @@
    "images/wiki/np-simmonds-lab.webp",
    "Dr Gayle Simmonds at work in a laboratory",
    "Deadzone: Nexus Psi (Mantic Games, 2016), p. 8"
+  ],
+  [
+   "images/starsaga/rules/bosses.webp",
+   "The masters of the base on Eiras",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  ],
  "mercs": [
@@ -825,6 +830,16 @@
    "images/wiki/dz2-mutant-sketch.webp",
    "Sketch of a Plague creature",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 108"
+  ],
+  [
+   "images/starsaga/beast.webp",
+   "The Aberration in Star Saga",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/plague-photo.webp",
+   "The Aberration beside a Plague Victim",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  ],
  "accuser-interceptor": [
@@ -997,6 +1012,16 @@
   [
    "images/units/wrath.webp",
    "Wrath"
+  ],
+  [
+   "images/starsaga/wrath.webp",
+   "Wrath in Star Saga",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/wrath-art.webp",
+   "Wrath's card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  ],
  "orcs": [
@@ -1187,12 +1212,27 @@
   [
    "images/ff/ff-marines.webp",
    "Marines"
+  ],
+  [
+   "images/starsaga/marine.webp",
+   "A Corporation Marine in Star Saga",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  ],
  "rangers": [
   [
    "images/ff/ff-rangers.webp",
    "Rangers"
+  ],
+  [
+   "images/starsaga/ranger.webp",
+   "A Corporation Ranger in Star Saga",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/ranger-art.webp",
+   "Ranger card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  ],
  "enforcer-pathfinders": [
@@ -1522,6 +1562,21 @@
    "images/wiki/np-zombie-pack.webp",
    "Zombies pour out of a ruin",
    "Deadzone: Nexus Psi (Mantic Games, 2016), p. 25"
+  ],
+  [
+   "images/starsaga/victim.webp",
+   "A Plague Victim in Star Saga",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/victim-art.webp",
+   "Plague Victim card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/plague-face.webp",
+   "A Plague Victim",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  ],
  "plague-hounds": [
@@ -1947,6 +2002,26 @@
    "images/wiki/star-saga.webp",
    "Star Saga cover",
    "Mantic Games website (manticgames.com), picture Star-Saga-Cover.png"
+  ],
+  [
+   "images/starsaga/rules/crew.webp",
+   "The six mercenaries of the core game",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/cover.webp",
+   "Star Saga rulebook cover",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/mercs-photo.webp",
+   "The team in the Mazon base",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/bosses.webp",
+   "An Aberration, Commander Graves, X-02-A, Dr Koyner and Monarch",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  ],
  "matsudan": [
@@ -2412,6 +2487,16 @@
    "images/wiki/dr-koyner.webp",
    "Dr. Koyner",
    "Mantic Games website (manticgames.com), picture dz-Dr-Koyner.webp"
+  ],
+  [
+   "images/starsaga/koyner.webp",
+   "Dr Lukas Koyner in Star Saga",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/koyner-art.webp",
+   "Koyner's card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  ],
  "ingulf-krestursson": [
@@ -2454,6 +2539,16 @@
    "images/wiki/commander-graves.webp",
    "Commander Graves",
    "Mantic Games website (manticgames.com), picture dz-Guard-Commanrer-Graves.jpg"
+  ],
+  [
+   "images/starsaga/graves.webp",
+   "Guard Commander Graves in Star Saga",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/graves-art.webp",
+   "Graves's card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  ],
  "forge-star": [
@@ -2568,6 +2663,16 @@
    "images/wiki/eiras.webp",
    "The Eiras Contract",
    "Mantic Games website (manticgames.com), picture SG-The-Eiras-Contract-bundle.jpg"
+  ],
+  [
+   "images/starsaga/rules/vidcap.webp",
+   "Security footage from Eiras",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/scenery.webp",
+   "Inside the base",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  ],
  "blackstar-station": [
@@ -2796,6 +2901,182 @@
    "images/wiki/dz2-gun-sketch.webp",
    "Sketch of a rifle",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 103"
+  ]
+ ],
+ "the-eiras-contract": [
+  [
+   "images/starsaga/rules/vidcap.webp",
+   "The team caught on a security camera",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/crew-dark.webp",
+   "Alyse and Ogan in the lower levels",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/mercs-photo.webp",
+   "The mercenaries inside the complex",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "delta-complex": [
+  [
+   "images/starsaga/rules/scenery.webp",
+   "A terminal and a door in the base",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/explosives.webp",
+   "Demolition charges",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/terminal.webp",
+   "A terminal",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "vector-p": [
+  [
+   "images/starsaga/rules/plague-photo.webp",
+   "An escaped test subject",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "captain-erika-dulinsky": [
+  [
+   "images/starsaga/dulinsky.webp",
+   "Captain Erika Dulinsky",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/dulinsky-art.webp",
+   "Dulinsky's card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/dark.webp",
+   "Dulinsky with a torch in the dark",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "francesco-the-devil-selvaggio": [
+  [
+   "images/starsaga/devil.webp",
+   "Francesco 'The Devil' Selvaggio",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/devil-art.webp",
+   "Selvaggio's card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/devil-photo.webp",
+   "The Devil with the team",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "curby": [
+  [
+   "images/starsaga/curby.webp",
+   "C.U.R. BO7153 'Curby'",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/curby-art.webp",
+   "Curby's card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "alyse": [
+  [
+   "images/starsaga/alyse.webp",
+   "Alyse",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/alyse-art.webp",
+   "Alyse's card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/alyse-face.webp",
+   "Alyse",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "kayowa": [
+  [
+   "images/starsaga/alyse.webp",
+   "Alyse, a Kayowan",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/alyse-face.webp",
+   "A Kayowan face",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "ogan-helkkare": [
+  [
+   "images/starsaga/ogan.webp",
+   "Ogan Helkkare",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/ogan-art.webp",
+   "Ogan's card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/rules/crew-dark.webp",
+   "Ogan and Alyse",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "lab-technicians": [
+  [
+   "images/starsaga/tech.webp",
+   "Lab Technician",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/tech-art.webp",
+   "Lab Technician card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "mazon-security-guards": [
+  [
+   "images/starsaga/guard.webp",
+   "Security Guard",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/guard-art.webp",
+   "Security Guard card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "x-02-a": [
+  [
+   "images/starsaga/x02a.webp",
+   "Organic Data Storage Unit X-02-A",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/x02a-art.webp",
+   "X-02-A's card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "monarch": [
+  [
+   "images/starsaga/monarch.webp",
+   "Enforcer ES435, codename Monarch",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  ]
 }
