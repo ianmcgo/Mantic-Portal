@@ -1098,3 +1098,13 @@ Ian asked (23 Dec 2026) for model pictures at the sides in every Play AI mode, a
 - Pictures: Armada uses b.cut (transparent cutout) or b.img through apImg, class pc-c (whole ship on a sea-blue circle). Historical uses u.img. Halo uses the picture of the chosen loadout, class pc-t (kept at the head end). pc-f switches off the zoom Epic Warpath uses for its store photos.
 - Armada's turn panel now lists both fleets with damage (apRosterHtml, data-apsel picks a ship as a tap on the map does), above the scenario text. Before it only listed ship initials.
 - Guess: "on the sides" means both the left panel and the two cards beside the dice.
+
+## Epic Warpath dice roller (v1.157)
+- Files: src/ew_dice.js, src/ew_dice.css (placeholders __EW_DICE_JS__, __EW_DICE_CSS__), reusing the Armada roller styles and helpers (arSg, arPl, AR_ICO). Runs only for game "ew"; `d8`, `cmd` and `scn` views still come from renderDice in app.html. State `ewd`, saved in `ewp_ew_dice_v1`; the log is the shared `ewp_dice_log_v1`, 3D kind "ew".
+- Shoot / Assault: `ewd.fl` is one attack. ewdNext gives the next step (hit, bld, dmg, save, done), ewdStage rolls it, ewdShow logs and shows it. Fight On! once per hit roll and once per damage roll. "Roll every step" runs them all. The 3D view has a next-step button (spec.extra); spec.again false hides Roll Again on later steps.
+- ewdCalc = to-hit number and modifiers, ewdDmg = damage number, ewdSaveVal = Save. ewdProf / ewdWeps read stats and keywords from the unit data through skWeapons and skAuraParse. ewdLoad fills the panel from a picked unit; every number can then be changed by hand.
+- Order and army rule tick boxes (EWD_ORD_SH, EWD_ORD_AS) are filtered by the picked faction, last field 1 = the target's faction. All show when no unit is picked.
+- More than 80 dice skip the 3D view.
+- FAQ & Errata v1.2 wins over the rulebook.
+- Rule readings: Indirect fire keeps the -1 for a target inside a building (rulebook; Play AI ignores it). AP lowered to 0 by Shock-Resistant Armour counts as no AP for Heavy Armour, and passengers of a destroyed transport still get Saves (both guesses, same as Play AI).
+- Test: 445 weapon profiles loaded without bad numbers; 20,000 simulated attacks per case match worked odds (8 dice 5+/4+ = 2.5 damage, exploding 8s 8/7, natural 8 = 1/8).

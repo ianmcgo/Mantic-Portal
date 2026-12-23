@@ -86,7 +86,7 @@ The fourth dice menu button, **Scenario**, follows the Battle Scenario steps in 
 - **Roll Scenario** rolls a D8 on each Scenario Parameter chart in order (Deployment Zones, Objectives, Scoring, Reserves Ratio) with a 3D throw of four D8s, then shows a card with each roll, its chart band and the full result text.
 - The extra random rolls the charts call for are made automatically: which opposite corners deploy (Deployment 5–6) and which table edge the Static Objective line runs from (Objectives 7–8).
 - **Game Length**: a "Roll for Round 6" button (D8, 5+ plays Round 6).
-- **Recon Roll**: rolls 3 Black plus your list's Tactician dice and shows your total to compare with your opponent's.
+- **Recon Roll**: for Epic Warpath the button opens the Set-up screen of the roller, which rolls both sides, adds bought Advanced Reconnaissance dice and re-rolls draws. Other games keep the old one-sided roll.
 - The current scenario is saved in the browser (`ewp_scenario_v1`), every roll goes into the Roll Log (tap a scenario log entry to reopen it), and there's a link to the full Scenarios chapter.
 
 ## Sharing, export, print
@@ -110,9 +110,11 @@ The fourth dice menu button, **Scenario**, follows the Battle Scenario steps in 
 
 Armada has its own roller (Shoot, Critical, Wind, Skill Test, Boarding, Collision, Repair, Magic, Scenario, Dice) since v1.131: see src/design.md "v1.131 Armada dice roller". Deadzone has its own too. The rest of this section is the Epic Warpath roller.
 
-The dice panel opens on a menu of four big buttons (two by two on narrower screens):
+Since v1.157 Epic Warpath opens on ten tiles: Shoot, Assault, Scatter, Nerve, Command, Initiative, Set-up, Scenario, Other Rolls and D8. See src/design.md "Epic Warpath dice roller (v1.157)". The D8, Command and Scenario screens and the 3D view below are shared, and Firefight and Halo still use the old four-button menu.
 
-- **D8** opens its options: number of dice, the target number, and Exploding 8s, then Roll. Exploding 8s starts unchecked every time the D8 screen opens, since few weapons have Sustained Attack or Vicious. If the last roll had misses, there's also "Re-roll misses from last roll".
+The old menu has four big buttons (two by two on narrower screens):
+
+- **D8** opens its options: number of dice, the target number, and Exploding 8s, then Roll. Exploding 8s starts unchecked every time the D8 screen opens, since few weapons have Sustained Attack or Vicious. If the last roll had misses, there are two buttons: Fight On! (two missed dice) and re-roll all misses. A die is only ever re-rolled once (before v1.157 it could be repeated) and earlier bonus dice are kept.
 - **Command** opens its options: Black/Orange/Green counts, "Use my army" (3 Black plus one die per Tactician colour in the list), the face settings, then Roll.
 - **Target** rolls the Targeting Die straight away (3 On Target faces; scatter 3, 3, 4, 5, 6 with a random direction).
 
