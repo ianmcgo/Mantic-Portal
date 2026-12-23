@@ -1,0 +1,84 @@
+% add trident-realm | 192-202
+The Neriticans, called fishmen by those who only know them from sailors' stories, began when the Dark Smith fused men and sea beasts for the God War. Kyron took pity on them and sent them into the deep to hide. They feel a bond with the Herd, whose origin is much the same, and they say the tides still follow Kyron's hunt.
+
+### Many peoples
+
+- **Naiads** lure sailors to their deaths, or save them, as the mood takes them.
+- **Placoderms** are the armoured warrior guilds.
+- **Thuul** are natural mages with the look of an octopus about them.
+- **Gigas** are giant crustaceans that stand guard on the sea bed.
+- **Riverguard** are frog-like people of the rivers. They are not true Neriticans, but old oaths bind them to the Trident Kings.
+
+### Three kingdoms
+
+The three kingdoms were once a single larger empire, broken when the Infant Sea was formed. Medu'Syth is the largest, Myrrhimm the coldest and closest to the Great Deep, and Ilythish the smallest and most beautiful. Each has its own Trident King.
+
+### War from the water
+
+A Neritican army strikes from the sea or a river and is gone again before its enemy can answer. It never digs in and holds ground. It attacks, always, and can call up krakens, wyrms, knuckers and worse. Its usual allies are the Forces of Nature and the Herd.
+
+The thuul paid the highest price in the drowning of the Abyss ten years ago. The Green Lady trusted their aquamages with the work and many of them died doing it.
+
+% add placoderms | 192-196
+Placoderms are organised in warrior guilds and are almost always on patrol. They hold the line with long spears and pikes, which work as well against cavalry as against sea monsters, and some carry enormous axes. Around Yth'Medu they form walls of armoured bodies that serve as living forts.
+
+% add thuul | 194-196
+Thuul look like a cross between a halfling and an octopus, and some believe they were shaped in Kyron's own image. Magic comes to them as easily as swimming. Their aquamages tame wyrms, their mythicans call up storm clouds, and the Green Lady chose them to lead the sea into the Abyss. Many did not survive it.
+
+% add gigas | 195, 199
+In war the gigas are slow but very hard to kill. Their claws cut through plate armour, and commanders place them in front so that their heavy shells shield the lighter troops behind.
+
+% new species | Riverguard | Riverguard; Riverguards; Treeleapers; Riverguard Treeleapers | 194, 199
+The riverguard are frog-like people who watch over the rivers and marshes of Pannithor. They are not Neriticans by birth, but swore oaths to the Trident Realm so long ago that nobody can say why.
+
+They live and fight in groups called clutches. Most carry javelins or blades tipped with poison and hide in reeds and river banks until an enemy has passed. The treeleapers prefer to jump straight onto an enemy with a two-handed trident.
+
+% new place | Medu'Syth | Medu'Syth; Yth'Medu | 193-195
+The largest of the three kingdoms of the Trident Realm. Its capital, Yth'Medu, is guarded by the living forts of the placoderms. It has the most contact with the surface: air-filled domes are kept for guests who cannot breathe water, and envoys come and go from the Brokenwall Isles.
+
+% new place | Myrrhimm | Myrrhimm; Myrr'Uulis; Great Deep | 193-195
+The kingdom of the Trident Realm that lies beside the trench of the Great Deep, in cold northern waters. Its capital is the temple-city of Myrr'Uulis, where the elders and priests of the thuul live. Watchtowers line the edge of the trench and gigas patrol the sea bed around it. There are rumours that its king has dealings with the Northern Alliance.
+
+% new place | Ilythish | Ilythish | 193-195
+The smallest and loveliest of the three kingdoms of the Trident Realm, and the home of many naiads. The beauty hides something cruel. The sea bed around it is littered with treasure and with the bones of the sailors who brought it there.
+
+% new item | Masks of Medusa | Masks of Medusa; Mask of Medusa; Trident King | 193-195
+The three masks worn by the Trident Kings. They give the wearer a power close to that of a god, and may be the reason the kings seem never to die: when one does fall the mask is simply passed to the next.
+
+Nobody on land knows what the masks really are. Scrolls of whale hide kept by scholars in Euhedral and Cerulea hint that fragments of a god's soul drifted out of cracks in the ocean floor and were bound into them.
+
+% new person | The Siren | The Siren; Siren | 202
+The Siren was a naiad stalker who pulled a half-elf sailor from the sea off the Forsaken Isles and fell in love with him. Twilight Kin slavers killed him. Her revenge was terrible, and so is her grief. She still sings for someone to love her again, and whoever is drawn in by the song dies when they turn out not to be him.
+
+% new person | Eckter | Eckter; Eckter Placoderm Defender; Krakenmaw | 202
+A placoderm defender who fought orcs beside the Forces of Nature and promised the Green Lady his spear if she ever needed it again. When the Abyss attacked ten years ago he kept that promise, and he has been in demand ever since. He carries the horn Krakenmaw. When he blows it a ghostly tidal wave rolls over the enemy, with the shape of a kraken moving inside it.
+
+% unit trident-realm | Naiad Centurions and Envoys | Naiad Centurion; Naiad Centurions; Naiad Envoy; Naiad Envoys | 199-201
+A naiad must fight for a hundred years before she can be named a centurion. Most centurions fight on foot in the front line, though a few ride sea wyrms. Envoys carry orders and reports between the army and the Trident Realm, and nothing the Neriticans do would be so well timed without them.
+
+% unit trident-realm | Riverguard Clutches | Riverguard Clutch; Dambusters; Riverguard Dambusters; Riverguard Sentinels; Riverguard Sentinel | 199
+Small groups of riverguard who throw poisoned javelins and vanish into the water. Dambusters are the elite. They ride huge amphibians that jump over a dam wall and tear it down from behind. Sentinels, mostly former dambusters, are each responsible for a whole river or lake system.
+
+% unit trident-realm | Placoderm Defenders | Placoderm Defender; Placoderm Defenders | 199
+The heavy infantry of the Trident Realm. A line of pikes and thick bony armour comes out of the surf at a steady walk, and very little can push it back in.
+
+% unit trident-realm | Thuul Mythicans | Thuul Mythican; Thuul Mythicans; Mythican; Mythicans; Arch-Mythicans | 199-201
+The greatest thuul spellcasters. They can hide an army under storm clouds, which also protects those creatures of the deep that cannot bear sunlight. Ordinary thuul fight at their side with many arms and quick blades.
+
+% unit trident-realm | Tidal Swarms | Tidal Swarm; Tidal Swarms | 199
+Crabs, sea snakes and other small biting things, dragged ashore by accident when larger monsters are summoned. The Trident Kings can still control them, and they go ahead of the battle line as a living tide.
+
+% unit trident-realm | Depth Horrors and Eternals | Depth Horror; Depth Horrors; Eternal; Depth Horror Eternal | 200
+Tentacled monsters from the Great Deep. Daylight weakens them, so the thuul cover the sky with cloud before they are let loose. The eternals are older and stronger. They may be immortal, and are said to wake only once or twice in a century to feed.
+
+% unit trident-realm | Knuckers | Knucker; Knuckers | 200
+Knuckers are great water wyrms, bigger and more savage than the sea wyrms that naiads ride. Their scales hide them until they strike, and they swallow their prey whole.
+
+% unit trident-realm | Leviathan's Bane | Leviathan's Bane | 199
+A giant harpoon launcher crewed by naiads, made for killing the largest things in the sea. It works as well on land: one of them put a harpoon through the heart of the winged archfiend Ara'koth the Sunderer during the war with the Abyss.
+
+% unit trident-realm | Coral Giant | Coral Giant; Coral Giants | 200
+A silent giant knitted together from countless sea creatures when the magic of the sea runs wild. It heals as it fights. When nothing is left standing it walks back into the ocean and lies still until it is called again.
+
+% unit trident-realm | Trident King | Trident Kings of Neritica | 200-201
+Each of the three kings rides to war in a chariot pulled by four sea wyrms, wearing one of the Masks of Medusa. To see even one is rare, and he gives his orders without a word. One report, which nobody trusts much, claims that all three fought at the Battle for the Frozen Sea.

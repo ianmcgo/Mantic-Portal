@@ -1,0 +1,108 @@
+% add abyssal-dwarfs | 204-215
+The dwarfs' love of gold was their weakness, and the Father of Lies used it in the God War. He planted a greed that grows until only gold matters. The last step on that road is murder, and a dwarf who takes it can no longer go home.
+
+Living near the Abyss twists their bodies as well as their minds. Many scholars believe none of them are born: every Abyssal Dwarf was once a free one. They are fat, richly dressed and hugely outnumbered by their slaves.
+
+### Tragar and its rulers
+
+Each temple-city is a cluster of fortified temples, and each temple belongs to an Overmaster or an iron-caster. Above them all sits Overking Zerkziz. He is carried everywhere on a palanquin these days, but it would be a mistake to think him slow.
+
+Oskan and his twenty-six lords are fed with sacrifices thrown from the Gift-Piers. Slaves are sorted by race, each put to the work it does best.
+
+### Failure and return
+
+When the Abyss last swelled the legions marched with it. They drove the free dwarfs out of the Halpi Mountains and had the last defenders pinned at Rhyn Dufaris when the flood came and washed them back. Tragar has recovered since. The waters are gone, a third city is being built, and the Wicked Ones whisper about a lost elven prince.
+
+### The army
+
+Dwarfs are the smallest part of an Abyssal Dwarf army. In front of them go slave orcs, gargoyles, halfbreeds, golems and things with no name, and behind them the guns.
+
+% add tragar | 206-211
+Zarak and Diew, whose names mean power and pain, stand at opposite ends of the Abyss. With the flooding and the retreat of the waters the edge of the chasm has moved, so Diew no longer stands right beside it. A third city is being built to make up for that.
+
+% add zerkziz | 206-207
+In the War of the Quartz Sceptre the free dwarf king Sveri Egilax led an attack on Zerkziz himself, and the Overking, facing death, ordered a retreat. He has grown so heavy that he is carried on a palanquin, but he is still as cunning as ever.
+
+% add dravak-dalken | 213
+Dravak learned his craft under Arhak Soulbinder, the most powerful iron-caster of his day. When the Abyss opened ten years ago he found a way to use the power pouring out of it, and built the first hellfanes: brass shrines carried on the backs of obsidian beasts. The book spells his name Dravek.
+
+% add immortal-guard | 213-214
+Loyalty is rare among Abyssal Dwarfs, and the Immortal Guard is where it ends up. A dwarf who joins is bound body and soul to a title, such as that of an Overmaster. If the holder dies the guard serves the next one. Bit by bit the warrior fades until only obedience is left inside gilded armour. Those who accept this gladly become guardians and command the others.
+
+% add obsidian-golems | 213
+The largest are called greater obsidian golems. They can pull down castle walls. Golems are made of obsidian, brass and magma, and some carry magma cannons. When a fight is over they simply stand still until they get new orders. Nobody outside the iron-casters knows what is bound inside them.
+
+% add ironcasters | 206-213
+Iron-casters are priests, engineers and wizards at once. They share the rule of Tragar's temples with the Overmasters. Arhak Soulbinder held the rank of Supreme Iron-caster until his death.
+
+% add ratkin | 209
+The Ratkin, or Gnorr, were made in Tragar. Bharzak the Grim, Overmaster of the Gift-Piers of Zarak, spent almost thirteen years experimenting on slaves and vermin to get a perfect worker. The new race bred fast and seemed to obey, and all the while it was digging a way out.
+
+% new event | War of the Quartz Sceptre | War of the Quartz Sceptre; Quartz Sceptre; Battle Among the Crags; Hirath Dur | 207-208
+The Quartz Sceptre is said to break any will, so that whoever holds it could rule the world. Supreme Iron-caster Arhak Soulbinder discovered where to look for it: the lost dwarf hold of Hirath Dur. Overking Zerkziz led all the Abyssal Dwarfs to war for it, and the free dwarfs under Sveri Egilax of Cwl Gen were almost wiped out trying to stop him.
+
+It ended at the Battle Among the Crags. Arhak nearly had the sceptre in his hands when Egilax attacked the Overking himself. Zerkziz, facing death, sounded the retreat. Egilax took the sceptre and hid it, and the Abyssal Dwarfs do not know where it is.
+
+% new event | Birth of the Gnorr | Birth of the Gnorr; Gnorr | 209
+Bharzak the Grim got the idea when he threw the bodies of slaves he had killed to the rats. If any animal was made for slavery, he thought, it was this one. He shut himself in his laboratory for almost thirteen years, working on slaves and on vermin filled with the power of the Abyss.
+
+The result was the Gnorr, or Ratkin. They bred quickly and seemed obedient. Unseen, they dug under the cellars and sewers of the twin cities and escaped from Tragar in numbers nobody could count.
+
+% new person | Bharzak the Grim | Bharzak the Grim; Bharzak | 209
+Overmaster of the Gift-Piers of Zarak, and the Abyssal Dwarf whose experiments created the Ratkin. Where others wanted gold, he only ever wanted more slaves. The escape of the Ratkin nearly cost him his place, and he now watches every shadow for a rival's knife or a pair of red eyes.
+
+% new person | Arhak Soulbinder | Arhak Soulbinder; Arhak | 207-208, 213
+The Supreme Iron-caster who tracked the Quartz Sceptre to the lost hold of Hirath Dur and came very close to taking it. Dravak Dalken was one of his acolytes. He is now dead.
+
+% new person | Ba'su'su the Vile | Ba'su'su the Vile; Ba'su'su; Lord of Gargoyles | 214, 242
+The Lord of Gargoyles is a halfbreed made by the Abyssal Dwarfs, with a hairless dog's face, a man's body, vulture's feet and four black wings. The swarm that follows him is thick enough to hide the sun.
+
+Gargoyles eat the dead and dying of both sides. When Ba'su'su is with them they wait, hissing, because he always feeds first. He leads armies of them for the Abyss too, though he has no real ties to the other demons.
+
+% new person | Brakki Barka | Brakki Barka; Legion of Bhardoom | 215
+Halfbreeds are thought too wild to command anything. Brakki Barka is the one exception: he is lord of the legion of a whole temple-bastion, Bhardoom. He gives few orders in battle, because he is too angry. Instead he kills anyone slow to obey, and has had whole companies thrown into the lava as a lesson to the others.
+
+% new group | Blackblood Legion | Blackblood Legion | 208
+An Abyssal Dwarf cult whose warriors coat their armour and weapons in the blood of slaves before each battle.
+
+% new group | Engine-Legion of Vhrakzis | Engine-Legion of Vhrakzis; Engine-Legion; Vhrakzis | 208
+An Abyssal Dwarf cult whose champions cut off their own right arm as a sacrifice and have one of brass and iron fitted in its place.
+
+% unit abyssal-dwarfs | Blacksouls | Blacksoul; Blacksouls | 212
+The standard warriors of the Abyssal Dwarfs, armed with heavy axes and shields of dark iron. They let the enemy charge first and wear itself out on their ranks, and then start cutting.
+
+% unit abyssal-dwarfs | Decimators | Decimator; Decimators | 212
+Dwarfs armed with thunderpipes, short blunderbusses that fire a blast of hot metal. At close range the grapeshot stops almost any charge. The thunderpipe is meant to wound, so that the victims can be dragged back to the slave pits.
+
+% unit abyssal-dwarfs | Abyssal Berserkers | Abyssal Berserker; Abyssal Berserkers | 212
+Members of the death-cults of Tragar, who sold their souls for a promise of endless slaughter. They believe only killing keeps damnation away. They charge as soon as they see an enemy, and clever Overmasters use them as bait.
+
+% unit abyssal-dwarfs | Slave Orcs and Gore Riders | Slave Orc; Slave Orcs; Gore Rider; Gore Riders; Slave Orc Gore Riders | 212
+Orcs captured or bred in the pits. They go first and act as a living shield for their masters, but fighting is the nearest they come to freedom and they do it gladly. Some ride captured gores, which hit like a brick wall.
+
+% unit abyssal-dwarfs | Slave Drivers | Slave Driver; Slave Drivers; Slave Herder; Slave Herders; Slavedriver | 212
+Slave herders keep the orcs moving with barbed whips, on foot or from chariots. Slave drivers rank above them and carry dread totems into battle.
+
+% unit abyssal-dwarfs | Mutated Mastiffs | Mutated Mastiff; Mutated Mastiffs | 212
+Misshapen dogs made by the iron-casters. New slave herders learn their trade on them, and those who survive it may be trusted with orcs.
+
+% unit abyssal-dwarfs | Abyssal Halfbreeds | Halfbreed; Halfbreeds; Abyssal Halfbreed; Halfbreed Champion; Halfbreed Champions; Greater Halfbreed; Greater Halfbreeds | 212-214
+The iron-casters join the upper body of a dwarf to the body of a four-legged demon. Constant pain keeps halfbreeds in a rage, and they charge at first sight with heavy hammers. The champions are worse and have to be let loose quickly, before they turn on their own side. Greater halfbreeds are huge monsters that iron-casters and rich Overmasters ride.
+
+% unit abyssal-dwarfs | Grotesques | Grotesque; Grotesques; Abyssal Grotesques | 212-213
+Huge mutants with too many limbs, which tear their enemies to pieces. They cannot be talked to, so most have to be destroyed after each battle before they kill their masters.
+
+% unit abyssal-dwarfs+forces-of-the-abyss | Gargoyles | Gargoyle; Gargoyles | 213, 240
+Gargoyles come from the First Circle of the Abyss. They are dim, hungry flying beasts that gather over a battlefield and drop on the wounded. Unlike most demons they can live outside the Abyss for a long time, so other evil armies use them as well.
+
+% unit abyssal-dwarfs | Hellfane | Hellfane; Hellfanes | 213
+A brass shrine built on the back of an obsidian beast. Dravak Dalken made the first. It draws on the power of the Abyss and makes the dwarfs around it stronger and faster, though only at short range.
+
+% unit abyssal-dwarfs | Hexcaster | Hexcaster; Hexcasters | 213
+Insect-like constructs that spread bad luck. They are so subtle that iron-casters can use them on their own side, and more than one Overmaster has felt his strength go just as he faced a dangerous enemy.
+
+% unit abyssal-dwarfs | Abyssal Dwarf War Engines | Abyssal Dwarf War Engines; Angkor Heavy Mortar; Katsuchan Rocket Launcher | 213
+Mortars, rocket launchers and flame throwers with fire demons, the children of Ariagful, bound inside them. The demon's rage feeds the fire, and its power can be used to repair the machine. Ariagful does not seem to mind what has been done to her children.
+
+% unit abyssal-dwarfs | Overmaster and Iron-caster | Overmaster; Overmasters; Supreme Iron-caster | 214
+Overmasters lead the armies in enchanted obsidian armour and must keep winning, because one weak moment is enough to end them. Iron-casters bring the magic and the monsters, and quietly steer the Overmasters towards plans of their own. Together they are the strength of the Abyssal Dwarfs, and neither trusts the other.
