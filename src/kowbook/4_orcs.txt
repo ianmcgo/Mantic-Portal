@@ -1,0 +1,70 @@
+% add orcs | 254-263
+Garkan the Black made the orcs at the height of the God War. He took a little of the violence hidden in every other people, broke it down and forged it again, and after 900 days and nights pulled the first orc from the Abyss, half blind with pain and full of rage.
+
+They did not win the war for the Wicked Ones, but they survived it. Winter's retreat left them alone on the empty northern plains, where they should have killed each other off. Instead they learned to multiply. Nobody knows how. Some say they grow from the ground, or from lost limbs, and some blame the trickster Talus, the Wicked half of Hermanas.
+
+### Body and mind
+
+An orc weighs about twice as much as a man and has long arms, tough green hide and red eyes. It can march for weeks on almost nothing and keep fighting with wounds that ought to kill it. Few live longer than a dozen years.
+
+Orcs are not stupid. They are impatient and enjoy cruelty. From Garkan they inherited a gift for smithing, and their black iron weapons are ugly, strong and very sharp.
+
+### Tribes
+
+An orc follows whoever promises the best fighting, and leaves when somebody makes a better offer. The leader is called a krudger. He got there by killing the last one, and quite often by eating him. If a great krudger unites many tribes, whole kingdoms are in danger, but when he dies the horde falls apart. That is both the curse Garkan put on the world and what has saved it so far.
+
+### Enemies
+
+The orcs hate the Abyssal Dwarfs, who hunt them for slaves, and keep them too busy to march south. Seers in many lands now dream of a world burning with green fire, and think a krudger greater than any before is on his way.
+
+% add garkan | 254-256, 265
+It took Garkan 900 days and nights at his soul forges to make the first orc. The Riftforged orcs came much later, when Halpi's Rift gave him the power of the Nexus. Unlike ordinary orcs they know who made them and are loyal to him alone, which may be useful if he ever goes to war with his fellow Wicked Ones.
+
+% new group | Orc Godspeakers | Godspeakers; Godspeaker; Orc Godspeakers | 257, 262
+Orcs have almost no magic. Some say Garkan left it out on purpose, so that they could never threaten him, and others blame a rival god. Godspeakers are the exceptions: thin, weak orcs whose eyes glow green and who are always talking to themselves, or to the gods.
+
+Other orcs keep away from them, but nobody harms them, and krudgers send them food in return for blessings and warnings. In battle they hop on one leg, flap their arms and chant. Nobody is sure it works. When they do manage a spell, it usually involves fire.
+
+% new person | Gakamak the Smasher | Gakamak; Gakamak the Smasher; Tribe Gakamak | 259, 263
+The most famous krudger of recent times. He beat one orc and goblin warlord after another until he led the greatest horde in orc history. Then he killed several Abyssal Dwarf lords at a peace talk and attacked Tragar in the same moment. He besieged its temple-bastions and drove the Overmasters back to the edge of the Abyss.
+
+His army broke in the end, but he kept enough of it to spend years raiding Galahir and the kingdoms of the Ardovikian Plain. A very hard winter finally scattered his tribes. He went off into the tundra with a few followers to fight monsters and ogres. Those he has killed include elven drakon knights and the demon called the Lord of Midnight. Many fear the day he comes back.
+
+% new person | Wip the Outcast | Wip; Wip the Outcast | 263
+Wip is too tall, too quick and too pale for an orc, with smooth skin and pointed ears. Only his speed kept him alive as a child. He turned out to have real power as a wizard, and the explosions he drops on enemies make the rest of the tribe laugh, so they put up with him.
+
+% new person | Gharanok the Impaler | Gharanok; Gharanok the Impaler; Splintered Bones | 254
+Krudger of the Splintered Bones tribe. The book has his portrait and nothing else.
+
+% new species | Gores | Gore; Gores | 258, 260
+Huge, foul-tempered boar-like beasts of the northern plains, twice as heavy as an orc. They will rip open anyone who comes close, their riders included. For an orc, taming one is a challenge worth having.
+
+% unit orcs | Ax, Greatax and Longax | Orc Ax; Orc Greatax; Greatax; Longax; Orc Longax; Ax Warriors | 258, 260
+Ax warriors, with spiked shields and heavy axes, are the core of an orc army. The strongest throw the shield away and take a two-handed greatax, and krudgers choose their guards from these. Orcs who have grown old do not retire. They take a longer, lighter axe and stand in front to meet the first charge.
+
+% unit orcs | Morax | Morax; Morax Mansplitter; Mansplitter | 258, 260, 262
+Veterans who fight with an axe in each hand. It takes many battles to learn, and few live that long. The best of all, the mansplitters, belong to no tribe and wander from war to war.
+
+% unit orcs+riftforged-orcs | Youngax | Youngax; Orc Youngax | 260, 267, 279
+Young orcs sent into battle to find out which of them deserve to grow up. Even so, one of them is much stronger than a man. Many follow the Riftforged legions, hoping to be noticed, killed and remade as one of them.
+
+% unit orcs | Gore Riders and Chariots | Orc Gore Riders; Gore Chariot; Gore Chariots; Orc Chariots | 260
+A wall of tusks and meat with orcs on top. The chariots are crude copies of what other peoples build, pulled by two wild gores, and they do the same work with more noise.
+
+% unit orcs | Fight Wagon | Fight Wagon; Fight Wagons | 260
+A raised, spiked platform full of morax that is pushed slowly into the enemy while they chop at whatever is in reach. There is always a queue to ride on it.
+
+% unit orcs | Skulks and Outriders | Skulk; Skulks; Orc Skulks; Skulk Outriders; Skulk Stalker; Raider Chariot | 258-261
+Orcs who like bows, cover and staying alive. Other orcs despise them, and every sensible krudger pays them to scout. Outriders do the same work from the back of a gore. Their leaders, the stalkers and marauders, make the deals in secret, and charge extra for not mentioning them.
+
+% unit orcs | Orclings | Orcling; Orclings | 260
+Small, fat, green creatures that run around the feet of an orc army, fetching things and biting people. They may be orc children or something else altogether.
+
+% unit orcs | Krudger and Krushers | Krudger; Krudgers; Krusher; Krushers; Orc Flagger; Flaggers | 262
+A krudger is the largest and loudest orc in the horde, and fights on foot, on a gore, in a chariot or on a winged slasher. Krushers knock the others into line for him and are the most likely to replace him. Flaggers carry his banner and hit people with it.
+
+% unit orcs | War Drum | War Drum; War Drums; Orc War Drum | 262
+A big, crude drum with a note so deep that it is felt in the stomach. Everyone except orcs finds it frightening. Orcs find it cheerful.
+
+% unit orcs | Winged Slasher | Winged Slasher; Winged Slashers | 259, 262
+A flying meat-eating reptile, all teeth and temper. Only an equally dangerous krudger would think of riding one.

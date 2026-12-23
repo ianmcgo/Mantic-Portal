@@ -1,0 +1,80 @@
+% add nightstalkers | 296-305
+The Conclave of Heaven was a circle of elven mages that studied higher states of mind. Oskan taught them to leave their bodies and walk the paths between worlds. They were deep in the paths with him when Elinathora broke the Fenulian Mirror.
+
+The blast tore Oskan in two and shattered everyone around him. The city where they had met was destroyed, and every soul for miles was thrown out of the world. Oskan's dark half was born feeding on them. What is left of those souls are the nightstalkers.
+
+### Behind the veil
+
+Domivar's blow, when it made the Abyss, also damaged the walls between worlds. Where these are thin the nightstalkers gather and look for a way in. They live on fear, hatred and pride, and each time they break through, some stay behind in the minds of the people they frightened. When the Abyss weakens they fade again, and hardly seem more real than a bad dream. If enough of them ever take root they will not need the Abyss any more.
+
+### Star-gods
+
+Not all of them came from Pannithor. Things from other universes follow the nightstalkers in. Old elves say that they serve gods older than the Celestians, with names such as the Ch'wthall'thoi and Tsatt'huul the fear-demon.
+
+### How to fight them
+
+They have no real leaders and no loyalty. They grow with every scream, and shrink in front of people who are not afraid of them. Courage is the best weapon against them, and hard to come by.
+
+% new group | Conclave of Heaven | Conclave of Heaven | 298
+Elven arch-mages who studied the nature of the gods. The Celestian Oskan taught them to walk the paths between worlds, partly for his own amusement. When the Fenulian Mirror broke, the power that split him destroyed them, their city and everything living for miles. The nightstalkers are what remains.
+
+% new event | Battle of Tarisios | Battle of Tarisios; Tarisios; High Paladin Ecquitar; Ecquitar; Nova Ardovikio | 300-301
+In a hard winter the villages around Tarisios, the trading centre of the Basilean province of Nova Ardovikio, began to have the same nightmares. Then they went silent one after another. One night darkness came down from the hills and up through the ground, and the people on the walls recognised everything in it from their dreams.
+
+High Paladin Ecquitar led out the garrison. The creatures grew with each cry of fear, and only paladins and sisters were still standing when he understood that courage hurt them. He made his paladins form a ring and told the sisters to stop fighting and sing. The elohi heard, and came down in a blaze of light. Citizens ran out with axes to help, and Ecquitar killed the thing from the void that led the horde.
+
+At dawn it was over. But something had got into Ecquitar's heart during the duel. He knew it, was ashamed, and told nobody.
+
+% new place | Portal of Despair | Portal of Despair | 299, 305
+A tear in reality that opens when many nightstalkers gather and the Abyss is strong. From the corner of an eye it looks like a cage of shiny black snakes, all screaming. Purple lightning runs over it and feeds the nightstalkers with dark energy.
+
+% new person | The Dream Hunter | Dream Hunter; The Dream Hunter | 305
+A creature known in the bedtime stories of every people, by many names. Those who are still afraid of it when they grow up are its way in. Its victims dream that they cannot move while it pulls their soul out through the skin. Some wake up, but they never speak or feel anything again.
+
+% unit nightstalkers | Scarecrows | Scarecrow; Scarecrows | 303
+Shuffling figures that are always just behind you, however fast you run. They carry farm tools, and nobody can think why. They make up most of any nightstalker horde.
+
+% unit nightstalkers | Spectres | Spectre; Spectres | 299, 303
+Skeletal, cowardly ghosts that keep together in packs and reach out with threads of white mist that suck out the soul. They are only partly in this world and are often seen near graves.
+
+% unit nightstalkers | Doppelgangers | Doppelganger; Doppelgangers | 299, 303
+Silent things without faces. They match an enemy blow for blow, and slowly become him, until he finds himself fighting his own grinning face.
+
+% unit nightstalkers | Phantoms | Phantom; Phantoms; Phantasms | 299, 303
+Floating cloaks with screaming, bloody skulls inside. They drag people into their own shadow, and nobody knows what happens to them there.
+
+% unit nightstalkers | Reapers and Souldrinkers | Reaper; Reapers; Reaper Souldrinker; Souldrinkers | 299, 304-305
+Hunters with claws and scythes for arms, who haunt the dreams of those who hate violence. They run down anyone who flees. Souldrinkers, the cruellest of them, eat the soul as well.
+
+% unit nightstalkers | Soulflayers | Soulflayer; Soulflayers | 304
+Death on a six-legged mount whose hooves burn with cold blue fire. They bring icy winds that freeze the body and leave the mind awake.
+
+% unit nightstalkers | Shadowhounds | Shadowhound; Shadowhounds | 304
+Huge black dogs with two heads. People who escape them go on hearing the howling. The faces of those who did not can be seen in their hides.
+
+% unit nightstalkers | Butchers and Fleshrippers | Nightstalker Butcher; Nightstalker Butchers; Butcher Fleshripper; Fleshripper; Fleshrippers | 304-305
+Something between an ogre, a golem and a squid, with a cleaver in each of many hands. Fleshrippers are the worst of them, and send the others into a frenzy.
+
+% unit nightstalkers | Needle-fangs | Needle-Fang; Needle-Fangs; Needle-fangs; Warp Pixies; Bloodworms; Blood Worms | 299, 304
+A black tide of small, shapeless biting things and warp pixies. They come in through keyholes and under doors. Swarms of bloodworms often gather around them to feed on the dying.
+
+% unit nightstalkers | Horrors | Nightstalker Horror; Nightstalker Horrors | 304
+Once these were dwarf stone priests visiting the elven schools of magic on the wrong day. Their bodies are now broken channels for the winds of the shadow worlds, and when several howl together more of those worlds comes through.
+
+% unit nightstalkers | Fiends and Void Lurkers | Shadow Fiends; Void Lurker; Void Lurkers; Nightstalker Fiend | 299, 303
+Fiends are giant spider-like monsters with dull black armour, drawn to liars, schemers and crime lords. The victim simply vanishes. Void lurkers are clever things from between the worlds that hold on to nightstalkers to get in, and then take whatever shape will feed them best.
+
+% unit nightstalkers | Planar Apparitions | Planar Apparition; Planar Apparitions | 303
+Flickering beings from the void that cannot stay in one world for long. They are hard to see and harder to destroy, and dark energy leaks through them.
+
+% unit nightstalkers | Shadowhulks | Shadowhulk; Shadowhulks | 299, 304
+Titans that were once cyclopes. Now they are covered in sores and extra mouths, and their hands have melted into lumps of bone.
+
+% unit nightstalkers | Terrors | Nightstalker Terrors | 304
+Even the deep sea was not safe on the day the mirror broke. These heaps of slime and tentacles may once have been krakens.
+
+% unit nightstalkers | Mind-screech | Mind-screech; Mindscreech; Mind-Screech | 304
+A monster that ignores armour and attacks the mind. Its victims fall down with bleeding ears, screaming without a sound, and then their friends begin to feel it too.
+
+% unit nightstalkers | Nightstalker Banshee | Nightstalker Banshee; Nightstalker Banshees | 304
+The broken spirit of an elven mage-queen, glittering with frost. Her wail is so strong that it pushes people back.

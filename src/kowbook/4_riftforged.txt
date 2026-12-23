@@ -1,0 +1,107 @@
+% add riftforged-orcs | 264-281
+When Halpi's Rift was open there was a moment when the Abyss and the Southern Rift became one. Oskan called for Garkan. Working with storm energy, and with flesh cut from those who fell in the battle, Garkan toiled for a year and a day and made a new kind of orc.
+
+### Trained in the Abyss
+
+They were first tried out on the demons. For more than ten years, as time runs down there, they fought through circle after circle. The dead rose and fought again, better each time. When they marched out into the mortal world hardly a year had passed.
+
+### The legions
+
+Each legion has its own banners and customs. Drakeslayers, Thunderborn, Blackhammers and Abyssal Eyes are among the famous ones. A legion may be a hundred strong or two thousand. Its cohorts are led by stormbringers, and above those stand the Storm Marshalls who speak for Garkan. The weak are killed off. The rest obey, because they know how their leaders got the job.
+
+### Conquest
+
+They came out in every direction at once: over the Halpi Mountains, across the steppe into Rhordia, against the Brothermark, where two fortresses fell, over the ice against the Varangur, and out of the Southern Rift towards Ej and Elvenholme. Most ordinary orc tribes either join them or are beaten into it.
+
+% add stormbringers | 265-266, 279
+Stormbringers start as ordinary legionaries. The power in them grows with age and victory, leaving them burned, scarred and enormous. While one of them is alive the storm goes on, and the legion draws strength from it. They will challenge anyone to single combat, each other included, and one who shows weakness is soon replaced. Many ride manticores or slashers.
+
+% add nexus-of-power | 265, 281
+The Nexus gave Garkan the power to make the Riftforged orcs, the thunderseers, the stormslayers and the storm giants. Now that it is closed he cannot make any more giants.
+
+% add flesh-forges | 256, 265-267
+Common orcs who die bravely for a Riftforged legion may be sent to Garkan's forges. If they survive being taken apart and put back together, they come out as Riftforged themselves, and their old life is no more than the memory of a dream.
+
+% new event | Torffs Valem Massacre | Torffs Valem Massacre; Torffs Valem; Fields of Arbrin; Krakok One-Eye | 270
+The army of Torffs Valem, a city of the League of Rhordia, had beaten a horde of orcs, killed their krudger Krakok One-Eye and chased the rest along the river Brint. On the Fields of Arbrin the orcs stopped running. The sky turned black, and rows of armoured orcs with glowing eyes appeared behind them.
+
+The wizards of the League advised retreat. The knights charged instead, as they always had, and were wiped out by sunset. By the next midday the city was burning. This was the first Rhordia saw of the Riftforged legion called the Abyssal Eyes.
+
+% new event | Riftforged Invasion of Rhordia | Riftforged Invasion of Rhordia; Abyssal Eyes; Sack of Rhordenne; Rhordenne | 270-271
+After Torffs Valem the Abyssal Eyes under Grullik Headpuller burned their way across the League and beat its dukes twice. Duke Hetronburg and Baron Gennefort then brought together a grand army. It fought for a day and a night and was close to winning when a second legion, the Blackhammers under Zargok, came over the hill.
+
+Gennefort fell, and the walled town of Rhordenne after a five-day siege. Zargok turned east to fight the lords of Rhordia. Grullik went on alone to see what lay beyond the border, and came to the Shires.
+
+% new event | Defence of Hodenburg | Defence of Hodenburg; Battle of the Great Heath; Battle of Green Glades; Raid on the Grainbarn; Fight for Hodenburg Square | 271-278
+How the halflings beat a Riftforged legion. Dilwyn Brynmoor, Chief Artificer of the Shires, thought the orcs behaved like lightning: fork it often enough and it loses its power.
+
+### The road to Hodenburg
+
+Scouts drew three cohorts into the Bogs, where an army from Abbetshire finished them. At the river Erst the halflings pulled down the bridge, but the orcs cut trees and built two of their own. Conwy Macsen then led them from one border tower to the next, losing each and secretly sending men away to the capital every time. When Grullik Headpuller finally turned towards Hodenburg, the feastmasters of the Green Glades bled him in the forest.
+
+### Opening the gates
+
+The orcs grew stronger the longer they fought at the walls, so Aeron Cadwallader opened the gates and let them in. Barricades split the legion in three.
+
+- On the **Great Heath** rifles, grenadiers, balloons, harvesters and iron beasts destroyed the first part.
+- In the **Grainbarn**, the great cellar under the city, the orcs stopped to drink the ale. Mama Beata's saucerors let the greedyguts out of their cages.
+- In the **square** Grullik and his storm giant were surrounded. Forest trolls charged in behind them, the greedyguts pulled down the giant, and Cadwallader fought Grullik in person until his bodyguard dragged him away.
+
+It was the greatest victory in the history of the Shires. Cadwallader mostly thought about what it had cost, and that this had been a single legion.
+
+% new person | Grullik Headpuller | Grullik; Grullik Headpuller | 271-278
+Stormbringer of the Abyssal Eyes, the Riftforged legion that destroyed Torffs Valem and helped to sack Rhordenne. He invaded the Shires and was beaten at Hodenburg by halflings he had not taken seriously. He escaped with a few survivors, and nobody knows what became of him.
+
+% new person | Zargok | Zargok; Blackhammer Legion; Blackhammers | 271
+Stormbringer of the Blackhammer Legion. He arrived in Rhordia just in time to turn a defeat into a victory, took command from Grullik Headpuller, and led the campaign against the lords of Rhordia.
+
+% new person | Jaarg Skarcry | Jaarg; Jaarg Skarcry; Terror of the Plains | 264
+A Riftforged orc called the Terror of the Plains. The book has his portrait and nothing else.
+
+% new person | Conwy Macsen | Conwy Macsen; Macsen | 274-277
+Halfling commander known for quick thinking. During the Riftforged invasion of the Shires he gave up one border tower after another to lead the orcs away from the towns, while secretly sending soldiers to Hodenburg. He was back in time to hunt the survivors.
+
+% new person | Dilwyn Brynmoor | Dilwyn Brynmoor; Brynmoor | 271, 276
+Chief Artificer of the Shires. His theory that the Riftforged orcs could be split like lightning won the Defence of Hodenburg.
+
+% new place | Hodenburg | Hodenburg; Grainbarn; Great Heath; Green Glades | 274-278
+The capital of the Shires. The Great Heath, a huge public garden of meadows and orchards, belongs to the city, and beneath the streets is the Grainbarn, a storehouse of food, beer and stranger ingredients kept by the saucerors. The forest of the Green Glades lies on the way to the city. The Riftforged orcs were defeated here.
+
+% add aeron-cadwallader | 271-278
+Cadwallader was the youngest halfling ever to be made Muster-Master. When Rhordenne fell and most people laughed at the news, he persuaded the elders that the Riftforged were coming. Letting them into Hodenburg and trapping them there was his plan, and he duelled their leader in the square. He has never been sure he acted soon enough.
+
+% add mama-beata | 278
+Mama Beata commanded the defence of the Grainbarn. She fed enchanted rations to her braves and then opened the cages of the greedyguts, a secret the saucerors had kept for a long time.
+
+% new species | Manticores | Manticore; Manticores | 279-280
+Winged, lion-like monsters of the mountains of Tragar, almost impossible to tame. A Riftforged orc wins one over by beating it, or by staring it down.
+
+% new species | Cyclopes | Cyclops; Cyclopes | 281
+One-eyed giants who always see a few moments into their own future. Those trapped in the Abyss suffer everything twice. Garkan turned some of them into thunderseers.
+
+% unit riftforged-orcs | Riftforged Legionaries | Riftforged Legionary; Riftforged Legionaries; Legionaries | 279
+Heavily armoured, professional soldiers who drill whenever they are not fighting. Some hold the line with hammers and shields. Others charge with great-hammers that crackle more and more as the battle goes on. Replacing one means a trip to the forges of the Abyss, so they do not throw their lives away.
+
+% unit riftforged-orcs | Helstrikers | Helstriker; Helstrikers | 280
+The elite of the legions, mounted on winged manticores. Each must master his own beast, and honour demands that he pick the worst. They drop on wizards and war machines. It is dangerous work given to those most likely to become stormbringers, which suits the present ones very well.
+
+% unit riftforged-orcs | Tundra Wolf Pack | Riftforged Tundra Wolves; Tundra Wolf Pack | 280
+Northern legions had few common orcs to call on, so they copied the Northern Alliance and trained wolves. The packmasters are legionaries too badly hurt to fight. The other choice is to be eaten.
+
+% unit riftforged-orcs | Stormcallers | Stormcaller; Stormcallers | 280
+Shamans who receive visions from Garkan and call the storms that travel with the legions. They belong to no legion and carry messages straight from the Abyss. Legionaries find them unsettling, because they are a little too much like the Wicked Ones.
+
+% unit riftforged-orcs | Riftforgers and the Stormforged Shrine | Riftforger; Riftforgers; Stormforged Shrine | 280
+Silent smiths who keep the armour and weapons of the legions in order. Each blow of the hammer gives the orcs near them strength. In battle they work on a huge floating forge, the stormforged shrine, and strike sparks at the enemy.
+
+% unit riftforged-orcs | Thunderseers | Thunderseer; Thunderseers | 281
+Cyclopes taken out of the torments of the Abyss and filled with storm energy. They see what is about to happen to them, which has nearly driven them mad and makes them very hard to hit. The legions respect them.
+
+% unit riftforged-orcs | Stormslayers | Stormslayer; Stormslayers | 281
+Made from trolls. Most died of the lightning running through them. Garkan gave the few who lived a pair of falchions to let it out, and pain keeps them in a constant fury.
+
+% unit riftforged-orcs | Ambarox | Ambarox | 281
+Large insect-like creatures that came up from under the ground when the Riftforged arrived. They seem to eat lightning, and spit it out again at enemies. The orcs treat them as messengers of Garkan. They may simply be hungry.
+
+% unit riftforged-orcs | Storm Giants | Storm Giant; Storm Giants | 281
+The biggest and rarest of Garkan's storm creations, who throw lightning with every swing of the hammer. With the Nexus closed no more can be made. They live a very long time and are extremely hard to kill.

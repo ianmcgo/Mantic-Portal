@@ -1,0 +1,75 @@
+% add varangur | 320-324
+When the Age of Ice came most people fled south to Primovantor. The clans of the far north stayed in their halls. They wanted nothing to do with the new gods, and something very old was listening.
+
+Korgaan, god of the air before there were Celestians, had been forgotten until he was hardly a shadow. The anger and stubbornness of the Varangur fed him, and he came back in three faces, Warrior, Reaper and Deceiver. Each clan follows one of them and distrusts the rest.
+
+### The Reckoning
+
+He sent them raiding along every coast. Primovantor finally launched a fleet to destroy them, a few days before the great flood destroyed Primovantor itself. The fleet was never seen again.
+
+When the world changed, Korgaan needed his people to be sure of him. He led them over the Frozen Sea to make war on the Wicked Ones, and they drove the armies of the Abyss right back to its edge. The Varangur call that time the Reckoning.
+
+### The Shattered Clans
+
+Outsiders call them the Shattered Clans, since they are too busy fighting each other to conquer anyone. Their lands lie around the Frozen Sea and change with every feud. They watch Chill with envy and would like to know what Talannar is hiding there. In the last war against the Abyss they fought on the same side as the Green Lady, and expect the Wicked Ones to make them pay for it.
+
+### Death
+
+A Varangur must die with a weapon in hand to go to Korgaan's hall. One who does not is buried without a pyre, and may be made to walk again.
+
+% add korgaan | 321-324
+The clans of the far north brought Korgaan back. He had shrunk to a memory when he found the Varangur, and he grew again on their rage and ambition. He shows himself as the Warrior, the Reaper and the Deceiver, and enjoys the quarrels this causes.
+
+He hates all dragonkind. Any dragon that comes within his reach is caught and twisted into a jabberwock. He has also drawn frost giants to his side, because they can kill dragons alone.
+
+% new event | The Reckoning | The Reckoning; Reckoning | 322
+The war in which Korgaan led the northern clans over the Frozen Sea and through the edge of the ogre lands against the Wicked Ones. They pushed the armies of the Abyss back to its brink, and although the clans were nearly used up, they went home saying that Korgaan was the only complete god left. The Fallen and Magnilde came out of what they brought back.
+
+% new person | Magnilde of the Fallen | Magnilde; Magnilde of the Fallen; Herja; Sor'ik'su | 324
+Herja led the Var'Kyr, the first followers of Korgaan, dead for ages. The Sons of Korgaan joined her remains to Sor'ik'su, the captured bride of the gargoyle lord Ba'su'su, and she rose as the god's new champion.
+
+Magnilde was another favourite. She helped the Green Lady by dropping the Eye of the Abyss into the Fourth Circle, and Korgaan showered her with gifts, while Herja had just failed him. In the middle of a battle Herja attacked her out of jealousy and was killed. With her last breath she begged Korgaan for another chance. Amused, he let her soul into Magnilde's body. The two are now one, and she leads the clans.
+
+The book tells this story in a tangled order, so the order of events given here is a guess.
+
+% new person | Taldak the Blessed | Taldak; Taldak the Blessed | 320
+One of the Sons of Korgaan. The book has his portrait and nothing more.
+
+% new species | Jabberwocks | Jabberwock; Jabberwocks | 323
+Descendants of the great drakes who came too close to Korgaan. He tortures and twists them into ugly copies of themselves that serve his will. No two look alike.
+
+% new item | Eye of the Abyss | Eye of the Abyss | 324
+A cursed orb. Magnilde dropped it into the depths of the Fourth Circle to help the Green Lady against the Wicked Ones. When it broke, every demon in the Abyss felt it and screamed for revenge.
+
+% unit varangur | Varangur Tribesmen | Clan Warriors; Varangur Clansmen; Varangur Warriors | 323
+Men and women from many clans with whatever weapons they like best. All they have in common is how hard they are to kill.
+
+% unit varangur | Bloodsworn | Bloodsworn | 323
+Warriors who gave Korgaan a sacrifice of blood and got strength beyond nature for it. In heavy armour they form the centre of a Varangur army.
+
+% unit varangur | Reavers | Reaver; Reavers; Mask of the Reaper | 323
+Bloodsworn who put on the Mask of the Reaper and could not bear what it gave them. Their minds are gone, and they fight like animals.
+
+% unit varangur | Sons of Korgaan | Son of Korgaan; Sons of Korgaan; Varangur Huscarls | 323
+The best and fiercest warriors of the clans, thought to be blessed. They answer to the god and not to any king, and have been known to vanish in the middle of a raid because he called.
+
+% unit varangur | Night Raiders | Night Raider; Night Raiders | 323
+Hunters in black warpaint and no armour. They come within a few steps without a sound, let fly with axes and arrows, and finish it by hand.
+
+% unit varangur | Horse Raiders and Direfangs | Horse Raiders; Clan Horse Raiders; Direfang; Direfangs; Dire Fangs | 323
+Horse raiders burn supply wagons and outposts and cut down anyone who strays. Direfangs are the Varangur name for frostfangs. Catching one is often fatal, and riding one means you are a favourite of the three-faced god.
+
+% unit varangur | Varangur Snow Trolls | Varangur Snow Trolls | 323
+Many snow trolls joined the Northern Alliance. Others chose Korgaan, whom they still remember from the Troll Wars.
+
+% unit varangur | Draugr | Draugr | 324
+Varangur who died without a weapon in hand. The Deceiver finds their wandering spirits, puts them back into their broken bodies and gives them one more chance to die properly.
+
+% unit varangur | The Fallen | The Fallen; Var'Kyr | 324
+The Var'Kyr, Korgaan's first followers, were brought back with the life force of a whole colony of captured gargoyles. They fight in loose groups with heavy glaives, and are faster than elves.
+
+% unit varangur | Chieftains and Kings | Varangur Chieftain; Varangur King; Thegn; Varangur Lord | 324
+Chieftains lead raids from the front. One who has conquered several clans may call himself king, and tradition says he must first catch and tame a wild chimera.
+
+% unit varangur | Clan Magi | Clan Magus; Clan Magi; Magus Conclave | 324
+The voices of Korgaan. After proving themselves in battle their minds are joined with his. Lesser magi work in threes, one for each of his faces, and throw bolts of power over great distances. One alone would be torn apart.

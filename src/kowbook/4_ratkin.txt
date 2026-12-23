@@ -1,0 +1,95 @@
+% add ratkin | 282-295
+Bharzak the Grim locked himself in his laboratory for thirteen years, so long that he was forgotten and replaced. He came out with a stream of new creatures behind him, rats mixed with dwarf, man, elf and goblin. He called them Gnorr and used the biggest of them to take his position back.
+
+### The breakout
+
+They were treated worse than any other slaves, and they watched and learned. When they rose, thousands of Abyssal Dwarfs died, and the Ratkin disappeared down tunnels they had been digging for years. That was over a century ago. Since then they have been called the Scourge, the Underkin, the Swarm and the Skitterfangs in one country after another.
+
+The Abyssal Dwarfs went on breeding them all the same, and mean to send them through the caves of the north against Chill.
+
+### Unshackled and yellow-tails
+
+Free Ratkin call themselves the Unshackled. Those still in slavery are yellow-tails. The Unshackled do not want to rescue them. They hate them, because their forebears could have run and did not.
+
+### Chitter and the screech-song
+
+Bharzak never meant them to speak. In the dark of the pits their squeaks turned into a language, Chitter, made of rat noises and bits of dwarf speech. The Abyssal Dwarfs noticed too late.
+
+They also sing. The screech-song began as a howl of misery and still tells of life in the pits. Hearing thousands of voices at once makes enemies sick and makes their ears bleed, so that many take it for a plague. The Ratkin have no idea.
+
+### At war
+
+One Ratkin is a coward. A pack is something else. An army gathers level by level inside the nest, so nobody sees it until it comes out of the ground. The Ratkin Nest has a page of its own.
+
+% new place | Ratkin Nest | Ratkin Nest; Ratkin Lair; Ratkin Nests | 286-292
+A Ratkin nest has seven levels, copying the seven circles of the Abyss. The slave Zruleek, who claimed that a Wicked One spoke to him, said it must be so. This account comes from a report to Dravak Dalken by his follower Kyshar Peakslord, who got it by torture and was careful to say there was nothing to worry about.
+
+- **First level:** the slave pits, full of wretches and captives of every race, guarded by brute enforcers.
+- **Second:** pens of mawbeasts stolen from goblins, and the hackpaws who ride them.
+- **Third:** the scurriers, who scout and steal. Their master scurriers live well, but not for long.
+- **Fourth:** the workshops, shared by engineers who build machines and splicers who build monsters.
+- **Fifth:** the war chiefs and their best fighters, always at each other's throats.
+- **Sixth:** the warlocks, among fumes and screams that keep everybody else away.
+- **Seventh:** the brood mother and her birthing-daughters.
+
+Orders come up from the bottom, and tend to change on the way.
+
+% new person | Zruleek | Zruleek | 286
+The Ratkin slave who said a Wicked One had told him to lead the uprising. After the escape he stopped the first nests from tearing themselves apart by announcing a vision: each nest should have seven levels, like the Abyss.
+
+% new person | Mother Cryza | Mother Cryza; Cryza | 294
+A brood mother blamed for a wave of terror across the Basilean province of Cortia and as far south as Amuklai. Several plagues, the destruction of Beluggia and the massacre at Perino are thought to be her work. With a coven of warlocks and a ritual that lasted three days she turned a deformed rat-fiend into the demon prince Scudku-z'luk. Only the two of them came out of the chamber alive.
+
+% add scudku-z-luk | 294
+He was born a badly deformed rat-fiend. Mother Cryza took him to her most secret chamber with a coven of mad warlocks. After three days of screaming she came out leading him on chains, a demon with burning eyes and a forked tongue. Ratkin in the tunnels above had torn out their own eyes from the visions.
+
+% new person | Golekh Skinflayer | Golekh Skinflayer; Skinflayer; Aka-Strach-Ya | 294
+An Abyssal Dwarf slave driver from the keep of Khalazahrm, famous for his temper. The Ratkin call him Aka-Strach-Ya, the burning lash, and fear him more than their own god. He rides a strengthened chariot pulled by a giant gore. His whip drives slaves forward and makes brave enemies freeze.
+
+% add bharzak-the-grim | 283-285
+Bharzak was almost killed by one of his own brutes in the uprising. He rebuilt his body from pieces of Ratkin and grotesque, and even hardened Abyssal Dwarfs look away when he passes. He still runs the breeding pits.
+
+% unit ratkin | Ratkin Warriors and Shock Troops | Ratkin Warriors; Ratkin Shock Troops; Spear Warriors | 293
+Warriors fight in big, chittering blocks with swords or spears. Those born larger and nastier become shock troops, who weaken the enemy so that the warriors can drown it in numbers.
+
+% unit ratkin | Ratkin Wretches and Vermintide | Wretches; Ratkin Slaves; Vermintide; Ratkin Swarm | 293
+The lowest of the low, starved and broken. When the enemy is not killing them their own side may be eating them. Carpets of ordinary vermin run with them and serve as a snack for the rest.
+
+% unit ratkin | Scurriers and Assassins | Scurriers; Scurrier; Master Scurrier; Ratkin Assassin | 292-293
+Scouts who throw things from a distance and then run. The most cunning become assassins or master scurriers. Now and then a birthing-daughter grows bored of her work and takes a scurrier gang for herself.
+
+% unit ratkin | Hackpaws | Hackpaw; Hackpaws | 292-293
+Ratkin who ride mawbeasts stolen from goblins. They ride one until it drops, eat it, and get another.
+
+% unit ratkin | Clawshots | Clawshot; Clawshots | 293
+Snipers with strange long rifles, who shoot from a hilltop behind a large shield. A hilltop is also a good place to start running from.
+
+% unit ratkin | Ratkin Brutes and Enforcers | Ratkin Brute; Brutes; Brute Enforcer; Brute Enforcers | 293
+Bharzak bred brutes for the mines. They admired their masters, and still plait their hair like dwarfs. Before a battle they are injected with serums that make them stronger and heal their wounds. The worst of them are enforcers, who kill anyone trying to slip away.
+
+% unit ratkin | Night Terrors, Nightmares and Rat-Fiends | Night Terror; Night Terrors; Nightmares; Ratkin Nightmares; Rat-Fiend; Rat-Fiends | 291, 293-294
+Living weapons made in the breeding pits with the Ratkin's diseased magic, called blightcraft. Most die at birth. The survivors are huge, unstable and always hungry.
+
+% unit ratkin | Brood Mother | Brood Mother; Brood Mothers; Birthing-Daughters; Birthing Daughters | 286-287, 294
+The ruler of a nest, bloated, nearly blind and very clever. She controls the horde with her mind and rarely comes to the surface, but fights savagely when she does. War chiefs who win great victories are invited to father her next litter. Nobody tells them that they will be eaten afterwards.
+
+% unit ratkin | War Chiefs and Warlocks | Warchief; Ratkin War Chief; War Chiefs; Warchiefs; Ratkin Warlock; Ratkin Warlocks | 287-291, 294
+War chiefs lead from behind with a whip and compete to please the brood mother. Warlocks take their magic from the Abyss and it changes them. Some have a demon's wings, hooves or second head. Far from the Abyss they keep imps, and eat them when they need more power.
+
+% unit ratkin | Swarm-Criers | Swarm-Crier; Swarm-Criers; Swarmcrier | 290, 293
+Warlocks driven mad by what they saw. They are blind and white-furred, and march with the pack under banners of bone and skin, shouting sermons or leading the screech-song.
+
+% unit ratkin | Death Engine and Shredder | Death Engine; Death Engines; Shredder; Shredders | 291, 294
+Death engines are rattling machines of blades, wheels and dark energy. No two are the same, and the crew did not really volunteer. The smaller shredder fires clouds of poisoned blades.
+
+% unit ratkin | Weapon Teams | Weapon Team; Weapon Teams; Mobile Weapon Teams | 294
+Teams carrying weapons stolen from the Abyssal Dwarfs, or worse, ones they made themselves.
+
+% unit ratkin | Tunnel Runners | Tunnel Runner; Tunnel Runners | 295
+Fast wheeled machines that carry messages between nests and serve as chariots in battle. The Abyssal Dwarfs liked the idea and now let their own slaves use them.
+
+% unit ratkin | The Tangle | Tangle; The Tangle; Puss-Bloats | 295
+A frame of rusty iron holding a filthy nest of fat, blind creatures called puss-bloats, carried along by a carpet of diseased rats. A swarm-crier rides at the back and directs their horrible magic.
+
+% new weapon | Last Breath | Last Breath; Aht-Skro | 293
+An explosive that Abyssal Dwarfs give to Ratkin slaves, who call it the Aht-Skro. It burns up the flesh and soul of the one who carries it. Many slaves volunteer, hoping for an end to their pain. They are not told that the blast sends their soul to the Abyss for ever.

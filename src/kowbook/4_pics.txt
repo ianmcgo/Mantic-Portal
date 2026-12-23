@@ -1,0 +1,50 @@
+% pic gharanok-the-impaler orcs krudger-and-krushers | kb-gharanok | Gharanok the Impaler, Krudger of the Splintered Bones | 1 | 87 | 0.13 0.395 0.845 0.862
+% pic orcs ax-greatax-and-longax | kb-orc | An orc with a heavy axe | 1 | 88 | fig 1
+% pic orcs gakamak-the-smasher morax | kb-orc-charge | An orc attacks under a red sky | 1 | 91 | fig 1
+% pic fight-wagon | kb-fight-wagon | Sketch of an orc fight wagon | 1 | 93 | fig 1
+% pic krudger-and-krushers | kb-orc-flagger | Sketch of an orc flagger with a banner | 1 | 94 | fig 1
+% pic orcs ax-greatax-and-longax | kb-orc-gate | An orc breaks into a stronghold | 1 | 95 | fig 1
+% pic jaarg-skarcry riftforged-orcs | kb-jaarg | Jaarg Skarcry, Terror of the Plains | 1 | 97 | 0.13 0.395 0.845 0.862
+% pic riftforgers-and-the-stormforged-shrine | kb-rift-hammer | Sketch of a Riftforged hammer | 1 | 98 | fig 1
+% pic riftforged-legionaries | kb-rift-shield | Sketch of a Riftforged shield | 1 | 99 | fig 1
+% pic helstrikers manticores | kb-manticore | Sketch of a Riftforged orc on a manticore | 1 | 100 | fig 1
+% pic riftforged-orcs riftforged-invasion-of-rhordia | kb-rift-battle | Sketch of the Riftforged legions in battle | 1 | 101 | fig 1
+% pic torffs-valem-massacre | kb-rift-stone | Sketch of a carved standing stone in a burnt land | 1 | 102 | fig 1
+% pic stormcallers | kb-stormcaller | Sketch of a Riftforged orc wreathed in lightning | 1 | 103 | fig 1
+% pic defence-of-hodenburg hodenburg conwy-macsen aeron-cadwallader | kb-hodenburg | Halflings fight the Riftforged orcs | 1 | 104 | 
+% pic stormslayers | kb-stormslayer | Sketch of a storm creature with a blade | 1 | 105 | fig 1
+% pic stormbringers riftforged-orcs grullik-headpuller | kb-stormbringer | A stormbringer rides to war | 1 | 106 | 
+% pic riftforged-legionaries defence-of-hodenburg | kb-rift-melee | Sketch of Riftforged orcs breaking a line of soldiers | 1 | 107 | fig 1
+% pic riftforged-legionaries | kb-rift-ranks | Sketch of a Riftforged legion | 1 | 108 | fig 1
+% pic riftforged-legionaries stormbringers | kb-legionary | A Riftforged orc with a hammer | 1 | 110 | fig 1
+% pic tundra-wolf-pack stormbringers | kb-rift-rider | A Riftforged orc on a horned beast | 1 | 112 | fig 1
+% pic ratkin-brutes-and-enforcers ratkin | kb-bigtooth | Bigtooth-Spinebreaker, Ratkin Brute | 1 | 113 | 0.13 0.395 0.845 0.862
+% pic ratkin-wretches-and-vermintide | kb-rats | Sketch of rats and a skull | 1 | 114 | fig 2
+% pic ratkin ratkin-warriors-and-shock-troops | kb-ratkin-army | The Ratkin march | 1 | 115 | fig 1
+% pic ratkin-warriors-and-shock-troops | kb-ratkin-spear | Sketch of a Ratkin with a spear | 1 | 117 | 0.215 0.55 0.475 0.92
+% pic night-terrors-nightmares-and-rat-fiends brood-mother | kb-ratkin-monster | Sketch of a Ratkin creature | 1 | 118 | 0.455 0.385 0.95 0.93
+% pic ratkin-nest ratkin | kb-ratkin-lair | A Ratkin lair and its seven levels | 1 | 119 | fig 1
+% pic war-chiefs-and-warlocks weapon-teams | kb-ratkin-gunner | Sketch of an armed Ratkin | 1 | 120 | 0.08 0.437 0.578 0.9
+% pic ratkin-brutes-and-enforcers | kb-ratkin-brute | Sketch of a Ratkin brute | 1 | 121 | 0.42 0.36 0.93 0.92
+% pic ratkin birth-of-the-gnorr | kb-ratkin-tunnel | Ratkin pour out of a tunnel | 1 | 125 | fig 1
+% pic reapers-and-souldrinkers nightstalkers | kb-reaper | Unknown Reaper, seen in the forests of Ileuthar | 1 | 126 | 0.13 0.395 0.845 0.862
+% pic butchers-and-fleshrippers nightstalkers | kb-butcher | A nightstalker butcher | 1 | 127 | fig 1
+% pic battle-of-tarisios | kb-nightstalker-siege | Nightstalkers attack a city wall | 1 | 129 | fig 1
+% pic phantoms | kb-phantom | A nightstalker with screaming skulls inside its cloak | 1 | 130 | fig 1
+% pic nightstalkers scarecrows | kb-nightstalker-snow | Nightstalkers in battle in the snow | 1 | 131 | fig 1
+% pic nightstalkers butchers-and-fleshrippers mind-screech | kb-nightstalker-horde | A horde of nightstalkers | 1 | 132 | fig 1
+% pic terrors | kb-terror | A nightstalker terror | 1 | 133 | fig 1
+% pic wights felkhan-the-lost undead | kb-felkhan | Felkhan the Lost, wight of Mhorgoth's legions | 1 | 136 | 0.13 0.395 0.845 0.862
+% pic necromancer jarvis undead | kb-necromancer | A necromancer with his staff | 1 | 137 | fig 1
+% pic skeleton-warriors-and-archers undead balefire | kb-undead-catapult | Skeletons with a balefire catapult | 1 | 138 | fig 1
+% pic mhorgoth-the-faceless morgoth | kb-mhorgoth | Mhorgoth raises the dead | 1 | 141 | fig 1
+% pic undead | kb-undead-valley | The dead march on a green land | 1 | 142 | fig 1
+% pic revenants skeleton-warriors-and-archers | kb-revenant | A revenant fights a dwarf | 1 | 143 | fig 1
+% pic lady-ilona vampire-lord vampires soul-reavers | kb-vampire | A vampire leads the dead | 1 | 144 | fig 1
+% pic soul-reavers | kb-undead-crest | Sketch of a winged helmet | 1 | 146 | fig 2
+% pic revenant-king | kb-revenant-king | A crowned lord of the dead | 1 | 148 | fig 1
+% pic undead necromancer mortibris | kb-undead-battle | A necromancer fights an army of dwarfs | 1 | 149 | 
+% pic taldak-the-blessed sons-of-korgaan varangur | kb-taldak | Taldak the Blessed, Son of Korgaan | 1 | 150 | 0.13 0.395 0.845 0.862
+% pic varangur bloodsworn chieftains-and-kings | kb-varangur-warrior | A Varangur warrior | 1 | 151 | fig 1
+% pic horse-raiders-and-direfangs | kb-varangur-rider | Sketch of Varangur in the snow | 1 | 153 | fig 1
+% pic varangur the-reckoning | kb-varangur-army | The Varangur on the march | 1 | 155 | 
