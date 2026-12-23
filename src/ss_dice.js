@@ -19,7 +19,7 @@ function ssdPanel(v) {
     const mel = v === "assault", a = ssdAtk(mel), d2 = ssdDef(mel);
     return `<h3 class="hfd-h">Attacker</h3>${ssdSel("at", "Model", u => u.s[mel ? 2 : 1])}${ssdStep("at.n", 1, 10, mel ? "Assault" : "Shoot")}<div class="ar-cks">${ssdChk("at.inj", "Injured <b>−1 die</b>")}${mel ? ssdChk("at.out", "Outnumbered <b>−1 die</b>") : ""}${ssdChk("df.dark", "Target in the dark <b>−1 die</b>")}</div>${ssdStep("at.x", -3, 6, "Other dice", arSg)}
       <h3 class="hfd-h">Defender</h3>${ssdSel("df", "Model", () => true)}${ssdStep("df.n", 1, 10, "Defence")}<div class="ar-cks">${ssdChk("df.inj", "Injured <b>−1 die</b>")}${ssdChk("df.beh", "Attacked from behind <b>−1 die</b>")}${mel ? ssdChk("df.out", "Outnumbered <b>−1 die</b>") : ssdChk("df.cov", "In cover <b>+1 die</b>")}</div>${ssdStep("df.x", -3, 6, "Other dice", arSg)}
-      <p class="hint hfd-sum"><i class="s0">Attack</i><span><b>${arPl(a, "die", "dice")}</b></span><i class="s1">Defence</i><span><b>${arPl(d2, "die", "dice")}</b></span></p>
+      <p class="hint hfd-sum"><i class="s1">Attack</i><span><b>${arPl(a, "die", "dice")}</b></span><i class="s0">Defence</i><span><b>${arPl(d2, "die", "dice")}</b></span></p>
       <button class="rollbtn wide" data-ssdroll="${v}">Roll ${a} against ${d2}</button>${ssdRead("fighting", "Fighting")}`;
   }
   if (v === "hack") return `${ssdStep("hk.n", 1, 8, "Tech")}${ssdStep("hk.f", 0, 6, "Firewall Strength")}<div class="ar-cks">${ssdChk("hk.lock", "Unlocking a door")}</div>${ssdStep("hk.need", 1, 5, ssd.hk.lock ? "Lock strength" : "Complexity")}<button class="rollbtn wide" data-ssdroll="hack">Roll ${ssd.hk.n} against ${ssd.hk.f}</button>${ssdRead("the base", "Terminals")}`;
@@ -44,14 +44,14 @@ function renderSsDice() {
 }
 function ssdFinish(v, title, A, D, big, small, good, live, names) {
   const waves = [];
-  if (A.length) waves.push({label: names[0], who: 0, res: "", dice: A.map((i, k) => ssDie("ssA", i, live && !live[k]))});
-  if (D.length) waves.push({label: names[1], who: 1, res: "", dice: D.map(i => ssDie("ssD", i))});
+  if (A.length) waves.push({label: names[0], who: 1, res: "", dice: A.map((i, k) => ssDie("ssA", i, live && !live[k]))});
+  if (D.length) waves.push({label: names[1], who: 0, res: "", dice: D.map(i => ssDie("ssD", i))});
   const syms = (k, R) => R.length ? `<div class="ss-fs">${R.map(i => ssSym(k, SS_FACES[i])).join("")}</div>` : "";
   ssd.res = {v, h: `<div class="ar-big ${good === true ? "ok" : good === false ? "no" : ""}"><b>${big}</b><small>${small}</small></div>${syms("ssA", A)}${syms("ssD", D)}`};
   dlog.unshift({id: uidGen(), t: Date.now(), kind: "ss", title, total: big, arc: A.map(i => ({v: ["-", "s", "B", "!"][SS_FACES[i]], h: 0, m: 0, c: SS_COL.ssA[0], f: "#ffffff"})).concat(D.map(i => ({v: ["-", "s", "B", "!"][SS_FACES[i]], h: 0, m: 0, c: SS_COL.ssD[0], f: "#ffffff"})))});
   dlog = dlog.slice(0, 60); saveLog(); ssdSave(); renderDice();
   const k = ssd.last;
-  play3D("sk", {theme: "ss", names, again: () => ssdDo(k), build: () => ({waves, good: good !== false, sum: `<b>${big}</b><small>${small}</small>`})});
+  play3D("sk", {theme: "ss", names: [names[1], names[0]], again: () => ssdDo(k), build: () => ({waves, good: good !== false, sum: `<b>${big}</b><small>${small}</small>`})});
 }
 function ssdDo(k) {
   ssd.last = k;

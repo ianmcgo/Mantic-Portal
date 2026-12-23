@@ -34,4 +34,4 @@
 @media (max-width:480px){.ss-banner{height:170px}.ss-cmid img{height:160px}.ss-ctop h3{font-size:17px}}
 .ss-f{width:34px;height:34px}
 .ss-fs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.ss-m .ss-f,.ss-mi{width:44px;height:44px;object-fit:contain;margin:0 auto;background:none}
+.ss-m .ss-f,.ss-m .ss-mi{width:36px;height:36px;object-fit:contain;margin:0;background:none;grid-row:1 / span 2;grid-column:1;align-self:center}

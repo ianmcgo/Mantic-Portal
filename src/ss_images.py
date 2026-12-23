@@ -12,7 +12,7 @@ SCENERY = {'table': 2050, 'table2': 2054, 'bench': 2058, 'term': 2062, 'term2': 
 TILES = {'tile-hall': 1886, 'tile-cross': 2034, 'tile-blood': 2134, 'tile-lab': 6482, 'tile-room': 4281, 'tile-x': 3612, 'tile-y': 3616}
 COUNTERS = {'reinf': 1902, 'reinf-x': 1898, 'casualty': 1906, 'casualty0': 1910, 'xp': 1914, 'damage': 1922, 'lock1': 1926, 'denied': 1930, 'lock2': 1934, 'start': 1942, 'm-red': 1954, 'm-green': 1958, 'm-yellow': 1962, 'm-black': 1966, 'm-blue': 1970, 'm-white': 1974, 'crate': 2078, 'crate2': 2082, 'crate3': 2086, 'sentry': 6201, 'forcefield': 6197, 'dark': 6358, 'charge': 2130}
 GEAR = {'medipack': 6205, 'adrenaline': 6203, 'visor': 6207, 'diffraction': 6193, 'shield': 6175, 'console': 6185, 'rifle': 5109}
-CROPS = {'components': (3, 30, 37, 438, 230), 'mission-a': (5, 36, 45, 438, 519), 'facing': (7, 36, 300, 234, 446), 'diagonal': (7, 246, 188, 447, 394), 'los': (10, 242, 106, 443, 338), 'template': (9, 242, 499, 441, 673), 'ruler': (9, 31, 400, 235, 558), 'arcs': (27, 29, 417, 228, 592), 'cards': (19, 40, 326, 238, 606), 'dice': (3, 30, 38, 112, 89), 'mercs': (3, 44, 217, 291, 300), 'bosses': (3, 35, 348, 298, 427)}
+CROPS = {'components': (3, 30, 37, 438, 230), 'mission-a': (5, 36, 45, 438, 519), 'facing': (7, 36, 300, 234, 446), 'diagonal': (7, 246, 188, 447, 394), 'los': (10, 242, 106, 443, 338), 'template': (9, 242, 499, 441, 673), 'ruler': (9, 31, 400, 235, 558), 'arcs': (27, 29, 417, 228, 592), 'cards': (19, 40, 326, 238, 606), 'dice': (3, 30, 38, 112, 89), 'mercs': (3, 44, 228, 291, 300), 'bosses': (3, 35, 348, 298, 427)}
 
 
 MASKS = {}

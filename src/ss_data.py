@@ -19,7 +19,10 @@ def need(path):
 
 def ss_data():
     d = json.loads(text('units.json'))
+    pages = {a['slug'] for f in ('wiki_articles.json', 'wiki_entities.json') for a in json.load(open(os.path.join(BASE, f), encoding='utf-8'))}
     for u in d['units']:
+        if u.get('wiki') not in pages:
+            u.pop('wiki', None)
         u['img'] = need('images/starsaga/%s.webp' % u.get('img', u['id']))
         art = 'images/starsaga/%s-art.webp' % u['id']
         if os.path.exists(os.path.join(ROOT, art)):
