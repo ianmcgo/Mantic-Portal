@@ -1,0 +1,1182 @@
+{
+ "deadzone": [
+  [
+   "images/wiki/np-cover.webp",
+   "Cover of Deadzone: Nexus Psi",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 1",
+   false
+  ],
+  [
+   "images/wiki/dz2-cover.webp",
+   "Peacekeeper Captain, from the cover of the second edition rulebook",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 1",
+   false
+  ],
+  [
+   "images/wiki/dz2-strike-teams.webp",
+   "Enforcers face Rebs",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 2",
+   false
+  ]
+ ],
+ "books": [
+  [
+   "images/wiki/np-cover.webp",
+   "Cover of Deadzone: Nexus Psi",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 1",
+   false
+  ]
+ ],
+ "nexus-psi-outbreak": [
+  [
+   "images/wiki/np-cover.webp",
+   "Cover of Deadzone: Nexus Psi",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 1",
+   false
+  ],
+  [
+   "images/wiki/np-sniper.webp",
+   "A sniper watches a Plague attack",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 13",
+   false
+  ],
+  [
+   "images/wiki/np-machine-hall.webp",
+   "Stage 3As hold the gantries over a machine hall",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 29",
+   false
+  ],
+  [
+   "images/wiki/np-breach.webp",
+   "Enforcers hold a breach against the Plague",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 47",
+   false
+  ]
+ ],
+ "sphere-expansions": [
+  [
+   "images/wiki/np-fleet.webp",
+   "A corporate fleet in orbit",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 2",
+   false
+  ],
+  [
+   "images/wiki/np-galaxy.webp",
+   "Map of the galaxy and its Spheres",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 26-27",
+   false
+  ]
+ ],
+ "gcps": [
+  [
+   "images/wiki/np-fleet.webp",
+   "A corporate fleet in orbit",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 2",
+   false
+  ],
+  [
+   "images/wiki/np-frontier-soldier.webp",
+   "A soldier on the Frontier",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 2",
+   false
+  ],
+  [
+   "images/wiki/np-siege.webp",
+   "Corporation Marines hold a ruined compound",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 9",
+   false
+  ],
+  [
+   "images/wiki/np-galaxy.webp",
+   "Map of the galaxy and its Spheres",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 26-27",
+   false
+  ],
+  [
+   "images/wiki/np-rooftop-soldier.webp",
+   "A soldier waits above a zombie-filled street",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 37",
+   false
+  ],
+  [
+   "images/wiki/np-landing-pad.webp",
+   "Corporation Marines defend a landing pad from the Plague",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 44",
+   false
+  ],
+  [
+   "images/wiki/dz2-city.webp",
+   "A GCPS city at night",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 20",
+   false
+  ],
+  [
+   "images/wiki/dz2-gcps-enforcers.webp",
+   "Enforcers and Corporation Marines",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 31",
+   false
+  ]
+ ],
+ "the-five-spheres": [
+  [
+   "images/wiki/np-frontier-ship.webp",
+   "A ship and its escort above a Frontier world",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 2",
+   true
+  ],
+  [
+   "images/wiki/np-frontier-city.webp",
+   "Looking out over a city from a control room",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 3",
+   false
+  ],
+  [
+   "images/wiki/np-galaxy.webp",
+   "Map of the galaxy and its Spheres",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 26-27",
+   true
+  ]
+ ],
+ "death-arc": [
+  [
+   "images/wiki/np-frontier-city.webp",
+   "Looking out over a city from a control room",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 3",
+   false
+  ],
+  [
+   "images/wiki/np-dead-world.webp",
+   "A skull among spent cartridges",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 4",
+   false
+  ]
+ ],
+ "plague-zombies": [
+  [
+   "images/wiki/np-last-stand.webp",
+   "A Yndij Reb surrounded by zombies",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 4",
+   false
+  ],
+  [
+   "images/wiki/np-zombie-horde.webp",
+   "A horde of zombies",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 22-23",
+   false
+  ],
+  [
+   "images/wiki/np-zombies-close-in.webp",
+   "Zombies close in on one survivor",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 24",
+   false
+  ],
+  [
+   "images/wiki/np-zombie-pack.webp",
+   "Zombies pour out of a ruin",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 25",
+   false
+  ]
+ ],
+ "yndij": [
+  [
+   "images/wiki/np-last-stand.webp",
+   "A Yndij Reb surrounded by zombies",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 4",
+   false
+  ]
+ ],
+ "rebs": [
+  [
+   "images/wiki/np-last-stand.webp",
+   "A Yndij Reb surrounded by zombies",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 4",
+   false
+  ],
+  [
+   "images/wiki/dz2-reb-sketch.webp",
+   "Sketch of a masked trooper",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 10",
+   false
+  ],
+  [
+   "images/wiki/dz2-rebs-ambush.webp",
+   "Rebs guard an ammunition store",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 35",
+   false
+  ],
+  [
+   "images/wiki/dz2-rebs-team.webp",
+   "A Reb strike team",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 84",
+   false
+  ],
+  [
+   "images/wiki/dz2-rebs-art.webp",
+   "Rebs raid a warehouse",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 90",
+   false
+  ]
+ ],
+ "nexus-psi": [
+  [
+   "images/wiki/np-plague-army.webp",
+   "The Plague of Nexus Psi",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 5",
+   true
+  ],
+  [
+   "images/wiki/np-outpost.webp",
+   "An outpost on Nexus Psi at night",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 6-7",
+   true
+  ],
+  [
+   "images/wiki/np-gantries.webp",
+   "Fighting across the gantries of a facility",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 28",
+   false
+  ],
+  [
+   "images/wiki/np-rockets.webp",
+   "Rocket shells",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 28",
+   false
+  ],
+  [
+   "images/wiki/np-engine.webp",
+   "Heavy machinery",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 38",
+   false
+  ],
+  [
+   "images/wiki/np-jungle-tower.webp",
+   "The Plague around a tower in the forest",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 45",
+   false
+  ]
+ ],
+ "the-plague": [
+  [
+   "images/wiki/np-plague-army.webp",
+   "The Plague of Nexus Psi",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 5",
+   false
+  ],
+  [
+   "images/wiki/np-plague-strike-team.webp",
+   "A Plague strike team",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 12",
+   false
+  ],
+  [
+   "images/wiki/np-plague-trophy.webp",
+   "Plague emblem of bone and blades",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 30",
+   false
+  ],
+  [
+   "images/wiki/np-burning-city.webp",
+   "Enforcers fight the Plague in a burning city",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 36",
+   false
+  ],
+  [
+   "images/wiki/np-honour-guard.webp",
+   "An Aberration, Stage 2As and other Plague creatures",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 41",
+   false
+  ],
+  [
+   "images/wiki/dz2-plague-tower.webp",
+   "A Plague strike team",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 49",
+   false
+  ],
+  [
+   "images/wiki/dz2-stage-2-art.webp",
+   "A Plague mutant feeds",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 52-53",
+   false
+  ]
+ ],
+ "outpost-w4": [
+  [
+   "images/wiki/np-outpost.webp",
+   "An outpost on Nexus Psi at night",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 6-7",
+   true
+  ]
+ ],
+ "outpost-h36": [
+  [
+   "images/wiki/np-outpost.webp",
+   "An outpost on Nexus Psi at night",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 6-7",
+   true
+  ],
+  [
+   "images/wiki/np-simmonds-lab.webp",
+   "Dr Gayle Simmonds at work in a laboratory",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 8",
+   false
+  ],
+  [
+   "images/wiki/np-machine-hall.webp",
+   "Stage 3As hold the gantries over a machine hall",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 29",
+   false
+  ]
+ ],
+ "reiker-corporation": [
+  [
+   "images/wiki/np-outpost.webp",
+   "An outpost on Nexus Psi at night",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 6-7",
+   false
+  ]
+ ],
+ "dr-remy-urovic": [
+  [
+   "images/wiki/np-stage-1a-art.webp",
+   "A Stage 1A",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 7",
+   false
+  ],
+  [
+   "images/wiki/np-stage-1a.webp",
+   "The Stage 1A that was Dr Remy Urovic",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 8",
+   true
+  ]
+ ],
+ "plague-lords": [
+  [
+   "images/wiki/np-stage-1a-art.webp",
+   "A Stage 1A",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 7",
+   false
+  ],
+  [
+   "images/wiki/np-stage-1a.webp",
+   "The Stage 1A that was Dr Remy Urovic",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 8",
+   false
+  ]
+ ],
+ "dr-gail-simmonds": [
+  [
+   "images/wiki/np-simmonds-lab.webp",
+   "Dr Gayle Simmonds at work in a laboratory",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 8",
+   false
+  ],
+  [
+   "images/wiki/np-simmonds-force.webp",
+   "Dr Gayle Simmonds with Plague Striders, Stage 3As and hounds",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 18",
+   false
+  ],
+  [
+   "images/units/dr-gayle-simmonds.webp",
+   "Dr Gayle Simmonds",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 20",
+   true
+  ]
+ ],
+ "mazon-labs": [
+  [
+   "images/wiki/np-simmonds-lab.webp",
+   "Dr Gayle Simmonds at work in a laboratory",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 8",
+   false
+  ]
+ ],
+ "fall-of-outpost-w4": [
+  [
+   "images/wiki/np-siege.webp",
+   "Corporation Marines hold a ruined compound",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 9",
+   true
+  ]
+ ],
+ "jet-bikes": [
+  [
+   "images/wiki/np-jet-bike-sketch.webp",
+   "Sketch of an Enforcer jet bike",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 10",
+   false
+  ],
+  [
+   "images/wiki/np-jet-bikes.webp",
+   "Enforcer jet bikes",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 40",
+   false
+  ],
+  [
+   "images/wiki/np-jet-bike-patrol.webp",
+   "Enforcer jet bikes on patrol",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 43",
+   false
+  ]
+ ],
+ "ajax-strider": [
+  [
+   "images/wiki/np-ajax-strider.webp",
+   "GR95 Ajax Strider",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 10",
+   true
+  ],
+  [
+   "images/wiki/np-striders.webp",
+   "Enforcer Striders, an Ajax among them, against a Plague Strider",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 31",
+   false
+  ]
+ ],
+ "grav-ram-spear": [
+  [
+   "images/wiki/np-ajax-strider.webp",
+   "GR95 Ajax Strider",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 10",
+   true
+  ]
+ ],
+ "aggressor-shield": [
+  [
+   "images/wiki/np-ajax-strider.webp",
+   "GR95 Ajax Strider",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 10",
+   true
+  ]
+ ],
+ "murderbirds": [
+  [
+   "images/units/murderbirds.webp",
+   "Murderbirds",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 11",
+   false
+  ],
+  [
+   "images/wiki/np-murderbirds-sketch.webp",
+   "Sketches of Murderbirds",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 20",
+   false
+  ]
+ ],
+ "bursters": [
+  [
+   "images/units/stage-2b-burster.webp",
+   "Stage 2B Burster",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 11",
+   true
+  ],
+  [
+   "images/wiki/np-bursters-attack.webp",
+   "Bursters lead an attack on Enforcers",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 30",
+   false
+  ]
+ ],
+ "stage-2b": [
+  [
+   "images/units/stage-2b-burster.webp",
+   "Stage 2B Burster",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 11",
+   true
+  ]
+ ],
+ "rebel-sniper": [
+  [
+   "images/wiki/np-sniper.webp",
+   "A sniper watches a Plague attack",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 13",
+   false
+  ]
+ ],
+ "plague-artefacts": [
+  [
+   "images/wiki/np-specimen.webp",
+   "A specimen in a tank",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 13",
+   true
+  ]
+ ],
+ "enforcer-operative": [
+  [
+   "images/wiki/np-enforcer-art.webp",
+   "An Enforcer",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 14",
+   false
+  ],
+  [
+   "images/wiki/dz2-enforcer-sketch.webp",
+   "Sketch of an Enforcer with a heavy weapon",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 22",
+   false
+  ],
+  [
+   "images/wiki/dz2-assault-sketch.webp",
+   "Sketch of an Enforcer with a rail weapon",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 59",
+   false
+  ]
+ ],
+ "enforcer-pathfinders": [
+  [
+   "images/wiki/np-pathfinders.webp",
+   "Enforcer Pathfinders with their D.O.G. drones",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 15",
+   false
+  ],
+  [
+   "images/wiki/np-tag-rifle.webp",
+   "Enforcer rifle",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 17",
+   false
+  ],
+  [
+   "images/wiki/dz2-pathfinder-bike.webp",
+   "A Pathfinder on a scout bike",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 39",
+   false
+  ],
+  [
+   "images/wiki/dz2-pathfinder-team.webp",
+   "Pathfinders advance with a D.O.G. drone",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 58",
+   false
+  ]
+ ],
+ "d-o-g-drone": [
+  [
+   "images/wiki/np-pathfinders.webp",
+   "Enforcer Pathfinders with their D.O.G. drones",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 15",
+   false
+  ],
+  [
+   "images/wiki/dz2-pathfinder-team.webp",
+   "Pathfinders advance with a D.O.G. drone",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 58",
+   false
+  ]
+ ],
+ "purge-of-outpost-h36": [
+  [
+   "images/wiki/np-h36-gate.webp",
+   "A Stage 1A, a Stage 2A and a swarm inside a facility, watched from a doorway",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 16",
+   true
+  ],
+  [
+   "images/wiki/np-bursters-attack.webp",
+   "Bursters lead an attack on Enforcers",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 30",
+   false
+  ],
+  [
+   "images/wiki/np-enforcer-attack.webp",
+   "Enforcers push into a Plague force",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 38",
+   false
+  ]
+ ],
+ "recon-unit-n32-19": [
+  [
+   "images/units/recon-unit-n32-19.webp",
+   "Recon Unit N32-19",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 16",
+   true
+  ],
+  [
+   "images/wiki/np-n32-19-wall.webp",
+   "Recon Unit N32-19 on the walls",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 39",
+   false
+  ]
+ ],
+ "enforcer-recon-units": [
+  [
+   "images/units/recon-unit-n32-19.webp",
+   "Recon Unit N32-19",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 16",
+   false
+  ]
+ ],
+ "rieker-city": [
+  [
+   "images/wiki/np-simmonds-force.webp",
+   "Dr Gayle Simmonds with Plague Striders, Stage 3As and hounds",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 18",
+   false
+  ]
+ ],
+ "leapers": [
+  [
+   "images/wiki/np-stage-2a-sketch.webp",
+   "Sketch of a Stage 2A",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 18",
+   false
+  ],
+  [
+   "images/wiki/np-tunnel.webp",
+   "Stage 2As and zombies burst from a tunnel",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 33",
+   false
+  ],
+  [
+   "images/wiki/dz2-stage-2-art.webp",
+   "A Plague mutant feeds",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 52-53",
+   false
+  ]
+ ],
+ "stage-3-ghouls": [
+  [
+   "images/wiki/np-simmonds-horde.webp",
+   "A horde of Stage 3As and hounds",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 19",
+   false
+  ],
+  [
+   "images/wiki/np-stage-3a-team.webp",
+   "Stage 3As with Plague hounds",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 21",
+   false
+  ]
+ ],
+ "plague-hounds": [
+  [
+   "images/wiki/np-stage-3a-team.webp",
+   "Stage 3As with Plague hounds",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 21",
+   false
+  ]
+ ],
+ "survival-of-the-fittest": [
+  [
+   "images/wiki/np-zombies-close-in.webp",
+   "Zombies close in on one survivor",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 24",
+   false
+  ],
+  [
+   "images/wiki/np-call-for-help.webp",
+   "Corporation Marines send a signal as the Plague closes in",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 32",
+   true
+  ],
+  [
+   "images/wiki/np-first-contact.webp",
+   "A Rebel Sorak surrounded by zombies",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 34",
+   false
+  ],
+  [
+   "images/wiki/np-rooftop-soldier.webp",
+   "A soldier waits above a zombie-filled street",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 37",
+   false
+  ]
+ ],
+ "enforcers": [
+  [
+   "images/wiki/np-enforcer-kit.webp",
+   "Enforcer armour and pistols",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 29",
+   false
+  ],
+  [
+   "images/wiki/np-burning-city.webp",
+   "Enforcers fight the Plague in a burning city",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 36",
+   false
+  ],
+  [
+   "images/wiki/np-enforcer-attack.webp",
+   "Enforcers push into a Plague force",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 38",
+   false
+  ],
+  [
+   "images/wiki/np-jet-bike-patrol.webp",
+   "Enforcer jet bikes on patrol",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 43",
+   false
+  ],
+  [
+   "images/wiki/np-dropship.webp",
+   "An Enforcer dropship under fire",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 49",
+   false
+  ],
+  [
+   "images/wiki/dz2-visor-sketch.webp",
+   "Sketches of Enforcer helmets",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 19",
+   false
+  ],
+  [
+   "images/wiki/dz2-gcps-enforcers.webp",
+   "Enforcers and Corporation Marines",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 31",
+   false
+  ],
+  [
+   "images/wiki/dz2-fortress.webp",
+   "Asterians storm an Enforcer strongpoint",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 45-46",
+   false
+  ],
+  [
+   "images/wiki/dz2-enforcer-team.webp",
+   "An Enforcer strike team",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 54",
+   false
+  ],
+  [
+   "images/wiki/dz2-enforcer-art.webp",
+   "Assault Enforcers jump into battle",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 95",
+   false
+  ]
+ ],
+ "strider": [
+  [
+   "images/wiki/np-striders.webp",
+   "Enforcer Striders, an Ajax among them, against a Plague Strider",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 31",
+   false
+  ]
+ ],
+ "sorak": [
+  [
+   "images/wiki/np-first-contact.webp",
+   "A Rebel Sorak surrounded by zombies",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 34",
+   false
+  ]
+ ],
+ "chovar": [
+  [
+   "images/wiki/np-chovar.webp",
+   "A Chovar cornered by zombies",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 35",
+   false
+  ]
+ ],
+ "aberration": [
+  [
+   "images/wiki/np-honour-guard.webp",
+   "An Aberration, Stage 2As and other Plague creatures",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 41",
+   false
+  ],
+  [
+   "images/wiki/np-jungle-tower.webp",
+   "The Plague around a tower in the forest",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 45",
+   false
+  ],
+  [
+   "images/wiki/dz2-aberration-sketch.webp",
+   "Sketch of a Plague creature",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 27",
+   false
+  ],
+  [
+   "images/wiki/dz2-mutant-sketch.webp",
+   "Sketch of a Plague creature",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 108",
+   false
+  ]
+ ],
+ "forge-fathers": [
+  [
+   "images/wiki/np-forge-fathers-plague.webp",
+   "Steel Warriors surrounded by the Plague",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 42",
+   false
+  ],
+  [
+   "images/wiki/dz2-helm-sketch.webp",
+   "Sketches of Forge Father helms",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 9",
+   false
+  ],
+  [
+   "images/wiki/dz2-forge-father-team.webp",
+   "A Forge Father strike team",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 66",
+   false
+  ],
+  [
+   "images/wiki/dz2-mine.webp",
+   "Brokkrs defend a mine from the Plague",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 96-97",
+   false
+  ],
+  [
+   "images/wiki/dz2-cannon-sketch.webp",
+   "Sketch of a heavy weapon",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 99",
+   false
+  ]
+ ],
+ "steel-warriors": [
+  [
+   "images/wiki/np-forge-fathers-plague.webp",
+   "Steel Warriors surrounded by the Plague",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 42",
+   false
+  ],
+  [
+   "images/wiki/dz2-stormrage-sketch.webp",
+   "Sketch of a Stormrage Veteran",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 25",
+   false
+  ],
+  [
+   "images/wiki/dz2-steel-warriors.webp",
+   "Steel Warriors face the Veer-myn",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 69",
+   false
+  ],
+  [
+   "images/wiki/dz2-steel-warrior-sketch.webp",
+   "Sketch of a Steel Warrior with a heavy weapon",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 104",
+   false
+  ]
+ ],
+ "enforcer-peacekeepers": [
+  [
+   "images/wiki/np-peacekeepers.webp",
+   "Enforcer Peacekeepers with Defender Shields",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 46",
+   false
+  ],
+  [
+   "images/wiki/dz2-peacekeeper-art.webp",
+   "An Enforcer Peacekeeper",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 40",
+   false
+  ]
+ ],
+ "peacekeeper-captain": [
+  [
+   "images/wiki/dz2-cover.webp",
+   "Peacekeeper Captain, from the cover of the second edition rulebook",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 1",
+   false
+  ],
+  [
+   "images/wiki/dz2-peacekeeper-captain.webp",
+   "A Peacekeeper Captain waits in the dark",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 30",
+   false
+  ]
+ ],
+ "marauders": [
+  [
+   "images/wiki/dz2-command-room.webp",
+   "Marauders at a command post as the NavCorp link is lost",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 6",
+   false
+  ],
+  [
+   "images/wiki/dz2-marauder-team.webp",
+   "A Marauder strike team",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 78",
+   false
+  ],
+  [
+   "images/wiki/dz2-marauder-art.webp",
+   "A Marauder Commando opens fire",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 82-83",
+   false
+  ],
+  [
+   "images/wiki/dz2-marauder-gun-sketch.webp",
+   "Sketch of a Marauder pistol",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 82",
+   false
+  ]
+ ],
+ "containment-protocol": [
+  [
+   "images/wiki/dz2-command-room.webp",
+   "Marauders at a command post as the NavCorp link is lost",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 6",
+   false
+  ]
+ ],
+ "accutek-weapons": [
+  [
+   "images/wiki/dz2-rifle-sketch.webp",
+   "Sketch of a rifle",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 11",
+   false
+  ],
+  [
+   "images/wiki/dz2-shotgun-sketch.webp",
+   "Sketch of a shotgun",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 102",
+   false
+  ],
+  [
+   "images/wiki/dz2-gun-sketch.webp",
+   "Sketch of a rifle",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 103",
+   false
+  ]
+ ],
+ "cyphers": [
+  [
+   "images/wiki/dz2-cypher-sketch.webp",
+   "Sketch of a Cypher",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 13",
+   false
+  ],
+  [
+   "images/wiki/dz2-asterian-advance.webp",
+   "An Overseer leads Cyphers forward",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 24",
+   false
+  ],
+  [
+   "images/wiki/dz2-asterian-art.webp",
+   "A Cypher against Iron Ancestors",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 26",
+   false
+  ],
+  [
+   "images/wiki/dz2-cypher-art.webp",
+   "A Cypher",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 77",
+   false
+  ]
+ ],
+ "brood-mothers": [
+  [
+   "images/wiki/dz2-brood-mother.webp",
+   "A Brood Mother",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 14",
+   false
+  ]
+ ],
+ "kalyshi": [
+  [
+   "images/wiki/dz2-kalyshi-art.webp",
+   "Two fighters duel in a hangar",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 23",
+   false
+  ]
+ ],
+ "asterians": [
+  [
+   "images/wiki/dz2-asterian-advance.webp",
+   "An Overseer leads Cyphers forward",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 24",
+   false
+  ],
+  [
+   "images/wiki/dz2-asterian-art.webp",
+   "A Cypher against Iron Ancestors",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 26",
+   false
+  ],
+  [
+   "images/wiki/dz2-fortress.webp",
+   "Asterians storm an Enforcer strongpoint",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 45-46",
+   false
+  ],
+  [
+   "images/wiki/dz2-asterian-team.webp",
+   "An Asterian strike team",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 72",
+   false
+  ],
+  [
+   "images/wiki/dz2-flyer-sketch.webp",
+   "Sketch of an Asterian flyer",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 74",
+   false
+  ]
+ ],
+ "overseers": [
+  [
+   "images/wiki/dz2-asterian-advance.webp",
+   "An Overseer leads Cyphers forward",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 24",
+   false
+  ]
+ ],
+ "forge-guard": [
+  [
+   "images/wiki/dz2-forge-guard.webp",
+   "Forge Guard behind a barricade",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 29",
+   false
+  ]
+ ],
+ "veer-myn": [
+  [
+   "images/wiki/dz2-brokkrs.webp",
+   "A Veer-myn brood overruns a Brokkr crew",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 34",
+   false
+  ],
+  [
+   "images/wiki/dz2-veer-myn-team.webp",
+   "A Veer-myn strike team",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 60",
+   false
+  ],
+  [
+   "images/wiki/dz2-veer-myn-art.webp",
+   "A Veer-myn in heavy armour",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 64-65",
+   false
+  ],
+  [
+   "images/wiki/dz2-veer-myn-sketch.webp",
+   "Sketch of a Veer-myn",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 98",
+   false
+  ],
+  [
+   "images/wiki/dz2-veer-myn-raid.webp",
+   "A Veer-myn brood attacks",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 105",
+   false
+  ]
+ ],
+ "brokkrs": [
+  [
+   "images/wiki/dz2-brokkrs.webp",
+   "A Veer-myn brood overruns a Brokkr crew",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 34",
+   false
+  ],
+  [
+   "images/wiki/dz2-mine.webp",
+   "Brokkrs defend a mine from the Plague",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 96-97",
+   false
+  ],
+  [
+   "images/wiki/dz2-brokkr-sketch.webp",
+   "Sketch of a Brokkr and a bomb bot",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 101",
+   false
+  ]
+ ],
+ "rebel-commander": [
+  [
+   "images/wiki/dz2-rebs-ambush.webp",
+   "Rebs guard an ammunition store",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 35",
+   false
+  ],
+  [
+   "images/wiki/dz2-rebs-art.webp",
+   "Rebs raid a warehouse",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 90",
+   false
+  ]
+ ],
+ "mercs": [
+  [
+   "images/wiki/dz2-cornered.webp",
+   "Enforcers corner a mixed band of mercenaries",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 37",
+   false
+  ],
+  [
+   "images/wiki/dz2-gunslinger-sketch.webp",
+   "Sketch of a gunman in a long coat",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 104",
+   false
+  ]
+ ],
+ "weapon-platforms": [
+  [
+   "images/wiki/dz2-platform-sketch.webp",
+   "Sketch of an Asterian weapon platform",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 42",
+   false
+  ]
+ ],
+ "progenitors": [
+  [
+   "images/wiki/dz2-progenitors.webp",
+   "Progenitors",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 61",
+   false
+  ],
+  [
+   "images/wiki/dz2-veer-myn-art.webp",
+   "A Veer-myn in heavy armour",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 64-65",
+   false
+  ]
+ ],
+ "huscarls": [
+  [
+   "images/wiki/dz2-huscarl-sketch.webp",
+   "Sketch of a Forge Guard Huscarl",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 71",
+   false
+  ]
+ ],
+ "sky-razors": [
+  [
+   "images/wiki/dz2-razor-sketch.webp",
+   "Sketch of a Sky Razor",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 76",
+   false
+  ]
+ ],
+ "orc-commandos": [
+  [
+   "images/wiki/dz2-marauder-art.webp",
+   "A Marauder Commando opens fire",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 82-83",
+   false
+  ]
+ ],
+ "teratons": [
+  [
+   "images/wiki/dz2-teraton-sketch.webp",
+   "Sketch of a Teraton",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 89",
+   false
+  ]
+ ],
+ "assault-enforcer": [
+  [
+   "images/wiki/dz2-enforcer-art.webp",
+   "Assault Enforcers jump into battle",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 95",
+   false
+  ]
+ ],
+ "bomb-bot": [
+  [
+   "images/wiki/dz2-brokkr-sketch.webp",
+   "Sketch of a Brokkr and a bomb bot",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 101",
+   false
+  ]
+ ],
+ "stalkers": [
+  [
+   "images/wiki/dz2-veer-myn-raid.webp",
+   "A Veer-myn brood attacks",
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 105",
+   false
+  ]
+ ]
+}

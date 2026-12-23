@@ -1,0 +1,118 @@
+np-cover|nx_01_000|N 1|Cover of Deadzone: Nexus Psi|deadzone, books, nexus-psi-outbreak
+np-fleet|nx_03_009|N 2|A corporate fleet in orbit|sphere-expansions, gcps
+np-frontier-ship|nx_04_007|N 2|A ship and its escort above a Frontier world|the-five-spheres
+np-frontier-soldier|nx_04_012|N 2|A soldier on the Frontier|gcps
+np-frontier-city|nx_05_005|N 3|Looking out over a city from a control room|death-arc, the-five-spheres
+np-dead-world|nx_06_007|N 4|A skull among spent cartridges|death-arc
+np-last-stand|nx_06_009|N 4|A Yndij Reb surrounded by zombies|plague-zombies, yndij, rebs
+np-plague-army|nx_07_005|N 5|The Plague of Nexus Psi|nexus-psi, the-plague
+np-outpost|nx_08_007|N 6-7|An outpost on Nexus Psi at night|nexus-psi, outpost-w4, outpost-h36, reiker-corporation
+np-stage-1a-art|nx_09_006|N 7|A Stage 1A|dr-remy-urovic, plague-lords
+np-simmonds-lab|nx_10_003|N 8|Dr Gayle Simmonds at work in a laboratory|dr-gail-simmonds, outpost-h36, mazon-labs
+np-stage-1a|nx_10_004|N 8|The Stage 1A that was Dr Remy Urovic|dr-remy-urovic, plague-lords
+np-siege|nx_11_001|N 9|Corporation Marines hold a ruined compound|fall-of-outpost-w4, gcps
+np-jet-bike-sketch|nx_12_008|N 10|Sketch of an Enforcer jet bike|jet-bikes
+np-ajax-strider|nx_12_009|N 10|GR95 Ajax Strider|ajax-strider, grav-ram-spear, aggressor-shield
+np-murderbirds|nx_13_013|N 11|Murderbirds|murderbirds
+np-burster|nx_13_015|N 11|Stage 2B Burster|bursters, stage-2b
+np-plague-strike-team|nx_14_007|N 12|A Plague strike team|the-plague
+np-sniper|nx_15_006|N 13|A sniper watches a Plague attack|rebel-sniper, nexus-psi-outbreak
+np-specimen|nx_15_007|N 13|A specimen in a tank|plague-artefacts
+np-enforcer-art|nx_16_007|N 14|An Enforcer|enforcer-operative
+np-pathfinders|nx_17_007|N 15|Enforcer Pathfinders with their D.O.G. drones|enforcer-pathfinders, d-o-g-drone
+np-h36-gate|nx_18_008|N 16|A Stage 1A, a Stage 2A and a swarm inside a facility, watched from a doorway|purge-of-outpost-h36
+np-n32-19|nx_18_009|N 16|Recon Unit N32-19|recon-unit-n32-19, enforcer-recon-units
+np-tag-rifle|nx_19_003|N 17|Enforcer rifle|enforcer-pathfinders
+np-simmonds-force|nx_20_003|N 18|Dr Gayle Simmonds with Plague Striders, Stage 3As and hounds|dr-gail-simmonds, rieker-city
+np-stage-2a-sketch|nx_20_004|N 18|Sketch of a Stage 2A|leapers
+np-simmonds-horde|nx_21_007|N 19|A horde of Stage 3As and hounds|stage-3-ghouls
+np-simmonds|nx_22_006|N 20|Dr Gayle Simmonds|dr-gail-simmonds
+np-murderbirds-sketch|nx_22_008|N 20|Sketches of Murderbirds|murderbirds
+np-stage-3a-team|nx_23_003|N 21|Stage 3As with Plague hounds|stage-3-ghouls, plague-hounds
+np-zombie-horde|nx_24_004|N 22-23|A horde of zombies|plague-zombies
+np-zombies-close-in|nx_26_001|N 24|Zombies close in on one survivor|plague-zombies, survival-of-the-fittest
+np-zombie-pack|nx_27_001|N 25|Zombies pour out of a ruin|plague-zombies
+np-galaxy|nx_28_007|N 26-27|Map of the galaxy and its Spheres|the-five-spheres, sphere-expansions, gcps
+np-gantries|nx_30_007|N 28|Fighting across the gantries of a facility|nexus-psi
+np-rockets|nx_30_008|N 28|Rocket shells|nexus-psi
+np-machine-hall|nx_31_005|N 29|Stage 3As hold the gantries over a machine hall|outpost-h36, nexus-psi-outbreak
+np-enforcer-kit|nx_31_006|N 29|Enforcer armour and pistols|enforcers
+np-bursters-attack|nx_32_003|N 30|Bursters lead an attack on Enforcers|bursters, purge-of-outpost-h36
+np-plague-trophy|nx_32_004|N 30|Plague emblem of bone and blades|the-plague
+np-striders|nx_33_001|N 31|Enforcer Striders, an Ajax among them, against a Plague Strider|strider, ajax-strider
+np-call-for-help|nx_34_007|N 32|Corporation Marines send a signal as the Plague closes in|survival-of-the-fittest
+np-tunnel|nx_35_005|N 33|Stage 2As and zombies burst from a tunnel|leapers
+np-first-contact|nx_36_005|N 34|A Rebel Sorak surrounded by zombies|survival-of-the-fittest, sorak
+np-chovar|nx_37_005|N 35|A Chovar cornered by zombies|chovar
+np-burning-city|nx_38_003|N 36|Enforcers fight the Plague in a burning city|the-plague, enforcers
+np-rooftop-soldier|nx_39_003|N 37|A soldier waits above a zombie-filled street|survival-of-the-fittest, gcps
+np-engine|nx_40_007|N 38|Heavy machinery|nexus-psi
+np-enforcer-attack|nx_40_009|N 38|Enforcers push into a Plague force|purge-of-outpost-h36, enforcers
+np-n32-19-wall|nx_41_005|N 39|Recon Unit N32-19 on the walls|recon-unit-n32-19
+np-jet-bikes|nx_42_005|N 40|Enforcer jet bikes|jet-bikes
+np-honour-guard|nx_43_003|N 41|An Aberration, Stage 2As and other Plague creatures|aberration, the-plague
+np-forge-fathers-plague|nx_44_003|N 42|Steel Warriors surrounded by the Plague|forge-fathers, steel-warriors
+np-jet-bike-patrol|nx_45_003|N 43|Enforcer jet bikes on patrol|jet-bikes, enforcers
+np-landing-pad|nx_46_001|N 44|Corporation Marines defend a landing pad from the Plague|gcps
+np-jungle-tower|nx_47_001|N 45|The Plague around a tower in the forest|nexus-psi, aberration
+np-peacekeepers|nx_48_003|N 46|Enforcer Peacekeepers with Defender Shields|enforcer-peacekeepers
+np-breach|nx_49_001|N 47|Enforcers hold a breach against the Plague|nexus-psi-outbreak
+np-dropship|nx_51_001|N 49|An Enforcer dropship under fire|enforcers
+dz2-cover|r1_01_002|R 1|Peacekeeper Captain, from the cover of the second edition rulebook|deadzone, peacekeeper-captain
+dz2-strike-teams|r1_02_006|R 2|Enforcers face Rebs|deadzone
+dz2-command-room|r1_06_001|R 6|Marauders at a command post as the NavCorp link is lost|marauders, containment-protocol
+dz2-helm-sketch|r1_09_002|R 9|Sketches of Forge Father helms|forge-fathers
+dz2-reb-sketch|r1_10_003|R 10|Sketch of a masked trooper|rebs
+dz2-rifle-sketch|r1_11_003|R 11|Sketch of a rifle|accutek-weapons
+dz2-cypher-sketch|r1_13_003|R 13|Sketch of a Cypher|cyphers
+dz2-brood-mother|r1_14_009|R 14|A Brood Mother|brood-mothers
+dz2-visor-sketch|r1_19_019|R 19|Sketches of Enforcer helmets|enforcers
+dz2-city|r1_20_004|R 20|A GCPS city at night|gcps
+dz2-enforcer-sketch|r1_22_002|R 22|Sketch of an Enforcer with a heavy weapon|enforcer-operative
+dz2-kalyshi-art|r1_23_001|R 23|Two fighters duel in a hangar|kalyshi
+dz2-asterian-advance|r1_24_003|R 24|An Overseer leads Cyphers forward|asterians, overseers, cyphers
+dz2-stormrage-sketch|r1_25_012|R 25|Sketch of a Stormrage Veteran|steel-warriors
+dz2-asterian-art|r1_26_001|R 26|A Cypher against Iron Ancestors|asterians, cyphers
+dz2-aberration-sketch|r1_27_004|R 27|Sketch of a Plague creature|aberration
+dz2-forge-guard|r1_29_003|R 29|Forge Guard behind a barricade|forge-guard
+dz2-peacekeeper-captain|r1_30_003|R 30|A Peacekeeper Captain waits in the dark|peacekeeper-captain
+dz2-gcps-enforcers|r1_31_003|R 31|Enforcers and Corporation Marines|gcps, enforcers
+dz2-brokkrs|r1_34_003|R 34|A Veer-myn brood overruns a Brokkr crew|veer-myn, brokkrs
+dz2-rebs-ambush|r1_35_003|R 35|Rebs guard an ammunition store|rebs, rebel-commander
+dz2-cornered|r1_37_003|R 37|Enforcers corner a mixed band of mercenaries|mercs
+dz2-pathfinder-bike|r1_39_017|R 39|A Pathfinder on a scout bike|enforcer-pathfinders
+dz2-peacekeeper-art|r1_40_004|R 40|An Enforcer Peacekeeper|enforcer-peacekeepers
+dz2-platform-sketch|r1_42_005|R 42|Sketch of an Asterian weapon platform|weapon-platforms
+dz2-fortress|r1_45_000|R 45-46|Asterians storm an Enforcer strongpoint|asterians, enforcers
+dz2-plague-tower|r1_49_001|R 49|A Plague strike team|the-plague
+dz2-stage-2-art|r2_03_001|R 52-53|A Plague mutant feeds|the-plague, leapers
+dz2-enforcer-team|r2_05_001|R 54|An Enforcer strike team|enforcers
+dz2-pathfinder-team|r2_09_020|R 58|Pathfinders advance with a D.O.G. drone|enforcer-pathfinders, d-o-g-drone
+dz2-assault-sketch|r2_10_001|R 59|Sketch of an Enforcer with a rail weapon|enforcer-operative
+dz2-veer-myn-team|r2_11_001|R 60|A Veer-myn strike team|veer-myn
+dz2-progenitors|r2_12_009|R 61|Progenitors|progenitors
+dz2-veer-myn-art|r2_15_001|R 64-65|A Veer-myn in heavy armour|veer-myn, progenitors
+dz2-forge-father-team|r2_17_001|R 66|A Forge Father strike team|forge-fathers
+dz2-steel-warriors|r2_20_013|R 69|Steel Warriors face the Veer-myn|steel-warriors
+dz2-huscarl-sketch|r2_22_003|R 71|Sketch of a Forge Guard Huscarl|huscarls
+dz2-asterian-team|r2_23_001|R 72|An Asterian strike team|asterians
+dz2-flyer-sketch|r2_25_019|R 74|Sketch of an Asterian flyer|asterians
+dz2-razor-sketch|r2_27_010|R 76|Sketch of a Sky Razor|sky-razors
+dz2-cypher-art|r2_28_001|R 77|A Cypher|cyphers
+dz2-marauder-team|r2_29_001|R 78|A Marauder strike team|marauders
+dz2-marauder-art|r2_33_001|R 82-83|A Marauder Commando opens fire|marauders, orc-commandos
+dz2-marauder-gun-sketch|r2_33_015|R 82|Sketch of a Marauder pistol|marauders
+dz2-rebs-team|r2_35_001|R 84|A Reb strike team|rebs
+dz2-teraton-sketch|r2_40_001|R 89|Sketch of a Teraton|teratons
+dz2-rebs-art|r2_41_008|R 90|Rebs raid a warehouse|rebs, rebel-commander
+dz2-enforcer-art|r2_46_001|R 95|Assault Enforcers jump into battle|assault-enforcer, enforcers
+dz2-mine|r2_47_000|R 96-97|Brokkrs defend a mine from the Plague|brokkrs, forge-fathers
+dz2-veer-myn-sketch|r2_49_003|R 98|Sketch of a Veer-myn|veer-myn
+dz2-cannon-sketch|r2_50_003|R 99|Sketch of a heavy weapon|forge-fathers
+dz2-brokkr-sketch|r2_52_003|R 101|Sketch of a Brokkr and a bomb bot|bomb-bot, brokkrs
+dz2-shotgun-sketch|r2_53_003|R 102|Sketch of a shotgun|accutek-weapons
+dz2-gun-sketch|r2_54_003|R 103|Sketch of a rifle|accutek-weapons
+dz2-steel-warrior-sketch|r2_55_001|R 104|Sketch of a Steel Warrior with a heavy weapon|steel-warriors
+dz2-gunslinger-sketch|r2_55_002|R 104|Sketch of a gunman in a long coat|mercs
+dz2-veer-myn-raid|r2_56_001|R 105|A Veer-myn brood attacks|veer-myn, stalkers
+dz2-mutant-sketch|r2_59_007|R 108|Sketch of a Plague creature|aberration

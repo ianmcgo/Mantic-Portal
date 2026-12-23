@@ -1,0 +1,269 @@
+% add | plague-hounds | p | alias: Plague Hounds; Hellhounds; Stage 3D | fac: the-plague | dzu: Stage 3d 'hellhound' | src: R 50
+Tame hounds that met the Plague. They are fast, savage and utterly lethal in a pack.
+
+
+% new | Stage 3A Loader | unit | alias: Stage 3A Loader | fac: the-plague | src: R 51
+Stage 3A Loaders are Stage 3s that crew heavy weapons. Enough of their old awareness is left to prime and load the right ammunition.
+
+% new | Stage 3A Specialist | unit | alias: Stage 3A Specialist | fac: the-plague | dzu: Stage 3a Weapons Team | src: R 51
+Stage 3A Specialists can still use heavy weapons and even drive vehicles. They have lost some of their skill, but make up for it with a grim, mechanical will.
+
+% add | aberration | p | fac: the-plague; mazon-labs | dzu: Aberration; Aberration Specimen | src: R 51; N 48
+Aberrations have the shape of a Stage 1A but are larger and far more aggressive. They do not spread the Plague, and seem to want nothing but to kill. One rogue Aberration was found lurking in a ruined tenement on Nexus Psi.
+
+% new | Plague Swarm | unit | alias: Plague Swarm; Plague Swarms | fac: the-plague | dzu: Plague Swarm | src: R 51
+No creature is too small for the Plague. The vermin and insects of an infected world join into a living tide of infected teeth, claws and flesh.
+
+% new | Plague Teraton | unit | alias: Plague Teraton; Plague Teratons | fac: the-plague | dzu: Plague Teraton | src: R 51; N 20
+Infection takes nothing away from the strength and ferocity of a Teraton, nor from its power to teleport. Plague Teratons are rare and deadly. Dr Gayle Simmonds has been known to lead them.
+
+% new | Plague Enforcer | unit | alias: Plague Enforcer; Plague Enforcers | fac: the-plague | dzu: Plague Enforcer | src: R 51; N 20-21
+Some missions are dangerous even for Enforcers, and those sent on them are given experimental weapons. Not all come back, at least not in the form they left in. A Plague Enforcer still carries that untested weapon and still has a working jump pack.
+
+% new | Enforcer Captain | unit | alias: Enforcer Captain; Enforcer Captains | fac: enforcers | dzu: Enforcer Captain | src: R 55
+The corporate military may hand out rank, but Enforcers earn it. A Captain is a peerless fighter and planner in a force already made of the best, and is known for being very hard to put down.
+
+% new | Peacekeeper Captain | unit | alias: Peacekeeper Captain; Peacekeeper Captains | fac: enforcers | dzu: Peacekeeper Captain | src: R 55
+Some Enforcer Captains go to battle in Peacekeeper armour. Most of them served in a Peacekeeper division before they took command.
+
+% new | Enforcer Sergeant | unit | alias: Enforcer Sergeant; Enforcer Sergeants | fac: enforcers | dzu: Enforcer Sergeant | src: R 55
+Squad leaders with a wealth of combat experience and the sense to use it. They keep jump troops moving faster than an enemy can follow.
+
+% new | Assault Enforcer | unit | alias: Assault Enforcer; Assault Enforcers | fac: enforcers | dzu: Assault Enforcer | src: R 56
+Specialists with deadly close combat weapons who take the fight to the enemy in lightning attacks that leave nobody alive. The wristblade is their usual weapon.
+
+% new | Enforcer Operative | unit | alias: Enforcer Operative; Enforcer Operatives | fac: enforcers | dzu: Enforcer Operative | src: R 56-57
+The standard Enforcer is the Council's iron fist: improved by the best science and biotech it has, and armed with the most advanced technology that credits can buy.
+
+Many train in a further skill, from sniping to engineering. These specialists are the backbone of the Corps, and their knowledge is often what decides a mission.
+
+% add | enforcer-peacekeepers | p | alias: Peacekeepers; Peacekeeper; Enforcer Peacekeeper | fac: enforcers | dzu: Peacekeeper; Assault Peacekeeper; Mk IV Novashock Peacekeeper | src: R 57
+Their armour could stop a tank shell and their weapons shred infantry and light vehicles. They are used when subtlety is no longer an option.
+
+% new | Enforcer Medic | unit | alias: Enforcer Medic; Enforcer Medics | fac: enforcers | src: R 57
+Enforcers are tough, but they can be killed. Their combat medics fight as well as any of their comrades, but their first duty is to keep those comrades in the battle.
+
+% new | Enforcer Engineer | unit | alias: Enforcer Engineer; Enforcer Engineers | fac: enforcers | src: R 57
+Enforcer Engineers often set up automated sentry guns. They are also able field mechanics and hackers who break into enemy systems and repair defences.
+
+% add | d-o-g-drone | p | alias: D.O.G.; D.O.G. drones; D.O.G. drone; Deployable Offensive Gun Platform | fac: enforcers | dzu: D.o.g. Drone | src: R 58; N 17
+A four-legged automatic chassis built to carry heavy weapons over any ground.
+
+% add | jet-bikes | p | alias: XSG-65; XG-65; Enforcer Jet Bike; Enforcer Jetbike | fac: enforcers | dzu: Enforcer Jet Bike | src: R 58
+When a dropship assault is ruled out by time or by the weather, Enforcers go in on jet bikes, skimming the ground and striking before anyone knows they are there. The Deadzone rulebook calls the bike the XG-65.
+
+% add | brood-mothers | p | alias: Brood Mothers; Brood Mother | fac: veer-myn | dzu: Brood Mother | src: R 61
+Brood Mothers are rarely seen outside the lair at the centre of the nest. In desperate times one will take the field and drive her young to ever greater savagery, and they will throw themselves in the way of a shot meant for her.
+
+% add | progenitors | p | alias: Progenitors; Progenitor | fac: veer-myn | dzu: Progenitor | src: R 61
+Progenitors look like a Malignus but are far better armed and armoured. Outsiders do not know their exact place in Veer-myn society, only that they are vicious and able warriors.
+
+% new | Crawlers | unit | alias: Crawlers | fac: veer-myn | dzu: Crawler | src: R 62
+Crawlers carry a two-handed chemical ray gun. Its withering spray melts through armour, flesh and bone with ease.
+
+% add | stalkers | p | alias: Stalkers | fac: veer-myn | dzu: Stalker | src: R 62
+Stalkers are the backbone of a Veer-myn force. True to their name, they slip through the shadows with blade and pistol and like best to strike from behind.
+
+% add | maligni | p | alias: Maligni; Malignus | fac: veer-myn | dzu: Malignus | src: R 62
+The Malignus caste is widely thought to be the mind behind Veer-myn weapons. The Chem Thrower is one of its deadliest creations.
+
+% add | night-terrors | p | alias: Night Terrors; Night Terror | fac: veer-myn | dzu: Night Terror With Scythes; Night Terror With Spitter | src: R 62
+Night Terrors are unhinged beasts that even other Veer-myn can hardly control. Many are fitted with blades and let loose at the enemy, leaving only broken bodies behind them.
+
+Now and then one is kept still long enough to have a heavy chem-spitter bolted to its back. The Veer-myn who works the weapon is either the bravest of its kind or the most stupid.
+
+% add | creepers | p | alias: Creepers | fac: veer-myn | dzu: Creeper; Master Creeper | src: R 63
+In battle, Creepers are the technicians who look after the heavy weapons and vehicles. They also carry explosive packs, which they use to deadly effect on enemy vehicles.
+
+% add | nightmares | p | alias: Nightmares | fac: veer-myn | dzu: Nightmare | src: R 63
+In the Deadzone rulebook Nightmares are elite infantry, larger than most of their kin, who use that extra bulk to wield heavy combat drills and chem throwers.
+
+% add | rumbler | p | alias: Rumbler Weapon Platform; Rumbler Weapons Platform | fac: veer-myn | dzu: Rumbler Weapons Platform | src: R 63
+A Malignus may have designed the Rumbler after seeing Forge Father weapon platforms. The result is slow and clumsy, but it does its job.
+
+% add | tangle | p | fac: veer-myn | dzu: Tangle | src: R 63
+In battle a Tangle's crude psychic power can whip the Veer-myn round it into an unstoppable fury, or fill an enemy's mind with visions of death.
+
+% add | huscarls | h | alias: Huscarls; Huscarl | fac: forge-fathers | dzu: Steel Warrior Huscarl; Forge Guard Huscarl; Thorgarim Huscarl | src: R 67
+A Steel Warrior Huscarl is a proud, noble soldier shaped by decades, sometimes centuries, of war for the Star Realm, and too stubborn to die.
+
+A Forge Guard Huscarl is among the most respected people in Forge Father society, a fierce warrior whose advice is sought at the very top of the government.
+
+% new | Chief Brokkr | unit | alias: Chief Brokkr | fac: forge-fathers | dzu: Chief Brokkr | src: R 67
+Forge Fathers find Brokkrs wild and hard to manage, and their Chiefs are no different. They are loud, lively and fiery, with tempers to match their skill in a fight, and have a gift for finding something better than what their crew first turned up.
+
+% add | steel-warriors | p | alias: Steel Warriors; Steel Warrior; Stormrage Veterans; Stormrage Veteran | fac: forge-fathers | dzu: Steel Warrior; Steel Warrior Engineer | src: R 68
+Solid and dependable rank and file who can lay down a withering fire with their hailstorm rifles. Stormrage Veterans add the punch, covering younger warriors with heavy weapons.
+
+% add | brokkrs | h | alias: Brokkrs; Brokkr; Brokkvalheim | fac: forge-fathers | dzu: Brokkr | src: R 66; R 68-69
+Hot-tempered, and coarse in the eyes of other Forge Fathers, Brokkrs are as good with a weapon as with a tool or a bargain. They travel as engineers and prospectors, and seldom have any link to the Star Realm on their business that can be proved.
+
+By human standards every Brokkr is an engineer, though some are better than others. They mostly like to fight up close with small arms or whatever tool is at hand, but some will pick up a big gun.
+
+% new | Forge Father Militia | unit | alias: Forge Father Militia | fac: forge-fathers | dzu: Militia | src: R 68
+Every Forge Father is expected to serve the Star Realm when it needs them. Militia do not have the training and experience of the Steel Warriors or Forge Guard, but they are still hard opponents.
+
+% add | forge-guard | p | alias: Forge Guard | fac: forge-fathers | dzu: Forge Guard | src: R 68
+Proud warriors in armour that almost nothing can pierce, with immensely powerful weapons.
+
+% new | Bomb Bot | unit | alias: Bomb Bot; Bomb Bots | fac: forge-fathers | dzu: Bomb Bot | src: R 69
+A small Forge Father robot with one purpose: to sneak up on the enemy and deliver a lethal load.
+
+% add | heavy-inferno-drills | p | alias: Heavy Inferno Drills; Heavy Inferno Drill; Inferno Drill; Inferno Drills | fac: forge-fathers | dzu: Heavy Inferno Drill | src: R 70
+The laser of an inferno drill was made to carve up asteroids and mine through dense rock. It also makes an ideal weapon, able to turn vehicles and gun positions into slag.
+
+% new | Brokkr Valkyr | unit | alias: Brokkr Valkyr; Brokkr bike; Valkyr warbikes; Valkyr | fac: forge-fathers | dzu: Brokkr Valkyr | src: R 70
+Brokkrs like modified civilian bikes for their speed and quick handling, even though the rider has less protection than in a proper war machine.
+
+% add | iron-ancestors | p | alias: Iron Ancestor; Iron Ancestors; Thor pattern | fac: forge-fathers | dzu: Iron Ancestor; Command Iron Ancestor | src: R 70
+Old Forge Father soldiers become Forge Guard. Really old ones become Iron Ancestors: several tons of walking armour guided by several centuries of experience. Some never lose their taste for close combat, and they take the Thor, which smashes everything round it with an oversized Forge Hammer.
+
+% add | overseers | p | alias: Overseers | fac: asterians | dzu: Overseer | src: R 73
+Highly skilled commanders who come to the battlefield in person to watch how the Cyphers perform and direct them to their best.
+
+% add | cyphers | h | alias: Cyphers; Cypher; Cypher Prime | fac: asterians | dzu: Cypher Prime; Cypher; Cypher Warden | src: R 73-74
+A Cypher is an advanced combat chassis with a remote link to the mind of a pilot, usually in orbit, who is trained to use it as their own body. It is as nimble as a living being, and much faster, stronger and more tireless.
+
+- The **Cypher Prime** leads a combat clade. The post goes by seniority, and they are ruthlessly good at it.
+- **Cypher Specialists** have an improved chassis that can carry heavier weapons.
+
+% add | marionettes | p | alias: Marionettes; Marionette | fac: asterians | dzu: Marionette Prime; Marionette; Marionette Phantom | src: R 74-75
+Marionettes use a simpler form of the technology behind Cyphers. They give up precision and grace so that one pilot can control several of them. Marionette Specialists are hardwired with a few upgrades that let them carry better weapons.
+
+% add | kalyshi | p | fac: asterians | dzu: Kalyshi; Kalyshi Deathstrike | src: R 74
+Wild cousins of the Asterians who live for raw sensation. They throw themselves into battle with a thrill that their restrained kin find distasteful.
+
+% add | weapon-platforms | p | fac: asterians | dzu: Weapons Drone; Support Drone | src: R 75
+Asterian weapon platforms float on anti-gravity and largely think for themselves. They carry a range of weapons and devices to support an attack.
+
+% new | Black Talon | unit | alias: Black Talon; Black Talons | fac: asterians | dzu: Black Talon Prime; Black Talon | src: R 75
+Black Talons are highly specialised Cyphers built to drop from the air, strike, and move again. Only the most skilled pilots control them.
+
+% add | sky-razors | p | alias: Sky Razors; Sky Razor | fac: asterians | dzu: Sky Razor | src: R 75
+An advanced jet bike that can fly for short periods, giving moving heavy support to a Cypher attack.
+
+% new | Commando Captain | unit | alias: Commando Captain; Commando Captains; Marauder Captain | fac: marauders | dzu: Commando Captain | src: R 79
+Marauder Captains often wear showy uniforms that crudely copy human officers. Do not be fooled: they are gifted tacticians as well as strong fighters.
+
+% new | Commando Sergeant | unit | alias: Commando Sergeant; Commando Sergeants | fac: marauders | dzu: Commando Sergeant | src: R 79
+Commando Sergeants lead single squads. They are veterans who have nearly always come up through the ranks, and they do things by the numbers.
+
+% new | Marauder Warlord | unit | alias: Marauder Warlord; Marauder Warlords | fac: marauders | dzu: Marauder Warlord; Ripper Warlord | src: R 79
+A Warlord gathers a host of Captains and their crews and is a force to be reckoned with, the equal of any human general.
+
+% add | orc-commandos | p | alias: Orc Commandos; Orc Commando | fac: marauders | dzu: Commando; Commando Brawler; Commando Scrapper | src: R 80
+Headstrong and completely fearless, Commandos are first into the fight and clear the way for the specialists. Commando Specialists follow with heavy weapons to keep the enemy's heads down.
+
+% new | Mawbeasts | unit | alias: Mawbeasts; Mawbeast; Mawbeast Bomber; Mawbeast Bombers | fac: marauders | dzu: Mawbeast; Mawbeast Bomber | src: R 80-81
+Savage creatures that are more teeth than anything else. The Orcs have half tamed them, only because they are useful in battle.
+
+Orcs are not very sentimental about their pets. The Mawbeast Bomber is one Mawbeast with one bomb, let loose to blow itself and the enemy to pieces.
+
+% new | Goblin Snipers | unit | alias: Goblin Snipers; Goblin Sniper | fac: marauders | dzu: Goblin Sniper | src: R 80
+Goblins have tiny frames and quick fingers. That makes them ideal snipers, able to squeeze into the smallest gaps and vanish with ease.
+
+% new | Marauder Hulks | unit | alias: Marauder Hulks | fac: marauders | dzu: Hulk | src: R 80
+Big and brutish even for Orcs, Hulks stalk forward with massive guns to brutal effect.
+
+% new | Ripper Suits | unit | alias: Ripper suits; Ripper suit; Ripper Mauler; Ripper Rainmaker; Rainmaker suit; Rainmaker suits | fac: marauders | dzu: Ripper Mauler; Ripper Rainmaker; Ripper Warlord | src: R 81
+A Ripper suit is a mechanical suit of armour, brutal and simple, that makes its Orc wearer bigger and stronger.
+
+- The **Mauler** pattern has vicious close combat weapons for tearing and battering the foe.
+- The **Rainmaker** pattern has the kind of firepower normally seen on a support platform or armoured vehicle. In the right hands one suit can beat a whole army.
+
+% add | sky-scraper-jump-pack | p | alias: Sky Scraper; Sky Scrapers; Commando Skyscraper | fac: marauders | dzu: Commando Skyscraper | src: R 81
+The Commandos who wear them are called Sky Scrapers. Their jump packs work well, if not always as planned. They leap in, surprise and swamp the enemy, then boost away and leave their comrades to mop up.
+
+% new | Guntrack | unit | alias: Guntrack; Guntracks | fac: marauders | dzu: Guntrack | src: R 81
+Two Goblins, some tracks and a big gun. It is as simple as the name suggests, and very effective.
+
+% add | stuntbots | p | alias: Stuntbots; Stuntbot | fac: marauders | dzu: Stuntbot | src: R 82
+Walkers made for humans are too small for even the youngest Orc, but Goblins fit in them just fine. There is fierce rivalry over who gets to drive one.
+
+% new | Rebel Commander | unit | alias: Rebel Commander; Rebel Commanders; Rebel Cell Leader; Rebel Cell Leaders | fac: rebs | dzu: Rebel Cell Leader | src: R 85
+Many Rebel Commanders are former Corporation officers or police who lost their faith. Whatever their past, reaching this rank is an achievement in itself. They are always short of supplies and always know where some might be.
+
+% add | yndij | p | fac: rebs | dzu: Rebel Yndij; Yndij Infiltrator Commander | src: R 85-86
+Yndij are excellent natural scouts and saboteurs who use hunting and tracking skills handed down through endless generations. They take orders only from their own kind. A Yndij leader can hide so well that nobody can find a target.
+
+% new | Rebel Troopers | unit | alias: Rebel Troopers; Rebel Trooper; Rebel Weapons Team | fac: rebs | dzu: Rebel Trooper; Rebel Weapons Team; Rebel Engineer | src: R 86-87
+The Rebellion would be nothing without the ordinary brave men and women in its ranks, who make up for poor gear and little training with sheer dedication. Specialists among them use any heavy weapon the cell can get hold of, with extreme prejudice.
+
+% add | sphyr | p | fac: rebs | dzu: Sphyr Hunter; Sphyr Hunter Mako; Sphyr Lancer | src: R 86; R 88
+Methodical and not given to flights of fancy, Sphyr make excellent weapon loaders. They also enjoy helping big shells and rockets land on the kind of people who destroyed their homeworld.
+
+Sphyr Lancers carry the traditional Mata Magma Lance. Forge Fathers designed it, and it is as devastating on land as in the Sphyr's own waters.
+
+% add | sorak | p | fac: rebs | dzu: Rebel Sorak | src: R 86
+Strange creatures with gangly limbs and gripping tails that they use to balance and climb. They are experts at ambush.
+
+% add | kraaw | p | fac: rebs; the-plague | dzu: Kraaw Warrior; Stage 2a Kraaw | src: R 87
+Kraaw have wings. They are small and rather delicate, and make up for it with speed, skill and agility.
+
+% new | Zee | species | alias: Zees; Zee Scavenger; Zee Scavengers | fac: rebs | dzu: Zee Scavenger | src: R 87
+Zees are tiny monkeys made by genetic engineering, and natural thieves. If something is not screwed down they will take it. If it is, they will take the screws too. The Rebs use them as scavengers.
+
+% new | Survey Drone | unit | alias: Survey Drone; Survey Drones | fac: rebs | dzu: Survey Drone | src: R 87
+The Rebs cannot afford to commit their forces blindly. Survey Drones make sure that they do not have to.
+
+% add | judwan | p | fac: rebs | dzu: Judwan Medic | src: R 87
+Their philosophy rules out violence, but some Judwan still feel that they must help the Rebellion in any way they can, usually as medics.
+
+% add | grogan | p | fac: rebs | dzu: Grogan | src: R 87
+Grogans are heavily built, with thick skin and huge muscles. They often carry heavy rotary cannons to soften up the enemy.
+
+% add | teratons | p | fac: rebs; mercs | dzu: Rebel Teraton; Teraton Shock Trooper; Plague Teraton | src: R 88; R 94
+Most Teratons are peaceful, but some feel that they must strike back at the GCPS for its crimes against their people. With their size and strength, that tends to hurt.
+
+Teraton Shock Troopers work as mercenaries. They know that they are built far tougher than most, and are never afraid to draw enemy fire.
+
+% add | rin | p | alias: Rin nomads; Rin Nomad | fac: rebs | dzu: Rin Nomad | src: R 88
+A Rin Nomad is a long-range desert trooper who specialises in hit-and-run raids and guerrilla war.
+
+% new | Rebel Sniper | unit | alias: Rebel Sniper; Rebel Snipers | fac: rebs | dzu: Rebel Sniper | src: R 88
+Rebel Snipers have plain but working rifles, far behind what a corporation can buy. They still get the job done.
+
+% add | sergeant-howlett | p | fac: enforcers; mercs | dzu: Sergeant Howlett | src: R 91
+Howlett passed every known standard of Enforcer recruitment, and became a legend of assault combat as fast as his blades move.
+
+% add | aqissiaq | p | fac: the-plague; mercs | src: R 91
+Before the Plague, Aqissiaq was raised by a fierce matriarch of the old warrior clans. Now she stands alone and fights to uphold the honour of the Sphyr with a weapon called a Nuka.
+
+% new | Eddak P'mera | person | alias: Eddak P'mera; Eddak P'Mera; Eddak | fac: rebs; mercs | dzu: Eddak P'mera | src: R 91
+Eddak P'mera, "he who stalks the ghosts", is a senior and much respected Yndij huntsman with a natural air of authority. He carries a crossbow and works for the Rebs.
+
+% new | Chief Radgrad | person | alias: Chief Radgrad; Radgrad | fac: mercs; marauders | src: R 91
+Chief Radgrad is an Orc mercenary. His large frame is made bigger still by a fearsome Ripper suit, but what sets him apart is the mix of tactical cunning and plain brute force. He will work for anyone.
+
+% new | Boomer | person | alias: Boomer the Grenadier | fac: mercs; marauders | dzu: Boomer | src: R 91
+Boomer the Grenadier is bad-tempered, foul-mouthed and smelly. Only his skill and his vast knowledge of explosives save him from a lonely life. He will work for anyone.
+
+% new | The Helfather | person | alias: The Helfather; Helfather | fac: mercs; forge-fathers | dzu: The Helfather | src: R 92
+The Helfather is a Forge Father mercenary who needs no one beside him in the field, thanks to his custom Aesir armour and his signature Xerxes cannon.
+
+% new | Freya | person | alias: Freya | fac: mercs; forge-fathers | dzu: Freya, Brokkr Valkyr | src: R 92
+Freya is thought of as a technical marvel in GCPS space. Her mix of mechanical skill and front-line experience keeps her in demand.
+
+% new | Nastanza | person | alias: Nastanza | fac: mercs; asterians | dzu: Nastanza | src: R 92
+Nobody knows what race Nastanza belongs to. She is a silent killer for hire who stalks the galaxy in impossibly advanced camouflage, waiting to take one perfect shot.
+
+% add | wrath | p | fac: mercs | src: R 92
+Wrath came out of a programme for making assassins, and now wants revenge for what it did to him. He will work for anyone except the Enforcers.
+
+% add | chovar | h | fac: mercs; mazon-labs | dzu: Neuro-linked Chovar | src: R 93
+Chovar share one consciousness. As mercenaries their intense telepathy can give a strike team a tactical edge, or break the minds of its enemies.
+
+% add | slobodan-chovyek | p | fac: mercs; the-plague | src: R 93
+As a mercenary the Survivor has never been seen outside a fully sealed hazard suit. He is a strangely silent, single-minded enigma who will work for anyone.
+
+% new | Project Oberon | person | alias: Project Oberon | fac: mercs; the-nameless | dzu: Oberon | src: R 93
+Project Oberon is wrapped in mystery. He takes a more subtle road to solving an employer's problems than most mercenaries, and has killed hundreds of targets without leaving a trace.
+
+% add | blaine | p | alias: Blaine; Warmonger Blaine | fac: mercs | dzu: Warmonger Blaine - Legendary Mercenary | src: R 93-94
+In Deadzones Blaine is a mercenary who uses extraordinary stealth to make a close kill and slip away, always leaving a trail of blood. For fast, unseen travel to and from a job he likes an XG-65 jet bike.
+
+% new | Ogre Terminator | unit | alias: Ogre Terminator; Ogre Terminators | fac: mercs; gcps | dzu: Ogre Terminator | src: R 94
+A terrifying soldier of fortune, hired for a no-frills approach and, of course, for the devastating mini-gun.
+
+% new | Hund | person | alias: Rebel Bounty Hunter Hund; Hund the Bounty Hunter | fac: mercs; rebs | dzu: Rebel Bounty Hunter Hund | src: R 94
+Hund is a Rebel bounty hunter who keeps a surprisingly low profile. The hunt matters more to him than the money. He will work for anyone but the Plague.

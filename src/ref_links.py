@@ -11,6 +11,8 @@ STORE = 'https://www.manticgames.com/'
 FIXED = [
     ('Warpath Sourcebook', STORE + 'warpath/books-warpath/warpath-sourcebook-digital/'),
     ('Warpath Firefight sourcebook', STORE + 'warpath/books-warpath/warpath-collection/'),
+    ('Deadzone: Nexus Psi', STORE + 'deadzone/books/deadzone-nexus-psi/'),
+    ('Deadzone Rulebook, second edition', STORE + 'deadzone/getting-started-deadzone/rulebook-2nd-edition-hardback/'),
     ('Deadzone Rulebook', STORE + 'deadzone/books/rulebook-tokens-pack/'),
     ('Deadzone army data and rules', STORE + 'deadzone/books/rulebook-tokens-pack/'),
     ('Firefight Rules', STORE + 'firefight/command-protocols-book-counters/'),
