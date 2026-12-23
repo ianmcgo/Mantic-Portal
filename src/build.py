@@ -142,6 +142,12 @@ html = html.replace('__VG_PLAY_CSS__', open(os.path.join(base_dir, 'vg_play.css'
 html = html.replace('__VG_DICE_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('vg_core.js', 'vg_dice.js')))
 html = html.replace('__VGDATA__', json.dumps(vg_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__VGRULES__', json.dumps(vg_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+from aow_data import aow_data, aow_rules
+aw_src = lambda *fs: ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in fs)
+html = html.replace('__AW_CSS__', aw_src('aw_builder.css')).replace('__AW_JS__', aw_src('aw_builder.js'))
+html = html.replace('__AW_PLAY_CSS__', aw_src('aw_play.css')).replace('__AW_DICE_JS__', aw_src('aw_dice.js')).replace('__AW_PLAY_JS__', aw_src('aw_play.js', 'aw_play_ai.js', 'aw_play_ui.js'))
+html = html.replace('__AWDATA__', json.dumps(aow_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+html = html.replace('__AWRULES__', json.dumps(aow_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__KHRULES__', json.dumps(embed_maps(kowh_rules()), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__FFRULES__', json.dumps(ff_rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 dz_teams = json.load(open(os.path.join(base_dir, 'dz_teams.json'), encoding='utf-8'))

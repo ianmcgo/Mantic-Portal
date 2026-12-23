@@ -1,0 +1,37 @@
+{"types":["Tactician","Bruiser","Runner","Support"],
+"nerve":["Low","Medium","High"],
+"chars":[
+{"id":"rick","n":"Rick Grimes","t":"Atlanta Camp Leader","ty":"Tactician","p":50,"m":"W","s":"B","d":"W","nv":"High","h":6,"img":"rick","sr":[["Blood Ties","If Carl Grimes is in the same group and within Rick's Kill Zone, Rick gains 1 red die on his melee attack and Defense rolls."]],"ld":["Stay Calm!","In place of a Hold Your Nerve action, Rick may roll a blue die and reduce the Threat by that many points."]},
+{"id":"carl","n":"Carl Grimes","t":"Cynthiana Survivor","ty":"Support","p":12,"m":"R","s":"R","d":"R","nv":"Medium","h":4,"img":"carl","q":"Does this mean I get to carry a gun now like everyone else?"},
+{"id":"derek","n":"Derek","t":"Scavenger Leader","ty":"Bruiser","p":35,"m":"W","s":"W","d":"W","nv":"High","h":5,"img":"derek","ld":["Be More Afraid of Me…","Any friendly model within Derek's Kill Zone uses his Nerve in place of its own."],"q":"We're good people, we are, but we're desperate and we'll do whatever it takes…"},
+{"id":"sandra","n":"Sandra","t":"Scavenger","ty":"Runner","p":20,"m":"R","s":"R","d":"W","nv":"Medium","h":4,"img":"sandra","sr":[["Nimble","At the start of a melee that includes Sandra she may roll the black die. On a shield she moves out of base contact and at least 1\" away from every enemy she is touching, by the shortest route, moving through models if she must."]]},
+{"id":"patrick","n":"Patrick","t":"Scavenger","ty":"Bruiser","p":20,"m":"W","s":"R","d":"RR","nv":"Medium","h":4,"img":"patrick","q":"We're willing to take our chances… going back on the road isn't an option. We're making a stand here."},
+{"id":"liam","n":"Liam","t":"","ty":"Support","p":10,"m":"R","s":"","d":"R","nv":"Low","h":4,"img":"liam","q":"Please! Don't…! No! Noarrgh! Neaggh… … Gurrgle…"}
+],
+"walker":{"p":15,"m":"R","d":"R","sr":["Outnumbering","One Walker in a melee rolls 1 red die. A second Walker in the same melee adds 2 more, a third adds 3, and so on up to 5. So 1 to 5 Walkers roll 1, 3, 6, 10 or 15 red dice."]},
+"eq":[
+{"id":"bat","n":"Baseball Bat","k":"Melee Weapon","sl":"item","p":10,"m":"R","t":"Adds 1 red die to a melee attack. Bruisers may re-roll 1 red die in each melee attack."},
+{"id":"hatchet","n":"Hatchet","k":"Melee Weapon","sl":"item","p":12,"m":"W","kw":["Amputate","Dual Wield"],"t":"Adds 1 white die to a melee attack."},
+{"id":"p9","n":"9mm Pistol","k":"Ranged Weapon","sl":"item","p":18,"s":"RR","r":10,"kw":["Handgun","Reliable"],"t":"Rolls 2 red dice with the Shoot value.","loud":1},
+{"id":"r22","n":".22 Revolver","k":"Ranged Weapon","sl":"item","p":0,"np":1,"s":"R","r":10,"kw":["Handgun"],"t":"Rolls 1 red die with the Shoot value.","loud":1},
+{"id":"r38","n":".38 Revolver","k":"Ranged Weapon","sl":"item","p":0,"np":1,"s":"W","r":10,"kw":["Handgun"],"t":"Rolls 1 white die with the Shoot value.","loud":1},
+{"id":"hat","n":"Lucky Hat","k":"Armor: Head","sl":"head","p":10,"only":"carl","t":"Carl Grimes only. Each time Carl is reduced to 0 health, roll the black die. On a shield he is restored to 1 health. On a blank he dies as usual."}
+],
+"sup":[
+{"id":"stick","n":"Hockey Stick","k":"Melee Weapon","sl":"item","m":"R","t":"Adds 1 red die to a melee attack.","tut":1},
+{"id":"pads","n":"Football Pads","k":"Armor: Body","sl":"body","t":"Reduces the damage from melee attacks by 1.","tut":1},
+{"id":"ammo","n":"Ammo Reload","k":"Attachment (Ranged Weapon)","sl":"pack","t":"Discard this card as an action to reload the weapon it is attached to."},
+{"id":"lurker","n":"Lurker","k":"Incident!","t":"The searching model suffers a melee attack with 2 red dice and may only defend. It can be Bitten. The Threat goes up by 1. Then discard the card.","inc":1},
+{"id":"trap","n":"Booby Trap","k":"Incident!","t":"The searching model suffers a ranged attack with 1 white and 1 red die and the Blast keyword. It makes MAYHEM. Then discard the card.","inc":1},
+{"id":"band","n":"Bandages","k":"Special","t":"The guide shows this card but not its text.","tut":1,"no":1}
+],
+"ev":[
+{"id":"alarm","n":"Alarm!","up":0,"L":[["All levels","Remains in play. The player with Initiative picks a car with no Survivors within 6\" if there is one. It makes MAYHEM now, and again at the start of every Event phase until a Survivor touching it shuts it off with a Search action."]]},
+{"id":"pand","n":"Pandemonium","up":1,"tut":1,"L":[["All Quiet","Each player rolls a white die and moves that many eligible Walkers in a direction of their choice."],["Low","Each player rolls a blue die and moves that many. Then white die Walkers enter play."],["Medium","Each player rolls 2 blue dice and moves that many. Then blue die Walkers enter play."],["High","The players move every eligible Walker. Then 2 blue dice Walkers enter play."]]},
+{"id":"quiet","n":"Too Quiet","up":1,"tut":1,"L":[["All Quiet and Low","The Walkers stop. Add 1 more to the Threat."],["Medium and High","The groans get louder. Add 2 more to the Threat."]]},
+{"id":"roam","n":"Roamers","up":0,"tut":1,"L":[["All Quiet and Low","Each player moves one eligible Walker in a direction of their choice."],["Medium","Each player rolls a blue die and moves that many."],["High","Each player rolls 2 blue dice and moves that many. Then blue die Walkers enter play."]]},
+{"id":"hunger","n":"The Hunger","up":1,"L":[["All Quiet","The Walkers stop. Nothing else happens."],["Low","Each player moves one eligible Walker towards the nearest Survivor."],["Medium","Each player rolls a blue die and moves that many eligible Walkers towards the nearest Survivor."],["High","The same as Medium, and every prone Walker stands up at once."]]}
+],
+"kw":{"Amputate":"","Dual Wield":"","Reliable":"","Blast":"","Handgun":"May be fired in melee before the dice are rolled, as if it were a Shoot action. If the shooter is still in the melee afterwards it may only defend.","MAYHEM":"The Threat goes up by 1, then every eligible Walker within 10\" moves 6\" towards it."},
+"faces":{"R":["0","0","1","1","1","2!"],"W":["0","1","1","1","2","2!"],"B":["1","1","2","2","2!","3!"],"K":["S","S","S","","",""],"Y":["Flee!","Terrified!","Quiet!","Scream!","Berserk!","Terrified!"]}
+}
