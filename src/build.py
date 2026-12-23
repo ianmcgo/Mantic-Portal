@@ -136,6 +136,10 @@ from kc_data import kc_data, kc_rules
 html = html.replace('__KC_CSS__', open(os.path.join(base_dir, 'kc_builder.css'), encoding='utf-8').read()).replace('__KC_JS__', open(os.path.join(base_dir, 'kc_builder.js'), encoding='utf-8').read())
 html = html.replace('__KCDATA__', json.dumps(kc_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__KCRULES__', json.dumps(kc_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+from vg_data import vg_data, vg_rules
+html = html.replace('__VG_CSS__', open(os.path.join(base_dir, 'vg_builder.css'), encoding='utf-8').read()).replace('__VG_JS__', open(os.path.join(base_dir, 'vg_builder.js'), encoding='utf-8').read())
+html = html.replace('__VGDATA__', json.dumps(vg_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+html = html.replace('__VGRULES__', json.dumps(vg_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__KHRULES__', json.dumps(embed_maps(kowh_rules()), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__FFRULES__', json.dumps(ff_rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 dz_teams = json.load(open(os.path.join(base_dir, 'dz_teams.json'), encoding='utf-8'))

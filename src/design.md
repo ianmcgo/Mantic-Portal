@@ -1232,6 +1232,30 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Still outside the Play AI: fliers, fortifications, the ten Seas Aflame scenarios, magic (no spell cards), Lucky Crew on skill tests and boarding.
 - play_core.js `pcPlace`: a popup too tall for the narrow side strip kept the strip's width and ran off the screen on phones; it now goes back to normal width.
 
+## Vanguard (v1.172 on)
+
+Game id `vg`, list keys `ewp_vg_lists_v1` / `ewp_vg_current_v1`. Sources: Free Rules 1.5, FAQ v1.3, Warbands stat cards, token sheet (Ian, 23 Dec 2026).
+
+Files
+- `src/vanguard/units.json`: one unit per line. `f` faction, `c` classes, `r` races, `b` base, `p` points, `s` [Sp,Me,Ra,Ar,Ne,Wn,H], `k` special rules, `ra`/`me` dice, `al` alignment, `pd` Power Dice (R/W/B letters), `star` named, `lim` own maximum, `w` weapons {n,r range,d dice,k rules}, `e` equipment names, `o` paid options {n,p,rep replaces weapon}, `sp` spells [name, s|l], `ab` abilities.
+- `src/vanguard/abilities.txt`: `Name|text`. Same name with different text on two units: `Name@Unit`.
+- `src/vanguard/factions.txt`: `# id|Name|colour|wiki slug`, then `L|` lore, `A|name|text` Warband rules, `S|name|text` faction spells.
+- `src/vanguard/specials.txt`, `spells.txt`: `Name|text`.
+- `src/vanguard/pics.txt`: `unit id|source|note`. A note is shown under the picture (stand-in models). `u:id` reuses that unit's picture.
+- `src/vanguard/rules.txt`: `# chapter`, `## section|page`, `!picture|caption` (images/vanguard/rules), `- ` bullets, `|table|`, `> ` notice box, `TOKENS`, `SPELLS`, `SPECIALS` placeholders.
+- `src/vg_data.py` joins it all and stops the build when an ability or rule has no text. Spells without text only give a notice in the app.
+- `src/vg_builder.js`, `.css`: prefix `vg`. Warband checks are in `vgCaps` and `vgIssues`.
+- `src/vanguard/tools/`: how the PDFs were read (1 to 6 in order, `VG_WORK` = work folder with the PDFs' text and pages). Rerunning 5_pics.py overwrites the hand-composited sketches tkin-shadow, rhordia-house-guard, herd-longhorn.
+
+Adding units: add the line to units.json, any new ability text, a picture `images/vanguard/<id>.webp` and a pics.txt line; build. Adding rules: rules.txt. Equipment list when the rulebook comes: units already have `o`, a general list needs a new block in `vgOptHtml` and `vgModelPts` (no equipment for BEAST/MACHINE, FAQ 9.2, 9.3).
+
+Guesses
+- Power Dice faces: red 0,0,1,1,1,2, white 0,1,1,1,2,2, blue 0,1,1,2,2,3 (photo agrees with the visible faces, the documents never list them).
+- Mercenaries: no hiring rule in the documents, any faction may take them within normal limits.
+- Limits at sizes other than 200: from the printed formulas; between 101 and 149 points no Large models except a Large Command.
+- Faction colours. Purple token = spell effect.
+- Stand-in pictures (noted in the app). 19 units have no picture.
+
 ## Armada Play AI: Seas Aflame (v1.172 on, 3 phases)
 
 Phase 1, fliers (v1.172). Code in src/armada_air.js (prefix apFl), appended to armada_play.js by build.py. armada_play.js calls it through apFl(u) checks.

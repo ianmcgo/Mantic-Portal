@@ -1,0 +1,10 @@
+Fireball (short)|Range 9", 2D8. Boosted (long action): it also has Breath.
+Hammer (long)|Range 12", 2D8. Hits cause no wounds. On any hit the target is Knocked-down.
+Heal (short)|Range 6". Pick a friend, not the caster, even if Engaged, and roll 3D8. It gets back 1 wound for each 6+. Boosted (long action): for each 5+.
+Lightning Bolt (long)|Range 12", 3D8, Piercing (1), Marksman. Boosted (2 Power): it also has Area Effect (2" / 2D8), without Piercing or Marksman.
+Mind Storm (long)|Range 6", 2D8, Piercing (1). It needs no line of sight.
+Shield (short)|The caster has Stealthy, and its Ar is 1 better, until the end of the Round. No roll.
+Shockwave (long)|Every model of Height 2 or less within 3" of the caster, friend or foe, is moved 3" straight away, the furthest first. Only Impassable Terrain and models that do not move stop them. Nobody becomes Engaged by it: stop 1" short. Boosted (1 Power): Height 3 or less.
+Stun (short)|Range 12", 2D8. Hits cause no wounds. On any hit the target is Fatigued.
+Windblast (long)|Range 9", 3D8. No wounds. For each hit the target is pushed 3" straight away from the caster, until Impassable Terrain or a model stops it. If it is pushed into an enemy, they are Engaged.
+Zap (short)|Range 12", 3D8. Boosted (long action): it has Piercing (1).

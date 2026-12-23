@@ -1,0 +1,29 @@
+6th Sense|When this model is attacked in Melee from behind while standing, it may turn to face the attacker first, and the rear bonus is lost. Not if it is Engaged with anyone else.
+Area Effect (range / dice / rules)|After the main target, every other model within the range of it, friend or foe, at the same terrain height takes an attack with the listed dice. The special rules of the first attack do not carry over, there is no Clear bonus, and Power cannot add dice. The attack counts as coming from the first target. Only Impassable Terrain between it and a model protects it. Leave a killed target in place until all is settled.
+Bloodlust|+1 Melee die against a target that already has a wound.
+Breath|The attack is a strip as wide as the front of the base, out to the weapon's range, from the front or a side of the base. The first model in it must be a legal target. Roll separately against every model it touches, friend or foe, Engaged or not, unless line of sight to it is blocked. Bonus dice are for the first target only. It may be aimed one Height up or down.
+Cavalry|+1 to hit in Melee against lower models. It cannot climb, and falls if it tries to climb down.
+Crushing Strength (n)|Take n off the target's Armour rolls against this model's Melee attacks.
+Defender|Brace is a short action.
+Dodge|When this model is shot at, its player may make the attacker re-roll one die that hit. This can stop an 8 from exploding.
+Fly|Moves over models and terrain, and up or down as many levels as its Sp, without harm. It may not end on Impassable Terrain or on a model. It Walks and Runs over Difficult Terrain freely. If it charges into Difficult Terrain it gets no bonus die unless it has Pathfinder.
+Headstrong|If this model is Fatigued when it activates, roll a die. On a 6+ the token goes and it acts as normal, and may even take a Fatigue Action.
+Inspiring|This model and friends within 6" of it may re-roll failed Nerve tests. If brackets follow, only those models benefit, but the model itself always does.
+Marksman|Re-roll 1s on Ranged attacks.
+Mob Assault|In a Group Assault, each model with this rule gains Crushing Strength (n), where n is how many of them attack the same target. At least two are needed. Work it out before each attack, so killing one weakens the rest.
+Parry|When this model is attacked in Melee, Retaliation included, its player may make the attacker re-roll one die that hit. This can stop an 8 from exploding.
+Pathfinder|Difficult Terrain is Open Ground for this model, also when it charges.
+Piercing (n)|Take n off the target's Armour rolls against this Ranged attack.
+Pound|If the attack scores 3 or more hits and the target lives, it is Knocked-down.
+Regenerate (n+)|The first time this model activates in a Round, roll a die. On n or more it gets back one wound.
+Reload|Shoot is a long action with this weapon, and the model may turn first. Or it may Shoot as a short action at -1 to hit, without turning (FAQ errata).
+Scout|After everyone has deployed, this model may be placed anywhere outside its deployment area, but more than 12" from the enemy deployment area and enemy models and at least 4" from objectives. If both sides have Scouts, take turns, starting with the player who finished deploying first.
+Smash|Its attack has Pound when it charges.
+Sneaky|When it attacks the rear arc in Melee, both 7s and 8s hit and explode.
+Stealthy|-1 to hit it with Ranged attacks and spells.
+Steady|When this model would be Knocked-down, roll a die. On a 5+ it stays up.
+Stubborn|It may re-roll failed Nerve tests.
+Swarm|When it helps a friend outnumber an enemy, it gives 2 dice, not 1.
+Unbreakable|It passes every Fallback Check.
+Very Inspiring|This model and friends within 9" of it may re-roll failed Nerve tests.
+Vicious|Re-roll 1s on Melee attacks.

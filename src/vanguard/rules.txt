@@ -1,0 +1,324 @@
+# Getting Started
+## What Vanguard is|3
+!battle|Warbands meet in the streets
+Kings of War: Vanguard is a skirmish game in the world of Pannithor. Before the great armies meet, small hand-picked Warbands go ahead of them to burn stores, steal plans, kill officers and scout the way. Each player leads one such Warband, usually 200 points and about 9 to 12 models.
+These chapters retell Mantic's Free Rules 1.5 in new words, with the rulings of Vanguard FAQ v1.3 worked in. Where the two differ, the FAQ is followed.
+> **Not in the free documents:** campaigns, the equipment list, the ten other scenarios and the advanced spells. They come with the full rulebook, and this section will get them when it is uploaded.
+## What you need|4
+- **A table:** a flat space of 3 x 3 feet, with scenery. Books and boxes will do to start.
+- **Models:** the same miniatures as Kings of War, one to a base. Man-sized models use 20 or 25 mm squares, big ones 40 or 50 mm, cavalry (Cav) 25 x 50 mm.
+- **A tape measure in inches.** You may measure anything at any time. Always measure from and to the base, never the model on it.
+- **D8s, Power Dice and tokens.** The dice roller in this app has them all.
+Glue each model so it clearly faces one edge of its base, because front and rear matter.
+## D8s and Exploding 8s|5
+!dice|White, blue and red Power Dice
+Nearly every roll uses eight-sided dice. "2D8" means two of them, each read on its own. When a rule just says "a die", it means one D8.
+- **Modifiers** change every die in the roll, and they add up.
+- **Bonus dice** are added before you roll.
+- **Re-rolls:** you must keep the second result, and a die can never be re-rolled twice.
+- **Natural 1s always fail.** The number on the die counts, not the modified one.
+- **Exploding 8s:** on attack rolls and Armour rolls, every natural 8 succeeds and gives you one more die, which can explode again. Tests such as Nerve, and spells with fixed dice such as Heal, do not explode.
+On a Nerve test too, a natural 8 always passes and a natural 1 always fails (FAQ 1.2). Regenerate rolls never explode (FAQ 1.3).
+## Reading a unit card|6
+!card|A printed stat card
+- **Sp, Speed:** inches moved with a Walk.
+- **Me, Melee:** what each die needs to hit in close combat.
+- **Ra, Ranged:** what each die needs to hit with a shot or spell. A dash means it can do neither.
+- **Ar, Armour:** what each die needs to stop a hit.
+- **Ne, Nerve:** what it needs to pass a Nerve test.
+- **Wn, Wounds:** how much harm it can take.
+- **H, Height:** used for line of sight and climbing.
+Below the stats are the number of **Ranged** and **Melee** dice, the **Alignment**, any **equipment**, special rules and abilities. The coloured dice are Power Dice the model adds to your pool.
+A model needs a weapon or spell with a range to shoot. If it only has Ranged dice listed, it cannot shoot until it is given a weapon.
+**Classes** are Grunt, Warrior, Support, Command, Spellcaster and Large. Class and race are keywords that other rules look for, and they must match exactly (FAQ 8.1).
+## Tokens|5
+TOKENS
+# Building a Warband
+## The basic rules|2
+Both players pick a Warband from one faction, up to the same number of points. **200 points** is the normal game.
+- At least **5 Grunts and Warriors** together, and at least **1 Command** model.
+- For every **3 Grunts and Warriors** you may take up to **1 Command, 1 Support and 1 Spellcaster**.
+- **1 Large** model for each full 150 points. Your first Command model that is also Large is free of this limit.
+- At most **1 of each kind of model** for each full 40 points, so 5 of a kind in a 200 point game.
+- A model with two classes counts as one of each.
+- Models with a **\*** are named characters. A Warband may have only one.
+You may spend less than the limit, never more. A 197 point Warband still plays as a 200 point one. The builder checks all of this for you and says what is wrong.
+## Small games|2
+For quick games of 100 points or less, change the rules like this:
+- At least 2 Warriors.
+- No Command model is needed, but you may take one. Without one you cannot re-roll Power Dice.
+- At most 1 Large model.
+## Equipment|7
+Every model has the basic weapons and armour it needs. Extra gear on a card says how it changes the model. If a weapon lists its own dice, such as 4D8, use those in place of the dice on the card.
+Some cards offer gear for a few points, such as a spear or a two-handed weapon, and the builder has all of those. The general equipment list is only in the full rulebook, so it is not in the app yet. These rulings are known already:
+- Beasts and Machines may not have equipment, even when they have a second race (FAQ 9.2, 9.3).
+- **Common Mount:** +2 Sp to a most of 8, +1 Height, Cav base, no Fly.
+- **Rare Mount:** as above and +1 Wound.
+- **Battle Mount, 12 points:** as above, +1 Wound and +1 Melee die.
+- **Heavy Weapon** and **Forgebreaker** give Crushing Strength (1), and only to models that do not have it. Forgebreaker also gives Pound.
+- **Bodkin Arrows** and **Sheaf of Arrows** do not work with Breath attacks (FAQ 9.5).
+- A **Lucky Charm** may re-roll the portal roll in Secure the Portal (FAQ 9.1).
+## Mercenaries|46
+The Warbands document has 24 mercenaries but no rule for hiring them, so the app has to guess. In the builder any faction may add mercenaries within the normal limits, unless the card says otherwise, and since nearly all are named characters that means one.
+# Playing the Game
+## Rounds and Turns|9
+!photo-table|Dwarfs and Basileans plan their next move
+A game is played in **Rounds**, five or six in most scenarios. In a Round:
+- Both players roll for **Power**.
+- Players take **Turns** one after the other. In a Turn you activate one model or one group. Each model activates once per Round.
+- When everyone has activated, there is an **End Phase**.
+You cannot pass. When your models have all activated you may still use Heroic Efforts, until you say you are finished. Your opponent then plays on alone.
+The player who finished activating first in the last Round goes first in the next. The scenario tells you who starts Round 1.
+## Rolling for Power|11
+!art-high|A Basilean High Paladin
+Power is your Warband's training, cunning and leadership. You spend it on special abilities and extra effort.
+- **Roll:** take 3 red Power Dice, plus the dice on the cards of your models still in play. Roll them all.
+- **Re-roll:** starting with the player who goes first, you may re-roll one Power Die for each Command model you have on the table. With no Command model there are no re-rolls.
+- **Set:** the swords you rolled are your Power for the Round. White dice are better than red, and blue are the best.
+## The End Phase|11
+- Settle everything that says it happens in the End Phase.
+- Spend 1 Power for each Fatigue token you want to remove.
+- Remove Activation tokens and spell effects that have run out.
+- Lose the Power that is left.
+## Activating a model|12
+!art-shaman|A Butcher of the Nightstalkers
+An active model takes **one long action** or **up to two different short actions**. It may not take the same action twice in one activation, except Cast. Walk and Run are different actions. Finish one action before you start the next.
+A model that is Knocked-down when it activates must first Stand Up.
+At the end of its activation a model may push itself and take one more short action. This makes it **Fatigued**.
+## The actions|12
+|Action|Length|What it does|
+|Walk|short|Move up to Sp and face any way. Not while Engaged. Turning on the spot counts as a Walk.|
+|Shoot|short|Ranged attack on an enemy in range, in the front arc and in line of sight. Neither may be Engaged.|
+|Stand Up|short|A Knocked-down model gets up. It must do this first.|
+|Melee|short|Attack one Engaged enemy in the front arc. You may turn first if the base fits.|
+|Cast|varies|Spellcasters only, not while Engaged. The spell says if it is short or long. You may cast more than once, but not the same spell twice.|
+|Run|long|Move up to twice Sp. It may be a Charge, see below.|
+|Brace|long|Turn to face any way. Ar is 1 better against attacks from the front arc until the model activates again or is Knocked-down.|
+|Break Away|long|Leave a fight, see Leaving a fight.|
+A standing model that is Engaged with standing enemies may only take a Melee, Brace or Break Away action. A Walk after a Brace does not end the Brace (FAQ 2.3).
+## Engaging and Charging|13
+!engage-obstacle|Fighting across an obstacle
+Models in base contact with a **standing** enemy are **Engaged**. When you move into contact, put the front of your base flat against the side you reached, as near the middle as you can. Corners touching is not enough (FAQ 4.3).
+A Run is a **Charge** if the model could see the enemy before it moved and took the most direct way, going round only friends and Impassable Terrain. A Charge gives a **free Melee action** at once.
+You may also Engage with a Walk, or with a Run that is not a Charge. Then there is no free attack and no charge bonus (FAQ 4.2). One model may Engage several enemies if it fits flat against all of them, but it only attacks one (FAQ 4.1).
+**Across an obstacle:** you may Engage an enemy within 2" of the long side of an obstacle. The enemy must be in reach as if the obstacle was not there (FAQ 4.7). Stand against the obstacle opposite it. If there is no room, you cannot. Models Engaged across an obstacle may move away without a Break Away.
+## Leaving a fight|14
+!art-ice|An Ice Elemental
+To **Break Away** is a long action. Each standing enemy Engaged with the model first gets a free Melee attack on it, and it may not Retaliate. Enemies that have it wholly in their rear arc, or that are Knocked-down, do not. If it is still standing, it makes a Run, but may not Engage anyone.
+> Older cards speak of Armour rolls to break away. The revised rulebook changed this to free attacks. A rule that says "no Armour rolls to break away" now means there are no free attacks.
+## Fatigue|15
+!art-paladin|A Paladin of Basilea
+A **Fatigue Action** is one more short action at the end of an activation. It may not repeat an action the model already took, and the free attack of a Charge counts as one. Afterwards the model is Fatigued.
+A model that **starts** its activation Fatigued may take only one short action, and no Fatigue Action. Then the token goes away.
+- A model Fatigued twice still has only one token.
+- Members of a group cannot take Fatigue Actions, but may make a Heroic Effort later.
+- A Fatigued model gives no outnumbering die.
+## Using Power|16
+You may use as much Power in a Turn as you like, in your own Turn or the enemy's where the rule allows.
+|Power|Use|What it does|
+|1|Extra activation|After your first activation, activate a second model that has not acted. Once per Turn, never a group.|
+|1|Extra die|Add 1 die to a Shoot, Cast, Melee or Armour roll before you roll. One per roll.|
+|1|Heroic Effort|In place of an activation, a model that already acted and is not Fatigued takes 1 short action, even one it took before. It is then Fatigued.|
+|1|Clear Fatigue|In the End Phase, remove 1 Fatigue token.|
+|2|Group Defence|Up to 3 models each Walk and then Brace, ending within 3" of each other.|
+|2|Group Shoot|Up to 3 models each Walk then Shoot, or Shoot then Walk, at one target or at targets within 3" of each other.|
+|2|Group Assault|Up to 3 models each Run and Engage the same enemy or enemies within 3" of each other.|
+|(n)|Special Ability|The cost is in brackets after its name. A model may use each of its abilities once per Round, and so may a Warband, unless the rule says otherwise.|
+## Group Actions|17
+Pick a leader and one or two more models within 3" of it. None may have activated, be Fatigued or be Knocked-down, even if a special rule might clear that (FAQ 3.4). A group needs at least 2 models. Afterwards they are all Activated.
+**Group Shoot:** name all targets before you roll, then shoot one at a time. A model whose shot is a long action may not Walk.
+**Group Assault:** the leader's line of sight counts for everyone (FAQ 4.8). Move all the models first, then make the attacks in any order. Members that were already Engaged make a Melee attack too. When a target dies, every member that was Engaged with it may follow up once all attacks are done (FAQ 4.12).
+# Movement and Line of Sight
+## Moving|18
+!turning|Measure along the path from the front of the base
+Models move forwards and may turn as often as they like. Measure along the way the model goes. Choose its facing before the move ends.
+- You may not come within **1"** of an enemy unless you Engage it, it is right beside one you Engage, or you are breaking away from it (FAQ 2.7). This holds for Knocked-down enemies too (FAQ 5.4).
+- Models may not move through each other. A turning base may overlap others for a moment.
+- Models may not leave the table.
+!align|A model that touches a wall lines up with it
+A model that ends its move touching a wall or fence lines up flat against it.
+## Knocked-down|19
+!tok-knocked|Knocked-down
+Lay the model on its side, or put a token by it. It loses its Brace and counts as half its Height, rounding down.
+- It Engages nobody. A standing enemy in contact is free to walk away, shoot or cast.
+- Every attack on it counts as coming from the rear arc.
+- It gives no outnumbering or spear dice.
+- It is not Fatigued unless a rule says so (FAQ 5.1).
+- Parry and Dodge still work (FAQ 5.3).
+All it can do is Stand Up.
+## Climbing, dropping and jumping|20
+!falling|Going up, and coming down again
+**Stairs** cost nothing extra. A **ladder** costs its height in movement. A **wall** you agreed can be climbed costs twice its height, like Difficult Terrain. The model must reach the top or bottom within its activation, there must be room for it, and it may not move on in the same action. Beasts, Machines, Cavalry and mounted models cannot climb.
+A model may **drop** down its own Height unharmed. From higher up it **falls** and takes n hits with Crushing Strength (n), where n is the drop in inches less its Height, rounded down. If it suffers a wound its action ends and it is Knocked-down.
+!jump|A jump between roofs
+A model may **jump** a gap no wider than half its Sp. Roll a die and add Sp: 9 or more makes it. A natural 8 always works and a natural 1 never does. If it fails, it falls where it jumped.
+## Front and rear arcs|21
+!arcs|The line of the back edge divides front from rear
+Everything in front of the line along the back edge of a base is in its **front arc**. The rest is its **rear arc**, and a model cannot see what lies wholly in it.
+## Line of sight|21
+!los|A and B see X in cover. C sees nothing. D sees X clearly.
+Look from above. If you can draw a line from any part of your base to **all** of the enemy's base with nothing in the way, your line of sight is **Clear**. To a part of it only, it is **Partially Blocked**, and the target is in cover.
+Heights decide what is in the way. A model standing on terrain adds the height of the terrain to its own. A model standing in a wood does not.
+**Blocked**, so no attack is possible:
+- by a model or terrain as high as your model or higher, unless the enemy is higher still;
+- by a model or terrain as high as the enemy, unless you are higher than it and within 3" of it;
+- through more than 3" of Difficult Terrain as high as the enemy or higher.
+**Partially Blocked**, when:
+- only part of the enemy's base is hidden;
+- the enemy is higher than what it stands behind;
+- the enemy is in Difficult Terrain of Height 1 or more;
+- the line crosses 3" or less of Difficult Terrain as high as the enemy or higher.
+A model touching a wall lower than itself ignores that wall when it looks over it. Difficult Terrain hides those in it, not those they shoot at (FAQ 6.2).
+# Fighting
+## Ranged Attacks|23
+!photo-shoot|Goblins on Mawbeasts take aim
+Shoot and Cast actions make Ranged Attacks, one weapon or spell at one enemy. It must be in range, base to base, and in line of sight. You may not shoot at an enemy that is Engaged with a friend, or shoot while Engaged.
+Roll the weapon's or model's Ranged dice. Each die that makes the Ra stat is a hit, and 8s explode.
+- **Clear line of sight:** +1 die.
+- **High ground:** +1 to hit if standing on terrain makes you 3 or more Heights taller than the target.
+!photo-clear|Nothing in the way: a Clear shot
+## Armour and wounds|24
+The target rolls one die for each hit. Each die that makes its Ar stops a hit, and 8s explode here too. Each hit that is not stopped takes one wound.
+If a **shot** comes wholly from the target's rear arc it gains Piercing (1), or 1 more Piercing. **Melee** from the rear gains Crushing Strength (1) in the same way, if the attacker was wholly in the rear arc when it said it would Engage, or started its activation there (FAQ 2.6).
+## At 0 wounds|24
+A **Grunt** is removed. In Melee, so is a model that was already Knocked-down.
+Everyone else takes a **Nerve test**, at -1 for each wound beyond 0.
+- **Passed, Down But Not Out:** it stays with 1 wound, Fatigued and Knocked-down.
+- **Failed, Too Much Damage:** it is removed.
+Damage that uses Crushing Strength, like a fall, is treated as Melee here. All other damage is treated as Ranged (FAQ 2.8).
+## Melee Attacks|25
+!art-huscarl|A Huscarl of the Northern Alliance
+The attacker picks one Engaged enemy in its front arc, and may turn on the spot first if there is room. Roll its Melee dice against Me. 8s explode.
+- **Charge:** +1 die, unless it was hindered. A charge is hindered if it crossed Difficult Terrain or an obstacle, or if the target is behind an obstacle.
+- **Knocked-down target:** +1 to hit.
+- **Outnumbering:** +1 die if another friend, standing and not Fatigued, is Engaged with the target too.
+The defender makes Armour rolls as above. Behind an obstacle, its Ar is 1 better against attacks from the front, on top of any Brace.
+## Retaliate|27
+!photo-retaliate|Sisters of Basilea against the Nightstalkers
+A model that survives a Melee attack may hit back at once. It turns to face the attacker, if it can, and makes a Melee attack. If it is not Fatigued it becomes Fatigued. If it is, it is marked Activated instead. A model that is Knocked-down, or both Fatigued and Activated, cannot Retaliate, so nobody does so more than twice in a Round.
+There is no Retaliating against a Retaliation. It is not an activation, so it does not trigger Headstrong or Regenerate (FAQ 2.1).
+## Following up|26
+A model that kills its enemy and touches no other enemy may move up to 3" into its front arc. It may come within 1" of enemies, but may not Engage them. If it is still Engaged with others, it may turn on the spot instead.
+## Nerve|29
+Roll one die. If it makes the Ne stat, the test is passed. A natural 8 always passes, a natural 1 always fails.
+**A Warband breaks** when, at the start of a Round, fewer than half its models are left. From then on each of its models that is not Engaged takes a **Fallback Check**, a Nerve test, the first time it activates in a Round. A group checks once, with its leader's Ne, after its Power is paid.
+If the check fails, the model must **Fall back**: it Runs as straight as it can towards its own table edge, and its activation is over. A Knocked-down model stands up and Walks. A model that reaches the edge, or started there, checks again at once. If it fails, it leaves the game.
+A Fatigued model that fails stays Fatigued. A model that falls back may still get a Heroic Effort later in the Round, without another check.
+# Terrain
+## Kinds of terrain|30
+!photo-hedge|A hedge is an obstacle
+- **Open Ground** does nothing.
+- **Obstacles** are walls, hedges and fences. Crossing one costs 2" plus the distance moved, if it is no taller than the model. Higher ones must be climbed. Nobody can stand on them. Windows count as obstacles.
+!photo-wood|A wood is Difficult Terrain
+- **Difficult Terrain** is woods, ruins, rubble and marsh. Every inch in it counts as 2". Measure from the front of the base: a model is free as soon as its front leaves (FAQ 2.4).
+!photo-lava|Lava is Impassable
+- **Impassable Terrain** is solid buildings, lava and big rocks. Models must go around it.
+Agree on every piece before you start: what kind it is, and its Height.
+## Terrain heights|31
+|Feature|Height|
+|Floor|0|
+|Walls, hedges, fences, low ruins, boulders, scrub|1|
+|Gentle hill|2|
+|One-storey building or ruin|4|
+|Wood|5 or more|
+|Two-storey building or ruin|6|
+!photo-window|A shot from a window
+# Special Rules
+SPECIALS
+# Magic
+## Casting spells|36
+Only Spellcasters cast, and never while Engaged. A spell is a Ranged Attack with the caster's Ra, so range, line of sight and targets work as for shooting, unless the spell says otherwise. Each spell is a short or long action. A model may cast more than once in an activation, but not the same spell twice. Before a long spell it may turn to face any way (FAQ 6.1).
+If the dice are in the title, as in "Fireball: Range 9", 2D8", the spell can get dice for a Clear shot and for Power, and its 8s explode. If they are only in the text, as in Heal, the dice are fixed and do not explode (FAQ 6.5).
+**Boosted spells** have a stronger version that costs Power or a longer action. A caster who knows a spell knows its boosted version. **Spell effects** end in the End Phase unless the spell says otherwise. The same effect from two casters does not add up (FAQ 6.10).
+## Spellbook|37
+SPELLS
+# Scenarios
+## Setting up a game|38
+!deploy|Deployment for most scenarios
+- Pick Warbands of up to 200 points.
+- Place terrain in turns, or ask someone else to. Cover at least a quarter of the 3 x 3 foot table, and agree on kinds and Heights.
+- Place objectives.
+- **Deploy:** both players roll a die. The higher picks a side and places the first model, within 4" of that edge. Then take turns until all models are placed. Your table edge is also your Fallback edge.
+- **Scouts** go last, see the special rule. You have not finished deploying until they are placed (FAQ 7.2).
+- **First Turn:** both roll a die, and the player who finished deploying first adds 1. The higher chooses who goes first.
+- **Length:** 5 Rounds. Then the player who finished activating first rolls a die, and on a 6 or more there is a sixth.
+If one side is wiped out, the other plays on to the end.
+## Supply Grab|40
+!supply|Three objectives, 12" apart
+A supply column has been hit and its goods lie scattered between the lines. Both armies need them.
+**Set up:** one marker in the centre, and one 12" to each side of it, each 4" towards one of the players. Markers are up to 40 mm across. They do not move, and block neither movement nor sight.
+**Holding a marker:** have a standing model in contact with it that is not Engaged, with no standing enemy in contact with the same marker.
+**Winning:** at the end the centre is worth **3 Victory Points** and the others **2** each.
+**Other version:** five markers. The centre is worth 3. The players place the other four in turns, outside the deployment areas and 6" apart, worth 1 each.
+**In your next Kings of War game:** each player gets 1% more points for each Victory Point they scored. With 4 VP and a 2,000 point game, that is 80 points.
+## Destroy the Baggage Train|41
+!baggage|The Defender holds the road
+No army fights long without food, money and tools. Here is the enemy's baggage train, badly guarded.
+**Set up:** roll for who attacks. Leave a 4" road across the middle of the table. The Defender places all models and 3 wagons on the road, wagons more than 6" from the table edge and from each other, with at least 1 model touching each. The Attacker then deploys within 6" of two opposite edges, at least 2 models on each side. Nobody uses Scout.
+**Wagons** are Height 3, Impassable, and block line of sight. The Attacker treats them as enemy models with 6 wounds and Ar 4+. They have no rear arc and cannot be Knocked-down. At 0 wounds they are destroyed but stay in place.
+**Winning (FAQ v1.3):** the Attacker scores 1 VP for each wound on a wagon and 2 more for each one destroyed. The Defender scores 1 VP for each full 10 points of enemies killed. Add up after each Round. The game ends when a side has 12, or after the normal 5 or 6 Rounds. The higher score wins.
+**In your next Kings of War game:** a winning Attacker removes the enemy's cheapest Troop, or Regiment if there are no Troops, before deployment. If all three wagons burned, also one enemy magic artefact of up to 25 points.
+## Rulings for other scenarios|FAQ
+!castle|Night over a fortress
+The other scenarios are in the full rulebook. The FAQ already changes these, for players who own it:
+- **Light the Beacon:** roll for the first Turn as normal. A standing model in contact with the Beacon and not Engaged may light or douse it as a short action, once per Turn. The Beacon is Height 4, Impassable and blocks sight.
+- **Free the Prisoner:** standing enemies in contact with the Prisoner that are not Engaged guard them. If there are none, a standing model in contact and not Engaged may cut them free with a short action.
+- **The Dragon's Egg:** the Egg does not block movement or give cover. Its carrier may Break Away and may drop it as a short action. Each action may move the carrier at most 12". If the carrier falls back, the Egg is left behind.
+- **Burn the Stores:** move box B up to 7" up and 3" in. A standing model in contact with the barn and not Engaged may add or remove a Flame marker as a short action.
+- **Secure the Portal:** if a whole Warband is lost to the portal, play one more Round.
+- **Black Ice:** deployment zones are 12" deep.
+- **Sizes for organised play:** Power Stones 40 x 40 mm, the Portal 50 x 50 mm.
+# FAQ
+## Dice|FAQ 1
+- **Can a hit that Vicious re-rolled be Parried?** No. A die is never re-rolled twice (1.1).
+- **Do natural 1s and 8s count on Nerve tests?** Yes, 1 fails and 8 passes (1.2).
+- **Do Regenerate rolls explode?** No (1.3).
+## Moving and acting|FAQ 2 and 3
+- **Is Retaliating an activation?** No, whatever tokens it gives (2.1).
+- **Can fliers charge from or into Difficult Terrain?** Out of it, with the bonus die. Into it, without it, unless they have Pathfinder (2.2).
+- **How far must a 25 mm model go to leave 3" of Difficult Terrain?** 7". Its front is free after 6" of movement, and its base needs 1" more (2.4).
+- **A rule says "in a subsequent Turn". May I pay for an extra activation and use it now?** No. The enemy must have a Turn in between (2.5).
+- **May I walk round behind an enemy and get the rear bonus?** No. You must be wholly in its rear arc when you declare the move, or start your activation there (2.6).
+- **May I pay 2 Power for an extra activation that is a Heroic Effort?** No. The extra activation is for a model that has not acted (3.1).
+- **Can a model with a Haste potion Run, and later Charge with a Heroic Effort?** Yes, because the potion makes Run a short action (3.2).
+- **Can I give a Fatigued model a Fatigue Action?** No, but other rules may put a token on it, which then does nothing (3.5).
+- **Can a model that cleared Fatigue with Headstrong be Fatigued again at the end?** Yes (3.6).
+## Combat|FAQ 4 and 5
+- **Can one spear help several friends?** Yes, but only against enemies the spearman can see. Not when Knocked-down (4.4, 4.5, 5.2).
+- **Do Ogre spears add to other spears?** No (4.9).
+- **Three models with Mob Assault attack three targets. What do they get?** Nothing. At least two must attack the same one (4.10).
+- **What may I do beside a Knocked-down enemy?** Anything. You are not Engaged, may walk off, shoot or cast, even at it, and may be shot at. You may attack it but not Charge it from contact (4.6).
+- **Is a model Knocked-down by Pound also Fatigued?** Only if it also went to 0 wounds and was Down But Not Out.
+- **Does a Knocked-down model that is hit in Melee get a Nerve test?** Only as long as it still has a wound left. At 0 it is removed.
+## Shooting and spells|FAQ 6
+- **How much of a base must I see for the Clear bonus?** All of it (6.4).
+- **May I heal myself?** No (6.9).
+- **May I add dice to Area Effect attacks with Power?** No (6.8). They also take no bonus or rule from the first attack (6.11).
+- **Do Area Effect and Breath hit Engaged models?** The first target must be a legal one. After that everyone caught is hit, friend or foe (6.7).
+- **Teleport:** both the target and where it lands must be within 6" of the caster. It may land Engaged, but that is no Charge (6.6).
+## Factions|FAQ 8
+- **Slavehooks (X):** you must spend at least 1 Power, and the model may still Shoot or Cast (8.3).
+- **Surge** is no action (8.4) and cannot interrupt an activation (8.15).
+- **Banshee's Wail:** Engaged and Knocked-down models are not affected. The rest move as far away as they can with a Walk, and drop or climb if they must (8.5).
+- **Special abilities during a Heroic Effort:** still only once per Round (8.7).
+- **Grave markers** need line of sight (8.9). "Within" means any part, "wholly within" means all of it (8.10).
+- **Inspiring (Sneaks only):** the brackets limit who else it helps. The model itself always benefits (8.11).
+- **Warlock's Insane Power Surge** cannot cast a spell the model already cast (8.12).
+- **Ratkin Lair** may touch Engaged models and push them out of the fight. The owner picks where they face (8.13).
+- **Two Aquamages** still give only one more Water Elemental (8.14).
+- **Snaggit traps:** if the model lives and stands, it finishes its action (9.4).
+## Campaign rulings|FAQ 10
+- Equipment of a dead Grunt goes back to your supplies, but gear bought at a discount from a card stays with that model (10.1, 10.2).
+- The Mauler's **Thump!** works when Retaliating (10.3): a wound that does not bring the enemy to 0 gives one more attack die, resolved on its own.
+- **Lost an Eye** makes Ra 1 worse for good.
+# Stories
+## Sister Arvenia|18
+!diorama|Nightstalkers come out of the dark
+Sister Arvenia watched the ambush from the edge of the forest and sent arrow after arrow into the things below. One struck a creature in the chest, and its scream went through her mind like a saw. The next, through the head, silenced it. Her sisters and the men-at-arms of the garrison had caught the enemy on the march, but it was no army as she knew it, only claws and sickles that cut men in two. In the middle of it all stood the Abbess, turning, striking, never giving a step, one light in a great darkness.
+Then Arvenia's blood ran cold. She spun round, bow drawn, and stared into the trees. Nothing moved. There was no sound, no threat. She tried to quiet her breath.
+She never felt the blade in her back.
+## Brazak and the Ironclads|27
+!art-dwarf|A dwarf lord in battle
+The goblins meant to drown them in numbers and hold them until the troll behind could come up. A simple plan, Brazak thought, and from any other foe he might have called it brave. He snorted, waited until the green mob was fully committed, and spoke one hard word.
+Three Ironclads moved as one. Wide shields locked together in a perfect Draz'nuth, a wall as firm as stone. As the goblins hit, the dwarfs sank back on their haunches and shoved. Small bodies flew. A second word, and they took one slow step forward. Hammers rose and fell, rose again red, and fell once more.
+A few arrows rattled off the shields. Brazak did not know what the enemy wanted with the camp and did not much care. While he breathed, they would not get past his picket.

@@ -1,0 +1,68 @@
+# unit id | source | note shown when the picture is a stand-in
+# s: Mantic store picture (product id_number), k: Pannithor wiki picture, u: another unit, p: picture inside the Warbands PDF (page-number)
+elves-citizen-levy|s:1392_0|Elf Kindred Tallspears shown
+elves-kindred-archer|p:50-003
+elves-kindred-gladestalker|s:1376_0
+elves-silverbreeze-gladewarden|s:1380_0
+elves-kindred-tallspear|k:kb-tallspear
+elves-sea-guard|k:kb-sea-guard
+elves-battle-cat|s:1378_0
+elves-battle-mage|s:22244_0
+elves-guardian-shambler|s:20607_0
+elves-prince|s:1379_1
+dust-skeleton|s:424047_2
+dust-skeleton-archer|s:1403_0
+dust-mummy|s:1534_3
+dust-revenant|s:429990_2
+dust-revenant-champion|s:1396_1
+dust-high-priest|s:1395_2
+dust-pharaoh-s-champion|s:1395_3
+dust-enslaved-guardian|s:1400_0
+orcs-ax|p:54-004
+orcs-greatax|s:1492_0
+orcs-morax|s:1494_0
+orcs-skulk|s:1496_0
+orcs-troll|u:goblins-troll
+orcs-godspeaker|s:1481_1
+orcs-krusher|s:471967_2
+orcs-krudger|s:471967_1
+orcs-gore-rider|s:1491_1
+tkin-impaler|s:461192_0
+tkin-shadow|p:57-009
+tkin-shadowhound|u:nightstalkers-shadowhound
+tkin-butcher|u:nightstalkers-butcher
+tkin-blade-dancer|s:563235_7
+tkin-summoner-crone|s:563235_5
+tkin-executioner|s:461178_1
+rhordia-halfling-brave|u:halflings-halfling-brave
+rhordia-halfling-sorcerer|u:halflings-sauceror-apprentice|Halfling Sauceror Apprentice shown
+rhordia-house-guard|p:58-004
+rhordia-honour-guard|k:kb-aralez-rider
+rhordia-household-knight|k:kb-sergeant|Mounted sergeant shown
+rhordia-rhor-marksman|k:kb-crossbowman
+rhordia-house-guard-captain|k:kb-anthonious|Rhordian officer shown
+brotherhood-foot-knight|k:kb-brother-knight
+brotherhood-mounted-knight|p:61-010
+brotherhood-water-elemental|p:61-008
+brotherhood-poacher|k:kb-brother-ranger
+brotherhood-exemplar|k:kb-lady-knight|Knight of the Green Lady shown
+kom-leader-of-men|k:kb-swordsman
+kom-ogre-warrior|u:ogres-brawler|Ogre Brawler shown
+kom-arquebusier|k:kb-gunners
+kom-knight|k:kb-sergeant|Mounted sergeant shown
+varangur-thrall|s:85407_4|Northern clansman shown
+varangur-clansman|s:85407_3|Northern clansman shown
+varangur-bloodsworn|s:85407_5|Northern clansman shown
+varangur-chieftain|s:28556_2|Northern Alliance Lord shown
+varangur-night-raider|s:85407_7|Northern clansman shown
+herd-tribal-warrior|s:547860_1|Feraun Tribal Warriors shown
+herd-shaman|s:546560_0
+herd-great-chieftain|s:546558_0
+herd-longhorn|p:67-010
+herd-lycan|u:undead-werewolf|Undead Werewolf shown
+salamanders-ghekkotah-warrior|k:kb-ghekkotah
+salamanders-ghekkotah-hunter|u:salamanders-ghekkotah-clutch-warden|Ghekkotah Clutch Warden shown
+salamanders-ceremonial-guard-captain|u:salamanders-ceremonial-guard|Ceremonial Guard shown
+halflings-spearspike|s:358978_3
+halflings-stalwart|k:kb-stalwart
+halflings-wild-gunner|s:358978_5
