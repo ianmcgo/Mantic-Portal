@@ -1,0 +1,179 @@
+# Getting Started
+## What DreadBall is|3
+!team-smackers|Orcs and Goblins against Corporation robots
+DreadBall is a fast, violent ball game for two coaches. Each has a team of up to six Players on a pitch of hexes, and tries to throw a steel ball into the other team's Strike Zones. A match lasts 14 turns, called Rushes.
+These chapters are a short guide in new words to the free Second Edition rulebook, with Mantic's update document of September 2021 worked in. Where the two differ, the update is followed.
+> **Not in the free documents:** the league rules, most event cards, the special abilities of Coaching Assistants, the exact Punt test and the list of cards in the main DreadBall deck. The rulebook itself remains the final word.
+## What you need|4
+- The pitch, a Ref, a ball and two teams of Players.
+- Six-sided dice, five Action Tokens for each coach, and the DreadBall card deck.
+- A score marker and a Rush counter.
+## The score|14
+There is one marker on a track that runs from 7 for one side, through 0, to 7 for the other. When a team scores, the marker moves toward its end.
+- A lead of **7 points** wins at once. This is a landslide.
+- Otherwise the team in the lead after 14 Rushes wins.
+- A draw goes to **Sudden Death**. The counter returns to Rush 1, no substitutes may come on, and the first team in the lead at the end of a Visiting Rush wins. If only one team still has a Player who can throw, it wins.
+# The Pitch and the Players
+## The pitch|12
+PITCH
+Each half has three Strike Zones: one worth 3 points in front of the end wall and one worth 1 point on each side. A team scores in the opposing half.
+- **Strike Hex:** the target in each zone. A Player throws at it from another hex of the same zone.
+- **Bonus hex:** the hex of the zone farthest from its Strike Hex. A Strike from there earns one more point, so 2 or 4.
+- **Entry Hex:** where substitutes come on. The hexes round it are the Entry Area.
+- **Centreline:** the launched ball travels along it.
+## Player roles|13
+|Role|May|Bonus|
+|Guard|Slam|+1 on Strength and Armour tests|
+|Striker|Throw, catch, Steal|+1 on Agility and Skill tests|
+|Jack|Everything above, and Run Interference|+1 on Speed tests|
+Every Player may also Run, Sprint, Stand Up and commit Fouls.
+## Stats|13
+Move is a number of hexes. The other five stats, Strength, Agility, Speed, Skill and Armour, are the lowest die result that counts as a success. A 3+ is better than a 4+.
+## Facing and threat|18
+A standing Player faces one side of its hex.
+- The three hexes in front are its **threat hexes**.
+- The half of the pitch in front of it, side line included, is its **front arc**. The rest is its **rear arc**.
+- A prone Player has no threat hexes, and everything is its rear arc.
+Many tests lose one die for every opponent threatening the Player, up to two dice.
+# Tests
+## Rolling a test|17
+A test starts with **three dice**. Add or remove dice for modifiers, then roll. Every die that equals or beats the stat is a success, and every **6** is rolled again for more successes. With no dice left, the test cannot be tried.
+|Written as|Successes needed|
+|(1), (2)|That many|
+|(123)|One for the first try in the Action, two for the second, and so on|
+|(X)|More than the opponent rolls in their own test|
+**Doubling** means scoring twice what was needed, or twice what the opponent scored. Against an opponent with none, a single success is a double. It usually brings an extra reward.
+## Coaching Dice and re-rolls|17
+- A **Coaching Die** may be added to a test before rolling. It is then spent. Coaches may use them in either Rush, but not for scatters or Spot Foul tests.
+- A coach may discard any DreadBall card to re-roll one die.
+- No die can be re-rolled twice. The coach whose Rush it is decides first.
+# The Rush
+## Setting up|14
+The Home team places up to six Players in its own half, behind the starting line. Then the Visiting team does the same. The Ref starts on the marked hex at the side, and the Home team takes the first Rush.
+## Order of a Rush|15
+- Move the Rush counter on.
+- If no ball is in play, launch one.
+- Spend Action Tokens and Action cards one at a time.
+- At the end, move every Player in your Sin Bin one step nearer to the bench, take back your tokens, turn over a card to move the Ref, and discard lasting cards whose time is up.
+## Actions and limits|16
+You have **five Action Tokens**. A Player may take no more than two token Actions in a Rush, plus one from an Action card. A token may also be spent to draw a DreadBall card, up to the number of cards on your roster, and at least once.
+Some results give a **free Action**. It costs nothing and does not count toward the limit.
+A **Captain** may give a third token to a Player within 5 hexes while the Captain is standing. The Captain cannot use this on themselves.
+## When a Rush ends early|16
+Your Rush ends at once if your team
+- throws for a Strike, whether it scores or misses,
+- fails to pick up or catch the ball, or falls over while carrying it,
+- or throws the ball at an opponent.
+If a teammate catches the ball before it stops, play on. If you score during the opponent's Rush, a new ball is launched and their Rush carries on, unless they were the ones who lost the ball.
+## Launching the ball|19
+Roll a die and count that many logo hexes along the centreline, starting from the Rushing coach's left. On a 6 the ball bounces off the far wall. Roll again to see which half it comes back into and how far.
+A Player in the way is hit. Throw at them on 4+, with fewer dice the farther the ball has flown, and then scatter it.
+## Scatter|19
+Roll a die for direction and another for distance. The ball bounces off walls. A standing Jack or Striker who is hit from the front may try to catch it. Refusing the chance loses you two fan cards. If it hits a Guard, or somebody's back, it scatters again.
+# Actions
+## Run and Sprint|20
+**Run:** move up to your Move and turn freely as you go.
+**Sprint:** move up to twice your Move, straight ahead. Each turn of one hex side costs one hex of movement.
+Players cannot pass through standing Players. Leaving by the Entry Hex sends a Player to the Subs' Bench.
+## Dash|21
+To move farther than your allowance, test **Speed (123)** for each extra hex, with -1 for each opponent threatening the hex you leave. Fail and you fall prone in the new hex.
+## Evade|21
+To leave an opponent's threat hex, test **Agility (123)** with the same modifiers. Fail and you fall prone in the new hex. If you need both tests, Evade first.
+## Pick Up|22
+On entering the ball's hex, a Jack or Striker tests **Skill (1)**, with -1 for each opponent threatening and -1 when Sprinting. Pass and the Action ends with the ball in hand. Double it for a free Run or Throw. Fail and the ball scatters. A Guard who steps on the ball kicks it away.
+## Stand Up|22
+Test **Agility (1)**, with -1 for each opponent threatening. Double it for a free Run, Throw, Slam or Steal.
+## Slam|23
+!team-rockslides|Brokkrs close in
+A Guard or Jack may Run and then hit an adjacent opponent. Test **Strength (X)**, with +1 if you moved to get there and -1 for each other opponent threatening.
+The target answers with a Slam if it is a Guard or Jack facing you, or otherwise with a Dodge.
+|Result|Effect|
+|Win|Push the loser one hex away. You may follow. Both turn to face each other.|
+|Double|As above, and the loser falls prone and makes an Armour Check.|
+|Draw|Turn to face each other.|
+A loser with nowhere to go is not pushed, but falls prone.
+## Dodge|24
+Test **Agility (X)**: -1 for each other opponent threatening, -1 against an attack from the rear, -2 against a thrown ball. Win and you may turn. Double it and take one free hex.
+## Steal|24
+A Jack or Striker may Run and then test **Agility (X)** against a ball carrier's Dodge. Win and the ball scatters. Double it and you have the ball. A Jack who is facing you may Slam instead of Dodging.
+## Throw a pass|25
+A Jack or Striker may Run and then throw up to 9 hexes, along a clear line in the front arc.
+|Throw modifier|Dice|
+|4 to 6 hexes|-1|
+|7 to 9 hexes|-2|
+|Moved or turned first|-1|
+|Each opponent threatening|-1|
+Test **Skill (1)**. Each success gives the catcher one die for a **Catch, Skill (1)**, with -1 for each opponent threatening. The catcher must be a standing Jack or Striker with the thrower in the front arc. Double the Catch for a free Run or Throw.
+## Throw a Strike|26
+Stand in a Strike Zone, but not on the Strike Hex, and test **Skill (1)** with the same modifiers, and a further -1 for a small target. Pass and you score. Double it for a Fan Check as well. Miss and the ball scatters from the Strike Hex.
+Anyone standing on the Strike Hex is in danger: a miss is rolled again as a throw at that Player.
+## Armour Checks and injuries|27
+The damage is the number of successes by which the Slam was won. The victim tests **Armour**, and each success removes one point.
+|Damage left|Result|
+|0|Shaken but fine|
+|1 to 3|To that section of the Sin Bin|
+|4 or more|Out of the match|
+## Run Interference|28
+A Jack whose coach plays an "Any Action" card may act during any opposing Action. The Jack moves one hex, then may Slam or Steal. It may also step on from the Subs' Bench. An interrupted Player who loses the Slam stops there.
+# Cards, Fans and the Ref
+## DreadBall cards|29
+**Action cards** give an extra Action, sometimes only to one role. **Special cards** are played at the time printed on them. The free documents do not list the whole deck.
+## Fan Checks|30
+Turn over the top card of the deck and count its cheers. When your face-up cards show **three or more**, turn them down and take either a Coaching Die or a card. You make a Fan Check for:
+- a bonus point, or a doubled Strike,
+- dealing 3 or more damage at once,
+- catching a scattering ball, or a 9-hex pass (once a Rush),
+- three or more Dashes, or three or more Evades, in one Action without a fall,
+- tripling an opponent in an (X) test with at least three successes,
+- certain successful Fouls.
+## Fouls|31
+A Foul may be called by the other coach. The Ref tests three dice at 4+, with +1 within 7 hexes. The fouling coach tests to **Distract** with one die for each standing, unthreatened teammate near the Ref, and one more if any is a Guard.
+|Result|Effect|
+|Distract wins|Nothing seen|
+|Draw|The Player goes to the Subs' Bench|
+|The Ref wins|To the Sin Bin, for as many Rushes as the difference|
+|The Ref doubles|As above, and one of the Distracting Players is benched too|
+## Kinds of Foul|32
+|Foul|What it is|
+|Sucker Punch|A Slam on a standing opponent from behind|
+|Stomp|Hurting a prone opponent|
+|DodgeBall|Throwing the ball at an opponent|
+|Restrain|Holding on to someone who is Evading, for one more die off|
+|Stall|Waiting in the opponent's Entry Area|
+|Sneak|Having more than six Players on the pitch|
+## The Ref|33
+At the end of every Rush the Ref moves up to the number on a turned card. It never stops on the ball, on the centreline, in a Strike Zone or in an Entry Area. It gets in the way of throws like any Player.
+# Building a Team
+## Rosters|35
+!team-delvers|The Delvers and the Stealers contest the ball
+Each team has a recommended roster that is ready to play. To build your own, spend **1000 mc** (million credits).
+- A team may have up to 14 Players.
+- It may take no more than **double** the recommended number of any one kind of Player.
+|Extra|Cost|
+|Coaching Die|50|
+|DreadBall Card|75|
+|Coaching Assistant|80|
+|Cheerleader|60|
+> **Guess:** the free rulebook gives no budget for a new team. 1000 mc is what nearly every recommended roster adds up to.
+## Captains and MVPs|34
+A team may name one **Captain**, who brings a small deck of personal cards. **MVPs** are stars for hire by any team. **Giants** are MVPs too large for one hex.
+A Captain without a card deck may take either one roll on the advancement table or the eight-card general deck named in the update.
+## Transfers|34
+A team may hire a Player from another team's list for 60 mc more than usual.
+## Support staff|33
+- **Cheerleader (60):** once used, she rests for a Rush. She can win a Fan Check after a passed test, cancel the opponent's Fan Check, put an opponent off so that their 1s cancel successes, or make one look the wrong way.
+- **Support Specialist (80):** helps with one kind of test. The Robber helps a Steal, the Therapist a Stand Up and the Escapee an Evade. Choose one to three extra successes, and the specialist then rests for that many steps.
+- **Team Coach (80):** lets one Player have a third token, and has one further trick. Known coaches are Coach Renton and the Supreme Regent of the Red Planets.
+## Advancement|36
+In a league, a Player who gains a rank rolls a die on the table of their role. Each team page here shows its tables. A stat bonus makes that stat one better.
+# Rulings from the Update
+## Rulings of September 2021|Update
+- A captain's "within 5 hexes" does not include the captain.
+- The Player must be in range at the moment the third token is spent.
+- Drawing a card counts as an Action.
+- An Action card must be used for the whole of the Action it gives.
+- Threatening works in any opposed test.
+- Captain cards do not raise your limit for drawing cards.
+- A lasting card stays until another lasting card replaces it.
+- The limit on how many Players of a kind you may take is counted for each kind, not each role.
+ABILITIES

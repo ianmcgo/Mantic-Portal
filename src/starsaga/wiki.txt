@@ -1,0 +1,167 @@
+% add | star-saga | R;M;X | crew~The six mercenaries of the core game;cover~Star Saga rulebook cover;mercs-photo~The team in the Mazon base;bosses~An Aberration, Commander Graves, X-02-A, Dr Koyner and Monarch
+Star Saga is a science fiction dungeon crawl for one to five players. Up to four players run a team of mercenaries, and one plays the Nexus, the security system and staff of the place they are breaking into. Without a Nexus player the base runs itself with the Artificial Nexus rules.
+
+## The story
+
+The core game, The Eiras Contract, sends six specialists hired by Blaine into a Mazon Labs base hidden under the surface of Eiras.
+
+- The team: Captain Erika Dulinsky, Wrath, Francesco 'The Devil' Selvaggio, Curby, Ogan Helkkare and Alyse.
+- The base: Lab Technicians, Security Guards, Corporation Marines and Rangers, and the Plague Victims they failed to keep locked up.
+- Its masters: Commander Graves, Dr Lukas Koyner, the Data Storage Unit X-02-A and the Enforcer called Monarch.
+
+Terror in the Deep, the first expansion, brought the Nameless into battle for the first time, with eight minions, two bosses called The Terror and The Blight, and two new mercenaries, So Hin and Ota Sora.
+
+% new | The Eiras Contract | event | Eiras Contract | M;A | vidcap~The team caught on a security camera;crew-dark~Alyse and Ogan in the lower levels;mercs-photo~The mercenaries inside the complex
+The Eiras Contract is the job that brings six mercenaries together in Star Saga. Blaine is offered a simple piece of work: data on a vaccine was stolen from a client corporation and taken to a research base hidden under the surface of Eiras. The team must bring the data back and destroy every record that it was ever there.
+
+## What went wrong
+
+The team's false credentials fail at the main entrance to Delta Complex. Captain Erika Dulinsky drops in alone through the ventilation system, hacks a terminal and opens Security Checkpoint B from the inside, while Curby, Francesco 'The Devil' Selvaggio and Wrath fight their way to the other side of the door as the alarm sounds.
+
+Blaine's keycards do not work on the elevators either. The team searches the floor for a cargo lift, passes an armoury and a laboratory with notes on Egret's Disease, and learns from a server room that the lift does not even stop there. They break through the wall of corridor 319 and climb down the shaft into the dark.
+
+## Who really paid
+
+Deeper in, the team finds that the base belongs to Mazon Labs and that its chief scientist, Dr Lukas Koyner, is working on something called Vector-P. Neither they nor Blaine know that the client is an agent of the Council of Seven. Koyner's work is part of Project Gorgon, and he has been caught talking about selling it. The Council wants him dead and his work moved, but cannot be seen to attack one of its own great corporations. The mercenaries are there to do the killing and to take the blame.
+
+It ends in a last fight with Koyner, and then with Monarch.
+
+% new | Delta Complex | place | | A;M | scenery~A terminal and a door in the base;explosives~Demolition charges;terminal~A terminal
+Delta Complex is the Mazon Labs research base under the surface of Eiras, where Star Saga: The Eiras Contract takes place.
+
+Its main entrance opens from a landing bay and leads to storage rooms and Security Checkpoint B, whose inner door can only be opened from the inside. Beyond it lie an armoury, laboratories, server rooms and the elevators to the lower levels, where Dr Lukas Koyner works on Vector-P. Doors, alarms and lifts are run from terminals behind a firewall.
+
+Commander Graves runs its security. Its staff are Lab Technicians and Security Guards, with Corporation Marines and Rangers for when things go badly.
+
+% new | Vector-P | item | | M;U | plague-photo~An escaped test subject
+Vector-P is the work of Dr Lukas Koyner in the lower levels of Delta Complex on Eiras. It belongs to Project Gorgon, the Council of Seven's secret attempt to control the Plague and make use of it. Koyner came close to a breakthrough, and many buyers would have paid for it.
+
+The victims of the work are still in the base. Koyner can turn a member of his own staff into one with a fast-acting serum.
+
+% new | Project Gorgon | group | | M |
+Project Gorgon is the most secret research group of the Council of Seven. Its task is to think the unthinkable, and that includes learning to control the Plague and use it. The work of Dr Lukas Koyner on Vector-P was part of it, hidden inside a Mazon Labs base on Eiras.
+
+When Koyner tried to sell his results, the Council chose to have him killed by hired mercenaries who could also take the blame.
+
+% new | Egret's Disease | item | Egret’s Disease | A |
+Egret's Disease is a phrase on the glowing wall panels of a small laboratory in Delta Complex, next to diagrams that look like human DNA. The mercenaries who read it are no scientists and could not make out the rest.
+
+% new | Captain Erika Dulinsky | person | Erika Dulinsky;Captain Dulinsky;Dulinsky | M;R | =dulinsky~Captain Erika Dulinsky;=dulinsky-art~Dulinsky's card art;dark~Dulinsky with a torch in the dark
+Captain Erika Dulinsky leads by habit. She was an officer in the armed forces of the Reiker Corporation and served on a dozen worlds in three campaigns, with honour by all accounts. Her best known deed was to drag a dozen wounded marines out of the fire of an Orc heavy gun, then go back with her men's grenades and destroy it, and two more like it.
+
+Why Reiker let her go is not clear, and her records are sealed. Some say insubordination. Others say she saw that a mercenary earns more. Her leadership, her head for tactics and her calm under fire are in high demand among hired soldiers.
+
+On Eiras she goes in alone through the ventilation system to open the way for the others.
+
+% add | wrath | M;R | =wrath~Wrath in Star Saga;=wrath-art~Wrath's card art
+Wrath is the only Judwan ever recorded as capable of violence. He was taken from his home and pod when young and put through training much like that of the Enforcers. At his first demonstration he broke his restraints and killed his guards and the member of the Council of Seven who was watching.
+
+He still carries the golden jian sword he took from the dead Councillor and wears the armour of that day. As a soldier of fortune he can seem reckless or unstable, but there is a method in it: he wants the truth of what was done to him, and revenge on those who did it. Blaine hired him for the job on Eiras.
+
+% new | Francesco 'The Devil' Selvaggio | person | Francesco Selvaggio;Selvaggio | M;R | =devil~Francesco 'The Devil' Selvaggio;=devil-art~Selvaggio's card art;devil-photo~The Devil with the team
+Francesco Selvaggio was once a decent soldier, capable but not very disciplined. He served several corporations and rose no higher than sergeant with Klinser Corp in its war on Stone's World, where he was a special forces operator with a taste for knife work and demolitions.
+
+He earned the name The Devil in the fire-bombing that laid waste to New Rhodes, the twin city of Argo. Klinser dismissed him shortly before its final push into Argo City. One rumour says he was flying looted art out of Argo, another that he was moving refugees off the world.
+
+Since then he has worked for anyone with credits, from rebels to corporate snatch teams or worse. On Eiras he carries a flamethrower and a propane bomb.
+
+% new | Curby | person | BO7153;C.U.R. BO7153;Combat Utility Robot;Combat Utility Robots | M;R | =curby~C.U.R. BO7153 'Curby';=curby-art~Curby's card art
+Curby, properly C.U.R. BO7153, is a Combat Utility Robot in the team that Blaine sends to Eiras. It floats, sees in the dark, talks to terminals and can give an attacker an electric shock.
+
+## Combat Utility Robots
+
+Combat Utility Robots are found all over corporate space as modular support for living soldiers. Designs differ from maker to maker, but all are built to be adapted. Some clear bombs, some haul gear, and medical units are popular in the worst warzones. Models with breaching tools, for doors or for computers, are used more and more to clear bunkers and in fights between ships.
+
+They have limited intelligence. They follow spoken and visual orders and think mostly about the task at hand, though older or battle-damaged units are known for odd habits.
+
+% new | Alyse | person | | M;R | =alyse~Alyse;=alyse-art~Alyse's card art;alyse-face~Alyse
+Alyse is a Kayowan thief and fighter. Like most of her people she has lived much of her life in the shadows, but not out of fear. As a young adult she joined the Rigel Syndicate, one of the most notorious blade gangs of the Third Sphere, and trained under the legendary Master Tung. She drains the life force of her enemies and uses it to heal herself and her friends.
+
+She looks on the rest of the Kayowa with pity and disdain. They hide behind prosthetics or far from other races, while she has accepted what she is. Others may distrust her, but Blaine had no doubt that the job on Eiras needed her.
+
+% new | Kayowa | species | Kayowan;Kayowans | M | =alyse~Alyse, a Kayowan;alyse-face~A Kayowan face
+The Kayowa are a race able to drain the life force of others, and to heal with what they take. Other races distrust them for it. Most hide their features with prosthetics or live in seclusion. Alyse, a thief of the Rigel Syndicate, is one of the few who does not hide.
+
+% new | Rigel Syndicate | group | | M |
+The Rigel Syndicate is one of the most notorious blade gangs of the Third Sphere. Its people learn theft and knife fighting, and Alyse trained there under Master Tung.
+
+% new | Master Tung | person | | M |
+Master Tung is a legendary teacher of the Rigel Syndicate, a blade gang of the Third Sphere. Alyse was one of his pupils.
+
+% new | Ogan Helkkare | person | Helkkare | M;R | =ogan~Ogan Helkkare;=ogan-art~Ogan's card art;crew-dark~Ogan and Alyse
+Ogan Helkkare is a rare thing, a Forge Father who has made his home among the humans of the GCPS. From his workshops on Gelgar II he builds everything from weapons to engine parts. He grumbles that neither the materials nor the machines are fit for the work, yet what he makes by hand easily beats anything from a corporate factory.
+
+He would gladly go back to life aboard a Ward ship, but he is an exile. His clan cast him out for his part in the collapse of a Forge Star that was being built. Helkkare is not the name he was born with. He was a Krestursson, cousin to Lord Ingulf Krestursson, and some might once have called him the rightful heir of Lord Maggnus Krestursson. A Helkkare is nothing and holds no titles.
+
+In the field he sets up sentry guns and force fields.
+
+% new | Gelgar II | place | | M |
+Gelgar II is a world of the GCPS where the exiled Forge Father Ogan Helkkare has his workshops.
+
+% new | Klinser Corp | group | Klinser Corporation;Klinser | M |
+Klinser Corp is a corporation whose forces fought a war on Stone's World. The campaign was thorough to the point of cruelty, and it worked. Francesco 'The Devil' Selvaggio served in its special forces as a sergeant until he was dismissed just before the final push into Argo City.
+
+% new | Stone's World | place | Argo City;New Rhodes | M |
+Stone's World is a planet where Klinser Corp fought a hard and controversial war. Its twin cities were Argo City and New Rhodes. New Rhodes was laid waste by fire-bombing, and Argo City fell to the last push. Francesco 'The Devil' Selvaggio took part in the bombing, and is said to have flown stolen art, or refugees, out of Argo.
+
+% new | Lab Technicians | group | Lab Technician | A;R | =tech~Lab Technician;=tech-art~Lab Technician card art
+Lab Technicians are the scientific staff of the Mazon Labs base on Eiras. They carry no weapon and are no soldiers, but they will still fight intruders who come too close. Dr Lukas Koyner is not above using them as test subjects.
+
+% new | Mazon Security Guards | group | Mazon Security Guard | A;R | =guard~Security Guard;=guard-art~Security Guard card art
+Security Guards keep watch over the Mazon Labs base on Eiras under Commander Graves. They carry laser carbines. In the first fight at Security Checkpoint B, one of them reaches the red alarm button and brings the rest of the base down on the mercenaries.
+
+% add | marine-corps | R | =marine~A Corporation Marine in Star Saga
+Corporation Marines are among the reinforcements that the Mazon base on Eiras can call on against intruders.
+
+% add | rangers | R | =ranger~A Corporation Ranger in Star Saga;=ranger-art~Ranger card art
+Rangers are the most dangerous of the ordinary soldiers in the Mazon base on Eiras. They see in the dark and rarely waste a shot from their laser rifles.
+
+% add | plague-zombies | R | =victim~A Plague Victim in Star Saga;=victim-art~Plague Victim card art;plague-face~A Plague Victim
+The Plague Victims of the Mazon base on Eiras are escaped test subjects. They have no weapons but their hands and teeth, and a dose of Dr Lukas Koyner's serum is enough to make a new one out of a living person.
+
+% add | aberration | R | =beast~The Aberration in Star Saga;plague-photo~The Aberration beside a Plague Victim
+An Aberration is one of the great dangers loose in the Mazon base on Eiras. It stands far taller than any person in the base.
+
+% add | commander-graves | R | =graves~Guard Commander Graves in Star Saga;=graves-art~Graves's card art
+Guard Commander Graves is head of security in the Mazon base on Eiras. While he lives the guards are always a step ahead: he can call another one to his side, or read the situation and change the plan. He has a bionic arm that turns aside blows, and carries a laser pistol.
+
+% add | dr-koyner | M;R | =koyner~Dr Lukas Koyner in Star Saga;=koyner-art~Koyner's card art
+Dr Lukas Koyner is the chief scientist of the Mazon base on Eiras. His work on Vector-P is part of Project Gorgon, the Council of Seven's secret study of the Plague. He is brilliant and close to a breakthrough, but he is also greedy, and was caught discussing its sale. The Council decided to have him removed.
+
+He fights with a surgeon's precision. He puts enemies to sleep with anaesthetics, treats his own wounds, gives his guards shots of adrenaline, and turns those nearest him into Plague Victims with a fast-acting serum.
+
+% new | X-02-A | person | Organic Data Storage Unit X-02-A;Organic Data Storage Unit | R | =x02a~Organic Data Storage Unit X-02-A;=x02a-art~X-02-A's card art
+Organic Data Storage Unit X-02-A is a living creature wired up as a computer memory in the Mazon base on Eiras. Metal arms and cables have been added among its own tentacles.
+
+It sees in every direction at once, strikes at everything around it, friend or foe, and can attack a mind without needing to see its target. From its shape and its powers it is almost certainly a Chovar, though its card does not say so.
+
+% new | Monarch | person | ES435;Enforcer ES435 | M;R | =monarch~Enforcer ES435, codename Monarch
+Enforcer ES435, codename Monarch, is the last enemy of the team in The Eiras Contract. She arrives after Dr Lukas Koyner has been dealt with.
+
+Her armour's display lets her pick a shot to slow a target, follow it behind cover or strike a weak point. She sees in the dark, moves and fires in any order, and can lie in wait on overwatch and act in the middle of an enemy's turn.
+
+% add | eiras | M;A | vidcap~Security footage from Eiras;scenery~Inside the base
+A research base called Delta Complex is hidden beneath the surface. It belongs to Mazon Labs. Dr Lukas Koyner worked on Vector-P in its lower levels until the team of The Eiras Contract broke in.
+
+% add | blaine | M;R |
+In Star Saga Blaine is the man behind the team. Through a network of underground contacts he takes the job on Eiras and picks the six who will do it, unaware that the real client is the Council of Seven. His plans have holes: neither the false credentials nor the keycards work.
+
+He stays in touch between missions. The team passes him stolen technology to sell, secrets he can use for blackmail, or plain cash, and he sends supplies in return. He has no time for trivial information.
+
+% add | mazon-labs | M;R | bosses~The masters of the base on Eiras
+The Eiras Contract shows such a base from the inside. Delta Complex on Eiras has guards under Commander Graves, a living data store called X-02-A, and Dr Lukas Koyner's work on Vector-P in the lower levels, paid for by the Council of Seven as part of Project Gorgon.
+
+% add | council-of-seven | M |
+Project Gorgon is the Council's most secret research group, set up to think the unthinkable, including control of the Plague. When Dr Lukas Koyner of Mazon Labs tried to sell its results, an agent of the Council hired Blaine's mercenaries under a false story to kill him on Eiras and take the blame.
+
+% add | reiker-corporation | M |
+Captain Erika Dulinsky, the mercenary, was a decorated officer of Reiker's forces until she left under circumstances the corporation keeps classified.
+
+% new | So Hin | person | | T |
+So Hin is an Asterian Kalyshi who works as a mercenary. They joined the Star Saga team in the expansion Terror in the Deep, set against the Nameless.
+
+% new | Ota Sora | person | | T |
+Ota Sora is a Matsudan warrior and mercenary from the Star Saga expansion Terror in the Deep, set against the Nameless.
+
+% add | the-nameless | T |
+The Star Saga expansion Terror in the Deep was the first game in which the Nameless took the field as fighters. It has eight Nameless minions and two bosses, The Terror and The Blight.

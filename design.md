@@ -386,4 +386,4 @@ Each game with a rulebook has an entry in `RULESETS` in `src/app.html`. The entr
 - Armada FAQ, tournament play, campaign rosters and Play AI update (v1.168): see src/design.md "Armada FAQ v1.1, tournament guide, campaign rosters".
 - Armada Play AI, Seas Aflame phases (v1.172 on): fliers in src/armada_air.js, fortifications (v1.178) in src/armada_fort.js, scenarios (v1.179) in src/armada_seas.js; see src/design.md "Armada Play AI: Seas Aflame".
 - The Walking Dead: All Out War (v1.186 on): see src/design.md "The Walking Dead: All Out War".
-- Deadzone Play AI on second edition rules (v1.188 on): src/dz_play.js, src/dz_play.css, src/dz2_data.py; see src/design.md "Deadzone Play AI".
+- Deadzone Play AI on second edition rules (v1.190 on): src/dz_play.js, src/dz_play.css, src/dz2_data.py; see src/design.md "Deadzone Play AI".

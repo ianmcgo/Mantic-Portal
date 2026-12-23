@@ -23,7 +23,7 @@ const ZP_CF = ["M", "D", "A", "S", "F", "O"];
 const ZP_FT = {M: "+1 Model", D: "Dice", A: "Move", S: "Shoot", F: "Fight", O: "Splat"};
 const zpSym = f => `<span class="dzf zp-sy" style="--body:${ZP.set.body};--ink:${ZP.set.ink}"><i class="zp-m${ZP_CF.indexOf(f)}"></i></span>`;
 const ZP_FACE = Object.fromEntries(ZP_CF.map(f => [f, {get 0() { return zpSym(f); }, 1: ZP_FT[f]}]));
-const ZP_UPDATES = [["v1.188", "First full game: all seven version 2 factions, Mercs, every weapon and item, four missions, Command Dice with every Leader special, Recon effects, secret missions, roaming Stage 3Z zombies, a Strike Team builder, three skill levels and a win-rate simulator"]];
+const ZP_UPDATES = [["v1.190", "First full game: all seven version 2 factions, Mercs, every weapon and item, four missions, Command Dice with every Leader special, Recon effects, secret missions, roaming Stage 3Z zombies, a Strike Team builder, three skill levels and a win-rate simulator"]];
 const ZP_PLANNED = ["Third edition rules, once that rulebook is uploaded"];
 const ZP_NOTES = [
   "Rules: the second edition rulebook (2016) and the Nexus Psi book, with the entries of FAQ and Errata 1.2 that match a second edition rule. The errata was written for the third edition, so its other entries are left out.",
