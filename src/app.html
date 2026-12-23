@@ -123,6 +123,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:1
 .ff-wpwrap{overflow-x:auto}
 .ff-wp td.ff-comp{min-width:120px}
 .ff-wp td.ff-comp select{margin-top:4px;padding:4px;font-size:12px}
+.ff-kws{line-height:1.9}.ff-kws .kw{margin-right:2px}.ff-wp .kw{padding:0 4px;font-size:11px;line-height:1.7}.ff-ord{margin:0 0 8px;font-size:13px}.ff-src{display:block;margin-top:6px;color:var(--muted);font-style:italic}
 .ff-opt{display:block;color:var(--muted);font-size:11px;margin-top:2px}
 .ff-x{color:var(--muted);font-size:12px}
 .ff-wp tr.ff-off td{opacity:.45}
@@ -782,7 +783,7 @@ function store(get, key, val) {
 
 const GAMES = {
   ew: {name: "Epic Warpath", ver: "v1.1", verNote: "1.1 (1st edition rulebook), with the keyword changes of FAQ and Errata v1.2.", ready: true, rules: true, source: "Data from the Epic Warpath Rulebook (1st Edition)."},
-  ff: {name: "Firefight", ver: "v2.0", verNote: "2nd edition. Only the Missions pages of the rulebook (pp. 48-52) are in the app so far. The classic missions chapter comes from the older 1st edition book.", ready: false, rules: true, ff: true},
+  ff: {name: "Firefight", ver: "v2.0", verNote: "2nd edition. Rules: Mantic's free rulebook (2022), with 2021 beta 0.4 text where marked. Units and points: the newer Mantic Companion lists. Classic missions come from the older 1st edition book.", ready: false, rules: true, ff: true},
   dz: {name: "Deadzone", ver: "v2.0", verNote: "2nd edition (2016) is the edition to go by until the 3rd edition rulebook is uploaded. The army builder and the chapters with pages 13 to 87 are already 3rd edition text, and FAQ and Errata v1.2 was written for the 3rd edition.", ready: false, rules: true, teams: true},
   ar: {name: "Armada", ver: "v1.0", verNote: "1st edition rulebook, with Errata and FAQ v1.1 (June 2023) and the Seas Aflame supplement.", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
   hf: {name: "Halo: Flashpoint", ver: "v1.0", verNote: "1st edition rulebook (2024). Mantic's 1.5 update (September 2026) is not included.", owner: "Mantic Games and Microsoft", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
@@ -1287,6 +1288,21 @@ $("#bar").addEventListener("change", e => {
 const FF_FACTIONS = [{id: "asterians", name: "Asterians"}, {id: "enforcers", name: "Enforcers"}, {id: "forge-fathers", name: "Forge Fathers"}, {id: "gcps", name: "GCPS"}, {id: "marauders", name: "Marauders"}, {id: "mazon-labs", name: "Mazon Labs"}, {id: "nameless", name: "Nameless"}, {id: "nightstalkers", name: "Nightstalkers"}, {id: "plague", name: "Plague"}, {id: "veer-myn", name: "Veer-myn"}];
 const ffFacColor = fid => FAC_COLORS[fid] || DZ_FAC_COLORS[fid] || "#e0a63a";
 const FF_UNITS = __FFUNITS__;
+const FF_REF = __FFREF__;
+const FF_SRC = {"": "", B: "Beta 0.4 text. The current wording may differ.", M: "From Mantic's public posts.", G: "Guess: Mantic has not published this text for free.", N: ""};
+const ffKwBase = k => FF_REF.kw[k] ? k : k.replace(/\s*\(.*$/, "").trim();
+const ffSplit = s => String(s || "").split(/,\s*(?![^()]*\))/).map(x => x.trim()).filter(x => x && x !== "-");
+const ffCmdList = s => String(s || "").split(/(?<=\)),\s*/).map(x => x.trim().replace(/:$/, "")).filter(Boolean);
+const ffCmdBase = s => s.split(/\s*[\[(:]/)[0].trim();
+function ffGloss(id) {
+  const cmd = id.startsWith("!"), k = cmd ? id.slice(1) : id;
+  const e = cmd ? FF_REF.cmd[ffCmdBase(k)] : FF_REF.kw[ffKwBase(k)];
+  if (!e) return cmd ? [k, "Mantic has not published the text of this Order for free."] : null;
+  return [k, e[1].replace(/<[^>]+>/g, ""), FF_SRC[e[0]]];
+}
+const ffKw = k => FF_REF.kw[ffKwBase(k)] ? `<span class="kw ffk" data-kw="${esc(k)}" data-ffk="${esc(k)}">${esc(k)}</span>` : esc(k);
+const ffKws = s => { const a = ffSplit(s); return a.length ? a.map(ffKw).join(" ") : "-"; };
+const ffOrdersHtml = fid => (FF_REF.ord[fid] || []).length ? FF_REF.ord[fid].map(o => `<p class="ff-ord"><b>${esc(o.n)} (${o.c})</b> ${o.t}</p>`).join("") + (FF_REF.ord[fid][0].s === "B" ? `<p class="dz-note">These are the 2021 beta Orders. The newer book rewrote them, and Mantic has not published those for free.</p>` : `<p class="dz-note">From Mantic's free rulebook.</p>`) : `<p class="dz-note">Mantic has not published this faction's Orders for free.</p>`;
 const FF_STATS = ["SP", "SH", "AS", "AR", "HP", "NE", "HE", "BASE", "US"];
 const ffCat = fid => FF_UNITS[fid] || [];
 const ffBase = u => ffCat(u.fac).find(c => c.id === u.cid) || null;
@@ -1308,7 +1324,27 @@ function ffAddBlock(l, b) {
   if (!l || !b) return "";
   if (ffPts(l) + b.pts > ffLimitOf(l)) return `Over the ${ffLimitOf(l)} point limit`;
   if (b.max && ffCountOf(l, b.id) >= b.max) return `Limited to ${b.max} per list`;
+  if (b.type !== "Troop" && ffCountOf(l, b.id) >= ffCopies(ffLimitOf(l))) return `Up to ${ffCopies(ffLimitOf(l))} of each at ${ffLimitOf(l)} points`;
   return "";
+}
+const ffCopies = lim => lim < 1000 ? 1 : lim < 1500 ? 2 : lim < 2000 ? 3 : 4 + Math.floor((lim - 2000) / 500);
+function ffSlots(l) {
+  const n = {Command: 0, Troop: 0, Specialist: 0, Support: 0, un: 0};
+  l.units.forEach(u => { const b = ffBase(u); if (!b) return; n[b.type]++; if (b.type === "Troop" && !b.kw.includes("Auxiliary")) n.un++; });
+  n.ex = n.Specialist + Math.max(0, n.Command - 1);
+  n.sup = Math.floor(n.un / 2);
+  return n;
+}
+function ffIssues(l) {
+  const n = ffSlots(l), out = [], lim = ffLimitOf(l), max = ffCopies(lim), seen = {};
+  if (ffPts(l) > lim) out.push("Over the points limit");
+  if (!l.units.length) return out;
+  if (!n.Command) out.push("Needs a Command unit");
+  if (n.ex > n.un) out.push(`${n.ex} Specialist or extra Command units, but Troops unlock ${n.un}`);
+  if (n.Support > n.sup) out.push(`${n.Support} Support unit${n.Support === 1 ? "" : "s"}, but Troops unlock ${n.sup}`);
+  l.units.forEach(u => { const b = ffBase(u); if (b) seen[b.id] = (seen[b.id] || 0) + 1; });
+  Object.entries(seen).forEach(([id, c]) => { const b = ffCat(l.faction).find(x => x.id === +id), m = b.max || (b.type === "Troop" ? 99 : max); if (c > m) out.push(`${b.name}: ${c} taken, limit ${m}`); });
+  return out;
 }
 const ffFacName = id => (FF_FACTIONS.find(f => f.id === id) || {name: "Unassigned"}).name;
 const FF_TYPES = ["Command", "Troop", "Specialist", "Support"];
@@ -1333,7 +1369,7 @@ const ffListNav = l => ({screen: "list", fac: l.faction || null, list: l.id});
 const ffResumeNav = () => { const l = ffFindList(store(true, FF_CUR)); return l ? ffListNav(l) : ffHomeNav(); };
 const ffCurList = () => ffNav.screen === "list" ? ffFindList(ffNav.list) : null;
 ffNav = ffResumeNav();
-const ffNoData = fid => `${ffFacName(fid)} units are not in the app yet. Only Asterians have Firefight unit profiles so far.`;
+const ffNoData = fid => `${ffFacName(fid)} units are not in the app yet.`;
 
 function ffGo(nav) { ffNav = nav; if (nav.screen === "list") store(false, FF_CUR, nav.list); renderFF(); window.scrollTo(0, 0); }
 
@@ -1356,7 +1392,8 @@ function ffFactionPage(fid) {
   return `<button class="dz-back" data-ffback>‹ Factions</button>
     <h2>${esc(ffFacName(fid))}</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-ffnew="${esc(fid)}">New list</button></div>
-    <h3 class="dz-h3">My lists</h3>${ffListCards(fid)}`;
+    <h3 class="dz-h3">My lists</h3>${ffListCards(fid)}
+    <h3 class="dz-h3">Faction Orders</h3>${ffOrdersHtml(fid)}`;
 }
 
 function ffOptSel(idx, i, kind, opts, val) {
@@ -1376,7 +1413,7 @@ function ffCompHtml(b, u, idx) {
     const gw = c.gup && ch.g ? c.gup.w.map(w => ({...w, n: `${w.n} (${ch.g} models)`})) : [];
     const rows = [...ws, ...gw];
     const name = `<b>${esc(c.n)}</b>${n > 1 || c.extra ? ` <span class="ff-x">×${n}</span>` : ""}${ctl}`;
-    return rows.map((w, k) => `<tr class="${off ? "ff-off" : ""}">${k === 0 ? `<td rowspan="${rows.length}" class="ff-comp">${name}</td>` : ""}<td>${esc(w.n)}</td><td>${esc(w.r)}</td><td>${esc(w.d)}</td><td>${esc(w.ap)}</td><td>${esc(w.k)}</td></tr>`).join("");
+    return rows.map((w, k) => `<tr class="${off ? "ff-off" : ""}">${k === 0 ? `<td rowspan="${rows.length}" class="ff-comp">${name}</td>` : ""}<td>${esc(w.n)}</td><td>${esc(w.r)}</td><td>${esc(w.d)}</td><td>${esc(w.ap)}</td><td>${ffKws(w.k)}</td></tr>`).join("");
   }).join("");
 }
 function ffUnitHtml(b, u, idx) {
@@ -1385,9 +1422,9 @@ function ffUnitHtml(b, u, idx) {
   const models = u ? ` · ${ffModels(u)} model${ffModels(u) === 1 ? "" : "s"}` : "";
   return `<article class="dz-unit">${b.img ? `<div class="uimg"><img src="${esc(b.img)}" alt="${esc(b.name)} miniature" loading="lazy" onerror="this.parentNode.remove()"></div>` : ""}<header><h4>${esc(b.name)}</h4><span class="dz-pts">${esc(b.type)}${models}</span><span class="dz-pts">[${cost}${u ? "" : "+"}]</span>${rm}</header>
     <div class="dz-stats ff-stats">${FF_STATS.map(k => `<div><b>${k}</b><span>${esc(b.stats[k] || "-")}</span></div>`).join("")}</div>
-    ${b.kw.length ? `<p><b>Keywords:</b> ${b.kw.map(esc).join(", ")}</p>` : ""}
-    ${b.orders.length ? `<p><b>Orders:</b> ${b.orders.map(esc).join(", ")}</p>` : ""}
-    ${b.cmd ? `<p><b>Commander Orders:</b> ${esc(b.cmd)}</p>` : ""}
+    ${b.kw.length ? `<p class="ff-kws"><b>Keywords:</b> ${b.kw.map(ffKw).join(" ")}</p>` : ""}
+    ${b.orders.length ? `<p class="ff-kws"><b>Assault Reactions:</b> ${b.orders.map(ffKw).join(" ")}</p>` : ""}
+    ${b.cmd ? `<p class="ff-kws"><b>Command Orders:</b> ${ffCmdList(b.cmd).map(o => `<span class="kw ffk" data-kw="1" data-ffk="!${esc(o)}">${esc(o)}</span>`).join(" ")}</p>` : ""}
     ${b.note ? `<p class="dz-note">${esc(b.note.replace(/^\*+\s*/, ""))}</p>` : ""}
     ${b.max ? `<p class="dz-note">Limited to ${b.max} per list.</p>` : ""}
     <div class="ff-wpwrap"><table class="dz-wp ff-wp"><thead><tr><th>Component</th><th>Weapon</th><th>Range</th><th>Dice</th><th>AP</th><th>Keywords</th></tr></thead><tbody>${ffCompHtml(b, u, idx)}</tbody></table></div></article>`;
@@ -1429,8 +1466,11 @@ function ffSummaryHtml(l) {
   return `<p class="dz-note">${esc(ffFacName(l.faction || null))} · ${ffPts(l)} / ${ffLimitOf(l)} pts · ${l.units.length} units</p>
     <table class="dz-wp"><thead><tr><th>Type</th><th>Units</th></tr></thead><tbody>${rows}</tbody></table>
     <p class="dz-note" style="margin-top:10px">Total Unit Strength: ${ffUS(l)} · Models: ${l.units.reduce((a, u) => a + ffModels(u), 0)}</p>
+    ${ffIssues(l).length ? `<div class="side-sec"><h3>To fix</h3>${ffIssues(l).map(x => `<p class="dz-note dz-over">${esc(x)}</p>`).join("")}</div>` : ""}
+    <div class="side-sec"><h3>Unlocks</h3><p class="dz-note">Your Troops unlock ${ffSlots(l).un} Specialist or extra Command units (${ffSlots(l).ex} used) and ${ffSlots(l).sup} Support units (${ffSlots(l).Support} used). Auxiliary Troops unlock nothing. At this size you can take ${ffCopies(ffLimitOf(l))} of each unit that is not a Troop.</p></div>
+    <div class="side-sec"><h3>${esc(ffFacName(l.faction))} Orders</h3>${ffOrdersHtml(l.faction)}</div>
     <div class="side-sec"><h3>Game size</h3><p class="dz-note">Smaller games are around 1,000 to 1,250 points each on a 4' x 4' table. For 1,500 points or more, use a larger table such as 6' x 4'. A Strike Force counts as the full agreed size even if it spends a little less.</p></div>
-    <div class="side-sec"><h3>Missions</h3><p class="dz-note">Battle Missions in the Rules: Meeting Engagement and Occupation.</p><button class="tbtn" data-ffmissions>📖 Open Missions</button></div>`;
+    <div class="side-sec"><h3>Missions</h3><p class="dz-note">Battle Missions and beta missions are in the Rules.</p><button class="tbtn" data-ffmissions>📖 Open Missions</button></div>`;
 }
 
 function ffBarHtml(l) {
@@ -1438,7 +1478,7 @@ function ffBarHtml(l) {
   return `<div class="field"><label for="ffLimit">Points</label><select id="ffLimit">${FF_LIMITS.map(v => `<option value="${v}"${v === lim ? " selected" : ""}>${v}</option>`).join("")}</select></div>
     <div class="pts"><div class="ptsline"><span>${pts} / ${lim} pts</span><span class="left">${left >= 0 ? left + " to spend" : (-left) + " over"}</span></div>
     <div class="meter ${pts > lim ? "over" : ""}"><i style="width:${pct}%"></i></div></div>
-    <div class="status ${pts > lim ? "bad" : "ok"}"><span class="dot"></span>${pts > lim ? "Over the points limit" : "Valid list"}</div>`;
+    <div class="status ${ffIssues(l).length ? "bad" : "ok"}"><span class="dot"></span>${ffIssues(l).length ? (ffIssues(l).length === 1 ? esc(ffIssues(l)[0]) : ffIssues(l).length + " problems") : l.units.length ? "Valid list" : "Empty list"}</div>`;
 }
 
 function renderFF() {
@@ -1498,7 +1538,7 @@ function ffHeaderShare() {
 function ffPrint(l) {
   const w = window.open("", "_blank");
   if (!w) { toast("Allow pop-ups to print the list"); return; }
-  const rows = FF_TYPES.map(t => { const us = l.units.filter(u => (ffBase(u) || {}).type === t); return us.length ? `<h2>${FF_TYPE_LABEL[t]}</h2>${us.map(u => { const b = ffBase(u); return `<div class="pu"><div class="t"><b>${esc(b.name)}</b><span>${esc(b.type)} · ${ffModels(u)} model${ffModels(u) === 1 ? "" : "s"}</span><em>${ffUnitCost(u)} pts</em></div><table><tr>${FF_STATS.map(k => `<th>${k}</th>`).join("")}</tr><tr>${FF_STATS.map(k => `<td>${esc(b.stats[k] || "-")}</td>`).join("")}</tr></table><div class="kw">${esc(b.kw.join(", "))}${b.orders.length ? ` · Orders: ${esc(b.orders.join(", "))}` : ""}${b.cmd ? ` · Commander: ${esc(b.cmd)}` : ""}</div><table><tr><th style="text-align:left">Component</th><th style="text-align:left">Weapon</th><th>Range</th><th>Dice</th><th>AP</th><th>Keywords</th></tr>${ffCompHtml(b, u).replace(/<small class="ff-opt">.*?<\/small>/g, "")}</table></div>`; }).join("")}` : ""; }).join("") || "<p>No units added.</p>";
+  const rows = FF_TYPES.map(t => { const us = l.units.filter(u => (ffBase(u) || {}).type === t); return us.length ? `<h2>${FF_TYPE_LABEL[t]}</h2>${us.map(u => { const b = ffBase(u); return `<div class="pu"><div class="t"><b>${esc(b.name)}</b><span>${esc(b.type)} · ${ffModels(u)} model${ffModels(u) === 1 ? "" : "s"}</span><em>${ffUnitCost(u)} pts</em></div><table><tr>${FF_STATS.map(k => `<th>${k}</th>`).join("")}</tr><tr>${FF_STATS.map(k => `<td>${esc(b.stats[k] || "-")}</td>`).join("")}</tr></table><div class="kw">${esc(b.kw.join(", "))}${b.orders.length ? ` · Reactions: ${esc(b.orders.join(", "))}` : ""}${b.cmd ? ` · Command Order: ${esc(b.cmd)}` : ""}</div><table><tr><th style="text-align:left">Component</th><th style="text-align:left">Weapon</th><th>Range</th><th>Dice</th><th>AP</th><th>Keywords</th></tr>${ffCompHtml(b, u).replace(/<small class="ff-opt">.*?<\/small>/g, "").replace(/<\/span> <span class="kw ffk"[^>]*>/g, ", ").replace(/<span class="kw ffk"[^>]*>([^<]*)<\/span>/g, "$1")}</table></div>`; }).join("")}` : ""; }).join("") || "<p>No units added.</p>";
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(l.name)}</title><style>
   @page{margin:.3in}
   body{font:11px/1.35 Arial,Helvetica,sans-serif;color:#111;margin:0}
@@ -2863,11 +2903,11 @@ document.addEventListener("change", e => {
 let popEl = null;
 function showPop(el) {
   hidePop();
-  const g = glossFor(el.dataset.kw);
+  const g = el.dataset.ffk ? ffGloss(el.dataset.ffk) : glossFor(el.dataset.kw);
   if (!g) return;
   popEl = document.createElement("div");
   popEl.className = "pop";
-  popEl.innerHTML = `<b>${esc(g[0])}</b>${esc(g[1])}`;
+  popEl.innerHTML = `<b>${esc(g[0])}</b>${esc(g[1])}${g[2] ? `<small class="ff-src">${esc(g[2])}</small>` : ""}`;
   document.body.appendChild(popEl);
   const r = el.getBoundingClientRect();
   const w = Math.min(340, window.innerWidth - 24);
@@ -4650,7 +4690,7 @@ function finishRoll(kind, arg, spec) {
 const RULESETS = {
   ew: {rules: __RULES__, ext: true, ref: true, intro: "From the Mantic Companion online rules, with FAQ &amp; Errata v1.2 keyword changes."},
   dz: {rules: __DZRULES__, ext: false, ref: false, intro: "Deadzone rules, summarised with page references. Work in progress: more chapters are added as the rulebook is transcribed."},
-  ff: {rules: __FFRULES__, ext: false, ref: false, intro: "Firefight rules, summarised with page references. Work in progress: only the Missions pages are in so far."},
+  ff: {rules: __FFRULES__, ext: false, ref: false, intro: "Firefight second edition rules in new words, with page references to Mantic's free rulebook. Parts that come from the beta or are guesses are marked."},
   hf: {rules: __HFRULES__, ext: false, ref: false, intro: "Halo: Flashpoint 2024 rulebook (first edition), rewritten in short form with page references. Every number and table is kept. Mantic's 1.5 update (September 2026) is not included. The last three chapters cover tournament play and map making, from Mantic's Organised Play Season 1 kit and Map Generator guide."},
   k4: {rules: __K4RULES__, ext: false, ref: false, intro: "Kings of War 4th edition starter rules, rewritten in short form with page references and the pictures of the mini rulebook. FAQ and Errata v1.2 (December 2026) is worked in, and the Siege Rules (Beta) have their own chapter."},
   kc: {rules: __KCRULES__, ext: false, ref: false, intro: "The full rules are coming. For now this holds what the unit cards explain, in short form."},
