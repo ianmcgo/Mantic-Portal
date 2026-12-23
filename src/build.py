@@ -101,12 +101,15 @@ html = html.replace('__SKIRMISH_CSS__', open(os.path.join(base_dir, 'skirmish.cs
 from armada_build import armada_rules
 html = html.replace('__ARRULES__', json.dumps(armada_rules(base_dir), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from halo_rules import halo_rules
+from halo_op import chapters as halo_op_chapters
+hf_rules = halo_rules()
+hf_rules['c'] += halo_op_chapters()
 hf_units = json.load(open(os.path.join(base_dir, 'hf_units.json'), encoding='utf-8'))
 for us in hf_units['units'].values():
     for u in us:
         u.pop('shop', None)
 html = html.replace('__HFUNITS__', json.dumps(hf_units, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
-html = html.replace('__HFRULES__', json.dumps(embed_maps(halo_rules()), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+html = html.replace('__HFRULES__', json.dumps(embed_maps(hf_rules), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from kowh_rules import kowh_rules
 html = html.replace('__KH_PLAY_CSS__', open(os.path.join(base_dir, 'kh_play.css'), encoding='utf-8').read()).replace('__KH_PLAY_JS__', open(os.path.join(base_dir, 'kh_play.js'), encoding='utf-8').read())
 from kowh_data import app_data
