@@ -476,6 +476,8 @@ function pcMeas(svg, C, o) {
   b.className = "pc-mbar";
   b.innerHTML = `<span role="status" aria-live="polite"></span><button class="tbtn" data-pcm="off">✓ Done</button>`;
   svg.parentNode.appendChild(b);
+  const gap = pcGap(svg, svg.parentNode);
+  if (pcShort() && gap >= 130) { b.classList.add("side"); b.style.width = gap - 8 + "px"; }
   svg.classList.add("pc-measuring");
   svg.addEventListener("click", ev => {
     if (C.menu || !C.meas) return;
@@ -506,3 +508,104 @@ window.addEventListener("keydown", ev => {
   ev.stopImmediatePropagation();
   pcMeasSet(false);
 }, true);
+
+const PC_FOLD = {h: ""};
+const PC_SOLID = ".sk-u,.kp-u,.ap-ship,.ap-kraken,.fp-u,.pc-lb", PC_SOFT = ".fp-rch,.kp-tgt,.ap-rose,.sk-note,.sk-objp";
+function pcShort() { return innerHeight <= 520; }
+function pcRoom(W, mapW) { const r = W - mapW; return pcShort() && r - 140 >= 190 ? r - 140 : r; }
+function pcGap(svg, board) { const m = svg.getScreenCTM(), v = svg.viewBox.baseVal; return m ? board.clientWidth - (m.a * (v.x + v.width) + m.e - board.getBoundingClientRect().left) : 0; }
+function pcPar() { return pcShort() ? "xMinYMid meet" : "xMidYMid meet"; }
+
+function pcCover(O, l, t, w, h) {
+  let c = 0;
+  for (const o of O) {
+    const a = Math.min(l + w, o.r) - Math.max(l, o.l), b = Math.min(t + h, o.b) - Math.max(t, o.t);
+    if (a > 0 && b > 0) c += o.w * (.15 + a * b / o.a);
+  }
+  return c;
+}
+
+function pcBar(board, d) {
+  const bar = board.closest(".sk-game").querySelector(".sk-bbar");
+  if (!bar) return false;
+  d.classList.add("pc-bar");
+  bar.insertBefore(d, bar.querySelector(".sk-vreset"));
+  for (const n of [0, 1, 2]) {
+    bar.classList.toggle("b1", n > 0); bar.classList.toggle("b2", n > 1);
+    if (bar.scrollWidth <= bar.clientWidth && d.offsetHeight <= 42) return true;
+  }
+  bar.classList.remove("b1", "b2");
+  d.classList.remove("pc-bar");
+  board.appendChild(d);
+  return false;
+}
+
+function pcPlace(board, svg, d, html, left, top) {
+  if (pcShort() && pcBar(board, d)) return;
+  const br = board.getBoundingClientRect(), sx = board.scrollLeft, sy = board.scrollTop, W = board.clientWidth, H = board.clientHeight, short = pcShort(), dock = left == null, O = [];
+  const add = (sel, k) => board.querySelectorAll(sel).forEach(e => {
+    const q = e.getBoundingClientRect(), l = Math.max(0, q.left - br.left) - 2, t = Math.max(0, q.top - br.top) - 2, r = Math.min(W, q.right - br.left) + 2, b = Math.min(H, q.bottom - br.top) + 2;
+    if (r - l > 5 && b - t > 5) O.push({l, t, r, b, a: (r - l) * (b - t), w: k * (e.matches(".sel,.act,.ghost") ? 2 : 1)});
+  });
+  add(PC_SOLID, 1); add(PC_SOFT, .4);
+  const put = (l, t) => { d.style.left = l + sx + "px"; d.style.top = t + sy + "px"; d.style.bottom = "auto"; d.style.transform = "none"; };
+  const best = () => {
+    const w = d.offsetWidth, h = d.offsetHeight, X = Math.max(4, W - w - 4), Y = Math.max(2, H - h - 4);
+    const l0 = Math.max(4, Math.min(dock ? (W - w) / 2 : left + d.pcw / 2 - sx - w / 2, X)), t0 = Math.max(2, Math.min(dock ? Y : top - sy, Y)), st = short ? 8 : 14, D = Math.hypot(W, H);
+    let B = {c: pcCover(O, l0, t0, w, h), l: l0, t: t0}; B.s = B.c;
+    if (B.c) for (let t = 2; ; t = Math.min(Y, t + st)) {
+      for (let l = 4; ; l = Math.min(X, l + st)) {
+        const c = pcCover(O, l, t, w, h), s = c + .6 * Math.hypot(l - l0, t - t0) / D;
+        if (s < B.s) B = {c, s, l, t};
+        if (l >= X) break;
+      }
+      if (t >= Y) break;
+    }
+    return B;
+  };
+  const show = () => {
+    d.classList.remove("pc-nar", "pc-tight", "pc-fold"); d.style.width = "";
+    d.style.left = "0"; d.style.transform = "none";
+    if (short && PC_FOLD.h === html) {
+      d.classList.add("pc-fold");
+      d.innerHTML = `<button class="tbtn" type="button" aria-expanded="false">▴ Show options</button>`;
+      d.firstChild.addEventListener("click", ev => { ev.stopPropagation(); PC_FOLD.h = ""; d.innerHTML = html; show(); });
+      d.pcw = d.offsetWidth;
+      const B = best(); put(B.l, B.t);
+      return;
+    }
+    d.pcw = d.offsetWidth;
+    const gap = pcGap(svg, board), x1 = W - gap;
+    let B = null;
+    const side = short && gap >= 130 && (dock || d.offsetWidth * d.offsetHeight > 14000);
+    if (!side) B = best();
+    if (short && gap >= 130 && (side || B.c)) {
+      d.classList.add("pc-nar"); d.style.width = gap - 8 + "px";
+      if (d.offsetHeight > H - 4) d.classList.add("pc-tight");
+      const h = d.offsetHeight, l = x1 + 4;
+      const t = Math.max(2, dock ? H - h - 6 : Math.min(top - sy, H - h - 4)), c = pcCover(O, l, t, gap - 8, h);
+      if (h <= H - 4 && (!B || c < B.c)) B = {c, l, t};
+      else { d.classList.remove("pc-nar", "pc-tight"); d.style.width = ""; B = B || best(); }
+      if (side && B.c) {
+        const k = [...d.classList];
+        d.classList.remove("pc-nar", "pc-tight"); d.style.width = "";
+        const q = best();
+        if (q.c < B.c) B = q; else { d.className = k.join(" "); d.style.width = gap - 8 + "px"; }
+      }
+    }
+    if (short && B.c && !d.classList.contains("pc-nar")) {
+      d.classList.add("pc-tight");
+      const q = best();
+      if (q.c < B.c) B = q; else d.classList.remove("pc-tight");
+    }
+    put(B.l, B.t);
+    if (short && B.c > .2) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "pc-min"; b.textContent = "▾"; b.setAttribute("aria-label", "Hide this popup to see the map");
+      b.addEventListener("click", ev => { ev.stopPropagation(); PC_FOLD.h = html; show(); });
+      d.appendChild(b);
+      if (B.t < 16) b.classList.add("lo");
+    }
+  };
+  show();
+}
