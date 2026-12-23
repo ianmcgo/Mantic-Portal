@@ -35,3 +35,13 @@
 .vg-cfoot{text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:7px;color:#5a2f0b}
 @media (max-width:480px){.vg-ctop{gap:6px}.vg-cname h3{font-size:17px}.vg-cname>b{min-width:36px;height:36px;font-size:17px}.vg-card td{font-size:16px}.vg-card th{font-size:11.5px}.vg-ckw{font-size:13.5px}.vg-cmid{font-size:14px;gap:3px 12px}.vg-cpic{flex-basis:30%}}
 .vg-banner{display:block;width:100%;height:230px;object-fit:cover;object-position:50% 42%;border-radius:8px;margin:8px 0}
+.vg-pfs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.vg-pf{display:grid;place-items:center;width:46px;height:46px;border-radius:9px;border:1px solid rgba(255,255,255,.35)}
+.vg-pf .hfsym.hfsym{width:34px;height:34px}
+.vg-pfb{padding:3px;border:2px solid transparent;background:none;border-radius:12px;cursor:pointer}
+.vg-pfb.on{border-color:#ffd75e;background:rgba(255,215,94,.18)}
+.vg-pwr{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0}
+.vg-pwr b{font-size:34px;line-height:1;text-align:center;min-width:90px}
+.vg-pwr small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.r3h-d.vgR .hfsym,.r3h-d.vgW .hfsym,.r3h-d.vgB .hfsym{width:20px;height:20px;vertical-align:0}
+.r3h.t-vg{--ha:#e9c877}
