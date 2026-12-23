@@ -122,19 +122,21 @@ function k4Home() {
     <img class="kh-banner k4-banner" src="images/kow4/cover-battle.webp" alt="Two armies fighting on a beach" onerror="this.remove()">
     <p class="dz-note">4th edition, from the starter rules and FAQ v1.2.</p>
     ${k4Soon}
-    <div class="dz-actions"><button class="dz-btn primary" data-k4new="samples">Try it with the sample units</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button> <button class="dz-btn" data-openrules="army building">📖 Army Building</button></div>
+    <div class="dz-actions"><button class="dz-btn primary" data-k4new="samples">Try it with the sample units</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button> <button class="dz-btn" data-openrules="army building">📖 Army Building</button> <a class="dz-btn" href="pannithor.html#kings-of-war">📚 Lore in the Pannithor wiki</a></div>
     <h3 class="dz-h3">My armies</h3>${k4ListCards(null)}
     <h3 class="dz-h3">Armies</h3>
     <div class="dz-grid">${K4_ARMIES.map(a => `<button class="dz-card dz-fac" style="--c:${k4Color(a.id)}" data-k4fac="${esc(a.id)}"><b>${esc(a.name)}</b><span>${k4Ready(a.id) ? `${k4Units(a.id).length} units` : "Units coming"}</span></button>`).join("")}</div>`;
 }
 const k4Img = b => k4Pic(b) ? `<div class="uimg"><img src="${esc(k4Pic(b))}" alt="${esc(b.name)} miniatures" loading="lazy" onerror="this.parentNode.remove()"></div>` : "";
 const k4Thumb = b => k4Pic(b) ? `<img class="thumb" src="${esc(k4Pic(b))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;thumb none&quot;></span>'">` : `<span class="thumb none"></span>`;
+const K4_WIKI = {samples: "kings-of-war"};
+const k4WikiBtn = a => `<a class="dz-btn" href="pannithor.html#${esc(K4_WIKI[a.id] || a.id)}">📚 ${a.id === "samples" ? "Lore" : esc(a.name)} in the Pannithor wiki</a>`;
 function k4FactionPage(fid) {
   const a = k4Army(fid), us = k4Units(fid), ready = k4Ready(fid);
   return `<button class="dz-back" data-k4back>‹ Armies</button>
     <h2>${esc(a.name)}</h2>
     ${a.note ? `<p>${esc(a.note)}</p>` : ""}
-    ${ready ? `<div class="dz-actions"><button class="dz-btn primary" data-k4new="${esc(fid)}">New army</button></div>` : k4Soon}
+    ${ready ? `<div class="dz-actions"><button class="dz-btn primary" data-k4new="${esc(fid)}">New army</button> ${k4WikiBtn(a)}</div>` : `${k4Soon}<div class="dz-actions">${k4WikiBtn(a)}</div>`}
     ${us.length ? `<h3 class="dz-h3">${ready ? "Units" : "Units pictured in the mini rulebook"}</h3><div class="k4-gal">${us.map(b => `<figure>${k4Img(b)}<figcaption><b>${esc(b.name)}</b><span>${esc(b.type)} · book page ${b.page}${b.soon ? " · stats coming" : ""}</span></figcaption></figure>`).join("")}</div>` : ""}
     ${ready ? `<h3 class="dz-h3">My armies</h3>${k4ListCards(fid)}` : ""}`;
 }

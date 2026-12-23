@@ -1,0 +1,45 @@
+% pic pannithor mantica | kb-map-historic | A map of historic Pannithor | 2 | 9 | 
+% pic pannithor mantica the-world-of-pannithor-an-age-by-age-history | kb-map-pannithor | Map of Pannithor after the flooding of the Abyss | 2 | 23 | 
+% pic the-world-of-pannithor-an-age-by-age-history therennia-adar | kb-map-room | The hidden map room beneath Therennia Adar | 2 | 15 | 0 0 1 0.665
+% pic god-war domivar oskan calisor-s-sorrow the-world-of-pannithor-an-age-by-age-history | kb-domivar-oskan | Domivar and Oskan fight above the plains | 2 | 18 | 0.035 0.095 0.965 0.945
+% pic flooding-of-the-abyss green-lady | kb-age-of-conflict | Spirits of nature rise against a burning land | 2 | 21 | 0.055 0.39 0.93 0.95
+% pic magic-in-pannithor | kb-magic-chart | A scholar's chart of the known structures of magic | 2 | 25 | 0.03 0.09 0.97 0.96
+% pic abbess sisterhood | kb-abbess-aurelia | Abbess Aurelia, Sisterhood Order of Mariatara | 2 | 26 | 0.13 0.395 0.845 0.873
+% pic abbess basileans | kb-abbess | An abbess of the Sisterhood | 2 | 27 | fig 1
+% pic elohi bolisean shining-ones | kb-elohi-knights | An elohi appears before kneeling paladins | 2 | 29 | 0.055 0.09 0.93 0.95
+% pic ur-elohi basileans elohi | kb-ur-elohi | An ur-elohi above the armies of Basilea | 2 | 32 | 0 0 1 0.55
+% pic basileans | kb-map-basilea | Map of the Hegemony of Basilea | 2 | 33 | 
+% pic golden-horn | kb-golden-horn | Plan of the City of the Golden Horn | 2 | 34 | 0.19 0.075 0.91 0.95
+% pic sisterhood sisterhood-scouts | kb-sister | A battle sister | 2 | 36 | fig 1
+% pic high-paladin paladins | kb-high-paladin | A paladin lord raises his fist in prayer | 2 | 37 | fig 1
+% pic ironclad dwarfs | kb-stoneheart | Ironclad Sergeant Hadrin Stoneheart of the Imperial Army | 2 | 39 | 0.13 0.395 0.845 0.873
+% pic ironguard dwarfs | kb-dwarf-hammer | A dwarf veteran with hammer and rune shield | 2 | 40 | fig 1
+% pic dwarfs warsmiths | kb-dwarf-hold | Plan of a dwarf hold | 2 | 43 | 0.06 0.075 0.78 0.94
+% pic dwarfs elves | kb-dwarfs-elves | Dwarfs and elves meet in battle | 2 | 46 | 0.035 0.095 0.965 0.945
+% pic dwarf-rangers | kb-mastiff | A dwarf war mastiff | 2 | 48 | fig 1
+% pic fall-of-the-halpi-mountains free-dwarfs | kb-map-halpi | Map of the Halpi Mountains | 2 | 54 | 
+% pic steel-behemoth-and-golloch-s-fury warsmiths | kb-steel-behemoth | Sketch of a Steel Behemoth | 2 | 57 | fig 1
+% pic abercarri-empire golloch | kb-map-abercarr | Map of Abercarr and Estacarr | 2 | 60 | 
+% pic elves elven-kindreds | kb-brightstar | Lyrenthia Brightstar, mage of the Northern Kindreds | 2 | 61 | 0.13 0.395 0.845 0.873
+% pic tallspears elves | kb-tallspear | An elven spearman | 2 | 62 | fig 1
+% pic elves elvenholme | kb-elf-lord | An elven lord before his army | 2 | 64 | 
+% pic therennian-sea-guard kindred-archers | kb-sea-guard | A kneeling elven warrior with bow and spear | 2 | 65 | fig 1
+% pic therennia-adar great-flood | kb-therennia-adar | Therennia Adar behind its wall in the sea | 2 | 67 | 0.035 0.095 0.965 0.945
+% pic elven-dragon-riders alandar elven-kindreds | kb-dragon-kindred | A dragon over the towers of Alandar | 2 | 71 | 0 0 1 0.59
+% pic sylvan-kin | kb-sylvan-forest | A Sylvan elf in the forest | 2 | 73 | fig 1
+% pic elven-war-chariots elven-kindreds | kb-chariot | An elven war chariot | 2 | 74 | 0.035 0.095 0.965 0.945
+% pic gladestalkers | kb-hooded-elf | A hooded elven scout | 2 | 77 | fig 1
+% pic elven-palace-guard | kb-elf-archer | An elven warrior with bow and shield | 2 | 80 | fig 2
+% pic elvenholme elven-kindreds | kb-map-elvenholme | Map of Elvenholme | 2 | 81 | 
+% pic sylvan-kin | kb-rootcaller | Alynna Rootcaller, Sylvan Kin master hunter | 2 | 82 | 0.13 0.395 0.845 0.873
+% pic windborne spirit-weavers | kb-sylvan-hunters | Sylvan Kin archer and mage | 2 | 84 | fig 1
+% pic sylvan-kin twilight-glades galahir | kb-sylvan-glade | Sylvan Kin gather by an enchanted portal | 2 | 85 | 
+% pic snow-trolls northern-alliance | kb-grokk | Grokk, Snow Troll Prime | 2 | 86 | 0.13 0.395 0.845 0.873
+% pic half-elf-berserkers-and-ice-blades half-elves northern-alliance | kb-half-elf | A half-elf swordswoman of the north | 2 | 87 | fig 1
+% pic snow-trolls | kb-troll-demon | A snow troll faces a winged abyssal | 2 | 88 | 0 0.535 1 1
+% pic ice-naiads | kb-ice-naiad | An ice naiad with crystal trident | 2 | 89 | fig 1
+% pic ice-queens-and-magi chill | kb-ice-queen | An Ice Queen at work | 2 | 90 | fig 1
+% pic northern-alliance clansmen-and-huscarls retreat-to-wraithsight | kb-clansmen | Warriors of the north, with a frost giant behind | 2 | 91 | 
+% pic chill northern-alliance | kb-siege-of-chill | The Alliance defends an icy fortress against the Abyssal Dwarfs | 2 | 92 | 0.035 0.095 0.965 0.945
+% pic clansmen-and-huscarls orlaf-skull-splitter | kb-huscarl | A northern warrior with a rune-lit blade | 2 | 93 | fig 1
+% pic frostfangs | kb-frostfang | A clansman riding a Frostfang | 2 | 94 | fig 1

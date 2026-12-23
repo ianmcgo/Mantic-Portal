@@ -101,6 +101,7 @@ article p{margin:0 0 12px;max-width:78ch}
 .card:hover{border-color:var(--line2);background:var(--panel2)}
 .card b{display:block;font-family:var(--head);font-size:1.05rem}
 .card small{color:var(--muted)}
+.ucard img{display:block;width:100%;height:130px;object-fit:contain;background:#0d1014;border-radius:5px;margin-bottom:8px}
 .rcard{display:flex;gap:10px;align-items:center;padding:6px 10px 6px 6px}.rcard img{width:56px;height:72px;object-fit:contain;background:#000;border-radius:6px;flex:none}.rcard span{min-width:0}
 .rule{border-top:1px solid var(--line);padding:8px 0}
 .rule b{display:inline-block;margin-right:6px}
@@ -241,7 +242,7 @@ function gameSections(a) {
   return "";
 }
 
-const KINDS = [["person", "People", "Person"], ["place", "Places", "Place"], ["species", "Species", "Species"], ["event", "History", "History"], ["vehicle", "Vehicles", "Vehicle"], ["weapon", "Weapons", "Weapon"], ["group", "Organisations", "Organisation"], ["item", "Technology and items", "Item"], ["book", "Books and sets", "Book or set"], ["topic", "Overviews", "Overview"]];
+const KINDS = [["person", "People", "Person"], ["place", "Places", "Place"], ["species", "Species", "Species"], ["unit", "Units", "Unit"], ["event", "History", "History"], ["vehicle", "Vehicles", "Vehicle"], ["weapon", "Weapons", "Weapon"], ["group", "Organisations", "Organisation"], ["item", "Technology and items", "Item"], ["book", "Books and sets", "Book or set"], ["topic", "Overviews", "Overview"]];
 KINDS.forEach(k => { const o = (CFG.kinds || {})[k[0]]; if (o) { k[1] = o[0]; k[2] = o[1]; } });
 const KIND_LABEL = Object.fromEntries([["faction", "Faction"], ["lore", "Lore"], ["game", "Game"]].concat(KINDS.map(k => [k[0], k[2]])));
 const byTitle = (x, y) => x.title.localeCompare(y.title);
@@ -300,13 +301,23 @@ function miniList() {
   const ff = Object.entries(DZ.ff || {}).map(([id, names]) => `<h4>${fac(id, (DZ.ffn || {})[id] || id)} (${names.length})</h4><p>${names.map(esc).join(", ")}</p>`).join("");
   return `<h2>Epic Warpath</h2>${ew}<h2>Deadzone</h2>${dz}${ff ? `<h2>Firefight</h2>${ff}` : ""}`;
 }
+function unitCard(u) {
+  const im = (WIMG[u.slug] || [])[0];
+  return `<a class="card ucard" href="#${u.slug}">${im ? `<img src="${esc(im[0])}" alt="" loading="lazy" onerror="this.remove()">` : ""}<b>${esc(u.title)}</b></a>`;
+}
+function troopsHtml(a) {
+  const us = ARTICLES.filter(u => u.fac === a.slug).sort(byTitle);
+  return us.length ? `<h2>Units and creatures</h2><div class="grid">${us.map(unitCard).join("")}</div>` : "";
+}
 function articleHtml(a) {
   const kind = KIND_LABEL[a.kind] || "Game";
   const ent = KINDS.some(k => k[0] === a.kind);
   let body = a.text && a.text.trim() ? linkify(prose(a.text), a.slug) : ent ? `<p>${esc(autoIntro(a))}</p>` : `<p class="empty">No lore text yet.</p>`;
   body = body.replace("<p>[[shipcard]]</p>", () => a.card ? arCardHtml(a.card, {fac: a.card.fac, c: a.card.c}) + (a.card.special && a.card.special.length ? `<div class="arc-rules">${arDescList(a.card.special)}</div>` : "") : "");
   const extra = (a.kind === "faction" ? factionSections(a) : ent ? entitySections(a) : gameSections(a)) + (a.slug === "miniatures" ? miniList() : "");
-  return `<h1>${esc(a.title)}</h1><div class="kind">${kind}</div>${leadImg(a)}${body}${picturesHtml(a)}${extra}${refsHtml(a)}<p class="credit">${esc(CREDIT)}</p>`;
+  const facOf = a.fac && BY_SLUG[a.fac] ? `<p class="kind">Army: <a class="wl" href="#${a.fac}">${esc(BY_SLUG[a.fac].title)}</a></p>` : "";
+  const troops = troopsHtml(a);
+  return `<h1>${esc(a.title)}</h1><div class="kind">${kind}</div>${facOf}${leadImg(a)}${body}${troops}${picturesHtml(a)}${extra}${refsHtml(a)}<p class="credit">${esc(CREDIT)}</p>`;
 }
 const EW_UNIT = {};
 DATA.factions.forEach(f => f.units.forEach(u => { (EW_UNIT[u.n] = EW_UNIT[u.n] || []).push({f, u}); }));
@@ -395,6 +406,10 @@ function entitySections(a) {
 function listHtml(k) {
   const [, label] = KINDS.find(x => x[0] === k);
   const items = ARTICLES.filter(a => inKind(a, k)).sort(byTitle);
+  if (k === "unit") {
+    const facs = [...new Set(ARTICLES.filter(u => u.fac).map(u => u.fac))].map(s => BY_SLUG[s]).filter(Boolean).sort(byTitle);
+    return `<h1>${esc(label)}</h1><div class="kind">By army</div>${facs.map(f => `<h2><a class="wl" href="#${f.slug}">${esc(f.title)}</a></h2><div class="grid">${ARTICLES.filter(u => u.fac === f.slug).sort(byTitle).map(unitCard).join("")}</div>`).join("")}<p class="credit">${esc(CREDIT)}</p>`;
+  }
   return `<h1>${esc(label)}</h1><div class="kind">Encyclopedia</div><div class="grid">${items.map(a => `<a class="card" href="#${a.slug}"><b>${esc(a.title)}</b></a>`).join("")}</div><p class="credit">${esc(CREDIT)}</p>`;
 }
 function gameOnlyArticle(title) {
@@ -422,12 +437,12 @@ function picAlt(im) {
 }
 function leadImg(a) {
   const im = (WIMG[a.slug] || [])[0];
-  return im ? `<figure class="wimg"><img src="${esc(im[0])}" alt="${picAlt(im)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${picCap(a, im)}</figcaption></figure>` : "";
+  return im ? `<figure class="wimg"><a href="${esc(im[0])}" target="_blank" rel="noopener"><img src="${esc(im[0])}" alt="${picAlt(im)}" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption>${picCap(a, im)}</figcaption></figure>` : "";
 }
 function picturesHtml(a) {
   const ims = WIMG[a.slug] || [];
   if (ims.length < 2) return "";
-  return `<h2>Pictures</h2><div class="wgal">${ims.map(im => `<figure><img src="${esc(im[0])}" alt="${picAlt(im)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${picCap(a, im)}</figcaption></figure>`).join("")}</div>`;
+  return `<h2>Pictures</h2><div class="wgal">${ims.map(im => `<figure><a href="${esc(im[0])}" target="_blank" rel="noopener"><img src="${esc(im[0])}" alt="${picAlt(im)}" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption>${picCap(a, im)}</figcaption></figure>`).join("")}</div>`;
 }
 function refItem(s) {
   const t = esc(REF_NOTE[s] || s), u = REF_LINK[s];
@@ -451,6 +466,7 @@ function refTarget(s, secs, intro) {
     return hits.length ? hits : [intro];
   }
   if (low.startsWith("armada rulebook")) hit = find(/^from the armada rulebook$/i) || find(/^armada rulebook lore$/i);
+  else if (low.startsWith("kings of war: the world of pannithor")) hit = find(/^world of pannithor lore$/i);
   else if (low.startsWith("mantic companion")) hit = find(/^(ship card|fleet list)$/i);
   else if (low.startsWith("halo: flashpoint index")) hit = find(/^(loadouts|units|carried by)$/i) || find(/^in halo: flashpoint$/i);
   else if (low.startsWith("warpath firefight sourcebook")) hit = find(/firefight sourcebook/i);
