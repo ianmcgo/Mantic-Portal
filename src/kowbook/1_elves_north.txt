@@ -1,0 +1,197 @@
+% add elves | 69-89
+### A people in mourning
+Elves are the oldest and most gifted people in Pannithor: hardly touched by age or illness, unmatched in magic, archery and art. Yet they have not recovered as men and dwarfs have. Few children are born, their lands are shrinking, and every elf grows up knowing that the world's greatest disasters began with elven mistakes.
+
+### Elvenholme
+Their homeland once ran far beyond the coast. The flood swallowed so much of it that it now reaches only from the wall of Therennia Adar to the Mouth of Leith. Its kingdoms still honour the Mage-Queen, but often only out of politeness.
+
+### Elves elsewhere
+Clans and families live in human cities as passing guests, and young, impatient elves have founded Young Kingdoms all over the world. Some vanish quickly. Others, such as Talannar's Chill, may outlast the old realm.
+
+### At war
+Elves have no cannon or gunpowder. They thin the enemy with arrows and bolt throwers, then finish the job with spear, glaive, swift cavalry and, when the Dragon Kindred agree, dragons.
+
+% add elven-kindreds | 76-85
+- **Sea Kindred**: the noble houses of the Brokenwall Isles, whose castles once stood on mountain-tops, now race each other for glory at sea beside Therennia Adar's fleets.
+- **Northern Kindreds**: proud guardians of tradition who love the Mage-Queen and cannot let go of the past, which is why so many of their young leave.
+- **Dragon Kindred**: call themselves the Thandreen. Only the wisest and purest are taught dragon speech in the mountains of Alandar, and other kindreds send them rich gifts for their help.
+- **Southern Kindred**: hold sand-blasted castles whose halls are still splendid. Their greatest library belongs to Prince Mathaleer, who lets nobody in; rumour says it holds only dust.
+- **Eastern Kindred**: poets and singers turned into roaming war columns. They invented the chariot and tamed the drakon. Their young lord Elthenar Bladesinger, bearer of the sword Deathbringer, is a genius of war with something dark in him.
+- **Ice Kindred**: changed by more than two thousand years in the Bitter Lands, with icy skin and pale hair. Their king Tyris alone can open Tyris' Gate, the giant blade of ice that shuts the only road in.
+- **Sylvan Kindred**: elves of Galahir and the Twilight Glades who believe their people went wrong when they took up stone and steel.
+
+% new faction | Sylvan Kin | Sylvan Kin; Sylvan Fey | 81-84, 93-94 | Kings of War army
+The Sylvan Kin are elves who rejected cities and steel to live as they believe their ancestors did, at one with the forest. Most live in enchanted Galahir and many in the Twilight Glades, where some stand at the Mage-Queen's right hand. They worship the Green Lady, accept beauty, cruelty, life and death alike as natural, and trust almost nobody, other elves included.
+
+## The Fey
+
+Fey are Sylvan Kin who have become part of the forest itself. They are born with pale green skin that darkens with age; the strongest in magic are tinged blue, with crackling yellow eyes. If you see one, it is because they want you to, and trespassers rarely leave. Elven teachers frighten lazy pupils with tales of Fey stealing children. They walk the perilous Shadow Paths as easily as a forest track, though since the Abyss last spread the Paths tear open more often and Nightstalkers hunt there.
+
+## The Green Lady
+
+They love her but have no influence over her. She chose human druids as her voice in the world, which the Kin take as a sign of how far elves have fallen. On rare occasions, when their need matches hers, she sends an avatar to fight beside them.
+
+## At war
+
+Ironoak horns call the Host. It arrives in what looks like a disorderly parade, with satyr pipes, pixies and dancing lights, until the fighting starts and the chaos turns into precise killing. Armour and weapons look grown rather than made. Their nobles take titles such as Custodian of the Ways or Garddrws, and a few can wake a barkwyrm, the forest's answer to the dragons of Alandar.
+
+% new place | Ileuthar | Ileuthar | 8, 23, 76-77
+The capital of the elves, a ring-shaped city that grew out of living trees by itself, as a gift to the kindreds who first walked there. It lies in the heart of the Twilight Glades and cannot be found without a guide. Every feud is set aside inside it, so dragon lords, ice elves and even the elves of the Mouth of Leith walk its gardens. Mage-Queen Laraentha Silverbranch holds court here. The god Bhanek hid the first elves on this spot beneath the World Tree, and Valandor killed Winter here.
+
+% new place | Twilight Glades | Twilight Glades; Glade of Ways | 76-77, 84
+An enchanted forest in a bowl of hills south of the Infant Sea. Nobody made its magic: it grew. Phantom lights drift through its shadows and strangers walk in circles until they die. At its centre the Glade of Ways opens onto the Shadow Paths, which lead anywhere, everywhere and nowhere. Only the Mage-Queen and the Fey walk them safely. Since the last war with the Abyss there are parts even elves avoid.
+
+% new place | Elvenholme | Elvenholme | 70
+The old heartland of the elves in Mantica. Men see an ageless land of shining towers; the elves see what is missing. Twelve hundred years ago the flood took whole cities and forests, and what is left stretches from Therennia Adar to the Mouth of Leith, with desert eating at its south and east.
+
+% new place | Alandar | Alandar | 28, 79
+A nearly impassable range of mountains in Elvenholme, home of dragons and the Dragon Kindred. The elves' halls were carved from the peaks by magic and lack no luxury, thanks to gifts from other kindreds who may one day need a dragon.
+
+% new place | Brokenwall Isles | Brokenwall Isles; Brokenwall Islands; Brokenwall | 70, 76
+Rocky islands that were mountain-tops until the flood. The great elven houses there turned their castles into sea fortresses and took hard new names such as House Nightspray and the House of the Morning Gull. They compete fiercely with each other but stand with Therennia Adar, and several hope to marry a son to King Ariandaris's missing daughter, Tabinriorn. Valandor's body was found nearby.
+
+% new place | The Bitter Lands | Bitter Lands | 85
+A frozen waste where the exiled Tyris Valellion settled with a small band of elves more than two thousand years ago. It should have killed them. Instead they became the Ice Kindred. The only way in by land is closed by Tyris' Gate, a huge blade of ice that opens at his will alone.
+
+% add therennia-adar | 72-73
+The city once had no walls; its streets simply became the paths of the Groves of Adar, and Celestians walked there. When the flood came Valandor pulled a mountain of rock up around it. It now lies hundreds of feet below sea level in permanent shadow, with only the tip of the Spire of Ages above the rim. Shipyards and towers crowd the top of the wall, and that is as far as most visitors get. Men call the city Walldeep.
+
+King Ariandaris is respected everywhere for his foresight. Like many of his people he can send his spirit out beyond the wall in a trance, where the drowned groves are green again and full of birdsong. The danger is not wanting to come back.
+
+% new person | Laraentha Silverbranch | Laraentha; Laraentha Silverbranch; Mage-Queen Laraentha; Mage-Queen | 76, 94
+Mage-Queen of the elves, who holds court at Ileuthar and is the only one known to walk the Glade of Ways without fear. The northern kindreds adore her. Further away, loyalty to her is often just good manners. She took in the orphan El'Rik when neither of his parents' peoples would.
+
+% new person | Talannar and Tyris Valellion | Tyris; Tyris Valellion; Valellion | 84-85
+Twin brothers from a minor branch of the respected house of Valellion, inseparable and always in trouble. Talannar had a daughter with a human woman, and Lord Valellion ordered mother and child out of the kingdom within a week.
+
+Tyris searched the family library to save them and found a secret worse than the offence: the Valellion line had human blood already. The brothers revealed it in open court in front of King Thominus Moonweaver. It destroyed the house and both of them were exiled. Each blamed the other. Tyris went to the Bitter Lands and founded the Ice Kindred; Talannar wandered for centuries and founded Chill. Tyris still swings between love and hatred for his brother.
+
+% new person | El'Rik | El'Rik | 94
+The son of a court mage from Ileuthar and an Archwraith of the wild Fey, orphaned when the Bastion of Dusk fell to the undead of Ophidia. Neither people wanted him, so the Mage-Queen had him raised by the wardens of Tor Alandar, a lonely watchtower. He grew up to be both swordsman and spell-weaver and blends the two into a single dance: leaping impossible heights, passing through solid things and vanishing in mid-stride. He must keep both halves in balance, because giving in to either would kill him, or worse.
+
+% new person | Argus Rodinar | Argus Rodinar | 85, 88-89
+High seneschal and general to the Mage-Queen. He marches with northern armies as an adviser and stands apart from the fighting at the Altar of the Elements, an ancient relic on which he moves small magical pieces to balance wind, water, fire and earth. He can turn the wind for elven archers, dry up floods, or set a whole enemy regiment alight. He warns that so-called ice magic is really the magic of cold, and may lead to knowledge of the void beyond the stars.
+
+% new person | Tydarion Dragonlord | Tydarion | 89
+A dragon rider who speaks the tongue of the great drakes and can wake them from their long sleep. He has spent most of his life in their caves and learned things the elves have forgotten, but is sworn to silence. He rides Ocrid-kacer, Prince of the Snowhorn Valley.
+
+% add madriga | 81, 88
+Raised on tales of Valandor, Madriga rose to fleet captain in the Therennian Sea Guard, found it stifling and resigned to look for adventure. She found it in Dolgarth, where she helped bring down the necromancer Mortibris and recover the Tome of Valandor, and came home a hero to be named High Warden. She still lands companies of Sea Guard to help allies, sometimes against orders.
+
+% new item | Dragon's Claw | Dragon's Claw; Dragon's Breath | 51, 86
+Elven bolt throwers fire bolts as long as a man, hard enough to break a wall or skewer half a dozen knights, and are light enough to move about the battlefield. Dragon's Claw batteries won the Battle of Black Pass. The Dragon's Breath is a version that throws fire hot enough to melt armour.
+
+% new item | Elven Spears | | 70, 87
+In elven legend the great weapon is the spear, not the sword. Their word for "blade" means a long spear and their word for sword means something like "shear", so human translations are full of heroes doing impossible things with swords, which amuses elves greatly. Ikarimeth the Doubter wounded the dragon Sliphid with the spear Lifegiver, and from the wound crawled a brood of deformed dragons. Malinius of Treitial was so at one with his spear that it seemed to move first.
+
+% unit elves | Tallspears | Tallspears | 86
+Elven militia trained from childhood to fight with long spears. They form the steady centre of an elven army and can turn an enemy's flank with alarming speed.
+
+% unit elves | Kindred Archers | Kindred Archers | 73, 86
+Elven archery is skill, not sorcery, though rivals rarely believe it. "Your people loose arrows," a Sea Guard marine told a Basilean. "My people place them." In battle the volley matters more than the single shot, which annoys many a proud marksman.
+
+% unit elves | Gladestalkers | Gladestalkers | 86
+Solitary guardians of the forest trails who gather into regiments in wartime to scout ahead and shoot from cover.
+
+% unit elves | Elven Palace Guard | | 86
+The best and most experienced elven warriors, sworn to their lord. Most use a long curved glaive, others two-handed swords or axes. The Sylvan call them Forest Guard, the west Shield Watch and the Dragon Kindred Drake Wardens.
+
+% unit elves | Stormwind and Silverbreeze Cavalry | Stormwind Cavalry; Silverbreeze Cavalry | 87
+Stormwind are shining lancers who strike where least expected. Silverbreeze are lightly armoured horse archers who scout, harass and pick off the weak.
+
+% unit elves | Elven War Chariots | | 80, 87
+The chariot was invented on the eastern plains for pleasure and is raced at the Elfmoots. The Eastern and Southern Kindreds now use it to smash into enemy lines, and their princes ride in their own.
+
+% unit elves | Drakon Riders | Drakon Riders; Drakons; Drakon | 80, 87
+Drakons, or cold drakes, are smaller cousins of dragons, tamed first by the Eastern Kindred. Their riders are feared flying cavalry, but losses have been so heavy that the Dragon Kindred now breeds them to rebuild the flocks.
+
+% unit elves | Elven Dragon Riders | Dragon Lords | 79, 87
+A few lords of the Dragon Kindred ride true dragons, by an ancient pact of magic, fire and blood. Seeing one arrive tells everyone which side is favoured.
+
+% unit elves | Tree Herders and Forest Shamblers | Tree Herders; Tree Herder; Forest Shamblers | 86, 117
+Tree herders are immense, impossibly old wooden giants who tend the magical forests, and some claim to be older than the noble races. In war they stride about waking the forest's defenders: slow, powerful shamblers of wood and earth, dryads and packs of spiteful sprites.
+
+% unit sylvan-kin | Boskwraiths and Archwraiths | Boskwraiths; Archwraith; Archwraiths | 93
+Boskwraiths are young Fey with too much energy, who fight wildly amid a cloud of pixies and will-o'-the-wisps that bite any bare skin. Most grow out of it. Those who never do become Archwraiths, solitary and spiteful, swarmed by mischievous fairy kings.
+
+% unit sylvan-kin | Fen Rangers | Fen Rangers | 93
+The heavy cavalry of the Fey. Their few horses graze in enchanted glades and leave a trail of fairy fire where they walk, and wear leather and bark spelled as hard as steel.
+
+% unit sylvan-kin | Windborne | Windborne | 93
+Elite horse archers chosen from the brightest young riders. Proud and aloof, they pick their own fights and shoot silver-tipped, magical arrows.
+
+% unit sylvan-kin | Spirit Weavers | Spirit Weavers; Spirit Weaver | 93
+Archmages of the Fey and the ones most likely to be heard by the Green Lady, though she rarely answers.
+
+% unit sylvan-kin | The Wiltfather | Wiltfather | 93
+An ancient tree herder whose presence drains life from everything near. It looks cruel, but the Wiltfather is a gentle soul who believes life is a struggle and death a release.
+
+% unit sylvan-kin | Forest Panthers | | 93
+Wild panthers hunt all over Pannithor, especially in Galahir and the Vieshlar hinterland. The Sylvan Kin are among the few who can call them to battle, where they remain as dangerous to their handlers as to the enemy.
+
+% add northern-alliance | 97-107
+### Foundation
+The exile Talannar went as far north as he could and traded his family rings for the loyalty of a tribe of ogres. Snow trolls are said to have sworn to him first of all; northmen, outcast elves, half-elves and homeless dwarfs followed. The elves of the south know little about it and worry a good deal.
+
+### The retreat to Chill
+Building a stronghold went badly for a decade, until an enormous greenskin horde swept the north. Talannar abandoned the settlement of Blackridge and led everyone over the mountains to Wraithsight, a place even orcs feared. Two months later the survivors came round the last pass and found Chill waiting for them.
+
+### Way of life
+Talannar kept the customs of the clans. Chiefs and lords sit on his council, the Witan, with Thegns below them. Skalds, who keep every tribe's history in their heads, are honoured and carefully protected. The Varangur hate the Alliance, Basilea does not trust it, and the forges of the Abyssal Dwarfs are arming for an invasion. Everyone suspects that Talannar has found something in the ice.
+
+% add talannar | 84-85, 97-99
+Talannar's crime was to love a human woman, have a child with her and, when they were banished, reveal that his whole noble house had human blood. His twin brother Tyris founded the Ice Kindred. As ruler he is charming, compassionate and quite ruthless when he needs to be. He used to vanish alone into the mountains for weeks; the best hunter in the north, Tiemjinn Wolfsbane, once tracked him to a cave with no other way out and found it empty. When he announced the retreat to Wraithsight his whole council felt bathed in golden light. Nobody who was there will repeat what he said.
+
+% add chill | 97-100
+Chill spans a high valley between the peaks of Usmund and Burgljot in the Ice Mountains, with a vast wall of blue ice, warm gardens within, and a citadel of ice and black obsidian. The frost drake Einnar sits on the wall. Talannar, his ice queens and his magi raised it from the rock in the time it took his people to fight their way there. It stands at Wraithsight, a haunted place shunned by orcs and beastmen. A ring of watchtowers and patrolled roads now protects it, merchants come and go with silver coins, and elven children can be heard laughing in its streets.
+
+% new event | Retreat to Wraithsight | Wraithsight; Hykrim | 98-99
+The march that founded Chill. As a greenskin horde overran the north, Talannar ordered his people to give up Blackridge and climb through the pass of Hykrim and over the Fangspire glacier. Trolls died holding off goblins by night, and an avalanche on the mountain called the Laughing Man swept away whole generations. At Hykrim the frost giant Grimjaw Igurdottir caught a falling cliff of ice and held it for three hours while the refugees passed below, then let it drop on the orcs and herself. The first arrivals reached the walls of Chill after two months and fell to their knees.
+
+% new person | Grimjaw Igurdottir | Grimjaw Igurdottir; Grimjaw | 99
+A frost giant remembered in every skald's songs. She held up a collapsing wall of ice at Hykrim pass for three agonising hours so that hundreds of elves and clansfolk could escape, then let it fall on herself and the orcs hacking at her.
+
+% new person | Orlaf Skull-Splitter | Orlaf; Orlaf Skull-Splitter | 107
+A northern swordsman who left home when his clan joined the Alliance and sold his sword in the City of the Golden Horn. Being one of the heroes who fought Mortibris made him famous, and fame and easy living ruined him. The skald Clarion found him in a gutter and told him the north needed him. He is now Talannar's skjoldcarl, lean, sober and dangerous.
+
+% new person | Clarion | Clarion | 107
+The Alliance's chief skald. For ten years he has walked the length of Talannar's kingdom keeping up the spirits of its remotest garrisons. He has now been sent south to carry Talannar's message to the lands that must become allies or face what is coming alone.
+
+% new person | Hrimm | Hrimm | 106
+Lord of the frost giants, sometimes seen towering over the battle when Talannar himself is fighting. Only Talannar's closest advisers know what bargain brought him.
+
+% new species | Half-elves | Half-elves; Half-Elf; Half-elf; Half-Elves | 14, 97, 104
+Children of elves and men. They usually take after the elven parent. Elves treat them as outcasts and men find them mysterious. They are hot-tempered and always at war with themselves, and only Talannar's people take them in and teach them to use it.
+
+% new species | Frost Giants | Frost Giants; Frost Giant; frost giant; frost giants | 106
+Solitary giants of the far north, with roots older than the noble races. They live from the coast of the Crystal Sea to Drakes End. They sided with Winter in return for more land, lost, and were driven home in far smaller numbers. Some now fight for the Northern Alliance, and nobody will say why.
+
+% add snow-trolls | 105-106
+Snow trolls are clever by troll standards: they wear proper armour, follow orders about as well as most humans, and still prefer to grab the biggest thing in reach and hit people with it. The brightest, called Snow Troll Primes, are respected leaders. They are said to have been the first to swear loyalty to Talannar.
+
+% unit northern-alliance | Clansmen and Huscarls | Clansmen; Huscarls; Thegns; Thegn; Skjoldcarls | 104-105
+Humans from northern clans, refugees and exiles make up most of the army. Thegns lead them and choose the best as Huscarls, heavily built fighters who serve as elite infantry or bodyguards. A lord's personal champion is his skjoldcarl. A common saying sums them up: life isn't fair, so deal with it.
+
+% unit northern-alliance | Ice Kin Hunters | Ice Kin; Ice Kin Hunters | 104-105
+Elves in furs and leather who track the herds of the tundra and act as the Alliance's scouts. Master hunters may spend months alone in the mountains, reporting through a chain of watchtowers. They also use a light version of the elven bolt thrower that can cope with snow and rock.
+
+% unit northern-alliance | Half-Elf Berserkers and Ice Blades | Ice Blades; Ice Blade | 104
+Half-elves who go into battle almost without armour, hardened by ritual against cold and pain. The greatest become Ice Blades, lone swordmasters of frightening skill. Nobody outside the Ice Kin knows how it happens, though there is talk of solitary pilgrimages and animal spirits.
+
+% unit northern-alliance | Frostfangs | Frostfangs; Frostfang; Direfangs | 105
+Huge white-furred cats, ancient ancestors of the Gur Panthers, with claws that go through plate like butter. Their riders do little more than point them at the enemy. The Varangur's shattered clans call them Direfangs.
+
+% unit northern-alliance | Tundra Wolves and Snow Foxes | Tundra Wolves; Snow Foxes | 105
+Wolf pups are the most prized catch in the north, raised as guards and hunting partners. Packs of snow foxes are trained to harry enemy lines while heavier troops get into place.
+
+% unit northern-alliance | Cavern Dweller | Cavern Dweller; Cavern Dwellers | 106
+A colossal blind thing from the northern ice caves that can wait years between meals. Clans with the nerve capture one with the help of cave trolls, keep it chained and starving, and let it loose in battle.
+
+% unit northern-alliance | Ice Naiads | Ice Naiads | 106
+Naiads from the polar edge of the Neritican kingdom of Myrrhimm, sent by the Green Lady and its Trident King at Talannar's request. Their crystal ice blades are far harder than steel, and they will stay as long as he keeps his promises.
+
+% unit northern-alliance | Ice Queens and Magi | Ice Queen; Ice Queens | 99, 107
+Elven sorceresses and clan magi who together learned to control temperamental ice magic. They helped raise Chill, and in war they freeze enemies, call blizzards and wake ice elementals, which can only be summoned in the far north but can then march anywhere.
+
+% unit northern-alliance | Skalds | Skalds; Skald; skald; skalds | 107
+Poets, teachers and living libraries. The clans write almost nothing down, so a skald must remember every deed and failure of the tribe. They advise lords, sing before battle, and add the names of the dead to their songs afterwards.

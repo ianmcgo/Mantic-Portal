@@ -26,6 +26,21 @@
    "images/pannithor/basileans-rb.webp",
    "Basilean fleet on the water",
    "Armada rulebook (Mantic Games), p. 79"
+  ],
+  [
+   "images/pannithor/kb-abbess.webp",
+   "An abbess of the Sisterhood",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 31"
+  ],
+  [
+   "images/pannithor/kb-ur-elohi.webp",
+   "An ur-elohi above the armies of Basilea",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 36"
+  ],
+  [
+   "images/pannithor/kb-map-basilea.webp",
+   "Map of the Hegemony of Basilea",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 37"
   ]
  ],
  "orcs": [
@@ -60,6 +75,26 @@
    "images/pannithor/dwarfs-sa.webp",
    "Dwarf marines brace against an Ahmunite bombardment",
    "Armada: Seas Aflame (Mantic Games), p. 25"
+  ],
+  [
+   "images/pannithor/kb-stoneheart.webp",
+   "Ironclad Sergeant Hadrin Stoneheart of the Imperial Army",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 44"
+  ],
+  [
+   "images/pannithor/kb-dwarf-hammer.webp",
+   "A dwarf veteran with hammer and rune shield",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 45"
+  ],
+  [
+   "images/pannithor/kb-dwarf-hold.webp",
+   "Plan of a dwarf hold",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 48-49"
+  ],
+  [
+   "images/pannithor/kb-dwarfs-elves.webp",
+   "Dwarfs and elves meet in battle",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 52-53"
   ]
  ],
  "dreadnought": [
@@ -108,6 +143,26 @@
    "images/pannithor/elves.webp",
    "Elf Valandor",
    "Mantic Games website (manticgames.com), picture Valandor.png"
+  ],
+  [
+   "images/pannithor/kb-dwarfs-elves.webp",
+   "Dwarfs and elves meet in battle",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 52-53"
+  ],
+  [
+   "images/pannithor/kb-brightstar.webp",
+   "Lyrenthia Brightstar, mage of the Northern Kindreds",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 68"
+  ],
+  [
+   "images/pannithor/kb-tallspear.webp",
+   "An elven spearman",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 69"
+  ],
+  [
+   "images/pannithor/kb-elf-lord.webp",
+   "An elven lord before his army",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 71"
   ]
  ],
  "valandor": [
@@ -144,6 +199,26 @@
    "images/pannithor/northern-alliance.webp",
    "Northern Alliance Busse",
    "Mantic Games website (manticgames.com), picture ar-northern-alliance-Busse.jpg"
+  ],
+  [
+   "images/pannithor/kb-grokk.webp",
+   "Grokk, Snow Troll Prime",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 96"
+  ],
+  [
+   "images/pannithor/kb-half-elf.webp",
+   "A half-elf swordswoman of the north",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 97"
+  ],
+  [
+   "images/pannithor/kb-clansmen.webp",
+   "Warriors of the north, with a frost giant behind",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 101"
+  ],
+  [
+   "images/pannithor/kb-siege-of-chill.webp",
+   "The Alliance defends an icy fortress against the Abyssal Dwarfs",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 102-103"
   ]
  ],
  "busse": [
@@ -481,6 +556,16 @@
    "images/pannithor/elohi.webp",
    "Basilean Ur-Elohi",
    "Mantic Games website (manticgames.com), picture basilean-ur-elohi-2026-isolated.webp"
+  ],
+  [
+   "images/pannithor/kb-elohi-knights.webp",
+   "An elohi appears before kneeling paladins",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 33"
+  ],
+  [
+   "images/pannithor/kb-ur-elohi.webp",
+   "An ur-elohi above the armies of Basilea",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 36"
   ]
  ],
  "ogres": [
@@ -544,6 +629,16 @@
    "images/pannithor/snow-trolls.webp",
    "Northern Alliance Snow Troll regiment",
    "Mantic Games website (manticgames.com), picture KoW-Northern-Alliance-Snow-Troll-Regiment-isolated_WEB.png"
+  ],
+  [
+   "images/pannithor/kb-grokk.webp",
+   "Grokk, Snow Troll Prime",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 96"
+  ],
+  [
+   "images/pannithor/kb-troll-demon.webp",
+   "A snow troll faces a winged abyssal",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 98"
   ]
  ],
  "obsidian-golems": [
@@ -565,6 +660,16 @@
    "images/pannithor/sisterhood.webp",
    "Basilean Sisterhood Scouts",
    "Mantic Games website (manticgames.com), picture KoW-Basilean-Sisterhood-Scouts-regiment-isolated_WEB.png"
+  ],
+  [
+   "images/pannithor/kb-abbess-aurelia.webp",
+   "Abbess Aurelia, Sisterhood Order of Mariatara",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 30"
+  ],
+  [
+   "images/pannithor/kb-sister.webp",
+   "A battle sister",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 41"
   ]
  ],
  "paladins": [
@@ -572,6 +677,11 @@
    "images/pannithor/paladins.webp",
    "Basilean Paladin Knights",
    "Mantic Games website (manticgames.com), picture basilean-paladin-knights-regiment-2025-isolated-blog-16-9-crop-1024x576.webp"
+  ],
+  [
+   "images/pannithor/kb-high-paladin.webp",
+   "A paladin lord raises his fist in prayer",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 42"
   ]
  ],
  "druids": [
@@ -1399,6 +1509,16 @@
    "images/pannithor/mantica-sa-map.webp",
    "Map of Pannithor from Seas Aflame",
    "Armada: Seas Aflame (Mantic Games), pp. 46-47"
+  ],
+  [
+   "images/pannithor/kb-map-historic.webp",
+   "A map of historic Pannithor",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 10-11"
+  ],
+  [
+   "images/pannithor/kb-map-pannithor.webp",
+   "Map of Pannithor after the flooding of the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 26-27"
   ]
  ],
  "on-dread-tides": [
@@ -1413,6 +1533,433 @@
    "images/pannithor/sorcery-of-the-seas.webp",
    "Spells and cannon fire between warships",
    "Armada: Seas Aflame (Mantic Games), p. 52"
+  ]
+ ],
+ "pannithor": [
+  [
+   "images/pannithor/kb-map-historic.webp",
+   "A map of historic Pannithor",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 10-11"
+  ],
+  [
+   "images/pannithor/kb-map-pannithor.webp",
+   "Map of Pannithor after the flooding of the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 26-27"
+  ]
+ ],
+ "the-world-of-pannithor-an-age-by-age-history": [
+  [
+   "images/pannithor/kb-map-pannithor.webp",
+   "Map of Pannithor after the flooding of the Abyss",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 26-27"
+  ],
+  [
+   "images/pannithor/kb-map-room.webp",
+   "The hidden map room beneath Therennia Adar",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 17"
+  ],
+  [
+   "images/pannithor/kb-domivar-oskan.webp",
+   "Domivar and Oskan fight above the plains",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 20-21"
+  ]
+ ],
+ "therennia-adar": [
+  [
+   "images/pannithor/kb-map-room.webp",
+   "The hidden map room beneath Therennia Adar",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 17"
+  ],
+  [
+   "images/pannithor/kb-therennia-adar.webp",
+   "Therennia Adar behind its wall in the sea",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 74-75"
+  ]
+ ],
+ "god-war": [
+  [
+   "images/pannithor/kb-domivar-oskan.webp",
+   "Domivar and Oskan fight above the plains",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 20-21"
+  ]
+ ],
+ "domivar": [
+  [
+   "images/pannithor/kb-domivar-oskan.webp",
+   "Domivar and Oskan fight above the plains",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 20-21"
+  ]
+ ],
+ "oskan": [
+  [
+   "images/pannithor/kb-domivar-oskan.webp",
+   "Domivar and Oskan fight above the plains",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 20-21"
+  ]
+ ],
+ "calisor-s-sorrow": [
+  [
+   "images/pannithor/kb-domivar-oskan.webp",
+   "Domivar and Oskan fight above the plains",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 20-21"
+  ]
+ ],
+ "flooding-of-the-abyss": [
+  [
+   "images/pannithor/kb-age-of-conflict.webp",
+   "Spirits of nature rise against a burning land",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 24"
+  ]
+ ],
+ "green-lady": [
+  [
+   "images/pannithor/kb-age-of-conflict.webp",
+   "Spirits of nature rise against a burning land",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 24"
+  ]
+ ],
+ "magic-in-pannithor": [
+  [
+   "images/pannithor/kb-magic-chart.webp",
+   "A scholar's chart of the known structures of magic",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 29"
+  ]
+ ],
+ "abbess": [
+  [
+   "images/pannithor/kb-abbess-aurelia.webp",
+   "Abbess Aurelia, Sisterhood Order of Mariatara",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 30"
+  ],
+  [
+   "images/pannithor/kb-abbess.webp",
+   "An abbess of the Sisterhood",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 31"
+  ]
+ ],
+ "bolisean": [
+  [
+   "images/pannithor/kb-elohi-knights.webp",
+   "An elohi appears before kneeling paladins",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 33"
+  ]
+ ],
+ "shining-ones": [
+  [
+   "images/pannithor/kb-elohi-knights.webp",
+   "An elohi appears before kneeling paladins",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 33"
+  ]
+ ],
+ "ur-elohi": [
+  [
+   "images/pannithor/kb-ur-elohi.webp",
+   "An ur-elohi above the armies of Basilea",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 36"
+  ]
+ ],
+ "golden-horn": [
+  [
+   "images/pannithor/kb-golden-horn.webp",
+   "Plan of the City of the Golden Horn",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 38-39"
+  ]
+ ],
+ "sisterhood-scouts": [
+  [
+   "images/pannithor/kb-sister.webp",
+   "A battle sister",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 41"
+  ]
+ ],
+ "high-paladin": [
+  [
+   "images/pannithor/kb-high-paladin.webp",
+   "A paladin lord raises his fist in prayer",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 42"
+  ]
+ ],
+ "ironclad": [
+  [
+   "images/pannithor/kb-stoneheart.webp",
+   "Ironclad Sergeant Hadrin Stoneheart of the Imperial Army",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 44"
+  ]
+ ],
+ "ironguard": [
+  [
+   "images/pannithor/kb-dwarf-hammer.webp",
+   "A dwarf veteran with hammer and rune shield",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 45"
+  ]
+ ],
+ "warsmiths": [
+  [
+   "images/pannithor/kb-dwarf-hold.webp",
+   "Plan of a dwarf hold",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 48-49"
+  ],
+  [
+   "images/pannithor/kb-steel-behemoth.webp",
+   "Sketch of a Steel Behemoth",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 64"
+  ]
+ ],
+ "dwarf-rangers": [
+  [
+   "images/pannithor/kb-mastiff.webp",
+   "A dwarf war mastiff",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 55"
+  ]
+ ],
+ "fall-of-the-halpi-mountains": [
+  [
+   "images/pannithor/kb-map-halpi.webp",
+   "Map of the Halpi Mountains",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 61"
+  ]
+ ],
+ "free-dwarfs": [
+  [
+   "images/pannithor/kb-map-halpi.webp",
+   "Map of the Halpi Mountains",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 61"
+  ]
+ ],
+ "steel-behemoth-and-golloch-s-fury": [
+  [
+   "images/pannithor/kb-steel-behemoth.webp",
+   "Sketch of a Steel Behemoth",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 64"
+  ]
+ ],
+ "abercarri-empire": [
+  [
+   "images/pannithor/kb-map-abercarr.webp",
+   "Map of Abercarr and Estacarr",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 67"
+  ]
+ ],
+ "golloch": [
+  [
+   "images/pannithor/kb-map-abercarr.webp",
+   "Map of Abercarr and Estacarr",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 67"
+  ]
+ ],
+ "elven-kindreds": [
+  [
+   "images/pannithor/kb-brightstar.webp",
+   "Lyrenthia Brightstar, mage of the Northern Kindreds",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 68"
+  ],
+  [
+   "images/pannithor/kb-dragon-kindred.webp",
+   "A dragon over the towers of Alandar",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 79"
+  ],
+  [
+   "images/pannithor/kb-chariot.webp",
+   "An elven war chariot",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 82-83"
+  ],
+  [
+   "images/pannithor/kb-map-elvenholme.webp",
+   "Map of Elvenholme",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 90-91"
+  ]
+ ],
+ "tallspears": [
+  [
+   "images/pannithor/kb-tallspear.webp",
+   "An elven spearman",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 69"
+  ]
+ ],
+ "elvenholme": [
+  [
+   "images/pannithor/kb-elf-lord.webp",
+   "An elven lord before his army",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 71"
+  ],
+  [
+   "images/pannithor/kb-map-elvenholme.webp",
+   "Map of Elvenholme",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 90-91"
+  ]
+ ],
+ "therennian-sea-guard": [
+  [
+   "images/pannithor/kb-sea-guard.webp",
+   "A kneeling elven warrior with bow and spear",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 72"
+  ]
+ ],
+ "kindred-archers": [
+  [
+   "images/pannithor/kb-sea-guard.webp",
+   "A kneeling elven warrior with bow and spear",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 72"
+  ]
+ ],
+ "great-flood": [
+  [
+   "images/pannithor/kb-therennia-adar.webp",
+   "Therennia Adar behind its wall in the sea",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 74-75"
+  ]
+ ],
+ "elven-dragon-riders": [
+  [
+   "images/pannithor/kb-dragon-kindred.webp",
+   "A dragon over the towers of Alandar",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 79"
+  ]
+ ],
+ "alandar": [
+  [
+   "images/pannithor/kb-dragon-kindred.webp",
+   "A dragon over the towers of Alandar",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 79"
+  ]
+ ],
+ "sylvan-kin": [
+  [
+   "images/pannithor/kb-sylvan-forest.webp",
+   "A Sylvan elf in the forest",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 81"
+  ],
+  [
+   "images/pannithor/kb-rootcaller.webp",
+   "Alynna Rootcaller, Sylvan Kin master hunter",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 92"
+  ],
+  [
+   "images/pannithor/kb-sylvan-glade.webp",
+   "Sylvan Kin gather by an enchanted portal",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 95"
+  ]
+ ],
+ "elven-war-chariots": [
+  [
+   "images/pannithor/kb-chariot.webp",
+   "An elven war chariot",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 82-83"
+  ]
+ ],
+ "gladestalkers": [
+  [
+   "images/pannithor/kb-hooded-elf.webp",
+   "A hooded elven scout",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 86"
+  ]
+ ],
+ "elven-palace-guard": [
+  [
+   "images/pannithor/kb-elf-archer.webp",
+   "An elven warrior with bow and shield",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 89"
+  ]
+ ],
+ "windborne": [
+  [
+   "images/pannithor/kb-sylvan-hunters.webp",
+   "Sylvan Kin archer and mage",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 94"
+  ]
+ ],
+ "spirit-weavers": [
+  [
+   "images/pannithor/kb-sylvan-hunters.webp",
+   "Sylvan Kin archer and mage",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 94"
+  ]
+ ],
+ "twilight-glades": [
+  [
+   "images/pannithor/kb-sylvan-glade.webp",
+   "Sylvan Kin gather by an enchanted portal",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 95"
+  ]
+ ],
+ "galahir": [
+  [
+   "images/pannithor/kb-sylvan-glade.webp",
+   "Sylvan Kin gather by an enchanted portal",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 95"
+  ]
+ ],
+ "half-elf-berserkers-and-ice-blades": [
+  [
+   "images/pannithor/kb-half-elf.webp",
+   "A half-elf swordswoman of the north",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 97"
+  ]
+ ],
+ "half-elves": [
+  [
+   "images/pannithor/kb-half-elf.webp",
+   "A half-elf swordswoman of the north",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 97"
+  ]
+ ],
+ "ice-naiads": [
+  [
+   "images/pannithor/kb-ice-naiad.webp",
+   "An ice naiad with crystal trident",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 99"
+  ]
+ ],
+ "ice-queens-and-magi": [
+  [
+   "images/pannithor/kb-ice-queen.webp",
+   "An Ice Queen at work",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 100"
+  ]
+ ],
+ "chill": [
+  [
+   "images/pannithor/kb-ice-queen.webp",
+   "An Ice Queen at work",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 100"
+  ],
+  [
+   "images/pannithor/kb-siege-of-chill.webp",
+   "The Alliance defends an icy fortress against the Abyssal Dwarfs",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 102-103"
+  ]
+ ],
+ "clansmen-and-huscarls": [
+  [
+   "images/pannithor/kb-clansmen.webp",
+   "Warriors of the north, with a frost giant behind",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 101"
+  ],
+  [
+   "images/pannithor/kb-huscarl.webp",
+   "A northern warrior with a rune-lit blade",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 104"
+  ]
+ ],
+ "retreat-to-wraithsight": [
+  [
+   "images/pannithor/kb-clansmen.webp",
+   "Warriors of the north, with a frost giant behind",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 101"
+  ]
+ ],
+ "orlaf-skull-splitter": [
+  [
+   "images/pannithor/kb-huscarl.webp",
+   "A northern warrior with a rune-lit blade",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 104"
+  ]
+ ],
+ "frostfangs": [
+  [
+   "images/pannithor/kb-frostfang.webp",
+   "A clansman riding a Frostfang",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 105"
   ]
  ]
 }

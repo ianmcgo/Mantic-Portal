@@ -1,0 +1,238 @@
+% add basileans | 31-43
+### From Primovantor to Basilea
+Primovantor was a republic of many nations under an elected senate and a High Consul, and treated conquered and willing citizens alike. Winter's war and the flood destroyed it. Only its eastern part survived, with the twin mountain cities of Primantor and the Golden Horn, and men were left to face orcs, demons and steppe raiders alone.
+
+At last the army of Bolisean was surrounded by orcs in the rain and his sword was broken. He begged the Shining Ones for help and swore his people to them. Domivar's spirit had him repeat the oath in blood, the rain stopped, and thousands of Elohi stood on the field. Bolisean became the first Hegemon.
+
+### Basilea today
+About nine hundred years on, Basilea is the richest and largest human realm, and the proudest. The Hegemon is both king and high priest. It is also rigid: free thought is punished, blood feuds are common, and panics about agents of the Wicked Ones end in mass drownings. Orcs press from the north and relations with the dwarfs to the east have never been worse. Since the Brotherhood fell, its border forts are held by the Order of the Brothermark.
+
+### The army
+Legions of men-at-arms are joined by paladin chapters, sisterhood convents, war wizards and, in the worst of times, the ogre Palace Guard and the Elohi. No other land has so many colleges of magic.
+
+% new place | Primovantor | Primovantor; Republic of Primovantor; Primovantian | 12, 31, 137-138
+Primovantor was the greatest human realm in history, covering about a third of the known world. It was a republic: a coalition of nations with an elected senate led by a High Consul, brought together as often by treaty as by war, whose citizens all stood equal before the law. The Celestians befriended its scholars, its people lived long, and its art and magic have not been equalled in the thousand years since.
+
+The God War broke it into pieces. Its High Consul was the one who urged that Winter be ended, and so brought on the flood that finished his own country: ice ground down the north and the Infant Sea covered the rich south. Drowned murals and carvings under the waves still record its best days. Basilea claims to be its heir.
+
+% new place | Primantor | Primantor | 31, 138
+The mountain-top capital of old Primovantor, twin city to the Golden Horn. Standing high on its rock it escaped Winter's flood, and it remains as a monument to a vanished age.
+
+% new place | Mount Kolosu | Kolosu; Mount Kolosu | 35, 42
+An impossibly high pillar of rock in Basilea where the Shining Ones live. From its summit they watch over the Hegemony, usually in silence, and send down the Elohi when they choose to act.
+
+% new person | Bolisean | Bolisean | 32, 34
+Bolisean was the first Hegemon of Basilea. Surrounded by orcs after his guards were dead and his sword broken, he called on the Shining Ones and promised them his people's worship forever. Domivar's spirit answered and took his oath in blood, and an army of Elohi destroyed the orcs.
+
+## The diary of Antovar
+
+The book prints pages from a Hegemon's diary of the battle of Antovar. Over six days it goes from soldiers singing on the road to a black river, sickness, thunderstorm raids by gore riders, and an army cut in half and ringed by drums. The last entry breaks off as he hears the drums again. The book heads it as the diary of Hegemon "Bosilean", which appears to be the same man, so these would be the days before the miracle.
+
+% new event | Battle of Antovar | Antovar | 34
+A desperate battle between a Hegemon's army of 23 battalions and a huge orc horde far south of where orcs were expected. In six days of rain the Basileans were worn down to less than half strength and surrounded, with no riders getting through. The surviving account is the Hegemon's own diary.
+
+% new person | Danor | Danor | 43
+Danor was an unwilling pupil of the Order of the Ardent Light, which accepted him because his ancestors fought beside Valandor, and he turned out to be a natural. Chasing the necromancer Mortibris through the ruins of Dolgarth (this chapter calls the place Du'Lan) he met Valandor's living spirit, and he can now call it to the battlefield in great need. He says little about it, but he no longer follows anyone's orders but his own.
+
+% new person | Jullius, Dragon of Heaven | Jullius; Dragon of Heaven | 43
+Jullius is an ur-elohi born from half of a slain goddess. The Shining One Fotia, lady of fire, was tricked by her Wicked twin Prykagia: during a duel on the plains of Ardovikia in the Time of Ice, Prykagia feinted at Fotia's high priestess Irdima, and Fotia stepped in front of the blow and was cut in two. Irdima held the halves and prayed until a miracle came. The vengeful, warlike half of the flame became Jullius, and the healing half became Samacris. Each is weaker than Fotia was, but together they are stronger, and Basileans tell their story as a lesson about love that cannot be destroyed.
+
+% new person | Samacris, Mother of Phoenixes | Samacris; Mother of Phoenixes | 43
+Samacris is the gentle half of the fallen goddess Fotia, the part of fire that cleans and renews. She came to life as an ur-elohi when the priestess Irdima wept over Fotia's body, at the same moment as her warlike counterpart Jullius. The two fight best side by side.
+
+% new person | Fulgria | Fulgria | 42, 46, 50, 64
+Fulgria is the Shining One of white fire, goddess of the forge, and the only Celestian dwarfs have ever treated as a true god. Warsmiths keep an altar flame white-hot all year in her honour, and Flame Priests carry her fire to war. Smoke from a pipe is jokingly called "the breath of Fulgria". Basileans honour her too and say phoenixes came from her sacred flames. Traditional dwarfs, above all the Free Clans, are uneasy about worshipping any Shining One. Her dark twin is Ariagful.
+
+% new person | Ariagful | Ariagful | 50
+Ariagful, She of the Red Flow, is the Wicked twin of Fulgria. Her name suggests both lava and blood, and she rules the undisciplined forge and needless cruelty. The Abyssal Dwarfs worship her; their crude, vicious blunderbusses are made in her spirit. She tempts other dwarfs with magical shortcuts to practical problems.
+
+% add gnaeus-sallustis | 43
+Gnaeus was the youngest novice ever sent on a paladin's initiation quest, at fourteen, and came back riding a young Basilean lion. He leads from the front and cuts straight through the enemy to reach their general. The book gives his rank as Paladin Grand Master.
+
+% add golden-horn | 31, 35, 57
+The Golden Horn stands high on rock, which is why the flood spared it. It became the centre of human recovery and is now full of churches with real political power. A dwarf quarter housed three free clans even before the Halpi Mountains fell; since then it has been packed with refugees.
+
+% add elohi | 32, 42
+The first Elohi seen by Basileans arrived in their thousands to save Bolisean. Their greatest are the ur-elohi. Legends tell of Kurilia, the Phoenix Maiden, who led the charge against the Abyssals at Baraskoi, and of Beraphael, who killed the undead horror called the Gorelord with one thrust of his spear.
+
+% add phoenixes | 42
+Phoenixes are huge birds of prey, half fire and half feather, called to battle by Basilea's mages. They can speak, serve only the pure of heart and cannot bear the sight of evil. Legend says they came from the flames of the goddess Fulgria. The phoenix is one of Basilea's emblems, standing for rebirth and holy fire.
+
+% add paladins | 40
+The first order was founded three hundred years ago by Oredorus the Pure, and its brothers are still called Oredorians. In peacetime they pray, teach, heal and copy old books. Each chapter is led by a high paladin, supported by chaplains who can work magic, and guarded by just twelve defenders. If a defender is sent to fight an unjust war the gods' blessing fades and he leaves the field, which quietly limits what a Hegemon can order.
+
+% add sisterhood | 41
+Convents choose lonely places to stay clear of the Hegemon's strict rule, so they have had to learn to defend themselves. Each is led by an abbess. Most sisters fight without armour, for speed, with heavy flails or a curved spear called a glaive, and go home as soon as the need has passed. The convents also guard the forest of Gur in the province of Tarkis and strictly limit how many panther cubs may be taken from it.
+
+% unit basileans | Men-at-Arms | Men-at-Arms | 40
+The largest and best-drilled standing army in Mantica. Legions of thousands in scale and plate march behind big winged shields marked with Basilea's sun. Most carry the koliskos, a broad spear used since the days of Primovantor, and a plain sword called the daga. Veterans have faced everything the Abyss can send and hold their line on faith alone.
+
+% unit basileans | Basilean Crossbowmen and Arbalests | Arbalest; Arbalests | 40
+Demons are too fast for much shooting, so Basilea prizes swordsmen over marksmen, but skilled crossbowmen still serve. The arbalest is a heavy, mounted crossbow. It is poor against demons and excellent against King Golloch's armoured dwarfs, and most garrisons keep a few.
+
+% unit basileans | Paladin Foot Guard | Paladin Foot Guard | 40
+Paladins on foot in heavy ornate plate, each swinging a two-handed sword called a sparthion.
+
+% unit basileans | Paladin Knights | Paladin Knights | 40
+Paladins on armoured warhorses with shields and long lances. Their charges have turned many lost battles.
+
+% unit basileans | Paladin Defenders | Paladin Defenders | 40
+The twelve finest warriors of a paladin chapter. They fight only in the greatest need, and the gods withdraw their blessing if the cause is unjust.
+
+% unit basileans | High Paladin | High Paladin | 40
+Leader of a paladin chapter, at once warrior, strategist and monk. Most fight on foot or on a barded charger; the mightiest ride dragons tamed by sheer will and faith.
+
+% unit basileans | Sisterhood Scouts | Sisterhood Scouts | 41
+Archers and skirmishers from mountainous Tarkis, the best scouts in Basilea. Commanders ask for them constantly, but they go where they believe the Shining Ones send them.
+
+% unit basileans | Gur Panthers | Gur Panthers; Gur Panther | 41
+Big hunting cats from the forest of Gur, almost horse-sized when grown. Packs of trained panthers are let loose to follow their instincts, and the best are ridden by battle sisters as light cavalry or harnessed to chariots. A sister and her panther are bonded for life; if one dies, the other never takes another partner.
+
+% unit basileans | Abbess | Abbess | 41
+The head of a sisterhood convent, strict, devout and obeyed without question. She fights in the front rank with a flail or a curved koliskos.
+
+% unit basileans | Ogre Palace Guard | Palace Guard | 42
+Ogres in heavy plate who answer to the Hegemon alone and rarely leave the palace. Every suit of armour is engraved with the deeds of everyone who has worn it, and a new name is added when its wearer dies. Among ogres that is a kind of immortality, and the young compete for a place.
+
+% unit basileans | Basilean Dictator | | 42
+A general of Basilea and a voice of its faith, chosen from the priesthood, the sisterhood, the paladins or even the common ranks. Dictators are often old and not great fighters, but they plan the campaigns and speak for the Hegemon in the field.
+
+% unit basileans | Basilean Priests and Icons | | 42
+Priests march with the infantry on every holy war whether invited or not, preaching as they fight. The bravest young acolytes carry the holy icons: golden statues of saints or the old flags of famous regiments.
+
+% unit basileans | War Wizard | War Wizard; War Wizards | 42
+Battle mages who specialise in fire and storm. Their spells seem to hurt creatures of the Abyss most of all, and they have become a common sight in Basilean armies in the last few decades.
+
+% unit basileans | Ur-Elohi | | 42
+The greatest of the Elohi, shining figures who fly above the host and guide it. Again and again they have turned defeats into victories.
+
+% add dwarfs | 45-66
+### Character
+Outsiders think they know dwarfs: strong, dour, brave and fond of ale. The book says that is true and not nearly enough, because dwarfs tell strangers almost nothing about how they live. They like plain words, plain tactics and tools that do their job, and take "artless" as praise. Almost every dwarf smokes. The clans that grow leaf and carve pipes are as rich and powerful as the Warsmiths and the brewers.
+
+### The breaking of the realm
+Dwarfs learned to fight on the surface in the God War, and afterwards blamed the elves for it. In Winter's war High King Odador the Twice-Crowned kept the old oaths and marched, but the rich northern holds refused. He was thrown from a fortress wall by an archfiend and died without being told that his three sons were dead. The north, attacked from below while the army was away, lost all but five holds. Each side called the other traitors, and the northern Free Clans swore never to serve a southern king again.
+
+### Golloch's empire
+A line of weak kings followed, one of whom let the thief Gilgulli empty the Royal Hoard. Then came Golloch, who won the throne with loans, marriages, embargoes and convenient accidents, and finished the job in a civil war. His empire now stretches from the edges of Basilea to the wall called the Southern Watchline.
+
+### Loss of the Halpi Mountains
+A decade ago the Abyssal Dwarfs overran the Free Dwarfs' homeland. Survivors crossed the Great Cataract by the Chainway and live, resentfully, under Golloch's protection or in exile.
+
+% new event | Fall of the Halpi Mountains | Bloody Steppe; Battle of the Bloody Steppe | 60-62
+About ten years before the present, while the Abyss was at its strongest, the Abyssal Dwarfs swept south with tens of thousands of slaves and hundreds of mortars and took the Free Dwarfs' mountains.
+
+## The last stands
+
+At Cwl Gen, Jarrun Iremonger emptied his workshop onto the walls and kept more than a hundred war machines firing for seven days and nights, then blew up the powder stores and brought the hold down on the attackers. Berserker king Sveri Egilax led an army of grief-maddened survivors at the Battle of the Bloody Steppe, for honour rather than any hope of winning.
+
+## The Chainway
+
+The last survivors gathered at Rhyn Dufaris and crossed the Great Cataract on the ferries of the Chainway, under fire, while a rearguard held the winches until every last one of them was dead. On the far shore Baine Thistledew of the neutral Thistledew clan cut the great chain with an enchanted axe, and the holy meeting place of Culloch Mor was cut off with it. The invasion never followed. The Green Lady had just flooded the Abyss, and the Abyssal Dwarfs dared not go further.
+
+## Aftermath
+
+Golloch's heralds welcomed the refugees with a speech full of reproach. His songs now claim a victory, and his nobles believe the enemy stopped out of fear of him. The Free Dwarfs were not so free any more, and the truce between the two peoples is wearing thin.
+
+% new event | Battle of Black Pass | Black Pass | 47, 51
+One of the dwarfs' most bitter memories, from the centuries after Winter's war. The elf prince Nualador drew the army of clan Ironhelm into the canyons of the Knife Spires, pretended to run, and let the dwarfs crowd after him into the narrowest part of the pass. Batteries of Dragon's Claw bolt throwers on the ridges above did most of the killing. More than ten thousand dwarfs died, among them their lord, Balor Ironhelm III, for fewer than fifty elves. Dwarf poets have complained about elven dishonour ever since.
+
+% new event | Dwarf Civil War | Dwarf Civil War | 55-59
+The war in which Golloch made himself High King. Holds that refused him were conquered, and clans that fled north brought the fighting to the Free Dwarfs. Families split over promises of land and titles.
+
+## Ramborim's story
+
+The book tells it through Ramborim, who beheads his own brother for Golloch and is made lord of Deepglitter hold under a string of new titles. He condemns his nephews, his brother's wife and his old weapons master one after another, telling himself that the oath to the king outranks blood. That night, drunk, he sees his face weeping in a golden figure of Fulgria, and cannot stop hearing his brother's head roll down the mountain.
+
+% new place | Cwl Gen | Cwl Gen | 54-55, 60
+The great hold of the berserker king Sveri Egilax, famous for endless feasting and for exporting berserkers. It was one of only five northern holds to survive Winter's war. It fell a decade ago after a seven-day siege, when Jarrun Iremonger detonated its powder stores beneath the enemy.
+
+% new place | Rhyn Dufaris | Rhyn Dufaris | 55, 60
+A northern dwarf hold known as "the peak", cut into the upper spires of Mount Rhimerad. It survived Winter's war, and because it stood nearest the Great Cataract it was where the last Free Dwarfs mustered when the Halpi Mountains fell. The other old survivors were Cwl Gen, Gars, Marn and the "tomb-hold" Llyfanifeg.
+
+% new place | Culloch Mor | Culloch Mor; the Chainway; Chainway | 57, 60
+A bare, tree-topped rock in the middle of the Great Cataract, the giant waterfall where the high sea of Bari pours into the low sea of Suan. It was the one place where Free and Imperial dwarfs could meet in peace, on certain nights, before its altar. The only way there was the Chainway: ferries hauled along an enormous chain stretched across the lip of the falls, kept by the neutral Thistledew clan. Baine Thistledew cut the chain to stop the Abyssal Dwarfs, and it sank.
+
+% new place | Southern Watchline | Southern Watchline | 56
+A huge wall and line of fortresses built across the mountains at the southern end of Golloch's empire, facing the deserts of Ophidia. It is the one border he has not tried to push outward.
+
+% new person | Rordin | Rordin | 62, 66
+Rordin is King Golloch's nephew and the family embarrassment: cheerful, sociable and, after years as envoy in the City of the Golden Horn, half Basilean in his habits. Some say the posting was really exile. He won his uncle's respect by leading the expedition that threw the necromancer Mortibris out of Dolgarth, the old dwarf capital. Golloch made him High Guardian of the West and gave him the hold to rebuild, uncomfortably close to Basilea.
+
+% new person | Sveri Egilax | Sveri Egilax; Sveri Eligax | 54, 60
+Berserker king of Cwl Gen, the most famous of all dwarfs touched by the red curse. When the Halpi Mountains fell he gathered survivors driven mad by loss and led them to die well at the Battle of the Bloody Steppe. The book spells his name both Egilax and Eligax.
+
+% new person | Jarrun Iremonger | Jarrun Iremonger | 60, 64
+A Free Dwarf Warsmith and inventor of the Jarrun Bombard. He held Cwl Gen for seven days with every machine he could find and destroyed the hold rather than lose it. Imperial Warsmiths use his bombard and hate admitting where it came from.
+
+% new person | Baine Thistledew | Baine Thistledew | 57, 60
+Head of the Thistledew clan, who kept the Chainway and took no side between north and south. When the last refugees were across he cut the great chain himself, with many blows of an enchanted greataxe.
+
+% new person | Banick and Craggoth | Banick; Craggoth | 62
+Banick is a dwarf driller who fled the Halpi Mountains, and Craggoth the earth elemental he fought beside there. In a short story they queue among refugees at Golloch's gate while young dwarfs climb Craggoth's crystal-studded back for fun. Banick worries that the magic holding his friend together will not last, and hears a young ranger dragged off for shouting that Free Dwarfs must be free.
+
+% new person | Odador the Twice-Crowned | Odador | 55
+The High King who kept the dwarfs' oath to men and elves and marched against Winter. The northern holds refused to follow him. An archfiend threw him from the walls of a Primovantian fortress; he lived for hours in his crushed armour, talking of the duty his sons would inherit, and nobody told him that all three were dead. His line ended there, and dwarf unity with it.
+
+% new group | Order of Stone | Order of Stone; Stone Priest; Stone Priests | 51, 65
+Now and then a dwarf is born "stonewise", able to feel the spirits in rock and gem. They grow up lonely, staring at walls, and untrained they can cause earthquakes. The Order of Stone finds them, takes them in and teaches them until some become Stone Priests, who can wake elementals of earth and stone. Other dwarfs fear them and respect them in equal measure. To raise a Greater Earth Elemental a priest may have to risk his own life.
+
+% add warsmiths | 50, 64
+A would-be Warsmith gives up his clan and enters one of the guild's chambers, closer to a monastery than a workshop, each guarding the secrets of a single skill such as honing axes or fitting armour. Having mastered it he may stay, or become an Undgwer, a journeyman who walks from chamber to chamber. Some chambers have been lost with their secrets, leaving others to puzzle over names like "cold forging". The guild ignores clans and borders and is devoted to Fulgria. Golloch's armies field its newest inventions; Free Dwarfs prefer crossbows and hammers.
+
+% add golloch | 55-57, 63-66
+Golloch had a fair claim through his mother, Dorak the Instant, but never pressed it honestly. He bought the debts of poor clans, married his many foster-daughters into rich ones, strangled others with embargoes, and saw rivals suffer landslides and poisoned streams. When he renamed his hold Caeryn Golloch and declared himself High King it was too late to stop him. Every hold now owes him troops for an army that never disbands, and some young Ironclads have never known peace.
+
+% add free-dwarfs | 55-57, 60-62
+The Free Clans date from Winter's war, when the north refused the High King's call, was ravaged by orcs and Abyssal horrors, and swore never to kneel again. They took in clans fleeing Golloch and made the horned helm and round shield their badge, as the bearded axe and iron-banded hammer are the empire's. Since losing the Halpi Mountains they live scattered through Abercarr, Estacarr, the Golden Horn and distant holds.
+
+% add dolgarth | 62, 66
+Dolgarth is the ancient dwarf capital. The necromancer Mortibris made his lair in its ruins until a small band of heroes, among them Rordin, Madriga, Danor and Orlaf Skull-Splitter, defeated him. Imperial Warsmiths are now fortifying it, which worries nearby Basilea.
+
+% new person | Mortibris | Mortibris | 28, 43, 66, 88, 107
+A powerful necromancer who occupied the ruined dwarf capital of Dolgarth. The party that brought him down included the dwarf Rordin, the elf Madriga, the wizard Danor and the northerner Orlaf Skull-Splitter, and all of them came away famous. Danor met the spirit of Valandor while hunting him.
+
+% unit dwarfs | Ironclad | | 63
+The core of every dwarf army. Ironclads let the enemy come to them, take the charge on thick armour and thicker bones, and then answer it without hurry.
+
+% unit dwarfs | Shieldbreakers | Shieldbreakers | 63
+The strongest Ironclads, armed with two-handed hammers heavy enough to snap bones through a shield. They give little thought to their own defence and like to be in the advance party.
+
+% unit dwarfs | Bulwarkers | Bulwarkers | 63
+Stubborn dwarfs with long spears and heavy shields whose job is to stand in front of cavalry. Charges against them end suddenly and badly.
+
+% unit dwarfs | Ironguard | Ironguard | 65
+A dwarf lord's bodyguard, picked from the toughest veterans and sworn to him. Strong enemies wear themselves out against their shield wall.
+
+% unit dwarfs | Dwarf Sharpshooters | | 63
+Hardy apprentices from the Warsmiths' temples who carry the newest long-range rifles, half snipers and half test team.
+
+% unit dwarfs | Ironbelcher and Organ Gun | Ironbelcher; Organ Gun | 63-64
+The Ironbelcher is the heavy cannon dwarfs have used for centuries: simple, tough, and able to kill dozens with a shot. The five-barrelled Organ Gun, named after the musical instrument, sprays tightly packed enemies at close range.
+
+% unit dwarfs | Flamebelcher | Flamebelcher | 64
+A war engine that sprays burning liquid. Its range is short, but in a tunnel or mine entrance nothing gets past it.
+
+% unit dwarfs | Jarrun Bombard | Jarrun Bombard | 64
+A gun by the Free Dwarf Jarrun Iremonger that can fire straight like a cannon or drop shells like a mortar. It works superbly, and Imperial dwarfs are embarrassed that one of their own did not invent it.
+
+% unit dwarfs | Steel Behemoth and Golloch's Fury | Steel Behemoth; Golloch's Fury | 64, 66
+The Behemoth is an armoured vehicle shaped like a mechanical beast, powered by the "black blood of the earth" and armed with flame. Golloch's Fury is a version carrying a motor-cranked gun ordered by the king himself. It fires so fast that its barrels are ruined by the end of the battle. Its real message is that Golloch is watching.
+
+% unit dwarfs | Steel Juggernaut | Steel Juggernaut | 66
+A mechanical suit of armour based on Knorri Ironheart's own. Some rich lords have ordered one or set their engineers to copying it; others call it a coward's armour.
+
+% unit dwarfs | Berserkers and Brock Riders | Berserkers; Brock Riders; Brocks | 54, 64
+Grief, shame or heartbreak can wake the "red curse" in a dwarf. Off the battlefield it is a crushing gloom he drowns in feasting; in battle it is a rage that ignores pain. Berserkers form warbands, tame vicious badger-like brocks to ride, and stop only when killed. Those who become addicted to the frenzy wander north towards darker promises, and their kin call them "vanished fellows". The rare few who master the curse become lords, usually with a pair of magic axes.
+
+% unit dwarfs | Battle Drillers | Battle Drillers | 64
+Miners who take the Warsmiths' tunnelling machines to war and drive them into the enemy, with spectacular and unpredictable results.
+
+% unit dwarfs | Dwarf Rangers | | 46, 54, 65
+Dwarfs, mostly young, who love the open sky. Older dwarfs mistrust them, not least because rangers ban pipes on the march, but they are expert scouts and ambushers. Packmasters look after the holds' animals and are teased for it until they let loose a pack of ankle-biting mastiffs.
+
+% unit dwarfs | Flame Priests | Flame Priests | 64
+Dwarfs who take their worship of Fulgria further than most and carry weapons that release her cleansing fire. Fire has tempted many dwarfs to ruin, so theirs is a dangerous calling.
+
+% unit dwarfs | Earth Elementals | Earth Elementals; Earth Elemental; Greater Earth Elemental | 28, 51, 65
+Living rock woken by Stone Priests or druids: half-aware giants of earth that smash whatever they are pointed at. A Greater Earth Elemental can turn a battle in seconds, but calling one may kill the summoner.

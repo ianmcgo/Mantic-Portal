@@ -1178,3 +1178,13 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - src/kc_builder.js/.css: a new Company starts with all its units; each unit once. kcStatus = missing units. Print uses khPrintShell, no pictures.
 - Guesses: Company names use the Champion's name; tile colors; the 10 other Champions come from the wiki page.
 - Same version: `data-openrules` buttons inside the builders did nothing in every game (the listener only covered `.soon`). The listener now sits on `main` and covers all of them.
+
+## Kings of War background book in the Pannithor wiki (v1.165 on, 4 phases)
+- Source: Ian's two PDF halves of Kings of War 3rd edition, "The World of Pannithor" background (book pages 1-163 and 164-325). Everything is rewritten in new words. No army rules or stats are used.
+- Text and pictures live in src/kowbook/*.txt, read in file name order. src/pn_kowbook.py <book pp.164-325 pdf> <book pp.1-163 pdf> loads them into pannithor_wiki.json, pannithor_images.json and ref_links.json. Without the PDFs it only reloads the text and checks that the picture files exist. --force makes the pictures again. Safe to rerun: it first removes its own pages (kb: 1), its own "World of Pannithor lore" sections and the fac fields. Run it last, after ar_wiki.py and the other pn_*.py scripts.
+- Record heads: `% new kind | Title | aliases | pages | tag`, `% unit army-slug | Title | aliases | pages`, `% add existing-slug | pages`, `% pic slugs | file | caption | part | pdf page | box`. An alias starting with ! is taken away from the page that had it. box is "l t r b" as fractions of the page, empty for the whole page, or `fig k` for the k-th largest picture on the page cut out onto black (src/kb_fig.py).
+- If a new title already has a page, the text joins that page and the loader prints "joined". If an alias is already used it is dropped and printed.
+- New wiki kind "unit" (Units). A unit page has fac = the slug of its army page. The army page shows a "Units and creatures" card grid, the unit page shows an "Army" line, and the Units list groups pages by army.
+- Wiki pictures open the full-size file in a new tab when tapped (all wikis).
+- Section link: Kings of War home and each army page there have a button to the matching wiki page (K4_WIKI and k4WikiBtn in kow_builder.js). Army ids equal wiki slugs, except samples, which goes to kings-of-war.
+- Guesses: the store link for this book is the Kings of War books page, because the book itself has no store page of its own that could be confirmed. Valandor the Great is the hero, the Armada ship Valandor keeps its own page. Antovar and Bosilean are treated as one man because of the diary heading.

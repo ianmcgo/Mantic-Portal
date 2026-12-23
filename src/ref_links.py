@@ -17,6 +17,7 @@ FIXED = [
     ('Epic Warpath army data', STORE + 'epic-warpath/getting-started/rulebook-and-token-set/'),
     ('Armada Map Pack', STORE + 'armada/armada-map-pack/'),
     ('Armada: Seas Aflame (Mantic Games)', 'https://www.manticgames.com/armada/expansions/seas-aflame/'),
+    ('Kings of War: The World of Pannithor (Mantic Games)', STORE + 'kings-of-war/books/'),
     ('Mantic Companion', 'https://companion.manticgames.com/'),
     ('Halo: Flashpoint Rulebook', STORE + 'halo-flashpoint/getting-started/spartan-edition-updated/'),
     ('Halo: Flashpoint Index', 'https://haloflashpoint.com/the-app/my-collection/'),
