@@ -1341,7 +1341,7 @@ Phase 3a, five Seas Aflame scenarios (v1.179). Code in src/armada_seas.js (prefi
 - Wiki choices: `Nexus Psi` is now the planet page and the outbreak keeps its own page. Gail and Gayle Simmonds, and Rieker and Reiker City, are the same; both spellings link. The mercenary The Survivor is taken to be Slobodan Chovyek. Bursters are Stage 2B in this book, but the Warpath Sourcebook lists the two apart, so both pages stay.
 - Rules from Nexus Psi (zombie rules, elite lists, campaigns, exploration table) belong to the Deadzone Play AI work, not to these files.
 
-## Star Saga (v1.186 on)
+## Star Saga (v1.187 on)
 
 - Ian asked 23 Dec 2026: Star Saga section with the usual UI, rules, rosters from the book's pictures, lore and pictures in the Warpath Wiki, and a Play AI. Game id `ss`, hash `#starsaga`, wiki is the Warpath Wiki.
 - Files: `starsaga/rules.txt` (10 chapters; `# chapter`, `## section|page`, `!picture|caption`, `|table|`, `> ` notice, SKILLS/GEAR/NEXUS placeholders), `starsaga/units.json` (units, skills, gear, nexus cards), `ss_data.py` (loader, stops the build on a missing picture, drops wiki links to pages that do not exist), `ss_images.py <pdf>` (cuts every picture from the rulebook PDF, about 2 minutes), `ss_core.js` (dice faces, blocking), `ss_builder.js/.css`, `ss_dice.js`.
@@ -1352,3 +1352,14 @@ Phase 3a, five Seas Aflame scenarios (v1.179). Code in src/armada_seas.js (prefi
 - From Mantic's free Kickstarter alpha rules, marked where used: dice faces (1 blank, 2 small, 2 big, 1 critical) and the Corporation Marine's profile (5, 2, 2, 2, Health 2, cost 3).
 - Read from small card pictures, so could be off: Dr Koyner's Move 5, and which of the 4, 6 and 8 credit costs belongs to Adrenaline Shot, Diffraction Field and Night Visor. Short range is taken as 4 3/4 squares, from the ruler picture.
 - Skills are priced at the printed cost (a new team). The campaign prices (double or triple) are explained, not calculated.
+
+## The Walking Dead: All Out War (v1.186 on)
+
+- Sources, both uploaded by Ian on 23 Dec 2026: Quick Start Guide PDF and Blank Character Cards PDF. No rules version is printed in either, so `ver` is empty and `verNote` says so. No full rulebook yet.
+- Game id `aw`. Files: `src/aow/data.json` (characters, equipment, supply and event cards, die faces), `src/aow/rules.txt` (reader text, placeholders DICE CHARS EQ SUP EV), `src/aow_data.py`, `src/aw_builder.js/.css`, `src/aw_dice.js`. Pictures in `images/aow/` were cut out of the Quick Start Guide.
+- Die faces come from the guide's dice picture. Guesses: the last red face is `2!`, the sixth Panic face is a second `Terrified!`.
+- The points of the .22 Revolver are hidden in the guide, so it counts 0 and says so (`np`).
+- Keywords without rules text in the guide: Reliable, Dual Wield, Amputate. The Bandages card has a name but no readable text.
+- Own Survivors use the blank card's fields and are saved under `ewp_aw_own_v1`. The guide has no group building rules, so the points limit is only the player's choice.
+- To add characters or equipment: add a row to `chars` or `eq` in data.json and a cutout to `images/aow/`. Nothing else needs code.
+- Dice: kinds `awR awW awB awK awY` in play_core.js (`pcVgF`, `awPaintF`, `awFaceSvg`), floor theme `aw`. The roller is in `src/aw_dice.js`, state `awd`, saved under `ewp_aw_dice_v1`.
