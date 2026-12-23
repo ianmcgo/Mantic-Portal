@@ -1,0 +1,146 @@
+% add green-lady | 109-111
+### Karinna and Liliana
+
+Before the Sundering the Green Lady was the Celestian Karinna, one of the most private of her kind. She was deep in her sacred groves when the Fenulian Mirror broke, and the forest shielded her from being split. She knew the shield would not last, so she looked for a way to become more than she was.
+
+As she crossed the battlefields of the God War she took in peoples whose homes were burning: salamanders, hydras, pegasi and many more. Then Liliana's Wicked half stumbled into her glades, worn out and belonging to neither side. Her soul had not been cut cleanly and some good still clung to it. The Lady called on earth, air, fire and water and bound that suffering half into herself.
+
+### The battle of Madness
+
+Now able to leave her realm, she went looking for Liliana's Shining half and found her among islands where the Straits of Madness lie today, facing Ba'el and an army of demons. The Lady arrived with a fleet of elves and fey creatures. The sight of the Shining half in pain sent the Wicked half inside her into such a rage that Ba'el himself was driven off wounded. The dying Shining Liliana turned to light at the Lady's touch and was drawn in, and both halves were healed. Three beings have been one ever since.
+
+### Balance
+
+The Lady saw both the courage and the horror of the God War, while the Shining Ones and Wicked Ones saw only each other. That is why she works for balance instead of victory. She could crush everyone before her if she chose, and it is because she does not that so many peoples stay loyal to her.
+
+% add forces-of-nature | 109-119
+### A different kind of army
+
+Other armies march for land, coin or revenge. The Forces of Nature march to stop any one side from winning too much. Druids watch the world and send word to Galahir through birds, insects and beasts; the Lady judges, and an army is called. It is usually led by druids and built around the four elements, earth, air, water and fire, with a wild mix of creatures beside them.
+
+### Forest
+
+The woods of Pannithor are so old that some may have stood before the Celestians came. Sprites, dryads and will-o'-the-wisps live under the branches, and the trees themselves can be given bodies to fight in. Because those bodies sink back into the soil and grow again somewhere else in moments, a few guardians can protect a huge forest. Away from the trees they weaken, and they fear fire.
+
+### Sea
+
+Naiads from the Trident Realm are the most common sea warriors in the Lady's service, led by veteran centurions. They heal fast near any water, even an underground spring. Water elementals rise with them, though an angry sea is a danger to both sides.
+
+### Earth, fire and sky
+
+Centaurs scout ahead of the army and earth elementals walk behind it. Salamander veterans lead contingents of their own people, often to prove themselves before becoming battle captains at home, and they are the only ones who can stand close to summoned fire elementals for long. In the sky, sylphs carry the Lady's messages but avoid battle, so air elementals and pegasi do the fighting.
+
+### An orc in Galahir
+
+The book includes a short story about Krug, chief of the Bloody Tooth orcs, who takes his warriors and a troll into Galahir to cut wood. In the quiet his second-in-command is shot, a walking tree crushes the troll, and centaurs ride through and kill everyone else. Krug runs for daylight as the forest floor swallows the bodies behind him.
+
+% add druids | 111-113, 119
+### The first druid
+
+Nobody agrees who the first druid was. Some stories say a bold nobleman who wandered into the Lady's realm and was enchanted, some a foot soldier who was the last survivor of a God War battle, and some a scholar who came to study her and fell in love.
+
+### A druid's life
+
+A druid gives up family, friends and every earlier oath. In all the centuries since the first, not one is known to have betrayed the order. Almost all are human. The Lady thinks elves are too proud to serve a greater cause and dwarfs too stubborn, while people can walk the line between good and evil. Every druid has to be a spy, a general, a diplomat, a scholar and a mage at once.
+
+Their magic is gentle. An elven mage hits like a tidal wave; a druid works like a river, feeling the flow of power and nudging it. They study every element and try to master none, because pushing past your limits upsets the balance.
+
+They are so good at staying hidden that rulers whose every secret they know would greet them as strangers.
+
+% add galahir | 113
+Galahir grows and shrinks over the years, but the great forest at its centre never changes. It was once the heart of the elven world. Most elves left for cities of stone and glass; the Sylvan Kin stayed, and helped protect the Lady from the Sundering. In return she wove defences around the forest in the Time of Ice, and the glaciers that crushed Primovantor went around it.
+
+More peoples live here than anywhere else of its size, including naiads, sylphs and salamanders, whose ancestors took refuge here or who were sent to honour old debts. The realm is not only forest: it holds mountains, streams, lakes and dark caves too. Orcs, goblins, Abyssal Dwarfs looking for fuel, and human treasure hunters all try to get in. Few get out.
+
+% new person | Keris and Shaarlyot | Keris; Shaarlyot | 119
+Keris is a headstrong young druid initiate who carries the Solar Staff. Shaarlyot is a princess of the sylphs and a gifted shaper of the air. They fell in love against the wishes of both the sylphs and the druid order. Whatever their elders think, nobody doubts them as defenders of the Whychwell Forest against elves and undead.
+
+% new species | Centaurs | Centaurs; Centaur | 117
+Centaurs are nomads who travel the plains and slopes in herds of extended families, hunting and gathering. They are peaceful by nature but very protective of their land, and will run down anyone who provokes them. Their hunting weapons are made for the beasts of the Mammoth Steppe: heavy two-handed blades that can cut a man in half, and strong bows they shoot at the gallop. They scout for the druids and the Forces of Nature, and also fight in the Herd.
+
+% new species | Sylphs | Sylphs; Sylph | 113, 118-119
+Light-hearted people of the air who live in Galahir and carry the Green Lady's messages across the world. They stay out of battles if they can. Their best-known member is princess Shaarlyot, who fell in love with the druid Keris.
+
+% new species | Unicorns | Unicorns; Unicorn | 119
+The lords of all horses, with a single bladed horn and the power to heal terrible wounds at a glance. No unicorn has ever been tamed. A humble druid may be allowed to ride one, but as an equal and not as its master.
+
+% new species | Pegasi | Pegasi; Pegasus | 109, 118
+Gentle winged horses. A pegasus rarely fights unless it has been captured and forced to, but when the Green Lady's lands are threatened they circle above the battle and pick off lone enemies and war machines. Their kind joined her when their homes burned in the God War.
+
+% unit forces-of-nature | Avatar of the Green Lady | Avatar of the Green Lady | 119
+The Lady never really leaves her forest. When her realm is in great danger she makes an avatar instead, a ghostly maiden who drifts over the battlefield healing her people and striking down her enemies. It has only a small part of her power and does not last long.
+
+% unit forces-of-nature | Gladewalker Druids | Gladewalker; Gladewalkers; Gladewalker Druid | 119
+Gladewalkers are a mysterious and long-lived people who care for the great forests and calm the spirits of the trees. When their woods are cut down they join the army as druids, waking the forest guardians and turning the magic of the world on the enemy.
+
+% unit forces-of-nature | Forest Wardens | Forest Warden; Forest Wardens | 116
+Wardens are the oldest forest shamblers, some of them thousands of years old. Other shamblers return to the soil when a fight is over. Wardens cannot, because their anger is so deep it would poison the forest, so they stay awake as its front line and call the rest when they find a threat. In recent decades more and more shamblers have become wardens, which may mean nature is getting ready for something worse.
+
+% unit forces-of-nature+trident-realm | Naiad Ensnarers and Heartpiercers | Naiad Ensnarers; Ensnarers; Heartpiercers; Naiad Heartpiercers | 116-117
+Naiads turn the tools of fishermen against people. Ensnarers tangle weapons with barbed nets and stab with tridents. Heartpiercers carry harpoon launchers, and with decades of practice they hardly ever miss.
+
+% unit forces-of-nature+trident-realm | Naiad Wyrmriders | Wyrmriders; Naiad Wyrmriders; Wyrmrider | 116, 194
+Heavy cavalry on giant sea serpents. Out of the sea they ride currents of water magic, which last only a short while but usually long enough for one crushing charge.
+
+% unit forces-of-nature+trident-realm | Naiad Stalkers | Naiad Stalkers; Naiad Stalker | 116
+Loners who have sworn to avenge sisters killed by sailors and soldiers. They are not strictly part of the Neritican army and will join any battle that lets them hurt those they blame.
+
+% unit forces-of-nature+salamanders | Fire, Air and Water Elementals | Fire Elementals; Fire Elemental; Air Elementals; Water Elementals; Greater Fire Elemental | 117-118, 128
+Earth elementals are slow and almost peaceful, and seldom called just to fight. Water elementals are the anger of the waves. Air elementals are invisible until they gather into a storm, and scatter again when someone hits back. Fire elementals are fury in the shape of warriors, and as dangerous to friends as to enemies.
+
+Fire elementals are born beneath the Three Kings when swarms of ember sprites melt together and mage-priests bind them with Kthorlaq's spirit. If the need is great enough, several mage-priests together can call a greater fire elemental that towers over the battle.
+
+% unit forces-of-nature | Beast of Nature | Beast of Nature; Beasts of Nature | 119
+A patchwork monster with the worst parts of chimera, sphinx and manticore, called out when the Green Lady is truly angry. Only the druid elders know where these beasts came from. They are said to have been made in a rage by her Wicked side.
+
+% new faction | The Herd | !Herd; The Herd | 131-133
+The Herd are the beast-people of Pannithor: fauns, satyrs, minotaurs, centaurs, lycans, harpies and stranger things. They guard the outer edges of the Green Lady's realm.
+
+### Made from leftovers
+
+When Garkan forged the orcs, Dark Kyron helped him by tearing apart people and animals for material. Then he took the scraps and made creatures of his own for fun, half person and half beast, and threw them out into the world. Brave Kyron could not undo it, but he healed their hearts and opened their eyes to a better life. Some were too far gone, and his dark twin drove them into Oskan's armies. The rest fled to Galahir, where the Lady took pity on them. They call her Mother and Brave Kyron Father.
+
+### Hated by men
+
+Dark Kyron whispered to humans that the Herd were abominations, and people believed him. Even in the God War, riding to the rescue beside the Lady, the Herd were attacked by those they came to save. Dwarfs distrusted them too, and elves only put up with them. In the end the Lady asked them to stay behind and guard her borders. They saw the real reason and accepted it anyway, as a way to repay her.
+
+### The people
+
+Others think the Herd savage and superstitious. In truth they know exactly who made them, why, and who saved them, and it has left them content. They farm, hunt and watch the sky, where Brave Kyron forever chases his evil twin. If they were more aggressive, or less loyal, they might overrun the world.
+
+### At war
+
+Tribal warriors with light armour, spears and shields hold the line. Longhorns hit hard beside them, and guardians, lycans and minotaur chariots break the enemy. The forest itself often rises to help. The orcs, made in the same forges, hate the Herd most of all.
+
+% add beastmen | 131-133
+The beast-people of the Green Lady's borders call themselves the Herd. Their history and army are on the page for the Herd.
+
+% add kyron | 131-132
+Dark Kyron tore people and animals apart to feed Garkan's forges when the orcs were made, then made the beast-people from what was left over. Brave Kyron healed as many as he could. Few outside the Herd remember that he saved them, or that he may have saved the world by doing it.
+
+% unit the-herd | Tribal Warriors and Spears | Tribal Warriors; Tribal Spears | 133
+Fauns, satyrs and their kin with light armour, hand weapons and shields. They would sooner live in peace. Those less suited to the front line carry spears, which are enough to stop a charge and hit back.
+
+% unit the-herd | Longhorns | Longhorns; Longhorn | 133
+The biggest and most experienced of the Herd's foot soldiers. Druids bless their weapons and armour in old rituals before they lead the way into battle. The best of them become chieftains, and the slightly mad ones drive minotaur chariots.
+
+% unit the-herd | Spirit Walkers | Spirit Walkers; Spirit Walker; Tribal Spirit Walkers | 133
+Warriors who study with the druids and drink sacred potions until ancestors who died defending the land guide their hands. They no longer worry about their own lives and give them willingly.
+
+% unit the-herd | Tribal Trappers | Trappers; Tribal Trappers | 133
+Quiet hunters in light armour who stalk the enemy with bows and throwing weapons.
+
+% unit the-herd | Lycans and Lycan Alphas | Lycans; Lycan; Lycan Alphas; Lycan Alpha | 133
+Garkan once tried to melt man and wolf together. Some of the results were lost to darkness and are the werewolves that fight for the undead. Those Kyron saved are the lycans, who draw their life from nature and get up again from almost any wound. Alphas are fast, strong and cleverer than they look.
+
+% new person | Moonfang | Moonfang | 133
+Moonfang was a werewolf fighting for the undead who killed more than twenty tribal warriors before the Herd brought it down. Their druid freed it from its torment instead of killing it, and it now fights for the Herd.
+
+% unit the-herd | Guardian Brutes | Guardian Brutes; Guardian Brute | 133
+Guardians are lonely, territorial beastmen such as minotaurs and owlbears who each protect their own piece of land. When the danger is great enough they gather into blocks of shock troops with huge weapons, wooden shields, claws and beaks. They do not scare, and answer a setback by bellowing and charging again.
+
+% unit the-herd | Minotaur Chariots | Minotaur Chariots; Minotaur Chariot | 133
+Large war chariots pulled by snarling minotaurs and driven by longhorns. They turn faster than anyone expects.
+
+% unit the-herd | Tribal Chieftain and Shaman | Tribal Chieftain; Tribal Chieftains; Tribal Shaman | 133
+Chieftains rise from the longhorns and rule with the advice of their shamans, who are the tribe's druids and speak to both the Mother and the Father. Most chieftains fight on foot, close to the earth, though some ride a chariot to see the battle better.

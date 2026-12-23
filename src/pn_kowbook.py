@@ -82,9 +82,7 @@ def pages_main():
         kind, title = f[0], f[1]
         fac = None
         if cmd == 'unit':
-            fac, kind = f[0], 'unit'
-            if fac not in by:
-                raise SystemExit('no faction ' + fac)
+            fac, kind = f[0].split('+'), 'unit'
         s = slugify(title)
         if s in by:
             if by[s].get('kb'):
@@ -117,6 +115,9 @@ def pages_main():
         d['articles'].append(a)
         by[s] = a
         new += 1
+    lost = {x for a in d['articles'] for x in a.get('fac') or [] if x not in by}
+    if lost:
+        raise SystemExit('no army page: ' + ', '.join(sorted(lost)))
     json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(new, 'new', add, 'extended', len(d['articles']), 'articles')
     return pics, by

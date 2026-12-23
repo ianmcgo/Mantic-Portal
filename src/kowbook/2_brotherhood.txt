@@ -1,0 +1,56 @@
+% new faction | The Brotherhood | Brotherhood; The Brotherhood; Eternal Watch | 175-179
+The Brotherhood were an order of knights, and a whole people behind them, who guarded the edge of the Abyss for centuries. War and the drowning of the Abyss broke them, and today they survive in pieces.
+
+### A drowned kingdom
+
+They come from one of the many kingdoms lost under the Infant Sea; only ruins on the Forsaken Isles remain. Marching home from the war against Winter, they stopped to protect Valandor while he worked the magic that might hold back the flood. He filled the armour of many knights with water magic and taught their sorcerers to call sea beasts and elementals, then went on alone and was never seen again. The sea took their home anyway.
+
+### The Eternal Watch
+
+Those who were left settled north of Basilea in a fortress facing the Abyss, and swore to stop such evil from ever rising again. The whole nation lived ready for war, down to the poorest farmer. Knights met in an amphitheatre where each had an equal voice, and the central seat was kept empty for Valandor.
+
+When knights of the Order of Redemption died, their enchanted armour was placed in the hall. One day a knight who had been praying there felt he had to touch it. Blue light burst out, some of the magic passed into him, and he became the first new Redeemer. Others were called after him.
+
+### The end of the watch
+
+When the Abyss overflowed the Brotherhood met it first. The Green Lady's forces and then Basilea came to help, but castle after castle fell. Drowning the Abyss won the war and washed away what was left of their land.
+
+Basilea offered to rebuild it if the Brotherhood would become part of the Hegemony. The leaders could not agree. Some became the Order of the Brothermark under Basilea, and some gave their oaths to the Green Lady. Others, called Roamers, refused both and wander in small bands hunting evil, hoping to go home one day.
+
+% new group | Order of the Brothermark | Order of the Brothermark; Brothermark | 178
+The part of the Brotherhood that joined Basilea, and the name of the land it was given. A little over half its fighters are Basilean paladins and men-at-arms, and the command structure is Basilean too. Most former Brotherhood knights became paladins or sergeants. Villagers serve in turns, some months fighting and some farming, and the best train as paladin initiates.
+
+Honour matters more to these knights than life. Many have taken the Oath of the Gauntlet, wearing a red cross on the glove, and have sworn to defeat an enemy champion to avenge the dead.
+
+The Order of the Abyssal Hunt was left mostly alone, because nobody else is as good at killing the great monsters of Pannithor from horseback.
+
+% new group | Order of the Green Lady | Order of the Green Lady | 179
+The part of the Brotherhood that swore new oaths to protect the natural world. It is based in Galahir and fights beside the Forces of Nature all over the world. The Lady is said to have visited the leaders of each order in person, and nobody will say what she told them. The Roamers blame her for the split and will not speak her name.
+
+### Its orders
+
+- **Order of the Brotherhood:** most of the fighting men.
+- **Order of Redemption:** the greatest knights, wearing Armour of the Tides filled with water magic.
+- **Order of the Forsaken:** riders of winged beasts, who also watch over the ruins on the Forsaken Isles.
+- **Seers:** a few women born with a gift for water magic, who foresee where the Abyss will strike and work with the druids.
+
+% new person | Swain | Swain | 176-177
+A ranger of the Brotherhood whose deeds in the war against the Abyss were reported from so many places that it hardly seems possible for one man. He now carries messages and stories between the scattered orders and refugees, and hopes to see the Brotherhood whole again.
+
+% new place | Forsaken Isles | Forsaken Isles | 175, 177, 179
+Islands with crumbling ruins, all that is left above water of the Brotherhood's first kingdom. The Order of the Forsaken guards them.
+
+% add valandor-the-great | 175
+The Brotherhood stayed behind to shield Valandor while he prepared the magic against the flood. He left many of their suits of armour filled with water magic. They treat his last journey as a martyrdom and kept a seat empty for him in their council hall.
+
+% unit the-brotherhood | Knights of Redemption | Redeemers; Redemption Knights; Order of Redemption; Armour of the Tides; Armour of Tides | 175-176, 179
+The best and noblest knights of the Brotherhood, wearing armour Valandor filled with water magic. The armour chooses its wearer: a knight feels a need to touch an empty suit, and part of the magic passes into them. They took on the hardest enemies as penance for the flood.
+
+% unit the-brotherhood+basileans | Order of the Abyssal Hunt | Order of the Abyssal Hunt; Abyssal Hunt | 178
+Horsemen with greatswords and hammers who specialise in killing the world's worst monsters. Basilea lets them go wherever they think they are needed.
+
+% unit the-brotherhood | Order of the Forsaken | Order of the Forsaken | 179
+Knights who ride winged beasts, won over by patience or by force of will, and watch over the ruins of their old kingdom.
+
+% unit the-brotherhood | Exemplars and Villeins | Exemplar; Exemplars; Villein; Villeins | 176-179
+Exemplars lead each order, and their adjutants carry banners showing victories over the Abyss. Villeins are the common people, who all had to keep weapons and know how to use them. The best of them could become knights.

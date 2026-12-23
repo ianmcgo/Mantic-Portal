@@ -1,0 +1,48 @@
+% pic forest-wardens forces-of-nature | kb-deeproot | Deeproot, Forest Warden of Galahir | 2 | 97 | 0.13 0.395 0.845 0.873
+% pic gladewalker-druids druids forces-of-nature | kb-gladewalker | A forest spirit with a smoking staff | 2 | 98 | fig 1
+% pic green-lady forces-of-nature centaurs | kb-nature-battle | Forces of Nature in battle at the water's edge | 2 | 99 | 0 0.465 1 1
+% pic druids | kb-druid | Sketch of a druid | 2 | 101 | fig 1
+% pic salamander-primes-and-ceremonial-guard salamanders | kb-koratl | Koratl, Salamander Prime | 2 | 109 | 0.13 0.395 0.845 0.873
+% pic ghekkotah-warriors-and-clutch-wardens ghekkotah | kb-ghekkotah | A reptilian warrior with a hatchet | 2 | 114 | fig 1
+% pic ordeal-of-fire salamanders fire-air-and-water-elementals | kb-ordeal-of-fire | A salamander among fire and molten rock | 2 | 115 | 0.5 0.1 1 0.9
+% pic the-herd tribal-warriors-and-spears | kb-leafblade | Leafblade, Tribal Warrior | 2 | 119 | 0.13 0.395 0.845 0.873
+% pic tribal-chieftain-and-shaman | kb-herd-totem | Sketch of a Herd totem | 2 | 120 | fig 1
+% pic the-herd longhorns guardian-brutes beastmen | kb-herd-charge | The Herd charging | 2 | 121 | 0 0.478 1 1
+% pic foot-guard geneza kingdoms-of-men | kb-anthonious | Anthonious Virson, Foot Guard soldier of Geneza | 2 | 123 | 0.13 0.395 0.845 0.873
+% pic human-knights-and-mounted-sergeants kingdoms-of-men | kb-sergeant | A mounted sergeant | 2 | 124 | fig 1
+% pic kingdoms-of-men primovantor | kb-map-men | Map of the lands around the Infant Sea | 2 | 127 | 0 0.295 1 1
+% pic kingdoms-of-men northern-alliance | kb-north-battle | Northern warriors fight demons under the northern lights | 2 | 129 | 0 0.375 1 1
+% pic shield-wall-and-pole-arms-block humans | kb-swordsman | Sketch of a human warrior | 2 | 131 | fig 1
+% pic the-captain | kb-gunners | Sketch of men with muskets behind a barricade | 2 | 132 | fig 1
+% pic kingdoms-of-men valentica ardovikian-plain | kb-map-kingdoms | Map of the Kingdoms of Men | 2 | 133 | 
+% pic league-crossbowmen-and-musketeers league-of-rhordia | kb-merrick | Merrick Fletcher, crossbowman of the Hetronburg garrison | 2 | 134 | 0.13 0.395 0.845 0.873
+% pic league-crossbowmen-and-musketeers | kb-crossbowman | A crossbowman of the League | 2 | 136 | fig 1
+% pic poachers-and-feastmaster halfling-rifles | kb-halfling-rifle | Concept drawing of a hooded halfling with a rifle | 2 | 136 | fig 2
+% pic aralez honour-guard league-of-rhordia | kb-aralez-rider | A knight on a white aralez | 2 | 137 | fig 1
+% pic honour-guard | kb-aralez-sketch | Sketch of champions on aralez | 2 | 139 | fig 1
+% pic halflings | kb-pierson | Pierson Blythe, Tanmill lab engineer | 2 | 140 | 0.13 0.395 0.845 0.873
+% pic ej-grenadiers-and-aeronauts ej | kb-aeronaut | Sketch of a halfling balloon | 2 | 145 | fig 1
+% pic the-shires halflings | kb-map-shires | Map of the Shires | 2 | 146 | 
+% pic saucerers-and-greedyguts mama-beata | kb-halfling-feast | Sketch of a halfling feast | 2 | 147 | fig 1
+% pic juggers aralez halflings | kb-jugger | A halfling jugger on an armoured aralez | 2 | 148 | fig 1
+% pic halfling-rifles | kb-rifle | Sketch of a halfling rifle | 2 | 149 | fig 1
+% pic paddy-bobart ej-grenadiers-and-aeronauts | kb-halfling-pilot | Sketch of a halfling at the controls of a flying machine | 2 | 149 | fig 2
+% pic the-shires halflings | kb-shires | A road through the Shires with balloons overhead | 1 | 1 | 
+% pic the-shires | kb-shires-fight | Sketch of halflings behind a shield wall | 1 | 2 | fig 1
+% pic wild-runners | kb-wild-runner | Sketch of a halfling rider | 1 | 3 | fig 1
+% pic eowolf the-shires league-of-rhordia | kb-map-rhordia | Map of the League of Rhordia and the Shires | 1 | 4 | 
+% pic stalwarts | kb-stalwart | A halfling stalwart in full armour | 1 | 5 | fig 1
+% pic forest-trolls | kb-forest-troll | A forest troll with a club | 1 | 7 | fig 1
+% pic halflings aeron-cadwallader war-of-the-shires | kb-halfling-army | A halfling warband in the forest | 1 | 8 | 
+% pic the-brotherhood | kb-verance | Sir Verance, Knight of the Order of the Brotherhood | 1 | 9 | 0.13 0.395 0.845 0.873
+% pic swain the-brotherhood | kb-brother-ranger | A ranger of the Brotherhood, probably Swain | 1 | 10 | fig 1
+% pic order-of-the-green-lady the-brotherhood | kb-brother-knight | A knight with a green and white shield | 1 | 11 | fig 1
+% pic order-of-the-abyssal-hunt order-of-the-brothermark | kb-brother-charge | Sketch of knights charging | 1 | 12 | fig 1
+% pic order-of-the-green-lady | kb-lady-knight | Sketch of a knight of the Green Lady | 1 | 14 | fig 1
+% pic shooters-and-boomers ogres | kb-kagarak | Kagarak, Ogre Boomer of Grokagamok's company | 1 | 15 | 0.13 0.395 0.845 0.873
+% pic ogre-warriors ogres | kb-ogre | An ogre mercenary with a great axe | 1 | 16 | fig 1
+% pic ogres | kb-the-thing | Ogres gather at the Thing | 1 | 17 | 0 0.5 1 1
+% pic ogre-warriors ogres | kb-ogre-battle | Ogres in battle | 1 | 21 | 0.05 0.09 0.94 0.95
+% pic ogre-warlord-and-sergeants | kb-ogre-sergeant | An ogre charioteer with a banner | 1 | 24 | 0.555 0.085 0.93 0.845
+% pic grokagamok | kb-ogre-sketch | Sketch of an armoured ogre at rest | 1 | 25 | fig 1
+% pic shooters-and-boomers grokagamok | kb-ogre-boomers | Ogres with handcannon in the thick of the fight | 1 | 26 | 

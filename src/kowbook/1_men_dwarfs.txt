@@ -234,5 +234,5 @@ Dwarfs, mostly young, who love the open sky. Older dwarfs mistrust them, not lea
 % unit dwarfs | Flame Priests | Flame Priests | 64
 Dwarfs who take their worship of Fulgria further than most and carry weapons that release her cleansing fire. Fire has tempted many dwarfs to ruin, so theirs is a dangerous calling.
 
-% unit dwarfs | Earth Elementals | Earth Elementals; Earth Elemental; Greater Earth Elemental | 28, 51, 65
+% unit dwarfs+forces-of-nature | Earth Elementals | Earth Elementals; Earth Elemental; Greater Earth Elemental | 28, 51, 65
 Living rock woken by Stone Priests or druids: half-aware giants of earth that smash whatever they are pointed at. A Greater Earth Elemental can turn a battle in seconds, but calling one may kill the summoner.

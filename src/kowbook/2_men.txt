@@ -1,0 +1,152 @@
+% add humans | 135-136, 140, 142
+### No two alike
+
+Dwarfs are dwarfs, and "elvish" means the same thing to everyone, but nobody can sum up humans. They were made in a hurry by a god whose real love was elsewhere, and they have wondered about their own worth ever since. Short lives and a fear of death drive them to great work and great wickedness. They live in every climate and every kind of society, and are the most numerous of the Noble Peoples by a long way.
+
+### Other peoples
+
+Humans will befriend or fight anyone. Valentica holds two great elven cities, and dwarf families descended from refugees live in human towns everywhere. Northern tribes sometimes fight beside orcs or Abyssal Dwarfs, by choice or as slaves. Most often, though, men fight other men.
+
+% add kingdoms-of-men | 135-143
+### The Successor Kingdoms
+
+As many as a hundred small states grew out of Primovantor's ruins, from single cities to large dukedoms and the true kingdom of Valentica. They trade, sail, and are forever at war with one another. Most were close to barbarism for centuries, but art and science are now coming back. Among them are the mountain duchy of Sathoi, known for its mercenaries, and the sea-built city of Geneza.
+
+Primovantor itself is one of them, a shadow of what it was: villages lost among ruined boulevards, with bandits and ghosts in the hills. Basilea has at times ruled nearly the whole peninsula, mostly with bribes, and pays mercenaries when bribes fail.
+
+### The Young Kingdoms
+
+North of the Dragon's Teeth, on the Ardovikian Plain, hundreds of little realms have risen and fallen in the twelve centuries since the ice melted. Tyrants, idealists, zealots and penniless knights have all tried to found a country here. Letharac and the cities around Eowolf are among the most promising. Orcs and goblins finish off many of the others. It is hard to be a king here, but anyone can become one.
+
+### The northern tribes
+
+Horse tribes, mountain hunters and coastal raiders live as far north as the Frozen Sea. Their largest settlements are small fortified towns, because staying in one place wastes what little there is. That may be why so many have been drawn to Chill, Talannar's impossible city in the ice.
+
+### Men at war
+
+Successor armies like engineers, wizards and blocks of polearms. Their cannon are common but not as good as dwarf-made ones, and catapults, rockets and scorpions are copied from everywhere. Knights make the charge, sergeants chase down the beaten, and scouts look ahead. Human generals are rarely the best fighters on the field, but they are the best at leading, and they leave the duelling to their champions. Mammoths and giants also march with them, the giants for the promise of a feast.
+
+% new place | Valentica | Valentica; Valentican; Valenticans | 136-137
+Valentica is probably the greatest of the Successor Kingdoms. Its capital stands on Lake Harrowmere, at the source of the River Valen, which runs south to the sea at Amphotia. The docks are always busy, and the city has quarters for elves, salamanders and even goblins, the last in the shadow of the south wall. Two great elven cities lie inside the kingdom.
+
+### Under Lord Darvled
+
+Since the sudden rise of Lord Darvled, laws, taxes and arrests have fallen harder and harder on anyone who is not human, and many no longer feel welcome. The army keeps growing and smaller neighbours are worried. Far to the north, beyond his own borders, Darvled is building a wall west of the Dragon's Teeth. After ten years it is grand in some places and a row of sharpened stakes in others. He says it is there to keep orcs out. Some whisper that it is there to keep his own people in.
+
+% new person | Lord Darvled | Darvled; Lord Darvled | 137, 149, 163, 166
+Darvled is the ruler of Valentica. He can be charming or ruthless, and his temper is feared. Nobody is sure how he came to power, and small groups of rebels have begun to work against him.
+
+His spies set the League of Rhordia and the halfling Shires against each other, so that a mercenary army of his could conquer the League while it was weak. It nearly worked. Eowolf was under siege before the halflings learned the truth and came to break it.
+
+% add geneza | 137
+A city state of sea traders and a great rival of both Valentica and the Sea Kindred. When the flood came its people could not escape, so they built upward. The city now stands on top of its own drowned ruins and sits on the waves like a ship made of stone.
+
+% new place | Sathoi | Sathoi | 137, 139
+A mountain duchy among the Successor Kingdoms, known for skilled mercenary companies. They are often hired to guard caravans on the Copper Road.
+
+% new place | Euhedral Library | Euhedral Library; Euhendral Library; Euhedral | 137, 151, 156
+A huge library with shining spires in the Valley of the Sun, among the Successor Kingdoms. Scholars from all the Noble Peoples, as well as ogres, salamanders and now and then a thuul, spend years in its endless corridors. Professors and students travel there with the merchant caravans.
+
+% new place | Ardovikian Plain | Ardovikian Plain; Ardovikian Plains; Ardovikia; Plains of Ardovikia | 139, 147
+A huge stretch of forests, hills and slow rivers between the Dragon's Teeth Mountains and the Mammoth Steppe. Two gods fell here in the God War, and small earthquakes are said to be their fight going on below. Ice covered the plain in Winter's day. Now it is home to the Young Kingdoms, the League of Rhordia and the halfling Shires, and is full of ruined castles whose builders nobody remembers.
+
+% new place | Letharac | Letharac | 139
+A busy city state west of Galahir and the gateway to the Ardovikian Plain. The Copper Road from here to Basilea is named after the ore mined in the Dragon's Teeth and smelted by free dwarfs.
+
+% add ophidia | 136, 141
+### An old and patient land
+
+Ophidia is the oldest human realm. It grew out of the pride and fall of the Ahmunite people, and rivalled Primovantor for ages. Its people work a thin green strip along the River Ophid while the God-Kings watch from their citadels and steer other nations through spies.
+
+Necromancy, unbound abyssals, vampires and ghouls all came out of Ophidia's search for a way to beat death. Its nobles are sorcerers and demon-binders. The Cult of the Magi bargains with djinn for wealth and near-endless life, and only a rare pact with the elves of the Southern Kindreds keeps them from damnation. Elven scholars worry that the God-Kings are forgetting what happened to their ancestors.
+
+### Its armies
+
+The Ophidians field desert horsemen, tribal warriors from the green south, light troops and heavy city infantry, along with enslaved desert spirits and the walking dead.
+
+% new person | The Captain | Alvaro Raposa | 143
+Alvaro Raposa, known everywhere as the Captain, is the most experienced mercenary leader alive. Bandits killed his parents and burned their small vineyard near Dol Gragos when he was a boy. He made his way to the city, joined the guard and then the army, and hunted bandits in the mountain passes until his name was made. Then he formed a warband of his own. He can read a battle like nobody else, and he is worth his very high price.
+
+% unit kingdoms-of-men+league-of-rhordia | Shield Wall and Pole-Arms Block | Shield Wall; Pole-Arms Block; Polearms Block | 142
+The core of most human armies: men with chain mail or leather, locked shields and swords or axes, beside blocks of spears and polearms that have not changed in thousands of years.
+
+% unit kingdoms-of-men+league-of-rhordia | Foot Guard | Foot Guard; House Guard | 142, 150
+Hand-picked warriors with the best armour their lord can buy.
+
+% unit kingdoms-of-men+league-of-rhordia | Militia Mob | Militia Mob; Militia | 142
+Townsmen called up in an emergency. They do not last long in open battle, but they make an army look bigger, and can hold things up while the real soldiers get away.
+
+% unit kingdoms-of-men | Human Knights and Mounted Sergeants | Mounted Sergeants; Mounted Scouts; Human Knights | 142
+Armoured knights are the hammer of a human army, whether household guards, zealous templars or nobles trying to win back their name. Sergeants ride lighter on the flanks and run down the fleeing. Scouts are the army's eyes.
+
+% unit kingdoms-of-men | Human War Chariots | Human Chariots; Human War Chariots | 142
+Only the finest warriors earn a place in a chariot, after long training with the horses and in fighting from a jolting platform.
+
+% unit kingdoms-of-men+ogres+orcs+goblins | Giants | !Giants; Giant; Giants | 143, 183, 188
+Giants fight for humans, ogres, orcs and anyone else who can feed them. They care nothing for coin and eat whatever they are given, including the dead. The cleverer ones hire themselves out: the Goliaths of Keretia, and the one-eyed Swamp Lords of Khopacati. Their employers like to pay them off quickly, before they get hungry again.
+
+% unit kingdoms-of-men | Human Wizard | Human Wizard; Human Wizards; Battle Wizard | 143
+Humans do not have centuries to study magic as elves do, so they hurry, and take risks. Most of the world's necromancers are human for that reason. A wizard who is both skilled and trustworthy is rare and very welcome in any army.
+
+% add duel-of-eoswain-and-zbortan | 147
+The people of the League of Rhordia still tell this story as a warning against going to extremes, even for a good cause.
+
+% add league-of-rhordia | 147-151
+### Heirs of the Republic
+
+Rhordia, like Basilea, says it is the true heir of Primovantor. Basilea leans on the Shining Ones; the League trusts in science, reason and gunpowder. It honours the Celestians as they were before the Sundering and bows to neither the Shining nor the Wicked halves. Its founding story is the fall of Eoswain and Zbortan, taught as proof that any extreme is dangerous.
+
+### How the League began
+
+In the Reaping Time five cities of the Ardovikian Plain were at war with one another when the orcs came. Two cities fell. The chaplain Alobart Rhor bullied the other dukes into an alliance, and after years of fighting they beat the orcs at Halman's Farm. Rhor was mortally wounded but lived to hear that the alliance would be permanent. It was named after him.
+
+### Ruin and return
+
+Winter's ice crushed three of the cities, and snow trolls tricked into her service smashed the towns. Only the promise of mutual help kept the League alive. Two civil wars came later. In the last two hundred years it has grown rich again, and draws scholars and craftsmen from far away.
+
+### How it is ruled
+
+Each city state has a duke with a seat on the Council, whose chair changes every eight years. In Eowolf, Targun Spire and Hetronburg the title is inherited. In Torffs Valem priests and barons choose the duke, and in Berlonviche the barons vote in secret. The Church of the Children also has a seat. Barons run the countryside.
+
+### The halflings
+
+The Shires sheltered refugees from the League in years of famine and plague, and were later offered a place in it. They debated for almost three years before saying yes. They fed the League and built many of its best machines until strange new advisors and admiration for Lord Darvled turned the Council against them. What followed is told on the page for the War of the Shires.
+
+### The army
+
+The League keeps a well-trained standing army and spends more on it than its neighbours do. Its guns, cannon and volley guns owe a lot to halfling engineers. Eowolf's College of Warcraft trains officers and inventors.
+
+% new place | Eowolf | Eowolf; Eowulf | 139, 147-151, 162-166
+The leading city of the League of Rhordia, in the middle of the Ardovikian Plain. It is home to the College of Warcraft, where many famous halfling engineers studied, and by tradition its duke's guards ride white horses. A canal links it to the Shires. Lord Darvled's mercenaries besieged it, and a halfling army saved it.
+
+% new group | Church of the Children | Church of the Children; Children of the Fall | 147-148, 151
+The church of the League of Rhordia, also known as the Children of the Fall. It teaches that any extreme corrupts, even a good one, and prays to the Celestians as they were before the Fenulian Mirror broke. Unlike Basilea's faith it welcomes debate and science. Its chaplain sits on the League's Council, and in bad times its battle shrines go to war.
+
+% new person | Alobart Rhor | Alobart Rhor | 147
+The chaplain of Eowolf who forced the quarrelling dukes to unite against the orcs, and led them for years until victory at Halman's Farm. He died of his wounds soon after learning that the alliance would last. The League of Rhordia and the Council of Rhor carry his name.
+
+% new species | Aralez | Aralez | 150-151, 156, 170
+Large, noble dog-like beasts of the Ardovikian Plain, sometimes mistaken for chimeras. They can heal small wounds by touch. Lost travellers tell of an aralez visiting them in a dream and waking up rested and healed.
+
+### The Binding
+
+A champion of the League who wants an aralez must hunt and live with it for seven days. If they bond, it carries its rider until one of them dies. An aralez that loses its partner goes home to the plains and never bonds again. Some are born with wings and lead their packs. Bonding with one of those is far harder, and is a great honour.
+
+### The small breed
+
+The halflings of the Shires have bred a miniature aralez, about as big as a pony, for their cavalry. It has kept some of the healing gift, which protects its rider.
+
+% unit league-of-rhordia | Honour Guard | Honour Guard; Honour Guards | 150-151
+Champions, barons and dukes who have gone through the Binding and ride aralez into battle.
+
+% unit league-of-rhordia | Household Knights | Household Knights; Household Knight | 150
+The League's heavy cavalry, on strong horses trained never to panic. Each household has its own colours. In Eowolf the duke's guard may ride white, like the church's warrior monks, but the barons' knights must ride black roans or dapple greys.
+
+% unit league-of-rhordia | Battle Shrine | Battle Shrine; Battle Shrines | 151
+A rolling shrine from the Church of the Children, with holy banners on top and experimental weapons from the College of Warcraft built in.
+
+% unit league-of-rhordia | League Crossbowmen and Musketeers | League Crossbowmen; Hetronburg | 150
+Gunpowder is expensive and not always reliable, so the crossbow is still common. Halfling improvements have made muskets safer and more popular.
+
+% unit league-of-rhordia | Targun Spire Mammoths | Targun Spire | 150
+Targun Spire, the smallest city of the League, keeps mammoths caught on expeditions to the northern steppe. They are difficult to keep, and are lent to the army in return for political favours.

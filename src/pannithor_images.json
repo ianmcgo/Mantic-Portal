@@ -192,6 +192,16 @@
    "images/pannithor/salamanders-sa.webp",
    "Fan-sailed ships under a smoking volcano (line art)",
    "Armada: Seas Aflame (Mantic Games), pp. 56-57"
+  ],
+  [
+   "images/pannithor/kb-koratl.webp",
+   "Koratl, Salamander Prime",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 120"
+  ],
+  [
+   "images/pannithor/kb-ordeal-of-fire.webp",
+   "A salamander among fire and molten rock",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 126"
   ]
  ],
  "northern-alliance": [
@@ -219,6 +229,11 @@
    "images/pannithor/kb-siege-of-chill.webp",
    "The Alliance defends an icy fortress against the Abyssal Dwarfs",
    "Kings of War: The World of Pannithor (Mantic Games), pp. 102-103"
+  ],
+  [
+   "images/pannithor/kb-north-battle.webp",
+   "Northern warriors fight demons under the northern lights",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 140"
   ]
  ],
  "busse": [
@@ -549,6 +564,11 @@
    "images/pannithor/humans.webp",
    "Basilean Men-at-Arms",
    "Mantic Games website (manticgames.com), picture KoW-Basilean-Men-at-Arms-2019-colour-shot_WEB.png"
+  ],
+  [
+   "images/pannithor/kb-swordsman.webp",
+   "Sketch of a human warrior",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 142"
   ]
  ],
  "elohi": [
@@ -573,6 +593,26 @@
    "images/pannithor/ogres.webp",
    "Ogre warrior",
    "Mantic Games website (manticgames.com), picture ogre-for-matt-788x1024.png"
+  ],
+  [
+   "images/pannithor/kb-kagarak.webp",
+   "Kagarak, Ogre Boomer of Grokagamok's company",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 180"
+  ],
+  [
+   "images/pannithor/kb-ogre.webp",
+   "An ogre mercenary with a great axe",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 181"
+  ],
+  [
+   "images/pannithor/kb-the-thing.webp",
+   "Ogres gather at the Thing",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 182"
+  ],
+  [
+   "images/pannithor/kb-ogre-battle.webp",
+   "Ogres in battle",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 186"
   ]
  ],
  "halflings": [
@@ -580,6 +620,31 @@
    "images/pannithor/halflings.webp",
    "Halfling army",
    "Mantic Games website (manticgames.com), picture KoW-Halfling-Army-2021-colour-shot_WEB.jpg"
+  ],
+  [
+   "images/pannithor/kb-pierson.webp",
+   "Pierson Blythe, Tanmill lab engineer",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 152"
+  ],
+  [
+   "images/pannithor/kb-map-shires.webp",
+   "Map of the Shires",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 158-159"
+  ],
+  [
+   "images/pannithor/kb-jugger.webp",
+   "A halfling jugger on an armoured aralez",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 161"
+  ],
+  [
+   "images/pannithor/kb-shires.webp",
+   "A road through the Shires with balloons overhead",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 164-165"
+  ],
+  [
+   "images/pannithor/kb-halfling-army.webp",
+   "A halfling warband in the forest",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 173"
   ]
  ],
  "goblins": [
@@ -689,6 +754,16 @@
    "images/pannithor/druids.webp",
    "Gladewalker Druid",
    "Mantic Games website (manticgames.com), picture nature-gladewalker-druid-2026-isolated.webp"
+  ],
+  [
+   "images/pannithor/kb-gladewalker.webp",
+   "A forest spirit with a smoking staff",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 109"
+  ],
+  [
+   "images/pannithor/kb-druid.webp",
+   "Sketch of a druid",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 112"
   ]
  ],
  "immortal-guard": [
@@ -1616,6 +1691,11 @@
    "images/pannithor/kb-age-of-conflict.webp",
    "Spirits of nature rise against a burning land",
    "Kings of War: The World of Pannithor (Mantic Games), p. 24"
+  ],
+  [
+   "images/pannithor/kb-nature-battle.webp",
+   "Forces of Nature in battle at the water's edge",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 110"
   ]
  ],
  "magic-in-pannithor": [
@@ -1960,6 +2040,485 @@
    "images/pannithor/kb-frostfang.webp",
    "A clansman riding a Frostfang",
    "Kings of War: The World of Pannithor (Mantic Games), p. 105"
+  ]
+ ],
+ "forest-wardens": [
+  [
+   "images/pannithor/kb-deeproot.webp",
+   "Deeproot, Forest Warden of Galahir",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 108"
+  ]
+ ],
+ "forces-of-nature": [
+  [
+   "images/pannithor/kb-deeproot.webp",
+   "Deeproot, Forest Warden of Galahir",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 108"
+  ],
+  [
+   "images/pannithor/kb-gladewalker.webp",
+   "A forest spirit with a smoking staff",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 109"
+  ],
+  [
+   "images/pannithor/kb-nature-battle.webp",
+   "Forces of Nature in battle at the water's edge",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 110"
+  ]
+ ],
+ "gladewalker-druids": [
+  [
+   "images/pannithor/kb-gladewalker.webp",
+   "A forest spirit with a smoking staff",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 109"
+  ]
+ ],
+ "centaurs": [
+  [
+   "images/pannithor/kb-nature-battle.webp",
+   "Forces of Nature in battle at the water's edge",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 110"
+  ]
+ ],
+ "salamander-primes-and-ceremonial-guard": [
+  [
+   "images/pannithor/kb-koratl.webp",
+   "Koratl, Salamander Prime",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 120"
+  ]
+ ],
+ "ghekkotah-warriors-and-clutch-wardens": [
+  [
+   "images/pannithor/kb-ghekkotah.webp",
+   "A reptilian warrior with a hatchet",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 125"
+  ]
+ ],
+ "ghekkotah": [
+  [
+   "images/pannithor/kb-ghekkotah.webp",
+   "A reptilian warrior with a hatchet",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 125"
+  ]
+ ],
+ "ordeal-of-fire": [
+  [
+   "images/pannithor/kb-ordeal-of-fire.webp",
+   "A salamander among fire and molten rock",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 126"
+  ]
+ ],
+ "fire-air-and-water-elementals": [
+  [
+   "images/pannithor/kb-ordeal-of-fire.webp",
+   "A salamander among fire and molten rock",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 126"
+  ]
+ ],
+ "the-herd": [
+  [
+   "images/pannithor/kb-leafblade.webp",
+   "Leafblade, Tribal Warrior",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 130"
+  ],
+  [
+   "images/pannithor/kb-herd-charge.webp",
+   "The Herd charging",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 132"
+  ]
+ ],
+ "tribal-warriors-and-spears": [
+  [
+   "images/pannithor/kb-leafblade.webp",
+   "Leafblade, Tribal Warrior",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 130"
+  ]
+ ],
+ "tribal-chieftain-and-shaman": [
+  [
+   "images/pannithor/kb-herd-totem.webp",
+   "Sketch of a Herd totem",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 131"
+  ]
+ ],
+ "longhorns": [
+  [
+   "images/pannithor/kb-herd-charge.webp",
+   "The Herd charging",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 132"
+  ]
+ ],
+ "guardian-brutes": [
+  [
+   "images/pannithor/kb-herd-charge.webp",
+   "The Herd charging",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 132"
+  ]
+ ],
+ "beastmen": [
+  [
+   "images/pannithor/kb-herd-charge.webp",
+   "The Herd charging",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 132"
+  ]
+ ],
+ "foot-guard": [
+  [
+   "images/pannithor/kb-anthonious.webp",
+   "Anthonious Virson, Foot Guard soldier of Geneza",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 134"
+  ]
+ ],
+ "geneza": [
+  [
+   "images/pannithor/kb-anthonious.webp",
+   "Anthonious Virson, Foot Guard soldier of Geneza",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 134"
+  ]
+ ],
+ "kingdoms-of-men": [
+  [
+   "images/pannithor/kb-anthonious.webp",
+   "Anthonious Virson, Foot Guard soldier of Geneza",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 134"
+  ],
+  [
+   "images/pannithor/kb-sergeant.webp",
+   "A mounted sergeant",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 135"
+  ],
+  [
+   "images/pannithor/kb-map-men.webp",
+   "Map of the lands around the Infant Sea",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 138"
+  ],
+  [
+   "images/pannithor/kb-north-battle.webp",
+   "Northern warriors fight demons under the northern lights",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 140"
+  ],
+  [
+   "images/pannithor/kb-map-kingdoms.webp",
+   "Map of the Kingdoms of Men",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 144-145"
+  ]
+ ],
+ "human-knights-and-mounted-sergeants": [
+  [
+   "images/pannithor/kb-sergeant.webp",
+   "A mounted sergeant",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 135"
+  ]
+ ],
+ "primovantor": [
+  [
+   "images/pannithor/kb-map-men.webp",
+   "Map of the lands around the Infant Sea",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 138"
+  ]
+ ],
+ "shield-wall-and-pole-arms-block": [
+  [
+   "images/pannithor/kb-swordsman.webp",
+   "Sketch of a human warrior",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 142"
+  ]
+ ],
+ "the-captain": [
+  [
+   "images/pannithor/kb-gunners.webp",
+   "Sketch of men with muskets behind a barricade",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 143"
+  ]
+ ],
+ "valentica": [
+  [
+   "images/pannithor/kb-map-kingdoms.webp",
+   "Map of the Kingdoms of Men",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 144-145"
+  ]
+ ],
+ "ardovikian-plain": [
+  [
+   "images/pannithor/kb-map-kingdoms.webp",
+   "Map of the Kingdoms of Men",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 144-145"
+  ]
+ ],
+ "league-crossbowmen-and-musketeers": [
+  [
+   "images/pannithor/kb-merrick.webp",
+   "Merrick Fletcher, crossbowman of the Hetronburg garrison",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 146"
+  ],
+  [
+   "images/pannithor/kb-crossbowman.webp",
+   "A crossbowman of the League",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 148"
+  ]
+ ],
+ "league-of-rhordia": [
+  [
+   "images/pannithor/kb-merrick.webp",
+   "Merrick Fletcher, crossbowman of the Hetronburg garrison",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 146"
+  ],
+  [
+   "images/pannithor/kb-aralez-rider.webp",
+   "A knight on a white aralez",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 149"
+  ],
+  [
+   "images/pannithor/kb-map-rhordia.webp",
+   "Map of the League of Rhordia and the Shires",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 168-169"
+  ]
+ ],
+ "poachers-and-feastmaster": [
+  [
+   "images/pannithor/kb-halfling-rifle.webp",
+   "Concept drawing of a hooded halfling with a rifle",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 148"
+  ]
+ ],
+ "halfling-rifles": [
+  [
+   "images/pannithor/kb-halfling-rifle.webp",
+   "Concept drawing of a hooded halfling with a rifle",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 148"
+  ],
+  [
+   "images/pannithor/kb-rifle.webp",
+   "Sketch of a halfling rifle",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 162"
+  ]
+ ],
+ "aralez": [
+  [
+   "images/pannithor/kb-aralez-rider.webp",
+   "A knight on a white aralez",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 149"
+  ],
+  [
+   "images/pannithor/kb-jugger.webp",
+   "A halfling jugger on an armoured aralez",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 161"
+  ]
+ ],
+ "honour-guard": [
+  [
+   "images/pannithor/kb-aralez-rider.webp",
+   "A knight on a white aralez",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 149"
+  ],
+  [
+   "images/pannithor/kb-aralez-sketch.webp",
+   "Sketch of champions on aralez",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 151"
+  ]
+ ],
+ "ej-grenadiers-and-aeronauts": [
+  [
+   "images/pannithor/kb-aeronaut.webp",
+   "Sketch of a halfling balloon",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 157"
+  ],
+  [
+   "images/pannithor/kb-halfling-pilot.webp",
+   "Sketch of a halfling at the controls of a flying machine",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 162"
+  ]
+ ],
+ "ej": [
+  [
+   "images/pannithor/kb-aeronaut.webp",
+   "Sketch of a halfling balloon",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 157"
+  ]
+ ],
+ "the-shires": [
+  [
+   "images/pannithor/kb-map-shires.webp",
+   "Map of the Shires",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 158-159"
+  ],
+  [
+   "images/pannithor/kb-shires.webp",
+   "A road through the Shires with balloons overhead",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 164-165"
+  ],
+  [
+   "images/pannithor/kb-shires-fight.webp",
+   "Sketch of halflings behind a shield wall",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 166"
+  ],
+  [
+   "images/pannithor/kb-map-rhordia.webp",
+   "Map of the League of Rhordia and the Shires",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 168-169"
+  ]
+ ],
+ "saucerers-and-greedyguts": [
+  [
+   "images/pannithor/kb-halfling-feast.webp",
+   "Sketch of a halfling feast",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 160"
+  ]
+ ],
+ "mama-beata": [
+  [
+   "images/pannithor/kb-halfling-feast.webp",
+   "Sketch of a halfling feast",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 160"
+  ]
+ ],
+ "juggers": [
+  [
+   "images/pannithor/kb-jugger.webp",
+   "A halfling jugger on an armoured aralez",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 161"
+  ]
+ ],
+ "paddy-bobart": [
+  [
+   "images/pannithor/kb-halfling-pilot.webp",
+   "Sketch of a halfling at the controls of a flying machine",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 162"
+  ]
+ ],
+ "wild-runners": [
+  [
+   "images/pannithor/kb-wild-runner.webp",
+   "Sketch of a halfling rider",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 167"
+  ]
+ ],
+ "eowolf": [
+  [
+   "images/pannithor/kb-map-rhordia.webp",
+   "Map of the League of Rhordia and the Shires",
+   "Kings of War: The World of Pannithor (Mantic Games), pp. 168-169"
+  ]
+ ],
+ "stalwarts": [
+  [
+   "images/pannithor/kb-stalwart.webp",
+   "A halfling stalwart in full armour",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 170"
+  ]
+ ],
+ "forest-trolls": [
+  [
+   "images/pannithor/kb-forest-troll.webp",
+   "A forest troll with a club",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 172"
+  ]
+ ],
+ "aeron-cadwallader": [
+  [
+   "images/pannithor/kb-halfling-army.webp",
+   "A halfling warband in the forest",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 173"
+  ]
+ ],
+ "war-of-the-shires": [
+  [
+   "images/pannithor/kb-halfling-army.webp",
+   "A halfling warband in the forest",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 173"
+  ]
+ ],
+ "the-brotherhood": [
+  [
+   "images/pannithor/kb-verance.webp",
+   "Sir Verance, Knight of the Order of the Brotherhood",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 174"
+  ],
+  [
+   "images/pannithor/kb-brother-ranger.webp",
+   "A ranger of the Brotherhood, probably Swain",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 175"
+  ],
+  [
+   "images/pannithor/kb-brother-knight.webp",
+   "A knight with a green and white shield",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 176"
+  ]
+ ],
+ "swain": [
+  [
+   "images/pannithor/kb-brother-ranger.webp",
+   "A ranger of the Brotherhood, probably Swain",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 175"
+  ]
+ ],
+ "order-of-the-green-lady": [
+  [
+   "images/pannithor/kb-brother-knight.webp",
+   "A knight with a green and white shield",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 176"
+  ],
+  [
+   "images/pannithor/kb-lady-knight.webp",
+   "Sketch of a knight of the Green Lady",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 179"
+  ]
+ ],
+ "order-of-the-abyssal-hunt": [
+  [
+   "images/pannithor/kb-brother-charge.webp",
+   "Sketch of knights charging",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 177"
+  ]
+ ],
+ "order-of-the-brothermark": [
+  [
+   "images/pannithor/kb-brother-charge.webp",
+   "Sketch of knights charging",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 177"
+  ]
+ ],
+ "shooters-and-boomers": [
+  [
+   "images/pannithor/kb-kagarak.webp",
+   "Kagarak, Ogre Boomer of Grokagamok's company",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 180"
+  ],
+  [
+   "images/pannithor/kb-ogre-boomers.webp",
+   "Ogres with handcannon in the thick of the fight",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 191"
+  ]
+ ],
+ "ogre-warriors": [
+  [
+   "images/pannithor/kb-ogre.webp",
+   "An ogre mercenary with a great axe",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 181"
+  ],
+  [
+   "images/pannithor/kb-ogre-battle.webp",
+   "Ogres in battle",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 186"
+  ]
+ ],
+ "ogre-warlord-and-sergeants": [
+  [
+   "images/pannithor/kb-ogre-sergeant.webp",
+   "An ogre charioteer with a banner",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 189"
+  ]
+ ],
+ "grokagamok": [
+  [
+   "images/pannithor/kb-ogre-sketch.webp",
+   "Sketch of an armoured ogre at rest",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 190"
+  ],
+  [
+   "images/pannithor/kb-ogre-boomers.webp",
+   "Ogres with handcannon in the thick of the fight",
+   "Kings of War: The World of Pannithor (Mantic Games), p. 191"
   ]
  ]
 }
