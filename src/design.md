@@ -1351,3 +1351,24 @@ Phase 3a, five Seas Aflame scenarios (v1.179). Code in src/armada_seas.js (prefi
 - Own Survivors use the blank card's fields and are saved under `ewp_aw_own_v1`. The guide has no group building rules, so the points limit is only the player's choice.
 - To add characters or equipment: add a row to `chars` or `eq` in data.json and a cutout to `images/aow/`. Nothing else needs code.
 - Dice: kinds `awR awW awB awK awY` in play_core.js (`pcVgF`, `awPaintF`, `awFaceSvg`), floor theme `aw`. The roller is in `src/aw_dice.js`, state `awd`, saved under `ewp_aw_dice_v1`.
+
+### All Out War Play AI (v1.194)
+
+- Files: `aw_play.js` (state, geometry, rules engine), `aw_play_ai.js` (choices), `aw_play_ui.js` (setup, board, popups, panel, simulator, save), `aw_play.css`. Prefix `awp`, state `AWP`, saved in `ewp_aw_play_v1`. Any change to `aow/data.json` or `aow/rules.txt` that touches a rule must be carried into these files in the same update.
+- Games: scn 2 is Part 2 of the Quick Start Guide (20 x 20 in, AI opponent), scn 1 is Part 1 (10 x 10 in, solo against the Walkers). Positions in `AWP_MAPS` were read off the guide's set-up pictures, so they are close, not exact. Groups other than the guide's are spread along their table edge.
+- Engine: `awpMain` is a generator over the phases act, event, melee, end. It yields ask, turn, walk, enter, card, wait and dice; `awpGo` runs it for the page, `awpPump` for the simulator, `awpDrain` for the AI's look-ahead. `g.phase` is saved, and `awpMain` picks up at that phase after a reload.
+- Movement uses a cost field on a grid (`awpField`), blocked by scenery, models and Kill Zones. Shamble is a straight walk that stops on contact.
+- AI: `awpCands` lists the legal actions, `awpTry` clones the game and plays each one, `awpEval` scores the result (supplies, health, equipment, risk from Walkers, distance to counters). Samples per action: Easy 1, Normal 2, Hard 4. Error rates come from SK_DIF.
+- `awpAIPick` is written for a contest between two groups. It plays the solo game badly; there it is used only in tests.
+
+Readings and guesses, to check against the full rulebook:
+- Nerve against Threat: Low panics from 9, Medium from 14, High at 18.
+- Kill Zone is 2 in from the base edge.
+- Decks: 3 of each of the 5 Event cards; Supply is 3 sticks, 3 pads, 4 ammo, 3 lurkers, 3 traps.
+- No more Walkers enter once 12 are on the table.
+- Engaged Survivors cannot act. One model may fight Walkers and Survivors in separate melees.
+- Damage is shared out by the engine and the bat's re-roll is automatic.
+- A counter in a car is searched by touching the car.
+- Left out: barrier defence bonus, climbing, Bandages, Amputate, Dual Wield, Reliable. Rule text on the player's own Survivors is shown but has no effect.
+
+Tests (Chromium): 60 AI against AI games per pairing, all finished with no overlaps. Rick and Carl against Derek's group on Normal 21 to 31 with 8 draws; Normal Scavengers lost 6 to 49 against the larger Whole Crew on Hard, but that is mostly group size (the same Hard group beat Easy 42 to 12), so the skill levels have not been compared like for like. Solo: a simple script that runs for the counters wins 131 of 200. Random click bot: 0 errors, 0 stuck, desktop and phone landscape.

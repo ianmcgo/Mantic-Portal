@@ -806,7 +806,7 @@ function renderGame() {
   $("#wikiLink").style.display = g.wiki === false ? "none" : "";
   $("#gameSel").value = game;
   $("#footCredit").textContent = `Unofficial fan tool. ${g.name} and all related content © ${g.owner || "Mantic Games"}.${g.source ? " " + g.source : ""}`;
-  $("#btnSkirm").style.display = ["ew", "ar", "kh", "k4", "hf", "vg"].includes(game) ? "" : "none";
+  $("#btnSkirm").style.display = ["ew", "ar", "kh", "k4", "hf", "vg", "aw"].includes(game) ? "" : "none";
   $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf && !g.kh && !g.k4 && !g.kc && !g.vg && !g.aw);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
   $("#app").classList.toggle("nodice", g.dice === false);

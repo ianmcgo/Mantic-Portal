@@ -1509,6 +1509,36 @@ body.sk-on{overflow:hidden}
 .vp .sk-float:not(.pc-bar) h4{margin:2px 0 4px}.vp .sk-float:not(.pc-bar) p{margin:0 0 6px;line-height:1.35}.vp .vp-wide{align-items:center;align-content:flex-start}.vp .vp-wide:not(.pc-bar) h4,.vp .vp-wide:not(.pc-bar) p{flex-basis:100%}
 .vp .vp-col.pc-bar{flex-direction:row;align-items:center}
 
+.sk.awp{--acc:#ff8a7a;--acc2:#6e1814}
+.awp .vp-u.s2 .vp-disc{fill:#273021}.awp .vp-u.s2 .vp-ring{stroke:#8fae5e;stroke-width:.07}
+.awp .vp-ring{stroke-width:.09}
+.awp .s2{color:#b5cf86}
+.awp .awp-hb{fill:#7a5a1c;stroke:#ffe08a;stroke-width:.05}
+.awp .awp-car,.awp .awp-bar,.awp .awp-ct,.awp .awp-alm{pointer-events:none}
+.awp .sh{fill:rgba(0,0,0,.45)}
+.awp .awp-bar .a{fill:#8b8779;stroke:#1d1b17;stroke-width:.06}.awp .awp-bar .b{fill:#d8d3c0;stroke:#4a463b;stroke-width:.03}.awp .awp-bar .c{fill:#c4411f}
+.awp .awp-alm circle{fill:none;stroke:#ff4a3a;stroke-width:.14;stroke-dasharray:.4 .2;animation:awpPl 1s ease-in-out infinite}.awp .awp-alm text{font-size:.9px;text-anchor:middle}
+.awp .awp-ct circle{fill:#d8a640;stroke:#2a1c06;stroke-width:.06;filter:drop-shadow(.05px .07px .05px rgba(0,0,0,.7))}.awp .awp-ct path{fill:#6a4316;stroke:#1c1003;stroke-width:.04}.awp .awp-ct.dn circle{fill:#9a968a}
+.awp .awp-nz{fill:rgba(255,196,80,.1);stroke:#ffc450;stroke-width:.09;stroke-dasharray:.4 .22}.awp .awp-nz.m{fill:rgba(255,60,40,.12);stroke:#ff5a45}
+.awp .awp-way.s2{stroke:#b5d778}.awp .awp-way{stroke-width:.1;stroke-dasharray:.26 .15}
+.awp .awp-rad{fill:none;stroke:#b5d778;stroke-width:.06;stroke-dasharray:.25 .2}
+.awp .awp-kz{fill:rgba(211,40,30,.13);stroke:#ff6a58;stroke-width:.05;stroke-dasharray:.2 .14;pointer-events:none}
+.awp .awp-edge{fill:none;stroke:#ffe08a;stroke-width:.12;stroke-dasharray:.4 .25}
+.awp .vp-tgt{stroke-width:.09;stroke-dasharray:.24 .14}.awp .vp-tgt.on{stroke-width:.13}
+.awp .awp-odd,.awp .awp-dt{font:700 .46px var(--head,sans-serif);stroke-width:.1px}.awp .awp-dt{fill:#ffe9a8;text-anchor:middle;paint-order:stroke;stroke:#000}
+.awp .vp-fx{stroke-width:.12}
+.awp .awp-stats{grid-template-columns:repeat(auto-fit,minmax(52px,1fr))}.awp .awp-stats b{white-space:nowrap}
+.awp .awp-thr{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:3px 9px;font:700 13px var(--head,sans-serif);background:#e9e2cf;color:#2a1a12;white-space:nowrap}.awp .awp-thr b{font-size:18px;line-height:1}.awp .awp-thr small{font-size:11.5px;font-weight:600}
+.awp .awp-thr.b1{background:#ecd9bd}.awp .awp-thr.b2{background:#d99b84}.awp .awp-thr.b3{background:#8f1712;color:#fff}.awp .awp-thr.b4{background:#2a0806;color:#ff6b5a}
+.awp .awp-ini{font-size:13px;white-space:nowrap}
+.awp .awp-evb{max-width:min(420px,94vw);max-height:94%;overflow:auto;text-align:center}.awp .awp-now{background:#171d24;color:#f4efe2;border-radius:8px;padding:10px 12px;margin:10px 0;line-height:1.4;font-size:15px}
+.awp .awp-evb .aw-icard{text-align:left;margin:0}
+.awp .sk-bbar.b1 .awp-ini,.awp .sk-bbar.b1 .awp-thr small,.awp .sk-bbar.b1 .pc-track{display:none}.awp .sk-bbar.b2 .sk-bround{display:none}
+@keyframes awpPl{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.awp .awp-alm circle{animation:none}}
+@media (max-height:520px){.awp .awp-thr{padding:2px 7px;font-size:12px}.awp .awp-thr b{font-size:15px}.awp .awp-ini{font-size:11.5px}.awp .awp-evb .aw-icard p{margin:4px 0;font-size:13px}.awp .awp-now{padding:6px 10px;margin:6px 0;font-size:13.5px}}
+@media (max-height:520px){.awp .awp-evb .aw-icard p{display:none}}
+@media (max-height:520px){.awp .awp-evb .aw-icard{min-height:0;height:auto}}
 
 
 .hm{position:fixed;inset:0;z-index:95;background:#0b1118;color:var(--text);display:none;flex-direction:column;--hm:#7fdcff}
@@ -2068,7 +2098,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.186 · 23 Dec 2026 18:30 UTC</span><br>
+    <span class="ver-foot">v1.187 · 23 Dec 2026 23:13 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2179,7 +2209,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.186 · 23 Dec 2026 18:30 UTC";
+const APP_VERSION = "v1.187 · 23 Dec 2026 23:13 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -2222,7 +2252,7 @@ function renderGame() {
   $("#wikiLink").style.display = g.wiki === false ? "none" : "";
   $("#gameSel").value = game;
   $("#footCredit").textContent = `Unofficial fan tool. ${g.name} and all related content © ${g.owner || "Mantic Games"}.${g.source ? " " + g.source : ""}`;
-  $("#btnSkirm").style.display = ["ew", "ar", "kh", "k4", "hf", "vg"].includes(game) ? "" : "none";
+  $("#btnSkirm").style.display = ["ew", "ar", "kh", "k4", "hf", "vg", "aw"].includes(game) ? "" : "none";
   $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf && !g.kh && !g.k4 && !g.kc && !g.vg && !g.aw);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
   $("#app").classList.toggle("nodice", g.dice === false);
@@ -29033,9 +29063,1355 @@ function awDiceChange(e) {
 }
 
 
-function awpOpen() {}
+const AWP_LS = "ewp_aw_play_v1", AWP_Q = 4, AWP_CR = 0.4, AWP_MAXW = 12;
+const AWP_SCN = {2: "Surviving on Your Own", 1: "Learning to Survive"};
+const AWP = {g: null, gen: null, ask: null, rq: [], notes: [], show: true, view: null, drag: null, dragT: 0, menu: null, sel: null, to: null, tgt: null, opt: null, setup: {}, saved: null, fx: null, ways: [], memo: new Map(), sm: null, sim: null};
+try { AWP.show = localStorage.getItem(AWP_LS + ":dice") !== "0"; } catch (e) {}
+const AWP_MAPS = {
+  1: {W: 10, cars: [], bars: [], sup: [[0.6, 0.6], [5, 0.6], [9.4, 0.6]], wk: [[0.6, 5], [5, 1.5], [9.4, 5]], at: {sandra: [3.85, 9.45], patrick: [6.7, 9.45]}},
+  2: {W: 20, cars: [[2.5, 9.08, 4.85, 2.16, 90, "blue"], [6.05, 11.14, 4.23, 2.1, 39, "green"], [11.45, 7.59, 5.5, 2.76, -17.6, "red"], [15.78, 10.73, 4.88, 2.16, 10.5, "white"]], bars: [[3.19, 3.46, 13], [9.53, 3.92, 0], [16.29, 3.46, -16], [3.37, 16.5, 11], [9.68, 16.6, -13], [16.04, 16.6, 0]],
+    sup: [[4.51, 6.16], [2.7, 9.2, 0], [6.36, 11.33, 1], [3.34, 12.98], [8.62, 10.31], [11.8, 7.18, 2], [12.57, 12.96], [16.22, 10.48, 3], [18.86, 5.97]], wk: [[3.03, 5.1], [5.46, 6.6], [4.08, 13.62], [9.6, 10.6], [13.19, 13.68], [15.98, 8.6], [18.18, 6.74]], at: {carl: [8.96, 0.56], rick: [12.33, 0.56], derek: [2.16, 19.44], sandra: [10.86, 19.44], patrick: [17.93, 19.44]}}
+};
+const awpU = id => AWP.g ? AWP.g.units.find(u => u.id === id) : null;
+const awpOn = u => !!u && !u.dead;
+const awpHu = s => AWP.g.units.filter(u => !u.dead && (s == null ? u.side < 2 : u.side === s));
+const awpWk = () => AWP.g.units.filter(u => !u.dead && u.side === 2);
+const awpFoe = (a, b) => a.side !== b.side;
+const awpD = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const awpTouch = (a, b) => awpD(a, b) <= 1.045;
+const awpEng = u => AWP.g.units.filter(v => !v.dead && awpFoe(u, v) && awpTouch(u, v));
+const awpKZ = (a, b) => awpD(a, b) < 3;
+const awpAI = s => s === 1 || !!AWP.auto;
+const awpCap = s => s[0].toUpperCase() + s.slice(1);
+const awpWho = (s, a, b) => s ? `the AI ${b || a + "s"}` : `you ${a}`;
+const awpHas = (u, id) => u.eq.includes(id);
+const awpGun = u => u.eq.map(id => AW_EQ[id]).find(q => q && q.s) || null;
+const awpWpn = u => u.eq.map(awpIt).filter(q => q && q.m).sort((a, b) => awVE(b.m) - awVE(a.m))[0] || null;
+const awpIt = id => AW_EQ[id] || AW.sup.find(s => s.id === id) || null;
+const awVE = s => s.split("").reduce((a, c) => a + AW_PF[c].reduce((p, f) => p + (parseInt(f, 10) || 0), 0) / 6, 0);
 
+function awpRnd() {
+  const g = AWP.g;
+  g.rs = (g.rs + 0x6D2B79F5) >>> 0;
+  let t = g.rs;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+const awpR6 = () => Math.floor(awpRnd() * 6) + 1;
+const awpDice = s => awRollP(s, awpR6);
+function awpBlack() { return awShield(awpDice("K")[0]); }
+function awpQ(lab, L, who, pr, res) { if (!AWP.fast && L.length) AWP.rq.push({lab, L: L.slice(), who, pr, res: res == null ? awTot(L) : res}); }
+function* awpShow(title, sub) { yield {k: "dice", title, sub}; }
+const awpPace = ms => ({k: "wait", ms});
+function awpLog(t, s) { const g = AWP.g; if (AWP.fast) return; g.log.push({r: g.round, s: s == null ? -1 : s, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function awpNote(t, s, i) { if (!AWP.fast) AWP.notes.push({t, s: s == null ? 2 : s, i: i || "", at: Date.now()}); }
+function awpSave() { if (AWP.nosave || !AWP.g) return; try { localStorage.setItem(AWP_LS, JSON.stringify(AWP.g)); } catch (e) {} }
+function awpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(AWP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
+function awpShuffle(L) { for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(awpRnd() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; }
+const AWP_DECK = {stick: 3, pads: 3, ammo: 4, lurker: 3, trap: 3};
+function awpNewEv() { const g = AWP.g; return awpShuffle(AW.ev.filter(e => g.scn === 2 || e.tut).flatMap(e => [e.id, e.id, e.id])); }
+function awpNewSup() { const g = AWP.g; return awpShuffle(AW.sup.filter(s => AWP_DECK[s.id] && (g.scn === 2 || s.tut)).flatMap(s => Array(g.scn === 2 ? AWP_DECK[s.id] : 3).fill(s.id))); }
+
+function awpRect(x, y, l, w, a) { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [x + i * l / 2 * c - j * w / 2 * s, y + i * l / 2 * s + j * w / 2 * c]); }
+function awpNew(pl, ol, o) {
+  const scn = +o.scn === 1 ? 1 : 2, M = AWP_MAPS[scn], W = M.W, seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0], flip = scn === 2 && pl.units.every(m => M.at[m.u] && M.at[m.u][1] < 10);
+  const f = p => flip ? [W - p[0], W - p[1]] : [p[0], p[1]];
+  const g = AWP.g = {v: 1, rs: seed >>> 0, eSeed: seed >>> 0, scn, W, names: scn === 1 ? ["Sandra and Patrick", "The Walkers"] : [pl.name, ol.name], units: [], ter: [], ct: [], phase: "start", round: 0, side: 0, ini: 0, threat: scn === 1 ? 4 : 1, log: [], dif: o.dif || "n", err: [0, (SK_DIF[o.dif] || SK_DIF.n)[1]], act: null, over: null, al: [], nw: 0, n: 0, lost: [0, 0], kills: [0, 0]};
+  M.cars.forEach((c, i) => { const p = f(c); g.ter.push({k: "car", i, x: p[0], y: p[1], l: c[2], w: c[3], a: c[4] + (flip ? 180 : 0), c: c[5], p: awpRect(p[0], p[1], c[2], c[3], c[4])}); });
+  M.bars.forEach(c => { const p = f(c); g.ter.push({k: "bar", x: p[0], y: p[1], l: 3.33, w: 1.12, a: c[2], p: awpRect(p[0], p[1], 3.33, 1.12, c[2])}); });
+  M.sup.forEach((c, i) => { const p = f(c); g.ct.push({id: "c" + i, x: p[0], y: p[1], car: c[2] == null ? null : c[2], done: 0, by: null}); });
+  M.wk.forEach(c => { const p = f(c); awpAddWalker(p[0], p[1]); });
+  (scn === 1 ? [pl] : [pl, ol]).forEach((l, s) => {
+    const L = l.units.slice(0, 9), pre = scn === 1 || (L.every(m => M.at[m.u]) && L.every(m => (f(M.at[m.u])[1] > W / 2) === !s));
+    L.forEach((m, i) => {
+      const c = awChar(m.u), p = pre ? f(M.at[m.u]) : [W * (i + 0.5) / L.length, s ? 0.56 : W - 0.56];
+      g.units.push({id: `u${s}${i}`, side: s, u: c.id, n: c.n, lb: c.n.split(" ")[0].slice(0, 9), img: awSrc(c), ty: c.ty, pts: awModelPts(m), M: c.m, S: c.s, D: c.d, nv: c.nv, hp: c.h, mh: c.h, eq: (m.e || []).slice(), ld: awLeader(l) === m && !!c.ld ? c.id : "", x: p[0], y: p[1], prone: 0, bit: 0, out: 0, bers: 0, panic: 0, done: 0, dead: 0});
+    });
+  });
+  const T = {};
+  g.units.filter(u => u.side < 2).forEach(u => { T[u.lb] = (T[u.lb] || 0) + 1; if (T[u.lb] > 1 && !g.units.some(v => v !== u && v.lb === u.lb && v.side !== u.side)) u.lb += " " + T[u.lb]; });
+  g.ev = awpNewEv(); g.sup = awpNewSup();
+  Object.assign(AWP, {view: null, az: 0, meas: null, sel: null, to: null, tgt: null, opt: null, rq: [], notes: [], fx: null, ways: [], ask: null, gen: null, bg: null});
+  AWP.sm = null; AWP.memo.clear();
+  g.first = scn === 1 || (flip && scn === 2) ? 0 : ol.units.every(m => M.at[m.u] && M.at[m.u][1] < 10) ? 1 : -1;
+  return g;
+}
+function awpAddWalker(x, y, prone) {
+  const g = AWP.g, i = g.nw++, u = {id: "w" + i, side: 2, n: "Walker", lb: "Walker " + (i + 1), img: AW.walkers[i % AW.walkers.length], x, y, prone: prone ? 1 : 0, dead: 0, mv: 0, eq: [], hp: 1, mh: 1};
+  g.units.push(u);
+  return u;
+}
+
+function awpPD(x, y, P) {
+  let inn = false, d = 1e9;
+  for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+    const [ax, ay] = P[i], [bx, by] = P[j];
+    if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inn = !inn;
+    const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+    d = Math.min(d, Math.hypot(ax + dx * t - x, ay + dy * t - y));
+  }
+  return inn ? 0 : d;
+}
+function awpTerD(x, y) { let d = 1e9; for (const t of AWP.g.ter) { if (Math.abs(t.x - x) > 5 || Math.abs(t.y - y) > 5) continue; d = Math.min(d, awpPD(x, y, t.p)); } return d; }
+const awpIn = (x, y) => x >= 0.49 && y >= 0.49 && x <= AWP.g.W - 0.49 && y <= AWP.g.W - 0.49;
+function awpFree(x, y, ig, ct) {
+  const g = AWP.g;
+  if (!awpIn(x, y) || awpTerD(x, y) < 0.48) return false;
+  if (g.units.some(v => !v.dead && !ig.includes(v.id) && Math.hypot(v.x - x, v.y - y) < 0.985)) return false;
+  return !ct || !g.ct.some(c => !c.by && c.car == null && Math.hypot(c.x - x, c.y - y) < 0.5 + AWP_CR - 0.02);
+}
+function awpMask() {
+  const g = AWP.g, k = g.scn + "|" + g.ter.map(t => t.x.toFixed(1)).join();
+  if (AWP.sm && AWP.smK === k) return AWP.sm;
+  const N = g.W * AWP_Q + 1, M = new Uint8Array(N * N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) if (!awpIn(i / AWP_Q, j / AWP_Q) || awpTerD(i / AWP_Q, j / AWP_Q) < 0.5) M[j * N + i] = 1;
+  AWP.smK = k;
+  return AWP.sm = M;
+}
+const AWP_NB = [[1, 0], [0, 1], [1, 1], [1, -1], [2, 1], [1, 2], [2, -1], [1, -2]].flatMap(([a, b]) => [[a, b], [-a, -b]]).map(([a, b]) => [a, b, Math.hypot(a, b) / AWP_Q]);
+function awpField(u, max, o) {
+  o = o || {};
+  const g = AWP.g, key = `F${u.id}|${u.x.toFixed(2)},${u.y.toFixed(2)}|${max}|${o.wk || ""}|${g.units.map(v => v.dead ? "" : v.x.toFixed(2) + v.y.toFixed(2)).join()}`, had = AWP.memo.get(key);
+  if (had) return had;
+  const N = g.W * AWP_Q + 1, S = awpMask(), B = new Uint8Array(S), C = new Float32Array(N * N).fill(1e9), Pv = new Int32Array(N * N).fill(-1), bk = [];
+  if (!o.wk) g.units.forEach(v => { if (v.dead || v.id === u.id) return; const r = awpFoe(u, v) ? 1.06 : 0.985, i0 = Math.max(0, Math.ceil((v.x - r) * AWP_Q)), i1 = Math.min(N - 1, Math.floor((v.x + r) * AWP_Q)); for (let i = i0; i <= i1; i++) for (let j = Math.max(0, Math.ceil((v.y - r) * AWP_Q)); j <= Math.min(N - 1, Math.floor((v.y + r) * AWP_Q)); j++) if (Math.hypot(i / AWP_Q - v.x, j / AWP_Q - v.y) < r) B[j * N + i] = 1; });
+  const put = (k, c, p) => { if (c < C[k] - 1e-6 && c <= max) { C[k] = c; Pv[k] = p; const b = Math.floor(c * 20); (bk[b] = bk[b] || []).push(k); } };
+  for (let i = Math.floor(u.x * AWP_Q) - 1; i <= Math.ceil(u.x * AWP_Q) + 1; i++) for (let j = Math.floor(u.y * AWP_Q) - 1; j <= Math.ceil(u.y * AWP_Q) + 1; j++) if (i >= 0 && j >= 0 && i < N && j < N && !B[j * N + i]) { const d = Math.hypot(i / AWP_Q - u.x, j / AWP_Q - u.y); if (d < 0.45) put(j * N + i, d, -1); }
+  for (let b = 0; b < bk.length; b++) for (let q = 0; bk[b] && q < bk[b].length; q++) {
+    const k = bk[b][q], i = k % N, j = (k - i) / N, c = C[k];
+    if (Math.floor(c * 20) !== b) continue;
+    for (const [a, e, w] of AWP_NB) { const x = i + a, y = j + e; if (x < 0 || y < 0 || x >= N || y >= N || B[y * N + x]) continue; if (a && e && (B[j * N + i + Math.sign(a)] || B[(j + Math.sign(e)) * N + i])) continue; put(y * N + x, c + w, k); }
+  }
+  const F = {C, Pv, N, max, x: u.x, y: u.y};
+  if (AWP.memo.size > 400) AWP.memo.clear();
+  AWP.memo.set(key, F);
+  return F;
+}
+function awpCost(F, x, y) {
+  let b = Math.hypot(x - F.x, y - F.y) < 0.45 ? Math.hypot(x - F.x, y - F.y) : 1e9, n = -1;
+  for (let i = Math.floor(x * AWP_Q) - 1; i <= Math.ceil(x * AWP_Q) + 1; i++) for (let j = Math.floor(y * AWP_Q) - 1; j <= Math.ceil(y * AWP_Q) + 1; j++) { if (i < 0 || j < 0 || i >= F.N || j >= F.N) continue; const d = Math.hypot(i / AWP_Q - x, j / AWP_Q - y), c = F.C[j * F.N + i] + d; if (d < 0.45 && c < b) { b = c; n = j * F.N + i; } }
+  F.last = n;
+  return b;
+}
+function awpPath(F, x, y) {
+  awpCost(F, x, y);
+  const P = [[x, y]];
+  for (let k = F.last; k >= 0; k = F.Pv[k]) P.push([k % F.N / AWP_Q, Math.floor(k / F.N) / AWP_Q]);
+  P.push([F.x, F.y]);
+  return P.reverse();
+}
+function awpGoTo(u, t, max) {
+  const F = awpField(u, max), L = [];
+  for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, x = t.x + Math.cos(a) * 1.0, y = t.y + Math.sin(a) * 1.0; if (!awpFree(x, y, [u.id, t.id])) continue; const c = awpCost(F, x, y); if (c <= max) L.push({x, y, c, o: AWP.g.units.filter(v => !v.dead && v !== t && awpFoe(u, v) && Math.hypot(v.x - x, v.y - y) < 1.045).length}); }
+  return L.sort((a, b) => a.o * 9 + a.c - b.o * 9 - b.c)[0] || null;
+}
+function awpGoCt(u, c, max) {
+  const g = AWP.g, F = awpField(u, max), L = [], ok = (x, y) => { if (!awpFree(x, y, [u.id])) return; const k = awpCost(F, x, y); if (k <= max) L.push({x, y, c: k + 1.5 * g.units.filter(v => !v.dead && v.side === 2 && !v.prone && Math.hypot(v.x - x, v.y - y) < 3).length, k}); };
+  if (c.car == null) { ok(c.x, c.y); for (let i = 0; i < 12; i++) ok(c.x + Math.cos(i * Math.PI / 6) * 0.86, c.y + Math.sin(i * Math.PI / 6) * 0.86); }
+  else { const t = g.ter.find(q => q.k === "car" && q.i === c.car); t.p.forEach((p, i) => { const q = t.p[(i + 1) % 4], l = Math.hypot(q[0] - p[0], q[1] - p[1]), nx = (q[1] - p[1]) / l, ny = -(q[0] - p[0]) / l; for (let k = 0.3; k < l; k += 0.5) { const mx = p[0] + (q[0] - p[0]) * k / l, my = p[1] + (q[1] - p[1]) * k / l; ok(mx + nx * 0.52, my + ny * 0.52); } }); }
+  return L.sort((a, b) => a.c - b.c)[0] || null;
+}
+function awpCtOf(u) {
+  const g = AWP.g;
+  if (awpEng(u).length) return null;
+  return g.ct.find(c => !c.by && (c.car == null ? awpD(u, c) <= 0.5 + AWP_CR + 0.06 : awpPD(u.x, u.y, g.ter.find(t => t.k === "car" && t.i === c.car).p) <= 0.58) && !g.units.some(v => !v.dead && awpFoe(u, v) && c.car == null && awpD(v, c) < 0.5 + AWP_CR)) || null;
+}
+const awpCarAt = u => AWP.g.al.find(i => { const t = AWP.g.ter.find(q => q.k === "car" && q.i === i); return awpPD(u.x, u.y, t.p) <= 0.58; });
+
+function awpShamble(w, tx, ty, max, hit) {
+  const g = AWP.g, x0 = w.x, y0 = w.y, d = Math.hypot(tx - x0, ty - y0);
+  if (d < 0.05 || w.prone) return 0;
+  const S = g.units.filter(v => !v.dead && v.side < 2), mx = Math.min(max, d), ux = (tx - x0) / d, uy = (ty - y0) / d;
+  let L = 0, stop = null;
+  const go = (x, y) => { const s = S.find(v => Math.hypot(v.x - x, v.y - y) < 1); if (s) { stop = s; return false; } if (!awpIn(x, y) || awpTerD(x, y) < 0.5) { stop = "t"; return false; } return true; };
+  while (L < mx) { const n = Math.min(mx, L + 0.1); if (!go(x0 + ux * n, y0 + uy * n)) break; L = n; }
+  let P = [[x0, y0], [x0 + ux * L, y0 + uy * L]], x = x0 + ux * L, y = y0 + uy * L;
+  if (stop === "t" && L < 0.3 && awpTerD(x0, y0) < 0.62) {
+    const F = awpField(w, max + 14, {wk: 1}), ex = Math.max(0.5, Math.min(g.W - 0.5, tx)), ey = Math.max(0.5, Math.min(g.W - 0.5, ty));
+    let gx = ex, gy = ey;
+    if (awpCost(F, ex, ey) > 1e8) { let bd = 1e9; for (let i = 0; i < 24; i++) for (const r of [0.7, 1.05, 1.6, 2.4, 3.2]) { const a = i * Math.PI / 12, px = ex + Math.cos(a) * r, py = ey + Math.sin(a) * r, c = awpIn(px, py) ? awpCost(F, px, py) : 1e9; if (c < 1e8 && r * 3 + c < bd) { bd = r * 3 + c; gx = px; gy = py; } } if (bd > 1e8) return 0; }
+    const Q = awpPath(F, gx, gy);
+    let left = max; stop = null; P = [[x0, y0]]; x = x0; y = y0;
+    for (let i = 1; i < Q.length && left > 0 && !stop; i++) { const l = Math.hypot(Q[i][0] - x, Q[i][1] - y), k = Math.min(1, left / (l || 1)), nx = x + (Q[i][0] - x) * k, ny = y + (Q[i][1] - y) * k, s = S.find(v => Math.hypot(v.x - nx, v.y - ny) < 1); if (s) { stop = s; break; } x = nx; y = ny; left -= l * k; P.push([x, y]); }
+  }
+  const s = stop && stop !== "t" ? stop : S.find(v => Math.hypot(v.x - x, v.y - y) < 1.12) || null;
+  let end = null;
+  if (s) { const a0 = Math.atan2(y - s.y, x - s.x); for (let i = 0; i < 25 && !end; i++) { const a = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI / 12, px = s.x + Math.cos(a), py = s.y + Math.sin(a); if (awpFree(px, py, [w.id], 1)) end = [px, py]; } }
+  if (!end) for (let i = P.length - 1; i > 0 && !end; i--) { const [ax, ay] = P[i - 1], [bx, by] = P[i], l = Math.hypot(bx - ax, by - ay); for (let k = l; k >= 0 && !end; k -= 0.1) { const px = ax + (bx - ax) * k / (l || 1), py = ay + (by - ay) * k / (l || 1); if (awpFree(px, py, [w.id], 1)) end = [px, py]; } }
+  if (!end) return 0;
+  w.x = end[0]; w.y = end[1];
+  if (!AWP.fast) AWP.ways.push({s: 2, P: P.slice(0, -1).concat([end]), hit: hit || 0});
+  return Math.hypot(w.x - x0, w.y - y0);
+}
+const awpElig = w => !w.dead && w.side === 2 && !w.prone && !awpHu().some(u => awpTouch(u, w));
+function awpNear10(x, y) { return awpWk().filter(w => awpElig(w) && Math.hypot(w.x - x, w.y - y) < 11).sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y)); }
+function awpThreat(n, why) {
+  const g = AWP.g, o = awBand(g.threat);
+  g.threat = Math.max(1, Math.min(18, g.threat + n));
+  awpLog(`${why ? why + ": " : ""}Threat ${n > 0 ? "up" : "down"} ${Math.abs(n)}, now ${g.threat}.`);
+  if (awBand(g.threat) !== o) awpNote(`Threat: ${AW_BANDS[awBand(g.threat)][0]}`, 2, "☣");
+}
+function* awpNoise(x, y, who) {
+  if (!AWP.fast) AWP.fx = {x, y, r: 10, k: "n"};
+  const w = awpNear10(x, y)[0];
+  if (!w) { awpLog(`${who} makes NOISE. No Walker hears it.`); yield awpPace(350); return; }
+  AWP.fast || (AWP.ways = []);
+  const d = awpShamble(w, x, y, 6);
+  awpLog(`${who} makes NOISE. ${w.lb} moves ${d.toFixed(1)}".`);
+  awpNote("NOISE", 2, "🔊");
+  yield awpPace(800);
+}
+function* awpMayhem(x, y, who) {
+  awpThreat(1, `${who} makes MAYHEM`);
+  if (!AWP.fast) { AWP.fx = {x, y, r: 10, k: "m"}; AWP.ways = []; }
+  const L = awpNear10(x, y);
+  L.forEach(w => awpShamble(w, x, y, 6));
+  awpLog(L.length ? `${L.length} Walker${L.length > 1 ? "s" : ""} move${L.length > 1 ? "" : "s"} towards it.` : "No Walker is in range.");
+  awpNote("MAYHEM!", 2, "💥");
+  yield awpPace(1000);
+}
+
+const awpNerve = u => { const g = AWP.g, L = ["Low", "Medium", "High"], d = u.side < 2 && g.units.find(v => !v.dead && v.side === u.side && v.ld === "derek" && v !== u && awpKZ(u, v)); return d && L.indexOf(d.nv) > L.indexOf(u.nv) ? d.nv : u.nv; };
+const awpPanics = u => AWP.g.threat > awNerveMax[awpNerve(u)];
+const awpTies = u => u.u === "rick" && AWP.g.units.some(v => !v.dead && v.side === u.side && v.u === "carl" && awpKZ(u, v)) ? "R" : "";
+const awpDef = u => u.side === 2 ? AW.walker.d : u.D + awpTies(u);
+const awpAtk = u => { if (u.side === 2) return AW.walker.m; if (!u.M) return ""; const w = awpWpn(u); return u.M + (w ? w.m : "") + awpTies(u) + (u.bers ? "R" : ""); };
+function awpHurt(u, n, hs, by, why) {
+  const g = AWP.g;
+  if (u.dead || n <= 0) return;
+  if (u.side === 2) {
+    if (u.prone || hs) { u.dead = 1; if (by === 0 || by === 1) g.kills[by]++; awpLog(`${u.lb} is removed${hs ? " by a Headshot" : ""}.`, by); awpNote(`${u.lb} is gone`, by == null ? 2 : by, "💀"); }
+    else { u.prone = 1; awpLog(`${u.lb} goes down.`, by); awpNote(`${u.lb} is prone`, by == null ? 2 : by, "⬇"); }
+    return;
+  }
+  u.hp = Math.max(0, u.hp - n);
+  awpLog(`${u.lb} takes ${n} damage${u.hp ? `, ${u.hp} health left` : ""}.`, by);
+  awpNote(`${u.lb} −${n}`, u.side, "🩸");
+  if (u.hp) return;
+  if (awpHas(u, "hat")) { const L = awpDice("K"), ok = awShield(L[0]); awpQ(`${u.lb}'s Lucky Hat`, L, u.side, [u.id, null], ok ? "Saved, 1 health" : "No luck"); if (ok) { u.hp = 1; awpLog(`The Lucky Hat saves ${u.lb}.`, u.side); return; } }
+  u.dead = 1; g.lost[u.side]++;
+  awpLog(`${u.lb} dies.${why ? " " + why : ""}`, by); awpNote(`${u.lb} dies`, u.side, "💀");
+  const C = g.ct.filter(c => c.by === u.id);
+  C.forEach((c, i) => { let p = null; for (let r = 0; r <= 3 && !p; r += 0.3) for (let k = 0; k < (r ? 12 : 1) && !p; k++) { const x = u.x + Math.cos(k * Math.PI / 6 + i) * (r + (C.length > 1 ? 0.45 : 0)), y = u.y + Math.sin(k * Math.PI / 6 + i) * (r + (C.length > 1 ? 0.45 : 0)); if (awpIn(x, y) && awpTerD(x, y) >= AWP_CR && !g.ct.some(q => !q.by && Math.hypot(q.x - x, q.y - y) < 0.7)) p = [x, y]; } Object.assign(c, {by: null, car: null, done: 1, x: p ? p[0] : u.x, y: p ? p[1] : u.y}); });
+  if (C.length) awpLog(`${C.length} supply counter${C.length > 1 ? "s drop" : " drops"} where ${u.lb} stood.`);
+  if (!hs && awpWk().length < 17) { const w = awpAddWalker(u.x, u.y, 1); w.was = u.lb; awpLog(`${u.lb} comes back as a prone Walker.`); }
+}
+
+const awpHit = (a, b, P) => { let t0 = 0, t1 = 1; const seg = []; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length], d = (b.x - a.x) * (q[1] - p[1]) - (b.y - a.y) * (q[0] - p[0]); if (Math.abs(d) < 1e-9) continue; const t = ((p[0] - a.x) * (q[1] - p[1]) - (p[1] - a.y) * (q[0] - p[0])) / d, s = ((p[0] - a.x) * (b.y - a.y) - (p[1] - a.y) * (b.x - a.x)) / d; if (t > 0 && t < 1 && s >= 0 && s <= 1) seg.push(t); } return seg.length > 1; };
+function awpLos(a, b) {
+  const g = AWP.g, L = {bar: 0, car: 0, ok: true};
+  g.ter.forEach(t => { if (awpHit(a, b, t.p)) L[t.k]++; });
+  if (b.prone && L.bar + L.car) L.ok = false;
+  const dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;
+  if (g.units.some(v => { if (v.dead || v.prone || v === a || v.id === b.id) return false; const t = ((v.x - a.x) * dx + (v.y - a.y) * dy) / l2; return t > 0 && t < 1 && Math.hypot(a.x + dx * t - v.x, a.y + dy * t - v.y) < 0.5; })) L.ok = false;
+  return L;
+}
+function awpFightOf(t) { const S = new Set([t]), Q = [t]; while (Q.length) awpEng(Q.pop()).forEach(v => { if (!S.has(v)) { S.add(v); Q.push(v); } }); return [...S]; }
+function awpShotOK(u, t) {
+  const q = awpGun(u);
+  if (!q || u.out || t.dead || !awpFoe(u, t) || awpD(u, t) - 1 > (q.r || 10)) return null;
+  const L = awpLos(u, t);
+  return L.ok ? {q, L, a: u.S + q.s, d: awpDef(t) + "R".repeat(L.bar) + "W".repeat(L.car), mel: awpEng(t).length > 0} : null;
+}
+const AWP_OD = new Map();
+function awpDist(s) {
+  s = s.split("").sort().join("");
+  let r = AWP_OD.get(s);
+  if (r) return r;
+  if (!s) r = {P: [1], H: [0]};
+  else { const p = awpDist(s.slice(1)), n = p.P.length + 3, P = new Array(n).fill(0), H = new Array(n).fill(0); AW_PF[s[0]].forEach(f => { const v = parseInt(f, 10) || 0, h = /!/.test(f) ? 1 : 0; p.P.forEach((q, i) => { P[i + v] += q / 6; H[i + v] += (p.H[i] + q * h) / 6; }); }); r = {P, H}; }
+  AWP_OD.set(s, r);
+  return r;
+}
+function awpOdds(a, b, draw) {
+  const k = a + "/" + b + (draw ? 1 : 0), had = AWP_OD.get(k);
+  if (had) return had;
+  const A = awpDist(a), B = awpDist(b), r = {win: 0, hit: 0, dmg: 0, hs: 0, any: 0};
+  A.P.forEach((p, i) => B.P.forEach((q, j) => { const w = p * q; if (!w) return; if (i > j || (draw && i === j)) r.win += w; if (i > j) { r.hit += w; const h = A.H[i] / p; r.dmg += w * (i - j + h); r.hs += w * Math.min(1, h); } }));
+  AWP_OD.set(k, r);
+  return r;
+}
+
+function* awpFire(u, t, o) {
+  const g = AWP.g, S = awpShotOK(u, t) || {q: awpGun(u), L: {bar: 0, car: 0}, a: u.S + awpGun(u).s, d: awpDef(t)};
+  o = o || {};
+  if (!AWP.fast) AWP.fx = {id: u.id, t: t.id, s: u.side};
+  if (!o.mel && awpEng(t).length) {
+    const L = awpDice("K"), ok = awShield(L[0]);
+    awpQ("Shooting into melee", L, u.side, [u.id, t.id], ok ? "On target" : "The opponent picks");
+    if (!ok) {
+      const F = awpFightOf(t), s = g.scn === 1 ? 0 : 1 - u.side, val = v => (v.side === s ? -20 : v.side === 2 ? 1 : 10) + (v.side < 2 ? v.pts * 0.2 - v.hp : 0);
+      yield* awpShow("Shooting into melee", "The opponent picks who is hit");
+      const id = yield {k: "ask", side: s, q: `${u.lb} shoots into the melee and loses the target. Who is hit?`, opts: F.map(v => ({t: v.lb, v: v.id})), hl: F.map(v => v.id), ai: () => F.slice().sort((a, b) => val(b) - val(a))[0].id};
+      t = awpU(id) || t; S.d = awpDef(t) + "R".repeat(S.L.bar) + "W".repeat(S.L.car);
+      if (!AWP.fast) AWP.fx = {id: u.id, t: t.id, s: u.side};
+    }
+  }
+  const a = awpDice(S.a), b = awpDice(S.d), na = awSum(a), nb = awSum(b), hs = awHsN(a), n = na > nb ? na - nb + (t.side < 2 ? hs : 0) : 0, c = [S.L.bar ? `${S.L.bar} barrier` : "", S.L.car ? `${S.L.car} car` : ""].filter(Boolean).join(" and ");
+  awpQ(`${u.lb} shoots`, a, u.side, [u.id, t.id]);
+  awpQ(`${t.lb}'s Defense${c ? `, ${c} in the way` : ""}`, b, t.side, [u.id, t.id]);
+  awpLog(`${u.lb} shoots ${t.lb} with the ${S.q.n}: ${na} against ${nb}${hs ? `, ${hs} Headshot` : ""}.`, u.side);
+  if (n > 0) awpHurt(t, n, hs, u.side); else awpNote("Missed", u.side, "🎯");
+  if (hs || awHsN(a)) { const L = awpDice("K"), ok = awShield(L[0]); awpQ("Out of ammo?", L, u.side, [u.id, null], ok ? "Still loaded" : "Out of ammo"); if (!ok) { u.out = 1; awpLog(`${u.lb} is out of ammo.`, u.side); } }
+  yield* awpShow(n > 0 ? (t.dead ? `${t.lb} is down for good` : t.side === 2 ? `${t.lb} is knocked down` : `${n} damage to ${t.lb}`) : "No damage", `${na} against ${nb}`);
+  yield* awpMayhem(u.x, u.y, `${u.lb}'s ${S.q.n}`);
+  if (!AWP.fast) AWP.fx = null;
+}
+function awpMvTo(u, x, y, P) { if (!AWP.fast && P) AWP.ways = [{s: u.side, P}]; u.x = x; u.y = y; u.prone = 0; }
+function awpNearFoe(u) { return AWP.g.units.filter(v => !v.dead && awpFoe(u, v)).sort((a, b) => awpD(u, a) - awpD(u, b))[0] || null; }
+function* awpPanicNow(u) {
+  const g = AWP.g, L = awpDice("Y"), n = AW_PF.Y[L[0].i];
+  awpQ(`${u.lb} Panics`, L, u.side, [u.id, null], n);
+  u.panic = 1;
+  awpLog(`${u.lb} Panics: ${n}`, u.side); awpNote(`${u.lb}: ${n}`, u.side, "😱");
+  yield* awpShow(`${u.lb}: ${n}`, AW_PANIC[n]);
+  const A = g.act;
+  if (n === "Flee!") {
+    const e = awpNearFoe(u), d = e ? awpD(u, e) || 1 : 1, ux = e ? (u.x - e.x) / d : 0, uy = e ? (u.y - e.y) / d : 1;
+    let k = 0;
+    while (k < 8 && awpFree(u.x + ux * (k + 0.1), u.y + uy * (k + 0.1), [u.id])) { k += 0.1; if (g.units.some(v => !v.dead && awpFoe(u, v) && Math.hypot(v.x - u.x - ux * k, v.y - u.y - uy * k) < 1.045)) break; }
+    if (k > 0.05) { awpMvTo(u, u.x + ux * k, u.y + uy * k, [[u.x, u.y], [u.x + ux * k, u.y + uy * k]]); yield* awpNoise(u.x, u.y, u.lb); }
+    A.max = 0;
+  }
+  if (n === "Terrified!") A.max = 1;
+  if (n === "Quiet!") { A.max = 1; A.quiet = 1; }
+  if (n === "Scream!") { A.max = 1; awpThreat(1, `${u.lb} screams`); yield* awpNoise(u.x, u.y, u.lb); }
+  if (n === "Berserk!") { u.bers = 1; awpThreat(1, `${u.lb} goes berserk`); }
+}
+function awpCan(u) {
+  const g = AWP.g, A = g.act && g.act.id === u.id ? g.act : {n: 0, u: [], max: 2, quiet: 0}, K = {A, left: A.max - A.n};
+  if (u.dead || u.side > 1 || u.done || K.left <= 0 || awpEng(u).length) return K;
+  if (!g.act && awpPanics(u)) { K.panic = 1; return K; }
+  const has = k => A.u.includes(k);
+  if (u.prone) { K.stand = !has("stand"); return K; }
+  K.move = has("move") ? 0 : A.quiet ? 4 : 8;
+  K.search = !has("search") && !!awpCtOf(u);
+  K.alarm = !has("search") && awpCarAt(u) != null;
+  K.shoot = !has("shoot") && !u.panic && !A.quiet && !!awpGun(u) && !u.out;
+  K.reload = !has("reload") && !!u.out && u.eq.includes("ammo");
+  K.nerve = !has("nerve") && !u.panic && g.threat > 1;
+  K.calm = K.nerve && u.ld === "rick";
+  K.noise = !has("noise") && !A.quiet;
+  K.hide = !has("hide") && awpTerD(u.x, u.y) <= 0.6 && !g.units.some(v => !v.dead && awpFoe(u, v) && awpKZ(u, v));
+  K.swap = has("swap") ? [] : awpSwaps(u);
+  return K;
+}
+const awpSlots = {item: 2, head: 1, body: 1, pack: 1};
+function awpRoom(u, id) { const q = awpIt(id); return (!q.only || q.only === u.u) && u.eq.map(awpIt).filter(x => x.sl === q.sl).length < awpSlots[q.sl] && (id !== "ammo" || !!awpGun(u)); }
+function awpSwaps(u) { const L = []; AWP.g.units.forEach(v => { if (v.dead || v.side !== u.side || v === u || !awpKZ(u, v)) return; [...new Set(u.eq)].forEach(id => { if (awpRoom(v, id)) L.push({to: v.id, q: id}); }); }); return L; }
+function* awpDrawSup(u) {
+  const g = AWP.g;
+  if (!g.sup.length) g.sup = awpNewSup();
+  const id = g.sup.pop(), q = awpIt(id);
+  awpLog(`${u.lb} finds: ${q.n}.`, u.side); awpNote(q.n, u.side, q.inc ? "⚠" : "🎒");
+  if (id === "lurker") {
+    awpThreat(1, "Lurker");
+    const a = awpDice("RR"), b = awpDice(awpDef(u)), na = awSum(a), nb = awSum(b), hs = awHsN(a);
+    awpQ("The Lurker attacks", a, 2, [null, u.id]); awpQ(`${u.lb} defends`, b, u.side, [null, u.id]);
+    const n = na > nb ? Math.max(0, na - nb + hs - (awpHas(u, "pads") ? 1 : 0)) : 0;
+    if (n) { awpHurt(u, n, hs, 2); if (hs && !u.dead) awpBite(u); }
+    yield* awpShow("Lurker!", n ? `${n} damage to ${u.lb}` : `${u.lb} fights it off`);
+  } else if (id === "trap") {
+    const a = awpDice("WR"), b = awpDice(awpDef(u)), na = awSum(a), nb = awSum(b), hs = awHsN(a), n = na > nb ? na - nb + hs : 0;
+    awpQ("The Booby Trap goes off", a, 2, [null, u.id]); awpQ(`${u.lb}'s Defense`, b, u.side, [null, u.id]);
+    if (n) awpHurt(u, n, hs, 2);
+    yield* awpShow("Booby Trap!", n ? `${n} damage to ${u.lb}` : "No damage");
+    yield* awpMayhem(u.x, u.y, "The Booby Trap");
+  } else {
+    if (awpRoom(u, id)) u.eq.push(id);
+    else { const T = g.units.filter(v => !v.dead && v !== u && v.side === u.side && awpKZ(u, v) && awpRoom(v, id))[0], s = q.sl; if (id === "ammo" && u.eq.map(awpIt).filter(x => x.sl === s).length < awpSlots[s]) u.eq.push(id); else if (T) { T.eq.push(id); awpLog(`${T.lb} takes it.`, u.side); } else awpLog(`${u.lb} has no room and leaves it.`, u.side); }
+    yield awpPace(600);
+  }
+}
+function awpBite(u) { if (u.bit) return; u.bit = 1; awpLog(`${u.lb} is Bitten.`, 2); awpNote(`${u.lb} is Bitten`, u.side, "🦷"); }
+function* awpAct(c) {
+  const g = AWP.g, u = awpU(c.id);
+  if (!u) return;
+  if (!g.act) { g.act = {id: u.id, n: 0, u: [], max: 2, quiet: 0}; if (awpPanics(u)) { yield* awpPanicNow(u); if (g.act.n >= g.act.max || u.dead || awpEng(u).length) awpEndAct(u); return; } }
+  const A = g.act, K = awpCan(u);
+  if (!AWP.fast) { AWP.fx = null; AWP.ways = []; }
+  if (c.k === "end" || c.k === "panic") { awpEndAct(u); return; }
+  const t = c.t && awpU(c.t);
+  let type = c.k;
+  if (c.k === "move" && K.move) {
+    const F = awpField(u, K.move), d = t ? awpGoTo(u, t, K.move) : null;
+    const x = t ? d && d.x : c.x, y = t ? d && d.y : c.y, cost = t ? d && d.c : awpCost(F, x, y);
+    if (x == null || cost > K.move + 0.02 || (!t && !awpFree(x, y, [u.id]))) return;
+    const run = c.run || cost > 4.001;
+    awpMvTo(u, x, y, awpPath(F, x, y));
+    awpLog(`${u.lb} ${run ? "Runs" : "Sneaks"} ${cost.toFixed(1)}"${t ? ` into contact with ${t.lb}` : ""}.`, u.side);
+    yield awpPace(500);
+    if (run) yield* awpNoise(u.x, u.y, u.lb);
+  } else if (c.k === "search" && K.search) {
+    const q = awpCtOf(u), done = q.done;
+    q.by = u.id; q.done = 1;
+    awpLog(`${u.lb} takes a supply counter.`, u.side); awpNote("Supplies", u.side, "📦");
+    if (!done) yield* awpDrawSup(u); else yield awpPace(400);
+  } else if (c.k === "alarm" && K.alarm) { const i = awpCarAt(u); g.al = g.al.filter(x => x !== i); type = "search"; awpLog(`${u.lb} shuts the alarm off.`, u.side); awpNote("Alarm off", u.side, "🔕"); yield awpPace(400); }
+  else if (c.k === "shoot" && K.shoot && t && awpShotOK(u, t)) yield* awpFire(u, t);
+  else if (c.k === "reload" && K.reload) { u.out = 0; u.eq.splice(u.eq.indexOf("ammo"), 1); awpLog(`${u.lb} reloads.`, u.side); awpNote("Reloaded", u.side, "🔫"); yield awpPace(400); }
+  else if ((c.k === "nerve" && K.nerve) || (c.k === "calm" && K.calm)) {
+    const L = awpDice(c.k === "calm" ? "B" : "K"), n = c.k === "calm" ? awSum(L) : awShield(L[0]) ? 1 : 0;
+    awpQ(c.k === "calm" ? "Stay Calm!" : `${u.lb} holds their nerve`, L, u.side, [u.id, null], n ? `Threat down ${n}` : "No change");
+    if (n) awpThreat(-n, u.lb); else awpLog(`${u.lb} tries to stay calm. No change.`, u.side);
+    yield* awpShow(n ? `Threat down to ${g.threat}` : "The Threat stays where it is", "");
+    type = "nerve";
+  } else if (c.k === "hide" && K.hide) { u.prone = 1; awpLog(`${u.lb} hides.`, u.side); awpNote(`${u.lb} hides`, u.side, "🫥"); yield awpPace(300); }
+  else if (c.k === "stand" && K.stand) { u.prone = 0; awpLog(`${u.lb} stands up.`, u.side); yield awpPace(300); }
+  else if (c.k === "noise" && K.noise) yield* awpNoise(u.x, u.y, u.lb);
+  else if (c.k === "swap" && K.swap.some(s => s.to === c.t && s.q === c.q)) { u.eq.splice(u.eq.indexOf(c.q), 1); t.eq.push(c.q); if (awpGun(t) && c.q === awpGun(t).id) { t.out = u.out; u.out = 0; } awpLog(`${u.lb} gives ${awpIt(c.q).n} to ${t.lb}.`, u.side); yield awpPace(400); }
+  else return;
+  A.n++; A.u.push(type); g.n++;
+  if (A.n >= A.max || u.dead || awpEng(u).length) awpEndAct(u);
+}
+function awpEndAct(u) { const g = AWP.g; u.done = 1; g.act = null; g.side = g.scn === 1 ? 0 : 1 - u.side; g.n++; }
+const awpReady = s => awpHu(s).filter(u => !u.done && !awpEng(u).length);
+
+function* awpActPhase() {
+  const g = AWP.g;
+  for (;;) {
+    if (awpWiped()) return;
+    if (!g.act) {
+      if (!awpReady(0).length && !awpReady(1).length) return;
+      if (!awpReady(g.side).length) g.side = 1 - g.side;
+    }
+    const c = yield {k: "turn"};
+    if (c.k === "skip" && !g.act) { awpReady(g.side).forEach(u => { u.done = 1; }); g.side = g.scn === 1 ? 0 : 1 - g.side; continue; }
+    if (!g.act && (!awpU(c.id) || awpU(c.id).side !== g.side || awpU(c.id).done)) continue;
+    yield* awpAct(c);
+  }
+}
+const awpWiped = () => { const g = AWP.g, a = awpHu(0).length, b = awpHu(1).length; return !a || (g.scn === 2 && !b); };
+
+function awpNearHu(w, s) { return awpHu(s).sort((a, b) => awpD(w, a) - awpD(w, b))[0] || null; }
+function* awpMoveN(N, near) {
+  const g = AWP.g, solo = g.scn === 1, left = solo ? [N[0], 0] : N.slice(), enter = [0, 0];
+  let s = g.ini;
+  while (left[0] || left[1]) {
+    if (!left[s]) s = 1 - s;
+    const L = awpWk().filter(w => awpElig(w) && !w.mv);
+    if (!L.length) { enter[0] += left[0]; enter[1] += left[1]; break; }
+    left[s]--;
+    let c;
+    if (near || solo) {
+      const R = L.map(w => ({w, d: awpD(w, awpNearHu(w))})).sort((a, b) => a.d - b.d);
+      const id = near && !solo ? yield {k: "ask", side: s, q: `Pick a Walker to move towards its nearest Survivor (${left[s] + 1} left)`, opts: [{t: "Pick for me", v: "", cls: "primary"}], hl: R.map(r => r.w.id), ai: () => awpPickNear(s, R)} : R[0].w.id;
+      const w = awpU(id) || awpU(awpPickNear(s, R)), h = awpNearHu(w);
+      c = {id: w.id, x: h.x, y: h.y};
+    } else c = yield {k: "walk", side: s, n: left[s] + 1, L: L.map(w => w.id), ai: () => awpAIWalk(s, L)};
+    if (c.all) { AWP.wkAll = 1; c = awpAIWalk(s, L); }
+    const w = awpU(c.id), d = Math.hypot(c.x - w.x, c.y - w.y) || 1;
+    AWP.fast || (AWP.ways = []);
+    const m = awpShamble(w, w.x + (c.x - w.x) / d * (near || solo ? d : 6), w.y + (c.y - w.y) / d * (near || solo ? d : 6), 6);
+    w.mv = 1;
+    awpLog(`${awpCap(awpWho(s, "move"))} ${w.lb} ${m.toFixed(1)}".`, solo ? 2 : s);
+    yield awpPace(550);
+    s = 1 - s;
+  }
+  AWP.wkAll = 0;
+  if (enter[0] + enter[1]) yield* awpEnter(enter[0] + enter[1]);
+}
+const awpEdgeOK = (x, y) => { const g = AWP.g; return awpFree(x, y, [], 1) && !awpHu().some(u => Math.hypot(u.x - x, u.y - y) < 3); };
+function* awpEnter(n) {
+  const g = AWP.g;
+  let s = g.ini, k = 0;
+  while (k < n && awpWk().length < AWP_MAXW) {
+    let c = g.scn === 1 ? awpAIEnter(1) : yield {k: "enter", side: s, n: n - k, ai: () => awpAIEnter(s)};
+    if (c && c.all) { AWP.enAll = 1; c = awpAIEnter(s); }
+    if (!c) break;
+    const w = awpAddWalker(c.x, c.y);
+    w.mv = 1; k++;
+    awpLog(`${w.lb} enters.`, 2);
+    yield awpPace(350);
+    if (g.scn === 2) s = 1 - s;
+  }
+  AWP.enAll = 0;
+  if (k) awpNote(`${k} Walker${k > 1 ? "s" : ""} enter${k > 1 ? "" : "s"}`, 2, "🧟"); else if (n) awpLog("No more Walker models are left to enter.");
+}
+function* awpRollN(pool, why) {
+  const g = AWP.g, r = [0, 0];
+  for (const s of g.scn === 1 ? [0] : [g.ini, 1 - g.ini]) { const L = awpDice(pool); r[s] = awSum(L); awpQ(s ? "The AI's Walkers" : "Your Walkers", L, s, null, String(r[s])); }
+  yield* awpShow(why, g.scn === 1 ? `${r[0]} Walkers move` : `You move ${r[0]}, the AI moves ${r[1]}`);
+  return r;
+}
+function* awpEnterN(pool) { const L = awpDice(pool), n = awSum(L); awpQ("Walkers enter", L, 2, null, String(n)); yield* awpShow(`${n} Walker${n === 1 ? "" : "s"} enter${n === 1 ? "s" : ""}`, "On any table edge, outside every Kill Zone"); if (n) yield* awpEnter(n); }
+function awpCarC(i) { return AWP.g.ter.find(t => t.k === "car" && t.i === i); }
+function* awpEvent() {
+  const g = AWP.g;
+  if (!g.ev.length) g.ev = awpNewEv();
+  const id = g.ev.pop(), E = AW.ev.find(e => e.id === id);
+  awpWk().forEach(w => { w.mv = 0; });
+  g.card = id;
+  awpLog(`Event card: ${E.n}`);
+  if (E.up) awpThreat(E.up, E.n);
+  const b = awBand(g.threat), T = E.L[E.L.length === 1 ? 0 : E.L.length === 2 ? b < 2 ? 0 : 1 : E.L.length === 3 ? Math.max(0, b - 1) : b];
+  yield {k: "card", id, band: T ? T[0] : "", t: T ? T[1] : ""};
+  if (id === "quiet") awpThreat(b < 2 ? 1 : 2, E.n);
+  if (id === "pand") {
+    if (b < 3) yield* awpMoveN(yield* awpRollN(["W", "B", "BB"][b], E.n));
+    else { const n = awpWk().filter(awpElig).length; yield* awpMoveN(g.scn === 1 ? [n, 0] : g.ini ? [Math.floor(n / 2), Math.ceil(n / 2)] : [Math.ceil(n / 2), Math.floor(n / 2)]); }
+    if (b) yield* awpEnterN([null, "W", "B", "BB"][b]);
+  }
+  if (id === "roam") { yield* awpMoveN(b < 2 ? [1, 1] : yield* awpRollN(b === 2 ? "B" : "BB", E.n)); if (b === 3) yield* awpEnterN("B"); }
+  if (id === "hunger" && b) {
+    if (b === 3) { awpWk().forEach(w => { w.prone = 0; }); awpLog("Every prone Walker stands up."); }
+    yield* awpMoveN(b === 1 ? [1, 1] : yield* awpRollN("B", E.n), 1);
+  }
+  if (id === "alarm") {
+    const C = g.ter.filter(t => t.k === "car" && !g.al.includes(t.i)), F = C.filter(t => !awpHu().some(u => awpPD(u.x, u.y, t.p) - 0.5 <= 6)), L = F.length ? F : C;
+    if (L.length) {
+      const s = g.ini, i = yield {k: "ask", side: s, q: "Which car sounds its alarm?", opts: L.map(t => ({t: `The ${t.c} car`, v: t.i})), cars: L.map(t => t.i), ai: () => awpAICar(s, L)};
+      g.al.push(i); const t = awpCarC(i);
+      yield* awpMayhem(t.x, t.y, `The ${t.c} car`);
+    }
+  }
+}
+function* awpEventPhase() {
+  const g = AWP.g;
+  AWP.fast || (AWP.ways = [], AWP.fx = null);
+  for (const i of g.al.slice()) { const t = awpCarC(i); yield* awpMayhem(t.x, t.y, `The ${t.c} car's alarm`); }
+  AWP.fast || (AWP.ways = [], AWP.fx = null);
+  const L = awpWk().filter(awpElig).map(w => ({w, t: awpNearHu(w)})).filter(q => q.t && awpKZ(q.w, q.t)).sort((a, b) => awpD(a.w, a.t) - awpD(b.w, b.t));
+  L.forEach(({w}) => { const t = awpNearHu(w); if (awpKZ(w, t)) awpShamble(w, t.x, t.y, 6, 1); });
+  if (L.length) { awpLog(`${L.length} Walker${L.length > 1 ? "s attack" : " attacks"} out of ${L.length > 1 ? "their Kill Zones" : "its Kill Zone"}.`, 2); awpNote("Kill Zones", 2, "🧟"); yield awpPace(1000); }
+  yield* awpEvent();
+}
+
+function awpFights() {
+  const g = AWP.g, F = [], used = new Map();
+  awpWk().forEach(w => { const T = awpHu().filter(u => awpTouch(u, w)); if (!T.length) return; T.sort((a, b) => (used.get(a.id) || []).length - (used.get(b.id) || []).length || awpD(a, w) - awpD(b, w)); const k = T[0].id; if (!used.has(k)) used.set(k, []); used.get(k).push(w.id); });
+  used.forEach((m, one) => F.push({one, many: m, w: 1}));
+  const S = [], H = awpHu().filter(u => awpEng(u).some(v => v.side < 2)), free = new Set(H.map(u => u.id)), N = u => awpEng(u).filter(v => v.side < 2 && free.has(v.id));
+  for (;;) { const c = H.filter(u => free.has(u.id)).map(u => ({u, n: N(u)})).sort((a, b) => b.n.length - a.n.length)[0]; if (!c || !c.n.length) break; free.delete(c.u.id); c.n.forEach(v => free.delete(v.id)); S.push({one: c.u.id, many: c.n.map(v => v.id)}); }
+  free.forEach(id => { const u = awpU(id), E = awpEng(u).filter(v => v.side < 2).map(v => v.id), a = S.find(f => E.includes(f.one)), b = S.find(f => f.many.some(m => E.includes(m))); if (a) a.many.push(id); else if (b) { const m = b.many.find(x => E.includes(x)); if (b.many.length === 1) { b.many = [b.one]; b.one = m; b.many.push(id); } else { b.many = b.many.filter(x => x !== m); S.push({one: m, many: [id]}); } } });
+  return F.concat(S);
+}
+const awpWkDice = n => "R".repeat(AW_WD[Math.min(5, n)]);
+const awpSideOf = L => L[0].side;
+function awpPoolOf(L, atk, one) { return L[0].side === 2 ? awpWkDice(L.length) : L.map(u => atk ? awpAtk(u) : awpDef(u)).join(""); }
+const awpCanAtk = u => !u.prone && !!awpAtk(u) && !u.fired;
+function awpMelVal(A, B, atk, foeAtk) {
+  const o = awpOdds(awpPoolOf(A, atk), awpPoolOf(B, foeAtk), A[0].side < 2 && B[0].side === 2), e = awpOdds(awpPoolOf(B, foeAtk), awpPoolOf(A, atk), 0), hp = L => L.reduce((a, u) => a + u.hp, 0), w = u => u.side === 2 ? 2.2 : 2 + u.pts / 12;
+  const give = atk ? B[0].side === 2 ? o.hit * Math.min(B.length, 1 + o.dmg / 2) * 1.6 + o.hs * 1.5 : Math.min(o.dmg, hp(B)) * w(B[0]) * 0.8 : 0, take = foeAtk ? Math.min(e.dmg, hp(A)) * w(A[0]) * (e.dmg >= hp(A) ? 1.5 : 1) + (B[0].side === 2 ? e.hs * 2 : 0) : 0;
+  return give - take;
+}
+function* awpPick(L, foe, first) {
+  const s = L[0].side;
+  if (s === 2) return 1;
+  if (!L.every(awpCanAtk)) return 0;
+  const fa = foe[0].side === 2 ? 1 : foe.atk != null ? foe.atk : 1, nm = L.map(u => u.lb).join(" and "), fn = foe[0].side === 2 ? `${foe.length} Walker${foe.length > 1 ? "s" : ""}` : foe.map(u => u.lb).join(" and "), stand = foe[0].side === 2 && foe.every(u => u.prone) ? 0 : 1;
+  const P = [1, 0].map(k => awpOdds(awpPoolOf(L, k), foe[0].side === 2 && !stand ? AW.walker.d.repeat(foe.length) : awpPoolOf(foe, fa), foe[0].side === 2).win);
+  return yield {k: "ask", side: s, mel: 1, q: `${nm} against ${fn}: attack or defend?`, hl: L.concat(foe).map(u => u.id), opts: [{t: `⚔ Attack (${awPoolTxt(awpPoolOf(L, 1))}), win ${Math.round(P[0] * 100)}%`, v: 1, cls: "primary"}, {t: `🛡 Defend (${awPoolTxt(awpPoolOf(L, 0))}), win ${Math.round(P[1] * 100)}%`, v: 0}], ai: () => awpMelVal(L, foe, 1, fa) >= awpMelVal(L, foe, 0, fa) - (awpErrH("mel") ? -1 : 0) ? 1 : 0};
+}
+function awpErrH(k) { const g = AWP.g; return !AWP.fast && pcErrH(`${g.eSeed}|${g.round}|${g.n}|${k}`) < g.err[1]; }
+function awpPush(L, F) {
+  const cx = F.reduce((a, u) => a + u.x, 0) / F.length, cy = F.reduce((a, u) => a + u.y, 0) / F.length;
+  let ok = true;
+  L.filter(u => !u.dead).forEach(u => {
+    const e = F.length === 1 ? F[0] : F.slice().sort((a, b) => awpD(u, a) - awpD(u, b))[0], d = Math.hypot(u.x - e.x, u.y - e.y) || 1, a0 = Math.atan2(u.y - e.y, u.x - e.x);
+    let p = null;
+    for (const da of [0, 0.35, -0.35, 0.7, -0.7]) { const x = u.x + Math.cos(a0 + da), y = u.y + Math.sin(a0 + da); if (awpFree(x, y, [u.id]) && !p) p = [x, y]; }
+    if (!p) for (let k = 0.9; k > 0.2 && !p; k -= 0.1) if (awpFree(u.x + Math.cos(a0) * k, u.y + Math.sin(a0) * k, [u.id])) p = [u.x + Math.cos(a0) * k, u.y + Math.sin(a0) * k];
+    if (p) { u.x = p[0]; u.y = p[1]; } else ok = false;
+  });
+  return ok;
+}
+function awpWinSpot(u, E) {
+  for (let r = 0.4; r < 5; r += 0.3) { const C = []; for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, x = u.x + Math.cos(a) * r, y = u.y + Math.sin(a) * r; if (awpFree(x, y, [u.id]) && E.every(e => Math.hypot(e.x - x, e.y - y) >= 2) && !AWP.g.units.some(v => !v.dead && awpFoe(u, v) && Math.hypot(v.x - x, v.y - y) < 1.05)) C.push([x, y]); } if (C.length) return C[0]; }
+  return null;
+}
+function* awpFight(f) {
+  const g = AWP.g, live = () => { const o = awpU(f.one); return !awpOn(o) ? null : [[o], f.many.map(awpU).filter(u => awpOn(u) && awpTouch(o, u))]; };
+  let P = live();
+  if (!P || !P[1].length) return;
+  if (!AWP.fast) { AWP.ways = []; AWP.fx = {mel: P.flat().map(u => u.id)}; }
+  for (const u of P.flat().filter(q => q.u === "sandra" && !q.prone)) {
+    const E = awpEng(u), odds = E.length && awpOdds(E[0].side === 2 ? awpWkDice(E.length) : E.map(awpAtk).join(""), awpDef(u), 0);
+    const y = yield {k: "ask", side: u.side, q: `${u.lb} is Nimble: try to slip away?`, hl: [u.id], opts: [{t: "Roll the black die", v: 1, cls: "primary"}, {t: "Stay and fight", v: 0}], ai: () => odds && odds.dmg > 0.45 ? 1 : 0};
+    if (!y) continue;
+    const L = awpDice("K"), ok = awShield(L[0]), sp = ok && awpWinSpot(u, E);
+    awpQ(`${u.lb} is Nimble`, L, u.side, [u.id, null], ok ? "Slips away" : "Caught");
+    yield* awpShow(ok ? `${u.lb} slips away` : `${u.lb} is caught`, "");
+    if (sp) { u.x = sp[0]; u.y = sp[1]; awpLog(`${u.lb} slips out of the melee.`, u.side); yield awpPace(400); }
+  }
+  P = live(); if (!P || !P[1].length) return;
+  for (const s of [g.ini, 1 - g.ini]) for (const u of P.flat().filter(q => q.side === s && !q.prone && !q.fired && !q.dead)) {
+    const q = awpGun(u), E = (P[0][0] === u ? P[1] : P[0]).filter(v => !v.dead);
+    if (!q || u.out || u.panic || !E.length) continue;
+    const c = yield {k: "ask", side: s, q: `${u.lb} may fire the ${q.n} first. It makes MAYHEM, and then ${u.lb} can only defend.`, hl: E.map(v => v.id), opts: E.map(v => ({t: `🎯 ${v.lb}, ${Math.round(awpOdds(u.S + q.s, awpDef(v), 0).hit * 100)}%`, v: v.id})).concat([{t: "Do not shoot", v: 0, cls: "primary"}]), ai: () => awpAIGun(u, E)};
+    if (!c) continue;
+    u.fired = 1;
+    yield* awpFire(u, awpU(c), {mel: 1});
+  }
+  P = live(); if (!P || !P[1].length) return;
+  if (P[1][0].side === 2) P[1] = awpWk().filter(w => awpTouch(P[0][0], w) && (f.many.includes(w.id) || !awpHu().some(h => h !== P[0][0] && awpTouch(h, w))));
+  const [A, B] = P, fi = A[0].side === g.ini || B[0].side === 2 ? 0 : 1;
+  for (const i of [fi, 1 - fi]) { P[i].atk = null; }
+  for (const i of [fi, 1 - fi]) P[i].atk = yield* awpPick(P[i], P[1 - i]);
+  const pool = L => L[0].side === 2 ? L.every(u => u.prone) ? AW.walker.d.repeat(Math.min(5, L.length)) : awpWkDice(L.length) : awpPoolOf(L, L.atk);
+  P.forEach(L => { if (L[0].side === 2) L.atk = L.every(u => u.prone) ? 0 : 1; });
+  const R = P.map(L => awpDice(pool(L)));
+  P.forEach((L, i) => { if (L.atk) L.forEach(u => { if (u.side < 2 && u.ty === "Bruiser" && (awpWpn(u) || {}).id === "bat") { const x = R[i].find(q => q.c === "R" && !awVal(q)); if (x) { x.i = awpR6() - 1; x.re = 1; awpLog(`${u.lb} re-rolls a red die.`, u.side); } } }); });
+  const N = R.map(awSum), nm = L => L[0].side === 2 ? L.length > 1 ? `${L.length} Walkers` : L[0].lb : L.map(u => u.lb).join(" and ");
+  P.forEach((L, i) => awpQ(`${nm(L)} ${L.atk ? "attack" : "defend"}${L.length > 1 ? "" : "s"}`, R[i], L[0].side, [P[0][0].id, P[1][0].id]));
+  const w = N[0] > N[1] ? 0 : N[1] > N[0] ? 1 : B[0].side === 2 ? 0 : A[0].side === g.ini ? 0 : 1, W = P[w], X = P[1 - w], hs = awHsN(R[w]);
+  awpLog(`${nm(A)} against ${nm(B)}: ${N[0]} to ${N[1]}. ${nm(W)} win${W.length > 1 ? "" : "s"}.`, W[0].side);
+  let n = W.atk ? Math.abs(N[0] - N[1]) : 0, sub = `${N[w]} against ${N[1 - w]}`;
+  const had = X.slice();
+  if (n > 0) {
+    if (X[0].side === 2) { const L = X.slice().sort((a, b) => a.prone - b.prone), k = Math.min(n, L.length); let h = hs; L.slice(0, k).forEach(u => { const hh = !u.prone && h > 0; if (hh) h--; awpHurt(u, 1, hh, W[0].side); }); }
+    else {
+      let h = hs, L = X.slice().sort((a, b) => a.hp - b.hp);
+      const pay = new Map();
+      while ((n > 0 || h > 0) && L.length) { const u = L[0], hh = h > 0 ? 1 : 0; let k = hh; h -= hh; const need = u.hp + (awpHas(u, "pads") ? 1 : 0); const take = L.length === 1 ? n : Math.min(n, Math.max(0, need - k)); k += take; n -= take; pay.set(u, [k, hh]); L.shift(); if (n <= 0) break; }
+      pay.forEach(([k, hh], u) => { const d = Math.max(0, k - (awpHas(u, "pads") ? 1 : 0)); if (d) { awpHurt(u, d, hh, W[0].side); if (W[0].side === 2 && hs && !u.dead) awpBite(u); } });
+    }
+  }
+  yield* awpShow(`${nm(W)} win${W.length > 1 ? "" : "s"}`, sub + (W.atk ? "" : ", defending: no damage"));
+  if (!awpPush(had, W.filter(u => !u.dead).length ? W : A)) awpPush(W, had);
+  yield awpPace(600);
+}
+function* awpMelee() {
+  const g = AWP.g;
+  g.units.forEach(u => { u.fired = 0; });
+  let F = awpFights();
+  if (!F.length) { awpLog("No melee this turn."); return; }
+  awpThreat(1, "Melee");
+  yield awpPace(500);
+  while (F.length && !awpWiped()) {
+    let i = 0;
+    const lb = f => `${awpU(f.one).lb} against ${f.w ? `${f.many.length} Walker${f.many.length > 1 ? "s" : ""}` : f.many.map(m => awpU(m).lb).join(" and ")}`;
+    F = F.filter(f => awpOn(awpU(f.one)) && f.many.some(m => awpOn(awpU(m)) && awpTouch(awpU(f.one), awpU(m))));
+    if (!F.length) break;
+    if (F.length > 1) { const Q = F; i = yield {k: "ask", side: g.scn === 1 ? 0 : g.ini, q: "Which melee is fought first?", hl: F.flatMap(f => [f.one].concat(f.many)), opts: F.map((f, j) => ({t: lb(f), v: j})), ai: () => 0}; if (!Q[i]) i = 0; }
+    const f = F.splice(i, 1)[0];
+    yield* awpFight(f);
+  }
+  if (!AWP.fast) { AWP.fx = null; AWP.ways = []; }
+}
+const awpCnt = s => { const g = AWP.g; return g.ct.filter(c => c.by && awpU(c.by) && !awpU(c.by).dead && awpU(c.by).side === s).length; };
+function awpOver(w, txt) { const g = AWP.g; g.over = {w, txt, v: [awpCnt(0), awpCnt(1)]}; g.phase = "over"; awpLog(txt); }
+function* awpEnd() {
+  const g = AWP.g, W = awpWk().filter(w => w.prone);
+  if (W.length) { const L = awpDice("K".repeat(W.length)); let k = 0; W.forEach((w, i) => { if (awShield(L[i])) { w.prone = 0; k++; } }); awpQ("Prone Walkers", L, 2, null, `${k} stand${k === 1 ? "s" : ""} up`); awpLog(`${k} of ${W.length} prone Walkers stand up.`, 2); }
+  awpHu().filter(u => u.bit).forEach(u => { const L = awpDice("K"), ok = awShield(L[0]); awpQ(`${u.lb} is Bitten`, L, u.side, [u.id, null], ok ? "Holds on" : "Loses 1 health"); if (!ok) awpHurt(u, 1, 0, 2, "The bite was fatal."); });
+  if (AWP.rq.length) yield* awpShow("End phase", "");
+  const a = awpHu(0).length, b = awpHu(1).length;
+  if (g.scn === 1) {
+    if (a && g.ct.every(c => c.by && awpU(c.by) && !awpU(c.by).dead)) return awpOver(0, "All three supply counters are yours.");
+    if (!a) return awpOver(1, "Sandra and Patrick are dead.");
+    awpThreat(g.threat < 18 ? 1 : 0, "Solo game");
+  } else {
+    if (!a && !b) return awpOver(-1, "Nobody is left alive.");
+    if (!a) return awpOver(1, "Your group is wiped out.");
+    if (!b) return awpOver(0, "The AI's group is wiped out.");
+    if (g.threat >= 18) { const v = [awpCnt(0), awpCnt(1)]; return awpOver(v[0] > v[1] ? 0 : v[1] > v[0] ? 1 : -1, "The Threat reached its maximum."); }
+    g.ini = 1 - g.ini;
+  }
+}
+function* awpMain() {
+  const g = AWP.g;
+  if (g.phase === "start") {
+    if (g.first >= 0) { g.ini = g.first; if (g.scn === 2) awpLog(`${awpCap(awpWho(g.ini, "have", "has"))} Initiative first.`, g.ini); }
+    else { let a, b; do { a = awpDice("B"); b = awpDice("B"); awpQ("You", a, 0); awpQ("The AI", b, 1); } while (awSum(a) === awSum(b)); g.ini = awSum(a) > awSum(b) ? 0 : 1; awpLog(`${awpCap(awpWho(g.ini, "win"))} the roll and ${g.ini ? "has" : "have"} Initiative first.`, g.ini); yield* awpShow(g.ini ? "The AI has Initiative" : "You have Initiative", "Rolled a blue die each"); }
+    g.phase = "new";
+  }
+  while (!g.over) {
+    if (g.phase === "new") { g.round++; g.units.forEach(u => { u.done = 0; u.panic = 0; u.bers = 0; }); g.act = null; g.side = g.ini; g.phase = "act"; g.card = null; awpNote(`Turn ${g.round}`, 2, "▶"); }
+    if (g.phase === "act") yield* awpActPhase();
+    if (!awpWiped() && (g.phase === "act" || g.phase === "event")) { g.phase = "event"; yield* awpEventPhase(); }
+    if (!awpWiped()) { g.phase = "melee"; yield* awpMelee(); }
+    g.phase = "end"; yield* awpEnd();
+    if (!g.over) g.phase = "new";
+  }
+}
+
+function awpRun(v) {
+  for (;;) {
+    if (!AWP.gen) return;
+    if (AWP.budget && Date.now() > AWP.budget) { AWP.pend = {v}; return; }
+    const r = AWP.gen.next(v);
+    v = undefined;
+    if (r.done) { AWP.gen = null; AWP.ask = null; awpZoomOff(); awpSave(); awpRender(); return; }
+    const y = r.value;
+    if (y.k === "wait" || y.k === "card") {
+      if (AWP.fast) continue;
+      if (y.k === "card") { AWP.ask = {...y, k: "ask", card: 1, q: "", opts: [{t: "OK", v: 0, cls: "primary"}]}; awpRender(); return; }
+      awpRender(); clearTimeout(AWP.timer); AWP.timer = setTimeout(() => awpRun(), y.ms); return;
+    }
+    if (y.k === "dice") {
+      const rq = AWP.rq.slice(); AWP.rq = [];
+      if (AWP.fast || !rq.length) continue;
+      awpRender();
+      if (!AWP.show) { clearTimeout(AWP.timer); AWP.timer = setTimeout(() => awpRun(), 450); return; }
+      let gone = false;
+      const G = AWP.g, go = () => { if (gone) return; gone = true; if (AWP.g === G && AWP.gen) awpRun(); };
+      const pics = pcSides(rq.map(q => ({...q, pr: q.pr || [null, null]})), id => { const u = AWP.g.units.find(q => q.id === id); return u && {img: u.img, side: u.side === 2 ? 1 : u.side, lbl: u.lb, nm: u.n, cls: "pc-t"}; });
+      if (!pcDice(() => rq.map((q, i) => ({label: q.lab, dice: q.L.map(awDie), who: q.who === 2 ? -1 : q.who == null ? -1 : q.who, res: q.res, pics: pics[i]})), `<b>${esc(y.title || "Dice")}</b><small>${esc(y.sub || "")}</small>`, null, go, "aw")) { clearTimeout(AWP.timer); AWP.timer = setTimeout(go, 450); }
+      return;
+    }
+    if (y.k === "turn") {
+      if (awpAI(AWP.g.side)) {
+        if (AWP.fast) { v = awpAIPick(); continue; }
+        clearTimeout(AWP.timer); awpRender();
+        AWP.timer = setTimeout(() => { if (AWP.gen) awpRun(awpAIPick()); }, 60); return;
+      }
+      Object.assign(AWP, {ask: y, to: null, tgt: null, opt: null, more: 0});
+      if (AWP.g.act) AWP.sel = AWP.g.act.id; else if (!awpMayAct(awpU(AWP.sel))) { AWP.sel = null; awpZoomOff(); }
+      awpSave(); awpRender(); return;
+    }
+    if (awpAI(y.side) || (y.k === "walk" && AWP.wkAll) || (y.k === "enter" && AWP.enAll)) { v = typeof y.ai === "function" ? y.ai() : y.ai; continue; }
+    Object.assign(AWP, {ask: y, to: null, tgt: null, sel: null}); awpZoomOff(); awpRender(); return;
+  }
+}
+function awpAnswer(v) { if (!AWP.ask) return; Object.assign(AWP, {ask: null, to: null, tgt: null, opt: null, more: 0}); awpRun(v); }
+function awpPump(ms) { AWP.budget = Date.now() + ms; const p = AWP.pend; AWP.pend = null; awpRun(p ? p.v : undefined); AWP.budget = 0; return !!AWP.gen; }
+function awpGo() { clearTimeout(AWP.timer); AWP.gen = awpMain(); AWP.pend = null; awpRun(); }
+
+const awpWorth = u => (u.hp / u.mh) * (6 + u.pts / 10) + 4;
+function awpEval(s) {
+  const g = AWP.g, H = awpHu(), W = awpWk().filter(w => !w.prone), sg = u => u.side === s ? 1 : -1, cn = [awpCnt(0), awpCnt(1)];
+  let v = 12 * (cn[s] - cn[1 - s]) + (cn[s] - cn[1 - s]) * g.threat * 0.35;
+  H.forEach(u => {
+    const k = sg(u), held = g.ct.filter(c => c.by === u.id).length;
+    let x = awpWorth(u) - (u.bit ? 3 : 0) - (u.out ? 1 : 0) + u.eq.length * 0.4 - (awpPanics(u) ? 0.7 : 0);
+    const near = W.filter(w => awpKZ(w, u)).length;
+    if (near) { const D = awpDef(u), a = awpAtk(u), o = awpOdds(awpWkDice(near), u.prone || !a ? D : awpDist(a).P.length > awpDist(D).P.length ? a : D, 0), kill = Math.min(1, o.dmg / u.hp); x -= Math.min(o.dmg, u.hp) / u.mh * (6 + u.pts / 10) * 1.3 + o.hs * 2 + kill * (4 + held * 7); }
+    W.forEach(w => { const d = awpD(w, u); if (d >= 3 && d < 7) x -= 0.12; });
+    const E = awpEng(u).filter(e => e.side < 2);
+    if (E.length) { const o = awpOdds(awpAtk(u) || "", E.map(e => awpAtk(e) || awpDef(e)).join(""), 0); x += Math.min(o.dmg, E[0].hp) * (1.5 + g.ct.filter(c => c.by === E[0].id).length * 2 / E[0].hp); }
+    v += k * x;
+  });
+  const C = g.ct.filter(c => !c.by);
+  [s, 1 - s].forEach(p => {
+    const P = [], U = H.filter(u => u.side === p && !awpEng(u).length);
+    U.forEach(u => C.forEach(c => P.push([awpD(u, c), u.id, c.id])));
+    P.sort((a, b) => a[0] - b[0]);
+    const a = new Set(), b = new Set();
+    P.forEach(([d, u, c]) => { if (a.has(u) || b.has(c)) return; a.add(u); b.add(c); v += (p === s ? 1 : -0.5) * 7 * Math.exp(-Math.max(0, d - 0.9) / 7); });
+  });
+  return v;
+}
+let awpSimN = 0;
+function awpDrain(gen) { let v; for (let i = 0; i < 400; i++) { const r = gen.next(v); if (r.done) return; const y = r.value; v = y.k === "ask" || y.k === "walk" || y.k === "enter" ? typeof y.ai === "function" ? y.ai() : y.ai : undefined; } }
+function awpClone(G) { const {log, ...r} = G, g = JSON.parse(JSON.stringify(r)); g.log = []; return g; }
+function awpTry(c, then) {
+  const G = AWP.g, f = AWP.fast, q = AWP.rq;
+  AWP.g = awpClone(G); AWP.fast = true; AWP.rq = []; AWP.g.rs = (G.rs ^ Math.imul(++awpSimN, 0x9E3779B1)) >>> 0;
+  try { awpDrain(awpAct(c)); return then(); } finally { AWP.g = G; AWP.fast = f; AWP.rq = q; }
+}
+function awpCands(u, second) {
+  const g = AWP.g, K = awpCan(u), s = u.side, L = [{k: "end"}], add = (k, o) => L.push({k, ...(o || {})});
+  if (K.panic) return [{k: "panic", id: u.id}];
+  if (K.search) add("search");
+  if (K.alarm) add("alarm");
+  if (K.stand) add("stand");
+  if (K.reload) add("reload");
+  if (K.calm) add("calm"); else if (K.nerve) add("nerve");
+  if (K.shoot) g.units.filter(t => !t.dead && awpFoe(u, t) && awpD(u, t) <= 11).map(t => ({t, S: awpShotOK(u, t)})).filter(x => x.S && !(x.S.mel && awpFightOf(x.t).some(v => v.side === s))).map(x => ({t: x.t, v: awpOdds(x.S.a, x.S.d, 0).hit * (x.t.side < 2 ? 3 + g.ct.filter(c => c.by === x.t.id).length * 2 : awpKZ(x.t, u) ? 2.5 : 1)})).sort((a, b) => b.v - a.v).slice(0, second ? 2 : 3).forEach(x => add("shoot", {t: x.t.id}));
+  if (K.swap && K.swap.length) K.swap.slice(0, 2).forEach(x => { const q = awpIt(x.q), v = awpU(x.to); if ((x.q === "ammo" && v.out) || (q.m && !awpWpn(v) && u.eq.filter(i => awpIt(i).m).length > 1)) add("swap", {t: x.to, q: x.q}); });
+  if (K.move) {
+    const mv = K.move, F = awpField(u, mv), pt = (x, y) => { if (awpFree(x, y, [u.id]) && awpCost(F, x, y) <= mv) add("move", {x, y}); };
+    const C = g.ct.filter(c => !c.by).sort((a, b) => awpD(u, a) - awpD(u, b)).slice(0, second ? 2 : 4);
+    C.forEach(c => { const p = awpGoCt(u, c, mv); if (p) add("move", {x: p.x, y: p.y}); });
+    if (C.length && !L.some(x => x.k === "move")) {
+      const D = awpField(u, 16), c = C.map(q => ({q, p: awpGoCt(u, q, 16)})).filter(x => x.p).sort((a, b) => a.p.c - b.p.c)[0];
+      if (c) { const P = awpPath(D, c.p.x, c.p.y); for (const lim of mv > 4 ? [3.9, 7.9] : [3.9]) { let d = 0, b = null; for (let i = 1; i < P.length; i++) { d += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (d > lim) break; b = P[i]; } if (b) pt(b[0], b[1]); } }
+    }
+    awpHu(1 - s).filter(e => awpD(u, e) < mv + 1.5).forEach(e => { if (awpAtk(u) && awpGoTo(u, e, mv)) add("move", {t: e.id}); });
+    const T = [];
+    for (let i = 0; i < 16; i++) for (const r of mv > 4 ? [3.8, 7.6] : [3.8]) { const a = i * Math.PI / 8, x = u.x + Math.cos(a) * r, y = u.y + Math.sin(a) * r; if (!awpFree(x, y, [u.id]) || awpCost(F, x, y) > mv) continue; T.push([x, y, Math.min(9, ...awpWk().filter(w => !w.prone).map(w => Math.hypot(w.x - x, w.y - y))) - (r > 4 ? 1 : 0)]); }
+    T.sort((a, b) => b[2] - a[2]).slice(0, second ? 1 : 2).forEach(p => add("move", {x: p[0], y: p[1]}));
+  }
+  return L.map(c => ({...c, id: u.id}));
+}
+function awpPlanVal(c, s, n) {
+  let t = 0;
+  for (let i = 0; i < n; i++) t += awpTry(c, () => {
+    const g = AWP.g;
+    let b = awpEval(s);
+    if (g.act && c.k !== "end") { const u = awpU(g.act.id); for (const d of awpCands(u, 1)) if (d.k !== "end") b = Math.max(b, awpTry(d, () => awpEval(s)) - 0.05); }
+    return b;
+  });
+  return t / n;
+}
+function awpAIPick() {
+  const g = AWP.g, s = g.side, U = g.act ? [awpU(g.act.id)] : awpReady(s), base = awpEval(s), rnd = AWP.fast ? awpRnd : null, n = AWP.fast ? 1 : g.dif === "e" ? 1 : g.dif === "n" ? 2 : 4, R = [];
+  if (!U.length) return {k: "skip"};
+  U.forEach(u => awpCands(u).forEach(c => R.push({c, v: c.k === "panic" ? base + 0.2 : awpPlanVal(c, s, c.k === "end" ? 1 : n)})));
+  R.sort((a, b) => b.v - a.v);
+  const e = AWP.fast ? g.err[s] : g.err[1], roll = rnd ? rnd() : pcErrH(`${g.eSeed}|${g.round}|${g.n}|pick`);
+  if (roll < e && R.length > 1) return R[Math.min(R.length - 1, 1 + Math.floor(roll / e * Math.min(7, R.length - 1)))].c;
+  return R[0].c;
+}
+const awpSoft = u => 1 + AWP.g.ct.filter(c => c.by === u.id).length * 0.8 + (1 - u.hp / u.mh) + 6 / (4 + u.pts / 5);
+function awpAIWalk(s, L) {
+  const G = AWP.g, foe = awpHu(1 - s), own = awpHu(s), f = AWP.fast;
+  let best = null;
+  const pr = (L2, w) => L2.reduce((a, u) => { const d = awpD(w, u); return a + awpSoft(u) * (d <= 1.05 ? 6 : d < 3 ? 5 : d < 9 ? 3 - d / 4 : 0.3); }, 0);
+  AWP.fast = true;
+  L.forEach(w => {
+    const x = w.x, y = w.y, v0 = pr(foe, w) - pr(own, w);
+    foe.forEach(t => { if (awpD(w, t) > 14 && best) return; awpShamble(w, t.x, t.y, 6); const v = pr(foe, w) - pr(own, w) - v0; w.x = x; w.y = y; if (!best || v > best.v) best = {v, id: w.id, x: t.x, y: t.y}; });
+  });
+  AWP.fast = f;
+  return best || {id: L[0].id, x: G.W / 2, y: G.W / 2};
+}
+function awpAIEnter(s) {
+  const g = AWP.g, L = [], foe = awpHu(1 - s), own = awpHu(s);
+  for (let k = 0.5; k <= g.W - 0.5; k += 0.5) [[k, 0.5], [k, g.W - 0.5], [0.5, k], [g.W - 0.5, k]].forEach(([x, y]) => { if (!awpEdgeOK(x, y)) return; const d = M => Math.min(20, ...M.map(u => Math.hypot(u.x - x, u.y - y))); L.push({x, y, v: g.scn === 1 ? awpRnd() : d(own) - d(foe) * 1.5 + awpRnd()}); });
+  return L.sort((a, b) => b.v - a.v)[0] || null;
+}
+function awpPickNear(s, R) { const A = R.map(r => ({id: r.w.id, d: r.d, h: awpNearHu(r.w)})), F = A.filter(a => a.h && a.h.side !== s); return (F.length ? F.sort((a, b) => a.d - b.d) : A.sort((a, b) => b.d - a.d))[0].id; }
+function awpAICar(s, L) { const v = t => awpHu().reduce((a, u) => a + (u.side === s ? -1 : 1) * 10 / (2 + awpD(u, t)), 0); return L.slice().sort((a, b) => v(b) - v(a))[0].i; }
+function awpAIGun(u, E) {
+  const q = awpGun(u), t = E.map(v => ({v, h: awpOdds(u.S + q.s, awpDef(v), 0)})).sort((a, b) => b.h.dmg - a.h.dmg)[0], a = awpMelVal([u], E, 1, 1), foes = awpNear10(u.x, u.y).length;
+  if (t.v.side < 2) return t.h.dmg > 1.2 && t.h.dmg > awpOdds(awpAtk(u), awpAtk(E[0]) || awpDef(E[0]), 0).dmg * 0.7 ? t.v.id : 0;
+  if (t.v.prone && E.length > 1) return 0;
+  return a < 0.4 && t.h.hit > 0.55 && (E.length > 1 || foes < 3) ? t.v.id : 0;
+}
+
+const AWP_UPDATES = [["v1.187", "All Out War Play AI: both tutorials from the Quick Start Guide, against an AI group or solo against the Walkers, with Easy, Normal and Hard and a win-rate simulator."]];
+const AWP_PH = [["act", "Action"], ["event", "Event"], ["melee", "Melee"], ["end", "End"]];
+const awpF = n => (+n).toFixed(2);
+const awpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-awp="${k}"${d || ""}>${t}</button>`;
+const awpSelU = () => AWP.sel ? awpU(AWP.sel) : null;
+const awpMy = () => !!(AWP.g && AWP.ask && AWP.ask.k === "turn" && AWP.g.side === 0 && !AWP.auto);
+const awpShort = () => innerHeight < 520;
+const awpPctS = p => Math.round(p * 100) + "%";
+function awpMayAct(u) { const g = AWP.g; if (!awpMy() || !u || u.dead || u.side || u.done) return false; return g.act ? g.act.id === u.id : !awpEng(u).length; }
+
+const AWP_CARC = {blue: ["#2f5f95", "#4f86c4"], green: ["#4a6b3a", "#6f9558"], red: ["#8e2620", "#c04338"], white: ["#b9b6aa", "#e4e1d6"]};
+function awpPaint() {
+  const g = AWP.g, sig = g.scn + "" + g.ter.length;
+  if (AWP.bg && AWP.bgS === sig) return AWP.bg;
+  const N = 1200, c = document.createElement("canvas"), x = c.getContext("2d"), R = pcRng(77 + g.scn), S = N / g.W;
+  c.width = c.height = N;
+  x.fillStyle = g.scn === 1 ? "#6d6a62" : "#4a4b4c"; x.fillRect(0, 0, N, N);
+  const blob = (a, b, r, k) => { const q = x.createRadialGradient(a, b, 0, a, b, r); q.addColorStop(0, k); q.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = q; x.fillRect(a - r, b - r, 2 * r, 2 * r); };
+  for (let i = 0; i < 46; i++) blob(R() * N, R() * N, 60 + R() * 170, R() < .5 ? "rgba(150,146,134,.16)" : "rgba(14,14,16,.26)");
+  if (g.scn === 1) { x.strokeStyle = "rgba(25,24,22,.75)"; x.lineWidth = 4; for (let i = 1; i < 5; i++) { x.beginPath(); x.moveTo(0, i * N / 5); x.lineTo(N, i * N / 5); x.moveTo(i * N / 5, 0); x.lineTo(i * N / 5, N); x.stroke(); } x.strokeStyle = "rgba(214,176,48,.55)"; x.lineWidth = 14; x.setLineDash([60, 26]); x.strokeRect(N * .055, N * .055, N * .89, N * .89); x.setLineDash([]); }
+  else {
+    x.fillStyle = "rgba(226,222,206,.42)"; for (let i = 0; i < 10; i++) x.fillRect(N * .03 + i * N * .1, N * .497, N * .055, 8);
+    x.strokeStyle = "rgba(224,190,70,.34)"; x.lineWidth = 7; [.235, .765].forEach(k => { x.beginPath(); x.moveTo(0, N * k); x.lineTo(N, N * k); x.stroke(); });
+    [0, N].forEach(e => { const y = e ? N - S * 1.15 : 0; x.fillStyle = "#77756d"; x.fillRect(0, y, N, S * 1.15); x.fillStyle = "rgba(20,20,20,.6)"; x.fillRect(0, e ? y - 5 : S * 1.15, N, 5); x.strokeStyle = "rgba(25,25,25,.45)"; x.lineWidth = 2; for (let i = 1; i < 10; i++) { x.beginPath(); x.moveTo(i * N / 10, y); x.lineTo(i * N / 10, y + S * 1.15); x.stroke(); } });
+  }
+  for (let i = 0; i < 30000; i++) { const v = R() < .55 ? 16 : 150; x.fillStyle = `rgba(${v},${v},${v},${.05 + R() * .13})`; x.fillRect(R() * N, R() * N, 1 + R() * 2, 1 + R() * 2); }
+  x.strokeStyle = "rgba(12,12,12,.55)";
+  for (let i = 0; i < 18; i++) { let a = R() * N, b = R() * N, t = R() * 7; x.lineWidth = .8 + R() * 2; x.beginPath(); x.moveTo(a, b); for (let k = 0; k < 11; k++) { t += R() * 1.5 - .75; a += Math.cos(t) * 22; b += Math.sin(t) * 22; x.lineTo(a, b); } x.stroke(); }
+  for (let i = 0; i < 11; i++) { const a = R() * N, b = R() * N; for (let k = 0; k < 30; k++) { const t = R() * 7, l = Math.pow(R(), 2) * 55; x.fillStyle = `rgba(${84 + R() * 36},10,8,${.3 + R() * .3})`; x.beginPath(); x.arc(a + Math.cos(t) * l, b + Math.sin(t) * l, (1 - l / 60) * 8 * R() + 1, 0, 7); x.fill(); } }
+  AWP.bgS = sig;
+  return AWP.bg = c.toDataURL("image/jpeg", .86);
+}
+function awpTerSvg() {
+  const g = AWP.g;
+  return g.ter.map(t => {
+    const l = t.l, w = t.w, X = `transform="translate(${awpF(t.x)} ${awpF(t.y)}) rotate(${t.a})"`;
+    if (t.k === "bar") return `<g class="awp-bar" ${X}><rect x="${-l / 2 + .1}" y="${-w / 2 + .14}" width="${l}" height="${w}" class="sh"/><rect x="${-l / 2}" y="${-w / 2}" width="${l}" height="${w}" rx=".08" class="a"/><rect x="${-l / 2}" y="-.2" width="${l}" height=".4" class="b"/>${[-1.2, -.4, .4, 1.2].map(k => `<path d="M${k - .16},.2 L${k + .06},-.2 L${k + .26},-.2 L${k + .04},.2 Z" class="c"/>`).join("")}</g>`;
+    const [a, b] = AWP_CARC[t.c] || AWP_CARC.blue, on = g.al.includes(t.i);
+    return `<g class="awp-car${on ? " on" : ""}" ${X}><rect x="${-l / 2 + .12}" y="${-w / 2 + .16}" width="${l}" height="${w}" rx=".5" class="sh"/>${[[-.32, -1], [.3, -1], [-.32, 1], [.3, 1]].map(([i, j]) => `<rect x="${awpF(l * i - .35)}" y="${awpF(j * (w / 2 - .06) - .12)}" width=".7" height=".24" rx=".08" fill="#0d0d0e"/>`).join("")}<rect x="${-l / 2}" y="${-w / 2 + .05}" width="${l}" height="${w - .1}" rx=".45" fill="${a}" stroke="#0b0c0d" stroke-width=".07"/><rect x="${awpF(-l * .47)}" y="${awpF(-w * .41)}" width="${awpF(l * .94)}" height="${awpF(w * .82)}" rx=".36" fill="${b}" opacity=".55"/><path d="M${awpF(-l * .24)},${awpF(-w * .38)} L${awpF(-l * .33)},${awpF(-w * .3)} L${awpF(-l * .33)},${awpF(w * .3)} L${awpF(-l * .24)},${awpF(w * .38)} Z M${awpF(l * .16)},${awpF(-w * .38)} L${awpF(l * .28)},${awpF(-w * .3)} L${awpF(l * .28)},${awpF(w * .3)} L${awpF(l * .16)},${awpF(w * .38)} Z" fill="#1c2a33" stroke="#0b0c0d" stroke-width=".04"/><rect x="${awpF(-l * .2)}" y="${awpF(-w * .36)}" width="${awpF(l * .33)}" height="${awpF(w * .72)}" rx=".18" fill="${a}" stroke="rgba(0,0,0,.4)" stroke-width=".04"/>${[-1, 1].map(j => `<rect x="${awpF(l * .47)}" y="${awpF(j * w * .3 - .16)}" width=".12" height=".32" rx=".05" fill="#fff3c4"/><rect x="${awpF(-l * .49)}" y="${awpF(j * w * .3 - .16)}" width=".1" height=".32" rx=".04" fill="#c1281d"/>`).join("")}</g>${on ? `<g class="awp-alm" transform="translate(${awpF(t.x)} ${awpF(t.y)})"><circle r="1.5"/><text y=".28">🚨</text></g>` : ""}`;
+  }).join("");
+}
+function awpCtSvg() { return AWP.g.ct.filter(c => !c.by).map(c => `<g class="awp-ct${c.done ? " dn" : ""}" transform="translate(${awpF(c.x)} ${awpF(c.y)})"><circle r="${AWP_CR}"/><path d="M-.2,-.14 h.4 v.3 h-.4 Z M-.2,-.03 h.4 M0,-.14 v.3" /></g>`).join(""); }
+function awpReach(u, mv) {
+  const F = awpField(u, mv), key = `R${u.id}|${mv}|${F.x},${F.y}|${AWP.g.n}|${AWP.g.round}|${AWP.g.units.filter(v => !v.dead).length}`, had = AWP.memo.get(key);
+  if (had) return had;
+  const M = 240, cv = document.createElement("canvas"), N = F.N; cv.width = cv.height = M;
+  const x = cv.getContext("2d"), im = x.createImageData(M, M), D = im.data;
+  for (let j = 0; j < M; j++) for (let i = 0; i < M; i++) {
+    const a = i * (N - 1) / (M - 1), b = j * (N - 1) / (M - 1), p = Math.min(N - 2, Math.floor(a)), q = Math.min(N - 2, Math.floor(b)), s = a - p, t = b - q, C = k => Math.min(mv + .4, F.C[k]);
+    const c = (C(q * N + p) * (1 - s) + C(q * N + p + 1) * s) * (1 - t) + (C((q + 1) * N + p) * (1 - s) + C((q + 1) * N + p + 1) * s) * t;
+    if (c > mv) continue;
+    const w = c <= 4, e = Math.abs(c - 4) < .09 || mv - c < .09, k = (j * M + i) * 4;
+    D[k] = w ? 110 : 245; D[k + 1] = w ? 235 : 180; D[k + 2] = w ? 140 : 70; D[k + 3] = e ? 215 : w ? 78 : 64;
+  }
+  x.putImageData(im, 0, 0);
+  const url = cv.toDataURL(); AWP.memo.set(key, url);
+  return url;
+}
+function awpUcls(u) {
+  const g = AWP.g, c = [];
+  if (u.side < 2 && g.phase === "act") { if (g.act && g.act.id === u.id) c.push("act"); else if (u.done || awpEng(u).length) c.push("done"); else if (!g.act && awpMayAct(u)) c.push("todo"); }
+  if (u.id === AWP.sel) c.push("sel");
+  return c.join(" ");
+}
+function awpTokSvg(u) {
+  const R = u.side === 2 ? .56 : .62, id = `awpc${u.id}`, held = u.side < 2 ? AWP.g.ct.filter(c => c.by === u.id).length : 0, B = [];
+  if (u.prone) B.push(["⬇", "k"]); if (u.bit) B.push(["🦷", "k"]); if (u.out) B.push(["∅", "f"]);
+  return `<g class="vp-u awp-u s${u.side} ${awpUcls(u)}${u.prone ? " kd" : ""}" data-u="${u.id}" transform="translate(${awpF(u.x)} ${awpF(u.y)})"><circle cx=".07" cy=".1" r="${R}" class="vp-shd"/><clipPath id="${id}"><circle r="${R - .04}"/></clipPath><circle r="${R}" class="vp-disc"/>${u.img ? `<g clip-path="url(#${id})"${u.prone ? ` transform="rotate(90)"` : ""}><image href="${esc(u.img)}" x="${awpF(-R * 1.55)}" y="${awpF(-R * .96)}" width="${awpF(R * 3.1)}" height="${awpF(R * 4.4)}" preserveAspectRatio="xMidYMin meet"/></g>` : `<text class="vp-ini" y=".2" font-size=".55">${esc(u.lb.slice(0, 2))}</text>`}<circle r="${R}" class="vp-ring"/>${u.side < 2 ? `<rect x="-.56" y=".5" width="1.12" height=".17" class="vp-hpb"/><rect x="-.56" y=".5" width="${awpF(1.12 * u.hp / u.mh)}" height=".17" class="vp-hp${u.hp * 3 <= u.mh ? " low" : u.hp < u.mh ? " mid" : ""}"/>` : ""}${held ? `<g transform="translate(-.5 -.48)"><g class="vp-z"><circle r=".25" class="awp-hb"/><text y=".12">${held}</text></g></g>` : ""}${B.map((b, i) => `<g transform="translate(${awpF(.5)} ${awpF(-.5 + i * .46)})"><g class="vp-z"><circle r=".22" class="vp-bd ${b[1]}"/><text y=".11">${b[0]}</text></g></g>`).join("")}</g>`;
+}
+function awpLabels(K) {
+  const g = AWP.g, B = [], f = .42, W = g.W;
+  return awpHu().map(u => { const w = u.lb.length * .46 * f + .36, h = f * 1.25, p = pcSpot(B, u.x, u.y - .72, u.y + .55, w * K, h * K, W, W); return `<g class="pc-lb vp-nm s${u.side} ${awpUcls(u)}${u.id === AWP.sel ? " on" : ""}" style="transform:translate(${awpF(p.x)}px,${awpF(p.y)}px) scale(var(--lz,1))"><rect x="${awpF(-w / 2)}" y="${awpF(-h / 2)}" width="${awpF(w)}" height="${awpF(h)}" rx=".13"/><text y="${awpF(f * .35)}" font-size="${f}">${esc(u.lb)}</text></g>`; }).join("");
+}
+function awpFoeOpts(u, t) {
+  const K = awpCan(u), L = [];
+  if (!t || t.dead || !awpFoe(u, t)) return L;
+  if (K.shoot) { const S = awpShotOK(u, t); if (S) { const o = awpOdds(S.a, S.d, 0), c = [S.L.bar ? `${S.L.bar} barrier` : "", S.L.car ? `${S.L.car} car` : ""].filter(Boolean).join(" and "); L.push({c: {k: "shoot", t: t.id}, t: `🎯 Shoot, ${awpPctS(o.hit)}`, odd: awpPctS(o.hit), x: `${awPoolTxt(S.a)} against ${awPoolTxt(S.d)}${c ? ` (${c} in the way)` : ""}. ${awpPctS(o.hit)} to ${t.side === 2 ? t.prone ? "finish it" : `drop it, ${awpPctS(o.hs)} for a Headshot` : `hurt, ${o.dmg.toFixed(1)} damage on average`}. It makes MAYHEM.${S.mel ? " It is in a melee: on a blank black die the opponent picks who is hit." : ""}`}); } }
+  if (K.move) { const p = awpGoTo(u, t, K.move); if (p) { const o = awpOdds(awpAtk(u) || awpDef(u), t.side === 2 ? awpWkDice(1) : awpAtk(t) || awpDef(t), t.side === 2); L.push({c: {k: "move", t: t.id}, t: `${p.c <= 4 ? "Sneak" : "Run"} into contact`, odd: L.length ? L[0].odd : "", x: `${p.c.toFixed(1)}"${p.c > 4 ? ", makes NOISE" : ""}. It ends the activation and they fight in the Melee phase${awpAtk(u) ? ` (about ${awpPctS(o.win)} to win alone)` : ""}.`}); } }
+  return L;
+}
+function awpOverSvg() {
+  const g = AWP.g, W = g.W, o = [], a = AWP.ask, u = awpSelU(), ring = (t, c, x) => { o.push(`<circle cx="${awpF(t.x)}" cy="${awpF(t.y)}" r=".8" class="vp-tgt ${c || ""}"/>${x ? `<g transform="translate(${awpF(t.x)} ${awpF(t.y - .86)})"><text class="vp-odd awp-odd">${x}</text></g>` : ""}`); };
+  const f = AWP.fx;
+  if (f && f.r) o.push(`<circle cx="${awpF(f.x)}" cy="${awpF(f.y)}" r="${f.r}" class="awp-nz ${f.k}"/>`);
+  if (f && f.mel) f.mel.map(awpU).filter(awpOn).forEach(t => ring(t, "on"));
+  if (f && f.id) { const p = awpU(f.id), q = awpU(f.t); if (p && q) o.push(`<line x1="${awpF(p.x)}" y1="${awpF(p.y)}" x2="${awpF(q.x)}" y2="${awpF(q.y)}" class="vp-fx s${f.s}"/><circle cx="${awpF(q.x)}" cy="${awpF(q.y)}" r=".8" class="pc-hit"/>`); }
+  AWP.ways.forEach(w => { if (w.P.length > 1) o.push(`<polyline points="${w.P.map(p => awpF(p[0]) + "," + awpF(p[1])).join(" ")}" class="vp-way awp-way s${w.s}"/>`); });
+  if (a && a.k === "ask") { (a.hl || []).map(awpU).filter(awpOn).forEach(t => ring(t, "ok")); (a.cars || []).forEach(i => { const t = awpCarC(i); o.push(`<circle cx="${awpF(t.x)}" cy="${awpF(t.y)}" r="2" class="vp-tgt ok"/>`); }); }
+  if (a && a.k === "walk") { if (!AWP.sel) a.L.map(awpU).forEach(t => ring(t, "ok")); else if (u) { ring(u, "ok on"); o.push(`<circle cx="${awpF(u.x)}" cy="${awpF(u.y)}" r="6.5" class="awp-rad"/>`); } }
+  if (a && a.k === "enter") { o.push(`<rect x=".5" y=".5" width="${W - 1}" height="${W - 1}" class="awp-edge"/>`); awpHu().forEach(h => o.push(`<circle cx="${awpF(h.x)}" cy="${awpF(h.y)}" r="2.5" class="awp-kz"/>`)); }
+  if (awpMy() && u && awpMayAct(u)) {
+    const K = awpCan(u);
+    if (K.move) o.push(`<image href="${awpReach(u, K.move)}" x="0" y="0" width="${W}" height="${W}" class="vp-rch" preserveAspectRatio="none"/>`);
+    awpWk().filter(w => awpElig(w) && awpD(w, AWP.to || u) < 5.5).forEach(w => o.push(`<circle cx="${awpF(w.x)}" cy="${awpF(w.y)}" r="2.5" class="awp-kz"/>`));
+    if (!AWP.to) g.units.filter(t => !t.dead && awpFoe(u, t)).forEach(t => { const L = awpFoeOpts(u, t); if (L.length) ring(t, AWP.tgt === t.id ? "on" : "", L[0].odd); });
+  }
+  if (AWP.to) { const t = AWP.to; if (t.P) o.push(`<polyline points="${t.P.map(p => awpF(p[0]) + "," + awpF(p[1])).join(" ")}" class="vp-way"/>`); o.push(`<circle cx="${awpF(t.x)}" cy="${awpF(t.y)}" r=".5" class="vp-gh"/>`); if (t.w) { const n = awpNear10(t.x, t.y)[0]; if (n) ring(n, "on", "hears it"); } }
+  return o.join("");
+}
+function awpSvg() {
+  const g = AWP.g, W = g.W, K = pcLz(document.getElementById("awpSvg"), .42, 13, W), L = g.units.filter(awpOn).sort((a, b) => b.prone - a.prone || (a.id === AWP.sel) - (b.id === AWP.sel) || a.y - b.y);
+  return `<svg id="awpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(AWP, W, W)}" preserveAspectRatio="${pcPar()}" xmlns="http://www.w3.org/2000/svg"><rect x="-.3" y="-.3" width="${W + .6}" height="${W + .6}" class="vp-fr"/><image href="${awpPaint()}" x="0" y="0" width="${W}" height="${W}"/>${awpTerSvg()}${awpCtSvg()}<g class="vp-low">${awpOverSvg()}</g>${L.map(awpTokSvg).join("")}<g id="awpLbs">${awpLabels(AWP.lz = K)}</g></svg>`;
+}
+
+function awpFloatSpec() {
+  const g = AWP.g, a = AWP.ask, u = awpSelU();
+  if (g.phase === "over") { const o = g.over; return {dock: 1, h: `<h4>${o.w < 0 ? "A draw" : o.w ? g.scn === 1 ? "The Walkers win" : "The AI wins" : "You win!"} <small>${o.v[0]}${g.scn === 2 ? ` – ${o.v[1]}` : ""} supplies</small></h4><p>${esc(o.txt)}</p>${awpBtn("newgame", "New game", "", "primary")}${awpBtn("close", "Back to the builder")}`}; }
+  if (!a || a.card) return null;
+  if (a.k === "ask") return {dock: 1, h: `<h4>${esc(a.q)}</h4>${a.opts.map((o, i) => awpBtn("ans", esc(o.t), ` data-i="${i}"`, o.cls || "")).join("")}`};
+  if (a.k === "walk") {
+    if (AWP.to) return {dock: 1, h: `<h4>${esc(u.lb)} shambles that way</h4>${awpBtn("walk", "✔ Move it", "", "primary")}${awpBtn("tox", "✕")}`};
+    return {dock: 1, h: `<h4>Move a Walker <small>${a.n} left</small></h4><p>${u ? "Tap the direction it walks, up to 6\"." : "Tap a ringed Walker, then a direction."}</p>${u ? awpBtn("tox", "✕") : ""}${awpBtn("auto1", "Pick for me")}${a.n > 1 ? awpBtn("autoall", "Do the rest for me") : ""}`};
+  }
+  if (a.k === "enter") {
+    if (AWP.to) return {dock: 1, h: `<h4>A Walker enters here</h4>${awpBtn("enter", "✔ Place it", "", "primary")}${awpBtn("tox", "✕")}`};
+    return {dock: 1, h: `<h4>Walkers enter <small>${a.n} left</small></h4><p>Tap near a table edge, outside the red circles.</p>${awpBtn("auto1", "Place for me")}${a.n > 1 ? awpBtn("autoall", "Place the rest for me") : ""}`};
+  }
+  if (!awpMy()) return null;
+  if (!u || !awpMayAct(u)) { const n = awpReady(0).length; return {dock: 1, h: `<h4>Your activation: pick a Survivor</h4><p>Tap one of yours with a gold ring. ${n} left to act.</p>${awpBtn("skip", "Pass the rest", ` title="None of your other Survivors act this turn"`)}`}; }
+  const K = awpCan(u), at = {x: u.x, y: u.y, r: .9};
+  if (AWP.to) { const t = AWP.to; return {x: t.x, y: t.y, r: .9, h: `<h4>${t.run ? "Run" : "Sneak"} ${t.c.toFixed(1)}"${t.run ? " <small>NOISE</small>" : ""}</h4>${awpBtn("go", `✔ ${t.run ? "Run" : "Sneak"}`, "", "primary")}${awpBtn("tox", "✕")}`}; }
+  if (AWP.tgt) {
+    const t = awpU(AWP.tgt), L = awpFoeOpts(u, t), pos = {x: t.x, y: t.y, r: 1, wide: 1};
+    if (L.length) return {...pos, h: `<h4>${esc(t.lb)}</h4>${L.map(q => `<p>${esc(q.x)}</p>`).join("")}${L.map((q, i) => awpBtn("foe", q.t, ` data-i="${i}"`, i ? "" : "primary")).join("")}${awpBtn("tox", "✕")}`};
+  }
+  if (K.panic) return {...at, menu: 1, h: `<h4>${esc(u.lb)} Panics</h4><p>The Threat (${g.threat}) is above ${awpNerve(u)} Nerve.</p>${awpBtn("cmd", "Roll the Panic die", ` data-c="panic"`, "primary")}`};
+  const B = [], c = (k, t, cls, d) => B.push(awpBtn("cmd", t, ` data-c="${k}"${d || ""}`, cls)), ct = K.search && awpCtOf(u);
+  if (K.stand) c("stand", "⬆ Stand Up", "primary");
+  if (K.search) c("search", `📦 ${ct.done ? "Pick up" : "Search"}`, "primary");
+  if (K.alarm) c("alarm", "🔕 Shut the alarm off", "primary");
+  if (K.reload) c("reload", "🔫 Reload", "primary");
+  if (K.calm) c("calm", "✦ Stay Calm!", "", ` title="Roll a blue die and lower the Threat by that much"`);
+  if (K.nerve) c("nerve", "✊ Hold Your Nerve", "", ` title="Black die: on a shield the Threat goes down by 1"`);
+  if (K.hide) c("hide", "⬇ Hide");
+  if (K.noise) c("noise", "🔊 Make NOISE");
+  (K.swap || []).slice(0, 4).forEach(s => B.push(awpBtn("cmd", `🎒 ${esc(awpIt(s.q).n)} to ${esc(awpU(s.to).lb)}`, ` data-c="swap" data-t="${s.to}" data-q="${s.q}"`)));
+  B.push(awpBtn("cmd", K.A.n ? "■ Done" : "Do nothing", ` data-c="end"`));
+  const foe = g.units.some(t => !t.dead && awpFoe(u, t) && awpFoeOpts(u, t).length), how = [K.move ? "tap the map to move" : "", foe ? "tap a ringed enemy" : ""].filter(Boolean).join(", ");
+  return {...at, menu: 1, h: `<h4>${esc(u.lb)} <small>${K.left} action${K.left > 1 ? "s" : ""} left</small></h4><p>${how ? awpCap(how) + "." : ""}${u.out && !K.reload ? " Out of ammo." : ""}</p>${B.join("")}`};
+}
+function awpFloat() {
+  const el = document.getElementById("awp"), svg = document.getElementById("awpSvg"), board = el && el.querySelector(".sk-board");
+  if (!board || !svg || AWP.meas) return;
+  const f = awpFloatSpec(), m = svg.getScreenCTM();
+  if (!f || !m) return;
+  const d = document.createElement("div");
+  d.className = "sk-float" + (f.dock ? " kp-dock" : "") + (f.wide ? " vp-wide" : "");
+  d.innerHTML = f.h;
+  board.appendChild(d);
+  if (f.dock || (pcShort() && f.wide)) {
+    if (pcBar(board, d)) return;
+    d.classList.add("vp-nop");
+    if (pcBar(board, d)) return;
+    d.classList.remove("vp-nop");
+    if (f.dock) { pcPlace(board, svg, d, f.h); return; }
+  }
+  if (f.menu && !AWP.more) {
+    if (pcBar(board, d)) return;
+    d.classList.add("vp-nop");
+    if (pcBar(board, d)) return;
+    d.classList.remove("vp-nop");
+    const pr = f.h.match(/<button[^>]*(?:primary|data-c="end")[^>]*>.*?<\/button>/g) || [];
+    d.innerHTML = f.h.replace(/<p>.*?<\/p>/, "").replace(/<\/h4>.*$/, "</h4>") + pr.slice(0, 1).filter(x => !/"end"/.test(x)).join("") + awpBtn("more", "✦ Actions ▴") + pr.filter(x => /"end"/.test(x)).join("");
+    if (pcBar(board, d)) return;
+    d.innerHTML = f.h;
+  }
+  const br = board.getBoundingClientRect(), w = d.offsetWidth, h = d.offsetHeight, px = m.a * f.x + m.e - br.left;
+  let top = m.d * (f.y + f.r) + m.f - br.top + 6, left = px - w / 2;
+  if (top + h > board.clientHeight - 4) top = m.d * (f.y - f.r) + m.f - br.top - h - 6;
+  if (top < 2) { top = Math.max(2, Math.min(m.d * f.y + m.f - br.top - h / 2, board.clientHeight - h - 4)); left = px + m.a * f.r + 6; if (left + w > board.clientWidth - 4) left = px - m.a * f.r - w - 6; }
+  pcPlace(board, svg, d, f.h, left, top);
+}
+
+function awpCardHtml(u) {
+  const g = AWP.g, S = (n, v) => `<div>${n}<b>${v}</b></div>`;
+  if (u.side === 2) return `<div class="sk-lsu">${pcBig(u.img, 1, "pc-t")}<div><b class="s2">${esc(u.lb)}</b><small>${u.was ? "It was " + esc(u.was) : "Belongs to nobody"}</small></div></div><div class="sk-stats awp-stats">${S("Melee", awPool("R"))}${S("Defense", awPool("R"))}</div><div class="sk-conds">${u.prone ? `<span class="sk-cond bad">Prone</span>` : `<span class="sk-cond">Standing</span>`}</div><p class="kp-sp">Attacks any Survivor within 2" of its base in the Event phase. 1 to 5 Walkers in one melee roll 1, 3, 6, 10 or 15 red dice.</p>`;
+  const c = [], C = awChar(u.u);
+  if (u.prone) c.push(["Prone", 1]); if (u.bit) c.push(["Bitten", 1]); if (u.out) c.push(["Out of ammo", 1]); if (u.panic) c.push(["Panicking", 1]); if (u.bers) c.push(["Berserk"]); if (awpEng(u).length) c.push(["In a melee", 1]); if (u.done && g.phase === "act") c.push(["Activated"]);
+  const n = g.ct.filter(q => q.by === u.id).length;
+  if (n) c.push([`${n} supplies`]);
+  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${u.side ? "AI" : "Yours"} · ${esc(u.ty)}</small></div></div>
+    <div class="sk-stats awp-stats">${S("Melee", awPool(u.M))}${S("Shoot", awPool(u.S))}${S("Defense", awPool(u.D))}${S("Nerve", esc(awpNerve(u)))}${S("Health", `${u.hp}/${u.mh}`)}</div>
+    <div class="sk-conds">${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
+    ${u.eq.map(awpIt).map(q => `<p class="kp-sp"><b>${esc(q.n)}:</b> ${esc(awEqTxt(q))}</p>`).join("")}${C && C.sr ? C.sr.map(([a, t]) => `<p class="kp-sp"><b>${esc(a)}:</b> ${esc(t)}</p>`).join("") : ""}${u.ld && C.ld ? `<p class="kp-sp"><b>${esc(C.ld[0])}:</b> ${esc(C.ld[1])}</p>` : ""}`;
+}
+function awpRosterHtml() {
+  const g = AWP.g;
+  return (g.scn === 1 ? [0] : [0, 1]).map(s => { const L = g.units.filter(u => u.side === s); return `<div class="sk-lh">${s ? "AI group" : "Your group"} <small>${awpCnt(s)} supplies</small></div><div class="sk-lact">${L.map(u => { const n = g.ct.filter(c => c.by === u.id).length; return `<button class="sk-lu${AWP.sel === u.id ? " on" : ""}${u.done || u.dead ? " fp-dn" : ""}${u.dead ? " vp-dd" : ""}" data-awp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${u.dead ? "dead" : `Health ${u.hp}/${u.mh}${n ? ` · 📦${n}` : ""}${u.bit ? " · Bitten" : ""}${u.prone ? " · Prone" : ""}`}</small></span></button>`; }).join("")}</div>`; }).join("") + `<div class="sk-lh">Walkers <small>${awpWk().length} on the table, ${awpWk().filter(w => w.prone).length} prone</small></div>`;
+}
+function awpLeftHtml() {
+  const g = AWP.g, u = AWP.tgt && awpU(AWP.tgt) || awpSelU();
+  return `<aside class="sk-left"><section class="sk-lb sk-lb1"><div class="sk-lh">Selected model</div>${u ? awpCardHtml(u) : `<p class="sk-muted">Tap a model to see its card.</p>`}</section><section class="sk-lb sk-lb2">${awpRosterHtml()}</section><section class="sk-lb sk-lb3"><div class="sk-lh">Game log</div><ol class="sk-llog">${g.log.slice(-160).reverse().map(l => `<li class="ls${l.s}">${l.r ? `<small>T${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol></section></aside>`;
+}
+function awpLegend() {
+  const sw = (c, t, x) => `<li><span class="fp-sw vp-sw" style="background:${c}">${x || ""}</span><span>${t}</span></li>`;
+  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${awpBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="vp-leg">${sw("#24476f", "Blue is your group, red is the AI's, green are Walkers.")}${sw("#d9b13c", "A gold ring: this Survivor can act now.")}${sw("#7a1b12", "Prone.", "⬇")}${sw("#7a1b12", "Bitten: it may lose 1 health each End phase.", "🦷")}${sw("#a8741c", "Out of ammo.", "∅")}${sw("#7a5a1c", "How many supply counters it carries.", "2")}</ul><h5>Moving</h5><ul class="vp-leg">${sw("#57c072", "Green: Sneak, up to 4\", silent.")}${sw("#e0a93c", "Amber: Run, up to 8\". It makes NOISE and draws the closest Walker.")}${sw("#b3261e", "Red circle: a Walker's Kill Zone. It attacks anyone it touches in the Event phase.")}</ul><h5>Table</h5><ul class="vp-leg">${sw("#d8a640", "Supply counter. On a car, touch the car to search it.", "📦")}${sw("#8a7a5a", "Barrier: 1 more red Defense die for a shot across it.")}${sw("#8e2620", "Car: 1 more white Defense die for a shot across it. Nobody climbs in Play AI.")}</ul></div></div></div>`;
+}
+function awpMenuHtml() {
+  const g = AWP.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-awp="${k}">${t}</button>`;
+  if (AWP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Give up this game?</p>${mi("surryes", "🏳 Yes, give up", "exit")}${mi("menuback", "Cancel")}</div>`;
+  if (AWP.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd"><ul>${AWP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
+  if (AWP.menu === "legend") return awpLegend();
+  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="awpDice3" ${AWP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 All Out War rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
+}
+const awpLists = () => awLists.filter(l => awClean(l).units.length);
+const awpGet = id => { const G = AW_GANGS.find(g => g.id === id); return G ? awGang(G) : awpLists().find(l => l.id === id) || null; };
+const awpSolo = () => ({id: "solo", name: "Sandra and Patrick", units: [["patrick", []], ["sandra", []]].map(([u, e], i) => ({id: "solo" + i, u, e})), lead: ""});
+function awpSetupHtml() {
+  const S = AWP.setup, sv = AWP.saved, mine = awpLists();
+  if (!awpGet(S.p)) { const c = store(true, AW_CUR); S.p = awpGet(c) ? c : "pre-rick"; }
+  if (!awpGet(S.o)) S.o = S.p === "pre-derek" ? "pre-rick" : "pre-derek";
+  const opt = id => (mine.length ? `<optgroup label="Your groups">${mine.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${awPts(l)} pts</option>`).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${AW_GANGS.map(g => `<option value="${g.id}" ${g.id === id ? "selected" : ""}>${esc(g.name)} · ${awPts(awGang(g))} pts</option>`).join("")}</optgroup>`;
+  const solo = String(S.scn) === "1", pl = solo ? awpSolo() : awpGet(S.p), ol = awpGet(S.o), pics = l => l.units.map(m => awSrc(awChar(m.u))), cnt = l => `${awPts(l)} pts · ${l.units.map(m => esc(awChar(m.u).n) + (m.e.length ? ` (${m.e.map(i => esc(AW_EQ[i].n)).join(", ")})` : "")).join(", ")}`;
+  const own = [pl, ol].some(l => l.units.some(m => awOwn.some(c => c.id === m.u && ((c.sr || []).length || c.ld))));
+  const notes = `<ul class="sk-end"><li>These are the Quick Start Guide's rules, with Panic, Hide, Bitten and the other parts of its turn sheet. The full rulebook is not in the app yet.</li><li>Guessed because the guide does not say: which Threat each Nerve panics at (Low from 9, Medium from 14, High at 18), a Kill Zone of 2" from the base, how many of each Event and Supply card the decks hold, and the sixth face of the Panic die.</li><li>Left out: climbing on cars, the bonus for defending across a barrier, Bandages, Amputate, Dual Wield and Reliable, whose text is not in the guide.</li><li>At most 12 Walkers can enter play, the number in the starter set.</li>${own ? "<li>Rules text on your own Survivors is not used, only their dice, Nerve and health.</li>" : ""}</ul>`;
+  return `<div class="sk-setup">${pcHero(verName("aw"), "Play against the AI", "Grab the supplies before the Threat boils over. The Walkers do not care whose side you are on.")}
+    ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} against ${esc(sv.names[1])}, turn ${sv.round}. ${awpBtn("resume", "Resume", "", "primary")} ${awpBtn("discard", "Discard")}</div>` : ""}
+    ${solo ? pcVs(pcArmy(0, "Your Survivors", "<b>Sandra and Patrick</b>", cnt(pl), pics(pl), true), pcArmy(1, "Against", "<b>The Walkers</b>", "Three to begin with, and more every turn", AW.walkers.slice(0, 6), true)) : pcVs(pcArmy(0, "Your group", `<select id="awpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, "AI group", `<select id="awpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
+    <div class="sk-pick"><label>Game<select id="awpScn">${[[2, "Surviving on Your Own: against the AI"], [1, "Learning to Survive: solo, a short first game"]].map(([k, t]) => `<option value="${k}" ${String(S.scn || 2) === String(k) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+      ${solo ? "" : `<label>AI skill<select id="awpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`}</div>
+    <p class="sk-muted">${solo ? "Two Survivors, three supply counters and a warehouse full of Walkers. You win when you hold all three counters at the end of a turn." : "Nine supply counters lie between cars and barriers. When the Threat reaches 18, the group with the most counters wins. A group that is wiped out loses."}</p>
+    ${!solo && Math.abs(awPts(pl) - awPts(ol)) > 25 ? `<p class="sk-warnline">These groups are not the same size (${awPts(pl)} and ${awPts(ol)} points).</p>` : ""}
+    <div class="pc-go">${awpBtn("start", "Start the game", "", "primary sk-big")}${awpBtn("mload", "📂 Load a saved match")}${awpBtn("close", "Back to the builder")}</div>
+    ${pcSec("awnote", "Notes on the rules used", notes)}${solo ? "" : pcSec("awsim", "Win-rate simulator", awpSimSetup(), !!AWP.sim)}${pcSec("awupd", "Updates", `<ul class="sk-end">${AWP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
+}
+function awpNotesHtml() {
+  const L = AWP.notes.filter(n => Date.now() - n.at < 4300).slice(awpShort() ? -2 : -4);
+  AWP.notes = L;
+  return L.length ? `<div class="sk-notes">${L.map(n => `<div class="sk-note ${n.i === "💀" ? "d" : "p"} s${n.s}" style="animation-delay:-${Date.now() - n.at}ms"><span class="sk-note-i">${n.i}</span>${esc(n.t)}</div>`).join("")}</div>` : "";
+}
+function awpEvModal() {
+  const a = AWP.ask;
+  if (!a || !a.card || AWP.menu) return "";
+  const E = AW.ev.find(e => e.id === a.id);
+  return `<div class="sk-legmod awp-evm"><div class="awp-evb" role="dialog" aria-label="Event card">${awEvCard(E)}<p class="awp-now">Threat ${AWP.g.threat}, ${AW_BANDS[AWP.g.threat > 17 ? 4 : awBand(AWP.g.threat)][0]}: <b>${esc(a.t)}</b></p>${awpBtn("ans", "OK", ` data-i="0"`, "primary sk-big")}</div></div>`;
+}
+function awpRender() {
+  const el = document.getElementById("awp");
+  if (!el || !el.classList.contains("open") || AWP.nosave || AWP.fast) return;
+  const g = AWP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = AWP.sel + "|" + AWP.tgt;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${awpBtn("close", "⏏ Exit to builder")}</div></div>`;
+  const b = g ? g.threat > 17 ? 4 : awBand(g.threat) : 0;
+  const top = g ? `<div class="sk-tbar"><b class="sk-tname">🧟 <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp">📦 <i class="s0">${awpCnt(0)}</i>${g.scn === 2 ? ` – <i class="s1">${awpCnt(1)}</i>` : " of 3"}</span><span class="sk-tsp"></span>${pcMeasBtn(AWP)}<button class="tbtn${AWP.menu ? " on" : ""}" data-awp="menu" aria-haspopup="menu" aria-expanded="${AWP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="awp-thr b${b}" title="Threat Tracker: ${AW_BANDS[b][0]}">Threat <b>${g.threat}</b><small>${AW_BANDS[b][0]}</small></span><span class="sk-bround">${g.phase === "over" ? "Game over" : `Turn ${g.round || 1}`}</span>${g.phase === "over" ? "" : pcTrack(AWP_PH, g.phase === "new" || g.phase === "start" ? "act" : g.phase)}${g.phase === "act" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI acts" : "You act"}</span>` : ""}<span class="sk-tsp"></span>${g.scn === 2 ? `<span class="awp-ini s${g.ini}">Initiative: ${g.ini ? "AI" : "you"}</span>` : ""}<button class="tbtn sk-vreset" data-awp="vreset" ${AWP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
+  el.innerHTML = `<input type="file" id="awpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${awpLeftHtml()}<div class="sk-board">${awpSvg()}${awpNotesHtml()}</div></div>${bot}${awpEvModal()}${AWP.menu ? awpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${awpSetupHtml()}</div></div>`) + rot;
+  awpLeftFit();
+  [".sk-lb1", ".sk-lb2", ".sk-panel"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i] && (i || AWP.lsig === sig)) e.scrollTop = keep[i]; });
+  AWP.lsig = sig;
+  const svg = el.querySelector("#awpSvg");
+  if (svg) {
+    svg.addEventListener("click", awpBoardClick);
+    pcZoomBind(svg, AWP, {W: g.W, H: g.W, zoom: awpZoomAt, pick: awpDragPick, dragMove: awpDragMove, dragEnd: awpDragEnd, apply: awpApplyView});
+    pcMeas(svg, AWP, {W: g.W, H: g.W, units: () => AWP.g.units.filter(awpOn), shape: u => ({c: [[u.x, u.y, .5]]}), name: u => u.lb, render: awpRender});
+    awpLzSet(svg);
+    awpFloat();
+  }
+}
+function awpLzSet(svg) {
+  const k = pcLz(svg, .42, 13, AWP.g.W), l = document.getElementById("awpLbs");
+  svg.style.setProperty("--lz", k);
+  if (l && Math.abs(k / AWP.lz - 1) > .08) l.innerHTML = awpLabels(AWP.lz = k);
+}
+function awpLeftFit() {
+  const b = document.querySelector("#awp .sk-game .sk-body");
+  if (!b) return;
+  const W = b.clientWidth, H = b.clientHeight, small = H < 520;
+  b.style.setProperty("--skl", Math.round(Math.max(small ? 170 : 240, Math.min(small ? 280 : 400, pcRoom(W, H)))) + "px");
+}
+function awpApplyView() {
+  if (AWP.vRaf) return;
+  AWP.vRaf = requestAnimationFrame(() => {
+    AWP.vRaf = 0;
+    const svg = document.getElementById("awpSvg");
+    if (!svg || !AWP.g) return;
+    svg.setAttribute("viewBox", pcVB(AWP, AWP.g.W, AWP.g.W));
+    awpLzSet(svg);
+    document.querySelectorAll("#awp .sk-float").forEach(x => x.remove());
+    const r = document.querySelector("#awp .sk-vreset");
+    if (r) r.hidden = !AWP.view;
+    awpFloat();
+  });
+}
+function awpZoomAt(cx, cy, f) { AWP.az = 0; if (pcZoomAt(AWP, document.getElementById("awpSvg"), AWP.g.W, AWP.g.W, cx, cy, f)) awpApplyView(); }
+function awpAutoZoom(u) {
+  const W = AWP.g.W;
+  if (!awpShort() || !u || W < 15 || (AWP.view && !AWP.az)) return;
+  AWP.view = pcClamp({x: u.x - 6.75, y: u.y - 6.75, w: 13.5, h: 13.5}, W, W); AWP.az = 1;
+}
+function awpZoomOff() { if (AWP.az) { AWP.view = null; AWP.az = 0; } }
+function awpPt(ev) {
+  const svg = document.getElementById("awpSvg"), m = svg && svg.getScreenCTM();
+  if (!m) return null;
+  const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
+  const q = p.matrixTransform(m.inverse());
+  return {x: q.x, y: q.y, k: 1 / m.a};
+}
+function awpHitU(p) { let b = null; AWP.g.units.filter(awpOn).forEach(u => { const d = Math.hypot(p.x - u.x, p.y - u.y) - .6; if (d < 3 * p.k && (!b || d < b.d)) b = {u, d}; }); return b && b.u; }
+function awpTryTo(u, x, y) {
+  const K = awpCan(u), g = AWP.g;
+  if (!K.move) return null;
+  const F = awpField(u, K.move), c0 = g.ct.find(c => !c.by && Math.hypot(c.x - x, c.y - y) < .6), s = c0 && awpGoCt(u, c0, K.move);
+  if (s) { x = s.x; y = s.y; }
+  let b = null;
+  for (let r = 0; r <= 1.3 && !b; r += .1) for (let i = 0; i < (r ? 16 : 1); i++) { const p = x + Math.cos(i * Math.PI / 8) * r, q = y + Math.sin(i * Math.PI / 8) * r; if (!awpFree(p, q, [u.id])) continue; const c = awpCost(F, p, q); if (c <= K.move && (!b || c < b.c)) b = {x: p, y: q, c}; }
+  if (!b) return null;
+  return {...b, run: b.c > 4.001, w: b.c > 4.001, P: awpPath(F, b.x, b.y)};
+}
+function awpDragPick(ev) { const p = awpPt(ev), u = p && awpHitU(p); return u && awpMayAct(u) && awpCan(u).move ? u : null; }
+function awpDragMove(svg, ev) {
+  const D = AWP.drag;
+  if (!D.moved && Math.hypot(ev.clientX - D.x, ev.clientY - D.y) < 8) return;
+  const p = awpPt(ev), u = awpU(D.id);
+  if (!p || !u) return;
+  if (!D.moved) { D.moved = true; AWP.sel = u.id; document.querySelectorAll("#awp .sk-float").forEach(x => x.remove()); D.g = awpReach(u, awpCan(u).move); }
+  let G = document.getElementById("awpDrag");
+  if (!G) { G = document.createElementNS("http://www.w3.org/2000/svg", "g"); G.id = "awpDrag"; svg.appendChild(G); }
+  const h = awpHitU(p), t = h && awpFoe(u, h) ? h : null, W = AWP.g.W;
+  D.t = t && awpFoeOpts(u, t).length ? t.id : null;
+  D.to = D.t ? null : awpTryTo(u, p.x, p.y);
+  const s = D.to;
+  G.innerHTML = `<image href="${D.g}" x="0" y="0" width="${W}" height="${W}" preserveAspectRatio="none" opacity=".7"/>${s ? `<circle cx="${awpF(s.x)}" cy="${awpF(s.y)}" r=".5" class="vp-gh"/><text x="${awpF(s.x)}" y="${awpF(s.y - .8)}" class="awp-dt">${s.run ? "Run" : "Sneak"} ${s.c.toFixed(1)}"</text>` : `<circle cx="${awpF(p.x)}" cy="${awpF(p.y)}" r=".5" class="vp-gh${D.t ? "" : " no"}"/>`}`;
+}
+function awpDragEnd(svg, ok) {
+  const D = AWP.drag;
+  AWP.drag = null;
+  if (!D || !D.moved) return;
+  AWP.dragT = Date.now();
+  if (ok) { AWP.sel = D.id; AWP.to = D.to || null; AWP.tgt = D.t || null; }
+  awpRender();
+}
+function awpBoardClick(ev) {
+  if (Date.now() - AWP.dragT < 350 || AWP.meas) return;
+  const g = AWP.g, p = awpPt(ev), a = AWP.ask;
+  if (!p) return;
+  if (AWP.menu) { AWP.menu = null; awpRender(); return; }
+  if (AWP.more) { AWP.more = 0; awpRender(); return; }
+  const h = awpHitU(p);
+  if (a && a.k === "ask") {
+    if (h) { const i = a.opts.findIndex(o => o.v === h.id); if (i >= 0) { awpAnswer(h.id); return; } if (a.hl && a.hl.includes(h.id) && a.opts[0].v === "") { awpAnswer(h.id); return; } }
+    if (a.cars) { const c = a.cars.find(i => awpPD(p.x, p.y, awpCarC(i).p) < .3); if (c != null) { awpAnswer(c); return; } }
+    if (h && !a.card) { AWP.sel = h.id; awpRender(); }
+    return;
+  }
+  if (a && a.k === "walk") {
+    const w = awpSelU();
+    if (h && a.L.includes(h.id) && (!w || h !== w) && !(w && AWP.to)) { AWP.sel = h.id; AWP.to = null; awpRender(); return; }
+    if (w && a.L.includes(w.id)) {
+      const d = Math.hypot(p.x - w.x, p.y - w.y);
+      if (d < .3) return;
+      const x = w.x + (p.x - w.x) / d * 6, y = w.y + (p.y - w.y) / d * 6, f = AWP.fast, sx = w.x, sy = w.y;
+      AWP.fast = true; awpShamble(w, x, y, 6); AWP.fast = f;
+      AWP.to = {x: w.x, y: w.y, dx: x, dy: y, P: [[sx, sy], [w.x, w.y]]}; w.x = sx; w.y = sy;
+      awpRender();
+    }
+    return;
+  }
+  if (a && a.k === "enter") {
+    const W = g.W, C = [[p.x, .5, p.y], [p.x, W - .5, W - p.y], [.5, p.y, p.x], [W - .5, p.y, W - p.x]].sort((q, r) => q[2] - r[2])[0], cl = v => Math.max(.5, Math.min(W - .5, v));
+    let b = null;
+    for (let r = 0; r < 3 && !b; r += .2) for (const s of [1, -1]) { const e = C[0] === .5 || C[0] === W - .5, x = e ? C[0] : cl(C[0] + s * r), y = e ? cl(C[1] + s * r) : C[1]; if (!b && awpEdgeOK(x, y)) b = {x, y}; }
+    if (b) AWP.to = b; else toast("A Walker cannot enter there: it is in a Kill Zone or there is no room.");
+    awpRender(); return;
+  }
+  if (awpMy()) {
+    const u = awpSelU();
+    if (u && awpMayAct(u) && !awpCan(u).panic) {
+      if (h && awpFoe(u, h)) { AWP.to = null; if (awpFoeOpts(u, h).length) AWP.tgt = h.id; else { AWP.tgt = null; toast(`${u.lb} cannot reach or shoot ${h.lb} from here.`); } awpRender(); return; }
+      if (!h || h === u) {
+        if (h === u && !AWP.to && !AWP.tgt) return;
+        const t = h ? null : awpTryTo(u, p.x, p.y);
+        AWP.tgt = null; AWP.to = t;
+        if (t || g.act) { awpRender(); return; }
+      }
+    }
+  }
+  if (h) { awpSelect(h.id); return; }
+  if (g.act) return;
+  Object.assign(AWP, {sel: null, to: null, tgt: null});
+  awpZoomOff(); awpRender();
+}
+function awpSelect(id) { const u = awpU(id); if (AWP.g.act && awpMy() && !AWP.g.side && id !== AWP.g.act.id) { AWP.tgt = null; AWP.to = null; if (awpFoe(u, awpU(AWP.g.act.id))) return; toast(`${awpU(AWP.g.act.id).lb} is still acting. Press Done first.`); return; } Object.assign(AWP, {more: 0, sel: id, to: null, tgt: null}); if (awpMayAct(u)) awpAutoZoom(u); awpRender(); }
+function awpOpen() {
+  let el = document.getElementById("awp");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "awp"; el.className = "sk kp vp awp";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", "The Walking Dead: All Out War, play against the AI");
+    document.body.appendChild(el);
+    el.addEventListener("click", awpClick);
+    el.addEventListener("change", awpChange);
+  }
+  if (!AWP.g) { const s = awpLoadSaved(); if (s && s.phase !== "over") AWP.saved = s; }
+  el.classList.add("open");
+  document.body.classList.add("sk-on");
+  try { localStorage.setItem(AWP_LS + ":open", "1"); } catch (e) {}
+  if (matchMedia("(pointer:coarse)").matches) pcFull(true);
+  if (!AWP.fsL) { AWP.fsL = true; const f = () => { const e = document.getElementById("awp"); if (e && e.classList.contains("open") && AWP.g) awpRender(); }; document.addEventListener("fullscreenchange", f); window.addEventListener("resize", f); }
+  awpRender();
+  if (AWP.g && !AWP.ask && AWP.g.phase !== "over") awpGo();
+}
+const awpSimSetup = () => `<p class="sk-muted">The AI plays both groups against each other at the skill picked above. They swap sides every game.</p>
+    <div class="sk-pick"><label>Games<select id="awpSimN" ${AWP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(+AWP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+    <p>${AWP.sim ? awpBtn("simstop", "■ Stop") : awpBtn("simrun", "▶ Run simulation")}</p><div id="awpSimOut">${awpSimHtml()}</div>`;
+function awpSimRun() {
+  const S = AWP.setup, pl = awpGet(S.p), ol = awpGet(S.o);
+  if (!pl || !ol || AWP.sim) return;
+  AWP.sim = {n: +S.simN || 20, i: 0, r: [0, 0, 0], pts: [0, 0], lost: [0, 0], kl: [0, 0], rd: 0, names: [pl.name, ol.name], pl, ol, dif: SK_DIF[S.dif] ? S.dif : "n", t0: Date.now()};
+  Object.assign(AWP, {simRes: null, g: null, gen: null, pend: null, ask: null});
+  awpRender();
+  Object.assign(AWP, {auto: true, fast: true, nosave: true});
+  AWP.sim.tm = setTimeout(awpSimNext, 30);
+}
+function awpSimNext() {
+  const m = AWP.sim;
+  if (!m) return;
+  if (m.i >= m.n) { awpSimStop(); return; }
+  const sw = m.i % 2;
+  if (!AWP.gen) { awpNew(sw ? m.ol : m.pl, sw ? m.pl : m.ol, {dif: m.dif, scn: 2}); AWP.g.err = [SK_DIF[m.dif][1], SK_DIF[m.dif][1]]; AWP.gen = awpMain(); AWP.pend = null; }
+  awpPump(60);
+  const g = AWP.g;
+  if (!AWP.gen) {
+    const w = g.over.w;
+    if (w < 0) m.r[2]++; else m.r[w ^ sw]++;
+    [0, 1].forEach(s => { m.pts[s ^ sw] += g.over.v[s]; m.lost[s ^ sw] += g.lost[s]; m.kl[s ^ sw] += g.kills[s]; });
+    m.rd += g.round; m.i++; AWP.g = null;
+    awpSimUI();
+  }
+  m.tm = setTimeout(awpSimNext, 0);
+}
+function awpSimStop() {
+  const m = AWP.sim;
+  if (!m) return;
+  clearTimeout(m.tm);
+  Object.assign(AWP, {auto: false, fast: false, nosave: false, g: null, gen: null, pend: null, ask: null, sim: null, simRes: m});
+  awpRender();
+}
+function awpSimHtml() {
+  const m = AWP.sim || AWP.simRes;
+  if (!m) return "";
+  const n = m.i, pc = x => n ? Math.round(x * 100 / n) : 0, av = x => (Math.round(x * 10 / n) / 10).toString();
+  const head = AWP.sim ? `<p><b>Playing game ${Math.min(n + 1, m.n)} of ${m.n}…</b> <small>${Math.round((Date.now() - m.t0) / 1000)}s</small></p>` : `<p><b>${n} game${n === 1 ? "" : "s"} played</b>${n < m.n ? " (stopped early)" : ""} <small>${esc(SK_DIF[m.dif][0])} AI</small></p>`;
+  if (!n) return head;
+  return `${head}<div class="fp-simres vp-simres"><span><b class="s0">${esc(m.names[0])}</b> won ${m.r[0]} (${pc(m.r[0])}%)</span><span><b class="s1">${esc(m.names[1])}</b> won ${m.r[1]} (${pc(m.r[1])}%)</span><span>Draws ${m.r[2]} (${pc(m.r[2])}%)</span></div><p class="sk-muted">Average supplies ${av(m.pts[0])} to ${av(m.pts[1])} over ${av(m.rd)} turns. Survivors lost per game: ${av(m.lost[0])} and ${av(m.lost[1])}. Walkers put down: ${av(m.kl[0])} and ${av(m.kl[1])}.</p>`;
+}
+function awpSimUI() { const e = document.getElementById("awpSimOut"); if (e) e.innerHTML = awpSimHtml(); }
+function awpLeave() {
+  awpSimStop();
+  clearTimeout(AWP.timer);
+  AWP.gen = null; AWP.ask = null;
+  if (AWP.g) { const s = awpLoadSaved(); if (s) AWP.g = null; }
+  const el = document.getElementById("awp");
+  if (el) el.classList.remove("open");
+  document.body.classList.remove("sk-on");
+  try { localStorage.removeItem(AWP_LS + ":open"); } catch (e) {}
+  pcFull(false);
+}
+function awpResume() {
+  if (!AWP.saved) return;
+  Object.assign(AWP, {g: AWP.saved, saved: null, view: null, az: 0, ask: null, rq: [], notes: [], sel: null, to: null, tgt: null, fx: null, ways: []});
+  AWP.memo.clear();
+  if (AWP.g.phase === "over") { awpRender(); return; }
+  awpGo();
+}
+window.addEventListener("load", () => {
+  let re = false;
+  try { re = localStorage.getItem(AWP_LS + ":open") === "1"; } catch (e) {}
+  if (!re || typeof game === "undefined" || game !== "aw") return;
+  setTimeout(() => { try { awpOpen(); if (AWP.saved) awpResume(); } catch (e) {} }, 60);
+});
+function awpStart() {
+  const S = AWP.setup, solo = String(S.scn) === "1", pl = solo ? awpSolo() : awpGet(S.p), ol = solo ? awpSolo() : awpGet(S.o);
+  if (!pl || !ol) return;
+  AWP.saved = null;
+  awpNew(pl, ol, {dif: SK_DIF[S.dif] ? S.dif : "n", scn: solo ? 1 : 2});
+  awpGo();
+}
+function awpExport() {
+  const g = AWP.g && AWP.g.phase === "over" ? AWP.g : awpLoadSaved() || AWP.g, a = document.createElement("a");
+  if (!g) return;
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({kind: "aw-play", g})], {type: "application/json"}));
+  a.download = `all-out-war-${g.names.join("-vs-").replace(/[^\w-]+/g, "_").slice(0, 60)}-turn${g.round}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function awpImport(file) {
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result), g = d && d.kind === "aw-play" ? d.g : null;
+      if (!g || g.v !== 1 || !g.units) throw new Error("bad");
+      clearTimeout(AWP.timer);
+      AWP.saved = g; AWP.menu = null; awpResume(); toast("Match loaded");
+    } catch (e) { toast("That file is not a saved All Out War match"); }
+  };
+  r.readAsText(file);
+}
+function awpChange(ev) {
+  const t = ev.target, m = {awpP: "p", awpO: "o", awpScn: "scn", awpDif: "dif", awpSimN: "simN"};
+  if (t.id === "awpFile") { if (t.files && t.files[0]) { awpSimStop(); awpImport(t.files[0]); } t.value = ""; return; }
+  if (AWP.sim) { awpSimStop(); return; }
+  if (t.id === "awpDice3") { AWP.show = t.checked; try { localStorage.setItem(AWP_LS + ":dice", t.checked ? "1" : "0"); } catch (e) {} return; }
+  if (m[t.id]) { AWP.setup[m[t.id]] = t.value; if (t.id !== "awpSimN") { AWP.simRes = null; awpRender(); } }
+}
+function awpClick(ev) {
+  const t = ev.target.closest("[data-awp]"), g = AWP.g;
+  if (!t || t.disabled) { if (ev.target.classList.contains("sk-legmod") && AWP.menu) { AWP.menu = null; awpRender(); } return; }
+  const k = t.dataset.awp, set = m => () => { AWP.menu = m; awpRender(); };
+  const A = {
+    close: awpLeave, start: () => { if (!AWP.sim) awpStart(); }, resume: () => { if (!AWP.sim) awpResume(); }, simrun: awpSimRun, simstop: awpSimStop,
+    discard: () => { AWP.saved = null; try { localStorage.removeItem(AWP_LS); } catch (e) {} awpRender(); },
+    menu: () => set(AWP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), legx: set(null), msurr: set("surr"),
+    surryes: () => { AWP.menu = null; if (g && g.phase !== "over") { clearTimeout(AWP.timer); AWP.gen = null; AWP.ask = null; AWP.rq = []; awpOver(1, "You gave up."); awpSave(); } awpRender(); },
+    fs: () => { AWP.menu = null; pcFull(!document.fullscreenElement); setTimeout(awpRender, 300); },
+    msave: () => { AWP.menu = null; awpExport(); awpRender(); }, mload: () => { const f = document.getElementById("awpFile"); if (f) f.click(); },
+    mrules: () => { AWP.menu = null; awpRender(); openRules(); },
+    newgame: () => { clearTimeout(AWP.timer); Object.assign(AWP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, ways: [], rq: [], fx: null}); try { localStorage.removeItem(AWP_LS); } catch (e) {} awpRender(); },
+    vreset: () => { AWP.view = null; AWP.az = 0; awpApplyView(); }, sel: () => awpSelect(t.dataset.u)
+  };
+  if (A[k]) { A[k](); return; }
+  awpActK(k, t.dataset);
+}
+function awpActK(k, d) {
+  const g = AWP.g, a = AWP.ask, u = awpSelU();
+  if (!g || !a) return;
+  if (k === "ans" && a.k === "ask" && a.opts[+d.i]) { awpAnswer(a.opts[+d.i].v); return; }
+  if (k === "tox") { if (a.k === "walk" && !AWP.to) AWP.sel = null; AWP.to = null; AWP.tgt = null; awpRender(); return; }
+  if (k === "auto1" && a.ai) { awpAnswer(a.ai()); return; }
+  if (k === "autoall") { awpAnswer({all: 1}); return; }
+  if (k === "walk" && a.k === "walk" && AWP.to && u) { awpAnswer({id: u.id, x: AWP.to.dx, y: AWP.to.dy}); return; }
+  if (k === "enter" && a.k === "enter" && AWP.to) { awpAnswer({x: AWP.to.x, y: AWP.to.y}); return; }
+  if (!awpMy()) return;
+  if (k === "skip" && !g.act) { AWP.sel = null; awpZoomOff(); awpAnswer({k: "skip"}); return; }
+  if (!awpMayAct(u)) return;
+  if (k === "more") { AWP.more = 1; awpRender(); return; }
+  if (k === "go" && AWP.to) { awpAnswer({k: "move", id: u.id, x: AWP.to.x, y: AWP.to.y, run: AWP.to.run}); return; }
+  if (k === "foe" && AWP.tgt) { const q = awpFoeOpts(u, awpU(AWP.tgt))[+d.i]; if (q) awpAnswer({...q.c, id: u.id}); return; }
+  if (k === "cmd") awpAnswer({k: d.c, id: u.id, t: d.t, q: d.q});
+}
 
 
 $("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "k4" ? k4pOpen() : game === "hf" ? fpOpen() : game === "vg" ? vpOpen() : game === "aw" ? awpOpen() : skOpen();
@@ -29050,7 +30426,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.186", shown = false, last = 0;
+  var cur = "1.187", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
