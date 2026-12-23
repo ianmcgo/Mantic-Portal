@@ -41,6 +41,31 @@
    "images/pannithor/kb-map-basilea.webp",
    "Map of the Hegemony of Basilea",
    "Kings of War: The World of Pannithor (Mantic Games), p. 37"
+  ],
+  [
+   "images/vanguard/basilea-veteran-sergeant.webp",
+   "Veteran Sergeant, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/basilea-dictator.webp",
+   "Dictator, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/basilea-abbess.webp",
+   "Abbess, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/basilea-sisterhood.webp",
+   "Sisterhood, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/rules/art-high.webp",
+   "A High Paladin",
+   "Kings of War: Vanguard Free Rules 1.5 (Mantic Games)"
   ]
  ],
  "orcs": [
@@ -78,6 +103,26 @@
    "images/pannithor/kb-orc-gate.webp",
    "An orc breaks into a stronghold",
    "Kings of War: The World of Pannithor (Mantic Games), p. 262"
+  ],
+  [
+   "images/vanguard/orcs-krusher.webp",
+   "Krusher, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/orcs-krudger.webp",
+   "Krudger, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/orcs-morax.webp",
+   "Morax, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/goblins-troll.webp",
+   "Troll, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "dwarfs": [
@@ -115,6 +160,26 @@
    "images/pannithor/kb-dwarfs-elves.webp",
    "Dwarfs and elves meet in battle",
    "Kings of War: The World of Pannithor (Mantic Games), pp. 52-53"
+  ],
+  [
+   "images/vanguard/dwarfs-dwarf-sergeant.webp",
+   "Dwarf Sergeant, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/dwarfs-dwarf-ranger-captain.webp",
+   "Dwarf Ranger Captain, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/dwarfs-berserker-lord.webp",
+   "Berserker Lord, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/dwarfs-ironwatch.webp",
+   "Ironwatch, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "dreadnought": [
@@ -164,6 +229,26 @@
    "images/pannithor/kb-dust-battle.webp",
    "Ahmunite dead at war under a dark sky",
    "Kings of War: The World of Pannithor (Mantic Games), p. 224"
+  ],
+  [
+   "images/vanguard/dust-high-priest.webp",
+   "High Priest, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/dust-pharaoh-s-champion.webp",
+   "Pharaoh's Champion, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/dust-mummy.webp",
+   "Mummy, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/dust-revenant-champion.webp",
+   "Revenant Champion, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "twilight-kin": [
@@ -181,6 +266,26 @@
    "images/pannithor/twilight-kin-cove.webp",
    "A Twilight Kin ship in a cliffside harbour",
    "Armada: Seas Aflame (Mantic Games), pp. 44-45"
+  ],
+  [
+   "images/vanguard/tkin-executioner.webp",
+   "Executioner, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/tkin-shadow.webp",
+   "Shadow, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/tkin-impaler.webp",
+   "Impaler, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/nightstalkers-shadowhound.webp",
+   "Shadowhound, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "elves": [
@@ -208,6 +313,26 @@
    "images/pannithor/kb-elf-lord.webp",
    "An elven lord before his army",
    "Kings of War: The World of Pannithor (Mantic Games), p. 71"
+  ],
+  [
+   "images/vanguard/elves-prince.webp",
+   "Prince, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/elves-kindred-archer.webp",
+   "Kindred Archer, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/elves-silverbreeze-gladewarden.webp",
+   "Silverbreeze Gladewarden, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/elves-kindred-tallspear.webp",
+   "Kindred Tallspear, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "valandor": [
@@ -247,6 +372,26 @@
    "images/pannithor/kb-ordeal-of-fire.webp",
    "A salamander among fire and molten rock",
    "Kings of War: The World of Pannithor (Mantic Games), p. 126"
+  ],
+  [
+   "images/vanguard/salamanders-firebrand.webp",
+   "Firebrand, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/salamanders-battle-captain.webp",
+   "Battle-Captain, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/salamanders-prime.webp",
+   "Prime, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/salamanders-veteran.webp",
+   "Veteran, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "northern-alliance": [
@@ -279,6 +424,31 @@
    "images/pannithor/kb-north-battle.webp",
    "Northern warriors fight demons under the northern lights",
    "Kings of War: The World of Pannithor (Mantic Games), p. 140"
+  ],
+  [
+   "images/vanguard/nalliance-ice-blade.webp",
+   "Ice Blade, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/nalliance-snow-troll-prime.webp",
+   "Snow Troll Prime, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/nalliance-thegn.webp",
+   "Thegn, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/nalliance-huscarl.webp",
+   "Huscarl, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/rules/art-huscarl.webp",
+   "A Huscarl",
+   "Kings of War: Vanguard Free Rules 1.5 (Mantic Games)"
   ]
  ],
  "busse": [
@@ -330,6 +500,26 @@
    "images/pannithor/kb-undersea-city.webp",
    "A city of the Trident Realm",
    "Kings of War: The World of Pannithor (Mantic Games), p. 203"
+  ],
+  [
+   "images/vanguard/trident-riverguard-sentinel.webp",
+   "Riverguard Sentinel, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/trident-naiad-centurion.webp",
+   "Naiad Centurion, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/trident-dambuster-sentinel.webp",
+   "Dambuster Sentinel, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/trident-mythican-aquamage.webp",
+   "Mythican Aquamage, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "abyssal-dwarfs": [
@@ -357,6 +547,26 @@
    "images/pannithor/kb-map-tragar.webp",
    "Map of the Abyss and Tragar",
    "Kings of War: The World of Pannithor (Mantic Games), pp. 210-211"
+  ],
+  [
+   "images/vanguard/adwarfs-overmaster.webp",
+   "Overmaster, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/adwarfs-immortal-guardian.webp",
+   "Immortal Guardian, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/adwarfs-slave-driver.webp",
+   "Slave Driver, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/adwarfs-abyssal-halfbreed.webp",
+   "Abyssal Halfbreed, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "forces-of-the-abyss": [
@@ -374,6 +584,26 @@
    "images/pannithor/kb-abyss-edge.webp",
    "Looking out over the Abyss",
    "Kings of War: The World of Pannithor (Mantic Games), p. 230"
+  ],
+  [
+   "images/vanguard/abyss-tormentor-champion.webp",
+   "Tormentor (Champion), Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/abyss-hellequin-blood-masque.webp",
+   "Hellequin Blood-masque, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/abyss-seductress.webp",
+   "Seductress, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/abyss-abyssal-guard.webp",
+   "Abyssal Guard, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "ratkin": [
@@ -401,6 +631,26 @@
    "images/pannithor/kb-ratkin-tunnel.webp",
    "Ratkin pour out of a tunnel",
    "Kings of War: The World of Pannithor (Mantic Games), p. 295"
+  ],
+  [
+   "images/vanguard/ratkin-birthing-daughter.webp",
+   "Birthing Daughter, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/ratkin-war-chief.webp",
+   "War-Chief, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/ratkin-brute-enforcer.webp",
+   "Brute Enforcer, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/ratkin-ratkin-warrior.webp",
+   "Ratkin Warrior, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "seas-of-dread": [
@@ -472,6 +722,11 @@
    "images/armada/abyssal-dwarfs-infernox.webp",
    "Infernox (Abyssal Dwarfs)",
    "Mantic Games website (manticgames.com), picture Infernox-isolated_WEB.webp"
+  ],
+  [
+   "images/vanguard/adwarfs-infernox.webp",
+   "Infernox, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "decimator": [
@@ -479,6 +734,11 @@
    "images/armada/abyssal-dwarfs-decimator.webp",
    "Decimator (Abyssal Dwarfs)",
    "Mantic Games website (manticgames.com), picture Decimator-isolated_WEB.webp"
+  ],
+  [
+   "images/vanguard/adwarfs-decimator.webp",
+   "Decimator, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "katsuchan": [
@@ -493,6 +753,11 @@
    "images/armada/abyssal-dwarfs-blacksoul.webp",
    "Blacksoul (Abyssal Dwarfs)",
    "Mantic Games website (manticgames.com), picture Blacksoul-isolated_WEB.webp"
+  ],
+  [
+   "images/vanguard/adwarfs-blacksoul.webp",
+   "Blacksoul, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "caged-gun-worm": [
@@ -521,6 +786,11 @@
    "images/armada/basileans-dictator.webp",
    "Dictator (Basileans)",
    "Mantic Games website (manticgames.com), picture Armada-Basilean-Dictator-isolated_WEB.png"
+  ],
+  [
+   "images/vanguard/basilea-dictator.webp",
+   "Dictator, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "basilean-abbess": [
@@ -542,6 +812,11 @@
    "images/armada/basileans-gur-panther.webp",
    "Gur Panther (Basileans)",
    "Mantic Games website (manticgames.com), picture Armada-Basilean-Gur-Panther-left-isolated_WEB.png"
+  ],
+  [
+   "images/vanguard/basilea-gur-panther.webp",
+   "Gur Panther, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "gunbrig": [
@@ -743,6 +1018,26 @@
    "images/pannithor/kb-ogre-battle.webp",
    "Ogres in battle",
    "Kings of War: The World of Pannithor (Mantic Games), p. 186"
+  ],
+  [
+   "images/vanguard/ogres-ogre-sergeant.webp",
+   "Ogre Sergeant, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/ogres-berserker-bully.webp",
+   "Berserker Bully, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/ogres-the-matriarch.webp",
+   "The Matriarch, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/ogres-brawler.webp",
+   "Brawler, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "halflings": [
@@ -775,6 +1070,26 @@
    "images/pannithor/kb-halfling-army.webp",
    "A halfling warband in the forest",
    "Kings of War: The World of Pannithor (Mantic Games), p. 173"
+  ],
+  [
+   "images/vanguard/halflings-muster-captain.webp",
+   "Muster Captain, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/halflings-feast-master.webp",
+   "Feast Master, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/halflings-forest-troll-gunner-hero.webp",
+   "Forest Troll Gunner Hero, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/halflings-stalwart.webp",
+   "Stalwart, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "goblins": [
@@ -802,6 +1117,31 @@
    "images/pannithor/kb-goblin-siege.webp",
    "Goblins attack an elven city",
    "Kings of War: The World of Pannithor (Mantic Games), p. 251"
+  ],
+  [
+   "images/vanguard/goblins-biggit.webp",
+   "Biggit, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/goblins-stinggit.webp",
+   "Stinggit, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/goblins-magwa-jo-os.webp",
+   "Magwa & Jo'os, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/goblins-wiz.webp",
+   "Wiz, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/rules/photo-shoot.webp",
+   "Goblins on mawbeasts",
+   "Kings of War: Vanguard Free Rules 1.5 (Mantic Games)"
   ]
  ],
  "riftforged-orcs": [
@@ -851,6 +1191,31 @@
    "images/pannithor/kb-nightstalker-horde.webp",
    "A horde of nightstalkers",
    "Kings of War: The World of Pannithor (Mantic Games), p. 302"
+  ],
+  [
+   "images/vanguard/nightstalkers-reaper-souldrinker.webp",
+   "Reaper Souldrinker, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/nightstalkers-butcher-fleshripper.webp",
+   "Butcher Fleshripper, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/nightstalkers-shade.webp",
+   "Shade, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/nightstalkers-banshee.webp",
+   "Banshee, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/rules/diorama.webp",
+   "Nightstalkers ambush the Sisterhood",
+   "Kings of War: Vanguard Free Rules 1.5 (Mantic Games)"
   ]
  ],
  "undead": [
@@ -883,6 +1248,26 @@
    "images/pannithor/kb-undead-battle.webp",
    "A necromancer fights an army of dwarfs",
    "Kings of War: The World of Pannithor (Mantic Games), p. 319"
+  ],
+  [
+   "images/vanguard/undead-necromancer.webp",
+   "Necromancer, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/undead-vampire-halfling.webp",
+   "Vampire Halfling, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/undead-crypt-gouger.webp",
+   "Crypt Gouger, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/undead-revenant.webp",
+   "Revenant, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "vampires": [
@@ -907,6 +1292,11 @@
    "images/pannithor/kb-naiad-sketch.webp",
    "Concept drawings of naiads",
    "Kings of War: The World of Pannithor (Mantic Games), p. 194"
+  ],
+  [
+   "images/vanguard/nature-naiad.webp",
+   "Naiad, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "snow-trolls": [
@@ -924,6 +1314,11 @@
    "images/pannithor/kb-troll-demon.webp",
    "A snow troll faces a winged abyssal",
    "Kings of War: The World of Pannithor (Mantic Games), p. 98"
+  ],
+  [
+   "images/vanguard/nalliance-snow-troll.webp",
+   "Snow Troll, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "obsidian-golems": [
@@ -960,6 +1355,11 @@
    "images/pannithor/kb-sister.webp",
    "A battle sister",
    "Kings of War: The World of Pannithor (Mantic Games), p. 41"
+  ],
+  [
+   "images/vanguard/basilea-sisterhood.webp",
+   "Sisterhood, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "paladins": [
@@ -1001,6 +1401,11 @@
    "images/pannithor/kb-dark-warrior.webp",
    "A horned warrior in black armour, from the Abyssal Dwarf chapter",
    "Kings of War: The World of Pannithor (Mantic Games), p. 214"
+  ],
+  [
+   "images/vanguard/adwarfs-immortal-guard.webp",
+   "Immortal Guard, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "ironcasters": [
@@ -1125,6 +1530,11 @@
    "images/armada/forces-of-the-abyss-abyssal-guard.webp",
    "Abyssal Guard (Forces of the Abyss)",
    "Mantic Companion (companion.manticgames.com), picture Abyss-guard-TOPDOWN.webp"
+  ],
+  [
+   "images/vanguard/abyss-abyssal-guard.webp",
+   "Abyssal Guard, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "tortured-souls": [
@@ -1336,6 +1746,11 @@
    "images/pannithor/winggit-sa-2.webp",
    "A goblin Winggit dives on a fleet",
    "Armada: Seas Aflame (Mantic Games), p. 71"
+  ],
+  [
+   "images/vanguard/goblins-winggit.webp",
+   "Winggit, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "kthorlaq-s-shield": [
@@ -1588,6 +2003,11 @@
    "images/armada/twilight-kin-needlefangs-squadron.webp",
    "Needlefang Squadron (Twilight Kin)",
    "Mantic Games website (manticgames.com), picture Armada-TK-Needlefang-isolated.png"
+  ],
+  [
+   "images/vanguard/nightstalkers-needlefangs.webp",
+   "Needlefangs, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "gordrake": [
@@ -1658,6 +2078,11 @@
    "images/pannithor/la-theal-voidheart.webp",
    "La'theal Voidheart miniature",
    "Mantic Games website (manticgames.com), picture kings-of-war-champions-latheal-voidheart-iso-nobg.webp"
+  ],
+  [
+   "images/vanguard/mercs-la-theal-bleakheart.webp",
+   "La'theal Bleakheart, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "the-voidtalon": [
@@ -1742,6 +2167,26 @@
    "images/pannithor/kings-of-war-vanguard.webp",
    "Vanguard two-player starter set",
    "Mantic Games website (manticgames.com), picture Vanguard-2-player-starter-set-box-Mockup.png"
+  ],
+  [
+   "images/vanguard/rules/battle.webp",
+   "Warbands meet in the streets",
+   "Kings of War: Vanguard Free Rules 1.5 (Mantic Games)"
+  ],
+  [
+   "images/vanguard/rules/diorama.webp",
+   "Nightstalkers ambush the Sisterhood",
+   "Kings of War: Vanguard Free Rules 1.5 (Mantic Games)"
+  ],
+  [
+   "images/vanguard/rules/castle.webp",
+   "Night over a fortress",
+   "Kings of War: Vanguard Free Rules 1.5 (Mantic Games)"
+  ],
+  [
+   "images/vanguard/rules/art-dwarf.webp",
+   "A dwarf lord in battle",
+   "Kings of War: Vanguard Free Rules 1.5 (Mantic Games)"
   ]
  ],
  "rakwas": [
@@ -1892,6 +2337,26 @@
    "images/pannithor/kb-nature-battle.webp",
    "Forces of Nature in battle at the water's edge",
    "Kings of War: The World of Pannithor (Mantic Games), p. 110"
+  ],
+  [
+   "images/vanguard/nature-salamander-veteran.webp",
+   "Salamander Veteran, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/nature-centaur-chief.webp",
+   "Centaur Chief, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/nature-gladewalker-druid.webp",
+   "Gladewalker Druid, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/nature-naiad.webp",
+   "Naiad, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "the-six-divisions-of-pannithor": [
@@ -2011,6 +2476,11 @@
    "images/pannithor/kb-abbess.webp",
    "An abbess of the Sisterhood",
    "Kings of War: The World of Pannithor (Mantic Games), p. 31"
+  ],
+  [
+   "images/vanguard/basilea-abbess.webp",
+   "Abbess, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "bolisean": [
@@ -2067,6 +2537,11 @@
    "images/pannithor/kb-dwarf-hammer.webp",
    "A dwarf veteran with hammer and rune shield",
    "Kings of War: The World of Pannithor (Mantic Games), p. 45"
+  ],
+  [
+   "images/vanguard/dwarfs-ironguard.webp",
+   "Ironguard, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "warsmiths": [
@@ -2169,6 +2644,11 @@
    "images/pannithor/kb-sea-guard.webp",
    "A kneeling elven warrior with bow and spear",
    "Kings of War: The World of Pannithor (Mantic Games), p. 72"
+  ],
+  [
+   "images/vanguard/elves-sea-guard.webp",
+   "Sea Guard, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "kindred-archers": [
@@ -2270,6 +2750,11 @@
    "images/pannithor/kb-half-elf.webp",
    "A half-elf swordswoman of the north",
    "Kings of War: The World of Pannithor (Mantic Games), p. 97"
+  ],
+  [
+   "images/vanguard/nalliance-ice-blade.webp",
+   "Ice Blade, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "half-elves": [
@@ -2315,6 +2800,11 @@
    "images/pannithor/kb-huscarl.webp",
    "A northern warrior with a rune-lit blade",
    "Kings of War: The World of Pannithor (Mantic Games), p. 104"
+  ],
+  [
+   "images/vanguard/nalliance-thegn.webp",
+   "Thegn, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "retreat-to-wraithsight": [
@@ -2350,6 +2840,11 @@
    "images/pannithor/kb-gladewalker.webp",
    "A forest spirit with a smoking staff",
    "Kings of War: The World of Pannithor (Mantic Games), p. 109"
+  ],
+  [
+   "images/vanguard/nature-gladewalker-druid.webp",
+   "Gladewalker Druid, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "centaurs": [
@@ -2364,6 +2859,11 @@
    "images/pannithor/kb-koratl.webp",
    "Koratl, Salamander Prime",
    "Kings of War: The World of Pannithor (Mantic Games), p. 120"
+  ],
+  [
+   "images/vanguard/salamanders-ceremonial-guard.webp",
+   "Ceremonial Guard, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "ghekkotah-warriors-and-clutch-wardens": [
@@ -2392,6 +2892,16 @@
    "images/pannithor/kb-ordeal-of-fire.webp",
    "A salamander among fire and molten rock",
    "Kings of War: The World of Pannithor (Mantic Games), p. 126"
+  ],
+  [
+   "images/vanguard/nature-fire-elemental.webp",
+   "Fire Elemental, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/salamanders-fire-elemental.webp",
+   "Fire Elemental, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "the-herd": [
@@ -2404,6 +2914,21 @@
    "images/pannithor/kb-herd-charge.webp",
    "The Herd charging",
    "Kings of War: The World of Pannithor (Mantic Games), p. 132"
+  ],
+  [
+   "images/vanguard/herd-great-chieftain.webp",
+   "Great Chieftain, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/herd-longhorn.webp",
+   "Longhorn, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/herd-shaman.webp",
+   "Shaman, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "tribal-warriors-and-spears": [
@@ -2425,6 +2950,11 @@
    "images/pannithor/kb-herd-charge.webp",
    "The Herd charging",
    "Kings of War: The World of Pannithor (Mantic Games), p. 132"
+  ],
+  [
+   "images/vanguard/herd-longhorn.webp",
+   "Longhorn, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "guardian-brutes": [
@@ -2446,6 +2976,11 @@
    "images/pannithor/kb-anthonious.webp",
    "Anthonious Virson, Foot Guard soldier of Geneza",
    "Kings of War: The World of Pannithor (Mantic Games), p. 134"
+  ],
+  [
+   "images/vanguard/rhordia-house-guard.webp",
+   "House Guard, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "geneza": [
@@ -2480,6 +3015,16 @@
    "images/pannithor/kb-map-kingdoms.webp",
    "Map of the Kingdoms of Men",
    "Kings of War: The World of Pannithor (Mantic Games), pp. 144-145"
+  ],
+  [
+   "images/vanguard/kom-leader-of-men.webp",
+   "Leader of Men, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/kom-arquebusier.webp",
+   "Arquebusier, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "human-knights-and-mounted-sergeants": [
@@ -2551,6 +3096,26 @@
    "images/pannithor/kb-map-rhordia.webp",
    "Map of the League of Rhordia and the Shires",
    "Kings of War: The World of Pannithor (Mantic Games), pp. 168-169"
+  ],
+  [
+   "images/vanguard/halflings-halfling-brave.webp",
+   "Halfling Brave, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/rhordia-house-guard.webp",
+   "House Guard, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/rhordia-honour-guard.webp",
+   "Honour Guard, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/rhordia-rhor-marksman.webp",
+   "Rhor Marksman, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "poachers-and-feastmaster": [
@@ -2594,6 +3159,11 @@
    "images/pannithor/kb-aralez-sketch.webp",
    "Sketch of champions on aralez",
    "Kings of War: The World of Pannithor (Mantic Games), p. 151"
+  ],
+  [
+   "images/vanguard/rhordia-honour-guard.webp",
+   "Honour Guard, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "ej-grenadiers-and-aeronauts": [
@@ -2642,6 +3212,16 @@
    "images/pannithor/kb-halfling-feast.webp",
    "Sketch of a halfling feast",
    "Kings of War: The World of Pannithor (Mantic Games), p. 160"
+  ],
+  [
+   "images/vanguard/halflings-greedyguts.webp",
+   "Greedyguts, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/halflings-sauceror.webp",
+   "Sauceror, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "mama-beata": [
@@ -2670,6 +3250,11 @@
    "images/pannithor/kb-wild-runner.webp",
    "Sketch of a halfling rider",
    "Kings of War: The World of Pannithor (Mantic Games), p. 167"
+  ],
+  [
+   "images/vanguard/halflings-wild-runner.webp",
+   "Wild Runner, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "eowolf": [
@@ -2691,6 +3276,11 @@
    "images/pannithor/kb-forest-troll.webp",
    "A forest troll with a club",
    "Kings of War: The World of Pannithor (Mantic Games), p. 172"
+  ],
+  [
+   "images/vanguard/halflings-forest-troll.webp",
+   "Forest Troll, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "aeron-cadwallader": [
@@ -2727,6 +3317,26 @@
    "images/pannithor/kb-brother-knight.webp",
    "A knight with a green and white shield",
    "Kings of War: The World of Pannithor (Mantic Games), p. 176"
+  ],
+  [
+   "images/vanguard/brotherhood-foot-knight.webp",
+   "Foot Knight, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/brotherhood-mounted-knight.webp",
+   "Mounted Knight, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/brotherhood-water-elemental.webp",
+   "Water Elemental, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/brotherhood-poacher.webp",
+   "Poacher, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "swain": [
@@ -2772,6 +3382,11 @@
    "images/pannithor/kb-ogre-boomers.webp",
    "Ogres with handcannon in the thick of the fight",
    "Kings of War: The World of Pannithor (Mantic Games), p. 191"
+  ],
+  [
+   "images/vanguard/ogres-boomer.webp",
+   "Boomer, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "ogre-warriors": [
@@ -2791,6 +3406,16 @@
    "images/pannithor/kb-ogre-sergeant.webp",
    "An ogre charioteer with a banner",
    "Kings of War: The World of Pannithor (Mantic Games), p. 189"
+  ],
+  [
+   "images/vanguard/ogres-ogre-sergeant.webp",
+   "Ogre Sergeant, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/ogres-boomer-sergeant.webp",
+   "Boomer Sergeant, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "grokagamok": [
@@ -2822,6 +3447,11 @@
    "images/pannithor/kb-placoderm.webp",
    "A placoderm warrior",
    "Kings of War: The World of Pannithor (Mantic Games), p. 193"
+  ],
+  [
+   "images/vanguard/trident-placoderm-defender.webp",
+   "Placoderm Defender, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "eckter": [
@@ -2836,6 +3466,16 @@
    "images/pannithor/kb-naiad-sketch.webp",
    "Concept drawings of naiads",
    "Kings of War: The World of Pannithor (Mantic Games), p. 194"
+  ],
+  [
+   "images/vanguard/trident-naiad-centurion.webp",
+   "Naiad Centurion, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/trident-naiad-envoy.webp",
+   "Naiad Envoy, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "the-siren": [
@@ -2850,6 +3490,11 @@
    "images/pannithor/kb-thuul.webp",
    "Concept drawing of a thuul",
    "Kings of War: The World of Pannithor (Mantic Games), p. 195"
+  ],
+  [
+   "images/vanguard/trident-thuul.webp",
+   "Thuul, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "thuul-mythicans": [
@@ -2857,6 +3502,11 @@
    "images/pannithor/kb-thuul.webp",
    "Concept drawing of a thuul",
    "Kings of War: The World of Pannithor (Mantic Games), p. 195"
+  ],
+  [
+   "images/vanguard/trident-thuul-mythican.webp",
+   "Thuul Mythican, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "riverguard": [
@@ -2864,6 +3514,11 @@
    "images/pannithor/kb-riverguard.webp",
    "Concept drawing of a riverguard",
    "Kings of War: The World of Pannithor (Mantic Games), p. 196"
+  ],
+  [
+   "images/vanguard/trident-riverguard.webp",
+   "Riverguard, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "riverguard-clutches": [
@@ -2871,6 +3526,11 @@
    "images/pannithor/kb-riverguard.webp",
    "Concept drawing of a riverguard",
    "Kings of War: The World of Pannithor (Mantic Games), p. 196"
+  ],
+  [
+   "images/vanguard/trident-riverguard-sentinel.webp",
+   "Riverguard Sentinel, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "trident-king": [
@@ -2920,6 +3580,11 @@
    "images/pannithor/kb-abyssal-dwarf.webp",
    "An Abyssal Dwarf with a flame weapon",
    "Kings of War: The World of Pannithor (Mantic Games), p. 205"
+  ],
+  [
+   "images/vanguard/adwarfs-overmaster.webp",
+   "Overmaster, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "gargoyles": [
@@ -2927,6 +3592,16 @@
    "images/pannithor/kb-abyssal-dwarf-battle.webp",
    "Abyssal Dwarfs and gargoyles in battle",
    "Kings of War: The World of Pannithor (Mantic Games), p. 209"
+  ],
+  [
+   "images/vanguard/abyss-gargoyle.webp",
+   "Gargoyle, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/adwarfs-gargoyle.webp",
+   "Gargoyle, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "ba-su-su-the-vile": [
@@ -3038,6 +3713,11 @@
    "images/pannithor/kb-enslaved-guardian.webp",
    "A jackal-headed guardian of the Empire of Dust",
    "Kings of War: The World of Pannithor (Mantic Games), p. 222"
+  ],
+  [
+   "images/vanguard/dust-enslaved-guardian.webp",
+   "Enslaved Guardian, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "incantation-of-cleansing": [
@@ -3083,6 +3763,11 @@
    "images/pannithor/kb-abyss-horde.webp",
    "Sketch of a horde of abyssals",
    "Kings of War: The World of Pannithor (Mantic Games), p. 231"
+  ],
+  [
+   "images/vanguard/abyss-lower-abyssal.webp",
+   "Lower Abyssal, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "abyssals": [
@@ -3116,6 +3801,11 @@
    "images/pannithor/kb-abyss-duel.webp",
    "A Basilean champion faces a winged demon",
    "Kings of War: The World of Pannithor (Mantic Games), p. 234"
+  ],
+  [
+   "images/vanguard/abyss-despoiler.webp",
+   "Despoiler, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "wicked-ones": [
@@ -3156,6 +3846,11 @@
    "images/pannithor/kb-goblin-archer.webp",
    "A goblin archer",
    "Kings of War: The World of Pannithor (Mantic Games), p. 245"
+  ],
+  [
+   "images/vanguard/goblins-spitter.webp",
+   "Spitter, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "goblin-king-and-biggits": [
@@ -3163,6 +3858,11 @@
    "images/pannithor/kb-goblin-king.webp",
    "A goblin leader in heavy armour",
    "Kings of War: The World of Pannithor (Mantic Games), p. 246"
+  ],
+  [
+   "images/vanguard/goblins-biggit.webp",
+   "Biggit, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "grogger-split-tooth": [
@@ -3177,6 +3877,11 @@
    "images/pannithor/kb-goblin-stabber.webp",
    "A goblin with two knives",
    "Kings of War: The World of Pannithor (Mantic Games), p. 247"
+  ],
+  [
+   "images/vanguard/goblins-stinggit.webp",
+   "Stinggit, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "fleabag-riders": [
@@ -3191,6 +3896,11 @@
    "images/pannithor/kb-goblin-raid.webp",
    "Goblins and fleabag riders attack by night",
    "Kings of War: The World of Pannithor (Mantic Games), p. 248"
+  ],
+  [
+   "images/vanguard/goblins-mawbeast.webp",
+   "Mawbeast, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "goblin-rabble": [
@@ -3198,6 +3908,11 @@
    "images/pannithor/kb-goblin-totem.webp",
    "Sketch of a goblin totem",
    "Kings of War: The World of Pannithor (Mantic Games), p. 249"
+  ],
+  [
+   "images/vanguard/goblins-rabble.webp",
+   "Rabble, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "goblin-wiz": [
@@ -3205,6 +3920,11 @@
    "images/pannithor/kb-goblin-trolls.webp",
    "Goblins and trolls in battle with wizardry behind them",
    "Kings of War: The World of Pannithor (Mantic Games), p. 253"
+  ],
+  [
+   "images/vanguard/goblins-wiz.webp",
+   "Wiz, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "trolls": [
@@ -3212,6 +3932,11 @@
    "images/pannithor/kb-goblin-trolls.webp",
    "Goblins and trolls in battle with wizardry behind them",
    "Kings of War: The World of Pannithor (Mantic Games), p. 253"
+  ],
+  [
+   "images/vanguard/goblins-troll.webp",
+   "Troll, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "trolls-and-troll-bruisers": [
@@ -3238,6 +3963,16 @@
    "images/pannithor/kb-orc-flagger.webp",
    "Sketch of an orc flagger with a banner",
    "Kings of War: The World of Pannithor (Mantic Games), p. 261"
+  ],
+  [
+   "images/vanguard/orcs-krusher.webp",
+   "Krusher, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/orcs-krudger.webp",
+   "Krudger, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "ax-greatax-and-longax": [
@@ -3250,6 +3985,11 @@
    "images/pannithor/kb-orc-gate.webp",
    "An orc breaks into a stronghold",
    "Kings of War: The World of Pannithor (Mantic Games), p. 262"
+  ],
+  [
+   "images/vanguard/orcs-greatax.webp",
+   "Greatax, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "gakamak-the-smasher": [
@@ -3264,6 +4004,11 @@
    "images/pannithor/kb-orc-charge.webp",
    "An orc attacks under a red sky",
    "Kings of War: The World of Pannithor (Mantic Games), p. 258"
+  ],
+  [
+   "images/vanguard/orcs-morax.webp",
+   "Morax, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "fight-wagon": [
@@ -3418,6 +4163,11 @@
    "images/pannithor/kb-ratkin-brute.webp",
    "Sketch of a Ratkin brute",
    "Kings of War: The World of Pannithor (Mantic Games), p. 291"
+  ],
+  [
+   "images/vanguard/ratkin-brute-enforcer.webp",
+   "Brute Enforcer, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "ratkin-wretches-and-vermintide": [
@@ -3425,6 +4175,11 @@
    "images/pannithor/kb-rats.webp",
    "Sketch of rats and a skull",
    "Kings of War: The World of Pannithor (Mantic Games), p. 283"
+  ],
+  [
+   "images/vanguard/ratkin-vermintide.webp",
+   "Vermintide, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "ratkin-warriors-and-shock-troops": [
@@ -3444,6 +4199,11 @@
    "images/pannithor/kb-ratkin-monster.webp",
    "Sketch of a Ratkin creature",
    "Kings of War: The World of Pannithor (Mantic Games), p. 287"
+  ],
+  [
+   "images/vanguard/ratkin-night-terror.webp",
+   "Night Terror, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "brood-mother": [
@@ -3486,6 +4246,16 @@
    "images/pannithor/kb-reaper.webp",
    "Unknown Reaper, seen in the forests of Ileuthar",
    "Kings of War: The World of Pannithor (Mantic Games), p. 296"
+  ],
+  [
+   "images/vanguard/nightstalkers-reaper.webp",
+   "Reaper, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/nightstalkers-reaper-souldrinker.webp",
+   "Reaper Souldrinker, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "butchers-and-fleshrippers": [
@@ -3498,6 +4268,11 @@
    "images/pannithor/kb-nightstalker-horde.webp",
    "A horde of nightstalkers",
    "Kings of War: The World of Pannithor (Mantic Games), p. 302"
+  ],
+  [
+   "images/vanguard/nightstalkers-butcher-fleshripper.webp",
+   "Butcher Fleshripper, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "battle-of-tarisios": [
@@ -3512,6 +4287,11 @@
    "images/pannithor/kb-phantom.webp",
    "A nightstalker with screaming skulls inside its cloak",
    "Kings of War: The World of Pannithor (Mantic Games), p. 300"
+  ],
+  [
+   "images/vanguard/nightstalkers-phantom.webp",
+   "Phantom, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "scarecrows": [
@@ -3519,6 +4299,11 @@
    "images/pannithor/kb-nightstalker-snow.webp",
    "Nightstalkers in battle in the snow",
    "Kings of War: The World of Pannithor (Mantic Games), p. 301"
+  ],
+  [
+   "images/vanguard/nightstalkers-scarecrow.webp",
+   "Scarecrow, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "mind-screech": [
@@ -3526,6 +4311,11 @@
    "images/pannithor/kb-nightstalker-horde.webp",
    "A horde of nightstalkers",
    "Kings of War: The World of Pannithor (Mantic Games), p. 302"
+  ],
+  [
+   "images/vanguard/nightstalkers-mind-screech.webp",
+   "Mind-screech, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "terrors": [
@@ -3559,6 +4349,11 @@
    "images/pannithor/kb-undead-battle.webp",
    "A necromancer fights an army of dwarfs",
    "Kings of War: The World of Pannithor (Mantic Games), p. 319"
+  ],
+  [
+   "images/vanguard/undead-necromancer.webp",
+   "Necromancer, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "jarvis": [
@@ -3606,6 +4401,11 @@
    "images/pannithor/kb-revenant.webp",
    "A revenant fights a dwarf",
    "Kings of War: The World of Pannithor (Mantic Games), p. 313"
+  ],
+  [
+   "images/vanguard/undead-revenant.webp",
+   "Revenant, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "lady-ilona": [
@@ -3632,6 +4432,11 @@
    "images/pannithor/kb-undead-crest.webp",
    "Sketch of a winged helmet",
    "Kings of War: The World of Pannithor (Mantic Games), p. 316"
+  ],
+  [
+   "images/vanguard/undead-soul-reaver.webp",
+   "Soul Reaver, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ],
  "revenant-king": [
@@ -3688,6 +4493,507 @@
    "images/pannithor/kb-varangur-army.webp",
    "The Varangur on the march",
    "Kings of War: The World of Pannithor (Mantic Games), p. 325"
+  ]
+ ],
+ "flamebearers-and-warlocks": [
+  [
+   "images/vanguard/abyss-flamebearer.webp",
+   "Flamebearer, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/abyss-abyssal-warlock.webp",
+   "Abyssal Warlock, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "succubi": [
+  [
+   "images/vanguard/abyss-succubus.webp",
+   "Succubus, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/abyss-seductress.webp",
+   "Seductress, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "imps": [
+  [
+   "images/vanguard/abyss-imps.webp",
+   "Imps, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "hellhounds": [
+  [
+   "images/vanguard/abyss-hellhound.webp",
+   "Hellhound, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "hellequins": [
+  [
+   "images/vanguard/abyss-hellequin.webp",
+   "Hellequin, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/abyss-hellequin-blood-masque.webp",
+   "Hellequin Blood-masque, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "ogre-palace-guard": [
+  [
+   "images/vanguard/basilea-ogre-palace-guard.webp",
+   "Ogre Palace Guard, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "ironwatch": [
+  [
+   "images/vanguard/dwarfs-ironwatch.webp",
+   "Ironwatch, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "earth-elementals": [
+  [
+   "images/vanguard/dwarfs-earth-elemental.webp",
+   "Earth Elemental, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/nature-earth-elemental.webp",
+   "Earth Elemental, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "order-of-stone": [
+  [
+   "images/vanguard/dwarfs-stone-priest.webp",
+   "Stone Priest, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "steel-juggernaut": [
+  [
+   "images/vanguard/dwarfs-steel-juggernaut.webp",
+   "Steel Juggernaut, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "banggits-and-goblin-blaster": [
+  [
+   "images/vanguard/goblins-banggit.webp",
+   "Banggit, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "luggits": [
+  [
+   "images/vanguard/goblins-luggit.webp",
+   "Luggit, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "mawpup-launcher": [
+  [
+   "images/vanguard/goblins-mawpup-launcher.webp",
+   "Mawpup Launcher, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "magwa-and-jo-os": [
+  [
+   "images/vanguard/goblins-magwa-jo-os.webp",
+   "Magwa & Jo'os, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "spectres": [
+  [
+   "images/vanguard/nightstalkers-spectre.webp",
+   "Spectre, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "shadowhounds": [
+  [
+   "images/vanguard/nightstalkers-shadowhound.webp",
+   "Shadowhound, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "zombies": [
+  [
+   "images/vanguard/undead-zombie.webp",
+   "Zombie, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "ghouls": [
+  [
+   "images/vanguard/undead-ghoul.webp",
+   "Ghoul, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "wraiths": [
+  [
+   "images/vanguard/undead-wraith.webp",
+   "Wraith, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "werewolves": [
+  [
+   "images/vanguard/undead-werewolf.webp",
+   "Werewolf, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "goreblight": [
+  [
+   "images/vanguard/undead-goreblight.webp",
+   "Goreblight, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "zombie-trolls": [
+  [
+   "images/vanguard/undead-zombie-troll.webp",
+   "Zombie Troll, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "abyssal-halfbreeds": [
+  [
+   "images/vanguard/adwarfs-abyssal-halfbreed.webp",
+   "Abyssal Halfbreed, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "slave-orcs-and-gore-riders": [
+  [
+   "images/vanguard/adwarfs-slave-orc.webp",
+   "Slave Orc, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "mutated-mastiffs": [
+  [
+   "images/vanguard/adwarfs-mutated-mastiff.webp",
+   "Mutated Mastiff, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "hexcaster": [
+  [
+   "images/vanguard/adwarfs-hexcaster.webp",
+   "Hexcaster, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "slave-drivers": [
+  [
+   "images/vanguard/adwarfs-slave-driver.webp",
+   "Slave Driver, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "red-goblins": [
+  [
+   "images/vanguard/ogres-red-goblin.webp",
+   "Red Goblin, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "siege-breakers": [
+  [
+   "images/vanguard/ogres-siege-breaker.webp",
+   "Siege Breaker, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "hackpaws": [
+  [
+   "images/vanguard/ratkin-hackpaw.webp",
+   "Hackpaw, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "swarm-criers": [
+  [
+   "images/vanguard/ratkin-swarm-crier.webp",
+   "Swarm-crier, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "scurriers-and-assassins": [
+  [
+   "images/vanguard/ratkin-scurrier.webp",
+   "Scurrier, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "unblooded": [
+  [
+   "images/vanguard/salamanders-unblooded.webp",
+   "Unblooded, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "corsairs": [
+  [
+   "images/vanguard/salamanders-corsair.webp",
+   "Corsair, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "tyrants": [
+  [
+   "images/vanguard/salamanders-tyrant.webp",
+   "Tyrant, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "lekelidon-and-komodon": [
+  [
+   "images/vanguard/salamanders-lekelidon.webp",
+   "Lekelidon, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "mage-priest": [
+  [
+   "images/vanguard/salamanders-mage-priest.webp",
+   "Mage-Priest, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "firebrand": [
+  [
+   "images/vanguard/salamanders-firebrand.webp",
+   "Firebrand, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/vanguard/mercs-firebrand.webp",
+   "Firebrand, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "clan-lord-and-battle-captain": [
+  [
+   "images/vanguard/salamanders-battle-captain.webp",
+   "Battle-Captain, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "rordin": [
+  [
+   "images/vanguard/mercs-rordin.webp",
+   "Rordin, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "kuzlo-and-madfall": [
+  [
+   "images/vanguard/mercs-kuzlo-madfall.webp",
+   "Kuzlo & Madfall, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "magnilde-of-the-fallen": [
+  [
+   "images/vanguard/mercs-magnilde-of-the-fallen.webp",
+   "Magnilde of the Fallen, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "mummies": [
+  [
+   "images/vanguard/dust-mummy.webp",
+   "Mummy, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "orc-godspeakers": [
+  [
+   "images/vanguard/orcs-godspeaker.webp",
+   "Godspeaker, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "skulks-and-outriders": [
+  [
+   "images/vanguard/orcs-skulk.webp",
+   "Skulk, Vanguard model",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "blaggit": [
+  [
+   "images/vanguard/goblins-blaggit.webp",
+   "Blaggit",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "the-matriarch": [
+  [
+   "images/vanguard/ogres-the-matriarch.webp",
+   "The Matriarch",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "twitch-keenear": [
+  [
+   "images/vanguard/ratkin-twitch-keenear.webp",
+   "Twitch Keenear",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "birthing-daughter": [
+  [
+   "images/vanguard/ratkin-birthing-daughter.webp",
+   "Birthing Daughter",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "m-win-daji": [
+  [
+   "images/vanguard/mercs-m-win-daji.webp",
+   "M'win'daji",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "sharpclaw-gutpeeler": [
+  [
+   "images/vanguard/mercs-sharpclaw-gutpeeler.webp",
+   "Sharpclaw-Gutpeeler",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "glum-slittercreep": [
+  [
+   "images/vanguard/mercs-glum-slittercreep.webp",
+   "Glum Slittercreep",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "karzel-runesbane": [
+  [
+   "images/vanguard/mercs-karzel-runesbane.webp",
+   "Karzel Runesbane",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "melantha-arveld": [
+  [
+   "images/vanguard/mercs-melantha-arveld.webp",
+   "Melantha Arveld",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "shreddin-bhetee": [
+  [
+   "images/vanguard/mercs-shreddin-bhetee.webp",
+   "Shreddin' Bhetee",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "odur-wulfriksson": [
+  [
+   "images/vanguard/mercs-odur-wulfriksson.webp",
+   "Odur Wulfriksson",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "darkskull-the-cursed": [
+  [
+   "images/vanguard/mercs-darkskull-the-cursed.webp",
+   "Darkskull the Cursed",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "chitter-twitchtail": [
+  [
+   "images/vanguard/mercs-chitter-twitchtail.webp",
+   "Chitter Twitchtail",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "the-mother-infernal": [
+  [
+   "images/vanguard/mercs-the-mother-infernal.webp",
+   "The Mother Infernal",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "alaia-the-stalker": [
+  [
+   "images/vanguard/mercs-alaia-the-stalker.webp",
+   "Alaia the Stalker",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "barthamus-crowe": [
+  [
+   "images/vanguard/mercs-barthamus-crowe.webp",
+   "Barthamus Crowe",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "gharka-the-rowdy": [
+  [
+   "images/vanguard/mercs-gharka-the-rowdy.webp",
+   "Gharka the Rowdy",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "the-bo-sun": [
+  [
+   "images/vanguard/mercs-the-bo-sun.webp",
+   "The Bo'sun",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "tin-can-krink": [
+  [
+   "images/vanguard/mercs-tin-can-krink.webp",
+   "\"Tin Can\" Krink",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "ronaldo-the-bard": [
+  [
+   "images/vanguard/mercs-ronaldo-the-bard.webp",
+   "Ronaldo the Bard",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "jarvis-ophidian-academic": [
+  [
+   "images/vanguard/mercs-jarvis-ophidian-academic.webp",
+   "Jarvis, Ophidian Academic",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "blaine": [
+  [
+   "images/vanguard/mercs-blaine.webp",
+   "Blaine",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "zombie-blaine": [
+  [
+   "images/vanguard/mercs-zombie-blaine.webp",
+   "Zombie Blaine",
+   "Kings of War: Vanguard Warbands (Mantic Games)"
   ]
  ]
 }

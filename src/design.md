@@ -1256,6 +1256,18 @@ Guesses
 - Faction colours. Purple token = spell effect.
 - Stand-in pictures (noted in the app). 19 units have no picture.
 
+### Vanguard in the Pannithor wiki
+`src/pn_vanguard.py` writes the wiki part from src/vanguard: a "Vanguard warband" section and up to 4 model pictures on every faction page, model pictures on unit and people pages with the same name (only same faction, only real pictures, only pages with 3 pictures or fewer), stories, named characters and factions on the game page, and one page (`vg: 1`) per line of `src/vanguard/people.txt` (`unit id|title|text`). Safe to rerun, it first removes its own work. Run it last, after pn_kowbook.py and pn_kow4.py. When main's wiki JSON moved: take main's files and rerun it.
+- `[[vanguard]]` in a wiki text becomes the button to `index.html#vanguard`; app.html reads that hash and opens the game.
+- The people texts are written from class, race, rules and weapons on the unit entries, since the documents give no biographies.
+- `u.w0` (vg_data.py) is the unit's own wiki page, shown as a second wiki link on the unit.
+
+### Vanguard dice roller
+`src/vg_core.js` holds what the roller and the Play AI share: `vgProf` (unit entry to numbers and flags), `vgRollSet` (D8 pool: exploding 8s, 1s fail, Vicious/Marksman re-rolls, Parry/Dodge, Sneaky), `vgNerve`, Power Dice faces `VG_PF`. `src/vg_dice.js` is the roller (state `vgd`, saved in `ewp_vg_dice_v1`, log `ewp_vg_dice_log_v1`). Change a rule in vg_core.js and both follow.
+- Parry and Dodge re-roll an 8 first, before it explodes. A die that Vicious re-rolled is left alone (FAQ 1.1).
+- 3D Power Dice: die kinds `vgR`, `vgW`, `vgB` in play_core.js, painted by `vgPaintP`. Dice floor theme `vg` (cobbles).
+- The scenario roll is the app's own (two scenarios in the free rules, no table).
+
 ## Armada Play AI: Seas Aflame (v1.172 on, 3 phases)
 
 Phase 1, fliers (v1.172). Code in src/armada_air.js (prefix apFl), appended to armada_play.js by build.py. armada_play.js calls it through apFl(u) checks.
@@ -1265,13 +1277,11 @@ Phase 1, fliers (v1.172). Code in src/armada_air.js (prefix apFl), appended to a
 - Ships ignore fliers for collisions, sight lines, closest target and AI positioning. apFlSlide moves a flier aside when a ship ends on it.
 - Guesses: fliers do not block sight; wind, becalmed, swell, gale, squalls, lightning, the vortex, the kraken, explosions and drifting shots do not touch them; they cannot attack the kraken or surrendered ships; retaliation uses the printed Crew Strength (halved if crippled) without Corsairs or Ogres; surrendered ships next to the target do not fire back; a move that ends off the table leaves like a ship; fliers may deploy over terrain; Flock of Giant Parrots has no turn colour in the data and gets 30 degrees; in Attack Waves a flier does not score by leaving, but a lost one gives 1 VP.
 
-<<<<<<< Updated upstream
 ### Vanguard dice roller
 `src/vg_core.js` holds what the roller and the Play AI share: `vgProf` (unit entry to numbers and flags), `vgRollSet` (D8 pool: exploding 8s, 1s fail, Vicious/Marksman re-rolls, Parry/Dodge, Sneaky), `vgNerve`, Power Dice faces `VG_PF`. `src/vg_dice.js` is the roller (state `vgd`, saved in `ewp_vg_dice_v1`, log `ewp_vg_dice_log_v1`). Change a rule in vg_core.js and both follow.
 - Parry and Dodge re-roll an 8 first, before it explodes. A die that Vicious re-rolled is left alone (FAQ 1.1).
 - 3D Power Dice: die kinds `vgR`, `vgW`, `vgB` in play_core.js, painted by `vgPaintP`. Dice floor theme `vg` (cobbles).
 - The scenario roll is the app's own (two scenarios in the free rules, no table).
-=======
 Phase 2, fortifications (vNEXT). Code in src/armada_fort.js (prefix apFt), appended after armada_air.js by build.py. `apNs(u)` means flier or fortification, for rules that only touch ships.
 - Placing: phase "forts" runs from apStartDeploy before the ships (`g.ftDone`). apFtWhy holds the placing rules, apFtSpots lists legal spots on a half-inch grid (cached in AP.fts), taps snap to them. `u.host` is the index in g.ter of the ground it stands on. apFtBank adds one sandbank when no spot is legal; if that fails too the fort is left out.
 - Movement: apHitAt returns a "land" hit with `v` for a fort, with no 2" shore penalty for large ships. AI steering and tack checks use the same hit.
@@ -1280,4 +1290,3 @@ Phase 2, fortifications (vNEXT). Code in src/armada_fort.js (prefix apFt), appen
 - The ground a fort stands on does not block shots from or at it. Ships may ignore a fort when it is closest.
 - Scores like a ship of its size.
 - Guesses: the added sandbank; a sandbank also counts for Sea Forts; the Repair Dock mends the most damaged anchored friend by itself, before the shooting; Repair Dock uses the ship's own repair bonuses; Witch-fire is used on the first shot that does damage and does not work on forts; damaged forts keep all their weapons; a side with only forts left has not lost; the optional rule keeping forts out of each other's firing range is not used.
->>>>>>> Stashed changes
