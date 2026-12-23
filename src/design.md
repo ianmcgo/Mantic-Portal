@@ -1341,6 +1341,39 @@ Phase 3a, five Seas Aflame scenarios (v1.179). Code in src/armada_seas.js (prefi
 - Wiki choices: `Nexus Psi` is now the planet page and the outbreak keeps its own page. Gail and Gayle Simmonds, and Rieker and Reiker City, are the same; both spellings link. The mercenary The Survivor is taken to be Slobodan Chovyek. Bursters are Stage 2B in this book, but the Warpath Sourcebook lists the two apart, so both pages stay.
 - Rules from Nexus Psi (zombie rules, elite lists, campaigns, exploration table) belong to the Deadzone Play AI work, not to these files.
 
+## DreadBall (v1.188 on)
+Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook plus the Update of 26 September 2021. Everything is typed by hand into `src/dreadball/*.txt` and turned into data by `src/db_data.py`, which stops the build when an ability has no text, a Player has no picture or an advancement table is not six rows.
+- `teams.txt`: `# id|name|race|color|race wiki slug`, `L|` lore summary, `Y|` play style, `P|key|role|name|Move|five stats|cost|recommended|abilities`, `X|cards|dice|assistants|cheerleaders`, `V|role|six results`, `T|team rule`, `B|parts id` for the two build-your-own teams (Kovoss Kryptics, Ro-Tek Brutes, parts in `parts.txt`).
+- `people.txt`: `C` captains and `M` MVPs, page number, one or two lines of lore, other forms after the last bar.
+- `abilities.txt`: short summaries. Update wording wins over the rulebook. `rules.txt`: same markup as Vanguard, plus `PITCH` (own SVG diagram from `cells()`) and `ABILITIES`.
+- Check on the data: every recommended team adds up to 970 to 1000 mc, which is where the 1000 mc budget comes from (guess, the free book names no budget).
+- Pictures: `src/db_img.py book.pdf martian.pdf` cuts the miniatures (image and mask pairs) out of the PDFs into images/dreadball. It takes about 4 minutes. FIGS lists the picture order per page and role.
+- Wiki link of a team: its own page when the wiki has one, else the race page.
+- Left out on purpose: the text of the 280 captain cards (the app says a captain brings a deck), and the parts missing from the free documents: league rules, event cards, Coaching Assistant abilities, Punt test, main deck list.
+- Guesses: Entry Area is the Entry Hex plus its neighbours, one Captain per team and only of the same team, transfers use the 14 Player limit only, examples of the Kryptics and Brutes fill their "team from the examples".
+- `dice: false` in GAMES hides the dice button.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Star Saga (v1.187 on)
 
 - Ian asked 23 Dec 2026: Star Saga section with the usual UI, rules, rosters from the book's pictures, lore and pictures in the Warpath Wiki, and a Play AI. Game id `ss`, hash `#starsaga`, wiki is the Warpath Wiki.

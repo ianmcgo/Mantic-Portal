@@ -147,6 +147,10 @@ html = html.replace('__SS_DICE_JS__', ''.join(open(os.path.join(base_dir, f), en
 html = html.replace('__SSDATA__', json.dumps(ss_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__SSRULES__', json.dumps(ss_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__VGRULES__', json.dumps(vg_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+from db_data import db_data, db_rules
+html = html.replace('__DB_CSS__', open(os.path.join(base_dir, 'db_builder.css'), encoding='utf-8').read()).replace('__DB_JS__', open(os.path.join(base_dir, 'db_builder.js'), encoding='utf-8').read())
+html = html.replace('__DBDATA__', json.dumps(db_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+html = html.replace('__DBRULES__', json.dumps(db_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from aow_data import aow_data, aow_rules
 aw_src = lambda *fs: ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in fs)
 html = html.replace('__AW_CSS__', aw_src('aw_builder.css')).replace('__AW_JS__', aw_src('aw_builder.js'))
