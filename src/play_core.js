@@ -363,3 +363,34 @@ function pcSec(key, title, html, open) {
 }
 
 function pcEmpty(kick, text, btns) { return `<div class="sk-setup">${pcHero(kick, "Play against the AI", text)}<div class="pc-go">${btns}</div></div>`; }
+
+function pcSharp() { return Math.min(innerWidth, innerHeight) < 560 ? 1.1 : 1.6; }
+
+function pcLz(svg, font, px, W) {
+  const m = svg && svg.getScreenCTM && svg.getScreenCTM(), a = m && m.a > 0 ? m.a : Math.min(innerWidth * .74 / W, innerHeight * .78 / (W * 2 / 3));
+  return Math.max(1, Math.min(3, (innerHeight < 520 ? px * .8 : px) / (font * a)));
+}
+
+function pcTag(x, y, t, c) {
+  const w = t.length * .46 + 1;
+  return `<g class="pc-tag ${c}" style="transform:translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(var(--lz,1))"><rect x="${(-w / 2).toFixed(2)}" y="-.95" width="${w.toFixed(2)}" height="1.3" rx=".3"/><text x="0" y="0">${t}</text></g>`;
+}
+
+function pcSpot(boxes, x, yT, yB, w, h, W, H) {
+  const cx = Math.max(w / 2 - .4, Math.min(W + .4 - w / 2, x)), hit = (a, b) => boxes.reduce((s, q) => s + Math.max(0, Math.min(a + w / 2, q[0] + q[2] / 2) - Math.max(a - w / 2, q[0] - q[2] / 2)) * Math.max(0, Math.min(b + h / 2, q[1] + q[3] / 2) - Math.max(b - h / 2, q[1] - q[3] / 2)), 0);
+  const C = [[cx, yB + .3 + h / 2], [cx, yT - .3 - h / 2], [cx, yB + .4 + h * 1.5], [Math.min(W - w / 2, cx + w * .7), yB + .3 + h / 2], [Math.max(w / 2, cx - w * .7), yB + .3 + h / 2]].filter(p => p[1] + h / 2 <= H + .4 && p[1] - h / 2 >= -.4);
+  let best = C[0] || [cx, y0(yB + .3 + h / 2)], bv = 1e9;
+  function y0(v) { return Math.max(h / 2, Math.min(H - h / 2, v)); }
+  C.forEach((p, i) => { const v = hit(p[0], p[1]) + i * .08; if (v < bv - 1e-6) { bv = v; best = p; } });
+  boxes.push([best[0], best[1], w, h]);
+  return {x: best[0], y: best[1]};
+}
+
+function PC_TMG(id) {
+  return ["#3f97ff", "#ff5545"].map((c, s) => `<radialGradient id="${id}${s}"><stop offset=".35" stop-color="${c}" stop-opacity=".12"/><stop offset=".88" stop-color="${c}" stop-opacity=".42"/><stop offset="1" stop-color="${c}" stop-opacity=".85"/></radialGradient>`).join("");
+}
+
+function pcTrack(P, cur) {
+  const at = P.findIndex(p => p[0] === cur);
+  return `<span class="pc-track" role="status" aria-label="${esc(P[at] ? P[at][1] : "")}">${P.map((p, i) => `<span class="${i < at ? "ok" : i === at ? "on" : ""}">${esc(p[1])}</span>`).join("")}</span>`;
+}
