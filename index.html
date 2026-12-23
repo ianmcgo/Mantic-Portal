@@ -1534,6 +1534,51 @@ body.sk-on{overflow:hidden}
 .sk .sk-float>.sk-fwhy,.sk .sk-float>.sk-flbl,.sk .sk-float>.sk-fhint{width:0;min-width:100%;max-width:none;flex:1 0 auto;text-align:center}
 .sk .kp-dock{min-width:0}
 
+.ap .ap-surr{fill:#0a1822}
+.ap .ap-frame{stroke:#d8bd77;stroke-width:.26}
+.ap .ap-edge{fill:none;stroke:rgba(255,255,255,.28);stroke-width:.06}
+.ap .ap-ztxt{font:700 1.7px var(--title);fill:rgba(255,255,255,.85);text-transform:none;letter-spacing:0;paint-order:stroke;stroke:rgba(0,20,36,.7);stroke-width:.3px}
+.ap .ap-base{fill:rgba(6,20,32,.16);stroke-width:.06}
+.ap .ap-ship.s0 .ap-base{stroke:#9ad0ff;fill:rgba(63,151,255,.2)}.ap .ap-ship.s1 .ap-base{stroke:#ffaa9e;fill:rgba(255,85,69,.2)}
+.ap .ap-ship .ap-hull{stroke:#1c1008;stroke-width:.05}
+.ap .ap-ship.s0 .ap-hull{fill:#2f6fc4}.ap .ap-ship.s1 .ap-hull{fill:#bf3b2d}
+.ap .ap-deck{fill:#b98549;stroke:#5b3818;stroke-width:.04}
+.ap .ap-plank{fill:none;stroke:#5b3818;stroke-width:.05}
+.ap .ap-cabin{fill:#7d4d22;stroke:#3b220c;stroke-width:.035}
+.ap .ap-gun{stroke:#15110d;stroke-width:.09}
+.ap .ap-sail{stroke:#4a3b26;stroke-width:.035;fill:#f7efda}
+.ap .ap-ship.s0 .ap-sail{fill:#e6f1ff}.ap .ap-ship.s1 .ap-sail{fill:#ffdcd3}
+.ap .ap-yard{stroke:#4a2f16;stroke-width:.07}
+.ap .ap-shd path{fill:rgba(2,16,28,.5)}
+.ap .ap-wake{fill:none;stroke:rgba(240,252,255,.62);stroke-width:.13;stroke-linecap:round}
+.ap .ap-bwave{fill:none;stroke:rgba(250,255,255,.8);stroke-width:.1;stroke-linecap:round}
+.ap .ap-ship.sel .ap-base{stroke:#ffe27a;stroke-width:.2}
+.ap .ap-ship.act .ap-base{stroke:#ffe27a;stroke-width:.24;fill:rgba(255,226,122,.24)}
+.ap .ap-ship.done{opacity:1}.ap .ap-ship.done .ap-sail{opacity:.7}
+.ap .ap-ship.surr .ap-hull{fill:#d8d8d8}.ap .ap-ship.wreck .ap-hull,.ap .ap-ship.wreck .ap-deck{fill:#4b423a}.ap .ap-ship.wreck .ap-sail{opacity:.25}
+.ap .ap-nm text{font-family:var(--head);font-weight:700;fill:#fff;text-anchor:middle}
+.ap .ap-pill{stroke-width:.07}.ap .ap-nm.s0 .ap-pill{fill:#134a8e;stroke:#a9d3ff}.ap .ap-nm.s1 .ap-pill{fill:#8e2219;stroke:#ffc0b8}
+.ap .ap-nm.done{opacity:.8}
+.ap .ap-hp0{fill:rgba(0,0,0,.55)}.ap .ap-hp{fill:#62e07a}.ap .ap-hp.md{fill:#ffce4a}.ap .ap-hp.lo{fill:#ff6a4a}
+.ap .ap-gust{fill:none;stroke:#fff;stroke-width:.09;stroke-linecap:round;opacity:0;animation:apGust 6.6s linear infinite;pointer-events:none}
+@keyframes apGust{0%{opacity:0;transform:translateY(2px)}25%{opacity:.34}55%{opacity:0;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-4px)}}
+.ap-rose{position:absolute;right:10px;top:10px;width:92px;text-align:center;pointer-events:none;z-index:2;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.ap-rose svg{display:block;width:100%;height:auto;max-height:none}
+.ap-rose .r0{fill:#efe0b6;stroke:#6f5215;stroke-width:3}.ap-rose .r1{fill:none;stroke:#a5813a;stroke-width:1.2}.ap-rose .r2{fill:#d2b272;stroke:#8f6c2b;stroke-width:.8}
+.ap-rose text{font:700 12px var(--title);text-anchor:middle;fill:#5d3d10}
+.ap-rose .r3{fill:#c1301f;stroke:#4d0d06;stroke-width:1.6}
+.ap-rose span{font-family:var(--title);font-weight:700;font-size:14px;color:#f4dfa3;text-shadow:0 1px 3px #000}
+.ap .ap-range,.ap .ap-arc{stroke-width:.11}.ap .ap-arc.on{fill:rgba(255,120,60,.2)}
+.ap .ap-shot{stroke:#ffd9a0;stroke-width:.24;stroke-linecap:round;stroke-dasharray:.9 1.3;animation:pcTr .7s linear 8}
+.ap .ap-path{stroke-width:.17}
+.ap .ap-vortex{fill:#05040f;stroke:#c7a6ff}
+.ap .ap-squall{fill:rgba(206,216,228,.46)}.ap .ap-rain text{text-anchor:middle}
+.ap .ap-krt{fill:none;stroke:#3d1230;stroke-width:.5;stroke-linecap:round}.ap .ap-krt.in{stroke:#b4486f;stroke-width:.32}
+.ap .ap-krh{fill:#a03a62;stroke:#3d1230;stroke-width:.12}.ap .ap-kre{fill:#ffe27a;stroke:#1b0713;stroke-width:.08}
+.ap .ap-krb{fill:rgba(40,12,50,.4)}
+@media (max-height:520px){.ap-rose{width:58px;right:6px;top:6px}.ap-rose span{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.ap .ap-gust,.ap .ap-shot{animation:none}}
+
 .dmenu.ar5{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .dmenu.ar5 .dbig{min-height:70px;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;align-items:center;justify-items:start;column-gap:10px;row-gap:0;padding:10px;text-align:left}
 .dmenu.ar5 .dbig svg{width:40px;height:40px;grid-row:1/span 2}
@@ -1614,7 +1659,7 @@ body.sk-on{overflow:hidden}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.148 · 23 Dec 2026 05:58 UTC</span><br>
+    <span class="ver-foot">v1.149 · 23 Dec 2026 06:02 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <a href="https://www.manticgames.com/wp-content/uploads/2025/07/MGEWM101-Epic-Warpath-Rulebook-EN.pdf" target="_blank" rel="noopener">Rulebook PDF</a> · <a href="https://www.manticgames.com/epic-warpath/getting-started/latest-faq-errata/" target="_blank" rel="noopener">FAQ &amp; Errata</a> · <a href="https://companion.manticgames.com/epic-warpath-rules/" target="_blank" rel="noopener">Free online rules</a><br>
     Unofficial fan tool. Epic Warpath and all related content © Mantic Games. Data from the Epic Warpath Rulebook (1st Edition).
@@ -1726,7 +1771,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.148 · 23 Dec 2026 05:58 UTC";
+const APP_VERSION = "v1.149 · 23 Dec 2026 06:02 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -6390,6 +6435,10 @@ function pcWaveRes(w) {
   }
   const V = D.map(d => +d.v).filter(v => !isNaN(v));
   if (V.length !== n || !n) return "";
+  if (/\bD3\b/.test(L) && D.every(d => d.kind === "d6")) {
+    const h3 = V.map(v => Math.ceil(v / 2)), p3 = +(L.match(/\bD3\+(\d+)/) || [0, 0])[1], t3 = h3.reduce((a, b) => a + b, p3), parts = h3.concat(p3 ? [p3] : []);
+    return parts.length > 1 ? `${parts.join(" + ")} = ${t3} <small>on D3</small>` : `${t3} <small>on a D3</small>`;
+  }
   const add = n === 1 && L.match(/\bD(?:3|6|10)\+(\d+)/);
   if (add) return `${V[0]} + ${add[1]} = ${V[0] + +add[1]}`;
   return n === 1 ? `Rolled ${V[0]}` : D.every(d => d.kind === D[0].kind) && n === 2 ? `Rolled ${V.join(" + ")} = ${V[0] + V[1]}` : `Rolled ${V.join(", ")}`;
@@ -11718,6 +11767,7 @@ const AP_SCN_TXT = {
   6: "Like Maritime Patrol, with a rain squall in each half. The wind turns one point clockwise every turn instead of rolling. Squalls drift D6+2\" each turn, block sight and slow ships inside to battle speed. Lightning can strike ships in a squall (D10 of 9 or 10: catches fire)."
 };
 const AP_UPDATES = [
+  ["v1.149", "New sea: painted water with shallows, islands with beaches and trees, rocks and harbours. Ships are drawn with hull, deck, guns, sails and a wake that grows with speed. Names sit beside the ship with a bar for the structure left, and a compass shows the wind."],
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["v1.129", "Master Gunner and Lucky Crew: after your shooting dice land, a popup offers to re-roll the misses (Master Gunner) or every die (Lucky Crew), once per game each. The AI uses them too. Lucky Crew on skill tests and boarding actions is not in yet."],
   ["v1.128", "Upgrades, captains and special rules that have rule text now work in battle: Boarding Nets, Grappling Hooks, Master Carpenter, Sturdy Construction, Swivel Guns, Fire-oil, Brew of Strength, Crystal Keel, Headstrong, Corsairs, Red Hot Shot, Trapper, Kindred Bond and more. Once-per-game items are popup buttons: Hex, Mind Fog and Ocarina at the start of a turn, Sails of Honeymaze with the speed, Enthral Scroll in the shooting popup, Katrina's free move step before turn 1. Each ship card and the setup screen list the rules not in the Play AI yet."],
@@ -12101,6 +12151,7 @@ function apApplyView() {
     const svg = document.getElementById("apSvg");
     if (!svg) return;
     svg.setAttribute("viewBox", pcVB(AP, AP_W, AP_H));
+    svg.style.setProperty("--lz", pcLz(svg, .8, 13, AP_W));
     document.querySelectorAll("#ap .sk-float").forEach(x => x.remove());
     apFloat();
     const r = document.querySelector("#ap .sk-vreset");
@@ -12145,16 +12196,108 @@ function apBoardClick(ev) {
 }
 
 function apShipSvg(u, x, y, a, cls) {
-  const L = apLen(u), W = apWid(u), b = apB(u);
-  const sq = b && b.sq;
-  const hx = L / 2, hw = W / 2;
-  const boat = (cx, bl, bw) => `M${cx.toFixed(3)},${(-bl).toFixed(3)} C${(cx + bw * 0.7).toFixed(3)},${(-bl * 0.6).toFixed(3)} ${(cx + bw).toFixed(3)},${(-bl * 0.2).toFixed(3)} ${(cx + bw * 0.85).toFixed(3)},${(bl * 0.9).toFixed(3)} L${(cx - bw * 0.85).toFixed(3)},${(bl * 0.9).toFixed(3)} C${(cx - bw).toFixed(3)},${(-bl * 0.2).toFixed(3)} ${(cx - bw * 0.7).toFixed(3)},${(-bl * 0.6).toFixed(3)} ${cx.toFixed(3)},${(-bl).toFixed(3)} Z`;
-  const hullPath = sq ? [-0.55, 0, 0.55].map(c => boat(c * hw, hx * 0.82, hw * 0.24)).join(" ") : boat(0, hx * 0.98, hw * 0.82);
-  const masts = sq ? "" : [-0.35, 0.05, 0.45].slice(0, L > 3 ? 3 : L > 2 ? 2 : 1).map(t => `<circle cx="0" cy="${(t * hx).toFixed(3)}" r="${(hw * 0.22).toFixed(3)}" class="ap-mast"/>`).join("");
-  const fs = Math.min(0.62, W * 0.48);
-  const mk = (u.blaze ? "🔥" : "") + (u.surr ? "🏳" : "") + (u.loot || (u.lt && u.lt.length) ? "💰" : "") + (u.flag ? "★" : "") + (u.emis ? "✉" : "");
-  const crip = !/ghost/.test(cls || "") && apCrippled(u) ? " crip" : "";
-  return `<g class="ap-ship s${u.side} ${cls || ""}${crip}${AP.sel === u.id ? " sel" : ""}" transform="translate(${x.toFixed(3)} ${y.toFixed(3)}) rotate(${a.toFixed(2)})"><rect x="${(-hw).toFixed(3)}" y="${(-hx).toFixed(3)}" width="${W.toFixed(3)}" height="${L.toFixed(3)}" rx="0.06" class="ap-base"/><path d="${hullPath}" class="ap-hull"/>${masts}<g transform="rotate(${(-a).toFixed(2)})"><text class="ap-lbl" y="${(fs * 0.35).toFixed(3)}" font-size="${fs.toFixed(2)}">${esc(u.lbl)}</text>${mk && !/ghost/.test(cls || "") ? `<text class="ap-mk" x="${(W * 0.6).toFixed(2)}" y="${(-W * 0.55).toFixed(2)}" font-size="0.9">${mk}</text>` : ""}</g></g>`;
+  const L = apLen(u), W = apWid(u), b = apB(u), hx = L / 2, hw = W / 2, sq = b && b.sq, c0 = cls || "", gh = /ghost/.test(c0), n2 = v => v.toFixed(3);
+  const boat = (cx, cy, bl, bw) => `M${n2(cx)},${n2(cy - bl)}C${n2(cx + bw * .55)},${n2(cy - bl * .72)} ${n2(cx + bw)},${n2(cy - bl * .35)} ${n2(cx + bw)},${n2(cy + bl * .1)}C${n2(cx + bw)},${n2(cy + bl * .6)} ${n2(cx + bw * .8)},${n2(cy + bl * .86)} ${n2(cx + bw * .62)},${n2(cy + bl)}L${n2(cx - bw * .62)},${n2(cy + bl)}C${n2(cx - bw * .8)},${n2(cy + bl * .86)} ${n2(cx - bw)},${n2(cy + bl * .6)} ${n2(cx - bw)},${n2(cy + bl * .1)}C${n2(cx - bw)},${n2(cy - bl * .35)} ${n2(cx - bw * .55)},${n2(cy - bl * .72)} ${n2(cx)},${n2(cy - bl)}Z`;
+  const sail = (cy, w, d) => `<path d="M${n2(-w)},${n2(cy)}Q0,${n2(cy - d * 2.1)} ${n2(w)},${n2(cy)}Q0,${n2(cy - d * .5)} ${n2(-w)},${n2(cy)}Z" class="ap-sail"/><path d="M${n2(-w * 1.05)},${n2(cy)}H${n2(w * 1.05)}" class="ap-yard"/>`;
+  const one = (cx, cy, bl, bw, m) => {
+    const o = [`<path d="${boat(cx, cy, bl, bw)}" class="ap-hull"/><path d="${boat(cx, cy + bl * .03, bl * .86, bw * .68)}" class="ap-deck"/>`];
+    if (m) {
+      o.push(`<path d="M${n2(-bw * .5)},${n2(bl * .62)}H${n2(bw * .5)}M${n2(-bw * .55)},${n2(-bl * .42)}H${n2(bw * .55)}M0,${n2(-bl * .9)}V${n2(-bl * 1.12)}" class="ap-plank"/><rect x="${n2(-bw * .42)}" y="${n2(bl * .68)}" width="${n2(bw * .84)}" height="${n2(bl * .2)}" rx=".04" class="ap-cabin"/>`);
+      for (let k = 0; k < Math.round(bl * 3); k++) { const yy = -bl * .3 + k * (bl * .85) / Math.max(1, Math.round(bl * 3) - 1); o.push(`<path d="M${n2(bw * .8)},${n2(yy)}H${n2(bw * 1.12)}M${n2(-bw * .8)},${n2(yy)}H${n2(-bw * 1.12)}" class="ap-gun"/>`); }
+      if (!u.surr) (m === 3 ? [-.42, .04, .46] : m === 2 ? [-.3, .3] : [0]).forEach((t, k) => o.push(sail(t * bl + bl * .14, bw * (k === 1 && m === 3 ? 1.5 : 1.32), bl * (m > 1 ? .26 : .4))));
+    } else o.push(`<path d="M${n2(cx - bw * 1.1)},${n2(cy)}Q${n2(cx)},${n2(cy - bl * .7)} ${n2(cx + bw * 1.1)},${n2(cy)}Q${n2(cx)},${n2(cy - bl * .2)} ${n2(cx - bw * 1.1)},${n2(cy)}Z" class="ap-sail"/>`);
+    return o.join("");
+  };
+  const art = sq ? [[-.58, .22], [0, -.18], [.58, .22]].map(p => one(p[0] * hw, p[1] * hx, hx * .62, hw * .24, 0)).join("") : one(0, 0, hx * .88, hw * .62, L > 3 ? 3 : L > 2 ? 2 : 1);
+  const crip = !gh && apCrippled(u) ? " crip" : "";
+  const wk = !gh && u.sp > 0 && !u.ground && !u.wreck ? `<path d="M${n2(-hw * .6)},${n2(hx * .7)}Q${n2(-hw * 1.1)},${n2(hx + u.sp * .5)} ${n2(-hw * 1.7)},${n2(hx + .5 + u.sp * .8)}M${n2(hw * .6)},${n2(hx * .7)}Q${n2(hw * 1.1)},${n2(hx + u.sp * .5)} ${n2(hw * 1.7)},${n2(hx + .5 + u.sp * .8)}M0,${n2(hx * .95)}V${n2(hx + .4 + u.sp * .7)}" class="ap-wake"/><path d="M${n2(-hw * .9)},${n2(-hx * .35)}Q${n2(-hw * .5)},${n2(-hx * .95)} 0,${n2(-hx * 1.04)}Q${n2(hw * .5)},${n2(-hx * .95)} ${n2(hw * .9)},${n2(-hx * .35)}" class="ap-bwave"/>` : "";
+  return `<g class="ap-ship s${u.side} ${c0}${crip}${AP.sel === u.id ? " sel" : ""}" transform="translate(${x.toFixed(3)} ${y.toFixed(3)}) rotate(${a.toFixed(2)})">${wk}<rect x="${n2(-hw)}" y="${n2(-hx)}" width="${n2(W)}" height="${n2(L)}" rx="0.06" class="ap-base"/>${gh ? "" : `<g class="ap-shd" transform="rotate(${(-a).toFixed(2)}) translate(.16 .2) rotate(${a.toFixed(2)})"><path d="${sq ? boat(0, 0, hx * .6, hw * .8) : boat(0, 0, hx * .88, hw * .62)}"/></g>`}${art}</g>`;
+}
+
+function apLabels(boxes, K) {
+  const g = AP.g;
+  return g.units.filter(u => apIn(u) && !u.kr).map(u => {
+    const C = apCorners(u), y0 = Math.min(...C.map(p => p[1])), y1 = Math.max(...C.map(p => p[1]));
+    const mk = (u.blaze ? "🔥" : "") + (u.surr ? "🏳" : "") + (u.loot || (u.lt && u.lt.length) ? "💰" : "") + (u.flag ? "★" : "") + (u.emis ? "✉" : "") + (u.wreck ? "💀" : "") + (!u.sp && !u.wreck && !apSq(u) ? "⚓" : "");
+    const f = .8, w = (String(u.lbl).length * .62 + [...mk].length * 1.05) * f + .7, h = f * 1.55, p = pcSpot(boxes, u.x, y0, y1, w * K, h * K, AP_W, AP_H), hp = Math.max(0, 1 - u.dmg / Math.max(1, apSt(u, "SP")));
+    return `<g class="pc-lb ap-nm s${u.side}${u.act ? " done" : ""}" style="transform:translate(${p.x.toFixed(2)}px,${p.y.toFixed(2)}px) scale(var(--lz,1))"><rect x="${(-w / 2).toFixed(2)}" y="${(-h / 2).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx=".24" class="ap-pill"/><text y=".2" font-size="${f}">${esc(u.lbl)}${mk ? ` ${mk}` : ""}</text>${u.wreck ? "" : `<rect x="${(-w / 2 + .14).toFixed(2)}" y=".4" width="${(w - .28).toFixed(2)}" height=".12" class="ap-hp0"/><rect x="${(-w / 2 + .14).toFixed(2)}" y=".4" width="${((w - .28) * hp).toFixed(2)}" height=".12" class="ap-hp${hp < .35 ? " lo" : hp < .7 ? " md" : ""}"/>`}</g>`;
+  }).join("");
+}
+
+function apSeaImg() {
+  const g = AP.g, T = g.ter.filter(t => t.k !== "q"), sig = T.map(t => t.k + t.poly.map(p => p.map(v => v.toFixed(1)).join()).join(";")).join("|");
+  if (AP.seaImg && AP.seaImg.sig === sig) return AP.seaImg.url;
+  let url = "";
+  try { url = apPaintSea(T, 1 + [...sig].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7)); } catch (e) { url = ""; }
+  AP.seaImg = {sig, url};
+  return url;
+}
+
+function apPaintSea(T, seed) {
+  const S = 24, W = AP_W * S, H = AP_H * S, Z = pcSharp() * .85, cv = document.createElement("canvas");
+  cv.width = W * Z; cv.height = H * Z;
+  const c = cv.getContext("2d");
+  if (!c) return "";
+  c.scale(Z, Z);
+  const R = pcRng(seed), rn = (a, b) => a + R() * (b - a);
+  const path = (P, k) => { const mx = P.reduce((s, p) => s + p[0], 0) / P.length, my = P.reduce((s, p) => s + p[1], 0) / P.length; c.beginPath(); P.forEach(p => c.lineTo((mx + (p[0] - mx) * k) * S, (my + (p[1] - my) * k) * S)); c.closePath(); };
+  const blob = (x, y, r, a, b) => { const q = c.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, a); q.addColorStop(1, b); c.fillStyle = q; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+  let gr = c.createLinearGradient(0, 0, W, H); gr.addColorStop(0, "#2a7f9e"); gr.addColorStop(.5, "#1b6283"); gr.addColorStop(1, "#0f3f5e");
+  c.fillStyle = gr; c.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++) { const d = R() < .5; blob(rn(0, W), rn(0, H), rn(70, 230), d ? "rgba(8,40,66,.3)" : "rgba(64,164,184,.2)", d ? "rgba(8,40,66,0)" : "rgba(64,164,184,0)"); }
+  T.forEach(t => {
+    if (t.k === "v") return;
+    c.save(); c.lineJoin = "round";
+    [[t.k === "r" ? 40 : 96, "rgba(66,190,196,.13)"], [t.k === "r" ? 28 : 66, "rgba(88,214,206,.18)"], [t.k === "r" ? 16 : 36, "rgba(140,236,216,.26)"]].forEach(q => { path(t.poly, 1); c.lineWidth = q[0]; c.strokeStyle = q[1]; c.stroke(); });
+    c.restore();
+  });
+  c.lineCap = "round";
+  for (let i = 0; i < 2600; i++) {
+    const x = rn(0, W), y = rn(0, H), l = rn(5, 17), h = rn(1.5, 4);
+    c.strokeStyle = R() < .5 ? `rgba(190,232,240,${rn(.05, .2).toFixed(2)})` : `rgba(6,34,54,${rn(.08, .24).toFixed(2)})`; c.lineWidth = rn(.8, 1.8);
+    c.beginPath(); c.moveTo(x - l, y); c.quadraticCurveTo(x - l / 2, y - h, x, y); c.quadraticCurveTo(x + l / 2, y - h, x + l, y); c.stroke();
+  }
+  for (let i = 0; i < 90; i++) { const x = rn(0, W), y = rn(0, H); c.strokeStyle = `rgba(235,250,252,${rn(.2, .5).toFixed(2)})`; c.lineWidth = rn(1.2, 2.4); c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + rn(5, 9), y - rn(3, 6), x + rn(12, 22), y + rn(-1, 2)); c.stroke(); }
+  T.forEach(t => {
+    const P = t.poly, X = P.map(p => p[0] * S), Y = P.map(p => p[1] * S), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
+    if (t.k === "v") {
+      const cx = t.f[1] * S, cy = t.f[2] * S, m = 9.4 * S;
+      blob(cx, cy, m, "rgba(6,8,34,.92)", "rgba(20,30,80,0)");
+      for (let k = 0; k < 7; k++) { c.beginPath(); for (let q = 0; q <= 60; q++) { const u = q / 60, d = 10 + u * m * .92, a = k / 7 * 6.283 + u * 5; c.lineTo(cx + Math.cos(a) * d, cy + Math.sin(a) * d * .92); } c.strokeStyle = k % 2 ? "rgba(190,226,255,.28)" : "rgba(170,140,255,.32)"; c.lineWidth = 3; c.stroke(); }
+      return;
+    }
+    c.save(); path(P, 1); c.lineJoin = "round"; c.lineWidth = 7; c.strokeStyle = "rgba(244,255,255,.75)"; c.stroke(); c.restore();
+    if (t.k === "s" || t.k === "i") {
+      c.save(); path(P, 1); c.clip();
+      gr = c.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, "#f3e2a8"); gr.addColorStop(1, "#c9a766"); c.fillStyle = gr; c.fillRect(x0, y0, x1 - x0, y1 - y0);
+      for (let i = 0; i < (x1 - x0) * (y1 - y0) / 26; i++) { c.fillStyle = R() < .5 ? "rgba(128,94,44,.28)" : "rgba(255,248,214,.3)"; c.fillRect(rn(x0, x1), rn(y0, y1), rn(1, 2.6), rn(1, 2)); }
+      if (t.k === "s") for (let i = 0; i < 5; i++) { path(P, .3 + i * .15); c.strokeStyle = "rgba(142,106,52,.24)"; c.lineWidth = 1.6; c.stroke(); }
+      c.restore();
+      if (t.k === "i") {
+        c.save(); path(P, .84); c.shadowColor = "rgba(40,40,10,.7)"; c.shadowBlur = 8 * Z; c.fillStyle = "#5f7d35"; c.fill(); c.restore();
+        c.save(); path(P, .84); c.clip();
+        for (let i = 0; i < 60; i++) blob(rn(x0, x1), rn(y0, y1), rn(10, 34), R() < .5 ? "rgba(142,164,72,.5)" : "rgba(44,74,30,.5)", "rgba(0,0,0,0)");
+        const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, m = Math.min(x1 - x0, y1 - y0) * .24;
+        if (m > 14) { gr = c.createLinearGradient(cx - m, cy - m, cx + m, cy + m); gr.addColorStop(0, "#b9b39c"); gr.addColorStop(.5, "#807a68"); gr.addColorStop(1, "#4a463c"); c.fillStyle = gr; c.beginPath(); for (let k = 0; k < 11; k++) { const a = k / 11 * 6.283, d = m * rn(.75, 1.15); c.lineTo(cx + Math.cos(a) * d, cy + Math.sin(a) * d); } c.closePath(); c.fill(); c.strokeStyle = "rgba(255,250,230,.4)"; c.lineWidth = 2; c.beginPath(); c.moveTo(cx - m * .6, cy + m * .3); c.lineTo(cx, cy - m * .3); c.lineTo(cx + m * .5, cy + m * .4); c.stroke(); }
+        const Q = [];
+        for (let i = 0; i < (x1 - x0) * (y1 - y0) / 210; i++) Q.push([rn(x0, x1), rn(y0, y1), rn(6, 11)]);
+        Q.filter(q => Math.hypot(q[0] - cx, q[1] - cy) > m * 1.1).sort((a, b) => a[1] - b[1]).forEach(q => { c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.arc(q[0] + 3, q[1] + 4, q[2], 0, 7); c.fill(); const e = c.createRadialGradient(q[0] - q[2] * .35, q[1] - q[2] * .4, 1, q[0], q[1], q[2]); e.addColorStop(0, "#93b955"); e.addColorStop(.6, "#47722c"); e.addColorStop(1, "#234216"); c.fillStyle = e; c.beginPath(); c.arc(q[0], q[1], q[2], 0, 7); c.fill(); });
+        c.restore();
+      }
+      return;
+    }
+    if (t.k === "h") {
+      c.save(); path(P, 1); c.fillStyle = "#6f6a60"; c.fill(); c.clip();
+      for (let y = y0; y < y1; y += 9) for (let x = x0 - (Math.round(y) % 2) * 8; x < x1; x += 17) { const v = rn(92, 132); c.fillStyle = `rgb(${v},${v * .95},${v * .86})`; c.fillRect(x + 1, y + 1, 15, 7); }
+      for (let i = 0; i < 5; i++) { const x = x0 + 14 + i * (x1 - x0 - 28) / 5, y = y0 + 10, w = (x1 - x0) / 7, h = (y1 - y0) * .34; c.fillStyle = "rgba(0,0,0,.4)"; c.fillRect(x + 4, y + 5, w, h); c.fillStyle = i % 2 ? "#a4512f" : "#8a3f26"; c.fillRect(x, y, w, h); c.fillStyle = "rgba(255,214,170,.3)"; c.fillRect(x, y, w, h / 2); }
+      c.restore(); return;
+    }
+    c.save(); path(P, 1); c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 8 * Z; c.shadowOffsetX = 3 * Z; c.shadowOffsetY = 4 * Z; gr = c.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, "#c3c6c5"); gr.addColorStop(.5, "#7e8586"); gr.addColorStop(1, "#3c4446"); c.fillStyle = gr; c.fill(); c.restore();
+    c.save(); path(P, 1); c.clip(); for (let i = 0; i < 8; i++) { c.fillStyle = R() < .5 ? "rgba(255,255,255,.22)" : "rgba(10,20,24,.3)"; c.beginPath(); const a = rn(x0, x1), b = rn(y0, y1); c.moveTo(a, b); c.lineTo(a + rn(-14, 14), b + rn(-14, 14)); c.lineTo(a + rn(-14, 14), b + rn(-14, 14)); c.fill(); } c.restore();
+  });
+  gr = c.createLinearGradient(0, 0, W, H); gr.addColorStop(0, "rgba(255,240,200,.14)"); gr.addColorStop(.45, "rgba(255,240,200,0)"); gr.addColorStop(1, "rgba(0,8,30,.28)");
+  c.fillStyle = gr; c.fillRect(0, 0, W, H);
+  return cv.toDataURL("image/jpeg", .86);
 }
 
 function apSeaDefs() {
@@ -12164,30 +12307,35 @@ function apSeaDefs() {
     <radialGradient id="apIsle" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#8fa04a"/><stop offset="0.65" stop-color="#6c7f34"/><stop offset="1" stop-color="#4c5a24"/></radialGradient></defs>`;
 }
 
-function apTerSvg(t) {
+function apTerSvg(t, im) {
   const pts = t.poly.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join(" ");
-  if (t.k === "i") return `<polygon points="${pts}" class="ap-shore"/><polygon points="${pts}" class="ap-isle"/>`;
-  if (t.k === "s") return `<polygon points="${pts}" class="ap-sand"/><polygon points="${pts}" fill="url(#apSand)"/>`;
-  if (t.k === "r") return `<polygon points="${pts}" class="ap-rock"/>`;
-  if (t.k === "h") return `<polygon points="${pts}" class="ap-harb"/>`;
-  if (t.k === "v") return `<polygon points="${pts}" class="ap-vortex"/><circle cx="${t.f[1]}" cy="${t.f[2]}" r="9.48" class="ap-vring"/><circle cx="${t.f[1]}" cy="${t.f[2]}" r="5.48" class="ap-vring in"/>`;
-  if (t.k === "q") return `<polygon points="${pts}" class="ap-squall"/>`;
-  return "";
+  if (t.k === "v") return `<circle cx="${t.f[1]}" cy="${t.f[2]}" r="9.48" class="ap-vring"/><circle cx="${t.f[1]}" cy="${t.f[2]}" r="5.48" class="ap-vring in"/><polygon points="${pts}" class="ap-vortex"/>`;
+  if (t.k === "q") return `<polygon points="${pts}" class="ap-squall"/><g class="ap-rain"><text x="${t.f[1]}" y="${(t.f[2] + .7).toFixed(2)}" font-size="2.2">🌩</text></g>`;
+  if (im) return `<polygon points="${pts}" class="ap-edge"/>`;
+  return `<polygon points="${pts}" class="${{i: "ap-isle", s: "ap-sand", r: "ap-rock", h: "ap-harb"}[t.k] || "ap-isle"}"/>`;
 }
 
 function apWindSvg(g) {
   if (g.wind == null) return "";
-  const pos = [[24, -2.2], [AP_W + 1.6, -1.6], [AP_W + 2.2, 24], [AP_W + 1.6, AP_H + 1.6], [24, AP_H + 2.2], [-1.6, AP_H + 1.6], [-2.2, 24], [-1.6, -1.6]][g.wind];
-  const ang = g.wind * 45 + 180;
-  return `<g class="ap-wind" transform="translate(${pos[0]} ${pos[1]})"><circle r="1.6" class="ap-wrose"/><g transform="rotate(${ang})"><path d="M0,-1.25 L0.55,0.6 L0,0.2 L-0.55,0.6 Z" class="ap-warrow"/></g><text y="2.75" class="ap-wtxt">Wind</text></g>`;
+  const R = pcRng(5), o = [];
+  for (let i = 0; i < 9; i++) { const x = 5 + R() * 38, y = 5 + R() * 38; o.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g.wind * 45 + 180})"><path d="M0,3C.35,1.6 -.35,.6 0,-1M.7,2.2C1,1.2 .5,.4 .7,-.6" class="ap-gust" style="animation-delay:-${(i * .73).toFixed(2)}s"/></g>`); }
+  return `<g aria-hidden="true">${o.join("")}</g>`;
+}
+
+function apRose(g) {
+  if (g.wind == null) return "";
+  const pts = Array.from({length: 16}, (_, i) => { const t = i / 16 * 2 * Math.PI, d = i % 4 === 0 ? 43 : i % 2 === 0 ? 27 : 11; return `${(50 + Math.sin(t) * d).toFixed(1)},${(50 - Math.cos(t) * d).toFixed(1)}`; }).join(" ");
+  return `<div class="ap-rose" role="img" aria-label="Wind from the ${AP_WIND[g.wind]}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" class="r0"/><circle cx="50" cy="50" r="39" class="r1"/><polygon points="${pts}" class="r2"/><text x="50" y="13">N</text><g transform="rotate(${g.wind * 45 + 180} 50 50)"><path d="M50,10 L63,40 L54,36 L54,84 L46,84 L46,36 L37,40 Z" class="r3"/></g></svg><span>Wind</span></div>`;
 }
 
 function apSvg() {
   const g = AP.g, out = [apSeaDefs()];
   out.push(`<rect x="-6" y="-6" width="${AP_W + 12}" height="${AP_H + 12}" class="ap-surr"/>`);
-  out.push(`<rect x="0" y="0" width="${AP_W}" height="${AP_H}" fill="url(#apSea)"/><rect x="0" y="0" width="${AP_W}" height="${AP_H}" fill="url(#apWave)"/>`);
+  const im = apSeaImg(), K = pcLz(document.getElementById("apSvg"), .8, 13, AP_W), boxes = [];
+  out.push(im ? `<image href="${im}" x="0" y="0" width="${AP_W}" height="${AP_H}" preserveAspectRatio="none"/>` : `<rect x="0" y="0" width="${AP_W}" height="${AP_H}" fill="url(#apSea)"/><rect x="0" y="0" width="${AP_W}" height="${AP_H}" fill="url(#apWave)"/>`);
+  out.push(apWindSvg(g));
   if (["roll", "rolled", "zone", "deploy"].includes(g.phase)) apZones(g).forEach((zs, i) => zs.forEach(Z => { const c = apCent(Z); out.push(`<polygon points="${Z.map(p => p[0] + "," + p[1]).join(" ")}" class="ap-zone z${i}"/><text x="${c[0].toFixed(2)}" y="${(c[1] + 0.35).toFixed(2)}" class="ap-ztxt">${i ? "AI zone" : "Your zone"}</text>`); }));
-  g.ter.forEach(t => { if (t.k !== "q") out.push(apTerSvg(t)); });
+  g.ter.forEach(t => { if (t.k !== "q") out.push(apTerSvg(t, im)); });
   (g.fl || []).forEach(c => out.push(`<g class="ap-coin${c.up ? " up" : ""}" transform="translate(${c.x.toFixed(2)} ${c.y.toFixed(2)})"><circle r="0.55"/><text y="0.22">${c.up ? c.v : "?"}</text></g>`));
   g.units.filter(u => u.kr && apIn(u)).forEach(u => out.push(apKrSvg(u)));
   g.units.filter(u => apIn(u) && !u.kr).forEach(u => out.push(apShipSvg(u, u.x, u.y, u.a, (g.act && g.act.id === u.id ? "act" : "") + (u.act ? " done" : "") + (u.surr ? " surr" : "") + (u.ground ? " ground" : "") + (u.wreck ? " wreck" : ""))));
@@ -12196,9 +12344,9 @@ function apSvg() {
   const pl = AP.place;
   if (pl && pl.x != null) out.push(apShipSvg(apUnit(pl.id), pl.x, pl.y, pl.a, "ghost" + (pl.why ? " bad" : "")));
   out.push(apPreviewSvg());
-  out.push(apWindSvg(g));
-  out.push(`<rect x="0" y="0" width="${AP_W}" height="${AP_H}" class="ap-frame"/>`);
-  return `<svg id="apSvg" viewBox="${pcVB(AP, AP_W, AP_H)}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${out.join("")}</svg>`;
+  if (pl && pl.x != null) out.push(pcTag(pl.x, pl.y - apLen(apUnit(pl.id)) / 2 - .6, esc(apUnit(pl.id).lbl), "fire"));
+  out.push(`<rect x="0" y="0" width="${AP_W}" height="${AP_H}" class="ap-frame"/>`, apLabels(boxes, K));
+  return `<svg id="apSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(AP, AP_W, AP_H)}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${out.join("")}</svg>`;
 }
 
 function apFloatSpec() {
@@ -12388,9 +12536,9 @@ function apRender() {
   const g = AP.g;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-ap="close">⏏ Exit to builder</button></div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚓ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${[2, 3, 4, 7, 9].includes(g.scn) ? "VP" : g.scn === 10 ? "captured" : g.scn === 8 ? "loot" : g.scn === 5 ? "won" : "pts"}</span>${g.wind != null ? `<span class="sk-tvp">🌬 Wind from the ${AP_WIND[g.wind]}</span>` : ""}<span class="sk-tsp"></span><button class="tbtn${AP.menu ? " on" : ""}" data-ap="menu" aria-haspopup="menu" aria-expanded="${AP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(AP_SCN[g.scn || 1])}${g.fw ? " · Full Wind" : ""}</span><span class="sk-bphase">${esc(apBarPhase())}</span><span class="sk-bturn">${esc(apTurnTxt())}</span><span class="sk-tsp"></span></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(AP_SCN[g.scn || 1])}${g.fw ? " · Full Wind" : ""}</span><span class="sk-bphase">${esc(apBarPhase())}</span><span class="sk-bturn${g.phase === "deploy" ? ` s${g.depSide ? 1 : 0}` : g.act && apUnit(g.act.id) ? ` s${apUnit(g.act.id).side}` : ""}">${esc(apTurnTxt())}</span><span class="sk-tsp"></span></div>` : "";
   const menu = g && AP.menu ? apMenuHtml() : "";
-  el.innerHTML = `<input type="file" id="apFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${apLeftHtml()}<div class="sk-board">${apSvg()}<button class="tbtn sk-vreset" data-ap="vreset" ${AP.view ? "" : "hidden"} title="Show the whole sea">⟲ Whole sea</button></div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${apSetupHtml()}</div></div>`) + rot;
+  el.innerHTML = `<input type="file" id="apFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${apLeftHtml()}<div class="sk-board">${apSvg()}${apRose(g)}<button class="tbtn sk-vreset" data-ap="vreset" ${AP.view ? "" : "hidden"} title="Show the whole sea">⟲ Whole sea</button></div></div>${bot}${menu}</div>` : `<div class="sk-body setup"><div class="sk-panel">${apSetupHtml()}</div></div>`) + rot;
   const svg = el.querySelector("#apSvg");
   apLeftFit();
   if (svg) {
@@ -13321,7 +13469,7 @@ function apPreviewSvg() {
   const g = AP.g, A = g && g.act, u = A && apUnit(A.id);
   if (u && A.ph === "react" && A.rcur) {
     const e = apUnit(A.rcur.id), p = e && apPosns(e).find(q => q.k === A.rcur.k);
-    return e && p ? apArcSvg(e, p.k, p.mr, "on") + `<line x1="${e.x.toFixed(2)}" y1="${e.y.toFixed(2)}" x2="${u.x.toFixed(2)}" y2="${u.y.toFixed(2)}" class="ap-shot"/>` : "";
+    return e && p ? apArcSvg(e, p.k, p.mr, "on") + `<line x1="${e.x.toFixed(2)}" y1="${e.y.toFixed(2)}" x2="${u.x.toFixed(2)}" y2="${u.y.toFixed(2)}" class="ap-shot"/><circle cx="${u.x.toFixed(2)}" cy="${u.y.toFixed(2)}" r="1.3" class="pc-hit"/>` : "";
   }
   if (!u || u.side !== 0) return "";
   const o = [];
@@ -13329,7 +13477,7 @@ function apPreviewSvg() {
     apShotsC(u).forEach(s => {
       const on = A.sh.sel[s.k], v = apUnit(A.sh.tgt[s.k]);
       o.push(apArcSvg(u, s.k, s.mr, on ? "on" : ""));
-      if (on && v) { const ar = apArc(u, s.k), m = ar.edge ? [(ar.edge[0][0] + ar.edge[1][0]) / 2, (ar.edge[0][1] + ar.edge[1][1]) / 2] : [u.x, u.y]; o.push(`<line x1="${m[0].toFixed(2)}" y1="${m[1].toFixed(2)}" x2="${v.x.toFixed(2)}" y2="${v.y.toFixed(2)}" class="ap-shot"/>`); }
+      if (on && v) { const ar = apArc(u, s.k), m = ar.edge ? [(ar.edge[0][0] + ar.edge[1][0]) / 2, (ar.edge[0][1] + ar.edge[1][1]) / 2] : [u.x, u.y]; o.push(`<line x1="${m[0].toFixed(2)}" y1="${m[1].toFixed(2)}" x2="${v.x.toFixed(2)}" y2="${v.y.toFixed(2)}" class="ap-shot"/><circle cx="${v.x.toFixed(2)}" cy="${v.y.toFixed(2)}" r="1.3" class="pc-hit"/>`); }
     });
     return o.join("");
   }
@@ -14406,8 +14554,8 @@ function apMilitia() {
 }
 
 function apKrSvg(u) {
-  const h = apLen(u) / 2;
-  return `<g class="ap-kraken" transform="translate(${u.x.toFixed(2)} ${u.y.toFixed(2)})"><rect x="${-h}" y="${-h}" width="${2 * h}" height="${2 * h}" rx="0.4" class="ap-krb"/><circle r="${2 + h}" class="ap-krr"/><text y="0.55" font-size="1.6">🐙</text></g>`;
+  const h = apLen(u) / 2, T = Array.from({length: 8}, (_, i) => { const a = i / 8 * 6.283, p = (d, o) => `${(Math.cos(a + o) * d * h).toFixed(2)},${(Math.sin(a + o) * d * h).toFixed(2)}`; return `<path d="M${p(.25, 0)}C${p(.6, .5)} ${p(.9, -.45)} ${p(1.35, .25)}" class="ap-krt"/><path d="M${p(.25, 0)}C${p(.6, .5)} ${p(.9, -.45)} ${p(1.35, .25)}" class="ap-krt in"/>`; }).join("");
+  return `<g class="ap-kraken" transform="translate(${u.x.toFixed(2)} ${u.y.toFixed(2)})"><circle r="${2 + h}" class="ap-krr"/><rect x="${-h}" y="${-h}" width="${2 * h}" height="${2 * h}" rx="0.4" class="ap-krb"/>${T}<ellipse rx="${(h * .5).toFixed(2)}" ry="${(h * .62).toFixed(2)}" class="ap-krh"/><circle cx="${(-h * .2).toFixed(2)}" cy="${(h * .15).toFixed(2)}" r="${(h * .11).toFixed(2)}" class="ap-kre"/><circle cx="${(h * .2).toFixed(2)}" cy="${(h * .15).toFixed(2)}" r="${(h * .11).toFixed(2)}" class="ap-kre"/></g>`;
 }
 function apKrakenMove() {
   const g = AP.g, k = g.units.find(u => u.kr);
@@ -19468,7 +19616,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.148", shown = false, last = 0;
+  var cur = "1.149", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();

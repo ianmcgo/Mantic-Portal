@@ -259,6 +259,10 @@ function pcWaveRes(w) {
   }
   const V = D.map(d => +d.v).filter(v => !isNaN(v));
   if (V.length !== n || !n) return "";
+  if (/\bD3\b/.test(L) && D.every(d => d.kind === "d6")) {
+    const h3 = V.map(v => Math.ceil(v / 2)), p3 = +(L.match(/\bD3\+(\d+)/) || [0, 0])[1], t3 = h3.reduce((a, b) => a + b, p3), parts = h3.concat(p3 ? [p3] : []);
+    return parts.length > 1 ? `${parts.join(" + ")} = ${t3} <small>on D3</small>` : `${t3} <small>on a D3</small>`;
+  }
   const add = n === 1 && L.match(/\bD(?:3|6|10)\+(\d+)/);
   if (add) return `${V[0]} + ${add[1]} = ${V[0] + +add[1]}`;
   return n === 1 ? `Rolled ${V[0]}` : D.every(d => d.kind === D[0].kind) && n === 2 ? `Rolled ${V.join(" + ")} = ${V[0] + V[1]}` : `Rolled ${V.join(", ")}`;

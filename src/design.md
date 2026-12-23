@@ -1040,3 +1040,9 @@ Ian asked (23 Dec 2026) for better graphics, more readable text and every roll s
 - pcSharp gives the canvas scale of the painted terrain (1.1 on phones, 1.6 otherwise). Shadows are not scaled by the canvas transform, so they are multiplied by it.
 - Unit names, base counts and range tags are drawn last, in .pc-lb and .pc-tag groups that scale from their anchor with the SVG variable --lz. pcLz sets it so the text is never under about 13 px (10 px on phones); skApplyView updates it while zooming. pcSpot picks the label place with the least overlap.
 - pcTrack draws the phase steps in the bottom bar; phones show only the current one.
+
+### Phase 3: Armada sea (v1.149)
+
+- apPaintSea paints water, shallows, islands, sandbanks, rocks and harbours on a canvas once per map (AP.seaImg, keyed by the terrain polygons). The painted shapes are the same polygons the rules use. Squalls move, so they stay SVG.
+- apShipSvg draws the ship inside the same base rectangle as before (the rectangle is what the rules measure). Wake length follows u.sp. apLabels draws names last, with the structure left as a bar (u.dmg against SP).
+- apRose is the HTML compass over the board; its arrow points the way the wind blows. apWindSvg is only the drifting gust lines.
