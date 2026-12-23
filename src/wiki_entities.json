@@ -511,13 +511,14 @@
   "units": [
    "Aberration"
   ],
-  "text": "Second edition Deadzone rulebook: Aberrations have the shape of a Stage 1A but are larger and far more aggressive. They do not spread the Plague, and seem to want nothing but to kill. One rogue Aberration was found lurking in a ruined tenement on Nexus Psi.",
+  "text": "Second edition Deadzone rulebook: Aberrations have the shape of a Stage 1A but are larger and far more aggressive. They do not spread the Plague, and seem to want nothing but to kill. One rogue Aberration was found lurking in a ruined tenement on Nexus Psi.\n\n## From Star Saga\n\nAn Aberration is one of the great dangers loose in the Mazon base on Eiras. It stands far taller than any person in the base.",
   "ew": null,
   "dz": null,
   "src": [
    "Epic Warpath army data",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 51",
-   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 48"
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 48",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ],
   "fac": [
    "the-plague",
@@ -2372,11 +2373,12 @@
   "aliases": [
    "Commander Graves"
   ],
-  "text": "Commander Graves is a stoic Mazon Labs veteran from the Eiras complex. Mazon Life's bio-engineering keeps him alive as he infiltrates, or even starts, Deadzones for Mazon's goals.",
+  "text": "Commander Graves is a stoic Mazon Labs veteran from the Eiras complex. Mazon Life's bio-engineering keeps him alive as he infiltrates, or even starts, Deadzones for Mazon's goals.\n\n## From Star Saga\n\nGuard Commander Graves is head of security in the Mazon base on Eiras. While he lives the guards are always a step ahead: he can call another one to his side, or read the situation and change the plan. He has a bionic arm that turns aside blows, and carries a laser pistol.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Universe Wiki lore"
+   "Warpath Universe Wiki lore",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -2386,11 +2388,13 @@
   "aliases": [
    "Koyner"
   ],
-  "text": "Dr. Koyner is a Mazon Labs genius from the Eiras complex. Like Commander Graves, he is kept alive by Mazon Life's bio-engineering and works in Deadzones to further Mazon's aims.",
+  "text": "Dr. Koyner is a Mazon Labs genius from the Eiras complex. Like Commander Graves, he is kept alive by Mazon Life's bio-engineering and works in Deadzones to further Mazon's aims.\n\n## From Star Saga\n\nDr Lukas Koyner is the chief scientist of the Mazon base on Eiras. His work on Vector-P is part of Project Gorgon, the Council of Seven's secret study of the Plague. He is brilliant and close to a breakthrough, but he is also greedy, and was caught discussing its sale. The Council decided to have him removed.\n\nHe fights with a surgeon's precision. He puts enemies to sleep with anaesthetics, treats his own wounds, gives his guards shots of adrenaline, and turns those nearest him into Plague Victims with a fast-acting serum.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Universe Wiki lore"
+   "Warpath Universe Wiki lore",
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -2444,14 +2448,16 @@
   "aliases": [
    "Wrath"
   ],
-  "text": "Wrath is a rogue Judwan assassin. In 986 AE, while under Enforcer control, he killed a member of the Council of Seven, and he has since escaped. He also appears as a mercenary model in Deadzone.\n\nWarpath sourcebook: He was taken from Pelgar as a child and conditioned. At his first demonstration he killed his targets and then everyone in sight, including a Councillor, and escaped the Black Site.\n\nSecond edition Deadzone rulebook: Wrath came out of a programme for making assassins, and now wants revenge for what it did to him. He will work for anyone except the Enforcers.",
+  "text": "Wrath is a rogue Judwan assassin. In 986 AE, while under Enforcer control, he killed a member of the Council of Seven, and he has since escaped. He also appears as a mercenary model in Deadzone.\n\nWarpath sourcebook: He was taken from Pelgar as a child and conditioned. At his first demonstration he killed his targets and then everyone in sight, including a Councillor, and escaped the Black Site.\n\nSecond edition Deadzone rulebook: Wrath came out of a programme for making assassins, and now wants revenge for what it did to him. He will work for anyone except the Enforcers.\n\n## From Star Saga\n\nWrath is the only Judwan ever recorded as capable of violence. He was taken from his home and pod when young and put through training much like that of the Enforcers. At his first demonstration he broke his restraints and killed his guards and the member of the Council of Seven who was watching.\n\nHe still carries the golden jian sword he took from the dead Councillor and wears the armour of that day. As a soldier of fortune he can seem reckless or unstable, but there is a method in it: he wants the truth of what was done to him, and revenge on those who did it. Blaine hired him for the job on Eiras.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Universe Wiki lore",
    "Warpath Sourcebook, The GCPS Today chapter (pp. 4–17)",
    "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 92"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 92",
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ],
   "fac": [
    "mercs"
@@ -3294,11 +3300,13 @@
   "aliases": [
    "Eiras"
   ],
-  "text": "Eiras is home to a Mazon complex used to experiment with Vector-P, scene of a disaster beneath its surface. Commander Graves and Dr. Koyner came from its management. The Eiras Contract is also the name of a Star Saga expansion.",
+  "text": "Eiras is home to a Mazon complex used to experiment with Vector-P, scene of a disaster beneath its surface. Commander Graves and Dr. Koyner came from its management. The Eiras Contract is also the name of a Star Saga expansion.\n\n## From Star Saga\n\nA research base called Delta Complex is hidden beneath the surface. It belongs to Mazon Labs. Dr Lukas Koyner worked on Vector-P in its lower levels until the team of The Eiras Contract broke in.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Universe Wiki lore"
+   "Warpath Universe Wiki lore",
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Kickstarter alpha rules, missions A, B and 1 (Mantic Games)"
   ]
  },
  {
@@ -3989,12 +3997,14 @@
    "Blaine",
    "Warmonger Blaine"
   ],
-  "text": "A mysterious go-between, not human, used by the original group of seven. Blaine walked into a Romasko Holdings board meeting past every alarm and offered unlimited funds, then vanished when the money stopped, setting off the Mandrake Rebellion.\n\nSecond edition Deadzone rulebook: In Deadzones Blaine is a mercenary who uses extraordinary stealth to make a close kill and slip away, always leaving a trail of blood. For fast, unseen travel to and from a job he likes an XG-65 jet bike.",
+  "text": "A mysterious go-between, not human, used by the original group of seven. Blaine walked into a Romasko Holdings board meeting past every alarm and offered unlimited funds, then vanished when the money stopped, setting off the Mandrake Rebellion.\n\nSecond edition Deadzone rulebook: In Deadzones Blaine is a mercenary who uses extraordinary stealth to make a close kill and slip away, always leaving a trail of blood. For fast, unseen travel to and from a job he likes an XG-65 jet bike.\n\n## From Star Saga\n\nIn Star Saga Blaine is the man behind the team. Through a network of underground contacts he takes the job on Eiras and picks the six who will do it, unaware that the real client is the Council of Seven. His plans have holes: neither the false credentials nor the keycards work.\n\nHe stays in touch between missions. The team passes him stolen technology to sell, secrets he can use for blackmail, or plain cash, and he sends supplies in return. He has no time for trivial information.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, The Mandrake Rebellion chapter (pp. 32–45)",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 93-94"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 93-94",
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ],
   "fac": [
    "mercs"
@@ -6635,13 +6645,14 @@
    "Reiker Corporation",
    "Reiker"
   ],
-  "text": "The GCPS's main licensee of Fourth and Fifth Sphere planets, formed from several early companies. It has the most contact with other races and employs more non-human soldiers than any other military, such as Teraton Commandos fighting beside Marines.\n\nDeadzone: Nexus Psi: Reiker paid for most of the colony on Nexus Psi. The Council was wary enough of the deal to overturn its rights to the planet at first, and gave way only after a tense legal fight. Its offices there held plans for sub-licensing the world to other companies.",
+  "text": "The GCPS's main licensee of Fourth and Fifth Sphere planets, formed from several early companies. It has the most contact with other races and employs more non-human soldiers than any other military, such as Teraton Commandos fighting beside Marines.\n\nDeadzone: Nexus Psi: Reiker paid for most of the colony on Nexus Psi. The Council was wary enough of the deal to overturn its rights to the planet at first, and gave way only after a tense legal fight. Its offices there held plans for sub-licensing the world to other companies.\n\n## From Star Saga\n\nCaptain Erika Dulinsky, the mercenary, was a decorated officer of Reiker's forces until she left under circumstances the corporation keeps classified.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, A History of the GCPS chapter (pp. 18–31)",
    "Warpath Sourcebook, The GCPS chapter (pp. 118–139)",
-   "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 5, 7, 47-48"
+   "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 5, 7, 47-48",
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
   ]
  },
  {
@@ -7131,14 +7142,15 @@
    "Marine Corps",
    "Marines"
   ],
-  "text": "The largest corps of the corporate armies, below the Command. Marines are drawn from every sphere, and those from the hard outer worlds are the toughest. Corporations hire them in vast numbers.",
+  "text": "The largest corps of the corporate armies, below the Command. Marines are drawn from every sphere, and those from the hard outer worlds are the toughest. Corporations hire them in vast numbers.\n\n## From Star Saga\n\nCorporation Marines are among the reinforcements that the Mazon base on Eiras can call on against intruders.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, The GCPS Today chapter (pp. 4–17)",
    "Warpath Sourcebook, The Mandrake Rebellion chapter (pp. 32–45)",
    "Warpath Sourcebook, The GCPS chapter (pp. 118–139)",
-   "Warpath Sourcebook, The Marauders chapter (pp. 140–153)"
+   "Warpath Sourcebook, The Marauders chapter (pp. 140–153)",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -7162,11 +7174,12 @@
   "aliases": [
    "Rangers"
   ],
-  "text": "Specialist soldiers of the Special Operations Corps, picked for exceptional skill and given expensive armour to protect the corporation's investment.",
+  "text": "Specialist soldiers of the Special Operations Corps, picked for exceptional skill and given expensive armour to protect the corporation's investment.\n\n## From Star Saga\n\nRangers are the most dangerous of the ordinary soldiers in the Mazon base on Eiras. They see in the dark and rarely waste a shot from their laser rifles.",
   "ew": null,
   "dz": null,
   "src": [
-   "Warpath Sourcebook, The GCPS chapter (pp. 118–139)"
+   "Warpath Sourcebook, The GCPS chapter (pp. 118–139)",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  },
  {
@@ -8226,13 +8239,14 @@
    "Stage 3Z",
    "3Zs"
   ],
-  "text": "The mindless, brain-dead infected that mark Plague outbreaks.\n\n## From Deadzone: Nexus Psi\n\nThose infected by a Stage 2 who do not become 3As become 3Zs. Some of them were Stage 3s that died and rose again. They have almost no thought beyond a hunger that can never be satisfied, and attack anything they see, yet strangely leave one another alone. A horde will strip a town of life like wildfire and then move on.\n\nA few have enough mind left to follow a very simple order from other Plague creatures. The rest are drawn by noise and movement and always take the shortest way, even into a dead end, which a careful survivor can use. They do not carry the infection.",
+  "text": "The mindless, brain-dead infected that mark Plague outbreaks.\n\n## From Deadzone: Nexus Psi\n\nThose infected by a Stage 2 who do not become 3As become 3Zs. Some of them were Stage 3s that died and rose again. They have almost no thought beyond a hunger that can never be satisfied, and attack anything they see, yet strangely leave one another alone. A horde will strip a town of life like wildfire and then move on.\n\nA few have enough mind left to follow a very simple order from other Plague creatures. The rest are drawn by noise and movement and always take the shortest way, even into a dead end, which a careful survivor can use. They do not carry the infection.\n\n## From Star Saga\n\nThe Plague Victims of the Mazon base on Eiras are escaped test subjects. They have no weapons but their hands and teeth, and a dose of Dr Lukas Koyner's serum is enough to make a new one out of a living person.",
   "ew": null,
   "dz": null,
   "src": [
    "Warpath Sourcebook, The Plague chapter (pp. 154–173)",
    "Deadzone: Nexus Psi (Mantic Games, 2016), pp. 6, 22-24",
-   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 50"
+   "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 50",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
   ],
   "fac": [
    "the-plague"
@@ -10184,5 +10198,370 @@
   "dzu": [
    "Rebel Bounty Hunter Hund"
   ]
+ },
+ {
+  "title": "The Eiras Contract",
+  "slug": "the-eiras-contract",
+  "kind": "event",
+  "aliases": [
+   "The Eiras Contract",
+   "Eiras Contract"
+  ],
+  "text": "The Eiras Contract is the job that brings six mercenaries together in Star Saga. Blaine is offered a simple piece of work: data on a vaccine was stolen from a client corporation and taken to a research base hidden under the surface of Eiras. The team must bring the data back and destroy every record that it was ever there.\n\n## What went wrong\n\nThe team's false credentials fail at the main entrance to Delta Complex. Captain Erika Dulinsky drops in alone through the ventilation system, hacks a terminal and opens Security Checkpoint B from the inside, while Curby, Francesco 'The Devil' Selvaggio and Wrath fight their way to the other side of the door as the alarm sounds.\n\nBlaine's keycards do not work on the elevators either. The team searches the floor for a cargo lift, passes an armoury and a laboratory with notes on Egret's Disease, and learns from a server room that the lift does not even stop there. They break through the wall of corridor 319 and climb down the shaft into the dark.\n\n## Who really paid\n\nDeeper in, the team finds that the base belongs to Mazon Labs and that its chief scientist, Dr Lukas Koyner, is working on something called Vector-P. Neither they nor Blaine know that the client is an agent of the Council of Seven. Koyner's work is part of Project Gorgon, and he has been caught talking about selling it. The Council wants him dead and his work moved, but cannot be seen to attack one of its own great corporations. The mercenaries are there to do the killing and to take the blame.\n\nIt ends in a last fight with Koyner, and then with Monarch.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Kickstarter alpha rules, missions A, B and 1 (Mantic Games)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Delta Complex",
+  "slug": "delta-complex",
+  "kind": "place",
+  "aliases": [
+   "Delta Complex"
+  ],
+  "text": "Delta Complex is the Mazon Labs research base under the surface of Eiras, where Star Saga: The Eiras Contract takes place.\n\nIts main entrance opens from a landing bay and leads to storage rooms and Security Checkpoint B, whose inner door can only be opened from the inside. Beyond it lie an armoury, laboratories, server rooms and the elevators to the lower levels, where Dr Lukas Koyner works on Vector-P. Doors, alarms and lifts are run from terminals behind a firewall.\n\nCommander Graves runs its security. Its staff are Lab Technicians and Security Guards, with Corporation Marines and Rangers for when things go badly.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Star Saga Kickstarter alpha rules, missions A, B and 1 (Mantic Games)",
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Vector-P",
+  "slug": "vector-p",
+  "kind": "item",
+  "aliases": [
+   "Vector-P"
+  ],
+  "text": "Vector-P is the work of Dr Lukas Koyner in the lower levels of Delta Complex on Eiras. It belongs to Project Gorgon, the Council of Seven's secret attempt to control the Plague and make use of it. Koyner came close to a breakthrough, and many buyers would have paid for it.\n\nThe victims of the work are still in the base. Koyner can turn a member of his own staff into one with a fast-acting serum.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Warpath Universe Wiki lore"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Project Gorgon",
+  "slug": "project-gorgon",
+  "kind": "group",
+  "aliases": [
+   "Project Gorgon"
+  ],
+  "text": "Project Gorgon is the most secret research group of the Council of Seven. Its task is to think the unthinkable, and that includes learning to control the Plague and use it. The work of Dr Lukas Koyner on Vector-P was part of it, hidden inside a Mazon Labs base on Eiras.\n\nWhen Koyner tried to sell his results, the Council chose to have him killed by hired mercenaries who could also take the blame.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Egret's Disease",
+  "slug": "egrets-disease",
+  "kind": "item",
+  "aliases": [
+   "Egret's Disease",
+   "Egret’s Disease"
+  ],
+  "text": "Egret's Disease is a phrase on the glowing wall panels of a small laboratory in Delta Complex, next to diagrams that look like human DNA. The mercenaries who read it are no scientists and could not make out the rest.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Star Saga Kickstarter alpha rules, missions A, B and 1 (Mantic Games)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Captain Erika Dulinsky",
+  "slug": "captain-erika-dulinsky",
+  "kind": "person",
+  "aliases": [
+   "Captain Erika Dulinsky",
+   "Erika Dulinsky",
+   "Captain Dulinsky",
+   "Dulinsky"
+  ],
+  "text": "Captain Erika Dulinsky leads by habit. She was an officer in the armed forces of the Reiker Corporation and served on a dozen worlds in three campaigns, with honour by all accounts. Her best known deed was to drag a dozen wounded marines out of the fire of an Orc heavy gun, then go back with her men's grenades and destroy it, and two more like it.\n\nWhy Reiker let her go is not clear, and her records are sealed. Some say insubordination. Others say she saw that a mercenary earns more. Her leadership, her head for tactics and her calm under fire are in high demand among hired soldiers.\n\nOn Eiras she goes in alone through the ventilation system to open the way for the others.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Francesco 'The Devil' Selvaggio",
+  "slug": "francesco-the-devil-selvaggio",
+  "kind": "person",
+  "aliases": [
+   "Francesco 'The Devil' Selvaggio",
+   "Francesco Selvaggio",
+   "Selvaggio"
+  ],
+  "text": "Francesco Selvaggio was once a decent soldier, capable but not very disciplined. He served several corporations and rose no higher than sergeant with Klinser Corp in its war on Stone's World, where he was a special forces operator with a taste for knife work and demolitions.\n\nHe earned the name The Devil in the fire-bombing that laid waste to New Rhodes, the twin city of Argo. Klinser dismissed him shortly before its final push into Argo City. One rumour says he was flying looted art out of Argo, another that he was moving refugees off the world.\n\nSince then he has worked for anyone with credits, from rebels to corporate snatch teams or worse. On Eiras he carries a flamethrower and a propane bomb.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Curby",
+  "slug": "curby",
+  "kind": "person",
+  "aliases": [
+   "Curby",
+   "BO7153",
+   "C.U.R. BO7153",
+   "Combat Utility Robot",
+   "Combat Utility Robots"
+  ],
+  "text": "Curby, properly C.U.R. BO7153, is a Combat Utility Robot in the team that Blaine sends to Eiras. It floats, sees in the dark, talks to terminals and can give an attacker an electric shock.\n\n## Combat Utility Robots\n\nCombat Utility Robots are found all over corporate space as modular support for living soldiers. Designs differ from maker to maker, but all are built to be adapted. Some clear bombs, some haul gear, and medical units are popular in the worst warzones. Models with breaching tools, for doors or for computers, are used more and more to clear bunkers and in fights between ships.\n\nThey have limited intelligence. They follow spoken and visual orders and think mostly about the task at hand, though older or battle-damaged units are known for odd habits.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Alyse",
+  "slug": "alyse",
+  "kind": "person",
+  "aliases": [
+   "Alyse"
+  ],
+  "text": "Alyse is a Kayowan thief and fighter. Like most of her people she has lived much of her life in the shadows, but not out of fear. As a young adult she joined the Rigel Syndicate, one of the most notorious blade gangs of the Third Sphere, and trained under the legendary Master Tung. She drains the life force of her enemies and uses it to heal herself and her friends.\n\nShe looks on the rest of the Kayowa with pity and disdain. They hide behind prosthetics or far from other races, while she has accepted what she is. Others may distrust her, but Blaine had no doubt that the job on Eiras needed her.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Kayowa",
+  "slug": "kayowa",
+  "kind": "species",
+  "aliases": [
+   "Kayowa",
+   "Kayowan",
+   "Kayowans"
+  ],
+  "text": "The Kayowa are a race able to drain the life force of others, and to heal with what they take. Other races distrust them for it. Most hide their features with prosthetics or live in seclusion. Alyse, a thief of the Rigel Syndicate, is one of the few who does not hide.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Rigel Syndicate",
+  "slug": "rigel-syndicate",
+  "kind": "group",
+  "aliases": [
+   "Rigel Syndicate"
+  ],
+  "text": "The Rigel Syndicate is one of the most notorious blade gangs of the Third Sphere. Its people learn theft and knife fighting, and Alyse trained there under Master Tung.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Master Tung",
+  "slug": "master-tung",
+  "kind": "person",
+  "aliases": [
+   "Master Tung"
+  ],
+  "text": "Master Tung is a legendary teacher of the Rigel Syndicate, a blade gang of the Third Sphere. Alyse was one of his pupils.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Ogan Helkkare",
+  "slug": "ogan-helkkare",
+  "kind": "person",
+  "aliases": [
+   "Ogan Helkkare",
+   "Helkkare"
+  ],
+  "text": "Ogan Helkkare is a rare thing, a Forge Father who has made his home among the humans of the GCPS. From his workshops on Gelgar II he builds everything from weapons to engine parts. He grumbles that neither the materials nor the machines are fit for the work, yet what he makes by hand easily beats anything from a corporate factory.\n\nHe would gladly go back to life aboard a Ward ship, but he is an exile. His clan cast him out for his part in the collapse of a Forge Star that was being built. Helkkare is not the name he was born with. He was a Krestursson, cousin to Lord Ingulf Krestursson, and some might once have called him the rightful heir of Lord Maggnus Krestursson. A Helkkare is nothing and holds no titles.\n\nIn the field he sets up sentry guns and force fields.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Gelgar II",
+  "slug": "gelgar-ii",
+  "kind": "place",
+  "aliases": [
+   "Gelgar II"
+  ],
+  "text": "Gelgar II is a world of the GCPS where the exiled Forge Father Ogan Helkkare has his workshops.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Klinser Corp",
+  "slug": "klinser-corp",
+  "kind": "group",
+  "aliases": [
+   "Klinser Corp",
+   "Klinser Corporation",
+   "Klinser"
+  ],
+  "text": "Klinser Corp is a corporation whose forces fought a war on Stone's World. The campaign was thorough to the point of cruelty, and it worked. Francesco 'The Devil' Selvaggio served in its special forces as a sergeant until he was dismissed just before the final push into Argo City.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Stone's World",
+  "slug": "stones-world",
+  "kind": "place",
+  "aliases": [
+   "Stone's World",
+   "Argo City",
+   "New Rhodes"
+  ],
+  "text": "Stone's World is a planet where Klinser Corp fought a hard and controversial war. Its twin cities were Argo City and New Rhodes. New Rhodes was laid waste by fire-bombing, and Argo City fell to the last push. Francesco 'The Devil' Selvaggio took part in the bombing, and is said to have flown stolen art, or refugees, out of Argo.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Lab Technicians",
+  "slug": "lab-technicians",
+  "kind": "group",
+  "aliases": [
+   "Lab Technicians",
+   "Lab Technician"
+  ],
+  "text": "Lab Technicians are the scientific staff of the Mazon Labs base on Eiras. They carry no weapon and are no soldiers, but they will still fight intruders who come too close. Dr Lukas Koyner is not above using them as test subjects.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Star Saga Kickstarter alpha rules, missions A, B and 1 (Mantic Games)",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Mazon Security Guards",
+  "slug": "mazon-security-guards",
+  "kind": "group",
+  "aliases": [
+   "Mazon Security Guards",
+   "Mazon Security Guard"
+  ],
+  "text": "Security Guards keep watch over the Mazon Labs base on Eiras under Commander Graves. They carry laser carbines. In the first fight at Security Checkpoint B, one of them reaches the red alarm button and brings the rest of the base down on the mercenaries.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Star Saga Kickstarter alpha rules, missions A, B and 1 (Mantic Games)",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "X-02-A",
+  "slug": "x-02-a",
+  "kind": "person",
+  "aliases": [
+   "X-02-A",
+   "Organic Data Storage Unit X-02-A",
+   "Organic Data Storage Unit"
+  ],
+  "text": "Organic Data Storage Unit X-02-A is a living creature wired up as a computer memory in the Mazon base on Eiras. Metal arms and cables have been added among its own tentacles.\n\nIt sees in every direction at once, strikes at everything around it, friend or foe, and can attack a mind without needing to see its target. From its shape and its powers it is almost certainly a Chovar, though its card does not say so.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Monarch",
+  "slug": "monarch",
+  "kind": "person",
+  "aliases": [
+   "Monarch",
+   "ES435",
+   "Enforcer ES435"
+  ],
+  "text": "Enforcer ES435, codename Monarch, is the last enemy of the team in The Eiras Contract. She arrives after Dr Lukas Koyner has been dealt with.\n\nHer armour's display lets her pick a shot to slow a target, follow it behind cover or strike a weak point. She sees in the dark, moves and fires in any order, and can lie in wait on overwatch and act in the middle of an enemy's turn.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"Star Saga Week – Meet the Mercenaries\"",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  "ss": 1
+ },
+ {
+  "title": "So Hin",
+  "slug": "so-hin",
+  "kind": "person",
+  "aliases": [
+   "So Hin"
+  ],
+  "text": "So Hin is an Asterian Kalyshi who works as a mercenary. They joined the Star Saga team in the expansion Terror in the Deep, set against the Nameless.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"12 Days of Christmas: Star Saga expands in 2018\""
+  ],
+  "ss": 1
+ },
+ {
+  "title": "Ota Sora",
+  "slug": "ota-sora",
+  "kind": "person",
+  "aliases": [
+   "Ota Sora"
+  ],
+  "text": "Ota Sora is a Matsudan warrior and mercenary from the Star Saga expansion Terror in the Deep, set against the Nameless.",
+  "ew": null,
+  "dz": null,
+  "src": [
+   "Mantic Games website, \"12 Days of Christmas: Star Saga expands in 2018\""
+  ],
+  "ss": 1
  }
 ]
