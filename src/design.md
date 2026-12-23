@@ -1397,6 +1397,27 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - To add characters or equipment: add a row to `chars` or `eq` in data.json and a cutout to `images/aow/`. Nothing else needs code.
 - Dice: kinds `awR awW awB awK awY` in play_core.js (`pcVgF`, `awPaintF`, `awFaceSvg`), floor theme `aw`. The roller is in `src/aw_dice.js`, state `awd`, saved under `ewp_aw_dice_v1`.
 
+### All Out War Play AI (v1.194)
+
+- Files: `aw_play.js` (state, geometry, rules engine), `aw_play_ai.js` (choices), `aw_play_ui.js` (setup, board, popups, panel, simulator, save), `aw_play.css`. Prefix `awp`, state `AWP`, saved in `ewp_aw_play_v1`. Any change to `aow/data.json` or `aow/rules.txt` that touches a rule must be carried into these files in the same update.
+- Games: scn 2 is Part 2 of the Quick Start Guide (20 x 20 in, AI opponent), scn 1 is Part 1 (10 x 10 in, solo against the Walkers). Positions in `AWP_MAPS` were read off the guide's set-up pictures, so they are close, not exact. Groups other than the guide's are spread along their table edge.
+- Engine: `awpMain` is a generator over the phases act, event, melee, end. It yields ask, turn, walk, enter, card, wait and dice; `awpGo` runs it for the page, `awpPump` for the simulator, `awpDrain` for the AI's look-ahead. `g.phase` is saved, and `awpMain` picks up at that phase after a reload.
+- Movement uses a cost field on a grid (`awpField`), blocked by scenery, models and Kill Zones. Shamble is a straight walk that stops on contact.
+- AI: `awpCands` lists the legal actions, `awpTry` clones the game and plays each one, `awpEval` scores the result (supplies, health, equipment, risk from Walkers, distance to counters). Samples per action: Easy 1, Normal 2, Hard 4. Error rates come from SK_DIF.
+- `awpAIPick` is written for a contest between two groups. It plays the solo game badly; there it is used only in tests.
+
+Readings and guesses, to check against the full rulebook:
+- Nerve against Threat: Low panics from 9, Medium from 14, High at 18.
+- Kill Zone is 2 in from the base edge.
+- Decks: 3 of each of the 5 Event cards; Supply is 3 sticks, 3 pads, 4 ammo, 3 lurkers, 3 traps.
+- No more Walkers enter once 12 are on the table.
+- Engaged Survivors cannot act. One model may fight Walkers and Survivors in separate melees.
+- Damage is shared out by the engine and the bat's re-roll is automatic.
+- A counter in a car is searched by touching the car.
+- Left out: barrier defence bonus, climbing, Bandages, Amputate, Dual Wield, Reliable. Rule text on the player's own Survivors is shown but has no effect.
+
+Tests (Chromium): 60 AI against AI games per pairing, all finished with no overlaps. Rick and Carl against Derek's group on Normal 21 to 31 with 8 draws; Mirror match with Derek's group on both sides: Hard beat Normal 30 to 24 with 6 draws, Normal beat Easy 37 to 14 with 9 draws. Solo: a simple script that runs for the counters wins 131 of 200. Random click bot: 0 errors, 0 stuck, desktop and phone landscape.
+
 ### Star Saga lore in the Warpath Wiki (v1.188)
 
 - Text and picture list: `starsaga/wiki.txt`. `% new | title | kind | aliases | sources | pictures` makes a page (marked `ss: 1`), `% add | slug | sources | pictures` adds a "## From Star Saga" part to an existing one. Pictures are `name~caption`: a plain name is `images/starsaga/rules/`, `=name` is `images/starsaga/`. Source letters are in `wiki_starsaga.py`.
@@ -1426,6 +1447,21 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - Headless runs: `ZP.auto`, `ZP.fast`, `ZP.nosave` and `zpPump(ms)`. Reset all three before a normal game.
 - Third edition swap: replace the factions, weapons and items in `dz2_data.py`, the numbers in `ZP_R`, missions in `ZP_SCN` / `ZP_MAP`, then the action functions whose rules changed. The screen reads names and stats from the data.
 
+## Dungeon Saga (v1.195 on)
+
+- Sources: Ian's two rulebook PDF halves (first edition, The Dwarf King's Quest), Core FAQ v1.1, Expansions FAQ v1.0, Adventurer's Companion FAQ, the adventure The Path of the Righteous, and the Ibrahim and Venetia Hero cards. Not Dungeon Saga Origins, which is a newer edition. Missing: Quest Book, most spell, item, ability and Overlord cards, Forgebreaker.
+- Game id `ds`. Files: `ds_builder.js/.css` (prefix `ds`, attributes `data-ds*`, storage `ewp_ds_lists_v1`), `ds_data.py`, `ds_units.json` (stats, abilities, damage table, known cards, ready-made parties), `dungeonsaga/rules.txt` (reader text, block words such as COUNTERS and FEATS are filled in by `ds_data.py`), `ds_img.py` (cuts pictures out of the PDFs; arguments: folder with extracted pictures, uploads folder).
+- `index.html#dungeonsaga` opens the section. There are no points in the game, so a list is a party (up to 4 different Heroes) or an Overlord force.
+- `vg_data.block` takes an optional picture function so other games can reuse it.
+- Read from pictures, not text: Hero and Boss stats from the cards, Minion stats from the Overlord Panel. The Weak Spot counter was matched by elimination.
+- Spelling: errata names win (Hratth, Mortibris). The adventure spells the guards Josef/Yoseph and Yohan/Johan; Josef and Yohan are used.
+
+### Dungeon Saga in the Pannithor wiki
+
+- `dungeonsaga/wiki.txt`, loaded by `pn_dungeonsaga.py`, which can be rerun and removes its own work first (pages with `ds: 1`, the "## Dungeon Saga" part of older pages, pictures under images/dungeonsaga/). Run it after the other `pn_*.py`, then `build.py`.
+- `@new|title|slug|kind|aliases|sources|name:caption;...|army` makes a page, `@add|slug|sources|pictures` adds a part. Source keys are in SRC.
+- `[[dungeon-saga]]` is the button to the section.
+- Guesses, said so on the pages: Davarius's wizard is Danor; Forgebreaker may be the hammer of Tragar the Purist; the hammer's own name is cut off in the book.
 ### Version 2 and Nexus Psi in the rules reader (v1.192)
 
 - `src/dz2_rules.py` holds the text in short markdown (`# title | page`, `- ` lists, `|` tables, `!` notes, `[key]` maps) and `add()` puts the chapters around the ones of `deadzone_rules.json` at build time. Order: Version 2, Nexus Psi, Version 3.

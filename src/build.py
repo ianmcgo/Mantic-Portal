@@ -147,6 +147,10 @@ html = html.replace('__VG_CSS__', open(os.path.join(base_dir, 'vg_builder.css'),
 html = html.replace('__VG_PLAY_CSS__', open(os.path.join(base_dir, 'vg_play.css'), encoding='utf-8').read()).replace('__VG_PLAY_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('vg_play.js', 'vg_play_rules.js', 'vg_play_ab.js', 'vg_play_run.js', 'vg_play_ai.js', 'vg_play_ui.js')))
 html = html.replace('__VG_DICE_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('vg_core.js', 'vg_dice.js')))
 html = html.replace('__VGDATA__', json.dumps(vg_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+from ds_data import ds_data, ds_rules
+html = html.replace('__DS_CSS__', open(os.path.join(base_dir, 'ds_builder.css'), encoding='utf-8').read()).replace('__DS_JS__', open(os.path.join(base_dir, 'ds_builder.js'), encoding='utf-8').read())
+html = html.replace('__DSDATA__', json.dumps(ds_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+html = html.replace('__DSRULES__', json.dumps(ds_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from ss_data import ss_data, ss_rules
 html = html.replace('__SS_CSS__', open(os.path.join(base_dir, 'ss_builder.css'), encoding='utf-8').read()).replace('__SS_JS__', open(os.path.join(base_dir, 'ss_builder.js'), encoding='utf-8').read())
 html = html.replace('__SS_DICE_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('ss_core.js', 'ss_dice.js')))

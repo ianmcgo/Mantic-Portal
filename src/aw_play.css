@@ -1,0 +1,30 @@
+.sk.awp{--acc:#ff8a7a;--acc2:#6e1814}
+.awp .vp-u.s2 .vp-disc{fill:#273021}.awp .vp-u.s2 .vp-ring{stroke:#8fae5e;stroke-width:.07}
+.awp .vp-ring{stroke-width:.09}
+.awp .s2{color:#b5cf86}
+.awp .awp-hb{fill:#7a5a1c;stroke:#ffe08a;stroke-width:.05}
+.awp .awp-car,.awp .awp-bar,.awp .awp-ct,.awp .awp-alm{pointer-events:none}
+.awp .sh{fill:rgba(0,0,0,.45)}
+.awp .awp-bar .a{fill:#8b8779;stroke:#1d1b17;stroke-width:.06}.awp .awp-bar .b{fill:#d8d3c0;stroke:#4a463b;stroke-width:.03}.awp .awp-bar .c{fill:#c4411f}
+.awp .awp-alm circle{fill:none;stroke:#ff4a3a;stroke-width:.14;stroke-dasharray:.4 .2;animation:awpPl 1s ease-in-out infinite}.awp .awp-alm text{font-size:.9px;text-anchor:middle}
+.awp .awp-ct circle{fill:#d8a640;stroke:#2a1c06;stroke-width:.06;filter:drop-shadow(.05px .07px .05px rgba(0,0,0,.7))}.awp .awp-ct path{fill:#6a4316;stroke:#1c1003;stroke-width:.04}.awp .awp-ct.dn circle{fill:#9a968a}
+.awp .awp-nz{fill:rgba(255,196,80,.1);stroke:#ffc450;stroke-width:.09;stroke-dasharray:.4 .22}.awp .awp-nz.m{fill:rgba(255,60,40,.12);stroke:#ff5a45}
+.awp .awp-way.s2{stroke:#b5d778}.awp .awp-way{stroke-width:.1;stroke-dasharray:.26 .15}
+.awp .awp-rad{fill:none;stroke:#b5d778;stroke-width:.06;stroke-dasharray:.25 .2}
+.awp .awp-kz{fill:rgba(211,40,30,.13);stroke:#ff6a58;stroke-width:.05;stroke-dasharray:.2 .14;pointer-events:none}
+.awp .awp-edge{fill:none;stroke:#ffe08a;stroke-width:.12;stroke-dasharray:.4 .25}
+.awp .vp-tgt{stroke-width:.09;stroke-dasharray:.24 .14}.awp .vp-tgt.on{stroke-width:.13}
+.awp .awp-odd,.awp .awp-dt{font:700 .46px var(--head,sans-serif);stroke-width:.1px}.awp .awp-dt{fill:#ffe9a8;text-anchor:middle;paint-order:stroke;stroke:#000}
+.awp .vp-fx{stroke-width:.12}
+.awp .awp-stats{grid-template-columns:repeat(auto-fit,minmax(52px,1fr))}.awp .awp-stats b{white-space:nowrap}
+.awp .awp-thr{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:3px 9px;font:700 13px var(--head,sans-serif);background:#e9e2cf;color:#2a1a12;white-space:nowrap}.awp .awp-thr b{font-size:18px;line-height:1}.awp .awp-thr small{font-size:11.5px;font-weight:600}
+.awp .awp-thr.b1{background:#ecd9bd}.awp .awp-thr.b2{background:#d99b84}.awp .awp-thr.b3{background:#8f1712;color:#fff}.awp .awp-thr.b4{background:#2a0806;color:#ff6b5a}
+.awp .awp-ini{font-size:13px;white-space:nowrap}
+.awp .awp-evb{max-width:min(420px,94vw);max-height:94%;overflow:auto;text-align:center}.awp .awp-now{background:#171d24;color:#f4efe2;border-radius:8px;padding:10px 12px;margin:10px 0;line-height:1.4;font-size:15px}
+.awp .awp-evb .aw-icard{text-align:left;margin:0}
+.awp .sk-bbar.b1 .awp-ini,.awp .sk-bbar.b1 .awp-thr small,.awp .sk-bbar.b1 .pc-track{display:none}.awp .sk-bbar.b2 .sk-bround{display:none}
+@keyframes awpPl{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.awp .awp-alm circle{animation:none}}
+@media (max-height:520px){.awp .awp-thr{padding:2px 7px;font-size:12px}.awp .awp-thr b{font-size:15px}.awp .awp-ini{font-size:11.5px}.awp .awp-evb .aw-icard p{margin:4px 0;font-size:13px}.awp .awp-now{padding:6px 10px;margin:6px 0;font-size:13.5px}}
+@media (max-height:520px){.awp .awp-evb .aw-icard p{display:none}}
+@media (max-height:520px){.awp .awp-evb .aw-icard{min-height:0;height:auto}}

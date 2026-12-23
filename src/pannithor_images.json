@@ -66,6 +66,16 @@
    "images/vanguard/rules/art-high.webp",
    "A High Paladin",
    "Kings of War: Vanguard Free Rules 1.5 (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/ibrahim.webp",
+   "Ibrahim, a Paladin of Basilea",
+   "Dungeon Saga Hero cards, Ibrahim and Venetia (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/art-venetia.webp",
+   "Venetia, a Cleric of Basilea",
+   "Dungeon Saga Hero cards, Ibrahim and Venetia (Mantic Games)"
   ]
  ],
  "orcs": [
@@ -1268,6 +1278,21 @@
    "images/vanguard/undead-revenant.webp",
    "Revenant, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-horde.webp",
+   "The dead of Dolgarth",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-reaper.webp",
+   "A reaper",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-villains.webp",
+   "Mortibris and his servants",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
   ]
  ],
  "vampires": [
@@ -1372,6 +1397,11 @@
    "images/pannithor/kb-high-paladin.webp",
    "A paladin lord raises his fist in prayer",
    "Kings of War: The World of Pannithor (Mantic Games), p. 42"
+  ],
+  [
+   "images/dungeonsaga/ibrahim.webp",
+   "Ibrahim, a Paladin of Basilea",
+   "Dungeon Saga Hero cards, Ibrahim and Venetia (Mantic Games)"
   ]
  ],
  "druids": [
@@ -2819,6 +2849,16 @@
    "images/pannithor/kb-huscarl.webp",
    "A northern warrior with a rune-lit blade",
    "Kings of War: The World of Pannithor (Mantic Games), p. 104"
+  ],
+  [
+   "images/dungeonsaga/orlaf.webp",
+   "Orlaf, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/card-orlaf.webp",
+   "Orlaf's Hero card",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
   ]
  ],
  "frostfangs": [
@@ -4373,6 +4413,26 @@
    "images/pannithor/kb-revenant.webp",
    "A revenant fights a dwarf",
    "Kings of War: The World of Pannithor (Mantic Games), p. 313"
+  ],
+  [
+   "images/dungeonsaga/skeleton-warrior.webp",
+   "Skeleton Warrior, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/skeleton-archer.webp",
+   "Skeleton Archer, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/skeleton-warrior-scythe.webp",
+   "Skeleton Warrior with a scythe",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/r-bones.webp",
+   "A Pile of Bones",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
   ]
  ],
  "balefire": [
@@ -4406,6 +4466,11 @@
    "images/vanguard/undead-revenant.webp",
    "Revenant, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/dwarf-revenant.webp",
+   "Dwarf Revenant, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
   ]
  ],
  "lady-ilona": [
@@ -4451,6 +4516,21 @@
    "images/pannithor/kb-undead-battle.webp",
    "A necromancer fights an army of dwarfs",
    "Kings of War: The World of Pannithor (Mantic Games), p. 319"
+  ],
+  [
+   "images/dungeonsaga/mortibris.webp",
+   "Mortibris, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-mortibris.webp",
+   "Mortibris raises the dead",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/card-mortibris.webp",
+   "Mortibris's character card",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
   ]
  ],
  "taldak-the-blessed": [
@@ -4632,6 +4712,21 @@
    "images/vanguard/undead-zombie.webp",
    "Zombie, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/zombie.webp",
+   "Zombie, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/zombie-sword.webp",
+   "Zombie with a sword",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/armoured-zombie.webp",
+   "Armoured Zombie, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
   ]
  ],
  "ghouls": [
@@ -4667,6 +4762,16 @@
    "images/vanguard/undead-zombie-troll.webp",
    "Zombie Troll, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/zombie-troll.webp",
+   "Zombie Troll, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/r-large-1.webp",
+   "A Zombie Troll on the move",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
   ]
  ],
  "abyssal-halfbreeds": [
@@ -4798,6 +4903,16 @@
    "images/vanguard/mercs-rordin.webp",
    "Rordin, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/rordin.webp",
+   "Rordin, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/card-rordin.webp",
+   "Rordin's Hero card",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
   ]
  ],
  "kuzlo-and-madfall": [
@@ -4994,6 +5109,259 @@
    "images/vanguard/mercs-zombie-blaine.webp",
    "Zombie Blaine",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ]
+ ],
+ "dungeon-saga": [
+  [
+   "images/dungeonsaga/a-cover.webp",
+   "Heroes and the dead in the halls of Dolgarth",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-hall.webp",
+   "Rordin and Orlaf fight a troll",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-villains.webp",
+   "The servants of Mortibris",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-battle.webp",
+   "A fight in the ruins",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-horde.webp",
+   "The dead close in",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-quest-book.webp",
+   "The Quest Book",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-rulebook.webp",
+   "The rulebook",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ]
+ ],
+ "the-dwarf-kings-quest": [
+  [
+   "images/dungeonsaga/a-quest-book.webp",
+   "The Quest Book of the first set",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-temple.webp",
+   "A hall in Dolgarth",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-ambush.webp",
+   "An ambush in the ruins",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-heroes.webp",
+   "The Heroes hold a ring of light",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ]
+ ],
+ "return-of-valandor": [
+  [
+   "images/dungeonsaga/f-door-3.webp",
+   "A sealed door",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ]
+ ],
+ "king-grund": [
+  [
+   "images/dungeonsaga/grund.webp",
+   "King Grund, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/card-grund.webp",
+   "Grund's character card",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ]
+ ],
+ "elshara": [
+  [
+   "images/dungeonsaga/elshara.webp",
+   "Elshara, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/card-elshara.webp",
+   "Elshara's character card",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ]
+ ],
+ "hoggar": [
+  [
+   "images/dungeonsaga/hoggar.webp",
+   "Hoggar, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/card-hoggar.webp",
+   "Hoggar's character card",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/r-large-arcs.webp",
+   "Hoggar in the ruins",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ]
+ ],
+ "ibrahim": [
+  [
+   "images/dungeonsaga/ibrahim.webp",
+   "Ibrahim, Dungeon Saga model",
+   "Dungeon Saga Hero cards, Ibrahim and Venetia (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/art-ibrahim.webp",
+   "Ibrahim",
+   "Dungeon Saga Hero cards, Ibrahim and Venetia (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/card-ibrahim.webp",
+   "Ibrahim's Hero card",
+   "Dungeon Saga Hero cards, Ibrahim and Venetia (Mantic Games)"
+  ]
+ ],
+ "venetia": [
+  [
+   "images/dungeonsaga/art-venetia.webp",
+   "Venetia",
+   "Dungeon Saga Hero cards, Ibrahim and Venetia (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/card-venetia.webp",
+   "Venetia's Hero card",
+   "Dungeon Saga Hero cards, Ibrahim and Venetia (Mantic Games)"
+  ]
+ ],
+ "josef": [
+  [
+   "images/dungeonsaga/hegemon-guard.webp",
+   "A Guard of the Hegemon",
+   "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+  ]
+ ],
+ "yohan": [
+  [
+   "images/dungeonsaga/hegemon-guard.webp",
+   "A Guard of the Hegemon",
+   "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+  ]
+ ],
+ "guards-of-the-hegemon": [
+  [
+   "images/dungeonsaga/hegemon-guard.webp",
+   "A Guard of the Hegemon",
+   "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+  ]
+ ],
+ "arcane-pillars": [
+  [
+   "images/dungeonsaga/c-ward-2.webp",
+   "A magical ward",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ]
+ ],
+ "tome-of-valandor": [
+  [
+   "images/dungeonsaga/i-book.webp",
+   "The Tome of Valandor",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ]
+ ],
+ "hammer-of-tragar-the-purist": [
+  [
+   "images/dungeonsaga/i-hammer.webp",
+   "The hammer",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ]
+ ],
+ "ghosts": [
+  [
+   "images/dungeonsaga/ghost.webp",
+   "Ghost, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-shade.webp",
+   "A shade in the dark",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ]
+ ],
+ "the-path-of-the-righteous": [
+  [
+   "images/dungeonsaga/r-map.webp",
+   "The great hall of Dolgarth",
+   "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/ibrahim.webp",
+   "Ibrahim",
+   "Dungeon Saga Hero cards, Ibrahim and Venetia (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/hegemon-guard.webp",
+   "A Guard of the Hegemon",
+   "Dungeon Saga: The Path of the Righteous (Mantic Games)"
+  ]
+ ],
+ "dolgarth": [
+  [
+   "images/dungeonsaga/a-ambush.webp",
+   "The dead walk in Dolgarth",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/a-temple.webp",
+   "A hall in Dolgarth",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/f-throne.webp",
+   "A dwarf throne",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/f-crypt.webp",
+   "A dwarf crypt",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ]
+ ],
+ "madriga": [
+  [
+   "images/dungeonsaga/madriga.webp",
+   "Madriga, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/card-madriga.webp",
+   "Madriga's Hero card",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ]
+ ],
+ "danor": [
+  [
+   "images/dungeonsaga/danor.webp",
+   "Danor, Dungeon Saga model",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/dungeonsaga/card-danor.webp",
+   "Danor's Hero card",
+   "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
   ]
  ]
 }
