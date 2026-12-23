@@ -916,7 +916,7 @@ function kpTurnTxt() {
 }
 function kpSetupHtml() {
   const ls = kpLists();
-  if (!ls.length) return pcEmpty("Kings of War: Historical", "Build and save an army first. Then come back here to pick it and an opponent.", kpBtn("mload", "📂 Load a saved match") + kpBtn("close", "Back to the builder"));
+  if (!ls.length) return pcEmpty(verName("kh"), "Build and save an army first. Then come back here to pick it and an opponent.", kpBtn("mload", "📂 Load a saved match") + kpBtn("close", "Back to the builder"));
   const S = KP.setup, sv = KP.saved;
   if (!ls.some(l => l.id === S.p)) { const c = store(true, KH_CUR); S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
   if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
@@ -924,7 +924,7 @@ function kpSetupHtml() {
   const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), scn = KP_SCN_OK.includes(+S.scn) ? +S.scn : S.scn === "r" ? "r" : 1;
   const size = Math.max(khLimitOf(pl), khLimitOf(ol)), dif = Math.abs(khPts(pl) - khPts(ol));
   const pics = l => l.units.map(e => { const p = khProfile(l, e); return p && p.b.img; }), inf = l => `${esc(khFacName(l.faction))} · ${l.units.length} units · ${khPts(l)} pts`;
-  return `<div class="sk-setup">${pcHero("Kings of War: Historical", "Play against the AI", "Line up two armies of the ancient and medieval world and fight a full battle by the Kings of War: Historical rules in this app.")}
+  return `<div class="sk-setup">${pcHero(verName("kh"), "Play against the AI", "Line up two armies of the ancient and medieval world and fight a full battle by the Kings of War: Historical rules in this app.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${kpBtn("resume", "Resume", "", "primary")} ${kpBtn("discard", "Discard")}</div>` : ""}
     ${pcVs(pcArmy(0, "Your army", `<select id="kpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, "AI opponent's army", `<select id="kpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
     <div class="sk-pick">

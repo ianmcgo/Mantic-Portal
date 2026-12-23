@@ -69,7 +69,7 @@ function kcTile(c) {
   return `<button class="dz-card dz-fac kc-tile${kcReady(c) ? "" : " kc-off"}" style="--c:${c.color}" data-kcco="${esc(c.id)}">${pic ? `<img class="kh-fimg" src="${esc(pic)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="kh-fimg none">No picture yet</span>`}<b>${esc(c.name)}</b><span>${esc(c.faction)}</span><span>${kcReady(c) ? `${c.units.length} units` : "Unit cards coming"}</span></button>`;
 }
 function kcHome() {
-  return `<h2>Kings of War: Champions</h2>
+  return `<h2>${verName("kc")}</h2>
     <p>One Champion, one small Company, about an hour a game. A Company has fixed units, so there are no points to spend.</p>
     <p class="k4-soon"><b>More is coming.</b> The full rules and the other Companies go in when their rules and cards are uploaded.</p>
     <div class="dz-actions"><button class="dz-btn primary" data-kcnewdlg>New Company</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button> <a class="dz-btn" href="pannithor.html#kings-of-war-champions">📚 Pannithor wiki</a></div>
@@ -175,7 +175,7 @@ function kcPrintHtml(l) {
     const g = us.filter(u => u.type === t);
     return g.length ? `<h2>${esc(t)}</h2>${g.map(u => `<div class="pu"><div class="t"><b>${esc(u.name)}</b><span>Base ${esc(u.base)} mm</span></div><table><tr>${KC_STATS.map(s => `<th>${s[1]}</th>`).join("")}</tr><tr>${KC_STATS.map(([k]) => `<td>${esc(u[k])}</td>`).join("")}</tr></table>${u.champ ? line(u.champ.n, u.champ.t) : ""}${(u.ranged || []).map(w => line(`${w.n}, ${w.r}`, w.k.map(k => `${k}. ${kcRuleText(k)}`).join(" "))).join("")}${u.rules.map(r => line(r, kcRuleText(r))).join("")}</div>`).join("")}` : "";
   }).join("") + (c.orders.length ? `<h2>Faction Orders</h2><div class="pu">${c.orders.map(o => line(o.n, o.t)).join("")}</div>` : "");
-  return khPrintShell(l.name, `${c.faction} · Kings of War: Champions`, `${us.length} units`, body, "Kings of War: Champions Company Builder");
+  return khPrintShell(l.name, `${c.faction} · ${verName("kc")}`, `${us.length} units`, body, "Kings of War: Champions Company Builder");
 }
 function kcHeaderPrint() {
   const l = kcCurList();

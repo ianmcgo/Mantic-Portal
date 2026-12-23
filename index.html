@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Epic Warpath Army Builder</title>
+<title>Epic Warpath v1.1 Army Builder</title>
 <meta name="description" content="A fast, offline-friendly army list builder for Epic Warpath with company slot tracking, validation, printing and sharing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,7 @@ a{color:var(--fac)}
 header.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#0b0e12;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .brand{font-family:var(--head);font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .brand span{color:var(--fac)}
+.brand .gver{font-size:.8em;letter-spacing:.02em;text-transform:none;color:var(--muted)}
 .listname{flex:1 1 200px;min-width:140px;background:transparent;border:1px solid transparent;border-radius:6px;padding:6px 8px;font-family:var(--head);font-size:20px;font-weight:600}
 .listname:hover{border-color:var(--line)}
 .listname:focus{outline:none;border-color:var(--fac);background:var(--panel)}
@@ -54,7 +55,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:1
 @media (min-width:1360px){main{grid-template-columns:minmax(0,1.2fr) minmax(340px,1fr) minmax(300px,.85fr)}}
 .col{min-width:0}
 .tabs{display:none}
-.gamesel{padding:6px 8px;background:var(--panel2);font-weight:600}
+.gamesel{max-width:250px;padding:6px 8px;background:var(--panel2);font-weight:600}
 .soon{max-width:560px;margin:48px auto;padding:0 16px;text-align:center;color:var(--muted)}
 .armapfig{margin:8px 0;max-width:340px}.armap{width:100%;height:auto;display:block;border-radius:4px}.armapkey{width:200px;color:var(--text)}.tblwrap{overflow-x:auto}.armtbl td,.armtbl th{text-align:center;padding:3px 5px}.armtbl td:first-child,.armtbl th:first-child{text-align:left;white-space:nowrap}
 .soon h2{font-family:var(--head);color:var(--text);letter-spacing:.04em;text-transform:uppercase}
@@ -584,7 +585,8 @@ footer a{color:var(--muted)}
   .toast{bottom:74px}
   .tabs small{display:block;font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:0;color:var(--muted)}
   header.top{padding:8px 12px}
-  .brand{font-size:16px}
+  .brand{font-size:16px;white-space:normal}
+  .gamesel{max-width:200px}
   .stats{grid-template-columns:repeat(4,1fr)}
   .stats div:nth-child(4){border-right:0}
   .stats div:nth-child(-n+4){border-bottom:1px solid var(--line)}
@@ -1998,7 +2000,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.182 · 23 Dec 2026 11:48 UTC</span><br>
+    <span class="ver-foot">v1.183 · 23 Dec 2026 18:09 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2109,7 +2111,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.182 · 23 Dec 2026 11:48 UTC";
+const APP_VERSION = "v1.183 · 23 Dec 2026 18:09 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -2125,23 +2127,26 @@ function store(get, key, val) {
 }
 
 const GAMES = {
-  ew: {name: "Epic Warpath", ready: true, rules: true, source: "Data from the Epic Warpath Rulebook (1st Edition)."},
-  ff: {name: "Firefight", ready: false, rules: true, ff: true},
-  dz: {name: "Deadzone", ready: false, rules: true, teams: true},
-  ar: {name: "Armada", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
-  hf: {name: "Halo: Flashpoint", owner: "Mantic Games and Microsoft", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
-  k4: {name: "Kings of War", ready: false, rules: true, k4: true, wiki: ["pannithor.html", "Pannithor"]},
-  kc: {name: "Kings of War: Champions", ready: false, rules: true, kc: true, dice: false, wiki: ["pannithor.html", "Pannithor"], kind: "Company Builder"},
-  vg: {name: "Kings of War: Vanguard", ready: false, rules: true, vg: true, wiki: ["pannithor.html", "Pannithor"], kind: "Warband Builder"},
-  kh: {name: "Kings of War: Historical", ready: false, rules: true, wiki: false, kh: true}
+  ew: {name: "Epic Warpath", ver: "v1.1", verNote: "1.1 (1st edition rulebook), with the keyword changes of FAQ and Errata v1.2.", ready: true, rules: true, source: "Data from the Epic Warpath Rulebook (1st Edition)."},
+  ff: {name: "Firefight", ver: "v2.0", verNote: "2nd edition. Only the Missions pages of the rulebook (pp. 48-52) are in the app so far. The classic missions chapter comes from the older 1st edition book.", ready: false, rules: true, ff: true},
+  dz: {name: "Deadzone", ver: "v2.0", verNote: "2nd edition (2016) is the edition to go by until the 3rd edition rulebook is uploaded. The army builder and the chapters with pages 13 to 87 are already 3rd edition text, and FAQ and Errata v1.2 was written for the 3rd edition.", ready: false, rules: true, teams: true},
+  ar: {name: "Armada", ver: "v1.0", verNote: "1st edition rulebook, with Errata and FAQ v1.1 (June 2023) and the Seas Aflame supplement.", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
+  hf: {name: "Halo: Flashpoint", ver: "v1.0", verNote: "1st edition rulebook (2024). Mantic's 1.5 update (September 2026) is not included.", owner: "Mantic Games and Microsoft", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
+  k4: {name: "Kings of War", ver: "v4.0", verNote: "4th edition mini rulebook, with FAQ and Errata v1.2 (December 2026).", ready: false, rules: true, k4: true, wiki: ["pannithor.html", "Pannithor"]},
+  kc: {name: "Kings of War: Champions", ver: "", verNote: "unknown. The Champions rulebook is not in the app yet. The unit cards are v1.1.", ready: false, rules: true, kc: true, dice: false, wiki: ["pannithor.html", "Pannithor"], kind: "Company Builder"},
+  vg: {name: "Kings of War: Vanguard", ver: "v1.5", verNote: "Free Rules 1.5, with FAQ v1.3. The full rulebook is not in the app yet.", ready: false, rules: true, vg: true, wiki: ["pannithor.html", "Pannithor"], kind: "Warband Builder"},
+  kh: {name: "Kings of War: Historical", ver: "v2.0", verNote: "2016 book, made for the 2nd edition of Kings of War.", ready: false, rules: true, wiki: false, kh: true}
 };
 if (location.hash === "#vanguard") { store(false, "ewp.game", "vg"); history.replaceState(null, "", location.pathname + location.search); }
+const verTag = id => GAMES[id].ver || "(version unknown)";
+const verName = id => `${GAMES[id].name} ${verTag(id)}`;
+[...$("#gameSel").options].forEach(o => { o.textContent = verName(o.value); });
 let game = GAMES[store(true, "ewp.game")] ? store(true, "ewp.game") : "ew";
 
 function renderGame() {
   const g = GAMES[game];
-  $("#brand").innerHTML = `${esc(g.name)} <span>${esc(g.kind || "Army Builder")}</span><small class="ver">${esc(APP_VERSION)}</small>`;
-  document.title = `${g.name} ${g.kind || "Army Builder"}`;
+  $("#brand").innerHTML = `${esc(g.name)} <b class="gver" title="${esc(g.verNote)}">${esc(verTag(game))}</b> <span>${esc(g.kind || "Army Builder")}</span><small class="ver">${esc(APP_VERSION)}</small>`;
+  document.title = `${verName(game)} ${g.kind || "Army Builder"}`;
   const wl = g.wiki || ["wiki.html", "Warpath Wiki"];
   $("#wikiLink").href = wl[0];
   $("#wikiLink").textContent = "📚 " + wl[1];
@@ -2163,8 +2168,8 @@ function renderSoon() {
   const g = GAMES[game];
   $("#bar").innerHTML = "";
   $("#colList").innerHTML = g.fleet
-    ? `<div class="soon"><h2>${esc(g.name)} fleet builder</h2><p>The ship and fleet lists are not in the app yet. The rules, scenarios and the 18 Map Pack layouts are in 📖 Rules, and the setting is in the Pannithor wiki.</p><p><button class="tbtn" data-openrules="map pack">Open the Map Pack</button> <a class="tbtn" href="pannithor.html">📚 Pannithor wiki</a></p></div>`
-    : `<div class="soon"><h2>${esc(g.name)} army builder</h2><p>Unit data and rules for ${esc(g.name)} are not in the app yet.</p><p>Choose Epic Warpath above to build a list.</p></div>`;
+    ? `<div class="soon"><h2>${esc(verName(game))} fleet builder</h2><p>The ship and fleet lists are not in the app yet. The rules, scenarios and the 18 Map Pack layouts are in 📖 Rules, and the setting is in the Pannithor wiki.</p><p><button class="tbtn" data-openrules="map pack">Open the Map Pack</button> <a class="tbtn" href="pannithor.html">📚 Pannithor wiki</a></p></div>`
+    : `<div class="soon"><h2>${esc(verName(game))} army builder</h2><p>Unit data and rules for ${esc(g.name)} are not in the app yet.</p><p>Choose Epic Warpath above to build a list.</p></div>`;
   $("#colAdd").innerHTML = "";
   $("#colInfo").innerHTML = "";
   document.querySelectorAll(".col[data-tab]").forEach(c => c.classList.toggle("on", c.dataset.tab === tab));
@@ -2243,7 +2248,7 @@ function dzListCards(fid) {
 }
 
 function dzHome() {
-  return `<h2>Deadzone army builder</h2>
+  return `<h2>${verName("dz")} army builder</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-newlist>New list</button></div>
     <p class="dz-note">Choose a faction to build a list, or open a pre-constructed team.</p>
     <h3 class="dz-h3">Factions</h3>
@@ -2364,7 +2369,7 @@ function dzPrint(l) {
   .foot{text-align:center;color:#888;font-size:8px;margin-top:8px}
   .list-issues{border:1px solid #b3261e;color:#b3261e;border-radius:5px;padding:4px 8px;margin:6px auto;max-width:520px;font-size:9px}
   </style></head><body>
-  <div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(dzFacName(l.faction || null))} · Deadzone</div>
+  <div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(dzFacName(l.faction || null))} · ${verName("dz")}</div>
     <div class="strip"><div><small>Points</small><b>${pts} / ${lim}</b></div><div><small>Victory Points</small><b>${vp}</b></div><div><small>Units</small><b>${l.units.length}</b></div></div>
     ${probs.length ? `<div class="warn">List invalid: ${probs.map(esc).join(" · ")}</div>` : ""}</div>
   <h2>Army List</h2>
@@ -2680,7 +2685,7 @@ function ffListCards(fid) {
 }
 
 function ffHome() {
-  return `<h2>Firefight army builder</h2>
+  return `<h2>${verName("ff")} army builder</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-ffnew>New list</button></div>
     <p class="dz-note">Choose a faction to build a Strike Force.</p>
     <h3 class="dz-h3">Factions</h3>
@@ -2860,7 +2865,7 @@ function ffPrint(l) {
   .kw{text-align:center;font-style:italic;padding:2px 6px;font-size:9px}
   .foot{text-align:center;color:#888;font-size:8px;margin-top:12px}
   </style></head><body>
-  <div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(ffFacName(l.faction || null))} · Firefight</div>
+  <div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(ffFacName(l.faction || null))} · ${verName("ff")}</div>
     <div class="strip"><div><small>Points</small><b>${ffPts(l)} / ${ffLimitOf(l)}</b></div><div><small>Units</small><b>${l.units.length}</b></div><div><small>Unit Strength</small><b>${ffUS(l)}</b></div></div></div>
   ${rows}
   <div class="foot">Firefight Army Builder · Created by Ian McGonigal · Rules © Mantic Games</div>
@@ -2974,7 +2979,7 @@ function hfListCards(fid) {
 }
 const hfFacSub = f => `${f.det ? "Detachment · " : ""}${hfCat(f.id).length} units`;
 function hfHome() {
-  return `<h2>Halo: Flashpoint Fireteam builder</h2>
+  return `<h2>${verName("hf")} Fireteam builder</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-hfnew>New Fireteam</button> <button class="dz-btn" data-openrules="advanced rules">📖 Fireteam rules</button> <button class="dz-btn" data-openrules="tournament play">🏆 Tournament Play</button> <button class="dz-btn" data-hfmap>🗺 Map Generator</button></div>
     <p class="dz-note">Built with the 2024 rulebook's Fireteam rules: 4 models from one faction, and a Legend takes the place of 2 models (one of each Legend per Fireteam). The unit list and pictures come from Mantic's Halo Index, so it includes units released after the 2024 rulebook.</p>
     <h3 class="dz-h3">Factions</h3>
@@ -3114,7 +3119,7 @@ function hfPrint(l) {
   td:last-child,th:last-child{text-align:center;width:60px}
   .foot{text-align:center;color:#888;font-size:9px;margin-top:14px}
   </style></head><body>
-  <h1>${esc(l.name)}</h1><div class="fac">${esc(hfFacName(l.faction || null))} · Halo: Flashpoint · ${hfCount(l)} / ${hfSizeOf(l)} models</div>
+  <h1>${esc(l.name)}</h1><div class="fac">${esc(hfFacName(l.faction || null))} · ${verName("hf")} · ${hfCount(l)} / ${hfSizeOf(l)} models</div>
   <table><tr><th>Unit</th><th>Weapon</th><th>Models</th></tr>${rows}</table>
   <div class="foot">Halo: Flashpoint Fireteam Builder · 2024 Fireteam rules · Created by Ian McGonigal · Halo: Flashpoint © Mantic Games and Microsoft</div>
   </body></html>`);
@@ -3386,7 +3391,7 @@ function khListCards(fid) {
 const khFacPic = id => { const n = id === "master" ? "legion" : (KH.pics[id] || {})["*"]; return n ? `images/kowh/${n}.webp` : ""; };
 const khFacImg = f => khFacPic(f.id) ? `<img class="kh-fimg" src="${khFacPic(f.id)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="kh-fimg none">No picture in the book</span>`;
 function khHome() {
-  return `<h2>Kings of War: Historical army builder</h2>
+  return `<h2>${verName("kh")} army builder</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-khnew>New army</button> <button class="dz-btn" data-openrules="picking a force">📖 Picking a Force</button></div>
     <p class="dz-note">Choose one of the 30 Themes, or build from the Master list.</p>
     <h3 class="dz-h3">Armies</h3>
@@ -3559,7 +3564,7 @@ function khPrintHtml(l) {
     const us = l.units.map(u => [u, khProfile(l, u)]).filter(([, p]) => p && khGroupOf(p.b) === g);
     return us.length ? `<h2>${name}</h2>${us.map(([u, p]) => `<div class="pu"><div class="t"><b>${esc(p.b.name)}${p.b.irr ? "*" : ""}</b><span>${esc([khSizeName(p.b, p.r), p.type].filter(Boolean).join(" · "))}</span><em>${p.pts} pts</em></div><table><tr>${KH_STATS.map(s => `<th>${s[1]}</th>`).join("")}</tr><tr>${KH_STATS.map(([k]) => `<td>${esc(p.r[k])}</td>`).join("")}</tr></table><div class="kw">${esc(p.sp.join(", "))}</div>${khExtras(p).concat(u.a || []).length ? `<div class="ex">Options: ${esc(khExtras(p).concat(u.a || []).join(", "))}</div>` : ""}${p.vet ? `<div class="ex"><b>${esc(p.vet.n)}</b>: ${esc(p.vet.t)}</div>` : ""}</div>`).join("")}` : "";
   }).join("");
-  return khPrintShell(l.name, `${khFacName(l.faction)} · Kings of War: Historical`, `${khPts(l)} / ${khLimitOf(l)} pts · ${l.units.length} units`, body, "* irregular unit · Kings of War: Historical Army Builder");
+  return khPrintShell(l.name, `${khFacName(l.faction)} · ${verName("kh")}`, `${khPts(l)} / ${khLimitOf(l)} pts · ${l.units.length} units`, body, "* irregular unit · Kings of War: Historical Army Builder");
 }
 function khPrintShell(name, fac, sum, body, foot) {
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(name)}</title><style>
@@ -3793,7 +3798,7 @@ function k4ListCards(fid) {
 }
 const k4Soon = `<p class="k4-soon"><b>Units are coming.</b> The mini rulebook has no army lists. The units go in when the full rules and unit stats are available.</p>`;
 function k4Home() {
-  return `<h2>Kings of War army builder</h2>
+  return `<h2>${verName("k4")} army builder</h2>
     <img class="kh-banner k4-banner" src="images/kow4/cover-battle.webp" alt="Two armies fighting on a beach" onerror="this.remove()">
     <p class="dz-note">4th edition, from the starter rules and FAQ v1.2.</p>
     ${k4Soon}
@@ -3947,7 +3952,7 @@ function k4PrintHtml(l) {
     const us = l.units.map(u => k4Profile(l, u)).filter(p => p && p.cat === g);
     return us.length ? `<h2>${name}</h2>${us.map(p => `<div class="pu"><div class="t"><b>${esc(p.b.name)}</b><span>${esc([k4SizeName(p.r), p.type].filter(Boolean).join(" · "))}</span><em>${p.pts} pts</em></div><table><tr>${K4_STATS.map(s => `<th>${s[1]}</th>`).join("")}</tr><tr>${K4_STATS.map(([k]) => `<td>${esc(p.r[k])}</td>`).join("")}</tr></table>${p.sp.length ? `<div class="kw">${esc(p.sp.join(", "))}</div>` : ""}${k4Extras(p).length ? `<div class="ex">${esc(k4Extras(p).join("; "))}</div>` : ""}</div>`).join("")}` : "";
   }).join("");
-  return khPrintShell(l.name, `${k4Army(l.faction).name} · Kings of War`, `${k4Pts(l)} / ${k4LimitOf(l)} pts · ${l.units.length} units`, body, "Kings of War Army Builder");
+  return khPrintShell(l.name, `${k4Army(l.faction).name} · ${verName("k4")}`, `${k4Pts(l)} / ${k4LimitOf(l)} pts · ${l.units.length} units`, body, "Kings of War Army Builder");
 }
 function k4HeaderPrint() {
   const l = k4CurList();
@@ -4093,7 +4098,7 @@ function kcTile(c) {
   return `<button class="dz-card dz-fac kc-tile${kcReady(c) ? "" : " kc-off"}" style="--c:${c.color}" data-kcco="${esc(c.id)}">${pic ? `<img class="kh-fimg" src="${esc(pic)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="kh-fimg none">No picture yet</span>`}<b>${esc(c.name)}</b><span>${esc(c.faction)}</span><span>${kcReady(c) ? `${c.units.length} units` : "Unit cards coming"}</span></button>`;
 }
 function kcHome() {
-  return `<h2>Kings of War: Champions</h2>
+  return `<h2>${verName("kc")}</h2>
     <p>One Champion, one small Company, about an hour a game. A Company has fixed units, so there are no points to spend.</p>
     <p class="k4-soon"><b>More is coming.</b> The full rules and the other Companies go in when their rules and cards are uploaded.</p>
     <div class="dz-actions"><button class="dz-btn primary" data-kcnewdlg>New Company</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button> <a class="dz-btn" href="pannithor.html#kings-of-war-champions">📚 Pannithor wiki</a></div>
@@ -4199,7 +4204,7 @@ function kcPrintHtml(l) {
     const g = us.filter(u => u.type === t);
     return g.length ? `<h2>${esc(t)}</h2>${g.map(u => `<div class="pu"><div class="t"><b>${esc(u.name)}</b><span>Base ${esc(u.base)} mm</span></div><table><tr>${KC_STATS.map(s => `<th>${s[1]}</th>`).join("")}</tr><tr>${KC_STATS.map(([k]) => `<td>${esc(u[k])}</td>`).join("")}</tr></table>${u.champ ? line(u.champ.n, u.champ.t) : ""}${(u.ranged || []).map(w => line(`${w.n}, ${w.r}`, w.k.map(k => `${k}. ${kcRuleText(k)}`).join(" "))).join("")}${u.rules.map(r => line(r, kcRuleText(r))).join("")}</div>`).join("")}` : "";
   }).join("") + (c.orders.length ? `<h2>Faction Orders</h2><div class="pu">${c.orders.map(o => line(o.n, o.t)).join("")}</div>` : "");
-  return khPrintShell(l.name, `${c.faction} · Kings of War: Champions`, `${us.length} units`, body, "Kings of War: Champions Company Builder");
+  return khPrintShell(l.name, `${c.faction} · ${verName("kc")}`, `${us.length} units`, body, "Kings of War: Champions Company Builder");
 }
 function kcHeaderPrint() {
   const l = kcCurList();
@@ -4391,7 +4396,7 @@ function vgTile(f) {
   return `<button class="dz-card dz-fac kc-tile" style="--c:${f.color}" data-vgfac="${esc(f.id)}">${p ? `<img class="kh-fimg" src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="kh-fimg none">No picture yet</span>`}<b>${esc(f.n)}</b><span>${vgUnitsOf(f.id).length} models</span></button>`;
 }
 function vgHome() {
-  return `<img class="vg-banner" src="images/vanguard/rules/battle.webp" alt="Warbands meet in a village street" onerror="this.remove()"><h2>Kings of War: Vanguard</h2>
+  return `<img class="vg-banner" src="images/vanguard/rules/battle.webp" alt="Warbands meet in a village street" onerror="this.remove()"><h2>${verName("vg")}</h2>
     <p>Skirmish battles in Pannithor. Each player leads a Warband of about ten models, usually 200 points, on a 3 x 3 foot table.</p>
     <p class="k4-soon"><b>More is coming.</b> The equipment list, campaigns, ten more scenarios and the advanced spells are only in the full rulebook. They go in when it is uploaded.</p>
     <div class="dz-actions"><button class="dz-btn primary" data-vgnewdlg>New Warband</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button> <button class="dz-btn" data-openrules="tokens">🪙 Tokens</button> <a class="dz-btn" href="pannithor.html#kings-of-war-vanguard">📚 Pannithor wiki</a></div>
@@ -4503,7 +4508,7 @@ function vgPrintHtml(l) {
     const g = ms.filter(x => vgMain(VG_BY[x.m.u]) === c);
     return g.length ? `<h2>${esc(c)}</h2>${g.map(({m, n}) => { const u = VG_BY[m.u]; return `<div class="pu"><div class="t"><b>${n > 1 ? n + " x " : ""}${esc(vgModelName(m))}</b><span>${esc(u.c.concat(u.r).join(", "))} · Base ${esc(u.b)}${u.pd ? ` · Power Dice: ${esc(vgPdText(u.pd))}` : ""}</span><em>${vgModelPts(m)} pts</em></div><table><tr>${VG_STATS.concat("Ranged", "Melee").map(s => `<th>${s}</th>`).join("")}</tr><tr>${u.s.concat(u.ra ? `${u.ra}D8` : "-", u.me ? `${u.me}D8` : "-").map(s => `<td>${esc(s)}</td>`).join("")}</tr></table>${u.k.length || vgGift(m) ? line("Special rules", u.k.concat(vgGift(m) ? [vgGift(m).k] : []).join(", ")) : ""}${vgWeapons(u).map(w => line(w.n, w.t)).join("")}${vgSpells(u).map(s => line(`${s.n} (${s.l})`, s.t)).join("")}${vgAbs(u, m).map(a => line(vgAbName(a), vgAbText(a))).join("")}</div>`; }).join("")}` : "";
   }).join("") + `<h2>${esc(f.n)} rules</h2><div class="pu">${f.a.map(([n, t]) => line(n, t)).join("")}</div>` + (keys.length ? `<h2>Special rules</h2><div class="pu">${keys.map(k => line(k, vgRuleText(k))).join("")}</div>` : "");
-  return khPrintShell(l.name, `${f.n} · Kings of War: Vanguard`, `${vgPts(l)} / ${vgLimitOf(l)} pts · ${l.units.length} models · Power Dice: ${p.R} red, ${p.W} white, ${p.B} blue`, body, "* named character · Kings of War: Vanguard Warband Builder");
+  return khPrintShell(l.name, `${f.n} · ${verName("vg")}`, `${vgPts(l)} / ${vgLimitOf(l)} pts · ${l.units.length} models · Power Dice: ${p.R} red, ${p.W} white, ${p.B} blue`, body, "* named character · Kings of War: Vanguard Warband Builder");
 }
 function vgHeaderPrint() {
   const l = vgCurList();
@@ -4677,7 +4682,7 @@ function arListCards(fid) {
 }
 
 function arHome() {
-  return `<h2>Armada fleet builder</h2>
+  return `<h2>${verName("ar")} fleet builder</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-arnew>New fleet</button> <button class="dz-btn" data-openrules="building a fleet">📖 Fleet rules</button> <button class="dz-btn" data-openrules="tournament play">🏆 Tournament Play</button> <a class="dz-btn" href="pannithor.html">📚 Pannithor wiki</a></div>
     <p class="dz-note">Choose a faction to build a fleet. Factions marked "No ships yet" are waiting on ship data.</p>
     <h3 class="dz-h3">Factions</h3>
@@ -4917,7 +4922,7 @@ function arPrint(l) {
   .kw{text-align:center;font-style:italic;padding:2px 6px;font-size:9px}
   .foot{text-align:center;color:#888;font-size:8px;margin-top:12px}
   </style></head><body>
-  <div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(arFacName(l.faction || null))} · Armada</div>
+  <div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(arFacName(l.faction || null))} · ${verName("ar")}</div>
     <div class="strip"><div><small>Points</small><b>${arPts(l)} / ${arLimitOf(l)}</b></div><div><small>Units</small><b>${l.units.length}</b></div><div><small>Main Battle Ships</small><b>${arOfType(l, "Main Battle Ship")}</b></div></div></div>
   ${rows}
   <div class="foot">Weapon dice: H Heavy, L Light, C Close, IDW Indirect · Armada Fleet Builder · Created by Ian McGonigal · Rules © Mantic Games</div>
@@ -6001,7 +6006,7 @@ function rosterHtml(opts) {
   const pool = {Black: 3 + t.dice.Black, Orange: t.dice.Orange, Green: t.dice.Green};
   const iss = issues();
   const entries = co => co.units.map(e => ({e, u: unitOf(e)})).filter(x => x.u).sort((a, b) => sortKey(a.u) - sortKey(b.u));
-  let h = `<div class="pr"><!--S:head--><div class="pr-head"><h1>${esc(cur.name)}</h1><div class="fac">${esc(f.n)}</div>
+  let h = `<div class="pr"><!--S:head--><div class="pr-head"><h1>${esc(cur.name)}</h1><div class="fac">${esc(f.n)} · ${verName("ew")}</div>
     <div class="pr-strip">
       <div><small>Points</small><b>${totalPts()} / ${cur.limit}</b></div>
       <div><small>Units</small><b>${t.units}</b></div>
@@ -7444,7 +7449,7 @@ function renderReader() {
   } else if (rd.ch === -2) {
     main = `<div class="rchead"><small>Reference</small><h2>Rules Reference</h2></div><div class="qr-view">${quickRefHtml()}</div><div class="rpager"><span></span><button class="tbtn" data-qrprint>🖨 Print this sheet</button></div>`;
   } else if (rd.ch < 0 || rd.ch >= RCH.length) {
-    main = `<h2>${esc(RULES.v || "Rules")}</h2><p class="hint">${RS.intro} Tap a chapter or search above.</p><div class="rtoc">` +
+    main = `<h2>${esc(verName(game))} rules</h2><p class="hint rd-ver"><b>Rules version:</b> ${esc(GAMES[game].verNote)}</p><p class="hint">${RS.intro} Tap a chapter or search above.</p><div class="rtoc">` +
       RCH.map((c, i) => `<button class="rtc" data-rch="${i}"><span>${i + 1}</span><b>${esc(c.t)}</b><small>${(k => k + " section" + (k === 1 ? "" : "s"))(c.s.filter(s => s.t && s.l === 1).length || c.s.length)}</small></button>`).join("") +
       (RS.ext ? `<a class="rtc ext" href="${RULES_URL}" target="_blank" rel="noopener"><span>${n + 1}</span><b>Rulebook PDF ↗</b><small>Full Epic Warpath rulebook (Mantic)</small></a>` +
       `<a class="rtc ext" href="${ERRATA_URL}" target="_blank" rel="noopener"><span>${n + 2}</span><b>FAQ &amp; Errata PDF ↗</b><small>v1.2 – free download from Mantic's store</small></a>` : "") +
@@ -12122,7 +12127,7 @@ function skFlagHtml(l, who) {
 
 function skSetupHtml() {
   const ls = skLists();
-  if (!ls.length) return pcEmpty("Epic Warpath", "Build and save an Epic Warpath list first. Then come back here to pick it and an opponent list.", `<button class="tbtn" data-sk="mload">📂 Load a saved match</button><button class="tbtn" data-sk="close">Back to the builder</button>`);
+  if (!ls.length) return pcEmpty(verName("ew"), "Build and save an Epic Warpath list first. Then come back here to pick it and an opponent list.", `<button class="tbtn" data-sk="mload">📂 Load a saved match</button><button class="tbtn" data-sk="close">Back to the builder</button>`);
   if (!ls.some(l => l.id === SK.setup.p)) SK.setup.p = (typeof cur !== "undefined" && cur && ls.some(l => l.id === cur.id)) ? cur.id : ls[0].id;
   if (!ls.some(l => l.id === SK.setup.o)) SK.setup.o = (ls.find(l => l.id !== SK.setup.p) || ls[0]).id;
   const opt = id => ls.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(FAC[l.faction].n)} · ${skListPts(l)} pts</option>`).join("");
@@ -12130,7 +12135,7 @@ function skSetupHtml() {
   const sv = SK.saved;
   const ents = l => l.companies.flatMap(c => c.units), pics = l => ents(l).map(e => skImg({fid: l.faction, p: {n: (UNIT[l.faction + ":" + e.key] || {n: ""}).n}})), inf = l => `${esc(FAC[l.faction].n)} · ${ents(l).length} units · ${skListPts(l)} pts`;
   return `<div class="sk-setup">
-    ${pcHero("Epic Warpath", "Play against the AI", "Pick two lists and fight a full game on a 6' by 4' table, by the rulebook, against an AI that plays its own side.")}
+    ${pcHero(verName("ew"), "Play against the AI", "Pick two lists and fight a full game on a 6' by 4' table, by the rulebook, against an AI that plays its own side.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: Round ${sv.round || 0}, ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-sk="resume">Resume</button> <button class="tbtn" data-sk="discard">Discard</button></div>` : ""}
     ${pcVs(pcArmy(0, "Your list", `<select id="skP">${opt(SK.setup.p)}</select>`, inf(pl), pics(pl)), pcArmy(1, "AI opponent's list", `<select id="skO">${opt(SK.setup.o)}</select>`, inf(ol), pics(ol)))}
     <div class="sk-pick"><label>Large buildings<select data-skscn="sec"><option value="0" ${String(SK.setup.sec) === "1" ? "" : "selected"}>One building each</option><option value="1" ${String(SK.setup.sec) === "1" ? "selected" : ""}>Split into sections (optional rule)</option></select></label>${[["dz", "Deployment"], ["ob", "Objectives"], ["sc", "Scoring"], ["rs", "Reserves"]].map(([k, lab]) => `<label>${lab}<select data-skscn="${k}"><option value="r" ${SK.setup[k] == null || SK.setup[k] === "r" ? "selected" : ""}>Roll a D8</option>${SK_SCN[k].map((t, i) => `<option value="${i + 1}" ${String(SK.setup[k]) === String(i + 1) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`).join("")}<label>AI difficulty<select id="skL">${Object.entries(SK_DIF).map(([k, d]) => `<option value="${k}" ${skDifKey() === k ? "selected" : ""}>${d[0]}: ${d[2]}</option>`).join("")}</select></label></div>
@@ -14137,7 +14142,7 @@ function apFlagHtml(l, t) {
 
 function apSetupHtml() {
   const ls = apLists();
-  if (!ls.length) return pcEmpty("Armada", "Build and save an Armada fleet first (with at least one ship besides fliers and fortifications). Then come back here to pick it and an opponent fleet.", `<button class="tbtn" data-ap="mload">📂 Load a saved match</button><button class="tbtn" data-ap="close">Back to the builder</button>`);
+  if (!ls.length) return pcEmpty(verName("ar"), "Build and save an Armada fleet first (with at least one ship besides fliers and fortifications). Then come back here to pick it and an opponent fleet.", `<button class="tbtn" data-ap="mload">📂 Load a saved match</button><button class="tbtn" data-ap="close">Back to the builder</button>`);
   const S = AP.setup;
   if (!ls.some(l => l.id === S.p)) { let c = null; try { c = store(true, AR_CUR); } catch (e) {} S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
   if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
@@ -14147,7 +14152,7 @@ function apSetupHtml() {
   const scn = AP_SCN_OK.includes(+S.scn) || AP_SA[+S.scn] ? +S.scn : ["r", "s", "b"].includes(S.scn) ? S.scn : 1, maps = apMaps(typeof scn === "string" ? 1 : scn);
   const pics = l => l.units.map(e => (arBase(e) || {}).img), inf = l => `${esc(fname(l.faction))} · ${l.units.length} ships · ${arPts(l)} pts`;
   return `<div class="sk-setup">
-    ${pcHero("Armada", "Play against the AI", "Take your fleet to sea. Ships act one at a time in wind order, moving, firing and boarding by the Armada rulebook.")}
+    ${pcHero(verName("ar"), "Play against the AI", "Take your fleet to sea. Ships act one at a time in wind order, moving, firing and boarding by the Armada rulebook.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-ap="resume">Resume</button> <button class="tbtn" data-ap="discard">Discard</button></div>` : ""}
     ${pcVs(pcArmy(0, "Your fleet", `<select id="apP">${opt(S.p)}</select>`, inf(pl), pics(pl)), pcArmy(1, "AI opponent's fleet", `<select id="apO">${opt(S.o)}</select>`, inf(ol), pics(ol)))}
     <div class="sk-pick">
@@ -20499,7 +20504,7 @@ function kpTurnTxt() {
 }
 function kpSetupHtml() {
   const ls = kpLists();
-  if (!ls.length) return pcEmpty("Kings of War: Historical", "Build and save an army first. Then come back here to pick it and an opponent.", kpBtn("mload", "📂 Load a saved match") + kpBtn("close", "Back to the builder"));
+  if (!ls.length) return pcEmpty(verName("kh"), "Build and save an army first. Then come back here to pick it and an opponent.", kpBtn("mload", "📂 Load a saved match") + kpBtn("close", "Back to the builder"));
   const S = KP.setup, sv = KP.saved;
   if (!ls.some(l => l.id === S.p)) { const c = store(true, KH_CUR); S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
   if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
@@ -20507,7 +20512,7 @@ function kpSetupHtml() {
   const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), scn = KP_SCN_OK.includes(+S.scn) ? +S.scn : S.scn === "r" ? "r" : 1;
   const size = Math.max(khLimitOf(pl), khLimitOf(ol)), dif = Math.abs(khPts(pl) - khPts(ol));
   const pics = l => l.units.map(e => { const p = khProfile(l, e); return p && p.b.img; }), inf = l => `${esc(khFacName(l.faction))} · ${l.units.length} units · ${khPts(l)} pts`;
-  return `<div class="sk-setup">${pcHero("Kings of War: Historical", "Play against the AI", "Line up two armies of the ancient and medieval world and fight a full battle by the Kings of War: Historical rules in this app.")}
+  return `<div class="sk-setup">${pcHero(verName("kh"), "Play against the AI", "Line up two armies of the ancient and medieval world and fight a full battle by the Kings of War: Historical rules in this app.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${kpBtn("resume", "Resume", "", "primary")} ${kpBtn("discard", "Discard")}</div>` : ""}
     ${pcVs(pcArmy(0, "Your army", `<select id="kpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, "AI opponent's army", `<select id="kpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
     <div class="sk-pick">
@@ -22095,7 +22100,7 @@ function k4pSetup() {
   const pics = l => l.units.map(e => { const p = k4Profile(l, e); return p && k4Pic(p.b); }), inf = l => `${esc(k4Army(l.faction).name)} · ${l.units.length} units · ${k4Pts(l)} pts`;
   const sel = (id, t, L, v) => `<label>${t}<select id="${id}">${L.map(([k, n, dis]) => `<option value="${k}"${v === k ? " selected" : ""}${dis ? " disabled" : ""}>${n}</option>`).join("")}</select></label>`;
   const miss = [...new Set(k4pFlags(pl).concat(k4pFlags(ol)))];
-  return `<div class="sk-setup">${pcHero("Kings of War, 4th edition", "Play against the AI", "The first building blocks: pick two armies, deploy them and manoeuvre against the AI by the rulebook's movement rules.")}
+  return `<div class="sk-setup">${pcHero(verName("k4"), "Play against the AI", "The first building blocks: pick two armies, deploy them and manoeuvre against the AI by the rulebook's movement rules.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${k4pBtn("resume", "Resume", "", "primary")} ${k4pBtn("discard", "Discard")}</div>` : ""}
     <p class="sk-warnline"><b>Not a full game yet.</b> ${esc(K4P_NOTE)}</p>
     ${pcVs(pcArmy(0, "Your army", `<select id="k4pP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, "AI opponent's army", `<select id="k4pO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
@@ -24215,7 +24220,7 @@ function fpSetupHtml() {
     ${[pl, ol].some(l => fpOrder0(l) === "") ? `<p class="sk-warnline">No Special Order is published for ${esc([...new Set([pl, ol].filter(l => fpOrder0(l) === "").map(l => l.name))].join(" and "))}, so its Special Order dice do nothing.</p>` : ""}
     ${est.length ? `<p class="sk-warnline">Estimated numbers: ${esc(est.join(", "))}. Mantic keeps most stat cards behind a sign-in, so these are my best guess. You can type in the real ones with the Stat cards button.</p>` : ""}`.trim();
   const pics = l => l.units.map(e => (fpProfile(l.faction, e) || {}).img), inf = l => `${esc(hfFacName(l.faction))} · ${l.units.map(e => esc((fpProfile(l.faction, e) || {b: {name: ""}}).b.name)).filter(Boolean).join(", ")}`;
-  return `<div class="sk-setup">${pcHero("Halo: Flashpoint", "Play against the AI", "Drop your Fireteam into the arena against the AI. This follows the 2024 rulebook in this app, not version 1.5.")}
+  return `<div class="sk-setup">${pcHero(verName("hf"), "Play against the AI", "Drop your Fireteam into the arena against the AI. This follows the 2024 rulebook in this app, not version 1.5.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${fpBtn("resume", "Resume", "", "primary")} ${fpBtn("discard", "Discard")}</div>` : ""}
     ${pcVs(pcArmy(0, "Your Fireteam", `<select id="fpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, "AI Fireteam", `<select id="fpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
     <div class="sk-pick">
@@ -28152,7 +28157,7 @@ function vpSetupHtml() {
   const pl = vpGet(S.p), ol = vpGet(S.o), pics = l => l.units.map(m => VG_BY[m.u].img), cnt = l => { const C = {}; l.units.forEach(m => { const n = VG_BY[m.u].n; C[n] = (C[n] || 0) + 1; }); return `${esc(vgFac(l.faction).n)} · ${vgPts(l)} pts · ${Object.entries(C).map(([n, k]) => (k > 1 ? k + " " : "") + esc(n)).join(", ")}`; };
   const un = [...new Set(vpUnused(pl).concat(vpUnused(ol)))], bad = [pl, ol].filter(l => vgIssues(l).length), scn = S.scn === "r" ? "r" : VP_SCN[S.scn] ? +S.scn : 1;
   const notes = `${un.length ? `<p class="sk-warnline">Not used in Play AI: ${esc(un.join(", "))}.</p>` : ""}<p class="sk-muted">Models fight flat against a side of the enemy's base. Buildings are solid: nobody climbs, jumps or falls. Everything else follows the rules section of this app, with the FAQ rulings.</p>`;
-  return `<div class="sk-setup">${pcHero("Kings of War: Vanguard", "Play against the AI", "Lead your Warband through a 3 by 3 foot skirmish against the AI.")}
+  return `<div class="sk-setup">${pcHero(verName("vg"), "Play against the AI", "Lead your Warband through a 3 by 3 foot skirmish against the AI.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${vpBtn("resume", "Resume", "", "primary")} ${vpBtn("discard", "Discard")}</div>` : ""}
     ${pcVs(pcArmy(0, "Your Warband", `<select id="vpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, "AI Warband", `<select id="vpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
     <div class="sk-pick"><label>Scenario<select id="vpScn">${Object.entries(VP_SCN).concat([["r", "Pick one at random"]]).map(([k, t]) => `<option value="${k}" ${String(scn) === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
@@ -28536,7 +28541,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.182", shown = false, last = 0;
+  var cur = "1.183", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
