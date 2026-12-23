@@ -1277,12 +1277,7 @@ Phase 1, fliers (v1.172). Code in src/armada_air.js (prefix apFl), appended to a
 - Ships ignore fliers for collisions, sight lines, closest target and AI positioning. apFlSlide moves a flier aside when a ship ends on it.
 - Guesses: fliers do not block sight; wind, becalmed, swell, gale, squalls, lightning, the vortex, the kraken, explosions and drifting shots do not touch them; they cannot attack the kraken or surrendered ships; retaliation uses the printed Crew Strength (halved if crippled) without Corsairs or Ogres; surrendered ships next to the target do not fire back; a move that ends off the table leaves like a ship; fliers may deploy over terrain; Flock of Giant Parrots has no turn colour in the data and gets 30 degrees; in Attack Waves a flier does not score by leaving, but a lost one gives 1 VP.
 
-### Vanguard dice roller
-`src/vg_core.js` holds what the roller and the Play AI share: `vgProf` (unit entry to numbers and flags), `vgRollSet` (D8 pool: exploding 8s, 1s fail, Vicious/Marksman re-rolls, Parry/Dodge, Sneaky), `vgNerve`, Power Dice faces `VG_PF`. `src/vg_dice.js` is the roller (state `vgd`, saved in `ewp_vg_dice_v1`, log `ewp_vg_dice_log_v1`). Change a rule in vg_core.js and both follow.
-- Parry and Dodge re-roll an 8 first, before it explodes. A die that Vicious re-rolled is left alone (FAQ 1.1).
-- 3D Power Dice: die kinds `vgR`, `vgW`, `vgB` in play_core.js, painted by `vgPaintP`. Dice floor theme `vg` (cobbles).
-- The scenario roll is the app's own (two scenarios in the free rules, no table).
-Phase 2, fortifications (vNEXT). Code in src/armada_fort.js (prefix apFt), appended after armada_air.js by build.py. `apNs(u)` means flier or fortification, for rules that only touch ships.
+Phase 2, fortifications (v1.178). Code in src/armada_fort.js (prefix apFt), appended after armada_air.js by build.py. `apNs(u)` means flier or fortification, for rules that only touch ships.
 - Placing: phase "forts" runs from apStartDeploy before the ships (`g.ftDone`). apFtWhy holds the placing rules, apFtSpots lists legal spots on a half-inch grid (cached in AP.fts), taps snap to them. `u.host` is the index in g.ter of the ground it stands on. apFtBank adds one sandbank when no spot is legal; if that fails too the fort is left out.
 - Movement: apHitAt returns a "land" hit with `v` for a fort, with no 2" shore penalty for large ships. AI steering and tack checks use the same hit.
 - End phase: apEndPhase calls apFtEnd first (`g.ftq` queue, one roll-off, then alternate; `g.ftT` marks the turn). apFtAct: fire test, Repair Dock, then apShootStart. apFtNext replaces apNext when a fort ends its activation.
