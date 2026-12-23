@@ -1319,3 +1319,11 @@ Phase 3a, five Seas Aflame scenarios (v1.179). Code in src/armada_seas.js (prefi
 - AI: every option gets a value (expected points killed, risk, position from `vpPos`). Easy never spends extra Power on dice and slips often, Normal slips sometimes. Hard also plans ahead: `vpLookPick` plays its best options out on a copy of the match to the end of the enemy's next Turn with fresh dice (it never sees the real rolls), about half a second a decision. The simulator switches that off (`VP.nolook`) to stay quick.
 - UI: hints and the action menu sit in the bottom bar when they fit; if not, the menu folds to an Actions button. On short screens attack options go in the bar too (`vp-nop` hides the sentence, `vp-bo` shows short odds). Selecting a model zooms in on short screens.
 - Portraits are drawn a third wider than the base; the square under them is the true base.
+
+## Rules version on every game name (v1.183)
+- Ian (23 Dec 2026): each game section name says which version of the full rules it has, like "Kings of War v4.0".
+- One place to edit: GAMES in src/app.html. `ver` is the tag, `verNote` the sentence shown at the top of the Rules contents page and as a tooltip on the header tag. verName(id) gives "Name vX", verTag(id) the tag or "(version unknown)" when `ver` is empty. Used by the game selector, page header, browser title, builder home pages, Play AI setup titles and printouts.
+- An edition number becomes vN.0 when the book has no version number of its own. Epic Warpath v1.1 (rules text says version 1.1), Firefight v2.0, Deadzone v2.0, Armada v1.0, Halo v1.0 (2024 book, not 1.5), Kings of War v4.0, Vanguard v1.5 (Free Rules 1.5), Historical v2.0 (2016 book, 2nd edition Kings of War), Champions unknown (no rulebook in the app, cards are v1.1).
+- Deadzone: Ian chose version 2 until he uploads version 3. The builder data and the reader chapters with pp. 13-87 are 3rd edition text, and the FAQ and Errata v1.2 is for the 3rd edition. verNote says so. Update it when the rules change.
+- Firefight v2.0 is inferred: the free rules pages have no printed edition, but Marauders are their own faction, which is new in the 2nd edition.
+- When rules of a new version go in, change `ver` and `verNote` in the same update.

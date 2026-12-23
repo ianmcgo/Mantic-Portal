@@ -477,7 +477,7 @@ function k4pSetup() {
   const pics = l => l.units.map(e => { const p = k4Profile(l, e); return p && k4Pic(p.b); }), inf = l => `${esc(k4Army(l.faction).name)} · ${l.units.length} units · ${k4Pts(l)} pts`;
   const sel = (id, t, L, v) => `<label>${t}<select id="${id}">${L.map(([k, n, dis]) => `<option value="${k}"${v === k ? " selected" : ""}${dis ? " disabled" : ""}>${n}</option>`).join("")}</select></label>`;
   const miss = [...new Set(k4pFlags(pl).concat(k4pFlags(ol)))];
-  return `<div class="sk-setup">${pcHero("Kings of War, 4th edition", "Play against the AI", "The first building blocks: pick two armies, deploy them and manoeuvre against the AI by the rulebook's movement rules.")}
+  return `<div class="sk-setup">${pcHero(verName("k4"), "Play against the AI", "The first building blocks: pick two armies, deploy them and manoeuvre against the AI by the rulebook's movement rules.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${k4pBtn("resume", "Resume", "", "primary")} ${k4pBtn("discard", "Discard")}</div>` : ""}
     <p class="sk-warnline"><b>Not a full game yet.</b> ${esc(K4P_NOTE)}</p>
     ${pcVs(pcArmy(0, "Your army", `<select id="k4pP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, "AI opponent's army", `<select id="k4pO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}

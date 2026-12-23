@@ -147,7 +147,7 @@ function vgTile(f) {
   return `<button class="dz-card dz-fac kc-tile" style="--c:${f.color}" data-vgfac="${esc(f.id)}">${p ? `<img class="kh-fimg" src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="kh-fimg none">No picture yet</span>`}<b>${esc(f.n)}</b><span>${vgUnitsOf(f.id).length} models</span></button>`;
 }
 function vgHome() {
-  return `<img class="vg-banner" src="images/vanguard/rules/battle.webp" alt="Warbands meet in a village street" onerror="this.remove()"><h2>Kings of War: Vanguard</h2>
+  return `<img class="vg-banner" src="images/vanguard/rules/battle.webp" alt="Warbands meet in a village street" onerror="this.remove()"><h2>${verName("vg")}</h2>
     <p>Skirmish battles in Pannithor. Each player leads a Warband of about ten models, usually 200 points, on a 3 x 3 foot table.</p>
     <p class="k4-soon"><b>More is coming.</b> The equipment list, campaigns, ten more scenarios and the advanced spells are only in the full rulebook. They go in when it is uploaded.</p>
     <div class="dz-actions"><button class="dz-btn primary" data-vgnewdlg>New Warband</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button> <button class="dz-btn" data-openrules="tokens">🪙 Tokens</button> <a class="dz-btn" href="pannithor.html#kings-of-war-vanguard">📚 Pannithor wiki</a></div>
@@ -259,7 +259,7 @@ function vgPrintHtml(l) {
     const g = ms.filter(x => vgMain(VG_BY[x.m.u]) === c);
     return g.length ? `<h2>${esc(c)}</h2>${g.map(({m, n}) => { const u = VG_BY[m.u]; return `<div class="pu"><div class="t"><b>${n > 1 ? n + " x " : ""}${esc(vgModelName(m))}</b><span>${esc(u.c.concat(u.r).join(", "))} · Base ${esc(u.b)}${u.pd ? ` · Power Dice: ${esc(vgPdText(u.pd))}` : ""}</span><em>${vgModelPts(m)} pts</em></div><table><tr>${VG_STATS.concat("Ranged", "Melee").map(s => `<th>${s}</th>`).join("")}</tr><tr>${u.s.concat(u.ra ? `${u.ra}D8` : "-", u.me ? `${u.me}D8` : "-").map(s => `<td>${esc(s)}</td>`).join("")}</tr></table>${u.k.length || vgGift(m) ? line("Special rules", u.k.concat(vgGift(m) ? [vgGift(m).k] : []).join(", ")) : ""}${vgWeapons(u).map(w => line(w.n, w.t)).join("")}${vgSpells(u).map(s => line(`${s.n} (${s.l})`, s.t)).join("")}${vgAbs(u, m).map(a => line(vgAbName(a), vgAbText(a))).join("")}</div>`; }).join("")}` : "";
   }).join("") + `<h2>${esc(f.n)} rules</h2><div class="pu">${f.a.map(([n, t]) => line(n, t)).join("")}</div>` + (keys.length ? `<h2>Special rules</h2><div class="pu">${keys.map(k => line(k, vgRuleText(k))).join("")}</div>` : "");
-  return khPrintShell(l.name, `${f.n} · Kings of War: Vanguard`, `${vgPts(l)} / ${vgLimitOf(l)} pts · ${l.units.length} models · Power Dice: ${p.R} red, ${p.W} white, ${p.B} blue`, body, "* named character · Kings of War: Vanguard Warband Builder");
+  return khPrintShell(l.name, `${f.n} · ${verName("vg")}`, `${vgPts(l)} / ${vgLimitOf(l)} pts · ${l.units.length} models · Power Dice: ${p.R} red, ${p.W} white, ${p.B} blue`, body, "* named character · Kings of War: Vanguard Warband Builder");
 }
 function vgHeaderPrint() {
   const l = vgCurList();

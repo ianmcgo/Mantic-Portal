@@ -3948,7 +3948,7 @@ function skFlagHtml(l, who) {
 
 function skSetupHtml() {
   const ls = skLists();
-  if (!ls.length) return pcEmpty("Epic Warpath", "Build and save an Epic Warpath list first. Then come back here to pick it and an opponent list.", `<button class="tbtn" data-sk="mload">📂 Load a saved match</button><button class="tbtn" data-sk="close">Back to the builder</button>`);
+  if (!ls.length) return pcEmpty(verName("ew"), "Build and save an Epic Warpath list first. Then come back here to pick it and an opponent list.", `<button class="tbtn" data-sk="mload">📂 Load a saved match</button><button class="tbtn" data-sk="close">Back to the builder</button>`);
   if (!ls.some(l => l.id === SK.setup.p)) SK.setup.p = (typeof cur !== "undefined" && cur && ls.some(l => l.id === cur.id)) ? cur.id : ls[0].id;
   if (!ls.some(l => l.id === SK.setup.o)) SK.setup.o = (ls.find(l => l.id !== SK.setup.p) || ls[0]).id;
   const opt = id => ls.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(FAC[l.faction].n)} · ${skListPts(l)} pts</option>`).join("");
@@ -3956,7 +3956,7 @@ function skSetupHtml() {
   const sv = SK.saved;
   const ents = l => l.companies.flatMap(c => c.units), pics = l => ents(l).map(e => skImg({fid: l.faction, p: {n: (UNIT[l.faction + ":" + e.key] || {n: ""}).n}})), inf = l => `${esc(FAC[l.faction].n)} · ${ents(l).length} units · ${skListPts(l)} pts`;
   return `<div class="sk-setup">
-    ${pcHero("Epic Warpath", "Play against the AI", "Pick two lists and fight a full game on a 6' by 4' table, by the rulebook, against an AI that plays its own side.")}
+    ${pcHero(verName("ew"), "Play against the AI", "Pick two lists and fight a full game on a 6' by 4' table, by the rulebook, against an AI that plays its own side.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: Round ${sv.round || 0}, ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-sk="resume">Resume</button> <button class="tbtn" data-sk="discard">Discard</button></div>` : ""}
     ${pcVs(pcArmy(0, "Your list", `<select id="skP">${opt(SK.setup.p)}</select>`, inf(pl), pics(pl)), pcArmy(1, "AI opponent's list", `<select id="skO">${opt(SK.setup.o)}</select>`, inf(ol), pics(ol)))}
     <div class="sk-pick"><label>Large buildings<select data-skscn="sec"><option value="0" ${String(SK.setup.sec) === "1" ? "" : "selected"}>One building each</option><option value="1" ${String(SK.setup.sec) === "1" ? "selected" : ""}>Split into sections (optional rule)</option></select></label>${[["dz", "Deployment"], ["ob", "Objectives"], ["sc", "Scoring"], ["rs", "Reserves"]].map(([k, lab]) => `<label>${lab}<select data-skscn="${k}"><option value="r" ${SK.setup[k] == null || SK.setup[k] === "r" ? "selected" : ""}>Roll a D8</option>${SK_SCN[k].map((t, i) => `<option value="${i + 1}" ${String(SK.setup[k]) === String(i + 1) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`).join("")}<label>AI difficulty<select id="skL">${Object.entries(SK_DIF).map(([k, d]) => `<option value="${k}" ${skDifKey() === k ? "selected" : ""}>${d[0]}: ${d[2]}</option>`).join("")}</select></label></div>

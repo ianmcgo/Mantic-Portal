@@ -118,7 +118,7 @@ function k4ListCards(fid) {
 }
 const k4Soon = `<p class="k4-soon"><b>Units are coming.</b> The mini rulebook has no army lists. The units go in when the full rules and unit stats are available.</p>`;
 function k4Home() {
-  return `<h2>Kings of War army builder</h2>
+  return `<h2>${verName("k4")} army builder</h2>
     <img class="kh-banner k4-banner" src="images/kow4/cover-battle.webp" alt="Two armies fighting on a beach" onerror="this.remove()">
     <p class="dz-note">4th edition, from the starter rules and FAQ v1.2.</p>
     ${k4Soon}
@@ -272,7 +272,7 @@ function k4PrintHtml(l) {
     const us = l.units.map(u => k4Profile(l, u)).filter(p => p && p.cat === g);
     return us.length ? `<h2>${name}</h2>${us.map(p => `<div class="pu"><div class="t"><b>${esc(p.b.name)}</b><span>${esc([k4SizeName(p.r), p.type].filter(Boolean).join(" · "))}</span><em>${p.pts} pts</em></div><table><tr>${K4_STATS.map(s => `<th>${s[1]}</th>`).join("")}</tr><tr>${K4_STATS.map(([k]) => `<td>${esc(p.r[k])}</td>`).join("")}</tr></table>${p.sp.length ? `<div class="kw">${esc(p.sp.join(", "))}</div>` : ""}${k4Extras(p).length ? `<div class="ex">${esc(k4Extras(p).join("; "))}</div>` : ""}</div>`).join("")}` : "";
   }).join("");
-  return khPrintShell(l.name, `${k4Army(l.faction).name} · Kings of War`, `${k4Pts(l)} / ${k4LimitOf(l)} pts · ${l.units.length} units`, body, "Kings of War Army Builder");
+  return khPrintShell(l.name, `${k4Army(l.faction).name} · ${verName("k4")}`, `${k4Pts(l)} / ${k4LimitOf(l)} pts · ${l.units.length} units`, body, "Kings of War Army Builder");
 }
 function k4HeaderPrint() {
   const l = k4CurList();

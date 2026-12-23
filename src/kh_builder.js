@@ -219,7 +219,7 @@ function khListCards(fid) {
 const khFacPic = id => { const n = id === "master" ? "legion" : (KH.pics[id] || {})["*"]; return n ? `images/kowh/${n}.webp` : ""; };
 const khFacImg = f => khFacPic(f.id) ? `<img class="kh-fimg" src="${khFacPic(f.id)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="kh-fimg none">No picture in the book</span>`;
 function khHome() {
-  return `<h2>Kings of War: Historical army builder</h2>
+  return `<h2>${verName("kh")} army builder</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-khnew>New army</button> <button class="dz-btn" data-openrules="picking a force">📖 Picking a Force</button></div>
     <p class="dz-note">Choose one of the 30 Themes, or build from the Master list.</p>
     <h3 class="dz-h3">Armies</h3>
@@ -392,7 +392,7 @@ function khPrintHtml(l) {
     const us = l.units.map(u => [u, khProfile(l, u)]).filter(([, p]) => p && khGroupOf(p.b) === g);
     return us.length ? `<h2>${name}</h2>${us.map(([u, p]) => `<div class="pu"><div class="t"><b>${esc(p.b.name)}${p.b.irr ? "*" : ""}</b><span>${esc([khSizeName(p.b, p.r), p.type].filter(Boolean).join(" · "))}</span><em>${p.pts} pts</em></div><table><tr>${KH_STATS.map(s => `<th>${s[1]}</th>`).join("")}</tr><tr>${KH_STATS.map(([k]) => `<td>${esc(p.r[k])}</td>`).join("")}</tr></table><div class="kw">${esc(p.sp.join(", "))}</div>${khExtras(p).concat(u.a || []).length ? `<div class="ex">Options: ${esc(khExtras(p).concat(u.a || []).join(", "))}</div>` : ""}${p.vet ? `<div class="ex"><b>${esc(p.vet.n)}</b>: ${esc(p.vet.t)}</div>` : ""}</div>`).join("")}` : "";
   }).join("");
-  return khPrintShell(l.name, `${khFacName(l.faction)} · Kings of War: Historical`, `${khPts(l)} / ${khLimitOf(l)} pts · ${l.units.length} units`, body, "* irregular unit · Kings of War: Historical Army Builder");
+  return khPrintShell(l.name, `${khFacName(l.faction)} · ${verName("kh")}`, `${khPts(l)} / ${khLimitOf(l)} pts · ${l.units.length} units`, body, "* irregular unit · Kings of War: Historical Army Builder");
 }
 function khPrintShell(name, fac, sum, body, foot) {
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(name)}</title><style>

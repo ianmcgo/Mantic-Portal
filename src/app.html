@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Epic Warpath Army Builder</title>
+<title>Epic Warpath v1.1 Army Builder</title>
 <meta name="description" content="A fast, offline-friendly army list builder for Epic Warpath with company slot tracking, validation, printing and sharing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,7 @@ a{color:var(--fac)}
 header.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#0b0e12;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .brand{font-family:var(--head);font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .brand span{color:var(--fac)}
+.brand .gver{font-size:.8em;letter-spacing:.02em;text-transform:none;color:var(--muted)}
 .listname{flex:1 1 200px;min-width:140px;background:transparent;border:1px solid transparent;border-radius:6px;padding:6px 8px;font-family:var(--head);font-size:20px;font-weight:600}
 .listname:hover{border-color:var(--line)}
 .listname:focus{outline:none;border-color:var(--fac);background:var(--panel)}
@@ -54,7 +55,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:1
 @media (min-width:1360px){main{grid-template-columns:minmax(0,1.2fr) minmax(340px,1fr) minmax(300px,.85fr)}}
 .col{min-width:0}
 .tabs{display:none}
-.gamesel{padding:6px 8px;background:var(--panel2);font-weight:600}
+.gamesel{max-width:250px;padding:6px 8px;background:var(--panel2);font-weight:600}
 .soon{max-width:560px;margin:48px auto;padding:0 16px;text-align:center;color:var(--muted)}
 .armapfig{margin:8px 0;max-width:340px}.armap{width:100%;height:auto;display:block;border-radius:4px}.armapkey{width:200px;color:var(--text)}.tblwrap{overflow-x:auto}.armtbl td,.armtbl th{text-align:center;padding:3px 5px}.armtbl td:first-child,.armtbl th:first-child{text-align:left;white-space:nowrap}
 .soon h2{font-family:var(--head);color:var(--text);letter-spacing:.04em;text-transform:uppercase}
@@ -584,7 +585,8 @@ footer a{color:var(--muted)}
   .toast{bottom:74px}
   .tabs small{display:block;font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:0;color:var(--muted)}
   header.top{padding:8px 12px}
-  .brand{font-size:16px}
+  .brand{font-size:16px;white-space:normal}
+  .gamesel{max-width:200px}
   .stats{grid-template-columns:repeat(4,1fr)}
   .stats div:nth-child(4){border-right:0}
   .stats div:nth-child(-n+4){border-bottom:1px solid var(--line)}
@@ -774,23 +776,26 @@ function store(get, key, val) {
 }
 
 const GAMES = {
-  ew: {name: "Epic Warpath", ready: true, rules: true, source: "Data from the Epic Warpath Rulebook (1st Edition)."},
-  ff: {name: "Firefight", ready: false, rules: true, ff: true},
-  dz: {name: "Deadzone", ready: false, rules: true, teams: true},
-  ar: {name: "Armada", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
-  hf: {name: "Halo: Flashpoint", owner: "Mantic Games and Microsoft", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
-  k4: {name: "Kings of War", ready: false, rules: true, k4: true, wiki: ["pannithor.html", "Pannithor"]},
-  kc: {name: "Kings of War: Champions", ready: false, rules: true, kc: true, dice: false, wiki: ["pannithor.html", "Pannithor"], kind: "Company Builder"},
-  vg: {name: "Kings of War: Vanguard", ready: false, rules: true, vg: true, wiki: ["pannithor.html", "Pannithor"], kind: "Warband Builder"},
-  kh: {name: "Kings of War: Historical", ready: false, rules: true, wiki: false, kh: true}
+  ew: {name: "Epic Warpath", ver: "v1.1", verNote: "1.1 (1st edition rulebook), with the keyword changes of FAQ and Errata v1.2.", ready: true, rules: true, source: "Data from the Epic Warpath Rulebook (1st Edition)."},
+  ff: {name: "Firefight", ver: "v2.0", verNote: "2nd edition. Only the Missions pages of the rulebook (pp. 48-52) are in the app so far. The classic missions chapter comes from the older 1st edition book.", ready: false, rules: true, ff: true},
+  dz: {name: "Deadzone", ver: "v2.0", verNote: "2nd edition (2016) is the edition to go by until the 3rd edition rulebook is uploaded. The army builder and the chapters with pages 13 to 87 are already 3rd edition text, and FAQ and Errata v1.2 was written for the 3rd edition.", ready: false, rules: true, teams: true},
+  ar: {name: "Armada", ver: "v1.0", verNote: "1st edition rulebook, with Errata and FAQ v1.1 (June 2023) and the Seas Aflame supplement.", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
+  hf: {name: "Halo: Flashpoint", ver: "v1.0", verNote: "1st edition rulebook (2024). Mantic's 1.5 update (September 2026) is not included.", owner: "Mantic Games and Microsoft", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
+  k4: {name: "Kings of War", ver: "v4.0", verNote: "4th edition mini rulebook, with FAQ and Errata v1.2 (December 2026).", ready: false, rules: true, k4: true, wiki: ["pannithor.html", "Pannithor"]},
+  kc: {name: "Kings of War: Champions", ver: "", verNote: "unknown. The Champions rulebook is not in the app yet. The unit cards are v1.1.", ready: false, rules: true, kc: true, dice: false, wiki: ["pannithor.html", "Pannithor"], kind: "Company Builder"},
+  vg: {name: "Kings of War: Vanguard", ver: "v1.5", verNote: "Free Rules 1.5, with FAQ v1.3. The full rulebook is not in the app yet.", ready: false, rules: true, vg: true, wiki: ["pannithor.html", "Pannithor"], kind: "Warband Builder"},
+  kh: {name: "Kings of War: Historical", ver: "v2.0", verNote: "2016 book, made for the 2nd edition of Kings of War.", ready: false, rules: true, wiki: false, kh: true}
 };
 if (location.hash === "#vanguard") { store(false, "ewp.game", "vg"); history.replaceState(null, "", location.pathname + location.search); }
+const verTag = id => GAMES[id].ver || "(version unknown)";
+const verName = id => `${GAMES[id].name} ${verTag(id)}`;
+[...$("#gameSel").options].forEach(o => { o.textContent = verName(o.value); });
 let game = GAMES[store(true, "ewp.game")] ? store(true, "ewp.game") : "ew";
 
 function renderGame() {
   const g = GAMES[game];
-  $("#brand").innerHTML = `${esc(g.name)} <span>${esc(g.kind || "Army Builder")}</span><small class="ver">${esc(APP_VERSION)}</small>`;
-  document.title = `${g.name} ${g.kind || "Army Builder"}`;
+  $("#brand").innerHTML = `${esc(g.name)} <b class="gver" title="${esc(g.verNote)}">${esc(verTag(game))}</b> <span>${esc(g.kind || "Army Builder")}</span><small class="ver">${esc(APP_VERSION)}</small>`;
+  document.title = `${verName(game)} ${g.kind || "Army Builder"}`;
   const wl = g.wiki || ["wiki.html", "Warpath Wiki"];
   $("#wikiLink").href = wl[0];
   $("#wikiLink").textContent = "📚 " + wl[1];
@@ -812,8 +817,8 @@ function renderSoon() {
   const g = GAMES[game];
   $("#bar").innerHTML = "";
   $("#colList").innerHTML = g.fleet
-    ? `<div class="soon"><h2>${esc(g.name)} fleet builder</h2><p>The ship and fleet lists are not in the app yet. The rules, scenarios and the 18 Map Pack layouts are in 📖 Rules, and the setting is in the Pannithor wiki.</p><p><button class="tbtn" data-openrules="map pack">Open the Map Pack</button> <a class="tbtn" href="pannithor.html">📚 Pannithor wiki</a></p></div>`
-    : `<div class="soon"><h2>${esc(g.name)} army builder</h2><p>Unit data and rules for ${esc(g.name)} are not in the app yet.</p><p>Choose Epic Warpath above to build a list.</p></div>`;
+    ? `<div class="soon"><h2>${esc(verName(game))} fleet builder</h2><p>The ship and fleet lists are not in the app yet. The rules, scenarios and the 18 Map Pack layouts are in 📖 Rules, and the setting is in the Pannithor wiki.</p><p><button class="tbtn" data-openrules="map pack">Open the Map Pack</button> <a class="tbtn" href="pannithor.html">📚 Pannithor wiki</a></p></div>`
+    : `<div class="soon"><h2>${esc(verName(game))} army builder</h2><p>Unit data and rules for ${esc(g.name)} are not in the app yet.</p><p>Choose Epic Warpath above to build a list.</p></div>`;
   $("#colAdd").innerHTML = "";
   $("#colInfo").innerHTML = "";
   document.querySelectorAll(".col[data-tab]").forEach(c => c.classList.toggle("on", c.dataset.tab === tab));
@@ -892,7 +897,7 @@ function dzListCards(fid) {
 }
 
 function dzHome() {
-  return `<h2>Deadzone army builder</h2>
+  return `<h2>${verName("dz")} army builder</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-newlist>New list</button></div>
     <p class="dz-note">Choose a faction to build a list, or open a pre-constructed team.</p>
     <h3 class="dz-h3">Factions</h3>
@@ -1013,7 +1018,7 @@ function dzPrint(l) {
   .foot{text-align:center;color:#888;font-size:8px;margin-top:8px}
   .list-issues{border:1px solid #b3261e;color:#b3261e;border-radius:5px;padding:4px 8px;margin:6px auto;max-width:520px;font-size:9px}
   </style></head><body>
-  <div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(dzFacName(l.faction || null))} · Deadzone</div>
+  <div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(dzFacName(l.faction || null))} · ${verName("dz")}</div>
     <div class="strip"><div><small>Points</small><b>${pts} / ${lim}</b></div><div><small>Victory Points</small><b>${vp}</b></div><div><small>Units</small><b>${l.units.length}</b></div></div>
     ${probs.length ? `<div class="warn">List invalid: ${probs.map(esc).join(" · ")}</div>` : ""}</div>
   <h2>Army List</h2>
@@ -1329,7 +1334,7 @@ function ffListCards(fid) {
 }
 
 function ffHome() {
-  return `<h2>Firefight army builder</h2>
+  return `<h2>${verName("ff")} army builder</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-ffnew>New list</button></div>
     <p class="dz-note">Choose a faction to build a Strike Force.</p>
     <h3 class="dz-h3">Factions</h3>
@@ -1509,7 +1514,7 @@ function ffPrint(l) {
   .kw{text-align:center;font-style:italic;padding:2px 6px;font-size:9px}
   .foot{text-align:center;color:#888;font-size:8px;margin-top:12px}
   </style></head><body>
-  <div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(ffFacName(l.faction || null))} · Firefight</div>
+  <div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(ffFacName(l.faction || null))} · ${verName("ff")}</div>
     <div class="strip"><div><small>Points</small><b>${ffPts(l)} / ${ffLimitOf(l)}</b></div><div><small>Units</small><b>${l.units.length}</b></div><div><small>Unit Strength</small><b>${ffUS(l)}</b></div></div></div>
   ${rows}
   <div class="foot">Firefight Army Builder · Created by Ian McGonigal · Rules © Mantic Games</div>
@@ -1623,7 +1628,7 @@ function hfListCards(fid) {
 }
 const hfFacSub = f => `${f.det ? "Detachment · " : ""}${hfCat(f.id).length} units`;
 function hfHome() {
-  return `<h2>Halo: Flashpoint Fireteam builder</h2>
+  return `<h2>${verName("hf")} Fireteam builder</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-hfnew>New Fireteam</button> <button class="dz-btn" data-openrules="advanced rules">📖 Fireteam rules</button> <button class="dz-btn" data-openrules="tournament play">🏆 Tournament Play</button> <button class="dz-btn" data-hfmap>🗺 Map Generator</button></div>
     <p class="dz-note">Built with the 2024 rulebook's Fireteam rules: 4 models from one faction, and a Legend takes the place of 2 models (one of each Legend per Fireteam). The unit list and pictures come from Mantic's Halo Index, so it includes units released after the 2024 rulebook.</p>
     <h3 class="dz-h3">Factions</h3>
@@ -1763,7 +1768,7 @@ function hfPrint(l) {
   td:last-child,th:last-child{text-align:center;width:60px}
   .foot{text-align:center;color:#888;font-size:9px;margin-top:14px}
   </style></head><body>
-  <h1>${esc(l.name)}</h1><div class="fac">${esc(hfFacName(l.faction || null))} · Halo: Flashpoint · ${hfCount(l)} / ${hfSizeOf(l)} models</div>
+  <h1>${esc(l.name)}</h1><div class="fac">${esc(hfFacName(l.faction || null))} · ${verName("hf")} · ${hfCount(l)} / ${hfSizeOf(l)} models</div>
   <table><tr><th>Unit</th><th>Weapon</th><th>Models</th></tr>${rows}</table>
   <div class="foot">Halo: Flashpoint Fireteam Builder · 2024 Fireteam rules · Created by Ian McGonigal · Halo: Flashpoint © Mantic Games and Microsoft</div>
   </body></html>`);
@@ -1930,7 +1935,7 @@ function arListCards(fid) {
 }
 
 function arHome() {
-  return `<h2>Armada fleet builder</h2>
+  return `<h2>${verName("ar")} fleet builder</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-arnew>New fleet</button> <button class="dz-btn" data-openrules="building a fleet">📖 Fleet rules</button> <button class="dz-btn" data-openrules="tournament play">🏆 Tournament Play</button> <a class="dz-btn" href="pannithor.html">📚 Pannithor wiki</a></div>
     <p class="dz-note">Choose a faction to build a fleet. Factions marked "No ships yet" are waiting on ship data.</p>
     <h3 class="dz-h3">Factions</h3>
@@ -2170,7 +2175,7 @@ function arPrint(l) {
   .kw{text-align:center;font-style:italic;padding:2px 6px;font-size:9px}
   .foot{text-align:center;color:#888;font-size:8px;margin-top:12px}
   </style></head><body>
-  <div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(arFacName(l.faction || null))} · Armada</div>
+  <div class="head"><h1>${esc(l.name)}</h1><div class="fac">${esc(arFacName(l.faction || null))} · ${verName("ar")}</div>
     <div class="strip"><div><small>Points</small><b>${arPts(l)} / ${arLimitOf(l)}</b></div><div><small>Units</small><b>${l.units.length}</b></div><div><small>Main Battle Ships</small><b>${arOfType(l, "Main Battle Ship")}</b></div></div></div>
   ${rows}
   <div class="foot">Weapon dice: H Heavy, L Light, C Close, IDW Indirect · Armada Fleet Builder · Created by Ian McGonigal · Rules © Mantic Games</div>
@@ -3254,7 +3259,7 @@ function rosterHtml(opts) {
   const pool = {Black: 3 + t.dice.Black, Orange: t.dice.Orange, Green: t.dice.Green};
   const iss = issues();
   const entries = co => co.units.map(e => ({e, u: unitOf(e)})).filter(x => x.u).sort((a, b) => sortKey(a.u) - sortKey(b.u));
-  let h = `<div class="pr"><!--S:head--><div class="pr-head"><h1>${esc(cur.name)}</h1><div class="fac">${esc(f.n)}</div>
+  let h = `<div class="pr"><!--S:head--><div class="pr-head"><h1>${esc(cur.name)}</h1><div class="fac">${esc(f.n)} · ${verName("ew")}</div>
     <div class="pr-strip">
       <div><small>Points</small><b>${totalPts()} / ${cur.limit}</b></div>
       <div><small>Units</small><b>${t.units}</b></div>
@@ -4697,7 +4702,7 @@ function renderReader() {
   } else if (rd.ch === -2) {
     main = `<div class="rchead"><small>Reference</small><h2>Rules Reference</h2></div><div class="qr-view">${quickRefHtml()}</div><div class="rpager"><span></span><button class="tbtn" data-qrprint>🖨 Print this sheet</button></div>`;
   } else if (rd.ch < 0 || rd.ch >= RCH.length) {
-    main = `<h2>${esc(RULES.v || "Rules")}</h2><p class="hint">${RS.intro} Tap a chapter or search above.</p><div class="rtoc">` +
+    main = `<h2>${esc(verName(game))} rules</h2><p class="hint rd-ver"><b>Rules version:</b> ${esc(GAMES[game].verNote)}</p><p class="hint">${RS.intro} Tap a chapter or search above.</p><div class="rtoc">` +
       RCH.map((c, i) => `<button class="rtc" data-rch="${i}"><span>${i + 1}</span><b>${esc(c.t)}</b><small>${(k => k + " section" + (k === 1 ? "" : "s"))(c.s.filter(s => s.t && s.l === 1).length || c.s.length)}</small></button>`).join("") +
       (RS.ext ? `<a class="rtc ext" href="${RULES_URL}" target="_blank" rel="noopener"><span>${n + 1}</span><b>Rulebook PDF ↗</b><small>Full Epic Warpath rulebook (Mantic)</small></a>` +
       `<a class="rtc ext" href="${ERRATA_URL}" target="_blank" rel="noopener"><span>${n + 2}</span><b>FAQ &amp; Errata PDF ↗</b><small>v1.2 – free download from Mantic's store</small></a>` : "") +
