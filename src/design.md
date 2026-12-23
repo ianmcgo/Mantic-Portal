@@ -347,7 +347,7 @@
 - Guesses: Avery Johnson and Sangheili General have no lore in the sources, so their pages are short. Rulebook references link to the Spartan Edition starter set store page (the 2024 book is not sold on its own). Phoenix units are Fireteam Phoenix, the resin show-season set.
 
 ## Play against the AI (v1.47, phase 1 of 3)
-- Files: `src/skirmish.js` and `src/skirmish.css`, injected by `build.py` at `__SKIRMISH_JS__` (just before `load()` in app.html) and `__SKIRMISH_CSS__`. Opened by the header button `#btnSkirm` (⚔ Play AI), shown only when the game is Epic Warpath; on phones it is ordered after Print.
+- Files: `src/skirmish.js` and `src/skirmish.css`, injected by `build.py` at `__SKIRMISH_JS__` (just before `load()` in app.html) and `__SKIRMISH_CSS__`. Opened by the header button `#btnSkirm` (⚔ Play AI), shown only for games listed in renderGame (`["ew", "ar", "kh", "hf"]`); a new Play AI mode must be added there as well as in the button's onclick (Halo was missing from v1.143 to v1.153, so its mode had no way in). Test new modes by pressing the button, not by calling the open function; on phones it is ordered after Print.
 - Everything is prefixed `sk`. State is `SK.g` (saved to localStorage `ewp_skirmish_v1` after every step, resumable from the setup screen). `SK.cache` holds parsed unit data by unit id (`skQ`), rebuilt on load.
 - Setup picks two saved Epic Warpath lists (same list allowed). Command Transports ticked on an HQ become their own unit. Labels are initials (e.g. HWO), numbered when repeated.
 - Scenario is fixed: 72x48 table, deployment 9" deep on the long edges (Deployment 1-2), three Static Objectives on the centre line 12" apart, Scoring 1-2 (3 VP Rounds 1-3, 5 VP from Round 4), 5 rounds plus 5+ for Round 6. Terrain is random but point-mirrored: woods, ruins, craters and solid buildings (H6, impassable).
@@ -1087,6 +1087,27 @@ Ian (23 Dec 2026): the on-map popup hid units on a phone unless he zoomed, and h
 - The Whole table/sea/arena button (.sk-vreset) is in the bottom bar on every screen size. The ApplyView functions must set its hidden state before drawing the popup, because it takes room in the bar.
 - The Measure bar uses the strip too (.pc-mbar.side).
 - New unit or target shapes on a map must match PC_SOLID or PC_SOFT, or popups will cover them.
+
+## Play AI model pictures (v1.156)
+
+Ian asked (23 Dec 2026) for model pictures at the sides in every Play AI mode, as Epic Warpath has. UI only.
+
+- Shared helpers in play_core.js: pcPic(src, side, cls) is the round picture, pcBig is the large one for the chosen unit (nothing when there is no picture), pcSides(rq, find) turns the queued rolls into the left and right cards that showPics draws. In lists a unit without a picture keeps an empty circle so the names stay in line; beside the dice it keeps its name card only.
+- Each queued roll may carry pr: [left id, right id]. Attacker left, target right, for every roll of the same attack, also when the target rolls. A roll that names one unit takes over the previous pair when that unit was in it (critical hits, fires and nerve tests after a shot). Rolls about no unit (wind, roll-offs, Command Dice) have no pr.
+- pr is passed by: apSkill (last argument) and the AP.rq.push calls, kpQ (fourth argument) and kpRollHits, fpQ (o.pr) and fpTest (last argument). New rolls should pass it too.
+- Pictures: Armada uses b.cut (transparent cutout) or b.img through apImg, class pc-c (whole ship on a sea-blue circle). Historical uses u.img. Halo uses the picture of the chosen loadout, class pc-t (kept at the head end). pc-f switches off the zoom Epic Warpath uses for its store photos.
+- Armada's turn panel now lists both fleets with damage (apRosterHtml, data-apsel picks a ship as a tap on the map does), above the scenario text. Before it only listed ship initials.
+- Guess: "on the sides" means both the left panel and the two cards beside the dice.
+
+## Epic Warpath dice roller (v1.157)
+- Files: src/ew_dice.js, src/ew_dice.css (placeholders __EW_DICE_JS__, __EW_DICE_CSS__), reusing the Armada roller styles and helpers (arSg, arPl, AR_ICO). Runs only for game "ew"; `d8`, `cmd` and `scn` views still come from renderDice in app.html. State `ewd`, saved in `ewp_ew_dice_v1`; the log is the shared `ewp_dice_log_v1`, 3D kind "ew".
+- Shoot / Assault: `ewd.fl` is one attack. ewdNext gives the next step (hit, bld, dmg, save, done), ewdStage rolls it, ewdShow logs and shows it. Fight On! once per hit roll and once per damage roll. "Roll every step" runs them all. The 3D view has a next-step button (spec.extra); spec.again false hides Roll Again on later steps.
+- ewdCalc = to-hit number and modifiers, ewdDmg = damage number, ewdSaveVal = Save. ewdProf / ewdWeps read stats and keywords from the unit data through skWeapons and skAuraParse. ewdLoad fills the panel from a picked unit; every number can then be changed by hand.
+- Order and army rule tick boxes (EWD_ORD_SH, EWD_ORD_AS) are filtered by the picked faction, last field 1 = the target's faction. All show when no unit is picked.
+- More than 80 dice skip the 3D view.
+- FAQ & Errata v1.2 wins over the rulebook.
+- Rule readings: Indirect fire keeps the -1 for a target inside a building (rulebook; Play AI ignores it). AP lowered to 0 by Shock-Resistant Armour counts as no AP for Heavy Armour, and passengers of a destroyed transport still get Saves (both guesses, same as Play AI).
+- Test: 445 weapon profiles loaded without bad numbers; 20,000 simulated attacks per case match worked odds (8 dice 5+/4+ = 2.5 damage, exploding 8s 8/7, natural 8 = 1/8).
 
 ## Halo: Flashpoint tournament play and map guide (v1.158, phase 1 of 2)
 

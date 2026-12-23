@@ -26,7 +26,8 @@ const KP_UPDATES = [
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["v1.150", "New battlefield: painted grass, hills, woods, wheat fields, tiled houses, walls and hedges. Units show their soldiers from above, with spears, pikes, bows, horses and chariots. Each unit has an upright name with its damage beside it, and the turn's phases show along the bottom."],
   ["v1.153", "Measure button in the top bar: tap a unit or any spot, then a second one, to see the distance in inches. Units are measured from their closest edges, and the distance from the first unit's leader point (used for shooting) is shown too"],
-  ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole table button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."]
+  ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole table button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
+  ["v1.156", "Unit pictures at the sides, as in Epic Warpath: in the list of units to place, in both army lists, and left and right of the dice with the attacker on the left and its target on the right"]
 ];
 const KP_PLANNED = [];
 const KP = {rq: [], notes: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, place: null};
@@ -179,12 +180,13 @@ function kpNote(t, side, icon) { if (KP.fast) return; KP.notes.push({t, s: side,
 function kpSave() { if (KP.nosave) return; try { localStorage.setItem(KP_LS, JSON.stringify(KP.g)); } catch (e) {} }
 function kpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(KP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
-function kpQ(lab, dice, res) { if (!KP.fast) KP.rq.push({lab, dice, res}); }
+function kpQ(lab, dice, res, pr) { if (!KP.fast) KP.rq.push({lab, dice, res, pr}); }
 function kpShow(cb, title, sub) {
   const rq = KP.rq.slice(); KP.rq = [];
   if (!rq.length || KP.fast || !KP.show || rq.some(r => r.dice.length > KHD_MAX3D)) { cb(); return; }
   kpSave(); kpRender();
-  if (!pcDice(() => rq.map(r => ({label: r.lab, dice: r.dice, res: r.res})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "kh")) cb();
+  const pics = pcSides(rq, kpUnit);
+  if (!pcDice(() => rq.map((r, i) => ({label: r.lab, dice: r.dice, res: r.res, pics: pics[i]})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "kh")) cb();
 }
 function kpRollOff(what) {
   const w = [];
@@ -868,7 +870,7 @@ function kpCardHtml(u) {
   if (u.dis || u.wav) c.push(["Disordered: no shooting", 1]);
   if (u.ord) c.push([KP_ORD[u.ord] || u.ord]);
   if (u.loot && u.loot.length) c.push([`💰 Loot ${u.loot.length}`]);
-  return `<div class="sk-lsu">${u.img ? `<span class="sk-pic big s${u.side}"><img src="${esc(u.img)}" alt="" onerror="this.remove()"></span>` : ""}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${u.side ? "AI" : "Yours"} · ${u.sz ? esc(u.sz) + " · " : ""}${esc(u.type)} · ${u.pts} pts</small></div></div>
+  return `<div class="sk-lsu">${pcBig(u.img, u.side)}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${u.side ? "AI" : "Yours"} · ${u.sz ? esc(u.sz) + " · " : ""}${esc(u.type)} · ${u.pts} pts</small></div></div>
     <div class="sk-stats sm">${[["Sp", u.sp || "-"], ["Me", u.me ? u.me + "+" : "-"], ["Ra", u.guns.length ? u.guns[0].ra + "+" : "-"], ["De", u.de + "+"], ["Att", u.ad6 ? `D6+${u.att}` : u.att], ["Ne", u.ne]].map(([n, v]) => `<div>${n}<b>${esc(v)}</b></div>`).join("")}</div>
     <div class="sk-conds"><span class="sk-cond${u.dmg ? " bad" : ""}">Damage ${u.dmg}</span><span class="sk-cond">Height ${u.ht}</span>${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
     ${u.R.length ? `<p class="kp-sp"><b>Special:</b> ${esc(u.R.join(", "))}</p>` : ""}${u.vet ? `<p class="kp-sp"><b>Veteran:</b> ${esc(u.vet)}</p>` : ""}
@@ -881,14 +883,14 @@ function kpLeftHtml() {
   let mid;
   if (["roll", "zone", "obj", "deploy"].includes(g.phase)) {
     const L = kpToDeploy(0);
-    mid = `<div class="sk-lh">Still to place <small>${L.length}</small></div>${L.length ? `<div class="sk-lact">${L.map(x => `<button class="sk-lu ${KP.place && KP.place.id === x.id ? "on" : ""}" data-kpdep="${x.id}" ${g.phase === "deploy" && g.depSide === 0 ? "" : "disabled"}><span><b>${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.sz ? esc(x.sz) + " · " : ""}${esc(x.type)}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">All your units are placed.</p>`}`;
+    mid = `<div class="sk-lh">Still to place <small>${L.length}</small></div>${L.length ? `<div class="sk-lact">${L.map(x => `<button class="sk-lu ${KP.place && KP.place.id === x.id ? "on" : ""}" data-kpdep="${x.id}" ${g.phase === "deploy" && g.depSide === 0 ? "" : "disabled"}>${pcPic(x.img, 0)}<span><b>${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.sz ? esc(x.sz) + " · " : ""}${esc(x.type)}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">All your units are placed.</p>`}`;
   } else mid = kpRosterHtml();
   const c = `<div class="sk-lh">Battle log</div><ol class="sk-llog">${g.log.slice(-150).reverse().map(l => `<li class="ls${l.s}">${l.r ? `<small>T${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol>`;
   return `<aside class="sk-left"><section class="sk-lb sk-lb1">${a}</section><section class="sk-lb sk-lb2">${mid}</section><section class="sk-lb sk-lb3">${c}</section></aside>`;
 }
 function kpRosterHtml() {
   const g = KP.g;
-  return [0, 1].map(s => `<div class="sk-lh">${s ? "AI army" : "Your army"} <small>${g.units.filter(x => x.side === s && kpIn(x)).length}</small></div><div class="sk-lact">${g.units.filter(x => x.side === s && kpIn(x)).map(x => `<button class="sk-lu${KP.sel === x.id ? " on" : ""}" data-kpsel="${x.id}"><span><b class="s${s}">${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.sz ? esc(x.sz) + " · " : ""}Nerve ${esc(x.ne)} · damage ${x.dmg}${x.wav ? " · wavering" : x.dis ? " · disordered" : ""}</small></span></button>`).join("")}</div>`).join("");
+  return [0, 1].map(s => `<div class="sk-lh">${s ? "AI army" : "Your army"} <small>${g.units.filter(x => x.side === s && kpIn(x)).length}</small></div><div class="sk-lact">${g.units.filter(x => x.side === s && kpIn(x)).map(x => `<button class="sk-lu${KP.sel === x.id ? " on" : ""}" data-kpsel="${x.id}">${pcPic(x.img, s)}<span><b class="s${s}">${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.sz ? esc(x.sz) + " · " : ""}Nerve ${esc(x.ne)} · damage ${x.dmg}${x.wav ? " · wavering" : x.dis ? " · disordered" : ""}</small></span></button>`).join("")}</div>`).join("");
 }
 function kpLeftFit() {
   const b = document.querySelector("#kp .sk-game .sk-body");
@@ -1441,7 +1443,7 @@ function kpRegen(u) {
   const s = u.R.map(x => x.match(/^Regeneration \((\d)\+\)$/)).find(Boolean);
   if (!s || !u.dmg) return;
   const D = Array.from({length: u.dmg}, () => kpRoll(6)), n = D.filter(v => v >= +s[1]).length;
-  kpQ(`${kpNm(u)} regenerates on ${s[1]}+`, D.map(v => pcDie("d6", v, u.side ? "A" : "S", v >= +s[1])));
+  kpQ(`${kpNm(u)} regenerates on ${s[1]}+`, D.map(v => pcDie("d6", v, u.side ? "A" : "S", v >= +s[1])), null, [u.id]);
   u.dmg -= n;
   kpLog(`${kpNm(u)} regenerates ${n} damage.`, u.side);
 }
@@ -1449,7 +1451,7 @@ function kpDoCharge(u, c) {
   const t = kpUnit(c.t);
   if (kpHas(u, "Yellow Bellied") && c.face === "front" && !c.ctr && !kpInd(t) && !kpEng(t)) {
     const r = kpRoll(6);
-    kpQ(`${kpNm(u)}, Yellow Bellied: a 1 stops the charge`, [pcDie("d6", r, u.side ? "A" : "S", r > 1)]);
+    kpQ(`${kpNm(u)}, Yellow Bellied: a 1 stops the charge`, [pcDie("d6", r, u.side ? "A" : "S", r > 1)], null, [u.id, t.id]);
     if (r === 1) { u.ord = "halt"; kpLog(`${kpNm(u)} loses its nerve and Halts instead of charging.`, u.side); return; }
   }
   kpRegen(u);
@@ -1466,21 +1468,21 @@ const kpNeedDmg = (de, plus, nat6) => { const n = de - plus; return n > 6 ? (nat
 const kpHitNeed = n => ({need: Math.min(6, Math.max(2, n)), half: n > 6});
 const kpBlastAvg = b => { if (!b) return 1; const m = b.match(/^D(\d)(?:\+(\d))?$/); return (m[1] === "3" ? 2 : 3.5) + +(m[2] || 0); };
 function kpBlast(b) { const m = b.match(/^D(\d)(?:\+(\d))?$/), r = kpRoll(6); return [r, (m[1] === "3" ? Math.ceil(r / 2) : r) + +(m[2] || 0)]; }
-function kpRollHits(who, S, col) {
+function kpRollHits(who, S, col, pr) {
   const H = [];
   for (let i = 0; i < S.n; i++) H.push(kpRoll(6));
   let ok = H.filter(v => v >= S.need).length;
-  if (S.n) kpQ(`${who}: hit on ${S.need}+`, H.map(v => pcDie("d6", v, col, v >= S.need)));
+  if (S.n) kpQ(`${who}: hit on ${S.need}+`, H.map(v => pcDie("d6", v, col, v >= S.need)), null, pr);
   const rr = S.el ? H.filter(v => v === 1).length : S.r1 && ok < H.length ? 1 : 0;
-  if (rr) { const R = Array.from({length: rr}, () => kpRoll(6)); kpQ(`${who}: ${S.el ? "Elite re-rolls 1s" : "one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.need))); ok += R.filter(v => v >= S.need).length; }
+  if (rr) { const R = Array.from({length: rr}, () => kpRoll(6)); kpQ(`${who}: ${S.el ? "Elite re-rolls 1s" : "one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.need)), null, pr); ok += R.filter(v => v >= S.need).length; }
   let hits = ok;
-  if (S.bl && ok) { const B = Array.from({length: ok}, () => kpBlast(S.bl)); hits = B.reduce((s, b) => s + b[1], 0); kpQ(`${who}: Blast (${S.bl}) for each hit`, B.map(b => pcDie("d6", b[0], "W")), kpPl(hits, "hit")); }
+  if (S.bl && ok) { const B = Array.from({length: ok}, () => kpBlast(S.bl)); hits = B.reduce((s, b) => s + b[1], 0); kpQ(`${who}: Blast (${S.bl}) for each hit`, B.map(b => pcDie("d6", b[0], "W")), kpPl(hits, "hit"), pr); }
   if (!hits || S.dn > 6) return {hits, dmg: 0};
   const D = Array.from({length: hits}, () => kpRoll(6));
   let dmg = D.filter(v => v >= S.dn).length;
-  kpQ(`${who}: ${kpPl(hits, "hit")}, damage on ${S.dn}+`, D.map(v => pcDie("d6", v, col, v >= S.dn)));
+  kpQ(`${who}: ${kpPl(hits, "hit")}, damage on ${S.dn}+`, D.map(v => pcDie("d6", v, col, v >= S.dn)), null, pr);
   const vr = S.vi ? D.filter(v => v === 1).length : S.d1 && dmg < hits ? 1 : 0;
-  if (vr) { const R = Array.from({length: vr}, () => kpRoll(6)); kpQ(`${who}: ${S.vi ? "Vicious re-rolls 1s" : "one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.dn))); dmg += R.filter(v => v >= S.dn).length; }
+  if (vr) { const R = Array.from({length: vr}, () => kpRoll(6)); kpQ(`${who}: ${S.vi ? "Vicious re-rolls 1s" : "one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.dn)), null, pr); dmg += R.filter(v => v >= S.dn).length; }
   return {hits, dmg};
 }
 function kpExp(S) {
@@ -1521,9 +1523,9 @@ function kpFire(u, s) {
   const g = KP.g, q = u.guns[s.q], v = kpUnit(s.v), col = u.side ? "A" : "S";
   if (kpInd(u)) { const a = kpDir(v.x - u.x, v.y - u.y); if (!kpRestWhy(u, u.x, u.y, a)) u.a = a; }
   let n = q.n1;
-  if (q.d6) { const r = kpRoll(6); n += r; kpQ(`${kpNm(u)}: D6 extra attacks`, [pcDie("d6", r, "W")]); }
+  if (q.d6) { const r = kpRoll(6); n += r; kpQ(`${kpNm(u)}: D6 extra attacks`, [pcDie("d6", r, "W")], null, [u.id, v.id]); }
   if (s.half) n = Math.floor(n / 2);
-  const r = kpRollHits(kpNm(u), Object.assign({}, s, {n}), col);
+  const r = kpRollHits(kpNm(u), Object.assign({}, s, {n}), col, [u.id, v.id]);
   u.shot = true;
   if (!u.ord) u.ord = "halt";
   if (q.once) u.used[q.n] = 1;
@@ -1549,7 +1551,7 @@ function kpNerve(v, by, melee, dev) {
     if (a + b === 12 && r < 1 && wa != null) r = 1;
     if (a + b === 2) r = 0;
     const need = Math.max(3, ro - v.dmg - m);
-    kpQ(`${lab}: ${need > 12 ? "cannot rout" : `routs on ${need}+`}`, [pcDie("d6", a, col), pcDie("d6", b, col)], `${a} + ${b} = ${a + b}: ${["Steady", "Wavering", "Routed"][r]}`);
+    kpQ(`${lab}: ${need > 12 ? "cannot rout" : `routs on ${need}+`}`, [pcDie("d6", a, col), pcDie("d6", b, col)], `${a} + ${b} = ${a + b}: ${["Steady", "Wavering", "Routed"][r]}`, [null, v.id]);
     kpLog(`${lab}: 2D6 ${a + b} + ${v.dmg} damage${m ? ` ${m > 0 ? "+" : "−"} ${Math.abs(m)}` : ""} = ${t} against ${wa == null ? "-" : wa}/${ro}: ${["Steady", "Wavering", "Rout"][r]}.`, v.side);
     return r;
   };
@@ -1639,7 +1641,7 @@ function kpSurge(v, n) {
 function kpCast(u, c) {
   const q = u.guns[c.q], v = kpUnit(c.v), col = u.side ? "A" : "S";
   if (kpInd(u)) { const a = kpDir(v.x - u.x, v.y - u.y); if (!kpRestWhy(u, u.x, u.y, a)) u.a = a; }
-  const h = kpRollHits(`${kpNm(u)}, ${q.n}`, {n: q.n1, need: 4, el: kpEff(u, "Elite"), dn: 9}, col).hits;
+  const h = kpRollHits(`${kpNm(u)}, ${q.n}`, {n: q.n1, need: 4, el: kpEff(u, "Elite"), dn: 9}, col, [u.id, v.id]).hits;
   u.shot = true;
   if (!u.ord) u.ord = "halt";
   let t = "no effect";
@@ -1676,10 +1678,10 @@ function kpFight(tid) {
   L.forEach(u => {
     const S = kpStrike(u, t, u.ch, L.length === 1), col = u.side ? "A" : "S";
     let n = u.att;
-    if (u.ad6) { const r = kpRoll(6); n += r; kpQ(`${kpNm(u)}: D6 extra attacks`, [pcDie("d6", r, "W")]); }
+    if (u.ad6) { const r = kpRoll(6); n += r; kpQ(`${kpNm(u)}: D6 extra attacks`, [pcDie("d6", r, "W")], null, [u.id, tid]); }
     n *= S.k;
     if (S.half) n = Math.floor(n / 2);
-    const r = kpRollHits(kpNm(u), Object.assign(S, {n}), col);
+    const r = kpRollHits(kpNm(u), Object.assign(S, {n}), col, [u.id, tid]);
     tot += r.dmg;
     const ll = Math.min(kpNum(u, "Lifeleech"), r.dmg, u.dmg);
     if (ll) u.dmg -= ll;
@@ -1712,7 +1714,7 @@ function kpRegroup(u, how, arg) {
   const g = KP.g, col = u.side ? "A" : "S";
   if (how === "face") { u.a = arg; kpNudge(u); kpLog(`${kpNm(u)} regroups and ${arg === u.a0 ? "holds" : "turns"}.`, u.side); return null; }
   const r = kpRoll(6), d = how === "fwd" ? r : Math.ceil(r / 2), F = apFwd(u.a), s = how === "fwd" ? 1 : -1;
-  kpQ(`${kpNm(u)} regroups ${how === "fwd" ? "forward D6" : "back D3"}`, [pcDie("d6", r, col)], `${d}"`);
+  kpQ(`${kpNm(u)} regroups ${how === "fwd" ? "forward D6" : "back D3"}`, [pcDie("d6", r, col)], `${d}"`, [u.id]);
   kpLog(`${kpNm(u)} regroups ${how === "fwd" ? "forward" : "back"} ${d}".`, u.side);
   if (how === "fwd" && g.rg && g.rg.ind) {
     const S = kpRectC(u.x, u.y, u.a, u.w / 2, u.d / 2 + d, 0), e = kpFoes(u).filter(v => apOverlap(S, kpCorners(v), -0.02)).sort((p, q) => kpLD(u, p) - kpLD(u, q))[0];
@@ -1757,7 +1759,7 @@ function kpTurn(side) {
   kpLog(`${side ? "AI" : "Your"} turn ${g.turn}.`, side);
   g.units.filter(u => u.side === side && kpIn(u) && u.wav && kpEff(u, "Headstrong")).forEach(u => {
     const r = kpRoll(6);
-    kpQ(`${kpNm(u)}, Headstrong: 4+ stops wavering`, [pcDie("d6", r, side ? "A" : "S", r >= 4)]);
+    kpQ(`${kpNm(u)}, Headstrong: 4+ stops wavering`, [pcDie("d6", r, side ? "A" : "S", r >= 4)], null, [u.id]);
     if (r >= 4) u.wav = false;
     kpLog(`${kpNm(u)} Headstrong: rolled ${r}, ${r >= 4 ? "only Disordered" : "still Wavering"}.`, side);
   });

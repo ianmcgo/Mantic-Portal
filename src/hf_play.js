@@ -19,7 +19,8 @@ const FP_UPDATES = [
   ["v1.147", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
   ["v1.151", "New arena look: sharper ground with paths and scorch marks, a metal frame with lit edges, lights on the towers and larger level names. Model names sit on blue or red plates that stay readable on a phone, and shots show tracers and impacts."],
   ["v1.153", "Measure button in the top bar: tap two cubes or models to see the Range between them in cubes, counted as the rulebook does, with height"],
-  ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole arena button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."]
+  ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole arena button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
+  ["v1.156", "Model pictures at the sides, as in Epic Warpath: in both Fireteam lists, and left and right of the dice with the attacker on the left and its target on the right"]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -421,14 +422,14 @@ function fpRollSet(S) {
   while (x > 0 && heads.length < 40) { const L = []; for (let i = 0; i < x; i++) L.push(fpRoll(8)); heads.push(...L); s += L.filter(v => v >= need).length; x = L.filter(v => v >= Math.max(hs, need)).length; }
   return {base, re, heads, s, need};
 }
-function fpTest(lab, A, as, D, ds, dl) {
+function fpTest(lab, A, as, D, ds, dl, pr) {
   const a = fpRollSet(A), d = D ? fpRollSet(D) : null, by = (r, L, side) => L.slice().sort((p, q) => q - p).map(v => fpD8(v, side, v >= r.need));
-  fpQ(`${lab}: ${A.n} dice, ${A.need}+`, () => by(a, a.base, as));
-  if (a.re.length) fpQ(`${lab}: re-roll ${a.re.length}, ${A.need}+`, () => by(a, a.re, as));
-  if (a.heads.length) fpQ(`${lab}: extra dice from headshots, ${A.need}+`, () => by(a, a.heads, as));
+  fpQ(`${lab}: ${A.n} dice, ${A.need}+`, () => by(a, a.base, as), {pr});
+  if (a.re.length) fpQ(`${lab}: re-roll ${a.re.length}, ${A.need}+`, () => by(a, a.re, as), {pr});
+  if (a.heads.length) fpQ(`${lab}: extra dice from headshots, ${A.need}+`, () => by(a, a.heads, as), {pr});
   const dn = dl || (ds ? "The AI rolls against it" : "You roll against it");
-  if (d) fpQ(`${dn}: ${D.n} dice, ${D.need}+`, () => by(d, d.base, ds));
-  if (d && d.heads.length) fpQ(`${dn}: extra dice from headshots, ${D.need}+`, () => by(d, d.heads, ds));
+  if (d) fpQ(`${dn}: ${D.n} dice, ${D.need}+`, () => by(d, d.base, ds), {pr});
+  if (d && d.heads.length) fpQ(`${dn}: extra dice from headshots, ${D.need}+`, () => by(d, d.heads, ds), {pr});
   return [a.s, d ? d.s : 0];
 }
 function* fpDice(title, sub) { yield {k: "dice", title, sub}; }
@@ -462,7 +463,8 @@ function fpRun(v) {
       let gone = false;
       const go = () => { if (gone) return; gone = true; FP.fx = null; fpRun(); };
       const n = FP.g.n;
-      if (!pcDice(() => rq.map(q => ({label: q.lab, dice: q.mk(), who: q.who, res: q.res})).filter(q => q.dice.length), `<b>${esc(y.title || "Dice")}</b><small>${esc(y.sub || "")}</small>`, null, () => { if (FP.g && FP.g.n === n) go(); }, "hf")) { clearTimeout(FP.timer); FP.timer = setTimeout(go, 420); }
+      const pics = pcSides(rq, id => { const u = FP.g.units.find(v => v.id === id); return u && {img: u.img, side: u.side, lbl: u.lb, nm: u.nm, cls: "pc-t"}; });
+      if (!pcDice(() => rq.map((q, i) => ({label: q.lab, dice: q.mk(), who: q.who, res: q.res, pics: pics[i]})).filter(q => q.dice.length), `<b>${esc(y.title || "Dice")}</b><small>${esc(y.sub || "")}</small>`, null, () => { if (FP.g && FP.g.n === n) go(); }, "hf")) { clearTimeout(FP.timer); FP.timer = setTimeout(go, 420); }
       return;
     }
   }
@@ -544,7 +546,7 @@ function fpFBlock(a, b) {
 function* fpForced(t, dx, dy, why) {
   const g = FP.g, a = t.c, b = fpNb(a, dx, dy);
   if (fpFBlock(a, b)) {
-    const [x, y] = fpTest(`${fpNm(t)} slams into the wall`, {n: 4, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side, `${fpNm(t)} resists`);
+    const [x, y] = fpTest(`${fpNm(t)} slams into the wall`, {n: 4, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side, `${fpNm(t)} resists`, [null, t.id]);
     yield* fpDice(`${fpNm(t)} hits the wall`, x > y ? `${x - y} hit${x - y === 1 ? "" : "s"}` : "Unhurt");
     if (x > y) { fpLog(`${why}: ${fpNm(t)} slams into a wall.`, 1 - t.side); yield* fpDamage(t, x - y, {ap: 0, K: {}, cc: true}, {fall: 1}); fpPin(t); }
     else fpLog(`${why}: ${fpNm(t)} is stopped by a wall, unhurt.`, 1 - t.side);
@@ -557,7 +559,7 @@ function* fpForced(t, dx, dy, why) {
   yield fpPace(260);
   const f = g.H[a] - g.H[b];
   if (f >= 2 && !fpFly(t)) {
-    const [x, y] = fpTest(`${fpNm(t)} falls ${f} cubes`, {n: f === 2 ? 4 : f === 3 ? 5 : 6, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side, `${fpNm(t)} resists`);
+    const [x, y] = fpTest(`${fpNm(t)} falls ${f} cubes`, {n: f === 2 ? 4 : f === 3 ? 5 : 6, need: 4, hs: 8}, 1 - t.side, {n: 3, need: t.sv}, t.side, `${fpNm(t)} resists`, [null, t.id]);
     yield* fpDice(`${fpNm(t)} falls`, x > y ? `${x - y} hit${x - y === 1 ? "" : "s"}` : "Unhurt but Pinned");
     fpLog(`${fpNm(t)} falls ${f} cubes.`, 1 - t.side);
     if (x > y) yield* fpDamage(t, x - y, {ap: 0, K: {}, cc: true}, {fall: 1});
@@ -617,7 +619,7 @@ function* fpAssault(a, d, o) {
   const dd = yield* fpAddDice(d.side, `${fpNm(a)} attacks ${fpNm(d)} (${S1.A.n} dice, ${S1.A.need}+). Add dice to your ${S1.D.n} Survive dice?`, d.c, n => fpAIDef(S1, d, w, n));
   S1.D.n += dd;
   FP.fx = {a: a.c, b: d.c, s: a.side, cc: 1, id: a.id, t: d.id};
-  const [x, y] = fpTest(`${fpNm(a)}, ${w.n}`, S1.A, a.side, S1.D, d.side, `${fpNm(d)} fights back`);
+  const [x, y] = fpTest(`${fpNm(a)}, ${w.n}`, S1.A, a.side, S1.D, d.side, `${fpNm(d)} fights back`, [a.id, d.id]);
   yield* fpDice(`${fpNm(a)} fights ${fpNm(d)}`, x > y ? `${x} against ${y}: ${x - y} hit${x - y === 1 ? "" : "s"}` : `${x} against ${y}: no hits`);
   fpLog(`${fpNm(a)} attacks ${fpNm(d)} with ${w.n} (${S1.P.map(p => `${p[0]} ${p[1] > 0 && p !== S1.P[0] ? "+" : ""}${p[1]}`).join(", ")}): ${x} against ${y}.`, a.side);
   if (x > y) {
@@ -635,7 +637,7 @@ function* fpNadeEnd(a) {
   yield* fpThrow(L.filter(fpOn), "Plasma grenade");
 }
 function* fpThrow(L, why) {
-  for (const t of L) if (fpOn(t)) { const r = fpRoll(8); fpQ(`${fpNm(t)} is thrown: roll for direction`, () => [fpD8(r, 1 - t.side, true)]); yield* fpDice(`${why}`, `${fpNm(t)} is thrown`); const [dx, dy] = FP_DIR[r - 1]; yield* fpForced(t, dx, dy, why); fpPin(t); }
+  for (const t of L) if (fpOn(t)) { const r = fpRoll(8); fpQ(`${fpNm(t)} is thrown: roll for direction`, () => [fpD8(r, 1 - t.side, true)], {pr: [null, t.id]}); yield* fpDice(`${why}`, `${fpNm(t)} is thrown`); const [dx, dy] = FP_DIR[r - 1]; yield* fpForced(t, dx, dy, why); fpPin(t); }
   for (const t of L) yield* fpClash(t);
 }
 function* fpKnock(a, d, dir) {
@@ -667,7 +669,7 @@ function* fpEvade(t) {
 }
 function* fpAfterShot(u, w, t, wasC, o) {
   if (w.K.cont && fpOn(u)) {
-    const [s] = fpTest(`${fpNm(u)}, Continuous Fire: 2 successes needed`, {n: 3, need: u.sv, hs: 8}, u.side);
+    const [s] = fpTest(`${fpNm(u)}, Continuous Fire: 2 successes needed`, {n: 3, need: u.sv, hs: 8}, u.side, null, null, null, [u.id, t.id]);
     yield* fpDice(`${w.n} may overheat`, s >= 2 ? "It holds" : "1 wound");
     if (s < 2) { fpLog(`${w.n} overheats: ${fpNm(u)} takes 1 wound.`, 1 - u.side); yield* fpWound(u, 1, {}); }
   }
@@ -683,7 +685,7 @@ function* fpShoot(u, w, t, mode, o) {
   S.D.n += dd;
   if (!S.bl && !w.K.lunge) w.used++;
   u.hid = false;
-  const [x, y] = fpTest(`${fpNm(u)}, ${w.n}`, S.A, u.side, S.D, t.side, `${fpNm(t)} defends`);
+  const [x, y] = fpTest(`${fpNm(u)}, ${w.n}`, S.A, u.side, S.D, t.side, `${fpNm(t)} defends`, [u.id, t.id]);
   yield* fpDice(`${fpNm(u)} ${S.bl ? "blazes away at" : "shoots"} ${fpNm(t)}`, x > y ? S.bl ? `${x} against ${y}: Pinned` : `${x} against ${y}: ${x - y} hit${x - y === 1 ? "" : "s"}` : `${x} against ${y}: no effect`);
   fpLog(`${fpNm(u)} ${S.bl ? "blazes away at" : "shoots"} ${fpNm(t)} with ${w.n} (${S.P.map((p, i) => `${p[0]} ${i && p[1] > 0 ? "+" : ""}${p[1]}`).join(", ")}): ${x} against ${y}.`, u.side);
   g.moved = null;
@@ -719,12 +721,12 @@ function* fpExplode(u, w, cell) {
   u.hid = false;
   FP.fx = {a: u.c, b: cell, s: u.side, id: u.id, arc: w.K.gren};
   yield fpPace(fpAI(u.side) ? 500 : 120);
-  const [s] = fpTest(`${fpNm(u)}, ${w.n}: 1 success to land it`, {n: 3, need: u.ra, hs: 8}, u.side);
+  const [s] = fpTest(`${fpNm(u)}, ${w.n}: 1 success to land it`, {n: 3, need: u.ra, hs: 8}, u.side, null, null, null, [u.id]);
   yield* fpDice(`${fpNm(u)} fires ${w.n}`, s ? "On target" : "It scatters");
   fpLog(`${fpNm(u)} fires ${w.n} at ${fpGrid(cell)}: ${s ? "on target" : "it scatters"}.`, u.side);
   if (!s) {
     const r = fpRoll(8), [dx, dy] = FP_DIR[r - 1], b = fpNb(cell, dx, dy);
-    fpQ("Scatter: roll for direction", () => [fpD8(r, u.side, true)]);
+    fpQ("Scatter: roll for direction", () => [fpD8(r, u.side, true)], {pr: [u.id]});
     yield* fpDice("Scatter", b < 0 && !w.K.gren ? "It misses the arena" : "");
     if (w.K.gren && !w.K.expl) { if (!fpFBlock(cell, b)) c = b; else fpLog("It bounces off the wall and stays.", u.side); }
     else if (b < 0) { fpLog(`${w.n} misses the arena.`, u.side); FP.fx = null; return; }
@@ -739,12 +741,12 @@ function* fpExplode(u, w, cell) {
   const V = g.units.filter(v => v.c === c), n = w.K.frag || w.K.impl || 0;
   if (!V.length) { fpNote("Nobody is hit", u.side, "💥"); yield fpPace(400); FP.fx = null; return; }
   const a = fpRollSet({n, need: 4, hs: 8}), R = V.map(t => ({t, d: fpRollSet({n: 3, need: t.sv, hs: 8})}));
-  const one = (lab, nn, need, d, side) => {
-    fpQ(`${lab}: ${nn} dice, ${need}+`, () => d.base.map(v => fpD8(v, side, v >= need)), {who: side});
-    if (d.heads.length) fpQ(`${lab}: extra dice from headshots, ${need}+`, () => d.heads.map(v => fpD8(v, side, v >= need)), {who: side});
+  const one = (lab, nn, need, d, side, pr) => {
+    fpQ(`${lab}: ${nn} dice, ${need}+`, () => d.base.map(v => fpD8(v, side, v >= need)), {who: side, pr});
+    if (d.heads.length) fpQ(`${lab}: extra dice from headshots, ${need}+`, () => d.heads.map(v => fpD8(v, side, v >= need)), {who: side, pr});
   };
-  one(w.K.frag ? "Frag" : "Implosion", n, 4, a, u.side);
-  R.forEach(q => one(`${fpNm(q.t)} tries to survive`, 3, q.t.sv, q.d, q.t.side));
+  one(w.K.frag ? "Frag" : "Implosion", n, 4, a, u.side, [u.id, V.length === 1 ? V[0].id : null]);
+  R.forEach(q => one(`${fpNm(q.t)} tries to survive`, 3, q.t.sv, q.d, q.t.side, [u.id, q.t.id]));
   yield* fpDice(`${w.n} goes off`, R.map(q => `${fpNm(q.t)}: ${Math.max(0, a.s - q.d.s)} hits`).join(", "));
   for (const q of R) { const h = a.s - q.d.s; if (h > 0) yield* fpDamage(q.t, h, {...w, cc: false}, {by: u}); else fpLog(`${fpNm(q.t)} avoids the blast (${a.s} against ${q.d.s}).`, q.t.side); if (g.over) return; }
   if (w.K.frag) yield* fpThrow(V.filter(fpOn), w.n);
@@ -1127,7 +1129,7 @@ fpCmdObj = function* (c, u, A) {
   A.sh.push("throw");
   o.by = null; u.carry = null;
   FP.fx = {a: u.c, b: c.to, s: u.side, id: u.id, arc: 1};
-  const [n] = fpTest(`${fpNm(u)} throws the Power Seed: 2 successes needed`, {n: 3, need: u.ra, hs: 8}, u.side);
+  const [n] = fpTest(`${fpNm(u)} throws the Power Seed: 2 successes needed`, {n: 3, need: u.ra, hs: 8}, u.side, null, null, null, [u.id]);
   yield* fpDice(`${fpNm(u)} throws a Power Seed to ${fpGrid(c.to)}`, n >= 2 ? "It lands there" : "It Scatters");
   fpLog(`${fpNm(u)} throws a Power Seed at ${fpGrid(c.to)}: ${n >= 2 ? "it lands" : "it misses"}.`, u.side);
   if (n >= 2) { o.c = c.to; fpSeeds(); } else { fpScatObj(o, c.to); yield* fpDice("The Power Seed Scatters", ""); }
@@ -1986,14 +1988,14 @@ function fpCardHtml(u) {
   if (u.cr) c.push(["Crouched"]);
   if (u.done) c.push(["Activated"]);
   if (u.k) c.push([`${u.k} kill${u.k === 1 ? "" : "s"}`]);
-  return `<div class="sk-lsu">${u.img ? `<span class="sk-pic big s${u.side} fp-pic"><img src="${esc(u.img)}" alt="" onerror="this.remove()"></span>` : ""}<div><b class="s${u.side}">${esc(u.nm)}</b><small>${u.side ? "AI" : "Yours"} · ${fpOn(u) ? `${fpGrid(u.c)}, level ${FP.g.H[u.c] + 1}` : "off the arena"}</small></div></div>
+  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.nm)}</b><small>${u.side ? "AI" : "Yours"} · ${fpOn(u) ? `${fpGrid(u.c)}, level ${FP.g.H[u.c] + 1}` : "off the arena"}</small></div></div>
     <div class="sk-stats fp-stats">${[["SP", u.sp.join("-")], ["RA", u.ra + "+"], ["FI", u.fi + "+"], ["SV", u.sv + "+"], ["AR", fpAr(u) || "-"], ["HP", `${Math.max(0, u.hp - u.wd)}/${u.hp}`]].map(([n, v]) => `<div>${n}<b>${esc(v)}</b></div>`).join("")}</div>
     <div class="sk-conds"><span class="sk-cond">Shields ${u.es}/${u.esm}${u.os ? " +1" : ""}</span><span class="sk-cond${S[1] ? " bad" : ""}">${S[0]}</span>${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
     ${u.R.length ? `<p class="kp-sp"><b>Keywords:</b> ${u.R.map(k => FP_NOTUSED.includes(k) ? `<s title="Not used: Mantic has not published the text">${esc(k)}</s>` : esc(k)).join(", ")}</p>` : ""}${fpWs(u).map(fpWLine).join("")}${u.items.length || (u.pk || []).length ? `<p class="kp-sp"><b>Carries:</b> ${u.items.map(i => esc(FP_IT[i.k][1])).concat((u.pk || []).map(p => `${esc(p.n)} (picked up)`)).join(", ")}</p>` : ""}${fpCardMore(u)}`;
 }
 function fpRosterHtml() {
   const g = FP.g;
-  return [0, 1].map(s => `<div class="sk-lh">${s ? "AI Fireteam" : "Your Fireteam"} <small>${fpLeft(s)} to act</small></div><div class="sk-lact">${fpSide(s).map(u => `<button class="sk-lu${FP.sel === u.id ? " on" : ""}${u.done ? " fp-dn" : ""}" data-fp="sel" data-u="${u.id}"><span><b class="s${s}">${esc(u.lb)}</b><small>${fpOn(u) ? `Health ${u.hp - u.wd}/${u.hp} · shields ${fpEs(u)}${u.pin ? " · Pinned" : ""}` : g.round ? "respawning" : "not placed yet"}${u.done ? " · done" : ""}${u.k ? ` · ${u.k} kills` : ""}</small></span></button>`).join("")}</div>`).join("");
+  return [0, 1].map(s => `<div class="sk-lh">${s ? "AI Fireteam" : "Your Fireteam"} <small>${fpLeft(s)} to act</small></div><div class="sk-lact">${fpSide(s).map(u => `<button class="sk-lu${FP.sel === u.id ? " on" : ""}${u.done ? " fp-dn" : ""}" data-fp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${fpOn(u) ? `Health ${u.hp - u.wd}/${u.hp} · shields ${fpEs(u)}${u.pin ? " · Pinned" : ""}` : g.round ? "respawning" : "not placed yet"}${u.done ? " · done" : ""}${u.k ? ` · ${u.k} kills` : ""}</small></span></button>`).join("")}</div>`).join("");
 }
 function fpLeftHtml() {
   const g = FP.g, u = fpSel();
