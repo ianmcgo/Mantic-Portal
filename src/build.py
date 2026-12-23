@@ -30,7 +30,8 @@ def embed_maps(rules):
                 sec['h'] = '<figure class="dzmap"><img src="' + uri + '" alt="Battlefield map for ' + sec['t'].replace('"', '') + '"></figure>' + sec['h']
                 del sec['img']
     return rules
-dz_rules = embed_maps(json.load(open(os.path.join(base_dir, 'deadzone_rules.json'))))
+from dz2_rules import add as dz2_add
+dz_rules = dz2_add(embed_maps(json.load(open(os.path.join(base_dir, 'deadzone_rules.json')))))
 html = html.replace('__DZRULES__', json.dumps(dz_rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 ff_rules = embed_maps(json.load(open(os.path.join(base_dir, 'firefight_rules.json'), encoding='utf-8')))
 ff_units = json.load(open(os.path.join(base_dir, 'ff_units.json'), encoding='utf-8'))
