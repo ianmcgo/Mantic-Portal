@@ -1034,3 +1034,9 @@ Ian asked (23 Dec 2026) for better graphics, more readable text and every roll s
 - Tables under the dice: PC_FLOOR (ew, ar, kh, hf), picked by the theme argument of pcDice.
 - fpTest queues attacker dice, re-rolls, headshot dice and defender dice as separate waves. Queue order does not change the random stream, because the values are rolled before the waves are built.
 - Guess: head-to-head roll-offs with one die each (Initiative) stay one roll with both dice, because Ian asked for the two dice side by side in v1.54.
+
+### Phase 2: Epic Warpath map (v1.148)
+
+- pcSharp gives the canvas scale of the painted terrain (1.1 on phones, 1.6 otherwise). Shadows are not scaled by the canvas transform, so they are multiplied by it.
+- Unit names, base counts and range tags are drawn last, in .pc-lb and .pc-tag groups that scale from their anchor with the SVG variable --lz. pcLz sets it so the text is never under about 13 px (10 px on phones); skApplyView updates it while zooming. pcSpot picks the label place with the least overlap.
+- pcTrack draws the phase steps in the bottom bar; phones show only the current one.
