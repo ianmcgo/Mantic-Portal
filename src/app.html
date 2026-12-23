@@ -680,6 +680,7 @@ __SKIRMISH_CSS__
 __ARMADA_PLAY_CSS__
 __KH_PLAY_CSS__
 __HF_PLAY_CSS__
+__DZ_PLAY_CSS__
 __VG_PLAY_CSS__
 __AW_PLAY_CSS__
 __HF_MAP_CSS__
@@ -810,7 +811,7 @@ function renderGame() {
   $("#wikiLink").style.display = g.wiki === false ? "none" : "";
   $("#gameSel").value = game;
   $("#footCredit").textContent = `Unofficial fan tool. ${g.name} and all related content © ${g.owner || "Mantic Games"}.${g.source ? " " + g.source : ""}`;
-  $("#btnSkirm").style.display = ["ew", "ar", "kh", "k4", "hf", "vg"].includes(game) ? "" : "none";
+  $("#btnSkirm").style.display = ["ew", "ar", "kh", "k4", "hf", "vg", "dz"].includes(game) ? "" : "none";
   $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf && !g.kh && !g.k4 && !g.kc && !g.vg && !g.ss && !g.aw);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
   $("#app").classList.toggle("nodice", g.dice === false);
@@ -4776,6 +4777,7 @@ __EW_DICE_JS__
 __KH_PLAY_JS__
 __K4_PLAY_JS__
 __HF_PLAY_JS__
+__DZ_PLAY_JS__
 __HF_MAP_JS__
 __HF_DICE_JS__
 __VG_DICE_JS__
@@ -4783,7 +4785,7 @@ __SS_DICE_JS__
 __VG_PLAY_JS__
 __AW_DICE_JS__
 __AW_PLAY_JS__
-$("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "k4" ? k4pOpen() : game === "hf" ? fpOpen() : game === "vg" ? vpOpen() : game === "aw" ? awpOpen() : skOpen();
+$("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "k4" ? k4pOpen() : game === "hf" ? fpOpen() : game === "vg" ? vpOpen() : game === "aw" ? awpOpen() : game === "dz" ? zpOpen() : skOpen();
 
 load();
 if (cur) render(); else { cur = newList("asterians"); render(); start(); }

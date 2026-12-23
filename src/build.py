@@ -119,6 +119,9 @@ html = html.replace('__HF_MAP_CSS__', open(os.path.join(base_dir, 'hf_map.css'),
 hf_stats = json.dumps(json.load(open(os.path.join(base_dir, 'hf_stats.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':'))
 html = html.replace('__HF_DICE_CSS__', open(os.path.join(base_dir, 'hf_dice.css'), encoding='utf-8').read()).replace('__HF_DICE_JS__', open(os.path.join(base_dir, 'hf_dice.js'), encoding='utf-8').read())
 html = html.replace('__HF_PLAY_CSS__', open(os.path.join(base_dir, 'hf_play.css'), encoding='utf-8').read()).replace('__HF_PLAY_JS__', open(os.path.join(base_dir, 'hf_play.js'), encoding='utf-8').read().replace('__HFSTATS__', hf_stats))
+from dz2_data import dz2_data
+dz_play_js = open(os.path.join(base_dir, 'dz_play.js'), encoding='utf-8').read().replace('__DZ2__', json.dumps(dz2_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+html = html.replace('__DZ_PLAY_CSS__', open(os.path.join(base_dir, 'dz_play.css'), encoding='utf-8').read()).replace('__DZ_PLAY_JS__', dz_play_js)
 html = html.replace('__KH_CSS__', open(os.path.join(base_dir, 'kh_builder.css'), encoding='utf-8').read()).replace('__KH_DICE_JS__', open(os.path.join(base_dir, 'kh_dice.js'), encoding='utf-8').read()).replace('__KH_JS__', open(os.path.join(base_dir, 'kh_builder.js'), encoding='utf-8').read())
 html = html.replace('__KHDATA__', json.dumps({**app_data(), 'pics': json.load(open(os.path.join(base_dir, 'kh_images.json'), encoding='utf-8'))}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from kow_rules import kow_rules, SR as K4_SR, FORTS as K4_FORTS, BASES as K4_BASES, HEIGHTS as K4_HEIGHTS
