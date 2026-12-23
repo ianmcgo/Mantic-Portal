@@ -1,12 +1,19 @@
-Object.assign(AP_SCN, {11: "Blockade", 12: "Smugglers' Run", 14: "Trapped!", 17: "Coastal Raid", 18: "In Hot Water"});
+Object.assign(AP_SCN, {11: "Blockade", 12: "Smugglers' Run", 13: "Prize Salvage", 14: "Trapped!", 15: "A Daring Rescue", 17: "Coastal Raid", 18: "In Hot Water", 20: "The Haunted Isles"});
 Object.assign(AP_SCN_TXT, {
   11: "Zones 6\" deep along the whole north and south edges. The sea is split into six sections, three across and two deep, with no terrain in the two central ones. At the end of turn 8 add up the Crew Strength of ships that have not surrendered in each section (halved if crippled). The higher total claims it: 2 VP for a central section, 1 VP for an outer one.",
   12: "Corner zones in the south-west and south-east, 18\" apart. The Rendezvous is 24\" wide and 6\" deep in the middle of the north edge. Each side hides five loot counters (2, 1, 1, 0, 0) on its ships, two at most on a ship; a destroyed ship's loot is lost. At the end of turn 8 the loot on ships at least partly inside the Rendezvous counts, and the higher total wins. Wind from the south.",
+  13: "An abandoned ship drifts in the exact centre with an artefact aboard. Grapple it, then pass a skill test to find the artefact. If enemies are grappled to it too, win a boarding action first and search at -1. A carrier that loses a boarding action hands the artefact to the winner; if it is destroyed the counter drops in the sea, and any ship (not a squadron) that ends a move step within 2\" picks it up. Whoever carries it at the end of turn 8 wins; if nobody does, it is a draw.",
   14: "The roll-off winner chooses to attack or defend. The defender deploys the whole fleet in the centre, then each attacker rolls a D6: 1-3 it deploys on the west edge, 4-6 on the east edge. At the end of turn 8 the attacker wins if the defender's destroyed and surrendered ships add up to at least 70% of the game size; otherwise the defender wins. Wind from the north or south.",
+  15: "The roll-off winner chooses to attack or defend. One defending ship carries a captured captain west from the east edge. Half the attackers start in the western corners (D6: 1-3 north-west, 4-6 south-west), the rest arrive the same way at the start of turn 3. The carrier cannot be shot at. After each boarding action against it the boarder takes a skill test (+1 if it won, -1 if it lost) to take the captain. The defender wins at once if the carrier leaves by the west edge between the dashed lines, the attacker by the east edge. Otherwise after turn 8: 5 VP for holding the captain, plus 6 / 3 / 1 VP for each enemy XL / L or M / smaller ship lost. Wind from the east.",
   17: "The roll-off winner chooses to attack or defend. Two islands mark an estuary mouth in the middle of the north edge. The defender starts anchored, split between the two north corners, with forts on the islands; the attacker starts on the south edge at steady speed. Attacking ships that leave the table between the islands score by size (XL 6, L/M 3, S/T or flier 1), and the defender scores the same for every attacker destroyed or surrendered. Wind from the south. The defender should spend at least 20% of the fleet on fortifications.",
-  18: "A volcano sits in the centre and ten sailors cling to wreckage in the 12\" corridor from west to east. A ship picks up one sailor within 3\" at the end of its activation. From turn 2, before the wind roll, every ship within 12\" of the volcano rolls a D10: 8+ is lava for D6 damage, and a damage roll of 1 also sets it on fire. A ship that surrenders or is lost to boarding hands its sailors over; otherwise they go back in the sea. 8 turns: most sailors wins."
+  18: "A volcano sits in the centre and ten sailors cling to wreckage in the 12\" corridor from west to east. A ship picks up one sailor within 3\" at the end of its activation. From turn 2, before the wind roll, every ship within 12\" of the volcano rolls a D10: 8+ is lava for D6 damage, and a damage roll of 1 also sets it on fire. A ship that surrenders or is lost to boarding hands its sailors over; otherwise they go back in the sea. 8 turns: most sailors wins.",
+  20: "A treasure island sits in the centre and two ghost ships guard it. In each end phase small and tiny ships within 3\" of it dig up 3 VP (6 at most), larger ships within 5\" dig up 1. A ship within 1\" of a larger friend may hand its VP over instead of shooting. Then each ghost ship turns to the closest ship and moves 8\" straight through everything: ships it touches take D6 damage, +1 per VP carried. Within 4\" of a ghost ship, shooting, boarding and skill tests are at -1. After turn 8 count the VP on your medium and larger ships, plus 3 VP for each enemy L or XL ship lost and 1 for each smaller one."
 });
-const AP_SA_OK = [11, 12, 14, 17, 18];
+const AP_SA_OK = [11, 12, 13, 14, 15, 17, 18, 20];
+const AP_NB = {
+  prize: {id: "nbp", name: "Abandoned ship", type: "Neutral", size: "L", stats: {M: 0, Nv: 9999, SP: 99999, CS: 0}, arcs: {}, special: []},
+  ghost: {id: "nbg", name: "Ghost ship", type: "Neutral", size: "M", stats: {M: 8, Nv: 9999, SP: 99999, CS: 0}, arcs: {}, special: []}
+};
 const AP_LOOTS = [2, 1, 1, 0, 0];
 const AP_RDV = [12, 0, 24, 6];
 
@@ -24,11 +31,30 @@ const AP_SA = {
     pre: apCargoPre, pos: apCargoPos, score: apCargoScore,
     svg: () => `<polygon points="12,0 36,0 36,6 12,6" class="ap-sabox"/><text x="24" y="3.6" class="ap-satxt">Rendezvous</text>`
   },
+  13: {
+    unit: "artefact",
+    zones: () => [[apRect(12, 42, 24, 6)], [apRect(12, 0, 24, 6)]], names: ["South", "North"],
+    bad: P => apPolyD(P, apRect(22, 23.4, 4, 1.2)) < 8,
+    ter: g => { g.pz = true; g.units.push(apNbUnit("prize", "PZ", 24, 24, 90, {ground: true, surr: true})); },
+    pos: apPrizePos, score: apPrizeScore, step: apArtPick, act: apArtSweep, end: apArtSweep,
+    board: apArtBoard, grapAI: apPrizeGrapAI, choice: apPrizeChoice,
+    svg: g => g.artxy ? `<g class="ap-coin up" transform="translate(${g.artxy.x.toFixed(2)} ${g.artxy.y.toFixed(2)})"><circle r="0.7"/><text y="0.26">🏺</text></g><circle cx="${g.artxy.x.toFixed(2)}" cy="${g.artxy.y.toFixed(2)}" r="2" class="ap-saring"/>` : ""
+  },
   14: {
     fixed: true, att: true, defFirst: true, wind: {lo: 0, hi: 4}, unit: "pts",
     zones: () => [[apRect(0, 16.5, 6, 15), apRect(42, 16.5, 6, 15)], [apRect(21, 16.5, 6, 15)]], names: ["Attack", "Defend"],
     bad: (P, Z) => Z.some(z => apPolyD(P, z) < 4),
     zsplit: ["west", "east"], score: apTrapScore
+  },
+  15: {
+    fixed: true, att: true, defFirst: true, wind: {fix: 2}, unit: "VP",
+    zones: () => [AP_RZ, [apRect(36, 18, 12, 12)]], names: ["Attack", "Defend"],
+    bad: P => apOverlap(P, apRect(0, 18, 48, 12)),
+    zsplit: ["north-west", "south-west"], pre: apRescuePre, speed: u => u.side === AP.g.att ? 3 : 1, wind2: apRescueWave,
+    escE: u => u.capt ? u.side === AP.g.att ? "ce" : "cw" : "",
+    pos: apRescuePos, score: apRescueScore, fought: apCaptTest, act: apCaptSweep, end: apCaptSweep, grapAI: apRescueGrapAI, choice: apRescueChoice,
+    done: g => g.capEsc != null,
+    svg: () => `<path d="M0,18H48M0,30H48" class="ap-sasec"/><text x="6.6" y="29" class="ap-satxt">⇦ Defender</text><text x="41.4" y="19.6" class="ap-satxt">Attacker ⇨</text>`
   },
   17: {
     fixed: true, att: true, alt: true, wind: {fix: 4}, unit: "VP", esc: "n",
@@ -48,6 +74,16 @@ const AP_SA = {
     pos: (u, x, y) => apLootPull(u, x, y) - (Math.hypot(x - 24, y - 24) < 15 ? 1.5 : 0),
     score: apVolcScore,
     svg: () => `<circle cx="24" cy="24" r="15" class="ap-saring"/><text x="24" y="24.6" class="ap-satxt">🌋</text>`
+  },
+  20: {
+    fixed: true, wind: {lo: 5, hi: 1}, unit: "VP",
+    zones: () => [[[[48, 48], [33, 48], [48, 33]]], [[[0, 0], [15, 0], [0, 15]]]], names: ["South-east corner", "North-west corner"],
+    bad: P => apPolyD(P, apTerPoly(["i", 24, 24, 7])) < 6 || [13.5, 34.5].some(c => apPolyD(P, apRect(c - 1.5, c - 1.5, 3, 3)) < 1.5),
+    add: [["i", 24, 24, 7]],
+    ter: g => { [[-1, 315], [1, 135]].forEach(([d, a], i) => { const u = apNbUnit("ghost", "G" + (i + 1), 24 + d * 8, 24 + d * 8, a); g.units.push(u); apGhost0(u, d); }); },
+    pos: (u, x, y, a) => apScnPos(u, x, y, a) * (apNs(u) ? 0 : 1.7) - apGhosts().reduce((t, k) => t + (Math.hypot(k.x - x, k.y - y) < 5.5 ? 2.5 : 0), 0),
+    score: apHauntScore, step: apGhostStep, act: apGhostNudge, end: apGhostEnd,
+    svg: g => `<text x="24" y="24.5" class="ap-satxt">Treasure</text>` + apGhosts().map(k => `<circle cx="${k.x.toFixed(2)}" cy="${k.y.toFixed(2)}" r="5" class="ap-saring"/>`).join("")
   }
 };
 function apSA(g) { g = g || AP.g; return g ? AP_SA[g.scn] || null : null; }
@@ -240,6 +276,277 @@ function apSaBox(g) {
   if (S.att && g.att != null) x += `<p class="sk-muted">${g.att ? "You defend" : "You attack"}.</p>`;
   if (g.scn === 12) { const L = g.units.filter(u => u.cg && u.cg.length && !u.dead); x += L.length ? `<p class="sk-muted">Loot: ${L.map(u => `<b class="s${u.side}">${esc(u.lbl)}</b> ${u.side && g.phase !== "over" ? "?".repeat(u.cg.length) : u.cg.join("+")}`).join(", ")}</p>` : ""; }
   if (g.scn === 14 && g.att != null) x += `<p class="sk-muted">${esc(apTrapScore().txt.replace(/ (You win!|The AI wins\.)$/, ""))}</p>`;
+  if (g.scn === 13) { const h = apArtHolder(); x += `<p class="sk-muted">${g.pz ? "The artefact is still on the abandoned ship." : h ? `<b class="s${h.side}">${esc(h.lbl)}</b> ${esc(h.nm)} carries the artefact.` : g.artxy ? "The artefact is floating in the sea." : "The artefact is lost."}</p>`; }
+  if (g.scn === 15 && g.att != null) { const c = g.units.find(u => u.capt), R = g.units.filter(u => u.res && u.x == null); x += `<p class="sk-muted">${g.capDead ? "The captain is dead." : c ? `<b class="s${c.side}">${esc(c.lbl)}</b> ${esc(c.nm)} holds the captain.` : "No ship holds the captain yet."}${R.length ? ` Arriving on turn 3: ${R.map(u => esc(u.lbl)).join(", ")}.` : ""}</p>`; }
+  if (g.scn === 20) { const L = g.units.filter(u => u.loot && apIn(u)); x += L.length ? `<p class="sk-muted">Treasure aboard: ${L.map(u => `<b class="s${u.side}">${esc(u.lbl)}</b> ${u.loot}`).join(", ")}</p>` : ""; }
   if (g.scn === 18) { const L = g.units.filter(u => u.lt && u.lt.length && !u.dead); x += `<p class="sk-muted">Sailors aboard: ${L.length ? L.map(u => `<b class="s${u.side}">${esc(u.lbl)}</b> ${u.lt.length}`).join(", ") : "none yet"}.</p>`; }
   return x;
+}
+
+function apNbUnit(k, id, x, y, a, o) {
+  const l = k === "prize" ? "the abandoned ship" : k === "ghost" ? `ghost ship ${id.slice(1)}` : "the hulk";
+  return Object.assign({id: "nb" + id, side: 2, kr: true, nb: k, cid: k, fac: "", e: null, crew: 0, cn: "", nm: "", ini: l, lbl: l, x, y, a, sp: 0, dmg: 0, act: false}, o || {});
+}
+function apNbGrap(v) { return v.nb === "prize" ? !!AP.g.pz : v.nb === "hulk"; }
+function apNbDamage() {}
+function apNbSvg(u) {
+  const C = apCorners(u), y = u.nb === "prize" ? Math.min(...C.map(p => p[1])) - 0.7 : Math.max(...C.map(p => p[1])) + 1.1;
+  return apShipSvg(u, u.x, u.y, u.a, "nb " + u.nb) + `<text x="${u.x.toFixed(2)}" y="${y.toFixed(2)}" class="ap-satxt nb">${u.nb === "prize" ? AP.g.pz ? "Abandoned 🏺" : "Abandoned" : "👻 Ghost"}</text>`;
+}
+
+function apArtHolder() { return AP.g.units.find(u => u.art && !u.dead && !u.wreck); }
+function apPrizeGrap(u, v) {
+  const g = AP.g, E = (v.grap || []).map(apUnit).filter(w => w && w.side !== u.side && apActive(w));
+  E.forEach(w => { if (!u.grap.includes(w.id)) { u.grap.push(w.id); w.grap = (w.grap || []).concat([u.id]); } });
+  if (!E.length) { apPrizeSearch(u, 0); return; }
+  apLog(g, `${E.map(w => w.lbl).join(" and ")} ${E.length > 1 ? "are" : "is"} on the abandoned ship too, so ${u.lbl} must win a boarding action first.`, u.side);
+  apBoard(u, E.sort((p, q) => apCS(p) - apCS(q))[0]);
+}
+function apPrizeSearch(u, m) {
+  const g = AP.g;
+  if (!g.pz) { apLog(g, "There is nothing left to find on the abandoned ship.", u.side); return; }
+  if (!apSkill(u, m, "searches the abandoned ship")) return;
+  g.pz = false; u.art = true;
+  apLog(g, `${u.lbl} ${u.nm} finds the artefact and takes it aboard!`, u.side);
+}
+function apArtBoard(u, v, du, dv) {
+  const g = AP.g;
+  if (du !== dv) {
+    const wi = du > dv ? u : v, lo = wi === u ? v : u;
+    if (lo.art && !wi.dead && !wi.wreck) { lo.art = false; wi.art = true; apLog(g, `${wi.lbl} takes the artefact from ${lo.lbl}.`, wi.side); }
+    const P = g.units.find(w => w.nb === "prize");
+    if (wi === u && g.pz && apActive(u) && (u.grap || []).includes(P.id) && (P.grap || []).includes(v.id)) apPrizeSearch(u, -1);
+  }
+  apArtSweep();
+}
+function apArtSweep() {
+  const g = AP.g;
+  g.units.forEach(u => {
+    if (!u.art || !(u.dead || u.wreck)) return;
+    u.art = false; g.artxy = {x: u.x, y: u.y};
+    apLog(g, `The artefact from ${u.lbl} is left floating in the sea.`, u.side);
+  });
+}
+function apArtPick(u) {
+  const g = AP.g;
+  apArtSweep();
+  if (!g.artxy || u.dead || u.surr || apSq(u) || apNs(u)) return;
+  const {x, y} = g.artxy;
+  if (apPolyD(apCorners(u), [[x, y], [x + 0.01, y], [x, y + 0.01]]) > 2) return;
+  g.artxy = null; u.art = true;
+  apLog(g, `${u.lbl} ${u.nm} picks the artefact up out of the sea.`, u.side);
+}
+function apReachPos(u, x, y, a, sp, P, r) { const d = apPolyD(apCorners(u, x, y, a), P); return d <= r && sp !== 3 ? 18 : -Math.min(24, Math.max(0, d - r + 1) * 0.9); }
+function apFleePos(u, x, y) {
+  const ed = Math.min(x, y, AP_W - x, AP_H - y);
+  return -AP.g.units.reduce((t, e) => t + (e.side === 1 - u.side && apActive(e) && !apNs(e) ? Math.max(0, 16 - Math.hypot(e.x - x, e.y - y)) * 0.5 : 0), 0) - (ed < 5 ? (5 - ed) * 3 : 0);
+}
+function apPrizePos(u, x, y, a, sp) {
+  const g = AP.g, h = apArtHolder();
+  if (apNs(u)) return 0;
+  if (u.art) return apFleePos(u, x, y);
+  if (h && h.side === u.side) return -Math.min(5, Math.hypot(h.x - x, h.y - y) * 0.12);
+  const w = apSq(u) ? 0.2 : apSize(u) >= 3 ? 1 : 0.8;
+  if (h) return apReachPos(u, x, y, a, sp, apCorners(h), 2.9) * w;
+  if (g.artxy) return apReachPos(u, x, y, a, 1, [[g.artxy.x, g.artxy.y], [g.artxy.x + 0.01, g.artxy.y], [g.artxy.x, g.artxy.y + 0.01]], 1.9) * w;
+  const P = g.units.find(q => q.nb === "prize");
+  return g.pz ? apReachPos(u, x, y, a, sp, apCorners(P), 2.9) * w * ((P.grap || []).some(id => (apUnit(id) || {}).side === u.side) ? 0.35 : 1) : 0;
+}
+function apPrizeGrapAI(u, L) {
+  const g = AP.g, c = L.find(v => v.art), P = L.find(v => v.nb === "prize");
+  if (u.art) return null;
+  if (c && apCS(u) >= apCS(c) - 1) return c;
+  if (!P) return undefined;
+  const on = (P.grap || []).map(apUnit).filter(Boolean), E = on.filter(w => w.side !== u.side && apActive(w));
+  if (on.some(w => w.side === u.side) && !E.length) return undefined;
+  return !E.length || apCS(u) >= Math.min(...E.map(apCS)) - 1 ? P : undefined;
+}
+function apPrizeChoice(u, L, live) {
+  const g = AP.g, P = L.find(v => v.nb === "prize"), c = live.find(v => v.art), v = live.slice().sort((p, q) => apCS(p) - apCS(q))[0];
+  if (c && apCS(u) >= apCS(c) - 2) return {dis: false, v: c.id};
+  if (u.art && live.length) return apCS(u) >= apCS(v) + 2 ? {dis: false, v: v.id} : {dis: true};
+  if (P && g.pz) return !live.length ? {dis: false, v: P.id} : apCS(u) >= apCS(v) - 1 ? {dis: false, v: v.id} : null;
+  return null;
+}
+function apPrizeScore() {
+  const h = apArtHolder(), ok = h && apIn(h) && !h.surr, pts = [0, 0];
+  if (ok) pts[h.side] = 1;
+  return apSaResult(pts, ok ? `${h.side ? "The AI's" : "Your"} ${h.lbl} carries the artefact.` : "Nobody carries the artefact.");
+}
+
+const AP_RZ = [[[0, 0], [12, 0], [12, 5], [5, 5], [5, 12], [0, 12]], [[0, 48], [12, 48], [12, 43], [5, 43], [5, 36], [0, 36]]];
+function apCaptOpts() {
+  const L = AP.g.units.filter(u => u.side === 1 - AP.g.att && !apNs(u)), S = L.filter(u => !apSq(u));
+  return S.length ? S : L;
+}
+function apCaptAuto() { return apCaptOpts().map(u => ({u, s: apSt(u, "SP") + apSt(u, "M") * 4 + apSt(u, "CS") * 3})).sort((p, q) => q.s - p.s)[0]; }
+function apWaveOpts() { return AP.g.units.filter(u => u.side === AP.g.att && !apFt(u) && !u.res); }
+function apWaveN() { return Math.floor(AP.g.units.filter(u => u.side === AP.g.att && !apFt(u)).length / 2); }
+function apWaveLeft() { return apWaveN() - AP.g.units.filter(u => u.res).length; }
+function apCaptSet(u) { u.capt = true; apLog(AP.g, `${u.side ? "The AI's" : "Your"} ${u.lbl} ${u.nm} carries the captured captain.`, u.side); }
+function apWaveAuto() { const L = apWaveOpts().sort((p, q) => apCost(q) - apCost(p)); for (let i = 1; i < L.length && apWaveLeft() > 0; i += 2) L[i].res = true; }
+function apWaveEnd() { const g = AP.g; g.wvDone = true; const L = g.units.filter(u => u.res); if (L.length) apLog(g, `Held back until turn 3: ${L.map(u => u.lbl).join(", ")}.`, g.att); }
+function apRescuePre(first) {
+  const g = AP.g, me = !AP.auto;
+  g.depFirst = first;
+  if (!g.capDone) {
+    if (me && g.att === 1) { g.phase = "pick"; g.pk = "capt"; apSave(); apRender(); return true; }
+    const c = apCaptAuto();
+    if (c) apCaptSet(c.u);
+    g.capDone = true;
+  }
+  if (!g.wvDone) {
+    if (me && g.att === 0 && apWaveLeft() > 0) { g.phase = "pick"; g.pk = "wave"; apSave(); apRender(); return true; }
+    apWaveAuto(); apWaveEnd();
+  }
+  return false;
+}
+function apPickFloat() {
+  const g = AP.g, cap = g.pk === "capt", L = cap ? apCaptOpts() : apWaveOpts();
+  return {x: 24, y: 24, r: 0, h: `<span class="sk-fwhy">${cap ? "Which ship carries the captured captain?" : `Half your fleet arrives at the start of turn 3. Hold back ${apWaveLeft()} more ${apWaveLeft() === 1 ? "ship" : "ships"}:`}</span>${L.map(u => `<button class="tbtn" data-ap="sapk" data-v="${u.id}">${esc(u.lbl)} ${esc(u.nm)}</button>`).join("")}<button class="tbtn primary" data-ap="sapa">Choose for me</button>`};
+}
+function apPickClick(k, d) {
+  const g = AP.g;
+  if (g.phase !== "pick") return;
+  const u = apUnit(d.v);
+  if (g.pk === "capt") {
+    const c = k === "sapa" ? (apCaptAuto() || {}).u : apCaptOpts().includes(u) ? u : null;
+    if (!c) return;
+    apCaptSet(c); g.capDone = true;
+  } else {
+    if (k === "sapa") apWaveAuto(); else if (apWaveOpts().includes(u)) u.res = true;
+    if (apWaveLeft() > 0) { apSave(); apRender(); return; }
+    apWaveEnd();
+  }
+  g.pk = null;
+  apStartDeploy(g.depFirst);
+}
+function apRescueWave(g) {
+  if (g.turn < 3) return;
+  const R = g.units.filter(u => u.res && u.x == null && !u.dead);
+  if (!R.length) return;
+  const D = R.map(() => apRoll(6));
+  AP.rq.push({lab: `The second wave arrives: D6 for ${R.map(u => u.lbl).join(", ")}, 1-3 north-west, 4-6 south-west`, dice: D.map(d => pcDie("d6", d, "W"))});
+  R.forEach((u, i) => {
+    const s = D[i] > 3, L = apLen(u) / 2 + 0.03, C = [];
+    for (let k = 1; k <= 30; k += 0.5) C.push({x: L, y: s ? AP_H - k : k, a: 90, k}, {x: k, y: s ? AP_H - L : L, a: s ? 0 : 180, k});
+    let b = null;
+    C.forEach(c => {
+      const P = apCorners(u, c.x, c.y, c.a);
+      if (apOffTable(P) || g.units.some(v => v !== u && apIn(v) && apOverlap(P, apCorners(v))) || g.ter.some(t => apSolid(t) && apOverlap(P, t.poly))) return;
+      const v = apPosScore(u, c.x, c.y, c.a) - (c.k + apWid(u) / 2 > 12 ? 100 + c.k : 0) - (!apFl(u) && apPathScan(u, c.x, c.y, c.a, 9, []).hit ? 40 : 0);
+      if (!b || v > b.v) b = Object.assign({v}, c);
+    });
+    if (!b) { apLog(g, `There is no room for ${u.lbl} to arrive yet.`, u.side); return; }
+    u.x = b.x; u.y = b.y; u.a = b.a; u.sp = 3; u.res = false;
+    apLog(g, `${u.lbl} ${u.nm} rolls ${D[i]} and arrives in the ${s ? "south" : "north"}-west at full speed.`, u.side);
+  });
+}
+function apCaptTest(u, v, du, dv) {
+  const g = AP.g, c = [u, v].find(w => w.capt);
+  if (!c) return;
+  const o = c === u ? v : u, got = o === u ? dv : du, gave = o === u ? du : dv;
+  if (o.surr || o.nb || o.dmg + got >= apSt(o, "SP")) return;
+  if (!apSkill(o, gave > got ? 1 : gave < got ? -1 : 0, `tries to take the captain${gave > got ? " (won the boarding action)" : gave < got ? " (lost the boarding action)" : ""}`, null, c)) return;
+  c.capt = false; o.capt = true;
+  apLog(g, `The captain is taken from ${c.lbl} aboard ${o.lbl} ${o.nm}!`, o.side);
+}
+function apCaptSweep() {
+  const g = AP.g;
+  g.units.forEach(u => { if (u.capt && (u.dead || u.wreck)) { u.capt = false; g.capDead = true; apLog(g, `The captain is lost with ${u.lbl} ${u.nm}.`, u.side); } });
+}
+function apRescuePos(u, x, y, a, sp) {
+  const g = AP.g, c = g.units.find(w => w.capt && apIn(w));
+  if (apFt(u) || !c) return 0;
+  if (u.capt) {
+    const w = u.side === g.att, off = Math.max(0, Math.abs(y - 24) - 4), go = w ? x : AP_W - x;
+    return go * 1.1 - off * (go > 30 ? 2.2 : 0.8) + apFleePos(u, x, Math.max(5, Math.min(43, y))) * 0.35 * (go > 36 ? 0.3 : 1);
+  }
+  if (c.side === u.side) return -Math.min(5, Math.hypot(c.x - x, c.y - y) * 0.12);
+  if (apFl(u)) return 0;
+  const now = apReachPos(u, x, y, a, sp, apCorners(c), 2.9);
+  if (now > 0) return now * (apSq(u) ? 0.3 : 2);
+  const m = (c.act ? 1 : 2) * apSt(c, "M") * Math.max(1, Math.min(2, c.sp || 1)), w = c.side === g.att ? 1 : -1, tx = Math.max(3, Math.min(AP_W - 3, c.x + w * m)), ty = Math.max(20, Math.min(28, c.y));
+  return apReachPos(u, x, y, a, 1, [[tx, ty], [tx + 0.01, ty], [tx, ty + 0.01]], 2) * (apSq(u) ? 0.3 : 1.8);
+}
+function apRescueGrapAI(u, L) {
+  if (u.capt) return null;
+  const c = L.find(v => v.capt);
+  return c && apCS(u) >= apCS(c) - 3 ? c : undefined;
+}
+function apRescueChoice(u, L, live) {
+  const c = L.find(v => v.capt);
+  if (c && !(apCrippled(u) && apCS(u) < apCS(c))) return {dis: false, v: c.id};
+  if (u.capt && live.length) { const v = live.slice().sort((p, q) => apCS(p) - apCS(q))[0]; return apCS(u) >= apCS(v) + 3 ? {dis: false, v: v.id} : {dis: true}; }
+  return null;
+}
+function apRescueScore() {
+  const g = AP.g, pts = [0, 0], c = g.units.find(u => u.capt);
+  g.units.forEach(u => { if (u.side < 2 && !apFt(u) && !(u.off && u.off.esc) && apGone(g, u)) pts[1 - u.side] += apSaVP(u); });
+  if (g.capEsc != null) return apSaResult(pts, `${g.capEsc ? "The AI" : "You"} got away with the captain.`, g.capEsc);
+  if (c && apIn(c) && !c.surr) pts[c.side] += 5;
+  return apSaResult(pts);
+}
+
+function apGhosts() { return AP.g ? AP.g.units.filter(u => u.nb === "ghost") : []; }
+function apGhost0(u, d) { const I = apTerPoly(["i", 24, 24, 7]); for (let k = 5; k < 20; k += 0.05) { u.x = u.y = 24 + d * k * Math.SQRT1_2; if (apPolyD(apCorners(u), I) >= 6) return; } }
+function apHaunt(u) { return AP.g.scn === 20 && u.side < 2 && !apNs(u) && u.x != null && apGhosts().some(k => apPolyD(apCorners(u), apCorners(k)) <= 4); }
+function apGhostHit(u, k) {
+  if (u.dead || u.wreck) return;
+  const n = apD(1, 6, u, `meets ${k.lbl}: D6${u.loot ? ` + ${u.loot} for the VP aboard` : ""} damage`, "W")[0] + (u.loot || 0);
+  apDamage(u, n, k.lbl);
+}
+function apGhostStep(u, s) {
+  if (apNs(u) || u.dead) return;
+  const n = Math.max(1, Math.ceil(Math.hypot(u.x - s.x, u.y - s.y) / 0.25)), P0 = apCorners(u, s.x, s.y, s.a);
+  apGhosts().forEach(k => {
+    const K = apCorners(k);
+    if (apOverlap(P0, K)) return;
+    for (let i = 1; i <= n; i++) if (apOverlap(apCorners(u, s.x + (u.x - s.x) * i / n, s.y + (u.y - s.y) * i / n, i === n ? u.a : s.a), K)) { apGhostHit(u, k); return; }
+  });
+}
+function apGhostClear(k, x, y) {
+  const P = apCorners(k, x, y, k.a);
+  return !AP.g.units.some(v => v !== k && apIn(v) && !apFl(v) && apOverlap(P, apCorners(v))) && !AP.g.ter.some(t => apSolid(t) && apOverlap(P, t.poly));
+}
+function apGhostNudge(u) {
+  apGhosts().forEach(k => {
+    if (apNs(u) || !apIn(u) || !apOverlap(apCorners(u), apCorners(k))) return;
+    for (let r = 0.1; r < 14; r += 0.1) for (let i = 0; i < 32; i++) {
+      const t = i / 32 * Math.PI * 2, x = k.x + Math.sin(t) * r, y = k.y - Math.cos(t) * r;
+      if (apOffTable(apCorners(k, x, y, k.a)) || !apGhostClear(k, x, y)) continue;
+      k.x = x; k.y = y; return;
+    }
+  });
+}
+function apGhostEnd() {
+  const g = AP.g, w = apFwd(g.wind * 45), I = apIsles()[0];
+  apLootEnd();
+  apGhosts().sort((p, q) => (q.x * w[0] + q.y * w[1]) - (p.x * w[0] + p.y * w[1])).forEach(k => {
+    const L = g.units.filter(u => u.side < 2 && apAlive(u) && !apNs(u)).map(u => ({u, d: apPolyD(apCorners(k), apCorners(u)), r: Math.random()})).sort((p, q) => p.d - q.d || p.r - q.r);
+    const far = I && apPolyD(apCorners(k), I.poly) > 16, t = far || !L.length ? {x: 24, y: 24} : L[0].u;
+    k.a = (Math.atan2(t.x - k.x, -(t.y - k.y)) * 180 / Math.PI + 360) % 360;
+    const f = apFwd(k.a), hit = new Set(), was = new Set(g.units.filter(u => u.side < 2 && apIn(u) && apOverlap(apCorners(k), apCorners(u))).map(u => u.id)), x0 = k.x, y0 = k.y;
+    let ok = null, m = 0;
+    for (let d = 0.2; d < 40; d += 0.2) {
+      const x = x0 + f[0] * d, y = y0 + f[1] * d;
+      if (apOffTable(apCorners(k, x, y, k.a))) break;
+      const P = apCorners(k, x, y, k.a);
+      g.units.forEach(u => { if (u.side < 2 && apAlive(u) && !apNs(u) && !was.has(u.id) && apOverlap(P, apCorners(u))) hit.add(u.id); });
+      if (apGhostClear(k, x, y)) { ok = {x, y}; m = d; if (d >= 8 - 1e-6) break; }
+    }
+    if (ok) { k.x = ok.x; k.y = ok.y; }
+    apLog(g, `${k.lbl[0].toUpperCase() + k.lbl.slice(1)} glides ${m.toFixed(1)}" towards ${t.lbl || "the island"}${hit.size ? `, through ${[...hit].map(id => apUnit(id).lbl).join(" and ")}` : ""}.`, 2);
+    hit.forEach(id => apGhostHit(apUnit(id), k));
+  });
+}
+function apHauntScore() {
+  const g = AP.g, pts = [0, 0];
+  g.units.forEach(u => {
+    if (u.side > 1 || apFt(u)) return;
+    const z = apSize(u);
+    if (apGone(g, u)) pts[1 - u.side] += apFl(u) ? 1 : z >= 4 ? 3 : z >= 2 ? 1 : 0;
+    else if (z >= 3 && apIn(u) && !apFl(u)) pts[u.side] += u.loot || 0;
+  });
+  return apSaResult(pts);
 }
