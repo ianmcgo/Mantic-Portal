@@ -323,7 +323,7 @@ function dzUnitsTable(fid) {
 }
 function rosterHtml(a) {
   if (!a.roster || !a.roster.length) return "";
-  return `<h2>Units</h2><div class="grid">${a.roster.map(([t, sub, img]) => `<a class="card rcard" href="#${TITLE_SLUG[t] || slugOf(t)}"><img src="${esc(img)}" alt="${esc(t)} miniature" loading="lazy" onerror="this.remove()"><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></a>`).join("")}</div>`;
+  return `<h2>${esc(a.rosterT || "Units")}</h2><div class="grid">${a.roster.map(([t, sub, img]) => `<a class="card rcard" href="#${TITLE_SLUG[t] || slugOf(t)}"><img src="${esc(img)}" alt="${esc(t)} miniature" loading="lazy" onerror="this.remove()"><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></a>`).join("")}</div>`;
 }
 function factionSections(a) {
   let h = rosterHtml(a);
@@ -436,7 +436,8 @@ function articleHtml(a) {
   let body = a.text && a.text.trim() ? linkify(prose(a.text), a.slug) : ent ? `<p>${esc(autoIntro(a))}</p>` : `<p class="empty">No lore text yet.</p>`;
   body = body.replace("<p>[[shipcard]]</p>", () => a.card ? arCardHtml(a.card, {fac: a.card.fac, c: a.card.c}) + (a.card.special && a.card.special.length ? `<div class="arc-rules">${arDescList(a.card.special)}</div>` : "") : "");
   body = body.split("<p>[[vanguard]]</p>").join(`<p><a class="btn" href="index.html#vanguard">Open the Vanguard section</a></p>`);
-  const extra = (a.kind === "faction" ? factionSections(a) : ent ? entitySections(a) : gameSections(a)) + (a.slug === "miniatures" ? miniList() : "");
+  body = body.split("<p>[[dreadball]]</p>").join(`<p><a class="btn" href="index.html#dreadball">Open the DreadBall section</a></p>`);
+  const extra = (a.kind === "faction" ? factionSections(a) : ent ? (a.rosterT ? rosterHtml(a) : "") + entitySections(a) : gameSections(a)) + (a.slug === "miniatures" ? miniList() : "");
   const facOf = a.fac ? `<p class="kind">Army: ${a.fac.map(s => `<a class="wl" href="#${s}">${esc(BY_SLUG[s].title)}</a>`).join(", ")}</p>` : "";
   const troops = troopsHtml(a);
   return `<h1>${esc(a.title)}</h1><div class="kind">${kind}</div>${facOf}${leadImg(a)}${body}${troops}${picturesHtml(a)}${extra}${refsHtml(a)}<p class="credit">${esc(CREDIT)}</p>`;
@@ -727,7 +728,7 @@ function buildIndex() {
   ARTICLES.forEach(a => {
     let head = "", buf = [];
     String(a.text || "").split(/\n\n+/).forEach(p => {
-      if (p === "[[shipcard]]" || p === "[[vanguard]]") return;
+      if (p === "[[shipcard]]" || p === "[[vanguard]]" || p === "[[dreadball]]") return;
       const m = p.match(/^#{2,3} (.*)/);
       if (m) { add(a, head, buf.join(" ")); head = plain(m[1]); buf = []; } else buf.push(p);
     });
@@ -831,7 +832,7 @@ render();
 </style>
 <script>
 (function () {
-  var cur = "1.189", shown = false, last = 0;
+  var cur = "1.190", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
