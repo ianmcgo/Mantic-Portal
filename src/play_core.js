@@ -259,6 +259,16 @@ const PC_FLOOR = {
     }
     for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(${R() < .6 ? "12,9,6" : "200,180,140"},${.05 + R() * .16})`; x.fillRect(R() * N, R() * N, 1 + R() * 2, 1 + R() * 2); }
   }},
+  ds: {bg: 0x120e0a, paint: (x, N, R) => {
+    x.fillStyle = "#1b1611"; x.fillRect(0, 0, N, N);
+    const n = 6, s = N / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const X = i * s, Y = j * s, k = R(), L = k < .4 ? [[0, 0, s, s]] : k < .7 ? [[0, 0, s, s / 2], [0, s / 2, s, s / 2]] : [[0, 0, s / 2, s], [s / 2, 0, s / 2, s]];
+      L.forEach(([a, b, w, h]) => { const v = 66 + R() * 26, g = x.createLinearGradient(X + a, Y + b, X + a + w, Y + b + h); g.addColorStop(0, `rgb(${v * 1.25},${v * 1.16},${v * 1.02})`); g.addColorStop(1, `rgb(${v * .8},${v * .73},${v * .62})`); x.fillStyle = g; x.beginPath(); x.roundRect(X + a + 4, Y + b + 4, w - 8, h - 8, 9); x.fill(); });
+    }
+    for (let i = 0; i < 16000; i++) { x.fillStyle = `rgba(${R() < .6 ? "12,9,6" : "210,192,158"},${.05 + R() * .15})`; x.fillRect(R() * N, R() * N, 1 + R() * 2, 1 + R() * 2); }
+    x.strokeStyle = "rgba(10,7,4,.6)"; for (let i = 0; i < 16; i++) { let a = R() * N, b = R() * N, t = R() * 7; x.lineWidth = 1 + R() * 1.8; x.beginPath(); x.moveTo(a, b); for (let k = 0; k < 8; k++) { t += R() * 1.4 - .7; a += Math.cos(t) * 20; b += Math.sin(t) * 20; x.lineTo(a, b); } x.stroke(); }
+  }},
   ss: {bg: 0x070b12, paint: (x, N, R) => PC_FLOOR.hf.paint(x, N, R)},
   aw: {bg: 0x101010, paint: (x, N, R) => {
     x.fillStyle = "#3b3c3d"; x.fillRect(0, 0, N, N);
@@ -483,7 +493,8 @@ function pcTrack(P, cur) {
 let PC_M = null;
 const PC_MTXT = {
   u: ["Tap where to start: a unit or any spot", "Now tap where to end", "Tap again to start a new measurement"],
-  c: ["Tap the cube to start from", "Now tap the cube to end in", "Tap again to start a new measurement"]
+  c: ["Tap the cube to start from", "Now tap the cube to end in", "Tap again to start a new measurement"],
+  s: ["Tap the square to start from", "Now tap the square to end in", "Tap again to start a new measurement"]
 };
 
 function pcMeasBtn(C) { return `<button class="tbtn pc-mbtn${C.meas ? " on" : ""}" data-pcm="${C.meas ? "off" : "on"}" aria-pressed="${C.meas ? "true" : "false"}" title="Measure a distance on the map">📏 Measure</button>`; }

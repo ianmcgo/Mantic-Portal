@@ -1471,6 +1471,19 @@ Tests (Chromium): 60 AI against AI games per pairing, all finished with no overl
 - The text is rewritten in short words, numbers kept. Guesses are marked in notes: 16 points in the mercenary fee table, the Plague objective timing in Message Received, and the Enforcers' campaign result line.
 - When third edition arrives: extend the Version 3 chapters in `deadzone_rules.json`, move them first in `add()`, and change `GAMES.dz` `ver` and `verNote`.
 
+### Dungeon Saga Play AI (v1.198)
+- Files: `ds_play.js` (map, rules, generator engine), `ds_play_ai.js`, `ds_play_ui.js`, `ds_play.css`. Prefix `dgp`, state `DGP`, overlay `#dgp` with classes `sk kp vp dgp` (it reuses the Vanguard `.vp-*` styles). Save key `ewp_ds_play_v1`. Dice floor theme `ds` and measure text set `s` are in `play_core.js`.
+- Adventure: The Path of the Righteous. `DGP_ROOM`/`DGP_DOORS`/`DGP_FOLK` use the printed map's column and row; `dgpXY` turns it a quarter so the hall runs left to right (x = row, y = 9 - column). Facing 0 right, 1 down, 2 left, 3 up. Rooms stay dark until the door opens.
+- `team` 0 is the Heroes, 1 the Overlord. `g.hs` is the human's team. `dgpWho(team)` gives the display side (0 blue, 1 red).
+- Everything the uploads do not print sits in `DGP_RULE` (numbers, deck mix, notes). Setup and Settings, Rules and stand-ins, list the notes. Replace them there when real cards arrive. Pillar strength 2, spell effects, potions, Slam, Forgebreaker and the deck mix are all guesses.
+- Phases: hero, int (an Interrupt), ol, end, over. `dgpDo(cmd)` takes `{id, mv, a, it, to, feat, end}`, `{k:"raise"}`, `{k:"card"}` or `{k:"endturn"}`. Saves happen only at a turn question, so the generator can restart from the state.
+- Skeleton limits (3 and 1) count models on the board. If a new room needs a Skeleton Warrior and the limit is reached, a Pile of Bones is laid instead (FAQ).
+- A Healing Potion is drunk on its own to stop the last wound. Free Strikes are always taken. Danse Macabre moves the Minions for either player.
+- AI: `dgpPlan` scores every square, facing and action with exact dice odds (`dgpOdds`). Heroes follow the Break Ward caster to the nearest pillar or needed door; the AI knows which doors hide pillars. Easy cares less about danger; the levels otherwise differ in random error.
+- Balance, AI against AI: adventure Heroes win about 45% on Normal, 40% on Hard, 25% on Easy; the Dolgarth four about 32%. Tune with `DGP_RULE.ward` first.
+- Parties: the adventure four, the Dwarf King's Quest four, or any saved party of 4 with Venetia or Danor. Danor only has Break Ward and Burn.
+
+## Firefight rules and rosters (v1.193)
 ## Firefight rules and rosters (v1.196)
 
 Sources Ian uploaded on 23 Dec 2026, by age: 2016 Warpath Firefight book (two PDFs, lore and pictures only) < beta 0.4 rules and list sheet (Oct 2021) < Firefight Free Rules (2022, finished second edition core) < the app's `ff_units.json` from the Mantic Companion. Units were not changed, because the uploaded lists are older.
