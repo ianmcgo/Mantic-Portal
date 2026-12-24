@@ -158,7 +158,7 @@ function* bpScatter(from, o) {
     if (hit) {
       const v = hit, can = bpHand(v) && bpFront(v.h, v.f, org) && org !== v.h, c = can ? bpCatchN(v) : 0, cd = g.cd[v.side];
       if (can && c + cd > 0) {
-        const w = yield {k: "ask", side: v.side, u: v.id, q: `The ball flies at ${bpNm(v)}. Catch it? (${bpPct(bpGe(c, v.s[3], 1))} with ${bpPlus(Math.max(0, c), "die")})`, opts: [{t: "Catch", v: 1, cls: "primary"}, {t: `Let it go${g.fans[v.side].length ? " (lose 2 fan cards)" : ""}`, v: 0}], ai: () => bpAiCatch(v, c)};
+        const w = yield {k: "ask", side: v.side, u: v.id, q: `The ball flies at ${bpNm(v)}. Catch it? (${c > 0 ? `${bpPct(bpGe(c, v.s[3], 1))} with ${bpPlus(c, "die")}` : g.cd[v.side] ? "0 dice, unless you add Coaching Dice" : "0 dice, it would fail"})`, opts: [{t: "Catch", v: 1, cls: "primary"}, {t: `Let it go${g.fans[v.side].length ? " (lose 2 fan cards)" : ""}`, v: 0}], ai: () => bpAiCatch(v, c)};
         if (w) {
           const s = yield* bpTest(v, {lab: "Catch", n: c, need: v.s[3], k: 1, pf: q => bpGe(q, v.s[3], 1), imp: 0.8});
           if (s >= 1) {

@@ -34,7 +34,7 @@ function bpHold(u, h) {
     let safe = 1;
     BP.g.units.forEach(v => { if (v.side === u.side || !bpUp(v)) return; const d = bpD(v.h, h); if (d <= v.m + 1) safe *= d <= 2 ? 0.7 : 0.82; });
     const n = bpNext(u, h), z = Math.min(...bpZones(u.side).map(q => bpD(h, q.k)));
-    return 0.25 + Math.max(0.2, safe) * (0.45 * Math.max(n.v1, 0.7 * n.v2) + 0.3) - z * 0.012;
+    return 0.7 * (0.25 + Math.max(0.2, safe) * (0.45 * Math.max(n.v1, 0.7 * n.v2) + 0.3) - z * 0.012);
   });
 }
 function bpAfter(u, h, left) { const n = bpNext(u, h), H = bpHold(u, h); return Math.max(H, left >= 1 ? n.v1 : 0, left >= 2 ? n.v2 : 0); }
@@ -149,6 +149,7 @@ function bpAiCard(s) {
   }
   return null;
 }
+function bpSlack(s) { const e = BP.g.err[s]; return e > 0 && bpRnd() < e; }
 function bpAiPick(s) {
   const g = BP.g, t0 = [], ball = [], other = [];
   if (g.fr) {
@@ -163,10 +164,10 @@ function bpAiPick(s) {
   if (cp) return cp;
   const hold = bpBallPlan(s, ball);
   bpAiHits(s, other); bpAiMove(s, other);
-  const mis = g.err[s] > 0 && bpRnd() < g.err[s], srt = (a, b) => b.v - a.v;
+  const mis = bpSlack(s), srt = (a, b) => b.v - a.v;
   ball.sort(srt); other.sort(srt);
   let B = ball.find(q => q.v > hold + 0.03 && q.v > 0.02), O = other[0];
-  if (mis) { B = ball[Math.floor(bpRnd() * Math.min(5, ball.length))] || B; O = other[Math.floor(bpRnd() * Math.min(6, other.length))] || O; if (B && B.v < -0.35) B = null; }
+  if (mis) { const A = ball.concat(other).filter(q => q.v > -0.7); return A.length ? A[Math.floor(bpRnd() * A.length)].c : {k: "end"}; }
   const can = g.tok, res = B ? B.need : 0, big = O && B && O.v > B.v && O.v > 0.35;
   if (B && (can <= res || !O || O.v < 0.06) && !big) return B.c;
   if (O && O.v > 0.04) return O.c;
@@ -177,7 +178,7 @@ function bpAiPick(s) {
 }
 function bpAiCd(u, o) {
   const g = BP.g, have = g.cd[u.side];
-  if (!o.pf || !have) return 0;
+  if (!o.pf || !have || bpSlack(u.side)) return 0;
   let k = 0;
   while (k < Math.min(2, have) && (o.pf(o.n + k + 1) - o.pf(o.n + k)) * (o.imp || 0.3) > (bpTeamT(u.side) === "kolossals" ? 0.03 : 0.12)) k++;
   return k;
@@ -185,7 +186,7 @@ function bpAiCd(u, o) {
 function bpAiRr(e, pr, lk, hand) {
   const imp = (e.imp || 0.3) * pr;
   if (lk && imp > 0.05) return "lucky";
-  if (!hand.length || imp < (hand.length > 3 ? 0.18 : 0.25)) return null;
+  if (!hand.length || bpSlack(e.u.side) || imp < (hand.length > 3 ? 0.18 : 0.25)) return null;
   return ["up", "steal", "run", "slam", "heal", "throw", "anyG", "anyS", "anyJ", "any", "jinx", "die", "tok", "fan"].find(c => hand.includes(c));
 }
 function bpAiCatch(v, c) { const g = BP.g, p = bpGe(c + Math.min(1, g.cd[v.side]), v.s[3], 1); return v.side === g.side && !g.end ? (p > 0.3 ? 1 : 0) : 1; }
@@ -193,5 +194,5 @@ const bpAway = (s, h) => Math.min(...BP_ZN.filter(z => z.s === bpSgn(s)).map(z =
 function bpAiPush(w, l, L) { return L.slice().sort((a, b) => bpAway(w.side, b) - bpAway(w.side, a) + (bpThreat(l, a) - bpThreat(l, b)) * 0.4)[0]; }
 function bpAiFollow(w, l) { return bpHas(l) && !bpHas(w) ? 1 : 0; }
 function bpAiSlip(t, L) { const sc = h => bpHas(t) ? bpAfter(t, h, 1) + bpThreat(t, h) * 0.2 : bpPos(t, h) + (h === BP.g.ball.h && bpHand(t) && !t.pr ? 0.4 : 0); const b = L.slice().sort((a, c) => sc(c) - sc(a))[0]; return sc(b) > sc(t.h) + 0.01 ? b : null; }
-function bpAiRI(u, O) { const b = O[0], t = bpU(b.t), n = bpHas(t) ? bpNext(t, t.h).v1 : 0; return b.v * (bpHas(t) ? 0.55 + Math.min(0.8, n) : 0.3) > 0.28 ? b : null; }
+function bpAiRI(u, O) { if (bpSlack(u.side)) return null; const b = O[0], t = bpU(b.t), n = bpHas(t) ? bpNext(t, t.h).v1 : 0; return b.v * (bpHas(t) ? 0.55 + Math.min(0.8, n) : 0.3) > 0.28 ? b : null; }
 function bpAiRef(L) { const g = BP.g, E = bpPitch(0).concat(bpPitch(1)).filter(u => u.side !== g.side); if (!E.length) return null; return L.slice().sort((a, b) => E.reduce((s, u) => s + bpD(a, u.h), 0) - E.reduce((s, u) => s + bpD(b, u.h), 0))[0]; }

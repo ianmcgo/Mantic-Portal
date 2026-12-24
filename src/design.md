@@ -1425,3 +1425,13 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - Balance, about 290 AI against AI games with the ready-made teams: Marauders 70% wins, Plague 66%, Enforcers 54%, Forge Fathers 48%, Asterians 44%, Rebs 39%, Veer-myn 19%. First player wins about half. Games last about 4 Rounds.
 - Headless runs: `ZP.auto`, `ZP.fast`, `ZP.nosave` and `zpPump(ms)`. Reset all three before a normal game.
 - Third edition swap: replace the factions, weapons and items in `dz2_data.py`, the numbers in `ZP_R`, missions in `ZP_SCN` / `ZP_MAP`, then the action functions whose rules changed. The screen reads names and stats from the data.
+
+## DreadBall Play AI (v1.197)
+- Files: `db_play.js` (state, pitch geometry, odds, reach), `db_play_run.js` (rules as generators), `db_play_ai.js` (AI), `db_play_ui.js`, `db_play.css`. Prefix `bp`, state `BP`, storage `ewp_db_play_v1`. Injected by build.py through `__DB_PLAY_JS__` and `__DB_PLAY_CSS__`.
+- Same pattern as Vanguard: generators over the JSON state `BP.g` yield `ask`, `turn`, `dep`, `dice`, `wait`. The match is saved between steps. The simulator runs with `auto`, `fast`, `nosave`.
+- Hexes: `BP_C[i]`, centres 2 units apart, the Home end on the right. `bpReach` gives the best route and its chance; green, amber and orange hexes come from it.
+- AI: `bpBallPlan`, `bpAiHits` and `bpAiMove` list options with a value, `bpAiPick` takes one. `g.err[side]` is the chance of a slip (`bpSlack`): a random listed option, or no Coaching Dice, re-roll or Run Interference. The 0.7 in `bpHold` stops the AI sitting on the ball; higher values scored less.
+- Mirror matches, AI only: Hard beat Normal 53 to 27, Normal beat Easy 49 to 30 (1 draw).
+- Any DreadBall rules or data change must be carried into these files. `BP_AB` lists the supported abilities; others are shown to the player as not used through `bpUnused`.
+- Guesses: starting line is the own half off the centreline; pitch layout and the 54-card deck (`BP_CARDS`, `BP_DECK`) are made for the app because the free documents lack the deck list; every callable Foul is called; Strong Tail and Martial Artist give attackers from the rear -1; the Entry Area is the neighbours of the Entry Hex; a Stomp hurts only on a double; Giants take one hex; both odd centreline hexes count for launch hits; Sudden Death stops after 14 Rushes as a draw; Phaser ignores threats and passes through Players.
+- Not used: Coaching Assistants, Cheerleaders, support staff, Captain card decks, Punts, and the abilities missing from `BP_AB`.
