@@ -125,7 +125,7 @@ function vgdPower() {
   }
   return h + `<button class="${P.phase ? "tbtn" : "rollbtn"} wide" data-vgdroll="pow" style="margin-top:12px">${P.phase ? "New Round: roll" : "Roll"} ${arPl(n, "Power Die", "Power Dice")}</button>
     <div class="vg-tw"><table class="vg-t"><tbody><tr><td>1</td><td>Activate one more model this Turn</td></tr><tr><td>1</td><td>1 more die on an attack or Armour roll</td></tr><tr><td>1</td><td>Heroic Effort: a short action for a model that has acted</td></tr><tr><td>1</td><td>Clear a Fatigue token in the End Phase</td></tr><tr><td>2</td><td>Group Defence, Group Shoot or Group Assault</td></tr></tbody></table></div>
-    <p class="hint">The rules do not list the six faces of each Power Die. The app uses red 0 0 1 1 1 2, white 0 1 1 1 2 2, blue 0 1 1 2 2 3, which is a guess.</p>${vgdRead("playing the game", "Power")}`;
+    <p class="hint">Swords on each die: red 0 0 1 1 1 2, white 0 1 1 1 2 2, blue 1 1 2 2 2 3.</p>${vgdRead("playing the game", "Power")}`;
 }
 function renderVgDice() {
   const v = VGD_MENU.some(x => x[0] === dview) ? dview : "menu";

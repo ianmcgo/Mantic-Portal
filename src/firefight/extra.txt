@@ -1,0 +1,53 @@
+# Beta Missions
+## About these missions|Beta 0.4
+These three missions were in Mantic's 2021 beta rules but not in the free rulebook. All of them use 12" Deployment Zones along the long table edges and last 5 Rounds.
+## Control the Intel|Beta 0.4
+Both sides want what is scattered across the battlefield: data terminals, ammunition or food.
+**Set-up.** After choosing table edges and before deploying, place D4+2 Objectives. Roll to see who starts, then take turns. Each goes in your opponent's half, outside the Deployment Zones and at least 6" from any other.
+**Winning.** At the end of each Round, score 1 Victory Point for each Objective you control. The player with the most points at the end of the game wins.
+## Seismic Shift|Beta 0.4
+The planet is breaking up under the fighting. At the start of each Round, roll a D8.
+|Roll|What happens this Round|
+|1 or 2|**Unstable.** Every unit takes a Nerve test. A unit that fails is Pinned.|
+|3 or 4|**Cracked earth.** Units cannot Sprint.|
+|5 or 6|**Rumbling ground.** Shoot actions are at an extra -1.|
+|7 or 8|**Eruptions.** Every unit takes 1 point of damage, or 2 if it is in a building.|
+**Winning.** Add up the points of the enemy units each side destroyed. The player ahead by at least 10% of the game size wins.
+## Raid the Labs|Beta 0.4
+This whole area is a secret Mazon Labs site. The rewards are great, and so are the risks.
+**Set-up.** Take turns to place six research buildings. Each goes in your opponent's half, outside the Deployment Zones and at least 3" from any other. Nobody can go inside them.
+**Searching.** A unit touching a building can search it as a short action. Walkers, Vehicles, flyers, Beasts and Bulky units cannot. A building can be searched many times. Roll a D8.
+|Roll|You find|
+|1 or 2|**Specimens.** Two Stage 2A Leapers attack. They count as Charging and you cannot react. Fight one round, then remove them. Score 1 Victory Point if your unit survives.|
+|3 or 4|**Med packs.** The unit gets back D4 Health Points, and lost models can return. This does nothing for Constructs.|
+|5 or 6|**Research files.** Score 1 Victory Point.|
+|7 or 8|**Vital research.** Score 2 Victory Points.|
+**Winning.** The player with the most Victory Points wins.
+# Games for More Players
+## Deployment|Mantic, Halloween 2025
+- Everyone makes a Recon Roll. The highest picks one of the four table edges, then the next highest, and so on.
+- Players deploy their whole force in that order. Nobody can withhold units, but each player may keep up to a quarter of their units in Reserve, rounding down.
+## Turn order|Mantic, Halloween 2025
+- In Round 1, the first player to deploy goes first. Play then goes clockwise around the table.
+- In later Rounds, whoever finished activating first starts, and play goes clockwise from them.
+- An Extra Activation costs 2 Command Points instead of 1.
+# Command Protocols Changes
+## What the newer book changes|Mantic news
+Mantic listed these changes from the free second edition rules when the Command Protocols book came out in 2023. The full rules are only in the book, so this chapter is a summary, not a replacement.
+- You never need more than an 8 to hit. The half dice rule is gone.
+- Games up to 1,250 points use a 48" x 48" table and games of about 1,500 points use 72" x 48".
+- The player with the Initiative chooses to go first or second in the Round.
+- An Extra Activation cannot be used on the very first Turn of a Round.
+- Each Faction Order can be used only once per Round, and every faction has six of them, all rewritten.
+- There are two new actions: Overwatch and Steady Aim.
+- Something must be four levels lower, not three, before it stops giving cover.
+- A unit Charging a target it cannot see is at -1 to hit.
+- Rules for Reserves, buildings, transports and terrain Heights are updated, and fortified terrain is added.
+- Many keywords are new or reworded. Factions have Trademark weapons that work with their Orders.
+- There are eight new Battle Missions, and an Annihilation game mode for armored forces.
+## Later update|Mantic news
+A later rules update, called Alignment Protocols, changed some units and tidied up the wording.
+- Weapons with Slow Reload can now be used with Steady Aim.
+- Orders are written in one style: name, cost, Aura or Instant with a range, then who it affects.
+- The cost shown for a Boosted Order is the full cost, not the extra.
+The unit lists in the army builder already include this update.

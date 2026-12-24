@@ -1,0 +1,20 @@
+Reconnect the Synapse|B|Friendly Cypher, Cypher Warden, Black Talon and Marionette units in range gain Regeneration (7+).
+Balance Through Death|M|Friendly Kalyshi units in range can add 3" to every Advance or Sprint this Round.
+Silent Strike|B|One friendly Black Talon unit in range can Shoot at once. This does not use its activation.
+Shield Boost|B|Friendly units in range that have the Shield keyword gain 1 shield, up to 4.
+Target Acquired|B|Choose an enemy unit in sight. Until the end of the Round, Shoot actions against it with Genling and TAG weapons get +1 to hit and Weight of Fire (1). The newer lists show this as an Aura, so it may now work in another way.
+Rapid Advance|B|Friendly units in range that are not Pinned can move 6". They cannot Assault, and this does not use their activation. The newer lists show this as an Aura, so it may now work in another way.
+For The Council|B|Each friendly Troop unit in range can lose its Pin Marker or get 1 Health Point back.
+Firestorm||In the free rules, the Peacekeeper Captain has "We Feel No Pain" (2 points) instead: friendly units within 12" gain Resilient (2). No free text for the newer Command Order was found. It may match the Faction Order of the same name.
+The Star Realm Endures|B|Friendly units in range can Hit the Dirt as a free action.
+Precision Optics||Friendly units in range gain Marksman and Weight of Fire (1).
+Hammerstrike|B|Friendly units in range gain Blast (D2) in Assault.
+For the Money||Friendly units in range are not Pinned by hits from Pinning weapons.
+Mutation|B|Friendly units in range gain Resilient (1), Frenzy (1) and 1 more AP in Assault.
+Blood Lust|B|Friendly units in range that are not Pinned can move 3" and gain Terrifying for the Round. This does not use their activation.
+Reinvigoration|B|Friendly units in range that are not Pinned can Blaze Away for free.
+Exploding Rats|B|Friendly Troop units in range gain 1 more AP with every weapon.
+Willing Sacrifice|B|A friendly Night Terror or Nightmare unit in range loses Health Points. For every 2 lost, this unit gets 1 back. The beta names the units Night Stalkers and Night Crawlers, so this match is a guess.
+Aura of Dread|B|Every enemy unit within 18" takes a Nerve test. Each one that fails is Pinned.
+Incite the Lair|B|Friendly units in range can remove a Pin Marker. The beta calls this Order Incite the Burrow.
+On Your Feet Soldier!|B|Two friendly units in range can remove a Pin Marker. The beta calls this Order Up and At Them, so the match is a guess.

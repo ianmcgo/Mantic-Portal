@@ -1,6 +1,6 @@
 const bpF = n => (+n).toFixed(2);
 const bpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-bp="${k}"${d || ""}>${t}</button>`;
-const BP_UPDATES = [["v1.192", "DreadBall Play AI: all 30 teams or your own from the builder, the full 14 Rushes with Sudden Death, Fouls, Fan Checks, cards, Run Interference, Easy, Normal and Hard, and a win-rate simulator."]];
+const BP_UPDATES = [["v1.197", "DreadBall Play AI: all 30 teams or your own from the builder, the full 14 Rushes with Sudden Death, Fouls, Fan Checks, cards, Run Interference, Easy, Normal and Hard, and a win-rate simulator."]];
 const bpSel = () => BP.sel ? bpU(BP.sel) : null;
 const bpMy = () => !!(BP.g && BP.ask && BP.ask.k === "turn" && BP.ask.side === 0 && !BP.auto);
 const bpMayAct = u => !!(bpMy() && u && !u.side && bpKinds(u).length);

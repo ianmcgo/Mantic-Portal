@@ -1,0 +1,58 @@
+ff-art-cover|1d3_103|R 1|Cover art of the Warpath: Firefight rulebook|firefight
+ff-art-free-cover|2b1_4849|F 1|Peacekeepers with shields hold the line|firefight, enforcer-peacekeepers
+ff-art-marines|d239_16164|B 118|Corporation Marines advance under their dropships|corporation-veterans, corporation-marines, gcps
+ff-art-marines-air|1d4_115|R 3|Marines and a gunship|corporation-marines
+ff-art-striders|1d5_165|R 4|A Plague Strider against an Iron Ancestor|iron-ancestors, strider
+ff-art-plague-general|1d6_208|R 5|A Plague soldier leads the horde against a marine|the-plague
+ff-art-peacekeeper|1d7_286|R 6|A Peacekeeper Captain among Forge Fathers|enforcer-peacekeepers, enforcers
+ff-art-drill|1d9_366|R 8|A Forge Father drill in the workshops of a ship|heavy-inferno-drills, forge-fathers
+ff-art-veer-soldier|1d9_374|R 8|A Veer-myn warrior|veer-myn
+ff-art-brokkrs|1d10_555|R 9|Forge Fathers at work deep inside a ship|brokkrs, ward-ship
+ff-art-asterian-crash|1d13_1778|R 12|Forge Fathers face Asterians in front of a burning craft|forge-fathers, asterians
+ff-art-forge-tank|1d14_1797|R 13|A Forge Father signals the advance beside a tank|forge-fathers, steel-warriors
+ff-art-chira-landing|1d25_2557|R 24|Chira carriers land Asterians in the middle of a Plague horde|chira-transporter, asterians, the-plague
+ff-art-plague-faces|1d28_2585|R 27|The faces of the Plague|plague-zombies
+ff-art-malignus|1d76_3843|R 75|Veer-myn with a chemical weapon|maligni, veer-myn
+ff-art-teraton|2b9_324|F 8|A Plague Teraton charges through the fire|plague-teraton, the-plague
+ff-art-peacekeeper-shield|2b10_329|F 9|A Peacekeeper with a blade and shield|enforcer-peacekeepers, enforcers
+ff-art-night-fight|2b12_388|F 11|Enforcers and Striders in a night battle|enforcers, strider
+ff-art-accuser|2b13_424|F 12|An Accuser flies between burning towers|accuser-interceptor
+ff-art-chira-night|2b20_1580|F 19|An Asterian craft lands its troops in the dark|chira-transporter
+ff-art-tunnel-runner|2b23_1858|F 22|Matsudan and Asterians face Veer-myn Tunnel Runners|tunnel-runners, matsudan, veer-myn
+ff-art-hornet|2b26_1993|F 25|A Hornet fires as it leaves the hangar|hornet
+ff-art-gunships|2b35_2803|F 34|Gunships over a burning city|gcps
+ff-art-siege|2b36_2851|F 35|A corporate assault on a walled city|gcps, firefight
+ff-art-space-battle|2b41_4430|F 40|An Asterian fleet against corporate warships|asterians
+ff-art-street-fight|2b42_3000|F 41|Marines fight off the Plague in the streets|the-plague, corporation-marines
+ff-art-marauders|2b43_4440|F 42|Marauders against Asterian Cyphers|marauders, orc-commandos
+ff-art-dropship|2b47_3899|F 46|Enforcers jump from their dropship|enforcers
+ff-art-jetbikes|2b48_3929|F 47|Enforcer jet bikes race ahead of the infantry|jet-bikes
+ff-art-ripper|2b50_3963|F 49|A Marauder in a Ripper suit|marauders
+ff-photo-enforcers|1d33_2629|R 32|An Enforcer force with jet bikes and a Strider|enforcers
+ff-photo-veer-myn|1d7_280|R 6|A Veer-myn army on the table|veer-myn
+ff-photo-tunneller|1d65_3339|R 64|A Tunneller breaks the surface|tunneller
+ff-photo-tunnel-runners|1d72_3799|R 71|Tunnel Runners roll over a marine position|tunnel-runners
+ff-photo-interceptor|1d59_3119|R 58|An Enforcer aircraft over a landing pad|accuser-interceptor
+ff-photo-hornet|1d75_3831|R 74|Rangers beside a Hornet dropship|hornet, rangers
+ff-photo-mule|1d58_3115|R 57|A Mule and its marines|mule
+ff-photo-captain|1d69_3741|R 68|A Commando Captain with Commandos|orc-commandos
+ff-photo-boxed|2b4_35|F 3|The second edition Firefight set|firefight
+ff-photo-snow-asterians|2b33_2717|F 32|A large Asterian force on an ice world|asterians
+ff-photo-snow-forge|2b34_2724|F 33|A Forge Father force on an ice world|forge-fathers
+ff-photo-marauders|2b25_1988|F 24|Marauders and Enforcers fight over supplies|marauders
+ff-photo-marines-ruins|d236_14335|B 115|Corporation Marines move through ruins|corporation-marines
+ff-photo-recruits|d241_17579|B 120|Corporation Recruits on the attack|corporation-recruits
+ff-photo-raider|d250_21337|B 129|A Commando with a jump pack|sky-scraper-jump-pack
+ff-photo-monobike|d218_6954|B 97|A Pathfinder on an EP-54 monobike|ep-54-monobike, enforcer-pathfinders
+ff-photo-chroma|d210_4040|B 89|Chroma Force Platform|chroma-force-platform
+ff-photo-ajax|d220_7955|B 99|Peacekeepers and Striders with shields|ajax-strider
+ff-photo-ancestor-guns|d230_12538|B 109|Iron Ancestor with gun and hammer|iron-ancestors
+ff-photo-ancestor-hammers|d230_12544|B 109|Iron Ancestor with two hammers|iron-ancestors
+ff-photo-ancestor-beam|d230_12541|B 109|Iron Ancestor with a heavy cannon|iron-ancestors
+ff-sketch-ingulf|d234_14312|B 113|Sketch of Ingulf Krestursson with hounds|ingulf-krestursson
+ff-sketch-lancer|d245_18869|B 124|Sketch of a corporate tank|lancer
+ff-sketch-orc|d248_19825|B 127|Sketch of a Goran Auxiliary|goran-auxiliaries, orcs
+ff-sketch-raptor|d253_22821|B 132|Sketch of a Marauder Raptor|goblin-raptors
+ff-sketch-hornet|d261_26082|B 140|Sketch of a Plague Hornet|hornet
+ff-art-plague-horde|d262_26583|B 141|A horde of third generation Plague|stage-3-ghouls
+ff-photo-heavy-weapon|d237_14885|B 116|A marine heavy weapons team|corporation-marines

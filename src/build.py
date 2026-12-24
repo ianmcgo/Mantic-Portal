@@ -30,10 +30,13 @@ def embed_maps(rules):
                 sec['h'] = '<figure class="dzmap"><img src="' + uri + '" alt="Battlefield map for ' + sec['t'].replace('"', '') + '"></figure>' + sec['h']
                 del sec['img']
     return rules
-dz_rules = embed_maps(json.load(open(os.path.join(base_dir, 'deadzone_rules.json'))))
+from dz2_rules import add as dz2_add
+dz_rules = dz2_add(embed_maps(json.load(open(os.path.join(base_dir, 'deadzone_rules.json')))))
 html = html.replace('__DZRULES__', json.dumps(dz_rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
-ff_rules = embed_maps(json.load(open(os.path.join(base_dir, 'firefight_rules.json'), encoding='utf-8')))
 ff_units = json.load(open(os.path.join(base_dir, 'ff_units.json'), encoding='utf-8'))
+from ff_rules import ff_rules as ff_rules_all, ff_ref
+ff_rules = ff_rules_all(embed_maps(json.load(open(os.path.join(base_dir, 'firefight_rules.json'), encoding='utf-8'))), ff_units)
+html = html.replace('__FFREF__', json.dumps(ff_ref(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 ff_imgs = json.load(open(os.path.join(base_dir, 'ff_images.json'), encoding='utf-8'))
 for fid, units in ff_units.items():
     for u in units:
@@ -145,6 +148,10 @@ html = html.replace('__VG_PLAY_CSS__', open(os.path.join(base_dir, 'vg_play.css'
 html = html.replace('__DB_PLAY_CSS__', open(os.path.join(base_dir, 'db_play.css'), encoding='utf-8').read()).replace('__DB_PLAY_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('db_play.js', 'db_play_run.js', 'db_play_ai.js', 'db_play_ui.js')))
 html = html.replace('__VG_DICE_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('vg_core.js', 'vg_dice.js')))
 html = html.replace('__VGDATA__', json.dumps(vg_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+from ds_data import ds_data, ds_rules
+html = html.replace('__DS_CSS__', open(os.path.join(base_dir, 'ds_builder.css'), encoding='utf-8').read()).replace('__DS_JS__', open(os.path.join(base_dir, 'ds_builder.js'), encoding='utf-8').read())
+html = html.replace('__DSDATA__', json.dumps(ds_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+html = html.replace('__DSRULES__', json.dumps(ds_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from ss_data import ss_data, ss_rules
 html = html.replace('__SS_CSS__', open(os.path.join(base_dir, 'ss_builder.css'), encoding='utf-8').read()).replace('__SS_JS__', open(os.path.join(base_dir, 'ss_builder.js'), encoding='utf-8').read())
 html = html.replace('__SS_DICE_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('ss_core.js', 'ss_dice.js')))

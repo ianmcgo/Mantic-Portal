@@ -45,6 +45,66 @@
    "Chroma Force Platform"
   ],
   [
+   "images/ff/ff-kalyshi-deathstrike.webp",
+   "Kalyshi Deathstrike"
+  ],
+  [
+   "images/ff/ff-matsudan-toshiyori.webp",
+   "Matsudan Toshiyori"
+  ],
+  [
+   "images/ff/ff-matsudan-gyoji.webp",
+   "Matsudan Gyoji"
+  ],
+  [
+   "images/ff/ff-matsudan-ronin.webp",
+   "Matsudan Ronin"
+  ],
+  [
+   "images/ff/ff-haniwa-duelist-marionettes.webp",
+   "Haniwa Duelist Marionettes"
+  ],
+  [
+   "images/ff/ff-matsudan-combat-team.webp",
+   "Matsudan Combat Team"
+  ],
+  [
+   "images/ff/ff-matsudan-heavy-assault-team.webp",
+   "Matsudan Heavy Assault Team"
+  ],
+  [
+   "images/ff/ff-matsudan-support-team.webp",
+   "Matsudan Support Team"
+  ],
+  [
+   "images/ff/ff-matsudan-fire-team.webp",
+   "Matsudan Fire Team"
+  ],
+  [
+   "images/ff/ff-matsudan-gravbike.webp",
+   "Matsudan Gravbike"
+  ],
+  [
+   "images/ff/ff-assassin.webp",
+   "Assassin"
+  ],
+  [
+   "images/ff/ff-spectra-blademaster.webp",
+   "Spectra Blademaster"
+  ],
+  [
+   "images/ff/ff-chira-transporter.webp",
+   "Chira Transporter"
+  ],
+  [
+   "images/ff/ff-shade-escort-gunship.webp",
+   "Shade Escort Gunship"
+  ],
+  [
+   "images/ff/ff-daidarabotchi-support-mech.webp",
+   "Daidarabotchi Support Mech"
+  ],
+  [
    "images/units/nastanza.webp",
    "Nastanza"
   ],
@@ -77,6 +137,26 @@
    "images/dreadball/team-starhawks.webp",
    "Shan-Meeg Starhawks",
    "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/firefight/ff-art-asterian-crash.webp",
+   "Forge Fathers face Asterians in front of a burning craft",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 12"
+  ],
+  [
+   "images/firefight/ff-art-chira-landing.webp",
+   "Chira carriers land Asterians in the middle of a Plague horde",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 24"
+  ],
+  [
+   "images/firefight/ff-art-space-battle.webp",
+   "An Asterian fleet against corporate warships",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 40"
+  ],
+  [
+   "images/firefight/ff-photo-snow-asterians.webp",
+   "A large Asterian force on an ice world",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 32"
   ]
  ],
  "enforcers": [
@@ -143,6 +223,30 @@
   [
    "images/ff/ff-persecutor-bomber.webp",
    "Persecutor Bomber"
+  ],
+  [
+   "images/ff/ff-enforcer-drones.webp",
+   "Enforcer Drones"
+  ],
+  [
+   "images/ff/ff-pathfinder-monocycles.webp",
+   "Pathfinder Monocycles"
+  ],
+  [
+   "images/ff/ff-pathfinder-c3m4-combat-drone.webp",
+   "Pathfinder C3M4 Combat Drone"
+  ],
+  [
+   "images/ff/ff-ajax-strider.webp",
+   "Ajax Strider"
+  ],
+  [
+   "images/ff/ff-damantor-sniper-platform.webp",
+   "Damantor Sniper Platform"
+  ],
+  [
+   "images/ff/ff-mkiv-novashock-peacekeepers.webp",
+   "MKIV Novashock Peacekeepers"
   ],
   [
    "images/units/sergeant-howlett.webp",
@@ -213,6 +317,31 @@
    "images/wiki/dz2-enforcer-art.webp",
    "Assault Enforcers jump into battle",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 95"
+  ],
+  [
+   "images/firefight/ff-art-peacekeeper.webp",
+   "A Peacekeeper Captain among Forge Fathers",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 6"
+  ],
+  [
+   "images/firefight/ff-art-peacekeeper-shield.webp",
+   "A Peacekeeper with a blade and shield",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 9"
+  ],
+  [
+   "images/firefight/ff-art-night-fight.webp",
+   "Enforcers and Striders in a night battle",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 11"
+  ],
+  [
+   "images/firefight/ff-art-dropship.webp",
+   "Enforcers jump from their dropship",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 46"
+  ],
+  [
+   "images/firefight/ff-photo-enforcers.webp",
+   "An Enforcer force with jet bikes and a Strider",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 32"
   ]
  ],
  "forge-fathers": [
@@ -289,6 +418,42 @@
    "Sturnhammer Battle Tank"
   ],
   [
+   "images/ff/ff-thorgarim.webp",
+   "Thorgarim"
+  ],
+  [
+   "images/ff/ff-master-artificer.webp",
+   "Master Artificer"
+  ],
+  [
+   "images/ff/ff-karfi-command-tank.webp",
+   "Karfi Command Tank"
+  ],
+  [
+   "images/ff/ff-hultr-half-track.webp",
+   "Hultr Half Track"
+  ],
+  [
+   "images/ff/ff-knarr-assault-tank.webp",
+   "Knarr Assault Tank"
+  ],
+  [
+   "images/ff/ff-gungnir-artillery-tank.webp",
+   "Gungnir Artillery Tank"
+  ],
+  [
+   "images/ff/ff-juggernaut.webp",
+   "Juggernaut"
+  ],
+  [
+   "images/ff/ff-drakkar-apc.webp",
+   "Drakkar APC"
+  ],
+  [
+   "images/ff/ff-rekkhyrr.webp",
+   "Rekkhyrr"
+  ],
+  [
    "images/units/the-helfather.webp",
    "The Helfather"
   ],
@@ -325,6 +490,26 @@
    "images/dreadball/team-delvers.webp",
    "Midgard Delvers",
    "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/firefight/ff-art-drill.webp",
+   "A Forge Father drill in the workshops of a ship",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 8"
+  ],
+  [
+   "images/firefight/ff-art-asterian-crash.webp",
+   "Forge Fathers face Asterians in front of a burning craft",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 12"
+  ],
+  [
+   "images/firefight/ff-art-forge-tank.webp",
+   "A Forge Father signals the advance beside a tank",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 13"
+  ],
+  [
+   "images/firefight/ff-photo-snow-forge.webp",
+   "A Forge Father force on an ice world",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 33"
   ]
  ],
  "gcps": [
@@ -355,6 +540,66 @@
   [
    "images/ff/ff-tad-65-hornet-dropship.webp",
    "TAD-65 Hornet Dropship"
+  ],
+  [
+   "images/ff/ff-canis-command-vehicle.webp",
+   "Canis Command Vehicle"
+  ],
+  [
+   "images/ff/ff-bronco-armoured-car.webp",
+   "Bronco Armoured Car"
+  ],
+  [
+   "images/ff/ff-veteran-monocycles.webp",
+   "Veteran Monocycles"
+  ],
+  [
+   "images/ff/ff-onager-artillery-vehicle.webp",
+   "Onager Artillery Vehicle"
+  ],
+  [
+   "images/ff/ff-ranger-snipers.webp",
+   "Ranger Snipers"
+  ],
+  [
+   "images/ff/ff-riot-troopers.webp",
+   "Riot Troopers"
+  ],
+  [
+   "images/ff/ff-tac-drone.webp",
+   "TAC Drone"
+  ],
+  [
+   "images/ff/ff-tad-67-hornet-horntail-gunship.webp",
+   "TAD-67 Hornet \"Horntail\" Gunship"
+  ],
+  [
+   "images/ff/ff-marine-lieutenant.webp",
+   "Marine Lieutenant"
+  ],
+  [
+   "images/ff/ff-veterans.webp",
+   "Veterans"
+  ],
+  [
+   "images/ff/ff-gcps-ajax-strider.webp",
+   "GCPS Ajax Strider"
+  ],
+  [
+   "images/ff/ff-wolverine-apc.webp",
+   "Wolverine APC"
+  ],
+  [
+   "images/ff/ff-wolverine-tank.webp",
+   "Wolverine Tank"
+  ],
+  [
+   "images/ff/ff-veteran-boarding-squad-beta.webp",
+   "Veteran Boarding Squad"
+  ],
+  [
+   "images/ff/ff-recruits.webp",
+   "Recruits"
   ],
   [
    "images/units/ogre-terminator.webp",
@@ -399,6 +644,21 @@
    "images/wiki/dz2-gcps-enforcers.webp",
    "Enforcers and Corporation Marines",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 31"
+  ],
+  [
+   "images/firefight/ff-art-marines.webp",
+   "Corporation Marines advance under their dropships",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 118"
+  ],
+  [
+   "images/firefight/ff-art-gunships.webp",
+   "Gunships over a burning city",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 34"
+  ],
+  [
+   "images/firefight/ff-art-siege.webp",
+   "A corporate assault on a walled city",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 35"
   ]
  ],
  "marauders": [
@@ -443,6 +703,70 @@
    "Stuntbot"
   ],
   [
+   "images/ff/ff-marauder-mule-transport.webp",
+   "Marauder Mule Transport"
+  ],
+  [
+   "images/ff/ff-ripper-warlord.webp",
+   "Ripper Warlord"
+  ],
+  [
+   "images/ff/ff-marauder-weapon-teams.webp",
+   "Marauder Weapon Teams"
+  ],
+  [
+   "images/ff/ff-marauder-brawlers.webp",
+   "Marauder Brawlers"
+  ],
+  [
+   "images/ff/ff-marauder-raptor-beta.webp",
+   "Marauder Raptor"
+  ],
+  [
+   "images/ff/ff-rippermech-beta.webp",
+   "Rippermech (Beta)"
+  ],
+  [
+   "images/ff/ff-raider-command-vehicle.webp",
+   "Raider Command Vehicle"
+  ],
+  [
+   "images/ff/ff-gruntbots.webp",
+   "Gruntbots"
+  ],
+  [
+   "images/ff/ff-marauders-tad-65-hornet-dropship.webp",
+   "TAD-65 Hornet Dropship"
+  ],
+  [
+   "images/ff/ff-tad-67-hornet-stinger-gunship.webp",
+   "Tad-67 Hornet \"Stinger\" Gunship"
+  ],
+  [
+   "images/ff/ff-thumper-beta.webp",
+   "Thumper"
+  ],
+  [
+   "images/ff/ff-marauders-wolverine-tank.webp",
+   "Wolverine Tank"
+  ],
+  [
+   "images/ff/ff-hammer-assault-tank-beta.webp",
+   "Hammer Assault Tank"
+  ],
+  [
+   "images/ff/ff-brawler-captain.webp",
+   "Brawler Captain"
+  ],
+  [
+   "images/ff/ff-wolverine-apc.webp",
+   "Wolverine APC"
+  ],
+  [
+   "images/ff/ff-bronco-armoured-car.webp",
+   "Bronco Armoured Car"
+  ],
+  [
    "images/units/boomer-grenadier.webp",
    "Boomer"
   ],
@@ -482,6 +806,21 @@
    "images/dreadball/team-smackers.webp",
    "Greenmoon Smackers",
    "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/firefight/ff-art-marauders.webp",
+   "Marauders against Asterian Cyphers",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 42"
+  ],
+  [
+   "images/firefight/ff-art-ripper.webp",
+   "A Marauder in a Ripper suit",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 49"
+  ],
+  [
+   "images/firefight/ff-photo-marauders.webp",
+   "Marauders and Enforcers fight over supplies",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 24"
   ]
  ],
  "mazon-labs": [
@@ -498,12 +837,84 @@
    "Failed Experiments \"Zombies\""
   ],
   [
+   "images/ff/ff-reanimation-division.webp",
+   "Reanimation Division"
+  ],
+  [
+   "images/ff/ff-black-wing-containment-unit.webp",
+   "Black Wing Containment Unit"
+  ],
+  [
    "images/units/dr-gayle-simmonds.webp",
-   "Doctor Gayle Simmonds"
+   "Head Scientist"
+  ],
+  [
+   "images/ff/ff-infected-lab-technician.webp",
+   "Infected Lab Technician"
+  ],
+  [
+   "images/ff/ff-rangers.webp",
+   "Black Wing Ranger Commander"
+  ],
+  [
+   "images/ff/ff-marine-major.webp",
+   "Black Wing Commander"
+  ],
+  [
+   "images/ff/ff-canis-command-vehicle.webp",
+   "Black Wing Canis Command Vehicle"
+  ],
+  [
+   "images/ff/ff-mule-transport.webp",
+   "Black Wing Mule Transport"
+  ],
+  [
+   "images/ff/ff-marines.webp",
+   "Black Wing Marines"
+  ],
+  [
+   "images/ff/ff-veteran-monocycles.webp",
+   "Black Wing Veteran Monocycles"
+  ],
+  [
+   "images/ff/ff-murderbirds.webp",
+   "Experimental Murderbirds"
+  ],
+  [
+   "images/ff/ff-riot-troopers.webp",
+   "Black Wing Grenadiers"
+  ],
+  [
+   "images/ff/ff-tac-drone.webp",
+   "Black Wing TAC Drones"
+  ],
+  [
+   "images/ff/ff-gcps-strider.webp",
+   "Black Wing Heavy Support Strider"
+  ],
+  [
+   "images/ff/ff-tad-65-hornet-dropship.webp",
+   "Black Wing TAD-65 Hornet Dropship"
+  ],
+  [
+   "images/ff/ff-gcps-ajax-strider.webp",
+   "Black Wing Ajax Strider"
+  ],
+  [
+   "images/ff/ff-bronco-armoured-car.webp",
+   "Black Wing Bronco Armoured Car"
+  ],
+  [
+   "images/ff/ff-tad-67-hornet-horntail-gunship.webp",
+   "Black Wing TAD-67 Hornet \"Horntail\" Gunship"
   ],
   [
    "images/units/chovar-psychic.webp",
-   "Neuro-linked Chovar"
+   "Neuro-Linked Chovar"
+  ],
+  [
+   "images/wiki/krastavor.webp",
+   "Experimental Krastavor"
   ],
   [
    "images/wiki/np-simmonds-lab.webp",
@@ -538,6 +949,85 @@
    "images/wiki/dz2-gunslinger-sketch.webp",
    "Sketch of a gunman in a long coat",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 104"
+  ]
+ ],
+ "nightstalkers": [
+  [
+   "images/ff/ff-banshee.webp",
+   "Banshee"
+  ],
+  [
+   "images/ff/ff-butchers.webp",
+   "Butchers"
+  ],
+  [
+   "images/ff/ff-butcher-fleshripper.webp",
+   "Butcher Fleshripper"
+  ],
+  [
+   "images/ff/ff-scarecrows.webp",
+   "Scarecrows"
+  ],
+  [
+   "images/ff/ff-spectres.webp",
+   "Spectres"
+  ],
+  [
+   "images/ff/ff-dread-ravager.webp",
+   "Dread Ravager"
+  ],
+  [
+   "images/ff/ff-luctus-void-rays.webp",
+   "Luctus Void-Rays"
+  ],
+  [
+   "images/ff/ff-reapers.webp",
+   "Reapers"
+  ],
+  [
+   "images/ff/ff-nihilitas-void-ray.webp",
+   "Nihilitas Void-Ray"
+  ],
+  [
+   "images/ff/ff-void-touched-mutants.webp",
+   "Void Touched Mutants"
+  ],
+  [
+   "images/ff/ff-needlefangs.webp",
+   "Needlefangs"
+  ],
+  [
+   "images/ff/ff-fiends.webp",
+   "Fiends"
+  ],
+  [
+   "images/ff/ff-shade.webp",
+   "Shade"
+  ],
+  [
+   "images/ff/ff-shadow-hounds.webp",
+   "Shadow Hounds"
+  ],
+  [
+   "images/ff/ff-terror.webp",
+   "Terror"
+  ],
+  [
+   "images/ff/ff-dream-hunter.webp",
+   "Dream Hunter"
+  ],
+  [
+   "images/vanguard/nightstalkers-horror.webp",
+   "Horror"
+  ],
+  [
+   "images/vanguard/nightstalkers-mind-screech.webp",
+   "Mind Screech"
+  ],
+  [
+   "images/wiki/nightstalkers.webp",
+   "Nightstalkers strike force",
+   "Mantic Games website (manticgames.com), picture firefight-nightstalkers-strike-force-bundle-correct.webp"
   ]
  ],
  "rebs": [
@@ -638,6 +1128,70 @@
  ],
  "the-nameless": [
   [
+   "images/ff/ff-kuttunid-fixer.webp",
+   "Kuttunid \"Fixer\""
+  ],
+  [
+   "images/ff/ff-exocites-squid.webp",
+   "Exocites \"Squid\""
+  ],
+  [
+   "images/ff/ff-magnumites-ogres.webp",
+   "Magnumites \"Ogres\""
+  ],
+  [
+   "images/ff/ff-toxomite-blaster.webp",
+   "Toxomite \"Blaster\""
+  ],
+  [
+   "images/ff/ff-feromites-knights-clawfists.webp",
+   "Feromites \"Knights, Clawfists\""
+  ],
+  [
+   "images/ff/ff-stymitopod-assassins-creepers.webp",
+   "Stymitopod \"Assassins, Creepers\""
+  ],
+  [
+   "images/ff/ff-bathomite-firestorm.webp",
+   "Bathomite \"Firestorm\""
+  ],
+  [
+   "images/ff/ff-gooyangii-riflemen.webp",
+   "Gooyangii \"Riflemen\""
+  ],
+  [
+   "images/ff/ff-feromite-knight-clawfist-prime.webp",
+   "Feromite \"Knight, Clawfist\" Prime"
+  ],
+  [
+   "images/ff/ff-psychotroid-screamer.webp",
+   "Psychotroid \"Screamer\""
+  ],
+  [
+   "images/ff/ff-cuttlepod-scuttler-swarm.webp",
+   "Cuttlepod \"Scuttler\" Swarm"
+  ],
+  [
+   "images/ff/ff-undulan-gunslingers.webp",
+   "Undulan \"Gunslingers\""
+  ],
+  [
+   "images/ff/ff-pulmonotid-slug-slimer.webp",
+   "Pulmonotid \"Slug, Slimer\""
+  ],
+  [
+   "images/ff/ff-phrakatid-crabbie.webp",
+   "Phrakatid \"Crabbie\""
+  ],
+  [
+   "images/ff/ff-dranthropatid-goliath.webp",
+   "Dranthropatid \"Goliath\""
+  ],
+  [
+   "images/ff/ff-ichthyopatid-gorgon-tic-louse.webp",
+   "Ichthyopatid \"Gorgon, Tic, Louse\""
+  ],
+  [
    "images/units/project-oberon.webp",
    "Oberon"
   ],
@@ -687,6 +1241,62 @@
   [
    "images/units/plague-strider.webp",
    "Plague Strider"
+  ],
+  [
+   "images/ff/ff-stage-3a-ghouls.webp",
+   "Stage 3A \"Ghouls\""
+  ],
+  [
+   "images/ff/ff-corruption.webp",
+   "Corruption"
+  ],
+  [
+   "images/ff/ff-tad-65-plague-hornet-dropship.webp",
+   "TAD-65 Plague Hornet Dropship"
+  ],
+  [
+   "images/ff/ff-plague-mortar-mule.webp",
+   "Plague Mortar Mule"
+  ],
+  [
+   "images/ff/ff-plague-mule-transport.webp",
+   "Plague Mule Transport"
+  ],
+  [
+   "images/ff/ff-stage-2a-leaper-sentient.webp",
+   "Stage 2A \"Leaper\" Sentient"
+  ],
+  [
+   "images/ff/ff-murderbirds.webp",
+   "Murderbirds"
+  ],
+  [
+   "images/ff/ff-stage-3a-bruisers.webp",
+   "Stage 3A \"Bruisers\""
+  ],
+  [
+   "images/ff/ff-stage-3a-crushers.webp",
+   "Stage 3A \"Crushers\""
+  ],
+  [
+   "images/ff/ff-stage-3a-weapon-team.webp",
+   "Stage 3A Weapon Team"
+  ],
+  [
+   "images/ff/ff-propagator-command-vehicle.webp",
+   "Propagator Command Vehicle"
+  ],
+  [
+   "images/ff/ff-wolverine-apc.webp",
+   "Wolverine APC"
+  ],
+  [
+   "images/ff/ff-wolverine-tank.webp",
+   "Wolverine Tank"
+  ],
+  [
+   "images/ff/ff-veteran-monocycles.webp",
+   "Stage 3A \"Blitzer\" Monocycles"
   ],
   [
    "images/units/murderbirds.webp",
@@ -746,6 +1356,26 @@
    "images/wiki/dz2-stage-2-art.webp",
    "A Plague mutant feeds",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 52-53"
+  ],
+  [
+   "images/firefight/ff-art-plague-general.webp",
+   "A Plague soldier leads the horde against a marine",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 5"
+  ],
+  [
+   "images/firefight/ff-art-chira-landing.webp",
+   "Chira carriers land Asterians in the middle of a Plague horde",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 24"
+  ],
+  [
+   "images/firefight/ff-art-teraton.webp",
+   "A Plague Teraton charges through the fire",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 8"
+  ],
+  [
+   "images/firefight/ff-art-street-fight.webp",
+   "Marines fight off the Plague in the streets",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 41"
   ]
  ],
  "veer-myn": [
@@ -798,6 +1428,42 @@
    "Tunneller"
   ],
   [
+   "images/ff/ff-clawshots.webp",
+   "Clawshots"
+  ],
+  [
+   "images/ff/ff-death-engine.webp",
+   "Death Engine"
+  ],
+  [
+   "images/ff/ff-mutant-rat-fiend.webp",
+   "Mutant Rat Fiend"
+  ],
+  [
+   "images/ff/ff-brood-guard.webp",
+   "Brood Guard"
+  ],
+  [
+   "images/ff/ff-pack-leader.webp",
+   "Pack Leader"
+  ],
+  [
+   "images/ff/ff-rat-swarms.webp",
+   "Rat Swarms"
+  ],
+  [
+   "images/ff/ff-tangle-tunneller.webp",
+   "Tangle Tunneller"
+  ],
+  [
+   "images/ff/ff-saturation-tunneller.webp",
+   "Saturation Tunneller"
+  ],
+  [
+   "images/wiki/the-piper.webp",
+   "The Piper"
+  ],
+  [
    "images/units/night-terror-with-spitter.webp",
    "Night Terror With Spitter"
   ],
@@ -834,6 +1500,26 @@
    "images/dreadball/team-stealers.webp",
    "Skittersneak Stealers",
    "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/firefight/ff-art-veer-soldier.webp",
+   "A Veer-myn warrior",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 8"
+  ],
+  [
+   "images/firefight/ff-art-malignus.webp",
+   "Veer-myn with a chemical weapon",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 75"
+  ],
+  [
+   "images/firefight/ff-art-tunnel-runner.webp",
+   "Matsudan and Asterians face Veer-myn Tunnel Runners",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 22"
+  ],
+  [
+   "images/firefight/ff-photo-veer-myn.webp",
+   "A Veer-myn army on the table",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 6"
   ]
  ],
  "aberration": [
@@ -876,6 +1562,68 @@
   [
    "images/ff/ff-accuser-interceptor.webp",
    "Accuser Interceptor"
+  ],
+  [
+   "images/firefight/ff-art-accuser.webp",
+   "An Accuser flies between burning towers",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 12"
+  ],
+  [
+   "images/firefight/ff-photo-interceptor.webp",
+   "An Enforcer aircraft over a landing pad",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 58"
+  ]
+ ],
+ "ajax-strider": [
+  [
+   "images/wiki/np-ajax-strider.webp",
+   "GR95 Ajax Strider",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 10"
+  ],
+  [
+   "images/ff/ff-ajax-strider.webp",
+   "Ajax Strider"
+  ],
+  [
+   "images/ff/ff-gcps-ajax-strider.webp",
+   "GCPS Ajax Strider"
+  ],
+  [
+   "images/wiki/ajax-strider.webp",
+   "Ajax Siege Strider",
+   "Mantic Games website (manticgames.com), picture Ajax-Siege-Strider.jpeg"
+  ],
+  [
+   "images/wiki/np-striders.webp",
+   "Enforcer Striders, an Ajax among them, against a Plague Strider",
+   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 31"
+  ],
+  [
+   "images/firefight/ff-photo-ajax.webp",
+   "Peacekeepers and Striders with shields",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 99"
+  ]
+ ],
+ "assassin": [
+  [
+   "images/ff/ff-assassin.webp",
+   "Assassin"
+  ],
+  [
+   "images/wiki/assassin.webp",
+   "Assassin drone",
+   "Mantic Games website (manticgames.com), picture ewp-asterian-assassin-drone.webp"
+  ]
+ ],
+ "bathomites": [
+  [
+   "images/ff/ff-bathomite-firestorm.webp",
+   "Bathomite \"Firestorm\""
+  ],
+  [
+   "images/wiki/bathomites.webp",
+   "Bathomite",
+   "Mantic Games website (manticgames.com), picture Nameless-Bathomite.jpeg"
   ]
  ],
  "brandr-urban-assault-vehicles": [
@@ -884,28 +1632,221 @@
    "Brandr Urban Assault Vehicle"
   ]
  ],
+ "bronco-armoured-car": [
+  [
+   "images/ff/ff-bronco-armoured-car.webp",
+   "Bronco Armoured Car"
+  ]
+ ],
+ "chira-transporter": [
+  [
+   "images/ff/ff-chira-transporter.webp",
+   "Chira Transporter"
+  ],
+  [
+   "images/wiki/chira-transporter.webp",
+   "Chira",
+   "Mantic Games website (manticgames.com), picture ewp-asterian-chira.webp"
+  ],
+  [
+   "images/firefight/ff-art-chira-landing.webp",
+   "Chira carriers land Asterians in the middle of a Plague horde",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 24"
+  ],
+  [
+   "images/firefight/ff-art-chira-night.webp",
+   "An Asterian craft lands its troops in the dark",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 19"
+  ]
+ ],
  "chroma-force-platform": [
   [
    "images/ff/ff-chroma-force-platform.webp",
    "Chroma Force Platform"
+  ],
+  [
+   "images/firefight/ff-photo-chroma.webp",
+   "Chroma Force Platform",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 89"
+  ]
+ ],
+ "daidarabotchi": [
+  [
+   "images/ff/ff-daidarabotchi-support-mech.webp",
+   "Daidarabotchi Support Mech"
+  ],
+  [
+   "images/wiki/daidarabotchi.webp",
+   "Daidarabotchi",
+   "Mantic Games website (manticgames.com), picture Matsudan-Daidarabotchi-In-World-Photo.webp"
+  ]
+ ],
+ "damantor-sniper-platform": [
+  [
+   "images/ff/ff-damantor-sniper-platform.webp",
+   "Damantor Sniper Platform"
+  ],
+  [
+   "images/wiki/damantor-sniper-platform.webp",
+   "Damantor Sniper Platform",
+   "Mantic Games website (manticgames.com), picture Enforcer-damantor-sniper-platform-left.webp"
+  ]
+ ],
+ "death-engines": [
+  [
+   "images/ff/ff-death-engine.webp",
+   "Death Engine"
+  ]
+ ],
+ "drakkar-apc": [
+  [
+   "images/ff/ff-drakkar-apc.webp",
+   "Drakkar APC"
+  ],
+  [
+   "images/wiki/drakkar-apc.webp",
+   "Drakkar (Epic Warpath)",
+   "Mantic Games website (manticgames.com), picture ewp-forge-father-drakkar.webp"
+  ],
+  [
+   "images/wiki/drakkar-apc-2.webp",
+   "Drakkar APC",
+   "Mantic Games website (manticgames.com), picture WP-Forge-Father-Drakkar-APC-WEB.webp"
+  ]
+ ],
+ "exocites": [
+  [
+   "images/ff/ff-exocites-squid.webp",
+   "Exocites \"Squid\""
+  ],
+  [
+   "images/wiki/exocites.webp",
+   "Exocites",
+   "Mantic Games website (manticgames.com), picture nameless-exocites.webp"
+  ]
+ ],
+ "goliath": [
+  [
+   "images/ff/ff-dranthropatid-goliath.webp",
+   "Dranthropatid \"Goliath\""
+  ],
+  [
+   "images/wiki/goliath.webp",
+   "Goliath",
+   "Mantic Games website (manticgames.com), picture Goliath-isolated.png"
+  ]
+ ],
+ "gorgons": [
+  [
+   "images/ff/ff-ichthyopatid-gorgon-tic-louse.webp",
+   "Ichthyopatid \"Gorgon, Tic, Louse\""
+  ]
+ ],
+ "gruntbots": [
+  [
+   "images/ff/ff-gruntbots.webp",
+   "Gruntbots"
+  ],
+  [
+   "images/wiki/gruntbots.webp",
+   "Gruntbot",
+   "Mantic Games website (manticgames.com), picture Marauder-Gruntbot-Bolts-product-shot.png"
+  ]
+ ],
+ "gungnir-artillery": [
+  [
+   "images/ff/ff-gungnir-artillery-tank.webp",
+   "Gungnir Artillery Tank"
+  ],
+  [
+   "images/wiki/gungnir-artillery.webp",
+   "Gungnir Artillery Tank",
+   "Mantic Games website (manticgames.com), picture Forge-Father-Gungnir-Artillery-Tank-isolated-web.webp"
+  ]
+ ],
+ "hammer-assault-tanks": [
+  [
+   "images/ff/ff-hammer-assault-tank-beta.webp",
+   "Hammer Assault Tank"
+  ],
+  [
+   "images/wiki/hammer-assault-tanks.webp",
+   "Hammer Assault Tank",
+   "Mantic Games website (manticgames.com), picture ewp-marauder-hammer-assault-tank-isolated.webp"
   ]
  ],
  "heavy-inferno-drills": [
   [
    "images/units/inferno-drill.webp",
    "Heavy Inferno Drill"
+  ],
+  [
+   "images/firefight/ff-art-drill.webp",
+   "A Forge Father drill in the workshops of a ship",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 8"
   ]
  ],
  "hornet": [
   [
+   "images/ff/ff-marauders-tad-65-hornet-dropship.webp",
+   "TAD-65 Hornet Dropship"
+  ],
+  [
    "images/ff/ff-tad-65-hornet-dropship.webp",
    "TAD-65 Hornet Dropship"
+  ],
+  [
+   "images/ff/ff-tad-65-plague-hornet-dropship.webp",
+   "TAD-65 Plague Hornet Dropship"
+  ],
+  [
+   "images/ff/ff-tad-67-hornet-horntail-gunship.webp",
+   "TAD-67 Hornet \"Horntail\" Gunship"
+  ],
+  [
+   "images/ff/ff-tad-67-hornet-stinger-gunship.webp",
+   "Tad-67 Hornet \"Stinger\" Gunship"
+  ],
+  [
+   "images/firefight/ff-art-hornet.webp",
+   "A Hornet fires as it leaves the hangar",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 25"
+  ],
+  [
+   "images/firefight/ff-photo-hornet.webp",
+   "Rangers beside a Hornet dropship",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 74"
+  ],
+  [
+   "images/firefight/ff-sketch-hornet.webp",
+   "Sketch of a Plague Hornet",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 140"
   ]
  ],
  "iron-ancestors": [
   [
    "images/units/iron-ancestor.webp",
    "Iron Ancestor"
+  ],
+  [
+   "images/firefight/ff-art-striders.webp",
+   "A Plague Strider against an Iron Ancestor",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 4"
+  ],
+  [
+   "images/firefight/ff-photo-ancestor-guns.webp",
+   "Iron Ancestor with gun and hammer",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 109"
+  ],
+  [
+   "images/firefight/ff-photo-ancestor-hammers.webp",
+   "Iron Ancestor with two hammers",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 109"
+  ],
+  [
+   "images/firefight/ff-photo-ancestor-beam.webp",
+   "Iron Ancestor with a heavy cannon",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 109"
   ]
  ],
  "jet-bikes": [
@@ -927,6 +1868,11 @@
    "images/wiki/np-jet-bike-patrol.webp",
    "Enforcer jet bikes on patrol",
    "Deadzone: Nexus Psi (Mantic Games, 2016), p. 43"
+  ],
+  [
+   "images/firefight/ff-art-jetbikes.webp",
+   "Enforcer jet bikes race ahead of the infantry",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 47"
   ]
  ],
  "jotunn-weapon-platform": [
@@ -935,10 +1881,44 @@
    "Jotunn Weapons Platform"
   ]
  ],
+ "juggernaut": [
+  [
+   "images/ff/ff-juggernaut.webp",
+   "Juggernaut"
+  ],
+  [
+   "images/wiki/juggernaut.webp",
+   "Juggernaut",
+   "Mantic Games website (manticgames.com), picture epic-warpath-forge-fathers-juggernought-render.webp"
+  ]
+ ],
  "mule": [
+  [
+   "images/ff/ff-marauder-mule-transport.webp",
+   "Marauder Mule Transport"
+  ],
   [
    "images/ff/ff-mule-transport.webp",
    "Mule Transport"
+  ],
+  [
+   "images/ff/ff-plague-mortar-mule.webp",
+   "Plague Mortar Mule"
+  ],
+  [
+   "images/ff/ff-plague-mule-transport.webp",
+   "Plague Mule Transport"
+  ],
+  [
+   "images/firefight/ff-photo-mule.webp",
+   "A Mule and its marines",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 57"
+  ]
+ ],
+ "mutant-rat-fiends": [
+  [
+   "images/ff/ff-mutant-rat-fiend.webp",
+   "Mutant Rat Fiend"
   ]
  ],
  "night-terrors": [
@@ -947,16 +1927,49 @@
    "Night Terrors"
   ]
  ],
+ "onager-artillery-vehicle": [
+  [
+   "images/ff/ff-onager-artillery-vehicle.webp",
+   "Onager Artillery Vehicle"
+  ],
+  [
+   "images/wiki/onager-artillery-vehicle.webp",
+   "Onager",
+   "Mantic Games website (manticgames.com), picture onager-paintover-web-large-1.webp"
+  ]
+ ],
  "persecutor-bomber": [
   [
    "images/ff/ff-persecutor-bomber.webp",
    "Persecutor Bomber"
   ]
  ],
+ "phrakatid": [
+  [
+   "images/ff/ff-phrakatid-crabbie.webp",
+   "Phrakatid \"Crabbie\""
+  ],
+  [
+   "images/wiki/phrakatid.webp",
+   "Phrakatids",
+   "Mantic Games website (manticgames.com), picture nameless-phrakatids.webp"
+  ]
+ ],
  "rumbler": [
   [
    "images/units/rumbler-weapon-platform.webp",
    "Rumbler"
+  ]
+ ],
+ "shade-escort-gunship": [
+  [
+   "images/ff/ff-shade-escort-gunship.webp",
+   "Shade Escort Gunship"
+  ],
+  [
+   "images/wiki/shade-escort-gunship.webp",
+   "Shade escort drone",
+   "Mantic Games website (manticgames.com), picture ewp-asterian-shade-escort-drone.webp"
   ]
  ],
  "sky-razors": [
@@ -968,6 +1981,28 @@
    "images/wiki/dz2-razor-sketch.webp",
    "Sketch of a Sky Razor",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 76"
+  ]
+ ],
+ "slugs": [
+  [
+   "images/ff/ff-pulmonotid-slug-slimer.webp",
+   "Pulmonotid \"Slug, Slimer\""
+  ],
+  [
+   "images/wiki/slugs.webp",
+   "Slug",
+   "Mantic Games website (manticgames.com), picture nameless-slug.webp"
+  ]
+ ],
+ "spectra-blademaster": [
+  [
+   "images/ff/ff-spectra-blademaster.webp",
+   "Spectra Blademaster"
+  ],
+  [
+   "images/wiki/spectra-blademaster.webp",
+   "Spectra with sword",
+   "Mantic Games website (manticgames.com), picture WP-Asterian-Spectra-with-sword-colour-shot_WEB.jpg"
   ]
  ],
  "strider": [
@@ -991,6 +2026,16 @@
    "images/wiki/np-striders.webp",
    "Enforcer Striders, an Ajax among them, against a Plague Strider",
    "Deadzone: Nexus Psi (Mantic Games, 2016), p. 31"
+  ],
+  [
+   "images/firefight/ff-art-striders.webp",
+   "A Plague Strider against an Iron Ancestor",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 4"
+  ],
+  [
+   "images/firefight/ff-art-night-fight.webp",
+   "Enforcers and Striders in a night battle",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 11"
   ]
  ],
  "stuntbots": [
@@ -1005,16 +2050,46 @@
    "Sturnhammer Battle Tank"
   ]
  ],
+ "toxomite": [
+  [
+   "images/ff/ff-toxomite-blaster.webp",
+   "Toxomite \"Blaster\""
+  ],
+  [
+   "images/wiki/toxomite.webp",
+   "Toxomite",
+   "Mantic Games website (manticgames.com), picture nameless-toxomite.webp"
+  ]
+ ],
  "tunnel-runners": [
   [
    "images/ff/ff-tunnel-runner.webp",
    "Tunnel Runner"
+  ],
+  [
+   "images/firefight/ff-art-tunnel-runner.webp",
+   "Matsudan and Asterians face Veer-myn Tunnel Runners",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 22"
+  ],
+  [
+   "images/firefight/ff-photo-tunnel-runners.webp",
+   "Tunnel Runners roll over a marine position",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 71"
   ]
  ],
  "tunneller": [
   [
+   "images/ff/ff-saturation-tunneller.webp",
+   "Saturation Tunneller"
+  ],
+  [
    "images/ff/ff-tunneller.webp",
    "Tunneller"
+  ],
+  [
+   "images/firefight/ff-photo-tunneller.webp",
+   "A Tunneller breaks the surface",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 64"
   ]
  ],
  "valkyr": [
@@ -1027,6 +2102,17 @@
    "Freya Oerlikon"
   ]
  ],
+ "veteran-monocycles": [
+  [
+   "images/ff/ff-veteran-monocycles.webp",
+   "Veteran Monocycles"
+  ],
+  [
+   "images/wiki/veteran-monocycles.webp",
+   "GCPS Monocycle",
+   "Mantic Games website (manticgames.com), picture gcps-monocycle.webp"
+  ]
+ ],
  "weapon-platforms": [
   [
    "images/ff/ff-weapon-platforms.webp",
@@ -1036,6 +2122,25 @@
    "images/wiki/dz2-platform-sketch.webp",
    "Sketch of an Asterian weapon platform",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 42"
+  ]
+ ],
+ "wolverine": [
+  [
+   "images/ff/ff-marauders-wolverine-tank.webp",
+   "Wolverine Tank"
+  ],
+  [
+   "images/ff/ff-wolverine-apc.webp",
+   "Wolverine APC"
+  ],
+  [
+   "images/ff/ff-wolverine-tank.webp",
+   "Wolverine Tank"
+  ],
+  [
+   "images/wiki/wolverine.webp",
+   "Wolverine",
+   "Mantic Games website (manticgames.com), picture Wolverine.webp"
   ]
  ],
  "wrath": [
@@ -1054,10 +2159,26 @@
    "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  ],
+ "toshiyori": [
+  [
+   "images/ff/ff-matsudan-toshiyori.webp",
+   "Matsudan Toshiyori"
+  ],
+  [
+   "images/wiki/toshiyori.webp",
+   "Toshiyori",
+   "Mantic Games website (manticgames.com), picture DZ-Matsudan-Toshiyori-isolated.png"
+  ]
+ ],
  "orcs": [
   [
    "images/units/hulk.webp",
    "Hulk"
+  ],
+  [
+   "images/firefight/ff-sketch-orc.webp",
+   "Sketch of a Goran Auxiliary",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 127"
   ]
  ],
  "goblins": [
@@ -1126,7 +2247,7 @@
  "chovar": [
   [
    "images/units/chovar-psychic.webp",
-   "Neuro-linked Chovar"
+   "Neuro-Linked Chovar"
   ],
   [
    "images/wiki/np-chovar.webp",
@@ -1177,6 +2298,23 @@
    "Kraaw Warrior"
   ]
  ],
+ "undulans": [
+  [
+   "images/ff/ff-undulan-gunslingers.webp",
+   "Undulan \"Gunslingers\""
+  ]
+ ],
+ "krastavor": [
+  [
+   "images/wiki/krastavor.webp",
+   "Experimental Krastavor"
+  ],
+  [
+   "images/wiki/krastavor.webp",
+   "Krastavor",
+   "Mantic Games website (manticgames.com), picture Krastavor-e1670388615993.jpeg"
+  ]
+ ],
  "blaine": [
   [
    "images/units/blaine.webp",
@@ -1221,6 +2359,17 @@
   [
    "images/units/aqissiaq.webp",
    "Aqissiaq"
+  ]
+ ],
+ "the-piper": [
+  [
+   "images/wiki/the-piper.webp",
+   "The Piper"
+  ],
+  [
+   "images/wiki/the-piper.webp",
+   "The Piper",
+   "Mantic Games website (manticgames.com), picture DZ-piper-rats-e1463664940995.jpg"
   ]
  ],
  "tangle": [
@@ -1288,6 +2437,11 @@
    "images/starsaga/ranger-art.webp",
    "Ranger card art",
    "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/firefight/ff-photo-hornet.webp",
+   "Rangers beside a Hornet dropship",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 74"
   ]
  ],
  "enforcer-pathfinders": [
@@ -1314,6 +2468,11 @@
    "images/wiki/dz2-pathfinder-team.webp",
    "Pathfinders advance with a D.O.G. drone",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 58"
+  ],
+  [
+   "images/firefight/ff-photo-monobike.webp",
+   "A Pathfinder on an EP-54 monobike",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 97"
   ]
  ],
  "enforcer-peacekeepers": [
@@ -1330,6 +2489,21 @@
    "images/wiki/dz2-peacekeeper-art.webp",
    "An Enforcer Peacekeeper",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 40"
+  ],
+  [
+   "images/firefight/ff-art-free-cover.webp",
+   "Peacekeepers with shields hold the line",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 1"
+  ],
+  [
+   "images/firefight/ff-art-peacekeeper.webp",
+   "A Peacekeeper Captain among Forge Fathers",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 6"
+  ],
+  [
+   "images/firefight/ff-art-peacekeeper-shield.webp",
+   "A Peacekeeper with a blade and shield",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 9"
   ]
  ],
  "enforcer-defenders": [
@@ -1342,6 +2516,10 @@
   [
    "images/ff/ff-forward-observer.webp",
    "Forward Observer"
+  ],
+  [
+   "images/ff/ff-rangers.webp",
+   "Rangers"
   ]
  ],
  "overseers": [
@@ -1395,6 +2573,11 @@
    "images/dreadball/team-rockslides.webp",
    "Rotatek Rockslides",
    "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/firefight/ff-art-brokkrs.webp",
+   "Forge Fathers at work deep inside a ship",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 9"
   ]
  ],
  "steel-warriors": [
@@ -1425,6 +2608,11 @@
    "images/wiki/dz2-steel-warrior-sketch.webp",
    "Sketch of a Steel Warrior with a heavy weapon",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), p. 104"
+  ],
+  [
+   "images/firefight/ff-art-forge-tank.webp",
+   "A Forge Father signals the advance beside a tank",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 13"
   ]
  ],
  "forge-guard": [
@@ -1439,6 +2627,10 @@
   ]
  ],
  "huscarls": [
+  [
+   "images/ff/ff-thorgarim.webp",
+   "Thorgarim"
+  ],
   [
    "images/units/forge-guard-huscarl.webp",
    "Forge Guard Huscarl"
@@ -1488,6 +2680,11 @@
   [
    "images/units/malignus-chem-thrower.webp",
    "Malignus"
+  ],
+  [
+   "images/firefight/ff-art-malignus.webp",
+   "Veer-myn with a chemical weapon",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 75"
   ]
  ],
  "progenitors": [
@@ -1601,6 +2798,11 @@
    "images/wiki/np-stage-3a-team.webp",
    "Stage 3As with Plague hounds",
    "Deadzone: Nexus Psi (Mantic Games, 2016), p. 21"
+  ],
+  [
+   "images/firefight/ff-art-plague-horde.webp",
+   "A horde of third generation Plague",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 141"
   ]
  ],
  "plague-zombies": [
@@ -1642,6 +2844,11 @@
    "images/starsaga/rules/plague-face.webp",
    "A Plague Victim",
    "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/firefight/ff-art-plague-faces.webp",
+   "The faces of the Plague",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 27"
   ]
  ],
  "plague-hounds": [
@@ -1661,6 +2868,10 @@
   ]
  ],
  "murderbirds": [
+  [
+   "images/ff/ff-murderbirds.webp",
+   "Murderbirds"
+  ],
   [
    "images/wiki/murderbirds.webp",
    "Murderbirds",
@@ -1723,6 +2934,11 @@
   [
    "images/units/sky-scraper.webp",
    "Skyscrapers"
+  ],
+  [
+   "images/firefight/ff-photo-raider.webp",
+   "A Commando with a jump pack",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 129"
   ]
  ],
  "recon-unit-n32-19": [
@@ -1766,6 +2982,11 @@
   [
    "images/units/plague-teraton.webp",
    "Plague Teraton"
+  ],
+  [
+   "images/firefight/ff-art-teraton.webp",
+   "A Plague Teraton charges through the fire",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 8"
   ]
  ],
  "enforcer-captain": [
@@ -2033,6 +3254,49 @@
    "Rebel Bounty Hunter Hund"
   ]
  ],
+ "lab-technicians": [
+  [
+   "images/ff/ff-infected-lab-technician.webp",
+   "Infected Lab Technician"
+  ],
+  [
+   "images/starsaga/tech.webp",
+   "Lab Technician",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/starsaga/tech-art.webp",
+   "Lab Technician card art",
+   "Star Saga Core Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "the-dread": [
+  [
+   "images/ff/ff-dread-ravager.webp",
+   "Dread Ravager"
+  ],
+  [
+   "images/ff/ff-fiends.webp",
+   "Fiends"
+  ]
+ ],
+ "mutants": [
+  [
+   "images/dreadball/team-kryptics.webp",
+   "The Kovoss Kryptics",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/kryptics-j1.webp",
+   "A mutant Jack",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ],
+  [
+   "images/dreadball/davitz.webp",
+   "'Deadman' Davitz",
+   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
  "forge-father-militia": [
   [
    "images/units/militia.webp",
@@ -2105,6 +3369,26 @@
    "images/wiki/firefight.webp",
    "Firefight books",
    "Mantic Games website (manticgames.com), picture Firefight-Books.jpg"
+  ],
+  [
+   "images/firefight/ff-art-cover.webp",
+   "Cover art of the Warpath: Firefight rulebook",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 1"
+  ],
+  [
+   "images/firefight/ff-art-free-cover.webp",
+   "Peacekeepers with shields hold the line",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 1"
+  ],
+  [
+   "images/firefight/ff-art-siege.webp",
+   "A corporate assault on a walled city",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 35"
+  ],
+  [
+   "images/firefight/ff-photo-boxed.webp",
+   "The second edition Firefight set",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 3"
   ]
  ],
  "star-saga": [
@@ -2144,13 +3428,11 @@
    "images/dreadball/team-tectonics.webp",
    "Matsudo Tectonics",
    "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
-  ]
- ],
- "nightstalkers": [
+  ],
   [
-   "images/wiki/nightstalkers.webp",
-   "Nightstalkers strike force",
-   "Mantic Games website (manticgames.com), picture firefight-nightstalkers-strike-force-bundle-correct.webp"
+   "images/firefight/ff-art-tunnel-runner.webp",
+   "Matsudan and Asterians face Veer-myn Tunnel Runners",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 22"
   ]
  ],
  "phlogistor": [
@@ -2221,35 +3503,11 @@
    "Mantic Games website (manticgames.com), picture asterian-aedis-clade-warden.webp"
   ]
  ],
- "ajax-strider": [
-  [
-   "images/wiki/np-ajax-strider.webp",
-   "GR95 Ajax Strider",
-   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 10"
-  ],
-  [
-   "images/wiki/ajax-strider.webp",
-   "Ajax Siege Strider",
-   "Mantic Games website (manticgames.com), picture Ajax-Siege-Strider.jpeg"
-  ],
-  [
-   "images/wiki/np-striders.webp",
-   "Enforcer Striders, an Ajax among them, against a Plague Strider",
-   "Deadzone: Nexus Psi (Mantic Games, 2016), p. 31"
-  ]
- ],
  "plague-artillery": [
   [
    "images/wiki/plague-artillery.webp",
    "Plague Artillery",
    "Mantic Games website (manticgames.com), picture ewp-plague-artillery.webp"
-  ]
- ],
- "assassin": [
-  [
-   "images/wiki/assassin.webp",
-   "Assassin drone",
-   "Mantic Games website (manticgames.com), picture ewp-asterian-assassin-drone.webp"
   ]
  ],
  "battle-mech": [
@@ -2264,39 +3522,6 @@
    "Mantic Games website (manticgames.com), picture plague-battle-mech.webp"
   ]
  ],
- "chira-transporter": [
-  [
-   "images/wiki/chira-transporter.webp",
-   "Chira",
-   "Mantic Games website (manticgames.com), picture ewp-asterian-chira.webp"
-  ]
- ],
- "daidarabotchi": [
-  [
-   "images/wiki/daidarabotchi.webp",
-   "Daidarabotchi",
-   "Mantic Games website (manticgames.com), picture Matsudan-Daidarabotchi-In-World-Photo.webp"
-  ]
- ],
- "damantor-sniper-platform": [
-  [
-   "images/wiki/damantor-sniper-platform.webp",
-   "Damantor Sniper Platform",
-   "Mantic Games website (manticgames.com), picture Enforcer-damantor-sniper-platform-left.webp"
-  ]
- ],
- "drakkar-apc": [
-  [
-   "images/wiki/drakkar-apc.webp",
-   "Drakkar (Epic Warpath)",
-   "Mantic Games website (manticgames.com), picture ewp-forge-father-drakkar.webp"
-  ],
-  [
-   "images/wiki/drakkar-apc-2.webp",
-   "Drakkar APC",
-   "Mantic Games website (manticgames.com), picture WP-Forge-Father-Drakkar-APC-WEB.webp"
-  ]
- ],
  "drakon-light-cruiser": [
   [
    "images/wiki/drakon-light-cruiser.webp",
@@ -2309,27 +3534,11 @@
    "images/wiki/goblin-raptors.webp",
    "Raptor",
    "Mantic Games website (manticgames.com), picture ewp-marauder-raptor-isolated.webp"
-  ]
- ],
- "gruntbots": [
+  ],
   [
-   "images/wiki/gruntbots.webp",
-   "Gruntbot",
-   "Mantic Games website (manticgames.com), picture Marauder-Gruntbot-Bolts-product-shot.png"
-  ]
- ],
- "gungnir-artillery": [
-  [
-   "images/wiki/gungnir-artillery.webp",
-   "Gungnir Artillery Tank",
-   "Mantic Games website (manticgames.com), picture Forge-Father-Gungnir-Artillery-Tank-isolated-web.webp"
-  ]
- ],
- "hammer-assault-tanks": [
-  [
-   "images/wiki/hammer-assault-tanks.webp",
-   "Hammer Assault Tank",
-   "Mantic Games website (manticgames.com), picture ewp-marauder-hammer-assault-tank-isolated.webp"
+   "images/firefight/ff-sketch-raptor.webp",
+   "Sketch of a Marauder Raptor",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 132"
   ]
  ],
  "hlokk-atmospheric-fighter": [
@@ -2358,13 +3567,6 @@
    "Mantic Games website (manticgames.com), picture WP-ForgeFather-Hultr-HalfTrack-WEB.jpg"
   ]
  ],
- "juggernaut": [
-  [
-   "images/wiki/juggernaut.webp",
-   "Juggernaut",
-   "Mantic Games website (manticgames.com), picture epic-warpath-forge-fathers-juggernought-render.webp"
-  ]
- ],
  "kymera-gunship": [
   [
    "images/wiki/kymera-gunship.webp",
@@ -2382,6 +3584,11 @@
    "images/wiki/lancer-2.webp",
    "Lancer APC",
    "Mantic Games website (manticgames.com), picture gcps-lancer-apc.webp"
+  ],
+  [
+   "images/firefight/ff-sketch-lancer.webp",
+   "Sketch of a corporate tank",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 124"
   ]
  ],
  "latropod": [
@@ -2403,13 +3610,6 @@
    "images/wiki/maul-battleship.webp",
    "Maul Battleship",
    "Mantic Games website (manticgames.com), picture gcps-maul-battleship.webp"
-  ]
- ],
- "onager-artillery-vehicle": [
-  [
-   "images/wiki/onager-artillery-vehicle.webp",
-   "Onager",
-   "Mantic Games website (manticgames.com), picture onager-paintover-web-large-1.webp"
   ]
  ],
  "panther": [
@@ -2438,25 +3638,11 @@
    "Mantic Games website (manticgames.com), picture ewp-plague-strider-tank-buster.webp"
   ]
  ],
- "shade-escort-gunship": [
-  [
-   "images/wiki/shade-escort-gunship.webp",
-   "Shade escort drone",
-   "Mantic Games website (manticgames.com), picture ewp-asterian-shade-escort-drone.webp"
-  ]
- ],
  "sigrunn-pattern-dropship": [
   [
    "images/wiki/sigrunn-pattern-dropship.webp",
    "Sigrunn dropship",
    "Mantic Games website (manticgames.com), picture ewp-forge-father-sigrunn-dropship.webp"
-  ]
- ],
- "spectra-blademaster": [
-  [
-   "images/wiki/spectra-blademaster.webp",
-   "Spectra with sword",
-   "Mantic Games website (manticgames.com), picture WP-Asterian-Spectra-with-sword-colour-shot_WEB.jpg"
   ]
  ],
  "the-great-underminer": [
@@ -2478,25 +3664,11 @@
    "Mantic Games website (manticgames.com), picture veer-myn-technonest-isolated.webp"
   ]
  ],
- "veteran-monocycles": [
-  [
-   "images/wiki/veteran-monocycles.webp",
-   "GCPS Monocycle",
-   "Mantic Games website (manticgames.com), picture gcps-monocycle.webp"
-  ]
- ],
  "victor": [
   [
    "images/wiki/victor.webp",
    "Victor tank",
    "Mantic Games website (manticgames.com), picture epic-warpath-enforcers-victor-tank-render.webp"
-  ]
- ],
- "wolverine": [
-  [
-   "images/wiki/wolverine.webp",
-   "Wolverine",
-   "Mantic Games website (manticgames.com), picture Wolverine.webp"
   ]
  ],
  "wraith": [
@@ -2506,53 +3678,11 @@
    "Mantic Games website (manticgames.com), picture ewp-asterian-wraith.webp"
   ]
  ],
- "exocites": [
-  [
-   "images/wiki/exocites.webp",
-   "Exocites",
-   "Mantic Games website (manticgames.com), picture nameless-exocites.webp"
-  ]
- ],
- "goliath": [
-  [
-   "images/wiki/goliath.webp",
-   "Goliath",
-   "Mantic Games website (manticgames.com), picture Goliath-isolated.png"
-  ]
- ],
- "phrakatid": [
-  [
-   "images/wiki/phrakatid.webp",
-   "Phrakatids",
-   "Mantic Games website (manticgames.com), picture nameless-phrakatids.webp"
-  ]
- ],
  "psychomolsc": [
   [
    "images/wiki/psychomolsc.webp",
    "Psychomolsc",
    "Mantic Games website (manticgames.com), picture nameless-psychomolsc.webp"
-  ]
- ],
- "toxomite": [
-  [
-   "images/wiki/toxomite.webp",
-   "Toxomite",
-   "Mantic Games website (manticgames.com), picture nameless-toxomite.webp"
-  ]
- ],
- "slugs": [
-  [
-   "images/wiki/slugs.webp",
-   "Slug",
-   "Mantic Games website (manticgames.com), picture nameless-slug.webp"
-  ]
- ],
- "bathomites": [
-  [
-   "images/wiki/bathomites.webp",
-   "Bathomite",
-   "Mantic Games website (manticgames.com), picture Nameless-Bathomite.jpeg"
   ]
  ],
  "crystallans": [
@@ -2565,13 +3695,6 @@
    "images/dreadball/team-shards.webp",
    "Sulentic Shards",
    "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
-  ]
- ],
- "krastavor": [
-  [
-   "images/wiki/krastavor.webp",
-   "Krastavor",
-   "Mantic Games website (manticgames.com), picture Krastavor-e1670388615993.jpeg"
   ]
  ],
  "ada-lorana": [
@@ -2639,13 +3762,11 @@
    "images/wiki/ingulf-krestursson.webp",
    "Forge Lord Ingulf Krestursson",
    "Mantic Games website (manticgames.com), picture wp-forge-father-ingulf-krestursson-e1492532491785.jpg"
-  ]
- ],
- "toshiyori": [
+  ],
   [
-   "images/wiki/toshiyori.webp",
-   "Toshiyori",
-   "Mantic Games website (manticgames.com), picture DZ-Matsudan-Toshiyori-isolated.png"
+   "images/firefight/ff-sketch-ingulf.webp",
+   "Sketch of Ingulf Krestursson with hounds",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 113"
   ]
  ],
  "subject-901": [
@@ -2653,13 +3774,6 @@
    "images/wiki/subject-901.webp",
    "Subject 901",
    "Mantic Games website (manticgames.com), picture WP-plague-subject-901-retail.png"
-  ]
- ],
- "the-piper": [
-  [
-   "images/wiki/the-piper.webp",
-   "The Piper",
-   "Mantic Games website (manticgames.com), picture DZ-piper-rats-e1463664940995.jpg"
   ]
  ],
  "hacker": [
@@ -2759,6 +3873,16 @@
    "images/wiki/dz2-marauder-art.webp",
    "A Marauder Commando opens fire",
    "Deadzone Rulebook, second edition (Mantic Games, 2016), pp. 82-83"
+  ],
+  [
+   "images/firefight/ff-art-marauders.webp",
+   "Marauders against Asterian Cyphers",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 42"
+  ],
+  [
+   "images/firefight/ff-photo-captain.webp",
+   "A Commando Captain with Commandos",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 68"
   ]
  ],
  "nightcrawlers": [
@@ -3206,18 +4330,6 @@
    "Star Saga Core Rulebook (Mantic Games, 2017)"
   ]
  ],
- "lab-technicians": [
-  [
-   "images/starsaga/tech.webp",
-   "Lab Technician",
-   "Star Saga Core Rulebook (Mantic Games, 2017)"
-  ],
-  [
-   "images/starsaga/tech-art.webp",
-   "Lab Technician card art",
-   "Star Saga Core Rulebook (Mantic Games, 2017)"
-  ]
- ],
  "mazon-security-guards": [
   [
    "images/starsaga/guard.webp",
@@ -3403,23 +4515,6 @@
   [
    "images/dreadball/roses-j1.webp",
    "A Hobgoblin Jack",
-   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
-  ]
- ],
- "mutants": [
-  [
-   "images/dreadball/team-kryptics.webp",
-   "The Kovoss Kryptics",
-   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
-  ],
-  [
-   "images/dreadball/kryptics-j1.webp",
-   "A mutant Jack",
-   "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
-  ],
-  [
-   "images/dreadball/davitz.webp",
-   "'Deadman' Davitz",
    "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
   ]
  ],
@@ -4856,6 +5951,68 @@
    "images/dreadball/spawn.webp",
    "The Nameless Spawn",
    "DreadBall Second Edition Rulebook (Mantic Games, 2017)"
+  ]
+ ],
+ "corporation-veterans": [
+  [
+   "images/firefight/ff-art-marines.webp",
+   "Corporation Marines advance under their dropships",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 118"
+  ]
+ ],
+ "corporation-marines": [
+  [
+   "images/firefight/ff-art-marines.webp",
+   "Corporation Marines advance under their dropships",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 118"
+  ],
+  [
+   "images/firefight/ff-art-marines-air.webp",
+   "Marines and a gunship",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 3"
+  ],
+  [
+   "images/firefight/ff-art-street-fight.webp",
+   "Marines fight off the Plague in the streets",
+   "Firefight Free Rules, second edition (Mantic Games, 2022), p. 41"
+  ],
+  [
+   "images/firefight/ff-photo-marines-ruins.webp",
+   "Corporation Marines move through ruins",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 115"
+  ],
+  [
+   "images/firefight/ff-photo-heavy-weapon.webp",
+   "A marine heavy weapons team",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 116"
+  ]
+ ],
+ "ward-ship": [
+  [
+   "images/firefight/ff-art-brokkrs.webp",
+   "Forge Fathers at work deep inside a ship",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 9"
+  ]
+ ],
+ "corporation-recruits": [
+  [
+   "images/firefight/ff-photo-recruits.webp",
+   "Corporation Recruits on the attack",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 120"
+  ]
+ ],
+ "ep-54-monobike": [
+  [
+   "images/firefight/ff-photo-monobike.webp",
+   "A Pathfinder on an EP-54 monobike",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 97"
+  ]
+ ],
+ "goran-auxiliaries": [
+  [
+   "images/firefight/ff-sketch-orc.webp",
+   "Sketch of a Goran Auxiliary",
+   "Warpath: Firefight Rulebook, first edition (Mantic Games), p. 127"
   ]
  ]
 }

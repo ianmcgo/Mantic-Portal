@@ -7,7 +7,7 @@
 
 ## Deadzone optional missions
 
-- Chapter "Optional Missions (classic)" sits right after Scenarios in src/deadzone_rules.json. Source: Ian's upload Deadzone-Rulebook-15-06-edited-edited.pdf, pages 40-43 of an older Deadzone edition (d8 mission roll, 12 VP target). Page refs (p.40-43) are that book's pages, not the 3rd edition book.
+- Chapter "Missions" (called "Optional Missions (classic)" before v1.192) comes from the second edition book, pages 40-43 (d8 mission roll, 12 VP target). It is stored in src/deadzone_rules.json and moved to the version 2 chapters by src/dz2_rules.py.
 - Content: About, Selecting a mission, Search and Destroy, Classic Scour, Classic Breakthrough, Alternative missions, Larger Games, New Recon Effects, Secret Missions plus one table per mission (level 2), Keeping missions secret. Rules text follows the printed wording; flavour is lightly trimmed.
 - Sections carry "o": 1. secHead() shows an OPTIONAL badge (.o-badge) for them. Two source errors were resolved by Ian's request ("use logic") and marked in a p.srcnote "Corrected" box:
   - Larger Games: the printed table lists mission names instead of VP targets; replaced with 12 VP per 100 points (150=18, 200=24, 250=30, 300=36). Reason: keeps the stated 12 VP at 100 points ratio. A guess, not from the book.
@@ -1397,6 +1397,27 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - To add characters or equipment: add a row to `chars` or `eq` in data.json and a cutout to `images/aow/`. Nothing else needs code.
 - Dice: kinds `awR awW awB awK awY` in play_core.js (`pcVgF`, `awPaintF`, `awFaceSvg`), floor theme `aw`. The roller is in `src/aw_dice.js`, state `awd`, saved under `ewp_aw_dice_v1`.
 
+### All Out War Play AI (v1.194)
+
+- Files: `aw_play.js` (state, geometry, rules engine), `aw_play_ai.js` (choices), `aw_play_ui.js` (setup, board, popups, panel, simulator, save), `aw_play.css`. Prefix `awp`, state `AWP`, saved in `ewp_aw_play_v1`. Any change to `aow/data.json` or `aow/rules.txt` that touches a rule must be carried into these files in the same update.
+- Games: scn 2 is Part 2 of the Quick Start Guide (20 x 20 in, AI opponent), scn 1 is Part 1 (10 x 10 in, solo against the Walkers). Positions in `AWP_MAPS` were read off the guide's set-up pictures, so they are close, not exact. Groups other than the guide's are spread along their table edge.
+- Engine: `awpMain` is a generator over the phases act, event, melee, end. It yields ask, turn, walk, enter, card, wait and dice; `awpGo` runs it for the page, `awpPump` for the simulator, `awpDrain` for the AI's look-ahead. `g.phase` is saved, and `awpMain` picks up at that phase after a reload.
+- Movement uses a cost field on a grid (`awpField`), blocked by scenery, models and Kill Zones. Shamble is a straight walk that stops on contact.
+- AI: `awpCands` lists the legal actions, `awpTry` clones the game and plays each one, `awpEval` scores the result (supplies, health, equipment, risk from Walkers, distance to counters). Samples per action: Easy 1, Normal 2, Hard 4. Error rates come from SK_DIF.
+- `awpAIPick` is written for a contest between two groups. It plays the solo game badly; there it is used only in tests.
+
+Readings and guesses, to check against the full rulebook:
+- Nerve against Threat: Low panics from 9, Medium from 14, High at 18.
+- Kill Zone is 2 in from the base edge.
+- Decks: 3 of each of the 5 Event cards; Supply is 3 sticks, 3 pads, 4 ammo, 3 lurkers, 3 traps.
+- No more Walkers enter once 12 are on the table.
+- Engaged Survivors cannot act. One model may fight Walkers and Survivors in separate melees.
+- Damage is shared out by the engine and the bat's re-roll is automatic.
+- A counter in a car is searched by touching the car.
+- Left out: barrier defence bonus, climbing, Bandages, Amputate, Dual Wield, Reliable. Rule text on the player's own Survivors is shown but has no effect.
+
+Tests (Chromium): 60 AI against AI games per pairing, all finished with no overlaps. Rick and Carl against Derek's group on Normal 21 to 31 with 8 draws; Mirror match with Derek's group on both sides: Hard beat Normal 30 to 24 with 6 draws, Normal beat Easy 37 to 14 with 9 draws. Solo: a simple script that runs for the counters wins 131 of 200. Random click bot: 0 errors, 0 stuck, desktop and phone landscape.
+
 ### Star Saga lore in the Warpath Wiki (v1.188)
 
 - Text and picture list: `starsaga/wiki.txt`. `% new | title | kind | aliases | sources | pictures` makes a page (marked `ss: 1`), `% add | slug | sources | pictures` adds a "## From Star Saga" part to an existing one. Pictures are `name~caption`: a plain name is `images/starsaga/rules/`, `=name` is `images/starsaga/`. Source letters are in `wiki_starsaga.py`.
@@ -1405,7 +1426,7 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - Guesses: X-02-A is a Chovar (shape, psychic powers, and p. 27 names the Chovar as a Large creature). The unnamed plague boss is the Aberration (same miniature as in Deadzone). The rulebook spells Koyner's name Lukas, the article Lucas; Lukas is used.
 - The Books page named the core box "The Eden Uprising". Mantic's articles call it The Eiras Contract, so that line was corrected.
 
-### DreadBall in the Warpath Wiki (v1.191)
+### DreadBall in the Warpath Wiki (v1.196)
 - `src/wiki_dreadball.py` writes the wiki part and can be rerun (it removes its own work first). Order: `wiki_images.py`, the other wiki scripts, `wiki_dreadball.py`, `ref_links.py`, `build.py`. When main's wiki JSON moved: take main's files and rerun it.
 - One page per team (`teams.txt`) and one per captain and MVP (`people.txt`) are generated. Hand-written pages are in `src/dreadball/wiki.txt`: `% new | title | kind | aliases | sources | pictures`, `% add | slug | sources | pictures`, `% set` replaces the whole text (used for the DreadBall page, whose old text was mostly empty headings). `@teams` and `@players` put the picture list there (`roster` with the heading `rosterT`).
 - Pages carry `db: 1`; player pages carry `dbp` (id in people.txt), which `db_data.py` uses for the wiki button in the builder. Players with a common word as name (PLAIN) have no aliases, so other pages do not link to them by accident.
@@ -1425,6 +1446,51 @@ Game id `db`, prefix `db`, address `#dreadball`. Second Edition free rulebook pl
 - Balance, about 290 AI against AI games with the ready-made teams: Marauders 70% wins, Plague 66%, Enforcers 54%, Forge Fathers 48%, Asterians 44%, Rebs 39%, Veer-myn 19%. First player wins about half. Games last about 4 Rounds.
 - Headless runs: `ZP.auto`, `ZP.fast`, `ZP.nosave` and `zpPump(ms)`. Reset all three before a normal game.
 - Third edition swap: replace the factions, weapons and items in `dz2_data.py`, the numbers in `ZP_R`, missions in `ZP_SCN` / `ZP_MAP`, then the action functions whose rules changed. The screen reads names and stats from the data.
+
+## Dungeon Saga (v1.195 on)
+
+- Sources: Ian's two rulebook PDF halves (first edition, The Dwarf King's Quest), Core FAQ v1.1, Expansions FAQ v1.0, Adventurer's Companion FAQ, the adventure The Path of the Righteous, and the Ibrahim and Venetia Hero cards. Not Dungeon Saga Origins, which is a newer edition. Missing: Quest Book, most spell, item, ability and Overlord cards, Forgebreaker.
+- Game id `ds`. Files: `ds_builder.js/.css` (prefix `ds`, attributes `data-ds*`, storage `ewp_ds_lists_v1`), `ds_data.py`, `ds_units.json` (stats, abilities, damage table, known cards, ready-made parties), `dungeonsaga/rules.txt` (reader text, block words such as COUNTERS and FEATS are filled in by `ds_data.py`), `ds_img.py` (cuts pictures out of the PDFs; arguments: folder with extracted pictures, uploads folder).
+- `index.html#dungeonsaga` opens the section. There are no points in the game, so a list is a party (up to 4 different Heroes) or an Overlord force.
+- `vg_data.block` takes an optional picture function so other games can reuse it.
+- Read from pictures, not text: Hero and Boss stats from the cards, Minion stats from the Overlord Panel. The Weak Spot counter was matched by elimination.
+- Spelling: errata names win (Hratth, Mortibris). The adventure spells the guards Josef/Yoseph and Yohan/Johan; Josef and Yohan are used.
+
+### Dungeon Saga in the Pannithor wiki
+
+- `dungeonsaga/wiki.txt`, loaded by `pn_dungeonsaga.py`, which can be rerun and removes its own work first (pages with `ds: 1`, the "## Dungeon Saga" part of older pages, pictures under images/dungeonsaga/). Run it after the other `pn_*.py`, then `build.py`.
+- `@new|title|slug|kind|aliases|sources|name:caption;...|army` makes a page, `@add|slug|sources|pictures` adds a part. Source keys are in SRC.
+- `[[dungeon-saga]]` is the button to the section.
+- Guesses, said so on the pages: Davarius's wizard is Danor; Forgebreaker may be the hammer of Tragar the Purist; the hammer's own name is cut off in the book.
+### Version 2 and Nexus Psi in the rules reader (v1.192)
+
+- `src/dz2_rules.py` holds the text in short markdown (`# title | page`, `- ` lists, `|` tables, `!` notes, `[key]` maps) and `add()` puts the chapters around the ones of `deadzone_rules.json` at build time. Order: Version 2, Nexus Psi, Version 3.
+- Chapter field `e` is the edition. The reader shows it as a heading in the contents and the side list (`rdEd`), above the chapter title and in search results. Other games have no `e` and look as before.
+- Chapter titles are looked up by `data-openrules`, and the builder links to "scenarios" (version 3) and "missions" (version 2). Keep those titles.
+- Maps are inline SVG from `grid()`, read from the book's mission pictures.
+- The text is rewritten in short words, numbers kept. Guesses are marked in notes: 16 points in the mercenary fee table, the Plague objective timing in Message Received, and the Enforcers' campaign result line.
+- When third edition arrives: extend the Version 3 chapters in `deadzone_rules.json`, move them first in `add()`, and change `GAMES.dz` `ver` and `verNote`.
+
+## Firefight rules and rosters (v1.196)
+
+Sources Ian uploaded on 23 Dec 2026, by age: 2016 Warpath Firefight book (two PDFs, lore and pictures only) < beta 0.4 rules and list sheet (Oct 2021) < Firefight Free Rules (2022, finished second edition core) < the app's `ff_units.json` from the Mantic Companion. Units were not changed, because the uploaded lists are older.
+
+- Text: `src/firefight/rules.txt` (chapters), `extra.txt` (beta missions, more players, Command Protocols), `keywords.txt` (`Name|src|text`), `orders.txt` (`@faction`, then `Name|cost|src|text`), `command.txt` (`Name|src|text`). `src` is empty = free rules, B = beta 0.4, M = Mantic posts, G = guess, N = no text.
+- `src/ff_rules.py` turns them into reader chapters and the `__FFREF__` lookup used by tappable keywords and orders. When the official second edition book arrives, edit the text files and rebuild. No code change is needed.
+- Figures: `images/firefight/rules/`, cut from the Free Rules.
+- Builder checks: `ffSlots`, `ffCopies`, `ffIssues`, `ffAddBlock`. Copy limits are from a Mantic post: under 1,000 1, 1,000 2, 1,500 3, 2,000 4, then 1 more per 500. The 2,000 step is read from "one more per 500". One Troop may unlock both a Specialist and count toward Support (interpretation).
+- Vanguard blue Power Die is now 1,1,2,2,2,3. The same dice are Firefight's Command Dice and their faces are printed in the free rules and dice nets.
+
+Roster pictures, `src/ff_images.json`. Order of choice: the uploaded books, Mantic's Firefight store photos, Mantic's Epic Warpath photos of the same vehicle or troop (some are grey renders), a stand-in. Pack photos were cut to one model.
+- Stand-ins (same model or closest model, guesses): Matsuyamori = Toshiyori, Xyressa Dawnstrike = Kalyshi Deathstrike, Matsudan Assault Gravbike = Gravbike, Matsudan Combat/Fire/Support/Heavy Assault Teams = Deadzone Matsudan models, both Daidarabotchi mechs = the Epic Warpath Daidarabotchi, Black Talon Prime, Assault Enforcer Captain, Jetbike Lieutenant, Sniper Team, Thorgarim Huscarl, GCPS Forward Observer, Medic, Ranger Lieutenant and Tank Hunters, Engineer Heavy Weapons, all Black Wing units = the GCPS model, Raptor Warlord, Gooyangii Deadeye, Ravagers, Dread Fiend, Plague Wolverines, Blitzers, Barbtail, Despoiler and Propagator, Master Creeper, both Crones, both Volt units, Scurrier, Overcharger.
+- Nameless guesses from group photos: Psychotroid, Goliath, Gunslingers.
+- No picture found: Marionette Phantom, Osanshouo Predator, Silas Vance, Nyx Shadowclaw, Salvage Engineers, Cyborg Prime, Facility Purge Unit, Jetari Sentinels, Calamiton, Caratids, Culictocite, Void Talon, Portal of Despair, Void Lurker, Kraaw, Technorati Engineer, Thralls.
+
+### Firefight lore and pictures in the Warpath wiki
+
+- Text: `src/firefight/wiki.txt` (`% new | title | kind | sources | options`, `% add | slug | sources`). Source letters: `B` and `R` are the two halves of the first edition Warpath: Firefight rulebook, `F` is the Free Rules, all with printed page numbers. Pictures: `src/firefight/wiki_pictures.txt` (`file|extracted image|source|caption|pages`), saved as `images/firefight/ff-*.webp`.
+- `src/wiki_firefight.py [folder of extracted pictures]` can be rerun. Without the folder it keeps the pictures on disk. New pages carry `ffb: 1`. Order: `wiki_images.py`, `wiki_starsaga.py`, `wiki_dreadball.py`, `wiki_firefight.py`, `ref_links.py`, `build.py`.
+- The book's other lore was already in the wiki from the sourcebook copy (v1.30). Halftail is the page `hacker`. The book's word "Overkill" for Hellermal and "face of the hammer" for Sikkram are its own translations.
 
 ## DreadBall Play AI (v1.197)
 - Files: `db_play.js` (state, pitch geometry, odds, reach), `db_play_run.js` (rules as generators), `db_play_ai.js` (AI), `db_play_ui.js`, `db_play.css`. Prefix `bp`, state `BP`, storage `ewp_db_play_v1`. Injected by build.py through `__DB_PLAY_JS__` and `__DB_PLAY_CSS__`.
