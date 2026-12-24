@@ -1524,3 +1524,13 @@ Guesses and limits:
 - Armour Piercing Ammunition turns small blasts into big ones (the icons are missing in the book).
 - Not used: Diffraction Field, stealth, Aimed Shot, Reprioritise, Security Console, the Aberration, campaign play.
 Tests: headless AI against AI over every mission and skill, and a click bot that presses random buttons and squares in the real page.
+
+## DreadBall Play AI (v1.199)
+- Files: `db_play.js` (state, pitch geometry, odds, reach), `db_play_run.js` (rules as generators), `db_play_ai.js` (AI), `db_play_ui.js`, `db_play.css`. Prefix `bp`, state `BP`, storage `ewp_db_play_v1`. Injected by build.py through `__DB_PLAY_JS__` and `__DB_PLAY_CSS__`.
+- Same pattern as Vanguard: generators over the JSON state `BP.g` yield `ask`, `turn`, `dep`, `dice`, `wait`. The match is saved between steps. The simulator runs with `auto`, `fast`, `nosave`.
+- Hexes: `BP_C[i]`, centres 2 units apart, the Home end on the right. `bpReach` gives the best route and its chance; green, amber and orange hexes come from it.
+- AI: `bpBallPlan`, `bpAiHits` and `bpAiMove` list options with a value, `bpAiPick` takes one. `g.err[side]` is the chance of a slip (`bpSlack`): a random listed option, or no Coaching Dice, re-roll or Run Interference. The 0.7 in `bpHold` stops the AI sitting on the ball; higher values scored less.
+- Mirror matches, AI only: Hard beat Normal 53 to 27, Normal beat Easy 49 to 30 (1 draw).
+- Any DreadBall rules or data change must be carried into these files. `BP_AB` lists the supported abilities; others are shown to the player as not used through `bpUnused`.
+- Guesses: starting line is the own half off the centreline; pitch layout and the 54-card deck (`BP_CARDS`, `BP_DECK`) are made for the app because the free documents lack the deck list; every callable Foul is called; Strong Tail and Martial Artist give attackers from the rear -1; the Entry Area is the neighbours of the Entry Hex; a Stomp hurts only on a double; Giants take one hex; both odd centreline hexes count for launch hits; Sudden Death stops after 14 Rushes as a draw; Phaser ignores threats and passes through Players.
+- Not used: Coaching Assistants, Cheerleaders, support staff, Captain card decks, Punts, and the abilities missing from `BP_AB`.

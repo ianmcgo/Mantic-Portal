@@ -213,6 +213,12 @@ function pcRoundBox() {
 }
 
 const PC_FLOOR = {
+  db: {bg: 0x0b1a22, paint: (x, N, R) => {
+    const g = x.createRadialGradient(N / 2, N / 2, 0, N / 2, N / 2, N * .75); g.addColorStop(0, "#2c5a68"); g.addColorStop(1, "#0e222b"); x.fillStyle = g; x.fillRect(0, 0, N, N);
+    const s = N / 11, h = s * 1.732; x.strokeStyle = "rgba(150,225,240,.22)"; x.lineWidth = 3;
+    for (let r = -1; r < 14; r++) for (let c = -1; c < 9; c++) { const cx = c * h + (r % 2 ? h / 2 : 0), cy = r * s * 1.5; x.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; x[i ? "lineTo" : "moveTo"](cx + Math.cos(a) * s * .95, cy + Math.sin(a) * s * .95); } x.closePath(); x.stroke(); }
+    for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(${R() < .5 ? "0,0,0" : "190,240,255"},${.03 + R() * .06})`; x.fillRect(R() * N, R() * N, 1 + R() * 3, 1 + R() * 2); }
+  }},
   dz: {bg: 0x15120f, paint: (x, N, R) => {
     x.fillStyle = "#54504a"; x.fillRect(0, 0, N, N);
     for (let i = 0; i < 30000; i++) { x.fillStyle = `rgba(${R() < .5 ? "18,17,16" : "176,168,152"},${.05 + R() * .13})`; x.fillRect(R() * N, R() * N, 1 + R() * 3, 1 + R() * 3); }
@@ -602,7 +608,7 @@ window.addEventListener("keydown", ev => {
 }, true);
 
 const PC_FOLD = {h: ""}, PC_SLIDE = {h: "", no: ""}, PC_STRIP = 112;
-const PC_SOLID = ".sk-u,.kp-u,.ap-ship,.ap-kraken,.fp-u,.zp-u,.vp-u,.ssp-u,.pc-lb", PC_SOFT = ".fp-rch,.zp-rch,.vp-tgt,.ssp-tgt,.kp-tgt,.ap-rose,.sk-note,.sk-objp";
+const PC_SOLID = ".sk-u,.kp-u,.ap-ship,.ap-kraken,.fp-u,.zp-u,.vp-u,.ssp-u,.bp-u,.bp-lb,.pc-lb", PC_SOFT = ".fp-rch,.zp-rch,.vp-tgt,.ssp-tgt,.bp-tgt,.kp-tgt,.ap-rose,.sk-note,.sk-objp";
 function pcShort() { return innerHeight <= 520; }
 function pcRoom(W, mapW) { const r = W - mapW; return pcShort() && r - 140 >= 190 ? r - 140 : r; }
 function pcGap(svg, board) { const m = svg.getScreenCTM(), v = svg.viewBox.baseVal; return m ? board.clientWidth - (m.a * (v.x + v.width) + m.e - board.getBoundingClientRect().left) : 0; }
