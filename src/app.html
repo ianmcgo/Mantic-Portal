@@ -689,6 +689,7 @@ __KH_PLAY_CSS__
 __HF_PLAY_CSS__
 __DZ_PLAY_CSS__
 __VG_PLAY_CSS__
+__FF_PLAY_CSS__
 __DB_PLAY_CSS__
 __AW_PLAY_CSS__
 __SS_PLAY_CSS__
@@ -827,7 +828,7 @@ function renderGame() {
   $("#wikiLink").style.display = g.wiki === false ? "none" : "";
   $("#gameSel").value = game;
   $("#footCredit").textContent = `Unofficial fan tool. ${g.name} and all related content © ${g.owner || "Mantic Games"}.${g.source ? " " + g.source : ""}`;
-  $("#btnSkirm").style.display = ["ew", "ar", "kh", "k4", "hf", "vg", "dz", "aw", "ss", "ds", "db"].includes(game) ? "" : "none";
+  $("#btnSkirm").style.display = ["ew", "ar", "kh", "k4", "hf", "vg", "dz", "aw", "ss", "ds", "db", "ff"].includes(game) ? "" : "none";
   $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf && !g.kh && !g.k4 && !g.kc && !g.vg && !g.db && !g.ss && !g.ds && !g.aw);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
   $("#app").classList.toggle("nodice", g.dice === false);
@@ -1331,10 +1332,11 @@ function ffUnitCost(u) {
   if (!b) return u.pts || 0;
   return b.comps.reduce((a, c, i) => { const ch = ffCh(u, i); return a + (c.extra && ch.n ? c.extra[ch.n - 1] : 0) + (c.up && ch.u ? c.up[ch.u - 1].p : 0) + (c.gup && ch.g ? c.gup.p[ch.g - 1] : 0); }, b.pts);
 }
+const ffCount = (c, ch) => c.extraKind === "optional" ? ch.n : c.uo ? (ch.u ? 1 : 0) : c.x + ch.n;
 function ffModels(u) {
   const b = ffBase(u);
   if (!b) return 0;
-  return b.comps.reduce((a, c, i) => a + (c.drone ? 0 : (c.extraKind === "optional" ? ffCh(u, i).n : c.x + ffCh(u, i).n)), 0);
+  return b.comps.reduce((a, c, i) => a + (c.drone || c.eq ? 0 : ffCount(c, ffCh(u, i))), 0);
 }
 const ffUnitUS = u => { const b = ffBase(u); return b ? (+b.stats.US || 0) : 0; };
 const ffCountOf = (l, cid) => l.units.filter(u => u.cid === cid).length;
@@ -1421,12 +1423,12 @@ function ffCompHtml(b, u, idx) {
   const edit = idx !== undefined;
   return b.comps.map((c, i) => {
     const ch = ffCh(u || {}, i);
-    const n = c.extraKind === "optional" ? ch.n : c.x + ch.n;
-    const off = c.extraKind === "optional" && !ch.n;
+    const n = ffCount(c, ch);
+    const off = !n;
     const ws = c.up && ch.u ? c.up[ch.u - 1].w : c.w;
     let ctl = "";
     if (c.extra) ctl += edit ? ffOptSel(idx, i, "n", [c.extraKind === "optional" ? "Not selected" : "No additional models", ...c.extra.map((p, k) => `${c.extraKind === "optional" ? "x " : "+ "}${k + 1} (+${p} pts)`)], ch.n) : `<small class="ff-opt">${c.extraKind === "optional" ? "Optional, up to" : "Up to"} ${c.extra.length}${c.extraKind === "optional" ? "" : " more"}, +${c.extra[0]} pts each</small>`;
-    if (c.up) ctl += edit ? ffOptSel(idx, i, "u", ["Default loadout", ...c.up.map(o => `${o.n} (+${o.p} pts)`)], ch.u) : `<small class="ff-opt">Swap: ${c.up.map(o => `${esc(o.n)} +${o.p}`).join(", ")}</small>`;
+    if (c.up) ctl += edit ? ffOptSel(idx, i, "u", [c.uo ? "Not selected" : "Default loadout", ...c.up.map(o => `${o.n} (+${o.p} pts)`)], ch.u) : `<small class="ff-opt">${c.uo ? "Optional" : "Swap"}: ${c.up.map(o => `${esc(o.n)} +${o.p}`).join(", ")}</small>`;
     if (c.gup) ctl += edit ? ffOptSel(idx, i, "g", ["Default loadout", ...c.gup.p.map((p, k) => `${k + 1} with ${c.gup.n} (+${p} pts)`)], ch.g) : `<small class="ff-opt">Up to ${c.gup.p.length} may take ${esc(c.gup.n)}, +${c.gup.p[0]} pts each</small>`;
     const gw = c.gup && ch.g ? c.gup.w.map(w => ({...w, n: `${w.n} (${ch.g} models)`})) : [];
     const rows = [...ws, ...gw];
@@ -4850,12 +4852,13 @@ __HF_DICE_JS__
 __VG_DICE_JS__
 __SS_DICE_JS__
 __VG_PLAY_JS__
+__FF_PLAY_JS__
 __DB_PLAY_JS__
 __AW_DICE_JS__
 __AW_PLAY_JS__
 __SS_PLAY_JS__
 __DS_PLAY_JS__
-$("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "k4" ? k4pOpen() : game === "hf" ? fpOpen() : game === "vg" ? vpOpen() : game === "db" ? bpOpen() : game === "aw" ? awpOpen() : game === "ss" ? sspOpen() : game === "ds" ? dgpOpen() : game === "dz" ? zpOpen() : skOpen();
+$("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "k4" ? k4pOpen() : game === "hf" ? fpOpen() : game === "ff" ? fqOpen() : game === "vg" ? vpOpen() : game === "db" ? bpOpen() : game === "aw" ? awpOpen() : game === "ss" ? sspOpen() : game === "ds" ? dgpOpen() : game === "dz" ? zpOpen() : skOpen();
 
 load();
 if (cur) render(); else { cur = newList("asterians"); render(); start(); }

@@ -4413,8 +4413,8 @@ function skTile() {
   return SK.tile;
 }
 
-function skPaintTer(ter, seed) {
-  const S = 20, W = SK_W * S, H = SK_H * S, cv = document.createElement("canvas"), Z = pcSharp();
+function skPaintTer(ter, seed, W0, H0) {
+  const S = 20, W = (W0 || SK_W) * S, H = (H0 || SK_H) * S, cv = document.createElement("canvas"), Z = pcSharp();
   cv.width = W * Z; cv.height = H * Z;
   const c = cv.getContext("2d");
   if (!c) return "";
