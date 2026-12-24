@@ -380,3 +380,7 @@
 .zp .zp-wm .zp-wn,.zp .zp-wm text.zp-wn{transform:none}
 .zp .zp-res path{stroke:#e9f7ff;stroke-width:.14}
 .zp .zp-u.s2 .zp-halo{stroke:#6fc04a;opacity:.4}.zp .zp-nm.s2 rect{fill:#2c5a22;stroke:#b7f09a}
+.sk.ssp{--acc:#ff8a4a;--acc2:#7a2c14;--title:var(--head);--panel:#14191f;--panel2:#1d242c;--line:#2e3843;--line2:#50606f;--pbg:linear-gradient(180deg,rgba(36,46,56,.95),rgba(15,20,26,.96));background:radial-gradient(1200px 700px at 50% -10%,#3a2a2c,#07090c 70%)}
+.sk.ssp .tbtn{background:linear-gradient(180deg,#36424f,#1c242d);border-color:#5b6d7e}
+.sk.ssp .tbtn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 82%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 78%,#000));border-color:color-mix(in srgb,var(--acc) 60%,#fff)}
+.sk.ssp .tbtn.on{background:var(--acc);border-color:#fff;color:#14100a}

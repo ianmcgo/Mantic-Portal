@@ -531,7 +531,7 @@ function pcMeasDraw() {
   const {C, svg, o} = PC_M, M = C.meas, bar = svg.parentNode && svg.parentNode.querySelector(".pc-mbar span");
   let G = svg.querySelector(".pc-meas");
   if (!G) { G = document.createElementNS("http://www.w3.org/2000/svg", "g"); G.setAttribute("class", "pc-meas"); svg.appendChild(G); }
-  const T = PC_MTXT[o.pick ? "c" : "u"], n = v => v.toFixed(2);
+  const T = o.txt || PC_MTXT[o.pick ? "c" : "u"], n = v => v.toFixed(2);
   if (!M.a) { G.innerHTML = ""; if (bar) bar.textContent = T[0]; return; }
   const E = M.b || M.h, S = pcMeasShape(o, M.a), Q = E && pcMeasShape(o, E), out = [];
   const mark = (s, m) => { if (m.box) out.push(`<rect x="${n(m.x - m.box / 2)}" y="${n(m.y - m.box / 2)}" width="${m.box}" height="${m.box}" class="pc-msh"/>`); else if (m.u && s.p) out.push(`<polygon points="${s.p.map(p => n(p[0]) + "," + n(p[1])).join(" ")}" class="pc-msh"/>`); else if (m.u && s.c) s.c.forEach(c => out.push(`<circle cx="${n(c[0])}" cy="${n(c[1])}" r="${n(c[2])}" class="pc-msh"/>`)); };
@@ -591,7 +591,7 @@ window.addEventListener("keydown", ev => {
 }, true);
 
 const PC_FOLD = {h: ""}, PC_SLIDE = {h: "", no: ""}, PC_STRIP = 112;
-const PC_SOLID = ".sk-u,.kp-u,.ap-ship,.ap-kraken,.fp-u,.zp-u,.vp-u,.pc-lb", PC_SOFT = ".fp-rch,.zp-rch,.vp-tgt,.kp-tgt,.ap-rose,.sk-note,.sk-objp";
+const PC_SOLID = ".sk-u,.kp-u,.ap-ship,.ap-kraken,.fp-u,.zp-u,.vp-u,.ssp-u,.pc-lb", PC_SOFT = ".fp-rch,.zp-rch,.vp-tgt,.ssp-tgt,.kp-tgt,.ap-rose,.sk-note,.sk-objp";
 function pcShort() { return innerHeight <= 520; }
 function pcRoom(W, mapW) { const r = W - mapW; return pcShort() && r - 140 >= 190 ? r - 140 : r; }
 function pcGap(svg, board) { const m = svg.getScreenCTM(), v = svg.viewBox.baseVal; return m ? board.clientWidth - (m.a * (v.x + v.width) + m.e - board.getBoundingClientRect().left) : 0; }
