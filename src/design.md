@@ -1492,7 +1492,7 @@ Roster pictures, `src/ff_images.json`. Order of choice: the uploaded books, Mant
 - `src/wiki_firefight.py [folder of extracted pictures]` can be rerun. Without the folder it keeps the pictures on disk. New pages carry `ffb: 1`. Order: `wiki_images.py`, `wiki_starsaga.py`, `wiki_dreadball.py`, `wiki_firefight.py`, `ref_links.py`, `build.py`.
 - The book's other lore was already in the wiki from the sourcebook copy (v1.30). Halftail is the page `hacker`. The book's word "Overkill" for Hellermal and "face of the hammer" for Sikkram are its own translations.
 
-## DreadBall Play AI (v1.197)
+## DreadBall Play AI (v1.198)
 - Files: `db_play.js` (state, pitch geometry, odds, reach), `db_play_run.js` (rules as generators), `db_play_ai.js` (AI), `db_play_ui.js`, `db_play.css`. Prefix `bp`, state `BP`, storage `ewp_db_play_v1`. Injected by build.py through `__DB_PLAY_JS__` and `__DB_PLAY_CSS__`.
 - Same pattern as Vanguard: generators over the JSON state `BP.g` yield `ask`, `turn`, `dep`, `dice`, `wait`. The match is saved between steps. The simulator runs with `auto`, `fast`, `nosave`.
 - Hexes: `BP_C[i]`, centres 2 units apart, the Home end on the right. `bpReach` gives the best route and its chance; green, amber and orange hexes come from it.

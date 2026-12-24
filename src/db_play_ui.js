@@ -1,6 +1,6 @@
 const bpF = n => (+n).toFixed(2);
 const bpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-bp="${k}"${d || ""}>${t}</button>`;
-const BP_UPDATES = [["v1.197", "DreadBall Play AI: all 30 teams or your own from the builder, the full 14 Rushes with Sudden Death, Fouls, Fan Checks, cards, Run Interference, Easy, Normal and Hard, and a win-rate simulator."]];
+const BP_UPDATES = [["v1.198", "DreadBall Play AI: all 30 teams or your own from the builder, the full 14 Rushes with Sudden Death, Fouls, Fan Checks, cards, Run Interference, Easy, Normal and Hard, and a win-rate simulator."]];
 const bpSel = () => BP.sel ? bpU(BP.sel) : null;
 const bpMy = () => !!(BP.g && BP.ask && BP.ask.k === "turn" && BP.ask.side === 0 && !BP.auto);
 const bpMayAct = u => !!(bpMy() && u && !u.side && bpKinds(u).length);
@@ -84,9 +84,9 @@ function bpTryTo(u, h) {
   return w ? {h, w, sp: BP.sp ? 1 : 0, f: BP.sp ? w.d : h === u.h ? u.f : bpFaceAt(u, h)} : null;
 }
 function bpOverSvg() {
-  const g = BP.g, o = [], u = bpSel(), a = BP.ask;
+  const g = BP.g, o = [], od = [], u = bpSel(), a = BP.ask;
   const hex = (h, c, t) => { o.push(`<polygon points="${bpHexP(h, 0.93)}" class="bp-r ${c}"/>`); if (t) o.push(`<text x="${bpF(BP_C[h].x)}" y="${bpF(BP_C[h].y + 0.24)}" class="bp-rt">${t}</text>`); };
-  const ring = (h, c, t) => { const q = BP_C[h]; o.push(`<circle cx="${bpF(q.x)}" cy="${bpF(q.y)}" r="1.06" class="bp-tgt ${c || ""}"/>`); if (t) o.push(`<g class="bp-odg" transform="translate(${bpF(q.x)} ${bpF(q.y - 1.12)})"><text class="bp-odd">${t}</text></g>`); };
+  const ring = (h, c, t) => { const q = BP_C[h]; o.push(`<circle cx="${bpF(q.x)}" cy="${bpF(q.y)}" r="1.06" class="bp-tgt ${c || ""}"/>`); if (t) od.push(`<g class="bp-odg" transform="translate(${bpF(q.x)} ${bpF(q.y - 1.12)})"><text class="bp-odd">${t}</text></g>`); };
   if (a && a.k === "dep") BP_C.forEach(q => { if (u && bpDepOK(u, q.i)) hex(q.i, "ok"); });
   if (a && a.k === "ask" && a.cells) a.cells.forEach(h => hex(h, a.ref ? "ref" : "ok"));
   if (bpMy() && u && bpMayAct(u)) {
@@ -115,11 +115,12 @@ function bpOverSvg() {
   if (BP.bw && BP.bw.length > 1) o.push(`<polyline points="${bpPl(BP.bw)}" class="bp-bw"/>`);
   const f = BP.fx, p = f && bpU(f.id), th = f && (f.t && bpOn(bpU(f.t)) ? bpU(f.t).h : f.h);
   if (p && p.h != null && th != null) { const A = BP_C[p.h], Q = BP_C[th]; o.push(`<line x1="${bpF(A.x)}" y1="${bpF(A.y)}" x2="${bpF(Q.x)}" y2="${bpF(Q.y)}" class="bp-fx s${f.s}${f.cc ? " cc" : ""}"/><circle cx="${bpF(Q.x)}" cy="${bpF(Q.y)}" r="1.05" class="pc-hit"/>`); }
+  BP.od = od.join("");
   return o.join("");
 }
 function bpSvg() {
   const g = BP.g, K = pcLz(document.getElementById("bpSvg"), 0.56, 13, BP_W), L = g.units.filter(bpOn).sort((a, b) => b.pr - a.pr || (a.id === BP.sel) - (b.id === BP.sel) || BP_C[a.h].y - BP_C[b.h].y), R = BP_C[g.ref], B = g.ball.h != null ? BP_C[g.ball.h] : null;
-  return `<svg id="bpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(BP, BP_W, BP_H)}" preserveAspectRatio="${pcPar()}" xmlns="http://www.w3.org/2000/svg">${bpFloor()}<g class="bp-low">${bpOverSvg()}</g><g class="bp-ref" transform="translate(${bpF(R.x)} ${bpF(R.y)})"><circle r=".8"/><path d="M-.35,-.72 V.72 M0,-.8 V.8 M.35,-.72 V.72"/><rect x="-.62" y="-.26" width="1.24" height=".52" rx=".12"/><text y=".17">REF</text></g>${L.map(bpTokSvg).join("")}${B ? `<g transform="translate(${bpF(B.x)} ${bpF(B.y)})" class="bp-lb"><circle r=".95" class="bp-bgl"/><circle r=".52" class="bp-ball"/><circle r=".52" class="bp-ballr"/></g>` : ""}<g id="bpLbs">${bpLabels(BP.lz = K)}</g></svg>`;
+  return `<svg id="bpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(BP, BP_W, BP_H)}" preserveAspectRatio="${pcPar()}" xmlns="http://www.w3.org/2000/svg">${bpFloor()}<g class="bp-low">${bpOverSvg()}</g><g class="bp-ref" transform="translate(${bpF(R.x)} ${bpF(R.y)})"><circle r=".8"/><path d="M-.35,-.72 V.72 M0,-.8 V.8 M.35,-.72 V.72"/><rect x="-.62" y="-.26" width="1.24" height=".52" rx=".12"/><text y=".17">REF</text></g>${L.map(bpTokSvg).join("")}${B ? `<g transform="translate(${bpF(B.x)} ${bpF(B.y)})" class="bp-lb"><circle r=".95" class="bp-bgl"/><circle r=".52" class="bp-ball"/><circle r=".52" class="bp-ballr"/></g>` : ""}<g id="bpLbs">${bpLabels(BP.lz = K)}</g><g class="bp-low">${BP.od}</g></svg>`;
 }
 const bpTap = () => matchMedia("(pointer:coarse)").matches ? "Tap" : "Click";
 function bpAdder() { const h = BP.g.cd[0]; return h ? bpBtn("cdn", `🎲 +${BP.cdn} <small>of ${h}</small>`, ` title="Add Coaching Dice to this roll"`, BP.cdn ? "on" : "") : ""; }
@@ -165,6 +166,7 @@ function bpFloatSpec() {
   const can = [K.includes("run") ? "a green hex to move" : "", K.includes("throw") ? "a Strike Hex or teammate to throw" : "", K.includes("slam") || K.includes("steal") ? "a ringed opponent to hit" : ""].filter(Boolean);
   return {...at, menu: 1, dock: u.h == null ? 1 : 0, h: `<h4>${esc(bpNm(u))}${g.fr ? " <small>free Action</small>" : u.loc === "b" ? " <small>coming on</small>" : ""}</h4><p>${can.length ? `${bpTap()} ${can.join(", ")}.` : ""}${u.tk && !g.fr ? ` ${u.tk} token${u.tk > 1 ? "s" : ""} used.` : ""}</p>${B.join("")}`};
 }
+const bpTight = h => h.replace(/ Coaching (?:Dice|Die)/g, "🎲").replace(/>Discard /g, ">🂠 ").replace("Keep the roll", "Keep").replace(" Re-roll one die?", " Re-roll?").replace(" to help)", ")").replace(/ It uses an? .*? card\./, "").replace(/ with (\d+) dice on \d\+\. How do you answer\?/, " ($1 dice). Answer?").replace(/, \d+ (?:dice|die) on \d\+/, "").replace(/<p>.*?<\/p>/g, "");
 function bpFloat() {
   const el = document.getElementById("bp"), svg = document.getElementById("bpSvg"), board = el && el.querySelector(".sk-board");
   if (!board || !svg || BP.meas) return;
@@ -175,7 +177,16 @@ function bpFloat() {
   d.innerHTML = f.h;
   board.appendChild(d);
   const bar = () => { if (pcBar(board, d)) return true; d.classList.add("bp-nop"); if (pcBar(board, d)) return true; d.classList.remove("bp-nop"); return false; };
-  if (f.menu && !BP.more) {
+  if (!f.menu && !BP.more && (f.dock || pcShort()) && document.querySelector("#bp .sk-bbar") && bpShort()) {
+    if (bar()) return;
+    const c = bpTight(f.h);
+    d.innerHTML = c;
+    if (bar()) return;
+    const B = c.match(/<button.*?<\/button>/g) || [], P = B.filter(x => /class="tbtn[^"]*primary/.test(x)).concat(B.filter(x => /data-bp="(?:mx|tx)"/.test(x)));
+    d.innerHTML = (c.match(/<h4.*?<\/h4>/) || [""])[0] + (P.length < B.length ? bpBtn("more", "Options ▴") : "") + P.join("");
+    if (bar()) return;
+    d.innerHTML = f.h;
+  } else if (f.menu && !BP.more) {
     if (bar()) return;
     d.innerHTML = f.h.replace(/<p>.*?<\/p>/, "").replace(/<\/h4>.*$/, "</h4>") + bpBtn("more", "✦ Actions ▴") + (f.h.match(/<button[^>]*data-bp="(?:desel|skip|stand)"[^>]*>.*?<\/button>/g) || []).join("");
     if (pcBar(board, d)) return;
@@ -264,7 +275,7 @@ function bpRender() {
   if (svg) {
     svg.addEventListener("click", bpBoardClick);
     pcZoomBind(svg, BP, {W: BP_W, H: BP_H, zoom: bpZoomAt, pick: bpDragPick, dragMove: bpDragMove, dragEnd: bpDragEnd, apply: bpApplyView});
-    pcMeas(svg, BP, {W: BP_W, H: BP_H, units: () => [], pick: p => { const h = bpHexAt(p.x, p.y), q = h >= 0 && BP_C[h], v = q && bpIn(h); return q ? {x: q.x, y: q.y, i: h, nm: v ? bpNm(v) : g.ref === h ? "the Ref" : g.ball.h === h ? "the ball" : "hex"} : null; }, tag: (a, b) => { const d = bpD(a.i, b.i); return `${d} hex${d === 1 ? "" : "es"}`; }, note: (a, b) => { const d = bpD(a.i, b.i), v = bpIn(a.i); return d > 9 ? ", too far to throw" : `, throw ${d > 6 ? "-2" : d > 3 ? "-1" : "with no modifier"}${bpLos(a.i, null, b.i, v ? [v.id, BP.g.occ[b.i]] : [BP.g.occ[b.i]]) ? "" : ", no clear line"}`; }, render: bpRender});
+    pcMeas(svg, BP, {word: "hex", W: BP_W, H: BP_H, units: () => [], pick: p => { const h = bpHexAt(p.x, p.y), q = h >= 0 && BP_C[h], v = q && bpIn(h); return q ? {x: q.x, y: q.y, i: h, nm: v ? bpNm(v) : g.ref === h ? "the Ref" : g.ball.h === h ? "the ball" : "hex"} : null; }, tag: (a, b) => { const d = bpD(a.i, b.i); return `${d} hex${d === 1 ? "" : "es"}`; }, note: (a, b) => { const d = bpD(a.i, b.i), v = bpIn(a.i); return d > 9 ? ", too far to throw" : `, throw ${d > 6 ? "-2" : d > 3 ? "-1" : "with no modifier"}${bpLos(a.i, null, b.i, v ? [v.id, BP.g.occ[b.i]] : [BP.g.occ[b.i]]) ? "" : ", no clear line"}`; }, render: bpRender});
     bpLz(svg);
     bpFloat();
   }
@@ -510,6 +521,7 @@ function bpClick(ev) {
 function bpActK(k, d) {
   const g = BP.g, a = BP.ask, u = bpSel(), clr = o => { Object.assign(BP, {more: 0, mode: null, to: null, tgt: null, zone: null, opt: null, cdn: 0}, o || {}); bpRender(); };
   if (!g || !a) return;
+  if (k === "more" && a.k !== "turn") { BP.more = 1; bpRender(); return; }
   if (a.k === "ask") { if (k === "ans" && a.opts[+d.i]) bpAnswer(a.opts[+d.i].v); return; }
   if (a.k === "dep") {
     if (k === "tobench" && u && !u.side && bpOn(u)) { bpOff(u, "b"); bpRender(); }
