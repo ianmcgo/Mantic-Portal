@@ -275,7 +275,7 @@ function bpRender() {
   if (svg) {
     svg.addEventListener("click", bpBoardClick);
     pcZoomBind(svg, BP, {W: BP_W, H: BP_H, zoom: bpZoomAt, pick: bpDragPick, dragMove: bpDragMove, dragEnd: bpDragEnd, apply: bpApplyView});
-    pcMeas(svg, BP, {word: "hex", W: BP_W, H: BP_H, units: () => [], pick: p => { const h = bpHexAt(p.x, p.y), q = h >= 0 && BP_C[h], v = q && bpIn(h); return q ? {x: q.x, y: q.y, i: h, nm: v ? bpNm(v) : g.ref === h ? "the Ref" : g.ball.h === h ? "the ball" : "hex"} : null; }, tag: (a, b) => { const d = bpD(a.i, b.i); return `${d} hex${d === 1 ? "" : "es"}`; }, note: (a, b) => { const d = bpD(a.i, b.i), v = bpIn(a.i); return d > 9 ? ", too far to throw" : `, throw ${d > 6 ? "-2" : d > 3 ? "-1" : "with no modifier"}${bpLos(a.i, null, b.i, v ? [v.id, BP.g.occ[b.i]] : [BP.g.occ[b.i]]) ? "" : ", no clear line"}`; }, render: bpRender});
+    pcMeas(svg, BP, {txt: ["Tap the hex to start from", "Now tap the hex to end in", "Tap again to start a new measurement"], W: BP_W, H: BP_H, units: () => [], pick: p => { const h = bpHexAt(p.x, p.y), q = h >= 0 && BP_C[h], v = q && bpIn(h); return q ? {x: q.x, y: q.y, i: h, nm: v ? bpNm(v) : g.ref === h ? "the Ref" : g.ball.h === h ? "the ball" : "hex"} : null; }, tag: (a, b) => { const d = bpD(a.i, b.i); return `${d} hex${d === 1 ? "" : "es"}`; }, note: (a, b) => { const d = bpD(a.i, b.i), v = bpIn(a.i); return d > 9 ? ", too far to throw" : `, throw ${d > 6 ? "-2" : d > 3 ? "-1" : "with no modifier"}${bpLos(a.i, null, b.i, v ? [v.id, BP.g.occ[b.i]] : [BP.g.occ[b.i]]) ? "" : ", no clear line"}`; }, render: bpRender});
     bpLz(svg);
     bpFloat();
   }

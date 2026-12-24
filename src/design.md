@@ -1492,6 +1492,26 @@ Roster pictures, `src/ff_images.json`. Order of choice: the uploaded books, Mant
 - `src/wiki_firefight.py [folder of extracted pictures]` can be rerun. Without the folder it keeps the pictures on disk. New pages carry `ffb: 1`. Order: `wiki_images.py`, `wiki_starsaga.py`, `wiki_dreadball.py`, `wiki_firefight.py`, `ref_links.py`, `build.py`.
 - The book's other lore was already in the wiki from the sourcebook copy (v1.30). Halftail is the page `hacker`. The book's word "Overkill" for Hellermal and "face of the hammer" for Sikkram are its own translations.
 
+## Star Saga Play AI (v1.197)
+Files, joined in this order by build.py: ss_play.js (missions, cards, loot, board parser), ss_play_rules.js (geometry, sight, movement field, odds), ss_play_ai.js (both AI sides), ss_play_run.js (engine and driver), ss_play_ui.js (screen), ss_play.css (class ssp). Prefix ssp, state SSP, save key ewp_ss_play_v1 (:open, :dice). Root element is `sk kp ssp`, colours in play_theme.css under `.sk.ssp`.
+- Engine: generators as in Vanguard. sspMain yields {k: turn | ask | wait | dice}; sspRun drives it, sspAnswer replies for the person, sspAIPick picks for an AI side. All game state is in SSP.g (JSON safe), so any yield can be saved and resumed; g.phase is start, merc, int, nexus or over, and g.nx holds the step inside the Nexus Phase.
+- Sides: 0 Mercenaries, 1 Nexus. g.me is the side the person plays; sspRel(u) is 0 for the person's side and picks blue or red.
+- Ids: c* scenery, d* doors, m* Mercenaries, e*, n*, v* enemies, sp* and fp* equipment. Unit ids must never start with c or d.
+- Maps: rows of characters in SSP_MAPS, one per square. Space is void, "." floor, R Reinforcement Point, S start, U lift shaft, door letters are for reading only (doors come from the doors list). rot turns the map a quarter to the right. sspBoard finds zones by flood fill; wl adds walls between two floor squares.
+- Hidden zones: when the person plays the Mercenaries nothing in an unrevealed zone is drawn and the view fits what is revealed (sspFitBox). The Nexus player sees everything.
+- Easy uses the book's Artificial Nexus (one card, minions follow the fixed pattern in sspBookMin). Normal and Hard hold a hand of three cards and score moves (sspFoeBest). act0 is the number of activations per Nexus Phase: the mission's number, plus `more` for the skill (0, 1, 2 by default).
+- Mercenary AI: sspGoal finds the next step on the way (open, hack, break, walk or hunt) over the graph of zones and doors, sspMercBest scores squares by goal distance, danger and attacks.
+- Rules changes: edit SSP_MAPS, SSP_CARDS, SSP_LOOT, then sspNums, sspShot, sspField for the maths. Unit numbers come from starsaga/units.json, so a change there reaches Play AI by itself.
+- To add a mission from the Mission Book: add an entry to SSP_MAPS, its key to the list in sspSetupHtml, and any special win rule to sspCheck and sspExit.
+Guesses and limits:
+- Mission A is from the rulebook, its Nexus deck is a guess. Missions B and 1 are the alpha versions. Showdown is made for the app.
+- Only the cards printed in the rulebook have real reinforcement values; the other special cards are estimates, and Order cards use the alpha values split 8/8/8 over the three levels. The target symbol on a card is chosen by a hash.
+- Dice faces and the Marine's numbers come from the alpha rules, Koyner's Move 5 from a small picture, Short range is 4 3/4 squares.
+- Mission B: door X opens at the start of the third round after door D opens (the alpha uses an event card).
+- Armour Piercing Ammunition turns small blasts into big ones (the icons are missing in the book).
+- Not used: Diffraction Field, stealth, Aimed Shot, Reprioritise, Security Console, the Aberration, campaign play.
+Tests: headless AI against AI over every mission and skill, and a click bot that presses random buttons and squares in the real page.
+
 ## DreadBall Play AI (v1.198)
 - Files: `db_play.js` (state, pitch geometry, odds, reach), `db_play_run.js` (rules as generators), `db_play_ai.js` (AI), `db_play_ui.js`, `db_play.css`. Prefix `bp`, state `BP`, storage `ewp_db_play_v1`. Injected by build.py through `__DB_PLAY_JS__` and `__DB_PLAY_CSS__`.
 - Same pattern as Vanguard: generators over the JSON state `BP.g` yield `ask`, `turn`, `dep`, `dice`, `wait`. The match is saved between steps. The simulator runs with `auto`, `fast`, `nosave`.
