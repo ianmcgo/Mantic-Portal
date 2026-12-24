@@ -1472,6 +1472,19 @@ Tests (Chromium): 60 AI against AI games per pairing, all finished with no overl
 - The text is rewritten in short words, numbers kept. Guesses are marked in notes: 16 points in the mercenary fee table, the Plague objective timing in Message Received, and the Enforcers' campaign result line.
 - When third edition arrives: extend the Version 3 chapters in `deadzone_rules.json`, move them first in `add()`, and change `GAMES.dz` `ver` and `verNote`.
 
+### Dungeon Saga Play AI (v1.198)
+- Files: `ds_play.js` (map, rules, generator engine), `ds_play_ai.js`, `ds_play_ui.js`, `ds_play.css`. Prefix `dgp`, state `DGP`, overlay `#dgp` with classes `sk kp vp dgp` (it reuses the Vanguard `.vp-*` styles). Save key `ewp_ds_play_v1`. Dice floor theme `ds` and measure text set `s` are in `play_core.js`.
+- Adventure: The Path of the Righteous. `DGP_ROOM`/`DGP_DOORS`/`DGP_FOLK` use the printed map's column and row; `dgpXY` turns it a quarter so the hall runs left to right (x = row, y = 9 - column). Facing 0 right, 1 down, 2 left, 3 up. Rooms stay dark until the door opens.
+- `team` 0 is the Heroes, 1 the Overlord. `g.hs` is the human's team. `dgpWho(team)` gives the display side (0 blue, 1 red).
+- Everything the uploads do not print sits in `DGP_RULE` (numbers, deck mix, notes). Setup and Settings, Rules and stand-ins, list the notes. Replace them there when real cards arrive. Pillar strength 2, spell effects, potions, Slam, Forgebreaker and the deck mix are all guesses.
+- Phases: hero, int (an Interrupt), ol, end, over. `dgpDo(cmd)` takes `{id, mv, a, it, to, feat, end}`, `{k:"raise"}`, `{k:"card"}` or `{k:"endturn"}`. Saves happen only at a turn question, so the generator can restart from the state.
+- Skeleton limits (3 and 1) count models on the board. If a new room needs a Skeleton Warrior and the limit is reached, a Pile of Bones is laid instead (FAQ).
+- A Healing Potion is drunk on its own to stop the last wound. Free Strikes are always taken. Danse Macabre moves the Minions for either player.
+- AI: `dgpPlan` scores every square, facing and action with exact dice odds (`dgpOdds`). Heroes follow the Break Ward caster to the nearest pillar or needed door; the AI knows which doors hide pillars. Easy cares less about danger; the levels otherwise differ in random error.
+- Balance, AI against AI: adventure Heroes win about 45% on Normal, 40% on Hard, 25% on Easy; the Dolgarth four about 32%. Tune with `DGP_RULE.ward` first.
+- Parties: the adventure four, the Dwarf King's Quest four, or any saved party of 4 with Venetia or Danor. Danor only has Break Ward and Burn.
+
+## Firefight rules and rosters (v1.193)
 ## Firefight rules and rosters (v1.196)
 
 Sources Ian uploaded on 23 Dec 2026, by age: 2016 Warpath Firefight book (two PDFs, lore and pictures only) < beta 0.4 rules and list sheet (Oct 2021) < Firefight Free Rules (2022, finished second edition core) < the app's `ff_units.json` from the Mantic Companion. Units were not changed, because the uploaded lists are older.
@@ -1504,3 +1517,33 @@ Roster pictures, `src/ff_images.json`. Order of choice: the uploaded books, Mant
 - Balance, AI against AI, 1,000 points, 90 games: Enforcers won 16 of 18; Mazon Labs 1 of 18 and Nameless 3 of 18; the rest 7 to 11 of 18. Hard beat Normal 33 to 22 and Normal beat Easy 40 to 17.
 - Tests that found the most: AI against AI with overlap and off-table checks, and a click bot on the real page. Run the click bot over http: Chromium can lose localStorage of a `file://` page on a quick reload, which looks like a save bug.
 - `skPaintTer(ter, seed, W0, H0)` takes an optional table size for this mode.
+
+## Star Saga Play AI (v1.197)
+Files, joined in this order by build.py: ss_play.js (missions, cards, loot, board parser), ss_play_rules.js (geometry, sight, movement field, odds), ss_play_ai.js (both AI sides), ss_play_run.js (engine and driver), ss_play_ui.js (screen), ss_play.css (class ssp). Prefix ssp, state SSP, save key ewp_ss_play_v1 (:open, :dice). Root element is `sk kp ssp`, colours in play_theme.css under `.sk.ssp`.
+- Engine: generators as in Vanguard. sspMain yields {k: turn | ask | wait | dice}; sspRun drives it, sspAnswer replies for the person, sspAIPick picks for an AI side. All game state is in SSP.g (JSON safe), so any yield can be saved and resumed; g.phase is start, merc, int, nexus or over, and g.nx holds the step inside the Nexus Phase.
+- Sides: 0 Mercenaries, 1 Nexus. g.me is the side the person plays; sspRel(u) is 0 for the person's side and picks blue or red.
+- Ids: c* scenery, d* doors, m* Mercenaries, e*, n*, v* enemies, sp* and fp* equipment. Unit ids must never start with c or d.
+- Maps: rows of characters in SSP_MAPS, one per square. Space is void, "." floor, R Reinforcement Point, S start, U lift shaft, door letters are for reading only (doors come from the doors list). rot turns the map a quarter to the right. sspBoard finds zones by flood fill; wl adds walls between two floor squares.
+- Hidden zones: when the person plays the Mercenaries nothing in an unrevealed zone is drawn and the view fits what is revealed (sspFitBox). The Nexus player sees everything.
+- Easy uses the book's Artificial Nexus (one card, minions follow the fixed pattern in sspBookMin). Normal and Hard hold a hand of three cards and score moves (sspFoeBest). act0 is the number of activations per Nexus Phase: the mission's number, plus `more` for the skill (0, 1, 2 by default).
+- Mercenary AI: sspGoal finds the next step on the way (open, hack, break, walk or hunt) over the graph of zones and doors, sspMercBest scores squares by goal distance, danger and attacks.
+- Rules changes: edit SSP_MAPS, SSP_CARDS, SSP_LOOT, then sspNums, sspShot, sspField for the maths. Unit numbers come from starsaga/units.json, so a change there reaches Play AI by itself.
+- To add a mission from the Mission Book: add an entry to SSP_MAPS, its key to the list in sspSetupHtml, and any special win rule to sspCheck and sspExit.
+Guesses and limits:
+- Mission A is from the rulebook, its Nexus deck is a guess. Missions B and 1 are the alpha versions. Showdown is made for the app.
+- Only the cards printed in the rulebook have real reinforcement values; the other special cards are estimates, and Order cards use the alpha values split 8/8/8 over the three levels. The target symbol on a card is chosen by a hash.
+- Dice faces and the Marine's numbers come from the alpha rules, Koyner's Move 5 from a small picture, Short range is 4 3/4 squares.
+- Mission B: door X opens at the start of the third round after door D opens (the alpha uses an event card).
+- Armour Piercing Ammunition turns small blasts into big ones (the icons are missing in the book).
+- Not used: Diffraction Field, stealth, Aimed Shot, Reprioritise, Security Console, the Aberration, campaign play.
+Tests: headless AI against AI over every mission and skill, and a click bot that presses random buttons and squares in the real page.
+
+## DreadBall Play AI (v1.199)
+- Files: `db_play.js` (state, pitch geometry, odds, reach), `db_play_run.js` (rules as generators), `db_play_ai.js` (AI), `db_play_ui.js`, `db_play.css`. Prefix `bp`, state `BP`, storage `ewp_db_play_v1`. Injected by build.py through `__DB_PLAY_JS__` and `__DB_PLAY_CSS__`.
+- Same pattern as Vanguard: generators over the JSON state `BP.g` yield `ask`, `turn`, `dep`, `dice`, `wait`. The match is saved between steps. The simulator runs with `auto`, `fast`, `nosave`.
+- Hexes: `BP_C[i]`, centres 2 units apart, the Home end on the right. `bpReach` gives the best route and its chance; green, amber and orange hexes come from it.
+- AI: `bpBallPlan`, `bpAiHits` and `bpAiMove` list options with a value, `bpAiPick` takes one. `g.err[side]` is the chance of a slip (`bpSlack`): a random listed option, or no Coaching Dice, re-roll or Run Interference. The 0.7 in `bpHold` stops the AI sitting on the ball; higher values scored less.
+- Mirror matches, AI only: Hard beat Normal 53 to 27, Normal beat Easy 49 to 30 (1 draw).
+- Any DreadBall rules or data change must be carried into these files. `BP_AB` lists the supported abilities; others are shown to the player as not used through `bpUnused`.
+- Guesses: starting line is the own half off the centreline; pitch layout and the 54-card deck (`BP_CARDS`, `BP_DECK`) are made for the app because the free documents lack the deck list; every callable Foul is called; Strong Tail and Martial Artist give attackers from the rear -1; the Entry Area is the neighbours of the Entry Hex; a Stomp hurts only on a double; Giants take one hex; both odd centreline hexes count for launch hits; Sudden Death stops after 14 Rushes as a draw; Phaser ignores threats and passes through Players.
+- Not used: Coaching Assistants, Cheerleaders, support staff, Captain card decks, Punts, and the abilities missing from `BP_AB`.

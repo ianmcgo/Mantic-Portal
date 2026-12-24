@@ -213,6 +213,12 @@ function pcRoundBox() {
 }
 
 const PC_FLOOR = {
+  db: {bg: 0x0b1a22, paint: (x, N, R) => {
+    const g = x.createRadialGradient(N / 2, N / 2, 0, N / 2, N / 2, N * .75); g.addColorStop(0, "#2c5a68"); g.addColorStop(1, "#0e222b"); x.fillStyle = g; x.fillRect(0, 0, N, N);
+    const s = N / 11, h = s * 1.732; x.strokeStyle = "rgba(150,225,240,.22)"; x.lineWidth = 3;
+    for (let r = -1; r < 14; r++) for (let c = -1; c < 9; c++) { const cx = c * h + (r % 2 ? h / 2 : 0), cy = r * s * 1.5; x.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; x[i ? "lineTo" : "moveTo"](cx + Math.cos(a) * s * .95, cy + Math.sin(a) * s * .95); } x.closePath(); x.stroke(); }
+    for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(${R() < .5 ? "0,0,0" : "190,240,255"},${.03 + R() * .06})`; x.fillRect(R() * N, R() * N, 1 + R() * 3, 1 + R() * 2); }
+  }},
   dz: {bg: 0x15120f, paint: (x, N, R) => {
     x.fillStyle = "#54504a"; x.fillRect(0, 0, N, N);
     for (let i = 0; i < 30000; i++) { x.fillStyle = `rgba(${R() < .5 ? "18,17,16" : "176,168,152"},${.05 + R() * .13})`; x.fillRect(R() * N, R() * N, 1 + R() * 3, 1 + R() * 3); }
@@ -258,6 +264,16 @@ const PC_FLOOR = {
       for (const o of [0, -N]) { const g = x.createRadialGradient(a + o + w * .42, b + h * .36, 4, a + o + w / 2, b + h / 2, w * .66); g.addColorStop(0, `rgb(${v + 34 + k},${v + 24},${v + 8})`); g.addColorStop(1, `rgb(${v * .62},${v * .55},${v * .45})`); x.fillStyle = g; x.beginPath(); x.roundRect(a + o + 4, b + 4, w - 8, h - 8, 18); x.fill(); }
     }
     for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(${R() < .6 ? "12,9,6" : "200,180,140"},${.05 + R() * .16})`; x.fillRect(R() * N, R() * N, 1 + R() * 2, 1 + R() * 2); }
+  }},
+  ds: {bg: 0x120e0a, paint: (x, N, R) => {
+    x.fillStyle = "#1b1611"; x.fillRect(0, 0, N, N);
+    const n = 6, s = N / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const X = i * s, Y = j * s, k = R(), L = k < .4 ? [[0, 0, s, s]] : k < .7 ? [[0, 0, s, s / 2], [0, s / 2, s, s / 2]] : [[0, 0, s / 2, s], [s / 2, 0, s / 2, s]];
+      L.forEach(([a, b, w, h]) => { const v = 66 + R() * 26, g = x.createLinearGradient(X + a, Y + b, X + a + w, Y + b + h); g.addColorStop(0, `rgb(${v * 1.25},${v * 1.16},${v * 1.02})`); g.addColorStop(1, `rgb(${v * .8},${v * .73},${v * .62})`); x.fillStyle = g; x.beginPath(); x.roundRect(X + a + 4, Y + b + 4, w - 8, h - 8, 9); x.fill(); });
+    }
+    for (let i = 0; i < 16000; i++) { x.fillStyle = `rgba(${R() < .6 ? "12,9,6" : "210,192,158"},${.05 + R() * .15})`; x.fillRect(R() * N, R() * N, 1 + R() * 2, 1 + R() * 2); }
+    x.strokeStyle = "rgba(10,7,4,.6)"; for (let i = 0; i < 16; i++) { let a = R() * N, b = R() * N, t = R() * 7; x.lineWidth = 1 + R() * 1.8; x.beginPath(); x.moveTo(a, b); for (let k = 0; k < 8; k++) { t += R() * 1.4 - .7; a += Math.cos(t) * 20; b += Math.sin(t) * 20; x.lineTo(a, b); } x.stroke(); }
   }},
   ss: {bg: 0x070b12, paint: (x, N, R) => PC_FLOOR.hf.paint(x, N, R)},
   aw: {bg: 0x101010, paint: (x, N, R) => {
@@ -483,7 +499,8 @@ function pcTrack(P, cur) {
 let PC_M = null;
 const PC_MTXT = {
   u: ["Tap where to start: a unit or any spot", "Now tap where to end", "Tap again to start a new measurement"],
-  c: ["Tap the cube to start from", "Now tap the cube to end in", "Tap again to start a new measurement"]
+  c: ["Tap the cube to start from", "Now tap the cube to end in", "Tap again to start a new measurement"],
+  s: ["Tap the square to start from", "Now tap the square to end in", "Tap again to start a new measurement"]
 };
 
 function pcMeasBtn(C) { return `<button class="tbtn pc-mbtn${C.meas ? " on" : ""}" data-pcm="${C.meas ? "off" : "on"}" aria-pressed="${C.meas ? "true" : "false"}" title="Measure a distance on the map">📏 Measure</button>`; }
@@ -531,7 +548,7 @@ function pcMeasDraw() {
   const {C, svg, o} = PC_M, M = C.meas, bar = svg.parentNode && svg.parentNode.querySelector(".pc-mbar span");
   let G = svg.querySelector(".pc-meas");
   if (!G) { G = document.createElementNS("http://www.w3.org/2000/svg", "g"); G.setAttribute("class", "pc-meas"); svg.appendChild(G); }
-  const T = PC_MTXT[o.pick ? "c" : "u"], n = v => v.toFixed(2);
+  const T = o.txt || PC_MTXT[o.pick ? "c" : "u"], n = v => v.toFixed(2);
   if (!M.a) { G.innerHTML = ""; if (bar) bar.textContent = T[0]; return; }
   const E = M.b || M.h, S = pcMeasShape(o, M.a), Q = E && pcMeasShape(o, E), out = [];
   const mark = (s, m) => { if (m.box) out.push(`<rect x="${n(m.x - m.box / 2)}" y="${n(m.y - m.box / 2)}" width="${m.box}" height="${m.box}" class="pc-msh"/>`); else if (m.u && s.p) out.push(`<polygon points="${s.p.map(p => n(p[0]) + "," + n(p[1])).join(" ")}" class="pc-msh"/>`); else if (m.u && s.c) s.c.forEach(c => out.push(`<circle cx="${n(c[0])}" cy="${n(c[1])}" r="${n(c[2])}" class="pc-msh"/>`)); };
@@ -591,7 +608,7 @@ window.addEventListener("keydown", ev => {
 }, true);
 
 const PC_FOLD = {h: ""}, PC_SLIDE = {h: "", no: ""}, PC_STRIP = 112;
-const PC_SOLID = ".sk-u,.fq-u,.kp-u,.ap-ship,.ap-kraken,.fp-u,.zp-u,.vp-u,.pc-lb", PC_SOFT = ".fp-rch,.fq-rch,.fq-tgt,.zp-rch,.vp-tgt,.kp-tgt,.ap-rose,.sk-note,.sk-objp";
+const PC_SOLID = ".sk-u,.fq-u,.kp-u,.ap-ship,.ap-kraken,.fp-u,.zp-u,.vp-u,.ssp-u,.bp-u,.bp-lb,.pc-lb", PC_SOFT = ".fp-rch,.fq-rch,.fq-tgt,.zp-rch,.vp-tgt,.ssp-tgt,.bp-tgt,.kp-tgt,.ap-rose,.sk-note,.sk-objp";
 function pcShort() { return innerHeight <= 520; }
 function pcRoom(W, mapW) { const r = W - mapW; return pcShort() && r - 140 >= 190 ? r - 140 : r; }
 function pcGap(svg, board) { const m = svg.getScreenCTM(), v = svg.viewBox.baseVal; return m ? board.clientWidth - (m.a * (v.x + v.width) + m.e - board.getBoundingClientRect().left) : 0; }

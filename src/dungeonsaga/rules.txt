@@ -269,7 +269,7 @@ The Heroes are tough, but none of them hits like Orlaf. Dwarf Revenants and Armo
 ## Aftermath|Adventure p. 2
 The pillars shine again. Mortibris must already be deep below, but at least his army cannot follow him easily. Davarius has sent a wizard to help those who hunt him, and Venetia takes one last look at the dark doorway before the party goes back up.
 ## Playing it here
-Playing this adventure against the AI is the next step for this section.
+Play AI has this adventure. Several of its cards are not in any file we have, so the game uses stand-ins for them. They are listed in the game under Settings, Rules and stand-ins.
 # Expansion Errata and FAQ
 ## Return of Valandor|Expansions FAQ p. 1
 - **Spellbane** is wrongly marked as Paraphernalia. It should have the Shield icon.

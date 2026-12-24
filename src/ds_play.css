@@ -1,0 +1,28 @@
+.sk.vp.dgp{--acc:#e8b25a;--acc2:#7a3a14}
+.dgp .pc-meas{--lz:var(--mz)}
+.dgp .dgp-rch{fill:rgba(87,214,120,.26);stroke:#7de38f;stroke-width:.03}.dgp .dgp-rch.st{fill:rgba(240,176,64,.3);stroke:#ffc866}
+.dgp .dgp-arc{fill:rgba(220,50,36,.17);stroke:#ff6a58;stroke-width:.03;stroke-dasharray:.1 .08}
+.dgp .dgp-fa{fill:rgba(143,212,255,.16);stroke:#8fd4ff;stroke-width:.03;stroke-dasharray:.1 .07}
+.dgp .dgp-tg{stroke-width:.07;stroke-dasharray:.18 .1}.dgp .dgp-tg.on{stroke-width:.1}
+.dgp .dgp-odd{font-size:.34px;stroke-width:.08px;transform:none}
+.dgp .dgp-ga{fill:#fff}.dgp .vp-gh{stroke-width:.05}.dgp .vp-way{stroke-width:.08;stroke-dasharray:.2 .12}.dgp .vp-fx{stroke-width:.08;stroke-dasharray:.24 .12}.dgp .vp-fx.cc{stroke-width:.14;stroke-dasharray:none}.dgp .pc-hit{stroke-width:.07}
+.dgp .vp-ring{stroke-width:.05}.dgp .vp-u.todo .vp-ring{stroke-width:.08}.dgp .vp-u.act .vp-ring,.dgp .vp-u.sel .vp-ring{stroke-width:.08}.dgp .vp-base{stroke-width:.035}
+.dgp .vp-disc{fill:#d9cfb8}.dgp .vp-u.s1 .vp-disc{fill:#c9b8a4}
+.dgp .vp-nm rect{stroke-width:.022}.dgp .vp-nm.todo rect,.dgp .vp-nm.on rect,.dgp .vp-nm.act rect{stroke-width:.04}
+.dgp .dgp-hh .bg{fill:rgba(10,8,6,.86)}.dgp .dgp-hh .w{fill:#fff}.dgp .dgp-hh .r{fill:#ff4938}.dgp .dgp-hh .x{fill:#0b0908;stroke:#77706a;stroke-width:.015}
+.dgp .vp-bd{stroke-width:.02}.dgp .dgp-bt{font:700 .2px sans-serif;fill:#fff;text-anchor:middle}
+.dgp .dgp-dr .a{fill:#241a10;stroke:#0c0805;stroke-width:.03}.dgp .dgp-dr .b{fill:#7c5227;stroke:#3a2410;stroke-width:.02}.dgp .dgp-dr .c{fill:#3d3c3a;stroke:#15120f;stroke-width:.015}.dgp .dgp-dr .k{fill:#a3161f;stroke:#ffd9d4;stroke-width:.025}.dgp .dgp-dr .h{fill:#fff}
+.dgp .dgp-op{opacity:.65}.dgp .dgp-n{font:700 .3px var(--head,sans-serif);fill:#fff;text-anchor:end;paint-order:stroke;stroke:#000;stroke-width:.08px}
+.dgp .dgp-pl .a{fill:#6f6a60;stroke:#1d1a15;stroke-width:.04}.dgp .dgp-pl .b{fill:#a59d8c;stroke:#4a4438;stroke-width:.03}.dgp .dgp-pl .r{fill:none;stroke:#4b4538;stroke-width:.06;stroke-linecap:round;stroke-linejoin:round}
+.dgp .dgp-pl .w{fill:#5b2bb0;stroke:#e6d6ff;stroke-width:.03}.dgp .dgp-pl .t{font:700 .28px var(--head,sans-serif);fill:#fff;text-anchor:middle}
+.dgp .dgp-pl.on .b{fill:#9fe0ff}.dgp .dgp-pl.on .r{stroke:#0f5f9c}.dgp .dgp-pl .gl{fill:rgba(90,200,255,.38);animation:dgpGl 2.4s ease-in-out infinite}
+@keyframes dgpGl{50%{opacity:.45}}
+.dgp .dgp-hr{display:inline-flex;gap:1px;font-size:15px;line-height:1;vertical-align:-1px}.dgp .dgp-hr i{font-style:normal}.dgp .dgp-hr .w{color:#fff}.dgp .dgp-hr .r{color:#ff5a48}.dgp .dgp-hr .x{color:#5d5147}
+.dgp .vp-stats{grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}
+.dgp .dgp-pt{display:inline-flex;align-items:center;gap:5px;margin-left:14px;font-size:14px;white-space:nowrap}.dgp .dgp-pt i{width:20px;height:20px;border-radius:5px;background:#a59d8c;color:#2a1c3f;border:2px solid #4a4438;font:700 13px/16px var(--head,sans-serif);text-align:center;font-style:normal}.dgp .dgp-pt i.h{background:#2a221a}.dgp .dgp-pt i.on{background:#7fd6ff;border-color:#e2f7ff;box-shadow:0 0 8px #5ac8ff}
+.dgp .dgp-dk{font-size:13px;white-space:nowrap;color:var(--muted)}.dgp .dgp-dk b{color:#fff}
+.dgp .dgp-hand{display:grid;gap:6px;margin-bottom:10px}.dgp .dgp-cd{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;background:linear-gradient(180deg,#3a2a40,#241a29);border:1px solid #6e5378;border-radius:8px;padding:7px 10px}.dgp .dgp-cd small{grid-column:1;color:#cdbfd3;line-height:1.3}.dgp .dgp-cd .tbtn{grid-column:2;grid-row:1/3}.dgp .dgp-cd.int{background:linear-gradient(180deg,#4d2a20,#2d1812);border-color:#8d5340}.dgp .dgp-cd.rd,.dgp .dgp-cd.dm{background:linear-gradient(180deg,#26402f,#16261c);border-color:#4f7d5d}
+.dgp .dgp-fix{display:block;font-size:17px;padding:8px 0}.dgp .dgp-swi{background:#4b443a}.dgp .dgp-swi img{width:22px;height:22px;object-fit:contain}
+.dgp .sk-bbar.b1 .dgp-dk{display:none}.dgp .sk-bbar.b2 .sk-bround{display:none}
+@media (prefers-reduced-motion:reduce){.dgp .dgp-pl .gl{animation:none}}
+@media (max-height:520px){.dgp .dgp-pt{margin-left:8px;font-size:12px}.dgp .dgp-pt i{width:16px;height:16px;font-size:11px;line-height:12px}.dgp .dgp-dk{font-size:11.5px}.dgp .dgp-cd{padding:4px 7px}.dgp .dgp-hr{font-size:13px}}
