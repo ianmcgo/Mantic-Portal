@@ -145,6 +145,7 @@ html = html.replace('__KCRULES__', json.dumps(kc_rules(), ensure_ascii=False, se
 from vg_data import vg_data, vg_rules
 html = html.replace('__VG_CSS__', open(os.path.join(base_dir, 'vg_builder.css'), encoding='utf-8').read()).replace('__VG_JS__', open(os.path.join(base_dir, 'vg_builder.js'), encoding='utf-8').read())
 html = html.replace('__VG_PLAY_CSS__', open(os.path.join(base_dir, 'vg_play.css'), encoding='utf-8').read()).replace('__VG_PLAY_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('vg_play.js', 'vg_play_rules.js', 'vg_play_ab.js', 'vg_play_run.js', 'vg_play_ai.js', 'vg_play_ui.js')))
+html = html.replace('__FF_PLAY_CSS__', open(os.path.join(base_dir, 'ff_play.css'), encoding='utf-8').read()).replace('__FF_PLAY_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('ff_play.js', 'ff_play_rules.js', 'ff_play_run.js', 'ff_play_ai.js', 'ff_play_ui.js')))
 html = html.replace('__VG_DICE_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('vg_core.js', 'vg_dice.js')))
 html = html.replace('__VGDATA__', json.dumps(vg_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from ds_data import ds_data, ds_rules

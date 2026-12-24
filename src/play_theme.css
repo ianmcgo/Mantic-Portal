@@ -2,6 +2,7 @@
 .sk.ap{--acc:#ebca74;--acc2:#6f5215;--title:"Cinzel",var(--head);--panel:#12202c;--panel2:#1a2d3d;--line:#25404f;--line2:#3b6076;--pbg:linear-gradient(180deg,rgba(25,46,61,.96),rgba(12,25,36,.96));background:radial-gradient(1200px 700px at 50% -10%,#1f4a63,#08131c 70%)}
 .sk.kp{--acc:#e3ad5f;--acc2:#7a3420;--title:"Cinzel",var(--head);--panel:#211a15;--panel2:#2d241c;--line:#44372a;--line2:#66523b;--pbg:linear-gradient(180deg,rgba(52,41,31,.96),rgba(28,21,16,.96));background:radial-gradient(1200px 700px at 50% -10%,#4b3323,#130d09 70%)}
 .sk.vp{--acc:#e9c877;--acc2:#6b4a1c}
+.sk.fq{--acc:#f2b24a;--acc2:#7a3f12;--title:var(--head);--panel:#191d1c;--panel2:#242a28;--line:#36403c;--line2:#53625b;--pbg:linear-gradient(180deg,rgba(42,50,46,.96),rgba(21,26,24,.96));background:radial-gradient(1200px 700px at 50% -10%,#4a3a22,#0c0f0e 70%)}
 .sk.fp{--acc:#7fdcff;--acc2:#12587c;--title:var(--head);--panel:#101c27;--panel2:#172836;--line:#214055;--line2:#33627f;--pbg:linear-gradient(180deg,rgba(20,42,58,.94),rgba(9,21,31,.94));background:radial-gradient(1200px 700px at 50% -10%,#15506d,#060d14 70%)}
 
 .sk .tbtn{background:linear-gradient(180deg,#354154,#202938);border:1px solid #54657f;border-radius:9px;color:#fff;font-size:15px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 5px rgba(0,0,0,.4);transition:filter .12s,transform .08s,border-color .12s}

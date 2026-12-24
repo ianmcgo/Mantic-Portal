@@ -73,6 +73,7 @@ for div in soup.select('div.ff_unit_listing'):
                 tb = tds[1].find('table', class_='ff_comp_upgrade_option_table_' + sel['data-global'])
                 c['gup'] = {'n': re.sub(r'\s*\[.*', '', T(opts[0])), 'p': [int(re.search(r'\[\+(\d+)\]', T(o)).group(1)) for o in opts], 'w': weapons(tb.find('tbody') or tb) if tb else []}
             else:
+                if first == 'Not Selected': c['uo'] = 1
                 ups = []
                 for o in opts:
                     m = re.match(r'\[\+(\d+)\]\s*(.*)', T(o))
