@@ -154,6 +154,7 @@ html = html.replace('__DSRULES__', json.dumps(ds_rules(), ensure_ascii=False, se
 from ss_data import ss_data, ss_rules
 html = html.replace('__SS_CSS__', open(os.path.join(base_dir, 'ss_builder.css'), encoding='utf-8').read()).replace('__SS_JS__', open(os.path.join(base_dir, 'ss_builder.js'), encoding='utf-8').read())
 html = html.replace('__SS_DICE_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('ss_core.js', 'ss_dice.js')))
+html = html.replace('__SS_PLAY_CSS__', open(os.path.join(base_dir, 'ss_play.css'), encoding='utf-8').read()).replace('__SS_PLAY_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() + '\n' for f in ('ss_play.js', 'ss_play_rules.js', 'ss_play_ai.js', 'ss_play_run.js', 'ss_play_ui.js')))
 html = html.replace('__SSDATA__', json.dumps(ss_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__SSRULES__', json.dumps(ss_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__VGRULES__', json.dumps(vg_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
