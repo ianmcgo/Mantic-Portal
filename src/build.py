@@ -140,7 +140,7 @@ k4_data['heights'] = K4_HEIGHTS
 k4_data['gloss'] = [[n, t] for n, _, t in K4_SR] + k4_data.pop('xr')
 html = html.replace('__K4_CSS__', open(os.path.join(base_dir, 'kow_builder.css'), encoding='utf-8').read()).replace('__K4_JS__', open(os.path.join(base_dir, 'kow_builder.js'), encoding='utf-8').read())
 html = html.replace('__K4_DICE_JS__', open(os.path.join(base_dir, 'kow_dice.js'), encoding='utf-8').read())
-html = html.replace('__K4_PLAY_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() for f in ('kow_play.js', 'kow_play_rules.js', 'kow_play_run.js', 'kow_play_ai.js')))
+html = html.replace('__K4_PLAY_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() for f in ('kow_play.js', 'kow_play_rules.js', 'kow_play_cmd.js', 'kow_play_run.js', 'kow_play_ai.js')))
 html = html.replace('__K4DATA__', json.dumps(k4_data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__K4RULES__', json.dumps(kow_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from kc_data import kc_data, kc_rules
