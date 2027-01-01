@@ -175,14 +175,17 @@ function vgListPage(l) {
   const iss = vgIssues(l), empty = window.innerWidth <= 900 ? `No models yet.<br><br><button class="tbtn primary" data-vggoadd>Add models</button>` : "No models yet. Pick them from the Add Units list on the right.";
   return `<div class="panel"><div class="ph"><h2>Units</h2><span class="cpts">${l.units.length} models · ${vgPts(l)} pts</span></div><div class="dz-body">
     ${iss.map(t => `<p class="dz-note dz-over">${esc(t)}.</p>`).join("")}
-    ${l.units.length ? vgGroups(l.units, m => vgRow(VG_BY[m.u], "data-vgunit", m.id, vgOpenUnits.has(m.id), `<button class="ibtn danger" data-vgrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(VG_BY[m.u].n)}">✕</button>`, m)) + `<p class="hint dz-pickhint">Tap a model for its picture, stats, options and rules. Card shows it as a unit card.</p>` : `<p class="dz-note">${empty}</p>`}
+    ${l.units.length ? vgGroups(l.units, m => vgRow(VG_BY[m.u], "data-vgunit", m.id, vgOpenUnits.has(m.id), `${dupBtn("vgdup", m.id, VG_BY[m.u].n, vgWhy(l, VG_BY[m.u], vgModelPts(m)))}<button class="ibtn danger" data-vgrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(VG_BY[m.u].n)}">✕</button>`, m)) + `<p class="hint dz-pickhint">Tap a model for its picture, stats, options and rules. Card shows it as a unit card.</p>` : `<p class="dz-note">${empty}</p>`}
     <div class="dz-actions"><button class="dz-btn danger" data-vgdel="${esc(l.id)}">Delete Warband</button></div></div></div>`;
 }
 const vgHireable = l => vgUnitsOf("mercs").filter(u => !(l.faction === "abyss" && u.id === "mercs-magnilde") && !(l.faction === "salamanders" && u.id === "mercs-firebrand"));
-function vgAddHtml(l) {
+function vgWhy(l, u, cost) {
   const left = vgLimitOf(l) - vgPts(l), c = vgCaps(l);
+  return cost > left ? `Only ${Math.max(0, left)} points left` : l.units.filter(m => m.u === u.id).length >= vgKindMax(l, u, c) ? "You have the most allowed" : u.star && c.stars ? "Only one named character allowed" : "";
+}
+function vgAddHtml(l) {
   const row = u => {
-    const n = l.units.filter(m => m.u === u.id).length, why = u.p > left ? `Only ${Math.max(0, left)} points left` : n >= vgKindMax(l, u, c) ? "You have the most allowed" : u.star && c.stars ? "Only one named character allowed" : "";
+    const why = vgWhy(l, u, u.p);
     return vgRow(u, "data-vgbase", u.id, vgOpenAdd.has(u.id), `<button class="add" data-vgadd="${esc(u.id)}"${why ? ` disabled title="${esc(why)}"` : ` title="Add to Warband"`} aria-label="Add ${esc(u.n)}">+</button>`);
   };
   return vgGroups(vgUnitsOf(l.faction), row) + `<details class="vg-mercs" data-vgmercs${vgOpenAdd.has("mercs") ? " open" : ""}><summary>Mercenaries</summary><p class="hint">The free documents do not say how mercenaries are hired. Here any Warband may take them inside the normal limits.</p>${vgHireable(l).map(row).join("")}</details>`;
@@ -284,6 +287,15 @@ function vgClick(e) {
     e.preventDefault();
     if (!l || x.disabled) return;
     l.units.push({id: uidGen(), u: x.dataset.vgadd, o: []}); vgTouch(l); toast(`${VG_BY[x.dataset.vgadd].n} added`);
+    return;
+  }
+  if ((x = hit("data-vgdup"))) {
+    e.preventDefault();
+    const i = l ? l.units.findIndex(m => m.id === x.dataset.vgdup) : -1, m = l && l.units[i];
+    if (!m) return;
+    const n = VG_BY[m.u].n, why = vgWhy(l, VG_BY[m.u], vgModelPts(m)), was = vgIssues(l);
+    if (why) { dupNo(n, why); return; }
+    l.units.splice(i + 1, 0, Object.assign(JSON.parse(JSON.stringify(m)), {id: uidGen()})); vgTouch(l); dupOk(n, [], dupNew(was, vgIssues(l)));
     return;
   }
   if ((x = hit("data-vgrm"))) { e.preventDefault(); if (l) { l.units = l.units.filter(m => m.id !== x.dataset.vgrm); vgTouch(l); } return; }

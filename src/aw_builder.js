@@ -110,10 +110,11 @@ function awHome() {
     <details class="kh-rules"><summary>Supplies (${AW.sup.length})</summary><div class="aw-cards">${AW.sup.map(awItemCard).join("")}</div></details>
     <details class="kh-rules"><summary>Events (${AW.ev.length})</summary><div class="aw-cards">${AW.ev.map(awEvCard).join("")}</div></details>`;
 }
+const AW_ONE = "There is only one of each Survivor";
 function awListPage(l) {
   const iss = awIssues(l), empty = window.innerWidth <= 900 ? `No Survivors yet.<br><br><button class="tbtn primary" data-awgoadd>Add Survivors</button>` : "No Survivors yet. Pick them from the list on the right.";
   return `<div class="panel"><div class="ph"><h2>Survivors</h2><span class="cpts">${l.units.length} · ${awPts(l)} pts</span></div><div class="dz-body">${iss.map(t => `<p class="dz-note dz-over">${esc(t)}.</p>`).join("")}
-    ${l.units.length ? l.units.map(m => awRow(awChar(m.u), "data-awunit", m.id, awOpenU.has(m.id), `<button class="ibtn danger" data-awrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(awChar(m.u).n)}">✕</button>`, m)).join("") + `<p class="hint dz-pickhint">Tap a Survivor to give it equipment, make it the leader or see its card.</p>` : `<p class="dz-note">${empty}</p>`}
+    ${l.units.length ? l.units.map(m => awRow(awChar(m.u), "data-awunit", m.id, awOpenU.has(m.id), `${dupBtn("awdup", awChar(m.u).n, awChar(m.u).n, AW_ONE)}<button class="ibtn danger" data-awrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(awChar(m.u).n)}">✕</button>`, m)).join("") + `<p class="hint dz-pickhint">Tap a Survivor to give it equipment, make it the leader or see its card.</p>` : `<p class="dz-note">${empty}</p>`}
     <div class="dz-actions"><button class="dz-btn danger" data-awdel="${esc(l.id)}">Delete group</button></div></div></div>`;
 }
 function awAddHtml(l) {
@@ -228,6 +229,7 @@ function awClick(e) {
   if ((x = hit("data-awlist"))) { const f = awFind(x.dataset.awlist); if (f) awGo(awListNav(f)); return; }
   if (!l) return;
   if ((x = hit("data-awadd"))) { e.preventDefault(); if (!x.disabled) { l.units.push({id: uidGen(), u: x.dataset.awadd, e: []}); toast(`${awChar(x.dataset.awadd).n} added`); awTouch(l); } return; }
+  if ((x = hit("data-awdup"))) { e.preventDefault(); dupNo(x.dataset.awdup, AW_ONE); return; }
   if ((x = hit("data-awrm"))) { e.preventDefault(); l.units = l.units.filter(m => m.id !== x.dataset.awrm); awTouch(l); return; }
   if ((x = hit("data-awlead"))) { l.lead = x.dataset.awlead; awTouch(l); return; }
   if (hit("data-awgoadd")) { tab = "add"; renderAW(); window.scrollTo(0, 0); return; }

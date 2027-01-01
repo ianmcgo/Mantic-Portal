@@ -211,6 +211,9 @@ function khAddBlock(l, b, r) {
   return "";
 }
 
+const khDup = u => Object.assign(JSON.parse(JSON.stringify(u)), {v: ""});
+const khDupWhy = (l, u) => khAddBlock(l, khB(l, u), {pts: khUnitCost(l, khDup(u))});
+
 function khListCards(fid) {
   const ls = khListsOf(fid);
   if (!ls.length) return `<p class="dz-note">No saved armies yet.</p>`;
@@ -275,7 +278,7 @@ const khThumb = b => b.img ? `<img class="thumb" src="${esc(b.img)}" alt="" load
 function khUnitRow(l, u, idx) {
   const p = khProfile(l, u), b = p.b;
   const sub = [khSizeName(b, p.r), p.type].concat(khExtras(p), u.a || [], p.vet ? [p.vet.n] : []).filter(Boolean).map(esc).join(" · ");
-  return `<details class="dz-addunit" data-khunit="${idx}"${khOpenUnits.has(u) ? " open" : ""}><summary class="prow">${khThumb(b)}<div class="nm"><b>${esc(b.name)}</b><span class="sub">${sub}</span></div><span class="p">${p.pts}</span><button class="ibtn danger" data-khrm="${idx}" title="Remove" aria-label="Remove ${esc(b.name)}">✕</button></summary><div class="dz-addbody">${khUnitHtml(l, u, idx)}</div></details>`;
+  return `<details class="dz-addunit" data-khunit="${idx}"${khOpenUnits.has(u) ? " open" : ""}><summary class="prow">${khThumb(b)}<div class="nm"><b>${esc(b.name)}</b><span class="sub">${sub}</span></div><span class="p">${p.pts}</span>${dupBtn("khdup", idx, b.name, khDupWhy(l, u))}<button class="ibtn danger" data-khrm="${idx}" title="Remove" aria-label="Remove ${esc(b.name)}">✕</button></summary><div class="dz-addbody">${khUnitHtml(l, u, idx)}</div></details>`;
 }
 function khAddUnitHtml(l, b) {
   return `<article class="dz-unit kh-unit">${khImg(b)}<header><h4>${esc(b.name)}</h4><span class="dz-pts">${khTags(b)}${esc(b.type)}</span></header>
@@ -443,6 +446,15 @@ function khClick(e) {
     const why = khAddBlock(l, b, khRow(b, s));
     if (why) { toast(why); return; }
     l.units.push({u: key, s, o: [], a: [], v: ""}); khTouch(l); toast(`${b.name} added`);
+    return;
+  }
+  if ((x = hit("data-khdup"))) {
+    e.preventDefault();
+    const i = +x.dataset.khdup, u = l && l.units[i];
+    if (!u) return;
+    const why = khDupWhy(l, u), n = khB(l, u).name, was = khIssues(l);
+    if (why) { dupNo(n, why); return; }
+    l.units.splice(i + 1, 0, khDup(u)); khTouch(l); dupOk(n, u.v ? [u.v] : [], dupNew(was, khIssues(l)));
     return;
   }
   if ((x = hit("data-khrm"))) { e.preventDefault(); if (l) { l.units.splice(+x.dataset.khrm, 1); khTouch(l); } return; }

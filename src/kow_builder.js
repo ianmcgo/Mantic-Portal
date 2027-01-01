@@ -160,6 +160,15 @@ function k4Status(l) {
 }
 const k4AddBlock = (l, r) => k4Pts(l) + r.pts > k4LimitOf(l) ? `Over the ${k4LimitOf(l)} point limit` : "";
 
+function k4Dup(l, u) {
+  const b = k4Base(l.faction, u.u), c = JSON.parse(JSON.stringify(u)), once = i => b.opts[i] && (b.opts[i].one || b.opts[i].form), lost = (c.o || []).filter(once).map(i => b.opts[i].n || b.opts[i].t).concat((c.lb || []).map(k4LibName), c.art || []);
+  delete c.gen;
+  delete c.lb;
+  c.o = (c.o || []).filter(i => !once(i));
+  c.art = "";
+  return {c, lost, why: k4AddBlock(l, {pts: k4Profile(l, c).pts})};
+}
+
 function k4ListCards(fid) {
   const ls = k4Lists.filter(l => fid === null || l.faction === fid);
   if (!ls.length) return `<p class="dz-note">No saved armies yet.</p>`;
@@ -232,7 +241,7 @@ function k4UnitHtml(l, u, idx) {
 }
 function k4UnitRow(l, u, idx) {
   const p = k4Profile(l, u), b = p.b, sub = [k4SizeName(p.r), p.type].concat(k4Extras(p).filter(x => x !== p.r.size)).filter(Boolean).map(esc).join(" · ");
-  return `<details class="dz-addunit" data-k4unit="${idx}"${k4OpenUnits.has(u) ? " open" : ""}><summary class="prow">${k4Thumb(b)}<div class="nm"><b>${esc(b.name)}${b.warlord && k4General(l) === u ? " ★" : ""}</b><span class="sub">${sub}</span></div><span class="p">${p.pts}</span><button class="ibtn danger" data-k4rm="${idx}" title="Remove" aria-label="Remove ${esc(b.name)}">✕</button></summary><div class="dz-addbody">${k4UnitHtml(l, u, idx)}</div></details>`;
+  return `<details class="dz-addunit" data-k4unit="${idx}"${k4OpenUnits.has(u) ? " open" : ""}><summary class="prow">${k4Thumb(b)}<div class="nm"><b>${esc(b.name)}${b.warlord && k4General(l) === u ? " ★" : ""}</b><span class="sub">${sub}</span></div><span class="p">${p.pts}</span>${dupBtn("k4dup", idx, b.name, k4Dup(l, u).why)}<button class="ibtn danger" data-k4rm="${idx}" title="Remove" aria-label="Remove ${esc(b.name)}">✕</button></summary><div class="dz-addbody">${k4UnitHtml(l, u, idx)}</div></details>`;
 }
 function k4AddUnitHtml(l, b) {
   return `<article class="dz-unit kh-unit">${k4Img(b)}<header><h4>${esc(b.name)}${b.lim ? ` [${b.lim}]` : ""}</h4><span class="dz-pts">${esc(b.type)}</span></header>
@@ -369,6 +378,15 @@ function k4Click(e) {
     const why = k4AddBlock(l, k4Row(b, s));
     if (why) { toast(why); return; }
     l.units.push({u: id, s, o: [], art: ""}); k4Touch(l); toast(`${b.name} added`);
+    return;
+  }
+  if ((x = hit("data-k4dup"))) {
+    e.preventDefault();
+    const i = +x.dataset.k4dup, u = l && l.units[i];
+    if (!u) return;
+    const d = k4Dup(l, u), n = k4Base(l.faction, u.u).name, was = k4Issues(l);
+    if (d.why) { dupNo(n, d.why); return; }
+    l.units.splice(i + 1, 0, d.c); k4Touch(l); dupOk(n, d.lost, dupNew(was, k4Issues(l)));
     return;
   }
   if ((x = hit("data-k4rm"))) { e.preventDefault(); if (l) { l.units.splice(+x.dataset.k4rm, 1); k4Touch(l); } return; }

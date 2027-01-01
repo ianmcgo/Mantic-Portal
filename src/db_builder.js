@@ -108,7 +108,7 @@ function dbUnitHtml(p, m, u) {
     <p class="vg-line">${esc(p.type)} · ${esc(DB_BONUS[p.role])}</p>${dbStatRow(p)}
     ${(p.alt || []).map(a => `<p class="vg-line">${esc(a.n)} (${esc(a.role)})</p>${dbStatRow(a)}`).join("")}
     ${p.a.map(a => dbP(a, DB.ab[a])).join("")}${p.lore ? `<p class="hint">${esc(p.lore)}</p>` : ""}${m && p.build ? dbPartsHtml(p, m) : ""}
-    <div class="kc-acts"><button class="dz-btn small" data-dbcard="${esc(u)}${m ? "|" + esc(m.id) : ""}">Card</button>${more ? `<button class="dz-btn small" data-dbpose="${esc(m.id)}">Next picture</button>` : ""}${m && p.build ? `<button class="dz-btn small" data-dbcopy="${esc(m.id)}">Copy</button>` : ""}${dbWiki(p.wiki)}</div></article>`;
+    <div class="kc-acts"><button class="dz-btn small" data-dbcard="${esc(u)}${m ? "|" + esc(m.id) : ""}">Card</button>${more ? `<button class="dz-btn small" data-dbpose="${esc(m.id)}">Next picture</button>` : ""}${dbWiki(p.wiki)}</div></article>`;
 }
 function dbPartsHtml(p, m) {
   const g = DB.parts[p.build], k = dbBase(m.u).k, eff = q => q.e.map(e => e === "Mv" ? "Move" : e in DB_KEY ? DB_STATS[DB_KEY[e]] : e).join(", ") || "no change";
@@ -177,17 +177,21 @@ function dbListPage(l) {
   const iss = dbIssues(l), empty = window.innerWidth <= 900 ? `No Players yet.<br><br><button class="tbtn primary" data-dbgoadd>Add Players</button>` : "No Players yet. Pick them from the Add Units list on the right.";
   return `<div class="panel"><div class="ph"><h2>Players</h2><span class="cpts">${dbHeads(l)} Players · ${dbPts(l)} mc</span></div><div class="dz-body">
     ${iss.map(t => `<p class="dz-note dz-over">${esc(t)}.</p>`).join("")}
-    ${l.units.length ? dbGroups(l.units, m => { const p = dbPlayer(l, m); return dbRow(p, m.u, "data-dbunit", m.id, dbOpenUnits.has(m.id), `<button class="ibtn danger" data-dbrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(p.n)}">✕</button>`, m); }, l) + `<p class="hint dz-pickhint">Tap a Player for the picture, stats and abilities.</p>` : `<p class="dz-note">${empty}</p>`}
+    ${l.units.length ? dbGroups(l.units, m => { const p = dbPlayer(l, m); return dbRow(p, m.u, "data-dbunit", m.id, dbOpenUnits.has(m.id), `${p.form ? "" : dupBtn("dbdup", m.id, p.n, dbWhy(l, m))}<button class="ibtn danger" data-dbrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(p.n)}">✕</button>`, m); }, l) + `<p class="hint dz-pickhint">Tap a Player for the picture, stats and abilities.</p>` : `<p class="dz-note">${empty}</p>`}
     ${dbSwatch("Coaching and support", "--sup")}${DB_EXTRA.map(x => `<div class="db-ex"><span><b>${esc(x.n)}</b><small>${x.c} mc each</small></span><button class="ibtn" data-dbx="${x.k}|-1" aria-label="One less"${l.x[x.k] ? "" : " disabled"}>−</button><b>${l.x[x.k] || 0}</b><button class="ibtn" data-dbx="${x.k}|1" aria-label="One more">+</button></div>`).join("")}
     <div class="dz-actions"><button class="dz-btn danger" data-dbdel="${esc(l.id)}">Delete team</button></div></div></div>`;
 }
 let dbXfer = "";
+function dbWhy(l, m) {
+  const p = dbPlayer(l, m), left = dbLimitOf(l) - dbPts(l);
+  return p.c > left ? `Only ${Math.max(0, left)} mc left` : dbHeads(l) >= 14 ? "A team may have only 14 Players" : l.units.filter(q => q.u === m.u).length >= dbTeamMax(l, m.u) ? "You have the most allowed" : p.cap && l.units.some(q => DB_PEOPLE[q.u] && DB_PEOPLE[q.u].t === "C") ? "Only one Captain allowed" : "";
+}
 function dbAddHtml(l) {
-  const left = dbLimitOf(l) - dbPts(l), heads = dbHeads(l), cap = dbCapOf(l.team), hasCap = l.units.some(m => DB_PEOPLE[m.u] && DB_PEOPLE[m.u].t === "C"), t = dbTeam(l.team);
+  const cap = dbCapOf(l.team), t = dbTeam(l.team);
   const row = u => {
-    const p = dbPlayer(l, {u}), n = l.units.filter(m => m.u === u).length;
+    const p = dbPlayer(l, {u});
     if (p.form) return "";
-    const why = p.c > left ? `Only ${Math.max(0, left)} mc left` : heads >= 14 ? "A team may have only 14 Players" : n >= dbTeamMax(l, u) ? "You have the most allowed" : p.cap && hasCap ? "Only one Captain allowed" : "";
+    const why = dbWhy(l, {u});
     return dbRow(p, u, "data-dbbase", u, dbOpenAdd.has(u), `<button class="add" data-dbadd="${esc(u)}"${why ? ` disabled title="${esc(why)}"` : ` title="Add to team"`} aria-label="Add ${esc(p.n)}">+</button>`);
   };
   const x = DB_T.find(q => q.id === dbXfer && q.id !== l.team);
@@ -311,10 +315,18 @@ function dbClick(e) {
     l.units.push(m); dbTouch(l); toast(`${dbPlayer(l, m).n} added`);
     return;
   }
+  if ((x = hit("data-dbdup"))) {
+    e.preventDefault();
+    const i = l ? l.units.findIndex(m => m.id === x.dataset.dbdup) : -1, m = l && l.units[i];
+    if (!m) return;
+    const n = dbPlayer(l, m).n, why = dbWhy(l, m), was = dbIssues(l);
+    if (why) { dupNo(n, why); return; }
+    l.units.splice(i + 1, 0, Object.assign(JSON.parse(JSON.stringify(m)), {id: uidGen()}, dbPlayer(l, m).build ? {} : {v: l.units.filter(q => q.u === m.u).length})); dbTouch(l); dupOk(n, [], dupNew(was, dbIssues(l)));
+    return;
+  }
   if ((x = hit("data-dbrm"))) { e.preventDefault(); if (l) { l.units = l.units.filter(m => m.id !== x.dataset.dbrm); dbTouch(l); } return; }
   if ((x = hit("data-dbx"))) { if (l) { const [k, d] = x.dataset.dbx.split("|"); l.x[k] = Math.max(0, Math.min(9, (l.x[k] || 0) + +d)); dbTouch(l); } return; }
   if ((x = hit("data-dbpose"))) { const m = l && l.units.find(q => q.id === x.dataset.dbpose); if (m) { m.v = (m.v || 0) + 1; dbTouch(l); } return; }
-  if ((x = hit("data-dbcopy"))) { const m = l && l.units.find(q => q.id === x.dataset.dbcopy); if (m) { l.units.push(Object.assign({}, m, {id: uidGen(), o: (m.o || []).slice()})); dbTouch(l); toast("Player copied"); } return; }
   if (hit("data-dbgoadd")) { tab = "add"; renderDB(); window.scrollTo(0, 0); return; }
   if ((x = hit("data-dbdel"))) {
     if (!confirm("Delete this team?")) return;
