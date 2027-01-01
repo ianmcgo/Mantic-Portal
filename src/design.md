@@ -1705,6 +1705,17 @@ Ian, 1 Jan 2027: one player hosts from their device, the other joins, with no se
 4. Nothing outside an answer may change `g`, and no die may be rolled while a question is open (`g.rs` is put back before the answer).
 5. Run `net_test.js` (two bots, random cuts and reloads) and `net_flow.js` (links, QR, clock, surrender, new game). Both need `python3 -m http.server 8765` in the repo root; file:// loses localStorage on reload in headless Chromium.
 
+### Mirror games (older engines without `ask`, v1.217 on)
+The Kings of War, Armada and Epic Warpath engines have no generator and roll real random dice, so replaying answers is not possible. `mir: 1` in `pcNetReg` uses a second way:
+- The device whose go it is runs the engine (`NET.drv`). When its screen settles (`now()` gives a side and `X.busy` is off) `netMir` sends the whole game with a growing number (`{t: "m", n, g, p, u}`). The other device shows it and cannot act.
+- When the next go belongs to the other side, the sender stops running the engine. The receiver loads the state through the game's own resume, the same as after a page reload, and goes on. So every place where the game waits for a person must be a place resume can go on from, and `now()` must say whose go it is from `g` alone.
+- Dice: `pcDice` also sends the roll (`{t: "d"}`) as plain text and die faces. The other device shows it before the state that follows. If more than three wait, the oldest are skipped.
+- Higher number wins on rejoin. A surrender or a finished game wins over anything. If both have the same number, the host's copy wins.
+- Time out for a player who is gone: `pcNetTake` makes the waiting device run the engine, passes that go, and hands back when the other returns.
+- Register: `now`, `at` (the button attribute, such as `kp`), `ok` (buttons that work while it is not your go), `no` (other button attributes to block), `ui` (screen fields worth sending, such as `fx`), `off` (clears half made moves). `.pc-noff .sk-float` hides the action buttons. A click guard blocks the rest.
+- `pcMe0(g)` is the host online and `pcMe(g)` otherwise, for steps that belong to nobody, such as rolling for table edges.
+- Test with `net_mir.js k secs w h timer cuts setup` (env `PREF` a script that fills in armies, `DICE=1` a stub for the 3D dice, `SHOT=1` pictures).
+
 ### Per game notes
 - Vanguard (v1.212): `g.tk` is a cache, so it is in `skip`.
 - Firefight (v1.213): ready-made lists depend on the game size. The host picks the size, so `fqGet("net-foe")` builds a ready-made list again from its id and only uses the sent copy for the player's own lists.
@@ -1714,6 +1725,7 @@ Ian, 1 Jan 2027: one player hosts from their device, the other joins, with no se
 - Halo and Deadzone pick lists with `pcNetPick(list, id)` instead of a Get function.
 - Dungeon Saga and Star Saga (v1.216): `solo: 1`, the host picks both sides and the joiner has nothing to choose. Cards and closed rooms follow `pnp.seat`, so each device shows only what its side may see.
 - Star Saga: `n`, `aiK` and `aiN` are display or AI bookkeeping, so they are in `skip`. `sspAIPick` plans in `g.act`; `sspPick` puts `g.act` back online. Each device shows the story text by itself (`fix`).
+- Kings of War: Historical (v1.217): mirror. Both players need a saved army, since there are no ready-made ones.
 
 Not tested: real phones, Safari, Firefox, the camera with a real lens, two different networks.
 

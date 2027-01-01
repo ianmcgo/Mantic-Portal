@@ -162,7 +162,7 @@ function netIn(d) {
   NET.buf = "";
   if (!m) return;
   if (!NET.up && NET.hi && m.t !== "hi") { NET.up = true; netHi(); netUpd(); }
-  const f = {hi: netGotHi, l: netGotList, a: netGotAns, s: netGotSync, q: () => netSync(), o: netGotOver, x: netGotBye}[m.t];
+  const f = {m: netGotMir, d: netGotMir, hi: netGotHi, l: netGotList, a: netGotAns, s: netGotSync, q: () => netSync(), o: netGotOver, x: netGotBye}[m.t];
   if (f) f(m);
 }
 function netHi() {
@@ -194,6 +194,7 @@ function netUpd() {
   netDraw();
   if (!r) return;
   if (NET.up && pcNetG(r.X.g)) pcClockGo();
+  if (r.mir && NET.up && pcNetG(r.X.g) && !NET.drv && NET.s === NET.side && r.X.g.phase !== "over") { netMirLoad(r.X.g, 1); return; }
   r.render();
 }
 function netLost(hard) {
@@ -251,6 +252,14 @@ function netLoad(d) {
   if (!d) return;
   const r = NET_R[NET.k], X = NET.X = r.X, g = netClean(JSON.parse(d.base)), p = d.p || (X.g && X.g.pnp && X.g.pnp.net && X.g.pnp.net.gid === NET.gid ? netPn(X.g) : g.pnp);
   g.pnp = {...p, seat: NET.side, net: {gid: NET.gid}};
+  if (r.mir) {
+    Object.assign(NET, {n: d.n, base: d.base, ans: [], mq: [], mshow: false});
+    const el = document.getElementById(r.el);
+    if (!el || !el.classList.contains("open")) r.open();
+    netMirLoad(g);
+    netKeep();
+    return;
+  }
   Object.assign(NET, {n: d.n - d.ans.length, base: d.base, ans: [], seen: null, inq: NET.inq.filter(q => q.n >= d.n), over: null});
   const el = document.getElementById(r.el);
   if (!el || !el.classList.contains("open")) r.open();
@@ -282,6 +291,7 @@ function pcNetAsk(X) {
     queueMicrotask(netChip); return;
   }
   const r = NET_R[NET.k];
+  if (r.mir) { setTimeout(netMir, 0); queueMicrotask(netMirUi); return; }
   if (g.phase === "over") {
     X.wait = null;
     if (NET.over !== g) { NET.over = g; NET.n++; NET.base = JSON.stringify(g); NET.ans = []; netKeep(); netSend({t: "o", gid: NET.gid, g: NET.base}); }
@@ -334,6 +344,108 @@ function netFix() {
   netSync();
   netLoad({n: NET.n, base: NET.base, ans: NET.ans});
 }
+function netMirOff() {
+  const r = NET_R[NET.k], g = r && r.mir && NET.X === r.X && r.X.g;
+  return !!(g && pcNetG(g) && g.phase !== "over" && !(NET.up && NET.drv && NET.s === NET.side));
+}
+function netMirUi() {
+  const r = NET_R[NET.k], el = document.getElementById(r.el), off = netMirOff();
+  if (!el) return;
+  el.classList.toggle("pc-noff", off);
+  if (off) el.querySelectorAll(".sk-left button, .sk-bbar button").forEach(b => { if (!netMirFree(b)) b.disabled = true; });
+  queueMicrotask(netChip);
+}
+function netMirFree(b) {
+  const r = NET_R[NET.k], d = b.dataset;
+  if (r.at in d) return r.ok.includes(d[r.at]);
+  return !(r.no || []).some(q => q in d);
+}
+function netMirStrip(g) { const {pnp, ...o} = g; return JSON.stringify(o); }
+function netMir() {
+  const X = NET.X, r = NET_R[NET.k], g = X && X.g;
+  if (!r || !r.mir || !pcNetG(g) || g.pnp.net.gid !== NET.gid || X.fast) return;
+  const over = g.phase === "over", w = X.busy || over ? null : r.now();
+  if (over) { X.timer && clearTimeout(X.timer); if (NET.over === g) return; NET.over = g; }
+  else {
+    if (!w) return;
+    NET.s = w.s;
+    if (!NET.drv) { netMirUi(); return; }
+  }
+  const j = netMirStrip(g);
+  if (j !== NET.mlast || over) {
+    NET.mlast = j; NET.n++; NET.base = JSON.stringify(g); NET.ans = [];
+    netKeep();
+    const u = {};
+    (r.ui || []).forEach(k => { u[k] = X[k] == null ? null : X[k]; });
+    netSend({t: "m", gid: NET.gid, n: NET.n, g: NET.base, p: netPn(g), u, o: over ? 1 : 0});
+  }
+  if (!over && w.s !== NET.side && NET.up) { NET.drv = false; r.off(); r.render(); }
+  else netMirUi();
+}
+function netMirLoad(g, keep) {
+  const r = NET_R[NET.k], X = r.X, view = pcNetG(X.g) ? X.view : null;
+  NET.X = X;
+  if (!keep) { clearTimeout(X.timer); X.busy = false; }
+  X.g = g; X.saved = null;
+  NET.mlast = netMirStrip(g);
+  NET.over = g.phase === "over" ? g : null;
+  const w = NET.over ? null : r.now();
+  NET.s = w ? w.s : NET.side;
+  NET.drv = !!w && w.s === NET.side;
+  if (NET.drv) { X.saved = g; r.resume(); X.view = view; if (view) r.render(); }
+  else { r.off(); r.render(); }
+}
+function netGotMir(m) {
+  if (m.gid !== NET.gid || !NET.X) return;
+  NET.mq = NET.mq || [];
+  NET.mq.push(m);
+  netMirRun();
+}
+function netMirRun() {
+  const X = NET.X, r = NET_R[NET.k];
+  while (!NET.mshow && NET.mq && NET.mq.length) {
+    const m = NET.mq.shift();
+    if (m.t === "d") {
+      if (!X.show || document.hidden || NET.mq.filter(q => q.t === "d").length > 2 || !Array.isArray(m.w)) continue;
+      NET.mshow = true;
+      const done = () => { NET.mshow = false; netMirRun(); };
+      if (!pcDice(() => m.w, `<b>${esc(m.h || "Dice")}</b><small>${esc(m.b || "")}</small>`, null, done, m.th, 1)) NET.mshow = false;
+      continue;
+    }
+    const g0 = X.g, over = pcNetG(g0) && g0.phase === "over";
+    if (!m.o && (over || m.n < NET.n || (m.n === NET.n && NET.side === 0))) { if (over) NET.n = Math.max(NET.n, m.n + 1); netSync(); continue; }
+    if (m.o && over) continue;
+    let g;
+    try { g = netClean(JSON.parse(m.g)); } catch (e) { netSend({t: "q"}); continue; }
+    g.pnp = {...(m.p || g.pnp), seat: NET.side, net: {gid: NET.gid}};
+    Object.assign(NET, {n: Math.max(NET.n, m.n), base: m.g, ans: []});
+    netKeep();
+    (r.ui || []).forEach(k => { X[k] = m.u && m.u[k] != null ? m.u[k] : null; });
+    netMirLoad(g);
+  }
+}
+function pcNetDice(waves, sum, theme) {
+  const r = NET_R[NET.k], X = NET.X;
+  if (!r || !r.mir || !X || !pcNetG(X.g) || !NET.drv || !NET.up) return;
+  const N = x => pcNar(X.g, x), P = /<b>(.*?)<\/b>(?:<small>(.*?)<\/small>)?/.exec(N(sum)) || [], T = x => { const e = new DOMParser().parseFromString(String(x || ""), "text/html"); return e.body.textContent; };
+  netSend({t: "d", gid: NET.gid, th: theme, h: T(P[1]), b: T(P[2]), w: waves().map(w => ({label: T(N(w.label)), dice: w.dice, res: T(w.res == null ? N(pcWaveRes(w)) : N(w.res)), who: pcWho(w), pics: w.pics}))});
+}
+function pcNetTake(X) {
+  const r = NET_R[NET.k];
+  if (!r || !r.mir || NET.drv) return;
+  if (NET.mq && NET.mq.length) { NET.mq = NET.mq.filter(m => m.t !== "d"); NET.mshow = false; netMirRun(); return; }
+  NET.drv = true;
+  const g = NET.X.g;
+  NET.X.saved = g;
+  r.resume();
+}
+document.addEventListener("click", ev => {
+  if (!NET.X || !netMirOff()) return;
+  const r = NET_R[NET.k], el = document.getElementById(r.el), b = ev.target.closest && ev.target.closest("button, [data-" + r.at + "]");
+  if (!el || !b || !el.contains(b) || b.closest("svg") || netMirFree(b)) return;
+  ev.stopPropagation(); ev.preventDefault();
+  toast(NET.up ? `It is ${netFoe()}'s go.` : "Not connected.");
+}, true);
 function netGotOver(m) { if (m.gid !== NET.gid || !NET.X) return; const g = NET.X.g; if (!pcNetG(g) || g.phase === "over") return; NET.end = m.g; netDrain(); }
 function netEnd(X, s) {
   const g = JSON.parse(s);
@@ -374,9 +486,10 @@ function pcNetResume(X) {
 }
 function pcNetMayUp(c) {
   if (c.s === NET.side) return NET.up;
+  if (NET.drv && NET_R[NET.k].mir) return true;
   return NET.up ? pcClockLeft(PNP.armed) < -NET_LATE : !!NET.lost && Date.now() - NET.lost > NET_CUT;
 }
-function pcNetUp(up, n) { const X = NET.X; if (X && X.wait) { X.ask = X.wait; X.wait = null; } up(n); }
+function pcNetUp(up, n) { const X = NET.X, r = NET_R[NET.k]; if (r && r.mir) { up(n); return; } if (X && X.wait) { X.ask = X.wait; X.wait = null; } up(n); }
 
 function netChip() {
   const X = NET.X, g = PNP.g, bar = document.querySelector(".sk.open .sk-tbar");
@@ -384,7 +497,7 @@ function netChip() {
   let e = bar.querySelector(".pc-net");
   if (!pcNetG(g)) { if (e) e.remove(); return; }
   if (!e) { e = document.createElement("button"); e.dataset.pcnet = "show"; const m = bar.querySelector(".sk-tsp"); if (m) m.after(e); else bar.appendChild(e); }
-  const mine = X && X.ask, t = g.phase === "over" ? NET.up ? "Online" : "Offline" : !NET.up ? "Not connected" : mine ? "Your go" : X && X.wait ? `Waiting for ${g.pnp.n[1 - g.pnp.seat]}` : "Online";
+  const r = NET_R[NET.k], mir = r && r.mir, mine = mir ? NET.up && NET.s === NET.side : X && X.ask, t = g.phase === "over" ? NET.up ? "Online" : "Offline" : !NET.up ? "Not connected" : mine ? "Your go" : X && (X.wait || mir) ? `Waiting for ${g.pnp.n[1 - g.pnp.seat]}` : "Online";
   e.className = `pc-net${NET.up ? "" : " off"}${mine ? " me" : ""}`;
   if (e.textContent !== t) e.textContent = t;
 }

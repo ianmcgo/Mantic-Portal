@@ -65,7 +65,7 @@ function kpGuns(p, R) {
   const pi = R.reduce((a, s) => { const m = s.match(/^Piercing \(([+-]?\d+)\)$/); return m ? a + +m[1] : a; }, 0);
   const vi = R.includes("Vicious") || R.includes("Vicious (ranged attacks only)"), el = R.includes("Elite");
   if (ra) {
-    const W = [[/Repeating Crossbow/i, 18, "Repeating crossbows"], [/Crossbow/i, 24, "Crossbows"], [/Arquebus/i, 24, "Arquebuses"], [/Hand Cannon/i, 18, "Hand cannons"], [/Short ?bow/i, 18, "Short bows"], [/\bBows?\b/i, 24, "Bows"], [/Sling/i, 24, "Slings"], [/Atlatl/i, 18, "Atlatls", 1], [/Pistol/i, 12, "Pistols", 1], [/Thrown Weapon|Throwing Weapon/i, 12, "Thrown weapons", 1]];
+    const W = [[/Repeating Crossbow/i, 18, "Repeating crossbows"], [/Crossbow/i, 24, "Crossbows"], [/Arquebus/i, 24, "Arquebuses"], [/Hand Cannon/i, 18, "Hand cannons"], [/Short ?bow/i, 18, "Short bows"], [/\bBows?\b/i, 24, "Bows"], [/Sling/i, 24, "Slings"], [/Atlatl/i, 18, "Atlatls", 1], [/Pistol/i, 12, "Pistols", 1], [/Thrown Weapon|Throwing Weapon/i, 12, "Thrown weapons", 1], ["v1.217", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
     let w = p.type === "War Engine" ? [0, 48, p.b.name] : W.find(x => x[0].test(all)) || [0, 24, "Ranged attack"];
     const rg = all.match(/(\d+)" Range/i), bl = all.match(/Blast \((D\d(?:\+\d)?)\)/);
     out.push({n: w[2], r: rg ? +rg[1] : w[1] + (/Atlatl \(\+6/.test(all) ? 6 : 0), n1: per ? +per[1] : one ? +one[1] : att, d6: per || one ? 0 : d6, ra, pi, vi, el, bl: bl ? bl[1] : "", ind: R.includes("Indirect Fire"), rel: R.includes("Reload!"), nomv: !!w[3], dev: R.includes("Devastating")});
@@ -467,7 +467,7 @@ function kpVangNext() {
   kpVangEnd(u);
 }
 function kpVangEnd(u) { u.vg = 1; KP.g.side = 1 - u.side; KP.sel = null; KP.ord = null; kpLater(kpVangNext, 250); }
-function kpReady() { const g = KP.g; g.phase = "ready"; g.side = kpMe(); kpSave(); kpRender(); }
+function kpReady() { const g = KP.g; g.phase = "ready"; g.side = pcMe0(g); kpSave(); kpRender(); }
 
 function kpOpen() {
   let el = document.getElementById("kp");
@@ -501,6 +501,7 @@ function kpClose() {
 }
 function kpResume() {
   if (!KP.saved) return;
+  if (pcNetResume(KP)) return;
   Object.assign(KP, {busy: false, g: KP.saved, saved: null, view: null, place: null, ord: null, rq: [], notes: [], sel: null});
   const g = KP.g;
   if (g.phase === "deploy") kpDeployNext();
@@ -919,18 +920,19 @@ function kpTurnTxt() {
   return "";
 }
 function kpSetupHtml() {
+  pcNetSet("kh", KP.setup);
   const ls = kpLists();
   if (!ls.length) return pcEmpty(verName("kh"), "Build and save an army first. Then come back here to pick it and an opponent.", kpBtn("mload", "📂 Load a saved match") + kpBtn("close", "Back to the builder"));
-  const S = KP.setup, P0 = pcSetG(S), sv = KP.saved;
+  const S = KP.setup, P0 = pcSetG(S, "kh"), sv = KP.saved;
   if (!ls.some(l => l.id === S.p)) { const c = store(true, KH_CUR); S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
-  if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
+  if (!pcNetPick(ls, S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
   const opt = id => ls.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(khFacName(l.faction))} · ${khPts(l)} pts</option>`).join("");
-  const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), scn = KP_SCN_OK.includes(+S.scn) ? +S.scn : S.scn === "r" ? "r" : 1;
+  const pl = ls.find(l => l.id === S.p), ol = pcNetPick(ls, S.o), scn = KP_SCN_OK.includes(+S.scn) ? +S.scn : S.scn === "r" ? "r" : 1;
   const size = Math.max(khLimitOf(pl), khLimitOf(ol)), dif = Math.abs(khPts(pl) - khPts(ol));
   const pics = l => l.units.map(e => { const p = khProfile(l, e); return p && p.b.img; }), inf = l => `${esc(khFacName(l.faction))} · ${l.units.length} units · ${khPts(l)} pts`;
-  return `<div class="sk-setup">${pcHero(verName("kh"), pcTitle(S), "Line up two armies of the ancient and medieval world and fight a full battle by the Kings of War: Historical rules in this app.")}
+  return `<div class="sk-setup">${pcHero(verName("kh"), pcTitle(S, "kh"), "Line up two armies of the ancient and medieval world and fight a full battle by the Kings of War: Historical rules in this app.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${kpBtn("resume", "Resume", "", "primary")} ${kpBtn("discard", "Discard")}</div>` : ""}
-    ${pcMode(S, kpRender)}
+    ${pcMode(S, kpRender, "", "kh")}
     ${pcVs(pcArmy(0, pcNar(P0, "Your army"), `<select id="kpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, pcNar(P0, "AI opponent's army"), `<select id="kpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
     <div class="sk-pick">
       <label>Scenario<select id="kpScn">${KP_SCN_OK.map(n => `<option value="${n}" ${scn === n ? "selected" : ""}>${n}. ${esc(KP_SCN[n])}</option>`).join("")}${KP_SCN_OK.length > 1 ? `<option value="r" ${scn === "r" ? "selected" : ""}>Roll on the Scenario Charts</option>` : ""}</select></label>
@@ -1013,7 +1015,7 @@ function kpMeasNote(a, b) {
   return ` (${d.toFixed(1)}" from its leader point)`;
 }
 function kpNow() {
-  const g = KP.g, p = g.phase, me = kpMe(), T = {s: g.side, why: "Your turn.", key: "t" + g.turn};
+  const g = KP.g, p = g.phase, me = pcMe0(g), T = {s: g.side, why: "Your turn.", key: "t" + g.turn};
   if (p === "over") return null;
   if (p === "roll" || p === "ready") return {s: me, why: "Set up the battle.", ask: p};
   if (p === "zone" || p === "pick1") return {s: p === "zone" ? g.rollWin : g.pw, why: "You won the roll.", ask: p};
@@ -1041,7 +1043,7 @@ function kpTimeUp() {
 function kpRender() {
   const el = document.getElementById("kp");
   if (!el || !el.classList.contains("open") || KP.nosave) return;
-  PNP.save = kpSave; pcAuto(KP, kpNow, kpTimeUp); pcPnpOn(KP.g, el);
+  PNP.save = kpSave; pcAuto(KP, kpNow, kpTimeUp); pcPnpOn(KP.g, el, KP);
   const g = KP.g, keep = [".sk-lb1", ".sk-lb2"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${kpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${kpVpUnit()}</span><span class="sk-tsp"></span>${pcMeasBtn(KP)}<button class="tbtn${KP.menu ? " on" : ""}" data-kp="menu" aria-haspopup="menu" aria-expanded="${KP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
@@ -1060,10 +1062,11 @@ function kpRender() {
 const kpVpUnit = () => KP.g.scn === 4 ? "markers" : KP.g.scn === 5 ? "loot" : "pts";
 
 function kpStart() {
-  const ls = kpLists(), S = KP.setup, pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o);
+  const ls = kpLists(), S = KP.setup, pl = ls.find(l => l.id === S.p), ol = pcNetPick(ls, S.o);
   if (!pl || !ol) return;
   KP.saved = null;
   kpNew(pl, ol, {pnp: pcPnpNew(S), dif: S.dif, scn: S.scn || 1, ter: S.ter, role: S.role});
+  if (pcNetStart(KP)) return;
   kpRender();
 }
 function kpExport() {
@@ -1081,7 +1084,7 @@ function kpImport(file) {
       const d = JSON.parse(r.result), g = d && d.kind === "kh-play" ? d.g : null;
       if (!g || g.v !== 1 || !g.units) throw new Error("bad");
       clearTimeout(KP.timer);
-      KP.saved = g; KP.menu = null; kpResume(); toast("Match loaded");
+      pcNetDrop(KP); KP.saved = g; KP.menu = null; kpResume(); toast("Match loaded");
     } catch (e) { toast("That file is not a saved Historical match"); }
   };
   r.readAsText(file);
@@ -1097,7 +1100,7 @@ function kpClick(ev) {
   const k = t.dataset.kp;
   const A = {
     close: kpClose, start: () => { if (!KP.sim) kpStart(); }, resume: () => { if (!KP.sim) kpResume(); }, simrun: () => kpSimRun(KP.setup.simN || 20), simstop: kpSimEnd, rolloff: kpStartRoll, place: kpPlaceDone,
-    discard: () => { KP.saved = null; try { localStorage.removeItem(KP_LS); } catch (e) {} kpRender(); },
+    discard: () => { pcNetDrop(KP); KP.saved = null; try { localStorage.removeItem(KP_LS); } catch (e) {} kpRender(); },
     menu: () => { KP.menu = KP.menu ? null : "main"; kpRender(); },
     menuback: () => { KP.menu = "main"; kpRender(); },
     mupd: () => { KP.menu = "updates"; kpRender(); },
@@ -1106,7 +1109,7 @@ function kpClick(ev) {
     msave: () => { KP.menu = null; kpExport(); kpRender(); },
     mload: () => { const f = document.getElementById("kpFile"); if (f) f.click(); },
     mrules: () => { KP.menu = null; kpRender(); openRules(); },
-    newgame: () => { clearTimeout(KP.timer); Object.assign(KP, {menu: null, g: null, place: null, ord: null}); try { localStorage.removeItem(KP_LS); } catch (e) {} kpRender(); },
+    newgame: () => { pcNetDrop(KP); clearTimeout(KP.timer); Object.assign(KP, {menu: null, g: null, place: null, ord: null}); try { localStorage.removeItem(KP_LS); } catch (e) {} kpRender(); },
     vreset: () => { KP.view = null; kpApplyView(); },
     zone: () => { if (g.phase !== "zone") return; if (t.dataset.z === "n") kpMirror(); kpLog(`${g.rollWin ? "The AI" : "You"} picked the table edge.`, g.rollWin); kpStartDeploy(g.rollWin); },
     rot: () => kpPlaceRot(+t.dataset.d)
@@ -2065,3 +2068,4 @@ function kpAIRegroup(u) {
   [a0].concat(foes.map(f => kpDir(f.x - u.x, f.y - u.y))).forEach(a => { if (kpRestWhy(u, u.x, u.y, a)) return; const s = foes.length ? kpAIPos(u, u.x, u.y, a, "halt") + (kpTac(u) ? kpFuture(u, u.x, u.y, a) : 0) : 0; if (!b || s > b.s) b = {s, a}; });
   kpRegroup(u, "face", b && !kpErr("rg" + u.id) ? b.a : a0);
 }
+pcNetReg("kh", {X: KP, el: "kp", open: kpOpen, resume: kpResume, render: kpRender, get: () => kpLists().find(l => l.id === KP.setup.p), mir: 1, now: kpNow, at: "kp", ok: ["close", "menu", "menuback", "mupd", "msurr", "surryes", "fs", "msave", "mrules", "newgame", "vreset"], no: ["kpdep"], ui: ["fx"], off: () => Object.assign(KP, {place: null, ord: null, mk: null, undo: null, rq: []})});

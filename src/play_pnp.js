@@ -11,6 +11,7 @@ function pcPnpNew(S) {
 function pcPnpWant(S) { return S.pnp == null ? PNP.want : !!S.pnp; }
 const pcP = g => !!(g && g.pnp);
 const pcMe = g => pcP(g) ? g.pnp.seat === 1 ? 1 : 0 : 0;
+const pcMe0 = g => pcNetG(g) ? 0 : pcMe(g);
 const pcPN = (g, s) => pcP(g) ? g.pnp.n[s] : s ? "The AI" : "You";
 const pcFoeN = g => pcPN(g, 1 - pcMe(g));
 
@@ -86,10 +87,12 @@ function pcClockStop(g) {
   if (PNP.armed === g) { PNP.armed = null; PNP.up = null; }
 }
 function pcClockTick() {
-  const g = PNP.armed, c = pcClockOf(g);
+  const g = PNP.armed;
+  let c = pcClockOf(g);
   if (!c || !c.at) return;
   pcClockDraw();
   if (pcClockLeft(g) > 0 || !PNP.up || (pcNetG(g) && !pcNetMayUp(c))) return;
+  if (pcNetG(g)) { pcNetTake(); if (PNP.armed !== g || !PNP.up) return; c = pcClockOf(g); }
   const up = PNP.up, n = c.n++;
   PNP.armed = null; PNP.up = null;
   c.left = 0; c.at = 0;
