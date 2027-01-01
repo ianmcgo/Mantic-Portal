@@ -1,9 +1,9 @@
 const bpF = n => (+n).toFixed(2);
 const bpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-bp="${k}"${d || ""}>${t}</button>`;
-const BP_UPDATES = [["v1.199", "DreadBall Play AI: all 30 teams or your own from the builder, the full 14 Rushes with Sudden Death, Fouls, Fan Checks, cards, Run Interference, Easy, Normal and Hard, and a win-rate simulator."]];
+const BP_UPDATES = [["v1.199", "DreadBall Play AI: all 30 teams or your own from the builder, the full 14 Rushes with Sudden Death, Fouls, Fan Checks, cards, Run Interference, Easy, Normal and Hard, and a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]];
 const bpSel = () => BP.sel ? bpU(BP.sel) : null;
-const bpMy = () => !!(BP.g && BP.ask && BP.ask.k === "turn" && BP.ask.side === 0 && !BP.auto);
-const bpMayAct = u => !!(bpMy() && u && !u.side && bpKinds(u).length);
+const bpMy = () => !!(BP.g && BP.ask && BP.ask.k === "turn" && BP.ask.side === bpMe() && !BP.auto);
+const bpMayAct = u => !!(bpMy() && u && u.side === bpMe() && bpKinds(u).length);
 const bpShort = () => innerHeight < 520;
 const bpHexP = (i, k) => { const q = BP_C[i], R = 1.1547 * k; return [[0, -R], [k, -R / 2], [k, R / 2], [0, R], [-k, R / 2], [-k, -R / 2]].map(p => `${bpF(q.x + p[0])},${bpF(q.y + p[1])}`).join(" "); };
 const bpPl = P => P.map(h => `${bpF(BP_C[h].x)},${bpF(BP_C[h].y)}`).join(" ");
@@ -96,9 +96,9 @@ function bpOverSvg() {
       if (!BP.to && !BP.tgt && BP.zone == null && K.includes("run")) bpReach(u, BP.sp).forEach((w, h) => { if (h !== u.h) hex(h, w.p > 0.999 ? "ok" : w.da ? "da" : "ev", w.p > 0.999 ? "" : Math.round(w.p * 100)); });
       if (!BP.to || !BP.to.sp) {
         bpPitch(1).forEach(t => { if (BP.to) return; const L = bpOpts(u, t); if (L.length) { const b = Math.max(...L.filter(x => x.k !== "throw").map(x => x.p), 0); if (b || BP.tgt === t.id) ring(t.h, BP.tgt === t.id ? "on" : "", bpPct(b)); } });
-        if (K.includes("throw") && !BP.tgt || BP.tgt && bpU(BP.tgt).side === 0) {
-          bpZones(0).forEach(z => { const b = bpBestStrike(u, z); if (b) ring(z.k, BP.zone === z.i ? "st on" : "st", bpPct(b.p)); });
-          bpPitch(0).forEach(v => { if (v === u) return; const b = bpBestPass(u, v); if (b) ring(v.h, BP.tgt === v.id ? "ok on" : "ok", bpPct(b.p)); });
+        if (K.includes("throw") && !BP.tgt || BP.tgt && bpU(BP.tgt).side === bpMe()) {
+          bpZones(bpMe()).forEach(z => { const b = bpBestStrike(u, z); if (b) ring(z.k, BP.zone === z.i ? "st on" : "st", bpPct(b.p)); });
+          bpPitch(bpMe()).forEach(v => { if (v === u) return; const b = bpBestPass(u, v); if (b) ring(v.h, BP.tgt === v.id ? "ok on" : "ok", bpPct(b.p)); });
         }
       }
     }
@@ -109,7 +109,7 @@ function bpOverSvg() {
     if (t.w.pv || t.w.st > 1) o.push(`<polyline points="${bpPl([...new Set(bpWay(t.w).map(n => n.h))])}" class="bp-way"/>`);
     o.push(`<circle cx="${bpF(q.x)}" cy="${bpF(q.y)}" r=".84" class="bp-gh"/><g transform="translate(${bpF(q.x)} ${bpF(q.y)}) rotate(${t.f * 60})"><path d="M.5,-.87 L1.02,-.62 L1.14,0 L1.02,.62 L.5,.87 L.72,0 Z" class="bp-gf"/></g>`);
   }
-  const fromH = BP.zone != null && u ? bpBestStrike(u, BP_ZN[BP.zone]) : BP.tgt && u && u.id !== BP.tgt ? (bpU(BP.tgt).side ? (L => L[BP.opt || 0] && {h: L[BP.opt || 0].cmd.h})(bpOpts(u, bpU(BP.tgt))) : bpBestPass(u, bpU(BP.tgt))) : null;
+  const fromH = BP.zone != null && u ? bpBestStrike(u, BP_ZN[BP.zone]) : BP.tgt && u && u.id !== BP.tgt ? (bpU(BP.tgt).side !== bpMe() ? (L => L[BP.opt || 0] && {h: L[BP.opt || 0].cmd.h})(bpOpts(u, bpU(BP.tgt))) : bpBestPass(u, bpU(BP.tgt))) : null;
   if (fromH && fromH.h !== u.h && !BP.to) { const w = bpReach(u, 0).get(fromH.h); if (w && !w.tp) o.push(`<polyline points="${bpPl(bpWay(w).map(n => n.h))}" class="bp-way"/>`); o.push(`<circle cx="${bpF(BP_C[fromH.h].x)}" cy="${bpF(BP_C[fromH.h].y)}" r=".84" class="bp-gh"/>`); }
   if (BP.way && BP.way.P.length > 1 && bpU(BP.way.id)) o.push(`<polyline points="${bpPl(BP.way.P)}" class="bp-way s${bpU(BP.way.id).side}"/>`);
   if (BP.bw && BP.bw.length > 1) o.push(`<polyline points="${bpPl(BP.bw)}" class="bp-bw"/>`);
@@ -123,45 +123,45 @@ function bpSvg() {
   return `<svg id="bpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(BP, BP_W, BP_H)}" preserveAspectRatio="${pcPar()}" xmlns="http://www.w3.org/2000/svg">${bpFloor()}<g class="bp-low">${bpOverSvg()}</g><g class="bp-ref" transform="translate(${bpF(R.x)} ${bpF(R.y)})"><circle r=".8"/><path d="M-.35,-.72 V.72 M0,-.8 V.8 M.35,-.72 V.72"/><rect x="-.62" y="-.26" width="1.24" height=".52" rx=".12"/><text y=".17">REF</text></g>${L.map(bpTokSvg).join("")}${B ? `<g transform="translate(${bpF(B.x)} ${bpF(B.y)})" class="bp-lb"><circle r=".95" class="bp-bgl"/><circle r=".52" class="bp-ball"/><circle r=".52" class="bp-ballr"/></g>` : ""}<g id="bpLbs">${bpLabels(BP.lz = K)}</g><g class="bp-low">${BP.od}</g></svg>`;
 }
 const bpTap = () => matchMedia("(pointer:coarse)").matches ? "Tap" : "Click";
-function bpAdder() { const h = BP.g.cd[0]; return h ? bpBtn("cdn", `🎲 +${BP.cdn} <small>of ${h}</small>`, ` title="Add Coaching Dice to this roll"`, BP.cdn ? "on" : "") : ""; }
+function bpAdder() { const h = BP.g.cd[bpMe()]; return h ? bpBtn("cdn", `🎲 +${BP.cdn} <small>of ${h}</small>`, ` title="Add Coaching Dice to this roll"`, BP.cdn ? "on" : "") : ""; }
 function bpFloatSpec() {
   const g = BP.g, a = BP.ask, u = bpSel();
-  if (g.phase === "over") { const o = g.over; return {dock: 1, h: `<h4>${o.txt ? esc(o.txt) : o.w < 0 ? "A draw" : o.w ? "The AI wins" : "You win!"}</h4><p>Points scored: you ${g.pts[0]}, AI ${g.pts[1]}. Injuries: you ${g.hurt[0]}, AI ${g.hurt[1]}.</p>${bpBtn("newgame", "New match", "", "primary")}${bpBtn("close", "Back to the builder")}`}; }
+  if (g.phase === "over") { const o = g.over; return {dock: 1, h: `<h4>${o.txt ? esc(pcNar(g, o.txt)) : o.w < 0 ? "A draw" : pcWinT(g, o.w)}</h4><p>${esc(pcNar(g, `Points scored: you ${g.pts[0]}, AI ${g.pts[1]}. Injuries: you ${g.hurt[0]}, AI ${g.hurt[1]}.`))}</p>${bpBtn("newgame", "New match", "", "primary")}${bpBtn("close", "Back to the builder")}`}; }
   if (!a) return null;
-  if (a.k === "ask") return {dock: 1, h: `<h4 class="bp-q">${esc(a.q)}${a.cells ? ` <small>${bpTap()} a lit hex</small>` : ""}</h4>${a.opts.map((o, i) => bpBtn("ans", esc(o.t), ` data-i="${i}"`, o.cls || "")).join("")}`};
+  if (a.k === "ask") return {dock: 1, h: `<h4 class="bp-q">${esc(pcPr(g, a.q))}${a.cells ? ` <small>${bpTap()} a lit hex</small>` : ""}</h4>${a.opts.map((o, i) => bpBtn("ans", esc(pcPr(g, o.t)), ` data-i="${i}"`, o.cls || "")).join("")}`};
   if (a.k === "dep") {
-    const n = bpPitch(0).length;
-    return {dock: 1, h: `<h4>Your line-up: ${n} of 6</h4><p>${u && !u.side ? `${bpTap()} a lit hex to place ${esc(bpNm(u))}.` : `${bpTap()} a Player to move it, or one from the list on the left.`}</p>${u && bpOn(u) ? bpBtn("tobench", "To the bench") : ""}${bpBtn("depauto", "Line up for me")}${bpBtn("ready", "✔ Ready", n ? "" : " disabled", "primary")}`};
+    const n = bpPitch(bpMe()).length;
+    return {dock: 1, h: `<h4>Your line-up: ${n} of 6</h4><p>${u && u.side === bpMe() ? `${bpTap()} a lit hex to place ${esc(bpNm(u))}.` : `${bpTap()} a Player to move it, or one from the list on the left.`}</p>${u && bpOn(u) ? bpBtn("tobench", "To the bench") : ""}${bpBtn("depauto", "Line up for me")}${bpBtn("ready", "✔ Ready", n ? "" : " disabled", "primary")}`};
   }
   if (!bpMy()) return null;
   if (BP.mode && BP.mode.k === "pick") return {dock: 1, h: `<h4>${esc(BP.mode.t)}</h4><p>Pick a ringed Player, or from here:</p>${BP.mode.T.slice(0, 8).map(id => bpBtn("pk", esc(bpNm(bpU(id))), ` data-u="${id}"`)).join("")}${bpBtn("mx", "✕ Cancel")}`};
   if (!bpMayAct(u)) {
-    const dr = g.tok > 0 && g.drawn < bpDrawMax(0), any = bpSide(0).some(v => bpKinds(v).length);
-    return {dock: 1, h: `<h4>${any ? `Your Rush: pick a Player` : "No Player can act now"} <small>${g.tok} token${g.tok === 1 ? "" : "s"}</small></h4>${bpBtn("cards", `🂠 Cards (${g.hand[0].length})`)}${dr ? bpBtn("draw", "Draw a card (1 token)") : ""}${bpBtn("endrush", "End Rush ▸", "", any ? "" : "primary")}`};
+    const dr = g.tok > 0 && g.drawn < bpDrawMax(bpMe()), any = bpSide(bpMe()).some(v => bpKinds(v).length);
+    return {dock: 1, h: `<h4>${any ? `Your Rush: pick a Player` : "No Player can act now"} <small>${g.tok} token${g.tok === 1 ? "" : "s"}</small></h4>${bpBtn("cards", `🂠 Cards (${g.hand[bpMe()].length})`)}${dr ? bpBtn("draw", "Draw a card (1 token)") : ""}${bpBtn("endrush", "End Rush ▸", "", any ? "" : "primary")}`};
   }
-  const K = bpKinds(u), at = u.h != null ? {x: BP_C[u.h].x, y: BP_C[u.h].y, r: 1.25} : {x: BP_C[bpEntry(0)].x, y: BP_C[bpEntry(0)].y, r: 1.25};
+  const K = bpKinds(u), at = u.h != null ? {x: BP_C[u.h].x, y: BP_C[u.h].y, r: 1.25} : {x: BP_C[bpEntry(bpMe())].x, y: BP_C[bpEntry(bpMe())].y, r: 1.25};
   if (BP.zone != null) {
     const z = BP_ZN[BP.zone], b = bpBestStrike(u, z);
     if (b) { const p = b.p / (bpGe(b.n, u.s[3], 1) || 1) * bpGe(b.n + BP.cdn, u.s[3], 1); return {x: BP_C[z.k].x, y: BP_C[z.k].y, r: 1.3, h: `<h4>Strike for ${b.pts} <small>${bpPct(p)}</small></h4><p>${bpPlus(Math.max(0, b.n + BP.cdn), "die")} on ${u.s[3]}+${b.h !== u.h ? ", after a Run to the marked hex" : ""}. Your Rush ends after it.</p>${bpAdder()}${bpBtn("strike", "🏆 Strike", b.n + BP.cdn > 0 ? "" : " disabled", "primary")}${bpBtn("tx", "✕")}`}; }
   }
   if (BP.tgt) {
     const t = bpU(BP.tgt), pos = {x: BP_C[t.h].x, y: BP_C[t.h].y, r: 1.4};
-    if (!t.side) { const b = bpBestPass(u, t); if (b) return {...pos, h: `<h4>Pass to ${esc(bpNm(t))} <small>${bpPct(b.p)}</small></h4><p>${bpPlus(Math.max(0, b.n + BP.cdn), "die")} on ${u.s[3]}+, then a Catch on ${t.s[3]}+.</p>${bpAdder()}${bpBtn("pass", "✔ Throw", "", "primary")}${bpBtn("tx", "✕")}`}; }
+    if (t.side === bpMe()) { const b = bpBestPass(u, t); if (b) return {...pos, h: `<h4>Pass to ${esc(bpNm(t))} <small>${bpPct(b.p)}</small></h4><p>${bpPlus(Math.max(0, b.n + BP.cdn), "die")} on ${u.s[3]}+, then a Catch on ${t.s[3]}+.</p>${bpAdder()}${bpBtn("pass", "✔ Throw", "", "primary")}${bpBtn("tx", "✕")}`}; }
     else {
       const L = bpOpts(u, t), q = L[BP.opt || 0];
       if (q) return {...pos, wide: 1, h: `<h4>${esc(bpNm(t))}${L.length === 1 ? ` <small>${bpPct(q.p)}</small>` : ""}</h4>${L.length > 1 ? L.map((x, i) => bpBtn("opt", `${x.lab} <small>${bpPct(x.p)}</small>`, ` data-i="${i}"`, i === (BP.opt || 0) ? "on" : "")).join("") : ""}<p>${bpPct(q.p)} to win, ${bpPct(q.d)} to double${q.hp ? `, ${bpPct(q.hp)} to injure` : ""}.${q.F && q.F.back ? " It can hit back." : ""}${q.run < 0.995 ? ` The run there: ${bpPct(q.run)}.` : ""}${q.foul.length ? ` <b>Foul: ${q.foul.join(", ")}.</b>` : ""}</p>${bpAdder()}${bpBtn("hit", `✔ ${q.lab.replace(/^\S+ /, "")}`, "", "primary")}${bpBtn("tx", "✕")}`};
     }
   }
   if (BP.to) {
-    const t = BP.to, w = t.w, st = K.includes("throw") && !t.sp ? bpZones(0).map(z => bpBestStrike(u, z)).filter(Boolean)[0] : null, turn = t.h === u.h, pk = g.ball.h === t.h, pp = pk && bpHand(u) ? w.p * bpGe(bpPkN(u, t.h, t.sp), u.s[3], 1) : 0;
+    const t = BP.to, w = t.w, st = K.includes("throw") && !t.sp ? bpZones(bpMe()).map(z => bpBestStrike(u, z)).filter(Boolean)[0] : null, turn = t.h === u.h, pk = g.ball.h === t.h, pp = pk && bpHand(u) ? w.p * bpGe(bpPkN(u, t.h, t.sp), u.s[3], 1) : 0;
     return {x: BP_C[t.h].x, y: BP_C[t.h].y, r: 1.3, h: `<h4>${turn ? "Turn on the spot" : t.sp ? "Sprint" : "Run"}${w.p < 0.999 ? ` <small>${bpPct(w.p)}</small>` : ""}</h4>${w.ev || w.da ? `<p>Needs ${[w.ev ? bpPlus(w.ev, "Evade") : "", w.da ? bpPlus(w.da, "Dash").replace("Dashs", "Dashes") : ""].filter(Boolean).join(" and ")}.</p>` : ""}${pk ? `<p>${bpHand(u) ? `Pick up the ball: ${bpPct(pp)} in all.` : "A Guard only kicks the ball away."}</p>` : ""}${t.sp ? "" : bpBtn("rot", "⟲", ` data-d="5" title="Turn left"`) + bpBtn("rot", "⟳", ` data-d="1" title="Turn right"`)}${bpBtn("go", `✔ ${turn ? "Turn" : t.sp ? "Sprint" : "Run"}`, "", st && st.p > 0.4 ? "" : "primary")}${st ? bpBtn("runstrike", `🏆 Strike for ${st.pts} <small>${bpPct(st.p)}</small>`, "", st.p > 0.4 ? "primary" : "") : ""}${bpBtn("tx", "✕")}`};
   }
   const B = [], cs = bpCards(u), tk = bpTokOK(u, K[0]), pc = BP.card != null ? BP.card : null;
   if (K.includes("stand")) { const p = bpA(u, "Backflip") ? 1 : bpGe(bpBase(u, u.h) + bpRB(u, 1) + bpThreat(u, u.h) + (bpA(u, "Won't Stay Down") ? 1 : 0) + BP.cdn, u.s[1], 1); B.push(bpAdder(), bpBtn("stand", `⬆ Stand Up <small>${bpPct(p)}</small>`, "", "primary")); }
   if (K.includes("run") && !g.fr && !u.pr) B.push(bpBtn("sprint", "» Sprint", ` aria-pressed="${!!BP.sp}" title="Twice as far, in straight lines"`, BP.sp ? "on" : ""));
   if (K.includes("form")) ["Guard", "Jack", "Striker"].filter(r => u.form && u.form[r] && r !== u.role && (r === "Jack" || u.role === "Jack")).forEach(r => B.push(bpBtn("form", `🔄 Become a ${r}`, ` data-r="${r}"`)));
-  if (K.includes("run") && u.loc === "p" && !g.fr && !u.pr) { const e = bpReach(u, 0).get(bpEntry(0)); if (e && e.st < u.m) B.push(bpBtn("leave", "⤴ Leave the pitch")); }
-  if (!g.fr && cs.length) B.push(bpBtn("pay", pc != null && cs.includes(pc) ? `🂠 Using ${BP_CARDS[g.hand[0][pc]].n}` : tk ? "🂠 Use a card" : `🂠 ${BP_CARDS[g.hand[0][cs[0]]].n}`, ` title="Pay for this Action with a card instead of a token"`, pc != null || !tk ? "on" : ""));
+  if (K.includes("run") && u.loc === "p" && !g.fr && !u.pr) { const e = bpReach(u, 0).get(bpEntry(bpMe())); if (e && e.st < u.m) B.push(bpBtn("leave", "⤴ Leave the pitch")); }
+  if (!g.fr && cs.length) B.push(bpBtn("pay", pc != null && cs.includes(pc) ? `🂠 Using ${BP_CARDS[g.hand[bpMe()][pc]].n}` : tk ? "🂠 Use a card" : `🂠 ${BP_CARDS[g.hand[bpMe()][cs[0]]].n}`, ` title="Pay for this Action with a card instead of a token"`, pc != null || !tk ? "on" : ""));
   B.push(g.fr ? bpBtn("skip", "Skip ▸") : bpBtn("desel", "✕"));
   const can = [K.includes("run") ? "a green hex to move" : "", K.includes("throw") ? "a Strike Hex or teammate to throw" : "", K.includes("slam") || K.includes("steal") ? "a ringed opponent to hit" : ""].filter(Boolean);
   return {...at, menu: 1, dock: u.h == null ? 1 : 0, h: `<h4>${esc(bpNm(u))}${g.fr ? " <small>free Action</small>" : u.loc === "b" ? " <small>coming on</small>" : ""}</h4><p>${can.length ? `${bpTap()} ${can.join(", ")}.` : ""}${u.tk && !g.fr ? ` ${u.tk} token${u.tk > 1 ? "s" : ""} used.` : ""}</p>${B.join("")}`};
@@ -205,39 +205,40 @@ function bpCardHtml(u) {
   const S = (n, v) => `<div>${n}<b>${v}</b></div>`, c = [];
   if (u.loc !== "p") c.push([BP_LOC[u.loc], u.loc !== "b"]); if (u.pr) c.push(["Prone", 1]); if (bpHas(u)) c.push(["Has the ball"]); if (u.cap) c.push(["Captain"]); if (BP.g.jinx === u.id) c.push(["Bad Night", 1]);
   if (u.tk) c.push([bpPlus(u.tk, "token") + " used"]);
-  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${u.side ? "AI" : "Yours"} · ${esc(u.role)}${u.lb !== u.n ? ` · ${esc(u.lb)}` : ""}</small></div></div><div class="sk-stats bp-stats">${S("Mv", u.m)}${["Str", "Agi", "Spd", "Skl", "Arm"].map((n, i) => S(n, u.s[i] + "+")).join("")}</div><div class="sk-conds">${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>${u.a.length ? `<p class="kp-sp"><b>Abilities:</b> ${u.a.map(n => BP_AB.has(n) ? esc(n) : `<s title="Not used in Play AI">${esc(n)}</s>`).join(", ")} ${bpBtn("card", "?", ` data-u="${u.id}" title="What these abilities do"`, "small")}</p>` : ""}`;
+  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${esc(pcOwnT(BP.g, u.side))} · ${esc(u.role)}${u.lb !== u.n ? ` · ${esc(u.lb)}` : ""}</small></div></div><div class="sk-stats bp-stats">${S("Mv", u.m)}${["Str", "Agi", "Spd", "Skl", "Arm"].map((n, i) => S(n, u.s[i] + "+")).join("")}</div><div class="sk-conds">${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>${u.a.length ? `<p class="kp-sp"><b>Abilities:</b> ${u.a.map(n => BP_AB.has(n) ? esc(n) : `<s title="Not used in Play AI">${esc(n)}</s>`).join(", ")} ${bpBtn("card", "?", ` data-u="${u.id}" title="What these abilities do"`, "small")}</p>` : ""}`;
 }
 function bpRosterHtml() {
   const g = BP.g, O = {p: 0, b: 1, 1: 2, 2: 3, 3: 4, x: 5};
-  return [0, 1].map(s => { const L = bpSide(s).sort((a, b) => O[a.loc] - O[b.loc]); return `<div class="sk-lh">${s ? "AI team" : "Your team"} <small>${bpPitch(s).length} on the pitch</small></div><div class="sk-lact">${L.map(u => `<button class="sk-lu${BP.sel === u.id ? " on" : ""}${u.loc === "p" || (u.loc === "b" && !s && bpMayAct(u)) ? "" : " fp-dn"}${u.loc === "x" ? " bp-dd" : ""}" data-bp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${esc(u.role)}${u.loc === "p" ? `${u.pr ? " · prone" : ""}${bpHas(u) ? " · ball" : ""}${u.tk ? ` · ${bpPlus(u.tk, "token")} used` : ""}` : ` · ${BP_LOC[u.loc]}`}</small></span></button>`).join("")}</div>`; }).join("");
+  return [0, 1].map(s => { const L = bpSide(s).sort((a, b) => O[a.loc] - O[b.loc]); return `<div class="sk-lh">${esc(pcNar(BP.g, s ? "AI team" : "Your team"))} <small>${bpPitch(s).length} on the pitch</small></div><div class="sk-lact">${L.map(u => `<button class="sk-lu${BP.sel === u.id ? " on" : ""}${u.loc === "p" || (u.loc === "b" && !s && bpMayAct(u)) ? "" : " fp-dn"}${u.loc === "x" ? " bp-dd" : ""}" data-bp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${esc(u.role)}${u.loc === "p" ? `${u.pr ? " · prone" : ""}${bpHas(u) ? " · ball" : ""}${u.tk ? ` · ${bpPlus(u.tk, "token")} used` : ""}` : ` · ${BP_LOC[u.loc]}`}</small></span></button>`).join("")}</div>`; }).join("");
 }
 function bpHandHtml() {
-  const g = BP.g, H = g.hand[0], C = {};
+  const g = BP.g, H = g.hand[bpMe()], C = {};
   H.forEach((c, i) => { (C[c] = C[c] || []).push(i); });
   const ok = bpMy() && !g.fr;
+  if (pcP(g) && H.length && g.phase !== "over" && !BP.hv) return `<p class="sk-muted">Hidden now. Your cards show when you can use them.</p>`;
   return H.length ? `<ul class="bp-hand">${Object.entries(C).map(([c, L]) => { const q = BP_CARDS[c]; return `<li class="${q.sp ? "sp" : "ac"}"><b>${esc(q.n)}${L.length > 1 ? ` ×${L.length}` : ""}</b><span>${esc(q.t)}</span>${q.sp && ok ? bpBtn("play", "Play", ` data-i="${L[0]}"`, "small") : ""}</li>`; }).join("")}</ul>` : `<p class="sk-muted">No cards in hand.</p>`;
 }
 function bpLeftHtml() {
   const g = BP.g, u = BP.tgt && bpU(BP.tgt) || bpSel();
-  return `<aside class="sk-left"><section class="sk-lb sk-lb1"><div class="sk-lh">Selected Player</div>${u ? bpCardHtml(u) : `<p class="sk-muted">${bpTap()} a Player to see its card.</p>`}</section><section class="sk-lb sk-lb2">${bpRosterHtml()}<div class="sk-lh">Your cards <small>${g.hand[0].length}</small></div>${bpHandHtml()}</section><section class="sk-lb sk-lb3"><div class="sk-lh">Match log</div><ol class="sk-llog">${g.log.slice(-160).reverse().map(l => `<li class="ls${l.s}">${l.r ? `<small>R${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol></section></aside>`;
+  return `<aside class="sk-left"><section class="sk-lb sk-lb1"><div class="sk-lh">Selected Player</div>${u ? bpCardHtml(u) : `<p class="sk-muted">${bpTap()} a Player to see its card.</p>`}</section><section class="sk-lb sk-lb2">${bpRosterHtml()}<div class="sk-lh">Your cards <small>${g.hand[bpMe()].length}</small></div>${bpHandHtml()}</section><section class="sk-lb sk-lb3"><div class="sk-lh">Match log</div><ol class="sk-llog">${g.log.slice(-160).reverse().map(l => `<li class="ls${l.s}">${l.r ? `<small>R${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol></section></aside>`;
 }
 function bpBox(title, body, cls) { return `<div class="sk-legmod"><div class="sk-legbox ${cls || ""}" role="dialog" aria-label="${esc(title)}"><div class="sk-leghd"><h4>${esc(title)}</h4>${bpBtn("legx", "✕")}</div><div class="sk-legbody">${body}</div></div></div>`; }
 function bpMenuHtml() {
   const g = BP.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-bp="${k}">${t}</button>`;
   const sw = (c, t, x) => `<li><span class="bp-sw" style="background:${c}">${x || ""}</span><span>${t}</span></li>`;
-  if (BP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Concede this match? The AI wins.</p>${mi("surryes", "🏳 Yes, concede", "exit")}${mi("menuback", "Cancel")}</div>`;
+  if (BP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Concede this match? ${esc(pcPr(BP.g, "The AI wins."))}</p>${mi("surryes", "🏳 Yes, concede", "exit")}${mi("menuback", "Cancel")}</div>`;
   if (BP.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd"><ul>${BP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
-  if (BP.menu === "legend") return bpBox("Legend", `<h5>The pitch</h5><ul class="bp-leg">${sw("#e0a63a", "A 1-point Strike Hex. Throw at it from another hex of its zone.", "1")}${sw("#e2564f", "The 3-point Strike Hex.", "3")}${sw("#a9792a", "The bonus hex of a zone, one point more.", "2")}${sw("#2c7a4a", "Entry Hex. Substitutes come on here.", "IN")}${sw("#6a4d9c", "The Ref. Blocks the way, and spots Fouls best within 7 hexes.", "R")}</ul><p>The blue end is yours. You score in the red end.</p><h5>Players</h5><ul class="bp-leg">${sw("#24476f", "The bright edge shows the three hexes a Player faces and threatens. Red is the AI.", "▸")}${sw("#7a1b12", "Prone. It must Stand Up first.", "⬇")}${sw("#d9b13c", "A gold ring: this Player can act now.")}${sw("#ff9a2e", "The ball.")}</ul><h5>Moving</h5><ul class="bp-leg">${sw("#3f9b57", "Green: no test needed.")}${sw("#c9962e", "Amber: needs an Evade. The number is the chance in percent.")}${sw("#c2562c", "Orange: farther than its Move, needs a Dash.")}</ul>`);
+  if (BP.menu === "legend") return bpBox("Legend", `<h5>The pitch</h5><ul class="bp-leg">${sw("#e0a63a", "A 1-point Strike Hex. Throw at it from another hex of its zone.", "1")}${sw("#e2564f", "The 3-point Strike Hex.", "3")}${sw("#a9792a", "The bonus hex of a zone, one point more.", "2")}${sw("#2c7a4a", "Entry Hex. Substitutes come on here.", "IN")}${sw("#6a4d9c", "The Ref. Blocks the way, and spots Fouls best within 7 hexes.", "R")}</ul><p>${esc(pcNar(BP.g, "The blue end is yours. You score in the red end."))}</p><h5>Players</h5><ul class="bp-leg">${sw("#24476f", "The bright edge shows the three hexes a Player faces and threatens. Red is the AI.".replace("the AI", pcPN(BP.g, 1).replace("The AI", "the AI")), "▸")}${sw("#7a1b12", "Prone. It must Stand Up first.", "⬇")}${sw("#d9b13c", "A gold ring: this Player can act now.")}${sw("#ff9a2e", "The ball.")}</ul><h5>Moving</h5><ul class="bp-leg">${sw("#3f9b57", "Green: no test needed.")}${sw("#c9962e", "Amber: needs an Evade. The number is the chance in percent.")}${sw("#c2562c", "Orange: farther than its Move, needs a Dash.")}</ul>`);
   if (BP.menu === "cards") return bpBox("Your cards", `<p class="sk-muted">Action cards give a Player one more Action: pick the Player, then "Use a card". Any card can be thrown away to re-roll a die.</p>${bpHandHtml()}`, "bp-cbox");
   if (BP.menu === "card") { const u = bpU(BP.cardU); return bpBox(u.n, `${u.a.map(n => `<h5>${esc(n)}${BP_AB.has(n) ? "" : " (not used in Play AI)"}</h5><p>${esc(DB.ab[n] || "")}</p>`).join("")}`); }
-  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="bpDice" ${BP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label><label class="sk-mck"><input type="checkbox" id="bpRestr" ${g && g.restr[0] ? "checked" : ""}><span>My Players Restrain<small>A Foul: they hold on to opponents who Evade</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 DreadBall rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.rush ? mi("msurr", "🏳 Concede") : ""}${mi("newgame", "↺ New match")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
+  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}${pcSkipRow(BP.g)}<label class="sk-mck"><input type="checkbox" id="bpDice" ${BP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label><label class="sk-mck"><input type="checkbox" id="bpRestr" ${g && g.restr[bpMe()] ? "checked" : ""}><span>My Players Restrain<small>A Foul: they hold on to opponents who Evade</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 DreadBall rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.rush ? mi("msurr", "🏳 Concede") : ""}${mi("newgame", "↺ New match")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
 const bpLists = () => dbLists.filter(l => l.units && l.units.length && l.units.every(m => dbKnown(m.u)));
 const bpPre = id => bpMemoP[id] || (bpMemoP[id] = {id: "pre-" + id, name: dbTeam(id).n, team: id, limit: DB_LIMIT, ...dbRecommended(id)});
 const bpMemoP = {};
 const bpGet = id => { id = String(id || ""); return id.startsWith("pre-") && DB_T.some(t => t.id === id.slice(4)) ? bpPre(id.slice(4)) : bpLists().find(l => l.id === id) || null; };
 function bpSetupHtml() {
-  const S = BP.setup, sv = BP.saved, mine = bpLists();
+  const S = BP.setup, P = pcSetG(S), sv = BP.saved, mine = bpLists();
   if (!bpGet(S.p)) { const c = store(true, DB_CUR); S.p = bpGet(c) ? c : mine.length ? mine[0].id : "pre-trontek"; }
   if (!bpGet(S.o)) S.o = "pre-" + (bpGet(S.p).team === "smackers" ? "trontek" : "smackers");
   const opt = id => (mine.length ? `<optgroup label="Your teams">${mine.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${dbPts(l)} mc</option>`).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${DB_T.map(t => `<option value="pre-${t.id}" ${"pre-" + t.id === id ? "selected" : ""}>${esc(t.n)} (${esc(t.r)})</option>`).join("")}</optgroup>`;
@@ -245,14 +246,15 @@ function bpSetupHtml() {
   const un = [...new Set(bpUnused(pl).concat(bpUnused(ol)))], staff = [pl, ol].some(l => l.x && (l.x.asst || l.x.cheer)), giant = [pl, ol].some(l => l.units.some(m => dbPlayer(l, m).giant)), bad = [pl, ol].filter(l => dbIssues(l).length);
   const notes = `${un.length ? `<p class="sk-warnline">Not used in Play AI: ${esc(un.join(", "))}.</p>` : ""}${staff ? `<p class="sk-warnline">Coaching Assistants and Cheerleaders do nothing here.</p>` : ""}${giant ? `<p class="sk-warnline">Giants take up one hex here, not more.</p>` : ""}<p class="sk-muted">The card deck is made for this app, because the free rulebook does not list the real one. The pitch is drawn for this app too. Both coaches always call a Foul they could call. Captains' own card decks and Punts are left out.</p>`;
   const p = l => (l.units || []).length;
-  return `<div class="sk-setup">${pcHero(verName("db"), "Play against the AI", "Fourteen Rushes, one steel ball. Lead by seven points and the match is over at once.")}
+  return `<div class="sk-setup">${pcHero(verName("db"), pcTitle(S), "Fourteen Rushes, one steel ball. Lead by seven points and the match is over at once.")}
     ${sv ? `<div class="sk-resume"><b>Match in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${bpBtn("resume", "Resume", "", "primary")} ${bpBtn("discard", "Discard")}</div>` : ""}
-    ${pcVs(pcArmy(0, "Your team", `<select id="bpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, "AI team", `<select id="bpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
-    <div class="sk-pick"><label>You are<select id="bpHome">${[["h", "The Home team (first Rush)"], ["v", "The Visiting team"], ["r", "Toss a coin"]].map(([k, t]) => `<option value="${k}" ${(S.home || "h") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
-      <label>AI skill<select id="bpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label></div>
+    ${pcMode(S, bpRender, "Cards in hand stay hidden: the screen covers the table when the device changes hands.")}
+    ${pcVs(pcArmy(0, pcNar(P, "Your team"), `<select id="bpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI team"), `<select id="bpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
+    <div class="sk-pick"><label>${esc(pcNar(P, "You are"))}<select id="bpHome">${[["h", "The Home team (first Rush)"], ["v", "The Visiting team"], ["r", "Toss a coin"]].map(([k, t]) => `<option value="${k}" ${(S.home || "h") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+      ${P.pnp ? "" : `<label>AI skill<select id="bpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`}</div>
     ${bad.length ? `<p class="sk-warnline">${esc(bad.map(l => `${l.name}: ${String(dbIssues(l)[0].t || dbIssues(l)[0])}`).join(" "))} You can still play it.</p>` : ""}${Math.abs(dbPts(pl) - dbPts(ol)) > 100 ? `<p class="sk-warnline">These teams are not the same size (${dbPts(pl)} and ${dbPts(ol)} mc).</p>` : ""}
     <div class="pc-go">${bpBtn("start", "Start the match", p(pl) && p(ol) ? "" : " disabled", "primary sk-big")}${bpBtn("mload", "📂 Load a saved match")}${bpBtn("close", "Back to the builder")}</div>
-    ${pcSec("dbnote", "Notes on these teams", notes)}${pcSec("dbsim", "Win-rate simulator", bpSimSetup(), !!BP.sim)}${pcSec("dbupd", "Updates", `<ul class="sk-end">${BP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
+    ${pcSec("dbnote", "Notes on these teams", notes)}${P.pnp ? "" : pcSec("dbsim", "Win-rate simulator", bpSimSetup(), !!BP.sim)}${pcSec("dbupd", "Updates", `<ul class="sk-end">${BP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
 }
 function bpNotesHtml() {
   const L = BP.notes.filter(n => Date.now() - n.at < 4300).slice(bpShort() ? -2 : -4);
@@ -263,10 +265,11 @@ function bpTrack() { const s = BP.g.score; return `<span class="bp-trk" role="im
 function bpRender() {
   const el = document.getElementById("bp");
   if (!el || !el.classList.contains("open") || BP.nosave || BP.fast) return;
+  pcPnpOn(BP.g, el); PNP.save = bpSave;
   const g = BP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = BP.sel + "|" + BP.tgt;
-  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${bpBtn("close", "⏏ Exit to builder")}</div></div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${bpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚾ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b>${bpTrack()}<span class="sk-tsp"></span>${pcMeasBtn(BP)}<button class="tbtn${BP.menu ? " on" : ""}" data-bp="menu" aria-haspopup="menu" aria-expanded="${BP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Full time" : g.rush ? `${g.sd ? "Sudden Death " : "Rush "}${g.rush}${g.sd ? "" : " of 14"}` : "Setting up"}</span>${g.phase === "play" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI" : "You"}</span><span class="bp-tok s${g.side}" title="Action Tokens left" role="img" aria-label="${g.tok} Action Tokens left">${"●".repeat(Math.max(0, g.tok))}${"○".repeat(Math.max(0, 5 - g.tok))}</span>` : ""}<span class="sk-tsp"></span><span class="bp-res">🎲 <b class="s0">${g.cd[0]}</b>:<b class="s1">${g.cd[1]}</b> 🂠 <b class="s0">${g.hand[0].length}</b>:<b class="s1">${g.hand[1].length}</b></span><button class="tbtn sk-vreset" data-bp="vreset" ${BP.view ? "" : "hidden"} title="Show the whole pitch">⟲ Whole pitch</button></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Full time" : g.rush ? `${g.sd ? "Sudden Death " : "Rush "}${g.rush}${g.sd ? "" : " of 14"}` : "Setting up"}</span>${g.phase === "play" ? `<span class="sk-bturn s${g.side}">${esc(pcNar(g, g.side ? "AI" : "You"))}</span><span class="bp-tok s${g.side}" title="Action Tokens left" role="img" aria-label="${g.tok} Action Tokens left">${"●".repeat(Math.max(0, g.tok))}${"○".repeat(Math.max(0, 5 - g.tok))}</span>` : ""}<span class="sk-tsp"></span><span class="bp-res">🎲 <b class="s0">${g.cd[0]}</b>:<b class="s1">${g.cd[1]}</b> 🂠 <b class="s0">${g.hand[0].length}</b>:<b class="s1">${g.hand[1].length}</b></span><button class="tbtn sk-vreset" data-bp="vreset" ${BP.view ? "" : "hidden"} title="Show the whole pitch">⟲ Whole pitch</button></div>` : "";
   el.innerHTML = `<input type="file" id="bpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${bpLeftHtml()}<div class="sk-board">${bpSvg()}${bpNotesHtml()}</div></div>${bot}${BP.menu ? bpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${bpSetupHtml()}</div></div>`) + rot;
   bpLeftFit();
   [".sk-lb1", ".sk-lb2", ".sk-panel"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i] && (i || BP.lsig === sig)) e.scrollTop = keep[i]; });
@@ -311,7 +314,7 @@ function bpPt(ev) {
   const q = p.matrixTransform(m.inverse());
   return bpHexAt(q.x, q.y);
 }
-function bpDragPick(ev) { const h = bpPt(ev), u = h >= 0 && bpIn(h); if (!u || u.side || BP.mode) return null; return BP.ask && BP.ask.k === "dep" ? u : bpMayAct(u) && bpKinds(u).includes("run") ? u : null; }
+function bpDragPick(ev) { const h = bpPt(ev), u = h >= 0 && bpIn(h); if (!u || u.side !== bpMe() || BP.mode) return null; return BP.ask && BP.ask.k === "dep" ? u : bpMayAct(u) && bpKinds(u).includes("run") ? u : null; }
 function bpDragMove(svg, ev) {
   const D = BP.drag;
   if (!D.moved && Math.hypot(ev.clientX - D.x, ev.clientY - D.y) < 8) return;
@@ -347,18 +350,18 @@ function bpTapHex(h) {
   if (a && a.k === "ask") { if (a.cells && a.cells.includes(h)) bpAnswer(h); else if (v) { BP.sel = v.id; bpRender(); } return; }
   if (a && a.k === "dep") {
     if (v && !(u && v === u)) { BP.sel = v.id; bpRender(); return; }
-    if (!u || u.side) return;
+    if (!u || u.side !== bpMe()) return;
     if (!bpDepOK(u, h)) { if (h !== u.h) toast("Your Players start in your own half, off the centreline."); return; }
-    if (!bpOn(u) && bpPitch(0).length >= 6) { toast("Six Players are on the pitch. Send one to the bench first."); return; }
-    bpPut(u, h); u.f = bpSgn(0) > 0 ? 3 : 0; bpDirty(); bpRender(); return;
+    if (!bpOn(u) && bpPitch(bpMe()).length >= 6) { toast("Six Players are on the pitch. Send one to the bench first."); return; }
+    bpPut(u, h); u.f = bpSgn(u.side) > 0 ? 3 : 0; bpDirty(); bpRender(); return;
   }
   if (!bpMy()) { if (v) { BP.sel = v.id; bpRender(); } return; }
   if (BP.mode && BP.mode.k === "pick") { if (v && BP.mode.T.includes(v.id)) bpAnswer({...BP.mode.cmd, t: v.id}); return; }
   if (u && bpMayAct(u)) {
     const K = bpKinds(u);
-    if (v && v.side) { if (BP.to) BP.to = null; if (bpOpts(u, v).length) clr({tgt: v.id}); else { toast(`${bpNm(u)} cannot reach ${bpNm(v)} from here.`); clr(); } return; }
+    if (v && v.side !== bpMe()) { if (BP.to) BP.to = null; if (bpOpts(u, v).length) clr({tgt: v.id}); else { toast(`${bpNm(u)} cannot reach ${bpNm(v)} from here.`); clr(); } return; }
     const z = BP_C[h].t[0] === "k" && BP_ZN[BP_C[h].z - 1];
-    if (z && K.includes("throw") && bpZones(0).includes(z) && (bpBestStrike(u, z) || (BP.to = null, bpBestStrike(u, z)))) { const t = BP.to; clr({zone: z.i, to: t}); return; }
+    if (z && K.includes("throw") && bpZones(bpMe()).includes(z) && (bpBestStrike(u, z) || (BP.to = null, bpBestStrike(u, z)))) { const t = BP.to; clr({zone: z.i, to: t}); return; }
     if (v && v !== u && K.includes("throw") && (bpBestPass(u, v) || (BP.to = null, bpBestPass(u, v)))) { const t = BP.to; clr({tgt: v.id, to: t}); return; }
     if (!v || v === u) {
       if (BP.to && BP.to.h === h && v !== u) { clr(); return; }
@@ -371,7 +374,7 @@ function bpTapHex(h) {
     if (g.fr) return;
   }
   if (v) { bpSelect(v.id); return; }
-  if (h === bpEntry(0)) { const b = bpSide(0).find(q => q.loc === "b" && bpKinds(q).length); if (b) { bpSelect(b.id); return; } }
+  if (h === bpEntry(bpMe())) { const b = bpSide(bpMe()).find(q => q.loc === "b" && bpKinds(q).length); if (b) { bpSelect(b.id); return; } }
   BP.sel = null; bpZoomOff(); clr({sp: 0, card: null});
 }
 function bpSelect(id) { Object.assign(BP, {sel: id, to: null, tgt: null, zone: null, opt: null, cdn: 0, sp: 0, card: null, more: 0, mode: null}); bpRender(); }
@@ -441,6 +444,7 @@ function bpSimHtml() {
   return `${head}<div class="bp-simres"><span><b class="s0">${esc(m.names[0])}</b> won ${m.r[0]} (${pc(m.r[0])}%)</span><span><b class="s1">${esc(m.names[1])}</b> won ${m.r[1]} (${pc(m.r[1])}%)</span><span>Draws ${m.r[2]}</span></div><p class="sk-muted">Points per match ${av(m.pts[0])} and ${av(m.pts[1])}. Players injured per match ${av(m.hurt[0])} and ${av(m.hurt[1])}. Landslides: ${m.land}.</p>`;
 }
 function bpLeave() {
+  pcPnpOn(null);
   bpSimStop();
   clearTimeout(BP.timer);
   BP.gen = null; BP.ask = null; BP.menu = null;
@@ -468,7 +472,7 @@ function bpStart() {
   const S = BP.setup, pl = bpGet(S.p), ol = bpGet(S.o);
   if (!pl || !ol) return;
   BP.saved = null; BP.az = 0;
-  bpNew(pl, ol, {dif: S.dif, home: S.home});
+  bpNew(pl, ol, {pnp: pcPnpNew(S), dif: S.dif, home: S.home});
   bpGo();
 }
 function bpExport() {
@@ -496,7 +500,7 @@ function bpChange(ev) {
   if (BP.sim) { bpSimStop(); return; }
   if (t.id === "bpFile") { if (t.files && t.files[0]) bpImport(t.files[0]); t.value = ""; return; }
   if (t.id === "bpDice") { BP.show = t.checked; try { localStorage.setItem(BP_LS + ":dice", t.checked ? "1" : "0"); } catch (e) {} return; }
-  if (t.id === "bpRestr") { if (BP.g) { BP.g.restr[0] = t.checked ? 1 : 0; bpDirty(); } return; }
+  if (t.id === "bpRestr") { if (BP.g) { BP.g.restr[bpMe()] = t.checked ? 1 : 0; bpDirty(); } return; }
   if (m[t.id]) { BP.setup[m[t.id]] = t.value; if (t.id !== "bpSimN") { BP.simRes = null; bpRender(); } }
 }
 function bpClick(ev) {
@@ -507,13 +511,13 @@ function bpClick(ev) {
     close: bpLeave, start: () => { if (!BP.sim) bpStart(); }, resume: () => { if (!BP.sim) bpResume(); }, simrun: bpSimRun, simstop: bpSimStop,
     discard: () => { BP.saved = null; try { localStorage.removeItem(BP_LS); } catch (e) {} bpRender(); },
     menu: () => set(BP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), legx: set(null), msurr: set("surr"), cards: set("cards"), card: () => { BP.cardU = t.dataset.u; set("card")(); },
-    surryes: () => { BP.menu = null; if (g && g.phase !== "over") { clearTimeout(BP.timer); BP.gen = null; BP.ask = null; bpFinish(1, "You concede. The AI wins."); bpSave(); } bpRender(); },
+    surryes: () => { BP.menu = null; if (g && g.phase !== "over") { clearTimeout(BP.timer); BP.gen = null; BP.ask = null; bpFinish(1 - bpMe(), pcQuitT(g) || "You concede. The AI wins."); bpSave(); } bpRender(); },
     fs: () => { BP.menu = null; pcFull(!document.fullscreenElement); setTimeout(bpRender, 300); },
     msave: () => { BP.menu = null; bpExport(); bpRender(); }, mload: () => { const f = document.getElementById("bpFile"); if (f) f.click(); },
     mrules: () => { BP.menu = null; bpRender(); openRules(); },
     newgame: () => { clearTimeout(BP.timer); Object.assign(BP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null, bw: null, fx: null, to: null, tgt: null, zone: null}); try { localStorage.removeItem(BP_LS); } catch (e) {} bpRender(); },
     vreset: () => { BP.view = null; BP.az = 0; bpApplyView(); },
-    sel: () => { if (g.fr && bpMy()) return; const u = bpU(t.dataset.u); if (BP.ask && BP.ask.k === "turn" && BP.sel && BP.tgt == null && u.h != null && u.id !== BP.sel && u.side && bpMayAct(bpSel())) { bpTapHex(u.h); return; } bpSelect(u.id); }
+    sel: () => { if (g.fr && bpMy()) return; const u = bpU(t.dataset.u); if (BP.ask && BP.ask.k === "turn" && BP.sel && BP.tgt == null && u.h != null && u.id !== BP.sel && u.side !== bpMe() && bpMayAct(bpSel())) { bpTapHex(u.h); return; } bpSelect(u.id); }
   };
   if (A[k]) { A[k](); return; }
   bpActK(k, t.dataset);
@@ -524,17 +528,17 @@ function bpActK(k, d) {
   if (k === "more" && a.k !== "turn") { BP.more = 1; bpRender(); return; }
   if (a.k === "ask") { if (k === "ans" && a.opts[+d.i]) bpAnswer(a.opts[+d.i].v); return; }
   if (a.k === "dep") {
-    if (k === "tobench" && u && !u.side && bpOn(u)) { bpOff(u, "b"); bpRender(); }
-    if (k === "depauto") { bpPitch(0).forEach(v => bpOff(v, "b")); bpLine(0); BP.sel = null; bpRender(); }
-    if (k === "ready" && bpPitch(0).length) { BP.sel = null; bpAnswer(1); }
+    if (k === "tobench" && u && u.side === bpMe() && bpOn(u)) { bpOff(u, "b"); bpRender(); }
+    if (k === "depauto") { bpPitch(bpMe()).forEach(v => bpOff(v, "b")); bpLine(bpMe()); BP.sel = null; bpRender(); }
+    if (k === "ready" && bpPitch(bpMe()).length) { BP.sel = null; bpAnswer(1); }
     return;
   }
   if (!bpMy()) return;
   if (k === "play" && !g.fr) {
-    const i = +d.i, c = g.hand[0][i], C = BP_CARDS[c];
+    const i = +d.i, c = g.hand[bpMe()][i], C = BP_CARDS[c];
     if (!C || !C.sp) return;
     BP.menu = null;
-    const T = c === "heal" ? bpSide(0).filter(v => "123".includes(v.loc)) : c === "jinx" ? bpPitch(1) : null;
+    const T = c === "heal" ? bpSide(bpMe()).filter(v => "123".includes(v.loc)) : c === "jinx" ? bpPitch(1 - bpMe()) : null;
     if (T && !T.length) { toast(c === "heal" ? "Nobody is in your Sin Bin." : "No opponent is on the pitch."); bpRender(); return; }
     if (T) { clr({sel: null, mode: {k: "pick", t: `${C.n}: ${C.t}`, T: T.map(v => v.id), cmd: {k: "play", i}}}); return; }
     bpAnswer({k: "play", i}); return;
@@ -549,16 +553,16 @@ function bpActK(k, d) {
   const go = c => bpAnswer({...c, id: u.id, card: bpPay(u, c.k), cd: BP.cdn || (c.k === "run" ? null : 0)});
   if (k === "more") { BP.more = 1; bpRender(); return; }
   if (k === "sprint") { BP.sp = BP.sp ? 0 : 1; clr(); return; }
-  if (k === "cdn") { BP.cdn = BP.cdn >= Math.min(4, g.cd[0]) ? 0 : BP.cdn + 1; bpRender(); return; }
+  if (k === "cdn") { BP.cdn = BP.cdn >= Math.min(4, g.cd[bpMe()]) ? 0 : BP.cdn + 1; bpRender(); return; }
   if (k === "opt") { BP.opt = +d.i; bpRender(); return; }
   if (k === "pay") { const L = [null].concat(bpCards(u)); if (!bpTokOK(u, bpKinds(u)[0])) L.shift(); BP.card = L[(L.indexOf(BP.card) + 1) % L.length]; if (BP.card === undefined) BP.card = null; bpRender(); return; }
   if (k === "rot" && BP.to) { BP.to.f = (BP.to.f + +d.d) % 6; bpRender(); return; }
   if (k === "go" && BP.to) { go({k: "run", h: BP.to.h, f: BP.to.sp ? null : BP.to.f, sp: BP.to.sp}); return; }
-  if (k === "runstrike" && BP.to) { const b = bpZones(0).map(z => [z, bpBestStrike(u, z)]).find(x => x[1]); if (b) go({k: "throw", h: b[1].h, zone: b[0].i}); return; }
+  if (k === "runstrike" && BP.to) { const b = bpZones(bpMe()).map(z => [z, bpBestStrike(u, z)]).find(x => x[1]); if (b) go({k: "throw", h: b[1].h, zone: b[0].i}); return; }
   if (k === "strike" && BP.zone != null) { const b = bpBestStrike(u, BP_ZN[BP.zone]); if (b) go({k: "throw", h: b.h, zone: BP.zone}); return; }
   if (k === "pass" && BP.tgt) { const b = bpBestPass(u, bpU(BP.tgt)); if (b) go({k: "throw", h: b.h, t: BP.tgt}); return; }
   if (k === "hit" && BP.tgt) { const q = bpOpts(u, bpU(BP.tgt))[BP.opt || 0]; if (q) go(q.cmd); return; }
   if (k === "stand") { go({k: "stand"}); return; }
   if (k === "form") { go({k: "form", to: d.r}); return; }
-  if (k === "leave") { go({k: "run", h: bpEntry(0), f: u.f, sp: 0, off: 1}); return; }
+  if (k === "leave") { go({k: "run", h: bpEntry(bpMe()), f: u.f, sp: 0, off: 1}); return; }
 }

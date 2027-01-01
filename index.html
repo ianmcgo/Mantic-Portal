@@ -2550,7 +2550,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.205 · 01 Jan 2027 09:06 UTC</span><br>
+    <span class="ver-foot">v1.205 · 01 Jan 2027 09:10 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2661,7 +2661,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.205 · 01 Jan 2027 09:06 UTC";
+const APP_VERSION = "v1.205 · 01 Jan 2027 09:10 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -36021,7 +36021,8 @@ const bpHits = u => u.role !== "Striker" && !bpA(u, "Pacifist");
 const bpHas = u => BP.g.ball.u === u.id;
 const bpNm = u => u.lb;
 const bpClear = h => !BP.g.occ[h] && BP.g.ref !== h;
-const bpAI = s => s === 1 || !!BP.auto;
+const bpAI = s => s === 1 && !pcP(BP.g) || !!BP.auto;
+const bpMe = () => pcMe(BP.g);
 const bpTeamT = s => BP.g.team[s].id;
 function bpDirty() { BP.memo.clear(); }
 function bpMemo(k, f) { let v = BP.memo.get(k); if (v === undefined) BP.memo.set(k, v = f()); return v; }
@@ -36029,8 +36030,8 @@ function bpMemo(k, f) { let v = BP.memo.get(k); if (v === undefined) BP.memo.set
 function bpRnd() { const g = BP.g; g.rs = (g.rs + 0x6D2B79F5) >>> 0; let t = g.rs; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
 const bpD6 = () => 1 + Math.floor(bpRnd() * 6);
 function bpShuf(L) { for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(bpRnd() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; }
-function bpLog(t, side) { if (BP.fast) return; const g = BP.g; g.log.push({r: g.rush, s: side == null ? -1 : side, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
-function bpNote(t, side, i) { if (!BP.fast) BP.notes.push({t, s: side == null ? 0 : side, i: i || "", at: Date.now()}); }
+function bpLog(t, side) { if (BP.fast) return; const g = BP.g; g.log.push({r: g.rush, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function bpNote(t, side, i) { if (!BP.fast) BP.notes.push({t: pcNar(BP.g, t), s: side == null ? 0 : side, i: i || "", at: Date.now()}); }
 function bpSave() { if (BP.nosave || !BP.g) return; try { localStorage.setItem(BP_LS, JSON.stringify(BP.g)); } catch (e) {} }
 function bpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(BP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
@@ -36051,7 +36052,7 @@ function bpNew(pl, ol, o) {
   const seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0], D = SK_DIF[o.dif] || SK_DIF.n;
   const x = l => l.x || {}, res = l => l.units.filter(m => dbPlayer(l, m).a.includes("Resources")).length;
   const g = BP.g = {v: 1, rs: seed >>> 0, names: [pl.name, ol.name], team: [pl, ol].map(l => ({id: l.team, cards: (x(l).cards || 0) + res(l)})), units: bpMake(pl, 0).concat(bpMake(ol, 1)), occ: BP_C.map(() => 0), ball: {h: null, u: null}, ref: BP_REF, home: o.home === "v" ? 1 : o.home === "r" ? (seed >> 7) & 1 : 0,
-    phase: "setup", side: 0, rush: 0, sd: 0, score: 0, pts: [0, 0], hurt: [0, 0], tok: 0, drawn: 0, hand: [[], []], cd: [x(pl).dice || 0, x(ol).dice || 0], fans: [[], []], deck: [], disc: [], rip: null, log: [], over: null, dif: o.dif || "n", err: [0, D[1]], n: 0, restr: [0, 1], jinx: null};
+    phase: "setup", side: 0, rush: 0, sd: 0, score: 0, pts: [0, 0], hurt: [0, 0], tok: 0, drawn: 0, hand: [[], []], cd: [x(pl).dice || 0, x(ol).dice || 0], fans: [[], []], deck: [], disc: [], rip: null, log: [], over: null, pnp: o.pnp || null, dif: o.dif || "n", err: [0, D[1]], n: 0, restr: [0, o.pnp ? 0 : 1], jinx: null};
   g.deck = bpShuf(BP_DECK.slice());
   [0, 1].forEach(s => { if (g.team[s].id === "kolossals") g.cd[s] = 0; for (let i = 0; i < g.team[s].cards; i++) g.hand[s].push(bpTop()); });
   Object.assign(BP, {view: null, meas: null, sel: null, mode: null, to: null, tgt: null, rq: [], notes: [], fx: null, ask: null, gen: null, way: null, cdn: 0, card: null, ill: 0});
@@ -36360,7 +36361,7 @@ function* bpFan(s, why) {
   bpDirty();
   bpLog(`${bpEndName(s)} gain${s ? "s" : ""} a ${v === "d" ? "Coaching Die" : "card"}.`, s);
 }
-function bpDraw(s) { const c = bpTop(); if (c) { BP.g.hand[s].push(c); if (!s) bpNote(`You draw ${BP_CARDS[c].n}`, 0, "🂠"); } bpDirty(); return c; }
+function bpDraw(s) { const c = bpTop(); if (c) { BP.g.hand[s].push(c); if (pcP(BP.g)) bpNote(`${pcPN(BP.g, s)} draws a card`, s, "🂠"); else if (!s) bpNote(`You draw ${BP_CARDS[c].n}`, 0, "🂠"); } bpDirty(); return c; }
 
 function* bpAlert(u) {
   for (const v of BP.g.units) if (v.side !== u.side && bpUp(v) && bpA(v, "Alert") && bpD(v.h, u.h) === 1 && !bpThr(v, u.h)) { v.f = bpDirTo(v.h, u.h); bpDirty(); }
@@ -36707,7 +36708,7 @@ function* bpDoThrow(u, c, mv) {
   const v = yield* bpScatter(t.h);
   yield* bpLose(u.side, v);
 }
-const bpScoreT = () => { const s = BP.g.score; return s ? `${s > 0 ? "you" : "the AI"} by ${Math.abs(s)}` : "level"; };
+const bpScoreT = () => { const s = BP.g.score; return s ? `${pcNar(BP.g, s > 0 ? "you" : "the AI")} by ${Math.abs(s)}` : "level"; };
 
 function* bpFreeAct(u, k) {
   const g = BP.g;
@@ -36922,6 +36923,7 @@ function* bpMain() {
 }
 
 function bpRun(v) {
+  pcClockStop(BP.g);
   for (;;) {
     if (!BP.gen) return;
     if (BP.budget && Date.now() > BP.budget) { BP.pend = {v}; return; }
@@ -36931,7 +36933,7 @@ function bpRun(v) {
     const y = r.value;
     if (y.k === "ask") {
       if (bpAI(y.side)) { v = y.ai(); continue; }
-      Object.assign(BP, {ask: y, to: null, tgt: null, mode: null}); bpRender(); return;
+      Object.assign(BP, {ask: y, to: null, tgt: null, mode: null}); bpSeat(y); bpRender(); return;
     }
     if (y.k === "turn") {
       if (bpAI(y.side)) {
@@ -36940,10 +36942,11 @@ function bpRun(v) {
         BP.timer = setTimeout(() => { if (BP.gen) bpRun(bpAiPick(y.side)); }, 40); return;
       }
       Object.assign(BP, {ask: y, more: 0, mode: null, to: null, tgt: null, opt: null, cdn: 0, card: null, ill: 0, sp: 0});
-      if (y.fr) BP.sel = BP.g.fr.id; else { if (BP.sel && !(bpU(BP.sel) && bpU(BP.sel).side === 0 && bpKinds(bpU(BP.sel)).length)) { BP.sel = null; bpZoomOff(); } bpSave(); }
+      bpSeat(y);
+      if (y.fr) BP.sel = BP.g.fr.id; else { if (BP.sel && !(bpU(BP.sel) && bpU(BP.sel).side === bpMe() && bpKinds(bpU(BP.sel)).length)) { BP.sel = null; bpZoomOff(); } bpSave(); }
       bpRender(); return;
     }
-    if (y.k === "dep") { Object.assign(BP, {ask: y, to: null}); bpSave(); bpRender(); return; }
+    if (y.k === "dep") { Object.assign(BP, {ask: y, to: null}); bpSeat(y); bpSave(); bpRender(); return; }
     if (y.k === "wait") {
       if (BP.fast) continue;
       bpRender(); clearTimeout(BP.timer); BP.timer = setTimeout(() => bpRun(), y.ms); return;
@@ -36960,6 +36963,18 @@ function bpRun(v) {
       return;
     }
   }
+}
+function bpSeat(y) {
+  const g = BP.g, s = y.side, H = g.hand[s].length, tn = y.k === "turn", hide = tn ? H > 0 : y.k === "ask" && y.opts.some(o => /^Discard /.test(o.t));
+  if (pcP(g) && g.pnp.seat !== s) BP.hv = 0;
+  if (hide) BP.hv = 1;
+  pcSeat(g, s, {why: tn ? y.fr ? "A free Action for one of your Players." : "Your Rush." : y.k === "dep" ? "Set up your line-up." : "You have a choice to make.", key: tn && s === g.side ? g.tick || 0 : null, ask: y.k === "dep" ? "dep" : null, act: s === g.side, hide, up: () => bpTimeUp(y)});
+}
+function bpTimeUp(y) {
+  if (BP.ask !== y) return;
+  BP.menu = null; BP.sel = null; bpZoomOff();
+  if (y.k === "dep") { if (!bpPitch(y.side).length) bpLine(y.side); bpAnswer(1); }
+  else bpAnswer(y.k === "ask" ? y.ai() : {k: y.fr ? "skip" : "end"});
 }
 function bpAnswer(v) { if (!BP.ask) return; Object.assign(BP, {ask: null, mode: null, to: null, tgt: null, opt: null, more: 0}); bpRun(v); }
 function bpPump(ms) { BP.budget = Date.now() + ms; const p = BP.pend; BP.pend = null; bpRun(p ? p.v : undefined); BP.budget = 0; return !!BP.gen; }
@@ -37168,8 +37183,8 @@ const bpF = n => (+n).toFixed(2);
 const bpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-bp="${k}"${d || ""}>${t}</button>`;
 const BP_UPDATES = [["v1.199", "DreadBall Play AI: all 30 teams or your own from the builder, the full 14 Rushes with Sudden Death, Fouls, Fan Checks, cards, Run Interference, Easy, Normal and Hard, and a win-rate simulator."]];
 const bpSel = () => BP.sel ? bpU(BP.sel) : null;
-const bpMy = () => !!(BP.g && BP.ask && BP.ask.k === "turn" && BP.ask.side === 0 && !BP.auto);
-const bpMayAct = u => !!(bpMy() && u && !u.side && bpKinds(u).length);
+const bpMy = () => !!(BP.g && BP.ask && BP.ask.k === "turn" && BP.ask.side === bpMe() && !BP.auto);
+const bpMayAct = u => !!(bpMy() && u && u.side === bpMe() && bpKinds(u).length);
 const bpShort = () => innerHeight < 520;
 const bpHexP = (i, k) => { const q = BP_C[i], R = 1.1547 * k; return [[0, -R], [k, -R / 2], [k, R / 2], [0, R], [-k, R / 2], [-k, -R / 2]].map(p => `${bpF(q.x + p[0])},${bpF(q.y + p[1])}`).join(" "); };
 const bpPl = P => P.map(h => `${bpF(BP_C[h].x)},${bpF(BP_C[h].y)}`).join(" ");
@@ -37262,9 +37277,9 @@ function bpOverSvg() {
       if (!BP.to && !BP.tgt && BP.zone == null && K.includes("run")) bpReach(u, BP.sp).forEach((w, h) => { if (h !== u.h) hex(h, w.p > 0.999 ? "ok" : w.da ? "da" : "ev", w.p > 0.999 ? "" : Math.round(w.p * 100)); });
       if (!BP.to || !BP.to.sp) {
         bpPitch(1).forEach(t => { if (BP.to) return; const L = bpOpts(u, t); if (L.length) { const b = Math.max(...L.filter(x => x.k !== "throw").map(x => x.p), 0); if (b || BP.tgt === t.id) ring(t.h, BP.tgt === t.id ? "on" : "", bpPct(b)); } });
-        if (K.includes("throw") && !BP.tgt || BP.tgt && bpU(BP.tgt).side === 0) {
-          bpZones(0).forEach(z => { const b = bpBestStrike(u, z); if (b) ring(z.k, BP.zone === z.i ? "st on" : "st", bpPct(b.p)); });
-          bpPitch(0).forEach(v => { if (v === u) return; const b = bpBestPass(u, v); if (b) ring(v.h, BP.tgt === v.id ? "ok on" : "ok", bpPct(b.p)); });
+        if (K.includes("throw") && !BP.tgt || BP.tgt && bpU(BP.tgt).side === bpMe()) {
+          bpZones(bpMe()).forEach(z => { const b = bpBestStrike(u, z); if (b) ring(z.k, BP.zone === z.i ? "st on" : "st", bpPct(b.p)); });
+          bpPitch(bpMe()).forEach(v => { if (v === u) return; const b = bpBestPass(u, v); if (b) ring(v.h, BP.tgt === v.id ? "ok on" : "ok", bpPct(b.p)); });
         }
       }
     }
@@ -37275,7 +37290,7 @@ function bpOverSvg() {
     if (t.w.pv || t.w.st > 1) o.push(`<polyline points="${bpPl([...new Set(bpWay(t.w).map(n => n.h))])}" class="bp-way"/>`);
     o.push(`<circle cx="${bpF(q.x)}" cy="${bpF(q.y)}" r=".84" class="bp-gh"/><g transform="translate(${bpF(q.x)} ${bpF(q.y)}) rotate(${t.f * 60})"><path d="M.5,-.87 L1.02,-.62 L1.14,0 L1.02,.62 L.5,.87 L.72,0 Z" class="bp-gf"/></g>`);
   }
-  const fromH = BP.zone != null && u ? bpBestStrike(u, BP_ZN[BP.zone]) : BP.tgt && u && u.id !== BP.tgt ? (bpU(BP.tgt).side ? (L => L[BP.opt || 0] && {h: L[BP.opt || 0].cmd.h})(bpOpts(u, bpU(BP.tgt))) : bpBestPass(u, bpU(BP.tgt))) : null;
+  const fromH = BP.zone != null && u ? bpBestStrike(u, BP_ZN[BP.zone]) : BP.tgt && u && u.id !== BP.tgt ? (bpU(BP.tgt).side !== bpMe() ? (L => L[BP.opt || 0] && {h: L[BP.opt || 0].cmd.h})(bpOpts(u, bpU(BP.tgt))) : bpBestPass(u, bpU(BP.tgt))) : null;
   if (fromH && fromH.h !== u.h && !BP.to) { const w = bpReach(u, 0).get(fromH.h); if (w && !w.tp) o.push(`<polyline points="${bpPl(bpWay(w).map(n => n.h))}" class="bp-way"/>`); o.push(`<circle cx="${bpF(BP_C[fromH.h].x)}" cy="${bpF(BP_C[fromH.h].y)}" r=".84" class="bp-gh"/>`); }
   if (BP.way && BP.way.P.length > 1 && bpU(BP.way.id)) o.push(`<polyline points="${bpPl(BP.way.P)}" class="bp-way s${bpU(BP.way.id).side}"/>`);
   if (BP.bw && BP.bw.length > 1) o.push(`<polyline points="${bpPl(BP.bw)}" class="bp-bw"/>`);
@@ -37289,45 +37304,45 @@ function bpSvg() {
   return `<svg id="bpSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(BP, BP_W, BP_H)}" preserveAspectRatio="${pcPar()}" xmlns="http://www.w3.org/2000/svg">${bpFloor()}<g class="bp-low">${bpOverSvg()}</g><g class="bp-ref" transform="translate(${bpF(R.x)} ${bpF(R.y)})"><circle r=".8"/><path d="M-.35,-.72 V.72 M0,-.8 V.8 M.35,-.72 V.72"/><rect x="-.62" y="-.26" width="1.24" height=".52" rx=".12"/><text y=".17">REF</text></g>${L.map(bpTokSvg).join("")}${B ? `<g transform="translate(${bpF(B.x)} ${bpF(B.y)})" class="bp-lb"><circle r=".95" class="bp-bgl"/><circle r=".52" class="bp-ball"/><circle r=".52" class="bp-ballr"/></g>` : ""}<g id="bpLbs">${bpLabels(BP.lz = K)}</g><g class="bp-low">${BP.od}</g></svg>`;
 }
 const bpTap = () => matchMedia("(pointer:coarse)").matches ? "Tap" : "Click";
-function bpAdder() { const h = BP.g.cd[0]; return h ? bpBtn("cdn", `🎲 +${BP.cdn} <small>of ${h}</small>`, ` title="Add Coaching Dice to this roll"`, BP.cdn ? "on" : "") : ""; }
+function bpAdder() { const h = BP.g.cd[bpMe()]; return h ? bpBtn("cdn", `🎲 +${BP.cdn} <small>of ${h}</small>`, ` title="Add Coaching Dice to this roll"`, BP.cdn ? "on" : "") : ""; }
 function bpFloatSpec() {
   const g = BP.g, a = BP.ask, u = bpSel();
-  if (g.phase === "over") { const o = g.over; return {dock: 1, h: `<h4>${o.txt ? esc(o.txt) : o.w < 0 ? "A draw" : o.w ? "The AI wins" : "You win!"}</h4><p>Points scored: you ${g.pts[0]}, AI ${g.pts[1]}. Injuries: you ${g.hurt[0]}, AI ${g.hurt[1]}.</p>${bpBtn("newgame", "New match", "", "primary")}${bpBtn("close", "Back to the builder")}`}; }
+  if (g.phase === "over") { const o = g.over; return {dock: 1, h: `<h4>${o.txt ? esc(pcNar(g, o.txt)) : o.w < 0 ? "A draw" : pcWinT(g, o.w)}</h4><p>${esc(pcNar(g, `Points scored: you ${g.pts[0]}, AI ${g.pts[1]}. Injuries: you ${g.hurt[0]}, AI ${g.hurt[1]}.`))}</p>${bpBtn("newgame", "New match", "", "primary")}${bpBtn("close", "Back to the builder")}`}; }
   if (!a) return null;
-  if (a.k === "ask") return {dock: 1, h: `<h4 class="bp-q">${esc(a.q)}${a.cells ? ` <small>${bpTap()} a lit hex</small>` : ""}</h4>${a.opts.map((o, i) => bpBtn("ans", esc(o.t), ` data-i="${i}"`, o.cls || "")).join("")}`};
+  if (a.k === "ask") return {dock: 1, h: `<h4 class="bp-q">${esc(pcPr(g, a.q))}${a.cells ? ` <small>${bpTap()} a lit hex</small>` : ""}</h4>${a.opts.map((o, i) => bpBtn("ans", esc(pcPr(g, o.t)), ` data-i="${i}"`, o.cls || "")).join("")}`};
   if (a.k === "dep") {
-    const n = bpPitch(0).length;
-    return {dock: 1, h: `<h4>Your line-up: ${n} of 6</h4><p>${u && !u.side ? `${bpTap()} a lit hex to place ${esc(bpNm(u))}.` : `${bpTap()} a Player to move it, or one from the list on the left.`}</p>${u && bpOn(u) ? bpBtn("tobench", "To the bench") : ""}${bpBtn("depauto", "Line up for me")}${bpBtn("ready", "✔ Ready", n ? "" : " disabled", "primary")}`};
+    const n = bpPitch(bpMe()).length;
+    return {dock: 1, h: `<h4>Your line-up: ${n} of 6</h4><p>${u && u.side === bpMe() ? `${bpTap()} a lit hex to place ${esc(bpNm(u))}.` : `${bpTap()} a Player to move it, or one from the list on the left.`}</p>${u && bpOn(u) ? bpBtn("tobench", "To the bench") : ""}${bpBtn("depauto", "Line up for me")}${bpBtn("ready", "✔ Ready", n ? "" : " disabled", "primary")}`};
   }
   if (!bpMy()) return null;
   if (BP.mode && BP.mode.k === "pick") return {dock: 1, h: `<h4>${esc(BP.mode.t)}</h4><p>Pick a ringed Player, or from here:</p>${BP.mode.T.slice(0, 8).map(id => bpBtn("pk", esc(bpNm(bpU(id))), ` data-u="${id}"`)).join("")}${bpBtn("mx", "✕ Cancel")}`};
   if (!bpMayAct(u)) {
-    const dr = g.tok > 0 && g.drawn < bpDrawMax(0), any = bpSide(0).some(v => bpKinds(v).length);
-    return {dock: 1, h: `<h4>${any ? `Your Rush: pick a Player` : "No Player can act now"} <small>${g.tok} token${g.tok === 1 ? "" : "s"}</small></h4>${bpBtn("cards", `🂠 Cards (${g.hand[0].length})`)}${dr ? bpBtn("draw", "Draw a card (1 token)") : ""}${bpBtn("endrush", "End Rush ▸", "", any ? "" : "primary")}`};
+    const dr = g.tok > 0 && g.drawn < bpDrawMax(bpMe()), any = bpSide(bpMe()).some(v => bpKinds(v).length);
+    return {dock: 1, h: `<h4>${any ? `Your Rush: pick a Player` : "No Player can act now"} <small>${g.tok} token${g.tok === 1 ? "" : "s"}</small></h4>${bpBtn("cards", `🂠 Cards (${g.hand[bpMe()].length})`)}${dr ? bpBtn("draw", "Draw a card (1 token)") : ""}${bpBtn("endrush", "End Rush ▸", "", any ? "" : "primary")}`};
   }
-  const K = bpKinds(u), at = u.h != null ? {x: BP_C[u.h].x, y: BP_C[u.h].y, r: 1.25} : {x: BP_C[bpEntry(0)].x, y: BP_C[bpEntry(0)].y, r: 1.25};
+  const K = bpKinds(u), at = u.h != null ? {x: BP_C[u.h].x, y: BP_C[u.h].y, r: 1.25} : {x: BP_C[bpEntry(bpMe())].x, y: BP_C[bpEntry(bpMe())].y, r: 1.25};
   if (BP.zone != null) {
     const z = BP_ZN[BP.zone], b = bpBestStrike(u, z);
     if (b) { const p = b.p / (bpGe(b.n, u.s[3], 1) || 1) * bpGe(b.n + BP.cdn, u.s[3], 1); return {x: BP_C[z.k].x, y: BP_C[z.k].y, r: 1.3, h: `<h4>Strike for ${b.pts} <small>${bpPct(p)}</small></h4><p>${bpPlus(Math.max(0, b.n + BP.cdn), "die")} on ${u.s[3]}+${b.h !== u.h ? ", after a Run to the marked hex" : ""}. Your Rush ends after it.</p>${bpAdder()}${bpBtn("strike", "🏆 Strike", b.n + BP.cdn > 0 ? "" : " disabled", "primary")}${bpBtn("tx", "✕")}`}; }
   }
   if (BP.tgt) {
     const t = bpU(BP.tgt), pos = {x: BP_C[t.h].x, y: BP_C[t.h].y, r: 1.4};
-    if (!t.side) { const b = bpBestPass(u, t); if (b) return {...pos, h: `<h4>Pass to ${esc(bpNm(t))} <small>${bpPct(b.p)}</small></h4><p>${bpPlus(Math.max(0, b.n + BP.cdn), "die")} on ${u.s[3]}+, then a Catch on ${t.s[3]}+.</p>${bpAdder()}${bpBtn("pass", "✔ Throw", "", "primary")}${bpBtn("tx", "✕")}`}; }
+    if (t.side === bpMe()) { const b = bpBestPass(u, t); if (b) return {...pos, h: `<h4>Pass to ${esc(bpNm(t))} <small>${bpPct(b.p)}</small></h4><p>${bpPlus(Math.max(0, b.n + BP.cdn), "die")} on ${u.s[3]}+, then a Catch on ${t.s[3]}+.</p>${bpAdder()}${bpBtn("pass", "✔ Throw", "", "primary")}${bpBtn("tx", "✕")}`}; }
     else {
       const L = bpOpts(u, t), q = L[BP.opt || 0];
       if (q) return {...pos, wide: 1, h: `<h4>${esc(bpNm(t))}${L.length === 1 ? ` <small>${bpPct(q.p)}</small>` : ""}</h4>${L.length > 1 ? L.map((x, i) => bpBtn("opt", `${x.lab} <small>${bpPct(x.p)}</small>`, ` data-i="${i}"`, i === (BP.opt || 0) ? "on" : "")).join("") : ""}<p>${bpPct(q.p)} to win, ${bpPct(q.d)} to double${q.hp ? `, ${bpPct(q.hp)} to injure` : ""}.${q.F && q.F.back ? " It can hit back." : ""}${q.run < 0.995 ? ` The run there: ${bpPct(q.run)}.` : ""}${q.foul.length ? ` <b>Foul: ${q.foul.join(", ")}.</b>` : ""}</p>${bpAdder()}${bpBtn("hit", `✔ ${q.lab.replace(/^\S+ /, "")}`, "", "primary")}${bpBtn("tx", "✕")}`};
     }
   }
   if (BP.to) {
-    const t = BP.to, w = t.w, st = K.includes("throw") && !t.sp ? bpZones(0).map(z => bpBestStrike(u, z)).filter(Boolean)[0] : null, turn = t.h === u.h, pk = g.ball.h === t.h, pp = pk && bpHand(u) ? w.p * bpGe(bpPkN(u, t.h, t.sp), u.s[3], 1) : 0;
+    const t = BP.to, w = t.w, st = K.includes("throw") && !t.sp ? bpZones(bpMe()).map(z => bpBestStrike(u, z)).filter(Boolean)[0] : null, turn = t.h === u.h, pk = g.ball.h === t.h, pp = pk && bpHand(u) ? w.p * bpGe(bpPkN(u, t.h, t.sp), u.s[3], 1) : 0;
     return {x: BP_C[t.h].x, y: BP_C[t.h].y, r: 1.3, h: `<h4>${turn ? "Turn on the spot" : t.sp ? "Sprint" : "Run"}${w.p < 0.999 ? ` <small>${bpPct(w.p)}</small>` : ""}</h4>${w.ev || w.da ? `<p>Needs ${[w.ev ? bpPlus(w.ev, "Evade") : "", w.da ? bpPlus(w.da, "Dash").replace("Dashs", "Dashes") : ""].filter(Boolean).join(" and ")}.</p>` : ""}${pk ? `<p>${bpHand(u) ? `Pick up the ball: ${bpPct(pp)} in all.` : "A Guard only kicks the ball away."}</p>` : ""}${t.sp ? "" : bpBtn("rot", "⟲", ` data-d="5" title="Turn left"`) + bpBtn("rot", "⟳", ` data-d="1" title="Turn right"`)}${bpBtn("go", `✔ ${turn ? "Turn" : t.sp ? "Sprint" : "Run"}`, "", st && st.p > 0.4 ? "" : "primary")}${st ? bpBtn("runstrike", `🏆 Strike for ${st.pts} <small>${bpPct(st.p)}</small>`, "", st.p > 0.4 ? "primary" : "") : ""}${bpBtn("tx", "✕")}`};
   }
   const B = [], cs = bpCards(u), tk = bpTokOK(u, K[0]), pc = BP.card != null ? BP.card : null;
   if (K.includes("stand")) { const p = bpA(u, "Backflip") ? 1 : bpGe(bpBase(u, u.h) + bpRB(u, 1) + bpThreat(u, u.h) + (bpA(u, "Won't Stay Down") ? 1 : 0) + BP.cdn, u.s[1], 1); B.push(bpAdder(), bpBtn("stand", `⬆ Stand Up <small>${bpPct(p)}</small>`, "", "primary")); }
   if (K.includes("run") && !g.fr && !u.pr) B.push(bpBtn("sprint", "» Sprint", ` aria-pressed="${!!BP.sp}" title="Twice as far, in straight lines"`, BP.sp ? "on" : ""));
   if (K.includes("form")) ["Guard", "Jack", "Striker"].filter(r => u.form && u.form[r] && r !== u.role && (r === "Jack" || u.role === "Jack")).forEach(r => B.push(bpBtn("form", `🔄 Become a ${r}`, ` data-r="${r}"`)));
-  if (K.includes("run") && u.loc === "p" && !g.fr && !u.pr) { const e = bpReach(u, 0).get(bpEntry(0)); if (e && e.st < u.m) B.push(bpBtn("leave", "⤴ Leave the pitch")); }
-  if (!g.fr && cs.length) B.push(bpBtn("pay", pc != null && cs.includes(pc) ? `🂠 Using ${BP_CARDS[g.hand[0][pc]].n}` : tk ? "🂠 Use a card" : `🂠 ${BP_CARDS[g.hand[0][cs[0]]].n}`, ` title="Pay for this Action with a card instead of a token"`, pc != null || !tk ? "on" : ""));
+  if (K.includes("run") && u.loc === "p" && !g.fr && !u.pr) { const e = bpReach(u, 0).get(bpEntry(bpMe())); if (e && e.st < u.m) B.push(bpBtn("leave", "⤴ Leave the pitch")); }
+  if (!g.fr && cs.length) B.push(bpBtn("pay", pc != null && cs.includes(pc) ? `🂠 Using ${BP_CARDS[g.hand[bpMe()][pc]].n}` : tk ? "🂠 Use a card" : `🂠 ${BP_CARDS[g.hand[bpMe()][cs[0]]].n}`, ` title="Pay for this Action with a card instead of a token"`, pc != null || !tk ? "on" : ""));
   B.push(g.fr ? bpBtn("skip", "Skip ▸") : bpBtn("desel", "✕"));
   const can = [K.includes("run") ? "a green hex to move" : "", K.includes("throw") ? "a Strike Hex or teammate to throw" : "", K.includes("slam") || K.includes("steal") ? "a ringed opponent to hit" : ""].filter(Boolean);
   return {...at, menu: 1, dock: u.h == null ? 1 : 0, h: `<h4>${esc(bpNm(u))}${g.fr ? " <small>free Action</small>" : u.loc === "b" ? " <small>coming on</small>" : ""}</h4><p>${can.length ? `${bpTap()} ${can.join(", ")}.` : ""}${u.tk && !g.fr ? ` ${u.tk} token${u.tk > 1 ? "s" : ""} used.` : ""}</p>${B.join("")}`};
@@ -37371,39 +37386,40 @@ function bpCardHtml(u) {
   const S = (n, v) => `<div>${n}<b>${v}</b></div>`, c = [];
   if (u.loc !== "p") c.push([BP_LOC[u.loc], u.loc !== "b"]); if (u.pr) c.push(["Prone", 1]); if (bpHas(u)) c.push(["Has the ball"]); if (u.cap) c.push(["Captain"]); if (BP.g.jinx === u.id) c.push(["Bad Night", 1]);
   if (u.tk) c.push([bpPlus(u.tk, "token") + " used"]);
-  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${u.side ? "AI" : "Yours"} · ${esc(u.role)}${u.lb !== u.n ? ` · ${esc(u.lb)}` : ""}</small></div></div><div class="sk-stats bp-stats">${S("Mv", u.m)}${["Str", "Agi", "Spd", "Skl", "Arm"].map((n, i) => S(n, u.s[i] + "+")).join("")}</div><div class="sk-conds">${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>${u.a.length ? `<p class="kp-sp"><b>Abilities:</b> ${u.a.map(n => BP_AB.has(n) ? esc(n) : `<s title="Not used in Play AI">${esc(n)}</s>`).join(", ")} ${bpBtn("card", "?", ` data-u="${u.id}" title="What these abilities do"`, "small")}</p>` : ""}`;
+  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${esc(pcOwnT(BP.g, u.side))} · ${esc(u.role)}${u.lb !== u.n ? ` · ${esc(u.lb)}` : ""}</small></div></div><div class="sk-stats bp-stats">${S("Mv", u.m)}${["Str", "Agi", "Spd", "Skl", "Arm"].map((n, i) => S(n, u.s[i] + "+")).join("")}</div><div class="sk-conds">${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>${u.a.length ? `<p class="kp-sp"><b>Abilities:</b> ${u.a.map(n => BP_AB.has(n) ? esc(n) : `<s title="Not used in Play AI">${esc(n)}</s>`).join(", ")} ${bpBtn("card", "?", ` data-u="${u.id}" title="What these abilities do"`, "small")}</p>` : ""}`;
 }
 function bpRosterHtml() {
   const g = BP.g, O = {p: 0, b: 1, 1: 2, 2: 3, 3: 4, x: 5};
-  return [0, 1].map(s => { const L = bpSide(s).sort((a, b) => O[a.loc] - O[b.loc]); return `<div class="sk-lh">${s ? "AI team" : "Your team"} <small>${bpPitch(s).length} on the pitch</small></div><div class="sk-lact">${L.map(u => `<button class="sk-lu${BP.sel === u.id ? " on" : ""}${u.loc === "p" || (u.loc === "b" && !s && bpMayAct(u)) ? "" : " fp-dn"}${u.loc === "x" ? " bp-dd" : ""}" data-bp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${esc(u.role)}${u.loc === "p" ? `${u.pr ? " · prone" : ""}${bpHas(u) ? " · ball" : ""}${u.tk ? ` · ${bpPlus(u.tk, "token")} used` : ""}` : ` · ${BP_LOC[u.loc]}`}</small></span></button>`).join("")}</div>`; }).join("");
+  return [0, 1].map(s => { const L = bpSide(s).sort((a, b) => O[a.loc] - O[b.loc]); return `<div class="sk-lh">${esc(pcNar(BP.g, s ? "AI team" : "Your team"))} <small>${bpPitch(s).length} on the pitch</small></div><div class="sk-lact">${L.map(u => `<button class="sk-lu${BP.sel === u.id ? " on" : ""}${u.loc === "p" || (u.loc === "b" && !s && bpMayAct(u)) ? "" : " fp-dn"}${u.loc === "x" ? " bp-dd" : ""}" data-bp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${esc(u.role)}${u.loc === "p" ? `${u.pr ? " · prone" : ""}${bpHas(u) ? " · ball" : ""}${u.tk ? ` · ${bpPlus(u.tk, "token")} used` : ""}` : ` · ${BP_LOC[u.loc]}`}</small></span></button>`).join("")}</div>`; }).join("");
 }
 function bpHandHtml() {
-  const g = BP.g, H = g.hand[0], C = {};
+  const g = BP.g, H = g.hand[bpMe()], C = {};
   H.forEach((c, i) => { (C[c] = C[c] || []).push(i); });
   const ok = bpMy() && !g.fr;
+  if (pcP(g) && H.length && g.phase !== "over" && !BP.hv) return `<p class="sk-muted">Hidden now. Your cards show when you can use them.</p>`;
   return H.length ? `<ul class="bp-hand">${Object.entries(C).map(([c, L]) => { const q = BP_CARDS[c]; return `<li class="${q.sp ? "sp" : "ac"}"><b>${esc(q.n)}${L.length > 1 ? ` ×${L.length}` : ""}</b><span>${esc(q.t)}</span>${q.sp && ok ? bpBtn("play", "Play", ` data-i="${L[0]}"`, "small") : ""}</li>`; }).join("")}</ul>` : `<p class="sk-muted">No cards in hand.</p>`;
 }
 function bpLeftHtml() {
   const g = BP.g, u = BP.tgt && bpU(BP.tgt) || bpSel();
-  return `<aside class="sk-left"><section class="sk-lb sk-lb1"><div class="sk-lh">Selected Player</div>${u ? bpCardHtml(u) : `<p class="sk-muted">${bpTap()} a Player to see its card.</p>`}</section><section class="sk-lb sk-lb2">${bpRosterHtml()}<div class="sk-lh">Your cards <small>${g.hand[0].length}</small></div>${bpHandHtml()}</section><section class="sk-lb sk-lb3"><div class="sk-lh">Match log</div><ol class="sk-llog">${g.log.slice(-160).reverse().map(l => `<li class="ls${l.s}">${l.r ? `<small>R${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol></section></aside>`;
+  return `<aside class="sk-left"><section class="sk-lb sk-lb1"><div class="sk-lh">Selected Player</div>${u ? bpCardHtml(u) : `<p class="sk-muted">${bpTap()} a Player to see its card.</p>`}</section><section class="sk-lb sk-lb2">${bpRosterHtml()}<div class="sk-lh">Your cards <small>${g.hand[bpMe()].length}</small></div>${bpHandHtml()}</section><section class="sk-lb sk-lb3"><div class="sk-lh">Match log</div><ol class="sk-llog">${g.log.slice(-160).reverse().map(l => `<li class="ls${l.s}">${l.r ? `<small>R${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol></section></aside>`;
 }
 function bpBox(title, body, cls) { return `<div class="sk-legmod"><div class="sk-legbox ${cls || ""}" role="dialog" aria-label="${esc(title)}"><div class="sk-leghd"><h4>${esc(title)}</h4>${bpBtn("legx", "✕")}</div><div class="sk-legbody">${body}</div></div></div>`; }
 function bpMenuHtml() {
   const g = BP.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-bp="${k}">${t}</button>`;
   const sw = (c, t, x) => `<li><span class="bp-sw" style="background:${c}">${x || ""}</span><span>${t}</span></li>`;
-  if (BP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Concede this match? The AI wins.</p>${mi("surryes", "🏳 Yes, concede", "exit")}${mi("menuback", "Cancel")}</div>`;
+  if (BP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Concede this match? ${esc(pcPr(BP.g, "The AI wins."))}</p>${mi("surryes", "🏳 Yes, concede", "exit")}${mi("menuback", "Cancel")}</div>`;
   if (BP.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd"><ul>${BP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
-  if (BP.menu === "legend") return bpBox("Legend", `<h5>The pitch</h5><ul class="bp-leg">${sw("#e0a63a", "A 1-point Strike Hex. Throw at it from another hex of its zone.", "1")}${sw("#e2564f", "The 3-point Strike Hex.", "3")}${sw("#a9792a", "The bonus hex of a zone, one point more.", "2")}${sw("#2c7a4a", "Entry Hex. Substitutes come on here.", "IN")}${sw("#6a4d9c", "The Ref. Blocks the way, and spots Fouls best within 7 hexes.", "R")}</ul><p>The blue end is yours. You score in the red end.</p><h5>Players</h5><ul class="bp-leg">${sw("#24476f", "The bright edge shows the three hexes a Player faces and threatens. Red is the AI.", "▸")}${sw("#7a1b12", "Prone. It must Stand Up first.", "⬇")}${sw("#d9b13c", "A gold ring: this Player can act now.")}${sw("#ff9a2e", "The ball.")}</ul><h5>Moving</h5><ul class="bp-leg">${sw("#3f9b57", "Green: no test needed.")}${sw("#c9962e", "Amber: needs an Evade. The number is the chance in percent.")}${sw("#c2562c", "Orange: farther than its Move, needs a Dash.")}</ul>`);
+  if (BP.menu === "legend") return bpBox("Legend", `<h5>The pitch</h5><ul class="bp-leg">${sw("#e0a63a", "A 1-point Strike Hex. Throw at it from another hex of its zone.", "1")}${sw("#e2564f", "The 3-point Strike Hex.", "3")}${sw("#a9792a", "The bonus hex of a zone, one point more.", "2")}${sw("#2c7a4a", "Entry Hex. Substitutes come on here.", "IN")}${sw("#6a4d9c", "The Ref. Blocks the way, and spots Fouls best within 7 hexes.", "R")}</ul><p>${esc(pcNar(BP.g, "The blue end is yours. You score in the red end."))}</p><h5>Players</h5><ul class="bp-leg">${sw("#24476f", "The bright edge shows the three hexes a Player faces and threatens. Red is the AI.".replace("the AI", pcPN(BP.g, 1).replace("The AI", "the AI")), "▸")}${sw("#7a1b12", "Prone. It must Stand Up first.", "⬇")}${sw("#d9b13c", "A gold ring: this Player can act now.")}${sw("#ff9a2e", "The ball.")}</ul><h5>Moving</h5><ul class="bp-leg">${sw("#3f9b57", "Green: no test needed.")}${sw("#c9962e", "Amber: needs an Evade. The number is the chance in percent.")}${sw("#c2562c", "Orange: farther than its Move, needs a Dash.")}</ul>`);
   if (BP.menu === "cards") return bpBox("Your cards", `<p class="sk-muted">Action cards give a Player one more Action: pick the Player, then "Use a card". Any card can be thrown away to re-roll a die.</p>${bpHandHtml()}`, "bp-cbox");
   if (BP.menu === "card") { const u = bpU(BP.cardU); return bpBox(u.n, `${u.a.map(n => `<h5>${esc(n)}${BP_AB.has(n) ? "" : " (not used in Play AI)"}</h5><p>${esc(DB.ab[n] || "")}</p>`).join("")}`); }
-  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="bpDice" ${BP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label><label class="sk-mck"><input type="checkbox" id="bpRestr" ${g && g.restr[0] ? "checked" : ""}><span>My Players Restrain<small>A Foul: they hold on to opponents who Evade</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 DreadBall rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.rush ? mi("msurr", "🏳 Concede") : ""}${mi("newgame", "↺ New match")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
+  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}${pcSkipRow(BP.g)}<label class="sk-mck"><input type="checkbox" id="bpDice" ${BP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label><label class="sk-mck"><input type="checkbox" id="bpRestr" ${g && g.restr[bpMe()] ? "checked" : ""}><span>My Players Restrain<small>A Foul: they hold on to opponents who Evade</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 DreadBall rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.rush ? mi("msurr", "🏳 Concede") : ""}${mi("newgame", "↺ New match")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
 const bpLists = () => dbLists.filter(l => l.units && l.units.length && l.units.every(m => dbKnown(m.u)));
 const bpPre = id => bpMemoP[id] || (bpMemoP[id] = {id: "pre-" + id, name: dbTeam(id).n, team: id, limit: DB_LIMIT, ...dbRecommended(id)});
 const bpMemoP = {};
 const bpGet = id => { id = String(id || ""); return id.startsWith("pre-") && DB_T.some(t => t.id === id.slice(4)) ? bpPre(id.slice(4)) : bpLists().find(l => l.id === id) || null; };
 function bpSetupHtml() {
-  const S = BP.setup, sv = BP.saved, mine = bpLists();
+  const S = BP.setup, P = pcSetG(S), sv = BP.saved, mine = bpLists();
   if (!bpGet(S.p)) { const c = store(true, DB_CUR); S.p = bpGet(c) ? c : mine.length ? mine[0].id : "pre-trontek"; }
   if (!bpGet(S.o)) S.o = "pre-" + (bpGet(S.p).team === "smackers" ? "trontek" : "smackers");
   const opt = id => (mine.length ? `<optgroup label="Your teams">${mine.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${dbPts(l)} mc</option>`).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${DB_T.map(t => `<option value="pre-${t.id}" ${"pre-" + t.id === id ? "selected" : ""}>${esc(t.n)} (${esc(t.r)})</option>`).join("")}</optgroup>`;
@@ -37411,14 +37427,15 @@ function bpSetupHtml() {
   const un = [...new Set(bpUnused(pl).concat(bpUnused(ol)))], staff = [pl, ol].some(l => l.x && (l.x.asst || l.x.cheer)), giant = [pl, ol].some(l => l.units.some(m => dbPlayer(l, m).giant)), bad = [pl, ol].filter(l => dbIssues(l).length);
   const notes = `${un.length ? `<p class="sk-warnline">Not used in Play AI: ${esc(un.join(", "))}.</p>` : ""}${staff ? `<p class="sk-warnline">Coaching Assistants and Cheerleaders do nothing here.</p>` : ""}${giant ? `<p class="sk-warnline">Giants take up one hex here, not more.</p>` : ""}<p class="sk-muted">The card deck is made for this app, because the free rulebook does not list the real one. The pitch is drawn for this app too. Both coaches always call a Foul they could call. Captains' own card decks and Punts are left out.</p>`;
   const p = l => (l.units || []).length;
-  return `<div class="sk-setup">${pcHero(verName("db"), "Play against the AI", "Fourteen Rushes, one steel ball. Lead by seven points and the match is over at once.")}
+  return `<div class="sk-setup">${pcHero(verName("db"), pcTitle(S), "Fourteen Rushes, one steel ball. Lead by seven points and the match is over at once.")}
     ${sv ? `<div class="sk-resume"><b>Match in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${bpBtn("resume", "Resume", "", "primary")} ${bpBtn("discard", "Discard")}</div>` : ""}
-    ${pcVs(pcArmy(0, "Your team", `<select id="bpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, "AI team", `<select id="bpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
-    <div class="sk-pick"><label>You are<select id="bpHome">${[["h", "The Home team (first Rush)"], ["v", "The Visiting team"], ["r", "Toss a coin"]].map(([k, t]) => `<option value="${k}" ${(S.home || "h") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
-      <label>AI skill<select id="bpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label></div>
+    ${pcMode(S, bpRender, "Cards in hand stay hidden: the screen covers the table when the device changes hands.")}
+    ${pcVs(pcArmy(0, pcNar(P, "Your team"), `<select id="bpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI team"), `<select id="bpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
+    <div class="sk-pick"><label>${esc(pcNar(P, "You are"))}<select id="bpHome">${[["h", "The Home team (first Rush)"], ["v", "The Visiting team"], ["r", "Toss a coin"]].map(([k, t]) => `<option value="${k}" ${(S.home || "h") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+      ${P.pnp ? "" : `<label>AI skill<select id="bpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`}</div>
     ${bad.length ? `<p class="sk-warnline">${esc(bad.map(l => `${l.name}: ${String(dbIssues(l)[0].t || dbIssues(l)[0])}`).join(" "))} You can still play it.</p>` : ""}${Math.abs(dbPts(pl) - dbPts(ol)) > 100 ? `<p class="sk-warnline">These teams are not the same size (${dbPts(pl)} and ${dbPts(ol)} mc).</p>` : ""}
     <div class="pc-go">${bpBtn("start", "Start the match", p(pl) && p(ol) ? "" : " disabled", "primary sk-big")}${bpBtn("mload", "📂 Load a saved match")}${bpBtn("close", "Back to the builder")}</div>
-    ${pcSec("dbnote", "Notes on these teams", notes)}${pcSec("dbsim", "Win-rate simulator", bpSimSetup(), !!BP.sim)}${pcSec("dbupd", "Updates", `<ul class="sk-end">${BP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
+    ${pcSec("dbnote", "Notes on these teams", notes)}${P.pnp ? "" : pcSec("dbsim", "Win-rate simulator", bpSimSetup(), !!BP.sim)}${pcSec("dbupd", "Updates", `<ul class="sk-end">${BP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
 }
 function bpNotesHtml() {
   const L = BP.notes.filter(n => Date.now() - n.at < 4300).slice(bpShort() ? -2 : -4);
@@ -37429,10 +37446,11 @@ function bpTrack() { const s = BP.g.score; return `<span class="bp-trk" role="im
 function bpRender() {
   const el = document.getElementById("bp");
   if (!el || !el.classList.contains("open") || BP.nosave || BP.fast) return;
+  pcPnpOn(BP.g, el); PNP.save = bpSave;
   const g = BP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = BP.sel + "|" + BP.tgt;
-  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${bpBtn("close", "⏏ Exit to builder")}</div></div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${bpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚾ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b>${bpTrack()}<span class="sk-tsp"></span>${pcMeasBtn(BP)}<button class="tbtn${BP.menu ? " on" : ""}" data-bp="menu" aria-haspopup="menu" aria-expanded="${BP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Full time" : g.rush ? `${g.sd ? "Sudden Death " : "Rush "}${g.rush}${g.sd ? "" : " of 14"}` : "Setting up"}</span>${g.phase === "play" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI" : "You"}</span><span class="bp-tok s${g.side}" title="Action Tokens left" role="img" aria-label="${g.tok} Action Tokens left">${"●".repeat(Math.max(0, g.tok))}${"○".repeat(Math.max(0, 5 - g.tok))}</span>` : ""}<span class="sk-tsp"></span><span class="bp-res">🎲 <b class="s0">${g.cd[0]}</b>:<b class="s1">${g.cd[1]}</b> 🂠 <b class="s0">${g.hand[0].length}</b>:<b class="s1">${g.hand[1].length}</b></span><button class="tbtn sk-vreset" data-bp="vreset" ${BP.view ? "" : "hidden"} title="Show the whole pitch">⟲ Whole pitch</button></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Full time" : g.rush ? `${g.sd ? "Sudden Death " : "Rush "}${g.rush}${g.sd ? "" : " of 14"}` : "Setting up"}</span>${g.phase === "play" ? `<span class="sk-bturn s${g.side}">${esc(pcNar(g, g.side ? "AI" : "You"))}</span><span class="bp-tok s${g.side}" title="Action Tokens left" role="img" aria-label="${g.tok} Action Tokens left">${"●".repeat(Math.max(0, g.tok))}${"○".repeat(Math.max(0, 5 - g.tok))}</span>` : ""}<span class="sk-tsp"></span><span class="bp-res">🎲 <b class="s0">${g.cd[0]}</b>:<b class="s1">${g.cd[1]}</b> 🂠 <b class="s0">${g.hand[0].length}</b>:<b class="s1">${g.hand[1].length}</b></span><button class="tbtn sk-vreset" data-bp="vreset" ${BP.view ? "" : "hidden"} title="Show the whole pitch">⟲ Whole pitch</button></div>` : "";
   el.innerHTML = `<input type="file" id="bpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${bpLeftHtml()}<div class="sk-board">${bpSvg()}${bpNotesHtml()}</div></div>${bot}${BP.menu ? bpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${bpSetupHtml()}</div></div>`) + rot;
   bpLeftFit();
   [".sk-lb1", ".sk-lb2", ".sk-panel"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i] && (i || BP.lsig === sig)) e.scrollTop = keep[i]; });
@@ -37477,7 +37495,7 @@ function bpPt(ev) {
   const q = p.matrixTransform(m.inverse());
   return bpHexAt(q.x, q.y);
 }
-function bpDragPick(ev) { const h = bpPt(ev), u = h >= 0 && bpIn(h); if (!u || u.side || BP.mode) return null; return BP.ask && BP.ask.k === "dep" ? u : bpMayAct(u) && bpKinds(u).includes("run") ? u : null; }
+function bpDragPick(ev) { const h = bpPt(ev), u = h >= 0 && bpIn(h); if (!u || u.side !== bpMe() || BP.mode) return null; return BP.ask && BP.ask.k === "dep" ? u : bpMayAct(u) && bpKinds(u).includes("run") ? u : null; }
 function bpDragMove(svg, ev) {
   const D = BP.drag;
   if (!D.moved && Math.hypot(ev.clientX - D.x, ev.clientY - D.y) < 8) return;
@@ -37513,18 +37531,18 @@ function bpTapHex(h) {
   if (a && a.k === "ask") { if (a.cells && a.cells.includes(h)) bpAnswer(h); else if (v) { BP.sel = v.id; bpRender(); } return; }
   if (a && a.k === "dep") {
     if (v && !(u && v === u)) { BP.sel = v.id; bpRender(); return; }
-    if (!u || u.side) return;
+    if (!u || u.side !== bpMe()) return;
     if (!bpDepOK(u, h)) { if (h !== u.h) toast("Your Players start in your own half, off the centreline."); return; }
-    if (!bpOn(u) && bpPitch(0).length >= 6) { toast("Six Players are on the pitch. Send one to the bench first."); return; }
-    bpPut(u, h); u.f = bpSgn(0) > 0 ? 3 : 0; bpDirty(); bpRender(); return;
+    if (!bpOn(u) && bpPitch(bpMe()).length >= 6) { toast("Six Players are on the pitch. Send one to the bench first."); return; }
+    bpPut(u, h); u.f = bpSgn(u.side) > 0 ? 3 : 0; bpDirty(); bpRender(); return;
   }
   if (!bpMy()) { if (v) { BP.sel = v.id; bpRender(); } return; }
   if (BP.mode && BP.mode.k === "pick") { if (v && BP.mode.T.includes(v.id)) bpAnswer({...BP.mode.cmd, t: v.id}); return; }
   if (u && bpMayAct(u)) {
     const K = bpKinds(u);
-    if (v && v.side) { if (BP.to) BP.to = null; if (bpOpts(u, v).length) clr({tgt: v.id}); else { toast(`${bpNm(u)} cannot reach ${bpNm(v)} from here.`); clr(); } return; }
+    if (v && v.side !== bpMe()) { if (BP.to) BP.to = null; if (bpOpts(u, v).length) clr({tgt: v.id}); else { toast(`${bpNm(u)} cannot reach ${bpNm(v)} from here.`); clr(); } return; }
     const z = BP_C[h].t[0] === "k" && BP_ZN[BP_C[h].z - 1];
-    if (z && K.includes("throw") && bpZones(0).includes(z) && (bpBestStrike(u, z) || (BP.to = null, bpBestStrike(u, z)))) { const t = BP.to; clr({zone: z.i, to: t}); return; }
+    if (z && K.includes("throw") && bpZones(bpMe()).includes(z) && (bpBestStrike(u, z) || (BP.to = null, bpBestStrike(u, z)))) { const t = BP.to; clr({zone: z.i, to: t}); return; }
     if (v && v !== u && K.includes("throw") && (bpBestPass(u, v) || (BP.to = null, bpBestPass(u, v)))) { const t = BP.to; clr({tgt: v.id, to: t}); return; }
     if (!v || v === u) {
       if (BP.to && BP.to.h === h && v !== u) { clr(); return; }
@@ -37537,7 +37555,7 @@ function bpTapHex(h) {
     if (g.fr) return;
   }
   if (v) { bpSelect(v.id); return; }
-  if (h === bpEntry(0)) { const b = bpSide(0).find(q => q.loc === "b" && bpKinds(q).length); if (b) { bpSelect(b.id); return; } }
+  if (h === bpEntry(bpMe())) { const b = bpSide(bpMe()).find(q => q.loc === "b" && bpKinds(q).length); if (b) { bpSelect(b.id); return; } }
   BP.sel = null; bpZoomOff(); clr({sp: 0, card: null});
 }
 function bpSelect(id) { Object.assign(BP, {sel: id, to: null, tgt: null, zone: null, opt: null, cdn: 0, sp: 0, card: null, more: 0, mode: null}); bpRender(); }
@@ -37607,6 +37625,7 @@ function bpSimHtml() {
   return `${head}<div class="bp-simres"><span><b class="s0">${esc(m.names[0])}</b> won ${m.r[0]} (${pc(m.r[0])}%)</span><span><b class="s1">${esc(m.names[1])}</b> won ${m.r[1]} (${pc(m.r[1])}%)</span><span>Draws ${m.r[2]}</span></div><p class="sk-muted">Points per match ${av(m.pts[0])} and ${av(m.pts[1])}. Players injured per match ${av(m.hurt[0])} and ${av(m.hurt[1])}. Landslides: ${m.land}.</p>`;
 }
 function bpLeave() {
+  pcPnpOn(null);
   bpSimStop();
   clearTimeout(BP.timer);
   BP.gen = null; BP.ask = null; BP.menu = null;
@@ -37634,7 +37653,7 @@ function bpStart() {
   const S = BP.setup, pl = bpGet(S.p), ol = bpGet(S.o);
   if (!pl || !ol) return;
   BP.saved = null; BP.az = 0;
-  bpNew(pl, ol, {dif: S.dif, home: S.home});
+  bpNew(pl, ol, {pnp: pcPnpNew(S), dif: S.dif, home: S.home});
   bpGo();
 }
 function bpExport() {
@@ -37662,7 +37681,7 @@ function bpChange(ev) {
   if (BP.sim) { bpSimStop(); return; }
   if (t.id === "bpFile") { if (t.files && t.files[0]) bpImport(t.files[0]); t.value = ""; return; }
   if (t.id === "bpDice") { BP.show = t.checked; try { localStorage.setItem(BP_LS + ":dice", t.checked ? "1" : "0"); } catch (e) {} return; }
-  if (t.id === "bpRestr") { if (BP.g) { BP.g.restr[0] = t.checked ? 1 : 0; bpDirty(); } return; }
+  if (t.id === "bpRestr") { if (BP.g) { BP.g.restr[bpMe()] = t.checked ? 1 : 0; bpDirty(); } return; }
   if (m[t.id]) { BP.setup[m[t.id]] = t.value; if (t.id !== "bpSimN") { BP.simRes = null; bpRender(); } }
 }
 function bpClick(ev) {
@@ -37673,13 +37692,13 @@ function bpClick(ev) {
     close: bpLeave, start: () => { if (!BP.sim) bpStart(); }, resume: () => { if (!BP.sim) bpResume(); }, simrun: bpSimRun, simstop: bpSimStop,
     discard: () => { BP.saved = null; try { localStorage.removeItem(BP_LS); } catch (e) {} bpRender(); },
     menu: () => set(BP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), legx: set(null), msurr: set("surr"), cards: set("cards"), card: () => { BP.cardU = t.dataset.u; set("card")(); },
-    surryes: () => { BP.menu = null; if (g && g.phase !== "over") { clearTimeout(BP.timer); BP.gen = null; BP.ask = null; bpFinish(1, "You concede. The AI wins."); bpSave(); } bpRender(); },
+    surryes: () => { BP.menu = null; if (g && g.phase !== "over") { clearTimeout(BP.timer); BP.gen = null; BP.ask = null; bpFinish(1 - bpMe(), pcQuitT(g) || "You concede. The AI wins."); bpSave(); } bpRender(); },
     fs: () => { BP.menu = null; pcFull(!document.fullscreenElement); setTimeout(bpRender, 300); },
     msave: () => { BP.menu = null; bpExport(); bpRender(); }, mload: () => { const f = document.getElementById("bpFile"); if (f) f.click(); },
     mrules: () => { BP.menu = null; bpRender(); openRules(); },
     newgame: () => { clearTimeout(BP.timer); Object.assign(BP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null, bw: null, fx: null, to: null, tgt: null, zone: null}); try { localStorage.removeItem(BP_LS); } catch (e) {} bpRender(); },
     vreset: () => { BP.view = null; BP.az = 0; bpApplyView(); },
-    sel: () => { if (g.fr && bpMy()) return; const u = bpU(t.dataset.u); if (BP.ask && BP.ask.k === "turn" && BP.sel && BP.tgt == null && u.h != null && u.id !== BP.sel && u.side && bpMayAct(bpSel())) { bpTapHex(u.h); return; } bpSelect(u.id); }
+    sel: () => { if (g.fr && bpMy()) return; const u = bpU(t.dataset.u); if (BP.ask && BP.ask.k === "turn" && BP.sel && BP.tgt == null && u.h != null && u.id !== BP.sel && u.side !== bpMe() && bpMayAct(bpSel())) { bpTapHex(u.h); return; } bpSelect(u.id); }
   };
   if (A[k]) { A[k](); return; }
   bpActK(k, t.dataset);
@@ -37690,17 +37709,17 @@ function bpActK(k, d) {
   if (k === "more" && a.k !== "turn") { BP.more = 1; bpRender(); return; }
   if (a.k === "ask") { if (k === "ans" && a.opts[+d.i]) bpAnswer(a.opts[+d.i].v); return; }
   if (a.k === "dep") {
-    if (k === "tobench" && u && !u.side && bpOn(u)) { bpOff(u, "b"); bpRender(); }
-    if (k === "depauto") { bpPitch(0).forEach(v => bpOff(v, "b")); bpLine(0); BP.sel = null; bpRender(); }
-    if (k === "ready" && bpPitch(0).length) { BP.sel = null; bpAnswer(1); }
+    if (k === "tobench" && u && u.side === bpMe() && bpOn(u)) { bpOff(u, "b"); bpRender(); }
+    if (k === "depauto") { bpPitch(bpMe()).forEach(v => bpOff(v, "b")); bpLine(bpMe()); BP.sel = null; bpRender(); }
+    if (k === "ready" && bpPitch(bpMe()).length) { BP.sel = null; bpAnswer(1); }
     return;
   }
   if (!bpMy()) return;
   if (k === "play" && !g.fr) {
-    const i = +d.i, c = g.hand[0][i], C = BP_CARDS[c];
+    const i = +d.i, c = g.hand[bpMe()][i], C = BP_CARDS[c];
     if (!C || !C.sp) return;
     BP.menu = null;
-    const T = c === "heal" ? bpSide(0).filter(v => "123".includes(v.loc)) : c === "jinx" ? bpPitch(1) : null;
+    const T = c === "heal" ? bpSide(bpMe()).filter(v => "123".includes(v.loc)) : c === "jinx" ? bpPitch(1 - bpMe()) : null;
     if (T && !T.length) { toast(c === "heal" ? "Nobody is in your Sin Bin." : "No opponent is on the pitch."); bpRender(); return; }
     if (T) { clr({sel: null, mode: {k: "pick", t: `${C.n}: ${C.t}`, T: T.map(v => v.id), cmd: {k: "play", i}}}); return; }
     bpAnswer({k: "play", i}); return;
@@ -37715,18 +37734,18 @@ function bpActK(k, d) {
   const go = c => bpAnswer({...c, id: u.id, card: bpPay(u, c.k), cd: BP.cdn || (c.k === "run" ? null : 0)});
   if (k === "more") { BP.more = 1; bpRender(); return; }
   if (k === "sprint") { BP.sp = BP.sp ? 0 : 1; clr(); return; }
-  if (k === "cdn") { BP.cdn = BP.cdn >= Math.min(4, g.cd[0]) ? 0 : BP.cdn + 1; bpRender(); return; }
+  if (k === "cdn") { BP.cdn = BP.cdn >= Math.min(4, g.cd[bpMe()]) ? 0 : BP.cdn + 1; bpRender(); return; }
   if (k === "opt") { BP.opt = +d.i; bpRender(); return; }
   if (k === "pay") { const L = [null].concat(bpCards(u)); if (!bpTokOK(u, bpKinds(u)[0])) L.shift(); BP.card = L[(L.indexOf(BP.card) + 1) % L.length]; if (BP.card === undefined) BP.card = null; bpRender(); return; }
   if (k === "rot" && BP.to) { BP.to.f = (BP.to.f + +d.d) % 6; bpRender(); return; }
   if (k === "go" && BP.to) { go({k: "run", h: BP.to.h, f: BP.to.sp ? null : BP.to.f, sp: BP.to.sp}); return; }
-  if (k === "runstrike" && BP.to) { const b = bpZones(0).map(z => [z, bpBestStrike(u, z)]).find(x => x[1]); if (b) go({k: "throw", h: b[1].h, zone: b[0].i}); return; }
+  if (k === "runstrike" && BP.to) { const b = bpZones(bpMe()).map(z => [z, bpBestStrike(u, z)]).find(x => x[1]); if (b) go({k: "throw", h: b[1].h, zone: b[0].i}); return; }
   if (k === "strike" && BP.zone != null) { const b = bpBestStrike(u, BP_ZN[BP.zone]); if (b) go({k: "throw", h: b.h, zone: BP.zone}); return; }
   if (k === "pass" && BP.tgt) { const b = bpBestPass(u, bpU(BP.tgt)); if (b) go({k: "throw", h: b.h, t: BP.tgt}); return; }
   if (k === "hit" && BP.tgt) { const q = bpOpts(u, bpU(BP.tgt))[BP.opt || 0]; if (q) go(q.cmd); return; }
   if (k === "stand") { go({k: "stand"}); return; }
   if (k === "form") { go({k: "form", to: d.r}); return; }
-  if (k === "leave") { go({k: "run", h: bpEntry(0), f: u.f, sp: 0, off: 1}); return; }
+  if (k === "leave") { go({k: "run", h: bpEntry(bpMe()), f: u.f, sp: 0, off: 1}); return; }
 }
 
 
@@ -39356,12 +39375,13 @@ const SSP_GEAR = {
 const sspU = id => SSP.g ? SSP.g.units.find(u => u.id === id) : null;
 const sspOn = u => !!u && !u.dead && u.x != null;
 const sspLive = u => sspOn(u) && !u.off;
-const sspAI = s => s === 1 - SSP.g.me || !!SSP.auto;
+const sspAI = s => s === 1 - SSP.g.me && !pcP(SSP.g) || !!SSP.auto;
+const sspMe = () => pcP(SSP.g) ? SSP.g.pnp.seat < 0 ? 0 : SSP.g.pnp.seat ? 1 - SSP.g.me : SSP.g.me : SSP.g.me;
 const sspMercs = () => SSP.g.units.filter(u => u.k === "merc" && !u.dead && !u.off);
 const sspEns = () => SSP.g.units.filter(u => u.side === 1 && !u.dead && !u.off);
 const sspNm = u => u.lb;
 const sspCap = s => s[0].toUpperCase() + s.slice(1);
-const sspYou = s => s === SSP.g.me ? "You" : s ? "The Nexus" : "The Mercenaries";
+const sspYou = s => pcP(SSP.g) ? `${pcPN(SSP.g, s === SSP.g.me ? 0 : 1)} (${s ? "the Nexus" : "the Mercenaries"})` : s === SSP.g.me ? "You" : s ? "The Nexus" : "The Mercenaries";
 const sspGearN = id => SSP_GEAR[id] ? SSP_GEAR[id][0] : (ssGear(id) || {n: id}).n;
 const sspGearT = id => SSP_GEAR[id] ? SSP_GEAR[id][1] : (ssGear(id) || {t: ""}).t;
 const sspHas = (u, id) => (u.gear || []).includes(id);
@@ -39972,7 +39992,7 @@ function sspLab(u) { const g = SSP.g; if (u.k !== "min" && u.k !== "dep") return
 const SSP_PALT = {dulinsky: "yellow", wrath: "red", devil: "black", curby: "blue", ogan: "green", alyse: "white"};
 function sspNew(crew, o) {
   const M = SSP_MAPS[o.mis], seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0], dif = SK_DIF[o.dif] || SK_DIF.n;
-  const g = SSP.g = {v: 1, rs: seed >>> 0, seed, mis: o.mis, me: +o.me || 0, dif: o.dif || "n", err: +o.me ? [dif[1], 0.2] : [0.2, dif[1]], smart: o.dif !== "e" || +o.me === 1 ? 1 : 0, act0: M.act + (+o.me ? 1 : ((M.more || [0, 1, 2])[["e", "n", "h"].indexOf(o.dif)] || 0)), B: sspBoard(o.mis), rev: {}, units: [], re: [], cas: [], dark: [], deck: [], disc: [], hand: [], rem: [], loot: [], log: [], round: 0, phase: "start", tn: 0, act: null, over: null, xp: {}, lost: 0, off: 0, cn: {}, n: 0, plan: M.plan ? 0 : 1, names: [crew.name, "The Nexus"], used: {}, left: 0, kills: 0};
+  const g = SSP.g = {v: 1, rs: seed >>> 0, seed, mis: o.mis, me: +o.me || 0, pnp: o.pnp || null, dif: o.dif || "n", err: +o.me ? [dif[1], 0.2] : [0.2, dif[1]], smart: o.dif !== "e" || +o.me === 1 || o.pnp ? 1 : 0, act0: M.act + (+o.me || o.pnp ? 1 : ((M.more || [0, 1, 2])[["e", "n", "h"].indexOf(o.dif)] || 0)), B: sspBoard(o.mis), rev: {}, units: [], re: [], cas: [], dark: [], deck: [], disc: [], hand: [], rem: [], loot: [], log: [], round: 0, phase: "start", tn: 0, act: null, over: null, xp: {}, lost: 0, off: 0, cn: {}, n: 0, plan: M.plan ? 0 : 1, names: [crew.name, "The Nexus"], used: {}, left: 0, kills: 0};
   sspDirty();
   crew.units.forEach((m, i) => { const u = sspMake(m.u, 0, "m" + i); u.gear = (m.g || []).slice(); u.sk = (m.k || []).slice(); if (u.sk.includes("+1 Shoot")) u.s.sh++; g.units.push(u); g.xp[u.id] = 0; });
   g.B.en.forEach((e, i) => { const uid = e[0] === "BOSS" ? o.boss || "graves" : e[0], u = sspMake(uid, 1, "e" + i); Object.assign(u, {x: e[1], y: e[2], f: e[3]}); if (!u.big && e[0] === "BOSS") u.x++; sspLab(u); g.units.push(u); });
@@ -40017,7 +40037,7 @@ function* sspDice(title, sub) { yield {k: "dice", title, sub}; }
 const sspPace = ms => ({k: "wait", ms});
 
 const sspTurns = () => { const g = SSP.g, T = SSP_MAPS[g.mis].turn; return Math.max(Math.min(2, T), T - g.lost); };
-function sspWin(w, why) { const g = SSP.g; if (g.over) return; g.over = {w, why}; g.phase = "over"; g.act = null; sspLog(`${sspYou(w)} win${w === g.me || !w ? "" : "s"}. ${why}`, w); }
+function sspWin(w, why) { const g = SSP.g; if (g.over) return; g.over = {w, why}; g.phase = "over"; g.act = null; sspLog(`${sspYou(w)} win${!pcP(g) && (w === g.me || !w) ? "" : "s"}. ${why}`, w); }
 function sspCheck() {
   const g = SSP.g, M = SSP_MAPS[g.mis];
   if (g.over) return true;
@@ -40504,7 +40524,7 @@ function* sspMercPhase() {
     const cand = g.act ? [g.act.id] : L.filter(u => !u.done && !(g.emp && u.uid === "curby")).map(u => u.id);
     if (!cand.length) { L.forEach(u => { u.done = 0; }); if (g.emp && L.length === 1) g.tn++; continue; }
     const id = yield* sspTurn(cand);
-    if (id) { const u = sspU(id); u.done = 1; g.tn++; g.lastM = id; sspDirty(); if (!SSP.auto && g.me === 0) SSP.sel = null; }
+    if (id) { const u = sspU(id); u.done = 1; g.tn++; g.lastM = id; sspDirty(); if (!SSP.auto && sspMe() === 0) SSP.sel = null; }
   }
 }
 function* sspSentryTurn() {
@@ -40696,6 +40716,7 @@ function* sspMain() {
   }
 }
 function sspRun(v) {
+  pcClockStop(SSP.g);
   for (;;) {
     if (!SSP.gen) return;
     if (SSP.budget && Date.now() > SSP.budget) { SSP.pend = {v}; return; }
@@ -40705,7 +40726,7 @@ function sspRun(v) {
     const y = r.value;
     if (y.k === "ask") {
       if (sspAI(y.side)) { v = typeof y.ai === "function" ? y.ai() : y.ai; if (v === undefined) v = null; continue; }
-      Object.assign(SSP, {ask: y, to: null, tgt: null, mode: null, spots: []}); if (y.unit) SSP.sel = y.unit; sspRender(); return;
+      Object.assign(SSP, {ask: y, to: null, tgt: null, mode: null, spots: []}); sspSeat(y); if (y.unit) SSP.sel = y.unit; sspRender(); return;
     }
     if (y.k === "turn") {
       if (sspAI(y.side)) {
@@ -40715,6 +40736,7 @@ function sspRun(v) {
       }
       Object.assign(SSP, {ask: y, more: 0, mode: null, to: null, tgt: null, opt: null, ab: []});
       const g = SSP.g;
+      sspSeat(y);
       if (g.act) SSP.sel = g.act.id; else if (y.cand.length === 1) SSP.sel = y.cand[0]; else if (!y.cand.includes(SSP.sel)) SSP.sel = null;
       if (!SSP.sel) sspZoomOff(); else sspAutoZoom(sspU(SSP.sel));
       sspSave(); sspRender(); return;
@@ -40733,6 +40755,17 @@ function sspRun(v) {
     }
   }
 }
+function sspSeat(y) {
+  const g = SSP.g, tn = y.k === "turn", X = g.nx, on = g.phase === "nexus" || g.phase === "int" ? 1 : 0;
+  pcSeat(g, y.side === g.me ? 0 : 1, {why: tn ? y.side ? "The Nexus acts." : "A Mercenary turn." : "You have a choice to make.", key: tn ? `${g.round}|${g.phase}|${g.tn}|${X ? `${X.st}/${X.used.length}/${X.bon.length}` : ""}` : null, act: y.side === on && g.act, hide: y.side ? 1 : 0, up: n => sspTimeUp(y, n)});
+}
+function sspTimeUp(y, n) {
+  if (SSP.ask !== y) return;
+  const g = SSP.g;
+  Object.assign(SSP, {menu: null, story: null, sel: null}); sspZoomOff();
+  if (y.k === "ask") { const v = typeof y.ai === "function" ? y.ai() : y.ai; sspAnswer(v === undefined ? null : v); return; }
+  sspAnswer(n > 4 ? sspAIPick(y) : g.act ? {k: "end", id: g.act.id} : y.side ? null : {k: "end", id: y.cand[0]});
+}
 function sspAnswer(v) { if (!SSP.ask) return; Object.assign(SSP, {ask: null, mode: null, to: null, tgt: null, opt: null, ab: []}); sspRun(v); }
 function sspPump(ms) { SSP.budget = Date.now() + ms; const p = SSP.pend; SSP.pend = null; sspRun(p ? p.v : undefined); SSP.budget = 0; return !!SSP.gen; }
 function sspGo() { clearTimeout(SSP.timer); SSP.gen = sspMain(); SSP.pend = null; sspRun(); }
@@ -40747,9 +40780,9 @@ const sspSel = () => SSP.sel ? sspU(SSP.sel) : null;
 const sspMy = () => !!(SSP.g && SSP.ask && SSP.ask.k === "turn" && !sspAI(SSP.ask.side));
 const sspTight = () => innerHeight < 520;
 const sspMay = u => sspMy() && !!u && !u.dead && SSP.ask.cand.includes(u.id);
-const sspSeen = u => SSP.g.me === 1 || !u.side || u.wait || sspSeenZ(u);
+const sspSeen = u => sspMe() === 1 || !u.side || u.wait || sspSeenZ(u);
 const sspPics = () => SSP.g.units.filter(u => sspLive(u) && sspSeen(u));
-const sspZoneVis = z => SSP.g.me === 1 || sspShown(z);
+const sspZoneVis = z => sspMe() === 1 || sspShown(z);
 const sspCellVis = (x, y) => { const B = SSP.g.B, k = sspKey(x, y); if (!B.c[k]) return false; if (B.c[k] === 2) { const d = sspDoorAt(x, y); return d.z.some(sspZoneVis); } return sspZoneVis(B.zone[k]); };
 
 function sspFloorSvg() {
@@ -40926,7 +40959,7 @@ function sspFloatSpec() {
   const g = SSP.g, a = SSP.ask, u = sspSel(), m = SSP.mode;
   if (g.phase === "over") {
     const w = g.over.w === g.me, xp = g.units.filter(v => v.k === "merc").map(v => `${esc(v.lb)} ${g.xp[v.id] || 0}`).join(", ");
-    return {dock: 1, h: `<h4>${g.over.w < 0 ? "Game over" : w ? "You win!" : "The AI wins"}</h4><p>${esc(g.over.why)} Round ${g.round}. Experience: ${xp}.</p>${sspBtn("newgame", "New game", "", "primary")}${sspBtn("close", "Back to the builder")}`};
+    return {dock: 1, h: `<h4>${g.over.w < 0 ? "Game over" : pcP(g) ? pcWinT(g, w ? 0 : 1) : w ? "You win!" : "The AI wins"}</h4><p>${esc(g.over.why)} Round ${g.round}. Experience: ${xp}.</p>${sspBtn("newgame", "New game", "", "primary")}${sspBtn("close", "Back to the builder")}`};
   }
   if (!a || SSP.story) return null;
   if (a.k === "ask") {
@@ -40937,7 +40970,7 @@ function sspFloatSpec() {
   if (!sspMy()) return null;
   if (!u || !sspMay(u)) {
     const n = a.cand.length;
-    if (g.me) return {dock: 1, h: `<h4>${g.phase === "int" ? "Interrupt" : g.nx && g.nx.st === 4 ? "Bonus activation" : "Your turn"}: pick a minion</h4><p>${g.nx && g.phase === "nexus" && g.nx.st === 2 ? `${g.nx.left} activation${g.nx.left === 1 ? "" : "s"} left. ` : ""}Tap one with a gold ring, or a reinforcement badge.</p>${sspBtn("skip", "End activations ▸")}`};
+    if (sspMe()) return {dock: 1, h: `<h4>${g.phase === "int" ? "Interrupt" : g.nx && g.nx.st === 4 ? "Bonus activation" : "Your turn"}: pick a minion</h4><p>${g.nx && g.phase === "nexus" && g.nx.st === 2 ? `${g.nx.left} activation${g.nx.left === 1 ? "" : "s"} left. ` : ""}Tap one with a gold ring, or a reinforcement badge.</p>${sspBtn("skip", "End activations ▸")}`};
     return {dock: 1, h: `<h4>Turn ${g.tn + 1} of ${sspTurns()}: pick a Mercenary</h4><p>${n} can act. Tap one with a gold ring.</p>`};
   }
   const K = sspCan(u), A = K.A, at = u.x == null ? {dock: 1} : {x: sspMid(u)[0], y: sspMid(u)[1], r: u.big ? 1.1 : 0.62};
@@ -41031,16 +41064,16 @@ function sspUnitHtml(u) {
   const g = SSP.g, X = SS_BY[u.uid], S = (n, v) => `<div>${n}<b>${v}</b></div>`, c = [], s = sspRel(u);
   if (u.dead) c.push([u.k === "dep" ? "Destroyed" : "Crippled", 1]); if (u.off) c.push(["Off the board"]); if (u.wait && !u.dead) c.push(["Waiting outside"]);
   if (sspInj(u)) c.push(["Injured: 1 die less", 1]); if (sspOn(u) && sspLive(u) && sspThreat(u).length) c.push(["In an enemy front arc", 1]); if (u.done && !u.side) c.push(["Had a turn"]); if (u.bribe) c.push(["Bribed", 1]); if (u.stun >= g.round) c.push(["Stunned", 1]); if (u.ow) c.push(["Overwatch"]); if (u.feat) c.push(["Feat used"]); if (u.anae >= g.round) c.push(["Anaesthetised", 1]); if (sspOn(u) && sspDarkAt(u.x, u.y)) c.push([sspNight(u) ? "In the dark, night vision" : "In the dark", !sspNight(u)]);
-  return `<div class="sk-lsu">${pcBig(u.k === "dep" ? sspImg(u.uid) : u.img, s, "pc-t")}<div><b class="s${s}">${esc(u.n)}</b><small>${s ? "AI" : "Yours"} · ${u.k === "merc" ? "Mercenary" : u.k === "boss" ? "Boss" : u.k === "dep" ? "Equipment" : `Minion, class ${X.c}`}</small>${sspTrackHtml(u)}</div></div>
+  return `<div class="sk-lsu">${pcBig(u.k === "dep" ? sspImg(u.uid) : u.img, s, "pc-t")}<div><b class="s${s}">${esc(u.n)}</b><small>${esc(pcOwnT(g, s))} · ${u.k === "merc" ? "Mercenary" : u.k === "boss" ? "Boss" : u.k === "dep" ? "Equipment" : `Minion, class ${X.c}`}</small>${sspTrackHtml(u)}</div></div>
     <div class="sk-stats ssp-stats">${S("Move", u.s.mv)}${S("Shoot", u.s.sh)}${S("Assault", u.s.as)}${S("Def", u.s.df)}${u.k === "merc" ? S("Tech", u.s.tc) : S("Health", `${Math.max(0, sspMaxH(u) - u.wd)}/${sspMaxH(u)}`)}</div>
     ${c.length ? `<div class="sk-conds">${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>` : ""}
     ${sspWps(u).map(w => `<p class="kp-sp"><b>${esc(w.n)}:</b> ${esc(w.r)} range</p>`).join("")}${(X.r || []).map(([n, t]) => `<p class="kp-sp"><b>${esc(n)}:</b> ${esc(t)}</p>`).join("")}${X.f ? `<p class="kp-sp"><b>★ ${esc(X.f[0])}:</b> ${esc(X.f[1])}</p>` : ""}${u.sk.map(n => { const k = ssSkill(n); return `<p class="kp-sp"><b>${esc(n)}:</b> ${esc(k ? k.t : "")}</p>`; }).join("")}${u.gear.map(q => `<p class="kp-sp"><b>${esc(sspGearN(q))}:</b> ${esc(sspGearT(q))}</p>`).join("")}<p>${sspBtn("card", "🂠 Full card", ` data-u="${u.id}"`, "small")}</p>`;
 }
 function sspRosterHtml() {
   const g = SSP.g, row = u => `<button class="sk-lu${SSP.sel === u.id ? " on" : ""}${u.dead || u.off || (u.done && !u.side) ? " ssp-dn" : ""}${u.dead ? " ssp-dd" : ""}" data-ssp="sel" data-u="${u.id}">${pcPic(u.k === "dep" ? sspImg(u.uid) : u.img, sspRel(u), "pc-t")}<span><b class="s${sspRel(u)}">${esc(u.lb)}</b><small>${u.dead ? (u.k === "dep" ? "destroyed" : "crippled") : u.off ? "off the board" : `${u.wait ? "outside · " : ""}${sspMaxH(u) - u.wd}/${sspMaxH(u)} health${u.done && !u.side ? " · had a turn" : ""}${sspInj(u) ? " · injured" : ""}`}</small></span></button>`;
-  const M = g.units.filter(u => !u.side), N = g.units.filter(u => u.side && !u.dead && sspSeen(u)), crew = `<div class="sk-lh">Mercenaries <small>${g.lost} of ${g.need} losses</small></div><div class="sk-lact">${M.filter(u => u.k === "merc" || !u.dead).map(row).join("")}</div>`, nex = `<div class="sk-lh">Nexus <small>${N.length} ${g.me ? "in play" : "in sight"}, ${g.kills} crippled</small></div><div class="sk-lact">${N.sort((a, b) => (b.k === "boss") - (a.k === "boss")).map(row).join("")}</div>`;
-  const hand = g.me === 1 ? `<div class="sk-lh">Your cards <small>${g.deck.length} in the deck</small></div>${g.hand.map(k => { const C = sspCard(k); return `<div class="ssp-cd${C.ord ? " o" : ""}"><b>${esc(C.n)}</b><span title="Reinforcement value">${C.r}</span>${C.ord ? "" : `<small>${esc(C.t)}</small>`}</div>`; }).join("")}` : "";
-  return hand + (g.me ? nex + crew : crew + nex);
+  const M = g.units.filter(u => !u.side), N = g.units.filter(u => u.side && !u.dead && sspSeen(u)), crew = `<div class="sk-lh">Mercenaries <small>${g.lost} of ${g.need} losses</small></div><div class="sk-lact">${M.filter(u => u.k === "merc" || !u.dead).map(row).join("")}</div>`, nex = `<div class="sk-lh">Nexus <small>${N.length} ${sspMe() ? "in play" : "in sight"}, ${g.kills} crippled</small></div><div class="sk-lact">${N.sort((a, b) => (b.k === "boss") - (a.k === "boss")).map(row).join("")}</div>`;
+  const hand = sspMe() === 1 ? `<div class="sk-lh">Your cards <small>${g.deck.length} in the deck</small></div>${g.hand.map(k => { const C = sspCard(k); return `<div class="ssp-cd${C.ord ? " o" : ""}"><b>${esc(C.n)}</b><span title="Reinforcement value">${C.r}</span>${C.ord ? "" : `<small>${esc(C.t)}</small>`}</div>`; }).join("")}` : "";
+  return hand + (sspMe() ? nex + crew : crew + nex);
 }
 function sspGoalHtml() {
   const g = SSP.g, M = SSP_MAPS[g.mis], F = [];
@@ -41053,16 +41086,16 @@ function sspLeftHtml() {
 }
 function sspLegend() {
   const im = (n, t) => `<li><img src="${sspImg(n)}" alt=""><span>${t}</span></li>`, sw = (c, t, x) => `<li><span class="ssp-sw" style="background:${c}">${x || ""}</span><span>${t}</span></li>`;
-  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${sspBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="ssp-leg">${sw("#24476f", "Blue ring is you, red ring is the AI. The arrow shows the facing.", "▲")}${sw("#d9b13c", "A gold ring: this model can act now.")}${sw("#7a1b12", "Injured: rolls 1 die less.", "!")}</ul><h5>Your turn</h5><ul class="ssp-leg">${sw("#3f9a5a", "Green squares: where the model can move. Diagonals cost 1.")}${sw("#b5702a", "Amber squares: moving there is breaking away. Every enemy with the model in its front arc strikes first.")}${sw("#ff9a3d", "A ringed enemy can be attacked. The number is the chance to do damage.", "%")}</ul><h5>Board</h5><ul class="ssp-leg">${im("lock1", "A locked door. The number is its lock. Unlock it at any terminal in a revealed zone, or break it (5 dice).")}${im("denied", "This door cannot be unlocked from here.")}${im("term", "Terminal. Stand next to it to hack.")}${im("cabinet", "Tall scenery blocks sight. A gold dot means it can still be searched for Loot.")}${im("crate", "Low scenery gives cover.")}${im("reinf", "Reinforcement Point. A number shows how many enemies wait outside.")}${im("reinf-x", "A Reinforcement Point that is shut this round.")}${im("casualty", "A crippled Mercenary with gear to pick up.")}${im("dark", "Darkness, up to 3 squares away.")}</ul></div></div></div>`;
+  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${sspBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="ssp-leg">${sw("#24476f", pcLeg(SSP.g, "Blue ring is you, red ring is the AI.") + " The arrow shows the facing.", "▲")}${sw("#d9b13c", "A gold ring: this model can act now.")}${sw("#7a1b12", "Injured: rolls 1 die less.", "!")}</ul><h5>Your turn</h5><ul class="ssp-leg">${sw("#3f9a5a", "Green squares: where the model can move. Diagonals cost 1.")}${sw("#b5702a", "Amber squares: moving there is breaking away. Every enemy with the model in its front arc strikes first.")}${sw("#ff9a3d", "A ringed enemy can be attacked. The number is the chance to do damage.", "%")}</ul><h5>Board</h5><ul class="ssp-leg">${im("lock1", "A locked door. The number is its lock. Unlock it at any terminal in a revealed zone, or break it (5 dice).")}${im("denied", "This door cannot be unlocked from here.")}${im("term", "Terminal. Stand next to it to hack.")}${im("cabinet", "Tall scenery blocks sight. A gold dot means it can still be searched for Loot.")}${im("crate", "Low scenery gives cover.")}${im("reinf", "Reinforcement Point. A number shows how many enemies wait outside.")}${im("reinf-x", "A Reinforcement Point that is shut this round.")}${im("casualty", "A crippled Mercenary with gear to pick up.")}${im("dark", "Darkness, up to 3 squares away.")}</ul></div></div></div>`;
 }
 function sspMenuHtml() {
   const g = SSP.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-ssp="${k}">${t}</button>`;
-  if (SSP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? The AI wins.</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
+  if (SSP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? ${esc(pcPr(SSP.g, "The AI wins."))}</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
   if (SSP.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd"><ul>${SSP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
   if (SSP.menu === "legend") return sspLegend();
   if (SSP.menu === "goal") return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Mission"><div class="sk-leghd"><h4>${esc(SSP_MAPS[g.mis].n)}</h4>${sspBtn("legx", "✕")}</div><div class="sk-legbody"><p>${esc(SSP_MAPS[g.mis].intro)}</p>${sspGoalHtml()}</div></div></div>`;
   if (SSP.menu === "card") { const u = sspU(SSP.cardU); return `<div class="sk-legmod"><div class="sk-legbox ssp-cbox" role="dialog" aria-label="Card"><div class="sk-leghd"><h4>${esc(u.n)}</h4>${sspBtn("legx", "✕")}</div><div class="sk-legbody">${ssCardHtml(SS_BY[u.uid])}</div></div></div>`; }
-  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="sspDiceC" ${SSP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mgoal", "🎯 Mission")}${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Star Saga rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
+  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}${pcSkipRow(SSP.g)}<label class="sk-mck"><input type="checkbox" id="sspDiceC" ${SSP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mgoal", "🎯 Mission")}${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Star Saga rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
 const sspStoryHtml = () => `<div class="sk-legmod"><div class="sk-legbox ssp-story" role="dialog" aria-label="Story"><div class="sk-leghd"><h4>${esc(SSP_MAPS[SSP.g.mis].n)}</h4></div><div class="sk-legbody"><p class="ssp-tale">${esc(SSP.story)}</p>${SSP.g.round < 2 && !SSP.g.used.told ? sspGoalHtml() : ""}<p>${sspBtn("told", "Continue", "", "primary")}</p></div></div></div>`;
 
@@ -41077,7 +41110,7 @@ function sspGet(id) {
 const sspCrewOf = S => { const M = SSP_MAPS[S.mis]; return M.crew ? {name: "The breach team", units: M.crew.map(u => ({u, g: [], k: []}))} : sspGet(S.crew) || sspGet("pre-1"); };
 const sspBosses = () => SS.units.filter(u => u.t === "boss" && u.s);
 function sspSetupHtml() {
-  const S = SSP.setup, sv = SSP.saved, mine = sspCrews();
+  const S = SSP.setup, P0 = pcSetG(S), sv = SSP.saved, mine = sspCrews();
   if (!SSP_MAPS[S.mis]) S.mis = "a";
   if (!sspGet(S.crew)) S.crew = "pre-1";
   if (!sspBosses().some(b => b.id === S.boss)) S.boss = "graves";
@@ -41085,17 +41118,18 @@ function sspSetupHtml() {
   const crewSel = M.crew ? `<select disabled aria-label="Crew"><option>Set by the mission</option></select>` : `<select id="sspCrew" aria-label="Crew">${mine.length ? `<optgroup label="Your crews">${mine.map(l => opt(esc(l.id), `${l.name} · ${ssPts(l)} credits`, l.id === S.crew)).join("")}</optgroup>` : ""}<optgroup label="Ready-made">${SSP_PRE.map(p => opt(p[0], p[1], p[0] === S.crew)).join("")}</optgroup></select>`;
   const nexSel = M.boss ? `<select id="sspBoss" aria-label="Boss">${sspBosses().map(b => opt(b.id, b.n, b.id === S.boss)).join("")}</select>` : `<select disabled aria-label="Nexus"><option>Set by the mission</option></select>`;
   const names = C.units.map(m => sspMake(m.u, 0, "q").sh).join(", "), cnt = {}; M.en.forEach(e => { const n = SS_BY[e[0] === "BOSS" ? S.boss : e[0]].n; cnt[n] = (cnt[n] || 0) + 1; });
-  const A = pcArmy(me ? 1 : 0, me ? "AI Mercenaries" : "Your Mercenaries", crewSel, esc(names) + (M.crew ? "" : ` · ${pts} credits`), C.units.map(m => SS_BY[m.u].img), true), B = pcArmy(me ? 0 : 1, me ? "Your Nexus" : "AI Nexus", nexSel, esc(Object.entries(cnt).map(([n, k]) => (k > 1 ? k + " " : "") + n).join(", ")), nx.map(id => SS_BY[id].img), true);
-  return `<div class="sk-setup">${pcHero(verName("ss"), "Play against the AI", "Break into the complex with Blaine's crew, or hunt them down as the Nexus.")}
+  const A = pcArmy(me ? 1 : 0, pcNar(P0, me ? "AI Mercenaries" : "Your Mercenaries"), crewSel, esc(names) + (M.crew ? "" : ` · ${pts} credits`), C.units.map(m => SS_BY[m.u].img), true), B = pcArmy(me ? 0 : 1, pcNar(P0, me ? "Your Nexus" : "AI Nexus"), nexSel, esc(Object.entries(cnt).map(([n, k]) => (k > 1 ? k + " " : "") + n).join(", ")), nx.map(id => SS_BY[id].img), true);
+  return `<div class="sk-setup">${pcHero(verName("ss"), pcTitle(S), "Break into the complex with Blaine's crew, or hunt them down as the Nexus.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(SSP_MAPS[sv.mis].n)}, round ${sv.round || 1}. ${sspBtn("resume", "Resume", "", "primary")} ${sspBtn("discard", "Discard")}</div>` : ""}
+    ${pcMode(S, sspRender, "The Nexus player sees hidden rooms and cards, so the screen covers the table when the device goes to that player.")}
     ${me ? pcVs(B, A) : pcVs(A, B)}
     <div class="sk-pick"><label>Mission<select id="sspMis">${["a", "b", "1", "s"].map(k => opt(k, SSP_MAPS[k].n, k === S.mis)).join("")}</select></label>
-      <label>You play<select id="sspMe">${opt(0, "The Mercenaries", !me)}${opt(1, "The Nexus", me)}</select></label>
-      <label>AI skill<select id="sspDif">${Object.keys(SK_DIF).map(k => opt(k, `${SK_DIF[k][0]}: ${SK_DIF[k][2]}`, (S.dif || "n") === k)).join("")}</select></label></div>
+      <label>${esc(pcNar(P0, "You play"))}<select id="sspMe">${opt(0, "The Mercenaries", !me)}${opt(1, "The Nexus", me)}</select></label>
+      ${P0.pnp ? "" : `<label>AI skill<select id="sspDif">${Object.keys(SK_DIF).map(k => opt(k, `${SK_DIF[k][0]}: ${SK_DIF[k][2]}`, (S.dif || "n") === k)).join("")}</select></label>`}</div>
     <p class="sk-muted">${esc(M.goal)} <b>The Nexus wins if:</b> ${esc(M.lose)}</p><p class="sk-muted">Source: ${esc(M.src)}.${M.crew ? "" : ` Recommended crew: ${M.credits} credits.`}</p>
     ${!M.crew && pts > lim ? `<p class="sk-warnline">This crew costs ${pts} credits, more than the ${lim} recommended. You can still play it.</p>` : ""}${!M.crew && C.units.length < 3 ? `<p class="sk-warnline">A crew this small will find the mission very hard.</p>` : ""}
     <div class="pc-go">${sspBtn("start", "Start the mission", "", "primary sk-big")}${sspBtn("mload", "📂 Load a saved match")}${sspBtn("close", "Back to the builder")}</div>
-    ${pcSec("ssnote", "Notes on the rules used", `<ul class="sk-end"><li>On Easy the AI Nexus follows the book's rules for an Artificial Nexus: it turns over one card and its minions follow a fixed pattern. On Normal and Hard it holds a hand of cards like a player and picks its best minions.</li><li>Mission B and Mission 1 come from Mantic's early test rules, because the Mission Book is not in this app. Showdown was made for this app.</li><li>Several Nexus cards are not printed in full in the rulebook. Their Reinforcement values here are estimates.</li><li>The faces of the dice come from the early test rules.</li><li>The Diffraction Field, the Aberration boss and the campaign between missions are not used.</li></ul>`)}${pcSec("sssim", "Win-rate simulator", sspSimSetup(), !!SSP.sim)}${pcSec("ssupd", "Updates", `<ul class="sk-end">${SSP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
+    ${pcSec("ssnote", "Notes on the rules used", `<ul class="sk-end"><li>On Easy the AI Nexus follows the book's rules for an Artificial Nexus: it turns over one card and its minions follow a fixed pattern. On Normal and Hard it holds a hand of cards like a player and picks its best minions.</li><li>Mission B and Mission 1 come from Mantic's early test rules, because the Mission Book is not in this app. Showdown was made for this app.</li><li>Several Nexus cards are not printed in full in the rulebook. Their Reinforcement values here are estimates.</li><li>The faces of the dice come from the early test rules.</li><li>The Diffraction Field, the Aberration boss and the campaign between missions are not used.</li></ul>`)}${P0.pnp ? "" : pcSec("sssim", "Win-rate simulator", sspSimSetup(), !!SSP.sim)}${pcSec("ssupd", "Updates", `<ul class="sk-end">${SSP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
 }
 function sspNotesHtml() {
   const L = SSP.notes.filter(n => Date.now() - n.at < 4300).slice(sspTight() ? -2 : -4);
@@ -41105,13 +41139,14 @@ function sspNotesHtml() {
 function sspRender() {
   const el = document.getElementById("ssp");
   if (!el || !el.classList.contains("open") || SSP.nosave || SSP.fast) return;
+  pcPnpOn(SSP.g, el); PNP.save = sspSave;
   const g = SSP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = SSP.sel + "|" + SSP.tgt;
-  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${sspBtn("close", "⏏ Exit to builder")}</div></div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${sspBtn("close", "⏏ Exit to builder")}</div></div>`;
   let top = "", bot = "";
   if (g) {
     const M = SSP_MAPS[g.mis], live = g.units.filter(u => u.k === "merc" && !u.dead).length, sd = g.phase === "nexus" || g.phase === "int" ? 1 : 0, mine = sd === g.me;
     top = `<div class="sk-tbar"><b class="sk-tname">★ ${esc(M.n)}</b><button class="tbtn ssp-goal" data-ssp="mgoal" title="Mission">🎯 Goal</button><span class="sk-tvp"><i class="s${g.me}">${live}</i> crew left${g.outN ? ` · ${g.off}/${g.outN} out` : ""}</span><span class="sk-tsp"></span>${pcMeasBtn(SSP)}<button class="tbtn${SSP.menu ? " on" : ""}" data-ssp="menu" aria-haspopup="menu" aria-expanded="${SSP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>`;
-    bot = `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : `Round ${g.round || 1}`}</span>${g.phase === "over" ? "" : `<span class="sk-bphase">${g.phase === "int" ? "Interrupt" : sd ? "Nexus Phase" : `Turn ${Math.min(g.tn + 1, sspTurns())} of ${sspTurns()}`}</span><span class="sk-bturn s${mine ? 0 : 1}">${mine ? "You" : "AI"}</span>`}<span class="sk-tsp"></span>${g.siren ? `<span class="ssp-al">🚨 Alarm</span>` : ""}<button class="tbtn sk-vreset" data-ssp="vreset" ${SSP.view ? "" : "hidden"} title="Show everything revealed">⟲ Full view</button></div>`;
+    bot = `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : `Round ${g.round || 1}`}</span>${g.phase === "over" ? "" : `<span class="sk-bphase">${g.phase === "int" ? "Interrupt" : sd ? "Nexus Phase" : `Turn ${Math.min(g.tn + 1, sspTurns())} of ${sspTurns()}`}</span><span class="sk-bturn s${mine ? 0 : 1}">${esc(pcNar(g, mine ? "You" : "AI"))}</span>`}<span class="sk-tsp"></span>${g.siren ? `<span class="ssp-al">🚨 Alarm</span>` : ""}<button class="tbtn sk-vreset" data-ssp="vreset" ${SSP.view ? "" : "hidden"} title="Show everything revealed">⟲ Full view</button></div>`;
   }
   el.innerHTML = `<input type="file" id="sspFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${sspLeftHtml()}<div class="sk-board">${sspSvg()}${sspNotesHtml()}</div></div>${bot}${SSP.menu ? sspMenuHtml() : SSP.story ? sspStoryHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${sspSetupHtml()}</div></div>`) + rot;
   sspLeftFit();
@@ -41266,7 +41301,7 @@ function sspOpen() {
     el = document.createElement("div");
     el.id = "ssp"; el.className = "sk kp ssp";
     el.setAttribute("role", "dialog");
-    el.setAttribute("aria-label", "Star Saga, play against the AI");
+    el.setAttribute("aria-label", "Star Saga, play");
     document.body.appendChild(el);
     el.addEventListener("click", sspClick);
     el.addEventListener("change", sspChange);
@@ -41319,6 +41354,7 @@ function sspSimHtml() {
 }
 function sspSimUI() { const e = document.getElementById("sspSimOut"); if (e) e.innerHTML = sspSimHtml(); }
 function sspLeave() {
+  pcPnpOn(null);
   sspSimStop();
   clearTimeout(SSP.timer);
   SSP.gen = null; SSP.ask = null; SSP.story = null;
@@ -41346,7 +41382,7 @@ window.addEventListener("load", () => {
 function sspStart() {
   const S = SSP.setup;
   Object.assign(SSP, {saved: null, way: null, az: 0, cone: null, boom: null});
-  const g = sspNew(sspCrewOf(S), {mis: S.mis, me: +S.me || 0, dif: S.dif, boss: S.boss});
+  const g = sspNew(sspCrewOf(S), {pnp: pcPnpNew(S), mis: S.mis, me: +S.me || 0, dif: pcPnpWant(S) ? "n" : S.dif, boss: S.boss});
   SSP.story = SSP_MAPS[g.mis].intro;
   sspRender();
 }
@@ -41386,7 +41422,7 @@ function sspClick(ev) {
     discard: () => { SSP.saved = null; try { localStorage.removeItem(SSP_LS); } catch (e) {} sspRender(); },
     told: () => { SSP.story = null; g.used.told = 1; if (!SSP.gen && g.phase !== "over") sspGo(); else sspRender(); },
     menu: () => set(SSP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), mgoal: set("goal"), legx: set(null), msurr: set("surr"), card: () => { SSP.cardU = t.dataset.u; set("card")(); },
-    surryes: () => { SSP.menu = null; if (g && g.phase !== "over") { clearTimeout(SSP.timer); Object.assign(SSP, {gen: null, ask: null, story: null}); sspWin(1 - g.me, "You surrender."); sspSave(); } sspRender(); },
+    surryes: () => { SSP.menu = null; if (g && g.phase !== "over") { clearTimeout(SSP.timer); Object.assign(SSP, {gen: null, ask: null, story: null}); sspWin(1 - sspMe(), pcP(g) ? `${pcPN(g, pcMe(g))} surrenders.` : "You surrender."); sspSave(); } sspRender(); },
     fs: () => { SSP.menu = null; pcFull(!document.fullscreenElement); setTimeout(sspRender, 300); },
     msave: () => { SSP.menu = null; sspExport(); sspRender(); }, mload: () => { const f = document.getElementById("sspFile"); if (f) f.click(); },
     mrules: () => { SSP.menu = null; sspRender(); openRules(); },
@@ -41406,7 +41442,7 @@ function sspActK(k, d) {
     return;
   }
   if (!sspMy()) return;
-  if (k === "skip" && g.me === 1 && !g.act) { SSP.sel = null; sspZoomOff(); sspAnswer(null); return; }
+  if (k === "skip" && sspMe() === 1 && !g.act) { SSP.sel = null; sspZoomOff(); sspAnswer(null); return; }
   if (!sspMay(u)) return;
   const go = c => sspAnswer({...c, id: u.id});
   if (k === "more") { SSP.more = 1; sspRender(); return; }
@@ -41509,7 +41545,8 @@ const dgpEdge = (a, b) => Math.hypot(Math.max(0, Math.abs(a.x - b.x) - 1), Math.
 const dgpInj = u => !!u.h && u.h[1] > 0 && u.wd >= u.h[0];
 const dgpLeft = u => u.h ? u.h[0] + u.h[1] - u.wd : 1;
 const dgpMv = u => u.mv * (u.haste ? 2 : 1);
-const dgpAI = t => DGP.auto || DGP.g.hs !== t;
+const dgpAI = t => DGP.auto || !pcP(DGP.g) && DGP.g.hs !== t;
+const dgpMeT = () => pcMe(DGP.g) ? 1 - DGP.g.hs : DGP.g.hs;
 const dgpWho = t => DGP.g.hs === t || DGP.auto && t === 0 ? 0 : 1;
 
 function dgpRoll() { const g = DGP.g; g.rs = (g.rs + 0x6D2B79F5) | 0; let t = Math.imul(g.rs ^ g.rs >>> 15, 1 | g.rs); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return 1 + Math.floor(((t ^ t >>> 14) >>> 0) / 4294967296 * 6); }
@@ -41649,7 +41686,7 @@ function dgpNew(o) {
     if (u.uid === "venetia") u.spl = ["ward", "steady"]; else if (u.uid === "ibrahim") u.spl = ["trans"]; else if (u.uid === "danor") u.spl = ["ward", "burn"];
     u.key = u.uid === "venetia" || u.uid === "ibrahim" || u.uid === "danor" ? 1 : 0;
   });
-  const g = DGP.g = {v: 1, rs: seed, seed, hs, dif: o.dif || "n", err: D[1], lvl: o.dif === "e" ? 0 : 1, party: P.n, names: hs ? ["the Overlord", P.n] : [P.n, "the Overlord"], units: U, log: [], round: 1, phase: "hero", n: 0, hn: 0, ib: 1, act: null, cmds: 0, rc: 0, card: 0, int: null, over: null, nid: 0,
+  const g = DGP.g = {v: 1, rs: seed, seed, hs, pnp: o.pnp || null, dif: o.dif || "n", err: D[1], lvl: o.dif === "e" ? 0 : 1, party: P.n, names: hs ? ["the Overlord", P.n] : [P.n, "the Overlord"], units: U, log: [], round: 1, phase: "hero", n: 0, hn: 0, ib: 1, act: null, cmds: 0, rc: 0, card: 0, int: null, over: null, nid: 0,
     doors: DGP_DOORS.map(([room, c, r]) => ({room, ...dgpXY(c, r), cd: 3, ar: 3, open: 0})),
     chests: [["r9", 8, 8, "heal"], ["l19", 1, 18, "haste"]].map(([room, c, r, it]) => ({room, ...dgpXY(c, r), cd: 2, ar: 2, it, open: 0})),
     pillars: [["tl", 0, 3], ["tr", 9, 0], ["l11", 1, 12], ["r19", 9, 22]].map(([room, c, r]) => ({room, ...dgpXY(c, r), str: DGP_RULE.ward})),
@@ -41956,6 +41993,7 @@ function dgpCardOK(c) {
   return dgpLive(1).some(u => !u.done && !dgpPinned(u)) || dgpPiles().length > 0;
 }
 function dgpRun(v) {
+  pcClockStop(DGP.g);
   for (;;) {
     if (!DGP.gen) return;
     if (DGP.budget && Date.now() > DGP.budget) { DGP.pend = {v}; return; }
@@ -41965,7 +42003,7 @@ function dgpRun(v) {
     const y = r.value;
     if (y.k === "ask") {
       if (dgpAI(y.team)) { v = y.ai(); continue; }
-      Object.assign(DGP, {ask: y, to: null, tgt: null, mode: null, sel: null}); dgpRender(); return;
+      Object.assign(DGP, {ask: y, to: null, tgt: null, mode: null, sel: null}); dgpSeat(y); dgpRender(); return;
     }
     if (y.k === "turn") {
       if (dgpAI(y.team)) {
@@ -41974,6 +42012,7 @@ function dgpRun(v) {
         DGP.timer = setTimeout(() => { if (DGP.gen) dgpRun(dgpAIPick(y.team)); }, 30); return;
       }
       Object.assign(DGP, {ask: y, more: 0, mode: null, to: null, tgt: null, opt: null});
+      dgpSeat(y);
       if (DGP.g.act) DGP.sel = DGP.g.act.id; else if (DGP.sel && !dgpMay(dgpU(DGP.sel))) { DGP.sel = null; dgpZoomOff(); }
       dgpSave(); dgpRender(); return;
     }
@@ -41993,6 +42032,18 @@ function dgpRun(v) {
       return;
     }
   }
+}
+function dgpSeat(y) {
+  const g = DGP.g, tn = y.k === "turn", who = y.team ? "The Overlord" : "The Heroes";
+  pcSeat(g, dgpWho(y.team), {why: tn ? `${who} ${y.team ? "takes" : "take"} a Turn.` : "You have a choice to make.", key: tn ? `${g.round}|${g.phase}|${g.hn}` : null, ask: tn ? null : "int" + g.round + g.hn, hide: y.team ? 1 : 0, up: n => dgpTimeUp(y, n)});
+}
+function dgpTimeUp(y, n) {
+  if (DGP.ask !== y) return;
+  const g = DGP.g;
+  DGP.menu = null; DGP.sel = null; dgpZoomOff();
+  if (y.k === "ask") { dgpAnswer(-1); return; }
+  const u = g.act ? dgpU(g.act.id) : y.team ? null : dgpLive(0).find(dgpMay);
+  dgpAnswer(n > 6 ? dgpAIPick(y.team) : u ? {id: u.id, end: 1} : {k: "endturn"});
 }
 function dgpAnswer(v) { if (!DGP.ask) return; Object.assign(DGP, {ask: null, mode: null, to: null, tgt: null, opt: null, way: null}); dgpRun(v); }
 function dgpPump(ms) { DGP.budget = Date.now() + ms; const p = DGP.pend; DGP.pend = null; dgpRun(p ? p.v : undefined); DGP.budget = 0; return !!DGP.gen; }
@@ -42176,7 +42227,7 @@ const dgpPct = p => p > 0 && p < 0.01 ? "<1%" : Math.round(p * 100) + "%";
 const dgpSelU = () => DGP.sel ? dgpU(DGP.sel) : null;
 const dgpMy = () => !!(DGP.g && DGP.ask && DGP.ask.k === "turn" && !DGP.auto);
 const dgpShort = () => innerHeight < 520;
-const dgpMayMe = u => dgpMy() && !!u && u.team === DGP.g.hs && dgpMay(u);
+const dgpMayMe = u => dgpMy() && !!u && u.team === dgpMeT() && dgpMay(u);
 const DGP_R = 0.41;
 
 function dgpPaint() {
@@ -42253,7 +42304,7 @@ function dgpOverSvg() {
       if (K.move && !DGP.tgt) dgpReach(u).forEach(q => { if (q.p) o.push(dgpSq(q.x, q.y, "fp-rch dgp-rch" + (q.stop ? " st" : ""))); });
       if (!DGP.to) dgpTgts(u).forEach(t => at(t.x, t.y, DGP.tgt === t.key ? "on" : t.good ? "ok" : "", t.odd));
     }
-  } else if (dgpMy() && g.hs && !DGP.to && dgpRaiseOK() && g.phase === "ol") dgpPiles().forEach(b => at(b.x, b.y, "ok"));
+  } else if (dgpMy() && dgpMeT() && !DGP.to && dgpRaiseOK() && g.phase === "ol") dgpPiles().forEach(b => at(b.x, b.y, "ok"));
   if (DGP.to) {
     const t = DGP.to, q = t.k === "mv" && u && dgpReach(u).at(t.x, t.y);
     if (q) { const P = dgpPath(q); if (P.length > 1) o.push(`<polyline points="${P.map(p => `${p[0] + .5},${p[1] + .5}`).join(" ")}" class="vp-way"/>`); }
@@ -42319,7 +42370,7 @@ function dgpOptTxt(u, T, q) {
 
 function dgpFloatSpec() {
   const g = DGP.g, a = DGP.ask, u = dgpSelU();
-  if (g.phase === "over") { const o = g.over, me = o.w === g.hs; return {dock: 1, h: `<h4>${o.txt2 ? esc(o.txt2) : me ? "You win!" : "The AI wins"}</h4><p>${esc(o.txt)} Round ${g.round}, ${g.pillars.filter(p => !p.str).length} of 4 pillars restored.</p>${dgpBtn("newgame", "New game", "", "primary")}${dgpBtn("close", "Back to the builder")}`}; }
+  if (g.phase === "over") { const o = g.over, me = o.w === g.hs; return {dock: 1, h: `<h4>${o.txt2 ? esc(o.txt2) : pcP(g) ? pcWinT(g, dgpWho(o.w)) : me ? "You win!" : "The AI wins"}</h4><p>${esc(o.txt)} Round ${g.round}, ${g.pillars.filter(p => !p.str).length} of 4 pillars restored.</p>${dgpBtn("newgame", "New game", "", "primary")}${dgpBtn("close", "Back to the builder")}`}; }
   if (!a) return null;
   if (a.k === "ask") return {dock: 1, h: `<h4>${esc(a.q)}</h4>${a.opts.map((o, i) => dgpBtn("ans", esc(o.t), ` data-i="${i}"`, o.cls || "")).join("")}`};
   if (!dgpMy()) return null;
@@ -42400,7 +42451,7 @@ function dgpRosterHtml() {
   const g = DGP.g, row = u => { const s = dgpWho(u.team); return `<button class="sk-lu${DGP.sel === u.id ? " on" : ""}${u.done || u.dead ? " fp-dn" : ""}${u.dead ? " vp-dd" : ""}" data-dgp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${u.dead ? u.team ? "gone" : "crippled" : `${u.h ? dgpHearts(u) : `${dgpS(u.cd, "die").replace("dies", "dice")}, Armour ${u.ar}`}${u.done ? " · done" : ""}`}</small></span></button>`; };
   const H = g.units.filter(u => !u.team), O = dgpLive(1), hand = `<div class="sk-lh">Your cards <small>${g.deck.length} in the draw pile</small></div><div class="dgp-hand">${g.hand.map((c, i) => { const ok = dgpMy() && g.phase === "ol" && !g.act && !g.card && dgpCardOK(c); return `<div class="dgp-cd ${c.k}"><b>${dgpCN(c)}</b><small>${DGP_CT[c.k](c.n)}</small>${ok ? dgpBtn("card", "Play", ` data-i="${i}"`, "small") : ""}</div>`; }).join("") || `<p class="sk-muted">No cards in hand.</p>`}</div>`;
   const h = `<div class="sk-lh">Heroes <small>${H.filter(u => !u.dead).length} of ${H.length}</small></div><div class="sk-lact">${H.map(row).join("")}</div>`, o = `<div class="sk-lh">The Overlord <small>${dgpS(O.length, "model")}, ${dgpS(g.bones.filter(b => dgpSeen(b.x, b.y)).reduce((s, b) => s + b.n, 0), "Pile")} of Bones</small></div><div class="sk-lact">${O.map(row).join("") || `<p class="sk-muted">Nobody in sight yet.</p>`}</div>`;
-  return g.hs ? hand + o + h : h + o;
+  return dgpMeT() ? hand + o + h : h + o;
 }
 function dgpLeftHtml() {
   const g = DGP.g, u = DGP.tgt && dgpU(DGP.tgt) || dgpSelU();
@@ -42409,34 +42460,35 @@ function dgpLeftHtml() {
 const dgpNotesList = () => `<ul class="sk-end">${DGP_RULE.notes.map(([n, t]) => `<li><b>${esc(n)}:</b> ${esc(t)}</li>`).join("")}</ul>`;
 function dgpLegend() {
   const sw = (c, t, x) => `<li><span class="fp-sw vp-sw" style="background:${c}">${x || ""}</span><span>${t}</span></li>`, im = (n, t) => `<li><span class="fp-sw vp-sw dgp-swi"><img src="${dsImg(n)}" alt=""></span><span>${t}</span></li>`;
-  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${dgpBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="vp-leg">${sw("#24476f", "Blue is yours, red is the AI. The arrow shows which way a model faces.", "▸")}${sw("#d9b13c", "A gold ring: this model can act now.")}${sw("#7a1b12", "Injured: only red hearts left, one die fewer.", "!")}</ul><h5>Squares</h5><ul class="vp-leg">${sw("#57c072", "Green: it can move here.")}${sw("#e0a93c", "Amber: it can move here but has to stop, because an enemy faces the square.")}${sw("#7d2a22", "Red stripes: in an enemy's front arc.")}</ul><h5>In the dungeon</h5><ul class="vp-leg">${im("c-bones", "Pile of Bones. The Overlord can raise it. Anyone may walk over it.")}${im("f-chest", "Treasure chest: 2 dice, Armour 2.")}${sw("#6b4522", "Locked door: 3 dice, Armour 3. One hit opens it.", "🔒")}${sw("#6f6a60", "Arcane Pillar. The number is what Break Ward still has to take off. Blue light means restored.", String(DGP_RULE.ward))}</ul></div></div></div>`;
+  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${dgpBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="vp-leg">${sw("#24476f", pcLeg(DGP.g, "Blue is yours, red is the AI.") + " The arrow shows which way a model faces.", "▸")}${sw("#d9b13c", "A gold ring: this model can act now.")}${sw("#7a1b12", "Injured: only red hearts left, one die fewer.", "!")}</ul><h5>Squares</h5><ul class="vp-leg">${sw("#57c072", "Green: it can move here.")}${sw("#e0a93c", "Amber: it can move here but has to stop, because an enemy faces the square.")}${sw("#7d2a22", "Red stripes: in an enemy's front arc.")}</ul><h5>In the dungeon</h5><ul class="vp-leg">${im("c-bones", "Pile of Bones. The Overlord can raise it. Anyone may walk over it.")}${im("f-chest", "Treasure chest: 2 dice, Armour 2.")}${sw("#6b4522", "Locked door: 3 dice, Armour 3. One hit opens it.", "🔒")}${sw("#6f6a60", "Arcane Pillar. The number is what Break Ward still has to take off. Blue light means restored.", String(DGP_RULE.ward))}</ul></div></div></div>`;
 }
 function dgpMenuHtml() {
   const g = DGP.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-dgp="${k}">${t}</button>`;
-  if (DGP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Give up this adventure? The AI wins.</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
+  if (DGP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Give up this adventure? ${esc(pcPr(g, "The AI wins."))}</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
   if (DGP.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd"><ul>${DGP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
   if (DGP.menu === "stand") return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Rules and stand-ins"><div class="sk-leghd"><h4>Rules and stand-ins</h4>${dgpBtn("legx", "✕")}</div><div class="sk-legbody"><p>We have the rulebook and this adventure, but not every card. These are our guesses for what is missing. Pictures of the real cards would replace them.</p>${dgpNotesList()}</div></div></div>`;
   if (DGP.menu === "legend") return dgpLegend();
   if (DGP.menu === "card") { const u = dgpU(DGP.cardU); return `<div class="sk-legmod"><div class="sk-legbox vp-cardbox" role="dialog" aria-label="Unit card"><div class="sk-leghd"><h4>${esc(u.n)}</h4>${dgpBtn("legx", "✕")}</div><div class="sk-legbody ds-modal">${dsCardHtml(dsUnit(u.uid))}</div></div></div>`; }
-  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="dgpDice" ${DGP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mstand", "📜 Rules and stand-ins")}${mi("mrules", "📖 Dungeon Saga rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
+  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}${pcSkipRow(DGP.g)}<label class="sk-mck"><input type="checkbox" id="dgpDice" ${DGP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mstand", "📜 Rules and stand-ins")}${mi("mrules", "📖 Dungeon Saga rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
 const dgpParties = () => ["path", "quest"].concat(dsLists.filter(l => dsParty(l)).filter(l => { const p = dgpParty(l.id); return p && p.u.length === 4 && p.u.some(k => k === "venetia" || k === "danor"); }).map(l => l.id));
 const dgpNmP = p => p.id === "path" ? "The adventure's own Heroes" : p.id === "quest" ? "The Dwarf King's Quest Heroes" : p.n;
 function dgpSetupHtml() {
-  const S = DGP.setup, sv = DGP.saved, L = dgpParties();
+  const S = DGP.setup, P0 = pcSetG(S), sv = DGP.saved, L = dgpParties();
   if (!L.includes(S.p)) S.p = "path";
   const hs = +S.hs || 0, P = dgpParty(S.p), pics = P.u.map(k => dsImg(DGP_IMG[k] || k)), F = ["grund", "dwarf-revenant", "skeleton-warrior", "skeleton-archer", "armoured-zombie"];
   const side = `<select id="dgpHs"><option value="0" ${hs ? "" : "selected"}>Heroes</option><option value="1" ${hs ? "selected" : ""}>The Overlord</option></select>`;
-  const hero = (s, sel) => pcArmy(s, s ? "The AI plays" : "You play", sel, `${P.u.map(k => esc(dsUnit(k).n)).join(", ")}`, pics, true), ol = (s, sel) => pcArmy(s, s ? "The AI plays" : "You play", sel, "Grund, a Dwarf Revenant, Skeletons, an Archer and 2 Armoured Zombies. 2 Commands per Turn, 22 cards.", F.map(dsImg), true), fix = t => `<b class="dgp-fix">${t}</b>`;
-  return `<div class="sk-setup">${pcHero(verName("ds"), "Play against the AI", "The Path of the Righteous. Bring four Arcane Pillars back to life before Grund's dead overrun the hall.")}
-    ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.party)}, Round ${sv.round}, you play ${sv.hs ? "the Overlord" : "the Heroes"}. ${dgpBtn("resume", "Resume", "", "primary")} ${dgpBtn("discard", "Discard")}</div>` : ""}
+  const hero = (s, sel) => pcArmy(s, pcNar(P0, s ? "The AI plays" : "You play"), sel, `${P.u.map(k => esc(dsUnit(k).n)).join(", ")}`, pics, true), ol = (s, sel) => pcArmy(s, pcNar(P0, s ? "The AI plays" : "You play"), sel, "Grund, a Dwarf Revenant, Skeletons, an Archer and 2 Armoured Zombies. 2 Commands per Turn, 22 cards.", F.map(dsImg), true), fix = t => `<b class="dgp-fix">${t}</b>`;
+  return `<div class="sk-setup">${pcHero(verName("ds"), pcTitle(S), "The Path of the Righteous. Bring four Arcane Pillars back to life before Grund's dead overrun the hall.")}
+    ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.party)}, Round ${sv.round}, ${sv.pnp ? esc(sv.pnp.n.join(" and ")) : `you play ${sv.hs ? "the Overlord" : "the Heroes"}`}. ${dgpBtn("resume", "Resume", "", "primary")} ${dgpBtn("discard", "Discard")}</div>` : ""}
+    ${pcMode(S, dgpRender, "The Overlord's cards stay hidden: the screen covers the table when the device goes to that player.")}
     ${hs ? pcVs(ol(0, side), hero(1, fix("Heroes"))) : pcVs(hero(0, side), ol(1, fix("The Overlord")))}
     <div class="sk-pick"><label>Heroes<select id="dgpP">${L.map(id => { const p = dgpParty(id); return `<option value="${esc(id)}" ${id === S.p ? "selected" : ""}>${esc(dgpNmP(p))}</option>`; }).join("")}</select></label>
-      <label>AI skill<select id="dgpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label></div>
+      ${P0.pnp ? "" : `<label>AI skill<select id="dgpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`}</div>
     <p class="sk-muted">Heroes win by restoring all four pillars. The Overlord wins by crippling ${P.u.includes("ibrahim") && P.u.includes("venetia") ? "Ibrahim or Venetia" : P.u.filter(k => ["ibrahim", "venetia", "danor"].includes(k)).map(k => dsUnit(k).n).join(" or ")}, or by holding on until the draw pile runs out after 20 Rounds.</p>
     ${S.p !== "path" ? `<p class="sk-warnline">This adventure was written for Ibrahim, Venetia, Josef and Yohan. Other Heroes may find it easier or harder.</p>` : ""}
     <div class="pc-go">${dgpBtn("start", "Enter the dungeon", "", "primary sk-big")}${dgpBtn("mload", "📂 Load a saved match")}${dgpBtn("close", "Back to the builder")}</div>
-    ${pcSec("dsnote", "Rules and stand-ins", `<p>We have the rulebook and this adventure, but not every card. These are our guesses for what is missing.</p>${dgpNotesList()}`)}${pcSec("dssim", "Win-rate simulator", dgpSimSetup(), !!DGP.sim)}${pcSec("dsupd", "Updates", `<ul class="sk-end">${DGP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
+    ${pcSec("dsnote", "Rules and stand-ins", `<p>We have the rulebook and this adventure, but not every card. These are our guesses for what is missing.</p>${dgpNotesList()}`)}${P0.pnp ? "" : pcSec("dssim", "Win-rate simulator", dgpSimSetup(), !!DGP.sim)}${pcSec("dsupd", "Updates", `<ul class="sk-end">${DGP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
 }
 function dgpNotesHtml() {
   const L = DGP.notes.filter(n => Date.now() - n.at < 4300).slice(dgpShort() ? -2 : -4);
@@ -42447,12 +42499,13 @@ const DGP_PH = {hero: "Hero Turns", int: "Interrupt", ol: "Overlord Turn", end: 
 function dgpRender() {
   const el = document.getElementById("dgp");
   if (!el || !el.classList.contains("open") || DGP.nosave || DGP.fast) return;
+  pcPnpOn(DGP.g, el); PNP.save = dgpSave;
   const g = DGP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = DGP.sel + "|" + DGP.tgt;
-  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${dgpBtn("close", "⏏ Exit to builder")}</div></div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${dgpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const pil = g ? `<span class="dgp-pt" title="Arcane Pillars restored">${g.pillars.map(p => `<i class="${p.str ? dgpHid(p) ? "h" : "" : "on"}">${p.str && !dgpHid(p) ? p.str : ""}</i>`).join("")}<b>${g.pillars.filter(p => !p.str).length}/4</b> pillars</span>` : "";
-  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${g.hs ? "Overlord" : "Heroes"}</i> <span>vs</span> <i class="s1">${g.hs ? "Heroes" : "Overlord"}</i></b>${pil}<span class="sk-tsp"></span>${pcMeasBtn(DGP)}<button class="tbtn${DGP.menu ? " on" : ""}" data-dgp="menu" aria-haspopup="menu" aria-expanded="${DGP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
+  const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${pcP(g) ? esc(g.pnp.n[0]) + ": " : ""}${g.hs ? "Overlord" : "Heroes"}</i> <span>vs</span> <i class="s1">${pcP(g) ? esc(g.pnp.n[1]) + ": " : ""}${g.hs ? "Heroes" : "Overlord"}</i></b>${pil}<span class="sk-tsp"></span>${pcMeasBtn(DGP)}<button class="tbtn${DGP.menu ? " on" : ""}" data-dgp="menu" aria-haspopup="menu" aria-expanded="${DGP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const tm = g && (g.phase === "hero" ? 0 : 1);
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">Round ${g.round} of 20</span>${g.phase !== "over" ? `<span class="sk-bturn s${dgpWho(tm)}">${DGP_PH[g.phase]}</span>` : ""}<span class="sk-tsp"></span>${g.hs ? "" : `<span class="dgp-dk" title="Cards the Overlord holds and cards left in the draw pile">🂠 <b>${g.hand.length}</b> in hand, <b>${g.deck.length}</b> left</span>`}<button class="tbtn sk-vreset" data-dgp="vreset" ${DGP.view ? "" : "hidden"} title="Show the whole dungeon">⟲ Whole table</button></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">Round ${g.round} of 20</span>${g.phase !== "over" ? `<span class="sk-bturn s${dgpWho(tm)}">${DGP_PH[g.phase]}</span>` : ""}<span class="sk-tsp"></span>${dgpMeT() ? "" : `<span class="dgp-dk" title="Cards the Overlord holds and cards left in the draw pile">🂠 <b>${g.hand.length}</b> in hand, <b>${g.deck.length}</b> left</span>`}<button class="tbtn sk-vreset" data-dgp="vreset" ${DGP.view ? "" : "hidden"} title="Show the whole dungeon">⟲ Whole table</button></div>` : "";
   el.innerHTML = `<input type="file" id="dgpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${dgpLeftHtml()}<div class="sk-board">${dgpSvg()}${dgpNotesHtml()}</div></div>${bot}${DGP.menu ? dgpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${dgpSetupHtml()}</div></div>`) + rot;
   dgpLeftFit();
   [".sk-lb1", ".sk-lb2", ".sk-panel"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i] && (i || DGP.lsig === sig)) e.scrollTop = keep[i]; });
@@ -42561,7 +42614,7 @@ function dgpBoardClick(ev) {
     }
     if (g.act) { if (DGP.to || DGP.tgt) { DGP.to = null; DGP.tgt = null; dgpRender(); } return; }
   }
-  if (dgpMy() && g.hs && g.phase === "ol" && !h && dgpBones(p.x, p.y) && dgpRaiseOK()) {
+  if (dgpMy() && dgpMeT() && g.phase === "ol" && !h && dgpBones(p.x, p.y) && dgpRaiseOK()) {
     const same = DGP.to && DGP.to.k === "raise" && DGP.to.x === p.x && DGP.to.y === p.y, L = Object.keys(DGP_LIM).filter(q => dgpRaiseLeft(q) > 0);
     Object.assign(DGP, {sel: null, tgt: null, to: same ? {...DGP.to, f: (DGP.to.f + 1) % 4} : {k: "raise", x: p.x, y: p.y, t: L[0], f: dgpFaceAt({team: 1, f: 2}, p.x, p.y)}});
     dgpRender(); return;
@@ -42572,7 +42625,7 @@ function dgpBoardClick(ev) {
   dgpRender();
 }
 function dgpSelect(id) {
-  if (DGP.g.act && dgpMy() && DGP.g.act.id !== id) { const u = dgpU(id); toast(`${dgpNm(dgpU(DGP.g.act.id))} is in the middle of a Turn. ${u.team === DGP.g.hs ? "Finish it first." : ""}`); return; }
+  if (DGP.g.act && dgpMy() && DGP.g.act.id !== id) { const u = dgpU(id); toast(`${dgpNm(dgpU(DGP.g.act.id))} is in the middle of a Turn. ${u.team === dgpMeT() ? "Finish it first." : ""}`); return; }
   Object.assign(DGP, {more: 0, sel: id, mode: null, to: null, tgt: null, opt: null});
   if (dgpMayMe(dgpU(id))) dgpAutoZoom(dgpU(id));
   dgpRender();
@@ -42583,7 +42636,7 @@ function dgpOpen() {
     el = document.createElement("div");
     el.id = "dgp"; el.className = "sk kp vp dgp";
     el.setAttribute("role", "dialog");
-    el.setAttribute("aria-label", "Dungeon Saga, play against the AI");
+    el.setAttribute("aria-label", "Dungeon Saga, play");
     document.body.appendChild(el);
     el.addEventListener("click", dgpClick);
     el.addEventListener("change", dgpChange);
@@ -42634,6 +42687,7 @@ function dgpSimHtml() {
   return n ? `${head}<div class="fp-simres vp-simres"><span><b class="s0">Heroes</b> won ${m.r[0]} (${pc(m.r[0])}%)</span><span><b class="s1">The Overlord</b> won ${m.r[1]} (${pc(m.r[1])}%)</span></div><p class="sk-muted">On average ${av(m.pil)} of 4 pillars restored in ${av(m.rd)} Rounds. The Overlord won ${m.why[0]} by crippling a Hero and ${m.why[1]} on time.</p>` : head;
 }
 function dgpLeave() {
+  pcPnpOn(null);
   dgpSimStop();
   clearTimeout(DGP.timer);
   DGP.gen = null; DGP.ask = null;
@@ -42658,7 +42712,7 @@ window.addEventListener("load", () => {
   if (!re || typeof game === "undefined" || game !== "ds") return;
   setTimeout(() => { try { dgpOpen(); if (DGP.saved) dgpResume(); } catch (e) {} }, 60);
 });
-function dgpStart() { const S = DGP.setup; DGP.saved = null; DGP.az = 0; dgpNew({p: S.p, dif: S.dif, hs: S.hs}); dgpGo(); }
+function dgpStart() { const S = DGP.setup; DGP.saved = null; DGP.az = 0; dgpNew({pnp: pcPnpNew(S), p: S.p, dif: pcPnpWant(S) ? "n" : S.dif, hs: S.hs}); dgpGo(); }
 function dgpExport() {
   const g = DGP.g, a = document.createElement("a");
   if (!g) return;
@@ -42694,7 +42748,7 @@ function dgpClick(ev) {
     close: dgpLeave, start: () => { if (!DGP.sim) dgpStart(); }, resume: () => { if (!DGP.sim) dgpResume(); }, simrun: dgpSimRun, simstop: dgpSimStop,
     discard: () => { DGP.saved = null; try { localStorage.removeItem(DGP_LS); } catch (e) {} dgpRender(); },
     menu: () => set(DGP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), mstand: set("stand"), legx: set(null), msurr: set("surr"), ucard: () => { DGP.cardU = t.dataset.u; set("card")(); },
-    surryes: () => { DGP.menu = null; if (g && g.phase !== "over") { clearTimeout(DGP.timer); DGP.gen = null; DGP.ask = null; g.over = {w: 1 - g.hs, txt: "You gave up the adventure."}; g.phase = "over"; dgpLog("You surrender. The AI wins."); dgpSave(); } dgpRender(); },
+    surryes: () => { DGP.menu = null; if (g && g.phase !== "over") { clearTimeout(DGP.timer); DGP.gen = null; DGP.ask = null; g.over = {w: 1 - dgpMeT(), txt: pcP(g) ? `${pcPN(g, pcMe(g))} gave up the adventure.` : "You gave up the adventure."}; g.phase = "over"; dgpLog(pcQuitT(g) || "You surrender. The AI wins."); dgpSave(); } dgpRender(); },
     fs: () => { DGP.menu = null; pcFull(!document.fullscreenElement); setTimeout(dgpRender, 300); },
     msave: () => { DGP.menu = null; dgpExport(); dgpRender(); }, mload: () => { const f = document.getElementById("dgpFile"); if (f) f.click(); },
     mrules: () => { DGP.menu = null; dgpRender(); openRules(); },

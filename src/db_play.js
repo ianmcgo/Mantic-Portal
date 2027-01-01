@@ -67,7 +67,8 @@ const bpHits = u => u.role !== "Striker" && !bpA(u, "Pacifist");
 const bpHas = u => BP.g.ball.u === u.id;
 const bpNm = u => u.lb;
 const bpClear = h => !BP.g.occ[h] && BP.g.ref !== h;
-const bpAI = s => s === 1 || !!BP.auto;
+const bpAI = s => s === 1 && !pcP(BP.g) || !!BP.auto;
+const bpMe = () => pcMe(BP.g);
 const bpTeamT = s => BP.g.team[s].id;
 function bpDirty() { BP.memo.clear(); }
 function bpMemo(k, f) { let v = BP.memo.get(k); if (v === undefined) BP.memo.set(k, v = f()); return v; }
@@ -75,8 +76,8 @@ function bpMemo(k, f) { let v = BP.memo.get(k); if (v === undefined) BP.memo.set
 function bpRnd() { const g = BP.g; g.rs = (g.rs + 0x6D2B79F5) >>> 0; let t = g.rs; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
 const bpD6 = () => 1 + Math.floor(bpRnd() * 6);
 function bpShuf(L) { for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(bpRnd() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; }
-function bpLog(t, side) { if (BP.fast) return; const g = BP.g; g.log.push({r: g.rush, s: side == null ? -1 : side, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
-function bpNote(t, side, i) { if (!BP.fast) BP.notes.push({t, s: side == null ? 0 : side, i: i || "", at: Date.now()}); }
+function bpLog(t, side) { if (BP.fast) return; const g = BP.g; g.log.push({r: g.rush, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function bpNote(t, side, i) { if (!BP.fast) BP.notes.push({t: pcNar(BP.g, t), s: side == null ? 0 : side, i: i || "", at: Date.now()}); }
 function bpSave() { if (BP.nosave || !BP.g) return; try { localStorage.setItem(BP_LS, JSON.stringify(BP.g)); } catch (e) {} }
 function bpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(BP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
@@ -97,7 +98,7 @@ function bpNew(pl, ol, o) {
   const seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0], D = SK_DIF[o.dif] || SK_DIF.n;
   const x = l => l.x || {}, res = l => l.units.filter(m => dbPlayer(l, m).a.includes("Resources")).length;
   const g = BP.g = {v: 1, rs: seed >>> 0, names: [pl.name, ol.name], team: [pl, ol].map(l => ({id: l.team, cards: (x(l).cards || 0) + res(l)})), units: bpMake(pl, 0).concat(bpMake(ol, 1)), occ: BP_C.map(() => 0), ball: {h: null, u: null}, ref: BP_REF, home: o.home === "v" ? 1 : o.home === "r" ? (seed >> 7) & 1 : 0,
-    phase: "setup", side: 0, rush: 0, sd: 0, score: 0, pts: [0, 0], hurt: [0, 0], tok: 0, drawn: 0, hand: [[], []], cd: [x(pl).dice || 0, x(ol).dice || 0], fans: [[], []], deck: [], disc: [], rip: null, log: [], over: null, dif: o.dif || "n", err: [0, D[1]], n: 0, restr: [0, 1], jinx: null};
+    phase: "setup", side: 0, rush: 0, sd: 0, score: 0, pts: [0, 0], hurt: [0, 0], tok: 0, drawn: 0, hand: [[], []], cd: [x(pl).dice || 0, x(ol).dice || 0], fans: [[], []], deck: [], disc: [], rip: null, log: [], over: null, pnp: o.pnp || null, dif: o.dif || "n", err: [0, D[1]], n: 0, restr: [0, o.pnp ? 0 : 1], jinx: null};
   g.deck = bpShuf(BP_DECK.slice());
   [0, 1].forEach(s => { if (g.team[s].id === "kolossals") g.cd[s] = 0; for (let i = 0; i < g.team[s].cards; i++) g.hand[s].push(bpTop()); });
   Object.assign(BP, {view: null, meas: null, sel: null, mode: null, to: null, tgt: null, rq: [], notes: [], fx: null, ask: null, gen: null, way: null, cdn: 0, card: null, ill: 0});

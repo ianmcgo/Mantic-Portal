@@ -1609,6 +1609,12 @@ Meant for later: host and join between two devices over a direct browser connect
 7. Surrender makes the seat lose. Opponent texts ("The AI goes first") go through `pcPr`.
 8. Play a full game with the bot in `src/pnp_test.js` on a desktop and a phone size: both sides act by clicks, no text says "AI", no errors, the log never says "you".
 
+### Games with hidden information (v1.206)
+- Who sees what always follows `g.pnp.seat`. Dungeon Saga: `dgpMeT()` is the team holding the device. Star Saga: `sspMe()`, 1 for the Nexus, which also sees unrevealed rooms. `g.hs` and `g.me` stay fixed and only say which side the blue player has, so colours never swap.
+- `hide: 1` goes on every question for the Overlord and the Nexus. In DreadBall both coaches have cards, so the cover is used for a Rush with cards in hand and for a card re-roll; `BP.hv` says the hand may show, otherwise the panel says it is hidden.
+- Star Saga pass and play always gives the Nexus a hand of cards (`smart: 1`), since the Easy Nexus is a robot.
+- Time out: DreadBall ends the Rush or skips the free Action, Dungeon Saga ends the Hero's Turn or the whole Overlord Turn, Star Saga ends the activation.
+
 ## Armada Play AI: remaining rules, Quick Reference (v1.204)
 - About 30 ship rules, captains and upgrades now work in battle (names in `AP_OK`). Exact numbers come from Mantic articles (source letter m in ar_desc.json) or, where Mantic gives none, from player guides: Scarhandpainting's faction guide and Empire of Dust article, and TechRaptor's fleet guides (letter g, or x for both). These are not Mantic's own text: recheck when the Companion or a card is available.
 - Balefire, Fury of the Damned, Dead-eye McHardy and Stormwind Captain got a text, so the builder shows them again.

@@ -89,7 +89,7 @@ function* bpFan(s, why) {
   bpDirty();
   bpLog(`${bpEndName(s)} gain${s ? "s" : ""} a ${v === "d" ? "Coaching Die" : "card"}.`, s);
 }
-function bpDraw(s) { const c = bpTop(); if (c) { BP.g.hand[s].push(c); if (!s) bpNote(`You draw ${BP_CARDS[c].n}`, 0, "🂠"); } bpDirty(); return c; }
+function bpDraw(s) { const c = bpTop(); if (c) { BP.g.hand[s].push(c); if (pcP(BP.g)) bpNote(`${pcPN(BP.g, s)} draws a card`, s, "🂠"); else if (!s) bpNote(`You draw ${BP_CARDS[c].n}`, 0, "🂠"); } bpDirty(); return c; }
 
 function* bpAlert(u) {
   for (const v of BP.g.units) if (v.side !== u.side && bpUp(v) && bpA(v, "Alert") && bpD(v.h, u.h) === 1 && !bpThr(v, u.h)) { v.f = bpDirTo(v.h, u.h); bpDirty(); }
@@ -436,7 +436,7 @@ function* bpDoThrow(u, c, mv) {
   const v = yield* bpScatter(t.h);
   yield* bpLose(u.side, v);
 }
-const bpScoreT = () => { const s = BP.g.score; return s ? `${s > 0 ? "you" : "the AI"} by ${Math.abs(s)}` : "level"; };
+const bpScoreT = () => { const s = BP.g.score; return s ? `${pcNar(BP.g, s > 0 ? "you" : "the AI")} by ${Math.abs(s)}` : "level"; };
 
 function* bpFreeAct(u, k) {
   const g = BP.g;
@@ -651,6 +651,7 @@ function* bpMain() {
 }
 
 function bpRun(v) {
+  pcClockStop(BP.g);
   for (;;) {
     if (!BP.gen) return;
     if (BP.budget && Date.now() > BP.budget) { BP.pend = {v}; return; }
@@ -660,7 +661,7 @@ function bpRun(v) {
     const y = r.value;
     if (y.k === "ask") {
       if (bpAI(y.side)) { v = y.ai(); continue; }
-      Object.assign(BP, {ask: y, to: null, tgt: null, mode: null}); bpRender(); return;
+      Object.assign(BP, {ask: y, to: null, tgt: null, mode: null}); bpSeat(y); bpRender(); return;
     }
     if (y.k === "turn") {
       if (bpAI(y.side)) {
@@ -669,10 +670,11 @@ function bpRun(v) {
         BP.timer = setTimeout(() => { if (BP.gen) bpRun(bpAiPick(y.side)); }, 40); return;
       }
       Object.assign(BP, {ask: y, more: 0, mode: null, to: null, tgt: null, opt: null, cdn: 0, card: null, ill: 0, sp: 0});
-      if (y.fr) BP.sel = BP.g.fr.id; else { if (BP.sel && !(bpU(BP.sel) && bpU(BP.sel).side === 0 && bpKinds(bpU(BP.sel)).length)) { BP.sel = null; bpZoomOff(); } bpSave(); }
+      bpSeat(y);
+      if (y.fr) BP.sel = BP.g.fr.id; else { if (BP.sel && !(bpU(BP.sel) && bpU(BP.sel).side === bpMe() && bpKinds(bpU(BP.sel)).length)) { BP.sel = null; bpZoomOff(); } bpSave(); }
       bpRender(); return;
     }
-    if (y.k === "dep") { Object.assign(BP, {ask: y, to: null}); bpSave(); bpRender(); return; }
+    if (y.k === "dep") { Object.assign(BP, {ask: y, to: null}); bpSeat(y); bpSave(); bpRender(); return; }
     if (y.k === "wait") {
       if (BP.fast) continue;
       bpRender(); clearTimeout(BP.timer); BP.timer = setTimeout(() => bpRun(), y.ms); return;
@@ -689,6 +691,18 @@ function bpRun(v) {
       return;
     }
   }
+}
+function bpSeat(y) {
+  const g = BP.g, s = y.side, H = g.hand[s].length, tn = y.k === "turn", hide = tn ? H > 0 : y.k === "ask" && y.opts.some(o => /^Discard /.test(o.t));
+  if (pcP(g) && g.pnp.seat !== s) BP.hv = 0;
+  if (hide) BP.hv = 1;
+  pcSeat(g, s, {why: tn ? y.fr ? "A free Action for one of your Players." : "Your Rush." : y.k === "dep" ? "Set up your line-up." : "You have a choice to make.", key: tn && s === g.side ? g.tick || 0 : null, ask: y.k === "dep" ? "dep" : null, act: s === g.side, hide, up: () => bpTimeUp(y)});
+}
+function bpTimeUp(y) {
+  if (BP.ask !== y) return;
+  BP.menu = null; BP.sel = null; bpZoomOff();
+  if (y.k === "dep") { if (!bpPitch(y.side).length) bpLine(y.side); bpAnswer(1); }
+  else bpAnswer(y.k === "ask" ? y.ai() : {k: y.fr ? "skip" : "end"});
 }
 function bpAnswer(v) { if (!BP.ask) return; Object.assign(BP, {ask: null, mode: null, to: null, tgt: null, opt: null, more: 0}); bpRun(v); }
 function bpPump(ms) { BP.budget = Date.now() + ms; const p = BP.pend; BP.pend = null; bpRun(p ? p.v : undefined); BP.budget = 0; return !!BP.gen; }
