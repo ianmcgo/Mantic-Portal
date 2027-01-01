@@ -1,0 +1,86 @@
+const k4pOrds = s => K4.orders[(P4.g.ords || [])[s]] || [];
+const k4pCmdR = c => Math.max(12, ...k4pOwn(c).filter(r => r.n === "Command Projection").map(r => parseInt(r.v || r.vs) || 15));
+const k4pCmdMax = c => c.R.includes("Strategist") ? 2 : 1;
+const k4pCmdN = c => (c.war ? 3 : 2) + (c.R.includes("Command Specialist") ? 1 : 0);
+const k4pCmdTn = (c, o) => Math.max(2, o.tn - (k4pOwn(c).some(r => r.n === "Command Affinity" && r.raw.includes(o.n.replace(/!$/, ""))) ? 1 : 0));
+const k4pCmdOdds = (c, o) => 1 - Math.pow((k4pCmdTn(c, o) - 1) / 6, k4pCmdN(c));
+const k4pShooty = u => kpIn(u) && !u.wav && u.ord !== "dbl" && u.ord !== "ch" && !k4pBusy(u);
+const k4pGunSh = u => u.guns.some(q => q.R.some(r => r.n === "Shattering")) || k4pOwn(u).some(r => r.n === "Shattering");
+const K4P_CMD = {
+  tenacity: {on: u => k4pSetSt(u, "ten", 1, 0), ai: u => u.ord && k4pBusy(u) ? 2 + u.pts * 0.01 : 0},
+  retreat: {ok: u => !u.ord && !k4pBusy(u) && u.sp, on: u => k4pSetSt(u, "retr", 1, 0), ai: () => 0},
+  mastiff: {ok: k4pShooty, on: u => { u.guns.push({n: "Mutated Throwing Mastiff", r: 15, att: "8", sh: "4+", R: [], art: true, fix: 1, tmp: P4.g.tc}); }, ai: u => u.ord && k4pShooty(u) && k4pFoes(u).some(v => kpDist(u, v) <= 15 && !k4pBusy(v) && k4pInArc(u, [v.x, v.y])) ? u.guns.length || u.mag.length ? 1 : 12 : 0},
+  breath: {on: u => k4pSetSt(u, "breath", 1, 1), ai: u => u.ord && k4pBusy(u) ? 14 * k4pPRout(u, k4pBack(u), "combat", k4pLinks(u).map(l => l.v)) : 0},
+  hatred: {ok: u => u.ord !== "ch", on: (u, n) => { k4pSetSt(u, "hate", n * 2, 0); const d = k4pHurt(u, n); k4pLog(`${k4pNm(u)} may re-roll up to ${k4pPl(n * 2, "missed attack")} in Combat and takes ${d} damage.`, u.side); }, ai: u => u.ord && k4pBusy(u) && u.dmg + 3 < k4pNeB(u) * 0.7 ? 6 : 0},
+  faster: {ok: u => !u.ord && !k4pBusy(u) && u.sp, on: u => k4pSetSt(u, "fast", 1, 0), ai: u => {
+    if (u.ord || k4pBusy(u) || u.wav || !parseInt(u.me)) return 0;
+    const m = k4pChR(u).max, near = k4pFoes(u).filter(v => k4pInArc(u, [v.x, v.y])).map(v => kpDist(u, v));
+    return near.some(d => d <= m) ? 7 : near.some(d => d <= m + 1) ? 10 : 0;
+  }},
+  hellfire: {ok: u => k4pShooty(u) && u.guns.length, on: u => k4pSetSt(u, "hell", 1, 0), ai: u => u.ord && k4pShots(u).length ? k4pGunSh(u) ? 9 : 5 : 0}
+};
+function k4pCmdFor(c, o) {
+  const K = K4P_CMD[o.k];
+  return !K ? [] : k4pPals(c).filter(u => !u.cmd && u.cmdT !== P4.g.tc && kpDist(c, u) <= k4pCmdR(c) + 0.001 && (!o.who.length || o.who.some(t => u.tr.includes(t))) && (!K.ok || K.ok(u)));
+}
+const k4pCmdCan = c => !!c && c.cmd && kpIn(c) && P4.g.phase === "move" && (c.cmdN || 0) < k4pCmdMax(c);
+const k4pCmds = c => k4pCmdCan(c) ? k4pOrds(c.side).map(o => ({o, L: k4pCmdFor(c, o)})).filter(x => x.L.length) : [];
+function k4pCmdGo(c, o, u) {
+  const tn = k4pCmdTn(c, o), D = Array.from({length: k4pCmdN(c)}, () => kpRoll(6)), n = D.filter(v => v >= tn).length;
+  c.cmdN = (c.cmdN || 0) + 1;
+  k4pQ(`${k4pNm(c)}: ${o.n} ${tn}+`, D.map(v => pcDie("d6", v, k4pCol(c), v >= tn)), n ? "It works" : "It fails", [c.id, u.id]);
+  k4pLog(`${k4pNm(c)} gives ${k4pNm(u)} the Command Order ${o.n}: ${D.join(", ")} against ${tn}+, ${n ? "it works" : "it fails"}.`, c.side);
+  if (n) { u.cmdT = P4.g.tc; K4P_CMD[o.k].on(u, n); }
+  return n;
+}
+function k4pAICmd() {
+  const g = P4.g;
+  let b = null;
+  g.units.filter(c => c.side === g.side && k4pCmdCan(c)).forEach(c => k4pCmds(c).forEach(({o, L}) => L.forEach(u => { const v = K4P_CMD[o.k].ai(u) * k4pCmdOdds(c, o); if (v > 0.8 && (!b || v > b.v)) b = {c, o, u, v}; })));
+  if (!b || k4pH(b.c.id + "cmd") < k4pErr() * 0.6) { if (b) b.c.cmdN = 9; return !!b && k4pAICmd(); }
+  P4.sel = b.c.id;
+  k4pCmdGo(b.c, b.o, b.u);
+  return true;
+}
+function k4pCmdSpec(c) {
+  const C = P4.cmd, L = k4pCmds(c), at = {x: c.x, y: c.y, r: kpRad(c)}, x = k4pBtn("cmdx", "✕");
+  if (C.o == null) return {...at, h: kpWhy(`${esc(k4pNm(c))} gives a Command Order (${k4pCmdN(c)} dice, within ${k4pCmdR(c)}"):`) + L.map(q => k4pBtn("cmdo", `📣 ${esc(q.o.n)} <small>${k4pCmdTn(c, q.o)}+</small>`, ` data-n="${esc(q.o.n)}"`)).join("") + x};
+  const q = L.find(z => z.o.n === C.o);
+  if (!q) return {...at, h: kpWhy("No unit can get this order.") + x};
+  return {...at, h: kpWhy(`<b>${esc(q.o.n)}</b><br>${esc(q.o.t)}`) + q.L.map(u => k4pBtn("cmdt", esc(k4pNm(u)), ` data-v="${u.id}"`)).join("") + x};
+}
+function k4pBreath(v, by) {
+  by.filter(kpIn).forEach(w => {
+    const big = v.sz === "Horde" || v.sz === "Legion", n = k4pRollV({f: 0, k: big ? 4 : 2, d: 3}, `The Last Breath: ${big ? 4 : 2}D3 hits on ${k4pNm(w)}`, [v.id, w.id]), d = k4pRollDmg("The Last Breath", {dn: k4pNeed(parseInt(w.de) - 2).need}, n, k4pCol(v), [v.id, w.id]);
+    k4pLog(`The Last Breath of ${k4pNm(v)} does ${k4pHurt(w, d)} damage to ${k4pNm(w)}.`, v.side);
+  });
+}
+function k4pBond() {
+  P4.g.units.filter(u => kpIn(u) && u.R.includes("Bonded Soul")).forEach(u => {
+    const w = k4pPals(u).filter(v => /^(Magmaz|Greater Obsidian Golem)$/.test(v.nm) && kpDist(u, v) <= 6).sort((a, b) => kpDist(u, a) - kpDist(u, b))[0];
+    if (!w) return;
+    u.bond = w.id;
+    k4pLog(`${k4pNm(u)} bonds with ${k4pNm(w)} (Bonded Soul).`, u.side);
+  });
+}
+const k4pBondOf = u => { const w = u.bond && k4pUnit(u.bond); return w && kpIn(w) ? w : null; };
+function k4pShift(v, n) {
+  const w = k4pBondOf(v), g = P4.g;
+  if (!w) return 0;
+  if (v.bondR !== g.turn) { v.bondR = g.turn; v.bondN = 0; }
+  const k = Math.max(0, Math.min(n, 3 - v.bondN, k4pNeB(w) - 4 - w.dmg));
+  if (k) { v.bondN += k; w.dmg += k; k4pLog(`${k4pNm(w)} takes ${k} of the damage for ${k4pNm(v)} (Bonded Soul).`, v.side); }
+  return k;
+}
+const k4pCorrupt = w => k4pFoes(w).some(f => f.R.includes("Corrupting Influence") && (kpDist(f, w) <= 9 || (k4pBondOf(f) && kpDist(k4pBondOf(f), w) <= 9)));
+function k4pVia(u, f) {
+  const w = k4pBondOf(u);
+  if (!w || k4pBusy(w) || kpDist(u, w) > 12) return null;
+  const K = ["x", "y", "a", "w", "d", "ht"], o = K.map(k => u[k]), x = w.x;
+  K.forEach(k => { u[k] = w[k]; });
+  w.x = null;
+  let r = null;
+  try { r = f(w); } finally { w.x = x; K.forEach((k, i) => { u[k] = o[i]; }); }
+  if (r) r.via = w.id;
+  return r;
+}

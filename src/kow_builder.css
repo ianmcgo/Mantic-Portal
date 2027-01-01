@@ -18,3 +18,10 @@
 
 .kp-spl{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .kp-spl b{min-width:24px;text-align:center}
+.k4-gal figcaption .k4-stand,.k4-stand{display:block;font-size:12.5px;color:var(--muted);font-style:italic}
+.k4-gen{border:1px solid var(--line2);border-left:3px solid var(--fac);border-radius:6px;padding:8px 10px;margin:8px 0}
+.k4-gen p{margin:6px 0 0;font-size:13.5px}
+.k4-form{border-top:1px solid var(--line2);margin-top:10px;padding-top:6px}
+.k4-mini{border:1px solid var(--line2);border-radius:6px;padding:8px 10px;margin:8px 0}
+.kh-opt.off{opacity:.5}
+.k4-ord td{vertical-align:top}

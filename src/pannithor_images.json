@@ -718,6 +718,11 @@
    "images/pannithor/kb-golem.webp",
    "Sketch of an obsidian golem",
    "Kings of War: The World of Pannithor (Mantic Games), p. 206"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-hellfane.webp",
+   "Hellfane",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "angkor": [
@@ -1356,6 +1361,16 @@
    "images/pannithor/kb-golem.webp",
    "Sketch of an obsidian golem",
    "Kings of War: The World of Pannithor (Mantic Games), p. 206"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-lesser-obsidian-golems.webp",
+   "Lesser Obsidian Golems",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-greater-obsidian-golem.webp",
+   "Greater Obsidian Golem",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "xirkaali-empire": [
@@ -1436,6 +1451,11 @@
    "images/vanguard/adwarfs-immortal-guard.webp",
    "Immortal Guard, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-immortal-guard.webp",
+   "Immortal Guard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ironcasters": [
@@ -3613,6 +3633,11 @@
    "images/pannithor/kb-karaz.webp",
    "Karaz, Blacksoul Champion of the Legions of Diew",
    "Kings of War: The World of Pannithor (Mantic Games), p. 204"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-blacksouls.webp",
+   "Blacksouls",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "overmaster-and-iron-caster": [
@@ -3625,6 +3650,21 @@
    "images/vanguard/adwarfs-overmaster.webp",
    "Overmaster, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-overmaster.webp",
+   "Overmaster",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-supreme-iron-caster.webp",
+   "Supreme Iron-caster on Great Winged Halfbreed",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-iron-caster.webp",
+   "Iron-caster",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "gargoyles": [
@@ -3642,6 +3682,11 @@
    "images/vanguard/adwarfs-gargoyle.webp",
    "Gargoyle, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-gargoyles.webp",
+   "Gargoyles of the Abyssal Dwarf army",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ba-su-su-the-vile": [
@@ -3649,6 +3694,11 @@
    "images/pannithor/kb-abyssal-dwarf-battle.webp",
    "Abyssal Dwarfs and gargoyles in battle",
    "Kings of War: The World of Pannithor (Mantic Games), p. 209"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-basusu-the-vile.webp",
+   "Gargoyle, standing in for Ba'su'su",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "tragar": [
@@ -3685,6 +3735,11 @@
    "images/pannithor/kb-thunderpipe.webp",
    "Sketch of a thunderpipe",
    "Kings of War: The World of Pannithor (Mantic Games), p. 212"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-decimators.webp",
+   "Decimators",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "abyssal-dwarf-war-engines": [
@@ -4232,6 +4287,11 @@
    "images/pannithor/kb-ratkin-spear.webp",
    "Sketch of a Ratkin with a spear",
    "Kings of War: The World of Pannithor (Mantic Games), p. 286"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-ratkin.webp",
+   "Ratkin slaves",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "night-terrors-nightmares-and-rat-fiends": [
@@ -4779,6 +4839,16 @@
    "images/vanguard/adwarfs-abyssal-halfbreed.webp",
    "Abyssal Halfbreed, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-halfbreed-lord.webp",
+   "Halfbreed Lord",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-abyssal-halfbreeds.webp",
+   "Abyssal Halfbreeds",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "slave-orcs-and-gore-riders": [
@@ -4786,6 +4856,16 @@
    "images/vanguard/adwarfs-slave-orc.webp",
    "Slave Orc, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-orcs.webp",
+   "Orcs",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-orc-gore-riders.webp",
+   "Orc Gore Riders",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "mutated-mastiffs": [
@@ -4800,6 +4880,11 @@
    "images/vanguard/adwarfs-hexcaster.webp",
    "Hexcaster, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-hex-caster.webp",
+   "Hex Caster",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "slave-drivers": [
@@ -4807,6 +4892,11 @@
    "images/vanguard/adwarfs-slave-driver.webp",
    "Slave Driver, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-slave-driver.webp",
+   "Slave Driver",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "red-goblins": [
@@ -5362,6 +5452,131 @@
    "images/dungeonsaga/card-danor.webp",
    "Danor's Hero card",
    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ]
+ ],
+ "brakki-barka": [
+  [
+   "images/kow4/abyssal-dwarfs-brakki-barka.webp",
+   "Halfbreed Lord, the model Mantic suggests for Brakki Barka",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "golekh-skinflayer": [
+  [
+   "images/kow4/abyssal-dwarfs-golekh-skinflayer.webp",
+   "Golekh Skinflayer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "soulless": [
+  [
+   "images/kow4/abyssal-dwarfs-soulless.webp",
+   "Soulless",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "infernox-berserkers": [
+  [
+   "images/kow4/abyssal-dwarfs-infernox-champion.webp",
+   "Infernox Champion",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-infernox-berserkers.webp",
+   "Infernox Berserkers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "dravak-dalken": [
+  [
+   "images/kow4/abyssal-dwarfs-dravak-dalken.webp",
+   "Dravak Dalken",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "grotesques": [
+  [
+   "images/kow4/abyssal-dwarfs-grotesque-champion.webp",
+   "Grotesque Champion",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-grotesques.webp",
+   "Grotesques",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "bhardoom-legionnaires": [
+  [
+   "images/kow4/abyssal-dwarfs-bhardoom-legionnaires.webp",
+   "Immortal Guard, standing in for the Bhardoom Legionnaires",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "tunnel-runners": [
+  [
+   "images/kow4/abyssal-dwarfs-ratkin-slave-tunnel-runners.webp",
+   "Ratkin Slave Tunnel Runners",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "dragon-fire-team": [
+  [
+   "images/kow4/abyssal-dwarfs-dragon-fire-team.webp",
+   "Dragon Fire Team",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "death-engine-and-shredder": [
+  [
+   "images/kow4/abyssal-dwarfs-ratkin-slave-death-engine.webp",
+   "Ratkin Slave Death Engine",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "desolator": [
+  [
+   "images/kow4/abyssal-dwarfs-desolator.webp",
+   "Desolator",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "grog-mortar": [
+  [
+   "images/kow4/abyssal-dwarfs-grog-mortar.webp",
+   "G'rog Mortar",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "katsuchan-rocket-launcher": [
+  [
+   "images/kow4/abyssal-dwarfs-katsuchan-rocket-launcher.webp",
+   "Katsuchan Rocket Launcher",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "angkor-heavy-mortar": [
+  [
+   "images/kow4/abyssal-dwarfs-angkor-heavy-mortar.webp",
+   "Angkor Heavy Mortar",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "dravaks-company": [
+  [
+   "images/kow4/abyssal-dwarfs-hounds-of-zarak.webp",
+   "Hounds of Zarak",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-magmaz.webp",
+   "Magmaz",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/abyssal-dwarfs-the-iron-legion.webp",
+   "The Iron Legion",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ]
 }

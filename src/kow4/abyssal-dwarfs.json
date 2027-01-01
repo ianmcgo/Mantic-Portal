@@ -1,0 +1,552 @@
+{
+ "id": "abyssal-dwarfs",
+ "name": "Abyssal Dwarfs",
+ "units": [
+  {
+   "id": "overmaster",
+   "name": "Overmaster",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Individual", "Inspiring", "Vicious (Combat)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 4, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "5", "ne": "15+", "ht": 2, "pts": 145 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Aura (Elite (Combat - Ironborn only)). Any Blacksouls Horde in this army may upgrade to a Legion (Att:30, Ne 28+, Unit Strength (+1), Base: 200x120mm) for +30pts.",
+   "opts": [ { "t": "Mount on Winged Halfbreed becoming Hero/Titan with Sp 10, De 5+, Att 9, and Ne 18+: gaining Fly, Crushing Strength (3) and losing Individual", "n": "", "p": 110, "fx": { "spd": 10, "de": "5+", "att": "9", "ne": "18+", "type": "Hero/Titan", "drop": [ "Individual", "Crushing Strength (1)" ], "add": [ "Fly", "Crushing Strength (3)" ] } }
+   ]
+  },
+  {
+   "id": "supreme-iron-caster",
+   "name": "Supreme Iron-caster",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Inspiring", "Vicious", "Enhance", "Fireball (6)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "2", "ne": "14+", "ht": 2, "pts": 165 }
+   ],
+   "warlord": 1,
+   "gent": "The Supreme Iron-caster may cast up to two different spells at the same or different targets, in each of its Ranged Phases. Only one of these spells can be from the Arcane Library.",
+   "opts": [ { "t": "Mount on Winged Halfbreed, becoming Hero/Titan, Sp 10, Att 5, and Ne 18+, Fly, Crushing Strength (2), and losing Individual", "n": "", "p": 80, "fx": { "spd": 10, "att": "5", "ne": "18+", "type": "Hero/Titan", "drop": [ "Individual" ], "add": [ "Fly", "Crushing Strength (2)" ] } }, { "t": "Heal (4)", "n": "Heal (4)", "p": 25, "g": "sp", "fx": { "add": [ "Heal (4)" ] } }, { "t": "Lightning Bolt (5)", "n": "Lightning Bolt (5)", "p": 30, "g": "sp", "fx": { "add": [ "Lightning Bolt (5)" ] } }, { "t": "Surge (8)", "n": "Surge (8)", "p": 25, "g": "sp", "fx": { "add": [ "Surge (8)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "basusu-the-vile",
+   "name": "Ba'su'su the Vile",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Fly", "Individual", "Inspiring", "Regeneration (5+)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "16+", "ht": 2, "pts": 230 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Aura (Headstrong - Gargoyles only). One unit of Gargoyles in this army is a Core choice (not AUX), and it may be upgraded to Ba'su'su's Vile Brood [U] gaining Ne 13+ and Crushing Strength (1) for +30pts.",
+   "opts": []
+  },
+  {
+   "id": "brakki-barka",
+   "name": "Brakki Barka",
+   "type": "Hero/Cav",
+   "rules": [ "Crushing Strength (3)", "Individual", "Rallying (Mutant Trait only)", "Regeneration (5+)", "Retaliate!", "Very Inspiring", "Vicious (Combat)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "17+", "ht": 3, "pts": 245 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Aura (Brutal (+1)). Regiments of Abyssal Halfbreeds in this army are Core choices. The Bhardoom Legionnaires unit has the [U] restriction.",
+   "opts": []
+  },
+  {
+   "id": "golekh-skinflayer",
+   "name": "Golekh Skinflayer",
+   "type": "Hero/Cht",
+   "rules": [ "Crushing Strength (1)", "Inspiring", "Rallying (Slave Trait only)", "Thunderous Charge (1)", "Vicious (Combat)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "16+", "ht": 4, "pts": 175 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Aura (Thunderous Charge (+1) - Slave Trait only). Ratkin Slave Death Engines and Ratkin Slave Tunnel Runners in this army have the [R] limitation.",
+   "opts": []
+  },
+  {
+   "id": "slave-driver",
+   "name": "Slave Driver",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Rallying (Slave Trait only)", "Vicious (Combat)", "Very Inspiring", "Yielding"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 90 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "iron-caster",
+   "name": "Iron-caster",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Inspiring", "Yielding", "Enhance"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "1", "ne": "13+", "ht": 2, "pts": 105 }
+   ],
+   "opts": [ { "t": "Bane Chant (3)", "n": "Bane Chant (3)", "p": 30, "g": "sp", "fx": { "add": [ "Bane Chant (3)" ] } }, { "t": "Fireball (6)", "n": "Fireball (6)", "p": 35, "g": "sp", "fx": { "add": [ "Fireball (6)" ] } }, { "t": "Heal (3)", "n": "Heal (3)", "p": 15, "g": "sp", "fx": { "add": [ "Heal (3)" ] } }, { "t": "Lightning Bolt (3)", "n": "Lightning Bolt (3)", "p": 20, "g": "sp", "fx": { "add": [ "Lightning Bolt (3)" ] } }, { "t": "Mind Fog (2)", "n": "Mind Fog (2)", "p": 15, "g": "sp", "fx": { "add": [ "Mind Fog (2)" ] } }, { "t": "Surge (8)", "n": "Surge (8)", "p": 30, "g": "sp", "fx": { "add": [ "Surge (8)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "soulless",
+   "name": "Soulless",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Individual", "Inspiring", "Rallying (Ironborn Trait only)", "Regeneration (5+)", "Vicious (Combat)", "Command Affinity (Channel Hatred)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 4, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "4", "ne": "13+", "ht": 2, "pts": 150 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "infernox-champion",
+   "name": "Infernox Champion",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Fearless", "Thunderous Charge (1)", "Vicious (Combat)", "Wild Charge (D3)", "Molten Boulder: 12\", Att: 3, Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "4+", "de": "6+", "us": 1, "att": "6", "ne": "13+", "ht": 3, "pts": 175 }
+   ],
+   "note": "One unit of Infernox Berserkers in this army is a Specialist choice.",
+   "opts": []
+  },
+  {
+   "id": "halfbreed-lord",
+   "name": "Halfbreed Lord",
+   "type": "Hero/Cav",
+   "rules": [ "Crushing Strength (2)", "Individual", "Inspiring", "Rallying (Mutant Trait only)", "Regeneration (5+)", "Vicious (Combat)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "6", "ne": "14+", "ht": 3, "pts": 190 }
+   ],
+   "note": "One Regiment of Abyssal Halfbreeds in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "dravak-dalken",
+   "name": "Dravak Dalken",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (1)", "Inspiring", "Bonded Soul", "Corrupting Influence", "Fireball (4)", "Surge (8)", "Heal (4)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "2", "ne": "14+", "ht": 4, "pts": 175 }
+   ],
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "grotesque-champion",
+   "name": "Grotesque Champion",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Inspiring", "Rallying (Mutant Trait only)", "Regeneration (5+)", "Retaliate!", "Strider", "Vicious (Combat)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "7", "ne": "17+", "ht": 4, "pts": 225 }
+   ],
+   "note": "One unit of Grotesques in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "ratkin",
+   "name": "Ratkin",
+   "type": "Infantry",
+   "rules": [],
+   "traits": [ "Slave"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "R", "cat": "aux", "sp": 6, "me": "5+", "sh": "-", "de": "3+", "us": 2, "att": "12", "ne": "14+", "ht": 2, "pts": 75 }, { "s": "H", "cat": "core", "sp": 6, "me": "5+", "sh": "-", "de": "3+", "us": 3, "att": "25", "ne": "21+", "ht": 2, "pts": 120 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "blacksouls",
+   "name": "Blacksouls",
+   "type": "Infantry",
+   "rules": [ "Vicious (Combat)"
+   ],
+   "traits": [ "Ironborn"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 85 }, { "s": "R", "cat": "core", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 110 }, { "s": "H", "cat": "core", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 4, "att": "25", "ne": "24+", "ht": 2, "pts": 185 }
+   ],
+   "opts": [ { "t": "Exchange shields for two-handed weapons, lowering De to 4+ and gain Crushing Strength (1)", "n": "", "p": 0, "fx": { "de": "4+", "add": [ "Crushing Strength (1)" ] } }, { "t": "Any Blacksouls Horde in this army may upgrade to a Legion (Att:30, Ne 28+, Unit Strength (+1), Base: 200x120mm)", "n": "", "p": { "T": 0, "R": 0, "H": 30 }, "need": "overmaster", "fx": { "att": "30", "ne": "28+" } }
+   ]
+  },
+  {
+   "id": "decimators",
+   "name": "Decimators",
+   "type": "Infantry",
+   "rules": [ "Blunderbuss: 14\", Piercing (1), Vicious (Ranged)"
+   ],
+   "traits": [ "Ironborn"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 4, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "8", "ne": "12+", "ht": 2, "pts": 105 }, { "s": "R", "cat": "core", "sp": 4, "me": "4+", "sh": "4+", "de": "4+", "us": 2, "att": "10", "ne": "16+", "ht": 2, "pts": 140 }, { "s": "H", "cat": "core", "sp": 4, "me": "4+", "sh": "4+", "de": "4+", "us": 4, "att": "20", "ne": "23+", "ht": 2, "pts": 240 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "immortal-guard",
+   "name": "Immortal Guard",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Regeneration (5+)", "Vicious (Combat)"
+   ],
+   "traits": [ "Ironborn"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 4, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "12", "ne": "13+", "ht": 2, "pts": 145 }, { "s": "R", "cat": "core", "sp": 4, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "15", "ne": "17+", "ht": 2, "pts": 190 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "bhardoom-legionnaires",
+   "name": "Bhardoom Legionnaires",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Phalanx", "Regeneration (5+)", "Vicious (Combat)"
+   ],
+   "traits": [ "Ironborn"
+   ],
+   "lim": "0",
+   "rows": [ { "s": "H", "cat": "core", "sp": 4, "me": "3+", "sh": "-", "de": "5+", "us": 4, "att": "25", "ne": "25+", "ht": 2, "pts": 315 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "orcs",
+   "name": "Orcs",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (1)"
+   ],
+   "traits": [ "Slave"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "R", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "14+", "ht": 2, "pts": 85 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "21+", "ht": 2, "pts": 140 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "gargoyles",
+   "name": "Gargoyles",
+   "type": "Heavy Infantry",
+   "rules": [ "Fly", "Regeneration (4+)"
+   ],
+   "traits": [ "Mutant"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 10, "me": "4+", "sh": "-", "de": "3+", "us": 1, "att": "10", "ne": "10+", "ht": 2, "pts": 100 }
+   ],
+   "opts": [ { "t": "May be upgraded to Ba'su'su's Vile Brood [U] gaining Ne 13+ and Crushing Strength (1)", "n": "", "p": 30, "one": 1, "need": "basusu-the-vile", "fx": { "ne": "13+", "add": [ "Crushing Strength (1)" ] } }
+   ]
+  },
+  {
+   "id": "lesser-obsidian-golems",
+   "name": "Lesser Obsidian Golems",
+   "type": "Monstrous Infantry",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Shambling", "Vicious (Combat)"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "6+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 130 }, { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "6+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 185 }
+   ],
+   "opts": [ { "t": "May take Magma Cannons: 12\", Att 6/12, Sh 4+, Piercing (1), Sustained Attack (Ranged)", "n": "", "p": { "T": 30, "R": 55 }, "fx": { "add": [ "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "orc-gore-riders",
+   "name": "Orc Gore Riders",
+   "type": "Cavalry",
+   "rules": [ "Thunderous Charge (2)"
+   ],
+   "traits": [ "Slave"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "T", "cat": "spec", "sp": 8, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "9", "ne": "11+", "ht": 3, "pts": 90 }, { "s": "R", "cat": "spec", "sp": 8, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "18", "ne": "14+", "ht": 3, "pts": 130 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "abyssal-halfbreeds",
+   "name": "Abyssal Halfbreeds",
+   "type": "Cavalry",
+   "rules": [ "Crushing Strength (1)", "Regeneration (5+)", "Thunderous Charge (1)", "Vicious (Combat)"
+   ],
+   "traits": [ "Mutant"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 145 }, { "s": "R", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "grotesques",
+   "name": "Grotesques",
+   "type": "Large Cavalry",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Regeneration (5+)", "Retaliate!", "Strider", "Vicious (Combat)"
+   ],
+   "traits": [ "Mutant"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "16+", "ht": 4, "pts": 195 }, { "s": "R", "cat": "spec", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 3, "att": "20", "ne": "19+", "ht": 4, "pts": 280 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ratkin-slave-tunnel-runners",
+   "name": "Ratkin Slave Tunnel Runners",
+   "type": "Chariot",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Slave"
+   ],
+   "lim": "0",
+   "rows": [ { "s": "R", "cat": "spec", "sp": 8, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "24", "ne": "16+", "ht": 4, "pts": 210 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "dragon-fire-team",
+   "name": "Dragon Fire Team",
+   "type": "War Engine",
+   "rules": [ "Yielding", "Blackfire-gun: 14\", Shattering (1), Vicious (Ranged)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "spec", "sp": 5, "me": "-", "sh": "4+", "de": "5+", "us": 1, "att": "12", "ne": "12+", "ht": 2, "pts": 100 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "infernox-berserkers",
+   "name": "Infernox Berserkers",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Vicious (Combat)", "Wild Charge (D3)"
+   ],
+   "traits": [ "Ironborn", "Elemental"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 5, "me": "4+", "sh": "-", "de": "6+", "us": 1, "att": "15", "ne": "13+", "ht": 2, "pts": 155 }, { "s": "R", "cat": "sup", "sp": 5, "me": "4+", "sh": "-", "de": "6+", "us": 2, "att": "20", "ne": "16+", "ht": 2, "pts": 195 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "hex-caster",
+   "name": "Hex Caster",
+   "type": "Hero/Inf",
+   "rules": [ "Cloak of Death", "Fearless", "Spellward", "Arcane Scourge (1)", "Hex (3)"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "3", "ne": "11+", "ht": 2, "pts": 130 }
+   ],
+   "opts": [ { "t": "Weakness (3)", "n": "Weakness (3)", "p": 20, "g": "sp", "fx": { "add": [ "Weakness (3)" ] } }
+   ]
+  },
+  {
+   "id": "ratkin-slave-death-engine",
+   "name": "Ratkin Slave Death Engine",
+   "type": "Mon/Cht",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Rampage (D6 - Combat)", "Vicious (Combat)"
+   ],
+   "traits": [ "Slave"
+   ],
+   "lim": "0",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 8, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "D6+7", "ne": "16+", "ht": 5, "pts": 160 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "greater-obsidian-golem",
+   "name": "Greater Obsidian Golem",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (3)", "Fearless", "Shambling", "Strider", "Vicious (Combat)"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "4+", "sh": "-", "de": "6+", "us": 2, "att": "12", "ne": "19+", "ht": 5, "pts": 210 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "desolator",
+   "name": "Desolator",
+   "type": "Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Regeneration (5+)", "Retaliate!", "Strider", "Vicious", "Magma Cannon: 12\", Piercing (1), Sustained Attack"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "4+", "de": "5+", "us": 2, "att": "10", "ne": "16+", "ht": 5, "pts": 240 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "hellfane",
+   "name": "Hellfane",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Rampage (6 - Combat)", "Strider", "Thunderous Charge (2)", "Vicious (Combat)", "Masterwork Pistols: 18\", Att: 5, Piercing (1)"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "5+", "de": "6+", "us": 2, "att": "9", "ne": "18+", "ht": 5, "pts": 245 }
+   ],
+   "opts": [ { "t": "May take Supreme Taskmaster [U], gaining Very Inspiring and Rallying", "n": "", "p": 30, "one": 1, "fx": { "add": [ "Very Inspiring", "Rallying" ] } }
+   ]
+  },
+  {
+   "id": "grog-mortar",
+   "name": "G'rog Mortar",
+   "type": "War Engine",
+   "rules": [ "G'rog Mortar: 48\", Blast (D3+1), Indirect, Piercing (2), Reload, Vicious (Ranged)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 4, "me": "-", "sh": "6+", "de": "5+", "us": 1, "att": "2", "ne": "12+", "ht": 2, "pts": 95 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "katsuchan-rocket-launcher",
+   "name": "Katsuchan Rocket Launcher",
+   "type": "War Engine",
+   "rules": [ "Katsuchan Rocket Launcher: 48\", Blast (D3), Indirect, Piercing (1), Reload, Vicious (Ranged)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 4, "me": "-", "sh": "6+", "de": "5+", "us": 1, "att": "4", "ne": "12+", "ht": 2, "pts": 100 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "angkor-heavy-mortar",
+   "name": "Angkor Heavy Mortar",
+   "type": "War Engine",
+   "rules": [ "Angkor Heavy Mortar: 48\", Blast (D3+2), Indirect, Piercing (2), Reload, Shattering (D3), Vicious (Ranged)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 4, "me": "-", "sh": "6+", "de": "5+", "us": 1, "att": "3", "ne": "12+", "ht": 2, "pts": 140 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [
+  {
+   "id": "dravaks-company",
+   "name": "Dravak's Company",
+   "p": 390,
+   "cat": "core",
+   "who": "dravak-dalken",
+   "units": [ { "id": "hounds-of-zarak", "name": "Hounds of Zarak", "type": "?", "rules": [ "Iron Resolve (1)", "Wild Charge (1)", "Blunderbuss: 14\", Piercing (1), Vicious (Ranged)" ], "traits": [ "Ironborn", "Dravak's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 4, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "8", "ne": "12+", "ht": 2, "pts": 110 } ], "opts": [], "form": "dravaks-company" }, { "id": "magmaz", "name": "Magmaz", "type": "?", "rules": [ "Fearless", "Height (3)", "Shambling", "Vicious", "Magma Blast", "Magma Cannon: 12\", Piercing (1), Sustained Attack (Ranged)" ], "traits": [ "Elemental", "Dravak's Company" ], "rows": [ { "s": "1", "cat": "form", "sp": 5, "me": "4+", "sh": "4+", "de": "6+", "us": 1, "att": "8", "ne": "16+", "ht": 3, "pts": 180 } ], "opts": [], "form": "dravaks-company" }, { "id": "the-iron-legion", "name": "The Iron Legion", "type": "?", "rules": [ "Crushing Strength (1)", "Iron Resolve (1)", "Vicious (Combat)", "Wild Charge (1)" ], "traits": [ "Ironborn", "Dravak's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 100 } ], "opts": [], "form": "dravaks-company" }
+   ]
+  }
+ ],
+ "lib": [
+  [
+   "Demonic Whip",
+   [ [ 4, 30 ]
+   ]
+  ],
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": [
+  [
+   "Tenacity!",
+   "3+"
+  ],
+  [
+   "Tactical Retreat!",
+   "4+"
+  ],
+  [
+   "Mutated Throwing Mastiff",
+   "4+"
+  ],
+  [
+   "The Last Breath",
+   "4+"
+  ],
+  [
+   "Channel Hatred!",
+   "4+"
+  ],
+  [
+   "Faster You Scum!",
+   "5+"
+  ],
+  [
+   "Hellfire Rounds",
+   "5+"
+  ]
+ ]
+}

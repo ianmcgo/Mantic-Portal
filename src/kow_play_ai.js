@@ -89,6 +89,7 @@ function k4pAIMove() {
   const g = P4.g;
   if (g.phase !== "move") return;
   const L = g.units.filter(u => u.side === g.side && kpIn(u) && !u.ord), on = (t) => k4pShow(() => k4pLater(k4pAIMove, 600), t);
+  if (k4pAICmd()) { on("Command Order"); return; }
   if (!L.length) { P4.fx = null; k4pToShoot(); return; }
   const ft = L.find(u => u.feint), eng = L.find(u => k4pBusy(u));
   if (eng) { P4.sel = eng.id; k4pAIBusy(eng); on("Movement Phase"); return; }

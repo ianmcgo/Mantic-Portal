@@ -1,3 +1,4 @@
+import re
 import json, os, sys
 
 data = json.load(open('data.min.json'))
@@ -129,16 +130,17 @@ html = html.replace('__DZ_PLAY_CSS__', open(os.path.join(base_dir, 'dz_play.css'
 html = html.replace('__KH_CSS__', open(os.path.join(base_dir, 'kh_builder.css'), encoding='utf-8').read()).replace('__KH_DICE_JS__', open(os.path.join(base_dir, 'kh_dice.js'), encoding='utf-8').read()).replace('__KH_JS__', open(os.path.join(base_dir, 'kh_builder.js'), encoding='utf-8').read())
 html = html.replace('__KHDATA__', json.dumps({**app_data(), 'pics': json.load(open(os.path.join(base_dir, 'kh_images.json'), encoding='utf-8'))}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from kow_rules import kow_rules, SR as K4_SR, FORTS as K4_FORTS, BASES as K4_BASES, HEIGHTS as K4_HEIGHTS, ARTS as K4_ARTS, SPELLS as K4_SPELLS
-k4_data = json.load(open(os.path.join(base_dir, 'kow_units.json'), encoding='utf-8'))
+from kow4_data import k4_units
+k4_data = k4_units()
 k4_data['forts'] = K4_FORTS
 k4_data['artefacts'] = K4_ARTS
 k4_data['spells'] = K4_SPELLS
 k4_data['bases'] = K4_BASES
 k4_data['heights'] = K4_HEIGHTS
-k4_data['gloss'] = [[n, t] for n, _, t in K4_SR]
+k4_data['gloss'] = [[n, t] for n, _, t in K4_SR] + k4_data.pop('xr')
 html = html.replace('__K4_CSS__', open(os.path.join(base_dir, 'kow_builder.css'), encoding='utf-8').read()).replace('__K4_JS__', open(os.path.join(base_dir, 'kow_builder.js'), encoding='utf-8').read())
 html = html.replace('__K4_DICE_JS__', open(os.path.join(base_dir, 'kow_dice.js'), encoding='utf-8').read())
-html = html.replace('__K4_PLAY_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() for f in ('kow_play.js', 'kow_play_rules.js', 'kow_play_run.js', 'kow_play_ai.js')))
+html = html.replace('__K4_PLAY_JS__', ''.join(open(os.path.join(base_dir, f), encoding='utf-8').read() for f in ('kow_play.js', 'kow_play_rules.js', 'kow_play_cmd.js', 'kow_play_run.js', 'kow_play_ai.js')))
 html = html.replace('__K4DATA__', json.dumps(k4_data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 html = html.replace('__K4RULES__', json.dumps(kow_rules(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 from kc_data import kc_data, kc_rules
@@ -216,6 +218,20 @@ print(out, len(html), 'bytes')
 
 def js(v):
     return json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+K4_SEC = [('Commanders', 'cmd'), ('Core', 'core'), ('Auxiliary', 'aux'), ('Specialist', 'spec'), ('Support', 'sup'), ('Formation units', 'form')]
+def k4_wiki(ids):
+    out = {}
+    for i in sorted(ids):
+        us = []
+        for u in k4_data['units'][i]:
+            gun = [r for r in u['rules'] if re.search(r': \d+"', r)]
+            mag = [r for r in u['rules'] if any(r == s['n'] or r.startswith(s['n'] + ' (') for s in K4_SPELLS)]
+            us.append({'id': u['id'], 'name': u['name'], 'type': u['type'], 'lim': u.get('lim', ''), 'rows': [dict({k: r.get(k) for k in ('sp', 'me', 'sh', 'de', 'us', 'att', 'ne', 'ht', 'pts')}, size=k4_data['sizes'].get(r['s'], '') or '1') for r in u['rows']],
+                       'rules': [r for r in u['rules'] if r not in gun and r not in mag], 'ranged': gun, 'spells': mag, 'traits': u['traits'], 'gi': u['gen']['t'] if u.get('gen') else '', 'note': u.get('note', ''), 'opts': [o['t'] + (f" (+{'/'.join(str(v) for v in o['p'].values()) if isinstance(o['p'], dict) else o['p']} pts)" if o['p'] else '') for o in u['opts']]})
+        by = {u['id']: u for u in k4_data['units'][i]}
+        cat = lambda u: next((r['cat'] for r in u['rows'] if r['cat'] != 'aux'), 'aux')
+        out[i] = {'name': next(a['name'] for a in k4_data['armies'] if a['id'] == i), 'units': us, 'groups': [[n, [u['id'] for u in us if cat(by[u['id']]) == c]] for n, c in K4_SEC if any(cat(by[u['id']]) == c for u in us)]}
+    return out
 def build_wiki(out_name, articles, images, cfg, wdata, wdz, wgloss):
     missing_src = [x['slug'] for x in articles if not x.get('src')]
     if missing_src:
@@ -223,6 +239,7 @@ def build_wiki(out_name, articles, images, cfg, wdata, wdz, wgloss):
     w = open(os.path.join(base_dir, 'wiki.tpl.html'), encoding='utf-8').read()
     w = w.replace('__WIKI_NAME__', cfg['name']).replace('__WIKI_DESC__', cfg['desc'])
     w = w.replace('__WIKI_CFG__', js(cfg))
+    w = w.replace('__K4W__', js(k4_wiki({a['k4army'] for a in articles if a.get('k4army')})))
     w = w.replace('__ARCARD_JS__', arcard_js).replace('__ARCARD_CSS__', arcard_css)
     w = w.replace('__DATA__', js(wdata))
     w = w.replace('__DZTEAMS__', js(wdz))
