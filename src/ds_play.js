@@ -234,7 +234,7 @@ function dgpLabel() {
   g.units.forEach(u => { C[u.n] = (C[u.n] || 0) + 1; });
   g.units.forEach(u => { if (u.lbd) return; const s = {"Skeleton Warrior": "Skeleton", "Skeleton Archer": "Archer", "Dwarf Revenant": "Revenant", "Armoured Zombie": "Zombie"}[u.n] || u.n; if (u.k !== "minion" && C[u.n] < 2) { u.lb = s; u.lbd = 1; return; } const N = g.lbn || (g.lbn = {}); N[s] = (N[s] || 0) + 1; u.lb = `${s} ${N[s]}`; u.lbd = 1; });
 }
-function dgpLog(t, team) { const g = DGP.g; if (DGP.fast) return; g.log.push({r: g.round, s: team == null ? -1 : dgpWho(team), t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function dgpLog(t, team) { const g = DGP.g; if (DGP.fast && !PNP.rep) return; g.log.push({r: g.round, s: team == null ? -1 : dgpWho(team), t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
 function dgpNote(t, team, i) { if (DGP.fast) return; DGP.notes.push({t, s: dgpWho(team), i: i || "", at: Date.now()}); }
 function dgpSave() { if (DGP.nosave || !DGP.g) return; try { localStorage.setItem(DGP_LS, JSON.stringify(DGP.g)); } catch (e) {} }
 function dgpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(DGP_LS) || "null"); return g && g.v === 1 && g.units && g.doors ? g : null; } catch (e) { return null; } }
@@ -573,6 +573,6 @@ function dgpTimeUp(y, n) {
   const u = g.act ? dgpU(g.act.id) : y.team ? null : dgpLive(0).find(dgpMay);
   dgpAnswer(n > 6 ? dgpAIPick(y.team) : u ? {id: u.id, end: 1} : {k: "endturn"});
 }
-function dgpAnswer(v) { if (!DGP.ask) return; Object.assign(DGP, {ask: null, mode: null, to: null, tgt: null, opt: null, way: null}); dgpRun(v); }
+function dgpAnswer(v) { if (!DGP.ask) return; v = pcNetOut(DGP, v); Object.assign(DGP, {ask: null, mode: null, to: null, tgt: null, opt: null, way: null}); dgpRun(v); }
 function dgpPump(ms) { DGP.budget = Date.now() + ms; const p = DGP.pend; DGP.pend = null; dgpRun(p ? p.v : undefined); DGP.budget = 0; return !!DGP.gen; }
 function dgpGo() { clearTimeout(DGP.timer); DGP.gen = dgpMain(); DGP.pend = null; dgpRun(); }

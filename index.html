@@ -2421,6 +2421,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
 .pc-nst.ok{background:#12291b;border-color:#3f9a5c;color:#dff3e5}
 .pc-nst b{font-family:var(--head);font-size:18px}.pc-nst span{flex:1 1 220px;font-size:15.5px}
 .pc-mode.net.nfoe~.pc-vs .pc-army.s1,.pc-mode.net.njoin~.pc-vs .pc-army.s1,.pc-mode.net.nfoe~.pc-vs .pc-vsx,.pc-mode.net.njoin~.pc-vs .pc-vsx,.pc-mode.net.nhost~.pc-vs .pc-army.s1 select{display:none}
+.pc-mode.net.nsolo~.pc-vs,.pc-mode.net.nsolo~.sk-muted{display:none}
 .pc-mode.net.nfoe~.pc-go .sk-big,.pc-mode.net.njoin~.pc-go .sk-big,.pc-mode.net.njoin~.sk-pick,.pc-mode.net.nfoe~.sk-warnline,.pc-mode.net.njoin~.sk-warnline{display:none}
 .pc-mode.net.nfoe~.pc-vs,.pc-mode.net.njoin~.pc-vs{grid-template-columns:1fr}
 .pc-net{flex:none;font:600 15px/1 var(--head);padding:7px 12px;border-radius:14px;border:1px solid #3f9a5c;background:#12291b;color:#dff3e5;white-space:nowrap;cursor:pointer}
@@ -2580,7 +2581,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.215 · 01 Jan 2027 19:41 UTC</span><br>
+    <span class="ver-foot">v1.216 · 01 Jan 2027 19:45 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2691,7 +2692,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.215 · 01 Jan 2027 19:41 UTC";
+const APP_VERSION = "v1.216 · 01 Jan 2027 19:45 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -10774,13 +10775,13 @@ window.addEventListener("hashchange", () => netArrive(location.hash));
 if (/^#(join|reply)=/.test(location.hash)) { const h = location.hash; window.addEventListener("load", () => setTimeout(() => netArrive(h), 150)); }
 
 function pcNetModeHtml(k) {
-  const host = NET.side === 0 || !NET.up, up = NET.up && NET.k === k;
+  const host = NET.side === 0 || !NET.up, up = NET.up && NET.k === k, solo = NET_R[k].solo;
   queueMicrotask(() => pcNetLobby(k));
-  return `<div class="pc-names"><label class="s0">Your name<input type="text" maxlength="14" data-pcnname="1" value="${esc(NET.name)}" placeholder="Player 1" autocomplete="off"></label>${!up || host ? `<label class="t">Time for each go<select data-pctime="1">${PC_TIMES.map(([v, t]) => `<option value="${v}" ${PNP.tl === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}<div class="pc-nst${up ? " ok" : ""}"><b>${up ? `Connected to ${esc(netFoe())}` : "Not connected yet"}</b><span>${!up ? "Link the two devices first. Then each of you picks an army on your own device." : host ? NET.foe ? `${esc(netFoe())} is ready. Pick your army and the battle, then start.` : `Waiting for ${esc(netFoe())}.` : `Pick your army below. ${esc(netFoe())} picks the battle and starts it.`}</span><button class="tbtn${up ? "" : " primary"}" data-pcnet="open" data-k="${k}">${up ? "Connection" : "Connect"}</button></div><p>A player who runs out of time passes that activation or Turn. If the link drops, the game is saved on both devices and you can link up again.</p></div>`;
+  return `<div class="pc-names"><label class="s0">Your name<input type="text" maxlength="14" data-pcnname="1" value="${esc(NET.name)}" placeholder="Player 1" autocomplete="off"></label>${!up || host ? `<label class="t">Time for each go<select data-pctime="1">${PC_TIMES.map(([v, t]) => `<option value="${v}" ${PNP.tl === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}<div class="pc-nst${up ? " ok" : ""}"><b>${up ? `Connected to ${esc(netFoe())}` : "Not connected yet"}</b><span>${!up ? solo ? "Link the two devices first. Then the host picks the sides and starts." : "Link the two devices first. Then each of you picks an army on your own device." : host ? NET.foe ? `${esc(netFoe())} is ready. Pick ${solo ? "who plays which side" : "your army and the battle"}, then start.` : `Waiting for ${esc(netFoe())}.` : solo ? `${esc(netFoe())} picks the sides and starts the game. You join by yourself when it begins.` : `Pick your army below. ${esc(netFoe())} picks the battle and starts it.`}</span><button class="tbtn${up ? "" : " primary"}" data-pcnet="open" data-k="${k}">${up ? "Connection" : "Connect"}</button></div><p>A player who runs out of time passes that activation or Turn. If the link drops, the game is saved on both devices and you can link up again.</p></div>`;
 }
 function pcNetPick(ls, id) { return id === "net-foe" ? NET.foe : ls.find(l => l.id === id); }
 function pcNetSet(k, S) { if (pcNetWant(k) && NET.up && NET.side === 0 && NET.foe) S.o = "net-foe"; else if (S.o === "net-foe") S.o = null; }
-const pcNetCls = k => !pcNetWant(k) ? "" : ` net${NET.up && NET.k === k ? NET.side === 0 ? NET.foe ? " nhost" : " nfoe" : " njoin" : " nfoe"}`;
+const pcNetCls = k => !pcNetWant(k) ? "" : ` net${NET.up && NET.k === k ? NET.side === 0 ? NET.foe ? " nhost" : " nfoe" : NET_R[k].solo ? " njoin nsolo" : " njoin" : " nfoe"}`;
 
 
 const SK_LS = "ewp_skirmish_v1";
@@ -41972,7 +41973,7 @@ function sspDecks(M) {
   if (D.end === 1) g.deck.unshift("incoming");
   if (g.smart) while (g.hand.length < 3) { const c = g.deck.pop(); if (SSP_CARDS[c] && SSP_CARDS[c][4] === "ev") g.deck.unshift(c); else g.hand.push(c); }
 }
-function sspLog(t, side) { const g = SSP.g; if (SSP.fast) return; g.log.push({r: g.round, s: side == null ? -1 : side === g.me ? 0 : 1, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function sspLog(t, side) { const g = SSP.g; if (SSP.fast && !PNP.rep) return; g.log.push({r: g.round, s: side == null ? -1 : side === g.me ? 0 : 1, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
 function sspNote(t, side, i) { if (SSP.fast) return; SSP.notes.push({t, s: side === SSP.g.me ? 0 : 1, i: i || "", at: Date.now()}); }
 function sspSave() { if (SSP.nosave || !SSP.g) return; try { localStorage.setItem(SSP_LS, JSON.stringify(SSP.g)); } catch (e) {} }
 function sspLoadSaved() { try { const g = JSON.parse(localStorage.getItem(SSP_LS) || "null"); return g && g.v === 1 && g.units && g.B ? g : null; } catch (e) { return null; } }
@@ -42703,14 +42704,15 @@ function sspSeat(y) {
   const g = SSP.g, tn = y.k === "turn", X = g.nx, on = g.phase === "nexus" || g.phase === "int" ? 1 : 0;
   pcSeat(g, y.side === g.me ? 0 : 1, {why: tn ? y.side ? "The Nexus acts." : "A Mercenary turn." : "You have a choice to make.", key: tn ? `${g.round}|${g.phase}|${g.tn}|${X ? `${X.st}/${X.used.length}/${X.bon.length}` : ""}` : null, act: y.side === on && g.act, hide: y.side ? 1 : 0, up: n => sspTimeUp(y, n)});
 }
+function sspPick(y) { const g = SSP.g, a = JSON.stringify(g.act), v = sspAIPick(y); if (pcNetG(g)) g.act = JSON.parse(a); return v; }
 function sspTimeUp(y, n) {
   if (SSP.ask !== y) return;
   const g = SSP.g;
   Object.assign(SSP, {menu: null, story: null, sel: null}); sspZoomOff();
   if (y.k === "ask") { const v = typeof y.ai === "function" ? y.ai() : y.ai; sspAnswer(v === undefined ? null : v); return; }
-  sspAnswer(n > 4 ? sspAIPick(y) : g.act ? {k: "end", id: g.act.id} : y.side ? null : {k: "end", id: y.cand[0]});
+  sspAnswer(n > 4 ? sspPick(y) : g.act ? {k: "end", id: g.act.id} : y.side ? null : {k: "end", id: y.cand[0]});
 }
-function sspAnswer(v) { if (!SSP.ask) return; Object.assign(SSP, {ask: null, mode: null, to: null, tgt: null, opt: null, ab: []}); sspRun(v); }
+function sspAnswer(v) { if (!SSP.ask) return; v = pcNetOut(SSP, v); Object.assign(SSP, {ask: null, mode: null, to: null, tgt: null, opt: null, ab: []}); sspRun(v); }
 function sspPump(ms) { SSP.budget = Date.now() + ms; const p = SSP.pend; SSP.pend = null; sspRun(p ? p.v : undefined); SSP.budget = 0; return !!SSP.gen; }
 function sspGo() { clearTimeout(SSP.timer); SSP.gen = sspMain(); SSP.pend = null; sspRun(); }
 
@@ -42718,7 +42720,7 @@ const sspF = n => (+n).toFixed(2);
 const sspPc = p => p <= 0 ? "0%" : Math.max(1, Math.min(99, Math.round(p * 100))) + "%";
 const sspBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-ssp="${k}"${d || ""}>${t}</button>`;
 const sspImg = n => `images/starsaga/play/${n}.webp`;
-const SSP_UPDATES = [["v1.197", "Star Saga Play AI: Mission A, Mission B, Mission 1 and a Showdown against a boss, as the Mercenaries or as the Nexus, on Easy, Normal and Hard, with a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]];
+const SSP_UPDATES = [["v1.197", "Star Saga Play AI: Mission A, Mission B, Mission 1 and a Showdown against a boss, as the Mercenaries or as the Nexus, on Easy, Normal and Hard, with a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.216", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const SSP_FN = ["up", "right", "down", "left"];
 const sspSel = () => SSP.sel ? sspU(SSP.sel) : null;
 const sspMy = () => !!(SSP.g && SSP.ask && SSP.ask.k === "turn" && !sspAI(SSP.ask.side));
@@ -43054,7 +43056,8 @@ function sspGet(id) {
 const sspCrewOf = S => { const M = SSP_MAPS[S.mis]; return M.crew ? {name: "The breach team", units: M.crew.map(u => ({u, g: [], k: []}))} : sspGet(S.crew) || sspGet("pre-1"); };
 const sspBosses = () => SS.units.filter(u => u.t === "boss" && u.s);
 function sspSetupHtml() {
-  const S = SSP.setup, P0 = pcSetG(S), sv = SSP.saved, mine = sspCrews();
+  pcNetSet("ss", SSP.setup);
+  const S = SSP.setup, P0 = pcSetG(S, "ss"), sv = SSP.saved, mine = sspCrews();
   if (!SSP_MAPS[S.mis]) S.mis = "a";
   if (!sspGet(S.crew)) S.crew = "pre-1";
   if (!sspBosses().some(b => b.id === S.boss)) S.boss = "graves";
@@ -43063,9 +43066,9 @@ function sspSetupHtml() {
   const nexSel = M.boss ? `<select id="sspBoss" aria-label="Boss">${sspBosses().map(b => opt(b.id, b.n, b.id === S.boss)).join("")}</select>` : `<select disabled aria-label="Nexus"><option>Set by the mission</option></select>`;
   const names = C.units.map(m => sspMake(m.u, 0, "q").sh).join(", "), cnt = {}; M.en.forEach(e => { const n = SS_BY[e[0] === "BOSS" ? S.boss : e[0]].n; cnt[n] = (cnt[n] || 0) + 1; });
   const A = pcArmy(me ? 1 : 0, pcNar(P0, me ? "AI Mercenaries" : "Your Mercenaries"), crewSel, esc(names) + (M.crew ? "" : ` · ${pts} credits`), C.units.map(m => SS_BY[m.u].img), true), B = pcArmy(me ? 0 : 1, pcNar(P0, me ? "Your Nexus" : "AI Nexus"), nexSel, esc(Object.entries(cnt).map(([n, k]) => (k > 1 ? k + " " : "") + n).join(", ")), nx.map(id => SS_BY[id].img), true);
-  return `<div class="sk-setup">${pcHero(verName("ss"), pcTitle(S), "Break into the complex with Blaine's crew, or hunt them down as the Nexus.")}
+  return `<div class="sk-setup">${pcHero(verName("ss"), pcTitle(S, "ss"), "Break into the complex with Blaine's crew, or hunt them down as the Nexus.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(SSP_MAPS[sv.mis].n)}, round ${sv.round || 1}. ${sspBtn("resume", "Resume", "", "primary")} ${sspBtn("discard", "Discard")}</div>` : ""}
-    ${pcMode(S, sspRender, "The Nexus player sees hidden rooms and cards, so the screen covers the table when the device goes to that player.")}
+    ${pcMode(S, sspRender, "The Nexus player sees hidden rooms and cards, so the screen covers the table when the device goes to that player.", "ss")}
     ${me ? pcVs(B, A) : pcVs(A, B)}
     <div class="sk-pick"><label>Mission<select id="sspMis">${["a", "b", "1", "s"].map(k => opt(k, SSP_MAPS[k].n, k === S.mis)).join("")}</select></label>
       <label>${esc(pcNar(P0, "You play"))}<select id="sspMe">${opt(0, "The Mercenaries", !me)}${opt(1, "The Nexus", me)}</select></label>
@@ -43083,7 +43086,7 @@ function sspNotesHtml() {
 function sspRender() {
   const el = document.getElementById("ssp");
   if (!el || !el.classList.contains("open") || SSP.nosave || SSP.fast) return;
-  pcPnpOn(SSP.g, el); PNP.save = sspSave;
+  pcPnpOn(SSP.g, el, SSP); PNP.save = sspSave;
   const g = SSP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = SSP.sel + "|" + SSP.tgt;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${sspBtn("close", "⏏ Exit to builder")}</div></div>`;
   let top = "", bot = "";
@@ -43257,7 +43260,7 @@ function sspOpen() {
   if (matchMedia("(pointer:coarse)").matches) pcFull(true);
   if (!SSP.fsL) { SSP.fsL = true; const f = () => { const e = document.getElementById("ssp"); if (e && e.classList.contains("open") && SSP.g) sspRender(); }; document.addEventListener("fullscreenchange", f); window.addEventListener("resize", f); }
   sspRender();
-  if (SSP.g && !SSP.ask && SSP.g.phase !== "over") sspGo();
+  if (SSP.g && !SSP.ask && !SSP.wait && SSP.g.phase !== "over") sspGo();
 }
 const sspSimSetup = () => `<p class="sk-muted">The AI plays both sides against each other on the mission, crew and skill picked above.</p>
     <div class="sk-pick"><label>Games<select id="sspSimN" ${SSP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(+SSP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
@@ -43311,6 +43314,7 @@ function sspLeave() {
 }
 function sspResume() {
   if (!SSP.saved) return;
+  if (pcNetResume(SSP)) return;
   Object.assign(SSP, {g: SSP.saved, saved: null, view: null, az: 0, ask: null, rq: [], notes: [], sel: null, mode: null, to: null, tgt: null, fx: null, way: null, story: null, cone: null, boom: null, meas: null});
   sspDirty();
   if (SSP.g.act) SSP.sel = SSP.g.act.id;
@@ -43327,6 +43331,7 @@ function sspStart() {
   const S = SSP.setup;
   Object.assign(SSP, {saved: null, way: null, az: 0, cone: null, boom: null});
   const g = sspNew(sspCrewOf(S), {pnp: pcPnpNew(S), mis: S.mis, me: +S.me || 0, dif: pcPnpWant(S) ? "n" : S.dif, boss: S.boss});
+  if (pcNetStart(SSP)) return;
   SSP.story = SSP_MAPS[g.mis].intro;
   sspRender();
 }
@@ -43345,7 +43350,7 @@ function sspImport(file) {
       const d = JSON.parse(r.result), g = d && d.kind === "ss-play" ? d.g : null;
       if (!g || g.v !== 1 || !g.units || !SSP_MAPS[g.mis]) throw new Error("bad");
       clearTimeout(SSP.timer);
-      SSP.saved = g; SSP.menu = null; sspResume(); toast("Match loaded");
+      pcNetDrop(SSP); SSP.saved = g; SSP.menu = null; sspResume(); toast("Match loaded");
     } catch (e) { toast("That file is not a saved Star Saga match"); }
   };
   r.readAsText(file);
@@ -43363,14 +43368,14 @@ function sspClick(ev) {
   const k = t.dataset.ssp, set = m => () => { SSP.menu = m; sspRender(); };
   const A = {
     close: sspLeave, start: () => { if (!SSP.sim) sspStart(); }, resume: () => { if (!SSP.sim) sspResume(); }, simrun: sspSimRun, simstop: sspSimStop,
-    discard: () => { SSP.saved = null; try { localStorage.removeItem(SSP_LS); } catch (e) {} sspRender(); },
-    told: () => { SSP.story = null; g.used.told = 1; if (!SSP.gen && g.phase !== "over") sspGo(); else sspRender(); },
+    discard: () => { pcNetDrop(SSP); SSP.saved = null; try { localStorage.removeItem(SSP_LS); } catch (e) {} sspRender(); },
+    told: () => { SSP.story = null; if (!pcNetG(g)) g.used.told = 1; if (!SSP.gen && g.phase !== "over") sspGo(); else sspRender(); },
     menu: () => set(SSP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), mgoal: set("goal"), legx: set(null), msurr: set("surr"), card: () => { SSP.cardU = t.dataset.u; set("card")(); },
     surryes: () => { SSP.menu = null; if (g && g.phase !== "over") { clearTimeout(SSP.timer); Object.assign(SSP, {gen: null, ask: null, story: null}); sspWin(1 - sspMe(), pcP(g) ? `${pcPN(g, pcMe(g))} surrenders.` : "You surrender."); sspSave(); } sspRender(); },
     fs: () => { SSP.menu = null; pcFull(!document.fullscreenElement); setTimeout(sspRender, 300); },
     msave: () => { SSP.menu = null; sspExport(); sspRender(); }, mload: () => { const f = document.getElementById("sspFile"); if (f) f.click(); },
     mrules: () => { SSP.menu = null; sspRender(); openRules(); },
-    newgame: () => { clearTimeout(SSP.timer); Object.assign(SSP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null, story: null, fx: null, cone: null, boom: null}); try { localStorage.removeItem(SSP_LS); } catch (e) {} sspRender(); },
+    newgame: () => { pcNetDrop(SSP); clearTimeout(SSP.timer); Object.assign(SSP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null, story: null, fx: null, cone: null, boom: null}); try { localStorage.removeItem(SSP_LS); } catch (e) {} sspRender(); },
     vreset: () => { SSP.view = null; SSP.az = 0; sspApplyView(); },
     sel: () => sspSelect(t.dataset.u)
   };
@@ -43412,6 +43417,7 @@ function sspActK(k, d) {
   if (k === "boss") { go({k: "boss", b: d.b}); return; }
   if (k === "bmode") { const T = g.units.filter(v => v.side && sspLive(v) && (d.b === "order" ? v.uid === "guard" && sspReady(v) && v.x != null : (v === u || sspAdj(u, v)) && (d.b === "aid" ? v.wd : v.k === "min" && (d.b !== "serum" || v.uid !== "victim")))).map(v => v.id); clr({mode: {k: "boss", n: {order: "Order which guard?", aid: "First Aid on whom?", adr: "Adrenaline Shot for whom?", serum: "Give whom the serum?"}[d.b], T, cmd: {k: "boss", b: d.b}}}); }
 }
+pcNetReg("ss", {X: SSP, el: "ssp", open: sspOpen, resume: sspResume, render: sspRender, answer: sspAnswer, get: () => ({}), solo: 1, skip: ["n", "aiK", "aiN"], fix: () => { if (!NET.n && SSP.g.phase !== "over") SSP.story = SSP_MAPS[SSP.g.mis].intro; }});
 
 
 const DGP_LS = "ewp_ds_play_v1", DGP_W = 23, DGP_H = 10, DGP_D = [[1, 0], [0, 1], [-1, 0], [0, -1]];
@@ -43650,7 +43656,7 @@ function dgpLabel() {
   g.units.forEach(u => { C[u.n] = (C[u.n] || 0) + 1; });
   g.units.forEach(u => { if (u.lbd) return; const s = {"Skeleton Warrior": "Skeleton", "Skeleton Archer": "Archer", "Dwarf Revenant": "Revenant", "Armoured Zombie": "Zombie"}[u.n] || u.n; if (u.k !== "minion" && C[u.n] < 2) { u.lb = s; u.lbd = 1; return; } const N = g.lbn || (g.lbn = {}); N[s] = (N[s] || 0) + 1; u.lb = `${s} ${N[s]}`; u.lbd = 1; });
 }
-function dgpLog(t, team) { const g = DGP.g; if (DGP.fast) return; g.log.push({r: g.round, s: team == null ? -1 : dgpWho(team), t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function dgpLog(t, team) { const g = DGP.g; if (DGP.fast && !PNP.rep) return; g.log.push({r: g.round, s: team == null ? -1 : dgpWho(team), t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
 function dgpNote(t, team, i) { if (DGP.fast) return; DGP.notes.push({t, s: dgpWho(team), i: i || "", at: Date.now()}); }
 function dgpSave() { if (DGP.nosave || !DGP.g) return; try { localStorage.setItem(DGP_LS, JSON.stringify(DGP.g)); } catch (e) {} }
 function dgpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(DGP_LS) || "null"); return g && g.v === 1 && g.units && g.doors ? g : null; } catch (e) { return null; } }
@@ -43989,7 +43995,7 @@ function dgpTimeUp(y, n) {
   const u = g.act ? dgpU(g.act.id) : y.team ? null : dgpLive(0).find(dgpMay);
   dgpAnswer(n > 6 ? dgpAIPick(y.team) : u ? {id: u.id, end: 1} : {k: "endturn"});
 }
-function dgpAnswer(v) { if (!DGP.ask) return; Object.assign(DGP, {ask: null, mode: null, to: null, tgt: null, opt: null, way: null}); dgpRun(v); }
+function dgpAnswer(v) { if (!DGP.ask) return; v = pcNetOut(DGP, v); Object.assign(DGP, {ask: null, mode: null, to: null, tgt: null, opt: null, way: null}); dgpRun(v); }
 function dgpPump(ms) { DGP.budget = Date.now() + ms; const p = DGP.pend; DGP.pend = null; dgpRun(p ? p.v : undefined); DGP.budget = 0; return !!DGP.gen; }
 function dgpGo() { clearTimeout(DGP.timer); DGP.gen = dgpMain(); DGP.pend = null; dgpRun(); }
 
@@ -44164,7 +44170,7 @@ function dgpAIInt(I) {
   return b ? b.i : -1;
 }
 
-const DGP_UPDATES = [["v1.198", "Dungeon Saga Play AI: The Path of the Righteous as the Heroes or as the Overlord, with Easy, Normal and Hard and a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]];
+const DGP_UPDATES = [["v1.198", "Dungeon Saga Play AI: The Path of the Righteous as the Heroes or as the Overlord, with Easy, Normal and Hard and a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.216", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const dgpF = n => (+n).toFixed(2);
 const dgpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-dgp="${k}"${d || ""}>${t}</button>`;
 const dgpPct = p => p > 0 && p < 0.01 ? "<1%" : Math.round(p * 100) + "%";
@@ -44418,14 +44424,15 @@ function dgpMenuHtml() {
 const dgpParties = () => ["path", "quest"].concat(dsLists.filter(l => dsParty(l)).filter(l => { const p = dgpParty(l.id); return p && p.u.length === 4 && p.u.some(k => k === "venetia" || k === "danor"); }).map(l => l.id));
 const dgpNmP = p => p.id === "path" ? "The adventure's own Heroes" : p.id === "quest" ? "The Dwarf King's Quest Heroes" : p.n;
 function dgpSetupHtml() {
-  const S = DGP.setup, P0 = pcSetG(S), sv = DGP.saved, L = dgpParties();
+  pcNetSet("ds", DGP.setup);
+  const S = DGP.setup, P0 = pcSetG(S, "ds"), sv = DGP.saved, L = dgpParties();
   if (!L.includes(S.p)) S.p = "path";
   const hs = +S.hs || 0, P = dgpParty(S.p), pics = P.u.map(k => dsImg(DGP_IMG[k] || k)), F = ["grund", "dwarf-revenant", "skeleton-warrior", "skeleton-archer", "armoured-zombie"];
   const side = `<select id="dgpHs"><option value="0" ${hs ? "" : "selected"}>Heroes</option><option value="1" ${hs ? "selected" : ""}>The Overlord</option></select>`;
   const hero = (s, sel) => pcArmy(s, pcNar(P0, s ? "The AI plays" : "You play"), sel, `${P.u.map(k => esc(dsUnit(k).n)).join(", ")}`, pics, true), ol = (s, sel) => pcArmy(s, pcNar(P0, s ? "The AI plays" : "You play"), sel, "Grund, a Dwarf Revenant, Skeletons, an Archer and 2 Armoured Zombies. 2 Commands per Turn, 22 cards.", F.map(dsImg), true), fix = t => `<b class="dgp-fix">${t}</b>`;
-  return `<div class="sk-setup">${pcHero(verName("ds"), pcTitle(S), "The Path of the Righteous. Bring four Arcane Pillars back to life before Grund's dead overrun the hall.")}
+  return `<div class="sk-setup">${pcHero(verName("ds"), pcTitle(S, "ds"), "The Path of the Righteous. Bring four Arcane Pillars back to life before Grund's dead overrun the hall.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.party)}, Round ${sv.round}, ${sv.pnp ? esc(sv.pnp.n.join(" and ")) : `you play ${sv.hs ? "the Overlord" : "the Heroes"}`}. ${dgpBtn("resume", "Resume", "", "primary")} ${dgpBtn("discard", "Discard")}</div>` : ""}
-    ${pcMode(S, dgpRender, "The Overlord's cards stay hidden: the screen covers the table when the device goes to that player.")}
+    ${pcMode(S, dgpRender, "The Overlord's cards stay hidden: the screen covers the table when the device goes to that player.", "ds")}
     ${hs ? pcVs(ol(0, side), hero(1, fix("Heroes"))) : pcVs(hero(0, side), ol(1, fix("The Overlord")))}
     <div class="sk-pick"><label>Heroes<select id="dgpP">${L.map(id => { const p = dgpParty(id); return `<option value="${esc(id)}" ${id === S.p ? "selected" : ""}>${esc(dgpNmP(p))}</option>`; }).join("")}</select></label>
       ${P0.pnp ? "" : `<label>AI skill<select id="dgpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`}</div>
@@ -44443,7 +44450,7 @@ const DGP_PH = {hero: "Hero Turns", int: "Interrupt", ol: "Overlord Turn", end: 
 function dgpRender() {
   const el = document.getElementById("dgp");
   if (!el || !el.classList.contains("open") || DGP.nosave || DGP.fast) return;
-  pcPnpOn(DGP.g, el); PNP.save = dgpSave;
+  pcPnpOn(DGP.g, el, DGP); PNP.save = dgpSave;
   const g = DGP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = DGP.sel + "|" + DGP.tgt;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${dgpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const pil = g ? `<span class="dgp-pt" title="Arcane Pillars restored">${g.pillars.map(p => `<i class="${p.str ? dgpHid(p) ? "h" : "" : "on"}">${p.str && !dgpHid(p) ? p.str : ""}</i>`).join("")}<b>${g.pillars.filter(p => !p.str).length}/4</b> pillars</span>` : "";
@@ -44592,7 +44599,7 @@ function dgpOpen() {
   if (matchMedia("(pointer:coarse)").matches) pcFull(true);
   if (!DGP.fsL) { DGP.fsL = true; const f = () => { const e = document.getElementById("dgp"); if (e && e.classList.contains("open") && DGP.g) dgpRender(); }; document.addEventListener("fullscreenchange", f); window.addEventListener("resize", f); }
   dgpRender();
-  if (DGP.g && !DGP.ask && DGP.g.phase !== "over") dgpGo();
+  if (DGP.g && !DGP.ask && !DGP.wait && DGP.g.phase !== "over") dgpGo();
 }
 const dgpSimSetup = () => `<p class="sk-muted">The AI plays both sides at the skill picked above, with the Heroes picked above.</p>
     <div class="sk-pick"><label>Games<select id="dgpSimN" ${DGP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(+DGP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
@@ -44644,6 +44651,7 @@ function dgpLeave() {
 }
 function dgpResume() {
   if (!DGP.saved) return;
+  if (pcNetResume(DGP)) return;
   Object.assign(DGP, {g: DGP.saved, saved: null, view: null, az: 0, ask: null, rq: [], notes: [], sel: null, mode: null, to: null, tgt: null, fx: null, way: null});
   dgpDirty();
   if (DGP.g.act) DGP.sel = DGP.g.act.id;
@@ -44656,7 +44664,7 @@ window.addEventListener("load", () => {
   if (!re || typeof game === "undefined" || game !== "ds") return;
   setTimeout(() => { try { dgpOpen(); if (DGP.saved) dgpResume(); } catch (e) {} }, 60);
 });
-function dgpStart() { const S = DGP.setup; DGP.saved = null; DGP.az = 0; dgpNew({pnp: pcPnpNew(S), p: S.p, dif: pcPnpWant(S) ? "n" : S.dif, hs: S.hs}); dgpGo(); }
+function dgpStart() { const S = DGP.setup; DGP.saved = null; DGP.az = 0; dgpNew({pnp: pcPnpNew(S), p: S.p, dif: pcPnpWant(S) ? "n" : S.dif, hs: S.hs}); if (pcNetStart(DGP)) return; dgpGo(); }
 function dgpExport() {
   const g = DGP.g, a = document.createElement("a");
   if (!g) return;
@@ -44672,7 +44680,7 @@ function dgpImport(file) {
       const d = JSON.parse(r.result), g = d && d.kind === "ds-play" ? d.g : null;
       if (!g || g.v !== 1 || !g.units || !g.doors) throw new Error("bad");
       clearTimeout(DGP.timer);
-      DGP.saved = g; DGP.menu = null; dgpResume(); toast("Match loaded");
+      pcNetDrop(DGP); DGP.saved = g; DGP.menu = null; dgpResume(); toast("Match loaded");
     } catch (e) { toast("That file is not a saved Dungeon Saga match"); }
   };
   r.readAsText(file);
@@ -44690,13 +44698,13 @@ function dgpClick(ev) {
   const k = t.dataset.dgp, set = m => () => { DGP.menu = m; dgpRender(); };
   const A = {
     close: dgpLeave, start: () => { if (!DGP.sim) dgpStart(); }, resume: () => { if (!DGP.sim) dgpResume(); }, simrun: dgpSimRun, simstop: dgpSimStop,
-    discard: () => { DGP.saved = null; try { localStorage.removeItem(DGP_LS); } catch (e) {} dgpRender(); },
+    discard: () => { pcNetDrop(DGP); DGP.saved = null; try { localStorage.removeItem(DGP_LS); } catch (e) {} dgpRender(); },
     menu: () => set(DGP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), mstand: set("stand"), legx: set(null), msurr: set("surr"), ucard: () => { DGP.cardU = t.dataset.u; set("card")(); },
     surryes: () => { DGP.menu = null; if (g && g.phase !== "over") { clearTimeout(DGP.timer); DGP.gen = null; DGP.ask = null; g.over = {w: 1 - dgpMeT(), txt: pcP(g) ? `${pcPN(g, pcMe(g))} gave up the adventure.` : "You gave up the adventure."}; g.phase = "over"; dgpLog(pcQuitT(g) || "You surrender. The AI wins."); dgpSave(); } dgpRender(); },
     fs: () => { DGP.menu = null; pcFull(!document.fullscreenElement); setTimeout(dgpRender, 300); },
     msave: () => { DGP.menu = null; dgpExport(); dgpRender(); }, mload: () => { const f = document.getElementById("dgpFile"); if (f) f.click(); },
     mrules: () => { DGP.menu = null; dgpRender(); openRules(); },
-    newgame: () => { clearTimeout(DGP.timer); Object.assign(DGP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null}); try { localStorage.removeItem(DGP_LS); } catch (e) {} dgpRender(); },
+    newgame: () => { pcNetDrop(DGP); clearTimeout(DGP.timer); Object.assign(DGP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null}); try { localStorage.removeItem(DGP_LS); } catch (e) {} dgpRender(); },
     vreset: () => { DGP.view = null; DGP.az = 0; dgpApplyView(); }, sel: () => dgpSelect(t.dataset.u)
   };
   if (A[k]) { A[k](); return; }
@@ -44730,6 +44738,7 @@ function dgpActK(k, d) {
     dgpAnswer(cmd);
   }
 }
+pcNetReg("ds", {X: DGP, el: "dgp", open: dgpOpen, resume: dgpResume, render: dgpRender, answer: dgpAnswer, get: () => ({}), solo: 1});
 
 
 $("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "k4" ? k4pOpen() : game === "hf" ? fpOpen() : game === "ff" ? fqOpen() : game === "vg" ? vpOpen() : game === "db" ? bpOpen() : game === "aw" ? awpOpen() : game === "ss" ? sspOpen() : game === "ds" ? dgpOpen() : game === "dz" ? zpOpen() : skOpen();
@@ -44744,7 +44753,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.215", shown = false, last = 0;
+  var cur = "1.216", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();

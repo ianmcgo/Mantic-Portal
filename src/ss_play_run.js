@@ -50,7 +50,7 @@ function sspDecks(M) {
   if (D.end === 1) g.deck.unshift("incoming");
   if (g.smart) while (g.hand.length < 3) { const c = g.deck.pop(); if (SSP_CARDS[c] && SSP_CARDS[c][4] === "ev") g.deck.unshift(c); else g.hand.push(c); }
 }
-function sspLog(t, side) { const g = SSP.g; if (SSP.fast) return; g.log.push({r: g.round, s: side == null ? -1 : side === g.me ? 0 : 1, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function sspLog(t, side) { const g = SSP.g; if (SSP.fast && !PNP.rep) return; g.log.push({r: g.round, s: side == null ? -1 : side === g.me ? 0 : 1, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
 function sspNote(t, side, i) { if (SSP.fast) return; SSP.notes.push({t, s: side === SSP.g.me ? 0 : 1, i: i || "", at: Date.now()}); }
 function sspSave() { if (SSP.nosave || !SSP.g) return; try { localStorage.setItem(SSP_LS, JSON.stringify(SSP.g)); } catch (e) {} }
 function sspLoadSaved() { try { const g = JSON.parse(localStorage.getItem(SSP_LS) || "null"); return g && g.v === 1 && g.units && g.B ? g : null; } catch (e) { return null; } }
@@ -781,13 +781,14 @@ function sspSeat(y) {
   const g = SSP.g, tn = y.k === "turn", X = g.nx, on = g.phase === "nexus" || g.phase === "int" ? 1 : 0;
   pcSeat(g, y.side === g.me ? 0 : 1, {why: tn ? y.side ? "The Nexus acts." : "A Mercenary turn." : "You have a choice to make.", key: tn ? `${g.round}|${g.phase}|${g.tn}|${X ? `${X.st}/${X.used.length}/${X.bon.length}` : ""}` : null, act: y.side === on && g.act, hide: y.side ? 1 : 0, up: n => sspTimeUp(y, n)});
 }
+function sspPick(y) { const g = SSP.g, a = JSON.stringify(g.act), v = sspAIPick(y); if (pcNetG(g)) g.act = JSON.parse(a); return v; }
 function sspTimeUp(y, n) {
   if (SSP.ask !== y) return;
   const g = SSP.g;
   Object.assign(SSP, {menu: null, story: null, sel: null}); sspZoomOff();
   if (y.k === "ask") { const v = typeof y.ai === "function" ? y.ai() : y.ai; sspAnswer(v === undefined ? null : v); return; }
-  sspAnswer(n > 4 ? sspAIPick(y) : g.act ? {k: "end", id: g.act.id} : y.side ? null : {k: "end", id: y.cand[0]});
+  sspAnswer(n > 4 ? sspPick(y) : g.act ? {k: "end", id: g.act.id} : y.side ? null : {k: "end", id: y.cand[0]});
 }
-function sspAnswer(v) { if (!SSP.ask) return; Object.assign(SSP, {ask: null, mode: null, to: null, tgt: null, opt: null, ab: []}); sspRun(v); }
+function sspAnswer(v) { if (!SSP.ask) return; v = pcNetOut(SSP, v); Object.assign(SSP, {ask: null, mode: null, to: null, tgt: null, opt: null, ab: []}); sspRun(v); }
 function sspPump(ms) { SSP.budget = Date.now() + ms; const p = SSP.pend; SSP.pend = null; sspRun(p ? p.v : undefined); SSP.budget = 0; return !!SSP.gen; }
 function sspGo() { clearTimeout(SSP.timer); SSP.gen = sspMain(); SSP.pend = null; sspRun(); }

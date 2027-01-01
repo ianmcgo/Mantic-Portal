@@ -7,7 +7,7 @@ const C={
  ds:{G:'DGP',p:'dgp',turn:'dgpAIPick(DGP.ask.team)'},
  hf:{G:'FP',p:'fp',turn:'fpAIPick()',dp:'fpAIDeploy(a.side);fpAnswer(true)'},
  dz:{G:'ZP',p:'zp',turn:'zpAIPick()',dp:'zpFill(a.side);zpAnswer(true)'},
- ss:{G:'SSP',p:'ssp',turn:'sspAIPick(SSP.ask)'},
+ ss:{G:'SSP',p:'ssp',turn:'sspPick(SSP.ask)'},
 };
 const [,,k,secs='45',vw='1400',vh='900',tl='0',cuts='2',set='{}']=process.argv,c=Object.assign({},C[k],JSON.parse(process.env.CX||'{}'));
 const url=process.env.URL||'http://localhost:8765/index.html',sl=ms=>new Promise(r=>setTimeout(r,ms));

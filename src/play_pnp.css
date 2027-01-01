@@ -44,6 +44,7 @@
 .pc-nst.ok{background:#12291b;border-color:#3f9a5c;color:#dff3e5}
 .pc-nst b{font-family:var(--head);font-size:18px}.pc-nst span{flex:1 1 220px;font-size:15.5px}
 .pc-mode.net.nfoe~.pc-vs .pc-army.s1,.pc-mode.net.njoin~.pc-vs .pc-army.s1,.pc-mode.net.nfoe~.pc-vs .pc-vsx,.pc-mode.net.njoin~.pc-vs .pc-vsx,.pc-mode.net.nhost~.pc-vs .pc-army.s1 select{display:none}
+.pc-mode.net.nsolo~.pc-vs,.pc-mode.net.nsolo~.sk-muted{display:none}
 .pc-mode.net.nfoe~.pc-go .sk-big,.pc-mode.net.njoin~.pc-go .sk-big,.pc-mode.net.njoin~.sk-pick,.pc-mode.net.nfoe~.sk-warnline,.pc-mode.net.njoin~.sk-warnline{display:none}
 .pc-mode.net.nfoe~.pc-vs,.pc-mode.net.njoin~.pc-vs{grid-template-columns:1fr}
 .pc-net{flex:none;font:600 15px/1 var(--head);padding:7px 12px;border-radius:14px;border:1px solid #3f9a5c;background:#12291b;color:#dff3e5;white-space:nowrap;cursor:pointer}

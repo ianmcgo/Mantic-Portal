@@ -2,7 +2,7 @@ const sspF = n => (+n).toFixed(2);
 const sspPc = p => p <= 0 ? "0%" : Math.max(1, Math.min(99, Math.round(p * 100))) + "%";
 const sspBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-ssp="${k}"${d || ""}>${t}</button>`;
 const sspImg = n => `images/starsaga/play/${n}.webp`;
-const SSP_UPDATES = [["v1.197", "Star Saga Play AI: Mission A, Mission B, Mission 1 and a Showdown against a boss, as the Mercenaries or as the Nexus, on Easy, Normal and Hard, with a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]];
+const SSP_UPDATES = [["v1.197", "Star Saga Play AI: Mission A, Mission B, Mission 1 and a Showdown against a boss, as the Mercenaries or as the Nexus, on Easy, Normal and Hard, with a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.216", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const SSP_FN = ["up", "right", "down", "left"];
 const sspSel = () => SSP.sel ? sspU(SSP.sel) : null;
 const sspMy = () => !!(SSP.g && SSP.ask && SSP.ask.k === "turn" && !sspAI(SSP.ask.side));
@@ -338,7 +338,8 @@ function sspGet(id) {
 const sspCrewOf = S => { const M = SSP_MAPS[S.mis]; return M.crew ? {name: "The breach team", units: M.crew.map(u => ({u, g: [], k: []}))} : sspGet(S.crew) || sspGet("pre-1"); };
 const sspBosses = () => SS.units.filter(u => u.t === "boss" && u.s);
 function sspSetupHtml() {
-  const S = SSP.setup, P0 = pcSetG(S), sv = SSP.saved, mine = sspCrews();
+  pcNetSet("ss", SSP.setup);
+  const S = SSP.setup, P0 = pcSetG(S, "ss"), sv = SSP.saved, mine = sspCrews();
   if (!SSP_MAPS[S.mis]) S.mis = "a";
   if (!sspGet(S.crew)) S.crew = "pre-1";
   if (!sspBosses().some(b => b.id === S.boss)) S.boss = "graves";
@@ -347,9 +348,9 @@ function sspSetupHtml() {
   const nexSel = M.boss ? `<select id="sspBoss" aria-label="Boss">${sspBosses().map(b => opt(b.id, b.n, b.id === S.boss)).join("")}</select>` : `<select disabled aria-label="Nexus"><option>Set by the mission</option></select>`;
   const names = C.units.map(m => sspMake(m.u, 0, "q").sh).join(", "), cnt = {}; M.en.forEach(e => { const n = SS_BY[e[0] === "BOSS" ? S.boss : e[0]].n; cnt[n] = (cnt[n] || 0) + 1; });
   const A = pcArmy(me ? 1 : 0, pcNar(P0, me ? "AI Mercenaries" : "Your Mercenaries"), crewSel, esc(names) + (M.crew ? "" : ` · ${pts} credits`), C.units.map(m => SS_BY[m.u].img), true), B = pcArmy(me ? 0 : 1, pcNar(P0, me ? "Your Nexus" : "AI Nexus"), nexSel, esc(Object.entries(cnt).map(([n, k]) => (k > 1 ? k + " " : "") + n).join(", ")), nx.map(id => SS_BY[id].img), true);
-  return `<div class="sk-setup">${pcHero(verName("ss"), pcTitle(S), "Break into the complex with Blaine's crew, or hunt them down as the Nexus.")}
+  return `<div class="sk-setup">${pcHero(verName("ss"), pcTitle(S, "ss"), "Break into the complex with Blaine's crew, or hunt them down as the Nexus.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(SSP_MAPS[sv.mis].n)}, round ${sv.round || 1}. ${sspBtn("resume", "Resume", "", "primary")} ${sspBtn("discard", "Discard")}</div>` : ""}
-    ${pcMode(S, sspRender, "The Nexus player sees hidden rooms and cards, so the screen covers the table when the device goes to that player.")}
+    ${pcMode(S, sspRender, "The Nexus player sees hidden rooms and cards, so the screen covers the table when the device goes to that player.", "ss")}
     ${me ? pcVs(B, A) : pcVs(A, B)}
     <div class="sk-pick"><label>Mission<select id="sspMis">${["a", "b", "1", "s"].map(k => opt(k, SSP_MAPS[k].n, k === S.mis)).join("")}</select></label>
       <label>${esc(pcNar(P0, "You play"))}<select id="sspMe">${opt(0, "The Mercenaries", !me)}${opt(1, "The Nexus", me)}</select></label>
@@ -367,7 +368,7 @@ function sspNotesHtml() {
 function sspRender() {
   const el = document.getElementById("ssp");
   if (!el || !el.classList.contains("open") || SSP.nosave || SSP.fast) return;
-  pcPnpOn(SSP.g, el); PNP.save = sspSave;
+  pcPnpOn(SSP.g, el, SSP); PNP.save = sspSave;
   const g = SSP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = SSP.sel + "|" + SSP.tgt;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${sspBtn("close", "⏏ Exit to builder")}</div></div>`;
   let top = "", bot = "";
@@ -541,7 +542,7 @@ function sspOpen() {
   if (matchMedia("(pointer:coarse)").matches) pcFull(true);
   if (!SSP.fsL) { SSP.fsL = true; const f = () => { const e = document.getElementById("ssp"); if (e && e.classList.contains("open") && SSP.g) sspRender(); }; document.addEventListener("fullscreenchange", f); window.addEventListener("resize", f); }
   sspRender();
-  if (SSP.g && !SSP.ask && SSP.g.phase !== "over") sspGo();
+  if (SSP.g && !SSP.ask && !SSP.wait && SSP.g.phase !== "over") sspGo();
 }
 const sspSimSetup = () => `<p class="sk-muted">The AI plays both sides against each other on the mission, crew and skill picked above.</p>
     <div class="sk-pick"><label>Games<select id="sspSimN" ${SSP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(+SSP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
@@ -595,6 +596,7 @@ function sspLeave() {
 }
 function sspResume() {
   if (!SSP.saved) return;
+  if (pcNetResume(SSP)) return;
   Object.assign(SSP, {g: SSP.saved, saved: null, view: null, az: 0, ask: null, rq: [], notes: [], sel: null, mode: null, to: null, tgt: null, fx: null, way: null, story: null, cone: null, boom: null, meas: null});
   sspDirty();
   if (SSP.g.act) SSP.sel = SSP.g.act.id;
@@ -611,6 +613,7 @@ function sspStart() {
   const S = SSP.setup;
   Object.assign(SSP, {saved: null, way: null, az: 0, cone: null, boom: null});
   const g = sspNew(sspCrewOf(S), {pnp: pcPnpNew(S), mis: S.mis, me: +S.me || 0, dif: pcPnpWant(S) ? "n" : S.dif, boss: S.boss});
+  if (pcNetStart(SSP)) return;
   SSP.story = SSP_MAPS[g.mis].intro;
   sspRender();
 }
@@ -629,7 +632,7 @@ function sspImport(file) {
       const d = JSON.parse(r.result), g = d && d.kind === "ss-play" ? d.g : null;
       if (!g || g.v !== 1 || !g.units || !SSP_MAPS[g.mis]) throw new Error("bad");
       clearTimeout(SSP.timer);
-      SSP.saved = g; SSP.menu = null; sspResume(); toast("Match loaded");
+      pcNetDrop(SSP); SSP.saved = g; SSP.menu = null; sspResume(); toast("Match loaded");
     } catch (e) { toast("That file is not a saved Star Saga match"); }
   };
   r.readAsText(file);
@@ -647,14 +650,14 @@ function sspClick(ev) {
   const k = t.dataset.ssp, set = m => () => { SSP.menu = m; sspRender(); };
   const A = {
     close: sspLeave, start: () => { if (!SSP.sim) sspStart(); }, resume: () => { if (!SSP.sim) sspResume(); }, simrun: sspSimRun, simstop: sspSimStop,
-    discard: () => { SSP.saved = null; try { localStorage.removeItem(SSP_LS); } catch (e) {} sspRender(); },
-    told: () => { SSP.story = null; g.used.told = 1; if (!SSP.gen && g.phase !== "over") sspGo(); else sspRender(); },
+    discard: () => { pcNetDrop(SSP); SSP.saved = null; try { localStorage.removeItem(SSP_LS); } catch (e) {} sspRender(); },
+    told: () => { SSP.story = null; if (!pcNetG(g)) g.used.told = 1; if (!SSP.gen && g.phase !== "over") sspGo(); else sspRender(); },
     menu: () => set(SSP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), mgoal: set("goal"), legx: set(null), msurr: set("surr"), card: () => { SSP.cardU = t.dataset.u; set("card")(); },
     surryes: () => { SSP.menu = null; if (g && g.phase !== "over") { clearTimeout(SSP.timer); Object.assign(SSP, {gen: null, ask: null, story: null}); sspWin(1 - sspMe(), pcP(g) ? `${pcPN(g, pcMe(g))} surrenders.` : "You surrender."); sspSave(); } sspRender(); },
     fs: () => { SSP.menu = null; pcFull(!document.fullscreenElement); setTimeout(sspRender, 300); },
     msave: () => { SSP.menu = null; sspExport(); sspRender(); }, mload: () => { const f = document.getElementById("sspFile"); if (f) f.click(); },
     mrules: () => { SSP.menu = null; sspRender(); openRules(); },
-    newgame: () => { clearTimeout(SSP.timer); Object.assign(SSP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null, story: null, fx: null, cone: null, boom: null}); try { localStorage.removeItem(SSP_LS); } catch (e) {} sspRender(); },
+    newgame: () => { pcNetDrop(SSP); clearTimeout(SSP.timer); Object.assign(SSP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null, story: null, fx: null, cone: null, boom: null}); try { localStorage.removeItem(SSP_LS); } catch (e) {} sspRender(); },
     vreset: () => { SSP.view = null; SSP.az = 0; sspApplyView(); },
     sel: () => sspSelect(t.dataset.u)
   };
@@ -696,3 +699,4 @@ function sspActK(k, d) {
   if (k === "boss") { go({k: "boss", b: d.b}); return; }
   if (k === "bmode") { const T = g.units.filter(v => v.side && sspLive(v) && (d.b === "order" ? v.uid === "guard" && sspReady(v) && v.x != null : (v === u || sspAdj(u, v)) && (d.b === "aid" ? v.wd : v.k === "min" && (d.b !== "serum" || v.uid !== "victim")))).map(v => v.id); clr({mode: {k: "boss", n: {order: "Order which guard?", aid: "First Aid on whom?", adr: "Adrenaline Shot for whom?", serum: "Give whom the serum?"}[d.b], T, cmd: {k: "boss", b: d.b}}}); }
 }
+pcNetReg("ss", {X: SSP, el: "ssp", open: sspOpen, resume: sspResume, render: sspRender, answer: sspAnswer, get: () => ({}), solo: 1, skip: ["n", "aiK", "aiN"], fix: () => { if (!NET.n && SSP.g.phase !== "over") SSP.story = SSP_MAPS[SSP.g.mis].intro; }});
