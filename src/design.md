@@ -1705,6 +1705,10 @@ Ian, 1 Jan 2027: one player hosts from their device, the other joins, with no se
 4. Nothing outside an answer may change `g`, and no die may be rolled while a question is open (`g.rs` is put back before the answer).
 5. Run `net_test.js` (two bots, random cuts and reloads) and `net_flow.js` (links, QR, clock, surrender, new game). Both need `python3 -m http.server 8765` in the repo root; file:// loses localStorage on reload in headless Chromium.
 
+### Per game notes
+- Vanguard (v1.212): `g.tk` is a cache, so it is in `skip`.
+- Firefight (v1.213): ready-made lists depend on the game size. The host picks the size, so `fqGet("net-foe")` builds a ready-made list again from its id and only uses the sent copy for the player's own lists.
+
 Not tested: real phones, Safari, Firefox, the camera with a real lens, two different networks.
 
 Libraries: qrcode-generator 2.0.4 (Kazuhiko Arase, MIT) and jsQR 1.4.0 (Cosmo Wolfe, Apache 2.0), licences in `src/vendor/`.

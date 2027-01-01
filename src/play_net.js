@@ -223,7 +223,7 @@ function netGotList(m) {
 function pcNetStart(X) {
   const g = X.g;
   if (!pcNetWant(NET.k) || !NET_R[NET.k] || NET_R[NET.k].X !== X) return false;
-  if (!NET.up) return false;
+  if (!NET.up || !g.pnp) return false;
   NET.gid = netB64(crypto.getRandomValues(new Uint8Array(9)));
   Object.assign(NET, {X, side: 0, n: 0, ans: [], seen: null, inq: [], end: null, over: null, rec: null});
   g.pnp = {n: [netMy(), netFoe()], seat: 0, tl: g.pnp ? g.pnp.tl : 0, ck: null, tk: null, net: {gid: NET.gid}};
