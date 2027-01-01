@@ -815,6 +815,7 @@ const GAMES = {
 if (location.hash === "#dreadball") { store(false, "ewp.game", "db"); history.replaceState(null, "", location.pathname + location.search); }
 if (location.hash === "#vanguard") { store(false, "ewp.game", "vg"); history.replaceState(null, "", location.pathname + location.search); }
 if (location.hash === "#dungeonsaga") { store(false, "ewp.game", "ds"); history.replaceState(null, "", location.pathname + location.search); }
+if (location.hash === "#kow4") { store(false, "ewp.game", "k4"); history.replaceState(null, "", location.pathname + location.search); }
 if (location.hash === "#starsaga") { store(false, "ewp.game", "ss"); history.replaceState(null, "", location.pathname + location.search); }
 if (/^#join=/.test(location.hash)) { try { const k = ["vg", "ff", "aw", "db", "ds", "hf", "dz", "ss", "k4", "kh", "ar", "ew"][atob(location.hash.slice(6, 10).replace(/-/g, "+").replace(/_/g, "/")).charCodeAt(0) & 15]; if (GAMES[k]) store(false, "ewp.game", k); } catch (e) {} }
 const verTag = id => GAMES[id].ver || "(version unknown)";

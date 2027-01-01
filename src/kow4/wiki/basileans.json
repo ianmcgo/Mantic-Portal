@@ -1,0 +1,308 @@
+{
+ "faction": "basileans",
+ "section": [
+  "The list comes from the Fracture expansion of 2026. Mantic's playtesters describe Basilea as a resilient army that grinds an enemy down from strong positions, but one that can also push forward when it has to. It leans on Iron Resolve, which nearly every unit has, on healing from Phoenixes and priests, and on commanders who each change how the army is built: High Paladins make Paladin Knights Core, the Abbess does the same for Panther Lancers and sharpens the Sisterhood around her, and the winged heroes open up Elohi and Phoenixes.\n\nIts own spell is the Holy Lance, a beam of light that gets weaker the further it travels, and its best known Command Order is Borne by Angels, which lifts infantry over the battlefield.",
+  [
+   "Mantic Games website, \"Fracture Army Focus: Basilea\"",
+   "Mantic Games website, \"Kings of War Fracture Preview: Armies and Rules\"",
+   "Mantic Companion, Kings of War 4th edition list builder (Basileans)"
+  ]
+ ],
+ "units": {
+  "abbess": "abbess",
+  "high-paladin": "high-paladin",
+  "samacris-mother-of-phoenixes": "samacris-mother-of-phoenixes",
+  "jullius-dragon-of-heaven": "jullius-dragon-of-heaven",
+  "gnaeus-sallustis": "gnaeus-sallustis",
+  "alanis-sallustis": "alanis-sallustis",
+  "dictator": "basilean-dictator",
+  "ur-elohi": "ur-elohi",
+  "orion": "orion",
+  "men-at-arms": "men-at-arms",
+  "men-at-arms-crossbows": "basilean-crossbowmen-and-arbalests",
+  "paladin-foot-knights": "paladin-foot-guard",
+  "gur-panthers": "gur-panthers",
+  "sisterhood-scouts": "sisterhood-scouts",
+  "ogre-palace-guard": "ogre-palace-guard",
+  "paladin-knights": "paladin-knights",
+  "order-of-the-abyssal-hunt": "order-of-the-abyssal-hunt",
+  "elohi": "elohi",
+  "phoenix": "phoenixes"
+ },
+ "add": {
+  "gnaeus-sallustis": [
+   "Gnaeus is the Grand Master of the paladin order and comes from a rare Elohi bloodline, which gives him great strength and a very long life. He rides Nakir, a giant Basilean lion, and no army under his command is said to have lost a battle. Soldiers and paladins love him, the Hegemon listens to him, and some in Basilea have begun to worry about how much power that gives him. In the fourth Sacred Ark novel he marches across Primovantor to stop the return of the necromancer Arteri.",
+   [
+    "Mantic Games website, \"Gnaeus Sallustis, Grand Master of the Paladin Order\"",
+    "Mantic Games website, \"Kings of War June Pre-Orders: Basilea Rides To War\"",
+    "Mantic Games website, \"Last Light (Sacred Ark, Book 4)\""
+   ]
+  ],
+  "orion": [
+   "Orion first appears in Steps to Deliverance as a survivor of the first clash between the paladins and Dionne's rebels: a big, blond man with a violent temper and a gentler side he hides. After the stand at the Battle of Andro he was made a Paladin Defender, and he helped escort a holy relic back to the Brothermark. By the time of Samarik he was Lord Paladin of the Order of the Sacred Ark, whose banner is a white phoenix.",
+   [
+    "Mantic Games website, \"Author's Notes: Steps to Deliverance\"",
+    "Mantic Games website, \"Faith Aligned (Sacred Ark, Book 2)\"",
+    "Mantic Games website, \"The Siege of Samarik: No Slumber for Captains of the Line\""
+   ]
+  ],
+  "phoenixes": [
+   "The phoenix is the emblem of Basilea and stands for rebirth and holy fire. Mages of the Hegemony call the great birds to battle. Legend says they were made from the flames of Fulgria, the Shining One of fire. In the 4th edition army one Phoenix can become an Ancient Phoenix when Samacris is in the army.",
+   [
+    "Mantic Games website, \"Basilean Phoenix\"",
+    "Mantic Games website, \"Fracture Army Focus: Basilea\""
+   ]
+  ],
+  "elohi": [
+   "The Shining Ones send the Elohi down from Mount Kolosu to protect the land they chose. Their armour is made of metals nobody can name, and their swords and spears recall the weapons of the God War.",
+   [
+    "Mantic Games website, \"Elohi Troop\""
+   ]
+  ],
+  "samacris-mother-of-phoenixes": [
+   "In the 4th edition army Samacris is the healer among the winged commanders. She radiates life around her, and only with her in the army can a Phoenix grow into an Ancient Phoenix.",
+   [
+    "Mantic Games website, \"Fracture Army Focus: Basilea\""
+   ]
+  ],
+  "jullius-dragon-of-heaven": [
+   "In the 4th edition army Jullius is the fighter among the winged commanders. With him as General the Elohi may march as regular Specialist units instead of rare Support.",
+   [
+    "Mantic Games website, \"Fracture Army Focus: Basilea\"",
+    "Mantic Games website, \"Kings of War Fracture Preview: Armies and Rules\""
+   ]
+  ],
+  "alanis-sallustis": [
+   "Since Fracture Alanis can also join a Kings of War army, alone or at the head of Alanis's Company with the three units from her Champions box.",
+   [
+    "Mantic Games website, \"Alanis Sallustis\""
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Aestelle",
+   "kind": "person",
+   "units": [
+    "aestelle"
+   ],
+   "text": "Aestelle is a mercenary and adventurer who once belonged to the Sisterhood, and one of the lead characters of Mark Barber's Sacred Ark novels. She is driven, deadly and not all that she seems.\n\nShe enters the story in Steps to Deliverance. The Battle of Andro made her rich and famous but left her empty, and in Hero Falling she gathers old companions and returns to the Mountains of Tarkis, because what she did before that battle had woken something evil there. In Last Light she marches with Tancred, Orion and the paladins under Gnaeus Sallustis.\n\nFracture gave her rules for the tabletop as a Champion of the Basilean army. Mantic plans a printable miniature of her.",
+   "src": [
+    "Mantic Games website, \"Author's Notes: Steps to Deliverance\"",
+    "Mantic Games website, \"Hero Falling (Sacred Ark, Book 3)\"",
+    "Mantic Games website, \"Last Light (Sacred Ark, Book 4)\"",
+    "Mantic Games website, \"Kings of War Fracture Preview: Armies and Rules\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Basileans)"
+   ],
+   "aliases": [
+    "Aestelle"
+   ]
+  },
+  {
+   "title": "Sisterhood Infantry",
+   "kind": "unit",
+   "units": [
+    "sisterhood-infantry"
+   ],
+   "text": "Sisters do every kind of work, from bodyguard to siege engineer, but most of them stand in the front line of Basilea's holy wars. Many orders follow the rule of Oredorus and give up armour for speed. They fight as quick, skilled skirmishers with heavy flails or with the glaive, a curved cousin of the koliskos.",
+   "src": [
+    "Mantic Games website, \"Basilean Sisterhood Regiment\"",
+    "Mantic Games website, \"Basilean Sisterhood Infantry Horde\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Basileans)"
+   ],
+   "aliases": [
+    "Sisterhood Infantry"
+   ]
+  },
+  {
+   "title": "Sisterhood Panther Lancers",
+   "kind": "unit",
+   "units": [
+    "sisterhood-panther-lancers"
+   ],
+   "text": "The best known of all the Sisterhoods come from Tarkis, once a small kingdom famous for its light troops and still famous for its Gur Panthers. The cats hate the smell of people. They can be trained to put up with it, but they let nobody except a woman ride them. The lancers carry curved glaives and are fast, agile cavalry that worry the flanks of an enemy attack.",
+   "src": [
+    "Mantic Games website, \"Basilean Sisterhood Panther Lancers\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Basileans)"
+   ],
+   "aliases": [
+    "Sisterhood Panther Lancers",
+    "Panther Lancers"
+   ]
+  },
+  {
+   "title": "Paladin Monster Slayers",
+   "kind": "unit",
+   "units": [
+    "paladin-monster-slayers"
+   ],
+   "text": "Monster Slayers have been page, squire and at last full Paladin, and then trained for years more to face the worst enemies of the Hegemony. They wear heavy armour and go after the largest beasts on the field without hesitating. An army has at most one such horde.\n\nThe same unit can take the field as Defenders of the Mark, with better armour instead of the monster hunting skills. Players of the old Brothermark army will recognise the style.",
+   "src": [
+    "Mantic Games website, \"Basilean Paladin Monster Slayers Horde\"",
+    "Mantic Games website, \"Fracture Army Focus: Basilea\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Basileans)"
+   ],
+   "aliases": [
+    "Paladin Monster Slayers",
+    "Defenders of the Mark"
+   ]
+  },
+  {
+   "title": "High Paladin on Dragon",
+   "kind": "unit",
+   "units": [
+    "high-paladin-on-dragon"
+   ],
+   "text": "High Paladins are the warrior-priests who lead Basilea's paladins. Most ride strong chargers, but when the need is great one of them will saddle a dragon, a savage creature that only bends to the will of a High Paladin. Few sights in Pannithor match one coming down out of the sky over a battle.",
+   "src": [
+    "Mantic Games website, \"Basilean High Paladin on Dragon\"",
+    "Mantic Games website, \"Kings of War June Pre-Orders: Basilea Rides To War\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Basileans)"
+   ],
+   "aliases": [
+    "High Paladin on Dragon"
+   ]
+  },
+  {
+   "title": "War Priest",
+   "kind": "unit",
+   "units": [
+    "war-priest"
+   ],
+   "text": "Magic is part of everyday life in Basilea, and that includes war. Its battle mages and priests throw fire at the enemy, mend wounded soldiers and bless the weapons of the regiments beside them. Basileans have found that magic works especially well against the creatures of the Abyss.",
+   "src": [
+    "Mantic Games website, \"Basilean War Priest with Staff\"",
+    "Mantic Games website, \"Kings of War June Pre-Orders: Basilea Rides To War\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Basileans)"
+   ],
+   "aliases": [
+    "War Priest",
+    "War Priests"
+   ]
+  },
+  {
+   "title": "Bearer of the Holy Icon",
+   "kind": "unit",
+   "units": [
+    "bearer-of-the-holy-icon"
+   ],
+   "text": "The holy icons of Basilea are golden images of saints or the old flags of famous regiments. Brave young acolytes carry them into battle. They are no great fighters, but soldiers near an icon stand when they would otherwise run.",
+   "src": [
+    "Kings of War: The World of Pannithor (Mantic Games), p. 42",
+    "Mantic Companion, Kings of War 4th edition list builder (Basileans)"
+   ],
+   "aliases": [
+    "Bearer of the Holy Icon"
+   ]
+  },
+  {
+   "title": "Ogre Palace Guard Captain",
+   "kind": "unit",
+   "units": [
+    "ogre-palace-guard-captain"
+   ],
+   "text": "The captain of the ogres who guard the Hegemon's palace. When a captain takes to the field, a unit of the Palace Guard marches as part of the main battle line instead of being a rare sight.",
+   "src": [
+    "Kings of War: The World of Pannithor (Mantic Games), p. 42",
+    "Mantic Companion, Kings of War 4th edition list builder (Basileans)"
+   ],
+   "aliases": [
+    "Ogre Palace Guard Captain"
+   ]
+  },
+  {
+   "title": "Heavy Arbalest",
+   "kind": "unit",
+   "units": [
+    "heavy-arbalest"
+   ],
+   "text": "The arbalest is a huge crossbow on wheels, served by a small crew. It is of little use against demons, which are too quick for it, but its bolts go straight through armour. Garrisons keep a few for the heavily armoured dwarfs of King Golloch.",
+   "src": [
+    "Mantic Games website, \"Basilean Heavy Arbalest\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Basileans)"
+   ],
+   "aliases": [
+    "Heavy Arbalest"
+   ]
+  },
+  {
+   "title": "Basilean Cannon",
+   "kind": "unit",
+   "units": [
+    "cannon"
+   ],
+   "text": "The Hegemony also brings black powder guns to war. A cannon can break the largest targets at long range, and when the enemy gets close the crew switches to grapeshot. Mantic has not released a Basilean cannon model, so the picture shows a cannon crew from Kings of War: Historical.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Basileans)"
+   ],
+   "aliases": [
+    "Basilean Cannon"
+   ]
+  },
+  {
+   "title": "Alanis's Company",
+   "kind": "group",
+   "units": [
+    "alanis-s-company"
+   ],
+   "text": "The company that follows Alanis Sallustis out of Tarisios. It is a Formation: one ready-made group of units bought together that counts as a single Core choice.\n\n- **Alanis Sallustis:** the young war priest herself.\n- **Gnaeus's Lions:** paladin knights said to be picked by Gnaeus Sallustis in person.\n- **Guardians of Tarisios:** hardy spearmen from the barracks between the Mammoth Steppe and the Abyss.\n- **Watchmen of Tarisios:** steady crossbowmen from the north of the Hegemony.\n\nThe same four units form the Basilean box of Kings of War: Champions.",
+   "src": [
+    "Kings of War: Champions unit cards, Sallustis (Mantic Games)",
+    "Mantic Games website, \"Alanis Sallustis' Company\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Basileans)"
+   ],
+   "aliases": [
+    "Alanis's Company",
+    "Gnaeus's Lions",
+    "Guardians of Tarisios",
+    "Watchmen of Tarisios"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Basileans)"
+ ],
+ "links": {
+  "Mantic Games website, \"Fracture Army Focus: Basilea\"": "https://www.manticgames.com/news/fracture-army-focus-basilea/",
+  "Mantic Games website, \"Kings of War Fracture Preview: Armies and Rules\"": "https://www.manticgames.com/news/kings-of-war-fracture-preview-armies-and-rules/",
+  "Mantic Games website, \"Kings of War June Pre-Orders: Basilea Rides To War\"": "https://www.manticgames.com/news/kings-of-war-june-pre-orders-basilea-musters-its-forces/",
+  "Mantic Games website, \"Author's Notes: Steps to Deliverance\"": "https://www.manticgames.com/news/authors-notes-steps-to-deliverance/",
+  "Mantic Games website, \"The Siege of Samarik: No Slumber for Captains of the Line\"": "https://www.manticgames.com/news/the-siege-of-samarik-no-slumber-for-captains-of-the-line/",
+  "Mantic Games website, \"Gnaeus Sallustis, Grand Master of the Paladin Order\"": "https://www.manticgames.com/kings-of-war/basilean/gnaeus-sallustis-2026/",
+  "Mantic Games website, \"Faith Aligned (Sacred Ark, Book 2)\"": "https://www.manticgames.com/fiction/tales-of-pannithor/faith-aligned-digital/",
+  "Mantic Games website, \"Basilean Paladin Monster Slayers Horde\"": "https://www.manticgames.com/kings-of-war/basilean/paladin-monster-slayers-horde/",
+  "Mantic Games website, \"Basilean Heavy Arbalest\"": "https://www.manticgames.com/kings-of-war/basilean/basilean-heavy-arbalest/",
+  "Mantic Games website, \"Basilean Phoenix\"": "https://www.manticgames.com/kings-of-war/basilean-phoenix/",
+  "Mantic Games website, \"Alanis Sallustis\"": "https://www.manticgames.com/kings-of-war/basilean/alanis-sallustis/",
+  "Mantic Games website, \"Basilean Sisterhood Regiment\"": "https://www.manticgames.com/kings-of-war/basilean/sisterhood-regiment/",
+  "Mantic Games website, \"Hero Falling (Sacred Ark, Book 3)\"": "https://www.manticgames.com/fiction/tales-of-pannithor/hero-falling-digital/",
+  "Mantic Games website, \"Basilean Sisterhood Infantry Horde\"": "https://www.manticgames.com/kings-of-war/basilean/basilean-sisterhood-infantry-horde/",
+  "Mantic Games website, \"Basilean War Priest with Staff\"": "https://www.manticgames.com/kings-of-war/basilean/basilean-war-wizard/",
+  "Mantic Games website, \"Last Light (Sacred Ark, Book 4)\"": "https://www.manticgames.com/kings-of-war-fiction/last-light-digital-copy/",
+  "Mantic Games website, \"Alanis Sallustis' Company\"": "https://www.manticgames.com/kings-of-war-champions/alanis-sallustis-company-box/",
+  "Mantic Games website, \"Basilean High Paladin on Dragon\"": "https://www.manticgames.com/kings-of-war/basilean/high-paladin-on-dragon-2026/",
+  "Mantic Games website, \"Basilean Sisterhood Panther Lancers\"": "https://www.manticgames.com/kings-of-war/basilean/sisterhood-panther-lancer-regiment/",
+  "Mantic Games website, \"Elohi Troop\"": "https://www.manticgames.com/kings-of-war/basilean/basilean-elohi-regiment/",
+  "Mantic Companion, Kings of War 4th edition list builder (Basileans)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/",
+  "Kings of War 4th edition unit picture (Mantic Games)": "https://www.manticgames.com/kings-of-war/",
+  "Kings of War 4th edition unit picture (Mantic Games), cover art of Last Light": "https://www.manticgames.com/kings-of-war-fiction/last-light-digital-copy/",
+  "Kings of War 4th edition unit picture (Mantic Games), Kings of War: Historical": "https://www.manticgames.com/kings-of-war/",
+  "Kings of War: Champions unit cards, Sallustis (Mantic Games)": "https://www.manticgames.com/kings-of-war-champions/alanis-sallustis-company-box/"
+ },
+ "captions": {
+  "aestelle": "Aestelle on the cover art of the novel Last Light",
+  "orion": "Orion on the cover art of the novel Last Light",
+  "cannon": "A cannon crew from Kings of War: Historical, as Mantic has no Basilean cannon model",
+  "bearer-of-the-holy-icon": "Basilean standard bearer",
+  "ogre-palace-guard-captain": "Ogre Palace Guard with polearm",
+  "men-at-arms": "Man-at-arms with spear",
+  "sisterhood-infantry": "Sister with flail",
+  "gur-panthers": "Gur Panther",
+  "phoenix": "Phoenix"
+ },
+ "credits": {
+  "aestelle": "cover art of Last Light",
+  "orion": "cover art of Last Light",
+  "cannon": "Kings of War: Historical"
+ }
+}
