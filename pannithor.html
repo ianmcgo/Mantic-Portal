@@ -723,9 +723,10 @@ $("#menuBtn").onclick = () => {
 };
 const plain = t => String(t || "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/(^|[\s(])_(.+?)_(?=[\s).,;:!?]|$)/g, "$1$2").replace(/\s+/g, " ").trim();
 const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 function buildIndex() {
   const out = [];
-  const add = (a, head, text) => { const t = plain(text); if (t || head) out.push({slug: a.slug, title: a.title, head, text: t, low: (a.title + " " + head + " " + t).toLowerCase()}); };
+  const add = (a, head, text) => { const t = plain(text); if (t || head) out.push({slug: a.slug, title: a.title, head, text: t, low: fold(a.title + " " + head + " " + t)}); };
   ARTICLES.forEach(a => {
     let head = "", buf = [];
     String(a.text || "").split(/\n\n+/).forEach(p => {
@@ -748,9 +749,9 @@ function buildIndex() {
 const INDEX = buildIndex();
 let PENDING = null;
 function searchHtml(raw) {
-  const terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
+  const terms = fold(raw).split(/\s+/).filter(Boolean);
   const hits = INDEX.filter(x => terms.every(t => x.low.includes(t))).map(x => {
-    const tl = x.title.toLowerCase(), hl = x.head.toLowerCase();
+    const tl = fold(x.title), hl = fold(x.head);
     let score = 0;
     terms.forEach(t => { if (tl.includes(t)) score += 50; if (hl.includes(t)) score += 20; score += Math.min(10, x.low.split(t).length - 1); });
     return {x, score};
@@ -758,7 +759,7 @@ function searchHtml(raw) {
   const re = new RegExp("(" + terms.map(reEsc).join("|") + ")", "ig");
   const mk = s => esc(s).replace(re, "<mark>$1</mark>");
   const list = hits.slice(0, 100).map(({x}) => {
-    const low = x.text.toLowerCase();
+    const low = fold(x.text);
     let i = -1;
     for (const t of terms) { i = low.indexOf(t); if (i >= 0) break; }
     const a = Math.max(0, i - 70);
@@ -833,7 +834,7 @@ render();
 </style>
 <script>
 (function () {
-  var cur = "1.200", shown = false, last = 0;
+  var cur = "1.201", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
