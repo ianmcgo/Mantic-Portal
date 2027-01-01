@@ -1691,6 +1691,15 @@ Ian, 1 Jan 2027: one player hosts from their device, the other joins, with no se
 - Both devices must run the same version stamp.
 - Heartbeat every 2.5 s, lost after 12 s. A screen wake lock is held while linked.
 
+### Email and text the invitation or reply (v1.223)
+- Ian, 1 Jan 2027. In `give` of `netDraw`, so every game and both steps (host, reply) have it. `netSay` is the wording, `netSendTo("sms"|"mail")` the link. The player's own app opens with the message written and no recipient; nothing is sent by the portal. Share, Copy and the QR code stay.
+- `sms:` has no single form that is documented for all phones: Apple devices get `sms:&body=`, the rest `sms:?body=`. This is a guess from user reports, not tested on real phones. `mailto:` uses CRLF line ends. The whole message is about 300 characters, far below mailto limits, but longer than one 160 character text, so a carrier may count it as 2 or 3.
+- On a computer the links use `target="_blank"`, because a webmail handler (Gmail in Chrome) would otherwise replace the page that is hosting. Phones open the app without a new tab.
+- `netFind` takes a code out of a whole pasted message, also with a signature after it or a line break inside the code, by trying each candidate against the checksum.
+- The reply page has "Copy the reply", because a mail app may open the link in its own browser, where localStorage cannot reach the hosting tab.
+- Waiting for the reply was checked for 1 and 5 minutes in Chromium. Unknown: whether an iPhone keeps the hosting page alive while Messages or Mail is in front. If it does not, a new invitation is needed.
+- Test: `src/net_send.js`.
+
 ### Same game on both devices
 - Each device runs the whole engine. Only answers travel (`{t: "a", n, v, h}`), since every engine is a generator with a seeded die (`g.rs`). `n` counts answers, `h` is `netHash(g)` before the answer.
 - `NET.base` is the saved game at the last `turn` or `dep` question and `NET.ans` the answers since. Reload, rejoin and repair all do the same: load base, replay answers with `X.fast` and `PNP.rep`. It is stored in `mantic_net_<game>`.

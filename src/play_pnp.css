@@ -69,3 +69,5 @@
 .pc-nw .pc-mb small{letter-spacing:0;font-family:var(--body);color:#c6d0db}
 .pc-nq p{margin:0}
 .sk.pc-noff .sk-float{display:none}
+.pc-nb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pc-netd .pc-nb .tbtn{margin:0;padding:12px 6px;font-size:17px;white-space:normal}
+.pc-netd a.tbtn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none}
