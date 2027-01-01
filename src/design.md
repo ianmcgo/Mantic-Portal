@@ -1638,6 +1638,16 @@ Older engines draw from state and have no single `ask` object. They use `pcAuto(
 - Set `X.busy = true` while dice or a delayed step run and clear it in the callback, on a new game, at the end and on resume. Otherwise the pass screen flashes up for the wrong player.
 - Replace a fixed side 0 with `xxMe()` only in drawing and click code. Engine loops use `xxAI(side)` and the unit's own side.
 
+### Armada (v1.210)
+
+- `apAI(side)` says whether the computer plays a side, `apMe()` is the player holding the device, `apNow()` names who must act. `AP.busy` covers dice and the short delays of `apTm`.
+- `g.pnp` is left out of the snapshots used for Lucky Crew questions, so going back to a question never gives time back.
+- Time up: `A.out` marks the ship. It holds its course at its speed, does not shoot, grapple or repair, and turns only when straight on would wreck it (`apOutPlan`, `apOutGo`). Squadrons anchor, fliers move without attacking.
+- Once-per-game items before a turn: both players are asked, blue first on odd turns, red first on even turns (`g.itS`, a guess for fairness, the rulebook gives no order).
+- Treaty and Treachery: each player picks an emissary ship. Smugglers' Run: each hides loot behind a pass screen that always stops, all loot is drawn as hidden counters, and the Show my loot button shows only your own.
+- Blue's zone is always drawn in blue, and red plays from the far side of the same map.
+- Fixed in the same update, also against the AI: the "Fire as she bears?" question crashed when drawn, because the firing ship was not passed to `apNeedTxt`.
+
 ### Halo: Flashpoint and Deadzone (v1.209)
 
 - Halo Recon test: the winner's "I start" answers with the winner's side number. A looked-at Item shows its picture only while that player holds the device.

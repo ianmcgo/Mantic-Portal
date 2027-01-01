@@ -2553,7 +2553,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.209 · 01 Jan 2027 09:19 UTC</span><br>
+    <span class="ver-foot">v1.210 · 01 Jan 2027 09:27 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2664,7 +2664,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.209 · 01 Jan 2027 09:19 UTC";
+const APP_VERSION = "v1.210 · 01 Jan 2027 09:27 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -15398,7 +15398,7 @@ const AP_SCN = {1: "Maritime Patrol", 2: "Capture the Kraken", 3: "The Vortex", 
 const AP_SCN_OK = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const AP_SCN_TXT = {
   1: "Zones 6\" deep along the north and south edges, 12\" in from the sides. 8 turns. Points for enemy ships destroyed or surrendered (half for ships badly damaged or that left the table in the last turn). Win by at least 10% of the fleets' cost.",
-  2: "A wounded kraken starts in the centre. From turn 2 it moves D6+4\" in a D10 direction (9-10 towards the wind) before any ship acts, attacking every ship within 2\" of its path with 5D10 (6+ deals 6). Shots at it only get the size bonus within 3\" and take −2 beyond 10\"; it evades collisions on 5+ and cannot be killed. Ships may fire as she bears at it after it moves, and it cannot be raked. Each end phase a side scores 1 VP per full 5 damage it did to the kraken that turn (5 at most). Enemy ships destroyed or surrendered score 1 (M), 3 (L) or 5 (XL). 8 turns, most VP wins. Not in the Play AI yet: grappling or boarding the kraken.",
+  2: "A wounded kraken starts in the centre. From turn 2 it moves D6+4\" in a D10 direction (9-10 towards the wind) before any ship acts, attacking every ship within 2\" of its path with 5D10 (6+ deals 6). Shots at it only get the size bonus within 3\" and take −2 beyond 10\"; it evades collisions on 5+ and cannot be killed. Ships may fire as she bears at it after it moves, and it cannot be raked. Each end phase a side scores 1 VP per full 5 damage it did to the kraken that turn (5 at most). Enemy ships destroyed or surrendered score 1 (M), 3 (L) or 5 (XL). 8 turns, most VP wins. Not in yet: grappling or boarding the kraken.",
   5: "The roll-off winner chooses to attack or defend. The defender's largest ship is the flagship: it starts at steady speed, never goes faster than battle speed, gets +1 to skill tests, re-rolls a failed nerve test, may repair even after shooting, and is harder to grapple. The attacker deploys first, alternating between zones on the north and south edges; the defender deploys on the west edge. Wind from the north or south. The attacker wins if the flagship is destroyed or surrenders; the defender wins if it sails off the east edge. After 10 turns it is a draw (guess: the rulebook sets no limit).",
   7: "The roll-off winner chooses to attack or defend. The attacker deploys first in a central zone, every other ship going to a reserve that arrives on the east edge from turn 3 (D6 + turn of 7+, later 8+, by turn 7 at the latest). The defender starts on the west edge and runs for the east edge; each ship that escapes scores by size (XL 6, L/M 3, S/T 1), and the attacker scores the same for each defending ship that has not escaped. Militia guns on the sandbanks give the defender one indirect shot at −1 every end phase. Wind from the west, 10 turns.",
   8: "Ten loot counters float on the sea: a 2 face up in the centre and nine face down (four 0, four 1, one 2). A ship picks up one counter within 3\" at the end of its activation. Surrendering or losing a boarding action hands its loot to the enemy; a ship lost any other way drops it face down. Loose counters drift 3\" downwind every end phase. 8 turns: highest loot value wins (ties: fewer counters after discarding 0s wins).",
@@ -15430,7 +15430,8 @@ const AP_UPDATES = [
   ["v1.121", "Ships move: wind roll, wind-order activations, speeds, move steps, turning, oars and engines, squadrons, collisions and evading, sandbanks, shores, rocks, leaving and returning to the table. The AI sails its ships. Shooting comes next."],
   ["v1.120", "Armada Play AI opens: pick two fleets, a Map Pack sea, roll off and deploy ship by ship."],
   ["v1.153", "Measure button in the top bar: tap a ship or any spot, then a second one, to see the distance in inches. Ships are measured from the closest edges of their bases"],
-  ["v1.156", "Ship pictures at the sides, as in Epic Warpath: beside the chosen ship, in the deployment list, in a new list of both fleets (tap one to choose it), and left and right of the dice with the attacker on the left and its target on the right"]
+  ["v1.156", "Ship pictures at the sides, as in Epic Warpath: beside the chosen ship, in the deployment list, in a new list of both fleets (tap one to choose it), and left and right of the dice with the attacker on the left and its target on the right"],
+  ["v1.210", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]
 ];
 const AP_PLANNED = ["Magic, once the spell cards are in the app"];
 const AP = {rq: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, side: false};
@@ -15467,10 +15468,10 @@ function apTape(f) {
 }
 function apRoll(n) { return apTape(() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n + 1; }); }
 function apRnd() { return apTape(Math.random); }
-const AP_TXK = ["tx", "lkq", "view", "drag", "dragT", "g", "timer"];
+const AP_TXK = ["tx", "lkq", "view", "drag", "dragT", "g", "timer", "busy"];
 function apSnap() {
   const m = new Map(), q = [AP.g, AP.rq, AP.place];
-  while (q.length) { const o = q.pop(); if (!o || typeof o !== "object" || m.has(o)) continue; m.set(o, Array.isArray(o) ? o.slice() : {...o}); Object.values(o).forEach(v => { if (v && typeof v === "object") q.push(v); }); }
+  while (q.length) { const o = q.pop(); if (!o || typeof o !== "object" || m.has(o)) continue; m.set(o, Array.isArray(o) ? o.slice() : {...o}); Object.values(o).forEach(v => { if (v && typeof v === "object" && v !== AP.g.pnp) q.push(v); }); }
   const top = {...AP};
   AP_TXK.forEach(k => delete top[k]);
   return {m, top, g: AP.g};
@@ -15490,6 +15491,7 @@ function apTxRun(T) {
   catch (e) {
     if (!e || !e.apAsk) throw e;
     clearTimeout(AP.timer);
+    AP.busy = false;
     AP.tx = null;
     apUnsnap(T.S);
     AP.lkq = {g: AP.g, T, q: e.apAsk};
@@ -15503,7 +15505,7 @@ function apAsk(q) {
   throw {apAsk: q};
 }
 function apAnswer(n) { const L = AP.lkq; AP.lkq = null; if (!L || L.g !== AP.g) { apRender(); return; } L.T.tape.push(n); apTxRun(L.T); }
-function apTm(fn, ms) { clearTimeout(AP.timer); AP.timer = setTimeout(() => apTx(fn), ms); }
+function apTm(fn, ms) { clearTimeout(AP.timer); AP.busy = true; AP.timer = setTimeout(() => { AP.busy = false; apTx(fn); }, ms); }
 function apLucky(u, txt, ai) {
   if (!apOnce(u, "Lucky Crew")) return false;
   let yes = !!ai;
@@ -15625,7 +15627,7 @@ function apSolid(t) { return t.k !== "q"; }
 
 function apNew(pl, ol, opt) {
   const scn = apScnPick(opt.scn);
-  const g = {v: 1, scn, fw: !!opt.fw && scn !== 10, svp: [0, 0], wmod: 0, turn: 0, phase: "roll", names: [pl.name, ol.name], fids: [pl.faction, ol.faction], units: [], log: [], vp: [0, 0], wind: null, ter: [], map: 0, dif: opt.dif || "n", eSeed: Math.floor(Math.random() * 1e9), dep: null, depSide: null, roll: null, nid: 1, maxTurn: 8};
+  const g = {v: 1, scn, fw: !!opt.fw && scn !== 10, svp: [0, 0], wmod: 0, turn: 0, phase: "roll", names: [pl.name, ol.name], pnp: opt.pnp || null, fids: [pl.faction, ol.faction], units: [], log: [], vp: [0, 0], wind: null, ter: [], map: 0, dif: opt.dif || "n", eSeed: Math.floor(Math.random() * 1e9), dep: null, depSide: null, roll: null, nid: 1, maxTurn: 8};
   const maps = apMaps(scn);
   const m = opt.map === "r" || !opt.map ? maps[apRoll(maps.length) - 1] : maps.find(x => String(x.n) === String(opt.map)) || maps[0];
   g.map = m ? m.n : 1;
@@ -15645,12 +15647,12 @@ function apNew(pl, ol, opt) {
   apLog(g, `Scenario ${apScnNo(scn)}, ${AP_SCN[scn]}, on Map Pack map ${g.map}${g.fw ? ", with the Full Wind rules" : ""}. ${scn === 9 ? "Pick the ship carrying your emissary." : "Roll off to choose deployment zones."}`);
   if (scn === 9) g.phase = "emis";
   if (scn === 5 || scn === 7) g.maxTurn = 10;
-  AP.g = g; AP.view = null; AP.meas = null; AP.sel = null;
+  AP.g = g; AP.view = null; AP.meas = null; AP.sel = null; AP.busy = false; AP.peek = null;
   apSave();
   return g;
 }
 
-function apLog(g, t, side) { g.log.push({r: g.turn, s: side == null ? -1 : side, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function apLog(g, t, side) { g.log.push({r: g.turn, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
 function apSave() { if (AP.nosave) return; try { localStorage.setItem(AP_LS, JSON.stringify(AP.g)); } catch (e) {} }
 function apLoadSaved() { try { const g = JSON.parse(localStorage.getItem(AP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
@@ -15671,23 +15673,26 @@ function apRollOff() {
   g.rollWin = a > b ? 0 : 1;
   apLog(g, `Deployment roll-off: you ${rolls.map(r => r[0]).join(", then ")}, AI ${rolls.map(r => r[1]).join(", then ")}. ${g.rollWin ? "The AI" : "You"} won.`);
   const after = () => {
-    if (g.rollWin === 1) {
-      const north = Math.random() < 0.5;
-      g.aiZone = north ? "north" : "south";
-      apZoneFor0(g, north ? "south" : "north");
-      apLog(g, apSA(g) && apSA(g).att ? `The AI chooses to ${north ? "defend" : "attack"}. Your zone is shown in blue.` : `The AI picks the ${apFixedZ(g) ? apZoneNames(g.scn)[north ? 1 : 0].toLowerCase() : g.aiZone + " zone"} and deploys first. Your zone is shown ${apFixedZ(g) ? "in blue" : "at the bottom"}.`, 1);
-      apStartDeploy(1);
-    } else { g.phase = "zone"; apSave(); apRender(); }
+    if (apAI(g.rollWin)) apZoneRed(Math.random() < 0.5);
+    else { g.phase = "zone"; apSave(); apRender(); }
   };
   g.phase = "rolled";
   apSave();
   const waves = () => rolls.map((r, i) => ({label: i ? "Tie, roll again" : "Deployment roll-off (D6)", split: 1, dice: [pcDie("d6", r[0], "S", r[0] > r[1]), pcDie("d6", r[1], "A", r[1] > r[0])]}));
   apRender();
-  if (!pcDice(waves, `<b>${g.rollWin ? "AI wins" : "You win"}</b><small>You ${a} · AI ${b}</small>`, null, after, "ar")) after();
+  if (!pcDice(waves, pcNar(g, `<b>${g.rollWin ? "AI wins" : "You win"}</b><small>You ${a} · AI ${b}</small>`), null, after, "ar")) after();
 }
 
+function apZoneRed(north) {
+  const g = AP.g;
+  g.aiZone = north ? "north" : "south";
+  apZoneFor0(g, north ? "south" : "north");
+  apLog(g, apSA(g) && apSA(g).att ? `The AI chooses to ${north ? "defend" : "attack"}. Your zone is shown in blue.` : `The AI picks the ${apFixedZ(g) ? apZoneNames(g.scn)[north ? 1 : 0].toLowerCase() : g.aiZone + " zone"} and deploys first. Your zone is shown ${apFixedZ(g) ? "in blue" : "at the bottom"}.`, 1);
+  apStartDeploy(1);
+}
 function apPickZone(z) {
   const g = AP.g;
+  if (pcP(g) && g.rollWin === 1) { apZoneRed(z === "north"); return; }
   apZoneFor0(g, z);
   apLog(g, apSA(g) && apSA(g).att ? `You ${z === "north" ? "defend" : "attack"}. Your zone is shown in blue.` : `You pick the ${apFixedZ(g) ? apZoneNames(g.scn)[z === "north" ? 1 : 0].toLowerCase() : z + " zone"} and deploy first. Your zone is shown ${apFixedZ(g) ? "in blue" : "at the bottom"}.`, 0);
   apStartDeploy(0);
@@ -15717,14 +15722,14 @@ function apDeployNext() {
   if (g.scn === 5 || g.scn === 7) g.depSide = left[g.att] ? g.att : 1 - g.att;
   apSaOrder(left);
   apSaFit(apToDeploy(g.depSide)[0]);
-  if (g.depSide === 1 || AP.auto) {
+  if (apAI(g.depSide)) {
     const sd = g.depSide;
     apSave(); apRender();
     apTm(() => { apAIDeploy(sd); }, AP.fast ? 0 : 350);
     return;
   }
-  const nxt = apToDeploy(0)[0];
-  AP.place = {id: nxt.id, x: null, y: null, a: g.scn === 4 ? 315 : 0};
+  const nxt = apToDeploy(g.depSide)[0];
+  AP.place = {id: nxt.id, x: null, y: null, a: (g.scn === 4 ? 315 : 0) + (g.depSide ? 180 : 0)};
   apSave(); apRender();
 }
 
@@ -15778,7 +15783,7 @@ function apAIDeploy(side) {
 function apPlaceTap(p) {
   const g = AP.g, pl = AP.place;
   if (g.phase === "forts") { apFtTap(p); return; }
-  if (!pl || g.phase !== "deploy" || g.depSide !== 0) return;
+  if (!pl || g.phase !== "deploy" || g.depSide !== apMe()) return;
   const u = apUnit(pl.id), zs = apZonesFor(u);
   const Z = zs.slice().sort((A, B) => apBBDist(apBB(A), p.x, p.y) - apBBDist(apBB(B), p.x, p.y))[0], z = apBB(Z);
   const P = apCorners(u, 0, 0, pl.a);
@@ -15804,9 +15809,9 @@ function apPlaceDone() {
   const why = apPlaceOK(u, pl.x, pl.y, pl.a);
   if (why) { toast(why); return; }
   u.x = pl.x; u.y = pl.y; u.a = pl.a;
-  apLog(g, `You deploy ${u.lbl} ${u.nm}.`, 0);
+  apLog(g, `${u.side ? "The AI deploys" : "You deploy"} ${u.lbl} ${u.nm}.`, u.side);
   AP.place = null;
-  g.depSide = 1;
+  g.depSide = 1 - g.depSide;
   apDeployNext();
 }
 
@@ -15833,7 +15838,7 @@ function apOpen() {
     el.id = "ap";
     el.className = "sk ap";
     el.setAttribute("role", "dialog");
-    el.setAttribute("aria-label", "Armada: play against the AI");
+    el.setAttribute("aria-label", "Armada, play");
     document.body.appendChild(el);
     el.addEventListener("click", apClick);
     el.addEventListener("change", apChange);
@@ -15848,6 +15853,7 @@ function apOpen() {
 }
 
 function apClose() {
+  pcPnpOn(null);
   if (AP.sim) apSimStop();
   clearTimeout(AP.timer);
   const el = document.getElementById("ap");
@@ -15859,7 +15865,7 @@ function apClose() {
 
 function apResume() {
   if (!AP.saved) return;
-  AP.g = AP.saved; AP.saved = null; AP.view = null; AP.place = null;
+  AP.g = AP.saved; AP.saved = null; AP.view = null; AP.place = null; AP.busy = false; AP.peek = null; AP.lkq = null;
   const g = AP.g;
   g.units.forEach(u => apRules(u));
   if (g.phase === "deploy") apDeployNext();
@@ -15867,7 +15873,7 @@ function apResume() {
   else if (g.phase === "rolled" || g.phase === "roll") { g.phase = "roll"; apRender(); }
   else if (g.phase === "emis") apRender();
   else if (g.phase === "wind0") { g.phase = "ready"; g.turn = 1; apRender(); }
-  else if (g.phase === "turn") { const u = g.act && apUnit(g.act.id); if (!u) apNext(); else if (g.act.ph !== "fdef" && apIsAI(u) && !(g.act.ph === "react" && g.act.rcur) && !g.act.rr) { g.act = null; u.act = false; apNext(); } else if (g.act.rr || g.act.ph === "fdef") apRender(); else if (g.act.ph === "firing") apShotsDone(u); else if (g.act.ph === "rx") apReactNext(u); else apRender(); }
+  else if (g.phase === "turn") { const u = g.act && apUnit(g.act.id); if (!u) apNext(); else if (g.act.ph !== "fdef" && apIsAI(u) && !(g.act.ph === "react" && g.act.rcur) && !g.act.rr) { g.act = null; u.act = false; apNext(); } else if (g.act.rr || g.act.ph === "fdef") apRender(); else if (g.act.ph === "firing") apShotsDone(u); else if (g.act.ph === "rx") apReactNext(u); else if (g.act.ph === "start") apActStart(u); else if (g.act.ph === "done") apAfterMove(u); else apRender(); }
   else if (g.phase === "end") { const u = g.act && apUnit(g.act.id); if (u && g.act.rr) apRender(); else { if (u && apFt(u) && !u.act && apActive(u)) g.ftq.unshift(u.id); apEndPhase(); } }
   else if (g.phase === "items" && !apItemOpts().length) apBeginTurn2();
   else apRender();
@@ -15925,7 +15931,7 @@ function apBoardClick(ev) {
   if (AP.dragT && Date.now() - AP.dragT < 300) return;
   const g = AP.g, p = apPt(ev);
   if (AP.place && (g.phase === "deploy" || g.phase === "forts")) { apPlaceTap(p); return; }
-  if (g.act && g.act.ph === "sq") { const u = apUnit(g.act.id); if (u && u.side === 0) { const fa = AP.sqp && AP.sqp.fa != null ? AP.sqp.fa : null; const a = Math.hypot(p.x - u.x, p.y - u.y) > 0.05 ? (Math.atan2(p.x - u.x, -(p.y - u.y)) * 180 / Math.PI + 360) % 360 : u.a; AP.sqp = {x: p.x, y: p.y, fa: fa == null ? a : fa, why: apSqOK(u, p.x, p.y)}; apRender(); return; } }
+  if (g.act && g.act.ph === "sq") { const u = apUnit(g.act.id); if (u && u.side === apMe()) { const fa = AP.sqp && AP.sqp.fa != null ? AP.sqp.fa : null; const a = Math.hypot(p.x - u.x, p.y - u.y) > 0.05 ? (Math.atan2(p.x - u.x, -(p.y - u.y)) * 180 / Math.PI + 360) % 360 : u.a; AP.sqp = {x: p.x, y: p.y, fa: fa == null ? a : fa, why: apSqOK(u, p.x, p.y)}; apRender(); return; } }
   const h = apHit(p);
   if (!h && g.act && g.act.ph === "fly" && !apIsAI(apUnit(g.act.id))) { apFlTap(apUnit(g.act.id), p); apRender(); return; }
   AP.sel = h ? h.id : null;
@@ -16071,7 +16077,7 @@ function apSvg() {
   const im = apSeaImg(), K = pcLz(document.getElementById("apSvg"), .8, 13, AP_W), boxes = [];
   out.push(im ? `<image href="${im}" x="0" y="0" width="${AP_W}" height="${AP_H}" preserveAspectRatio="none"/>` : `<rect x="0" y="0" width="${AP_W}" height="${AP_H}" fill="url(#apSea)"/><rect x="0" y="0" width="${AP_W}" height="${AP_H}" fill="url(#apWave)"/>`);
   out.push(apWindSvg(g));
-  if (["roll", "rolled", "zone", "deploy", "forts", "cargo", "pick"].includes(g.phase)) apZones(g).forEach((zs, i) => zs.forEach(Z => { const c = apCent(Z); out.push(`<polygon points="${Z.map(p => p[0] + "," + p[1]).join(" ")}" class="ap-zone z${i}"/><text x="${c[0].toFixed(2)}" y="${(c[1] + 0.35).toFixed(2)}" class="ap-ztxt">${i ? "AI zone" : "Your zone"}</text>`); }));
+  if (["roll", "rolled", "zone", "deploy", "forts", "cargo", "pick"].includes(g.phase)) apZones(g).forEach((zs, i) => zs.forEach(Z => { const c = apCent(Z); out.push(`<polygon points="${Z.map(p => p[0] + "," + p[1]).join(" ")}" class="ap-zone z${i}"/><text x="${c[0].toFixed(2)}" y="${(c[1] + 0.35).toFixed(2)}" class="ap-ztxt">${esc(pcNar(g, i ? "AI zone" : "Your zone"))}</text>`); }));
   g.ter.forEach(t => { if (t.k !== "q") out.push(apTerSvg(t, im)); });
   if (apSA(g) && apSA(g).svg) out.push(apSA(g).svg(g));
   (g.fl || []).forEach(c => out.push(`<g class="ap-coin${c.up ? " up" : ""}" transform="translate(${c.x.toFixed(2)} ${c.y.toFixed(2)})"><circle r="0.55"/><text y="0.22">${g.scn === 18 ? "🛟" : c.up ? c.v : "?"}</text></g>`));
@@ -16095,30 +16101,30 @@ function apFloatSpec() {
   if (g.phase === "roll") return {x: 24, y: 24, r: 0, h: `<button class="tbtn primary" data-ap="rolloff">🎲 Roll off for deployment</button>`};
   if (g.phase === "cargo") return apCargoFloat();
   if (g.phase === "pick") return apPickFloat();
-  if (g.phase === "emis") { const L = apEmisOpts(0); return {x: 24, y: 24, r: 0, h: `<span class="sk-fwhy">Which ship carries your emissary? It moves 4" a step, never faster than battle speed, and must escape off the south edge.</span>${L.map(u => `<button class="tbtn" data-ap="emis" data-v="${u.id}">${esc(u.lbl)} ${esc(u.nm)} <small>${esc(apB(u).size)} · SP ${apSt(u, "SP")}</small></button>`).join("")}`}; }
+  if (g.phase === "emis") { const L = apEmisOpts(apMe()); return {x: 24, y: 24, r: 0, h: `<span class="sk-fwhy">Which ship carries your emissary? It moves 4" a step, never faster than battle speed, and must escape off the south edge.</span>${L.map(u => `<button class="tbtn" data-ap="emis" data-v="${u.id}">${esc(u.lbl)} ${esc(u.nm)} <small>${esc(apB(u).size)} · SP ${apSt(u, "SP")}</small></button>`).join("")}`}; }
   if (g.phase === "zone") return {x: 24, y: 24, r: 0, h: `<span class="sk-fwhy">You won the roll-off. Pick your deployment zone; you place the first ship.</span><button class="tbtn primary" data-ap="zone" data-z="south">${apZoneNames(g.scn)[0]}</button><button class="tbtn primary" data-ap="zone" data-z="north">${apZoneNames(g.scn)[1]}</button>`};
   if (g.phase === "forts" && AP.place) return apFtPlaceFloat();
   if (g.phase === "deploy" && AP.place) {
     const pl = AP.place, u = apUnit(pl.id);
-    if (apResStep(0)) return {...apDepXY(), r: 0, h: `<span class="sk-fwhy">Every other attacking ship waits in the reserve. Pick one in the list and send it.</span><button class="tbtn primary" data-ap="toreserve">⏳ Send ${esc(u.lbl)} ${esc(u.nm)} to the reserve</button>`};
+    if (apResStep(g.depSide)) return {...apDepXY(), r: 0, h: `<span class="sk-fwhy">Every other attacking ship waits in the reserve. Pick one in the list and send it.</span><button class="tbtn primary" data-ap="toreserve">⏳ Send ${esc(u.lbl)} ${esc(u.nm)} to the reserve</button>`};
     if (pl.x == null) return {...apDepXY(), r: 0, h: `<span class="sk-fwhy">Tap inside your zone to place ${esc(u.lbl)} ${esc(u.nm)}</span><button class="tbtn" data-ap="rot" data-d="-45">↺ 45°</button><button class="tbtn" data-ap="rot" data-d="45">↻ 45°</button>`};
     return {x: pl.x, y: pl.y, r: apLen(u) / 2 + 0.4, h: `${pl.why ? `<span class="sk-fwhy">${esc(pl.why)}</span>` : ""}<button class="tbtn" data-ap="rot" data-d="-15">↺ 15°</button><button class="tbtn" data-ap="rot" data-d="15">↻ 15°</button><button class="tbtn primary" data-ap="place" ${pl.why ? "disabled" : ""}>✓ Place ${esc(u.lbl)}</button>`};
   }
   if (g.phase === "items") return {x: 24, y: 24, r: 0, h: apItemsHtml()};
-  if (g.phase === "ready") return {x: 24, y: 24, r: 0, h: `<span class="sk-fwhy">Deployment is done. Ships act one at a time, nearest the wind first.</span>${g.units.filter(x => x.side === 0 && apIn(x) && apOnce(x, "Katrina von Specctra")).map(x => `<button class="tbtn" data-ap="kat" data-v="${x.id}">⚓ ${esc(x.lbl)}: free move step (Katrina von Specctra)</button>`).join("")}<button class="tbtn primary" data-ap="begin">▶ Start turn 1</button>`};
+  if (g.phase === "ready") return {x: 24, y: 24, r: 0, h: `<span class="sk-fwhy">Deployment is done. Ships act one at a time, nearest the wind first.</span>${g.units.filter(x => (x.side === 0 || pcP(g)) && apIn(x) && apOnce(x, "Katrina von Specctra")).map(x => `<button class="tbtn" data-ap="kat" data-v="${x.id}">⚓ ${esc(x.lbl)}: free move step (Katrina von Specctra)</button>`).join("")}<button class="tbtn primary" data-ap="begin">▶ Start turn 1</button>`};
   if (g.phase === "over") return {x: 24, y: 24, r: 0, h: apOverHtml()};
   if (g.phase === "turn" && g.gemq) {
     const q = apUnit(g.gemq.u), nx = apUnit(g.gemq.nx);
-    if (q && nx) return {x: q.x, y: q.y, r: apLen(q) / 2 + 0.3, h: `<span class="sk-fwhy">${esc(nx.lbl)} ${esc(nx.nm)} (AI) is next to act. Use The Scrying Gem on ${esc(q.lbl)} ${esc(q.nm)}? On 2+ it acts now, out of order. Once per game.</span><button class="tbtn primary" data-ap="gemno">Not yet</button><button class="tbtn" data-ap="gemuse">🔮 Use the gem</button><button class="tbtn" data-ap="gemskip">Not this turn</button>`};
+    if (q && nx) return {x: q.x, y: q.y, r: apLen(q) / 2 + 0.3, h: `<span class="sk-fwhy">${esc(nx.lbl)} ${esc(nx.nm)} (${pcP(g) ? esc(pcPN(g, nx.side)) : "AI"}) is next to act. Use The Scrying Gem on ${esc(q.lbl)} ${esc(q.nm)}? On 2+ it acts now, out of order. Once per game.</span><button class="tbtn primary" data-ap="gemno">Not yet</button><button class="tbtn" data-ap="gemuse">🔮 Use the gem</button><button class="tbtn" data-ap="gemskip">Not this turn</button>`};
   }
   const A = g.act, u = A && apUnit(A.id);
   if (A && A.rr) { const s0 = apUnit(A.rr.sid); return {x: s0.x, y: s0.y, r: apLen(s0) / 2 + 0.3, h: apRRHtml()}; }
   if (A && u && A.ph === "react" && A.rcur) {
     const r = A.rcur, e = apUnit(r.id), p = e && apPosns(e).find(q => q.k === r.k);
-    if (e && p) { const M = apShotMods(e, u, r, true); return {x: e.x, y: e.y, r: apLen(e) / 2 + 0.3, h: `<span class="sk-fwhy">${u.kr ? "The kraken" : esc(u.lbl)} ended its ${u.kr ? "move" : "step"} in the ${AP_PNM[r.k].toLowerCase()} arc of your ${esc(e.lbl)} ${esc(e.nm)}. Fire as she bears? ${apDiceTxt(apDice(p, r.d))} at ${r.d.toFixed(1)}", hit ${apNeedTxt(p, M.m, r.d)} (−2 as she bears${r.part ? ", partly seen" : ""}). That broadside then cannot fire in ${esc(e.lbl)}'s own activation this turn.</span><button class="tbtn primary" data-ap="rfire">🔥 Fire</button>${r.d <= 3 && apOnce(e, "Chain Shot") ? `<button class="tbtn" data-ap="rfire" data-ch="1" title="Once per game: +1 damage a hit, a critical costs the target 1 Movement">⛓ Fire chain shot</button>` : ""}<button class="tbtn" data-ap="rhold">Hold fire</button>`}; }
+    if (e && p) { const M = apShotMods(e, u, r, true); return {x: e.x, y: e.y, r: apLen(e) / 2 + 0.3, h: `<span class="sk-fwhy">${u.kr ? "The kraken" : esc(u.lbl)} ended its ${u.kr ? "move" : "step"} in the ${AP_PNM[r.k].toLowerCase()} arc of your ${esc(e.lbl)} ${esc(e.nm)}. Fire as she bears? ${apDiceTxt(apDice(p, r.d))} at ${r.d.toFixed(1)}", hit ${apNeedTxt(p, M.m, r.d, e)} (−2 as she bears${r.part ? ", partly seen" : ""}). That broadside then cannot fire in ${esc(e.lbl)}'s own activation this turn.</span><button class="tbtn primary" data-ap="rfire">🔥 Fire</button>${r.d <= 3 && apOnce(e, "Chain Shot") ? `<button class="tbtn" data-ap="rfire" data-ch="1" title="Once per game: +1 damage a hit, a critical costs the target 1 Movement">⛓ Fire chain shot</button>` : ""}<button class="tbtn" data-ap="rhold">Hold fire</button>`}; }
   }
   if (A && u && A.ph === "fdef") return apFlDefFloat(u, apUnit(A.fdv));
-  if (!A || !u || u.side !== 0) return null;
+  if (!A || !u || u.side !== apMe()) return null;
   if (["fly", "fturn", "fhov"].includes(A.ph)) return apFlFloat(u);
   const mv = apSt(u, "M"), lbl = `${esc(u.lbl)} ${esc(u.nm)}`;
   if (A.ph === "tack") { const T = apTackDs(u); return {x: u.x, y: u.y, r: apLen(u) / 2 + 0.3, h: `<span class="sk-fwhy">${lbl} faces into the wind. Tack: skill test ${AP_SKILL[u.crew || 0]}+ to turn just out of it, either way, and carry on (battle speed at most). On a fail, or if you choose: one move step, then anchor${u.sp >= 2 ? " (two speeds lost: D6+2 damage)" : ""}.</span>${T.map((t, i) => `<button class="tbtn${t.ok && (!i || !T[0].ok) ? " primary" : ""}" data-ap="tack" data-side="${t.side}" ${t.ok ? "" : "disabled"}>⛵ Tack to ${t.side} <small>${Math.abs(Math.round(t.d))}°${t.ok ? "" : ", blocked"}</small></button>`).join("")}${apRudOK(u) ? `<button class="tbtn" data-ap="tackrud" title="Once per game: Oars for this activation">🛞 Magical Rudder as oars</button>` : ""}<button class="tbtn" data-ap="tanch">⚓ One step and anchor</button>`}; }
@@ -16189,18 +16195,18 @@ function apArcTxt(b) {
 function apLeftHtml() {
   const g = AP.g, u = AP.sel && apUnit(AP.sel);
   let a = `<div class="sk-lh">Selected ship</div>`;
-  if (u && u.nb) a += apNbPanel(u);
+  if (u && u.nb) a += pcNar(g, apNbPanel(u));
   else if (u) {
     const b = apB(u);
-    a += `<div class="sk-lsu">${pcBig(apImg(u), u.side, "pc-c")}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${u.side ? "AI" : "Yours"} · ${esc(b.type)} · ${esc(AR_SIZE[b.size] || b.size)}${apNs(u) ? "" : ` · ${AP_CREWN[u.crew]} crew`}</small></div></div>
-      <div class="sk-conds"><span class="sk-cond">${apFl(u) ? `Movement ${apSt(u, "M")}"${u.dodge ? ", halved next (dodged)" : ""}` : apFt(u) ? "Never moves" : apSq(u) ? "Squadron" : AP_SPEED[u.sp] + " speed"}</span><span class="sk-cond">Damage ${u.dmg} / ${apSt(u, "SP")}${apFt(u) ? "" : ` (Nerve ${apSt(u, "Nv")})`}</span>${apCrippled(u) ? `<span class="sk-cond bad">Crippled: ${apFl(u) ? "half Attacks" : "half weapons"}</span>` : ""}${u.blaze ? `<span class="sk-cond bad">🔥 On fire</span>` : ""}${u.surr ? `<span class="sk-cond bad">🏳 Surrendered</span>` : ""}${u.ground ? `<span class="sk-cond bad">Aground</span>` : ""}${u.wreck ? `<span class="sk-cond bad">Crewless wreck</span>` : ""}${apGd(u) ? `<span class="sk-cond bad">⚓ Grappled with ${u.grap.map(id => esc((apUnit(id) || {}).lbl || "")).join(", ")}</span>` : ""}${apFl(u) ? `<span class="sk-cond">Attacks ${apFlAtt(u)}</span>` : !apSq(u) ? `<span class="sk-cond">Crew ${apCS(u)}</span>` : ""}${u.dead ? `<span class="sk-cond bad">Destroyed</span>` : ""}${u.loot ? `<span class="sk-cond">💰 Loot ${u.loot}</span>` : ""}${u.lt && u.lt.length ? `<span class="sk-cond">${g.scn === 18 ? `🛟 Sailors ${u.lt.length}` : `💰 Loot ${u.lt.join("+")}`}</span>` : ""}${u.cg && u.cg.length ? `<span class="sk-cond">💰 ${u.side && g.phase !== "over" ? `${u.cg.length} hidden counter${u.cg.length > 1 ? "s" : ""}` : `Loot ${u.cg.join("+")}`}</span>` : ""}${u.flag ? `<span class="sk-cond">★ Flagship</span>` : ""}${u.emis ? `<span class="sk-cond">✉ Emissary</span>` : ""}${Object.keys(u.fd || {}).length ? `<span class="sk-cond">Fired: ${Object.keys(u.fd).map(k => AP_PNM[k]).join(", ")}</span>` : ""}</div>
+    a += `<div class="sk-lsu">${pcBig(apImg(u), u.side, "pc-c")}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${esc(pcOwnT(g, u.side))} · ${esc(b.type)} · ${esc(AR_SIZE[b.size] || b.size)}${apNs(u) ? "" : ` · ${AP_CREWN[u.crew]} crew`}</small></div></div>
+      <div class="sk-conds"><span class="sk-cond">${apFl(u) ? `Movement ${apSt(u, "M")}"${u.dodge ? ", halved next (dodged)" : ""}` : apFt(u) ? "Never moves" : apSq(u) ? "Squadron" : AP_SPEED[u.sp] + " speed"}</span><span class="sk-cond">Damage ${u.dmg} / ${apSt(u, "SP")}${apFt(u) ? "" : ` (Nerve ${apSt(u, "Nv")})`}</span>${apCrippled(u) ? `<span class="sk-cond bad">Crippled: ${apFl(u) ? "half Attacks" : "half weapons"}</span>` : ""}${u.blaze ? `<span class="sk-cond bad">🔥 On fire</span>` : ""}${u.surr ? `<span class="sk-cond bad">🏳 Surrendered</span>` : ""}${u.ground ? `<span class="sk-cond bad">Aground</span>` : ""}${u.wreck ? `<span class="sk-cond bad">Crewless wreck</span>` : ""}${apGd(u) ? `<span class="sk-cond bad">⚓ Grappled with ${u.grap.map(id => esc((apUnit(id) || {}).lbl || "")).join(", ")}</span>` : ""}${apFl(u) ? `<span class="sk-cond">Attacks ${apFlAtt(u)}</span>` : !apSq(u) ? `<span class="sk-cond">Crew ${apCS(u)}</span>` : ""}${u.dead ? `<span class="sk-cond bad">Destroyed</span>` : ""}${u.loot ? `<span class="sk-cond">💰 Loot ${u.loot}</span>` : ""}${u.lt && u.lt.length ? `<span class="sk-cond">${g.scn === 18 ? `🛟 Sailors ${u.lt.length}` : `💰 Loot ${u.lt.join("+")}`}</span>` : ""}${u.cg && u.cg.length ? `<span class="sk-cond">💰 ${apCgHid(u) ? `${u.cg.length} hidden counter${u.cg.length > 1 ? "s" : ""}` : `Loot ${u.cg.join("+")}`}</span>` : ""}${u.flag ? `<span class="sk-cond">★ Flagship</span>` : ""}${u.emis ? `<span class="sk-cond">✉ Emissary</span>` : ""}${Object.keys(u.fd || {}).length ? `<span class="sk-cond">Fired: ${Object.keys(u.fd).map(k => AP_PNM[k]).join(", ")}</span>` : ""}</div>
       ${apRulesHtml(u)}
       <div class="ap-card">${typeof arCardHtml === "function" ? arCardHtml(b, {fac: (AR_FACTIONS.find(f => f.id === u.fac) || {}).name || ""}) : ""}</div>`;
   } else a += `<p class="sk-muted">Tap a ship on the map to see its card here.</p>`;
   let mid = "";
   if (["deploy", "zone", "roll", "rolled", "emis", "forts", "cargo", "pick"].includes(g.phase)) {
-    const us = apToDeploy(0);
-    mid = `<div class="sk-lh">Still to deploy <small>${us.length}</small></div>${us.length ? `<div class="sk-lact">${us.map(x => `<button class="sk-lu ${AP.place && AP.place.id === x.id ? "on" : ""}" data-apdep="${x.id}" ${(g.phase === "deploy" || g.phase === "forts") && g.depSide === 0 ? "" : "disabled"}>${pcPic(apImg(x), 0, "pc-c")}<span><b>${esc(x.lbl)}</b> ${esc(x.nm)}<small>${esc(apB(x).type)} · ${esc(apB(x).size)}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">All your ships are deployed.</p>`}`;
+    const me = apMe(), us = apToDeploy(me);
+    mid = `<div class="sk-lh">Still to deploy <small>${us.length}</small></div>${us.length ? `<div class="sk-lact">${us.map(x => `<button class="sk-lu ${AP.place && AP.place.id === x.id ? "on" : ""}" data-apdep="${x.id}" ${(g.phase === "deploy" || g.phase === "forts") && g.depSide === me ? "" : "disabled"}>${pcPic(apImg(x), me, "pc-c")}<span><b>${esc(x.lbl)}</b> ${esc(x.nm)}<small>${esc(apB(x).type)} · ${esc(apB(x).size)}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">All your ships are deployed.</p>`}`;
   } else {
     mid = `${apRosterHtml()}${apScnBox(g)}`;
   }
@@ -16211,13 +16217,13 @@ function apLeftHtml() {
 
 function apRosterHtml() {
   const g = AP.g;
-  return [0, 1].map(s => { const L = g.units.filter(x => x.side === s && apIn(x) && !x.nb); return `<div class="sk-lh">${s ? "AI fleet" : "Your fleet"} <small>${L.length}</small></div><div class="sk-lact">${L.map(x => `<button class="sk-lu${AP.sel === x.id ? " on" : ""}" data-apsel="${x.id}">${pcPic(apImg(x), s, "pc-c")}<span><b class="s${s}">${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.wreck ? "crewless wreck" : `Damage ${x.dmg} / ${apSt(x, "SP")}${x.blaze ? " · on fire" : ""}${x.surr ? " · surrendered" : apCrippled(x) ? " · crippled" : ""}${x.act ? " · activated" : ""}`}</small></span></button>`).join("")}</div>`; }).join("");
+  return [0, 1].map(s => { const L = g.units.filter(x => x.side === s && apIn(x) && !x.nb); return `<div class="sk-lh">${esc(pcNar(g, s ? "AI fleet" : "Your fleet"))} <small>${L.length}</small></div><div class="sk-lact">${L.map(x => `<button class="sk-lu${AP.sel === x.id ? " on" : ""}" data-apsel="${x.id}">${pcPic(apImg(x), s, "pc-c")}<span><b class="s${s}">${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.wreck ? "crewless wreck" : `Damage ${x.dmg} / ${apSt(x, "SP")}${x.blaze ? " · on fire" : ""}${x.surr ? " · surrendered" : apCrippled(x) ? " · crippled" : ""}${x.act ? " · activated" : ""}`}</small></span></button>`).join("")}</div>`; }).join("");
 }
 
 function apRulesHtml(u) {
   const e = u.e || {}, b = apB(u) || {}, up = apRules(u).filter(n => !(b.special || []).includes(n)), no = apNotYet(u), used = Object.keys(AP_ONCE).filter(n => apHas(u, n) && (u.used || {})[AP_ONCE[n]]);
   if (!up.length && !no.length) return "";
-  return `<div class="ap-rules">${up.length ? `<div><b>Upgrades</b>: ${up.map(n => esc(n) + (used.includes(n) ? " (used)" : "")).join(", ")}</div>` : ""}${no.length ? `<div class="ap-nyet"><b>Not in the Play AI yet</b>: ${no.map(esc).join(", ")}</div>` : ""}</div>`;
+  return `<div class="ap-rules">${up.length ? `<div><b>Upgrades</b>: ${up.map(n => esc(n) + (used.includes(n) ? " (used)" : "")).join(", ")}</div>` : ""}${no.length ? `<div class="ap-nyet"><b>Not in this mode yet</b>: ${no.map(esc).join(", ")}</div>` : ""}</div>`;
 }
 function apLeftFit() {
   const body = document.querySelector("#ap .sk-game .sk-body");
@@ -16229,9 +16235,9 @@ function apLeftFit() {
 
 function apMenuHtml() {
   const fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen;
-  if (AP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? The AI wins.</p><button class="sk-mi exit" data-ap="surryes">🏳 Yes, surrender</button><button class="sk-mi" data-ap="menuback">Cancel</button></div>`;
+  if (AP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? ${esc(pcPr(AP.g, "The AI wins."))}</p><button class="sk-mi exit" data-ap="surryes">🏳 Yes, surrender</button><button class="sk-mi" data-ap="menuback">Cancel</button></div>`;
   if (AP.menu === "updates") return `<div class="sk-menu wide" role="menu"><button class="sk-mi" data-ap="menuback">‹ Settings</button><h4>Updates</h4><div class="sk-upd"><b>Coming next</b><ul>${AP_PLANNED.map(t => `<li>${esc(t)}</li>`).join("")}</ul><b>Done</b><ul>${AP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
-  return `<div class="sk-menu" role="menu">${canFs ? `<button class="sk-mi" role="menuitem" data-ap="fs">${fs ? "⤡ Exit full screen" : "⛶ Full screen"}</button>` : ""}<button class="sk-mi" role="menuitem" data-ap="msave">💾 Save match</button><button class="sk-mi" role="menuitem" data-ap="mload">📂 Load match</button>
+  return `<div class="sk-menu" role="menu">${canFs ? `<button class="sk-mi" role="menuitem" data-ap="fs">${fs ? "⤡ Exit full screen" : "⛶ Full screen"}</button>` : ""}${pcSkipRow(AP.g)}<button class="sk-mi" role="menuitem" data-ap="msave">💾 Save match</button><button class="sk-mi" role="menuitem" data-ap="mload">📂 Load match</button>
     <div class="sk-msec">Info</div><button class="sk-mi" role="menuitem" data-ap="mrules">📖 Armada rules</button><button class="sk-mi" role="menuitem" data-ap="mupd">🆕 Updates</button>
     ${AP.g && AP.g.phase !== "over" && AP.g.turn ? `<button class="sk-mi" role="menuitem" data-ap="msurr">🏳 Surrender</button>` : ""}<button class="sk-mi" role="menuitem" data-ap="newgame">↺ New game</button><button class="sk-mi exit" role="menuitem" data-ap="close">⏏ Exit to builder</button></div>`;
 }
@@ -16241,12 +16247,12 @@ function apBarPhase() {
   return ({cargo: "Hide your loot", pick: AP.g.pk === "capt" ? "Choose the carrier" : "Split your fleet", items: "Once-per-game items", emis: "Choose emissary", roll: "Deployment roll-off", rolled: "Deployment roll-off", zone: "Choose zone", deploy: "Deployment", forts: "Fortifications", wind0: "Initial wind", ready: "Ready", turn: "Activations", end: "End phase", over: "Game over"})[g.phase] || g.phase;
 }
 function apTurnTxt() {
-  const g = AP.g;
-  if (g.phase === "forts") return g.depSide === 0 ? "Your fortification to place" : "AI is placing";
-  if (g.phase === "deploy") return g.depSide === 0 ? "Your ship to place" : "AI is placing";
-  if (g.phase === "zone") return "Your choice";
-  if (g.act) { const u = apUnit(g.act.id); return u ? u.nb === "tower" ? `${u.side ? "AI" : "Your"} Fort firing` : u.kr ? "Firing at the kraken" : `${u.side ? "AI" : "Your"} ${u.lbl} ${u.nm}` : ""; }
-  if (g.gemq) return "Your choice";
+  const g = AP.g, c = pcP(g) ? `${pcPN(g, apMe())}'s choice` : "Your choice", pl = t => pcNar(g, !g.depSide ? `Your ${t} to place` : pcP(g) ? `The AI's ${t} to place` : "AI is placing");
+  if (g.phase === "forts") return pl("fortification");
+  if (g.phase === "deploy") return pl("ship");
+  if (g.phase === "zone" || (pcP(g) && ["cargo", "pick", "emis", "items"].includes(g.phase))) return c;
+  if (g.act) { const u = apUnit(g.act.id); return pcNar(g, u ? u.nb === "tower" ? `${u.side ? "The AI's" : "Your"} Fort firing` : u.kr ? "Firing at the kraken" : `${u.side ? "The AI's" : "Your"} ${u.lbl} ${u.nm}` : ""); }
+  if (g.gemq) return c;
   return "";
 }
 
@@ -16260,7 +16266,7 @@ function apFlagHtml(l, t) {
 function apSetupHtml() {
   const ls = apLists();
   if (!ls.length) return pcEmpty(verName("ar"), "Build and save an Armada fleet first (with at least one ship besides fliers and fortifications). Then come back here to pick it and an opponent fleet.", `<button class="tbtn" data-ap="mload">📂 Load a saved match</button><button class="tbtn" data-ap="close">Back to the builder</button>`);
-  const S = AP.setup;
+  const S = AP.setup, P0 = pcSetG(S);
   if (!ls.some(l => l.id === S.p)) { let c = null; try { c = store(true, AR_CUR); } catch (e) {} S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
   if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
   const fname = id => (AR_FACTIONS.find(f => f.id === id) || {name: id}).name;
@@ -16269,30 +16275,100 @@ function apSetupHtml() {
   const scn = AP_SCN_OK.includes(+S.scn) || AP_SA[+S.scn] ? +S.scn : ["r", "s", "b"].includes(S.scn) ? S.scn : 1, maps = apMaps(typeof scn === "string" ? 1 : scn);
   const pics = l => l.units.map(e => (arBase(e) || {}).img), inf = l => `${esc(fname(l.faction))} · ${l.units.length} ships · ${arPts(l)} pts`;
   return `<div class="sk-setup">
-    ${pcHero(verName("ar"), "Play against the AI", "Take your fleet to sea. Ships act one at a time in wind order, moving, firing and boarding by the Armada rulebook.")}
+    ${pcHero(verName("ar"), pcTitle(S), "Take your fleet to sea. Ships act one at a time in wind order, moving, firing and boarding by the Armada rulebook.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-ap="resume">Resume</button> <button class="tbtn" data-ap="discard">Discard</button></div>` : ""}
-    ${pcVs(pcArmy(0, "Your fleet", `<select id="apP">${opt(S.p)}</select>`, inf(pl), pics(pl)), pcArmy(1, "AI opponent's fleet", `<select id="apO">${opt(S.o)}</select>`, inf(ol), pics(ol)))}
+    ${pcMode(S, apRender, "In Precious Cargo each player hides loot in secret, so the other should look away when asked.")}
+    ${pcVs(pcArmy(0, pcNar(P0, "Your fleet"), `<select id="apP">${opt(S.p)}</select>`, inf(pl), pics(pl)), pcArmy(1, pcNar(P0, "AI opponent's fleet"), `<select id="apO">${opt(S.o)}</select>`, inf(ol), pics(ol)))}
     <div class="sk-pick">
       <label>Scenario<select id="apScn"><optgroup label="Armada rulebook">${AP_SCN_OK.map(n => `<option value="${n}" ${scn === n ? "selected" : ""}>${n}. ${esc(AP_SCN[n])}</option>`).join("")}</optgroup><optgroup label="Seas Aflame">${AP_SA_OK.map(n => `<option value="${n}" ${scn === n ? "selected" : ""}>${n - 10}. ${esc(AP_SCN[n])}</option>`).join("")}</optgroup><optgroup label="Roll for it">${[["r", "Rulebook scenario"], ["s", "Seas Aflame scenario"], ["b", "Either book"]].map(([v, t]) => `<option value="${v}" ${scn === v ? "selected" : ""}>${t}</option>`).join("")}</optgroup></select></label>
       <label class="sk-chk"><input type="checkbox" id="apFW" ${S.fw ? "checked" : ""} ${scn === 10 ? "disabled" : ""}> Full Wind rules <small>(optional, rulebook p38)</small></label>
       <label>Sea (Map Pack)<select id="apMap"><option value="r" ${!S.map || S.map === "r" ? "selected" : ""}>Roll a suitable map</option>${maps.map(m => `<option value="${m.n}" ${String(S.map) === String(m.n) ? "selected" : ""}>Map ${m.n}${m.s[String(scn)] === 2 ? " (ideal)" : ""}${m.note ? " · " + esc(m.note.slice(0, 40)) : ""}</option>`).join("")}</select></label>
-      <label>AI skill<select id="apDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label></div>
+      ${P0.pnp ? "" : `<label>AI skill<select id="apDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`}</div>
     <div class="pc-go"><button class="tbtn primary sk-big" data-ap="start">Set up the battle</button><button class="tbtn" data-ap="mload">📂 Load a saved match</button><button class="tbtn" data-ap="close">Back to the builder</button></div>
     ${pcSec("arscn", "The scenario", `<p class="sk-muted">${typeof scn === "string" ? `A scenario is rolled from ${(scn === "r" ? AP_SCN_OK : scn === "s" ? AP_SA_OK : AP_SCN_OK.concat(AP_SA_OK)).map(n => esc(AP_SCN[n])).join(", ")}.` : `<b>${apScnNo(scn)}. ${esc(AP_SCN[scn])}</b> (48" × 48" sea): ${esc(AP_SCN_TXT[scn])}`} </p>`, true)}
-    ${pcSec("arsim", "Win-rate simulator", `<p class="sk-muted">The AI (on Hard) plays both fleets against each other on the chosen sea. Who deploys first swaps every game. Use it to see how your fleet does against the opponent before you play.</p>
+    ${P0.pnp ? "" : pcSec("arsim", "Win-rate simulator", `<p class="sk-muted">The AI (on Hard) plays both fleets against each other on the chosen sea. Who deploys first swaps every game. Use it to see how your fleet does against the opponent before you play.</p>
     <div class="sk-pick"><label>Games<select id="apSimN">${[10, 20, 50, 100].map(n => `<option value="${n}" ${(S.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
     <p>${AP.sim ? `<button class="tbtn" data-ap="simstop">■ Stop</button>` : `<button class="tbtn" data-ap="simrun">▶ Run simulation</button>`}</p>
     <div id="apSimOut">${apSimHtml()}</div>`, !!AP.sim)}
-    ${pcSec("arflag", "Special rules in these two fleets", `<div class="sk-flags">${pl ? apFlagHtml(pl, "Your fleet") : ""}${ol ? apFlagHtml(ol, "AI fleet") : ""}</div>`)}
+    ${pcSec("arflag", "Special rules in these two fleets", `<div class="sk-flags">${pl ? apFlagHtml(pl, pcNar(P0, "Your fleet")) : ""}${ol ? apFlagHtml(ol, pcNar(P0, "AI fleet")) : ""}</div>`)}
     ${pcSec("arrul", "About this mode", `<p class="sk-muted">Pick your fleet and the AI's fleet. The game uses the Armada rulebook: ships act one at a time in wind order, each moving, shooting and boarding in turn. Fliers move over everything and make hit-and-run attacks. Fortifications are built before the ships deploy and fire in the end phase. Moving, shooting, damage, fire, nerve, boarding, crew levels, the tactical AI, all ten rulebook scenarios and the Seas Aflame scenarios in the list, the Full Wind rules, the FAQ and Errata v1.1 answers and the upgrades and special rules that have rule text all work. Rules the app has no exact text for are listed under Special rules above and on each ship's card; those ships play without them. You can pick the same fleet for both sides for a mirror match.</p>`)}
   </div>`;
 }
 
+function apNow() {
+  const g = AP.g, p = g.phase, A = g.act, u = A && apUnit(A.id), ask = (s, why, k) => ({s, why, ask: k});
+  if (p === "over" || p === "rolled" || p === "wind0") return null;
+  const own = (s, why, k) => u && u.side === s ? {s, why: `${u.lbl} ${u.nm} activates.`, key: `${g.turn}|${p}|${u.id}`} : ask(s, why, k);
+  if (AP.lkq && AP.lkq.g === g) { const q = apUnit(AP.lkq.q.u); return own(q.side, `A choice for ${q.lbl} ${q.nm}.`, `lk${g.turn}${q.id}${g.log.length}`); }
+  if (p === "roll" || p === "ready") return ask(apMe(), "Set up the battle.", p);
+  if (p === "emis") return ask(g.emS || 0, "Choose the ship for your emissary.", p);
+  if (p === "zone") return ask(g.rollWin || 0, "You won the roll-off.", p);
+  if (p === "cargo") return {...ask(g.cgS || 0, "Hide your loot on your ships.", p), hide: 1};
+  if (p === "pick") return ask(g.pk === "capt" ? 1 - g.att : g.att, g.pk === "capt" ? "Choose the ship that carries the captain." : "Choose the ships to hold back.", p + g.pk);
+  if (p === "forts") return ask(g.depSide, "Place a fortification.", p + apFtLeft(g.depSide).length);
+  if (p === "deploy") return ask(g.depSide, "Place a ship.", p + apToDeploy(g.depSide).length);
+  if (p === "items") return ask(g.itS || 0, "You may use an item before the turn starts.", p + g.turn);
+  if (g.gemq) { const q = apUnit(g.gemq.u); return ask(q.side, `The Scrying Gem on ${q.lbl}.`, `gem${g.turn}${g.gemq.nx}`); }
+  if (A && A.rr) { const q = apUnit(A.rr.sid); return own(q.side, `${q.lbl} can re-roll its shots.`, `rr${g.turn}${q.id}${A.rr.k}`); }
+  if (A && A.ph === "react" && A.rcur) { const q = apUnit(A.rcur.id); return ask(q.side, `${q.lbl} ${q.nm} can fire as she bears.`, `re${g.turn}${A.rcur.id}${A.rcur.k}${u.id}${A.i}`); }
+  if (A && A.ph === "fdef") { const q = apUnit(A.fdv); return ask(q.side, `${q.lbl} ${q.nm} is attacked in the air.`, `fd${g.turn}${u.id}${q.id}`); }
+  if (!u || u.side > 1 || ["start", "done", "firing", "rx"].includes(A.ph)) return null;
+  return own(u.side);
+}
+function apTimeUp() {
+  const g = AP.g, p = g.phase;
+  if (AP.busy || p === "over") return;
+  Object.assign(AP, {menu: null, sqp: null, turn: 0});
+  if (AP.lkq) { const b = AP.lkq.q.b; apAnswer(b[b.length - 1][1]); return; }
+  apTx(() => apTimeUp0(g, p));
+}
+function apTimeUp0(g, p) {
+  const A = g.act, u = A && apUnit(A.id);
+  if (p === "roll") apRollOff();
+  else if (p === "emis") apEmisPick(apEmisAuto(g.emS || 0).id);
+  else if (p === "zone") apPickZone("south");
+  else if (p === "cargo") apCargoClick("cgauto", {});
+  else if (p === "pick") apPickClick("sapa", {});
+  else if (p === "forts") { AP.place = null; apFtAIPlace(apFtLeft(g.depSide)[0]); }
+  else if (p === "deploy") { AP.place = null; apAIDeploy(g.depSide); }
+  else if (p === "items") apItemClick("igo", {});
+  else if (p === "ready") { AP.show = true; apBeginTurn(); }
+  else if (g.gemq) apActBegin(apUnit(g.gemq.nx));
+  else if (A && A.rr) apRRDone("keep");
+  else if (A && A.ph === "react" && A.rcur) { A.rcur = null; A.ph = "rx"; apReactNext(u); }
+  else if (A && A.ph === "fdef") { A.ph = "fly"; apFlDuel(u, apUnit(A.fdv), false); }
+  else if (u) apOutGo(u);
+}
+function apOutGo(u) {
+  const g = AP.g, A = g.act, h = A.ph;
+  if (!A.out) apLog(g, `${u.lbl} runs out of time: it holds its course and does nothing else.`, u.side);
+  A.out = true; A.nosr = true;
+  if (!A.plan) A.plan = {sp: u.sp, tr: []};
+  if (h === "fire") apFireTest(u, false);
+  else if (h === "tack") apTack(u, false);
+  else if (h === "sfort") { if (u.ash) apSfStay(u); else { A.ph = "start"; apActStart(u); } }
+  else if (h === "grap") { const o = apAIGrapChoice(u); if (o.dis) apDisengage(u); else apRepel(u, o.v, o.spl); }
+  else if (h === "grapple") { A.ph = "done"; apAfterMove(u); }
+  else if (h === "speed") { A.kedge = A.honey = A.rudq = false; apAIAct(u); }
+  else if (["step", "fasb", "pre"].includes(h)) { A.ph = "step"; apAIGo(u); }
+  else if (h === "turn") apAIGo(u);
+  else if (h === "shoot") { A.hoTo = null; apShotsDone(u); }
+  else if (h === "sq") apSqMove(u, u.x, u.y, null);
+  else if (["fly", "fturn", "fhov"].includes(h)) { A.fl.att = true; apFlReady(u); }
+}
+function apOutPlan(u) {
+  const o = apSpeedOpts(u), sp = o.includes(u.sp) ? u.sp : o[o.length - 1], n = sp || (u.sp === 1 ? 1 : 0);
+  const pl = {sp, tr: Array(n || 1).fill(0)};
+  return u.sp === 0 || (apSimPlan(u, sp, pl.tr).bad < 100) ? pl : apAIPlan(u);
+}
+function apCgHid(u) { const g = AP.g; return g.phase !== "over" && (pcP(g) ? !(AP.peek === u.side && u.side === apMe()) : !!u.side); }
 function apRender() {
   const el = document.getElementById("ap");
   if (!el || !el.classList.contains("open") || AP.nosave) return;
+  PNP.save = apSave; pcAuto(AP, apNow, apTimeUp); pcPnpOn(AP.g, el);
+  if (AP.peek != null && AP.peek !== apMe()) AP.peek = null;
   const g = AP.g, keep = [".sk-lb1", ".sk-lb2"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
-  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p><button class="tbtn" data-ap="close">⏏ Exit to builder</button></div></div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p><button class="tbtn" data-ap="close">⏏ Exit to builder</button></div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚓ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${apSA(g) ? apSA(g).unit : [2, 3, 4, 7, 9].includes(g.scn) ? "VP" : g.scn === 10 ? "captured" : g.scn === 8 ? "loot" : g.scn === 5 ? "won" : "pts"}</span>${g.wind != null ? `<span class="sk-tvp">🌬 Wind from the ${AP_WIND[g.wind]}</span>` : ""}<span class="sk-tsp"></span>${pcMeasBtn(AP)}<button class="tbtn${AP.menu ? " on" : ""}" data-ap="menu" aria-haspopup="menu" aria-expanded="${AP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
   const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(AP_SCN[g.scn || 1])}${g.fw ? " · Full Wind" : ""}</span><span class="sk-bphase">${esc(apBarPhase())}</span><span class="sk-bturn${g.phase === "deploy" || g.phase === "forts" ? ` s${g.depSide ? 1 : 0}` : g.act && apUnit(g.act.id) ? ` s${apUnit(g.act.id).side}` : ""}">${esc(apTurnTxt())}</span><span class="sk-tsp"></span><button class="tbtn sk-vreset" data-ap="vreset" ${AP.view ? "" : "hidden"} title="Show the whole sea">⟲ Whole sea</button></div>` : "";
   const menu = g && AP.menu ? apMenuHtml() : "";
@@ -16313,7 +16389,7 @@ function apStart() {
   const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o);
   if (!pl || !ol) return;
   AP.saved = null;
-  apNew(JSON.parse(JSON.stringify(pl)), JSON.parse(JSON.stringify(ol)), {map: S.map, dif: S.dif, scn: S.scn || 1, fw: S.fw});
+  apNew(JSON.parse(JSON.stringify(pl)), JSON.parse(JSON.stringify(ol)), {map: S.map, dif: S.dif, scn: S.scn || 1, fw: S.fw, pnp: pcPnpNew(S)});
   apRender();
 }
 
@@ -16352,7 +16428,7 @@ function apClick0(ev) {
   if (t.dataset.apsel) { AP.sel = t.dataset.apsel; AP.menu = null; apRender(); return; }
   if (t.dataset.apdep) {
     const g = AP.g;
-    if (g && (g.phase === "deploy" || g.phase === "forts") && g.depSide === 0) { const o = AP.place; AP.place = {id: t.dataset.apdep, x: o ? o.x : null, y: o ? o.y : null, a: o ? o.a : 0}; if (AP.place.x != null) apPlaceTap({x: AP.place.x, y: AP.place.y}); else apRender(); }
+    if (g && (g.phase === "deploy" || g.phase === "forts") && g.depSide === apMe()) { const o = AP.place; AP.place = {id: t.dataset.apdep, x: o ? o.x : null, y: o ? o.y : null, a: o ? o.a : g.depSide ? 180 : 0}; if (AP.place.x != null) apPlaceTap({x: AP.place.x, y: AP.place.y}); else apRender(); }
     return;
   }
   const k = t.dataset.ap;
@@ -16369,7 +16445,7 @@ function apClick0(ev) {
   if (k === "msave") { AP.menu = null; apExport(); apRender(); return; }
   if (k === "mload") { AP.menu = null; const f = document.getElementById("apFile"); if (f) f.click(); return; }
   if (k === "mrules") { AP.menu = null; apRender(); if (typeof openRules === "function") openRules(); return; }
-  if (k === "newgame") { AP.menu = null; clearTimeout(AP.timer); AP.g = null; AP.place = null; try { localStorage.removeItem(AP_LS); } catch (e) {} apRender(); return; }
+  if (k === "newgame") { AP.menu = null; clearTimeout(AP.timer); AP.busy = false; AP.g = null; AP.place = null; try { localStorage.removeItem(AP_LS); } catch (e) {} apRender(); return; }
   if (k === "vreset") { AP.view = null; apApplyView(); return; }
   if (k === "rolloff") { apRollOff(); return; }
   if (k === "emis" && AP.g && AP.g.phase === "emis") { apEmisPick(t.dataset.v); return; }
@@ -16378,7 +16454,7 @@ function apClick0(ev) {
   if (k === "place") { apPlaceDone(); return; }
   if (k === "sapk" || k === "sapa") { apPickClick(k, t.dataset); return; }
   if (k === "cgput" || k === "cgauto") { apCargoClick(k, t.dataset); return; }
-  if (k === "toreserve") { const g0 = AP.g; if (AP.place && g0.phase === "deploy" && g0.depSide === 0 && apResStep(0)) { apToRes(apUnit(AP.place.id)); AP.place = null; g0.depSide = 1; apDeployNext(); } return; }
+  if (k === "toreserve") { const g0 = AP.g; if (AP.place && g0.phase === "deploy" && g0.depSide === apMe() && apResStep(g0.depSide)) { apToRes(apUnit(AP.place.id)); AP.place = null; g0.depSide = 1 - g0.depSide; apDeployNext(); } return; }
   const g = AP.g, A = g && g.act, u = A && apUnit(A.id);
   if (k === "begin") { AP.show = true; apBeginTurn(); return; }
   if (k === "kat" && g && g.phase === "ready") { const v = apUnit(t.dataset.v); if (v && apOnce(v, "Katrina von Specctra")) apKat(v, () => { apSave(); apRender(); }); return; }
@@ -16389,8 +16465,9 @@ function apClick0(ev) {
     return;
   }
   if (g && g.phase === "items" && ["ihex", "ifog", "ioca", "igo"].includes(k)) { apItemClick(k, t.dataset); return; }
+  if (k === "peek") { AP.peek = AP.peek === apMe() ? null : apMe(); apRender(); return; }
   if (k === "msurr") { AP.menu = "surr"; apRender(); return; }
-  if (k === "surryes") { AP.menu = null; if (g && g.phase !== "over") { clearTimeout(AP.timer); g.gaveUp = 0; g.act = null; apLog(g, "You surrender the battle."); apFinish(); } return; }
+  if (k === "surryes") { AP.menu = null; if (g && g.phase !== "over") { clearTimeout(AP.timer); AP.busy = false; g.gaveUp = apMe(); g.act = null; apLog(g, g.gaveUp ? "The AI surrenders the battle." : "You surrender the battle.", g.gaveUp); apFinish(); } return; }
   if ((k === "rfire" || k === "rhold") && A && A.ph === "react" && A.rcur) {
     const r = A.rcur, e = apUnit(r.id);
     A.rcur = null; A.ph = "rx";
@@ -16401,7 +16478,7 @@ function apClick0(ev) {
   }
   if (A && A.rr && ["rrmg", "rrlc", "rrkeep"].includes(k)) { const su = apUnit(A.rr.sid); if (k === "rrkeep" || (k === "rrmg" ? apMG(su) : apLC(su))) apRRDone(k === "rrmg" ? "mg" : k === "rrlc" ? "lc" : "keep"); return; }
   if (u && /^fl/.test(k) && apFlClick(k, t, u)) return;
-  if (!u || u.side !== 0) return;
+  if (!u || u.side !== apMe() || AP.busy) return;
   if ((k === "fconc" || k === "fnorm") && A.ph === "fire") { apFireTest(u, k === "fconc"); return; }
   if (k === "vial" && A.ph === "fire" && apOnce(u, "Vial of Sacred Water")) { A.ph = "start"; apVial(u); apActStart(u); return; }
   if (k === "tackrud" && A.ph === "tack" && apRudOK(u)) { A.ph = "start"; A.caps = false; apRudUse(u); apActStart(u); return; }
@@ -16789,12 +16866,14 @@ function apWindRoll() {
 }
 
 function apShow(cb, title, sub) {
-  const rq = AP.rq.slice(); AP.rq = [];
+  const rq = AP.rq.slice(), N = t => pcNar(AP.g, t); AP.rq = [];
   if (!rq.length || AP.fast || !AP.show) { apTx(cb); return; }
   if (AP.tx) AP.tx.shown = true;
+  AP.busy = true;
+  const go = () => { AP.busy = false; apTx(cb); };
   apSave(); apRender();
   const pics = pcSides(rq, id => { const u = apUnit(id); return u && {img: apImg(u), side: u.side, lbl: u.lbl, nm: u.nm, cls: "pc-c"}; });
-  if (!pcDice(() => rq.map((r, i) => ({label: r.lab, dice: r.dice, res: r.res, pics: pics[i]})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, () => apTx(cb), "ar")) { if (AP.tx) AP.tx.shown = false; apTx(cb); }
+  if (!pcDice(() => rq.map((r, i) => ({label: N(r.lab), dice: r.dice, res: N(r.res), pics: pics[i]})), `<b>${esc(N(title || "Dice"))}</b><small>${esc(N(sub || ""))}</small>`, null, go, "ar")) { if (AP.tx) AP.tx.shown = false; go(); }
 }
 
 function apBeginTurn() {
@@ -16804,9 +16883,18 @@ function apBeginTurn() {
   g.units.forEach(u => { u.act = u.skip === g.turn && !u.blaze; if (u.act) apLog(g, `${u.lbl} only came back to the table last turn, so it counts as having acted.`, u.side); u.evd = false; u.fd = {}; u.tie = apRnd(); });
   g.wmod = 0; g.kt = [0, 0];
   apAIItems();
-  if (apItemOpts().length) { g.phase = "items"; apSave(); apRender(); return; }
+  g.itS = pcP(g) ? (g.turn + 1) % 2 : 0; g.itN = pcP(g) ? 1 : 0;
+  if (apItemReady()) { g.phase = "items"; apSave(); apRender(); return; }
   apBeginTurn2();
 }
+function apItemReady() {
+  const g = AP.g;
+  if (apItemOpts().length) return true;
+  if (!g.itN) return false;
+  g.itN = 0; g.itS = 1 - g.itS;
+  return apItemOpts().length > 0;
+}
+function apItemPass() { const g = AP.g; if (g.itN) { g.itN = 0; g.itS = 1 - g.itS; if (apItemOpts().length) { apSave(); apRender(); return; } } apBeginTurn2(); }
 function apBeginTurn2() {
   const g = AP.g;
   g.phase = "turn";
@@ -16828,7 +16916,7 @@ function apHexTargets(u) { const P = apCorners(u); return AP.g.units.filter(v =>
 function apItemOpts() {
   const g = AP.g, out = [];
   if (AP.auto) return out;
-  g.units.filter(u => u.side === 0 && apActive(u)).forEach(u => {
+  g.units.filter(u => u.side === (g.itS || 0) && apActive(u)).forEach(u => {
     if (apOnce(u, "Hex Scroll")) apHexTargets(u).forEach(v => out.push({k: "ihex", u, v}));
     if (apOnce(u, "Mind Fog Scroll")) out.push({k: "ifog", u});
     if (apOnce(u, "Ocarina of Korgaan") && apOcaOK()) [-2, -1, 1, 2].forEach(d => out.push({k: "ioca", u, d}));
@@ -16845,12 +16933,12 @@ function apItemsHtml() {
 }
 function apItemClick(k, d) {
   const g = AP.g, u = apUnit(d.u);
-  if (k === "igo") { apBeginTurn2(); return; }
+  if (k === "igo") { apItemPass(); return; }
   if (!u) return;
   if (k === "ihex") { const v = apUnit(d.v); if (v && apOnce(u, "Hex Scroll")) apHex(u, v); }
   if (k === "ifog" && apOnce(u, "Mind Fog Scroll")) apFog(u);
   if (k === "ioca" && apOnce(u, "Ocarina of Korgaan") && apOcaOK()) apOca(u, +d.d);
-  if (!apItemOpts().length) { apBeginTurn2(); return; }
+  if (!apItemReady()) { apBeginTurn2(); return; }
   apSave(); apRender();
 }
 function apHex(u, v) { apUse(u, "Hex Scroll"); v.hex = AP.g.turn; apLog(AP.g, `${u.lbl} reads a Hex Scroll: ${v.lbl} ${v.nm} is at −1 to shooting, boarding and skill tests this turn.`, u.side); }
@@ -16861,7 +16949,7 @@ function apAIItems() {
   if (g.turn < 2) return;
   g.units.filter(u => apIsAI(u) && apActive(u)).forEach(u => {
     if (apOnce(u, "Hex Scroll")) { const T = apHexTargets(u).sort((p, q) => apSize(q) - apSize(p) || apCost(q) - apCost(p)); if (T.length && apSize(T[0]) >= 3 && pcErrH("hex" + g.turn + u.id) > 0.3) apHex(u, T[0]); }
-    if (apOnce(u, "Mind Fog Scroll")) { const P = apCorners(u), n = g.units.filter(e => e.side === 0 && apActive(e) && apPosns(e).length && apPolyD(P, apCorners(e)) <= 20).length; if (n >= 2 || (n && apCrippled(u))) apFog(u); }
+    if (apOnce(u, "Mind Fog Scroll")) { const P = apCorners(u), n = g.units.filter(e => e.side === 1 - u.side && apActive(e) && apPosns(e).length && apPolyD(P, apCorners(e)) <= 20).length; if (n >= 2 || (n && apCrippled(u))) apFog(u); }
   });
 }
 function apKat(u, cb) {
@@ -17289,7 +17377,9 @@ function apAIPlan(u) {
   return cands[0] || {sp: u.sp, tr: []};
 }
 
-function apIsAI(u) { return u.side === 1 || AP.auto; }
+function apAI(s) { return (s === 1 && !pcP(AP.g)) || !!AP.auto; }
+function apIsAI(u) { const A = AP.g && AP.g.act; return apAI(u.side) || !!(A && A.out && A.id === u.id); }
+const apMe = () => pcMe(AP.g);
 function apAIGoLater(u) { apTm(() => apAIGo(u), AP.fast ? 0 : 320); if (!AP.fast) { apSave(); apRender(); } }
 
 function apAIAct(u) {
@@ -17297,7 +17387,7 @@ function apAIAct(u) {
   if (!A || A.id !== u.id) return;
   if (!A.rep && A.ph !== "sq" && apAIRepair(u)) { apRepair(u); apShow(() => apAIAct(u), `${u.lbl} repairs`, ""); return; }
   if (A.ph === "sq") { apAISq(u); return; }
-  A.plan = apAIPlan(u);
+  A.plan = A.out ? apOutPlan(u) : apAIPlan(u);
   apSetSpeed(u, A.plan.sp);
   if (A.ph === "done") return;
   apAIGoLater(u);
@@ -17401,12 +17491,12 @@ function apTP(g, sc) {
 function apTPHtml(g, sc) {
   if (apSA(g)) return "";
   const T = apTP(g, sc), kill = g.scn === 1 || g.scn === 6, row = (n, i) => `<tr><th>${n}</th><td>${T[i].w}</td><td>${T[i].d}</td>${kill ? "" : `<td>${T[i].s}</td>`}<td><b>${T[i].t}</b></td></tr>`;
-  return `<table class="ap-tp"><caption>Tournament points</caption><tr><th></th><th>Result</th><th>Damage</th>${kill ? "" : "<th>Scenario</th>"}<th>Total</th></tr>${row("You", 0)}${row("AI", 1)}</table>`;
+  return `<table class="ap-tp"><caption>Tournament points</caption><tr><th></th><th>Result</th><th>Damage</th>${kill ? "" : "<th>Scenario</th>"}<th>Total</th></tr>${row(esc(pcNar(g, "You")), 0)}${row(esc(pcNar(g, "AI")), 1)}</table>`;
 }
 
 function apOverHtml() {
   const g = AP.g, sc = apScore();
-  return `<span class="sk-fwhy"><b>Game over.</b> ${esc(sc.txt)}</span>${apTPHtml(g, sc)}<button class="tbtn" data-ap="newgame">↺ New game</button><button class="tbtn" data-ap="close">⏏ Exit</button>`;
+  return `<span class="sk-fwhy"><b>Game over.</b> ${esc(pcNar(g, sc.txt))}</span>${apTPHtml(g, sc)}<button class="tbtn" data-ap="newgame">↺ New game</button><button class="tbtn" data-ap="close">⏏ Exit</button>`;
 }
 
 function apScore() {
@@ -17452,13 +17542,13 @@ function apArcSvg(u, k, R, cls) {
 function apPreviewSvg() {
   const g = AP.g, A = g && g.act, u = A && apUnit(A.id);
   if (u && A.ph === "fdef") return apFlPreview(u);
-  if (u && u.side === 0 && ["fly", "fturn", "fhov"].includes(A.ph)) return apFlPreview(u);
-  if (u && A.ph === "tack" && u.side === 0) return apTackDs(u).filter(t => t.ok).map(t => apShipSvg(u, t.p.x, t.p.y, t.p.a, "ghost")).join("");
+  if (u && u.side === apMe() && ["fly", "fturn", "fhov"].includes(A.ph)) return apFlPreview(u);
+  if (u && A.ph === "tack" && u.side === apMe()) return apTackDs(u).filter(t => t.ok).map(t => apShipSvg(u, t.p.x, t.p.y, t.p.a, "ghost")).join("");
   if (u && A.ph === "react" && A.rcur) {
     const e = apUnit(A.rcur.id), p = e && apPosns(e).find(q => q.k === A.rcur.k);
     return e && p ? apArcSvg(e, p.k, p.mr, "on") + `<line x1="${e.x.toFixed(2)}" y1="${e.y.toFixed(2)}" x2="${u.x.toFixed(2)}" y2="${u.y.toFixed(2)}" class="ap-shot"/><circle cx="${u.x.toFixed(2)}" cy="${u.y.toFixed(2)}" r="1.3" class="pc-hit"/>` : "";
   }
-  if (!u || u.side !== 0) return "";
+  if (!u || u.side !== apMe()) return "";
   const o = [];
   if (A.ph === "shoot" && A.sh) {
     apShotsC(u).forEach(s => {
@@ -18238,6 +18328,7 @@ function apAIPlanDis(u) {
 
 function apAIGrapple(u, L) {
   const g = AP.g;
+  if (g.act && g.act.out) return null;
   if (pcErrH(`${g.eSeed}|${g.turn}|${u.id}|grap`) < (SK_DIF[g.dif] || SK_DIF.n)[1]) return null;
   if (apSA(g) && apSA(g).grapAI) { const w = apSA(g).grapAI(u, L); if (w !== undefined) return w; }
   let best = null, bv = 0;
@@ -18522,6 +18613,7 @@ function apScnBox(g) {
   if (sc === 8) { const L = g.units.filter(u => u.lt && u.lt.length); x = L.length ? `<p class="sk-muted">Loot: ${L.map(u => `<b class="s${u.side}">${esc(u.lbl)}</b> ${u.lt.join("+")}`).join(", ")}</p>` : ""; }
   if (sc === 4) { const L = g.units.filter(u => u.loot && apIn(u)); x = L.length ? `<p class="sk-muted">Loot: ${L.map(u => `<b class="s${u.side}">${esc(u.lbl)}</b> ${u.loot}`).join(", ")}</p>` : ""; }
   if (apSA(g)) x = apSaBox(g);
+  x = pcNar(g, x);
   return `<div class="sk-lh">Scenario ${apScnNo(sc)}: ${esc(AP_SCN[sc])}</div><p class="sk-muted">${esc(AP_SCN_TXT[sc] || "")}${g.fw ? " Full Wind rules are on." : ""}</p>${x}`;
 }
 
@@ -18538,8 +18630,14 @@ function apEmisOpts(side) {
 function apEmisAuto(side) { return apEmisOpts(side).slice().sort((p, q) => apSt(q, "SP") - apSt(p, "SP"))[0]; }
 function apEmisPick(id) {
   const g = AP.g, u = apUnit(id);
-  if (!u || u.side !== 0) return;
+  if (!u || u.side !== (g.emS || 0)) return;
   u.emis = true;
+  if (pcP(g)) {
+    apLog(g, `${u.side ? "The AI's" : "Your"} emissary sails on ${u.lbl} ${u.nm}.`, u.side);
+    if (!g.emS && apEmisOpts(1).length) g.emS = 1; else g.phase = "roll";
+    apSave(); apRender();
+    return;
+  }
   const e = apEmisAuto(1);
   if (e) e.emis = true;
   apLog(g, `Your emissary sails on ${u.lbl} ${u.nm}; the AI's on ${e ? e.lbl + " " + e.nm : "no ship"}.`);
@@ -19118,7 +19216,7 @@ function apFlDefFloat(u, v) {
 function apFlClick(k, t, u) {
   const g = AP.g, A = g.act, F = A && A.fl;
   if (k === "fldef") { if (A && A.ph === "fdef") { const v = apUnit(A.fdv); A.ph = "fly"; apFlDuel(u, v, !!t.dataset.f); } return true; }
-  if (!F || u.side !== 0 || !["fly", "fturn", "fhov"].includes(A.ph)) return false;
+  if (!F || u.side !== apMe() || AP.busy || !["fly", "fturn", "fhov"].includes(A.ph)) return false;
   if (k === "fldm") { AP.fd = Math.max(1, Math.min(Math.floor(F.left + 1e-6), (AP.fd || 0) + +t.dataset.d)); apRender(); return true; }
   if (k === "flgo") { if (AP.fd && !apFlWhy(u, F, AP.fd)) apFlGo(u, AP.fd, null); return true; }
   if (k === "flatt") { const o = apFlTargets(u, F).find(q => q.v === t.dataset.v); if (o) apFlGo(u, o.d, o.v); return true; }
@@ -19241,7 +19339,7 @@ function apFtNextPlace() {
     apFtNextPlace();
     return;
   }
-  if (g.depSide === 1 || AP.auto) {
+  if (apAI(g.depSide)) {
     apSave(); apRender();
     apTm(() => apFtAIPlace(u), AP.fast ? 0 : 350);
     return;
@@ -19272,7 +19370,7 @@ function apFtAIPlace(u) {
 }
 function apFtTap(p) {
   const g = AP.g, pl = AP.place;
-  if (!pl || g.phase !== "forts" || g.depSide !== 0) return;
+  if (!pl || g.phase !== "forts" || g.depSide !== apMe()) return;
   const u = apUnit(pl.id);
   let x = p.x, y = p.y, why = apFtWhy(u, x, y, pl.a);
   if (why) {
@@ -19576,24 +19674,31 @@ function apCargoAuto(side, from) {
 function apCargoPre(first) {
   const g = AP.g;
   if (g.cgDone) return false;
-  apCargoAuto(1);
-  apLog(g, "The AI hides its five loot counters on its ships.", 1);
+  if (!pcP(g)) { apCargoAuto(1); apLog(g, "The AI hides its five loot counters on its ships.", 1); }
   if (AP.auto) { apCargoAuto(0); g.cgDone = true; return false; }
-  g.phase = "cargo"; g.depFirst = first; g.cgi = 0;
+  g.phase = "cargo"; g.depFirst = first; g.cgi = 0; g.cgS = 0;
   apSave(); apRender();
   return true;
 }
-function apCargoEnd() { const g = AP.g; g.cgDone = true; apLog(g, `You hide your loot: ${g.units.filter(u => u.side === 0 && u.cg && u.cg.length).map(u => `${u.lbl} ${u.cg.join("+")}`).join(", ")}.`, 0); apStartDeploy(g.depFirst); }
+function apCargoEnd() {
+  const g = AP.g;
+  if (pcP(g)) {
+    apLog(g, `${g.cgS ? "The AI hides" : "You hide"} five loot counters.`, g.cgS);
+    if (!g.cgS) { g.cgS = 1; g.cgi = 0; apSave(); apRender(); return; }
+  }
+  g.cgDone = true;
+  if (pcP(g)) { apStartDeploy(g.depFirst); return; }
+  apLog(g, `You hide your loot: ${g.units.filter(u => u.side === 0 && u.cg && u.cg.length).map(u => `${u.lbl} ${u.cg.join("+")}`).join(", ")}.`, 0); apStartDeploy(g.depFirst); }
 function apCargoFloat() {
   const g = AP.g, v = AP_LOOTS[g.cgi];
-  return {x: 24, y: 24, r: 0, h: `<span class="sk-fwhy">Loot counter ${g.cgi + 1} of 5, worth <b>${v}</b>. Which ship hides it? Two at most on a ship. The AI only sees how many a ship carries.</span>${apCargoShips(0).map(u => `<button class="tbtn" data-ap="cgput" data-v="${u.id}">${esc(u.lbl)} ${esc(u.nm)}${u.cg && u.cg.length ? ` <small>has ${u.cg.join("+")}</small>` : ""}</button>`).join("")}<button class="tbtn primary" data-ap="cgauto">Share them out for me</button>`};
+  return {x: 24, y: 24, r: 0, h: `<span class="sk-fwhy">Loot counter ${g.cgi + 1} of 5, worth <b>${v}</b>. Which ship hides it? Two at most on a ship. ${esc(pcPr(g, "The AI"))} only sees how many a ship carries.</span>${apCargoShips(g.cgS || 0).map(u => `<button class="tbtn" data-ap="cgput" data-v="${u.id}">${esc(u.lbl)} ${esc(u.nm)}${u.cg && u.cg.length ? ` <small>has ${u.cg.join("+")}</small>` : ""}</button>`).join("")}<button class="tbtn primary" data-ap="cgauto">Share them out for me</button>`};
 }
 function apCargoClick(k, d) {
   const g = AP.g;
   if (g.phase !== "cargo") return;
-  if (k === "cgauto") { apCargoAuto(0, g.cgi); apCargoEnd(); return; }
+  if (k === "cgauto") { apCargoAuto(g.cgS || 0, g.cgi); apCargoEnd(); return; }
   const u = apUnit(d.v);
-  if (!u || !apCargoShips(0).includes(u)) return;
+  if (!u || !apCargoShips(g.cgS || 0).includes(u)) return;
   apCargoPut(u, AP_LOOTS[g.cgi++]);
   if (g.cgi >= AP_LOOTS.length) { apCargoEnd(); return; }
   apSave(); apRender();
@@ -19611,7 +19716,7 @@ function apCargoScore() {
   const g = AP.g, pts = [0, 0], over = g.phase === "over";
   g.units.forEach(u => { if (u.cg && u.cg.length && apIn(u) && !u.surr && !u.wreck && !u.dead && apInRdv(apCorners(u))) pts[u.side] += u.cg.reduce((t, v) => t + v, 0); });
   const r = apSaResult(pts, over ? `The counters are revealed: you bring in ${pts[0]} loot, the AI ${pts[1]}.` : "");
-  if (!over && !AP.auto) g.vp = [pts[0], "?"];
+  if (!over && !AP.auto) g.vp = [pcP(g) ? "?" : pts[0], "?"];
   return r;
 }
 
@@ -19673,7 +19778,7 @@ function apSaBox(g) {
   const S = apSA(g);
   let x = "";
   if (S.att && g.att != null) x += `<p class="sk-muted">${g.att ? "You defend" : "You attack"}.</p>`;
-  if (g.scn === 12) { const L = g.units.filter(u => u.cg && u.cg.length && !u.dead); x += L.length ? `<p class="sk-muted">Loot: ${L.map(u => `<b class="s${u.side}">${esc(u.lbl)}</b> ${u.side && g.phase !== "over" ? "?".repeat(u.cg.length) : u.cg.join("+")}`).join(", ")}</p>` : ""; }
+  if (g.scn === 12) { const L = g.units.filter(u => u.cg && u.cg.length && !u.dead); x += L.length ? `<p class="sk-muted">Loot: ${L.map(u => `<b class="s${u.side}">${esc(u.lbl)}</b> ${apCgHid(u) ? "?".repeat(u.cg.length) : u.cg.join("+")}`).join(", ")}</p>${pcP(g) && g.phase !== "over" && g.cgDone ? `<button class="tbtn" data-ap="peek">${AP.peek === apMe() ? "Hide my loot" : "👁 Show my loot"}</button>` : ""}` : ""; }
   if (g.scn === 14 && g.att != null) x += `<p class="sk-muted">${esc(apTrapScore().txt.replace(/ (You win!|The AI wins\.)$/, ""))}</p>`;
   if (g.scn === 13) { const h = apArtHolder(); x += `<p class="sk-muted">${g.pz ? "The artefact is still on the abandoned ship." : h ? `<b class="s${h.side}">${esc(h.lbl)}</b> ${esc(h.nm)} carries the artefact.` : g.artxy ? "The artefact is floating in the sea." : "The artefact is lost."}</p>`; }
   if (g.scn === 15 && g.att != null) { const c = g.units.find(u => u.capt), R = g.units.filter(u => u.res && u.x == null); x += `<p class="sk-muted">${g.capDead ? "The captain is dead." : c ? `<b class="s${c.side}">${esc(c.lbl)}</b> ${esc(c.nm)} holds the captain.` : "No ship holds the captain yet."}${R.length ? ` Arriving on turn 3: ${R.map(u => esc(u.lbl)).join(", ")}.` : ""}</p>`; }
@@ -19697,7 +19802,7 @@ function apNbDamage(u, n, brd) {
 }
 function apNbSvg(u) {
   const C = apCorners(u), y = u.nb === "prize" ? Math.min(...C.map(p => p[1])) - 0.7 : Math.max(...C.map(p => p[1])) + 1.1;
-  return apShipSvg(u, u.x, u.y, u.a, "nb " + u.nb) + `<text x="${u.x.toFixed(2)}" y="${y.toFixed(2)}" class="ap-satxt nb">${u.nb === "tower" ? AP.g.tf.own == null ? "The Fort" : AP.g.tf.own ? "AI Fort" : "Your Fort" : u.nb === "hulk" ? "Dread Orctober" : u.nb === "prize" ? AP.g.pz ? "Abandoned 🏺" : "Abandoned" : "👻 Ghost"}</text>`;
+  return apShipSvg(u, u.x, u.y, u.a, "nb " + u.nb) + `<text x="${u.x.toFixed(2)}" y="${y.toFixed(2)}" class="ap-satxt nb">${u.nb === "tower" ? AP.g.tf.own == null ? "The Fort" : esc(pcNar(AP.g, AP.g.tf.own ? "AI Fort" : "Your Fort")) : u.nb === "hulk" ? "Dread Orctober" : u.nb === "prize" ? AP.g.pz ? "Abandoned 🏺" : "Abandoned" : "👻 Ghost"}</text>`;
 }
 
 function apArtHolder() { return AP.g.units.find(u => u.art && !u.dead && !u.wreck); }
@@ -19793,16 +19898,16 @@ function apCaptSet(u) { u.capt = true; apLog(AP.g, `${u.side ? "The AI's" : "You
 function apWaveAuto() { const L = apWaveOpts().sort((p, q) => apCost(q) - apCost(p)); for (let i = 1; i < L.length && apWaveLeft() > 0; i += 2) L[i].res = true; }
 function apWaveEnd() { const g = AP.g; g.wvDone = true; const L = g.units.filter(u => u.res); if (L.length) apLog(g, `Held back until turn 3: ${L.map(u => u.lbl).join(", ")}.`, g.att); }
 function apRescuePre(first) {
-  const g = AP.g, me = !AP.auto;
+  const g = AP.g;
   g.depFirst = first;
   if (!g.capDone) {
-    if (me && g.att === 1) { g.phase = "pick"; g.pk = "capt"; apSave(); apRender(); return true; }
+    if (!apAI(1 - g.att)) { g.phase = "pick"; g.pk = "capt"; apSave(); apRender(); return true; }
     const c = apCaptAuto();
     if (c) apCaptSet(c.u);
     g.capDone = true;
   }
   if (!g.wvDone) {
-    if (me && g.att === 0 && apWaveLeft() > 0) { g.phase = "pick"; g.pk = "wave"; apSave(); apRender(); return true; }
+    if (!apAI(g.att) && apWaveLeft() > 0) { g.phase = "pick"; g.pk = "wave"; apSave(); apRender(); return true; }
     apWaveAuto(); apWaveEnd();
   }
   return false;
@@ -19986,7 +20091,7 @@ function apSfStart(u) {
     A.ph = "sfort"; apSave(); apRender();
     return true;
   }
-  if (g.tf.own !== 1 - u.side || u.sfT === g.turn || !apSfReady(u)) return false;
+  if (A.out || g.tf.own !== 1 - u.side || u.sfT === g.turn || !apSfReady(u)) return false;
   if (apIsAI(u)) { if (apSfBase(u) < g.tf.cs - 1 && g.turn < g.maxTurn - 1) return false; apSfStorm(u); return true; }
   A.ph = "sfort"; apSave(); apRender();
   return true;
@@ -43946,7 +44051,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.209", shown = false, last = 0;
+  var cur = "1.210", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();

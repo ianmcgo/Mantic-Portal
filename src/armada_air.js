@@ -273,7 +273,7 @@ function apFlDefFloat(u, v) {
 function apFlClick(k, t, u) {
   const g = AP.g, A = g.act, F = A && A.fl;
   if (k === "fldef") { if (A && A.ph === "fdef") { const v = apUnit(A.fdv); A.ph = "fly"; apFlDuel(u, v, !!t.dataset.f); } return true; }
-  if (!F || u.side !== 0 || !["fly", "fturn", "fhov"].includes(A.ph)) return false;
+  if (!F || u.side !== apMe() || AP.busy || !["fly", "fturn", "fhov"].includes(A.ph)) return false;
   if (k === "fldm") { AP.fd = Math.max(1, Math.min(Math.floor(F.left + 1e-6), (AP.fd || 0) + +t.dataset.d)); apRender(); return true; }
   if (k === "flgo") { if (AP.fd && !apFlWhy(u, F, AP.fd)) apFlGo(u, AP.fd, null); return true; }
   if (k === "flatt") { const o = apFlTargets(u, F).find(q => q.v === t.dataset.v); if (o) apFlGo(u, o.d, o.v); return true; }
