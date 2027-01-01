@@ -5,6 +5,8 @@ const C={
  vg:{G:'VP',p:'vp',el:'vp',turn:'vpAIPick()',start:'vpStart()',open:'vpOpen()'},
  db:{G:'BP',p:'bp',el:'bp',turn:'bpAiPick(BP.ask.side)',start:'bpStart()',open:'bpOpen()'},
  ds:{G:'DGP',p:'dgp',sd:'dgpWho',el:'dgp',turn:'dgpAIPick(DGP.ask.team)',start:'dgpStart()',open:'dgpOpen()'},
+ hf:{G:'FP',p:'fp',el:'fp',turn:'fpAIPick()',dp:'fpAIDeploy(a.side);fpAnswer(true)',start:'fpStart()',open:'fpOpen()'},
+ dz:{G:'ZP',p:'zp',el:'zp',turn:'zpAIPick()',dp:'zpFill(a.side);zpAnswer(true)',start:'zpStart()',open:'zpOpen()'},
  ss:{G:'SSP',p:'ssp',sd:'(s=>s===SSP.g.me?0:1)',el:'ssp',turn:'sspAIPick(SSP.ask)',start:'sspStart()',open:'sspOpen()'},
 };
 (async()=>{
@@ -35,7 +37,7 @@ const C={
      else{const svg=E.querySelector('.sk-board svg');if(svg){let x,y;if(U.length&&rnd()<.6){const r=U[Math.floor(rnd()*U.length)].getBoundingClientRect();x=r.x+r.width/2;y=r.y+r.height/2}else{const r=svg.getBoundingClientRect();x=r.x+r.width*rnd();y=r.y+r.height*rnd()}
        const t=document.elementFromPoint(x,y);if(t&&svg.contains(t))t.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:x,clientY:y}));}}
    } else { const key=a.k; st.fb[seat][key]=(st.fb[seat][key]||0)+1;
-     if(a.k==='dep'&&a.ai===undefined){eval(c.p+'Answer')({all:1})} else if(a.k==='turn'){eval(c.p+'Answer')(eval(c.turn))} else if(c.dep&&a.k===c.dep){eval(c.depf)} else if(a.ai!==undefined){eval(c.p+'Answer')(typeof a.ai==='function'?a.ai():a.ai)} else if(a.card){eval(c.p+'Answer')(0)} else {const d=E.querySelector('[data-'+c.attr+'="'+c.depb+'"]');st.nofb=a.k;if(window.__dep)window.__dep();}
+     if(a.k==='dep'&&c.dp){eval(c.dp)} else if(a.k==='dep'&&a.ai===undefined){eval(c.p+'Answer')({all:1})} else if(a.k==='turn'){eval(c.p+'Answer')(eval(c.turn))} else if(c.dep&&a.k===c.dep){eval(c.depf)} else if(a.ai!==undefined){eval(c.p+'Answer')(typeof a.ai==='function'?a.ai():a.ai)} else if(a.card){eval(c.p+'Answer')(0)} else {const d=E.querySelector('[data-'+c.attr+'="'+c.depb+'"]');st.nofb=a.k;if(window.__dep)window.__dep();}
    }
    await sl(0);
   }

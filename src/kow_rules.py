@@ -1,3 +1,4 @@
+from kow_adv import ARTS, SPELLS, SR_ADV, chapters
 from kow_siege import FORTS, siege
 
 
@@ -49,7 +50,7 @@ BASES = [
 HEIGHTS = [["Infantry", 2], ["Large Infantry", 3], ["Cavalry", 3], ["Large Cavalry", 4], ["Chariot", 4], ["Monster", 5], ["War Engine", 2]]
 
 START = [
-    s("About these rules", "", 1, pic("cover-battle", "Two painted armies fighting on a beach"), p("These are the <b>Kings of War 4th edition</b> starter rules from the A5 mini rulebook, rewritten in short form with every number and table kept. Page numbers point to that book.", "Mantic's <b>FAQ and Errata v1.2</b> (December 2026) is already worked in. Where it changes or explains a rule there is an FAQ note, and the last chapter holds the rest.", "The mini rulebook leaves out the advanced rules, Command Orders, most special rules, most spells, the other scenarios and the army lists. They will be added when the full rulebook is available.")),
+    s("About these rules", "", 1, pic("cover-battle", "Two painted armies fighting on a beach"), p("These are the <b>Kings of War 4th edition</b> rules, rewritten in short form with every number and table kept. Page numbers point to the A5 mini rulebook.", "Mantic's <b>FAQ and Errata v1.2</b> (December 2026) is already worked in. Where it changes or explains a rule there is an FAQ note, and the last chapter holds the rest.", "The mini rulebook leaves out the advanced rules. All special rules, spells, artefacts, Command Orders, Unit Strength and the scenario basics were added from the rules summary of the Esoteric Order of Gamers (March 2026). Sections without a page number come from there.", "Still missing: the army lists with their units and Command Orders, and the scenarios themselves.")),
     s("What you need", 4, 1, ul("An opponent, and an army each (or the two halves of a starter box).", "About 15 six-sided dice in each of two colours. Spare dice can also show damage behind a unit.", "A ruler or tape measure in inches.", "A flat playing area: 3'x3' or 4'x4' is enough for a first game, <b>6'x4'</b> is standard."), pic("table", "A gaming table with units, dice and movement tools")),
     s("Dice", 5, 1, ul("<b>D6</b>: one six-sided die.", "<b>D3</b>: a D6 halved, rounding up.", "<b>D2</b>: a D6 divided by 3, rounding up.", "<b>D6+1</b>: roll a D6 and add 1.", "<b>2D6</b>: roll two dice and add them up.")),
     s("Modifiers", 5, 2, p("A modifier is added to or taken from each die. With -1, a roll of 5 counts as a 4. Modifiers add together unless a rule says otherwise, so two -1 modifiers make -2.")),
@@ -157,7 +158,7 @@ NERVE = [
 ]
 
 OTHER = [
-    s("War Engines", 35, 1, pic("war-engine", "A war engine"), ul("They cannot move At the Double! or Charge!", "While moving they treat Obstacles as Blocking Terrain, unless they have Yielding (full rulebook).", "Their range is 48\" unless their entry says otherwise.", "All Combat attacks against them count as attacks in the <b>rear</b> (x3).")),
+    s("War Engines", 35, 1, pic("war-engine", "A war engine"), ul("They cannot move At the Double! or Charge!", "While moving they treat Obstacles as Blocking Terrain, unless they have Yielding.", "Their range is 48\" unless their entry says otherwise.", "All Combat attacks against them count as attacks in the <b>rear</b> (x3).")),
     s("Individuals", 35, 1, pic("type-hero-foot", "A lone hero"), ul("Unless Engaged, they may pivot to face any way for free before getting an order.", "Shooting at them is at an extra <b>-1</b> to hit.", "They do not double or treble their own attacks in the flank or rear, except against War Engines (still x3). Enemies still double and treble against them.", "A unit that is not an Individual, Engaged only with Individuals, passes its Withdraw! test automatically.")),
 ]
 
@@ -167,7 +168,7 @@ SR = [
     ("Feint", 37, "Withdraws! without a Nerve test. If it is not Wavering afterwards, it may then Change Facing!"),
     ("Fly", 37, "On any order but Withdraw!, it moves and pivots over anything, as long as it ends clear of units and Blocking Terrain. Its charge is only Hindered if it starts or ends in or touching Difficult Terrain or an Obstacle."),
     ("Headstrong", 37, "If it starts its Turn Wavering, roll a die before giving it an order: on 4+ it is no longer Wavering."),
-    ("Individual", 35, "See War Engines and Individuals."),
+    ("Individual", 35, "May pivot for free before its order unless Engaged. Shooting at it is at an extra -1. Its own attacks are not doubled or trebled in the flank or rear, except against War Engines. Other units Engaged only with Individuals Withdraw! without a test."),
     ("Inspiring", 37, "If this unit or a friend within 6\" gets a Wavering or Rout result, also when Withdrawing, that Nerve test must be re-rolled. The second result stands. It may be limited to certain units."),
     ("Iron Resolve (n)", 37, "When it is Steady after a Nerve test, it regains n damage, to a maximum of 3."),
     ("Leaper", 38, "Counts as 1 Height taller when drawing line of sight from it."),
@@ -180,7 +181,8 @@ SR = [
     ("Vicious", 38, "Re-roll natural 1s to damage. It may be limited to one phase, such as Vicious (Combat)."),
     ("Wild Charge (n)", 38, "+n\" to its charge range, after doubling its Speed. If n is a die roll, roll after giving the order. If the target is then out of range, give the unit another order, but not a charge at someone else."),
 ]
-MISSING = ["Big Shield", "Blast", "Brutal", "Dread", "Elite", "Fearless", "Lifeleech", "Mindthirst", "Rallying", "Regeneration", "Reload", "Retaliate!", "Scout", "Shattering", "Slayer", "Spellward", "Stealthy", "Thunderous Charge", "Yielding"]
+SR = sorted(SR + [(n, "", x) for n, x in SR_ADV], key=lambda x: x[0].lower())
+MISSING = ["Mindthirst"]
 
 
 def special():
@@ -188,31 +190,28 @@ def special():
         s("How special rules work", 36, 1, ul("A rule may be limited to a phase or to certain targets, such as Elite (Ranged) or Vicious (Combat - Monsters only).", "Having the same rule twice does nothing extra. With two different (n) values, choose which one to use.", "A bonus written (+n) adds to the value the unit has, or gives the rule at that value if it does not have it."), faq("A rule for \"friendly units\" does not include the unit itself, unless it says so as Aura does.", "Rules such as Brutal (2) and Brutal (+1) add up to Brutal (3).")),
         s("Traits", 36, 2, p("Traits are keywords. They do nothing on their own, but other rules, spells and orders may only work on units with a certain Trait."))]
     out += [s(n, pg, 2, p(t)) for n, pg, t in SR]
-    out.append(s("Rules not in the mini rulebook", "", 1, p("The mini rulebook or the FAQ names these rules but does not explain them. They wait for the full rulebook: " + ", ".join(MISSING) + ".")))
+    out.append(s("Rules still missing", "", 1, p("The mini rulebook and the FAQ name <b>" + "</b>, <b>".join(MISSING) + "</b>, but neither they nor the rules summary explain it.")))
     return out
 
 
+MAGIC_A, COMMAND, SCEN = chapters(s, p, ul, ol, tbl)
 MAGIC = [
-    s("Casting spells", 39, 1, p("Spells are ranged attacks and follow the same rules, with these differences. A unit casts only one spell, or makes one other ranged attack, each Turn."), ul("Roll the number of dice in the spell's (n), not the caster's Attacks.", "Spells hit on <b>4+</b> and ignore every to-hit modifier, cover included.", "A <b>Magical Missile</b> also hits on 4+, but modifiers do apply.", "<b>Friendly</b> spells only target friends, and the caster itself only if <b>Self</b> is listed.", "Units in Combat cannot be targeted, unless the spell has <b>CC</b> (Combat Casting).", "<b>[U]</b> marks a unique spell: only one in an army."), pic("spell-tokens", "Spell tokens"), faq("Spellward affects every spell, Magical Missiles too.")),
-    s("Spells", 39, 1, tbl(["Spell", "Range", "Effect"], [
-        ["Bane Chant", "12\", Friendly, CC", "If any hit is scored, the unit has Crushing Strength (+1) for the rest of the Turn. Several castings do not add up."],
-        ["Fireball", "12\", Magical Missile", "Blast (D3), Shattering (1)."],
-        ["Heal", "12\", Friendly, Self, CC", "Remove 1 damage for each hit."]])),
-    s("Magical artefacts", 40, 1, p("A unit may carry one artefact, paid for with points when you pick your army."), tbl(["Artefact", "Pts", "Effect"], [["Blade of Slashing", 5, "Re-roll one failed die each time the unit rolls to hit in Combat."], ["Brew of Haste", 20, "+1 Speed."], ["Mead of Madness", 15, "Wild Charge (+1)."]])),
+    s("Casting spells", 39, 1, p("Spells are ranged attacks and follow the same rules, with these differences. A unit casts only one spell, or makes one other ranged attack, each Turn."), ul("Roll the number of dice in the spell's (n), not the caster's Attacks.", "Spells hit on <b>4+</b> and ignore every to-hit modifier, cover included.", "A <b>Magical Missile</b> also hits on 4+, but modifiers do apply.", "A Devastated caster halves the (n) of its Magical Missiles.", "<b>Friendly</b> spells only target friends, and the caster itself only if <b>Self</b> is listed.", "Units in Combat cannot be targeted, unless the spell has <b>CC</b> (Combat Casting).", "<b>[U]</b> marks a unique spell: only one in an army."), pic("spell-tokens", "Spell tokens"), faq("Spellward affects every spell, Magical Missiles too.")),
 ]
 
 ARMY = [
     s("Choosing an army", 40, 1, p("Agree a points limit, such as 2,000. Pick a faction and choose units from its army list without going over. Units come in five categories: Core, Auxiliary, Specialist, Support and Commander (Champions and Warlords).")),
     s("Battalions", 40, 1, p("An army is made of one or more Battalions. Each one is built like this:"), tbl(["Category", "How many"], [["Core", "2 or more"], ["Auxiliary", "Any number, 1 per Core unit"], ["Specialist", "0 to 4, 1 per Core unit"], ["Support", "0 to 4, 1 per 2 Core or Specialist units"], ["Commander", "1 to 4, 1 per 2 Core or Specialist units. Only one may be a Warlord."]]), p("The two Core units you must have already unlock the first Commander. You may only start another Battalion if every earlier one has 4 or more Core units.")),
+    s("Limits and themes", "", 2, ul("A number in square brackets is how often a unit or upgrade may be taken in each Battalion. <b>[U]</b> means unique: once in the whole army.", "Upgrades add their points to the unit, and may only be for some sizes.", "Some units, mostly Commanders, change the category of another unit, so you can build a themed army.")),
     s("Arrogance changes this", "", 2, p("Mantic's Arrogance book (December 2026) replaces Battalions with limits based on the size of the game. Its rules are not in the app yet, so the army builder checks the Battalions above.")),
 ]
 
 GAME = [
-    s("Set up the table", 41, 1, p("Games of 2,000 points are played on 6'x4'. For the starter armies use 3'x3' or 4'x4'. Place about 6 pieces of terrain, or let a third person do it, and agree the type and height of each.")),
+    s("Set up the table", 41, 1, p("Games of 2,000 points are played on 6'x4'. For the starter armies use 3'x3' or 4'x4'. Place about 6 pieces of terrain in a small game and 8 to 12 on 6'x4', or let a third person do it, and agree the type and height of each.")),
     s("Deployment", 41, 1, p("Roll off. The winner picks a long table edge and places one unit on that side, <b>more than 12\" from the centre line</b>. The other player does the same on the other side. Take turns until every unit is down."), pic("deployment", "Deployment zones on both sides of the table")),
     s("First Turn", 41, 1, p("Roll off again. The winner takes the first Turn or gives it away.")),
     s("Length of the game", 41, 1, p("Each player takes <b>six</b> Turns. At the end of Round 6 the player who went second rolls a die: on 1-3 the game ends, on 4-6 play one more Round. You may also agree another number of Turns or a time limit.")),
-    s("Winning", 41, 1, p("The player with the most units left on the table wins. If it is a tie and only one player still has their Hero, that player wins. Otherwise it is a draw.")),
+    s("Winning", 41, 1, p("<b>Starter game</b> (mini rulebook): the player with the most units left on the table wins. If it is a tie and only one player still has their Hero, that player wins. Otherwise it is a draw.", "<b>Standard game</b> (full rules): add up the points of the enemy units you Routed. You win if you are ahead by at least <b>10%</b> of the size of the game, such as 200 points in a 2,000 point game. Otherwise it is a draw. Play AI uses this one.")),
 ]
 
 BASEFAQ = [
@@ -251,9 +250,11 @@ def kow_rules():
         {"t": "Nerve", "s": NERVE},
         {"t": "War Engines and Individuals", "s": OTHER},
         {"t": "Special Rules", "s": special()},
-        {"t": "Magic", "s": MAGIC},
+        {"t": "Magic", "s": MAGIC + MAGIC_A},
+        {"t": "Command Orders", "s": COMMAND},
         {"t": "Army Building", "s": ARMY},
         {"t": "Playing a Game", "s": GAME},
+        {"t": "Scenarios and Objectives", "s": SCEN},
         {"t": "Siege (Beta)", "s": siege(s, p, ul, ol, tbl, pic)},
         {"t": "FAQ and Errata v1.2", "s": BASEFAQ}]}
 
