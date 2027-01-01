@@ -1,12 +1,12 @@
-const AWP_UPDATES = [["v1.194", "All Out War Play AI: both tutorials from the Quick Start Guide, against an AI group or solo against the Walkers, with Easy, Normal and Hard and a win-rate simulator."]];
+const AWP_UPDATES = [["v1.194", "All Out War Play AI: both tutorials from the Quick Start Guide, against an AI group or solo against the Walkers, with Easy, Normal and Hard and a win-rate simulator."], ["v1.205", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]];
 const AWP_PH = [["act", "Action"], ["event", "Event"], ["melee", "Melee"], ["end", "End"]];
 const awpF = n => (+n).toFixed(2);
 const awpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-awp="${k}"${d || ""}>${t}</button>`;
 const awpSelU = () => AWP.sel ? awpU(AWP.sel) : null;
-const awpMy = () => !!(AWP.g && AWP.ask && AWP.ask.k === "turn" && AWP.g.side === 0 && !AWP.auto);
+const awpMy = () => !!(AWP.g && AWP.ask && AWP.ask.k === "turn" && AWP.g.side === awpMe() && !AWP.auto);
 const awpShort = () => innerHeight < 520;
 const awpPctS = p => Math.round(p * 100) + "%";
-function awpMayAct(u) { const g = AWP.g; if (!awpMy() || !u || u.dead || u.side || u.done) return false; return g.act ? g.act.id === u.id : !awpEng(u).length; }
+function awpMayAct(u) { const g = AWP.g; if (!awpMy() || !u || u.dead || !awpOwn(u) || u.done) return false; return g.act ? g.act.id === u.id : !awpEng(u).length; }
 
 const AWP_CARC = {blue: ["#2f5f95", "#4f86c4"], green: ["#4a6b3a", "#6f9558"], red: ["#8e2620", "#c04338"], white: ["#b9b6aa", "#e4e1d6"]};
 function awpPaint() {
@@ -104,7 +104,7 @@ function awpSvg() {
 
 function awpFloatSpec() {
   const g = AWP.g, a = AWP.ask, u = awpSelU();
-  if (g.phase === "over") { const o = g.over; return {dock: 1, h: `<h4>${o.w < 0 ? "A draw" : o.w ? g.scn === 1 ? "The Walkers win" : "The AI wins" : "You win!"} <small>${o.v[0]}${g.scn === 2 ? ` – ${o.v[1]}` : ""} supplies</small></h4><p>${esc(o.txt)}</p>${awpBtn("newgame", "New game", "", "primary")}${awpBtn("close", "Back to the builder")}`}; }
+  if (g.phase === "over") { const o = g.over; return {dock: 1, h: `<h4>${o.w < 0 ? "A draw" : pcWinT(g, o.w, g.scn === 1 ? "The Walkers win" : "The AI wins")} <small>${o.v[0]}${g.scn === 2 ? ` – ${o.v[1]}` : ""} supplies</small></h4><p>${esc(pcNar(g, o.txt))}</p>${awpBtn("newgame", "New game", "", "primary")}${awpBtn("close", "Back to the builder")}`}; }
   if (!a || a.card) return null;
   if (a.k === "ask") return {dock: 1, h: `<h4>${esc(a.q)}</h4>${a.opts.map((o, i) => awpBtn("ans", esc(o.t), ` data-i="${i}"`, o.cls || "")).join("")}`};
   if (a.k === "walk") {
@@ -116,7 +116,7 @@ function awpFloatSpec() {
     return {dock: 1, h: `<h4>Walkers enter <small>${a.n} left</small></h4><p>Tap near a table edge, outside the red circles.</p>${awpBtn("auto1", "Place for me")}${a.n > 1 ? awpBtn("autoall", "Place the rest for me") : ""}`};
   }
   if (!awpMy()) return null;
-  if (!u || !awpMayAct(u)) { const n = awpReady(0).length; return {dock: 1, h: `<h4>Your activation: pick a Survivor</h4><p>Tap one of yours with a gold ring. ${n} left to act.</p>${awpBtn("skip", "Pass the rest", ` title="None of your other Survivors act this turn"`)}`}; }
+  if (!u || !awpMayAct(u)) { const n = awpReady(awpMe()).length; return {dock: 1, h: `<h4>Your activation: pick a Survivor</h4><p>Tap one of yours with a gold ring. ${n} left to act.</p>${awpBtn("skip", "Pass the rest", ` title="None of your other Survivors act this turn"`)}`}; }
   const K = awpCan(u), at = {x: u.x, y: u.y, r: .9};
   if (AWP.to) { const t = AWP.to; return {x: t.x, y: t.y, r: .9, h: `<h4>${t.run ? "Run" : "Sneak"} ${t.c.toFixed(1)}"${t.run ? " <small>NOISE</small>" : ""}</h4>${awpBtn("go", `✔ ${t.run ? "Run" : "Sneak"}`, "", "primary")}${awpBtn("tox", "✕")}`}; }
   if (AWP.tgt) {
@@ -178,14 +178,14 @@ function awpCardHtml(u) {
   if (u.prone) c.push(["Prone", 1]); if (u.bit) c.push(["Bitten", 1]); if (u.out) c.push(["Out of ammo", 1]); if (u.panic) c.push(["Panicking", 1]); if (u.bers) c.push(["Berserk"]); if (awpEng(u).length) c.push(["In a melee", 1]); if (u.done && g.phase === "act") c.push(["Activated"]);
   const n = g.ct.filter(q => q.by === u.id).length;
   if (n) c.push([`${n} supplies`]);
-  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${u.side ? "AI" : "Yours"} · ${esc(u.ty)}</small></div></div>
+  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${esc(pcOwnT(g, u.side))} · ${esc(u.ty)}</small></div></div>
     <div class="sk-stats awp-stats">${S("Melee", awPool(u.M))}${S("Shoot", awPool(u.S))}${S("Defense", awPool(u.D))}${S("Nerve", esc(awpNerve(u)))}${S("Health", `${u.hp}/${u.mh}`)}</div>
     <div class="sk-conds">${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
     ${u.eq.map(awpIt).map(q => `<p class="kp-sp"><b>${esc(q.n)}:</b> ${esc(awEqTxt(q))}</p>`).join("")}${C && C.sr ? C.sr.map(([a, t]) => `<p class="kp-sp"><b>${esc(a)}:</b> ${esc(t)}</p>`).join("") : ""}${u.ld && C.ld ? `<p class="kp-sp"><b>${esc(C.ld[0])}:</b> ${esc(C.ld[1])}</p>` : ""}`;
 }
 function awpRosterHtml() {
   const g = AWP.g;
-  return (g.scn === 1 ? [0] : [0, 1]).map(s => { const L = g.units.filter(u => u.side === s); return `<div class="sk-lh">${s ? "AI group" : "Your group"} <small>${awpCnt(s)} supplies</small></div><div class="sk-lact">${L.map(u => { const n = g.ct.filter(c => c.by === u.id).length; return `<button class="sk-lu${AWP.sel === u.id ? " on" : ""}${u.done || u.dead ? " fp-dn" : ""}${u.dead ? " vp-dd" : ""}" data-awp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${u.dead ? "dead" : `Health ${u.hp}/${u.mh}${n ? ` · 📦${n}` : ""}${u.bit ? " · Bitten" : ""}${u.prone ? " · Prone" : ""}`}</small></span></button>`; }).join("")}</div>`; }).join("") + `<div class="sk-lh">Walkers <small>${awpWk().length} on the table, ${awpWk().filter(w => w.prone).length} prone</small></div>`;
+  return (g.scn === 1 ? [0] : [0, 1]).map(s => { const L = g.units.filter(u => u.side === s); return `<div class="sk-lh">${esc(pcNar(g, s ? "AI group" : "Your group"))} <small>${awpCnt(s)} supplies</small></div><div class="sk-lact">${L.map(u => { const n = g.ct.filter(c => c.by === u.id).length; return `<button class="sk-lu${AWP.sel === u.id ? " on" : ""}${u.done || u.dead ? " fp-dn" : ""}${u.dead ? " vp-dd" : ""}" data-awp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${u.dead ? "dead" : `Health ${u.hp}/${u.mh}${n ? ` · 📦${n}` : ""}${u.bit ? " · Bitten" : ""}${u.prone ? " · Prone" : ""}`}</small></span></button>`; }).join("")}</div>`; }).join("") + `<div class="sk-lh">Walkers <small>${awpWk().length} on the table, ${awpWk().filter(w => w.prone).length} prone</small></div>`;
 }
 function awpLeftHtml() {
   const g = AWP.g, u = AWP.tgt && awpU(AWP.tgt) || awpSelU();
@@ -193,35 +193,36 @@ function awpLeftHtml() {
 }
 function awpLegend() {
   const sw = (c, t, x) => `<li><span class="fp-sw vp-sw" style="background:${c}">${x || ""}</span><span>${t}</span></li>`;
-  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${awpBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="vp-leg">${sw("#24476f", "Blue is your group, red is the AI's, green are Walkers.")}${sw("#d9b13c", "A gold ring: this Survivor can act now.")}${sw("#7a1b12", "Prone.", "⬇")}${sw("#7a1b12", "Bitten: it may lose 1 health each End phase.", "🦷")}${sw("#a8741c", "Out of ammo.", "∅")}${sw("#7a5a1c", "How many supply counters it carries.", "2")}</ul><h5>Moving</h5><ul class="vp-leg">${sw("#57c072", "Green: Sneak, up to 4\", silent.")}${sw("#e0a93c", "Amber: Run, up to 8\". It makes NOISE and draws the closest Walker.")}${sw("#b3261e", "Red circle: a Walker's Kill Zone. It attacks anyone it touches in the Event phase.")}</ul><h5>Table</h5><ul class="vp-leg">${sw("#d8a640", "Supply counter. On a car, touch the car to search it.", "📦")}${sw("#8a7a5a", "Barrier: 1 more red Defense die for a shot across it.")}${sw("#8e2620", "Car: 1 more white Defense die for a shot across it. Nobody climbs in Play AI.")}</ul></div></div></div>`;
+  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${awpBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="vp-leg">${sw("#24476f", pcP(AWP.g) ? pcNar(AWP.g, "Blue is your group, red is the AI's, green are Walkers.") : "Blue is your group, red is the AI's, green are Walkers.")}${sw("#d9b13c", "A gold ring: this Survivor can act now.")}${sw("#7a1b12", "Prone.", "⬇")}${sw("#7a1b12", "Bitten: it may lose 1 health each End phase.", "🦷")}${sw("#a8741c", "Out of ammo.", "∅")}${sw("#7a5a1c", "How many supply counters it carries.", "2")}</ul><h5>Moving</h5><ul class="vp-leg">${sw("#57c072", "Green: Sneak, up to 4\", silent.")}${sw("#e0a93c", "Amber: Run, up to 8\". It makes NOISE and draws the closest Walker.")}${sw("#b3261e", "Red circle: a Walker's Kill Zone. It attacks anyone it touches in the Event phase.")}</ul><h5>Table</h5><ul class="vp-leg">${sw("#d8a640", "Supply counter. On a car, touch the car to search it.", "📦")}${sw("#8a7a5a", "Barrier: 1 more red Defense die for a shot across it.")}${sw("#8e2620", "Car: 1 more white Defense die for a shot across it. Nobody climbs in Play AI.")}</ul></div></div></div>`;
 }
 function awpMenuHtml() {
   const g = AWP.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-awp="${k}">${t}</button>`;
   if (AWP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Give up this game?</p>${mi("surryes", "🏳 Yes, give up", "exit")}${mi("menuback", "Cancel")}</div>`;
   if (AWP.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd"><ul>${AWP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
   if (AWP.menu === "legend") return awpLegend();
-  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="awpDice3" ${AWP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 All Out War rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
+  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}${pcSkipRow(AWP.g)}<label class="sk-mck"><input type="checkbox" id="awpDice3" ${AWP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 All Out War rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
 const awpLists = () => awLists.filter(l => awClean(l).units.length);
 const awpGet = id => { const G = AW_GANGS.find(g => g.id === id); return G ? awGang(G) : awpLists().find(l => l.id === id) || null; };
 const awpSolo = () => ({id: "solo", name: "Sandra and Patrick", units: [["patrick", []], ["sandra", []]].map(([u, e], i) => ({id: "solo" + i, u, e})), lead: ""});
 function awpSetupHtml() {
-  const S = AWP.setup, sv = AWP.saved, mine = awpLists();
+  const S = AWP.setup, P = pcSetG(S), sv = AWP.saved, mine = awpLists();
   if (!awpGet(S.p)) { const c = store(true, AW_CUR); S.p = awpGet(c) ? c : "pre-rick"; }
   if (!awpGet(S.o)) S.o = S.p === "pre-derek" ? "pre-rick" : "pre-derek";
   const opt = id => (mine.length ? `<optgroup label="Your groups">${mine.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${awPts(l)} pts</option>`).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${AW_GANGS.map(g => `<option value="${g.id}" ${g.id === id ? "selected" : ""}>${esc(g.name)} · ${awPts(awGang(g))} pts</option>`).join("")}</optgroup>`;
   const solo = String(S.scn) === "1", pl = solo ? awpSolo() : awpGet(S.p), ol = awpGet(S.o), pics = l => l.units.map(m => awSrc(awChar(m.u))), cnt = l => `${awPts(l)} pts · ${l.units.map(m => esc(awChar(m.u).n) + (m.e.length ? ` (${m.e.map(i => esc(AW_EQ[i].n)).join(", ")})` : "")).join(", ")}`;
   const own = [pl, ol].some(l => l.units.some(m => awOwn.some(c => c.id === m.u && ((c.sr || []).length || c.ld))));
   const notes = `<ul class="sk-end"><li>These are the Quick Start Guide's rules, with Panic, Hide, Bitten and the other parts of its turn sheet. The full rulebook is not in the app yet.</li><li>Guessed because the guide does not say: which Threat each Nerve panics at (Low from 9, Medium from 14, High at 18), a Kill Zone of 2" from the base, how many of each Event and Supply card the decks hold, and the sixth face of the Panic die.</li><li>Left out: climbing on cars, the bonus for defending across a barrier, Bandages, Amputate, Dual Wield and Reliable, whose text is not in the guide.</li><li>At most 12 Walkers can enter play, the number in the starter set.</li>${own ? "<li>Rules text on your own Survivors is not used, only their dice, Nerve and health.</li>" : ""}</ul>`;
-  return `<div class="sk-setup">${pcHero(verName("aw"), "Play against the AI", "Grab the supplies before the Threat boils over. The Walkers do not care whose side you are on.")}
+  return `<div class="sk-setup">${pcHero(verName("aw"), solo ? "Play solo" : pcTitle(S), "Grab the supplies before the Threat boils over. The Walkers do not care whose side you are on.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} against ${esc(sv.names[1])}, turn ${sv.round}. ${awpBtn("resume", "Resume", "", "primary")} ${awpBtn("discard", "Discard")}</div>` : ""}
-    ${solo ? pcVs(pcArmy(0, "Your Survivors", "<b>Sandra and Patrick</b>", cnt(pl), pics(pl), true), pcArmy(1, "Against", "<b>The Walkers</b>", "Three to begin with, and more every turn", AW.walkers.slice(0, 6), true)) : pcVs(pcArmy(0, "Your group", `<select id="awpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, "AI group", `<select id="awpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
-    <div class="sk-pick"><label>Game<select id="awpScn">${[[2, "Surviving on Your Own: against the AI"], [1, "Learning to Survive: solo, a short first game"]].map(([k, t]) => `<option value="${k}" ${String(S.scn || 2) === String(k) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
-      ${solo ? "" : `<label>AI skill<select id="awpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`}</div>
+    ${solo ? "" : pcMode(S, awpRender)}
+    ${solo ? pcVs(pcArmy(0, "Your Survivors", "<b>Sandra and Patrick</b>", cnt(pl), pics(pl), true), pcArmy(1, "Against", "<b>The Walkers</b>", "Three to begin with, and more every turn", AW.walkers.slice(0, 6), true)) : pcVs(pcArmy(0, pcNar(P, "Your group"), `<select id="awpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI group"), `<select id="awpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
+    <div class="sk-pick"><label>Game<select id="awpScn">${[[2, "Surviving on Your Own: two groups"], [1, "Learning to Survive: solo, a short first game"]].map(([k, t]) => `<option value="${k}" ${String(S.scn || 2) === String(k) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+      ${solo || P.pnp ? "" : `<label>AI skill<select id="awpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`}</div>
     <p class="sk-muted">${solo ? "Two Survivors, three supply counters and a warehouse full of Walkers. You win when you hold all three counters at the end of a turn." : "Nine supply counters lie between cars and barriers. When the Threat reaches 18, the group with the most counters wins. A group that is wiped out loses."}</p>
     ${!solo && Math.abs(awPts(pl) - awPts(ol)) > 25 ? `<p class="sk-warnline">These groups are not the same size (${awPts(pl)} and ${awPts(ol)} points).</p>` : ""}
     <div class="pc-go">${awpBtn("start", "Start the game", "", "primary sk-big")}${awpBtn("mload", "📂 Load a saved match")}${awpBtn("close", "Back to the builder")}</div>
-    ${pcSec("awnote", "Notes on the rules used", notes)}${solo ? "" : pcSec("awsim", "Win-rate simulator", awpSimSetup(), !!AWP.sim)}${pcSec("awupd", "Updates", `<ul class="sk-end">${AWP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
+    ${pcSec("awnote", "Notes on the rules used", notes)}${solo || P.pnp ? "" : pcSec("awsim", "Win-rate simulator", awpSimSetup(), !!AWP.sim)}${pcSec("awupd", "Updates", `<ul class="sk-end">${AWP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
 }
 function awpNotesHtml() {
   const L = AWP.notes.filter(n => Date.now() - n.at < 4300).slice(awpShort() ? -2 : -4);
@@ -237,11 +238,12 @@ function awpEvModal() {
 function awpRender() {
   const el = document.getElementById("awp");
   if (!el || !el.classList.contains("open") || AWP.nosave || AWP.fast) return;
+  pcPnpOn(AWP.g, el); PNP.save = awpSave;
   const g = AWP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = AWP.sel + "|" + AWP.tgt;
-  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${awpBtn("close", "⏏ Exit to builder")}</div></div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${awpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const b = g ? g.threat > 17 ? 4 : awBand(g.threat) : 0;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">🧟 <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp">📦 <i class="s0">${awpCnt(0)}</i>${g.scn === 2 ? ` – <i class="s1">${awpCnt(1)}</i>` : " of 3"}</span><span class="sk-tsp"></span>${pcMeasBtn(AWP)}<button class="tbtn${AWP.menu ? " on" : ""}" data-awp="menu" aria-haspopup="menu" aria-expanded="${AWP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="awp-thr b${b}" title="Threat Tracker: ${AW_BANDS[b][0]}">Threat <b>${g.threat}</b><small>${AW_BANDS[b][0]}</small></span><span class="sk-bround">${g.phase === "over" ? "Game over" : `Turn ${g.round || 1}`}</span>${g.phase === "over" ? "" : pcTrack(AWP_PH, g.phase === "new" || g.phase === "start" ? "act" : g.phase)}${g.phase === "act" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI acts" : "You act"}</span>` : ""}<span class="sk-tsp"></span>${g.scn === 2 ? `<span class="awp-ini s${g.ini}">Initiative: ${g.ini ? "AI" : "you"}</span>` : ""}<button class="tbtn sk-vreset" data-awp="vreset" ${AWP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="awp-thr b${b}" title="Threat Tracker: ${AW_BANDS[b][0]}">Threat <b>${g.threat}</b><small>${AW_BANDS[b][0]}</small></span><span class="sk-bround">${g.phase === "over" ? "Game over" : `Turn ${g.round || 1}`}</span>${g.phase === "over" ? "" : pcTrack(AWP_PH, g.phase === "new" || g.phase === "start" ? "act" : g.phase)}${g.phase === "act" ? `<span class="sk-bturn s${g.side}">${esc(pcNar(g, g.side ? "AI acts" : "You act"))}</span>` : ""}<span class="sk-tsp"></span>${g.scn === 2 ? `<span class="awp-ini s${g.ini}">Initiative: ${esc(pcNar(g, g.ini ? "AI" : "you"))}</span>` : ""}<button class="tbtn sk-vreset" data-awp="vreset" ${AWP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
   el.innerHTML = `<input type="file" id="awpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${awpLeftHtml()}<div class="sk-board">${awpSvg()}${awpNotesHtml()}</div></div>${bot}${awpEvModal()}${AWP.menu ? awpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${awpSetupHtml()}</div></div>`) + rot;
   awpLeftFit();
   [".sk-lb1", ".sk-lb2", ".sk-panel"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i] && (i || AWP.lsig === sig)) e.scrollTop = keep[i]; });
@@ -378,7 +380,7 @@ function awpBoardClick(ev) {
   Object.assign(AWP, {sel: null, to: null, tgt: null});
   awpZoomOff(); awpRender();
 }
-function awpSelect(id) { const u = awpU(id); if (AWP.g.act && awpMy() && !AWP.g.side && id !== AWP.g.act.id) { AWP.tgt = null; AWP.to = null; if (awpFoe(u, awpU(AWP.g.act.id))) return; toast(`${awpU(AWP.g.act.id).lb} is still acting. Press Done first.`); return; } Object.assign(AWP, {more: 0, sel: id, to: null, tgt: null}); if (awpMayAct(u)) awpAutoZoom(u); awpRender(); }
+function awpSelect(id) { const u = awpU(id); if (AWP.g.act && awpMy() && id !== AWP.g.act.id) { AWP.tgt = null; AWP.to = null; if (awpFoe(u, awpU(AWP.g.act.id))) return; toast(`${awpU(AWP.g.act.id).lb} is still acting. Press Done first.`); return; } Object.assign(AWP, {more: 0, sel: id, to: null, tgt: null}); if (awpMayAct(u)) awpAutoZoom(u); awpRender(); }
 function awpOpen() {
   let el = document.getElementById("awp");
   if (!el) {
@@ -445,6 +447,7 @@ function awpSimHtml() {
 }
 function awpSimUI() { const e = document.getElementById("awpSimOut"); if (e) e.innerHTML = awpSimHtml(); }
 function awpLeave() {
+  pcPnpOn(null);
   awpSimStop();
   clearTimeout(AWP.timer);
   AWP.gen = null; AWP.ask = null;
@@ -472,7 +475,7 @@ function awpStart() {
   const S = AWP.setup, solo = String(S.scn) === "1", pl = solo ? awpSolo() : awpGet(S.p), ol = solo ? awpSolo() : awpGet(S.o);
   if (!pl || !ol) return;
   AWP.saved = null;
-  awpNew(pl, ol, {dif: SK_DIF[S.dif] ? S.dif : "n", scn: solo ? 1 : 2});
+  awpNew(pl, ol, {dif: SK_DIF[S.dif] ? S.dif : "n", scn: solo ? 1 : 2, pnp: solo ? null : pcPnpNew(S)});
   awpGo();
 }
 function awpExport() {
@@ -510,7 +513,7 @@ function awpClick(ev) {
     close: awpLeave, start: () => { if (!AWP.sim) awpStart(); }, resume: () => { if (!AWP.sim) awpResume(); }, simrun: awpSimRun, simstop: awpSimStop,
     discard: () => { AWP.saved = null; try { localStorage.removeItem(AWP_LS); } catch (e) {} awpRender(); },
     menu: () => set(AWP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), legx: set(null), msurr: set("surr"),
-    surryes: () => { AWP.menu = null; if (g && g.phase !== "over") { clearTimeout(AWP.timer); AWP.gen = null; AWP.ask = null; AWP.rq = []; awpOver(1, "You gave up."); awpSave(); } awpRender(); },
+    surryes: () => { AWP.menu = null; if (g && g.phase !== "over") { clearTimeout(AWP.timer); AWP.gen = null; AWP.ask = null; AWP.rq = []; awpOver(1 - awpMe(), pcQuitT(g) || "You gave up."); awpSave(); } awpRender(); },
     fs: () => { AWP.menu = null; pcFull(!document.fullscreenElement); setTimeout(awpRender, 300); },
     msave: () => { AWP.menu = null; awpExport(); awpRender(); }, mload: () => { const f = document.getElementById("awpFile"); if (f) f.click(); },
     mrules: () => { AWP.menu = null; awpRender(); openRules(); },

@@ -20,7 +20,8 @@ const vpFoes = u => VP.g.units.filter(v => v.side !== u.side && !v.dead && v.x !
 const vpFoesW = u => VP.g.units.filter(v => v.side !== u.side && !v.dead && v.x != null);
 const vpPals = u => VP.g.units.filter(v => v !== u && v.side === u.side && !v.dead && v.x != null && !v.wag);
 const vpA = (u, n) => u.A.includes(n);
-const vpAI = s => s === 1 || !!VP.auto;
+const vpAI = s => s === 1 && !pcP(VP.g) || !!VP.auto;
+const vpMe = () => pcMe(VP.g);
 const vpNm = u => u.lb;
 const vpWho = (s, a, b) => s ? `the AI ${b || a + "s"}` : `you ${a}`;
 const vpCap = s => s[0].toUpperCase() + s.slice(1);
@@ -406,14 +407,14 @@ function vpBehind(a, t) {
 
 function vpNew(pl, ol, o) {
   const scn = +o.scn || 1, seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0];
-  const g = VP.g = {v: 1, rs: seed >>> 0, scn, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: vpMake(pl, 0).concat(vpMake(ol, 1)), T: vpTerrain(o.ter || "v", scn, seed), obj: [], phase: "roll", round: 0, side: 0, first: 0, log: [], vp: [0, 0], pw: [0, 0], start: [0, 0], act: null, ta: 0, fin: null, stop: [0, 0], over: null, dif: o.dif || "n", err: [0, (SK_DIF[o.dif] || SK_DIF.n)[1]], ai: [1, (SK_DIF[o.dif] || SK_DIF.n)[3]], eSeed: seed, n: 0, maxR: 5, zone: [[32, 36], [0, 4]], brk: [0, 0], lost: [0, 0], eff: [{}, {}], att: null, extra: 0};
+  const g = VP.g = {v: 1, rs: seed >>> 0, scn, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: vpMake(pl, 0).concat(vpMake(ol, 1)), T: vpTerrain(o.ter || "v", scn, seed), obj: [], phase: "roll", round: 0, side: 0, first: 0, log: [], vp: [0, 0], pw: [0, 0], start: [0, 0], act: null, ta: 0, fin: null, stop: [0, 0], over: null, pnp: o.pnp || null, dif: o.dif || "n", err: [0, (SK_DIF[o.dif] || SK_DIF.n)[1]], ai: [1, (SK_DIF[o.dif] || SK_DIF.n)[3]], eSeed: seed, n: 0, maxR: 5, zone: [[32, 36], [0, 4]], brk: [0, 0], lost: [0, 0], eff: [{}, {}], att: null, extra: 0};
   if (scn === 1) g.obj = [{x: 18, y: 18, v: 3, n: "The centre"}, {x: 6, y: 14, v: 2, n: "The left marker"}, {x: 30, y: 22, v: 2, n: "The right marker"}];
   Object.assign(VP, {view: null, meas: null, sel: null, mode: null, to: null, tgt: null, rq: [], notes: [], fx: null, ask: null, gen: null, add: 0, tog: [], ab: []});
   vpDirty();
   return g;
 }
-function vpLog(t, side) { const g = VP.g; if (VP.fast) return; g.log.push({r: g.round, s: side == null ? -1 : side, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
-function vpNote(t, side, i) { if (VP.fast) return; VP.notes.push({t, s: side, i: i || "", at: Date.now()}); }
+function vpLog(t, side) { const g = VP.g; if (VP.fast) return; g.log.push({r: g.round, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function vpNote(t, side, i) { if (VP.fast) return; VP.notes.push({t: pcNar(VP.g, t), s: side, i: i || "", at: Date.now()}); }
 function vpSave() { if (VP.nosave || !VP.g) return; try { localStorage.setItem(VP_LS, JSON.stringify(VP.g)); } catch (e) {} }
 function vpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(VP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 const vpD8 = (v, side, ok) => ({kind: "d8", face: R3.geo.d8vals ? R3.geo.d8vals.indexOf(v) : v - 1, v, hit: !!ok, dim: ok === false, col: SK_DCOL[side]});
@@ -427,6 +428,7 @@ function vpOne(lab, need, side, pr) { const v = vpRoll(8), ok = v !== 1 && (v ==
 function* vpDice(title, sub) { yield {k: "dice", title, sub}; }
 
 function vpRun(v) {
+  pcClockStop(VP.g);
   for (;;) {
     if (!VP.gen) return;
     if (VP.budget && Date.now() > VP.budget) { VP.pend = {v}; return; }
@@ -436,7 +438,7 @@ function vpRun(v) {
     const y = r.value;
     if (y.k === "ask") {
       if (vpAI(y.side)) { v = typeof y.ai === "function" ? y.ai() : y.ai; continue; }
-      VP.ask = y; VP.to = null; VP.tgt = null; if (y.unit) VP.sel = y.unit; vpRender(); return;
+      VP.ask = y; VP.to = null; VP.tgt = null; if (y.unit) VP.sel = y.unit; vpSeat(y.side, y); vpRender(); return;
     }
     if (y.k === "turn") {
       if (vpAI(VP.g.side)) {
@@ -444,9 +446,10 @@ function vpRun(v) {
         clearTimeout(VP.timer); vpRender();
         VP.timer = setTimeout(() => { if (VP.gen) vpRun(vpAIPick()); }, 30); return;
       }
-      Object.assign(VP, {ask: y, more: 0, mode: null, to: null, tgt: null, opt: null, add: 0, ab: [], way: VP.g.act && !VP.g.side ? null : VP.way}); if (VP.g.act) VP.sel = VP.g.act.id; else if (VP.sel && !vpMayAct(vpU(VP.sel))) { VP.sel = null; vpZoomOff(); } vpSave(); vpRender(); return;
+      vpSeat(VP.g.side, y);
+      Object.assign(VP, {ask: y, more: 0, mode: null, to: null, tgt: null, opt: null, add: 0, ab: [], way: VP.g.act && VP.g.side === vpMe() ? null : VP.way}); if (VP.g.act) VP.sel = VP.g.act.id; else if (VP.sel && !vpMayAct(vpU(VP.sel))) { VP.sel = null; vpZoomOff(); } vpSave(); vpRender(); return;
     }
-    if (y.k === "dep") { VP.ask = y; VP.to = null; const q = vpDepNext(0); if (!q.includes(vpU(VP.sel))) VP.sel = q[0] ? q[0].id : null; vpSave(); vpRender(); return; }
+    if (y.k === "dep") { vpSeat(y.side, y); VP.ask = y; VP.to = null; const q = vpDepNext(vpMe()); if (!q.includes(vpU(VP.sel))) VP.sel = q[0] ? q[0].id : null; vpSave(); vpRender(); return; }
     if (y.k === "wait") {
       if (VP.fast) continue;
       vpRender(); clearTimeout(VP.timer); VP.timer = setTimeout(() => vpRun(), y.ms); return;
@@ -463,6 +466,19 @@ function vpRun(v) {
       return;
     }
   }
+}
+function vpSeat(s, y) {
+  const g = VP.g, turn = y.k === "turn";
+  pcSeat(g, s, {why: turn ? "Your Turn." : y.k === "dep" ? "Deploy your side." : "You have a choice to make.", key: turn ? `${g.round}|${g.tn || 0}` : null, ask: y.k === "dep" ? "dep" : null, act: g.act, up: n => vpTimeUp(y, n)});
+}
+function vpTimeUp(y, n) {
+  const g = VP.g;
+  if (VP.ask !== y) return;
+  VP.sel = null; vpZoomOff();
+  if (y.k === "dep") { vpAnswer({all: 1}); return; }
+  if (y.k !== "turn") { vpAnswer(typeof y.ai === "function" ? y.ai() : y.ai); return; }
+  const u = g.act ? vpU(g.act.id) : vpUndone(g.side)[0];
+  vpAnswer(n > 3 ? vpAIPick() : !g.act && g.ta ? {k: "next"} : !u ? {k: "finish"} : {k: "end", id: u.id});
 }
 function vpAnswer(v) { if (!VP.ask) return; Object.assign(VP, {ask: null, mode: null, to: null, tgt: null, ab: [], add: 0}); vpRun(v); }
 function vpPump(ms) { VP.budget = Date.now() + ms; const p = VP.pend; VP.pend = null; vpRun(p ? p.v : undefined); VP.budget = 0; return !!VP.gen; }
