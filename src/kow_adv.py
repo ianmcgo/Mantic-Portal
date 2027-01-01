@@ -1,5 +1,4 @@
 SR_ADV = [
-    ("Big Shield", "All attacks on its front facing, at range and in Combat, treat its Defence as 6+."),
     ("Blast (n)", "Each attack that hits causes n hits instead of one. Then roll to damage for every hit."),
     ("Brutal (n)", "When you test the Nerve of an enemy in Combat with units that have Brutal, add the highest n to the roll. It cannot be used together with Dread on the same unit: choose one."),
     ("Cloak of Death", "In the Movement Phase, after this unit has carried out its order, every enemy unit within 6\" takes 1 damage, with no Nerve test. A unit only suffers from one Cloak of Death per Turn."),
@@ -26,10 +25,23 @@ SR_ADV = [
     ("Stealthy", "Enemy ranged attacks against it are at an extra -1 to hit."),
     ("Thunderous Charge (n)", "If it charged into this Combat this Turn, +n when rolling to damage, on top of Crushing Strength. Lost when the charge was Hindered."),
     ("Yielding", "Friends and enemies may ignore it when moving and shooting, as if it was not there, even when Engaged with it. They must still end their move clear of it. If your units Rout a Yielding unit in their front and a Forward! move then reaches another enemy, that is a successful charge. It is Hindered if the move crossed Difficult Terrain or an Obstacle."),
+    ("Assassinate", "Its attacks against enemy Heroes have Blast (2 - Combat) and Crushing Strength (2)."),
+    ("Big Shield (n)", "+n Defence against attacks on its front facing, at range and in Combat. Without a number, its Defence there counts as 6+."),
+    ("Command Affinity (order)", "+1 to the dice when it gives the named Command Order."),
+    ("Command Projection (n)", "It may give Command Orders to units up to n\" away instead of 12\". Your General has Command Projection (15\")."),
+    ("Command Specialist", "It rolls one more die when it gives a Command Order. Your General has it."),
+    ("Deadly Blow", "Each natural 6 when rolling to damage causes 2 damage instead of 1. It may be limited to one phase."),
+    ("Strategist", "It may give two Command Orders in each of your Turns instead of one."),
+    ("Sustained Attack", "Each natural 6 to hit counts as two hits. It may be limited to one phase, such as Sustained Attack (Ranged)."),
 ]
 
+ORDERS = {
+    "Tenacity!": {"k": "tenacity", "t": "The unit may re-roll one failed die to hit in Combat this Turn, but not of an attack with Blast."},
+    "Tactical Retreat!": {"k": "retreat", "t": "If the unit gets a Back! order it may move up to its full Speed, without pivoting. Not for a unit that carries a Loot counter."},
+}
+
 LIBRARY = [
-    ["Alchemist's Curse", [[2, 35], [4, 45]]], ["Barkskin", [[5, 25]]], ["Bastion", [[2, 25], [3, 35]]], ["Blizzard", [[3, 35], [4, 40]]], ["Bloodboil", [[0, 30]]], ["Celestial Restoration", [[2, 25], [3, 35]]],
+    ["Alchemist's Curse", [[2, 40], [4, 50]]], ["Barkskin", [[5, 25]]], ["Bastion", [[2, 25], [3, 35]]], ["Blizzard", [[3, 40], [4, 50]]], ["Bloodboil", [[0, 30]]], ["Celestial Restoration", [[2, 25], [3, 35]]],
     ["Host Shadowbeast", [[5, 20], [8, 30]]], ["Martyr's Prayer", [[3, 15], [5, 25]]], ["Mind Fog", [[3, 15], [4, 20]]], ["Scorched Earth", [[2, 20], [3, 30]]], ["Veil of Shadows", [[3, 30], [4, 35]]], ["Wither and Perish", [[2, 25], [3, 35]]]]
 
 
@@ -89,7 +101,7 @@ ARTS = [
     art("Dwarfen Ale", 10, "Headstrong.", add=["Headstrong"]),
     art("Hann's Sanguinary Scripture", 10, "Lifeleech (+1).", add=["Lifeleech (+1)"]),
     art("Aegis of the Elohi", 15, "Iron Resolve (+1).", add=["Iron Resolve (+1)"]),
-    art("Chalice of Wrath", 15, "Retaliate!", add=["Retaliate!"]),
+    art("Chalice of Wrath", 25, "Retaliate!", add=["Retaliate!"]),
     art("Helm of Confidence", 15, "Inspiring, only for the unit itself.", add=["Inspiring (Self)"]),
     art("Orb of Towering Presence", 15, "+1 Unit Strength. Not for units with Individual or Fly.", "nif", add=["Orb of Towering Presence"]),
     art("Pipes of Terror", 15, "Brutal (+1).", add=["Brutal (+1)"]),
@@ -147,11 +159,12 @@ def chapters(s, p, ul, ol, tbl):
     ]
     command = [
         s("Giving Command Orders", "", 1, p("Each army list starts with its own Command Orders, which only that army can use. In your Movement Phase every Commander (Champion or Warlord) may try to give <b>one</b> Command Order, at any point, to a friendly unit within <b>12\"</b> that is not a Commander itself. It does not need to see it, and the unit's state does not matter."), p("Roll <b>2D6</b>, or <b>3D6</b> for a Warlord. If any single die scores the order's target number or more, it works."), ul("A unit can only be given one successful Command Order per Turn.", "The effect lasts for its phase or until the end of that Turn, unless it says otherwise.", "An order that adds a ranged attack only helps a unit that is able to make one.")),
-        s("Where the orders are", "", 2, p("The Command Orders are printed in the army lists, which are not in the app yet.")),
+        s("Your General", "", 1, p("Your General is the Warlord you choose to lead the army. That Warlord rolls <b>one die more</b> and may give orders to units within <b>15\"</b>."), p("<b>Command Affinity</b> adds 1 to the dice for one named order, and a <b>Strategist</b> may give two orders per Turn.")),
+        s("Orders any army has", "", 1, tbl(["Order", "Needs", "Effect"], [[n, {"Tenacity!": "3+", "Tactical Retreat!": "4+"}[n], o["t"]] for n, o in ORDERS.items()]), p("The other Command Orders belong to one army. The builder shows them on the army's page and in the Summary tab.")),
     ]
     scen = [
         s("Three kinds of game", "", 1, ul("<b>Standard game</b>: the simple one in Playing a Game, good for learning.", "<b>Battle scenarios</b>: varied games for competitive play, set up as below.", "<b>Narrative scenarios</b>: games that tell a story.")),
-        s("Game sizes", "", 1, tbl(["Size", "Points", "Battalions", "Table", "Also"], [["Ambush", "1,000 or less", "1", "3'x3' or 4'x4'", "No Warlords or Titans. Auxiliary units count as Core. Units limited to [0] become [1]."], ["Standard", "1,001 to 2,999", "1 or 2, best 1 up to 2,000", "6'x4'", ""], ["Legendary", "3,000 or more", "Any number", "8'x4' or larger", "Up to 2 Warlords in each Battalion."]])),
+        s("Game sizes", "", 1, tbl(["Size", "Points", "Table", "Also"], [["Ambush", "1,000 or less", "3'x3' or 4'x4'", "No Warlords or Titans. Auxiliary units count as Core. Units limited to [0] become [1]."], ["Standard", "1,001 to 2,999", "6'x4'", ""], ["Legendary", "3,000 or more", "8'x4' or larger", ""]])),
         s("Setting up a battle scenario", "", 1, ol("Agree the points and which advanced rules to use, and pick armies.", "Choose the table. On another size than 6'x4', use fewer objectives.", "Place terrain, or roll a D6 for one of the rulebook's layouts (rulebook page 65, not in the app). A 6'x4' table wants 8 to 12 pieces. Buildings are about 7\"x6\", 6\"x5\" or 8\"x5\". Agree the height and type of each piece.", "Pick or roll the deployment zones: <b>1-2</b> long edges, <b>3-4</b> short edges, <b>5-6</b> corners (rulebook page 66).", "Pick or roll a scenario and place its markers.", "Roll off. The winner picks a zone and places one unit, then take turns until all units are down.", "Roll off again. The winner chooses who has the first Turn.", "Play six Turns each, then roll for a seventh as usual. You may agree another length before you start.")),
         s("Unit Strength", "", 1, p("Many scenarios ask who is stronger in an area."), tbl(["Unit", "Unit Strength"], [["Troop", 1], ["Regiment", 2], ["Horde", 4], ["Monster, Hero/Mon, Mon/Cht", 2], ["War Engine", 1], ["Champion", 1], ["Warlord", 2]]), ul("A Devastated or Wavering unit has half its Unit Strength, rounding down, but at least 1.", "Units with more than 0 are scoring units, those with 0 are not, unless the scenario says otherwise.")),
         s("Objective markers", "", 1, ul("40mm round markers, at least 12\" apart and 3\" from Blocking Terrain. They block neither movement nor LOS.", "At the end of the game you control one if you have a scoring unit within 3\" and the enemy has none. If both do, the higher total Unit Strength within 3\" wins. On a tie it is worth nothing.", "One unit can control several.", "If Blocking Terrain is in the way in the middle of the table, put the marker on the centre line as near the middle as you can, 3\" from the terrain.")),
