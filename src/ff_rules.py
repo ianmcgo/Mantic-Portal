@@ -7,7 +7,7 @@ from vg_data import block, inline, sec
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(HERE, 'firefight')
 NAMES = {'asterians': 'Asterians', 'enforcers': 'Enforcers', 'forge-fathers': 'Forge Fathers', 'gcps': 'GCPS', 'marauders': 'Marauders', 'mazon-labs': 'Mazon Labs', 'nameless': 'Nameless', 'nightstalkers': 'Nightstalkers', 'plague': 'Plague', 'veer-myn': 'Veer-myn'}
-TAG = {'': '', 'B': 'Beta 0.4', 'M': 'Mantic news', 'G': 'Guess', 'N': 'No text yet'}
+TAG = {'': '', 'V': 'v2 summary', 'B': 'Beta 0.4', 'M': 'Mantic news', 'G': 'Guess', 'N': 'No text yet'}
 
 
 def text(name):
@@ -57,7 +57,7 @@ def chapters(name, units):
             t, _, p = l[3:].partition('|')
             out[-1][1].append([t, p, []])
         elif l == 'KEYWORDS':
-            out[-1][1] = [['About keywords', '40', ['A keyword is a short name for a special rule. Keywords appear on units, on weapons and in Orders. A number in brackets is how strong it is.', '- **P40:** from the free second edition rulebook.', '- **Beta 0.4:** from the 2021 beta. The current wording may differ.', '- **Mantic news:** from Mantic\'s public posts about the newer book.', '- **Guess** or **No text yet:** the newer unit lists use this keyword, but Mantic has not published its text for free.']]] + [[n, TAG[s] or '40', [t]] for n, s, t in keywords()]
+            out[-1][1] = [['About keywords', '40', ['A keyword is a short name for a special rule. Keywords appear on units, on weapons and in Orders. A number in brackets is how strong it is.', '- **v2 summary:** from a January 2024 summary of the full version 2 rulebook (2023), in new words.', '- **Mantic news:** from Mantic\'s public posts about the newer book.', '- **Guess** or **No text yet:** the newer unit lists use this keyword, but there is no text for it yet.']]] + [[n, TAG[s] or '40', [t]] for n, s, t in keywords()]
         elif l == 'FACTIONORDERS':
             out[-1][1] = [['About these Orders', '13', ['The number in brackets is the cost in Command Points. The Command Protocols book has six rewritten Orders for each faction, but Mantic has not published them for free. These are the versions from the free rulebook and the beta rules.']]]
             for f, v in orders().items():
@@ -88,4 +88,4 @@ def ff_rules(old, units):
     ch = chapters('rules.txt', units) + miss + chapters('extra.txt', units)
     names = [c['t'] for c in ch]
     ch.insert(names.index('Battle Missions') + 1, ch.pop(names.index('Beta Missions')))
-    return {'v': 'Firefight 2nd edition free rules (2022), with beta 0.4 text where marked', 'c': ch, 'g': []}
+    return {'v': 'Firefight version 2 (2023 rulebook, checked against a January 2024 summary). Orders and some missions are older, where marked', 'c': ch, 'g': []}

@@ -1,14 +1,16 @@
 # Basics
 ## Which rules these are|About
-These are the rules of Firefight second edition, from Mantic's free rulebook, written out in new words. They cover the whole core game.
-- **Units:** the army builder uses the newer unit lists from the Mantic Companion, so profiles and points there are newer than the sample units in the free rulebook.
-- **Beta parts:** the free rulebook leaves some things out. Where a chapter says "Beta 0.4", the text comes from Mantic's 2021 beta rules and may have changed since.
-- **Newer book:** Mantic later released the Command Protocols book. Its full text is not in this app. What Mantic has said in public about its changes is in the last chapter.
-## What you need|4
+These are the rules of Firefight version 2, written out in new words. They started from Mantic's free second edition rulebook and were checked line by line against a January 2024 summary of the full version 2 rulebook from 2023.
+- **Page numbers** show parts that come from the free rulebook and have not changed.
+- **v2 summary** marks parts that are new, changed or confirmed in version 2.
+- **Units:** the army builder uses the unit lists from the Mantic Companion.
+- **Orders:** the summary does not list Faction Orders or Command Orders, so those are still the older texts, marked with their source.
+- **Missions:** the eight new Battle Missions of version 2 are not in the summary, so they are not in the app yet.
+## What you need|v2 summary
 - A Strike Force of models for each player. It can be a handful of units or an army with walkers and flyers.
 - Command Dice, eight-sided dice (D8) and a tape measure in inches.
 - Some terrain and a few tokens to track which units are activated, pinned, damaged or lying low.
-Games of 500 to 1,250 points per player fit a 48" x 48" table. For 1,500 points or more, use a 72" x 48" table.
+Games of up to 1,250 points per player fit a 48" x 48" table. For 1,500 points or more, use a 72" x 48" table.
 ## Command Dice|4
 !dice|Orange, green and black Command Dice.
 Command Dice are six-sided dice in three colors. Each sword on the face that lands is worth 1 Command Point, and some faces are blank. Orange is better than black, and green is best.
@@ -24,11 +26,9 @@ Nearly every other roll uses D8s. Roll the number of dice you are told to and co
 |3 or 4|2|1|
 |5 or 6|3|2|
 |7 or 8|4|2|
-## Modifiers|4
-Modifiers add to or take away from each die. They all add together, so two -1 modifiers make -2. Whatever the modifiers, a natural 1 always fails and a natural 8 always succeeds.
-## Needing 9 or more|4
-If modifiers mean you would need 9 or more, roll only half the dice, rounding down. Only 8s succeed.
-> The Command Protocols book drops this rule. There, you never need more than an 8 and you keep all your dice.
+## Modifiers|v2 summary
+Modifiers add to or take away from each die. They all add together, so two -1 modifiers make -2. Apply the good ones first, then the bad ones.
+You never need more than an 8 to hit, however many modifiers there are. You always roll all your dice.
 ## Re-rolls|5
 - Re-roll rules from different sources add up. Weight of Fire (2) and Weight of Fire (1) together let you re-roll three dice.
 - A die can only be re-rolled once, whatever the source.
@@ -65,42 +65,42 @@ Models are in base contact when their bases touch. For a model without a base, u
 - **2.** Deploy both Strike Forces.
 - **3.** Play the Rounds. In each one, roll for Command Points, take turns activating units, then do the End Phase.
 - **4.** Work out who won. The mission says how many Rounds there are.
-## Who goes first|11
-The Recon Roll before the game decides who has the Initiative in Round 1. After that, whoever finished activating all of their units first in the last Round has the Initiative.
-> In the Command Protocols book, the player with the Initiative chooses who goes first in the Round.
+## Who goes first|v2 summary
+The Recon Roll before the game decides who has the Initiative in Round 1. That player deploys first and takes the first Turn.
+After that, whoever finished activating all of their units first in the last Round has the Initiative. They choose whether to go first or second in the new Round.
 ## Taking Turns|11
 Starting with the player who has the Initiative, players take Turns to activate one unit each. Every unit acts once per Round. Mark it as Activated when it is done.
 You cannot pass. Units in transports and in Reserve must be activated too, even if they do nothing. When one player has run out of units, the other keeps going until all of theirs are activated.
-## End Phase|11
-The player who finished activating first does steps 1 to 3, then the other player does the same.
+## End Phase|v2 summary
+The player who finished activating first does these steps, then the other player does the same.
 - **1.** Spend Command Points to remove Pin Markers from your units, 1 point for each.
 - **2.** Take a Nerve test for each of your Broken units.
-- **3.** Remove Activation markers and anything else that lasts one Round.
+- **3.** Remove Activation and Overwatch markers and anything else that lasts one Round.
 - **4.** Count Victory Points and check whether anyone has won. If not, start another Round.
 # Command Points and Orders
 ## Rolling for Command Points|12
 At the start of each Round, each player takes three black Command Dice. Add the dice shown by the Tactician keyword on every unit you have In Play, in the color shown. Roll them all and add up the swords. That is your pool for the Round.
 You may re-roll one die for each Command unit you have In Play. Points you do not spend are lost at the end of the Round.
 Some units with Tactician are not Command units. They add their dice here, but they cannot give Orders or add dice to the Recon Roll.
-## Spending Command Points|12
+## Spending Command Points|v2 summary
 Anyone can do these. You do not need a Command unit.
 |Cost|Use|When|Effect|
 |1|Extra Activation|Straight after one of your units finishes acting|Activate another of your units before your opponent's Turn. You can do this only once before your opponent takes a Turn.|
 |1|Unpin|End Phase|Remove a Pin Marker from one unit.|
-> In the Command Protocols book, you cannot use an Extra Activation on the very first Turn of a Round.
+The player who goes first cannot use an Extra Activation in their first Turn of the Round.
 ## Orders|13
 Orders are special commands paid for with Command Points. There are Faction Orders and Command Orders.
 - You can only use Orders in your own Turn, and you must say so before rolling the dice they affect.
 - A unit can benefit from only one Order in each activation, including lasting effects such as Auras. If several could apply, choose one before it acts.
 - A unit making an Assault Reaction cannot be given an Order.
-## Faction Orders|13
+## Faction Orders|v2 summary
 Every unit in the Strike Force can use its faction's Orders.
 - The unit must be In Play when its activation starts, and not Pinned.
 - It must be within 12" of a friendly Command model, unless it has Advanced Training.
 - Any actions in the Order count as the unit's actions for this activation.
 - The effect ends when the unit's activation ends, unless the Order says otherwise.
 - Some Orders can be **Boosted**. Pay the extra points for a stronger effect.
-> In the Command Protocols book, each Faction Order can be used only once per Round.
+- Each Faction Order can be used only once per Round.
 ## Command Orders|13
 Each Command unit has its own Order. The unit may use one Command Order during its activation if it is not Pinned, before or after an action but not in the middle of one.
 - **Aura:** lasts until the end of the Round. It helps every friendly unit with at least one model in range of the Command unit's Leader.
@@ -111,10 +111,10 @@ Look down on the table from above. Models can see all around themselves. Draw a 
 - The Leader's own unit and any model with the Fly keyword never block the line.
 - Other units block it up to their Height. The gaps between their models count as solid.
 - Only the Leader needs to see. The rest of the unit is assumed to move about to get its shots.
-## Clear|14
+## Clear|v2 summary
 Line of Sight is **Clear** if either of these is true.
 - The line reaches the bases of more than half the target models without crossing another unit or terrain.
-- The unit looking, or its target, is at least three Height levels taller than everything the line crosses.
+- The unit looking, or its target, is at least four Height levels taller than everything the line crosses.
 !los1|Clear. Nothing is in the way.
 !los2|Clear. The blue unit stands on a hill, three levels above the rocks.
 ## Blocked|14
@@ -122,38 +122,40 @@ Line of Sight is **Blocked** if either of these is true.
 - A unit or terrain in the way is as tall as, or taller than, both units.
 - More than 3" of Difficult Terrain as tall as both units lies between them, even if both are inside it.
 !los3|Blocked. The building is taller than both units.
-## Partially Blocked|15
+## Partially Blocked|v2 summary
 Line of Sight is **Partially Blocked** if any of these is true. The target can be seen, but it is In Cover.
 - More than half of the target's models are Blocked, but at least some can be seen.
 - More than half of the target's models are behind terrain or a unit that is lower than they are.
 - The target's Leader and at least half its models are inside Difficult Terrain that is lower than they are.
 - The target's Leader and at least half its models are within 3" of the edge of Difficult Terrain as tall as or taller than they are.
-Height 0 terrain, such as a pond, never blocks sight and never gives cover.
+Height 0 terrain never blocks sight and never gives cover.
 !part4|Most of the red unit is behind the building.
 !part1|Most of the red unit is behind a low wall.
 !part2|The red unit is inside low rocks.
 !part3|The red unit is less than 3" inside the wood. Deeper than 3", it would be Blocked.
 ## Half a unit|14
 When a rule asks for half a unit, use the middle of the base for a single model on a 60mm or larger base, and the whole base for smaller models. For a model without a base, use the middle of the model.
-## Terrain Height|16
+## Terrain Height|v2 summary
 Agree on the Height of every piece before the game. One level is about 1" of real height.
 |Terrain|Height|
-|River or pond|0|
-|Obstacle|1|
+|River, pond or marsh|1|
+|Obstacle or field|1|
+|Fortification|0 to 2|
+|Ruin or debris|1 to 4|
 |Hill|3|
 |Building|4 for each floor|
-|Wood|5|
-A model standing on terrain adds that terrain's Height to its own. A Height 2 unit on a hill counts as Height 5. On the ground floor of a building it counts as Height 2, and on the next floor as Height 6.
+|Wood|6|
+A model standing on terrain adds that terrain's Height to its own. A Height 2 unit on a hill counts as Height 5. A unit inside a building counts as the same Height as the building.
 !lofty|A weapons team picks targets from high ground.
 ## Obstacles and sight|16
 A unit touching an Obstacle that is lower than itself ignores it when looking over it.
 !obstacle|The red unit is against the wall, so it ignores the wall. The blue unit does not, so the red unit is In Cover.
-## Cover|24
+## Cover|v2 summary
 A target is In Cover when Line of Sight to it is Partially Blocked. Shoot actions against it are at -1.
 - Woods, hedges, walls, ruins and rubble give cover.
-- Strong places, such as buildings and fortifications, give cover and also give units inside the Defensible keyword.
-- **Big targets:** a unit or terrain that is three levels lower than either the shooter or the target gives no cover between them. Command Protocols makes this four levels.
-- **Not sure?** Roll a die. On 5+ the target is not In Cover. On 4 or less it is.
+- Buildings and fortified terrain give cover and also give units inside the Defensible keyword.
+- **Big targets:** a unit or terrain that is four levels lower than either the shooter or the target gives no cover between them.
+- **Flyers** only get cover when something partly blocks the view. They get nothing from the terrain they are over.
 !patrol|A Marauder attack on Enforcers behind barrels and walls.
 # Terrain
 ## Open and Blocking Terrain|17
@@ -171,34 +173,58 @@ Obstacles are long, thin and no more than about waist high, such as walls, fence
 - Units cannot Sprint over one, except to Charge. Such a Charge is Hindered.
 - They are Height 1. They never block sight, but they can give cover.
 !wall|GCPS Rangers behind a damaged wall.
-## Hills|18
-Hills do not slow units down. A unit is on a hill when its Leader's whole base is on it, and then it ignores the hill when looking. It is best to keep hills out of deployment areas.
-## Special movement|18
-|Keyword|Difficult Terrain|Obstacles|
-|Wheeled|Cannot cross|Cannot cross|
-|Tracked|As Open Terrain|As Open Terrain|
-|Anti-Grav|Height 2 or less: free to Sprint, Charges are not Hindered|Free to Sprint, Charges are not Hindered|
-|Walker|As normal|Ignored, Charges are not Hindered|
-|Fly|Moves over anything|Moves over anything|
-A flyer must end its move where its base fits on the table, and never on Blocking Terrain.
+## Hills|v2 summary
+Hills do not slow units down. A unit is on a hill when its Leader's whole base is on it, and then it ignores the hill when looking. Do not put hills in deployment areas.
+## Fortified terrain|v2 summary
+Bunkers, trenches and barbed wire are fortified terrain. They give cover and the Defensible keyword to units in them.
+Units on foot cannot Sprint through barriers such as barbed wire. They can Charge across, but only as far as their Advance. Vehicles treat these barriers as Open Terrain.
+## Special movement|v2 summary
+The same piece of terrain can be easy for one unit and impossible for another. Find your unit in the right table.
+**Units that are not Vehicles**
+|Terrain|On foot and others|Wheeled|Anti-Grav|Walker|
+|Obstacle|Difficult|Difficult|Open|Open|
+|Difficult, Height 0 or 1|Difficult|Difficult|Open|Difficult|
+|Difficult, Height 2 or more|Difficult|Blocking|Open|Difficult|
+|Blocking|Blocking|Blocking|Blocking|Blocking|
+**Vehicles**
+|Terrain|Tracked and others|Wheeled|Anti-Grav|Walker|Fly|
+|Obstacle|Open|Difficult|Open|Open|Open|
+|Difficult, Height 0 or 1|Open|Difficult|Open|Difficult|Open|
+|Difficult, Height 2 or more|Blocking|Blocking|Blocking|Difficult|Open|
+|Blocking|Blocking|Blocking|Blocking|Blocking|Blocking|
+Difficult means no Sprint except to Charge, and the Charge is Hindered. A flyer can cross anything, but its base must fit where it ends, and never on Blocking Terrain.
+> The source has one column for "on foot and others" and none for Tracked. This app reads "others" as Tracked.
 # Actions and Movement
-## Actions|20
-When a unit activates, it takes two different short actions or one long action. It cannot take the same action twice. It can also Halt and do nothing.
+## Actions|v2 summary
+When a unit activates, it takes up to two different short actions or one long action. It cannot take the same action twice. It can also Halt and do nothing.
 |Action|Length|
 |Shoot or Blaze Away|Short|
 |Advance|Short|
 |Hit the Dirt|Short|
+|Overwatch|Short, after one other short action|
 |Sprint|Long|
-> Command Protocols adds two more actions, Overwatch and Steady Aim. Mantic has not published their rules for free.
+|Steady Aim|Long|
 ## Advance (short)|20
 Move up to the first Speed number. An Advance that ends touching an enemy starts an Assault. Otherwise, stay more than 1" from enemies all the way.
 ## Sprint (long)|20
 Move up to the second Speed number. A Sprint into an enemy is a **Charge**, which can give a bonus in the Assault.
-## Hit the Dirt (short)|20
-The unit goes to ground. It counts as In Cover until it next activates. This does not add to cover from terrain.
+## Hit the Dirt (short)|v2 summary
+The unit goes to ground. Shoot and Steady Aim actions against it are at -1 until it next activates. This adds to the -1 for cover.
 - A unit that gets a Pin Marker may Hit the Dirt at once, for free.
-- Units with Bulky, Fly, Wheeled, Vehicle or Walker cannot Hit the Dirt.
-- A unit that loses or draws an Assault cannot Hit the Dirt when it is Pinned, and loses its Hit the Dirt marker if it had one.
+- Units with Bulky, Fly, Wheeled, Vehicle, Walker or Construct cannot Hit the Dirt.
+- A unit that loses or draws an Assault loses its Hit the Dirt marker.
+- Enemies that Assault the unit are at -1 to hit it.
+## Overwatch (short)|v2 summary
+After one other short action, a unit can go on Overwatch. Give it a marker. It counts as Activated, but if it is Assaulted this Round it can still use an Assault Reaction from its profile.
+- It loses the marker if it loses or draws an Assault, or if it fails the Nerve test from an It Burns! weapon. It cannot react again this Round.
+- A unit that is Pinned while on Overwatch can still react, but less well.
+|Reaction|If Pinned on Overwatch|
+|Controlled Fire|At -1 to hit|
+|Suppressive Fire|No extra die for each weapon|
+|Counter Charge|At -2 to hit|
+> This app reads the Controlled Fire -1 as on top of the normal -1 for that reaction, and the Counter Charge -2 as replacing the normal -1 for being Pinned.
+## Steady Aim (long)|v2 summary
+The unit stands still and shoots with care. Resolve it as a Shoot action, but ignore one -1 modifier. Weapons with Slow Reload need this action to shoot normally.
 ## Free actions|20
 Some Orders and missions give free actions. These come on top of the normal limit and can even be used by a unit that has already activated, if the rule allows it.
 ## Coherency|21
@@ -209,8 +235,9 @@ Move the Leader, straight or in a curve, measuring from its base. Then place the
 - Models cannot be placed in terrain the Leader is not in.
 - Models can only touch an enemy if the Leader has started an Assault.
 !move|The Leader moves 3" forward, turns, and moves 3" more. The unit forms up around it.
-## Moving through units|21
+## Moving through units|v2 summary
 - Keep more than 1" from enemy units unless you are starting an Assault.
+- A unit cannot end its move within 1" of a friendly unit.
 - A unit can move through a friendly unit if it ends at least 1" away. It cannot do this to start an Assault.
 ## On and off the table|21
 A unit arriving from off the table measures its Advance or Sprint from the table edge. It can Assault in the same Turn. No unit can leave the table unless the mission says so.
@@ -220,10 +247,11 @@ Pick one enemy unit with Clear or Partially Blocked Line of Sight. Sight, cover 
 ## 1. Check range|22
 Measure from the Leader to the closest model it can see in the target unit. Every weapon in the unit with at least that range can fire. A model with more than one weapon can fire them all.
 !range|The nearest model the Leader can see is 13" away, so only weapons with a range of 13" or more can fire.
-## 2. Roll to hit|22
+## 2. Roll to hit|v2 summary
 Roll the dice shown for each weapon that can fire. Roll weapons with different AP or keywords separately. Each die that equals or beats the unit's Shoot stat hits.
 |Modifier|When|
 |-1|The target is In Cover|
+|-1|The target has Hit the Dirt|
 |-1|The target is a Small Unit|
 |-1|The target is a flying Vehicle|
 |-1|The target is Stealthy|
@@ -247,34 +275,36 @@ An Assault starts when a Leader moves into base contact with an enemy as part of
 !charge2|The unit lines up across the wall. The Charge is Hindered.
 ## Charging|26
 An Assault started with a Sprint is a Charge. The charging unit gets +1 to hit and strikes first. An Assault started with an Advance gets neither.
-## Hindered Charges|26
+## Hindered Charges|v2 summary
 A Hindered Charge still strikes first but does not get the +1. A Charge is Hindered if any of these is true.
-- The charging unit could not see the target before it moved.
 - Its Leader did not move in a straight line.
 - It crossed Difficult Terrain or an Obstacle, or fights across an Obstacle or against a unit in a building.
 - It started in a building, in a transport or off the table.
-## Assault Reactions|27
-A unit that is about to be Assaulted can react first, if it has not been Activated and is not Pinned. It must have the reaction on its profile. Afterwards it counts as Activated, whether or not the reaction worked.
+A Charge against a unit the attacker could not see before it moved is not Hindered for that reason, but it is at -1 to hit. A Charge out of a transport counts as both.
+## Assault Reactions|v2 summary
+A unit that is about to be Assaulted can react first, if it has not been Activated and is not Pinned, or if it is on Overwatch. It must have the reaction on its profile. Afterwards it counts as Activated, whether or not the reaction worked. Orders cannot be used on a unit while it reacts. Its weapons always count as in range.
 |Reaction|Effect|
 |Suppressive Fire|A Blaze Away against the attacker, with Clear sight. Any hit pins the attacker.|
-|Controlled Fire|A Shoot action against the attacker at -1 to hit, with Clear sight and ignoring cover. Other modifiers, such as Stealthy, still count.|
+|Controlled Fire|A Shoot action against the attacker at -1 to hit, with Clear sight and ignoring cover. Other modifiers, such as Stealthy, still count. It Burns! does not force a Nerve test here.|
 |Evade|Take a Nerve test. If it passes, make an Advance Directly Away from the attacker. If it fails, or the attacker can still reach, fight as normal.|
-|Counter Charge|Stay put. Fight at the same time as a Charging enemy, or before one that Advanced. There is no +1 to hit.|
+|Counter Charge|Stay put. Fight at the same time as a Charging enemy, or before one that Advanced. The unit that Counter Charges does not get +1 to hit.|
 Damage from a reaction counts toward who wins the Assault.
 ## Failed Assaults|28
 If the Leader can no longer reach the target, the Assault fails. Move the unit an Advance toward the target instead, staying more than 1" away. It is then Activated.
-## Fighting|29
+## Fighting|v2 summary
 Both units fight. A Charging unit makes all its attacks first, so the enemy may have fewer models left to strike back. In every other case, both sides fight at once and casualties are removed after both have rolled.
 Every model in Coherency fights with its Assault weapon. Roll to hit against the Assault stat, then roll to damage and remove casualties in the same way as shooting. Models touching the enemy are removed first, and the Leader last.
 |Modifier|When|
 |+1|The unit Charged and was not Hindered|
+|-1|The unit Charged a target it could not see|
 |-1|The unit is Pinned|
+|-1|The defending unit has Hit the Dirt|
 !assault|Asterian Kalyshi fight Enforcer Operatives.
 ## An example|30
 Five Kalyshi Charge five Enforcers. The Enforcers use Controlled Fire and kill two of them. The other three attack with nine dice, hitting on 2+ because they Charged. They score eight hits. AP1 turns the Enforcers' 6+ Armor into 5+, and four Enforcers fall. The last Enforcer strikes back and kills one. The Kalyshi win by 4 to 3.
-## Who won|30
+## Who won|v2 summary
 Add up the damage each side caused, including Assault Reactions. The side that caused more wins. A unit that is wiped out loses.
-- **Loser:** gets a Pin Marker, counts as Activated, loses any Hit the Dirt marker and moves 6" Directly Away, leaving any terrain or building it was in if it can.
+- **Loser:** gets a Pin Marker, counts as Activated, loses any Hit the Dirt and Overwatch markers and moves 6" Directly Away, leaving any terrain or building it was in if it can.
 - **Winner:** may move up to 3" in any direction, but not into a building or transport, and may remove its own Pin Marker. If the loser was in terrain, the winner may move into it.
 - **Draw:** both units move 3" Directly Away, the defender first. Both are Pinned and Activated.
 ## Directly Away|28
@@ -287,15 +317,15 @@ Draw a line through the middle of both Leaders and move along it, away from the 
 A unit that has to move Directly Away and cannot end up more than 1" from every enemy unit is destroyed, even after a draw. Enemy flyers do not count. Move them aside instead.
 !away2|The blue unit has nowhere to go. It is trapped.
 # Pinning and Nerve
-## Getting Pinned|31
+## Getting Pinned|v2 summary
 A unit can have only one Pin Marker. Any unit is Pinned when it loses an Assault or when a keyword or Order says so.
 |Unit|Also Pinned when|
 |Not a Vehicle|It draws an Assault, is hit by a Pinning weapon in a Shoot action, is hit by Blaze Away, or gets out of a destroyed transport|
 |Vehicle|It takes damage from an Anti-Tank weapon|
-|Flying Vehicle|It takes damage from an Anti-Aircraft weapon|
-## Being Pinned|31
+|Flying Vehicle|It takes damage from an Anti-Tank or Anti-Aircraft weapon|
+## Being Pinned|v2 summary
 - It is at -1 to hit in Assaults and -1 on Nerve tests.
-- It cannot be given Faction Orders, use Command Orders or make Assault Reactions.
+- It cannot be given Faction Orders, use Command Orders or make Assault Reactions, unless it is on Overwatch.
 - When it activates, it must spend its first short action removing the marker.
 - You can also remove the marker for 1 Command Point in the End Phase.
 ## Nerve tests|34
@@ -308,30 +338,34 @@ Roll one D8 and compare it with the Nerve stat. A natural 8 always passes and a 
 A unit is Broken when it has fewer than half the models it started with. A unit of seven is Broken once it has lost four, and a unit of four once it has lost three.
 Take a Nerve test for each Broken unit in every End Phase. If it fails, remove the unit. A unit that gets models back can stop being Broken. Command units are never Broken.
 # Psychic Powers and Reserves
-## Psychic powers|35
-Each psychic power says how it works and what actions it needs. A unit can use several in one activation, but not the same one twice.
-Ranged psychic attacks are measured from the Leader to the closest target model and do not need Line of Sight. Cover and Stealthy do not matter, but other modifiers do.
-## Reserves|35
+## Psychic powers|v2 summary
+Each psychic power says how it works and what actions it needs. A unit can use several in one activation, but not the same one twice, and it needs enough actions for them.
+Ranged psychic attacks are measured from the Leader to the closest target model and do not need Line of Sight. Cover, Hit the Dirt, Smoke and Stealthy do not matter, but other modifiers do. Units inside a transport can use psychic powers and be hit by them.
+## Reserves|v2 summary
 Units start in Reserve only if the mission or a special rule allows it. They are not In Play, so they add no Command Dice in the Round, but they do count for the Recon Roll.
-- From Round 2, Reserves can come on from your own table edge, or from either side edge up to the halfway point.
-- All Reserves must be on the table by the end of Round 3.
+- From Round 2, Reserves can come on from any table edge of your Deployment Zone, unless the mission says otherwise.
+- Any Reserves that are not on the table by the end of Round 3 are destroyed.
 - Aerial Deployment and Subterranean Deployment change how a unit arrives.
 # Buildings
-## Capacity|36
-Before the game, give each building a Capacity or treat it as Blocking Terrain. Models up to Height 2 take one space and models of Height 3 or more take two. Bulky models and Vehicles cannot go inside. A unit in a building has the Defensible keyword.
-## Going in and out|36
-- A unit goes in when its Leader ends a move touching the building. Any side will do.
+## Capacity|v2 summary
+Before the game, give each building a Capacity or treat it as Blocking Terrain. A good guide is 5 for each 3" cube that fits in the building, up to 30. Models up to Height 2 take one space and models of Height 3 or more take two. Bulky models and Vehicles cannot go inside.
+Agree also which buildings are standard and which are fortified.
+## Going in and out|v2 summary
+- A unit goes in when its Leader ends a move touching the building at ground level. Any side will do.
 - The whole unit must fit, or it cannot enter.
 - To leave, measure an Advance or Sprint from any side of the building. This can start an Assault.
 - A unit cannot enter and leave the same building in one Round.
-## Shooting and buildings|36
-Units inside are In Cover. Draw sight and measure range to the building, not to the models. Units inside can shoot from any side with all their weapons, measured from the wall.
-## Assaulting a building|36
-- Charges against a unit inside are always Hindered. Vehicles cannot Assault a unit in a building.
-- Only units on the ground floor can be Assaulted, unless the attacker has Fly or Anti-Grav and can reach.
+## Shooting and buildings|v2 summary
+Units inside are In Cover and have the Defensible keyword. Draw sight and measure range to the building, not to the models. Units inside can shoot from any side with all their weapons except Indirect ones, measured from the wall.
+**Fortified buildings:** units inside also get Armor 1 better, but only two models can shoot for every 5 Capacity.
+## Assaulting a building|v2 summary
+- Charges against a unit inside are always Hindered. Vehicles cannot Assault a unit in a building unless they have the Walker keyword.
+- If there are several units inside, the defender picks which one fights.
 - If the attacker wins, the defender is placed 6" away in a direction its owner picks, and the attacker may move in if it can.
 - On a draw, the defender stays inside.
-- If a second enemy unit is in the same zone, the winner must fight it at once to move in. Both sides fight at the same time, with no Assault Reactions.
+- If a second enemy unit is in the building, the winner must fight it at once to move in. Both sides fight at the same time, with no Assault Reactions.
+## Commanders in buildings|v2 summary
+While a commander is inside a building, its Command Orders, Faction Orders and Inspiring only reach units in the same building. The same goes for a commander inside a transport.
 ## Large buildings|37
 A building more than 6" across should be split into zones, such as one for each floor, each with its own Capacity.
 - Moving between zones takes an Advance. Units cannot Sprint or Charge inside.
@@ -339,41 +373,51 @@ A building more than 6" across should be split into zones, such as one for each 
 - Units cannot shoot from one zone of a building into another.
 - If the attacker loses or draws, it goes back to the zone it came from.
 !building|Enforcer Pathfinders hold a key building.
-## Roofs|37
-A roof can be a zone of its own. Units reach it through the building, by an outside ladder or stair, by getting out of a flying transport or by Aerial Deployment. Anti-Grav and Fly units can go straight up. For anything above Height 4, add the climb to the distance.
-Units on a roof are In Cover but not Defensible. For Assaults, they count as being in a building. Only Fly and Anti-Grav Vehicles can start the game on a roof.
+## Roofs|v2 summary
+A roof you can reach counts as a separate place with its own Capacity. Units get there through the building, by Aerial Deployment, by getting out of a flying transport or by climbing.
+- **Climbing:** touch the building first, then use its Height in inches as the distance to the roof. Anti-Grav units take 4 off that.
+- **Cover:** units on a roof are In Cover if the shooter is lower than the roof or if the roof has a wall around it.
 # Vehicles and Transports
-## Vehicles|38
+## Vehicles|v2 summary
 Most rules work as normal for Vehicles, with these differences.
-- They cannot enter buildings. Fly and Anti-Grav Vehicles can land on a roof.
-- They can fight Assaults, but not against units in buildings.
-- After losing an Assault, a Vehicle is Pinned, but it is Activated only if it was the attacker.
-- If a losing Vehicle cannot move away, it is destroyed only by another Vehicle or an Assault weapon with Anti-Tank. Otherwise it is Pinned and Activated.
+- They cannot enter buildings. Fly and Anti-Grav Vehicles can be placed on a roof.
+- They can fight Assaults, but only Walkers can Assault units in buildings.
+- After losing an Assault, a Vehicle is Pinned, but it is Activated only if it was the attacker. A draw does not Pin it.
+- If a losing Vehicle cannot move away, it is destroyed only by another Vehicle or an Assault weapon with Anti-Tank. Otherwise it is Pinned and Activated, and the other unit moves until it is 1" away.
 - A destroyed Vehicle is removed.
-## Flying Vehicles|38
+## Flying Vehicles|v2 summary
 - They must Advance or Sprint every activation and end at least 6" from where they started. If they cannot, they are destroyed.
 - They cannot start an Assault. Only units with Anti-Grav or Fly can Assault them.
 - Shooting at them is at -1, unless the weapon has Anti-Aircraft.
-- They do not block sight, and they cannot claim or touch an Objective.
+- They do not block sight, and enemies can move across their bases.
+- They cannot claim an Objective or end within 1" of one.
 ## Transports|38
 A transport's Capacity works like a building's: one space for each model up to Height 2, two for bigger ones, and no Bulky models or Vehicles. Units must ride whole. More than one unit can ride if they fit.
 - The transport and its passengers activate separately.
 - Passengers cannot shoot, be shot at or claim Objectives. Psychic powers can still affect them and be used by them.
 - A Command unit inside can still use its Command Order. Measure from the Vehicle.
-## Getting in and out|39
+## Getting in and out|v2 summary
 - Units can start the game inside. During the game, the Leader must reach the Vehicle with an Advance or Sprint.
-- To get out, the unit's first action must be an Advance or Sprint, measured from the hull. It can be before or after the Vehicle moves. A Charge from a transport is Hindered.
+- To get out, the unit's first action must be an Advance or Sprint, measured from the hull. It can be before or after the Vehicle moves.
+- If the transport has Sprinted this Round, the unit can only Advance out.
+- A Charge from a transport is Hindered and counts as not having seen the target.
 - A unit cannot get in and out in the same Round.
-## Flying transports|39
-- **Anti-Grav units** get out with an Advance or Sprint measured from the base, but cannot start an Assault that activation.
-- **Other units** need a long action. Place the unit around the Leader, who must touch the transport. The unit is then Activated, and the transport cannot Sprint that Round.
+## Flying transports|v2 summary
+- **Anti-Grav units** get out with an Advance or Sprint measured from the hull, but cannot start an Assault that activation.
+- **Other units** need a long action. Place the unit around the Leader, who must touch the transport. The unit is then Activated.
+- Either way, the transport cannot Sprint before or after that in the same Round.
 ## Destroyed transports|39
 Passengers are placed around where the transport stood. They are Pinned and Activated. If it was a flyer, passengers without Anti-Grav or Fly are destroyed.
-## Drones|39
+## Drones|v2 summary
 A drone is an extra model that gives its unit a bonus or a weapon while it is In Play.
-- It takes up space and needs Coherency like any model.
+- It takes up space and needs Coherency like any model. Orders and keywords that help the unit help the drone too.
 - It does not count when removing casualties or checking for Broken. It is removed with the last other model.
 - A Sniper Scope weapon can pick out the drone. It has 1 Health Point.
+**Drone (HVA)** is a heavy load that a unit drags along.
+- The unit can Advance 6" at most and cannot Sprint. The HVA does not block sight or movement, and nothing can target it.
+- Picking it up or leaving it behind is a short action. Beasts, Walkers, Tracked units and Vehicles cannot take one.
+- If its unit is destroyed, it stays on the table. A unit that destroyed it in an Assault can take the HVA for free.
+- Taking it into a transport is a long action and uses 1 Capacity.
 # Keywords
 KEYWORDS
 # Faction Orders
@@ -383,23 +427,24 @@ CMDORDERS
 # Building a Strike Force
 ## Points|48
 Agree on a points limit. Spend up to that much and not a point more. A 995 point force still counts as a 1,000 point force.
-## Unlocking units|Command Protocols
-Mantic published these selection rules for the Command Protocols book. The army builder checks them.
+## Unlocking units|v2 summary
+These are the version 2 selection rules. The army builder checks them.
 - You need at least one Command unit. The first one is free to take.
 - Each Troop unit unlocks one Specialist unit or one more Command unit.
 - Every two Troop units also unlock one Support unit.
 - Troop units with the Auxiliary keyword do not unlock anything.
 With six Troop units you could take six Specialist and extra Command units between them, plus three Support units.
-> Mantic's short summary does not say if one Troop unit can unlock both a Specialist and part of a Support unit. This app lets it do both, as the example in the older beta rules does.
-## Copies of the same unit|Command Protocols
+> The sources do not say if one Troop unit can unlock both a Specialist and part of a Support unit. This app lets it do both, as the example in the older beta rules does.
+## Copies of the same unit|v2 summary
 Command, Specialist and Support units are limited by the size of the game. Units marked [1] can be taken once only.
 |Points|Copies of each|
 |Up to 999|1|
 |1,000 to 1,499|2|
 |1,500 to 1,999|3|
 |2,000 and over|3, plus 1 for each 500 points|
-> Mantic's table says "+1" for each 500 points from 2,000. This app reads that as 4 copies at 2,000 points.
-## Upgrades|Beta 0.4
+> Mantic's table says "+1" for each 500 points from 2,000. This app reads that as 4 copies at 2,000 points. Mantic's own post limits only Command, Specialist and Support units. The summary says "each unit entry", so some players may limit Troops too. Agree on it first.
+## Upgrades|v2 summary
 - Extra models added to a unit do not raise the numbers in its keywords and cannot be the Leader.
+- If models with different Armor are in one unit, use the best Armor.
 - The Leader cannot take a weapon upgrade unless its entry says so.
 - Models that join a Command unit fight with their own stats. The Command model is always the Leader, and only its keywords count for the unit.

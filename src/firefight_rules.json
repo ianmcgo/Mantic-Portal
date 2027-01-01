@@ -42,9 +42,9 @@
     {
      "m": "",
      "t": "Place Terrain",
-     "p": "P48",
+     "p": "v2 summary",
      "l": 2,
-     "h": "<p>Unless the Mission says otherwise, place terrain like this for a dramatic, tactical battlefield:</p><ul><li>One piece of terrain (about 6\" x 6\") in each 12\" square area of the table, plus one more piece.</li><li>Optionally, the same number of linear obstacles (or similar): one per 12\" square area, plus one more.</li><li>Place all terrain in a way both players accept.</li></ul><p>For example, on a 4' x 4' table place five pieces of terrain about 6\" x 6\" each, and up to five smaller linear obstacles or similar items.</p><p>If both players agree, you can use as much or as little terrain as you like.</p>"
+     "h": "<p>Unless the Mission says otherwise, place terrain like this for a dramatic, tactical battlefield:</p><ul><li>On a 4' x 4' table, about 8 pieces of terrain, each 4\" to 6\" square, and up to 8 obstacles or scatter pieces.</li><li>On a 6' x 4' table, about 12 of each.</li><li>Avoid clear lanes of fire across the whole table, and keep hills out of the Deployment Zones.</li><li>Agree on the Height of every piece.</li></ul><p>If both players agree, you can use as much or as little terrain as you like.</p>"
     },
     {
      "m": "",
@@ -98,9 +98,9 @@
     {
      "m": "",
      "t": "First Player",
-     "p": "P51",
+     "p": "v2 summary",
      "l": 1,
-     "h": "<p>In Round 1 the player with the Initiative takes the first Turn.</p><p>In each later Round, the player who finished activating their units first in the previous Round has the Initiative and takes the first Turn.</p><p><i>Example: Graham has the Initiative in Round one. Sam finishes activating her units first that Round, so Sam has the Initiative and the first Turn in Round two.</i></p>"
+     "h": "<p>In Round 1 the player with the Initiative takes the first Turn.</p><p>In each later Round, the player who finished activating their units first in the previous Round has the Initiative. They choose whether to go first or second.</p><p><i>Example: Graham has the Initiative in Round one. Sam finishes activating her units first that Round, so Sam has the Initiative in Round two and chooses who goes first.</i></p>"
     },
     {
      "m": "",
@@ -121,7 +121,7 @@
      "t": "Objectives",
      "p": "P51",
      "l": 1,
-     "h": "<p>Some Missions have <b>Objectives</b> that players must claim to win, either at the end of the game or at the end of each Round. Objectives can be vital Intel, hardware, ammunition or even food. Use the tokens provided or model them on 40mm bases. Objectives do not block LOS or affect movement.</p><p>To claim an Objective, a unit needs at least one model in base contact with it and its Leader model within 3\" of it. If several units qualify, the player with the most combined <b>Unit Strength</b> among the eligible units claims it. On a tie, neither side claims it.</p><ul><li>A unit can only claim one Objective at a time, even if it could claim more.</li><li>Units with the <i>Vehicle</i> or <i>Beast</i> Keywords cannot claim Objectives.</li><li>Vehicles with the <i>Fly</i> keyword cannot claim an Objective or be placed with their base touching one.</li><li>Some Objectives need a model to interact with them as an action, as described in the Mission's special rules.</li></ul><p><i>Example: Sam has two units contesting an Objective with Unit Strengths of 1 and 2. Graham has one unit with US 2. Sam's total is 3, so Sam claims the Objective.</i></p>"
+     "h": "<p>Some Missions have <b>Objectives</b> that players must claim to win, either at the end of the game or at the end of each Round. Objectives can be vital Intel, hardware, ammunition or even food. Use the tokens provided or model them on 40mm bases. Objectives do not block LOS or affect movement.</p><p>To claim an Objective, a unit needs at least one model in base contact with it and its Leader model within 3\" of it. If several units qualify, the player with the most combined <b>Unit Strength</b> among the eligible units claims it. On a tie, neither side claims it.</p><ul><li>A unit can only claim one Objective at a time, even if it could claim more.</li><li>Units with the <i>Vehicle</i> or <i>Beast</i> Keywords cannot claim Objectives.</li><li>Vehicles with the <i>Fly</i> keyword cannot claim an Objective or end a move within 1\" of one.</li><li>Some Objectives need a model to interact with them as an action, as described in the Mission's special rules.</li></ul><p><i>Example: Sam has two units contesting an Objective with Unit Strengths of 1 and 2. Graham has one unit with US 2. Sam's total is 3, so Sam claims the Objective.</i></p>"
     }
    ]
   },
