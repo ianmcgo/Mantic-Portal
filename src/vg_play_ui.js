@@ -3,15 +3,15 @@ const vpPts2 = P => P.map(p => `${vpF(p[0])},${vpF(p[1])}`).join(" ");
 const vpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-vp="${k}"${d || ""}>${t}</button>`;
 const VP_UPDATES = [["v1.181", "Vanguard Play AI: Warbands from the builder or ready-made ones, Supply Grab and Destroy the Baggage Train, Easy, Normal and Hard, and a win-rate simulator."]];
 const vpSel = () => VP.sel ? vpU(VP.sel) : null;
-const vpMy = () => !!(VP.g && VP.ask && VP.ask.k === "turn" && VP.g.side === 0 && !VP.auto);
+const vpMy = () => !!(VP.g && VP.ask && VP.ask.k === "turn" && VP.g.side === vpMe() && !VP.auto);
 const vpShort = () => innerHeight < 520;
 const vpTokR = u => Math.max(u.w, u.l) / 2 * (u.w === u.l ? 1.32 : 0.92);
 function vpMayAct(u) {
   const g = VP.g;
-  if (!vpMy() || !u || u.side || u.wag || !vpOn(u)) return false;
+  if (!vpMy() || !u || u.side !== vpMe() || u.wag || !vpOn(u)) return false;
   if (g.act) return g.act.id === u.id;
-  if (!u.done) return !g.ta || g.pw[0] > 0;
-  return !g.ta && vpHeroes(0).includes(u);
+  if (!u.done) return !g.ta || g.pw[vpMe()] > 0;
+  return !g.ta && vpHeroes(vpMe()).includes(u);
 }
 
 function vpPaint() {
@@ -64,7 +64,7 @@ function vpUcls(u) {
   if (g.phase !== "play" || u.wag) return "";
   if (g.act && g.act.id === u.id) return "act";
   if (u.done) return "done";
-  return !u.side && vpMy() && !g.act && vpMayAct(u) ? "todo" : "";
+  return u.side === vpMe() && vpMy() && !g.act && vpMayAct(u) ? "todo" : "";
 }
 function vpBadges(u) { const b = []; if (u.kd) b.push(["⬇", "k"]); if (u.fat) b.push(["F", "f"]); if (u.br) b.push(["🛡", "b"]); if (u.bounty) b.push(["$", "f"]); return b; }
 function vpTokSvg(u, cls) {
@@ -162,24 +162,24 @@ function vpOddsTxt(q, t, S, e) {
 
 function vpFloatSpec() {
   const g = VP.g, a = VP.ask, u = vpSel();
-  if (g.phase === "over") { const v = g.vpF || vpScore(), o = g.over; return {dock: 1, h: `<h4>${o.txt ? esc(o.txt) : o.w < 0 ? "A draw" : o.w ? "The AI wins" : "You win!"} ${v[0]} – ${v[1]}</h4><p>Points of models lost: you ${g.lost[0]}, AI ${g.lost[1]}.</p>${vpBtn("newgame", "New game", "", "primary")}${vpBtn("close", "Back to the builder")}`}; }
+  if (g.phase === "over") { const v = g.vpF || vpScore(), o = g.over; return {dock: 1, h: `<h4>${o.txt ? esc(o.txt) : o.w < 0 ? "A draw" : pcWinT(g, o.w)} ${v[0]} – ${v[1]}</h4><p>Points of models lost: ${esc(pcNar(g, `you ${g.lost[0]}, AI ${g.lost[1]}`))}.</p>${vpBtn("newgame", "New game", "", "primary")}${vpBtn("close", "Back to the builder")}`}; }
   if (!a) return null;
   if (a.k === "ask") {
     if (a.unit && VP.to) return {dock: 1, h: `<h4>${esc(vpNm(vpU(a.unit)))}: ${vpF(Math.hypot(VP.to.x - vpU(a.unit).x, VP.to.y - vpU(a.unit).y))}"</h4>${vpBtn("rot", "⟲", ` data-d="-1" title="Turn left"`)}${vpBtn("rot", "⟳", ` data-d="1" title="Turn right"`)}${vpBtn("free", "✔ Move here", "", "primary")}${vpBtn("tox", "✕")}`};
-    return {dock: 1, h: `<h4>${esc(a.q)}</h4>${a.opts.map((o, i) => vpBtn("ans", esc(o.t), ` data-i="${i}"`, o.cls || "")).join("")}`};
+    return {dock: 1, h: `<h4>${esc(pcPr(g, a.q))}</h4>${a.opts.map((o, i) => vpBtn("ans", esc(pcPr(g, o.t)), ` data-i="${i}"`, o.cls || "")).join("")}`};
   }
   if (a.k === "dep") {
-    const L = vpDepNext(0), v = L.includes(u) ? u : L[0], n = L.length;
+    const L = vpDepNext(vpMe()), v = L.includes(u) ? u : L[0], n = L.length;
     if (!v) return null;
     if (VP.to) { const why = vpDepOK(v, VP.to.x, VP.to.y, VP.to.a); return {dock: 1, h: `<h4>${esc(vpNm(v))}</h4>${why ? `<p>${esc(why)}</p>` : ""}${vpBtn("rot", "⟲", ` data-d="-1" title="Turn left"`)}${vpBtn("rot", "⟳", ` data-d="1" title="Turn right"`)}${vpBtn("dep", "✔ Place here", why ? " disabled" : "", "primary")}${vpBtn("tox", "✕")}`}; }
-    return {dock: 1, h: `<h4>Place ${esc(vpNm(v))} <small>${n} left</small></h4><p>${g.scn === 2 ? (g.att ? "Tap a spot on the road. Every wagon needs a model touching it." : "Tap a spot in one of the two blue strips, at least 2 models in each.") : v.scout && g.dstep === 2 ? "Scout: tap your own strip, or anywhere more than 12\" from the enemy strip and enemies, 4\" from objectives." : "Tap a spot in the blue strip. Pick another model in the list on the left."}</p>${vpBtn("depall", "Place all for me")}`};
+    return {dock: 1, h: `<h4>Place ${esc(vpNm(v))} <small>${n} left</small></h4><p>${g.scn === 2 ? (g.att !== vpMe() ? "Tap a spot on the road. Every wagon needs a model touching it." : "Tap a spot in one of the two attack strips, at least 2 models in each.") : v.scout && g.dstep === 2 ? "Scout: tap your own strip, or anywhere more than 12\" from the enemy strip and enemies, 4\" from objectives." : "Tap a spot in your strip. Pick another model in the list on the left."}</p>${vpBtn("depall", "Place all for me")}`};
   }
   if (!vpMy()) return null;
-  if (!u || u.side || u.wag || !vpOn(u) || (!vpMayAct(u) && !g.act)) {
-    const n = vpUndone(0).length, ex = g.ta && g.pw[0] > 0 && n;
-    if (g.ta) return {dock: 1, h: `<h4>Your Turn is over${ex ? ", or push on" : ""}</h4>${ex ? `<p>Tap another model to activate it too, for 1 Power (you have ${g.pw[0]}).</p>` : ""}${vpBtn("next", "End Turn ▸", "", "primary")}`};
-    if (!n) return {dock: 1, h: `<h4>All your models have acted</h4><p>Tap one that is not Fatigued for a Heroic Effort (1 Power, you have ${g.pw[0]}), or finish the Round.</p>${vpBtn("finish", "Finish the Round ▸", "", "primary")}`};
-    return {dock: 1, h: `<h4>Your Turn: pick a model</h4><p>Tap one of your models with a gold ring. ${n} left to act, ${g.pw[0]} Power.</p>`};
+  if (!u || u.side !== vpMe() || u.wag || !vpOn(u) || (!vpMayAct(u) && !g.act)) {
+    const n = vpUndone(vpMe()).length, ex = g.ta && g.pw[vpMe()] > 0 && n;
+    if (g.ta) return {dock: 1, h: `<h4>Your Turn is over${ex ? ", or push on" : ""}</h4>${ex ? `<p>Tap another model to activate it too, for 1 Power (you have ${g.pw[vpMe()]}).</p>` : ""}${vpBtn("next", "End Turn ▸", "", "primary")}`};
+    if (!n) return {dock: 1, h: `<h4>All your models have acted</h4><p>Tap one that is not Fatigued for a Heroic Effort (1 Power, you have ${g.pw[vpMe()]}), or finish the Round.</p>${vpBtn("finish", "Finish the Round ▸", "", "primary")}`};
+    return {dock: 1, h: `<h4>Your Turn: pick a model</h4><p>Tap one of your models with a gold ring. ${n} left to act, ${g.pw[vpMe()]} Power.</p>`};
   }
   const K = vpCan(u), A = K.A, at = {x: u.x, y: u.y, r: vpTokR(u) + 0.3}, m = VP.mode;
   if (VP.to) {
@@ -188,7 +188,7 @@ function vpFloatSpec() {
   }
   if (m && m.k === "break") return {dock: 1, h: `<h4>Break Away</h4><p>${(E => E.length ? `${E.length} enem${E.length > 1 ? "ies get" : "y gets"} a free attack first.` : "Nobody gets a free attack.")(vpEng(u).filter(e => !vpRear(u, e)))} Tap where to run.</p>${vpBtn("mx", "✕ Cancel")}`};
   if (m && m.k === "pick") return {dock: 1, h: `<h4>${esc(m.t)}</h4><p>Tap a ringed model.</p>${vpBtn("mx", "✕ Cancel")}`};
-  if (m && m.k === "num") return {dock: 1, h: `<h4>${esc(m.n)}: how much Power?</h4>${[1, 2, 3, 4, 5].filter(k => k * m.c <= g.pw[0]).map(k => vpBtn("abn", String(k * m.c), ` data-n="${k}"`)).join("")}${vpBtn("mx", "✕ Cancel")}`};
+  if (m && m.k === "num") return {dock: 1, h: `<h4>${esc(m.n)}: how much Power?</h4>${[1, 2, 3, 4, 5].filter(k => k * m.c <= g.pw[vpMe()]).map(k => vpBtn("abn", String(k * m.c), ` data-n="${k}"`)).join("")}${vpBtn("mx", "✕ Cancel")}`};
   if (m && m.k === "grp") {
     const G = VP_GK[m.g], kind = G.as || m.g, t = VP.tgt && vpU(VP.tgt), n = m.ids.length;
     const R = kind === "assault" && t && n ? vpGrpT(u, [u.id].concat(m.ids), t) : null, miss = R && R.filter(r => !r.t).map(r => vpNm(vpU(r.id)));
@@ -200,7 +200,7 @@ function vpFloatSpec() {
       const q = VP.opt != null ? L[VP.opt] : L.length === 1 ? L[0] : null, nm = t.wag ? "wagon" : esc(vpNm(t)), pos = {x: t.x, y: t.y, r: (t.wag ? 1.9 : vpTokR(t)) + 0.5};
       if (!q) return {...pos, col: 1, h: `<h4>${esc(vpNm(u))} and ${nm}</h4>${L.map((x, i) => vpBtn("opt", `${esc(x.lab)}${x.odd ? ` <small>${x.odd}</small>` : ""}`, ` data-i="${i}"`)).join("")}${vpBtn("tx", "✕ Cancel")}`};
       const ab = VP.ab.filter(n => q.togs.includes(n)); if (q.need && !ab.includes(q.need)) ab.push(q.need); VP.ab = ab;
-      const tc = ab.reduce((s, n) => s + vpTC(u, n), 0), base = (q.cmd.k === "cast" && q.cmd.b ? vpBCost(vpSpell(u, q.cmd.s)) : 0) + (q.cmd.k === "shoot" ? vpGun(u, q.cmd.w).cost || 0 : 0) + (!g.act && (u.done || g.ta) ? 1 : 0), left = g.pw[0] - base - tc - VP.add, S = q.spec ? q.spec(ab, VP.add) : null, e = S ? vpEv(S, t, {mel: q.mel, nowd: q.nowd ? 1 : 0}) : null;
+      const tc = ab.reduce((s, n) => s + vpTC(u, n), 0), base = (q.cmd.k === "cast" && q.cmd.b ? vpBCost(vpSpell(u, q.cmd.s)) : 0) + (q.cmd.k === "shoot" ? vpGun(u, q.cmd.w).cost || 0 : 0) + (!g.act && (u.done || g.ta) ? 1 : 0), left = g.pw[vpMe()] - base - tc - VP.add, S = q.spec ? q.spec(ab, VP.add) : null, e = S ? vpEv(S, t, {mel: q.mel, nowd: q.nowd ? 1 : 0}) : null;
       const rt = q.mel && !t.wag ? vpRetOK({...t, x: t.x}, u) || (!vpTouch(t, u) && !t.kd && !(t.fat && t.done)) : 0;
       
       return {...pos, wide: 1, h: `<h4>${esc(q.lab.replace(/^\S+ /, x => /[a-z]/i.test(x) ? x : ""))}: ${nm}${S ? `<small class="vp-bo"> ${S.n} on ${S.need}+${q.nowd ? `, ${vpPct(e.any)}` : t.wag ? `, ${e.w.toFixed(1)} wounds` : `, ${vpPct(e.k + e.d)} to drop it`}</small>` : ""}</h4><p>${vpOddsTxt(q, t, S, e)}${q.txt ? ` ${esc(q.txt)}` : ""}${rt ? ` ${nm} may Retaliate if it is still standing.` : ""}</p>${q.spec ? vpBtn("add", `+1 die (1 Power)`, ` aria-pressed="${!!VP.add}"${VP.add || (left > 0 && !ab.includes("Frenzy")) ? "" : " disabled"}`, VP.add ? "on" : "") : ""}${q.togs.map(n => vpBtn("tog", `${esc(n)} (${vpTC(u, n)})`, ` data-n="${esc(n)}" title="${esc(vpAbTxt(n))}" aria-pressed="${ab.includes(n)}"${ab.includes(n) || left >= vpTC(u, n) ? "" : " disabled"}`, ab.includes(n) ? "on" : "")).join("")}${vpBtn("fire", `✔ Go`, left < 0 ? " disabled" : "", "primary")}${vpBtn("tx", "✕")}`};
@@ -213,7 +213,7 @@ function vpFloatSpec() {
   if (K.cast) u.S.forEach(q0 => {
     const s = vpSpell(u, q0.n); if (!vpSpOK(s.n) || (A.sp || []).includes(s.n)) return;
     const ok = l => l ? K.lo : K.sh || (K.fo && !A.u.includes("cast"));
-    if (s.self) [0, 1].forEach(b => { if (b && !(s.n === "Shockwave" && g.pw[0] > 0)) return; if (ok(vpSpLong(s, 0))) B.push(vpBtn("self", `✨ ${esc(s.n)}${b ? " boosted (1)" : ""}`, ` data-s="${esc(s.n)}" data-b="${b}" title="${esc(q0.t || "")}"`)); });
+    if (s.self) [0, 1].forEach(b => { if (b && !(s.n === "Shockwave" && g.pw[vpMe()] > 0)) return; if (ok(vpSpLong(s, 0))) B.push(vpBtn("self", `✨ ${esc(s.n)}${b ? " boosted (1)" : ""}`, ` data-s="${esc(s.n)}" data-b="${b}" title="${esc(q0.t || "")}"`)); });
     else if (s.heal || s.pal) { const T = [...new Set([].concat(ok(0) ? vpSpT(u, s, 0) : [], s.b && ok(1) ? vpSpT(u, s, 1) : []))]; if (T.length) B.push(vpBtn("pal", `✨ ${esc(s.n)}`, ` data-s="${esc(s.n)}" title="${esc(q0.t || "")}"`)); }
   });
   vpAbs1(u).forEach(x => B.push(vpBtn("ab", `✦ ${esc(x.n)}${x.c ? ` (${x.d.num ? "1+" : x.c})` : ""}`, ` data-n="${esc(x.n)}" title="${esc(x.d.t)}"`, "vp-ab")));
@@ -262,7 +262,7 @@ function vpFloat() {
 
 const vpWpTxt = w => `Range ${w.r}", ${w.d}D8${w.ra ? ` at ${w.ra}+` : ""}${w.p ? `, Piercing (${w.p})` : ""}${w.breath ? ", Breath" : ""}${w.area ? ", Area Effect" : ""}${w.reload ? ", Reload" : ""}${w.pound ? ", Pound" : ""}`;
 function vpCardHtml(u) {
-  if (u.wag) return `<div class="sk-lsu"><div><b class="s${u.side}">${esc(u.lb)}</b><small>${u.side ? "The AI's" : "Yours"}</small></div></div><div class="sk-conds"><span class="sk-cond">Armour 4+</span><span class="sk-cond">Wounds ${Math.max(0, u.wn - u.wd)}/${u.wn}</span></div><p class="kp-sp">Each wound on it is worth 1 VP to the Attacker, and 2 more when it burns.</p>`;
+  if (u.wag) return `<div class="sk-lsu"><div><b class="s${u.side}">${esc(u.lb)}</b><small>${esc(pcP(VP.g) ? pcPN(VP.g, u.side) : u.side ? "The AI's" : "Yours")}</small></div></div><div class="sk-conds"><span class="sk-cond">Armour 4+</span><span class="sk-cond">Wounds ${Math.max(0, u.wn - u.wd)}/${u.wn}</span></div><p class="kp-sp">Each wound on it is worth 1 VP to the Attacker, and 2 more when it burns.</p>`;
   const c = [], S = (n, i, v) => `<div>${n}<b>${v}</b></div>`, X = VG_BY[u.uid] || {k: [], sp: []};
   if (u.x == null) c.push(["Not placed yet"]);
   if (u.kd) c.push(["Knocked-down", 1]); if (u.fat) c.push(["Fatigued", 1]); if (u.br) c.push(["Braced"]); if (u.done && VP.g.phase === "play") c.push(["Activated"]);
@@ -270,14 +270,14 @@ function vpCardHtml(u) {
   Object.entries({dodge: "Dodge", parry: "Parry", fly: "Fly", stealth: "Stealthy", soul: "+1 Melee die", tink: "+1 to hit", curse: "Cursed", pin: "Cannot move"}).forEach(([k, n]) => { if (u.eff[k]) c.push([n, k === "curse" || k === "pin"]); });
   if (u.eff.sp) c.push([`+${u.eff.sp} Speed`]); if (u.eff.ar || u.eff.armx) c.push(["Better Armour"]); if (u.bounty) c.push(["Bounty", 1]);
   const nm = n => vpAbOK(n) ? esc(n) : `<s title="Not used in Play AI">${esc(n)}</s>`;
-  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${u.side ? "AI" : "Yours"} · ${esc(u.lb)} · ${esc(u.c.join(", "))} · ${u.pts} pts</small></div></div>
+  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${esc(pcOwnT(VP.g, u.side))} · ${esc(u.lb)} · ${esc(u.c.join(", "))} · ${u.pts} pts</small></div></div>
     <div class="sk-stats vp-stats">${S("Sp", 0, vpSp(u))}${S("Me", 0, u.me + "+")}${S("Ra", 0, u.ra ? u.ra + "+" : "-")}${S("Ar", 0, u.ar + "+")}${S("Ne", 0, u.ne + "+")}${S("Wn", 0, `${Math.max(0, u.wn - u.wd)}/${u.wn}`)}${S("H", 0, u.h)}</div>
     <div class="sk-conds"><span class="sk-cond">Melee ${u.md}D8</span>${u.cs ? `<span class="sk-cond">Crushing Strength ${u.cs}</span>` : ""}${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
     ${u.W.map(w => `<p class="kp-sp"><b>${esc(w.n)}:</b> ${vpWpTxt(w)}</p>`).join("")}${u.S.length ? `<p class="kp-sp"><b>Spells:</b> ${u.S.map(s => vpSpOK(s.n) ? esc(s.n) : `<s title="Not used: its text is not in the free documents">${esc(s.n)}</s>`).join(", ")}</p>` : ""}${u.k.length ? `<p class="kp-sp"><b>Special rules:</b> ${u.k.map(esc).join(", ")}</p>` : ""}${u.A.length ? `<p class="kp-sp"><b>Abilities:</b> ${u.A.map(nm).join(", ")}</p>` : ""}${X.id ? `<p>${vpBtn("card", "🂠 Full card", ` data-u="${u.id}"`, "small")}</p>` : ""}`;
 }
 function vpRosterHtml() {
   const g = VP.g;
-  return [0, 1].map(s => { const L = g.units.filter(u => u.side === s && !u.wag), on = L.filter(u => !u.dead); return `<div class="sk-lh">${s ? "AI Warband" : "Your Warband"} <small>${on.length} of ${L.length} left${g.brk[s] ? ", broken" : ""}</small></div><div class="sk-lact">${on.concat(L.filter(u => u.dead)).map(u => `<button class="sk-lu${VP.sel === u.id ? " on" : ""}${u.done || u.dead ? " fp-dn" : ""}${u.dead ? " vp-dd" : ""}" data-vp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${u.dead ? "removed" : u.x == null ? "not placed yet" : `Wounds ${u.wn - u.wd}/${u.wn}${u.kd ? " · Knocked-down" : ""}${u.fat ? " · Fatigued" : ""}${u.done && g.phase === "play" ? " · done" : ""}`}</small></span></button>`).join("")}</div>`; }).join("");
+  return [0, 1].map(s => { const L = g.units.filter(u => u.side === s && !u.wag), on = L.filter(u => !u.dead); return `<div class="sk-lh">${esc(pcNar(g, s ? "AI Warband" : "Your Warband"))} <small>${on.length} of ${L.length} left${g.brk[s] ? ", broken" : ""}</small></div><div class="sk-lact">${on.concat(L.filter(u => u.dead)).map(u => `<button class="sk-lu${VP.sel === u.id ? " on" : ""}${u.done || u.dead ? " fp-dn" : ""}${u.dead ? " vp-dd" : ""}" data-vp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${u.dead ? "removed" : u.x == null ? "not placed yet" : `Wounds ${u.wn - u.wd}/${u.wn}${u.kd ? " · Knocked-down" : ""}${u.fat ? " · Fatigued" : ""}${u.done && g.phase === "play" ? " · done" : ""}`}</small></span></button>`).join("")}</div>`; }).join("");
 }
 function vpLeftHtml() {
   const g = VP.g, u = VP.tgt && vpU(VP.tgt) || vpSel();
@@ -285,53 +285,55 @@ function vpLeftHtml() {
 }
 function vpLegend() {
   const sw = (c, t, x) => `<li><span class="fp-sw vp-sw" style="background:${c}">${x || ""}</span><span>${t}</span></li>`;
-  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${vpBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="vp-leg">${sw("#24476f", "The square is the model's true base, the arrow is its front. Red is the AI.", "▸")}${sw("#7a1b12", "Knocked-down. It must Stand Up first.", "⬇")}${sw("#a8741c", "Fatigued. Only one short action next time.", "F")}${sw("#2a5f3a", "Braced. Armour 1 better from the front.", "🛡")}${sw("#d9b13c", "A gold ring: this model can act now.")}</ul><h5>Moving</h5><ul class="vp-leg">${sw("#57c072", "Green: Walk, a short action.")}${sw("#e0a93c", "Amber: Run, a long action. Tap an enemy in reach to Charge.")}</ul><h5>Terrain</h5><ul class="vp-leg">${sw("#3d6a2a", "Woods and ruins: Difficult Terrain, every inch counts as 2.")}${sw("#8b8372", "Walls and hedges: obstacles, 2 more inches to cross. You can fight across them.")}${sw("#a9573a", "Houses, towers, rocks and ponds: Impassable. Nobody climbs in Play AI.")}${sw("#9fb25a", "Hills: Height 2. High ground helps shooting at lower targets.")}</ul>${VP.g.scn === 1 ? `<h5>Objectives</h5><ul class="vp-leg">${sw("#4a3a12", "Touch it with a standing model that is not Engaged, and no standing enemy touching. The ring shows who holds it.", "3")}</ul>` : ""}</div></div></div>`;
+  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${vpBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="vp-leg">${sw("#24476f", pcLeg(VP.g, "The square is the model's true base, the arrow is its front. Red is the AI."), "▸")}${sw("#7a1b12", "Knocked-down. It must Stand Up first.", "⬇")}${sw("#a8741c", "Fatigued. Only one short action next time.", "F")}${sw("#2a5f3a", "Braced. Armour 1 better from the front.", "🛡")}${sw("#d9b13c", "A gold ring: this model can act now.")}</ul><h5>Moving</h5><ul class="vp-leg">${sw("#57c072", "Green: Walk, a short action.")}${sw("#e0a93c", "Amber: Run, a long action. Tap an enemy in reach to Charge.")}</ul><h5>Terrain</h5><ul class="vp-leg">${sw("#3d6a2a", "Woods and ruins: Difficult Terrain, every inch counts as 2.")}${sw("#8b8372", "Walls and hedges: obstacles, 2 more inches to cross. You can fight across them.")}${sw("#a9573a", "Houses, towers, rocks and ponds: Impassable. Nobody climbs in Play AI.")}${sw("#9fb25a", "Hills: Height 2. High ground helps shooting at lower targets.")}</ul>${VP.g.scn === 1 ? `<h5>Objectives</h5><ul class="vp-leg">${sw("#4a3a12", "Touch it with a standing model that is not Engaged, and no standing enemy touching. The ring shows who holds it.", "3")}</ul>` : ""}</div></div></div>`;
 }
 function vpMenuHtml() {
   const g = VP.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-vp="${k}">${t}</button>`;
-  if (VP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? The AI wins.</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
+  if (VP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? ${esc(pcPr(g, "The AI wins."))}</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
   if (VP.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd"><ul>${VP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
   if (VP.menu === "legend") return vpLegend();
   if (VP.menu === "card") { const u = vpU(VP.cardU); return `<div class="sk-legmod"><div class="sk-legbox vp-cardbox" role="dialog" aria-label="Unit card"><div class="sk-leghd"><h4>${esc(u.n)}</h4>${vpBtn("legx", "✕")}</div><div class="sk-legbody">${vgCardHtml(VG_BY[u.uid])}</div></div></div>`; }
-  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="vpDice" ${VP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Vanguard rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.round ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
+  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}${pcSkipRow(VP.g)}<label class="sk-mck"><input type="checkbox" id="vpDice" ${VP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Vanguard rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.round ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
 const VP_PH = {roll: "Setting up", deploy: "Deployment", next: "", start: "Rolling for Power", play: "", end: "End Phase", over: "Game over"};
 const vpPre = () => VG_FACS.filter(f => f.id !== "mercs" && vgUnitsOf(f.id).length);
 const vpLists = () => vgLists.filter(l => l.units && l.units.length && l.faction !== "mercs" && VG_FACS.some(f => f.id === l.faction));
 const vpGet = id => String(id || "").startsWith("pre-") && vpPre().some(f => "pre-" + f.id === id) ? vpAuto(id.slice(4)) : vpLists().find(l => l.id === id) || null;
 function vpSetupHtml() {
-  const S = VP.setup, sv = VP.saved, mine = vpLists(), pre = vpPre();
+  const S = VP.setup, P = pcSetG(S), sv = VP.saved, mine = vpLists(), pre = vpPre();
   if (!vpGet(S.p)) { const c = store(true, VG_CUR); S.p = vpGet(c) ? c : mine.length ? mine[0].id : "pre-basilea"; }
   if (!vpGet(S.o)) S.o = "pre-" + (vpGet(S.p).faction === "abyss" ? "basilea" : "abyss");
   const opt = id => (mine.length ? `<optgroup label="Your Warbands">${mine.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(vgFac(l.faction).n)} · ${vgPts(l)} pts</option>`).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${pre.map(f => `<option value="pre-${f.id}" ${"pre-" + f.id === id ? "selected" : ""}>${esc(f.n)} (ready-made)</option>`).join("")}</optgroup>`;
   const pl = vpGet(S.p), ol = vpGet(S.o), pics = l => l.units.map(m => VG_BY[m.u].img), cnt = l => { const C = {}; l.units.forEach(m => { const n = VG_BY[m.u].n; C[n] = (C[n] || 0) + 1; }); return `${esc(vgFac(l.faction).n)} · ${vgPts(l)} pts · ${Object.entries(C).map(([n, k]) => (k > 1 ? k + " " : "") + esc(n)).join(", ")}`; };
   const un = [...new Set(vpUnused(pl).concat(vpUnused(ol)))], bad = [pl, ol].filter(l => vgIssues(l).length), scn = S.scn === "r" ? "r" : VP_SCN[S.scn] ? +S.scn : 1;
   const notes = `${un.length ? `<p class="sk-warnline">Not used in Play AI: ${esc(un.join(", "))}.</p>` : ""}<p class="sk-muted">Models fight flat against a side of the enemy's base. Buildings are solid: nobody climbs, jumps or falls. Everything else follows the rules section of this app, with the FAQ rulings.</p>`;
-  return `<div class="sk-setup">${pcHero(verName("vg"), "Play against the AI", "Lead your Warband through a 3 by 3 foot skirmish against the AI.")}
+  return `<div class="sk-setup">${pcHero(verName("vg"), pcTitle(S), "Lead a Warband through a 3 by 3 foot skirmish.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${vpBtn("resume", "Resume", "", "primary")} ${vpBtn("discard", "Discard")}</div>` : ""}
-    ${pcVs(pcArmy(0, "Your Warband", `<select id="vpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, "AI Warband", `<select id="vpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
+    ${pcMode(S, vpRender)}
+    ${pcVs(pcArmy(0, pcNar(P, "Your Warband"), `<select id="vpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI Warband"), `<select id="vpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
     <div class="sk-pick"><label>Scenario<select id="vpScn">${Object.entries(VP_SCN).concat([["r", "Pick one at random"]]).map(([k, t]) => `<option value="${k}" ${String(scn) === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
       <label>Table<select id="vpTer">${Object.entries(VP_MAPS).map(([k, m]) => [k, m[0]]).concat([["x", "Random terrain"]]).map(([k, t]) => `<option value="${k}" ${(S.ter || "v") === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
-      <label>AI skill<select id="vpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label></div>
+      ${P.pnp ? "" : `<label>AI skill<select id="vpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`}</div>
     <p class="sk-muted">${scn === 1 ? "Three markers lie across the table. The centre is worth 3 VP and the others 2 each, counted after 5 or 6 Rounds." : scn === 2 ? "A roll decides who attacks. The Defender guards three wagons on a road, the Attacker comes from both sides. The game stops when a side has 12 VP." : "Supply Grab or Destroy the Baggage Train."}</p>
     ${bad.length ? `<p class="sk-warnline">${esc(bad.map(l => `${l.name}: ${vgIssues(l)[0]}`).join(". "))}. You can still play it.</p>` : ""}${Math.abs(vgPts(pl) - vgPts(ol)) > 15 ? `<p class="sk-warnline">These Warbands are not the same size (${vgPts(pl)} and ${vgPts(ol)} points).</p>` : ""}
     <div class="pc-go">${vpBtn("start", "Set up the battle", "", "primary sk-big")}${vpBtn("mload", "📂 Load a saved match")}${vpBtn("close", "Back to the builder")}</div>
-    ${pcSec("vgnote", "Notes on these Warbands", notes)}${pcSec("vgsim", "Win-rate simulator", vpSimSetup(), !!VP.sim)}${pcSec("vgupd", "Updates", `<ul class="sk-end">${VP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
+    ${pcSec("vgnote", "Notes on these Warbands", notes)}${P.pnp ? "" : pcSec("vgsim", "Win-rate simulator", vpSimSetup(), !!VP.sim)}${pcSec("vgupd", "Updates", `<ul class="sk-end">${VP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
 }
 function vpNotesHtml() {
   const L = VP.notes.filter(n => Date.now() - n.at < 4300).slice(vpShort() ? -2 : -4);
   VP.notes = L;
   return L.length ? `<div class="sk-notes">${L.map(n => `<div class="sk-note ${n.i === "💀" ? "d" : "p"} s${n.s}" style="animation-delay:-${Date.now() - n.at}ms"><span class="sk-note-i">${n.i}</span>${esc(n.t)}</div>`).join("")}</div>` : "";
 }
-const vpPwr = s => `<span class="vp-pw s${s}" title="${s ? "The AI's" : "Your"} Power">${s ? "AI" : "You"} <b>${VP.g.pw[s]}</b> Power</span>`;
+const vpPwr = s => `<span class="vp-pw s${s}" title="${esc(pcNar(VP.g, s ? "The AI's" : "Your"))} Power">${esc(pcNar(VP.g, s ? "AI" : "You"))} <b>${VP.g.pw[s]}</b> Power</span>`;
 function vpRender() {
   const el = document.getElementById("vp");
   if (!el || !el.classList.contains("open") || VP.nosave || VP.fast) return;
+  pcPnpOn(VP.g, el); PNP.save = vpSave;
   const g = VP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = VP.sel + "|" + VP.tgt;
-  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${vpBtn("close", "⏏ Exit to builder")}</div></div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${vpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const sc = g ? g.vpF || vpScore() : null;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${sc[0]}</i> – <i class="s1">${sc[1]}</i> VP${g.scn === 1 ? " held now" : ", first to 12"}</span><span class="sk-tsp"></span>${pcMeasBtn(VP)}<button class="tbtn${VP.menu ? " on" : ""}" data-vp="menu" aria-haspopup="menu" aria-expanded="${VP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round} of ${g.maxR}` : "Setup"} · ${esc(VP_SCN[g.scn])}</span>${VP_PH[g.phase] ? `<span class="sk-bphase">${VP_PH[g.phase]}</span>` : ""}${g.phase === "play" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI Turn" : "Your Turn"}</span>` : ""}<span class="sk-tsp"></span>${g.round ? vpPwr(0) + vpPwr(1) : ""}<button class="tbtn sk-vreset" data-vp="vreset" ${VP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round} of ${g.maxR}` : "Setup"} · ${esc(VP_SCN[g.scn])}</span>${VP_PH[g.phase] ? `<span class="sk-bphase">${VP_PH[g.phase]}</span>` : ""}${g.phase === "play" ? `<span class="sk-bturn s${g.side}">${esc(pcNar(g, g.side ? "AI Turn" : "Your Turn"))}</span>` : ""}<span class="sk-tsp"></span>${g.round ? vpPwr(0) + vpPwr(1) : ""}<button class="tbtn sk-vreset" data-vp="vreset" ${VP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
   el.innerHTML = `<input type="file" id="vpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${vpLeftHtml()}<div class="sk-board">${vpSvg()}${vpNotesHtml()}</div></div>${bot}${VP.menu ? vpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${vpSetupHtml()}</div></div>`) + rot;
   vpLeftFit();
   [".sk-lb1", ".sk-lb2", ".sk-panel"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i] && (i || VP.lsig === sig)) e.scrollTop = keep[i]; });
@@ -398,9 +400,9 @@ function vpFaceTo(u, x, y) {
 function vpTryTo(u, x, y) {
   const a = VP.ask, m = VP.mode;
   if (a.k === "dep") {
-    let A = VP.g.scn === 2 ? (y < 18 ? Math.PI / 2 : -Math.PI / 2) * (VP.g.att ? -1 : 1) : -Math.PI / 2, b = null;
+    let A = VP.g.scn === 2 ? (y < 18 ? Math.PI / 2 : -Math.PI / 2) * (VP.g.att === u.side ? 1 : -1) : u.side ? Math.PI / 2 : -Math.PI / 2, b = null;
     for (let r = 0; r <= 2.4 && !b; r += 0.2) for (let i = 0; i < (r ? 16 : 1); i++) { const p = x + Math.cos(i * Math.PI / 8) * r, q = y + Math.sin(i * Math.PI / 8) * r; if (!vpDepOK(u, p, q, A)) { b = {x: p, y: q, a: A}; break; } }
-    if (!b && VP.g.scn === 2 && VP.g.att) VP.g.units.filter(w => w.wag).forEach(w => { if (!b && Math.hypot(w.x - x, w.y - y) < 4) { const s = vpSpots(u, w).find(q => !vpDepOK(u, q.x, q.y, q.a)); if (s) b = {x: s.x, y: s.y, a: s.a}; } });
+    if (!b && VP.g.scn === 2 && VP.g.att !== u.side) VP.g.units.filter(w => w.wag).forEach(w => { if (!b && Math.hypot(w.x - x, w.y - y) < 4) { const s = vpSpots(u, w).find(q => !vpDepOK(u, q.x, q.y, q.a)); if (s) b = {x: s.x, y: s.y, a: s.a}; } });
     return b ? {...b, k: "dep"} : null;
   }
   const free = a.k === "ask", K = free ? null : vpCan(u), sp = vpSp(u), brk = m && m.k === "break", ign = brk ? vpEng(u).map(e => e.id) : null, W = free ? a.move : brk ? 0 : K.walk ? sp : 0, R = free ? a.move : brk ? sp * 2 : K.run ? sp * K.runR : W;
@@ -415,7 +417,7 @@ function vpTryTo(u, x, y) {
 }
 function vpDragPick(ev) {
   const p = vpPt(ev), u = p && vpHit(p);
-  if (!u || u.side || u.wag || !vpMayAct(u) || VP.mode) return null;
+  if (!u || u.side !== vpMe() || u.wag || !vpMayAct(u) || VP.mode) return null;
   const K = vpCan(u);
   return K.walk || K.run ? u : null;
 }
@@ -427,7 +429,7 @@ function vpDragMove(svg, ev) {
   if (!D.moved) { D.moved = true; VP.sel = u.id; document.querySelectorAll("#vp .sk-float").forEach(x => x.remove()); const K = vpCan(u), sp = vpSp(u); D.g = vpReach(u, K.walk ? sp : 0, K.run ? sp * K.runR : sp); }
   let G = document.getElementById("vpDrag");
   if (!G) { G = document.createElementNS("http://www.w3.org/2000/svg", "g"); G.id = "vpDrag"; svg.appendChild(G); }
-  const h = vpHit(p), t = h && h.side ? h : null;
+  const h = vpHit(p), t = h && h.side !== vpMe() ? h : null;
   D.t = t && vpOpts(u, t).length ? t.id : null;
   D.to = D.t ? null : vpTryTo(u, p.x, p.y);
   const s = D.to;
@@ -451,17 +453,17 @@ function vpBoardClick(ev) {
   if (a && a.k === "ask") {
     if (h && a.foes && a.foes.includes(h.id)) { vpAnswer(a.unit ? {eng: h.id} : h.id); return; }
     if (h && a.units && a.units.includes(h.id)) { vpAnswer(h.id); return; }
-    if (a.unit && a.move && !(h && h.side)) { VP.to = vpTryTo(vpU(a.unit), p.x, p.y); vpRender(); return; }
+    if (a.unit && a.move && !(h && h.side !== vpMe())) { VP.to = vpTryTo(vpU(a.unit), p.x, p.y); vpRender(); return; }
     if (h) { VP.sel = h.id; vpRender(); }
     return;
   }
   if (a && a.k === "dep") {
-    const L = vpDepNext(0);
+    const L = vpDepNext(vpMe());
     if (h && !h.wag && !VP.to) { VP.sel = h.id; vpRender(); return; }
     let u = vpSel();
     if (!L.includes(u)) { u = L[0]; VP.sel = u.id; }
     const t = vpTryTo(u, p.x, p.y);
-    if (t) VP.to = t; else toast(vpDepOK(u, p.x, p.y, -Math.PI / 2) || "There is no room there.");
+    if (t) VP.to = t; else toast(vpDepOK(u, p.x, p.y, u.side ? Math.PI / 2 : -Math.PI / 2) || "There is no room there.");
     vpRender(); return;
   }
   if (vpMy()) {
@@ -469,11 +471,11 @@ function vpBoardClick(ev) {
     if (u && vpMayAct(u)) {
       if (m && m.k === "pick") { if (h && m.T.includes(h.id)) { if (m.cast) { VP.mode = null; VP.tgt = h.id; VP.opt = null; vpRender(); } else vpAnswer({...m.cmd, t: h.id}); } return; }
       if (m && m.k === "grp") {
-        if (h && h.side === 0 && h !== u && vpGrpM(u, m.g).includes(h)) { const i = m.ids.indexOf(h.id); if (i >= 0) m.ids.splice(i, 1); else if (m.ids.length < 2) m.ids.push(h.id); vpRender(); }
-        else if (h && h.side && (VP_GK[m.g].as || m.g) === "assault" && (vpTouch(u, h) || vpGoTo(u, h, vpSp(u) * 2))) { VP.tgt = h.id; vpRender(); }
+        if (h && h.side === vpMe() && h !== u && vpGrpM(u, m.g).includes(h)) { const i = m.ids.indexOf(h.id); if (i >= 0) m.ids.splice(i, 1); else if (m.ids.length < 2) m.ids.push(h.id); vpRender(); }
+        else if (h && h.side !== vpMe() && (VP_GK[m.g].as || m.g) === "assault" && (vpTouch(u, h) || vpGoTo(u, h, vpSp(u) * 2))) { VP.tgt = h.id; vpRender(); }
         return;
       }
-      if (h && h.side && !(m && m.k === "break")) { VP.to = null; VP.opt = null; VP.ab = []; VP.add = 0; if (vpOpts(u, h).length) VP.tgt = h.id; else { VP.tgt = null; toast(`${vpNm(u)} cannot reach or see ${h.wag ? "that wagon" : vpNm(h)} from here.`); } vpRender(); return; }
+      if (h && h.side !== vpMe() && !(m && m.k === "break")) { VP.to = null; VP.opt = null; VP.ab = []; VP.add = 0; if (vpOpts(u, h).length) VP.tgt = h.id; else { VP.tgt = null; toast(`${vpNm(u)} cannot reach or see ${h.wag ? "that wagon" : vpNm(h)} from here.`); } vpRender(); return; }
       if (!h || h === u || VP.to) {
         const t = vpTryTo(u, p.x, p.y);
         if (t) { VP.to = t; VP.tgt = null; vpRender(); return; }
@@ -483,7 +485,7 @@ function vpBoardClick(ev) {
     }
   }
   if (h) { vpSelect(h.id); return; }
-  Object.assign(VP, {sel: g.act && !g.side ? g.act.id : null, mode: null, to: null, tgt: null});
+  Object.assign(VP, {sel: g.act && g.side === vpMe() ? g.act.id : null, mode: null, to: null, tgt: null});
   if (!g.act) vpZoomOff();
   vpRender();
 }
@@ -561,6 +563,7 @@ function vpSimHtml() {
 }
 function vpSimUI() { const e = document.getElementById("vpSimOut"); if (e) e.innerHTML = vpSimHtml(); }
 function vpLeave() {
+  pcPnpOn(null);
   vpSimStop();
   clearTimeout(VP.timer);
   VP.gen = null; VP.ask = null;
@@ -589,7 +592,7 @@ function vpStart() {
   const S = VP.setup, pl = vpGet(S.p), ol = vpGet(S.o);
   if (!pl || !ol) return;
   VP.saved = null; VP.way = null; VP.az = 0;
-  vpNew(pl, ol, {dif: S.dif, scn: vpScnPick(S.scn), ter: S.ter});
+  vpNew(pl, ol, {pnp: pcPnpNew(S), dif: S.dif, scn: vpScnPick(S.scn), ter: S.ter});
   vpGo();
 }
 function vpExport() {
@@ -627,7 +630,7 @@ function vpClick(ev) {
     close: vpLeave, start: () => { if (!VP.sim) vpStart(); }, resume: () => { if (!VP.sim) vpResume(); }, simrun: vpSimRun, simstop: vpSimStop,
     discard: () => { VP.saved = null; try { localStorage.removeItem(VP_LS); } catch (e) {} vpRender(); },
     menu: () => set(VP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), legx: set(null), msurr: set("surr"), card: () => { VP.cardU = t.dataset.u; set("card")(); },
-    surryes: () => { VP.menu = null; if (g && g.phase !== "over") { clearTimeout(VP.timer); VP.gen = null; VP.ask = null; g.over = {w: 1, v: vpScore(), txt: "You surrender."}; g.phase = "over"; vpLog("You surrender. The AI wins.", 1); vpSave(); } vpRender(); },
+    surryes: () => { VP.menu = null; if (g && g.phase !== "over") { clearTimeout(VP.timer); VP.gen = null; VP.ask = null; g.over = {w: 1 - vpMe(), v: vpScore(), txt: pcQuitT(g) || "You surrender."}; g.phase = "over"; vpLog(pcQuitT(g) || "You surrender. The AI wins.", 1 - vpMe()); vpSave(); } vpRender(); },
     fs: () => { VP.menu = null; pcFull(!document.fullscreenElement); setTimeout(vpRender, 300); },
     msave: () => { VP.menu = null; vpExport(); vpRender(); }, mload: () => { const f = document.getElementById("vpFile"); if (f) f.click(); },
     mrules: () => { VP.menu = null; vpRender(); openRules(); },
@@ -644,20 +647,20 @@ function vpActK(k, d) {
   if (k === "ans" && a.k === "ask" && a.opts[+d.i]) { vpAnswer(a.opts[+d.i].v); return; }
   if (k === "tox") { VP.to = null; vpRender(); return; }
   if (k === "rot" && VP.to) {
-    const w = a.k === "ask" ? vpU(a.unit) : a.k === "dep" ? vpDepNext(0).find(x => x === u) || vpDepNext(0)[0] : u, o = a.k === "turn" ? (VP.to.k === "break" ? {near: vpEng(u).map(e => e.id)} : vpNearK(w)) : {};
+    const w = a.k === "ask" ? vpU(a.unit) : a.k === "dep" ? vpDepNext(vpMe()).find(x => x === u) || vpDepNext(vpMe())[0] : u, o = a.k === "turn" ? (VP.to.k === "break" ? {near: vpEng(u).map(e => e.id)} : vpNearK(w)) : {};
     for (let i = 1; i < 8; i++) { const n = VP.to.a + d.d * i * Math.PI / 4; if (vpFits(w, VP.to.x, VP.to.y, n, o)) { VP.to.a = n; break; } }
     vpRender(); return;
   }
   if (a.k === "ask") { if (k === "free" && VP.to) vpAnswer({x: VP.to.x, y: VP.to.y, a: VP.to.a}); return; }
   if (a.k === "dep") {
     if (k === "depall") { VP.sel = null; vpAnswer({all: 1}); return; }
-    const L = vpDepNext(0), w = L.includes(u) ? u : L[0];
+    const L = vpDepNext(vpMe()), w = L.includes(u) ? u : L[0];
     if (k === "dep" && VP.to && w && !vpDepOK(w, VP.to.x, VP.to.y, VP.to.a)) { const c = {id: w.id, x: VP.to.x, y: VP.to.y, a: VP.to.a}; VP.sel = null; vpAnswer(c); }
     return;
   }
   if (!vpMy()) return;
   if (k === "next" && g.ta && !g.act) { VP.sel = null; vpZoomOff(); vpAnswer({k: "next"}); return; }
-  if (k === "finish" && !vpUndone(0).length) { VP.sel = null; vpZoomOff(); vpAnswer({k: "finish"}); return; }
+  if (k === "finish" && !vpUndone(vpMe()).length) { VP.sel = null; vpZoomOff(); vpAnswer({k: "finish"}); return; }
   if (!vpMayAct(u)) return;
   const go = c => vpAnswer({...c, id: u.id});
   if (k === "more") { VP.more = 1; vpRender(); return; }

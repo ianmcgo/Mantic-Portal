@@ -2550,7 +2550,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.202 · 01 Jan 2027 08:59 UTC</span><br>
+    <span class="ver-foot">v1.202 · 01 Jan 2027 09:04 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2661,7 +2661,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.202 · 01 Jan 2027 08:59 UTC";
+const APP_VERSION = "v1.202 · 01 Jan 2027 09:04 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -30492,7 +30492,8 @@ const vpFoes = u => VP.g.units.filter(v => v.side !== u.side && !v.dead && v.x !
 const vpFoesW = u => VP.g.units.filter(v => v.side !== u.side && !v.dead && v.x != null);
 const vpPals = u => VP.g.units.filter(v => v !== u && v.side === u.side && !v.dead && v.x != null && !v.wag);
 const vpA = (u, n) => u.A.includes(n);
-const vpAI = s => s === 1 || !!VP.auto;
+const vpAI = s => s === 1 && !pcP(VP.g) || !!VP.auto;
+const vpMe = () => pcMe(VP.g);
 const vpNm = u => u.lb;
 const vpWho = (s, a, b) => s ? `the AI ${b || a + "s"}` : `you ${a}`;
 const vpCap = s => s[0].toUpperCase() + s.slice(1);
@@ -30878,14 +30879,14 @@ function vpBehind(a, t) {
 
 function vpNew(pl, ol, o) {
   const scn = +o.scn || 1, seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0];
-  const g = VP.g = {v: 1, rs: seed >>> 0, scn, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: vpMake(pl, 0).concat(vpMake(ol, 1)), T: vpTerrain(o.ter || "v", scn, seed), obj: [], phase: "roll", round: 0, side: 0, first: 0, log: [], vp: [0, 0], pw: [0, 0], start: [0, 0], act: null, ta: 0, fin: null, stop: [0, 0], over: null, dif: o.dif || "n", err: [0, (SK_DIF[o.dif] || SK_DIF.n)[1]], ai: [1, (SK_DIF[o.dif] || SK_DIF.n)[3]], eSeed: seed, n: 0, maxR: 5, zone: [[32, 36], [0, 4]], brk: [0, 0], lost: [0, 0], eff: [{}, {}], att: null, extra: 0};
+  const g = VP.g = {v: 1, rs: seed >>> 0, scn, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: vpMake(pl, 0).concat(vpMake(ol, 1)), T: vpTerrain(o.ter || "v", scn, seed), obj: [], phase: "roll", round: 0, side: 0, first: 0, log: [], vp: [0, 0], pw: [0, 0], start: [0, 0], act: null, ta: 0, fin: null, stop: [0, 0], over: null, pnp: o.pnp || null, dif: o.dif || "n", err: [0, (SK_DIF[o.dif] || SK_DIF.n)[1]], ai: [1, (SK_DIF[o.dif] || SK_DIF.n)[3]], eSeed: seed, n: 0, maxR: 5, zone: [[32, 36], [0, 4]], brk: [0, 0], lost: [0, 0], eff: [{}, {}], att: null, extra: 0};
   if (scn === 1) g.obj = [{x: 18, y: 18, v: 3, n: "The centre"}, {x: 6, y: 14, v: 2, n: "The left marker"}, {x: 30, y: 22, v: 2, n: "The right marker"}];
   Object.assign(VP, {view: null, meas: null, sel: null, mode: null, to: null, tgt: null, rq: [], notes: [], fx: null, ask: null, gen: null, add: 0, tog: [], ab: []});
   vpDirty();
   return g;
 }
-function vpLog(t, side) { const g = VP.g; if (VP.fast) return; g.log.push({r: g.round, s: side == null ? -1 : side, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
-function vpNote(t, side, i) { if (VP.fast) return; VP.notes.push({t, s: side, i: i || "", at: Date.now()}); }
+function vpLog(t, side) { const g = VP.g; if (VP.fast) return; g.log.push({r: g.round, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function vpNote(t, side, i) { if (VP.fast) return; VP.notes.push({t: pcNar(VP.g, t), s: side, i: i || "", at: Date.now()}); }
 function vpSave() { if (VP.nosave || !VP.g) return; try { localStorage.setItem(VP_LS, JSON.stringify(VP.g)); } catch (e) {} }
 function vpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(VP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 const vpD8 = (v, side, ok) => ({kind: "d8", face: R3.geo.d8vals ? R3.geo.d8vals.indexOf(v) : v - 1, v, hit: !!ok, dim: ok === false, col: SK_DCOL[side]});
@@ -30899,6 +30900,7 @@ function vpOne(lab, need, side, pr) { const v = vpRoll(8), ok = v !== 1 && (v ==
 function* vpDice(title, sub) { yield {k: "dice", title, sub}; }
 
 function vpRun(v) {
+  pcClockStop(VP.g);
   for (;;) {
     if (!VP.gen) return;
     if (VP.budget && Date.now() > VP.budget) { VP.pend = {v}; return; }
@@ -30908,7 +30910,7 @@ function vpRun(v) {
     const y = r.value;
     if (y.k === "ask") {
       if (vpAI(y.side)) { v = typeof y.ai === "function" ? y.ai() : y.ai; continue; }
-      VP.ask = y; VP.to = null; VP.tgt = null; if (y.unit) VP.sel = y.unit; vpRender(); return;
+      VP.ask = y; VP.to = null; VP.tgt = null; if (y.unit) VP.sel = y.unit; vpSeat(y.side, y); vpRender(); return;
     }
     if (y.k === "turn") {
       if (vpAI(VP.g.side)) {
@@ -30916,9 +30918,10 @@ function vpRun(v) {
         clearTimeout(VP.timer); vpRender();
         VP.timer = setTimeout(() => { if (VP.gen) vpRun(vpAIPick()); }, 30); return;
       }
-      Object.assign(VP, {ask: y, more: 0, mode: null, to: null, tgt: null, opt: null, add: 0, ab: [], way: VP.g.act && !VP.g.side ? null : VP.way}); if (VP.g.act) VP.sel = VP.g.act.id; else if (VP.sel && !vpMayAct(vpU(VP.sel))) { VP.sel = null; vpZoomOff(); } vpSave(); vpRender(); return;
+      vpSeat(VP.g.side, y);
+      Object.assign(VP, {ask: y, more: 0, mode: null, to: null, tgt: null, opt: null, add: 0, ab: [], way: VP.g.act && VP.g.side === vpMe() ? null : VP.way}); if (VP.g.act) VP.sel = VP.g.act.id; else if (VP.sel && !vpMayAct(vpU(VP.sel))) { VP.sel = null; vpZoomOff(); } vpSave(); vpRender(); return;
     }
-    if (y.k === "dep") { VP.ask = y; VP.to = null; const q = vpDepNext(0); if (!q.includes(vpU(VP.sel))) VP.sel = q[0] ? q[0].id : null; vpSave(); vpRender(); return; }
+    if (y.k === "dep") { vpSeat(y.side, y); VP.ask = y; VP.to = null; const q = vpDepNext(vpMe()); if (!q.includes(vpU(VP.sel))) VP.sel = q[0] ? q[0].id : null; vpSave(); vpRender(); return; }
     if (y.k === "wait") {
       if (VP.fast) continue;
       vpRender(); clearTimeout(VP.timer); VP.timer = setTimeout(() => vpRun(), y.ms); return;
@@ -30935,6 +30938,19 @@ function vpRun(v) {
       return;
     }
   }
+}
+function vpSeat(s, y) {
+  const g = VP.g, turn = y.k === "turn";
+  pcSeat(g, s, {why: turn ? "Your Turn." : y.k === "dep" ? "Deploy your side." : "You have a choice to make.", key: turn ? `${g.round}|${g.tn || 0}` : null, ask: y.k === "dep" ? "dep" : null, act: g.act, up: n => vpTimeUp(y, n)});
+}
+function vpTimeUp(y, n) {
+  const g = VP.g;
+  if (VP.ask !== y) return;
+  VP.sel = null; vpZoomOff();
+  if (y.k === "dep") { vpAnswer({all: 1}); return; }
+  if (y.k !== "turn") { vpAnswer(typeof y.ai === "function" ? y.ai() : y.ai); return; }
+  const u = g.act ? vpU(g.act.id) : vpUndone(g.side)[0];
+  vpAnswer(n > 3 ? vpAIPick() : !g.act && g.ta ? {k: "next"} : !u ? {k: "finish"} : {k: "end", id: u.id});
 }
 function vpAnswer(v) { if (!VP.ask) return; Object.assign(VP, {ask: null, mode: null, to: null, tgt: null, ab: [], add: 0}); vpRun(v); }
 function vpPump(ms) { VP.budget = Date.now() + ms; const p = VP.pend; VP.pend = null; vpRun(p ? p.v : undefined); VP.budget = 0; return !!VP.gen; }
@@ -32512,15 +32528,15 @@ const vpPts2 = P => P.map(p => `${vpF(p[0])},${vpF(p[1])}`).join(" ");
 const vpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-vp="${k}"${d || ""}>${t}</button>`;
 const VP_UPDATES = [["v1.181", "Vanguard Play AI: Warbands from the builder or ready-made ones, Supply Grab and Destroy the Baggage Train, Easy, Normal and Hard, and a win-rate simulator."]];
 const vpSel = () => VP.sel ? vpU(VP.sel) : null;
-const vpMy = () => !!(VP.g && VP.ask && VP.ask.k === "turn" && VP.g.side === 0 && !VP.auto);
+const vpMy = () => !!(VP.g && VP.ask && VP.ask.k === "turn" && VP.g.side === vpMe() && !VP.auto);
 const vpShort = () => innerHeight < 520;
 const vpTokR = u => Math.max(u.w, u.l) / 2 * (u.w === u.l ? 1.32 : 0.92);
 function vpMayAct(u) {
   const g = VP.g;
-  if (!vpMy() || !u || u.side || u.wag || !vpOn(u)) return false;
+  if (!vpMy() || !u || u.side !== vpMe() || u.wag || !vpOn(u)) return false;
   if (g.act) return g.act.id === u.id;
-  if (!u.done) return !g.ta || g.pw[0] > 0;
-  return !g.ta && vpHeroes(0).includes(u);
+  if (!u.done) return !g.ta || g.pw[vpMe()] > 0;
+  return !g.ta && vpHeroes(vpMe()).includes(u);
 }
 
 function vpPaint() {
@@ -32573,7 +32589,7 @@ function vpUcls(u) {
   if (g.phase !== "play" || u.wag) return "";
   if (g.act && g.act.id === u.id) return "act";
   if (u.done) return "done";
-  return !u.side && vpMy() && !g.act && vpMayAct(u) ? "todo" : "";
+  return u.side === vpMe() && vpMy() && !g.act && vpMayAct(u) ? "todo" : "";
 }
 function vpBadges(u) { const b = []; if (u.kd) b.push(["⬇", "k"]); if (u.fat) b.push(["F", "f"]); if (u.br) b.push(["🛡", "b"]); if (u.bounty) b.push(["$", "f"]); return b; }
 function vpTokSvg(u, cls) {
@@ -32671,24 +32687,24 @@ function vpOddsTxt(q, t, S, e) {
 
 function vpFloatSpec() {
   const g = VP.g, a = VP.ask, u = vpSel();
-  if (g.phase === "over") { const v = g.vpF || vpScore(), o = g.over; return {dock: 1, h: `<h4>${o.txt ? esc(o.txt) : o.w < 0 ? "A draw" : o.w ? "The AI wins" : "You win!"} ${v[0]} – ${v[1]}</h4><p>Points of models lost: you ${g.lost[0]}, AI ${g.lost[1]}.</p>${vpBtn("newgame", "New game", "", "primary")}${vpBtn("close", "Back to the builder")}`}; }
+  if (g.phase === "over") { const v = g.vpF || vpScore(), o = g.over; return {dock: 1, h: `<h4>${o.txt ? esc(o.txt) : o.w < 0 ? "A draw" : pcWinT(g, o.w)} ${v[0]} – ${v[1]}</h4><p>Points of models lost: ${esc(pcNar(g, `you ${g.lost[0]}, AI ${g.lost[1]}`))}.</p>${vpBtn("newgame", "New game", "", "primary")}${vpBtn("close", "Back to the builder")}`}; }
   if (!a) return null;
   if (a.k === "ask") {
     if (a.unit && VP.to) return {dock: 1, h: `<h4>${esc(vpNm(vpU(a.unit)))}: ${vpF(Math.hypot(VP.to.x - vpU(a.unit).x, VP.to.y - vpU(a.unit).y))}"</h4>${vpBtn("rot", "⟲", ` data-d="-1" title="Turn left"`)}${vpBtn("rot", "⟳", ` data-d="1" title="Turn right"`)}${vpBtn("free", "✔ Move here", "", "primary")}${vpBtn("tox", "✕")}`};
-    return {dock: 1, h: `<h4>${esc(a.q)}</h4>${a.opts.map((o, i) => vpBtn("ans", esc(o.t), ` data-i="${i}"`, o.cls || "")).join("")}`};
+    return {dock: 1, h: `<h4>${esc(pcPr(g, a.q))}</h4>${a.opts.map((o, i) => vpBtn("ans", esc(pcPr(g, o.t)), ` data-i="${i}"`, o.cls || "")).join("")}`};
   }
   if (a.k === "dep") {
-    const L = vpDepNext(0), v = L.includes(u) ? u : L[0], n = L.length;
+    const L = vpDepNext(vpMe()), v = L.includes(u) ? u : L[0], n = L.length;
     if (!v) return null;
     if (VP.to) { const why = vpDepOK(v, VP.to.x, VP.to.y, VP.to.a); return {dock: 1, h: `<h4>${esc(vpNm(v))}</h4>${why ? `<p>${esc(why)}</p>` : ""}${vpBtn("rot", "⟲", ` data-d="-1" title="Turn left"`)}${vpBtn("rot", "⟳", ` data-d="1" title="Turn right"`)}${vpBtn("dep", "✔ Place here", why ? " disabled" : "", "primary")}${vpBtn("tox", "✕")}`}; }
-    return {dock: 1, h: `<h4>Place ${esc(vpNm(v))} <small>${n} left</small></h4><p>${g.scn === 2 ? (g.att ? "Tap a spot on the road. Every wagon needs a model touching it." : "Tap a spot in one of the two blue strips, at least 2 models in each.") : v.scout && g.dstep === 2 ? "Scout: tap your own strip, or anywhere more than 12\" from the enemy strip and enemies, 4\" from objectives." : "Tap a spot in the blue strip. Pick another model in the list on the left."}</p>${vpBtn("depall", "Place all for me")}`};
+    return {dock: 1, h: `<h4>Place ${esc(vpNm(v))} <small>${n} left</small></h4><p>${g.scn === 2 ? (g.att !== vpMe() ? "Tap a spot on the road. Every wagon needs a model touching it." : "Tap a spot in one of the two attack strips, at least 2 models in each.") : v.scout && g.dstep === 2 ? "Scout: tap your own strip, or anywhere more than 12\" from the enemy strip and enemies, 4\" from objectives." : "Tap a spot in your strip. Pick another model in the list on the left."}</p>${vpBtn("depall", "Place all for me")}`};
   }
   if (!vpMy()) return null;
-  if (!u || u.side || u.wag || !vpOn(u) || (!vpMayAct(u) && !g.act)) {
-    const n = vpUndone(0).length, ex = g.ta && g.pw[0] > 0 && n;
-    if (g.ta) return {dock: 1, h: `<h4>Your Turn is over${ex ? ", or push on" : ""}</h4>${ex ? `<p>Tap another model to activate it too, for 1 Power (you have ${g.pw[0]}).</p>` : ""}${vpBtn("next", "End Turn ▸", "", "primary")}`};
-    if (!n) return {dock: 1, h: `<h4>All your models have acted</h4><p>Tap one that is not Fatigued for a Heroic Effort (1 Power, you have ${g.pw[0]}), or finish the Round.</p>${vpBtn("finish", "Finish the Round ▸", "", "primary")}`};
-    return {dock: 1, h: `<h4>Your Turn: pick a model</h4><p>Tap one of your models with a gold ring. ${n} left to act, ${g.pw[0]} Power.</p>`};
+  if (!u || u.side !== vpMe() || u.wag || !vpOn(u) || (!vpMayAct(u) && !g.act)) {
+    const n = vpUndone(vpMe()).length, ex = g.ta && g.pw[vpMe()] > 0 && n;
+    if (g.ta) return {dock: 1, h: `<h4>Your Turn is over${ex ? ", or push on" : ""}</h4>${ex ? `<p>Tap another model to activate it too, for 1 Power (you have ${g.pw[vpMe()]}).</p>` : ""}${vpBtn("next", "End Turn ▸", "", "primary")}`};
+    if (!n) return {dock: 1, h: `<h4>All your models have acted</h4><p>Tap one that is not Fatigued for a Heroic Effort (1 Power, you have ${g.pw[vpMe()]}), or finish the Round.</p>${vpBtn("finish", "Finish the Round ▸", "", "primary")}`};
+    return {dock: 1, h: `<h4>Your Turn: pick a model</h4><p>Tap one of your models with a gold ring. ${n} left to act, ${g.pw[vpMe()]} Power.</p>`};
   }
   const K = vpCan(u), A = K.A, at = {x: u.x, y: u.y, r: vpTokR(u) + 0.3}, m = VP.mode;
   if (VP.to) {
@@ -32697,7 +32713,7 @@ function vpFloatSpec() {
   }
   if (m && m.k === "break") return {dock: 1, h: `<h4>Break Away</h4><p>${(E => E.length ? `${E.length} enem${E.length > 1 ? "ies get" : "y gets"} a free attack first.` : "Nobody gets a free attack.")(vpEng(u).filter(e => !vpRear(u, e)))} Tap where to run.</p>${vpBtn("mx", "✕ Cancel")}`};
   if (m && m.k === "pick") return {dock: 1, h: `<h4>${esc(m.t)}</h4><p>Tap a ringed model.</p>${vpBtn("mx", "✕ Cancel")}`};
-  if (m && m.k === "num") return {dock: 1, h: `<h4>${esc(m.n)}: how much Power?</h4>${[1, 2, 3, 4, 5].filter(k => k * m.c <= g.pw[0]).map(k => vpBtn("abn", String(k * m.c), ` data-n="${k}"`)).join("")}${vpBtn("mx", "✕ Cancel")}`};
+  if (m && m.k === "num") return {dock: 1, h: `<h4>${esc(m.n)}: how much Power?</h4>${[1, 2, 3, 4, 5].filter(k => k * m.c <= g.pw[vpMe()]).map(k => vpBtn("abn", String(k * m.c), ` data-n="${k}"`)).join("")}${vpBtn("mx", "✕ Cancel")}`};
   if (m && m.k === "grp") {
     const G = VP_GK[m.g], kind = G.as || m.g, t = VP.tgt && vpU(VP.tgt), n = m.ids.length;
     const R = kind === "assault" && t && n ? vpGrpT(u, [u.id].concat(m.ids), t) : null, miss = R && R.filter(r => !r.t).map(r => vpNm(vpU(r.id)));
@@ -32709,7 +32725,7 @@ function vpFloatSpec() {
       const q = VP.opt != null ? L[VP.opt] : L.length === 1 ? L[0] : null, nm = t.wag ? "wagon" : esc(vpNm(t)), pos = {x: t.x, y: t.y, r: (t.wag ? 1.9 : vpTokR(t)) + 0.5};
       if (!q) return {...pos, col: 1, h: `<h4>${esc(vpNm(u))} and ${nm}</h4>${L.map((x, i) => vpBtn("opt", `${esc(x.lab)}${x.odd ? ` <small>${x.odd}</small>` : ""}`, ` data-i="${i}"`)).join("")}${vpBtn("tx", "✕ Cancel")}`};
       const ab = VP.ab.filter(n => q.togs.includes(n)); if (q.need && !ab.includes(q.need)) ab.push(q.need); VP.ab = ab;
-      const tc = ab.reduce((s, n) => s + vpTC(u, n), 0), base = (q.cmd.k === "cast" && q.cmd.b ? vpBCost(vpSpell(u, q.cmd.s)) : 0) + (q.cmd.k === "shoot" ? vpGun(u, q.cmd.w).cost || 0 : 0) + (!g.act && (u.done || g.ta) ? 1 : 0), left = g.pw[0] - base - tc - VP.add, S = q.spec ? q.spec(ab, VP.add) : null, e = S ? vpEv(S, t, {mel: q.mel, nowd: q.nowd ? 1 : 0}) : null;
+      const tc = ab.reduce((s, n) => s + vpTC(u, n), 0), base = (q.cmd.k === "cast" && q.cmd.b ? vpBCost(vpSpell(u, q.cmd.s)) : 0) + (q.cmd.k === "shoot" ? vpGun(u, q.cmd.w).cost || 0 : 0) + (!g.act && (u.done || g.ta) ? 1 : 0), left = g.pw[vpMe()] - base - tc - VP.add, S = q.spec ? q.spec(ab, VP.add) : null, e = S ? vpEv(S, t, {mel: q.mel, nowd: q.nowd ? 1 : 0}) : null;
       const rt = q.mel && !t.wag ? vpRetOK({...t, x: t.x}, u) || (!vpTouch(t, u) && !t.kd && !(t.fat && t.done)) : 0;
       
       return {...pos, wide: 1, h: `<h4>${esc(q.lab.replace(/^\S+ /, x => /[a-z]/i.test(x) ? x : ""))}: ${nm}${S ? `<small class="vp-bo"> ${S.n} on ${S.need}+${q.nowd ? `, ${vpPct(e.any)}` : t.wag ? `, ${e.w.toFixed(1)} wounds` : `, ${vpPct(e.k + e.d)} to drop it`}</small>` : ""}</h4><p>${vpOddsTxt(q, t, S, e)}${q.txt ? ` ${esc(q.txt)}` : ""}${rt ? ` ${nm} may Retaliate if it is still standing.` : ""}</p>${q.spec ? vpBtn("add", `+1 die (1 Power)`, ` aria-pressed="${!!VP.add}"${VP.add || (left > 0 && !ab.includes("Frenzy")) ? "" : " disabled"}`, VP.add ? "on" : "") : ""}${q.togs.map(n => vpBtn("tog", `${esc(n)} (${vpTC(u, n)})`, ` data-n="${esc(n)}" title="${esc(vpAbTxt(n))}" aria-pressed="${ab.includes(n)}"${ab.includes(n) || left >= vpTC(u, n) ? "" : " disabled"}`, ab.includes(n) ? "on" : "")).join("")}${vpBtn("fire", `✔ Go`, left < 0 ? " disabled" : "", "primary")}${vpBtn("tx", "✕")}`};
@@ -32722,7 +32738,7 @@ function vpFloatSpec() {
   if (K.cast) u.S.forEach(q0 => {
     const s = vpSpell(u, q0.n); if (!vpSpOK(s.n) || (A.sp || []).includes(s.n)) return;
     const ok = l => l ? K.lo : K.sh || (K.fo && !A.u.includes("cast"));
-    if (s.self) [0, 1].forEach(b => { if (b && !(s.n === "Shockwave" && g.pw[0] > 0)) return; if (ok(vpSpLong(s, 0))) B.push(vpBtn("self", `✨ ${esc(s.n)}${b ? " boosted (1)" : ""}`, ` data-s="${esc(s.n)}" data-b="${b}" title="${esc(q0.t || "")}"`)); });
+    if (s.self) [0, 1].forEach(b => { if (b && !(s.n === "Shockwave" && g.pw[vpMe()] > 0)) return; if (ok(vpSpLong(s, 0))) B.push(vpBtn("self", `✨ ${esc(s.n)}${b ? " boosted (1)" : ""}`, ` data-s="${esc(s.n)}" data-b="${b}" title="${esc(q0.t || "")}"`)); });
     else if (s.heal || s.pal) { const T = [...new Set([].concat(ok(0) ? vpSpT(u, s, 0) : [], s.b && ok(1) ? vpSpT(u, s, 1) : []))]; if (T.length) B.push(vpBtn("pal", `✨ ${esc(s.n)}`, ` data-s="${esc(s.n)}" title="${esc(q0.t || "")}"`)); }
   });
   vpAbs1(u).forEach(x => B.push(vpBtn("ab", `✦ ${esc(x.n)}${x.c ? ` (${x.d.num ? "1+" : x.c})` : ""}`, ` data-n="${esc(x.n)}" title="${esc(x.d.t)}"`, "vp-ab")));
@@ -32771,7 +32787,7 @@ function vpFloat() {
 
 const vpWpTxt = w => `Range ${w.r}", ${w.d}D8${w.ra ? ` at ${w.ra}+` : ""}${w.p ? `, Piercing (${w.p})` : ""}${w.breath ? ", Breath" : ""}${w.area ? ", Area Effect" : ""}${w.reload ? ", Reload" : ""}${w.pound ? ", Pound" : ""}`;
 function vpCardHtml(u) {
-  if (u.wag) return `<div class="sk-lsu"><div><b class="s${u.side}">${esc(u.lb)}</b><small>${u.side ? "The AI's" : "Yours"}</small></div></div><div class="sk-conds"><span class="sk-cond">Armour 4+</span><span class="sk-cond">Wounds ${Math.max(0, u.wn - u.wd)}/${u.wn}</span></div><p class="kp-sp">Each wound on it is worth 1 VP to the Attacker, and 2 more when it burns.</p>`;
+  if (u.wag) return `<div class="sk-lsu"><div><b class="s${u.side}">${esc(u.lb)}</b><small>${esc(pcP(VP.g) ? pcPN(VP.g, u.side) : u.side ? "The AI's" : "Yours")}</small></div></div><div class="sk-conds"><span class="sk-cond">Armour 4+</span><span class="sk-cond">Wounds ${Math.max(0, u.wn - u.wd)}/${u.wn}</span></div><p class="kp-sp">Each wound on it is worth 1 VP to the Attacker, and 2 more when it burns.</p>`;
   const c = [], S = (n, i, v) => `<div>${n}<b>${v}</b></div>`, X = VG_BY[u.uid] || {k: [], sp: []};
   if (u.x == null) c.push(["Not placed yet"]);
   if (u.kd) c.push(["Knocked-down", 1]); if (u.fat) c.push(["Fatigued", 1]); if (u.br) c.push(["Braced"]); if (u.done && VP.g.phase === "play") c.push(["Activated"]);
@@ -32779,14 +32795,14 @@ function vpCardHtml(u) {
   Object.entries({dodge: "Dodge", parry: "Parry", fly: "Fly", stealth: "Stealthy", soul: "+1 Melee die", tink: "+1 to hit", curse: "Cursed", pin: "Cannot move"}).forEach(([k, n]) => { if (u.eff[k]) c.push([n, k === "curse" || k === "pin"]); });
   if (u.eff.sp) c.push([`+${u.eff.sp} Speed`]); if (u.eff.ar || u.eff.armx) c.push(["Better Armour"]); if (u.bounty) c.push(["Bounty", 1]);
   const nm = n => vpAbOK(n) ? esc(n) : `<s title="Not used in Play AI">${esc(n)}</s>`;
-  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${u.side ? "AI" : "Yours"} · ${esc(u.lb)} · ${esc(u.c.join(", "))} · ${u.pts} pts</small></div></div>
+  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${esc(pcOwnT(VP.g, u.side))} · ${esc(u.lb)} · ${esc(u.c.join(", "))} · ${u.pts} pts</small></div></div>
     <div class="sk-stats vp-stats">${S("Sp", 0, vpSp(u))}${S("Me", 0, u.me + "+")}${S("Ra", 0, u.ra ? u.ra + "+" : "-")}${S("Ar", 0, u.ar + "+")}${S("Ne", 0, u.ne + "+")}${S("Wn", 0, `${Math.max(0, u.wn - u.wd)}/${u.wn}`)}${S("H", 0, u.h)}</div>
     <div class="sk-conds"><span class="sk-cond">Melee ${u.md}D8</span>${u.cs ? `<span class="sk-cond">Crushing Strength ${u.cs}</span>` : ""}${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
     ${u.W.map(w => `<p class="kp-sp"><b>${esc(w.n)}:</b> ${vpWpTxt(w)}</p>`).join("")}${u.S.length ? `<p class="kp-sp"><b>Spells:</b> ${u.S.map(s => vpSpOK(s.n) ? esc(s.n) : `<s title="Not used: its text is not in the free documents">${esc(s.n)}</s>`).join(", ")}</p>` : ""}${u.k.length ? `<p class="kp-sp"><b>Special rules:</b> ${u.k.map(esc).join(", ")}</p>` : ""}${u.A.length ? `<p class="kp-sp"><b>Abilities:</b> ${u.A.map(nm).join(", ")}</p>` : ""}${X.id ? `<p>${vpBtn("card", "🂠 Full card", ` data-u="${u.id}"`, "small")}</p>` : ""}`;
 }
 function vpRosterHtml() {
   const g = VP.g;
-  return [0, 1].map(s => { const L = g.units.filter(u => u.side === s && !u.wag), on = L.filter(u => !u.dead); return `<div class="sk-lh">${s ? "AI Warband" : "Your Warband"} <small>${on.length} of ${L.length} left${g.brk[s] ? ", broken" : ""}</small></div><div class="sk-lact">${on.concat(L.filter(u => u.dead)).map(u => `<button class="sk-lu${VP.sel === u.id ? " on" : ""}${u.done || u.dead ? " fp-dn" : ""}${u.dead ? " vp-dd" : ""}" data-vp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${u.dead ? "removed" : u.x == null ? "not placed yet" : `Wounds ${u.wn - u.wd}/${u.wn}${u.kd ? " · Knocked-down" : ""}${u.fat ? " · Fatigued" : ""}${u.done && g.phase === "play" ? " · done" : ""}`}</small></span></button>`).join("")}</div>`; }).join("");
+  return [0, 1].map(s => { const L = g.units.filter(u => u.side === s && !u.wag), on = L.filter(u => !u.dead); return `<div class="sk-lh">${esc(pcNar(g, s ? "AI Warband" : "Your Warband"))} <small>${on.length} of ${L.length} left${g.brk[s] ? ", broken" : ""}</small></div><div class="sk-lact">${on.concat(L.filter(u => u.dead)).map(u => `<button class="sk-lu${VP.sel === u.id ? " on" : ""}${u.done || u.dead ? " fp-dn" : ""}${u.dead ? " vp-dd" : ""}" data-vp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${u.dead ? "removed" : u.x == null ? "not placed yet" : `Wounds ${u.wn - u.wd}/${u.wn}${u.kd ? " · Knocked-down" : ""}${u.fat ? " · Fatigued" : ""}${u.done && g.phase === "play" ? " · done" : ""}`}</small></span></button>`).join("")}</div>`; }).join("");
 }
 function vpLeftHtml() {
   const g = VP.g, u = VP.tgt && vpU(VP.tgt) || vpSel();
@@ -32794,53 +32810,55 @@ function vpLeftHtml() {
 }
 function vpLegend() {
   const sw = (c, t, x) => `<li><span class="fp-sw vp-sw" style="background:${c}">${x || ""}</span><span>${t}</span></li>`;
-  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${vpBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="vp-leg">${sw("#24476f", "The square is the model's true base, the arrow is its front. Red is the AI.", "▸")}${sw("#7a1b12", "Knocked-down. It must Stand Up first.", "⬇")}${sw("#a8741c", "Fatigued. Only one short action next time.", "F")}${sw("#2a5f3a", "Braced. Armour 1 better from the front.", "🛡")}${sw("#d9b13c", "A gold ring: this model can act now.")}</ul><h5>Moving</h5><ul class="vp-leg">${sw("#57c072", "Green: Walk, a short action.")}${sw("#e0a93c", "Amber: Run, a long action. Tap an enemy in reach to Charge.")}</ul><h5>Terrain</h5><ul class="vp-leg">${sw("#3d6a2a", "Woods and ruins: Difficult Terrain, every inch counts as 2.")}${sw("#8b8372", "Walls and hedges: obstacles, 2 more inches to cross. You can fight across them.")}${sw("#a9573a", "Houses, towers, rocks and ponds: Impassable. Nobody climbs in Play AI.")}${sw("#9fb25a", "Hills: Height 2. High ground helps shooting at lower targets.")}</ul>${VP.g.scn === 1 ? `<h5>Objectives</h5><ul class="vp-leg">${sw("#4a3a12", "Touch it with a standing model that is not Engaged, and no standing enemy touching. The ring shows who holds it.", "3")}</ul>` : ""}</div></div></div>`;
+  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${vpBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="vp-leg">${sw("#24476f", pcLeg(VP.g, "The square is the model's true base, the arrow is its front. Red is the AI."), "▸")}${sw("#7a1b12", "Knocked-down. It must Stand Up first.", "⬇")}${sw("#a8741c", "Fatigued. Only one short action next time.", "F")}${sw("#2a5f3a", "Braced. Armour 1 better from the front.", "🛡")}${sw("#d9b13c", "A gold ring: this model can act now.")}</ul><h5>Moving</h5><ul class="vp-leg">${sw("#57c072", "Green: Walk, a short action.")}${sw("#e0a93c", "Amber: Run, a long action. Tap an enemy in reach to Charge.")}</ul><h5>Terrain</h5><ul class="vp-leg">${sw("#3d6a2a", "Woods and ruins: Difficult Terrain, every inch counts as 2.")}${sw("#8b8372", "Walls and hedges: obstacles, 2 more inches to cross. You can fight across them.")}${sw("#a9573a", "Houses, towers, rocks and ponds: Impassable. Nobody climbs in Play AI.")}${sw("#9fb25a", "Hills: Height 2. High ground helps shooting at lower targets.")}</ul>${VP.g.scn === 1 ? `<h5>Objectives</h5><ul class="vp-leg">${sw("#4a3a12", "Touch it with a standing model that is not Engaged, and no standing enemy touching. The ring shows who holds it.", "3")}</ul>` : ""}</div></div></div>`;
 }
 function vpMenuHtml() {
   const g = VP.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-vp="${k}">${t}</button>`;
-  if (VP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? The AI wins.</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
+  if (VP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? ${esc(pcPr(g, "The AI wins."))}</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
   if (VP.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd"><ul>${VP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
   if (VP.menu === "legend") return vpLegend();
   if (VP.menu === "card") { const u = vpU(VP.cardU); return `<div class="sk-legmod"><div class="sk-legbox vp-cardbox" role="dialog" aria-label="Unit card"><div class="sk-leghd"><h4>${esc(u.n)}</h4>${vpBtn("legx", "✕")}</div><div class="sk-legbody">${vgCardHtml(VG_BY[u.uid])}</div></div></div>`; }
-  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="vpDice" ${VP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Vanguard rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.round ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
+  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}${pcSkipRow(VP.g)}<label class="sk-mck"><input type="checkbox" id="vpDice" ${VP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Vanguard rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.round ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
 const VP_PH = {roll: "Setting up", deploy: "Deployment", next: "", start: "Rolling for Power", play: "", end: "End Phase", over: "Game over"};
 const vpPre = () => VG_FACS.filter(f => f.id !== "mercs" && vgUnitsOf(f.id).length);
 const vpLists = () => vgLists.filter(l => l.units && l.units.length && l.faction !== "mercs" && VG_FACS.some(f => f.id === l.faction));
 const vpGet = id => String(id || "").startsWith("pre-") && vpPre().some(f => "pre-" + f.id === id) ? vpAuto(id.slice(4)) : vpLists().find(l => l.id === id) || null;
 function vpSetupHtml() {
-  const S = VP.setup, sv = VP.saved, mine = vpLists(), pre = vpPre();
+  const S = VP.setup, P = pcSetG(S), sv = VP.saved, mine = vpLists(), pre = vpPre();
   if (!vpGet(S.p)) { const c = store(true, VG_CUR); S.p = vpGet(c) ? c : mine.length ? mine[0].id : "pre-basilea"; }
   if (!vpGet(S.o)) S.o = "pre-" + (vpGet(S.p).faction === "abyss" ? "basilea" : "abyss");
   const opt = id => (mine.length ? `<optgroup label="Your Warbands">${mine.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(vgFac(l.faction).n)} · ${vgPts(l)} pts</option>`).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${pre.map(f => `<option value="pre-${f.id}" ${"pre-" + f.id === id ? "selected" : ""}>${esc(f.n)} (ready-made)</option>`).join("")}</optgroup>`;
   const pl = vpGet(S.p), ol = vpGet(S.o), pics = l => l.units.map(m => VG_BY[m.u].img), cnt = l => { const C = {}; l.units.forEach(m => { const n = VG_BY[m.u].n; C[n] = (C[n] || 0) + 1; }); return `${esc(vgFac(l.faction).n)} · ${vgPts(l)} pts · ${Object.entries(C).map(([n, k]) => (k > 1 ? k + " " : "") + esc(n)).join(", ")}`; };
   const un = [...new Set(vpUnused(pl).concat(vpUnused(ol)))], bad = [pl, ol].filter(l => vgIssues(l).length), scn = S.scn === "r" ? "r" : VP_SCN[S.scn] ? +S.scn : 1;
   const notes = `${un.length ? `<p class="sk-warnline">Not used in Play AI: ${esc(un.join(", "))}.</p>` : ""}<p class="sk-muted">Models fight flat against a side of the enemy's base. Buildings are solid: nobody climbs, jumps or falls. Everything else follows the rules section of this app, with the FAQ rulings.</p>`;
-  return `<div class="sk-setup">${pcHero(verName("vg"), "Play against the AI", "Lead your Warband through a 3 by 3 foot skirmish against the AI.")}
+  return `<div class="sk-setup">${pcHero(verName("vg"), pcTitle(S), "Lead a Warband through a 3 by 3 foot skirmish.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${vpBtn("resume", "Resume", "", "primary")} ${vpBtn("discard", "Discard")}</div>` : ""}
-    ${pcVs(pcArmy(0, "Your Warband", `<select id="vpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, "AI Warband", `<select id="vpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
+    ${pcMode(S, vpRender)}
+    ${pcVs(pcArmy(0, pcNar(P, "Your Warband"), `<select id="vpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI Warband"), `<select id="vpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
     <div class="sk-pick"><label>Scenario<select id="vpScn">${Object.entries(VP_SCN).concat([["r", "Pick one at random"]]).map(([k, t]) => `<option value="${k}" ${String(scn) === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
       <label>Table<select id="vpTer">${Object.entries(VP_MAPS).map(([k, m]) => [k, m[0]]).concat([["x", "Random terrain"]]).map(([k, t]) => `<option value="${k}" ${(S.ter || "v") === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
-      <label>AI skill<select id="vpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label></div>
+      ${P.pnp ? "" : `<label>AI skill<select id="vpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`}</div>
     <p class="sk-muted">${scn === 1 ? "Three markers lie across the table. The centre is worth 3 VP and the others 2 each, counted after 5 or 6 Rounds." : scn === 2 ? "A roll decides who attacks. The Defender guards three wagons on a road, the Attacker comes from both sides. The game stops when a side has 12 VP." : "Supply Grab or Destroy the Baggage Train."}</p>
     ${bad.length ? `<p class="sk-warnline">${esc(bad.map(l => `${l.name}: ${vgIssues(l)[0]}`).join(". "))}. You can still play it.</p>` : ""}${Math.abs(vgPts(pl) - vgPts(ol)) > 15 ? `<p class="sk-warnline">These Warbands are not the same size (${vgPts(pl)} and ${vgPts(ol)} points).</p>` : ""}
     <div class="pc-go">${vpBtn("start", "Set up the battle", "", "primary sk-big")}${vpBtn("mload", "📂 Load a saved match")}${vpBtn("close", "Back to the builder")}</div>
-    ${pcSec("vgnote", "Notes on these Warbands", notes)}${pcSec("vgsim", "Win-rate simulator", vpSimSetup(), !!VP.sim)}${pcSec("vgupd", "Updates", `<ul class="sk-end">${VP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
+    ${pcSec("vgnote", "Notes on these Warbands", notes)}${P.pnp ? "" : pcSec("vgsim", "Win-rate simulator", vpSimSetup(), !!VP.sim)}${pcSec("vgupd", "Updates", `<ul class="sk-end">${VP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
 }
 function vpNotesHtml() {
   const L = VP.notes.filter(n => Date.now() - n.at < 4300).slice(vpShort() ? -2 : -4);
   VP.notes = L;
   return L.length ? `<div class="sk-notes">${L.map(n => `<div class="sk-note ${n.i === "💀" ? "d" : "p"} s${n.s}" style="animation-delay:-${Date.now() - n.at}ms"><span class="sk-note-i">${n.i}</span>${esc(n.t)}</div>`).join("")}</div>` : "";
 }
-const vpPwr = s => `<span class="vp-pw s${s}" title="${s ? "The AI's" : "Your"} Power">${s ? "AI" : "You"} <b>${VP.g.pw[s]}</b> Power</span>`;
+const vpPwr = s => `<span class="vp-pw s${s}" title="${esc(pcNar(VP.g, s ? "The AI's" : "Your"))} Power">${esc(pcNar(VP.g, s ? "AI" : "You"))} <b>${VP.g.pw[s]}</b> Power</span>`;
 function vpRender() {
   const el = document.getElementById("vp");
   if (!el || !el.classList.contains("open") || VP.nosave || VP.fast) return;
+  pcPnpOn(VP.g, el); PNP.save = vpSave;
   const g = VP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = VP.sel + "|" + VP.tgt;
-  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${vpBtn("close", "⏏ Exit to builder")}</div></div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${vpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const sc = g ? g.vpF || vpScore() : null;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${sc[0]}</i> – <i class="s1">${sc[1]}</i> VP${g.scn === 1 ? " held now" : ", first to 12"}</span><span class="sk-tsp"></span>${pcMeasBtn(VP)}<button class="tbtn${VP.menu ? " on" : ""}" data-vp="menu" aria-haspopup="menu" aria-expanded="${VP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round} of ${g.maxR}` : "Setup"} · ${esc(VP_SCN[g.scn])}</span>${VP_PH[g.phase] ? `<span class="sk-bphase">${VP_PH[g.phase]}</span>` : ""}${g.phase === "play" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI Turn" : "Your Turn"}</span>` : ""}<span class="sk-tsp"></span>${g.round ? vpPwr(0) + vpPwr(1) : ""}<button class="tbtn sk-vreset" data-vp="vreset" ${VP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round} of ${g.maxR}` : "Setup"} · ${esc(VP_SCN[g.scn])}</span>${VP_PH[g.phase] ? `<span class="sk-bphase">${VP_PH[g.phase]}</span>` : ""}${g.phase === "play" ? `<span class="sk-bturn s${g.side}">${esc(pcNar(g, g.side ? "AI Turn" : "Your Turn"))}</span>` : ""}<span class="sk-tsp"></span>${g.round ? vpPwr(0) + vpPwr(1) : ""}<button class="tbtn sk-vreset" data-vp="vreset" ${VP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
   el.innerHTML = `<input type="file" id="vpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${vpLeftHtml()}<div class="sk-board">${vpSvg()}${vpNotesHtml()}</div></div>${bot}${VP.menu ? vpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${vpSetupHtml()}</div></div>`) + rot;
   vpLeftFit();
   [".sk-lb1", ".sk-lb2", ".sk-panel"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i] && (i || VP.lsig === sig)) e.scrollTop = keep[i]; });
@@ -32907,9 +32925,9 @@ function vpFaceTo(u, x, y) {
 function vpTryTo(u, x, y) {
   const a = VP.ask, m = VP.mode;
   if (a.k === "dep") {
-    let A = VP.g.scn === 2 ? (y < 18 ? Math.PI / 2 : -Math.PI / 2) * (VP.g.att ? -1 : 1) : -Math.PI / 2, b = null;
+    let A = VP.g.scn === 2 ? (y < 18 ? Math.PI / 2 : -Math.PI / 2) * (VP.g.att === u.side ? 1 : -1) : u.side ? Math.PI / 2 : -Math.PI / 2, b = null;
     for (let r = 0; r <= 2.4 && !b; r += 0.2) for (let i = 0; i < (r ? 16 : 1); i++) { const p = x + Math.cos(i * Math.PI / 8) * r, q = y + Math.sin(i * Math.PI / 8) * r; if (!vpDepOK(u, p, q, A)) { b = {x: p, y: q, a: A}; break; } }
-    if (!b && VP.g.scn === 2 && VP.g.att) VP.g.units.filter(w => w.wag).forEach(w => { if (!b && Math.hypot(w.x - x, w.y - y) < 4) { const s = vpSpots(u, w).find(q => !vpDepOK(u, q.x, q.y, q.a)); if (s) b = {x: s.x, y: s.y, a: s.a}; } });
+    if (!b && VP.g.scn === 2 && VP.g.att !== u.side) VP.g.units.filter(w => w.wag).forEach(w => { if (!b && Math.hypot(w.x - x, w.y - y) < 4) { const s = vpSpots(u, w).find(q => !vpDepOK(u, q.x, q.y, q.a)); if (s) b = {x: s.x, y: s.y, a: s.a}; } });
     return b ? {...b, k: "dep"} : null;
   }
   const free = a.k === "ask", K = free ? null : vpCan(u), sp = vpSp(u), brk = m && m.k === "break", ign = brk ? vpEng(u).map(e => e.id) : null, W = free ? a.move : brk ? 0 : K.walk ? sp : 0, R = free ? a.move : brk ? sp * 2 : K.run ? sp * K.runR : W;
@@ -32924,7 +32942,7 @@ function vpTryTo(u, x, y) {
 }
 function vpDragPick(ev) {
   const p = vpPt(ev), u = p && vpHit(p);
-  if (!u || u.side || u.wag || !vpMayAct(u) || VP.mode) return null;
+  if (!u || u.side !== vpMe() || u.wag || !vpMayAct(u) || VP.mode) return null;
   const K = vpCan(u);
   return K.walk || K.run ? u : null;
 }
@@ -32936,7 +32954,7 @@ function vpDragMove(svg, ev) {
   if (!D.moved) { D.moved = true; VP.sel = u.id; document.querySelectorAll("#vp .sk-float").forEach(x => x.remove()); const K = vpCan(u), sp = vpSp(u); D.g = vpReach(u, K.walk ? sp : 0, K.run ? sp * K.runR : sp); }
   let G = document.getElementById("vpDrag");
   if (!G) { G = document.createElementNS("http://www.w3.org/2000/svg", "g"); G.id = "vpDrag"; svg.appendChild(G); }
-  const h = vpHit(p), t = h && h.side ? h : null;
+  const h = vpHit(p), t = h && h.side !== vpMe() ? h : null;
   D.t = t && vpOpts(u, t).length ? t.id : null;
   D.to = D.t ? null : vpTryTo(u, p.x, p.y);
   const s = D.to;
@@ -32960,17 +32978,17 @@ function vpBoardClick(ev) {
   if (a && a.k === "ask") {
     if (h && a.foes && a.foes.includes(h.id)) { vpAnswer(a.unit ? {eng: h.id} : h.id); return; }
     if (h && a.units && a.units.includes(h.id)) { vpAnswer(h.id); return; }
-    if (a.unit && a.move && !(h && h.side)) { VP.to = vpTryTo(vpU(a.unit), p.x, p.y); vpRender(); return; }
+    if (a.unit && a.move && !(h && h.side !== vpMe())) { VP.to = vpTryTo(vpU(a.unit), p.x, p.y); vpRender(); return; }
     if (h) { VP.sel = h.id; vpRender(); }
     return;
   }
   if (a && a.k === "dep") {
-    const L = vpDepNext(0);
+    const L = vpDepNext(vpMe());
     if (h && !h.wag && !VP.to) { VP.sel = h.id; vpRender(); return; }
     let u = vpSel();
     if (!L.includes(u)) { u = L[0]; VP.sel = u.id; }
     const t = vpTryTo(u, p.x, p.y);
-    if (t) VP.to = t; else toast(vpDepOK(u, p.x, p.y, -Math.PI / 2) || "There is no room there.");
+    if (t) VP.to = t; else toast(vpDepOK(u, p.x, p.y, u.side ? Math.PI / 2 : -Math.PI / 2) || "There is no room there.");
     vpRender(); return;
   }
   if (vpMy()) {
@@ -32978,11 +32996,11 @@ function vpBoardClick(ev) {
     if (u && vpMayAct(u)) {
       if (m && m.k === "pick") { if (h && m.T.includes(h.id)) { if (m.cast) { VP.mode = null; VP.tgt = h.id; VP.opt = null; vpRender(); } else vpAnswer({...m.cmd, t: h.id}); } return; }
       if (m && m.k === "grp") {
-        if (h && h.side === 0 && h !== u && vpGrpM(u, m.g).includes(h)) { const i = m.ids.indexOf(h.id); if (i >= 0) m.ids.splice(i, 1); else if (m.ids.length < 2) m.ids.push(h.id); vpRender(); }
-        else if (h && h.side && (VP_GK[m.g].as || m.g) === "assault" && (vpTouch(u, h) || vpGoTo(u, h, vpSp(u) * 2))) { VP.tgt = h.id; vpRender(); }
+        if (h && h.side === vpMe() && h !== u && vpGrpM(u, m.g).includes(h)) { const i = m.ids.indexOf(h.id); if (i >= 0) m.ids.splice(i, 1); else if (m.ids.length < 2) m.ids.push(h.id); vpRender(); }
+        else if (h && h.side !== vpMe() && (VP_GK[m.g].as || m.g) === "assault" && (vpTouch(u, h) || vpGoTo(u, h, vpSp(u) * 2))) { VP.tgt = h.id; vpRender(); }
         return;
       }
-      if (h && h.side && !(m && m.k === "break")) { VP.to = null; VP.opt = null; VP.ab = []; VP.add = 0; if (vpOpts(u, h).length) VP.tgt = h.id; else { VP.tgt = null; toast(`${vpNm(u)} cannot reach or see ${h.wag ? "that wagon" : vpNm(h)} from here.`); } vpRender(); return; }
+      if (h && h.side !== vpMe() && !(m && m.k === "break")) { VP.to = null; VP.opt = null; VP.ab = []; VP.add = 0; if (vpOpts(u, h).length) VP.tgt = h.id; else { VP.tgt = null; toast(`${vpNm(u)} cannot reach or see ${h.wag ? "that wagon" : vpNm(h)} from here.`); } vpRender(); return; }
       if (!h || h === u || VP.to) {
         const t = vpTryTo(u, p.x, p.y);
         if (t) { VP.to = t; VP.tgt = null; vpRender(); return; }
@@ -32992,7 +33010,7 @@ function vpBoardClick(ev) {
     }
   }
   if (h) { vpSelect(h.id); return; }
-  Object.assign(VP, {sel: g.act && !g.side ? g.act.id : null, mode: null, to: null, tgt: null});
+  Object.assign(VP, {sel: g.act && g.side === vpMe() ? g.act.id : null, mode: null, to: null, tgt: null});
   if (!g.act) vpZoomOff();
   vpRender();
 }
@@ -33070,6 +33088,7 @@ function vpSimHtml() {
 }
 function vpSimUI() { const e = document.getElementById("vpSimOut"); if (e) e.innerHTML = vpSimHtml(); }
 function vpLeave() {
+  pcPnpOn(null);
   vpSimStop();
   clearTimeout(VP.timer);
   VP.gen = null; VP.ask = null;
@@ -33098,7 +33117,7 @@ function vpStart() {
   const S = VP.setup, pl = vpGet(S.p), ol = vpGet(S.o);
   if (!pl || !ol) return;
   VP.saved = null; VP.way = null; VP.az = 0;
-  vpNew(pl, ol, {dif: S.dif, scn: vpScnPick(S.scn), ter: S.ter});
+  vpNew(pl, ol, {pnp: pcPnpNew(S), dif: S.dif, scn: vpScnPick(S.scn), ter: S.ter});
   vpGo();
 }
 function vpExport() {
@@ -33136,7 +33155,7 @@ function vpClick(ev) {
     close: vpLeave, start: () => { if (!VP.sim) vpStart(); }, resume: () => { if (!VP.sim) vpResume(); }, simrun: vpSimRun, simstop: vpSimStop,
     discard: () => { VP.saved = null; try { localStorage.removeItem(VP_LS); } catch (e) {} vpRender(); },
     menu: () => set(VP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), legx: set(null), msurr: set("surr"), card: () => { VP.cardU = t.dataset.u; set("card")(); },
-    surryes: () => { VP.menu = null; if (g && g.phase !== "over") { clearTimeout(VP.timer); VP.gen = null; VP.ask = null; g.over = {w: 1, v: vpScore(), txt: "You surrender."}; g.phase = "over"; vpLog("You surrender. The AI wins.", 1); vpSave(); } vpRender(); },
+    surryes: () => { VP.menu = null; if (g && g.phase !== "over") { clearTimeout(VP.timer); VP.gen = null; VP.ask = null; g.over = {w: 1 - vpMe(), v: vpScore(), txt: pcQuitT(g) || "You surrender."}; g.phase = "over"; vpLog(pcQuitT(g) || "You surrender. The AI wins.", 1 - vpMe()); vpSave(); } vpRender(); },
     fs: () => { VP.menu = null; pcFull(!document.fullscreenElement); setTimeout(vpRender, 300); },
     msave: () => { VP.menu = null; vpExport(); vpRender(); }, mload: () => { const f = document.getElementById("vpFile"); if (f) f.click(); },
     mrules: () => { VP.menu = null; vpRender(); openRules(); },
@@ -33153,20 +33172,20 @@ function vpActK(k, d) {
   if (k === "ans" && a.k === "ask" && a.opts[+d.i]) { vpAnswer(a.opts[+d.i].v); return; }
   if (k === "tox") { VP.to = null; vpRender(); return; }
   if (k === "rot" && VP.to) {
-    const w = a.k === "ask" ? vpU(a.unit) : a.k === "dep" ? vpDepNext(0).find(x => x === u) || vpDepNext(0)[0] : u, o = a.k === "turn" ? (VP.to.k === "break" ? {near: vpEng(u).map(e => e.id)} : vpNearK(w)) : {};
+    const w = a.k === "ask" ? vpU(a.unit) : a.k === "dep" ? vpDepNext(vpMe()).find(x => x === u) || vpDepNext(vpMe())[0] : u, o = a.k === "turn" ? (VP.to.k === "break" ? {near: vpEng(u).map(e => e.id)} : vpNearK(w)) : {};
     for (let i = 1; i < 8; i++) { const n = VP.to.a + d.d * i * Math.PI / 4; if (vpFits(w, VP.to.x, VP.to.y, n, o)) { VP.to.a = n; break; } }
     vpRender(); return;
   }
   if (a.k === "ask") { if (k === "free" && VP.to) vpAnswer({x: VP.to.x, y: VP.to.y, a: VP.to.a}); return; }
   if (a.k === "dep") {
     if (k === "depall") { VP.sel = null; vpAnswer({all: 1}); return; }
-    const L = vpDepNext(0), w = L.includes(u) ? u : L[0];
+    const L = vpDepNext(vpMe()), w = L.includes(u) ? u : L[0];
     if (k === "dep" && VP.to && w && !vpDepOK(w, VP.to.x, VP.to.y, VP.to.a)) { const c = {id: w.id, x: VP.to.x, y: VP.to.y, a: VP.to.a}; VP.sel = null; vpAnswer(c); }
     return;
   }
   if (!vpMy()) return;
   if (k === "next" && g.ta && !g.act) { VP.sel = null; vpZoomOff(); vpAnswer({k: "next"}); return; }
-  if (k === "finish" && !vpUndone(0).length) { VP.sel = null; vpZoomOff(); vpAnswer({k: "finish"}); return; }
+  if (k === "finish" && !vpUndone(vpMe()).length) { VP.sel = null; vpZoomOff(); vpAnswer({k: "finish"}); return; }
   if (!vpMayAct(u)) return;
   const go = c => vpAnswer({...c, id: u.id});
   if (k === "more") { VP.more = 1; vpRender(); return; }
@@ -33216,7 +33235,8 @@ const fqFoes = u => FQ.g.units.filter(v => v.side !== u.side && fqVis(v));
 const fqPals = u => FQ.g.units.filter(v => v !== u && v.side === u.side && fqOn(v));
 const fqK = (u, n) => u.K[n] != null;
 const fqKn = (u, n, d) => { const v = u.K[n]; return v == null ? 0 : v === 1 && d != null ? d : +v || d || 0; };
-const fqAI = s => s === 1 || !!FQ.auto;
+const fqAI = s => s === 1 && !pcP(FQ.g) || !!FQ.auto;
+const fqMe = () => pcMe(FQ.g);
 const fqNm = u => u.lb;
 const fqWho = (s, a, b) => s ? `the AI ${b || a + "s"}` : `you ${a}`;
 const fqCap = s => s[0].toUpperCase() + s.slice(1);
@@ -34102,15 +34122,15 @@ function fqScore() {
   if (g.mis === 3 || g.mis === 5) return g.vp.slice();
   return [g.lost[1], g.lost[0]];
 }
-function fqLog(t, side) { const g = FQ.g; if (FQ.fast) return; g.log.push({r: g.round, s: side == null ? -1 : side, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
-function fqNote(t, side, i) { if (FQ.fast) return; FQ.notes.push({t, s: side, i: i || "", at: Date.now()}); }
+function fqLog(t, side) { const g = FQ.g; if (FQ.fast) return; g.log.push({r: g.round, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function fqNote(t, side, i) { if (FQ.fast) return; FQ.notes.push({t: pcNar(FQ.g, t), s: side, i: i || "", at: Date.now()}); }
 function fqSave() { if (FQ.nosave || !FQ.g) return; try { localStorage.setItem(FQ_LS, JSON.stringify(FQ.g)); } catch (e) {} }
 function fqLoadSaved() { try { const g = JSON.parse(localStorage.getItem(FQ_LS) || "null"); return g && g.v === 1 && g.units && g.T ? g : null; } catch (e) { return null; } }
 const fqPace = ms => ({k: "wait", ms});
 function fqNew(pl, ol, o) {
   const mis = +o.mis || 1, seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0], lim = +o.lim || 1000, W = lim >= 1500 ? 72 : 48, D = SK_DIF[o.dif] || SK_DIF.n;
   FQ.masks.clear();
-  FQ.g = {v: 1, rs: seed >>> 0, mis, lim, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: fqMake(pl, 0).concat(fqMake(ol, 1)), T: fqTerrain(o.ter || "c", mis, W, seed), W, H: 48, obj: [], phase: "roll", round: 0, maxR: 5, side: 0, init: 0, log: [], vp: [0, 0], cp: [0, 0], act: null, ta: 0, tn: 0, fin: null, aura: [], over: null, dif: o.dif || "n", err: [0, D[1]], ai: [1, D[3]], eSeed: seed, n: 0, lost: [0, 0], ev: 0, held: 0};
+  FQ.g = {v: 1, rs: seed >>> 0, mis, lim, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: fqMake(pl, 0).concat(fqMake(ol, 1)), T: fqTerrain(o.ter || "c", mis, W, seed), W, H: 48, obj: [], phase: "roll", round: 0, maxR: 5, side: 0, init: 0, log: [], vp: [0, 0], cp: [0, 0], act: null, ta: 0, tn: 0, fin: null, aura: [], over: null, pnp: o.pnp || null, dif: o.dif || "n", err: [0, D[1]], ai: [1, D[3]], eSeed: seed, n: 0, lost: [0, 0], ev: 0, held: 0};
   Object.assign(FQ, {view: null, meas: null, sel: null, mode: null, to: null, tgt: null, rq: [], notes: [], fx: null, ask: null, gen: null, tog: [], way: null, plan: null});
   fqDirty();
   return FQ.g;
@@ -34123,7 +34143,7 @@ function* fqOff(title) {
   for (;;) {
     const R = [0, 1].map(s => { const D = []; fqSide(s).filter(u => u.type === "Command").forEach(u => (u.K.Tactician || ["Black"]).forEach(c => D.push(c.trim()))); return (D.length ? D : ["Black"]).map(c => ({c, i: fqRoll(6) - 1})); }), v = R.map(L => fqSum(L.map(d => fqCd(d.c, d.i).v)));
     fqQ(`${title}: you ${v[0]}, AI ${v[1]}`, () => R[0].map(d => fqCd(d.c, d.i)).concat(R[1].map(d => fqCd(d.c, d.i))), {res: `You ${v[0]}, AI ${v[1]}`});
-    yield* fqDice(title, "The Command Dice of your Command units");
+    yield* fqDice(title, "The Command Dice of the Command units");
     if (v[0] !== v[1]) return v[0] > v[1] ? 0 : 1;
   }
 }
@@ -34756,6 +34776,7 @@ function* fqMain() {
 }
 
 function fqRun(v) {
+  pcClockStop(FQ.g);
   for (;;) {
     if (!FQ.gen) return;
     if (FQ.budget && Date.now() > FQ.budget) { FQ.pend = {v}; return; }
@@ -34765,7 +34786,7 @@ function fqRun(v) {
     const y = r.value;
     if (y.k === "ask") {
       if (fqAI(y.side)) { v = typeof y.ai === "function" ? y.ai() : y.ai; continue; }
-      Object.assign(FQ, {ask: y, to: null, tgt: null, mode: null}); if (y.unit) FQ.sel = y.unit; fqRender(); return;
+      Object.assign(FQ, {ask: y, to: null, tgt: null, mode: null}); if (y.unit) FQ.sel = y.unit; fqSeat(y.side, y); fqRender(); return;
     }
     if (y.k === "turn") {
       if (fqAI(FQ.g.side)) {
@@ -34773,9 +34794,10 @@ function fqRun(v) {
         clearTimeout(FQ.timer); fqRender();
         FQ.timer = setTimeout(() => { if (FQ.gen) fqRun(fqAIPick()); }, 30); return;
       }
+      fqSeat(FQ.g.side, y);
       Object.assign(FQ, {ask: y, more: 0, mode: null, to: null, tgt: null, opt: null, tog: []}); if (FQ.g.act) FQ.sel = FQ.g.act.id; else if (FQ.sel && !fqMay(fqU(FQ.sel))) { FQ.sel = null; fqZoomOff(); } fqSave(); fqRender(); return;
     }
-    if (y.k === "dep") { FQ.ask = y; FQ.to = null; const q = fqDepNext(0); if (!q.includes(fqU(FQ.sel))) FQ.sel = q[0] ? q[0].id : null; fqSave(); fqRender(); return; }
+    if (y.k === "dep") { fqSeat(y.side, y); FQ.ask = y; FQ.to = null; const q = fqDepNext(fqMe()); if (!q.includes(fqU(FQ.sel))) FQ.sel = q[0] ? q[0].id : null; fqSave(); fqRender(); return; }
     if (y.k === "wait") {
       if (FQ.fast) continue;
       fqRender(); clearTimeout(FQ.timer); FQ.timer = setTimeout(() => fqRun(), y.ms); return;
@@ -34793,7 +34815,20 @@ function fqRun(v) {
     }
   }
 }
-const fqMay = u => !!u && !u.dead && !u.side && FQ.g.side === 0 && (FQ.g.act ? FQ.g.act.id === u.id : fqUndone(0).includes(u));
+const fqMay = u => !!u && !u.dead && u.side === fqMe() && FQ.g.side === fqMe() && (FQ.g.act ? FQ.g.act.id === u.id : fqUndone(fqMe()).includes(u));
+function fqSeat(s, y) {
+  const g = FQ.g, turn = y.k === "turn";
+  pcSeat(g, s, {why: turn ? "Your Turn." : y.k === "dep" ? "Deploy your side." : "You have a choice to make.", key: turn ? `${g.round}|${g.tn || 0}` : null, ask: y.k === "dep" ? "dep" : null, act: g.act, up: n => fqTimeUp(y, n)});
+}
+function fqTimeUp(y, n) {
+  const g = FQ.g;
+  if (FQ.ask !== y) return;
+  FQ.sel = null; fqZoomOff();
+  if (y.k === "dep") { fqAnswer({all: 1}); return; }
+  if (y.k !== "turn") { fqAnswer(typeof y.ai === "function" ? y.ai() : y.ai); return; }
+  const u = g.act ? fqU(g.act.id) : fqUndone(g.side)[0];
+  fqAnswer(n > 3 ? fqAIPick() : !g.act && g.ta ? {k: "next"} : {k: "end", id: u.id});
+}
 function fqAnswer(v) { if (!FQ.ask) return; Object.assign(FQ, {ask: null, mode: null, to: null, tgt: null, tog: [], opt: null}); fqRun(v); }
 function fqPump(ms) { FQ.budget = Date.now() + ms; const p = FQ.pend; FQ.pend = null; fqRun(p ? p.v : undefined); FQ.budget = 0; return !!FQ.gen; }
 function fqGo() { clearTimeout(FQ.timer); FQ.gen = fqMain(); FQ.pend = null; fqRun(); }
@@ -35043,10 +35078,10 @@ const fqPct = v => `${Math.round(Math.max(0, Math.min(1, v)) * 100)}%`;
 const fqBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-fq="${k}"${d || ""}>${t}</button>`;
 const FQ_UPDATES = [["v1.200", "Firefight Play AI: your lists or ready-made Strike Forces from 750 to 2,000 points, five missions, Faction and Command Orders, Assault Reactions, buildings, transports, Easy, Normal and Hard, and a win-rate simulator."]];
 const fqSel = () => FQ.sel ? fqU(FQ.sel) : null;
-const fqMy = () => !!(FQ.g && FQ.ask && FQ.ask.k === "turn" && FQ.g.side === 0 && !FQ.auto);
+const fqMy = () => !!(FQ.g && FQ.ask && FQ.ask.k === "turn" && FQ.g.side === fqMe() && !FQ.auto);
 const fqSmall = () => innerHeight < 520;
 const fqTokR = u => u.in ? 1.25 : Math.max(u.r, 0.72);
-function fqMayAct(u) { return fqMy() && fqMay(u) && (!!FQ.g.act || !FQ.g.ta || FQ.g.cp[0] > 0); }
+function fqMayAct(u) { return fqMy() && fqMay(u) && (!!FQ.g.act || !FQ.g.ta || FQ.g.cp[fqMe()] > 0); }
 
 function fqPaint() {
   const g = FQ.g, T = g.T.filter(f => f.k !== "smoke" && f.k !== "obs"), sig = JSON.stringify([T, g.W]);
@@ -35098,7 +35133,7 @@ function fqUcls(u) {
   if (g.phase !== "play") return "";
   if (g.act && g.act.id === u.id) return "act";
   if (u.done) return "done";
-  return !u.side && fqMy() && !g.act && fqMayAct(u) ? "todo" : "";
+  return u.side === fqMe() && fqMy() && !g.act && fqMayAct(u) ? "todo" : "";
 }
 function fqBadges(u) { const b = []; if (u.pin) b.push(["📌", "k"]); if (u.dirt) b.push(["▼", "b"]); if (u.shl) b.push([u.shl, "h"]); const n = fqInside(u.id).length; if (n) b.push([`+${n}`, "f"]); if (u.ta) b.push(["◎", "k"]); return b; }
 function fqTokSvg(u, cls) {
@@ -35191,23 +35226,23 @@ function fqWin() { const g = FQ.g; return g.mis === 1 || g.mis === 4 ? `You need
 
 function fqFloatSpec() {
   const g = FQ.g, a = FQ.ask, u = fqSel();
-  if (g.phase === "over") { const o = g.over, v = o.v; return {dock: 1, h: `<h4>${o.txt ? esc(o.txt) : o.w < 0 ? "A draw" : o.w ? "The AI wins" : "You win!"} ${v[0]} – ${v[1]}</h4><p>Points of units lost: you ${g.lost[0]}, AI ${g.lost[1]}. ${fqWin()}</p>${fqBtn("newgame", "New game", "", "primary")}${fqBtn("close", "Back to the builder")}`}; }
+  if (g.phase === "over") { const o = g.over, v = o.v; return {dock: 1, h: `<h4>${o.txt ? esc(o.txt) : o.w < 0 ? "A draw" : pcWinT(g, o.w)} ${v[0]} – ${v[1]}</h4><p>Points of units lost: ${esc(pcNar(g, `you ${g.lost[0]}, AI ${g.lost[1]}`))}. ${fqWin()}</p>${fqBtn("newgame", "New game", "", "primary")}${fqBtn("close", "Back to the builder")}`}; }
   if (!a) return null;
   if (a.k === "ask") {
     if (a.unit && FQ.to) return {dock: 1, h: `<h4>${esc(fqNm(fqU(a.unit)))}: ${FQ.to.c.toFixed(1)}"</h4>${fqBtn("free", "✔ Move here", "", "primary")}${fqBtn("tox", "✕")}`};
-    return {dock: 1, h: `<h4>${esc(a.q)}</h4>${a.move ? "<p>Tap a spot in the green area.</p>" : ""}${a.opts.map((o, i) => fqBtn("ans", esc(o.t), ` data-i="${i}"`, o.cls || "")).join("")}`};
+    return {dock: 1, h: `<h4>${esc(pcPr(g, a.q))}</h4>${a.move ? "<p>Tap a spot in the green area.</p>" : ""}${a.opts.map((o, i) => fqBtn("ans", esc(pcPr(g, o.t)), ` data-i="${i}"`, o.cls || "")).join("")}`};
   }
   if (a.k === "dep") {
-    const L = fqDepNext(0), v = L.includes(u) ? u : L[0];
+    const L = fqDepNext(fqMe()), v = L.includes(u) ? u : L[0];
     if (!v) return null;
     if (FQ.to) return {dock: 1, h: `<h4>${esc(fqNm(v))}${FQ.to.in ? ` rides in ${esc(fqNm(fqU(FQ.to.in)))}` : ""}</h4>${fqBtn("dep", FQ.to.in ? "✔ Get in" : "✔ Place here", "", "primary")}${fqBtn("tox", "✕")}`};
-    return {dock: 1, h: `<h4>Place ${esc(fqNm(v))} <small>${L.length} left</small></h4><p>Tap a spot in the blue strip${fqPlay(0).some(c => c.K.Capacity && fqCanEnter(v, c)) ? ", or a transport to ride in it" : ""}. Pick another unit in the list on the left.</p>${fqBtn("depall", "Place all for me")}${fqResOK(v) ? fqBtn("res", "Keep in Reserve") : ""}${a.hold ? fqBtn("hold", `Hold ${a.hold === 1 ? "this one" : `these ${a.hold}`} back`, ` title="Place them after the AI has deployed"`) : ""}`};
+    return {dock: 1, h: `<h4>Place ${esc(fqNm(v))} <small>${L.length} left</small></h4><p>Tap a spot in ${esc(pcP(g) ? "your strip" : "the blue strip")}${fqPlay(fqMe()).some(c => c.K.Capacity && fqCanEnter(v, c)) ? ", or a transport to ride in it" : ""}. Pick another unit in the list on the left.</p>${fqBtn("depall", "Place all for me")}${fqResOK(v) ? fqBtn("res", "Keep in Reserve") : ""}${a.hold ? fqBtn("hold", `Hold ${a.hold === 1 ? "this one" : `these ${a.hold}`} back`, ` title="Place them after the other side has deployed"`) : ""}`};
   }
   if (!fqMy()) return null;
-  if (!u || u.side || u.dead || (!fqMayAct(u) && !g.act)) {
-    const n = fqUndone(0).length, ex = g.ta && g.cp[0] > 0 && n;
-    if (g.ta) return {dock: 1, h: `<h4>Your Turn is over${ex ? ", or push on" : ""}</h4>${ex ? `<p>Tap another unit for an Extra Activation, 1 Command Point (you have ${g.cp[0]}).</p>` : ""}${fqBtn("next", "End Turn ▸", "", "primary")}`};
-    return {dock: 1, h: `<h4>Your Turn: pick a unit</h4><p>Tap one of your units with a gold ring. ${n} left to act, ${g.cp[0]} Command Point${g.cp[0] === 1 ? "" : "s"}.</p>`};
+  if (!u || u.side !== fqMe() || u.dead || (!fqMayAct(u) && !g.act)) {
+    const n = fqUndone(fqMe()).length, ex = g.ta && g.cp[fqMe()] > 0 && n;
+    if (g.ta) return {dock: 1, h: `<h4>Your Turn is over${ex ? ", or push on" : ""}</h4>${ex ? `<p>Tap another unit for an Extra Activation, 1 Command Point (you have ${g.cp[fqMe()]}).</p>` : ""}${fqBtn("next", "End Turn ▸", "", "primary")}`};
+    return {dock: 1, h: `<h4>Your Turn: pick a unit</h4><p>Tap one of your units with a gold ring. ${n} left to act, ${g.cp[fqMe()]} Command Point${g.cp[fqMe()] === 1 ? "" : "s"}.</p>`};
   }
   const K = fqCan(u), A = K.A, m = FQ.mode, act = g.act && g.act.id === u.id;
   if (FQ.to) {
@@ -35217,7 +35252,7 @@ function fqFloatSpec() {
   if (m && m.k === "pick") return {dock: 1, h: `<h4>${esc(m.t)}</h4><p>Tap a ringed unit.</p>${fqBtn("mx", "✕ Cancel")}`};
   if (m && m.k === "ord") {
     const L = fqOrders(u), C = fqCmds(u);
-    return {dock: 1, col: 1, h: `<h4>Orders <small>${g.cp[0]} Command Point${g.cp[0] === 1 ? "" : "s"}</small></h4>${L.map(o => fqBtn("ordgo", `★ ${esc(o.d.n)}${o.b ? ", Boosted" : ""} (${o.c}) <small>${esc(o.d.t)}${o.b ? `; ${esc(o.d.tb)}` : ""}</small>`, ` data-i="${o.i}" data-b="${o.b}"`)).join("")}${C.map(c => fqBtn("cmdgo", `⚑ ${esc(c.n)} (${c.c}) <small>${esc(c.d.t)}. Range ${c.r || 12}"</small>`, ` data-i="${c.i}"`)).join("")}${fqBtn("mx", "✕ Cancel")}`};
+    return {dock: 1, col: 1, h: `<h4>Orders <small>${g.cp[fqMe()]} Command Point${g.cp[fqMe()] === 1 ? "" : "s"}</small></h4>${L.map(o => fqBtn("ordgo", `★ ${esc(o.d.n)}${o.b ? ", Boosted" : ""} (${o.c}) <small>${esc(o.d.t)}${o.b ? `; ${esc(o.d.tb)}` : ""}</small>`, ` data-i="${o.i}" data-b="${o.b}"`)).join("")}${C.map(c => fqBtn("cmdgo", `⚑ ${esc(c.n)} (${c.c}) <small>${esc(c.d.t)}. Range ${c.r || 12}"</small>`, ` data-i="${c.i}"`)).join("")}${fqBtn("mx", "✕ Cancel")}`};
   }
   if (FQ.tgt) {
     const t = fqU(FQ.tgt), L = t && fqVis(t) ? fqOpts(u, t) : [];
@@ -35278,14 +35313,14 @@ function fqCardHtml(u) {
   if (g.act && g.act.id === u.id && g.act.ord) c.push([FQ_ORD[u.fac][g.act.ord.i].n]);
   u.M.forEach(m => { if (!m.d) u.C[m.c].w.forEach(w => { const k = `<b>${esc(w.n)}:</b> ${fqWpTxt(w)}`; W[k] = (W[k] || 0) + 1; }); });
   const cl = fqInside(u.id);
-  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${u.side ? "AI" : "Yours"} · ${esc(u.type)} · ${u.pts} pts</small></div></div>
+  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${esc(pcOwnT(g, u.side))} · ${esc(u.type)} · ${u.pts} pts</small></div></div>
     <div class="sk-stats fq-stats">${S("SP", `${fqSpd(u, "adv")}/${fqSpd(u, "spr")}`)}${S("SH", u.SH ? u.SH + "+" : "-")}${S("AS", u.AS ? u.AS + "+" : "-")}${S("AR", u.AR + "+")}${S("NE", u.ne + "+")}${S("HE", u.he)}${S("US", u.dead ? 0 : u.us)}</div>
     <div class="sk-conds"><span class="sk-cond">Models ${fqCnt(u)}/${u.n0}</span><span class="sk-cond">Health ${fqHPs(u)}/${u.n0 * u.hp}</span>${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
     ${Object.entries(W).map(([k, n]) => `<p class="kp-sp">${n > 1 ? `${n} × ` : ""}${k}</p>`).join("")}${u.kw.length ? `<p class="kp-sp"><b>Keywords:</b> ${[...new Set(u.kw)].map(kw).join(", ")}</p>` : ""}${u.cmd.length ? `<p class="kp-sp"><b>Command Orders:</b> ${u.cmd.map(x => FQ_CMD[x.n] ? `${esc(x.n)} (${x.c})` : `<s title="Not used: its text is not free">${esc(x.n)}</s>`).join(", ")}</p>` : ""}${cl.length ? `<p class="kp-sp"><b>Inside:</b> ${cl.map(v => esc(fqNm(v))).join(", ")}</p>` : ""}<p>${fqBtn("card", "🂠 Full card", ` data-u="${u.id}"`, "small")}</p>`;
 }
 function fqRosterHtml() {
   const g = FQ.g;
-  return [0, 1].map(s => { const L = g.units.filter(u => u.side === s), on = L.filter(u => !u.dead); return `<div class="sk-lh">${s ? "AI Strike Force" : "Your Strike Force"} <small>${on.length} of ${L.length} left</small></div><div class="sk-lact">${on.concat(L.filter(u => u.dead)).map(u => `<button class="sk-lu${FQ.sel === u.id ? " on" : ""}${u.done || u.dead ? " fp-dn" : ""}${u.dead ? " fq-dd" : ""}" data-fq="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${u.dead ? "destroyed" : u.res ? "in Reserve" : u.x == null ? "not placed yet" : `${u.n0 > 1 ? `Models ${fqCnt(u)}/${u.n0}` : `Health ${fqHPs(u)}/${u.hp}`}${u.pin ? " · Pinned" : ""}${u.tr ? " · riding" : ""}${u.done && g.phase === "play" ? " · done" : ""}`}</small></span></button>`).join("")}</div>`; }).join("");
+  return [0, 1].map(s => { const L = g.units.filter(u => u.side === s), on = L.filter(u => !u.dead); return `<div class="sk-lh">${esc(pcNar(g, s ? "AI Strike Force" : "Your Strike Force"))} <small>${on.length} of ${L.length} left</small></div><div class="sk-lact">${on.concat(L.filter(u => u.dead)).map(u => `<button class="sk-lu${FQ.sel === u.id ? " on" : ""}${u.done || u.dead ? " fp-dn" : ""}${u.dead ? " fq-dd" : ""}" data-fq="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${u.dead ? "destroyed" : u.res ? "in Reserve" : u.x == null ? "not placed yet" : `${u.n0 > 1 ? `Models ${fqCnt(u)}/${u.n0}` : `Health ${fqHPs(u)}/${u.hp}`}${u.pin ? " · Pinned" : ""}${u.tr ? " · riding" : ""}${u.done && g.phase === "play" ? " · done" : ""}`}</small></span></button>`).join("")}</div>`; }).join("");
 }
 function fqLeftHtml() {
   const g = FQ.g, u = FQ.tgt && fqU(FQ.tgt) || fqSel();
@@ -35293,15 +35328,15 @@ function fqLeftHtml() {
 }
 function fqLegend() {
   const sw = (c, t, x) => `<li><span class="fp-sw fq-sw" style="background:${c}">${x || ""}</span><span>${t}</span></li>`, g = FQ.g;
-  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${fqBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Units</h5><ul class="fq-leg">${sw("#24476f", "The bright ring is the Leader. Range and sight are worked out from it. Red is the AI.")}${sw("#d9b13c", "A gold ring: this unit can act now.")}${sw("#7a1b12", "Pinned. Its first short action removes the marker.", "📌")}${sw("#2a5f3a", "Hit the Dirt. In Cover until it next activates.", "▼")}${sw("#2f7f9f", "Shields left.", "2")}${sw("#a8741c", "Units riding inside this transport.", "+1")}</ul><h5>Moving</h5><ul class="fq-leg">${sw("#57c072", "Green: Advance, a short action.")}${sw("#e0a93c", "Amber: Sprint, a long action. Tap a ringed enemy in reach to Charge.")}</ul><h5>Terrain</h5><ul class="fq-leg">${sw("#3d6a2a", "Woods: Height 5, Difficult Terrain.")}${sw("#8b8372", "Ruins: Height 2, Difficult Terrain.")}${sw("#7a6045", "Craters: Height 1, Difficult Terrain.")}${sw("#5b6068", "Buildings: Height 4. Tap one to move a unit inside if it fits. Tanks and labs are solid.")}${sw("#c9a23a", "Barricades: Height 1 Obstacles.")}</ul><p>Units can Advance over Difficult Terrain and Obstacles, but not Sprint over them. A Charge can cross them and is Hindered.</p>${g.mis === 3 ? `<h5>Objectives</h5><p>Touch one with a model while the Leader is within 3". The most Unit Strength holds it.</p>` : g.mis === 5 ? "<h5>Labs</h5><p>A unit touching a lab can Search it as a short action.</p>" : ""}</div></div></div>`;
+  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${fqBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Units</h5><ul class="fq-leg">${sw("#24476f", pcLeg(FQ.g, "The bright ring is the Leader. Range and sight are worked out from it. Red is the AI."))}${sw("#d9b13c", "A gold ring: this unit can act now.")}${sw("#7a1b12", "Pinned. Its first short action removes the marker.", "📌")}${sw("#2a5f3a", "Hit the Dirt. In Cover until it next activates.", "▼")}${sw("#2f7f9f", "Shields left.", "2")}${sw("#a8741c", "Units riding inside this transport.", "+1")}</ul><h5>Moving</h5><ul class="fq-leg">${sw("#57c072", "Green: Advance, a short action.")}${sw("#e0a93c", "Amber: Sprint, a long action. Tap a ringed enemy in reach to Charge.")}</ul><h5>Terrain</h5><ul class="fq-leg">${sw("#3d6a2a", "Woods: Height 5, Difficult Terrain.")}${sw("#8b8372", "Ruins: Height 2, Difficult Terrain.")}${sw("#7a6045", "Craters: Height 1, Difficult Terrain.")}${sw("#5b6068", "Buildings: Height 4. Tap one to move a unit inside if it fits. Tanks and labs are solid.")}${sw("#c9a23a", "Barricades: Height 1 Obstacles.")}</ul><p>Units can Advance over Difficult Terrain and Obstacles, but not Sprint over them. A Charge can cross them and is Hindered.</p>${g.mis === 3 ? `<h5>Objectives</h5><p>Touch one with a model while the Leader is within 3". The most Unit Strength holds it.</p>` : g.mis === 5 ? "<h5>Labs</h5><p>A unit touching a lab can Search it as a short action.</p>" : ""}</div></div></div>`;
 }
 function fqMenuHtml() {
   const g = FQ.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-fq="${k}">${t}</button>`;
-  if (FQ.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? The AI wins.</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
+  if (FQ.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? ${esc(pcPr(g, "The AI wins."))}</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
   if (FQ.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd"><ul>${FQ_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
   if (FQ.menu === "legend") return fqLegend();
   if (FQ.menu === "card") { const u = fqU(FQ.cardU); return `<div class="sk-legmod"><div class="sk-legbox fq-cardbox" role="dialog" aria-label="Unit card"><div class="sk-leghd"><h4>${esc(u.n)}</h4>${fqBtn("legx", "✕")}</div><div class="sk-legbody">${ffUnitHtml(ffBase(u.q), u.q)}</div></div></div>`; }
-  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="fqDice" ${FQ.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Firefight rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.round ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
+  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}${pcSkipRow(FQ.g)}<label class="sk-mck"><input type="checkbox" id="fqDice" ${FQ.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Firefight rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.round ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
 const FQ_PH = {roll: "Setting up", deploy: "Deployment", next: "", start: "Rolling for Command Points", play: "", end: "End Phase", over: "Game over"};
 const fqPre = () => FF_FACTIONS.filter(f => ffCat(f.id).some(b => b.type === "Troop" && b.img) && ffCat(f.id).some(b => b.type === "Command" && b.img));
@@ -35310,39 +35345,41 @@ const fqLim = () => { const S = FQ.setup, m = fqLists().find(l => l.id === S.p);
 const fqGet = id => String(id || "").startsWith("pre-") && fqPre().some(f => "pre-" + f.id === id) ? fqAuto(id.slice(4), fqLim()) : fqLists().find(l => l.id === id) || null;
 const fqMisPick = s => s === "r" ? 1 + crypto.getRandomValues(new Uint8Array(1))[0] % 5 : +s || 1;
 function fqSetupHtml() {
-  const S = FQ.setup, sv = FQ.saved, mine = fqLists(), pre = fqPre();
+  const S = FQ.setup, P = pcSetG(S), sv = FQ.saved, mine = fqLists(), pre = fqPre();
   if (!fqGet(S.p)) { const c = store(true, FF_CUR); S.p = mine.some(l => l.id === c) ? c : mine.length ? mine[0].id : "pre-enforcers"; }
   if (!fqGet(S.o)) S.o = "pre-" + (fqGet(S.p).faction === "veer-myn" ? "enforcers" : "veer-myn");
   const lim = fqLim(), opt = id => (mine.length ? `<optgroup label="Your lists">${mine.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(ffFacName(l.faction))} · ${ffPts(l)} pts</option>`).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${pre.map(f => `<option value="pre-${f.id}" ${"pre-" + f.id === id ? "selected" : ""}>${esc(ffFacName(f.id))} (ready-made)</option>`).join("")}</optgroup>`;
   const pl = fqGet(S.p), ol = fqGet(S.o), pics = l => l.units.map(q => (ffBase(q) || {}).img), cnt = l => { const C = {}; l.units.forEach(q => { const b = ffBase(q); if (b) C[b.name] = (C[b.name] || 0) + 1; }); return `${esc(ffFacName(l.faction))} · ${ffPts(l)} pts · ${Object.entries(C).map(([n, k]) => (k > 1 ? k + " " : "") + esc(n)).join(", ")}`; };
   const un = [...new Set(fqUnused(pl).concat(fqUnused(ol)))], gs = fqGuessed([pl, ol]), bad = [pl, ol].filter(l => ffIssues(l).length), mis = S.mis === "r" ? "r" : FQ_MIS[S.mis] ? +S.mis : 1;
   const notes = `${un.length ? `<p class="sk-warnline">Not used in Play AI, because Mantic has not published the text for free: ${esc(un.join(", "))}.</p>` : ""}${gs.length ? `<p class="sk-muted"><b>Guessed keywords:</b> ${esc(gs.map(k => `${k} (${FQ_KG[k]})`).join("; "))}.</p>` : ""}<p class="sk-muted"><b>Kept simple:</b> only the Leader is moved, and the rest of the unit forms up around it. Buildings have one floor. There are no hills or roofs. Vehicles without a base count as a circle. A unit falling back may turn a little to find room. "Choose one" weapons use the best choice for the target. Only units with Aerial or Subterranean Deployment can start in Reserve.</p><p class="sk-muted">The rules are the free second edition rules from this app. They will be updated when the official rulebook is added.</p>`;
-  return `<div class="sk-setup">${pcHero(verName("ff"), "Play against the AI", "Lead your Strike Force against the AI on a colony world.")}
+  return `<div class="sk-setup">${pcHero(verName("ff"), pcTitle(S), "Lead a Strike Force on a colony world.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${fqBtn("resume", "Resume", "", "primary")} ${fqBtn("discard", "Discard")}</div>` : ""}
-    ${pcVs(pcArmy(0, "Your Strike Force", `<select id="fqP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, "AI Strike Force", `<select id="fqO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
+    ${pcMode(S, fqRender)}
+    ${pcVs(pcArmy(0, pcNar(P, "Your Strike Force"), `<select id="fqP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI Strike Force"), `<select id="fqO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
     <div class="sk-pick"><label>Game size<select id="fqLimS">${ffLimOpts(lim).map(k => `<option value="${k}" ${lim === k ? "selected" : ""}>${k.toLocaleString("en-US")} points, ${k >= 1500 ? "72 x 48" : "48 x 48"} inches</option>`).join("")}</select></label>
       <label>Mission<select id="fqMis">${Object.entries(FQ_MIS).map(([k, t]) => [k, t[0]]).concat([["r", "Pick one at random"]]).map(([k, t]) => `<option value="${k}" ${String(mis) === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
       <label>Table<select id="fqTer">${Object.entries(FQ_MAPS).map(([k, m]) => [k, m[0]]).concat([["x", "Random terrain"]]).map(([k, t]) => `<option value="${k}" ${(S.ter || "c") === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
-      <label>AI skill<select id="fqDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label></div>
+      ${P.pnp ? "" : `<label>AI skill<select id="fqDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`}</div>
     <p class="sk-muted">${mis === "r" ? "One of the five missions, picked when you start." : esc(FQ_MIS[mis][1])}</p>
     ${bad.length ? `<p class="sk-warnline">${esc(bad.map(l => `${l.name}: ${ffIssues(l)[0]}`).join(". "))}. You can still play it.</p>` : ""}${Math.abs(ffPts(pl) - ffPts(ol)) > lim * 0.08 ? `<p class="sk-warnline">These Strike Forces are not the same size (${ffPts(pl)} and ${ffPts(ol)} points).</p>` : ""}
     <div class="pc-go">${fqBtn("start", "Set up the battle", "", "primary sk-big")}${fqBtn("mload", "📂 Load a saved match")}${fqBtn("close", "Back to the builder")}</div>
-    ${pcSec("ffnote", "Notes and guesses", notes)}${pcSec("ffsim", "Win-rate simulator", fqSimSetup(), !!FQ.sim)}${pcSec("ffupd", "Updates", `<ul class="sk-end">${FQ_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
+    ${pcSec("ffnote", "Notes and guesses", notes)}${P.pnp ? "" : pcSec("ffsim", "Win-rate simulator", fqSimSetup(), !!FQ.sim)}${pcSec("ffupd", "Updates", `<ul class="sk-end">${FQ_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
 }
 function fqNotesHtml() {
   const L = FQ.notes.filter(n => Date.now() - n.at < 4300).slice(fqSmall() ? -2 : -4);
   FQ.notes = L;
   return L.length ? `<div class="sk-notes">${L.map(n => `<div class="sk-note ${n.i === "💀" ? "d" : "p"} s${n.s}" style="animation-delay:-${Date.now() - n.at}ms"><span class="sk-note-i">${n.i}</span>${esc(n.t)}</div>`).join("")}</div>` : "";
 }
-const fqCpH = s => `<span class="fq-pw s${s}" title="${s ? "The AI's" : "Your"} Command Points">${s ? "AI" : "You"} <b>${FQ.g.cp[s]}</b> CP</span>`;
+const fqCpH = s => `<span class="fq-pw s${s}" title="${esc(pcNar(FQ.g, s ? "The AI's" : "Your"))} Command Points">${esc(pcNar(FQ.g, s ? "AI" : "You"))} <b>${FQ.g.cp[s]}</b> CP</span>`;
 function fqRender() {
   const el = document.getElementById("fq");
   if (!el || !el.classList.contains("open") || FQ.nosave || FQ.fast) return;
+  pcPnpOn(FQ.g, el); PNP.save = fqSave;
   const g = FQ.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = FQ.sel + "|" + FQ.tgt;
-  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${fqBtn("close", "⏏ Exit to builder")}</div></div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${fqBtn("close", "⏏ Exit to builder")}</div></div>`;
   const sc = g ? g.over ? g.over.v : fqScore() : null, un = g ? {1: "points destroyed", 2: "Unit Strength in the circle", 3: "VP", 4: "points destroyed", 5: "VP"}[g.mis] : "";
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${sc[0]}</i> – <i class="s1">${sc[1]}</i> ${un}</span><span class="sk-tsp"></span>${pcMeasBtn(FQ)}<button class="tbtn${FQ.menu ? " on" : ""}" data-fq="menu" aria-haspopup="menu" aria-expanded="${FQ.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round} of ${g.maxR}` : "Setup"} · ${esc(FQ_MIS[g.mis][0])}</span>${FQ_PH[g.phase] ? `<span class="sk-bphase">${FQ_PH[g.phase]}</span>` : ""}${g.phase === "play" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI Turn" : "Your Turn"}</span>` : ""}${g.ev ? `<span class="sk-bphase" title="${esc(FQ_EV[g.ev][1])}">${esc(FQ_EV[g.ev][0])}</span>` : ""}<span class="sk-tsp"></span>${g.round ? fqCpH(0) + fqCpH(1) : ""}<button class="tbtn sk-vreset" data-fq="vreset" ${FQ.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round} of ${g.maxR}` : "Setup"} · ${esc(FQ_MIS[g.mis][0])}</span>${FQ_PH[g.phase] ? `<span class="sk-bphase">${FQ_PH[g.phase]}</span>` : ""}${g.phase === "play" ? `<span class="sk-bturn s${g.side}">${esc(pcNar(g, g.side ? "AI Turn" : "Your Turn"))}</span>` : ""}${g.ev ? `<span class="sk-bphase" title="${esc(FQ_EV[g.ev][1])}">${esc(FQ_EV[g.ev][0])}</span>` : ""}<span class="sk-tsp"></span>${g.round ? fqCpH(0) + fqCpH(1) : ""}<button class="tbtn sk-vreset" data-fq="vreset" ${FQ.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
   el.innerHTML = `<input type="file" id="fqFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${fqLeftHtml()}<div class="sk-board">${fqSvg()}${fqNotesHtml()}</div></div>${bot}${FQ.menu ? fqMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${fqSetupHtml()}</div></div>`) + rot;
   fqLeftFit();
   [".sk-lb1", ".sk-lb2", ".sk-panel"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i] && (i || FQ.lsig === sig)) e.scrollTop = keep[i]; });
@@ -35408,15 +35445,15 @@ function fqHit(p) {
 function fqTryTo(u, x, y) {
   const a = FQ.ask, g = FQ.g;
   if (a.k === "dep") {
-    const B = fqPlay(0).find(c => c.K.Capacity && Math.hypot(c.x - x, c.y - y) < c.r + 0.3);
+    const B = fqPlay(fqMe()).find(c => c.K.Capacity && Math.hypot(c.x - x, c.y - y) < c.r + 0.3);
     if (B && fqCanEnter(u, B)) return {k: "dep", in: B.id, x: B.x, y: B.y, c: 0};
-    for (let r = 0; r <= 4.5; r += 0.3) for (let i = 0; i < (r ? 16 : 1); i++) { const p = x + Math.cos(i * Math.PI / 8) * r, q = y + Math.sin(i * Math.PI / 8) * r; if (!fqDepOK(u, p, q)) return {x: p, y: q, a: -Math.PI / 2, k: "dep", c: 0, P: fqForm(u, p, q, -Math.PI / 2, {gap: 0.5})}; }
+    for (let r = 0; r <= 4.5; r += 0.3) for (let i = 0; i < (r ? 16 : 1); i++) { const p = x + Math.cos(i * Math.PI / 8) * r, q = y + Math.sin(i * Math.PI / 8) * r; if (!fqDepOK(u, p, q)) return {x: p, y: q, a: u.side ? Math.PI / 2 : -Math.PI / 2, k: "dep", c: 0, P: fqForm(u, p, q, u.side ? Math.PI / 2 : -Math.PI / 2, {gap: 0.5})}; }
     return null;
   }
   const free = a.k === "ask", K = free ? {adv: 1} : fqCan(u), at = fqFace(u, x, y);
   if (K.land) { for (let r = 0; r <= 1.5; r += 0.3) for (let i = 0; i < (r ? 12 : 1); i++) { const p = x + Math.cos(i * Math.PI / 6) * r, q = y + Math.sin(i * Math.PI / 6) * r; if (!fqLandOK(u, p, q)) return {x: p, y: q, a: at, k: "land", c: 0, P: fqForm(u, p, q, 0, {})}; } return null; }
   if (!free) {
-    const c = g.T.find(t => t.k === "bld" && fqIn(t, x, y)) || fqPlay(0).find(v => v !== u && v.K.Capacity && fqVis(v) && Math.hypot(v.x - x, v.y - y) < v.r + 0.2);
+    const c = g.T.find(t => t.k === "bld" && fqIn(t, x, y)) || fqPlay(fqMe()).find(v => v !== u && v.K.Capacity && fqVis(v) && Math.hypot(v.x - x, v.y - y) < v.r + 0.2);
     if (c) for (const m of ["adv", "spr"]) { const q = K[m] && fqGoIn(u, c, fqSpd(u, m), m); if (q) return {k: m, in: c.id, x: q.x, y: q.y, c: q.cost, path: fqPath(fqField(u, fqSpd(u, m), m), q.x, q.y)}; }
     if (c) return null;
   }
@@ -35431,7 +35468,7 @@ function fqTryTo(u, x, y) {
 }
 function fqDragPick(ev) {
   const p = fqPt(ev), u = p && fqHit(p);
-  if (!u || u.side || !fqMayAct(u) || FQ.mode) return null;
+  if (!u || u.side !== fqMe() || !fqMayAct(u) || FQ.mode) return null;
   const K = fqCan(u);
   return K.adv || K.spr ? u : null;
 }
@@ -35443,7 +35480,7 @@ function fqDragMove(svg, ev) {
   if (!D.moved) { D.moved = true; FQ.sel = u.id; document.querySelectorAll("#fq .sk-float").forEach(x => x.remove()); const K = fqCan(u); D.g = fqRchTag(u, K.adv ? fqSpd(u, "adv") : 0, "adv", K.spr ? fqSpd(u, "spr") : 0, "spr"); }
   let G = document.getElementById("fqDrag");
   if (!G) { G = document.createElementNS("http://www.w3.org/2000/svg", "g"); G.id = "fqDrag"; svg.appendChild(G); }
-  const h = fqHit(p), t = h && h.side ? h : null;
+  const h = fqHit(p), t = h && h.side !== fqMe() ? h : null;
   D.t = t && fqOpts(u, t).length ? t.id : null;
   D.to = D.t ? null : fqTryTo(u, p.x, p.y);
   const s = D.to;
@@ -35466,15 +35503,15 @@ function fqBoardClick(ev) {
   const h = fqHit(p);
   if (a && a.k === "ask") {
     if (h && a.foes && a.foes.includes(h.id) && a.opts.some(o => o.v === h.id)) { fqAnswer(h.id); return; }
-    if (a.unit && a.move && !(h && h.side)) { FQ.to = fqTryTo(fqU(a.unit), p.x, p.y); fqRender(); return; }
+    if (a.unit && a.move && !(h && h.side !== fqMe())) { FQ.to = fqTryTo(fqU(a.unit), p.x, p.y); fqRender(); return; }
     if (h && !a.move) { FQ.sel = h.id; fqRender(); }
     return;
   }
   if (a && a.k === "dep") {
-    const L = fqDepNext(0);
+    const L = fqDepNext(fqMe());
     let u = fqSel();
     if (!L.includes(u)) { u = L[0]; FQ.sel = u.id; }
-    if (h && !FQ.to && !(h.side === 0 && h.K.Capacity && fqCanEnter(u, h))) { FQ.sel = h.id; fqRender(); return; }
+    if (h && !FQ.to && !(h.side === fqMe() && h.K.Capacity && fqCanEnter(u, h))) { FQ.sel = h.id; fqRender(); return; }
     const t = fqTryTo(u, p.x, p.y);
     if (t) FQ.to = t; else toast(fqDepOK(u, p.x, p.y) || "There is no room there.");
     fqRender(); return;
@@ -35484,7 +35521,7 @@ function fqBoardClick(ev) {
     if (u && fqMayAct(u)) {
       if (m && m.k === "pick") { if (h && m.T.includes(h.id)) fqAnswer({...m.cmd, t: h.id}); return; }
       if (m) { FQ.mode = null; fqRender(); return; }
-      if (h && h.side) { Object.assign(FQ, {to: null, opt: null, tog: []}); if (fqOpts(u, h).length) FQ.tgt = h.id; else { FQ.tgt = null; toast(`${fqNm(u)} cannot reach or shoot ${fqNm(h)} now.`); } fqRender(); return; }
+      if (h && h.side !== fqMe()) { Object.assign(FQ, {to: null, opt: null, tog: []}); if (fqOpts(u, h).length) FQ.tgt = h.id; else { FQ.tgt = null; toast(`${fqNm(u)} cannot reach or shoot ${fqNm(h)} now.`); } fqRender(); return; }
       if (!h || h === u || FQ.to || g.act || (h.K.Capacity && fqCanEnter(u, h))) {
         const t = fqTryTo(u, p.x, p.y);
         if (t && (h !== u || FQ.to)) { FQ.to = t; FQ.tgt = null; fqRender(); return; }
@@ -35494,13 +35531,13 @@ function fqBoardClick(ev) {
     }
   }
   if (h) { fqSelect(h.id); return; }
-  Object.assign(FQ, {sel: g.act && !g.side ? g.act.id : null, mode: null, to: null, tgt: null});
+  Object.assign(FQ, {sel: g.act && g.side === fqMe() ? g.act.id : null, mode: null, to: null, tgt: null});
   if (!g.act) fqZoomOff();
   fqRender();
 }
 function fqSelect(id) {
   const u = fqU(id);
-  if (FQ.g.act && FQ.g.side === 0 && u && !u.side && FQ.g.act.id !== id) { FQ.look = id; }
+  if (FQ.g.act && FQ.g.side === fqMe() && u && u.side === fqMe() && FQ.g.act.id !== id) { FQ.look = id; }
   Object.assign(FQ, {more: 0, sel: id, mode: null, to: null, tgt: null, opt: null, tog: []});
   if (fqMayAct(u)) fqAutoZoom(u);
   fqRender();
@@ -35572,6 +35609,7 @@ function fqSimHtml() {
 }
 function fqSimUI() { const e = document.getElementById("fqSimOut"); if (e) e.innerHTML = fqSimHtml(); }
 function fqLeave() {
+  pcPnpOn(null);
   fqSimStop();
   clearTimeout(FQ.timer);
   FQ.gen = null; FQ.ask = null;
@@ -35600,7 +35638,7 @@ function fqStart() {
   const S = FQ.setup, pl = fqGet(S.p), ol = fqGet(S.o);
   if (!pl || !ol) return;
   FQ.saved = null; FQ.way = null; FQ.shot = null; FQ.az = 0;
-  fqNew(pl, ol, {dif: S.dif, mis: fqMisPick(S.mis), ter: S.ter, lim: fqLim()});
+  fqNew(pl, ol, {pnp: pcPnpNew(S), dif: S.dif, mis: fqMisPick(S.mis), ter: S.ter, lim: fqLim()});
   fqGo();
 }
 function fqExport() {
@@ -35642,7 +35680,7 @@ function fqClick(ev) {
     close: fqLeave, start: () => { if (!FQ.sim) fqStart(); }, resume: () => { if (!FQ.sim) fqResume(); }, simrun: fqSimRun, simstop: fqSimStop,
     discard: () => { FQ.saved = null; try { localStorage.removeItem(FQ_LS); } catch (e) {} fqRender(); },
     menu: () => set(FQ.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), legx: set(null), msurr: set("surr"), card: () => { FQ.cardU = t.dataset.u; set("card")(); },
-    surryes: () => { FQ.menu = null; if (g && g.phase !== "over") { clearTimeout(FQ.timer); FQ.gen = null; FQ.ask = null; g.over = {w: 1, v: fqScore(), txt: "You surrender."}; g.phase = "over"; fqLog("You surrender. The AI wins.", 1); fqSave(); } fqRender(); },
+    surryes: () => { FQ.menu = null; if (g && g.phase !== "over") { clearTimeout(FQ.timer); FQ.gen = null; FQ.ask = null; g.over = {w: 1 - fqMe(), v: fqScore(), txt: pcQuitT(g) || "You surrender."}; g.phase = "over"; fqLog(pcQuitT(g) || "You surrender. The AI wins.", 1 - fqMe()); fqSave(); } fqRender(); },
     fs: () => { FQ.menu = null; pcFull(!document.fullscreenElement); setTimeout(fqRender, 300); },
     msave: () => { FQ.menu = null; fqExport(); fqRender(); }, mload: () => { const f = document.getElementById("fqFile"); if (f) f.click(); },
     mrules: () => { FQ.menu = null; fqRender(); openRules(); },
@@ -35662,7 +35700,7 @@ function fqActK(k, d) {
   if (a.k === "dep") {
     if (k === "depall") { FQ.sel = null; fqAnswer({all: 1}); return; }
     if (k === "hold" && a.hold) { FQ.sel = null; fqAnswer({hold: 1}); return; }
-    const L = fqDepNext(0), w = L.includes(u) ? u : L[0];
+    const L = fqDepNext(fqMe()), w = L.includes(u) ? u : L[0];
     if (k === "res" && w && fqResOK(w)) { FQ.sel = null; fqAnswer({id: w.id, res: 1}); return; }
     if (k === "dep" && FQ.to && w) { const c = FQ.to.in ? {id: w.id, tr: FQ.to.in} : {id: w.id, x: FQ.to.x, y: FQ.to.y}; FQ.sel = null; fqAnswer(c); }
     return;

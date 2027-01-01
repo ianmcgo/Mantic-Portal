@@ -4,10 +4,10 @@ const fqPct = v => `${Math.round(Math.max(0, Math.min(1, v)) * 100)}%`;
 const fqBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-fq="${k}"${d || ""}>${t}</button>`;
 const FQ_UPDATES = [["v1.200", "Firefight Play AI: your lists or ready-made Strike Forces from 750 to 2,000 points, five missions, Faction and Command Orders, Assault Reactions, buildings, transports, Easy, Normal and Hard, and a win-rate simulator."]];
 const fqSel = () => FQ.sel ? fqU(FQ.sel) : null;
-const fqMy = () => !!(FQ.g && FQ.ask && FQ.ask.k === "turn" && FQ.g.side === 0 && !FQ.auto);
+const fqMy = () => !!(FQ.g && FQ.ask && FQ.ask.k === "turn" && FQ.g.side === fqMe() && !FQ.auto);
 const fqSmall = () => innerHeight < 520;
 const fqTokR = u => u.in ? 1.25 : Math.max(u.r, 0.72);
-function fqMayAct(u) { return fqMy() && fqMay(u) && (!!FQ.g.act || !FQ.g.ta || FQ.g.cp[0] > 0); }
+function fqMayAct(u) { return fqMy() && fqMay(u) && (!!FQ.g.act || !FQ.g.ta || FQ.g.cp[fqMe()] > 0); }
 
 function fqPaint() {
   const g = FQ.g, T = g.T.filter(f => f.k !== "smoke" && f.k !== "obs"), sig = JSON.stringify([T, g.W]);
@@ -59,7 +59,7 @@ function fqUcls(u) {
   if (g.phase !== "play") return "";
   if (g.act && g.act.id === u.id) return "act";
   if (u.done) return "done";
-  return !u.side && fqMy() && !g.act && fqMayAct(u) ? "todo" : "";
+  return u.side === fqMe() && fqMy() && !g.act && fqMayAct(u) ? "todo" : "";
 }
 function fqBadges(u) { const b = []; if (u.pin) b.push(["📌", "k"]); if (u.dirt) b.push(["▼", "b"]); if (u.shl) b.push([u.shl, "h"]); const n = fqInside(u.id).length; if (n) b.push([`+${n}`, "f"]); if (u.ta) b.push(["◎", "k"]); return b; }
 function fqTokSvg(u, cls) {
@@ -152,23 +152,23 @@ function fqWin() { const g = FQ.g; return g.mis === 1 || g.mis === 4 ? `You need
 
 function fqFloatSpec() {
   const g = FQ.g, a = FQ.ask, u = fqSel();
-  if (g.phase === "over") { const o = g.over, v = o.v; return {dock: 1, h: `<h4>${o.txt ? esc(o.txt) : o.w < 0 ? "A draw" : o.w ? "The AI wins" : "You win!"} ${v[0]} – ${v[1]}</h4><p>Points of units lost: you ${g.lost[0]}, AI ${g.lost[1]}. ${fqWin()}</p>${fqBtn("newgame", "New game", "", "primary")}${fqBtn("close", "Back to the builder")}`}; }
+  if (g.phase === "over") { const o = g.over, v = o.v; return {dock: 1, h: `<h4>${o.txt ? esc(o.txt) : o.w < 0 ? "A draw" : pcWinT(g, o.w)} ${v[0]} – ${v[1]}</h4><p>Points of units lost: ${esc(pcNar(g, `you ${g.lost[0]}, AI ${g.lost[1]}`))}. ${fqWin()}</p>${fqBtn("newgame", "New game", "", "primary")}${fqBtn("close", "Back to the builder")}`}; }
   if (!a) return null;
   if (a.k === "ask") {
     if (a.unit && FQ.to) return {dock: 1, h: `<h4>${esc(fqNm(fqU(a.unit)))}: ${FQ.to.c.toFixed(1)}"</h4>${fqBtn("free", "✔ Move here", "", "primary")}${fqBtn("tox", "✕")}`};
-    return {dock: 1, h: `<h4>${esc(a.q)}</h4>${a.move ? "<p>Tap a spot in the green area.</p>" : ""}${a.opts.map((o, i) => fqBtn("ans", esc(o.t), ` data-i="${i}"`, o.cls || "")).join("")}`};
+    return {dock: 1, h: `<h4>${esc(pcPr(g, a.q))}</h4>${a.move ? "<p>Tap a spot in the green area.</p>" : ""}${a.opts.map((o, i) => fqBtn("ans", esc(pcPr(g, o.t)), ` data-i="${i}"`, o.cls || "")).join("")}`};
   }
   if (a.k === "dep") {
-    const L = fqDepNext(0), v = L.includes(u) ? u : L[0];
+    const L = fqDepNext(fqMe()), v = L.includes(u) ? u : L[0];
     if (!v) return null;
     if (FQ.to) return {dock: 1, h: `<h4>${esc(fqNm(v))}${FQ.to.in ? ` rides in ${esc(fqNm(fqU(FQ.to.in)))}` : ""}</h4>${fqBtn("dep", FQ.to.in ? "✔ Get in" : "✔ Place here", "", "primary")}${fqBtn("tox", "✕")}`};
-    return {dock: 1, h: `<h4>Place ${esc(fqNm(v))} <small>${L.length} left</small></h4><p>Tap a spot in the blue strip${fqPlay(0).some(c => c.K.Capacity && fqCanEnter(v, c)) ? ", or a transport to ride in it" : ""}. Pick another unit in the list on the left.</p>${fqBtn("depall", "Place all for me")}${fqResOK(v) ? fqBtn("res", "Keep in Reserve") : ""}${a.hold ? fqBtn("hold", `Hold ${a.hold === 1 ? "this one" : `these ${a.hold}`} back`, ` title="Place them after the AI has deployed"`) : ""}`};
+    return {dock: 1, h: `<h4>Place ${esc(fqNm(v))} <small>${L.length} left</small></h4><p>Tap a spot in ${esc(pcP(g) ? "your strip" : "the blue strip")}${fqPlay(fqMe()).some(c => c.K.Capacity && fqCanEnter(v, c)) ? ", or a transport to ride in it" : ""}. Pick another unit in the list on the left.</p>${fqBtn("depall", "Place all for me")}${fqResOK(v) ? fqBtn("res", "Keep in Reserve") : ""}${a.hold ? fqBtn("hold", `Hold ${a.hold === 1 ? "this one" : `these ${a.hold}`} back`, ` title="Place them after the other side has deployed"`) : ""}`};
   }
   if (!fqMy()) return null;
-  if (!u || u.side || u.dead || (!fqMayAct(u) && !g.act)) {
-    const n = fqUndone(0).length, ex = g.ta && g.cp[0] > 0 && n;
-    if (g.ta) return {dock: 1, h: `<h4>Your Turn is over${ex ? ", or push on" : ""}</h4>${ex ? `<p>Tap another unit for an Extra Activation, 1 Command Point (you have ${g.cp[0]}).</p>` : ""}${fqBtn("next", "End Turn ▸", "", "primary")}`};
-    return {dock: 1, h: `<h4>Your Turn: pick a unit</h4><p>Tap one of your units with a gold ring. ${n} left to act, ${g.cp[0]} Command Point${g.cp[0] === 1 ? "" : "s"}.</p>`};
+  if (!u || u.side !== fqMe() || u.dead || (!fqMayAct(u) && !g.act)) {
+    const n = fqUndone(fqMe()).length, ex = g.ta && g.cp[fqMe()] > 0 && n;
+    if (g.ta) return {dock: 1, h: `<h4>Your Turn is over${ex ? ", or push on" : ""}</h4>${ex ? `<p>Tap another unit for an Extra Activation, 1 Command Point (you have ${g.cp[fqMe()]}).</p>` : ""}${fqBtn("next", "End Turn ▸", "", "primary")}`};
+    return {dock: 1, h: `<h4>Your Turn: pick a unit</h4><p>Tap one of your units with a gold ring. ${n} left to act, ${g.cp[fqMe()]} Command Point${g.cp[fqMe()] === 1 ? "" : "s"}.</p>`};
   }
   const K = fqCan(u), A = K.A, m = FQ.mode, act = g.act && g.act.id === u.id;
   if (FQ.to) {
@@ -178,7 +178,7 @@ function fqFloatSpec() {
   if (m && m.k === "pick") return {dock: 1, h: `<h4>${esc(m.t)}</h4><p>Tap a ringed unit.</p>${fqBtn("mx", "✕ Cancel")}`};
   if (m && m.k === "ord") {
     const L = fqOrders(u), C = fqCmds(u);
-    return {dock: 1, col: 1, h: `<h4>Orders <small>${g.cp[0]} Command Point${g.cp[0] === 1 ? "" : "s"}</small></h4>${L.map(o => fqBtn("ordgo", `★ ${esc(o.d.n)}${o.b ? ", Boosted" : ""} (${o.c}) <small>${esc(o.d.t)}${o.b ? `; ${esc(o.d.tb)}` : ""}</small>`, ` data-i="${o.i}" data-b="${o.b}"`)).join("")}${C.map(c => fqBtn("cmdgo", `⚑ ${esc(c.n)} (${c.c}) <small>${esc(c.d.t)}. Range ${c.r || 12}"</small>`, ` data-i="${c.i}"`)).join("")}${fqBtn("mx", "✕ Cancel")}`};
+    return {dock: 1, col: 1, h: `<h4>Orders <small>${g.cp[fqMe()]} Command Point${g.cp[fqMe()] === 1 ? "" : "s"}</small></h4>${L.map(o => fqBtn("ordgo", `★ ${esc(o.d.n)}${o.b ? ", Boosted" : ""} (${o.c}) <small>${esc(o.d.t)}${o.b ? `; ${esc(o.d.tb)}` : ""}</small>`, ` data-i="${o.i}" data-b="${o.b}"`)).join("")}${C.map(c => fqBtn("cmdgo", `⚑ ${esc(c.n)} (${c.c}) <small>${esc(c.d.t)}. Range ${c.r || 12}"</small>`, ` data-i="${c.i}"`)).join("")}${fqBtn("mx", "✕ Cancel")}`};
   }
   if (FQ.tgt) {
     const t = fqU(FQ.tgt), L = t && fqVis(t) ? fqOpts(u, t) : [];
@@ -239,14 +239,14 @@ function fqCardHtml(u) {
   if (g.act && g.act.id === u.id && g.act.ord) c.push([FQ_ORD[u.fac][g.act.ord.i].n]);
   u.M.forEach(m => { if (!m.d) u.C[m.c].w.forEach(w => { const k = `<b>${esc(w.n)}:</b> ${fqWpTxt(w)}`; W[k] = (W[k] || 0) + 1; }); });
   const cl = fqInside(u.id);
-  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${u.side ? "AI" : "Yours"} · ${esc(u.type)} · ${u.pts} pts</small></div></div>
+  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${esc(pcOwnT(g, u.side))} · ${esc(u.type)} · ${u.pts} pts</small></div></div>
     <div class="sk-stats fq-stats">${S("SP", `${fqSpd(u, "adv")}/${fqSpd(u, "spr")}`)}${S("SH", u.SH ? u.SH + "+" : "-")}${S("AS", u.AS ? u.AS + "+" : "-")}${S("AR", u.AR + "+")}${S("NE", u.ne + "+")}${S("HE", u.he)}${S("US", u.dead ? 0 : u.us)}</div>
     <div class="sk-conds"><span class="sk-cond">Models ${fqCnt(u)}/${u.n0}</span><span class="sk-cond">Health ${fqHPs(u)}/${u.n0 * u.hp}</span>${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
     ${Object.entries(W).map(([k, n]) => `<p class="kp-sp">${n > 1 ? `${n} × ` : ""}${k}</p>`).join("")}${u.kw.length ? `<p class="kp-sp"><b>Keywords:</b> ${[...new Set(u.kw)].map(kw).join(", ")}</p>` : ""}${u.cmd.length ? `<p class="kp-sp"><b>Command Orders:</b> ${u.cmd.map(x => FQ_CMD[x.n] ? `${esc(x.n)} (${x.c})` : `<s title="Not used: its text is not free">${esc(x.n)}</s>`).join(", ")}</p>` : ""}${cl.length ? `<p class="kp-sp"><b>Inside:</b> ${cl.map(v => esc(fqNm(v))).join(", ")}</p>` : ""}<p>${fqBtn("card", "🂠 Full card", ` data-u="${u.id}"`, "small")}</p>`;
 }
 function fqRosterHtml() {
   const g = FQ.g;
-  return [0, 1].map(s => { const L = g.units.filter(u => u.side === s), on = L.filter(u => !u.dead); return `<div class="sk-lh">${s ? "AI Strike Force" : "Your Strike Force"} <small>${on.length} of ${L.length} left</small></div><div class="sk-lact">${on.concat(L.filter(u => u.dead)).map(u => `<button class="sk-lu${FQ.sel === u.id ? " on" : ""}${u.done || u.dead ? " fp-dn" : ""}${u.dead ? " fq-dd" : ""}" data-fq="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${u.dead ? "destroyed" : u.res ? "in Reserve" : u.x == null ? "not placed yet" : `${u.n0 > 1 ? `Models ${fqCnt(u)}/${u.n0}` : `Health ${fqHPs(u)}/${u.hp}`}${u.pin ? " · Pinned" : ""}${u.tr ? " · riding" : ""}${u.done && g.phase === "play" ? " · done" : ""}`}</small></span></button>`).join("")}</div>`; }).join("");
+  return [0, 1].map(s => { const L = g.units.filter(u => u.side === s), on = L.filter(u => !u.dead); return `<div class="sk-lh">${esc(pcNar(g, s ? "AI Strike Force" : "Your Strike Force"))} <small>${on.length} of ${L.length} left</small></div><div class="sk-lact">${on.concat(L.filter(u => u.dead)).map(u => `<button class="sk-lu${FQ.sel === u.id ? " on" : ""}${u.done || u.dead ? " fp-dn" : ""}${u.dead ? " fq-dd" : ""}" data-fq="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${u.dead ? "destroyed" : u.res ? "in Reserve" : u.x == null ? "not placed yet" : `${u.n0 > 1 ? `Models ${fqCnt(u)}/${u.n0}` : `Health ${fqHPs(u)}/${u.hp}`}${u.pin ? " · Pinned" : ""}${u.tr ? " · riding" : ""}${u.done && g.phase === "play" ? " · done" : ""}`}</small></span></button>`).join("")}</div>`; }).join("");
 }
 function fqLeftHtml() {
   const g = FQ.g, u = FQ.tgt && fqU(FQ.tgt) || fqSel();
@@ -254,15 +254,15 @@ function fqLeftHtml() {
 }
 function fqLegend() {
   const sw = (c, t, x) => `<li><span class="fp-sw fq-sw" style="background:${c}">${x || ""}</span><span>${t}</span></li>`, g = FQ.g;
-  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${fqBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Units</h5><ul class="fq-leg">${sw("#24476f", "The bright ring is the Leader. Range and sight are worked out from it. Red is the AI.")}${sw("#d9b13c", "A gold ring: this unit can act now.")}${sw("#7a1b12", "Pinned. Its first short action removes the marker.", "📌")}${sw("#2a5f3a", "Hit the Dirt. In Cover until it next activates.", "▼")}${sw("#2f7f9f", "Shields left.", "2")}${sw("#a8741c", "Units riding inside this transport.", "+1")}</ul><h5>Moving</h5><ul class="fq-leg">${sw("#57c072", "Green: Advance, a short action.")}${sw("#e0a93c", "Amber: Sprint, a long action. Tap a ringed enemy in reach to Charge.")}</ul><h5>Terrain</h5><ul class="fq-leg">${sw("#3d6a2a", "Woods: Height 5, Difficult Terrain.")}${sw("#8b8372", "Ruins: Height 2, Difficult Terrain.")}${sw("#7a6045", "Craters: Height 1, Difficult Terrain.")}${sw("#5b6068", "Buildings: Height 4. Tap one to move a unit inside if it fits. Tanks and labs are solid.")}${sw("#c9a23a", "Barricades: Height 1 Obstacles.")}</ul><p>Units can Advance over Difficult Terrain and Obstacles, but not Sprint over them. A Charge can cross them and is Hindered.</p>${g.mis === 3 ? `<h5>Objectives</h5><p>Touch one with a model while the Leader is within 3". The most Unit Strength holds it.</p>` : g.mis === 5 ? "<h5>Labs</h5><p>A unit touching a lab can Search it as a short action.</p>" : ""}</div></div></div>`;
+  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${fqBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Units</h5><ul class="fq-leg">${sw("#24476f", pcLeg(FQ.g, "The bright ring is the Leader. Range and sight are worked out from it. Red is the AI."))}${sw("#d9b13c", "A gold ring: this unit can act now.")}${sw("#7a1b12", "Pinned. Its first short action removes the marker.", "📌")}${sw("#2a5f3a", "Hit the Dirt. In Cover until it next activates.", "▼")}${sw("#2f7f9f", "Shields left.", "2")}${sw("#a8741c", "Units riding inside this transport.", "+1")}</ul><h5>Moving</h5><ul class="fq-leg">${sw("#57c072", "Green: Advance, a short action.")}${sw("#e0a93c", "Amber: Sprint, a long action. Tap a ringed enemy in reach to Charge.")}</ul><h5>Terrain</h5><ul class="fq-leg">${sw("#3d6a2a", "Woods: Height 5, Difficult Terrain.")}${sw("#8b8372", "Ruins: Height 2, Difficult Terrain.")}${sw("#7a6045", "Craters: Height 1, Difficult Terrain.")}${sw("#5b6068", "Buildings: Height 4. Tap one to move a unit inside if it fits. Tanks and labs are solid.")}${sw("#c9a23a", "Barricades: Height 1 Obstacles.")}</ul><p>Units can Advance over Difficult Terrain and Obstacles, but not Sprint over them. A Charge can cross them and is Hindered.</p>${g.mis === 3 ? `<h5>Objectives</h5><p>Touch one with a model while the Leader is within 3". The most Unit Strength holds it.</p>` : g.mis === 5 ? "<h5>Labs</h5><p>A unit touching a lab can Search it as a short action.</p>" : ""}</div></div></div>`;
 }
 function fqMenuHtml() {
   const g = FQ.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-fq="${k}">${t}</button>`;
-  if (FQ.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? The AI wins.</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
+  if (FQ.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? ${esc(pcPr(g, "The AI wins."))}</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
   if (FQ.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd"><ul>${FQ_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
   if (FQ.menu === "legend") return fqLegend();
   if (FQ.menu === "card") { const u = fqU(FQ.cardU); return `<div class="sk-legmod"><div class="sk-legbox fq-cardbox" role="dialog" aria-label="Unit card"><div class="sk-leghd"><h4>${esc(u.n)}</h4>${fqBtn("legx", "✕")}</div><div class="sk-legbody">${ffUnitHtml(ffBase(u.q), u.q)}</div></div></div>`; }
-  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="fqDice" ${FQ.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Firefight rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.round ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
+  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}${pcSkipRow(FQ.g)}<label class="sk-mck"><input type="checkbox" id="fqDice" ${FQ.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Firefight rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.round ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
 const FQ_PH = {roll: "Setting up", deploy: "Deployment", next: "", start: "Rolling for Command Points", play: "", end: "End Phase", over: "Game over"};
 const fqPre = () => FF_FACTIONS.filter(f => ffCat(f.id).some(b => b.type === "Troop" && b.img) && ffCat(f.id).some(b => b.type === "Command" && b.img));
@@ -271,39 +271,41 @@ const fqLim = () => { const S = FQ.setup, m = fqLists().find(l => l.id === S.p);
 const fqGet = id => String(id || "").startsWith("pre-") && fqPre().some(f => "pre-" + f.id === id) ? fqAuto(id.slice(4), fqLim()) : fqLists().find(l => l.id === id) || null;
 const fqMisPick = s => s === "r" ? 1 + crypto.getRandomValues(new Uint8Array(1))[0] % 5 : +s || 1;
 function fqSetupHtml() {
-  const S = FQ.setup, sv = FQ.saved, mine = fqLists(), pre = fqPre();
+  const S = FQ.setup, P = pcSetG(S), sv = FQ.saved, mine = fqLists(), pre = fqPre();
   if (!fqGet(S.p)) { const c = store(true, FF_CUR); S.p = mine.some(l => l.id === c) ? c : mine.length ? mine[0].id : "pre-enforcers"; }
   if (!fqGet(S.o)) S.o = "pre-" + (fqGet(S.p).faction === "veer-myn" ? "enforcers" : "veer-myn");
   const lim = fqLim(), opt = id => (mine.length ? `<optgroup label="Your lists">${mine.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(ffFacName(l.faction))} · ${ffPts(l)} pts</option>`).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${pre.map(f => `<option value="pre-${f.id}" ${"pre-" + f.id === id ? "selected" : ""}>${esc(ffFacName(f.id))} (ready-made)</option>`).join("")}</optgroup>`;
   const pl = fqGet(S.p), ol = fqGet(S.o), pics = l => l.units.map(q => (ffBase(q) || {}).img), cnt = l => { const C = {}; l.units.forEach(q => { const b = ffBase(q); if (b) C[b.name] = (C[b.name] || 0) + 1; }); return `${esc(ffFacName(l.faction))} · ${ffPts(l)} pts · ${Object.entries(C).map(([n, k]) => (k > 1 ? k + " " : "") + esc(n)).join(", ")}`; };
   const un = [...new Set(fqUnused(pl).concat(fqUnused(ol)))], gs = fqGuessed([pl, ol]), bad = [pl, ol].filter(l => ffIssues(l).length), mis = S.mis === "r" ? "r" : FQ_MIS[S.mis] ? +S.mis : 1;
   const notes = `${un.length ? `<p class="sk-warnline">Not used in Play AI, because Mantic has not published the text for free: ${esc(un.join(", "))}.</p>` : ""}${gs.length ? `<p class="sk-muted"><b>Guessed keywords:</b> ${esc(gs.map(k => `${k} (${FQ_KG[k]})`).join("; "))}.</p>` : ""}<p class="sk-muted"><b>Kept simple:</b> only the Leader is moved, and the rest of the unit forms up around it. Buildings have one floor. There are no hills or roofs. Vehicles without a base count as a circle. A unit falling back may turn a little to find room. "Choose one" weapons use the best choice for the target. Only units with Aerial or Subterranean Deployment can start in Reserve.</p><p class="sk-muted">The rules are the free second edition rules from this app. They will be updated when the official rulebook is added.</p>`;
-  return `<div class="sk-setup">${pcHero(verName("ff"), "Play against the AI", "Lead your Strike Force against the AI on a colony world.")}
+  return `<div class="sk-setup">${pcHero(verName("ff"), pcTitle(S), "Lead a Strike Force on a colony world.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${fqBtn("resume", "Resume", "", "primary")} ${fqBtn("discard", "Discard")}</div>` : ""}
-    ${pcVs(pcArmy(0, "Your Strike Force", `<select id="fqP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, "AI Strike Force", `<select id="fqO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
+    ${pcMode(S, fqRender)}
+    ${pcVs(pcArmy(0, pcNar(P, "Your Strike Force"), `<select id="fqP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI Strike Force"), `<select id="fqO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
     <div class="sk-pick"><label>Game size<select id="fqLimS">${ffLimOpts(lim).map(k => `<option value="${k}" ${lim === k ? "selected" : ""}>${k.toLocaleString("en-US")} points, ${k >= 1500 ? "72 x 48" : "48 x 48"} inches</option>`).join("")}</select></label>
       <label>Mission<select id="fqMis">${Object.entries(FQ_MIS).map(([k, t]) => [k, t[0]]).concat([["r", "Pick one at random"]]).map(([k, t]) => `<option value="${k}" ${String(mis) === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
       <label>Table<select id="fqTer">${Object.entries(FQ_MAPS).map(([k, m]) => [k, m[0]]).concat([["x", "Random terrain"]]).map(([k, t]) => `<option value="${k}" ${(S.ter || "c") === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
-      <label>AI skill<select id="fqDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label></div>
+      ${P.pnp ? "" : `<label>AI skill<select id="fqDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`}</div>
     <p class="sk-muted">${mis === "r" ? "One of the five missions, picked when you start." : esc(FQ_MIS[mis][1])}</p>
     ${bad.length ? `<p class="sk-warnline">${esc(bad.map(l => `${l.name}: ${ffIssues(l)[0]}`).join(". "))}. You can still play it.</p>` : ""}${Math.abs(ffPts(pl) - ffPts(ol)) > lim * 0.08 ? `<p class="sk-warnline">These Strike Forces are not the same size (${ffPts(pl)} and ${ffPts(ol)} points).</p>` : ""}
     <div class="pc-go">${fqBtn("start", "Set up the battle", "", "primary sk-big")}${fqBtn("mload", "📂 Load a saved match")}${fqBtn("close", "Back to the builder")}</div>
-    ${pcSec("ffnote", "Notes and guesses", notes)}${pcSec("ffsim", "Win-rate simulator", fqSimSetup(), !!FQ.sim)}${pcSec("ffupd", "Updates", `<ul class="sk-end">${FQ_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
+    ${pcSec("ffnote", "Notes and guesses", notes)}${P.pnp ? "" : pcSec("ffsim", "Win-rate simulator", fqSimSetup(), !!FQ.sim)}${pcSec("ffupd", "Updates", `<ul class="sk-end">${FQ_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
 }
 function fqNotesHtml() {
   const L = FQ.notes.filter(n => Date.now() - n.at < 4300).slice(fqSmall() ? -2 : -4);
   FQ.notes = L;
   return L.length ? `<div class="sk-notes">${L.map(n => `<div class="sk-note ${n.i === "💀" ? "d" : "p"} s${n.s}" style="animation-delay:-${Date.now() - n.at}ms"><span class="sk-note-i">${n.i}</span>${esc(n.t)}</div>`).join("")}</div>` : "";
 }
-const fqCpH = s => `<span class="fq-pw s${s}" title="${s ? "The AI's" : "Your"} Command Points">${s ? "AI" : "You"} <b>${FQ.g.cp[s]}</b> CP</span>`;
+const fqCpH = s => `<span class="fq-pw s${s}" title="${esc(pcNar(FQ.g, s ? "The AI's" : "Your"))} Command Points">${esc(pcNar(FQ.g, s ? "AI" : "You"))} <b>${FQ.g.cp[s]}</b> CP</span>`;
 function fqRender() {
   const el = document.getElementById("fq");
   if (!el || !el.classList.contains("open") || FQ.nosave || FQ.fast) return;
+  pcPnpOn(FQ.g, el); PNP.save = fqSave;
   const g = FQ.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = FQ.sel + "|" + FQ.tgt;
-  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${fqBtn("close", "⏏ Exit to builder")}</div></div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${fqBtn("close", "⏏ Exit to builder")}</div></div>`;
   const sc = g ? g.over ? g.over.v : fqScore() : null, un = g ? {1: "points destroyed", 2: "Unit Strength in the circle", 3: "VP", 4: "points destroyed", 5: "VP"}[g.mis] : "";
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${sc[0]}</i> – <i class="s1">${sc[1]}</i> ${un}</span><span class="sk-tsp"></span>${pcMeasBtn(FQ)}<button class="tbtn${FQ.menu ? " on" : ""}" data-fq="menu" aria-haspopup="menu" aria-expanded="${FQ.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round} of ${g.maxR}` : "Setup"} · ${esc(FQ_MIS[g.mis][0])}</span>${FQ_PH[g.phase] ? `<span class="sk-bphase">${FQ_PH[g.phase]}</span>` : ""}${g.phase === "play" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI Turn" : "Your Turn"}</span>` : ""}${g.ev ? `<span class="sk-bphase" title="${esc(FQ_EV[g.ev][1])}">${esc(FQ_EV[g.ev][0])}</span>` : ""}<span class="sk-tsp"></span>${g.round ? fqCpH(0) + fqCpH(1) : ""}<button class="tbtn sk-vreset" data-fq="vreset" ${FQ.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round} of ${g.maxR}` : "Setup"} · ${esc(FQ_MIS[g.mis][0])}</span>${FQ_PH[g.phase] ? `<span class="sk-bphase">${FQ_PH[g.phase]}</span>` : ""}${g.phase === "play" ? `<span class="sk-bturn s${g.side}">${esc(pcNar(g, g.side ? "AI Turn" : "Your Turn"))}</span>` : ""}${g.ev ? `<span class="sk-bphase" title="${esc(FQ_EV[g.ev][1])}">${esc(FQ_EV[g.ev][0])}</span>` : ""}<span class="sk-tsp"></span>${g.round ? fqCpH(0) + fqCpH(1) : ""}<button class="tbtn sk-vreset" data-fq="vreset" ${FQ.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
   el.innerHTML = `<input type="file" id="fqFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${fqLeftHtml()}<div class="sk-board">${fqSvg()}${fqNotesHtml()}</div></div>${bot}${FQ.menu ? fqMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${fqSetupHtml()}</div></div>`) + rot;
   fqLeftFit();
   [".sk-lb1", ".sk-lb2", ".sk-panel"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i] && (i || FQ.lsig === sig)) e.scrollTop = keep[i]; });
@@ -369,15 +371,15 @@ function fqHit(p) {
 function fqTryTo(u, x, y) {
   const a = FQ.ask, g = FQ.g;
   if (a.k === "dep") {
-    const B = fqPlay(0).find(c => c.K.Capacity && Math.hypot(c.x - x, c.y - y) < c.r + 0.3);
+    const B = fqPlay(fqMe()).find(c => c.K.Capacity && Math.hypot(c.x - x, c.y - y) < c.r + 0.3);
     if (B && fqCanEnter(u, B)) return {k: "dep", in: B.id, x: B.x, y: B.y, c: 0};
-    for (let r = 0; r <= 4.5; r += 0.3) for (let i = 0; i < (r ? 16 : 1); i++) { const p = x + Math.cos(i * Math.PI / 8) * r, q = y + Math.sin(i * Math.PI / 8) * r; if (!fqDepOK(u, p, q)) return {x: p, y: q, a: -Math.PI / 2, k: "dep", c: 0, P: fqForm(u, p, q, -Math.PI / 2, {gap: 0.5})}; }
+    for (let r = 0; r <= 4.5; r += 0.3) for (let i = 0; i < (r ? 16 : 1); i++) { const p = x + Math.cos(i * Math.PI / 8) * r, q = y + Math.sin(i * Math.PI / 8) * r; if (!fqDepOK(u, p, q)) return {x: p, y: q, a: u.side ? Math.PI / 2 : -Math.PI / 2, k: "dep", c: 0, P: fqForm(u, p, q, u.side ? Math.PI / 2 : -Math.PI / 2, {gap: 0.5})}; }
     return null;
   }
   const free = a.k === "ask", K = free ? {adv: 1} : fqCan(u), at = fqFace(u, x, y);
   if (K.land) { for (let r = 0; r <= 1.5; r += 0.3) for (let i = 0; i < (r ? 12 : 1); i++) { const p = x + Math.cos(i * Math.PI / 6) * r, q = y + Math.sin(i * Math.PI / 6) * r; if (!fqLandOK(u, p, q)) return {x: p, y: q, a: at, k: "land", c: 0, P: fqForm(u, p, q, 0, {})}; } return null; }
   if (!free) {
-    const c = g.T.find(t => t.k === "bld" && fqIn(t, x, y)) || fqPlay(0).find(v => v !== u && v.K.Capacity && fqVis(v) && Math.hypot(v.x - x, v.y - y) < v.r + 0.2);
+    const c = g.T.find(t => t.k === "bld" && fqIn(t, x, y)) || fqPlay(fqMe()).find(v => v !== u && v.K.Capacity && fqVis(v) && Math.hypot(v.x - x, v.y - y) < v.r + 0.2);
     if (c) for (const m of ["adv", "spr"]) { const q = K[m] && fqGoIn(u, c, fqSpd(u, m), m); if (q) return {k: m, in: c.id, x: q.x, y: q.y, c: q.cost, path: fqPath(fqField(u, fqSpd(u, m), m), q.x, q.y)}; }
     if (c) return null;
   }
@@ -392,7 +394,7 @@ function fqTryTo(u, x, y) {
 }
 function fqDragPick(ev) {
   const p = fqPt(ev), u = p && fqHit(p);
-  if (!u || u.side || !fqMayAct(u) || FQ.mode) return null;
+  if (!u || u.side !== fqMe() || !fqMayAct(u) || FQ.mode) return null;
   const K = fqCan(u);
   return K.adv || K.spr ? u : null;
 }
@@ -404,7 +406,7 @@ function fqDragMove(svg, ev) {
   if (!D.moved) { D.moved = true; FQ.sel = u.id; document.querySelectorAll("#fq .sk-float").forEach(x => x.remove()); const K = fqCan(u); D.g = fqRchTag(u, K.adv ? fqSpd(u, "adv") : 0, "adv", K.spr ? fqSpd(u, "spr") : 0, "spr"); }
   let G = document.getElementById("fqDrag");
   if (!G) { G = document.createElementNS("http://www.w3.org/2000/svg", "g"); G.id = "fqDrag"; svg.appendChild(G); }
-  const h = fqHit(p), t = h && h.side ? h : null;
+  const h = fqHit(p), t = h && h.side !== fqMe() ? h : null;
   D.t = t && fqOpts(u, t).length ? t.id : null;
   D.to = D.t ? null : fqTryTo(u, p.x, p.y);
   const s = D.to;
@@ -427,15 +429,15 @@ function fqBoardClick(ev) {
   const h = fqHit(p);
   if (a && a.k === "ask") {
     if (h && a.foes && a.foes.includes(h.id) && a.opts.some(o => o.v === h.id)) { fqAnswer(h.id); return; }
-    if (a.unit && a.move && !(h && h.side)) { FQ.to = fqTryTo(fqU(a.unit), p.x, p.y); fqRender(); return; }
+    if (a.unit && a.move && !(h && h.side !== fqMe())) { FQ.to = fqTryTo(fqU(a.unit), p.x, p.y); fqRender(); return; }
     if (h && !a.move) { FQ.sel = h.id; fqRender(); }
     return;
   }
   if (a && a.k === "dep") {
-    const L = fqDepNext(0);
+    const L = fqDepNext(fqMe());
     let u = fqSel();
     if (!L.includes(u)) { u = L[0]; FQ.sel = u.id; }
-    if (h && !FQ.to && !(h.side === 0 && h.K.Capacity && fqCanEnter(u, h))) { FQ.sel = h.id; fqRender(); return; }
+    if (h && !FQ.to && !(h.side === fqMe() && h.K.Capacity && fqCanEnter(u, h))) { FQ.sel = h.id; fqRender(); return; }
     const t = fqTryTo(u, p.x, p.y);
     if (t) FQ.to = t; else toast(fqDepOK(u, p.x, p.y) || "There is no room there.");
     fqRender(); return;
@@ -445,7 +447,7 @@ function fqBoardClick(ev) {
     if (u && fqMayAct(u)) {
       if (m && m.k === "pick") { if (h && m.T.includes(h.id)) fqAnswer({...m.cmd, t: h.id}); return; }
       if (m) { FQ.mode = null; fqRender(); return; }
-      if (h && h.side) { Object.assign(FQ, {to: null, opt: null, tog: []}); if (fqOpts(u, h).length) FQ.tgt = h.id; else { FQ.tgt = null; toast(`${fqNm(u)} cannot reach or shoot ${fqNm(h)} now.`); } fqRender(); return; }
+      if (h && h.side !== fqMe()) { Object.assign(FQ, {to: null, opt: null, tog: []}); if (fqOpts(u, h).length) FQ.tgt = h.id; else { FQ.tgt = null; toast(`${fqNm(u)} cannot reach or shoot ${fqNm(h)} now.`); } fqRender(); return; }
       if (!h || h === u || FQ.to || g.act || (h.K.Capacity && fqCanEnter(u, h))) {
         const t = fqTryTo(u, p.x, p.y);
         if (t && (h !== u || FQ.to)) { FQ.to = t; FQ.tgt = null; fqRender(); return; }
@@ -455,13 +457,13 @@ function fqBoardClick(ev) {
     }
   }
   if (h) { fqSelect(h.id); return; }
-  Object.assign(FQ, {sel: g.act && !g.side ? g.act.id : null, mode: null, to: null, tgt: null});
+  Object.assign(FQ, {sel: g.act && g.side === fqMe() ? g.act.id : null, mode: null, to: null, tgt: null});
   if (!g.act) fqZoomOff();
   fqRender();
 }
 function fqSelect(id) {
   const u = fqU(id);
-  if (FQ.g.act && FQ.g.side === 0 && u && !u.side && FQ.g.act.id !== id) { FQ.look = id; }
+  if (FQ.g.act && FQ.g.side === fqMe() && u && u.side === fqMe() && FQ.g.act.id !== id) { FQ.look = id; }
   Object.assign(FQ, {more: 0, sel: id, mode: null, to: null, tgt: null, opt: null, tog: []});
   if (fqMayAct(u)) fqAutoZoom(u);
   fqRender();
@@ -533,6 +535,7 @@ function fqSimHtml() {
 }
 function fqSimUI() { const e = document.getElementById("fqSimOut"); if (e) e.innerHTML = fqSimHtml(); }
 function fqLeave() {
+  pcPnpOn(null);
   fqSimStop();
   clearTimeout(FQ.timer);
   FQ.gen = null; FQ.ask = null;
@@ -561,7 +564,7 @@ function fqStart() {
   const S = FQ.setup, pl = fqGet(S.p), ol = fqGet(S.o);
   if (!pl || !ol) return;
   FQ.saved = null; FQ.way = null; FQ.shot = null; FQ.az = 0;
-  fqNew(pl, ol, {dif: S.dif, mis: fqMisPick(S.mis), ter: S.ter, lim: fqLim()});
+  fqNew(pl, ol, {pnp: pcPnpNew(S), dif: S.dif, mis: fqMisPick(S.mis), ter: S.ter, lim: fqLim()});
   fqGo();
 }
 function fqExport() {
@@ -603,7 +606,7 @@ function fqClick(ev) {
     close: fqLeave, start: () => { if (!FQ.sim) fqStart(); }, resume: () => { if (!FQ.sim) fqResume(); }, simrun: fqSimRun, simstop: fqSimStop,
     discard: () => { FQ.saved = null; try { localStorage.removeItem(FQ_LS); } catch (e) {} fqRender(); },
     menu: () => set(FQ.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), legx: set(null), msurr: set("surr"), card: () => { FQ.cardU = t.dataset.u; set("card")(); },
-    surryes: () => { FQ.menu = null; if (g && g.phase !== "over") { clearTimeout(FQ.timer); FQ.gen = null; FQ.ask = null; g.over = {w: 1, v: fqScore(), txt: "You surrender."}; g.phase = "over"; fqLog("You surrender. The AI wins.", 1); fqSave(); } fqRender(); },
+    surryes: () => { FQ.menu = null; if (g && g.phase !== "over") { clearTimeout(FQ.timer); FQ.gen = null; FQ.ask = null; g.over = {w: 1 - fqMe(), v: fqScore(), txt: pcQuitT(g) || "You surrender."}; g.phase = "over"; fqLog(pcQuitT(g) || "You surrender. The AI wins.", 1 - fqMe()); fqSave(); } fqRender(); },
     fs: () => { FQ.menu = null; pcFull(!document.fullscreenElement); setTimeout(fqRender, 300); },
     msave: () => { FQ.menu = null; fqExport(); fqRender(); }, mload: () => { const f = document.getElementById("fqFile"); if (f) f.click(); },
     mrules: () => { FQ.menu = null; fqRender(); openRules(); },
@@ -623,7 +626,7 @@ function fqActK(k, d) {
   if (a.k === "dep") {
     if (k === "depall") { FQ.sel = null; fqAnswer({all: 1}); return; }
     if (k === "hold" && a.hold) { FQ.sel = null; fqAnswer({hold: 1}); return; }
-    const L = fqDepNext(0), w = L.includes(u) ? u : L[0];
+    const L = fqDepNext(fqMe()), w = L.includes(u) ? u : L[0];
     if (k === "res" && w && fqResOK(w)) { FQ.sel = null; fqAnswer({id: w.id, res: 1}); return; }
     if (k === "dep" && FQ.to && w) { const c = FQ.to.in ? {id: w.id, tr: FQ.to.in} : {id: w.id, x: FQ.to.x, y: FQ.to.y}; FQ.sel = null; fqAnswer(c); }
     return;
