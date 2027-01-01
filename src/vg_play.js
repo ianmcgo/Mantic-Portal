@@ -413,7 +413,7 @@ function vpNew(pl, ol, o) {
   vpDirty();
   return g;
 }
-function vpLog(t, side) { const g = VP.g; if (VP.fast) return; g.log.push({r: g.round, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function vpLog(t, side) { const g = VP.g; if (VP.fast && !PNP.rep) return; g.log.push({r: g.round, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
 function vpNote(t, side, i) { if (VP.fast) return; VP.notes.push({t: pcNar(VP.g, t), s: side, i: i || "", at: Date.now()}); }
 function vpSave() { if (VP.nosave || !VP.g) return; try { localStorage.setItem(VP_LS, JSON.stringify(VP.g)); } catch (e) {} }
 function vpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(VP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
@@ -480,7 +480,7 @@ function vpTimeUp(y, n) {
   const u = g.act ? vpU(g.act.id) : vpUndone(g.side)[0];
   vpAnswer(n > 3 ? vpAIPick() : !g.act && g.ta ? {k: "next"} : !u ? {k: "finish"} : {k: "end", id: u.id});
 }
-function vpAnswer(v) { if (!VP.ask) return; Object.assign(VP, {ask: null, mode: null, to: null, tgt: null, ab: [], add: 0}); vpRun(v); }
+function vpAnswer(v) { if (!VP.ask) return; v = pcNetOut(VP, v); Object.assign(VP, {ask: null, mode: null, to: null, tgt: null, ab: [], add: 0}); vpRun(v); }
 function vpPump(ms) { VP.budget = Date.now() + ms; const p = VP.pend; VP.pend = null; vpRun(p ? p.v : undefined); VP.budget = 0; return !!VP.gen; }
 function vpGo() { clearTimeout(VP.timer); VP.gen = vpMain(); VP.pend = null; vpRun(); }
 const vpPace = ms => ({k: "wait", ms});
