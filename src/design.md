@@ -1629,6 +1629,22 @@ Meant for later: host and join between two devices over a direct browser connect
 - Star Saga pass and play always gives the Nexus a hand of cards (`smart: 1`), since the Easy Nexus is a robot.
 - Time out: DreadBall ends the Rush or skips the free Action, Dungeon Saga ends the Hero's Turn or the whole Overlord Turn, Star Saga ends the activation.
 
+### Engines without one waiting question (v1.209, Kings of War: Historical)
+
+Older engines draw from state and have no single `ask` object. They use `pcAuto(X, now, up)` at the top of the render, before `pcPnpOn`.
+
+- `xxNow()` returns who must act right now: `{s, why, key}` for a turn or activation, `{s, why, ask}` for a mid-roll choice, `hide` when the other player must not look, or null when nobody has to act.
+- `xxTimeUp(n)` does what running out of time does: it answers the open choice, holds the open activation, or ends the turn.
+- Set `X.busy = true` while dice or a delayed step run and clear it in the callback, on a new game, at the end and on resume. Otherwise the pass screen flashes up for the wrong player.
+- Replace a fixed side 0 with `xxMe()` only in drawing and click code. Engine loops use `xxAI(side)` and the unit's own side.
+
+### Halo: Flashpoint and Deadzone (v1.209)
+
+- Halo Recon test: the winner's "I start" answers with the winner's side number. A looked-at Item shows its picture only while that player holds the device.
+- Deadzone secret missions: each player reads theirs behind a pass screen that always stops, and the bottom bar has a Secret mission button that closes again at the next choice. The exit arrows that hinted at the blue mission are not drawn.
+- Time up with no model active: the first ready model holds, or the player passes when they have fewer models left to act.
+- Zombies (side 2) are always moved by the app.
+
 ## Armada Play AI: remaining rules, Quick Reference (v1.204)
 - About 30 ship rules, captains and upgrades now work in battle (names in `AP_OK`). Exact numbers come from Mantic articles (source letter m in ar_desc.json) or, where Mantic gives none, from player guides: Scarhandpainting's faction guide and Empire of Dust article, and TechRaptor's fleet guides (letter g, or x for both). These are not Mantic's own text: recheck when the Companion or a card is available.
 - Balefire, Fury of the Damned, Dead-eye McHardy and Stormwind Captain got a text, so the builder shows them again.

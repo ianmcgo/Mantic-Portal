@@ -22,7 +22,8 @@ const FP_UPDATES = [
   ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole arena button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
   ["v1.156", "Model pictures at the sides, as in Epic Warpath: in both Fireteam lists, and left and right of the dice with the attacker on the left and its target on the right"],
   ["v1.159", "Command Dice now carry the six symbols from the rulebook, on the 3D dice, the buttons and the Legend"],
-  ["v1.161", "Terrain can now be your own map from the Map Generator (Halo: Flashpoint home page)"]
+  ["v1.161", "Terrain can now be your own map from the Map Generator (Halo: Flashpoint home page)"],
+  ["v1.209", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -63,7 +64,8 @@ const fpFoes = u => FP.g.units.filter(v => v.side !== u.side && fpOn(v));
 const fpPals = u => FP.g.units.filter(v => v !== u && v.side === u.side && fpOn(v));
 const fpAt = (c, s) => FP.g.units.filter(v => v.c === c && (s == null || v.side === s));
 const fpFoeAt = (u, c) => fpAt(c, 1 - u.side);
-const fpAI = s => s === 1 || !!FP.auto;
+const fpAI = s => s === 1 && !pcP(FP.g) || !!FP.auto;
+const fpMe = () => pcMe(FP.g);
 const fpEs = u => u.es + (u.os || 0);
 
 function fpRnd() {
@@ -141,7 +143,7 @@ const fpWs = u => u.ws.concat(...(u.pk || []).map(p => p.L), (u.items || []).fil
 
 function fpNew(pl, ol, o) {
   const scn = +o.scn || 1, M = FP_MAP[scn], seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0];
-  const g = FP.g = {v: 1, rs: seed >>> 0, scn, names: [pl.name, ol.name], units: fpMake(pl, 0).concat(fpMake(ol, 1)), H: new Array(64).fill(0), E: {}, phase: "roll", round: 0, side: 0, first: 0, log: [], vp: [0, 0], kills: [0, 0], cd: [[], []], keep: [[], []], act: null, turns: [0, 0], ta: 0, fin: null, target: +o.target || 8, over: null, z: M.z.map(L => L.map(p => fpCell(p[0], p[1]))), r: M.r.map(L => L.map(p => ({c: fpCell(p[0], p[1]), s: p[2]}))), zi: [1, 0], dif: o.dif || "n", err: [0, (SK_DIF[o.dif] || SK_DIF.n)[1]], ai: [1, (SK_DIF[o.dif] || SK_DIF.n)[3]], eSeed: seed, n: 0, W: FP_W};
+  const g = FP.g = {v: 1, rs: seed >>> 0, scn, names: [pl.name, ol.name], units: fpMake(pl, 0).concat(fpMake(ol, 1)), H: new Array(64).fill(0), E: {}, phase: "roll", round: 0, side: 0, first: 0, log: [], vp: [0, 0], kills: [0, 0], cd: [[], []], keep: [[], []], act: null, turns: [0, 0], ta: 0, fin: null, target: +o.target || 8, over: null, pnp: o.pnp || null, z: M.z.map(L => L.map(p => fpCell(p[0], p[1]))), r: M.r.map(L => L.map(p => ({c: fpCell(p[0], p[1]), s: p[2]}))), zi: [1, 0], dif: o.dif || "n", err: [0, (SK_DIF[o.dif] || SK_DIF.n)[1]], ai: [1, (SK_DIF[o.dif] || SK_DIF.n)[3]], eSeed: seed, n: 0, W: FP_W};
   FP_BLD.filter(b => !(M.f || []).some(f => f[0] === b[0] && f[1] === b[1])).forEach(b => { g.H[fpCell(b[0], b[1])] = b[2]; });
   const own = o.ter === "m" ? hmPlayMap() : null;
   if (own) {
@@ -411,13 +413,13 @@ function fpModes(w, A) {
   return out;
 }
 
-function fpLog(t, side) { const g = FP.g; g.log.push({r: g.round, s: side == null ? -1 : side, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
-function fpNote(t, side, i) { if (FP.fast) return; FP.notes.push({t, s: side, i: i || "", at: Date.now()}); }
+function fpLog(t, side) { const g = FP.g; g.log.push({r: g.round, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function fpNote(t, side, i) { if (FP.fast) return; FP.notes.push({t: pcNar(FP.g, t), s: side, i: i || "", at: Date.now()}); }
 function fpSave() { if (FP.nosave || !FP.g) return; try { localStorage.setItem(FP_LS, JSON.stringify(FP.g)); } catch (e) {} }
 function fpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(FP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
 const fpD8 = (v, side, ok) => ({kind: "d8", face: R3.geo.d8vals ? R3.geo.d8vals.indexOf(v) : v - 1, v, hit: !!ok, dim: !ok, col: SK_DCOL[side]});
-function fpQ(lab, mk, o) { if (!FP.fast) FP.rq.push({lab, mk, ...(o || {})}); }
+function fpQ(lab, mk, o) { if (!FP.fast) FP.rq.push({lab: pcNar(FP.g, lab), mk, ...(o || {})}); }
 function fpRollSet(S, roll = fpRoll) {
   const need = S.need, hs = S.hs || 8, base = [], re = [], heads = [];
   for (let i = 0; i < S.n; i++) base.push(roll(8));
@@ -441,6 +443,7 @@ function fpTest(lab, A, as, D, ds, dl, pr) {
 function* fpDice(title, sub) { yield {k: "dice", title, sub}; }
 
 function fpRun(v) {
+  pcClockStop(FP.g);
   for (;;) {
     if (!FP.gen) return;
     if (FP.budget && Date.now() > FP.budget) { FP.pend = {v}; return; }
@@ -450,13 +453,13 @@ function fpRun(v) {
     const y = r.value;
     if (y.k === "ask") {
       if (fpAI(y.side)) { v = typeof y.ai === "function" ? y.ai() : y.ai; continue; }
-      FP.ask = y; FP.tog = []; fpRender(); return;
+      FP.ask = y; FP.tog = []; fpSeat(y); fpRender(); return;
     }
     if (y.k === "turn") {
       if (fpAI(FP.g.side)) { v = fpAIPick(); continue; }
-      FP.ask = y; FP.mode = null; FP.to = null; FP.tgt = null; FP.add = 0; fpSave(); fpRender(); return;
+      FP.ask = y; FP.mode = null; FP.to = null; FP.tgt = null; FP.add = 0; fpSeat(y); fpSave(); fpRender(); return;
     }
-    if (y.k === "dep") { FP.ask = y; const n = fpSide(0).find(u => !fpOn(u)); FP.sel = n ? n.id : null; FP.moveD = false; fpRender(); return; }
+    if (y.k === "dep") { FP.ask = y; fpSeat(y); const n = fpSide(y.side).find(u => !fpOn(u)); FP.sel = n ? n.id : null; FP.moveD = false; fpRender(); return; }
     if (y.k === "wait") {
       if (FP.fast) continue;
       fpRender(); clearTimeout(FP.timer); FP.timer = setTimeout(() => fpRun(), y.ms); return;
@@ -470,10 +473,23 @@ function fpRun(v) {
       const go = () => { if (gone) return; gone = true; FP.fx = null; fpRun(); };
       const n = FP.g.n;
       const pics = pcSides(rq, id => { const u = FP.g.units.find(v => v.id === id); return u && {img: u.img, side: u.side, lbl: u.lb, nm: u.nm, cls: "pc-t"}; });
-      if (!pcDice(() => rq.map((q, i) => ({label: q.lab, dice: q.mk(), who: q.who, res: q.res, pics: pics[i]})).filter(q => q.dice.length), `<b>${esc(y.title || "Dice")}</b><small>${esc(y.sub || "")}</small>`, null, () => { if (FP.g && FP.g.n === n) go(); }, "hf")) { clearTimeout(FP.timer); FP.timer = setTimeout(go, 420); }
+      if (!pcDice(() => rq.map((q, i) => ({label: q.lab, dice: q.mk(), who: q.who, res: q.res, pics: pics[i]})).filter(q => q.dice.length), `<b>${esc(pcNar(FP.g, y.title || "Dice"))}</b><small>${esc(pcNar(FP.g, y.sub || ""))}</small>`, null, () => { if (FP.g && FP.g.n === n) go(); }, "hf")) { clearTimeout(FP.timer); FP.timer = setTimeout(go, 420); }
       return;
     }
   }
+}
+function fpSeat(y) {
+  const g = FP.g, s = y.side, tn = y.k === "turn", dep = y.k === "dep";
+  pcSeat(g, s, {why: tn ? "Your Turn. Activate a model." : dep ? "Deploy your Fireteam." : "You have a choice to make.", key: tn ? `${g.round}.${g.turns}.${g.ta}` : null, ask: dep ? "dep" : null, act: g.phase === "turn" && s === g.side, up: () => fpTimeUp(y)});
+}
+function fpTimeUp(y) {
+  if (FP.ask !== y) return;
+  const g = FP.g, s = y.side;
+  FP.menu = null; FP.drag = null; FP.sel = null;
+  if (y.k === "dep") { if (fpSide(s).some(u => !fpOn(u) && fpZone(s).some(c => !fpFull(u, c)))) fpAIDeploy(s); fpAnswer(true); return; }
+  if (y.k === "turn") { const u = g.act ? fpUnit(g.act.id) : fpSide(s).find(x => !x.done); fpAnswer(!g.act && fpLeft(s) < fpLeft(1 - s) ? {c: "pass"} : {c: "end", id: u.id}); return; }
+  const n = (y.opts || []).find(o => /^No\b/.test(o.t));
+  fpAnswer(n ? n.v : typeof y.ai === "function" ? y.ai() : y.ai);
 }
 function fpAnswer(v) { if (!FP.ask) return; FP.ask = null; FP.mode = null; FP.to = null; FP.tgt = null; fpRun(v); }
 function fpPump(ms) { FP.budget = Date.now() + ms; const p = FP.pend; FP.pend = null; fpRun(p ? p.v : undefined); FP.budget = 0; return !!FP.gen; }
@@ -1040,7 +1056,7 @@ function fpItemSvg() {
   Object.keys(g.bar).forEach(c => o.push(`<rect x="${fpCx(+c) - 2.75}" y="${fpCy(+c) - 2.75}" width="5.5" height="5.5" rx="1" class="fp-bar"/><text x="${fpCx(+c) + 2.2}" y="${fpCy(+c) + 2.4}" class="fp-odd">⛨${g.bar[c]}</text>`));
   g.wm.forEach(m => { const x = fpCx(m.c) + 1.95, y = fpCy(m.c) - 2.15; o.push(`<g transform="translate(${x} ${y})" class="fp-wm${m.w ? " on" : ""}"><g class="fp-z"><rect x="-.95" y="-.72" width="1.9" height="1.44" rx=".3"/><text y=".3">${m.d.join("-")}</text>${m.w ? `<text class="fp-wn" x=".95" y="1.5">${esc(fpShort(m.w))}</text>` : ""}</g></g>`); });
   g.lw.forEach(w => { const k = "l" + w.c, i = n[k] = (n[k] || 0) + 1; o.push(`<text x="${fpCx(w.c) + 2.9}" y="${fpCy(w.c) - 0.2 + i * 0.75}" class="fp-wn">${esc(fpShort(w.n))}</text>`); });
-  g.it.forEach(t => { const i = n[t.c] = (n[t.c] || 0) + 1, x = fpCx(t.c) - 3.1 + Math.min(i, 4) * 0.95, y = fpCy(t.c) - 2.25; o.push(`<g transform="translate(${fpF(x)} ${fpF(y)})" class="fp-it${t.up ? " up" : ""}"><g class="fp-z"><path d="M0,-.68 L.59,-.34 L.59,.34 L0,.68 L-.59,.34 L-.59,-.34 Z"/><text y=".28">${t.up || (t.seen || []).includes(0) ? FP_IT[t.k][0] : "?"}</text></g></g>`); });
+  g.it.forEach(t => { const i = n[t.c] = (n[t.c] || 0) + 1, x = fpCx(t.c) - 3.1 + Math.min(i, 4) * 0.95, y = fpCy(t.c) - 2.25; o.push(`<g transform="translate(${fpF(x)} ${fpF(y)})" class="fp-it${t.up ? " up" : ""}"><g class="fp-z"><path d="M0,-.68 L.59,-.34 L.59,.34 L0,.68 L-.59,.34 L-.59,-.34 Z"/><text y=".28">${t.up || (t.seen || []).includes(fpMe()) ? FP_IT[t.k][0] : "?"}</text></g></g>`); });
   [0, 1].forEach(s => fpRes(s).forEach((r, i) => { if (g.rw[s][i].length) o.push(`<text x="${fpCx(r.c)}" y="${fpCy(r.c) + 2.5}" class="fp-wn m">${g.rw[s][i].map(w => esc(fpShort(w.n))).join(", ")}</text>`); }));
   return o.join("");
 }
@@ -1174,7 +1190,7 @@ function* fpRecon() {
   yield* fpDice("Recon effects", "They happen after deployment");
   g.rfx = E.map(e => ({s: w, e})).concat([{s: 1 - w, e: fpRL(l)}]);
   g.rfx.forEach(x => fpLog(`${x.s ? "AI" : "Your"} Recon effect: ${FP_RW[x.e] || FP_RL[x.e]}.`, x.s));
-  g.first = yield {k: "ask", side: w, at: 27, q: "You won the Recon test. Who takes the first Turn? The starting player also deploys first.", opts: [{t: "I start", v: 0, cls: "primary"}, {t: "The AI starts", v: 1}], ai: w};
+  g.first = yield {k: "ask", side: w, at: 27, q: "You won the Recon test. Who takes the first Turn? The starting player also deploys first.", opts: [{t: "I start", v: w, cls: "primary"}, {t: "The AI starts", v: 1 - w}], ai: w};
   g.phase = "zone";
 }
 function* fpReconDo() {
@@ -1190,7 +1206,7 @@ function* fpReconDo() {
         if (c < 0) break;
         const x = L.find(q => q.c === c);
         x.seen = (x.seen || []).concat(s);
-        if (!s) { fpNote(`${fpGrid(c)}: ${FP_IT[x.k][1]}`, 0, FP_IT[x.k][0]); fpLog(`You look at ${fpGrid(c)}: ${FP_IT[x.k][1]}.`, 0); } else fpLog(`The AI looks at the Item at ${fpGrid(c)}.`, 1);
+        if (pcP(g)) { fpLog(`${pcPN(g, s)} looks at the Item at ${fpGrid(c)}.`, s); yield {k: "ask", side: s, dock: 1, q: `${fpGrid(c)} holds ${FP_IT[x.k][1]}. Only you see it on the map from now on.`, opts: [{t: "✓ Seen", v: 1, cls: "primary"}], ai: 1}; } else if (!s) { fpNote(`${fpGrid(c)}: ${FP_IT[x.k][1]}`, 0, FP_IT[x.k][0]); fpLog(`You look at ${fpGrid(c)}: ${FP_IT[x.k][1]}.`, 0); } else fpLog(`The AI looks at the Item at ${fpGrid(c)}.`, 1);
       }
     } else if (e === 2 && g.wm.length && g.wsp.length) {
       const w = g.wsp.shift(), c = yield {k: "ask", side: s, dock: 1, q: `Recon: tap a Weapon Drop for ${w}.`, cells: g.wm.map(m => m.c), ai: () => g.wm.map(m => m.c).sort((p, q) => near(p) - near(q))[0]}, m = g.wm.find(x => x.c === c);
@@ -1329,7 +1345,7 @@ function* fpDo(c) {
     yield* fpAssault(u, t, {w: {n: "Plasma Grenade Assault", cc: true, ap: 2, r: 0, k: "", K: {smash: 1, leth: 1}}, need: 4, nade: 1});
   } else if (c.c === "adv" || c.c === "sprint") {
     const kind = c.free ? "fadv" : c.c, D = fpDests(u, kind), e = D.get(c.to);
-    if (!e) { if (FP.auto || u.side) A.ended = true; return; }
+    if (!e) { if (fpAI(u.side)) A.ended = true; return; }
     if (u.c == null) {
       u.c = null; u.es = u.esm; u.wd = 0; u.ws.forEach(w => { w.used = 0; });
       fpLog(`${fpNm(u)} respawns at ${fpGrid(e.path[0])}.`, u.side);
@@ -1372,11 +1388,11 @@ function* fpMain() {
       let a, b, i = 0;
       do { a = fpRoll(8); b = fpRoll(8); const p = a, q = b; fpQ(`${i++ ? "Tie, roll again" : "Who starts?"} (blue you, red AI)`, () => [fpD8(p, 0, p > q), fpD8(q, 1, q > p)]); } while (a === b);
       g.first = a > b ? 0 : 1;
-      fpLog(`Roll to start: you ${a}, AI ${b}. ${g.first ? "The AI" : "You"} won and take${g.first ? "s" : ""} the first Turn.`, g.first);
+      fpLog(`Roll to start: you ${a}, AI ${b}. ${g.first ? "The AI takes" : "You take"} the first Turn.`, g.first);
       yield* fpDice(g.first ? "The AI starts" : "You start", "The starting player picks a zone, deploys first and takes the first Turn");
       g.phase = "zone";
     } else if (g.phase === "zone") {
-      const v = yield {k: "ask", side: g.first, q: "Pick your deployment zone. Your side is always drawn in blue.", opts: [{t: "The marked zone", v: 0, cls: "primary"}, {t: "The other zone", v: 1}], ai: () => fpRoll(2) - 1};
+      const v = yield {k: "ask", side: g.first, q: `Pick your deployment zone. Your side is always drawn in ${g.first ? "red" : "blue"}.`, opts: [{t: "The marked zone", v: 0, cls: "primary"}, {t: "The other zone", v: 1}], ai: () => fpRoll(2) - 1};
       if (v) { fpMirror(); g.z.reverse(); g.r.reverse(); g.sta.reverse(); g.obj.forEach(x => { if (x.s != null) x.s = 1 - x.s; }); }
       if (!FP.fast) fpLog(g.first ? "The AI picked its zone." : "You picked your zone.", g.first);
       g.dep = g.first; g.phase = "deploy";
@@ -1388,7 +1404,7 @@ function* fpMain() {
         do {
           c = yield {k: "dep"  , side: s};
         } while (!c);
-        fpLog("You deploy your Fireteam.", 0);
+        fpLog(`${s ? "The AI deploys" : "You deploy"}.`, s);
       }
       if (s === g.first) g.dep = 1 - s; else g.phase = g.rfx && g.rfx.length ? "recon" : "scout";
       fpSave();
@@ -1482,7 +1498,7 @@ function* fpEnd() {
   for (let i = 0; i < 12; i++) {
     const s = 1 - nf;
     if (!fpDie(s, "M")) break;
-    const v = yield {k: "ask", side: s, dock: 1, q: `${s ? "" : "The AI goes first next Round. Spend +1 Model to take the first Turn instead?"}`, opts: [{t: "+1 Go first", v: 1, cls: "primary"}, {t: "No", v: 0}], ai: () => pcErrH(`${g.eSeed}:st:${g.round}:${i}`) < 0.75 ? 1 : 0};
+    const v = yield {k: "ask", side: s, dock: 1, q: "The AI goes first next Round. Spend +1 Model to take the first Turn instead?", opts: [{t: "+1 Go first", v: 1, cls: "primary"}, {t: "No", v: 0}], ai: () => pcErrH(`${g.eSeed}:st:${g.round}:${i}`) < 0.75 ? 1 : 0};
     if (!v) break;
     fpSpend(s, "M"); nf = s;
     fpLog(`${s ? "The AI spends" : "You spend"} +1 Model to go first next Round.`, s);
@@ -1862,10 +1878,10 @@ function fpUcls(u) {
   if (g.phase !== "turn") return "";
   if (g.act && g.act.id === u.id) return "act";
   if (u.done) return "done";
-  return !u.side && g.side === 0 && FP.ask && FP.ask.k === "turn" && !g.act ? "todo" : "";
+  return u.side === fpMe() && g.side === u.side && FP.ask && FP.ask.k === "turn" && !g.act ? "todo" : "";
 }
 function fpSel() { const u = FP.sel && fpUnit(FP.sel); return u || null; }
-function fpMyTurn() { return !!(FP.g && FP.ask && FP.ask.k === "turn" && FP.g.side === 0 && !FP.auto); }
+function fpMyTurn() { return !!(FP.g && FP.ask && FP.ask.k === "turn" && FP.g.side === fpMe() && !FP.auto); }
 function fpModeCells() {
   const u = fpSel();
   if (!u || !fpMyTurn() || !FP_MV.includes(FP.mode)) return FP_PT.includes(FP.mode) && fpSel() && fpMyTurn() ? new Map((FP.mode === "throw" ? fpThrowCells : fpShroudCells)(fpSel()).map(c => [c, {path: []}])) : null;
@@ -1907,22 +1923,22 @@ function fpSvg() {
 const fpDiceTog = (L, sel, k) => L.map((f, i) => `<button class="fp-cd${sel.includes(i) ? " on" : ""}" data-fp="${k}" data-i="${i}" aria-pressed="${sel.includes(i)}" title="${FP_FACE[f][1]}"><b>${FP_FACE[f][0]}</b><small>${FP_FACE[f][1]}</small></button>`).join("");
 function fpFloatSpec() {
   const g = FP.g, C = {x: FP_W / 2, y: FP_W / 2, r: 0}, a = FP.ask;
-  if (g.phase === "over") return {...C, h: fpWhy(`<b>${g.over.w < 0 ? "A tie." : g.over.w ? "The AI wins." : "You win!"}</b> ${esc(g.over.txt)}`) + fpBtn("newgame", "↺ New game", "", "primary") + fpBtn("close", "⏏ Exit")};
+  if (g.phase === "over") return {...C, h: fpWhy(`<b>${g.over.w < 0 ? "A tie." : pcWinT(g, g.over.w, "The AI wins.")}</b> ${esc(pcNar(g, g.over.txt))}`) + fpBtn("newgame", "↺ New game", "", "primary") + fpBtn("close", "⏏ Exit")};
   if (!a || FP.auto) return null;
   if (a.k === "dep") {
-    const L = fpSide(0).filter(u => !fpOn(u) && fpZone(0).some(c => !fpFull(u, c))), u = fpSel() && !fpSel().side ? fpSel() : L[0];
+    const L = fpSide(fpMe()).filter(u => !fpOn(u) && fpZone(fpMe()).some(c => !fpFull(u, c))), u = fpSel() && fpSel().side === fpMe() ? fpSel() : L[0];
     if (!L.length) return {...C, h: fpWhy("Drag or tap to move your models, then start.") + fpBtn("depdone", "✓ Deployment done", "", "primary")};
-    return {...C, h: fpWhy(`Tap a blue cube to place ${esc(fpNm(u && !fpOn(u) ? u : L[0]))}. ${L.length} left. At most 2 per cube.`)};
+    return {...C, h: fpWhy(`Tap a ${fpMe() ? "red" : "blue"} cube to place ${esc(fpNm(u && !fpOn(u) ? u : L[0]))}. ${L.length} left. At most 2 per cube.`)};
   }
   if (a.k === "ask") {
     const at = a.at != null && !a.dock ? {x: fpCx(a.at), y: fpCy(a.at), r: a.cells ? 9 : 3} : g.phase === "roll" || g.phase === "zone" ? C : {dock: 1};
-    if (a.dice) return {dock: 1, h: fpWhy(esc(a.q)) + fpDiceTog(a.dice, FP.tog, "tog") + fpBtn("togok", `${a.ok}${FP.tog.length ? ` ${FP.tog.length}` : ""}`, FP.tog.length ? "" : " disabled", "primary") + fpBtn("togno", a.no)};
-    return {...at, h: fpWhy(esc(a.q)) + (a.opts || []).map((o, i) => fpBtn("ans", o.t, ` data-i="${i}"`, o.cls)).join("")};
+    if (a.dice) return {dock: 1, h: fpWhy(esc(pcPr(g, a.q))) + fpDiceTog(a.dice, FP.tog, "tog") + fpBtn("togok", `${a.ok}${FP.tog.length ? ` ${FP.tog.length}` : ""}`, FP.tog.length ? "" : " disabled", "primary") + fpBtn("togno", a.no)};
+    return {...at, h: fpWhy(esc(pcPr(g, a.q))) + (a.opts || []).map((o, i) => fpBtn("ans", pcPr(g, o.t), ` data-i="${i}"`, o.cls)).join("")};
   }
   if (!fpMyTurn()) return null;
-  const u = fpSel(), my = u && !u.side && !u.done && (!g.act || g.act.id === u.id), ps = !g.act && fpLeft(0) < fpLeft(1) ? fpBtn("pass", "Pass") : "";
+  const u = fpSel(), my = u && u.side === fpMe() && !u.done && (!g.act || g.act.id === u.id), ps = !g.act && fpLeft(fpMe()) < fpLeft(1 - fpMe()) ? fpBtn("pass", "Pass") : "";
   if (!my) {
-    const out = fpSide(0).filter(x => !x.done && !fpOn(x));
+    const out = fpSide(fpMe()).filter(x => !x.done && !fpOn(x));
     return {dock: 1, h: fpWhy("Your Turn. Tap a glowing model to activate it.") + out.map(x => fpBtn("sel", `↩ Respawn ${esc(fpNm(x))}`, ` data-u="${x.id}"`)).join("") + ps};
   }
   const K = fpCan(u), at = fpOn(u) ? {x: FP.sl.get(u.id)[0], y: FP.sl.get(u.id)[1], r: FP.sl.get(u.id)[2] + 1.6} : {dock: 1};
@@ -1934,18 +1950,18 @@ function fpFloatSpec() {
     const F = fpFoeAt(u, FP.to), B = fpOn(u) && FP.to !== u.c ? fpFoeAt(u, u.c).filter(v => !v.pin) : [], bits = [];
     if (B.length) bits.push(`${esc(fpNm(B[0]))} gets a free Assault as you leave.`);
     if (F.length) { const b = fpCanFight(u) ? fpBestCC(u, F[0], {moved: 1}) : null; bits.push(b ? `Starts an Assault on ${F.map(f => esc(fpNm(f))).join(" or ")}: ${fpPct(b.r.kill)} to kill with ${esc(b.w.n)}.` : "You cannot fight there."); }
-    const n = fpDn(0, "D");
+    const n = fpDn(fpMe(), "D");
     return {x: fpCx(FP.to), y: fpCy(FP.to), r: 3, h: fpWhy(bits.join(" ")) + fpBtn("mgo", `✓ ${nm[0].toUpperCase() + nm.slice(1)}${F.length ? " and fight" : ""}`, "", "primary") + fpBtn("mx", "✕")};
   }
   if (FP.mode === "shoot") {
-    const L = fpShots(u), free = !K.shoot && !K.lshoot, n = fpDn(0, "D");
+    const L = fpShots(u), free = !K.shoot && !K.lshoot, n = fpDn(fpMe(), "D");
     if (!FP.tgt) return {...at, h: fpWhy(L.length ? `${free ? "Free Shoot: " : ""}Tap a ringed enemy. The number is the chance to hit.` : "No enemy is in range and in sight.") + fpBtn("mx", "✕ Back")};
     const t = fpUnit(FP.tgt), tp = FP.sl.get(t.id), Q = L.filter(q => q.t === t.id);
     const am = fpItem(u, "ammo") && Q.some(q => !q.area && q.m !== "blaze" && !q.w.K.lunge), add = (n ? fpBtn("add", `${FP_FACE.D[0]} Extra dice: ${FP.add} of ${n}`, "", FP.add ? "on" : "") : "") + (am ? fpBtn("ammo", `${FP.ammo ? "☑" : "☐"} Explosive Ammo: +1 die, Lethal`, "", FP.ammo ? "on" : "") : "");
     return {x: tp[0], y: tp[1], r: tp[2] + 1.6, col: 1, h: fpWhy(`${esc(fpNm(u))} at ${esc(fpNm(t))}, range ${fpRange(u.c, t.c)}${fpLos(u.c, t.c) === 2 ? ", Clear Shot" : fpSee(u.c, t.c) ? ", partly hidden" : ", out of sight"}`) + Q.map(q => { const r = fpShotVal(u, q, {add: q.area ? 0 : FP.add, ammo: am && FP.ammo && !q.area && q.m !== "blaze" && !q.w.K.lunge ? 1 : 0}); return fpBtn("fire", `${q.m === "blaze" ? "🔥 Blaze Away" : `${FP_FACE.S[0]} ${esc(q.w.n)}`}${q.m === "long" && q.w.K.scope ? " (scoped, long)" : q.m === "long" ? " (long)" : ""}${q.free ? " · free" : ""} <small>${q.area ? `${q.w.K.uses ? `${q.w.K.uses - q.w.used} left, ` : ""}area` : `${r.n} dice, ${r.need}+`} · ${q.m === "blaze" ? `${fpPct(r.any)} pin` : `${fpPct(r.any)} hit, ${fpPct(r.kill)} kill`}</small>`, ` data-w="${q.wi}" data-m="${q.m}" data-free="${q.free ? 1 : 0}"`); }).join("") + add + fpBtn("mt", "✕ Other target")};
   }
   if (FP.mode === "aslt" || FP.mode === "faslt" || FP.mode === "nade" || FP.mode === "medic" || FP.mode === "hand") {
-    const L = FP.mode === "medic" ? fpAt(u.c, 0).filter(v => v !== u && v.wd) : FP.mode === "hand" ? fpFoes(u) : fpFoeAt(u, u.c), n = fpDn(0, "D");
+    const L = FP.mode === "medic" ? fpAt(u.c, u.side).filter(v => v !== u && v.wd) : FP.mode === "hand" ? fpFoes(u) : fpFoeAt(u, u.c), n = fpDn(fpMe(), "D");
     return {...at, col: 1, h: (FP.mode === "aslt" || FP.mode === "faslt" ? L.map(t => fpCC(u).map(w => { const S = fpFightSpec(u, t, w, {add: FP.add}), r = fpOutcome(t, fpDiff(S.A, S.D), w); return fpBtn("agot", `⚔ ${esc(fpNm(t))} with ${esc(w.n)} <small>${S.A.n} dice, ${S.A.need}+ · ${fpPct(r.any)} hit, ${fpPct(r.kill)} kill</small>`, ` data-t="${t.id}" data-w="${fpWs(u).indexOf(w)}"`); }).join("")).join("") + (n ? fpBtn("add", `${FP_FACE.D[0]} Extra dice: ${FP.add} of ${n}`, "", FP.add ? "on" : "") : "") : L.map(t => fpBtn("agot", `${FP.mode === "medic" ? "✚" : FP_FACE.O[0]} ${esc(fpNm(t))}`, ` data-t="${t.id}"`)).join("")) + fpBtn("mx", "✕ Back")};
   }
   const b = [], sh = fpOn(u) ? fpShots(u, {can: K}) : [], paid = sh.some(q => !q.free);
@@ -1994,22 +2010,22 @@ function fpCardHtml(u) {
   if (u.cr) c.push(["Crouched"]);
   if (u.done) c.push(["Activated"]);
   if (u.k) c.push([`${u.k} kill${u.k === 1 ? "" : "s"}`]);
-  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.nm)}</b><small>${u.side ? "AI" : "Yours"} · ${fpOn(u) ? `${fpGrid(u.c)}, level ${FP.g.H[u.c] + 1}` : "off the arena"}</small></div></div>
+  return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.nm)}</b><small>${esc(pcOwnT(FP.g, u.side))} · ${fpOn(u) ? `${fpGrid(u.c)}, level ${FP.g.H[u.c] + 1}` : "off the arena"}</small></div></div>
     <div class="sk-stats fp-stats">${[["SP", u.sp.join("-")], ["RA", u.ra + "+"], ["FI", u.fi + "+"], ["SV", u.sv + "+"], ["AR", fpAr(u) || "-"], ["HP", `${Math.max(0, u.hp - u.wd)}/${u.hp}`]].map(([n, v]) => `<div>${n}<b>${esc(v)}</b></div>`).join("")}</div>
     <div class="sk-conds"><span class="sk-cond">Shields ${u.es}/${u.esm}${u.os ? " +1" : ""}</span><span class="sk-cond${S[1] ? " bad" : ""}">${S[0]}</span>${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
     ${u.R.length ? `<p class="kp-sp"><b>Keywords:</b> ${u.R.map(k => FP_NOTUSED.includes(k) ? `<s title="Not used: Mantic has not published the text">${esc(k)}</s>` : esc(k)).join(", ")}</p>` : ""}${fpWs(u).map(fpWLine).join("")}${u.items.length || (u.pk || []).length ? `<p class="kp-sp"><b>Carries:</b> ${u.items.map(i => esc(FP_IT[i.k][1])).concat((u.pk || []).map(p => `${esc(p.n)} (picked up)`)).join(", ")}</p>` : ""}${fpCardMore(u)}`;
 }
 function fpRosterHtml() {
   const g = FP.g;
-  return [0, 1].map(s => `<div class="sk-lh">${s ? "AI Fireteam" : "Your Fireteam"} <small>${fpLeft(s)} to act</small></div><div class="sk-lact">${fpSide(s).map(u => `<button class="sk-lu${FP.sel === u.id ? " on" : ""}${u.done ? " fp-dn" : ""}" data-fp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${fpOn(u) ? `Health ${u.hp - u.wd}/${u.hp} · shields ${fpEs(u)}${u.pin ? " · Pinned" : ""}` : g.round ? "respawning" : "not placed yet"}${u.done ? " · done" : ""}${u.k ? ` · ${u.k} kills` : ""}</small></span></button>`).join("")}</div>`).join("");
+  return [0, 1].map(s => `<div class="sk-lh">${esc(pcNar(FP.g, s ? "AI Fireteam" : "Your Fireteam"))} <small>${fpLeft(s)} to act</small></div><div class="sk-lact">${fpSide(s).map(u => `<button class="sk-lu${FP.sel === u.id ? " on" : ""}${u.done ? " fp-dn" : ""}" data-fp="sel" data-u="${u.id}">${pcPic(u.img, s, "pc-t")}<span><b class="s${s}">${esc(u.lb)}</b><small>${fpOn(u) ? `Health ${u.hp - u.wd}/${u.hp} · shields ${fpEs(u)}${u.pin ? " · Pinned" : ""}` : g.round ? "respawning" : "not placed yet"}${u.done ? " · done" : ""}${u.k ? ` · ${u.k} kills` : ""}</small></span></button>`).join("")}</div>`).join("");
 }
 function fpLeftHtml() {
   const g = FP.g, u = fpSel();
   return `<aside class="sk-left"><section class="sk-lb sk-lb1"><div class="sk-lh">Selected model</div>${u ? fpCardHtml(u) : `<p class="sk-muted">Tap a model to see its card.</p>`}</section><section class="sk-lb sk-lb2">${fpRosterHtml()}</section><section class="sk-lb sk-lb3"><div class="sk-lh">Battle log</div><ol class="sk-llog">${g.log.slice(-150).reverse().map(l => `<li class="ls${l.s}">${l.r ? `<small>R${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol></section></aside>`;
 }
-const fpPool = s => `<span class="fp-pool s${s}" title="${s ? "AI" : "Your"} Command Dice">${s ? "AI" : "You"} ${FP.g.cd[s].map(f => `<b title="${FP_FACE[f][1]}">${FP_FACE[f][0]}</b>`).join("") || "<i>no dice</i>"}</span>`;
+const fpPool = s => `<span class="fp-pool s${s}" title="${esc(pcNar(FP.g, s ? "AI's" : "Your"))} Command Dice">${esc(pcNar(FP.g, s ? "AI" : "You"))} ${FP.g.cd[s].map(f => `<b title="${FP_FACE[f][1]}">${FP_FACE[f][0]}</b>`).join("") || "<i>no dice</i>"}</span>`;
 function fpLegend() {
-  const L = [["M", "Activate a second model (from your 2nd Turn), or take the first Turn next Round."], ["D", "Add 1 die to a Ranged, Fight or Survive test."], ["A", "A free 1 cube Advance."], ["S", "A free Shoot."], ["F", "A free Assault in your cube."], ["O", `${FP_ORD[fpOrder(0)][0]}: ${FP_ORD[fpOrder(0)][1]}`]];
+  const L = [["M", "Activate a second model (from your 2nd Turn), or take the first Turn next Round."], ["D", "Add 1 die to a Ranged, Fight or Survive test."], ["A", "A free 1 cube Advance."], ["S", "A free Shoot."], ["F", "A free Assault in your cube."], ["O", `${FP_ORD[fpOrder(fpMe())][0]}: ${FP_ORD[fpOrder(fpMe())][1]}`]];
   return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${fpBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Command Dice</h5><ul class="fp-leg">${L.map(([f, t]) => `<li><span class="fp-cd on"><b>${FP_FACE[f][0]}</b></span><span><b>${FP_FACE[f][1]}</b><br>${esc(t)}</span></li>`).join("")}</ul><h5>Arena</h5><ul class="fp-leg"><li><span class="fp-sw" style="background:#75828c"></span><span>Container, level 2. Climbing up costs 1 cube.</span></li><li><span class="fp-sw" style="background:#a9b4bd;border-color:#d99a1f"></span><span>Tower, level 3. Climbing up from the ground costs 2 cubes.</span></li><li><span class="fp-sw" style="background:#b88a34"></span><span>Low barricade: cross it freely. It hides part of a model, so no Clear Shot.</span></li><li><span class="fp-sw" style="background:#4b6450"></span><span>Full wall: blocks sight. Climbing over costs 2 cubes.</span></li></ul><h5>Models</h5><ul class="fp-leg"><li><span class="fp-sw" style="background:#58b7ff;border-radius:50%"></span><span>Blue dots are charged shields, the bar is health.</span></li><li><span class="fp-sw" style="background:#333">⬇</span><span>Pinned: must Stand Up first.</span></li><li><span class="fp-sw" style="background:#333">⌄</span><span>Crouched: +1 die to shoot and to survive shooting.</span></li></ul>${fpLegMore()}</div></div></div>`;
 }
 const fpLegObj = () => {
@@ -2019,14 +2035,14 @@ const fpLegObj = () => {
 const fpLegMore = () => `<h5>Items</h5><ul class="fp-leg"><li><span class="fp-sw" style="background:#2f7d4a">?</span><span>A face-down Item. Move into, out of or through its cube, or Crouch there, with no enemy in it to pick it up. A model carries 2.</span></li>${Object.values(FP_IT).map(i => `<li><span class="fp-sw" style="background:#234">${i[0]}</span><span><b>${i[1]}</b><br>${esc(i[2])}</span></li>`).join("")}<li><span class="fp-sw" style="background:#c98a1c;font-size:11px">1-2</span><span>Weapon Drop. Each Round a weapon lands on the drop with the rolled d8 number. A model carries 1 extra weapon.</span></li></ul>${fpLegObj()}`;
 function fpMenuHtml() {
   const g = FP.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-fp="${k}">${t}</button>`;
-  if (FP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? The AI wins.</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
+  if (FP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? ${esc(pcPr(g, "The AI wins."))}</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
   if (FP.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd">${FP_PLANNED.length ? `<b>Coming next</b><ul>${FP_PLANNED.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}<b>Done</b><ul>${FP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
   if (FP.menu === "legend") return fpLegend();
-  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="fpDice" ${FP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Halo rules (2024)")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.round ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
+  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}${pcSkipRow(FP.g)}<label class="sk-mck"><input type="checkbox" id="fpDice" ${FP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Halo rules (2024)")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" && g.round ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
 const FP_PH = {recon: "Recon effects", roll: "Who starts", zone: "Pick a zone", deploy: "Deployment", scout: "Scouts", round: "Command Dice", turn: "", end: "End Phase", over: "Game over"};
 function fpSetupHtml() {
-  const ls = fpLists(), S = FP.setup, sv = FP.saved;
+  const ls = fpLists(), S = FP.setup, sv = FP.saved, P = pcSetG(S);
   if (!ls.some(l => l.id === S.p)) { const c = store(true, HF_CUR); S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
   if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id === "pre-brute" && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p && l.id.startsWith("pre-") && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p) || ls[0]).id;
   const opt = id => { const o = l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(hfFacName(l.faction))} · ${fpSize(l)}</option>`, mine = ls.filter(l => !String(l.id).startsWith("pre-")); return (mine.length ? `<optgroup label="Your Fireteams">${mine.map(o).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${FP_PRE.map(o).join("")}</optgroup>`; };
@@ -2035,9 +2051,10 @@ function fpSetupHtml() {
     ${[pl, ol].some(l => fpOrder0(l) === "") ? `<p class="sk-warnline">No Special Order is published for ${esc([...new Set([pl, ol].filter(l => fpOrder0(l) === "").map(l => l.name))].join(" and "))}, so its Special Order dice do nothing.</p>` : ""}
     ${est.length ? `<p class="sk-warnline">Estimated numbers: ${esc(est.join(", "))}. Mantic keeps most stat cards behind a sign-in, so these are my best guess. You can type in the real ones with the Stat cards button.</p>` : ""}`.trim();
   const pics = l => l.units.map(e => (fpProfile(l.faction, e) || {}).img), inf = l => `${esc(hfFacName(l.faction))} · ${l.units.map(e => esc((fpProfile(l.faction, e) || {b: {name: ""}}).b.name)).filter(Boolean).join(", ")}`;
-  return `<div class="sk-setup">${pcHero(verName("hf"), "Play against the AI", "Drop your Fireteam into the arena against the AI. This follows the 2024 rulebook in this app, not version 1.5.")}
+  return `<div class="sk-setup">${pcHero(verName("hf"), pcTitle(S), "Drop your Fireteam into the arena. This follows the 2024 rulebook in this app, not version 1.5.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${fpBtn("resume", "Resume", "", "primary")} ${fpBtn("discard", "Discard")}</div>` : ""}
-    ${pcVs(pcArmy(0, "Your Fireteam", `<select id="fpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, "AI Fireteam", `<select id="fpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
+    ${pcMode(S, fpRender)}
+    ${pcVs(pcArmy(0, pcNar(P, "Your Fireteam"), `<select id="fpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI Fireteam"), `<select id="fpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
     <div class="sk-pick">
       <label>Scenario<select id="fpScn">${Object.entries(FP_SCN).map(([k, t]) => `<option value="${k}" ${String(scn) === k ? "selected" : ""}>${esc(t)}</option>`).join("")}${Object.keys(FP_SCN).length > 1 ? `<option value="r" ${scn === "r" ? "selected" : ""}>Roll a d8</option>` : ""}</select></label>
       ${+scn === 1 ? `<label>Kills to win<select id="fpTg">${[[4, "4, short game"], [8, "8, medium game"], [12, "12, long game"]].map(([k, t]) => `<option value="${k}" ${(+S.target || 8) === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}
@@ -2047,11 +2064,11 @@ function fpSetupHtml() {
     <p class="sk-muted">${esc(FP_SCN_TXT[scn] || "The d8 picks Oddball, Capture the Flag, Strongholds or Stockpile.")}</p>
     ${fpSize(pl) !== fpSize(ol) ? `<p class="sk-warnline">These Fireteams are not the same size (${fpSize(pl)} and ${fpSize(ol)}, a Legend counts as 2). The rulebook wants equal sizes.</p>` : ""}
     <div class="pc-go">${fpBtn("start", "Set up the battle", "", "primary sk-big")}${fpBtn("edit", FP.edit ? "Close stat cards" : "✎ Stat cards")}${fpBtn("mload", "📂 Load a saved match")}${fpBtn("close", "Back to the builder")}</div>
-    ${FP.edit ? fpEditHtml(pl, ol) : ""}${pcSec("hfnote", "Notes on these Fireteams", notes || `<p class="sk-muted">Nothing to report: every number and rule here is in the game.</p>`)}${pcSec("hfsim", "Win-rate simulator", fpSimSetup(), !!FP.sim)}
+    ${FP.edit ? fpEditHtml(pl, ol) : ""}${pcSec("hfnote", "Notes on these Fireteams", notes || `<p class="sk-muted">Nothing to report: every number and rule here is in the game.</p>`)}${P.pnp ? "" : pcSec("hfsim", "Win-rate simulator", fpSimSetup(), !!FP.sim)}
     ${pcSec("hfupd", "Updates", `<ul class="sk-end">${FP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
 }
 const fpDifHtml = () => `<label>AI skill<select id="fpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(FP.setup.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`;
-const fpSetupMore = () => `${fpDifHtml()}<label>Who starts<select id="fpRec">${[["", "Roll-off"], ["1", "Recon test (advanced rules)"]].map(([k, x]) => `<option value="${k}" ${(FP.setup.rec || "") === k ? "selected" : ""}>${x}</option>`).join("")}</select></label>`;
+const fpSetupMore = () => `${pcPnpWant(FP.setup) ? "" : fpDifHtml()}<label>Who starts<select id="fpRec">${[["", "Roll-off"], ["1", "Recon test (advanced rules)"]].map(([k, x]) => `<option value="${k}" ${(FP.setup.rec || "") === k ? "selected" : ""}>${x}</option>`).join("")}</select></label>`;
 function fpOrder0(l) { const U = l.units.map(e => ({uid: e.u, s: fpUStat(e.u)})); if (U.some(u => u.s[10] === "spartan")) return "snap"; if (U.some(u => ["hyperius", "tovarus", "jega-rdomnai"].includes(u.uid))) return "hand"; if (U.some(u => u.s[10] === "grunt")) return "nade"; return U.some(u => /\bSupport\b/.test(u.s[7])) ? "acq" : ""; }
 function fpEditHtml(pl, ol) {
   const U = new Map(), W = new Set();
@@ -2082,10 +2099,11 @@ function fpMeasNote(a, b) { const h = FP.g.H[b.c] - FP.g.H[a.c]; return h ? ` ($
 function fpRender() {
   const el = document.getElementById("fp");
   if (!el || !el.classList.contains("open") || FP.nosave) return;
+  pcPnpOn(FP.g, el); PNP.save = fpSave;
   const g = FP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
-  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${fpBtn("close", "⏏ Exit to builder")}</div></div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${fpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${fpVpUnit()}</span><span class="sk-tsp"></span>${pcMeasBtn(FP)}<button class="tbtn${FP.menu ? " on" : ""}" data-fp="menu" aria-haspopup="menu" aria-expanded="${FP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}${g.maxR ? ` of ${g.maxR}` : ""}` : "Setup"} · ${esc(FP_SCN[g.scn])}</span>${FP_PH[g.phase] ? `<span class="sk-bphase">${FP_PH[g.phase]}</span>` : ""}${g.phase === "turn" ? `<span class="sk-bturn s${g.side}">${g.side ? "AI Turn" : "Your Turn"}</span>` : ""}<span class="sk-tsp"></span>${g.round ? fpPool(0) + fpPool(1) : ""}<button class="tbtn sk-vreset" data-fp="vreset" ${FP.view ? "" : "hidden"} title="Show the whole arena">⟲ Whole arena</button></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.round ? `Round ${g.round}${g.maxR ? ` of ${g.maxR}` : ""}` : "Setup"} · ${esc(FP_SCN[g.scn])}</span>${FP_PH[g.phase] ? `<span class="sk-bphase">${FP_PH[g.phase]}</span>` : ""}${g.phase === "turn" ? `<span class="sk-bturn s${g.side}">${esc(pcNar(g, g.side ? "AI Turn" : "Your Turn"))}</span>` : ""}<span class="sk-tsp"></span>${g.round ? fpPool(0) + fpPool(1) : ""}<button class="tbtn sk-vreset" data-fp="vreset" ${FP.view ? "" : "hidden"} title="Show the whole arena">⟲ Whole arena</button></div>` : "";
   el.innerHTML = `<input type="file" id="fpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${fpLeftHtml()}<div class="sk-board">${fpSvg()}${fpNotesHtml()}</div></div>${bot}${FP.menu ? fpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${fpSetupHtml()}</div></div>`) + rot;
   fpLeftFit();
   [".sk-lb1", ".sk-lb2", ".sk-panel"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i]) e.scrollTop = keep[i]; });
@@ -2132,7 +2150,7 @@ function fpHit(p) {
 }
 function fpDragPick(ev) {
   const g = FP.g, p = fpPt(ev), u = p && fpHit(p);
-  if (!u || u.side) return null;
+  if (!u || u.side !== fpMe()) return null;
   if (FP.ask && FP.ask.k === "dep") return u;
   return fpMyTurn() && !u.done && !u.pin && (!g.act || g.act.id === u.id) ? u : null;
 }
@@ -2141,7 +2159,7 @@ function fpDragMove(svg, ev) {
   if (!D.moved && Math.hypot(ev.clientX - D.x, ev.clientY - D.y) < 8) return;
   const p = fpPt(ev), u = fpUnit(D.id), dep = FP.ask && FP.ask.k === "dep";
   if (!p) return;
-  if (!D.moved) { D.moved = true; D.set = dep ? new Set(fpZone(0)) : null; if (!dep) { const K = fpCan(u); D.a = K.adv ? fpDests(u, "adv") : new Map(); D.s = K.sprint ? fpDests(u, "sprint") : new Map(); D.f = K.fadv ? fpDests(u, "fadv") : new Map(); } }
+  if (!D.moved) { D.moved = true; D.set = dep ? new Set(fpZone(fpMe())) : null; if (!dep) { const K = fpCan(u); D.a = K.adv ? fpDests(u, "adv") : new Map(); D.s = K.sprint ? fpDests(u, "sprint") : new Map(); D.f = K.fadv ? fpDests(u, "fadv") : new Map(); } }
   let G = document.getElementById("fpDrag");
   if (!G) { G = document.createElementNS("http://www.w3.org/2000/svg", "g"); G.id = "fpDrag"; svg.appendChild(G); }
   document.querySelectorAll("#fp .sk-float").forEach(x => x.remove());
@@ -2170,11 +2188,11 @@ function fpBoardClick(ev) {
   if (a && a.k === "ask" && a.cells && a.cells.includes(p.c)) { fpAnswer(p.c); return; }
   const h = fpHit(p);
   if (a && a.k === "dep") {
-    if (h && !h.side && !(fpSel() && fpOn(fpSel()) && FP.moveD)) { FP.sel = h.id; FP.moveD = true; fpRender(); return; }
-    if (h && h.side) { FP.sel = h.id; fpRender(); return; }
+    if (h && h.side === fpMe() && !(fpSel() && fpOn(fpSel()) && FP.moveD)) { FP.sel = h.id; FP.moveD = true; fpRender(); return; }
+    if (h && h.side !== fpMe()) { FP.sel = h.id; fpRender(); return; }
     let u = fpSel();
-    if (!u || u.side || (fpOn(u) && !FP.moveD)) u = fpSide(0).find(x => !fpOn(x));
-    if (u && fpZone(0).includes(p.c) && !fpFull(u, p.c)) { u.c = p.c; FP.moveD = false; const n = fpSide(0).find(x => !fpOn(x)); FP.sel = n ? n.id : u.id; fpSave(); }
+    if (!u || u.side !== fpMe() || (fpOn(u) && !FP.moveD)) u = fpSide(fpMe()).find(x => !fpOn(x));
+    if (u && fpZone(fpMe()).includes(p.c) && !fpFull(u, p.c)) { u.c = p.c; FP.moveD = false; const n = fpSide(fpMe()).find(x => !fpOn(x)); FP.sel = n ? n.id : u.id; fpSave(); }
     fpRender(); return;
   }
   if (fpMyTurn()) {
@@ -2182,8 +2200,8 @@ function fpBoardClick(ev) {
     if (D && FP.mode === "throw" && D.has(p.c)) { fpAnswer({c: "throw", id: u.id, to: p.c}); return; }
     if (D && FP.mode === "shroud" && D.has(p.c)) { fpAnswer({c: "item", k: "shroud", id: u.id, to: p.c}); return; }
     if (D && D.has(p.c)) { if (FP.to === p.c) { fpAct("mgo", {}); return; } FP.to = p.c; fpRender(); return; }
-    if (h && h.side && u && !u.side && FP.mode === "shoot") { if (fpShots(u).some(q => q.t === h.id)) { FP.tgt = h.id; FP.add = 0; fpRender(); return; } }
-    if (h && h.side && u && !u.side && !FP.mode && fpOn(u) && (!g.act || g.act.id === u.id) && !u.done && fpShots(u).some(q => q.t === h.id)) { FP.mode = "shoot"; FP.tgt = h.id; FP.add = 0; fpRender(); return; }
+    if (h && h.side !== fpMe() && u && u.side === fpMe() && FP.mode === "shoot") { if (fpShots(u).some(q => q.t === h.id)) { FP.tgt = h.id; FP.add = 0; fpRender(); return; } }
+    if (h && h.side !== fpMe() && u && u.side === fpMe() && !FP.mode && fpOn(u) && (!g.act || g.act.id === u.id) && !u.done && fpShots(u).some(q => q.t === h.id)) { FP.mode = "shoot"; FP.tgt = h.id; FP.add = 0; fpRender(); return; }
   }
   if (h) { fpSelect(h.id); return; }
   if (g.act && fpMyTurn()) { FP.sel = g.act.id; FP.mode = null; FP.to = null; FP.tgt = null; fpRender(); return; }
@@ -2193,7 +2211,7 @@ function fpBoardClick(ev) {
 function fpSelect(id) {
   const g = FP.g, u = fpUnit(id);
   FP.sel = id; FP.mode = null; FP.to = null; FP.tgt = null; FP.add = 0;
-  if (fpMyTurn() && u && !u.side && !u.done && !fpOn(u) && !g.act) FP.mode = "adv";
+  if (fpMyTurn() && u && u.side === fpMe() && !u.done && !fpOn(u) && !g.act) FP.mode = "adv";
   fpRender();
 }
 function fpOpen() {
@@ -2269,6 +2287,7 @@ function fpSimHtml() {
 }
 function fpSimUI() { const e = document.getElementById("fpSimOut"); if (e) e.innerHTML = fpSimHtml(); }
 function fpClose() {
+  pcPnpOn(null);
   fpSimStop();
   clearTimeout(FP.timer);
   FP.gen = null; FP.ask = null;
@@ -2299,7 +2318,7 @@ function fpStart() {
   const ls = fpLists(), S = FP.setup, pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o);
   if (!pl || !ol) return;
   FP.saved = null; FP.edit = false;
-  fpNew(pl, ol, {dif: S.dif, scn: fpScnPick(S.scn), ter: S.ter, target: S.target, rec: S.rec, items: S.items});
+  fpNew(pl, ol, {pnp: pcPnpNew(S), dif: S.dif, scn: fpScnPick(S.scn), ter: S.ter, target: S.target, rec: S.rec, items: S.items});
   fpGo();
 }
 function fpExport() {
@@ -2340,7 +2359,7 @@ function fpClick(ev) {
     discard: () => { FP.saved = null; try { localStorage.removeItem(FP_LS); } catch (e) {} fpRender(); },
     menu: () => { FP.menu = FP.menu ? null : "main"; fpRender(); }, menuback: () => { FP.menu = "main"; fpRender(); }, mupd: () => { FP.menu = "updates"; fpRender(); }, mleg: () => { FP.menu = "legend"; fpRender(); }, legx: () => { FP.menu = null; fpRender(); },
     msurr: () => { FP.menu = "surr"; fpRender(); },
-    surryes: () => { FP.menu = null; if (g && g.phase !== "over") { clearTimeout(FP.timer); FP.gen = null; FP.ask = null; g.over = {w: 1, txt: "You surrender."}; g.phase = "over"; fpLog("You surrender. The AI wins.", 1); fpSave(); } fpRender(); },
+    surryes: () => { FP.menu = null; if (g && g.phase !== "over") { clearTimeout(FP.timer); FP.gen = null; FP.ask = null; const me = fpMe(), q = pcQuitT(g); pcClockStop(g); g.over = {w: 1 - me, txt: q ? `${pcPN(g, me)} surrenders.` : "You surrender."}; g.phase = "over"; fpLog(q || "You surrender. The AI wins.", 1 - me); fpSave(); } fpRender(); },
     fs: () => { FP.menu = null; pcFull(!document.fullscreenElement); setTimeout(fpRender, 300); },
     msave: () => { FP.menu = null; fpExport(); fpRender(); }, mload: () => { const f = document.getElementById("fpFile"); if (f) f.click(); },
     mrules: () => { FP.menu = null; fpRender(); openRules(); },
@@ -2358,10 +2377,10 @@ function fpAct(k, d) {
   if (k === "tog" && a.dice) { const i = +d.i, j = FP.tog.indexOf(i); if (j >= 0) FP.tog.splice(j, 1); else if (FP.tog.length < a.max) FP.tog.push(i); else { FP.tog.shift(); FP.tog.push(i); } fpRender(); return; }
   if (k === "togok" && a.dice) { fpAnswer(FP.tog.slice()); return; }
   if (k === "togno" && a.dice) { fpAnswer([]); return; }
-  if (k === "depdone" && a.k === "dep" && !fpSide(0).some(x => !fpOn(x) && fpZone(0).some(c => !fpFull(x, c)))) { FP.sel = null; FP.moveD = false; fpAnswer(true); return; }
+  if (k === "depdone" && a.k === "dep" && !fpSide(fpMe()).some(x => !fpOn(x) && fpZone(fpMe()).some(c => !fpFull(x, c)))) { FP.sel = null; FP.moveD = false; fpAnswer(true); return; }
   if (!fpMyTurn()) return;
-  if (k === "pass" && !g.act && fpLeft(0) < fpLeft(1)) { fpAnswer({c: "pass"}); return; }
-  if (!u || u.side) return;
+  if (k === "pass" && !g.act && fpLeft(fpMe()) < fpLeft(1 - fpMe())) { fpAnswer({c: "pass"}); return; }
+  if (!u || u.side !== fpMe()) return;
   const ok = !u.done && (!g.act || g.act.id === u.id);
   if (!ok) return;
   if (k === "mode") { FP.mode = d.m; FP.to = null; FP.tgt = null; FP.add = 0; FP.ammo = false; if (d.m === "shoot") { const T = [...new Set(fpShots(u).map(q => q.t))]; if (T.length === 1) FP.tgt = T[0]; } fpRender(); return; }
@@ -2371,7 +2390,7 @@ function fpAct(k, d) {
   if (k === "use") { if (["grap", "shroud"].includes(d.k)) { FP.mode = d.k; FP.to = null; FP.tgt = null; fpRender(); } else fpAnswer({c: "item", k: d.k, id: u.id}); return; }
   if (k === "grab") { fpAnswer({c: "item", k: "grap", id: u.id, grab: +d.c, w: +d.w, i: +d.i}); return; }
   if (k === "drop") { fpAnswer({c: "drop", id: u.id, i: +d.i}); return; }
-  if (k === "add") { FP.add = (FP.add + 1) % (fpDn(0, "D") + 1); fpRender(); return; }
+  if (k === "add") { FP.add = (FP.add + 1) % (fpDn(fpMe(), "D") + 1); fpRender(); return; }
   if (k === "do") { if (d.c === "end" && !g.act) return; fpAnswer({c: d.c, id: u.id}); return; }
   if (k === "mgo" && FP.to != null) { const m = FP.mode; if (m === "grap") { fpAnswer({c: "item", k: "grap", id: u.id, to: FP.to}); return; } fpAnswer({c: m === "sprint" ? "sprint" : "adv", id: u.id, to: FP.to, free: m === "fadv" ? 1 : 0}); return; }
   if (k === "fire" && FP.tgt) { const t = fpUnit(FP.tgt); fpAnswer({c: "shoot", id: u.id, wi: +d.w, m: d.m, t: t.id, cell: t.c, free: +d.free, add: FP.add, ammo: FP.ammo && fpItem(u, "ammo") && d.m !== "blaze" && !fpArea(fpWs(u)[+d.w]) && !fpWs(u)[+d.w].K.lunge ? 1 : 0}); return; }

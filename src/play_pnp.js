@@ -17,7 +17,7 @@ const pcFoeN = g => pcPN(g, 1 - pcMe(g));
 const PC_V1 = {have: "has", are: "is", do: "does", go: "goes", pass: "passes", "re-roll": "re-rolls"};
 const PC_V2 = "win surrender place take hold score roll deploy choose play attack pick defend lose add control spend reach leave keep use start draw answer buy act need send fight capture stand look move drop rout redeploy concede clear guard activate declare aim switch destroy want remove put build hide bring discard gain call set finish shoot race board sail open support turn redraw charge give lead get repair steal throw".split(" ");
 const pcConj = v => PC_V1[v] || (PC_V2.includes(v) ? v + (/(s|x|sh|ch)$/.test(v) ? "es" : "s") : v);
-const PC_GRP = "(?=(?:Turn|turn|Strike|group|army|Warband|fleet|Fireteam|team|deployment|zone|Mercenaries|Nexus|Crew|crew|side|units|models|Warship|Fort|list|cards|Rush|Overlord)\\b)";
+const PC_GRP = "(?=(?:Command|Recon|Turn|turn|set-up|unit|marker|opponent|Strike|group|army|Warband|fleet|Fireteam|team|deployment|zone|Mercenaries|Nexus|Crew|crew|side|units|models|Warship|Fort|list|cards|Rush|Overlord)\\b)";
 const PC_AIG = new RegExp("\\b(?:[Tt]he )?AI " + PC_GRP, "g");
 function pcAIto(t, n) {
   return t.replace(/\b[Tt]he AI(?:'|’|&#39;)s\b|\bAI(?:'|’|&#39;)s\b/g, n + "'s").replace(/\b[Tt]he AI opponent(?:'|’|&#39;)s\b|\bAI opponent(?:'|’|&#39;)s\b/g, n + "'s").replace(PC_AIG, n + "'s ").replace(/\b[Tt]he AI\b(?! skill)|\bAI\b(?! skill)/g, n);
@@ -46,6 +46,13 @@ function pcPnpOn(g, el) {
   if (el) { el.dataset.seat = pcMe(g); el.style.setProperty("--seatn", JSON.stringify(g.pnp.n[pcMe(g)])); }
   if (g.pnp.tl) queueMicrotask(pcClockDraw);
 }
+function pcAuto(X, now, up) {
+  const g = X.g;
+  if (!pcP(g)) return;
+  const n = X.busy ? null : now();
+  if (!n) { pcClockStop(g); return; }
+  pcSeat(g, n.s, {...n, up});
+}
 function pcCoverOff() { const e = document.getElementById("pcPass"); if (e) e.remove(); PNP.cur = null; clearInterval(PNP.tick); PNP.tick = 0; PNP.up = null; }
 function pcClockOf(g) { const c = pcP(g) && g.pnp.ck; return !c ? null : c.turn ? g.pnp.tk : c; }
 function pcClockLeft(g) { const c = pcClockOf(g); return c ? c.left - (c.at ? Date.now() - c.at : 0) : 0; }
@@ -63,7 +70,7 @@ function pcClockSet(g, s, o, wait) {
 }
 function pcClockGo() {
   const g = PNP.armed, c = pcClockOf(g);
-  if (!c || c.at) return;
+  if (!c || c.at || document.querySelector("#pcPass button")) return;
   c.at = Date.now();
   if (PNP.save) PNP.save();
   if (!PNP.tick) PNP.tick = setInterval(pcClockTick, 250);
