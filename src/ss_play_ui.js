@@ -2,15 +2,15 @@ const sspF = n => (+n).toFixed(2);
 const sspPc = p => p <= 0 ? "0%" : Math.max(1, Math.min(99, Math.round(p * 100))) + "%";
 const sspBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-ssp="${k}"${d || ""}>${t}</button>`;
 const sspImg = n => `images/starsaga/play/${n}.webp`;
-const SSP_UPDATES = [["v1.197", "Star Saga Play AI: Mission A, Mission B, Mission 1 and a Showdown against a boss, as the Mercenaries or as the Nexus, on Easy, Normal and Hard, with a win-rate simulator."]];
+const SSP_UPDATES = [["v1.197", "Star Saga Play AI: Mission A, Mission B, Mission 1 and a Showdown against a boss, as the Mercenaries or as the Nexus, on Easy, Normal and Hard, with a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]];
 const SSP_FN = ["up", "right", "down", "left"];
 const sspSel = () => SSP.sel ? sspU(SSP.sel) : null;
 const sspMy = () => !!(SSP.g && SSP.ask && SSP.ask.k === "turn" && !sspAI(SSP.ask.side));
 const sspTight = () => innerHeight < 520;
 const sspMay = u => sspMy() && !!u && !u.dead && SSP.ask.cand.includes(u.id);
-const sspSeen = u => SSP.g.me === 1 || !u.side || u.wait || sspSeenZ(u);
+const sspSeen = u => sspMe() === 1 || !u.side || u.wait || sspSeenZ(u);
 const sspPics = () => SSP.g.units.filter(u => sspLive(u) && sspSeen(u));
-const sspZoneVis = z => SSP.g.me === 1 || sspShown(z);
+const sspZoneVis = z => sspMe() === 1 || sspShown(z);
 const sspCellVis = (x, y) => { const B = SSP.g.B, k = sspKey(x, y); if (!B.c[k]) return false; if (B.c[k] === 2) { const d = sspDoorAt(x, y); return d.z.some(sspZoneVis); } return sspZoneVis(B.zone[k]); };
 
 function sspFloorSvg() {
@@ -187,7 +187,7 @@ function sspFloatSpec() {
   const g = SSP.g, a = SSP.ask, u = sspSel(), m = SSP.mode;
   if (g.phase === "over") {
     const w = g.over.w === g.me, xp = g.units.filter(v => v.k === "merc").map(v => `${esc(v.lb)} ${g.xp[v.id] || 0}`).join(", ");
-    return {dock: 1, h: `<h4>${g.over.w < 0 ? "Game over" : w ? "You win!" : "The AI wins"}</h4><p>${esc(g.over.why)} Round ${g.round}. Experience: ${xp}.</p>${sspBtn("newgame", "New game", "", "primary")}${sspBtn("close", "Back to the builder")}`};
+    return {dock: 1, h: `<h4>${g.over.w < 0 ? "Game over" : pcP(g) ? pcWinT(g, w ? 0 : 1) : w ? "You win!" : "The AI wins"}</h4><p>${esc(g.over.why)} Round ${g.round}. Experience: ${xp}.</p>${sspBtn("newgame", "New game", "", "primary")}${sspBtn("close", "Back to the builder")}`};
   }
   if (!a || SSP.story) return null;
   if (a.k === "ask") {
@@ -198,7 +198,7 @@ function sspFloatSpec() {
   if (!sspMy()) return null;
   if (!u || !sspMay(u)) {
     const n = a.cand.length;
-    if (g.me) return {dock: 1, h: `<h4>${g.phase === "int" ? "Interrupt" : g.nx && g.nx.st === 4 ? "Bonus activation" : "Your turn"}: pick a minion</h4><p>${g.nx && g.phase === "nexus" && g.nx.st === 2 ? `${g.nx.left} activation${g.nx.left === 1 ? "" : "s"} left. ` : ""}Tap one with a gold ring, or a reinforcement badge.</p>${sspBtn("skip", "End activations ▸")}`};
+    if (sspMe()) return {dock: 1, h: `<h4>${g.phase === "int" ? "Interrupt" : g.nx && g.nx.st === 4 ? "Bonus activation" : "Your turn"}: pick a minion</h4><p>${g.nx && g.phase === "nexus" && g.nx.st === 2 ? `${g.nx.left} activation${g.nx.left === 1 ? "" : "s"} left. ` : ""}Tap one with a gold ring, or a reinforcement badge.</p>${sspBtn("skip", "End activations ▸")}`};
     return {dock: 1, h: `<h4>Turn ${g.tn + 1} of ${sspTurns()}: pick a Mercenary</h4><p>${n} can act. Tap one with a gold ring.</p>`};
   }
   const K = sspCan(u), A = K.A, at = u.x == null ? {dock: 1} : {x: sspMid(u)[0], y: sspMid(u)[1], r: u.big ? 1.1 : 0.62};
@@ -292,16 +292,16 @@ function sspUnitHtml(u) {
   const g = SSP.g, X = SS_BY[u.uid], S = (n, v) => `<div>${n}<b>${v}</b></div>`, c = [], s = sspRel(u);
   if (u.dead) c.push([u.k === "dep" ? "Destroyed" : "Crippled", 1]); if (u.off) c.push(["Off the board"]); if (u.wait && !u.dead) c.push(["Waiting outside"]);
   if (sspInj(u)) c.push(["Injured: 1 die less", 1]); if (sspOn(u) && sspLive(u) && sspThreat(u).length) c.push(["In an enemy front arc", 1]); if (u.done && !u.side) c.push(["Had a turn"]); if (u.bribe) c.push(["Bribed", 1]); if (u.stun >= g.round) c.push(["Stunned", 1]); if (u.ow) c.push(["Overwatch"]); if (u.feat) c.push(["Feat used"]); if (u.anae >= g.round) c.push(["Anaesthetised", 1]); if (sspOn(u) && sspDarkAt(u.x, u.y)) c.push([sspNight(u) ? "In the dark, night vision" : "In the dark", !sspNight(u)]);
-  return `<div class="sk-lsu">${pcBig(u.k === "dep" ? sspImg(u.uid) : u.img, s, "pc-t")}<div><b class="s${s}">${esc(u.n)}</b><small>${s ? "AI" : "Yours"} · ${u.k === "merc" ? "Mercenary" : u.k === "boss" ? "Boss" : u.k === "dep" ? "Equipment" : `Minion, class ${X.c}`}</small>${sspTrackHtml(u)}</div></div>
+  return `<div class="sk-lsu">${pcBig(u.k === "dep" ? sspImg(u.uid) : u.img, s, "pc-t")}<div><b class="s${s}">${esc(u.n)}</b><small>${esc(pcOwnT(g, s))} · ${u.k === "merc" ? "Mercenary" : u.k === "boss" ? "Boss" : u.k === "dep" ? "Equipment" : `Minion, class ${X.c}`}</small>${sspTrackHtml(u)}</div></div>
     <div class="sk-stats ssp-stats">${S("Move", u.s.mv)}${S("Shoot", u.s.sh)}${S("Assault", u.s.as)}${S("Def", u.s.df)}${u.k === "merc" ? S("Tech", u.s.tc) : S("Health", `${Math.max(0, sspMaxH(u) - u.wd)}/${sspMaxH(u)}`)}</div>
     ${c.length ? `<div class="sk-conds">${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>` : ""}
     ${sspWps(u).map(w => `<p class="kp-sp"><b>${esc(w.n)}:</b> ${esc(w.r)} range</p>`).join("")}${(X.r || []).map(([n, t]) => `<p class="kp-sp"><b>${esc(n)}:</b> ${esc(t)}</p>`).join("")}${X.f ? `<p class="kp-sp"><b>★ ${esc(X.f[0])}:</b> ${esc(X.f[1])}</p>` : ""}${u.sk.map(n => { const k = ssSkill(n); return `<p class="kp-sp"><b>${esc(n)}:</b> ${esc(k ? k.t : "")}</p>`; }).join("")}${u.gear.map(q => `<p class="kp-sp"><b>${esc(sspGearN(q))}:</b> ${esc(sspGearT(q))}</p>`).join("")}<p>${sspBtn("card", "🂠 Full card", ` data-u="${u.id}"`, "small")}</p>`;
 }
 function sspRosterHtml() {
   const g = SSP.g, row = u => `<button class="sk-lu${SSP.sel === u.id ? " on" : ""}${u.dead || u.off || (u.done && !u.side) ? " ssp-dn" : ""}${u.dead ? " ssp-dd" : ""}" data-ssp="sel" data-u="${u.id}">${pcPic(u.k === "dep" ? sspImg(u.uid) : u.img, sspRel(u), "pc-t")}<span><b class="s${sspRel(u)}">${esc(u.lb)}</b><small>${u.dead ? (u.k === "dep" ? "destroyed" : "crippled") : u.off ? "off the board" : `${u.wait ? "outside · " : ""}${sspMaxH(u) - u.wd}/${sspMaxH(u)} health${u.done && !u.side ? " · had a turn" : ""}${sspInj(u) ? " · injured" : ""}`}</small></span></button>`;
-  const M = g.units.filter(u => !u.side), N = g.units.filter(u => u.side && !u.dead && sspSeen(u)), crew = `<div class="sk-lh">Mercenaries <small>${g.lost} of ${g.need} losses</small></div><div class="sk-lact">${M.filter(u => u.k === "merc" || !u.dead).map(row).join("")}</div>`, nex = `<div class="sk-lh">Nexus <small>${N.length} ${g.me ? "in play" : "in sight"}, ${g.kills} crippled</small></div><div class="sk-lact">${N.sort((a, b) => (b.k === "boss") - (a.k === "boss")).map(row).join("")}</div>`;
-  const hand = g.me === 1 ? `<div class="sk-lh">Your cards <small>${g.deck.length} in the deck</small></div>${g.hand.map(k => { const C = sspCard(k); return `<div class="ssp-cd${C.ord ? " o" : ""}"><b>${esc(C.n)}</b><span title="Reinforcement value">${C.r}</span>${C.ord ? "" : `<small>${esc(C.t)}</small>`}</div>`; }).join("")}` : "";
-  return hand + (g.me ? nex + crew : crew + nex);
+  const M = g.units.filter(u => !u.side), N = g.units.filter(u => u.side && !u.dead && sspSeen(u)), crew = `<div class="sk-lh">Mercenaries <small>${g.lost} of ${g.need} losses</small></div><div class="sk-lact">${M.filter(u => u.k === "merc" || !u.dead).map(row).join("")}</div>`, nex = `<div class="sk-lh">Nexus <small>${N.length} ${sspMe() ? "in play" : "in sight"}, ${g.kills} crippled</small></div><div class="sk-lact">${N.sort((a, b) => (b.k === "boss") - (a.k === "boss")).map(row).join("")}</div>`;
+  const hand = sspMe() === 1 ? `<div class="sk-lh">Your cards <small>${g.deck.length} in the deck</small></div>${g.hand.map(k => { const C = sspCard(k); return `<div class="ssp-cd${C.ord ? " o" : ""}"><b>${esc(C.n)}</b><span title="Reinforcement value">${C.r}</span>${C.ord ? "" : `<small>${esc(C.t)}</small>`}</div>`; }).join("")}` : "";
+  return hand + (sspMe() ? nex + crew : crew + nex);
 }
 function sspGoalHtml() {
   const g = SSP.g, M = SSP_MAPS[g.mis], F = [];
@@ -314,16 +314,16 @@ function sspLeftHtml() {
 }
 function sspLegend() {
   const im = (n, t) => `<li><img src="${sspImg(n)}" alt=""><span>${t}</span></li>`, sw = (c, t, x) => `<li><span class="ssp-sw" style="background:${c}">${x || ""}</span><span>${t}</span></li>`;
-  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${sspBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="ssp-leg">${sw("#24476f", "Blue ring is you, red ring is the AI. The arrow shows the facing.", "▲")}${sw("#d9b13c", "A gold ring: this model can act now.")}${sw("#7a1b12", "Injured: rolls 1 die less.", "!")}</ul><h5>Your turn</h5><ul class="ssp-leg">${sw("#3f9a5a", "Green squares: where the model can move. Diagonals cost 1.")}${sw("#b5702a", "Amber squares: moving there is breaking away. Every enemy with the model in its front arc strikes first.")}${sw("#ff9a3d", "A ringed enemy can be attacked. The number is the chance to do damage.", "%")}</ul><h5>Board</h5><ul class="ssp-leg">${im("lock1", "A locked door. The number is its lock. Unlock it at any terminal in a revealed zone, or break it (5 dice).")}${im("denied", "This door cannot be unlocked from here.")}${im("term", "Terminal. Stand next to it to hack.")}${im("cabinet", "Tall scenery blocks sight. A gold dot means it can still be searched for Loot.")}${im("crate", "Low scenery gives cover.")}${im("reinf", "Reinforcement Point. A number shows how many enemies wait outside.")}${im("reinf-x", "A Reinforcement Point that is shut this round.")}${im("casualty", "A crippled Mercenary with gear to pick up.")}${im("dark", "Darkness, up to 3 squares away.")}</ul></div></div></div>`;
+  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${sspBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="ssp-leg">${sw("#24476f", pcLeg(SSP.g, "Blue ring is you, red ring is the AI.") + " The arrow shows the facing.", "▲")}${sw("#d9b13c", "A gold ring: this model can act now.")}${sw("#7a1b12", "Injured: rolls 1 die less.", "!")}</ul><h5>Your turn</h5><ul class="ssp-leg">${sw("#3f9a5a", "Green squares: where the model can move. Diagonals cost 1.")}${sw("#b5702a", "Amber squares: moving there is breaking away. Every enemy with the model in its front arc strikes first.")}${sw("#ff9a3d", "A ringed enemy can be attacked. The number is the chance to do damage.", "%")}</ul><h5>Board</h5><ul class="ssp-leg">${im("lock1", "A locked door. The number is its lock. Unlock it at any terminal in a revealed zone, or break it (5 dice).")}${im("denied", "This door cannot be unlocked from here.")}${im("term", "Terminal. Stand next to it to hack.")}${im("cabinet", "Tall scenery blocks sight. A gold dot means it can still be searched for Loot.")}${im("crate", "Low scenery gives cover.")}${im("reinf", "Reinforcement Point. A number shows how many enemies wait outside.")}${im("reinf-x", "A Reinforcement Point that is shut this round.")}${im("casualty", "A crippled Mercenary with gear to pick up.")}${im("dark", "Darkness, up to 3 squares away.")}</ul></div></div></div>`;
 }
 function sspMenuHtml() {
   const g = SSP.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-ssp="${k}">${t}</button>`;
-  if (SSP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? The AI wins.</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
+  if (SSP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? ${esc(pcPr(SSP.g, "The AI wins."))}</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
   if (SSP.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd"><ul>${SSP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
   if (SSP.menu === "legend") return sspLegend();
   if (SSP.menu === "goal") return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Mission"><div class="sk-leghd"><h4>${esc(SSP_MAPS[g.mis].n)}</h4>${sspBtn("legx", "✕")}</div><div class="sk-legbody"><p>${esc(SSP_MAPS[g.mis].intro)}</p>${sspGoalHtml()}</div></div></div>`;
   if (SSP.menu === "card") { const u = sspU(SSP.cardU); return `<div class="sk-legmod"><div class="sk-legbox ssp-cbox" role="dialog" aria-label="Card"><div class="sk-leghd"><h4>${esc(u.n)}</h4>${sspBtn("legx", "✕")}</div><div class="sk-legbody">${ssCardHtml(SS_BY[u.uid])}</div></div></div>`; }
-  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="sspDiceC" ${SSP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mgoal", "🎯 Mission")}${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Star Saga rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
+  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}${pcSkipRow(SSP.g)}<label class="sk-mck"><input type="checkbox" id="sspDiceC" ${SSP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mgoal", "🎯 Mission")}${mi("mleg", "🗺 Legend")}${mi("mrules", "📖 Star Saga rules")}${mi("mupd", "🆕 Updates")}${g && g.phase !== "over" ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
 const sspStoryHtml = () => `<div class="sk-legmod"><div class="sk-legbox ssp-story" role="dialog" aria-label="Story"><div class="sk-leghd"><h4>${esc(SSP_MAPS[SSP.g.mis].n)}</h4></div><div class="sk-legbody"><p class="ssp-tale">${esc(SSP.story)}</p>${SSP.g.round < 2 && !SSP.g.used.told ? sspGoalHtml() : ""}<p>${sspBtn("told", "Continue", "", "primary")}</p></div></div></div>`;
 
@@ -338,7 +338,7 @@ function sspGet(id) {
 const sspCrewOf = S => { const M = SSP_MAPS[S.mis]; return M.crew ? {name: "The breach team", units: M.crew.map(u => ({u, g: [], k: []}))} : sspGet(S.crew) || sspGet("pre-1"); };
 const sspBosses = () => SS.units.filter(u => u.t === "boss" && u.s);
 function sspSetupHtml() {
-  const S = SSP.setup, sv = SSP.saved, mine = sspCrews();
+  const S = SSP.setup, P0 = pcSetG(S), sv = SSP.saved, mine = sspCrews();
   if (!SSP_MAPS[S.mis]) S.mis = "a";
   if (!sspGet(S.crew)) S.crew = "pre-1";
   if (!sspBosses().some(b => b.id === S.boss)) S.boss = "graves";
@@ -346,17 +346,18 @@ function sspSetupHtml() {
   const crewSel = M.crew ? `<select disabled aria-label="Crew"><option>Set by the mission</option></select>` : `<select id="sspCrew" aria-label="Crew">${mine.length ? `<optgroup label="Your crews">${mine.map(l => opt(esc(l.id), `${l.name} · ${ssPts(l)} credits`, l.id === S.crew)).join("")}</optgroup>` : ""}<optgroup label="Ready-made">${SSP_PRE.map(p => opt(p[0], p[1], p[0] === S.crew)).join("")}</optgroup></select>`;
   const nexSel = M.boss ? `<select id="sspBoss" aria-label="Boss">${sspBosses().map(b => opt(b.id, b.n, b.id === S.boss)).join("")}</select>` : `<select disabled aria-label="Nexus"><option>Set by the mission</option></select>`;
   const names = C.units.map(m => sspMake(m.u, 0, "q").sh).join(", "), cnt = {}; M.en.forEach(e => { const n = SS_BY[e[0] === "BOSS" ? S.boss : e[0]].n; cnt[n] = (cnt[n] || 0) + 1; });
-  const A = pcArmy(me ? 1 : 0, me ? "AI Mercenaries" : "Your Mercenaries", crewSel, esc(names) + (M.crew ? "" : ` · ${pts} credits`), C.units.map(m => SS_BY[m.u].img), true), B = pcArmy(me ? 0 : 1, me ? "Your Nexus" : "AI Nexus", nexSel, esc(Object.entries(cnt).map(([n, k]) => (k > 1 ? k + " " : "") + n).join(", ")), nx.map(id => SS_BY[id].img), true);
-  return `<div class="sk-setup">${pcHero(verName("ss"), "Play against the AI", "Break into the complex with Blaine's crew, or hunt them down as the Nexus.")}
+  const A = pcArmy(me ? 1 : 0, pcNar(P0, me ? "AI Mercenaries" : "Your Mercenaries"), crewSel, esc(names) + (M.crew ? "" : ` · ${pts} credits`), C.units.map(m => SS_BY[m.u].img), true), B = pcArmy(me ? 0 : 1, pcNar(P0, me ? "Your Nexus" : "AI Nexus"), nexSel, esc(Object.entries(cnt).map(([n, k]) => (k > 1 ? k + " " : "") + n).join(", ")), nx.map(id => SS_BY[id].img), true);
+  return `<div class="sk-setup">${pcHero(verName("ss"), pcTitle(S), "Break into the complex with Blaine's crew, or hunt them down as the Nexus.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(SSP_MAPS[sv.mis].n)}, round ${sv.round || 1}. ${sspBtn("resume", "Resume", "", "primary")} ${sspBtn("discard", "Discard")}</div>` : ""}
+    ${pcMode(S, sspRender, "The Nexus player sees hidden rooms and cards, so the screen covers the table when the device goes to that player.")}
     ${me ? pcVs(B, A) : pcVs(A, B)}
     <div class="sk-pick"><label>Mission<select id="sspMis">${["a", "b", "1", "s"].map(k => opt(k, SSP_MAPS[k].n, k === S.mis)).join("")}</select></label>
-      <label>You play<select id="sspMe">${opt(0, "The Mercenaries", !me)}${opt(1, "The Nexus", me)}</select></label>
-      <label>AI skill<select id="sspDif">${Object.keys(SK_DIF).map(k => opt(k, `${SK_DIF[k][0]}: ${SK_DIF[k][2]}`, (S.dif || "n") === k)).join("")}</select></label></div>
+      <label>${esc(pcNar(P0, "You play"))}<select id="sspMe">${opt(0, "The Mercenaries", !me)}${opt(1, "The Nexus", me)}</select></label>
+      ${P0.pnp ? "" : `<label>AI skill<select id="sspDif">${Object.keys(SK_DIF).map(k => opt(k, `${SK_DIF[k][0]}: ${SK_DIF[k][2]}`, (S.dif || "n") === k)).join("")}</select></label>`}</div>
     <p class="sk-muted">${esc(M.goal)} <b>The Nexus wins if:</b> ${esc(M.lose)}</p><p class="sk-muted">Source: ${esc(M.src)}.${M.crew ? "" : ` Recommended crew: ${M.credits} credits.`}</p>
     ${!M.crew && pts > lim ? `<p class="sk-warnline">This crew costs ${pts} credits, more than the ${lim} recommended. You can still play it.</p>` : ""}${!M.crew && C.units.length < 3 ? `<p class="sk-warnline">A crew this small will find the mission very hard.</p>` : ""}
     <div class="pc-go">${sspBtn("start", "Start the mission", "", "primary sk-big")}${sspBtn("mload", "📂 Load a saved match")}${sspBtn("close", "Back to the builder")}</div>
-    ${pcSec("ssnote", "Notes on the rules used", `<ul class="sk-end"><li>On Easy the AI Nexus follows the book's rules for an Artificial Nexus: it turns over one card and its minions follow a fixed pattern. On Normal and Hard it holds a hand of cards like a player and picks its best minions.</li><li>Mission B and Mission 1 come from Mantic's early test rules, because the Mission Book is not in this app. Showdown was made for this app.</li><li>Several Nexus cards are not printed in full in the rulebook. Their Reinforcement values here are estimates.</li><li>The faces of the dice come from the early test rules.</li><li>The Diffraction Field, the Aberration boss and the campaign between missions are not used.</li></ul>`)}${pcSec("sssim", "Win-rate simulator", sspSimSetup(), !!SSP.sim)}${pcSec("ssupd", "Updates", `<ul class="sk-end">${SSP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
+    ${pcSec("ssnote", "Notes on the rules used", `<ul class="sk-end"><li>On Easy the AI Nexus follows the book's rules for an Artificial Nexus: it turns over one card and its minions follow a fixed pattern. On Normal and Hard it holds a hand of cards like a player and picks its best minions.</li><li>Mission B and Mission 1 come from Mantic's early test rules, because the Mission Book is not in this app. Showdown was made for this app.</li><li>Several Nexus cards are not printed in full in the rulebook. Their Reinforcement values here are estimates.</li><li>The faces of the dice come from the early test rules.</li><li>The Diffraction Field, the Aberration boss and the campaign between missions are not used.</li></ul>`)}${P0.pnp ? "" : pcSec("sssim", "Win-rate simulator", sspSimSetup(), !!SSP.sim)}${pcSec("ssupd", "Updates", `<ul class="sk-end">${SSP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul>`)}</div>`;
 }
 function sspNotesHtml() {
   const L = SSP.notes.filter(n => Date.now() - n.at < 4300).slice(sspTight() ? -2 : -4);
@@ -366,13 +367,14 @@ function sspNotesHtml() {
 function sspRender() {
   const el = document.getElementById("ssp");
   if (!el || !el.classList.contains("open") || SSP.nosave || SSP.fast) return;
+  pcPnpOn(SSP.g, el); PNP.save = sspSave;
   const g = SSP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = SSP.sel + "|" + SSP.tgt;
-  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${sspBtn("close", "⏏ Exit to builder")}</div></div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${sspBtn("close", "⏏ Exit to builder")}</div></div>`;
   let top = "", bot = "";
   if (g) {
     const M = SSP_MAPS[g.mis], live = g.units.filter(u => u.k === "merc" && !u.dead).length, sd = g.phase === "nexus" || g.phase === "int" ? 1 : 0, mine = sd === g.me;
     top = `<div class="sk-tbar"><b class="sk-tname">★ ${esc(M.n)}</b><button class="tbtn ssp-goal" data-ssp="mgoal" title="Mission">🎯 Goal</button><span class="sk-tvp"><i class="s${g.me}">${live}</i> crew left${g.outN ? ` · ${g.off}/${g.outN} out` : ""}</span><span class="sk-tsp"></span>${pcMeasBtn(SSP)}<button class="tbtn${SSP.menu ? " on" : ""}" data-ssp="menu" aria-haspopup="menu" aria-expanded="${SSP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>`;
-    bot = `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : `Round ${g.round || 1}`}</span>${g.phase === "over" ? "" : `<span class="sk-bphase">${g.phase === "int" ? "Interrupt" : sd ? "Nexus Phase" : `Turn ${Math.min(g.tn + 1, sspTurns())} of ${sspTurns()}`}</span><span class="sk-bturn s${mine ? 0 : 1}">${mine ? "You" : "AI"}</span>`}<span class="sk-tsp"></span>${g.siren ? `<span class="ssp-al">🚨 Alarm</span>` : ""}<button class="tbtn sk-vreset" data-ssp="vreset" ${SSP.view ? "" : "hidden"} title="Show everything revealed">⟲ Full view</button></div>`;
+    bot = `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : `Round ${g.round || 1}`}</span>${g.phase === "over" ? "" : `<span class="sk-bphase">${g.phase === "int" ? "Interrupt" : sd ? "Nexus Phase" : `Turn ${Math.min(g.tn + 1, sspTurns())} of ${sspTurns()}`}</span><span class="sk-bturn s${mine ? 0 : 1}">${esc(pcNar(g, mine ? "You" : "AI"))}</span>`}<span class="sk-tsp"></span>${g.siren ? `<span class="ssp-al">🚨 Alarm</span>` : ""}<button class="tbtn sk-vreset" data-ssp="vreset" ${SSP.view ? "" : "hidden"} title="Show everything revealed">⟲ Full view</button></div>`;
   }
   el.innerHTML = `<input type="file" id="sspFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${sspLeftHtml()}<div class="sk-board">${sspSvg()}${sspNotesHtml()}</div></div>${bot}${SSP.menu ? sspMenuHtml() : SSP.story ? sspStoryHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${sspSetupHtml()}</div></div>`) + rot;
   sspLeftFit();
@@ -527,7 +529,7 @@ function sspOpen() {
     el = document.createElement("div");
     el.id = "ssp"; el.className = "sk kp ssp";
     el.setAttribute("role", "dialog");
-    el.setAttribute("aria-label", "Star Saga, play against the AI");
+    el.setAttribute("aria-label", "Star Saga, play");
     document.body.appendChild(el);
     el.addEventListener("click", sspClick);
     el.addEventListener("change", sspChange);
@@ -580,6 +582,7 @@ function sspSimHtml() {
 }
 function sspSimUI() { const e = document.getElementById("sspSimOut"); if (e) e.innerHTML = sspSimHtml(); }
 function sspLeave() {
+  pcPnpOn(null);
   sspSimStop();
   clearTimeout(SSP.timer);
   SSP.gen = null; SSP.ask = null; SSP.story = null;
@@ -607,7 +610,7 @@ window.addEventListener("load", () => {
 function sspStart() {
   const S = SSP.setup;
   Object.assign(SSP, {saved: null, way: null, az: 0, cone: null, boom: null});
-  const g = sspNew(sspCrewOf(S), {mis: S.mis, me: +S.me || 0, dif: S.dif, boss: S.boss});
+  const g = sspNew(sspCrewOf(S), {pnp: pcPnpNew(S), mis: S.mis, me: +S.me || 0, dif: pcPnpWant(S) ? "n" : S.dif, boss: S.boss});
   SSP.story = SSP_MAPS[g.mis].intro;
   sspRender();
 }
@@ -647,7 +650,7 @@ function sspClick(ev) {
     discard: () => { SSP.saved = null; try { localStorage.removeItem(SSP_LS); } catch (e) {} sspRender(); },
     told: () => { SSP.story = null; g.used.told = 1; if (!SSP.gen && g.phase !== "over") sspGo(); else sspRender(); },
     menu: () => set(SSP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), mgoal: set("goal"), legx: set(null), msurr: set("surr"), card: () => { SSP.cardU = t.dataset.u; set("card")(); },
-    surryes: () => { SSP.menu = null; if (g && g.phase !== "over") { clearTimeout(SSP.timer); Object.assign(SSP, {gen: null, ask: null, story: null}); sspWin(1 - g.me, "You surrender."); sspSave(); } sspRender(); },
+    surryes: () => { SSP.menu = null; if (g && g.phase !== "over") { clearTimeout(SSP.timer); Object.assign(SSP, {gen: null, ask: null, story: null}); sspWin(1 - sspMe(), pcP(g) ? `${pcPN(g, pcMe(g))} surrenders.` : "You surrender."); sspSave(); } sspRender(); },
     fs: () => { SSP.menu = null; pcFull(!document.fullscreenElement); setTimeout(sspRender, 300); },
     msave: () => { SSP.menu = null; sspExport(); sspRender(); }, mload: () => { const f = document.getElementById("sspFile"); if (f) f.click(); },
     mrules: () => { SSP.menu = null; sspRender(); openRules(); },
@@ -667,7 +670,7 @@ function sspActK(k, d) {
     return;
   }
   if (!sspMy()) return;
-  if (k === "skip" && g.me === 1 && !g.act) { SSP.sel = null; sspZoomOff(); sspAnswer(null); return; }
+  if (k === "skip" && sspMe() === 1 && !g.act) { SSP.sel = null; sspZoomOff(); sspAnswer(null); return; }
   if (!sspMay(u)) return;
   const go = c => sspAnswer({...c, id: u.id});
   if (k === "more") { SSP.more = 1; sspRender(); return; }

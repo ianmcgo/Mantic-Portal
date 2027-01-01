@@ -14,7 +14,7 @@ function sspLab(u) { const g = SSP.g; if (u.k !== "min" && u.k !== "dep") return
 const SSP_PALT = {dulinsky: "yellow", wrath: "red", devil: "black", curby: "blue", ogan: "green", alyse: "white"};
 function sspNew(crew, o) {
   const M = SSP_MAPS[o.mis], seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0], dif = SK_DIF[o.dif] || SK_DIF.n;
-  const g = SSP.g = {v: 1, rs: seed >>> 0, seed, mis: o.mis, me: +o.me || 0, dif: o.dif || "n", err: +o.me ? [dif[1], 0.2] : [0.2, dif[1]], smart: o.dif !== "e" || +o.me === 1 ? 1 : 0, act0: M.act + (+o.me ? 1 : ((M.more || [0, 1, 2])[["e", "n", "h"].indexOf(o.dif)] || 0)), B: sspBoard(o.mis), rev: {}, units: [], re: [], cas: [], dark: [], deck: [], disc: [], hand: [], rem: [], loot: [], log: [], round: 0, phase: "start", tn: 0, act: null, over: null, xp: {}, lost: 0, off: 0, cn: {}, n: 0, plan: M.plan ? 0 : 1, names: [crew.name, "The Nexus"], used: {}, left: 0, kills: 0};
+  const g = SSP.g = {v: 1, rs: seed >>> 0, seed, mis: o.mis, me: +o.me || 0, pnp: o.pnp || null, dif: o.dif || "n", err: +o.me ? [dif[1], 0.2] : [0.2, dif[1]], smart: o.dif !== "e" || +o.me === 1 || o.pnp ? 1 : 0, act0: M.act + (+o.me || o.pnp ? 1 : ((M.more || [0, 1, 2])[["e", "n", "h"].indexOf(o.dif)] || 0)), B: sspBoard(o.mis), rev: {}, units: [], re: [], cas: [], dark: [], deck: [], disc: [], hand: [], rem: [], loot: [], log: [], round: 0, phase: "start", tn: 0, act: null, over: null, xp: {}, lost: 0, off: 0, cn: {}, n: 0, plan: M.plan ? 0 : 1, names: [crew.name, "The Nexus"], used: {}, left: 0, kills: 0};
   sspDirty();
   crew.units.forEach((m, i) => { const u = sspMake(m.u, 0, "m" + i); u.gear = (m.g || []).slice(); u.sk = (m.k || []).slice(); if (u.sk.includes("+1 Shoot")) u.s.sh++; g.units.push(u); g.xp[u.id] = 0; });
   g.B.en.forEach((e, i) => { const uid = e[0] === "BOSS" ? o.boss || "graves" : e[0], u = sspMake(uid, 1, "e" + i); Object.assign(u, {x: e[1], y: e[2], f: e[3]}); if (!u.big && e[0] === "BOSS") u.x++; sspLab(u); g.units.push(u); });
@@ -59,7 +59,7 @@ function* sspDice(title, sub) { yield {k: "dice", title, sub}; }
 const sspPace = ms => ({k: "wait", ms});
 
 const sspTurns = () => { const g = SSP.g, T = SSP_MAPS[g.mis].turn; return Math.max(Math.min(2, T), T - g.lost); };
-function sspWin(w, why) { const g = SSP.g; if (g.over) return; g.over = {w, why}; g.phase = "over"; g.act = null; sspLog(`${sspYou(w)} win${w === g.me || !w ? "" : "s"}. ${why}`, w); }
+function sspWin(w, why) { const g = SSP.g; if (g.over) return; g.over = {w, why}; g.phase = "over"; g.act = null; sspLog(`${sspYou(w)} win${!pcP(g) && (w === g.me || !w) ? "" : "s"}. ${why}`, w); }
 function sspCheck() {
   const g = SSP.g, M = SSP_MAPS[g.mis];
   if (g.over) return true;
@@ -546,7 +546,7 @@ function* sspMercPhase() {
     const cand = g.act ? [g.act.id] : L.filter(u => !u.done && !(g.emp && u.uid === "curby")).map(u => u.id);
     if (!cand.length) { L.forEach(u => { u.done = 0; }); if (g.emp && L.length === 1) g.tn++; continue; }
     const id = yield* sspTurn(cand);
-    if (id) { const u = sspU(id); u.done = 1; g.tn++; g.lastM = id; sspDirty(); if (!SSP.auto && g.me === 0) SSP.sel = null; }
+    if (id) { const u = sspU(id); u.done = 1; g.tn++; g.lastM = id; sspDirty(); if (!SSP.auto && sspMe() === 0) SSP.sel = null; }
   }
 }
 function* sspSentryTurn() {
@@ -738,6 +738,7 @@ function* sspMain() {
   }
 }
 function sspRun(v) {
+  pcClockStop(SSP.g);
   for (;;) {
     if (!SSP.gen) return;
     if (SSP.budget && Date.now() > SSP.budget) { SSP.pend = {v}; return; }
@@ -747,7 +748,7 @@ function sspRun(v) {
     const y = r.value;
     if (y.k === "ask") {
       if (sspAI(y.side)) { v = typeof y.ai === "function" ? y.ai() : y.ai; if (v === undefined) v = null; continue; }
-      Object.assign(SSP, {ask: y, to: null, tgt: null, mode: null, spots: []}); if (y.unit) SSP.sel = y.unit; sspRender(); return;
+      Object.assign(SSP, {ask: y, to: null, tgt: null, mode: null, spots: []}); sspSeat(y); if (y.unit) SSP.sel = y.unit; sspRender(); return;
     }
     if (y.k === "turn") {
       if (sspAI(y.side)) {
@@ -757,6 +758,7 @@ function sspRun(v) {
       }
       Object.assign(SSP, {ask: y, more: 0, mode: null, to: null, tgt: null, opt: null, ab: []});
       const g = SSP.g;
+      sspSeat(y);
       if (g.act) SSP.sel = g.act.id; else if (y.cand.length === 1) SSP.sel = y.cand[0]; else if (!y.cand.includes(SSP.sel)) SSP.sel = null;
       if (!SSP.sel) sspZoomOff(); else sspAutoZoom(sspU(SSP.sel));
       sspSave(); sspRender(); return;
@@ -774,6 +776,17 @@ function sspRun(v) {
       return;
     }
   }
+}
+function sspSeat(y) {
+  const g = SSP.g, tn = y.k === "turn", X = g.nx, on = g.phase === "nexus" || g.phase === "int" ? 1 : 0;
+  pcSeat(g, y.side === g.me ? 0 : 1, {why: tn ? y.side ? "The Nexus acts." : "A Mercenary turn." : "You have a choice to make.", key: tn ? `${g.round}|${g.phase}|${g.tn}|${X ? `${X.st}/${X.used.length}/${X.bon.length}` : ""}` : null, act: y.side === on && g.act, hide: y.side ? 1 : 0, up: n => sspTimeUp(y, n)});
+}
+function sspTimeUp(y, n) {
+  if (SSP.ask !== y) return;
+  const g = SSP.g;
+  Object.assign(SSP, {menu: null, story: null, sel: null}); sspZoomOff();
+  if (y.k === "ask") { const v = typeof y.ai === "function" ? y.ai() : y.ai; sspAnswer(v === undefined ? null : v); return; }
+  sspAnswer(n > 4 ? sspAIPick(y) : g.act ? {k: "end", id: g.act.id} : y.side ? null : {k: "end", id: y.cand[0]});
 }
 function sspAnswer(v) { if (!SSP.ask) return; Object.assign(SSP, {ask: null, mode: null, to: null, tgt: null, opt: null, ab: []}); sspRun(v); }
 function sspPump(ms) { SSP.budget = Date.now() + ms; const p = SSP.pend; SSP.pend = null; sspRun(p ? p.v : undefined); SSP.budget = 0; return !!SSP.gen; }

@@ -1,5 +1,5 @@
 const K4P_LS = "ewp_k4_play_v1";
-const K4P_VER = "v1.206";
+const K4P_VER = "v1.208";
 const K4P_UPDATES = [[K4P_VER, "A full game: Charge!, Reform! and Withdraw!, the Ranged Phase with cover and every spell, Combat with flank and rear attacks, Nerve, post-combat moves, artefacts and special rules, victory by points, and pass and play for two people."], ["v1.169", "First version: armies, table, deployment and the Movement Phase against the AI."]];
 const K4P_PLANNED = ["Command Orders (they are printed in the army lists, which the app does not have yet)", "Scenarios and Unit Strength", "Siege (Beta)", "Mindthirst, which no rules text in the app explains"];
 const K4P_TABLES = {auto: "By points", s: "3' × 3'", m: "4' × 4'", l: "6' × 4'"};

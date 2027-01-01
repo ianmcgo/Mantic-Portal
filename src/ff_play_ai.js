@@ -11,8 +11,8 @@ const fqPow = (a, t, d, los, blz) => {
   const b = Math.max(1, Math.ceil(d / 3) * 3);
   return fqMemo(`P${a.id}|${t.id}|${b}|${los}|${blz ? 1 : 0}`, () => {
     if (!los) { const q = fqGuns(a).some(z => z.w.K.Indirect || z.w.K.Psychic); if (!q) return 0; }
-    const S = fqShots(a, t, {fd: b - 0.5, fl: los, long: !blz, blz});
-    return S ? fqGain(t, S.e.d, {pin: blz ? S.e.any : S.e.pin, burn: S.e.burn}) : 0;
+    const S = fqShots(a, t, {fd: b - 0.5, fl: los, long: !blz && fqGuns(a).some(z => fqSlowW(a, z.w)), blz});
+    return S ? fqGain(t, S.e.d, {pin: blz ? S.e.any : S.e.pin, burn: S.e.burn, dis: S.e.dis}) : 0;
   });
 };
 const fqMP = (a, t) => fqMemo(`W${a.id}|${t.id}`, () => a.AS && !(fqFlyV(t) && !fqK(a, "Anti-Grav") && !fqFly(a)) && !fqFlyV(a) ? Math.max(0, fqAsEv(a, t, {ch: 1, hz: 0}).v) : 0);
@@ -115,11 +115,11 @@ function fqPlans(u) {
   if (K.shoot) {
     fqFoes(u).forEach(t => {
       const S = fqShots(u, t, {});
-      if (S) P.push({v: fqGain(t, S.e.d, {pin: S.e.pin, burn: S.e.burn}) + rest, sho: 1, cmd: {id, k: "shoot", t: t.id}});
-      if (K.long) { const Q = fqShots(u, t, {long: 1}); if (Q && Q.slow) P.push({v: fqGain(t, Q.e.d, {pin: Q.e.pin, burn: Q.e.burn}) + v0, sho: 1, cmd: {id, k: "shoot", t: t.id, long: 1}}); }
+      if (S) P.push({v: fqGain(t, S.e.d, {pin: S.e.pin, burn: S.e.burn, dis: S.e.dis}) + rest, sho: 1, cmd: {id, k: "shoot", t: t.id}});
+      if (K.long) { const Q = fqShots(u, t, {long: 1}); if (Q && (!S || Q.e.d > S.e.d + 0.005)) P.push({v: fqGain(t, Q.e.d, {pin: Q.e.pin, burn: Q.e.burn, dis: Q.e.dis}) + v0, sho: 1, cmd: {id, k: "shoot", t: t.id, long: 1}}); }
     });
   }
-  if (K.split) fqFoes(u).forEach(t => { const S = fqShots(u, t, {only: A.left}); if (S) P.push({v: fqGain(t, S.e.d, {pin: S.e.pin}) + Math.max(v0, rest) + 0.1, cmd: {id, k: "shoot", t: t.id, split: 1}}); });
+  if (K.split) fqFoes(u).forEach(t => { const S = fqShots(u, t, {only: A.left, long: A.sl}); if (S) P.push({v: fqGain(t, S.e.d, {pin: S.e.pin}) + Math.max(v0, rest) + 0.1, cmd: {id, k: "shoot", t: t.id, split: 1}}); });
   if (K.blaze) fqFoes(u).forEach(t => { if (t.pin && !A.seq) return; const S = fqShots(u, t, {blz: 1}); if (S) P.push({v: fqGain(t, S.e.d, {pin: S.e.any}) * (t.done ? 0.8 : 1.1) + rest + (fqFx(u).cf || fqFx(u).epc ? 1 : 0), cmd: {id, k: "blaze", t: t.id}}); });
   if (K.spr) {
     const b = fqSpd(u, "spr"), F = fqField(u, b, "spr");
@@ -131,7 +131,7 @@ function fqPlans(u) {
       if (fqDist(u, t) > m) return;
       const R = fqReach(u, t, m, mode);
       if (!R) return;
-      const ch = mode === "spr" ? 1 : 0, f = fqFx(u), rx = fqReacts(t, u), pre = rx.length ? Math.min(3, rx.some(q => q.k === "con") ? fqShots(t, u, {clear: 1, ctl: 1, re: 1}).e.d : 0.3) : 0, e = fqAsEv(u, t, {ch, hz: f.nohz ? 0 : R.hz, pre});
+      const ch = mode === "spr" ? 1 : 0, f = fqFx(u), rx = fqReacts(t, u), pre = rx.length ? Math.min(3, rx.some(q => q.k === "con") ? fqShots(t, u, fqReOpt(t, "con")).e.d : 0.3) : 0, e = fqAsEv(u, t, {ch, hz: f.nohz ? 0 : R.hz, nl: ch && R.nl, pre});
       P.push({v: e.v - fqGain(u, pre) * 0.7 + Math.max(fqGoalV(u, t.x, t.y), 0) * 0.8 + v0 * 0.15, asl: 1, cmd: {id, k: "assault", t: t.id, mode, unfl: unfl ? 1 : 0}});
     };
     if (K.chg) go("spr", A.vir && u.pin);
@@ -144,7 +144,8 @@ function fqPlans(u) {
   if (u.in) P.forEach(p => { if (p.cmd.k === "end" || p.cmd.k === "shoot") p.v += 1 + (g.mis === 2 && u.in === "b0" ? 5 : 0); });
   if (K.search) P.push({v: rest + 6.5 * (fqHPs(u) > 3 ? 1 : 0.7), cmd: {id, k: "search"}});
   if (K.medic) { const t = fqMedT(u).sort((a, b) => fqWorth(b) / b.n0 - fqWorth(a) / a.n0)[0]; P.push({v: rest + 0.5 * fqWorth(t) / t.n0, cmd: {id, k: "medic", t: t.id}}); }
-  if (K.smoke && A.n + A.used.length === 0 && !g.act === false && fqBr(u.side) && v0 < -4) P.push({v: v0 + 1.5, cmd: {id, k: "smoke"}});
+  if (K.smoke && fqBr(u.side)) fqSmk(u).T.forEach(t => { const k = t === u ? 1 : 0.5, d = Math.max(0, fqV(t, t.x, t.y, {here: 1, dirt: 1}) - fqV(t, t.x, t.y, {here: 1, dirt: t.dirt})); if (d > 0.3) P.push({v: v0 + d * k * 1.2, cmd: {id, k: "smoke", t: t.id}}); });
+  if (K.ow) { const m = Math.max(0, ...fqFoes(u).filter(t => t.AS && !t.done && fqDist(t, u) <= t.sp[1] + 1).map(t => fqMP(t, u))); P.push({v: v0 + 0.05 + m * 0.35, cmd: {id, k: "ow"}}); }
   return P;
 }
 function fqAIFree(u, max) {
@@ -164,7 +165,7 @@ function fqAIReact(t, u, O, o) {
     let v;
     if (q.k === "ctr") v = -fqAsEv(u, t, {...o, ctr: 1}).v;
     else if (q.k === "eva") { const p = fqNerveP(t); v = p * 0.3 + (1 - p) * base; }
-    else { const S = fqShots(t, u, q.k === "sup" ? {blz: 1, clear: 1, re: 1} : {clear: 1, ctl: 1, re: 1}); v = fqGain(u, S.e.d) - fqAsEv(u, t, {...o, pre: S.e.d}).v + (q.k === "sup" ? S.e.any * 1.2 : 0); }
+    else { const S = fqShots(t, u, fqReOpt(t, q.k)); v = fqGain(u, S.e.d) - fqAsEv(u, t, {...o, pre: S.e.d}).v + (q.k === "sup" ? S.e.any * 1.2 : 0); }
     v -= lose * (q.k === "ctr" ? 0.8 : 1);
     if (v > z) { z = v; b = q.k; }
   });

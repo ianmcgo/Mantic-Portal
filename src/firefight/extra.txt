@@ -31,23 +31,24 @@ This whole area is a secret Mazon Labs site. The rewards are great, and so are t
 - In Round 1, the first player to deploy goes first. Play then goes clockwise around the table.
 - In later Rounds, whoever finished activating first starts, and play goes clockwise from them.
 - An Extra Activation costs 2 Command Points instead of 1.
-# Command Protocols Changes
-## What the newer book changes|Mantic news
-Mantic listed these changes from the free second edition rules when the Command Protocols book came out in 2023. The full rules are only in the book, so this chapter is a summary, not a replacement.
-- You never need more than an 8 to hit. The half dice rule is gone.
-- Games up to 1,250 points use a 48" x 48" table and games of about 1,500 points use 72" x 48".
-- The player with the Initiative chooses to go first or second in the Round.
-- An Extra Activation cannot be used on the very first Turn of a Round.
-- Each Faction Order can be used only once per Round, and every faction has six of them, all rewritten.
-- There are two new actions: Overwatch and Steady Aim.
-- Something must be four levels lower, not three, before it stops giving cover.
-- A unit Charging a target it cannot see is at -1 to hit.
-- Rules for Reserves, buildings, transports and terrain Heights are updated, and fortified terrain is added.
-- Many keywords are new or reworded. Factions have Trademark weapons that work with their Orders.
+# What Version 2 Changed
+## From the free rulebook to the 2023 book|v2 summary
+If you learned Firefight from the free rulebook, these are the main differences. All of them are in the chapters above.
+- **Dice:** you never need more than an 8, and you keep all your dice.
+- **Initiative:** from Round 2, the player with the Initiative chooses to go first or second. The first player cannot buy an Extra Activation in their first Turn.
+- **New actions:** Overwatch and Steady Aim.
+- **Hit the Dirt** is its own -1 and adds to cover.
+- **Charging** a target you could not see is at -1 to hit. It no longer makes the Charge Hindered. A Counter Charge no longer takes away the attacker's +1.
+- **Sight:** something must be four levels lower, not three, before it stops giving cover. Woods are Height 6.
+- **Terrain:** new tables for what each kind of unit can cross, and fortified terrain.
+- **Defensible** now puts a unit on Overwatch. It no longer makes Armor better.
+- **Medic, Regeneration, Headstrong, Smoke, Shield Generator** and many other keywords work in a new way.
+- **Faction Orders** can each be used once per Round.
+## Not in this app yet|Mantic news
+- Every faction has six rewritten Faction Orders.
 - There are eight new Battle Missions, and an Annihilation game mode for armored forces.
 ## Later update|Mantic news
 A later rules update, called Alignment Protocols, changed some units and tidied up the wording.
-- Weapons with Slow Reload can now be used with Steady Aim.
 - Orders are written in one style: name, cost, Aura or Instant with a range, then who it affects.
 - The cost shown for a Boosted Order is the full cost, not the extra.
 The unit lists in the army builder already include this update.

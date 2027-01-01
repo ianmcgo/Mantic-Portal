@@ -73,7 +73,8 @@ const dgpEdge = (a, b) => Math.hypot(Math.max(0, Math.abs(a.x - b.x) - 1), Math.
 const dgpInj = u => !!u.h && u.h[1] > 0 && u.wd >= u.h[0];
 const dgpLeft = u => u.h ? u.h[0] + u.h[1] - u.wd : 1;
 const dgpMv = u => u.mv * (u.haste ? 2 : 1);
-const dgpAI = t => DGP.auto || DGP.g.hs !== t;
+const dgpAI = t => DGP.auto || !pcP(DGP.g) && DGP.g.hs !== t;
+const dgpMeT = () => pcMe(DGP.g) ? 1 - DGP.g.hs : DGP.g.hs;
 const dgpWho = t => DGP.g.hs === t || DGP.auto && t === 0 ? 0 : 1;
 
 function dgpRoll() { const g = DGP.g; g.rs = (g.rs + 0x6D2B79F5) | 0; let t = Math.imul(g.rs ^ g.rs >>> 15, 1 | g.rs); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return 1 + Math.floor(((t ^ t >>> 14) >>> 0) / 4294967296 * 6); }
@@ -213,7 +214,7 @@ function dgpNew(o) {
     if (u.uid === "venetia") u.spl = ["ward", "steady"]; else if (u.uid === "ibrahim") u.spl = ["trans"]; else if (u.uid === "danor") u.spl = ["ward", "burn"];
     u.key = u.uid === "venetia" || u.uid === "ibrahim" || u.uid === "danor" ? 1 : 0;
   });
-  const g = DGP.g = {v: 1, rs: seed, seed, hs, dif: o.dif || "n", err: D[1], lvl: o.dif === "e" ? 0 : 1, party: P.n, names: hs ? ["the Overlord", P.n] : [P.n, "the Overlord"], units: U, log: [], round: 1, phase: "hero", n: 0, hn: 0, ib: 1, act: null, cmds: 0, rc: 0, card: 0, int: null, over: null, nid: 0,
+  const g = DGP.g = {v: 1, rs: seed, seed, hs, pnp: o.pnp || null, dif: o.dif || "n", err: D[1], lvl: o.dif === "e" ? 0 : 1, party: P.n, names: hs ? ["the Overlord", P.n] : [P.n, "the Overlord"], units: U, log: [], round: 1, phase: "hero", n: 0, hn: 0, ib: 1, act: null, cmds: 0, rc: 0, card: 0, int: null, over: null, nid: 0,
     doors: DGP_DOORS.map(([room, c, r]) => ({room, ...dgpXY(c, r), cd: 3, ar: 3, open: 0})),
     chests: [["r9", 8, 8, "heal"], ["l19", 1, 18, "haste"]].map(([room, c, r, it]) => ({room, ...dgpXY(c, r), cd: 2, ar: 2, it, open: 0})),
     pillars: [["tl", 0, 3], ["tr", 9, 0], ["l11", 1, 12], ["r19", 9, 22]].map(([room, c, r]) => ({room, ...dgpXY(c, r), str: DGP_RULE.ward})),
@@ -520,6 +521,7 @@ function dgpCardOK(c) {
   return dgpLive(1).some(u => !u.done && !dgpPinned(u)) || dgpPiles().length > 0;
 }
 function dgpRun(v) {
+  pcClockStop(DGP.g);
   for (;;) {
     if (!DGP.gen) return;
     if (DGP.budget && Date.now() > DGP.budget) { DGP.pend = {v}; return; }
@@ -529,7 +531,7 @@ function dgpRun(v) {
     const y = r.value;
     if (y.k === "ask") {
       if (dgpAI(y.team)) { v = y.ai(); continue; }
-      Object.assign(DGP, {ask: y, to: null, tgt: null, mode: null, sel: null}); dgpRender(); return;
+      Object.assign(DGP, {ask: y, to: null, tgt: null, mode: null, sel: null}); dgpSeat(y); dgpRender(); return;
     }
     if (y.k === "turn") {
       if (dgpAI(y.team)) {
@@ -538,6 +540,7 @@ function dgpRun(v) {
         DGP.timer = setTimeout(() => { if (DGP.gen) dgpRun(dgpAIPick(y.team)); }, 30); return;
       }
       Object.assign(DGP, {ask: y, more: 0, mode: null, to: null, tgt: null, opt: null});
+      dgpSeat(y);
       if (DGP.g.act) DGP.sel = DGP.g.act.id; else if (DGP.sel && !dgpMay(dgpU(DGP.sel))) { DGP.sel = null; dgpZoomOff(); }
       dgpSave(); dgpRender(); return;
     }
@@ -557,6 +560,18 @@ function dgpRun(v) {
       return;
     }
   }
+}
+function dgpSeat(y) {
+  const g = DGP.g, tn = y.k === "turn", who = y.team ? "The Overlord" : "The Heroes";
+  pcSeat(g, dgpWho(y.team), {why: tn ? `${who} ${y.team ? "takes" : "take"} a Turn.` : "You have a choice to make.", key: tn ? `${g.round}|${g.phase}|${g.hn}` : null, ask: tn ? null : "int" + g.round + g.hn, hide: y.team ? 1 : 0, up: n => dgpTimeUp(y, n)});
+}
+function dgpTimeUp(y, n) {
+  if (DGP.ask !== y) return;
+  const g = DGP.g;
+  DGP.menu = null; DGP.sel = null; dgpZoomOff();
+  if (y.k === "ask") { dgpAnswer(-1); return; }
+  const u = g.act ? dgpU(g.act.id) : y.team ? null : dgpLive(0).find(dgpMay);
+  dgpAnswer(n > 6 ? dgpAIPick(y.team) : u ? {id: u.id, end: 1} : {k: "endturn"});
 }
 function dgpAnswer(v) { if (!DGP.ask) return; Object.assign(DGP, {ask: null, mode: null, to: null, tgt: null, opt: null, way: null}); dgpRun(v); }
 function dgpPump(ms) { DGP.budget = Date.now() + ms; const p = DGP.pend; DGP.pend = null; dgpRun(p ? p.v : undefined); DGP.budget = 0; return !!DGP.gen; }

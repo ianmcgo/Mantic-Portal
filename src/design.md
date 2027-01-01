@@ -1161,8 +1161,8 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 
 ## Kings of War, 4th edition (v1.163 on)
 - Game id "k4", function prefix k4 (kw is taken by kwChip). Separate from Historical ("kh"). Lists: ewp_k4_lists_v1 / ewp_k4_current_v1.
-- Sources: Ian's KoW 4E Mini Rulebook (A5, 48 pages) and FAQ and Errata v1.2, which wins over the book, and since v1.206 the Esoteric Order of Gamers 4th edition summary (fan PDF, personal use: own words only, never post its text or art). The summary has no unit stats, so army lists are still to come from Ian.
-- src/kow_rules.py: `kow_rules()` makes the reader (own words, all numbers kept). SR = special rules (name, page, text), also used as the builder's tap descriptions. src/kow_adv.py (v1.206) holds what the summary added: 27 special rules, 23 spells, artefacts, and the magic, command and scenario chapters; kow_rules.py merges it. MISSING = rules still without a text. K4.spells feeds the dice roller and Play AI. Artefact `fx` is read by both the builder and Play AI. BASES, HEIGHTS = base sizes and unit heights. `tbl()` tables carry class kow-t, which wraps on phones.
+- Sources: Ian's KoW 4E Mini Rulebook (A5, 48 pages) and FAQ and Errata v1.2, which wins over the book, and since v1.208 the Esoteric Order of Gamers 4th edition summary (fan PDF, personal use: own words only, never post its text or art). The summary has no unit stats, so army lists are still to come from Ian.
+- src/kow_rules.py: `kow_rules()` makes the reader (own words, all numbers kept). SR = special rules (name, page, text), also used as the builder's tap descriptions. src/kow_adv.py (v1.208) holds what the summary added: 27 special rules, 23 spells, artefacts, and the magic, command and scenario chapters; kow_rules.py merges it. MISSING = rules still without a text. K4.spells feeds the dice roller and Play AI. Artefact `fx` is read by both the builder and Play AI. BASES, HEIGHTS = base sizes and unit heights. `tbl()` tables carry class kow-t, which wraps on phones.
 - src/kow_images.py <pdf> (pdfplumber): crops the book's diagrams, unit photos (cut onto black) and wiki art. Coordinates are PDF points per page. Run by hand, not by build.py.
 - src/kow_units.json = {sizes, armies, artefacts, units{armyId: []}}. Unit = {id, name, type, img, page, rules, traits, rows, opts, warlord, soon}. Row = {s size, cat core/aux/spec/sup/cmd, sp, me, sh, de, att, ne, pts}. Option = {t, n, p number or per size, fx {de, drop, add, sp, type}}. `soon: 1` shows a unit with a picture but no stats. To add an army: fill units[armyId]; no code change needed. Saved lists store option indexes, so add new options at the end.
 - src/kow_builder.js/.css: k4Profile(list, unit) = effective stats, k4Unlock/k4Battalions = Battalion check. Printing uses khPrintShell from kh_builder.js, shared with Historical.
@@ -1175,10 +1175,10 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Order of maths: Devastated halves the unit's Attacks, Rampage is added, flank or rear multiplies, then half the dice if more than 6 is needed. Whether Rampage is halved too is a guess (it is not).
 - k4dNerveRes(a, b, {dmg, ne, af}, add) is the Nerve table; Play AI should reuse it.
 - K4D_SIEGE lists the siege rolls; add a row to add one.
-- Since v1.206 every special rule and all 23 spells follow kow_adv.py (`k4dSpell`, `k4dMgSet`). If a unit meets several Shattering, Dread or Brutal sources, only the best counts.
+- Since v1.208 every special rule and all 23 spells follow kow_adv.py (`k4dSpell`, `k4dMgSet`). If a unit meets several Shattering, Dread or Brutal sources, only the best counts.
 - Checked by simulation: 10 attack set-ups and 6 Nerve cases match the worked-out odds.
 
-### Play AI (full rules since v1.206)
+### Play AI (full rules since v1.208)
 - Files, joined by build.py into `__K4_PLAY_JS__`: `kow_play.js` (set-up, deployment, movement, screens, clicks, saves), `kow_play_rules.js` (pure rules: special-rule parser, states, sight, cover, charge paths, strike and nerve maths), `kow_play_run.js` (turn flow, runs orders and rolls), `kow_play_ai.js` (choices). Prefix `k4p`, state `P4` (match in `P4.g`), storage `ewp_k4_play_v1` (save format v: 2, older saves are dropped), overlay `#k4p` with class `sk kp` so it wears the Historical look. Opened from `#btnSkirm` when the game is `k4`.
 - Borrows drawing and geometry from kh_play.js (`kpUnitSvg`, `kpLabels`, `kpLandImg`, `kpTerrain`, `kpCorners`, `kpFaceOf`). Those that read `KP.g` run inside `k4pBorrow`, which lends them `P4.g` and puts `KP` back. `k4pOpen` empties `#kp` and `k4pClose` empties `#k4p` because both svgs define the same ids.
 - Bases and heights come from `BASES` and `HEIGHTS` in kow_rules.py. A unit in kow_units.json can override them with `"base": "50x100"` and the rule `Height (n)`. New units need nothing else: guns, spells, artefacts and rules are read from the unit's strings (`k4pPr`, `k4pArms`).
@@ -1189,7 +1189,7 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Ranged pop-up: with more than 4 choices over several targets it asks for the target first (`P4.tg`), then the weapon or spell.
 - AI: charges scored by `k4pChVal` (expected damage, chance to Rout by `k4pPRout`, risk), moves by `k4pVal`/`k4pThreat`, shots and spells by `k4pShotVal`, attack splits by `k4pSplit`. Skill uses `SK_DIF`.
 - Guesses: table size by points (500 or less 3x3, 1,000 or less 4x4, more 6x4); a standard game is won by 10% more points Routed; terrain heights for sight (woods and buildings 8, hills 3, the rest 1); Fearless does not stop a Rout on a Devastated unit; Forward! runs into an enemy only after Routing a Yielding unit to its front; one-use healing artefacts are used by themselves when they help; Drain Life heals the most damaged friend in range; friends slide aside in the shortest way that fits; post-combat orders are given one unit at a time.
-- Test: set `P4.auto` and `P4.fast`, call `k4pNew` and `k4pEdgeRoll`, then step with `k4pPump(n)`. After every step check overlaps, units off the table and links to dead units. v1.206: 80 games (half with random extra rules, guns, spells, artefacts) ran clean.
+- Test: set `P4.auto` and `P4.fast`, call `k4pNew` and `k4pEdgeRoll`, then step with `k4pPump(n)`. After every step check overlaps, units off the table and links to dead units. v1.208: 100 games (half with random extra rules, guns, spells, artefacts) ran clean.
 
 ### Mini rulebook lore in the Pannithor wiki (v1.170)
 - `src/pn_kow4.py` holds the text and pictures of mini rulebook pp. 42-47 and can be run again at any time (after `pn_kow.py` and `pn_kowbook.py`, before build.py). Two new pages, "Good, Neutral and Evil" and "The Six Divisions of Pannithor", and a section "4th edition mini rulebook lore" on Pannithor, Halpi's Rift and Xirkaali Invasion. Only what the wiki did not already say was added.
@@ -1537,6 +1537,17 @@ Roster pictures, `src/ff_images.json`. Order of choice: the uploaded books, Mant
 - Tests that found the most: AI against AI with overlap and off-table checks, and a click bot on the real page. Run the click bot over http: Chromium can lose localStorage of a `file://` page on a quick reload, which looks like a save bug.
 - `skPaintTer(ter, seed, W0, H0)` takes an optional table size for this mode.
 
+## Firefight version 2 check (v1.207)
+
+- Source: Firefight_v2.pdf, a fan summary (January 2024) of the 2023 version 2 rulebook. Text is rewritten in own words. Source letter `V` in keywords.txt and the tag "v2 summary" in rules.txt mark what it changed. It replaces older notes above where they differ (half dice, smoke terrain, Regeneration on 5+, Defensible armor).
+- Not in the source: Faction and Command Orders, the eight new missions, texts for Mindthirst, Mines and Rapid Redeployment. Target Lock and Increased Logistics are guesses.
+- Builder rules already matched. The summary may limit Troop copies too ("each unit entry"); Mantic's post exempts them, so that was kept.
+- Assault Reactions are in `u.rc`, never in `u.K`: read them with `fqReac`. Up to v1.206 it read `u.K`, so no unit ever reacted.
+- Readings used: an Overwatch marker stays until a lost or drawn Assault; while Pinned, Counter Charge is -2 in place of the -1 and Controlled Fire gets a further -1; Regeneration comes before the Nerve tests in the End Phase; the vehicle column "on foot and others" is used for Tracked vehicles; Indirect with Slow Reload in a Shoot action hits on 8 (Vehicles 7+); Medic (Self) heals only itself; smoke uses the Shoot action, or is free after shooting with Targeting Systems; a newly Pinned unit Hits the Dirt by itself unless it has Elusive 2+.
+- Play AI keeps simple: placeholder buildings have one floor and hold 5 per 3 inch cube, no hills or fortified terrain, no HVA.
+- State added: unit `ow`, `sm`, `nod`; game `rd`, `t0`, `ouse`. Old saves load: `fqResume` drops smoke terrain and missing fields read as 0.
+- Tested with about 130 AI games at 750 to 2,000 points (overlap, off table, room to deploy), forced smoke games, an old save and a click bot at 1400x850 and 844x390. Mazon Labs and Nameless are still the weakest.
+
 ## Star Saga Play AI (v1.197)
 Files, joined in this order by build.py: ss_play.js (missions, cards, loot, board parser), ss_play_rules.js (geometry, sight, movement field, odds), ss_play_ai.js (both AI sides), ss_play_run.js (engine and driver), ss_play_ui.js (screen), ss_play.css (class ssp). Prefix ssp, state SSP, save key ewp_ss_play_v1 (:open, :dice). Root element is `sk kp ssp`, colours in play_theme.css under `.sk.ssp`.
 - Engine: generators as in Vanguard. sspMain yields {k: turn | ask | wait | dice}; sspRun drives it, sspAnswer replies for the person, sspAIPick picks for an AI side. All game state is in SSP.g (JSON safe), so any yield can be saved and resumed; g.phase is start, merc, int, nexus or over, and g.nx holds the step inside the Nexus Phase.
@@ -1611,6 +1622,12 @@ Meant for later: host and join between two devices over a direct browser connect
 6. Logs and notes pass through `pcNar` in the log function; prompts through `pcPr`.
 7. Surrender makes the seat lose. Opponent texts ("The AI goes first") go through `pcPr`.
 8. Play a full game with the bot in `src/pnp_test.js` on a desktop and a phone size: both sides act by clicks, no text says "AI", no errors, the log never says "you".
+
+### Games with hidden information (v1.206)
+- Who sees what always follows `g.pnp.seat`. Dungeon Saga: `dgpMeT()` is the team holding the device. Star Saga: `sspMe()`, 1 for the Nexus, which also sees unrevealed rooms. `g.hs` and `g.me` stay fixed and only say which side the blue player has, so colours never swap.
+- `hide: 1` goes on every question for the Overlord and the Nexus. In DreadBall both coaches have cards, so the cover is used for a Rush with cards in hand and for a card re-roll; `BP.hv` says the hand may show, otherwise the panel says it is hidden.
+- Star Saga pass and play always gives the Nexus a hand of cards (`smart: 1`), since the Easy Nexus is a robot.
+- Time out: DreadBall ends the Rush or skips the free Action, Dungeon Saga ends the Hero's Turn or the whole Overlord Turn, Star Saga ends the activation.
 
 ## Armada Play AI: remaining rules, Quick Reference (v1.204)
 - About 30 ship rules, captains and upgrades now work in battle (names in `AP_OK`). Exact numbers come from Mantic articles (source letter m in ar_desc.json) or, where Mantic gives none, from player guides: Scarhandpainting's faction guide and Empire of Dust article, and TechRaptor's fleet guides (letter g, or x for both). These are not Mantic's own text: recheck when the Companion or a card is available.
