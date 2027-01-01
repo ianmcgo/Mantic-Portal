@@ -1198,6 +1198,16 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Guess: Height 4 for the Stoneclaw Captain. The Packmaster's attack has no name on the page, the app calls it Packmaster.
 - Stand-in pictures (also named under the picture): Banick (priest J'zik Gearlund), Faber and Veteran Juggernauts (Steel Juggernaut), Lord on Large Beast (Brock Rider officer), Captain (Dwarf King with Axe), Sappers (Ironwatch rifleman), Stoneclaw Riders (Northern Alliance paint), Mastiff Packs (Packmaster).
 
+### Elves (v1.226)
+- Source: Ian's saved Companion page (.mht), saved with an empty list, so `orders` is [] (an empty list hides the Command Orders table). A page saved with a unit in the list would bring them in. Mantic calls this list a temporary update: new beta list and models are due in summer 2027.
+- Pictures: `cd src && python3 k4_img_elves.py <folder of store pictures> [unit ids]`, cutting code shared with the Basileans and Dwarfs scripts. `ART` entries are paintings and stay uncut.
+- New keys. `fx.trait` [names] adds Traits; k4Profile returns them as `tr`, and builder, print and Play read `p.tr`, not `b.traits`. A gun with "Att: 8/16" gets the number of the unit's size, in the order of its rows.
+- Play: k4pPr gives "Elite (Spells)" the phase "s", which only k4pSpellAt accepts. A unit whose own Inspiring is limited to a Trait inspires itself only if it has that Trait (Forest Warden does not).
+- Dragon Kindred Lord: "may make Drakon Riders Specialist" is an option with `need`, as with the Dwarf Berserker Lord.
+- Guess: Height 3 for mounted heroes.
+- Stand-in pictures (also named under the picture): Archwraith and Nimue (Sylvan Kin art), Hunters of the Wild (Alynna Rootcaller art), Critters (owl from Dungeon Adventures), Dragon Breath (the Dragon Kindred Lord's dragon). Forest Warden and Sea Guard use background book art. Mantic's own Critters picture is on vault.manticgames.com and art of Nimue is on the Fandom wiki; both hosts are blocked from the build machine.
+- Checked: 60 simulated games against the four armies, every Elf unit used.
+
 ### Siege (Beta) and dice roller (v1.166)
 - src/kow_siege.py: the Siege (Beta) chapter from Mantic's Siege Rules (Beta) PDF, plus FORTS (name, Ht, De, Ne, note), which build.py also puts in K4.forts for the dice roller. src/kow_siege_img.py <pdf> takes the 4 paintings out of the PDF without the watermark.
 - The Beta contradicts itself on Siege Artillery (75 or 80 points) and gives no points for Wall Trap; the chapter says so. Siege units are not in the army builder.

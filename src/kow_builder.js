@@ -86,7 +86,7 @@ function k4ArtWhy(l, u, a) {
 function k4Profile(l, u) {
   const b = k4Base(l.faction, u.u);
   if (!b) return null;
-  const r = Object.assign({}, k4Row(b, u.s)), sp = b.rules.slice(), on = (u.o || []).map(i => b.opts[i]).filter(o => o && (!o.sz || o.sz.includes(u.s)));
+  const r = Object.assign({}, k4Row(b, u.s)), ri = b.rows.findIndex(x => x.s === r.s), sp = b.rules.map(x => x.replace(/Att: (\d+(?:\/\d+)+)/, (m, v) => `Att: ${v.split("/")[ri] || v}`)), tr = b.traits.slice(), on = (u.o || []).map(i => b.opts[i]).filter(o => o && (!o.sz || o.sz.includes(u.s)));
   const art = K4.artefacts.find(a => a.n === u.art) || null;
   let type = b.type, pts = r.pts, base = b.base || "";
   if (b.warlord && k4General(l) === u) { const ga = b.gen && b.gen.add || []; sp.push("Command Specialist"); if (!ga.some(x => x.startsWith("Command Projection"))) sp.push('Command Projection (15")'); ga.forEach(x => k4AddRule(sp, x)); }
@@ -105,10 +105,11 @@ function k4Profile(l, u) {
     if (fx.dep) r.de = `${Math.max(2, parseInt(r.de) + fx.dep)}+`;
     if (fx.spell) k4AddSpell(sp, fx.spell);
     if (fx.type) type = fx.type;
+    (fx.trait || []).forEach(x => { if (!tr.includes(x)) tr.push(x); });
   });
   const lib = b.lib ? (u.lb || []).filter(k => k4LibPts(k.split("|")[0], +k.split("|")[1])) : [];
   lib.forEach(k => { pts += k4LibPts(k.split("|")[0], +k.split("|")[1]); sp.push(k4LibName(k)); });
-  return {b, r, sp, type, pts, on, art, lib, base, cat: k4CatMap(l).get(u) || r.cat, form: on.flatMap(o => o.form || []).map(id => k4Base(l.faction, id)).filter(Boolean)};
+  return {b, r, sp, tr, type, pts, on, art, lib, base, cat: k4CatMap(l).get(u) || r.cat, form: on.flatMap(o => o.form || []).map(id => k4Base(l.faction, id)).filter(Boolean)};
 }
 const k4Pts = l => l.units.reduce((a, u) => { const p = k4Profile(l, u); return a + (p ? p.pts : 0); }, 0);
 const k4Extras = p => p.on.map(o => o.n || o.t).concat(p.lib.map(k4LibName), p.art ? [p.art.n] : []);
@@ -184,7 +185,7 @@ const k4FormName = (fid, b) => (k4All(fid).flatMap(u => u.opts || []).find(o => 
 const k4OrdWho = o => [o.who.length ? `${o.who.join(" or ")} only.` : "", o.inf ? "Infantry only." : "", o.no ? `Not for units with the ${o.no} Trait.` : ""].filter(Boolean).join(" ");
 function k4OrdersHtml(fid) {
   const L = K4.orders[fid];
-  return L ? `<h3 class="dz-h3">Command Orders</h3><div class="ff-wpwrap"><table class="dz-wp k4-ord"><thead><tr><th>Order</th><th>Needs</th><th>Effect</th></tr></thead><tbody>${L.map(o => `<tr><td><b>${esc(o.n)}</b></td><td>${o.tn}+</td><td>${k4OrdWho(o) ? `<i>${esc(k4OrdWho(o))}</i> ` : ""}${esc(o.t)}</td></tr>`).join("")}</tbody></table></div>` : "";
+  return L && L.length ? `<h3 class="dz-h3">Command Orders</h3><div class="ff-wpwrap"><table class="dz-wp k4-ord"><thead><tr><th>Order</th><th>Needs</th><th>Effect</th></tr></thead><tbody>${L.map(o => `<tr><td><b>${esc(o.n)}</b></td><td>${o.tn}+</td><td>${k4OrdWho(o) ? `<i>${esc(k4OrdWho(o))}</i> ` : ""}${esc(o.t)}</td></tr>`).join("")}</tbody></table></div>` : "";
 }
 function k4FactionPage(fid) {
   const a = k4Army(fid), us = k4All(fid), ready = k4Ready(fid);
@@ -226,7 +227,7 @@ function k4UnitHtml(l, u, idx) {
     ${size}
     <div class="dz-stats">${K4_STATS.map(([k, n]) => `<div><b>${n}</b><span>${esc(p.r[k])}</span></div>`).join("")}</div>
     ${p.sp.length ? `<p><b>Special:</b> ${esc(p.sp.join(", "))}</p>` : ""}
-    ${b.traits.length ? `<p><b>Traits:</b> ${esc(b.traits.join(", "))}</p>` : ""}
+    ${p.tr.length ? `<p><b>Traits:</b> ${esc(p.tr.join(", "))}</p>` : ""}
     ${b.note ? `<p class="dz-note">${esc(b.note)}</p>` : ""}${b.stand ? `<p class="dz-note k4-stand">${esc(b.stand)}.</p>` : ""}
     ${gen}${opts ? `<div class="kh-opts">${opts}</div>` : ""}${sps ? `<p><b>Spells</b></p><div class="kh-opts">${sps}</div>` : ""}${libr}${form}${b.uniq || !K4.artefacts.some(a => !k4ArtWhy({faction: l.faction, units: [u]}, u, a)) ? "" : art}${k4Explain(p.sp.concat(p.form.flatMap(f => f.rules)).filter((x, i, A) => A.indexOf(x) === i))}</article>`;
 }
@@ -338,7 +339,7 @@ function k4HeaderShare() {
 function k4PrintHtml(l) {
   const body = K4_CATS.map(([g, name]) => {
     const us = l.units.map(u => k4Profile(l, u)).filter(p => p && p.cat === g);
-    return us.length ? `<h2>${name}</h2>${us.map(p => `<div class="pu"><div class="t"><b>${esc(p.b.name)}</b><span>${esc([k4SizeName(p.r), p.type].filter(Boolean).join(" · "))}</span><em>${p.pts} pts</em></div><table><tr>${K4_STATS.map(s => `<th>${s[1]}</th>`).join("")}</tr><tr>${K4_STATS.map(([k]) => `<td>${esc(p.r[k])}</td>`).join("")}</tr></table>${p.sp.length ? `<div class="kw">${esc(p.sp.join(", "))}</div>` : ""}${p.b.traits.length ? `<div class="kw">Traits: ${esc(p.b.traits.join(", "))}</div>` : ""}${p.b.warlord && l.units[0] && k4GenB(l) === p.b && p.sp.includes("Command Specialist") ? `<div class="ex">General. ${p.b.gen ? esc(p.b.gen.t) : ""}</div>` : ""}${p.form.map(f => `<div class="ex">${esc(f.name)}${f.rows[0].s === "T" ? ", Troop" : ""}: ${K4_STATS.map(([k, n]) => `${n} ${esc(f.rows[0][k])}`).join(", ")}. ${esc(f.rules.join(", "))}</div>`).join("")}${k4Extras(p).length ? `<div class="ex">${esc(k4Extras(p).join("; "))}</div>` : ""}</div>`).join("")}` : "";
+    return us.length ? `<h2>${name}</h2>${us.map(p => `<div class="pu"><div class="t"><b>${esc(p.b.name)}</b><span>${esc([k4SizeName(p.r), p.type].filter(Boolean).join(" · "))}</span><em>${p.pts} pts</em></div><table><tr>${K4_STATS.map(s => `<th>${s[1]}</th>`).join("")}</tr><tr>${K4_STATS.map(([k]) => `<td>${esc(p.r[k])}</td>`).join("")}</tr></table>${p.sp.length ? `<div class="kw">${esc(p.sp.join(", "))}</div>` : ""}${p.tr.length ? `<div class="kw">Traits: ${esc(p.tr.join(", "))}</div>` : ""}${p.b.warlord && l.units[0] && k4GenB(l) === p.b && p.sp.includes("Command Specialist") ? `<div class="ex">General. ${p.b.gen ? esc(p.b.gen.t) : ""}</div>` : ""}${p.form.map(f => `<div class="ex">${esc(f.name)}${f.rows[0].s === "T" ? ", Troop" : ""}: ${K4_STATS.map(([k, n]) => `${n} ${esc(f.rows[0][k])}`).join(", ")}. ${esc(f.rules.join(", "))}</div>`).join("")}${k4Extras(p).length ? `<div class="ex">${esc(k4Extras(p).join("; "))}</div>` : ""}</div>`).join("")}` : "";
   }).join("");
   const od = (K4.orders[l.faction] || []).map(o => `<div class="kw"><b>${esc(o.n)} ${o.tn}+</b> ${esc(k4OrdWho(o))} ${esc(o.t)}</div>`).join("");
   return khPrintShell(l.name, `${k4Army(l.faction).name} · ${verName("k4")}`, `${k4Pts(l)} / ${k4LimitOf(l)} pts · ${l.units.length} units`, body + (od ? `<h2>Command Orders</h2>${od}` : ""), "Kings of War Army Builder");

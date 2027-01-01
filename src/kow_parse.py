@@ -69,7 +69,7 @@ def gun(tok):
         m = re.match(r'^[ ,)]*(.+?) \((\d+)"[,)]? ?(.*)$', t)
         if m:
             cur = [f'{m.group(1)}: {m.group(2)}"']
-            cur += [x.strip() for x in m.group(3).split(",") if x.strip()]
+            cur += [x.strip(' )') if x.count(')') > x.count('(') else x.strip() for x in m.group(3).split(",") if x.strip()]
             out.append(cur)
         elif cur is not None and t.strip(" ,)."):
             cur.append(t.strip(" ,."))

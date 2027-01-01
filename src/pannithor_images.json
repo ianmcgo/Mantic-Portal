@@ -970,6 +970,16 @@
    "images/armada/elves-drakon-riders.webp",
    "Drakon Riders (Elves)",
    "Mantic Games website (manticgames.com), picture Drakon-Rider.png"
+  ],
+  [
+   "images/kow4/elves-drakon-lord.webp",
+   "Elven Lord on Drakon",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/elves-drakon-riders.webp",
+   "Drakon Riders",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "cloudrunner": [
@@ -2730,6 +2740,11 @@
    "images/pannithor/kb-tallspear.webp",
    "An elven spearman",
    "Kings of War: The World of Pannithor (Mantic Games), p. 69"
+  ],
+  [
+   "images/kow4/elves-kindred-tallspears.webp",
+   "Kindred Tallspears",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "elvenholme": [
@@ -2754,6 +2769,11 @@
    "images/vanguard/elves-sea-guard.webp",
    "Sea Guard, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/elves-therennian-sea-guard.webp",
+   "Therennian Sea Guard, art from the background book",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "kindred-archers": [
@@ -2761,6 +2781,11 @@
    "images/pannithor/kb-sea-guard.webp",
    "A kneeling elven warrior with bow and spear",
    "Kings of War: The World of Pannithor (Mantic Games), p. 72"
+  ],
+  [
+   "images/kow4/elves-kindred-archers.webp",
+   "Kindred Archers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "great-flood": [
@@ -2775,6 +2800,11 @@
    "images/pannithor/kb-dragon-kindred.webp",
    "A dragon over the towers of Alandar",
    "Kings of War: The World of Pannithor (Mantic Games), p. 79"
+  ],
+  [
+   "images/kow4/elves-dragon-kindred-lord.webp",
+   "Dragon Kindred Lord",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "alandar": [
@@ -2813,6 +2843,11 @@
    "images/pannithor/kb-hooded-elf.webp",
    "A hooded elven scout",
    "Kings of War: The World of Pannithor (Mantic Games), p. 86"
+  ],
+  [
+   "images/kow4/elves-kindred-gladestalkers.webp",
+   "Kindred Gladestalkers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "elven-palace-guard": [
@@ -2820,6 +2855,11 @@
    "images/pannithor/kb-elf-archer.webp",
    "An elven warrior with bow and shield",
    "Kings of War: The World of Pannithor (Mantic Games), p. 89"
+  ],
+  [
+   "images/kow4/elves-palace-guard.webp",
+   "Palace Guard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "windborne": [
@@ -2948,6 +2988,11 @@
    "images/pannithor/kb-deeproot.webp",
    "Deeproot, Forest Warden of Galahir",
    "Kings of War: The World of Pannithor (Mantic Games), p. 108"
+  ],
+  [
+   "images/kow4/elves-forest-warden.webp",
+   "Deeproot, a Forest Warden",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "gladewalker-druids": [
@@ -3017,6 +3062,11 @@
    "images/vanguard/salamanders-fire-elemental.webp",
    "Fire Elemental, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/elves-air-elementals.webp",
+   "Air Elementals",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "the-herd": [
@@ -5540,6 +5590,11 @@
    "images/dungeonsaga/card-madriga.webp",
    "Madriga's Hero card",
    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/kow4/elves-madriga.webp",
+   "Madriga",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "danor": [
@@ -5970,6 +6025,110 @@
   [
    "images/kow4/dwarfs-flame-belcher.webp",
    "Flame Belcher",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "boskwraiths-and-archwraiths": [
+  [
+   "images/kow4/elves-archwraith.webp",
+   "A Sylvan warrior, standing in for the Archwraith",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "elven-lords-and-princes": [
+  [
+   "images/kow4/elves-lord.webp",
+   "Elven Lord",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/elves-prince.webp",
+   "Elven Prince",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "nimue-waydancer": [
+  [
+   "images/kow4/elves-nimue-waydancer.webp",
+   "A Sylvan mage, standing in for Nimue",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "avatar-of-the-green-lady": [
+  [
+   "images/kow4/elves-avatar-of-the-green-lady.webp",
+   "Avatar of the Green Lady",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "elven-army-standard-bearer": [
+  [
+   "images/kow4/elves-army-standard-bearer.webp",
+   "Elven Army Standard Bearer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "elven-mages": [
+  [
+   "images/kow4/elves-mage.webp",
+   "Elven Mage",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "elven-master-hunter": [
+  [
+   "images/kow4/elves-master-hunter.webp",
+   "Elven Master Hunter",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "hunters-of-the-wild": [
+  [
+   "images/kow4/elves-hunters-of-the-wild.webp",
+   "The Sylvan hunter Alynna Rootcaller, standing in for the Hunters",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "woodland-critters": [
+  [
+   "images/kow4/elves-critters.webp",
+   "An owl from Mantic's Critters set",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "stormwind-and-silverbreeze-cavalry": [
+  [
+   "images/kow4/elves-stormwind-cavalry.webp",
+   "Stormwind Cavalry",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/elves-silverbreeze-cavalry.webp",
+   "Silverbreeze Cavalry",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "tree-herders-and-forest-shamblers": [
+  [
+   "images/kow4/elves-forest-shamblers.webp",
+   "Forest Shamblers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/elves-tree-herder.webp",
+   "Tree Herder",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "elven-war-engines": [
+  [
+   "images/kow4/elves-bolt-thrower.webp",
+   "Elven Bolt Thrower",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/elves-dragon-breath.webp",
+   "The dragon of a Dragon Kindred Lord, standing in for the war engine",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ]

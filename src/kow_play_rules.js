@@ -21,6 +21,7 @@ function k4pPr(s) {
       if (/^\+?\d*(D\d+)?(\+\d*)?$/.test(t)) { o.v = t.replace(/^\+/, ""); o.plus = t[0] === "+"; }
       else if (/^(ranged|shooting)$/i.test(t)) o.ph = "r";
       else if (/^(combat|melee)$/i.test(t)) o.ph = "c";
+      else if (/^spells$/i.test(t)) o.ph = "s";
       else if (/^self$/i.test(t)) o.self = true;
       else o.vs = t.replace(/ only$/i, "").replace(/ Trait$/, "");
     });
@@ -309,7 +310,7 @@ function k4pSpellAt(u, i, v, ord) {
   if (!see) return null;
   const ward = k4pHas(v, "Spellward"), base = D.n === "Barkskin" ? parseInt(v.de) : 4;
   const h = k4pNeed(base + (mm ? (cov ? 1 : 0) + (k4pInd(v) ? 1 : 0) + (k4pHas(v, "Stealthy", "r") ? 1 : 0) - (still ? 1 : 0) : 0)), ref = D.n === "Fireball" && u.R.includes("Refined Magic"), need = ref ? 4 : Math.min(6, h.need + (ward ? 1 : 0));
-  const own = m.art ? [] : k4pOwn(u), has = n => own.some(x => k4pOn(x, n, "r", v)), pi = (D.pi || 0) + (D.d && !m.art ? k4pNum(u, "Piercing", "r", v) : 0), de = fc === "front" ? k4pShield(v, "r", parseInt(v.de)) : parseInt(v.de);
+  const own = m.art ? [] : k4pOwn(u), has = n => own.some(x => k4pOn(x, n, "r", v) || k4pOn(x, n, "s", v)), pi = (D.pi || 0) + (D.d && !m.art ? k4pNum(u, "Piercing", "r", v) : 0), de = fc === "front" ? k4pShield(v, "r", parseInt(v.de)) : parseInt(v.de);
   let n = D.blood ? v.dmg : m.d + (D.acid ? parseInt(v.de) : 0);
   if (mm && k4pDev(u)) n = Math.floor(n / 2);
   if (mm && h.half && !ref) n = Math.floor(n / 2);
@@ -357,7 +358,7 @@ function k4pHurt(v, n) {
 const k4pHeal = (v, n) => { const k = Math.min(n, v.dmg); v.dmg -= k; return k; };
 
 function k4pInspired(v) {
-  if (k4pAll(v).some(r => r.n === "Inspiring" || r.n === "Very Inspiring")) return v;
+  if (k4pAll(v).some(r => (r.n === "Inspiring" || r.n === "Very Inspiring") && (!r.vs || k4pIsT(v, r.vs)))) return v;
   return k4pPals(v).find(w => k4pAll(w).some(r => (r.n === "Inspiring" || r.n === "Very Inspiring") && !r.self && (!r.vs || k4pIsT(v, r.vs)) && kpDist(v, w) <= (r.n === "Inspiring" ? 6 : 9) - (k4pCorrupt(w) ? 3 : 0)));
 }
 function k4pNvMod(v, af, by, sh) {
