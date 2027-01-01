@@ -1691,13 +1691,14 @@ Ian, 1 Jan 2027: one player hosts from their device, the other joins, with no se
 - Both devices must run the same version stamp.
 - Heartbeat every 2.5 s, lost after 12 s. A screen wake lock is held while linked.
 
-### Email and text the invitation or reply (v1.223)
+### Email and text the invitation or reply (v1.227)
 - Ian, 1 Jan 2027. In `give` of `netDraw`, so every game and both steps (host, reply) have it. `netSay` is the wording, `netSendTo("sms"|"mail")` the link. The player's own app opens with the message written and no recipient; nothing is sent by the portal. Share, Copy and the QR code stay.
 - `sms:` has no single form that is documented for all phones: Apple devices get `sms:&body=`, the rest `sms:?body=`. This is a guess from user reports, not tested on real phones. `mailto:` uses CRLF line ends. The whole message is about 300 characters, far below mailto limits, but longer than one 160 character text, so a carrier may count it as 2 or 3.
 - On a computer the links use `target="_blank"`, because a webmail handler (Gmail in Chrome) would otherwise replace the page that is hosting. Phones open the app without a new tab.
 - `netFind` takes a code out of a whole pasted message, also with a signature after it or a line break inside the code, by trying each candidate against the checksum.
 - The reply page has "Copy the reply", because a mail app may open the link in its own browser, where localStorage cannot reach the hosting tab.
-- Waiting for the reply was checked for 1 and 5 minutes in Chromium. Unknown: whether an iPhone keeps the hosting page alive while Messages or Mail is in front. If it does not, a new invitation is needed.
+- Slow replies (fixed in v1.227). Before, the guest gave up about 12 seconds after opening the invitation when the host's device could not be reached yet (the normal case between two networks), and after about 3.5 minutes on the same Wi-Fi. Now the host starts the encryption handshake (offer `a=setup:active`, answer `passive`, set in `netUnpack`), so nothing on the guest's side times out, and a `failed` state in the `reply` step is ignored while `netHold` offers the host's addresses again every 5 seconds, which also keeps the guest's router open. Checked with waits of 5 and 10 minutes in Chromium, with the host reachable and not reachable before the reply.
+- Unknown: whether Firefox recovers from `failed`, and whether an iPhone keeps the page alive while Messages or Mail is in front. If not, a new invitation is needed.
 - Test: `src/net_send.js`.
 
 ### Same game on both devices

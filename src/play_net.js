@@ -46,7 +46,7 @@ function netUnpack(code) {
     C.push(`a=candidate:${j + 1} 1 udp ${(t & 16 ? 1677729535 : 2113937151) - j} ${ip} ${port} typ ${t & 16 ? `srflx raddr ${y === 2 ? "::" : "0.0.0.0"} rport 0` : "host"}`);
   }
   const ans = !!(fl & 1);
-  return {k, ans, far: !!(fl & 2), oid, sdp: ["v=0", `o=- ${1e9 + oid} 2 IN IP4 127.0.0.1`, "s=-", "t=0 0", "a=group:BUNDLE 0", "m=application 9 UDP/DTLS/SCTP webrtc-datachannel", "c=IN IP4 0.0.0.0", ...C, `a=ice-ufrag:${uf}`, `a=ice-pwd:${pw}`, `a=fingerprint:sha-256 ${fp}`, `a=setup:${ans ? "active" : "actpass"}`, "a=mid:0", "a=sctp-port:5000", "a=max-message-size:262144", ""].join("\r\n")};
+  return {k, ans, far: !!(fl & 2), oid, sdp: ["v=0", `o=- ${1e9 + oid} 2 IN IP4 127.0.0.1`, "s=-", "t=0 0", "a=group:BUNDLE 0", "m=application 9 UDP/DTLS/SCTP webrtc-datachannel", "c=IN IP4 0.0.0.0", ...C, `a=ice-ufrag:${uf}`, `a=ice-pwd:${pw}`, `a=fingerprint:sha-256 ${fp}`, `a=setup:${ans ? "passive" : "active"}`, "a=mid:0", "a=sctp-port:5000", "a=max-message-size:262144", ""].join("\r\n")};
 }
 function netFind(t) {
   const s = String(t || ""), ok = c => { try { return !!netUnpack(c); } catch (e) { return false; } };
@@ -68,7 +68,7 @@ function netPc() {
   dc.onopen = () => { if (NET.pc === pc) netOpen(); };
   dc.onclose = () => { if (NET.pc === pc) netLost(1); };
   dc.onmessage = ev => { if (NET.pc === pc) netIn(ev.data); };
-  pc.onconnectionstatechange = () => { if (NET.pc === pc && /failed|closed/.test(pc.connectionState)) netLost(1); };
+  pc.onconnectionstatechange = () => { if (NET.pc === pc && /failed|closed/.test(pc.connectionState) && !(NET.step === "reply" && pc.connectionState === "failed")) netLost(1); };
   return pc;
 }
 function netGather(pc) {
@@ -118,8 +118,15 @@ async function netUse(text) {
     if (NET.pc !== pc) return;
     NET.code = netPack(pc.localDescription.sdp, 1, NET.k, d.oid);
     NET.step = "reply";
+    netHold(pc, d.sdp);
   } catch (e) { netFail(e); return; }
   netDraw();
+}
+function netHold(pc, sdp) {
+  const L = sdp.match(/candidate:.*/g) || [], t = setInterval(() => {
+    if (NET.pc !== pc || NET.up || NET.step !== "reply") { clearInterval(t); return; }
+    L.forEach(c => pc.addIceCandidate({candidate: c, sdpMid: "0"}).catch(() => {}));
+  }, 5000);
 }
 function netSlow(pc) { setTimeout(() => { if (NET.pc === pc && !NET.up && NET.step === "link") { NET.err = NET.far ? "No link yet. One of the two networks may block direct connections. Try the same Wi-Fi, or a phone hotspot." : "No link yet. Check that both devices are on the same Wi-Fi, and that it is not a guest network."; netDraw(); } }, 15000); }
 function netFail(e) {
