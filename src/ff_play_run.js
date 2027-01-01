@@ -14,7 +14,7 @@ function fqScore() {
   if (g.mis === 3 || g.mis === 5) return g.vp.slice();
   return [g.lost[1], g.lost[0]];
 }
-function fqLog(t, side) { const g = FQ.g; if (FQ.fast) return; g.log.push({r: g.round, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function fqLog(t, side) { const g = FQ.g; if (FQ.fast && !PNP.rep) return; g.log.push({r: g.round, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
 function fqNote(t, side, i) { if (FQ.fast) return; FQ.notes.push({t: pcNar(FQ.g, t), s: side, i: i || "", at: Date.now()}); }
 function fqSave() { if (FQ.nosave || !FQ.g) return; try { localStorage.setItem(FQ_LS, JSON.stringify(FQ.g)); } catch (e) {} }
 function fqLoadSaved() { try { const g = JSON.parse(localStorage.getItem(FQ_LS) || "null"); return g && g.v === 1 && g.units && g.T ? g : null; } catch (e) { return null; } }
@@ -758,6 +758,6 @@ function fqTimeUp(y, n) {
   const u = g.act ? fqU(g.act.id) : fqUndone(g.side)[0];
   fqAnswer(n > 3 ? fqAIPick() : !g.act && g.ta ? {k: "next"} : {k: "end", id: u.id});
 }
-function fqAnswer(v) { if (!FQ.ask) return; Object.assign(FQ, {ask: null, mode: null, to: null, tgt: null, tog: [], opt: null}); fqRun(v); }
+function fqAnswer(v) { if (!FQ.ask) return; v = pcNetOut(FQ, v); Object.assign(FQ, {ask: null, mode: null, to: null, tgt: null, tog: [], opt: null}); fqRun(v); }
 function fqPump(ms) { FQ.budget = Date.now() + ms; const p = FQ.pend; FQ.pend = null; fqRun(p ? p.v : undefined); FQ.budget = 0; return !!FQ.gen; }
 function fqGo() { clearTimeout(FQ.timer); FQ.gen = fqMain(); FQ.pend = null; fqRun(); }

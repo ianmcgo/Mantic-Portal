@@ -2,7 +2,7 @@ const fqF = n => (+n).toFixed(2);
 const fqPts2 = P => P.map(p => `${fqF(p[0])},${fqF(p[1])}`).join(" ");
 const fqPct = v => `${Math.round(Math.max(0, Math.min(1, v)) * 100)}%`;
 const fqBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-fq="${k}"${d || ""}>${t}</button>`;
-const FQ_UPDATES = [["v1.200", "Firefight Play AI: your lists or ready-made Strike Forces from 750 to 2,000 points, five missions, Faction and Command Orders, Assault Reactions, buildings, transports, Easy, Normal and Hard, and a win-rate simulator."], ["v1.205", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.207", "Play AI now follows version 2 of the rules. New actions: Overwatch and Steady Aim. You choose who goes first when you have the Initiative, each Faction Order works once a Round, and cover, charging, vehicles, terrain, smoke and about 30 keywords work the way version 2 says. Units now also use their Assault Reactions, which never happened before."]];
+const FQ_UPDATES = [["v1.200", "Firefight Play AI: your lists or ready-made Strike Forces from 750 to 2,000 points, five missions, Faction and Command Orders, Assault Reactions, buildings, transports, Easy, Normal and Hard, and a win-rate simulator."], ["v1.205", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.207", "Play AI now follows version 2 of the rules. New actions: Overwatch and Steady Aim. You choose who goes first when you have the Initiative, each Faction Order works once a Round, and cover, charging, vehicles, terrain, smoke and about 30 keywords work the way version 2 says. Units now also use their Assault Reactions, which never happened before."], ["v1.213", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const fqSel = () => FQ.sel ? fqU(FQ.sel) : null;
 const fqMy = () => !!(FQ.g && FQ.ask && FQ.ask.k === "turn" && FQ.g.side === fqMe() && !FQ.auto);
 const fqSmall = () => innerHeight < 520;
@@ -268,19 +268,20 @@ const FQ_PH = {roll: "Setting up", deploy: "Deployment", next: "", start: "Rolli
 const fqPre = () => FF_FACTIONS.filter(f => ffCat(f.id).some(b => b.type === "Troop" && b.img) && ffCat(f.id).some(b => b.type === "Command" && b.img));
 const fqLists = () => ffLists.filter(l => l.units && l.units.length && l.faction && l.units.some(ffBase));
 const fqLim = () => { const S = FQ.setup, m = fqLists().find(l => l.id === S.p); return m && !S.limSet ? ffLimitOf(m) : +S.lim || 1000; };
-const fqGet = id => String(id || "").startsWith("pre-") && fqPre().some(f => "pre-" + f.id === id) ? fqAuto(id.slice(4), fqLim()) : fqLists().find(l => l.id === id) || null;
+const fqGet = id => id === "net-foe" ? NET.foe && String(NET.foe.id).startsWith("pre-") ? fqAuto(String(NET.foe.id).slice(4), fqLim()) : NET.foe : String(id || "").startsWith("pre-") && fqPre().some(f => "pre-" + f.id === id) ? fqAuto(id.slice(4), fqLim()) : fqLists().find(l => l.id === id) || null;
 const fqMisPick = s => s === "r" ? 1 + crypto.getRandomValues(new Uint8Array(1))[0] % 5 : +s || 1;
 function fqSetupHtml() {
-  const S = FQ.setup, P = pcSetG(S), sv = FQ.saved, mine = fqLists(), pre = fqPre();
+  pcNetSet("ff", FQ.setup);
+  const S = FQ.setup, P = pcSetG(S, "ff"), sv = FQ.saved, mine = fqLists(), pre = fqPre();
   if (!fqGet(S.p)) { const c = store(true, FF_CUR); S.p = mine.some(l => l.id === c) ? c : mine.length ? mine[0].id : "pre-enforcers"; }
   if (!fqGet(S.o)) S.o = "pre-" + (fqGet(S.p).faction === "veer-myn" ? "enforcers" : "veer-myn");
   const lim = fqLim(), opt = id => (mine.length ? `<optgroup label="Your lists">${mine.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(ffFacName(l.faction))} · ${ffPts(l)} pts</option>`).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${pre.map(f => `<option value="pre-${f.id}" ${"pre-" + f.id === id ? "selected" : ""}>${esc(ffFacName(f.id))} (ready-made)</option>`).join("")}</optgroup>`;
   const pl = fqGet(S.p), ol = fqGet(S.o), pics = l => l.units.map(q => (ffBase(q) || {}).img), cnt = l => { const C = {}; l.units.forEach(q => { const b = ffBase(q); if (b) C[b.name] = (C[b.name] || 0) + 1; }); return `${esc(ffFacName(l.faction))} · ${ffPts(l)} pts · ${Object.entries(C).map(([n, k]) => (k > 1 ? k + " " : "") + esc(n)).join(", ")}`; };
   const un = [...new Set(fqUnused(pl).concat(fqUnused(ol)))], gs = fqGuessed([pl, ol]), bad = [pl, ol].filter(l => ffIssues(l).length), mis = S.mis === "r" ? "r" : FQ_MIS[S.mis] ? +S.mis : 1;
   const notes = `${un.length ? `<p class="sk-warnline">Not used in Play AI, because there is no text for it yet: ${esc(un.join(", "))}.</p>` : ""}${gs.length ? `<p class="sk-muted"><b>Guessed keywords:</b> ${esc(gs.map(k => `${k} (${FQ_KG[k]})`).join("; "))}.</p>` : ""}<p class="sk-muted"><b>Kept simple:</b> only the Leader is moved, and the rest of the unit forms up around it. Buildings have one floor. There are no hills or roofs. Vehicles without a base count as a circle. A unit falling back may turn a little to find room. "Choose one" weapons use the best choice for the target. Only units with Aerial or Subterranean Deployment can start in Reserve. Units can start closer than 1\" to friends. Nobody can use psychic powers on units inside transports. Fortified buildings and roofs are not used.</p><p class="sk-muted">The rules are version 2, from a summary of the 2023 rulebook. Orders still come from the free rulebook and the beta, because the summary leaves them out.</p>`;
-  return `<div class="sk-setup">${pcHero(verName("ff"), pcTitle(S), "Lead a Strike Force on a colony world.")}
+  return `<div class="sk-setup">${pcHero(verName("ff"), pcTitle(S, "ff"), "Lead a Strike Force on a colony world.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${fqBtn("resume", "Resume", "", "primary")} ${fqBtn("discard", "Discard")}</div>` : ""}
-    ${pcMode(S, fqRender)}
+    ${pcMode(S, fqRender, "", "ff")}
     ${pcVs(pcArmy(0, pcNar(P, "Your Strike Force"), `<select id="fqP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI Strike Force"), `<select id="fqO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
     <div class="sk-pick"><label>Game size<select id="fqLimS">${ffLimOpts(lim).map(k => `<option value="${k}" ${lim === k ? "selected" : ""}>${k.toLocaleString("en-US")} points, ${k >= 1500 ? "72 x 48" : "48 x 48"} inches</option>`).join("")}</select></label>
       <label>Mission<select id="fqMis">${Object.entries(FQ_MIS).map(([k, t]) => [k, t[0]]).concat([["r", "Pick one at random"]]).map(([k, t]) => `<option value="${k}" ${String(mis) === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
@@ -300,7 +301,7 @@ const fqCpH = s => `<span class="fq-pw s${s}" title="${esc(pcNar(FQ.g, s ? "The 
 function fqRender() {
   const el = document.getElementById("fq");
   if (!el || !el.classList.contains("open") || FQ.nosave || FQ.fast) return;
-  pcPnpOn(FQ.g, el); PNP.save = fqSave;
+  pcPnpOn(FQ.g, el, FQ); PNP.save = fqSave;
   const g = FQ.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = FQ.sel + "|" + FQ.tgt;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${fqBtn("close", "⏏ Exit to builder")}</div></div>`;
   const sc = g ? g.over ? g.over.v : fqScore() : null, un = g ? {1: "points destroyed", 2: "Unit Strength in the circle", 3: "VP", 4: "points destroyed", 5: "VP"}[g.mis] : "";
@@ -486,7 +487,7 @@ function fqOpen() {
   if (matchMedia("(pointer:coarse)").matches) pcFull(true);
   if (!FQ.fsL) { FQ.fsL = true; const f = () => { const e = document.getElementById("fq"); if (e && e.classList.contains("open") && FQ.g) fqRender(); }; document.addEventListener("fullscreenchange", f); window.addEventListener("resize", f); }
   fqRender();
-  if (FQ.g && !FQ.ask && FQ.g.phase !== "over") fqGo();
+  if (FQ.g && !FQ.ask && !FQ.wait && FQ.g.phase !== "over") fqGo();
 }
 const fqSimSetup = () => `<p class="sk-muted">The AI plays both Strike Forces against each other at the skill, mission and table picked above. They swap sides every game.</p>
     <div class="sk-pick"><label>Games<select id="fqSimN" ${FQ.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(+FQ.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
@@ -548,6 +549,7 @@ function fqLeave() {
 }
 function fqResume() {
   if (!FQ.saved) return;
+  if (pcNetResume(FQ)) return;
   Object.assign(FQ, {g: FQ.saved, saved: null, view: null, az: 0, ask: null, rq: [], notes: [], sel: null, mode: null, to: null, tgt: null, fx: null, way: null, shot: null});
   FQ.g.T = FQ.g.T.filter(f => FQ_TER[f.k]);
   fqDirty(); FQ.masks.clear();
@@ -566,6 +568,7 @@ function fqStart() {
   if (!pl || !ol) return;
   FQ.saved = null; FQ.way = null; FQ.shot = null; FQ.az = 0;
   fqNew(pl, ol, {pnp: pcPnpNew(S), dif: S.dif, mis: fqMisPick(S.mis), ter: S.ter, lim: fqLim()});
+  if (pcNetStart(FQ)) return;
   fqGo();
 }
 function fqExport() {
@@ -583,7 +586,7 @@ function fqImport(file) {
       const d = JSON.parse(r.result), g = d && d.kind === "ff-play" ? d.g : null;
       if (!g || g.v !== 1 || !g.units) throw new Error("bad");
       clearTimeout(FQ.timer);
-      FQ.saved = g; FQ.menu = null; fqResume(); toast("Match loaded");
+      pcNetDrop(FQ); FQ.saved = g; FQ.menu = null; fqResume(); toast("Match loaded");
     } catch (e) { toast("That file is not a saved Firefight match"); }
   };
   r.readAsText(file);
@@ -605,13 +608,13 @@ function fqClick(ev) {
   const k = t.dataset.fq, set = m => () => { FQ.menu = m; fqRender(); };
   const A = {
     close: fqLeave, start: () => { if (!FQ.sim) fqStart(); }, resume: () => { if (!FQ.sim) fqResume(); }, simrun: fqSimRun, simstop: fqSimStop,
-    discard: () => { FQ.saved = null; try { localStorage.removeItem(FQ_LS); } catch (e) {} fqRender(); },
+    discard: () => { pcNetDrop(FQ); FQ.saved = null; try { localStorage.removeItem(FQ_LS); } catch (e) {} fqRender(); },
     menu: () => set(FQ.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), legx: set(null), msurr: set("surr"), card: () => { FQ.cardU = t.dataset.u; set("card")(); },
     surryes: () => { FQ.menu = null; if (g && g.phase !== "over") { clearTimeout(FQ.timer); FQ.gen = null; FQ.ask = null; g.over = {w: 1 - fqMe(), v: fqScore(), txt: pcQuitT(g) || "You surrender."}; g.phase = "over"; fqLog(pcQuitT(g) || "You surrender. The AI wins.", 1 - fqMe()); fqSave(); } fqRender(); },
     fs: () => { FQ.menu = null; pcFull(!document.fullscreenElement); setTimeout(fqRender, 300); },
     msave: () => { FQ.menu = null; fqExport(); fqRender(); }, mload: () => { const f = document.getElementById("fqFile"); if (f) f.click(); },
     mrules: () => { FQ.menu = null; fqRender(); openRules(); },
-    newgame: () => { clearTimeout(FQ.timer); Object.assign(FQ, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null, shot: null}); try { localStorage.removeItem(FQ_LS); } catch (e) {} fqRender(); },
+    newgame: () => { pcNetDrop(FQ); clearTimeout(FQ.timer); Object.assign(FQ, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null, shot: null}); try { localStorage.removeItem(FQ_LS); } catch (e) {} fqRender(); },
     vreset: () => { FQ.view = null; FQ.az = 0; fqApplyView(); },
     sel: () => { if (FQ.ask && FQ.ask.k === "dep") { FQ.sel = t.dataset.u; FQ.to = null; fqRender(); } else fqSelect(t.dataset.u); }
   };
@@ -655,3 +658,4 @@ function fqActK(k, d) {
   }
   if (k === "fire" && FQ.tgt) { const L = fqOpts(u, fqU(FQ.tgt)), q = FQ.opt != null ? L[FQ.opt] : L[0]; if (q) fqAnswer({...q.cmd, ws: FQ.tog.slice()}); }
 }
+pcNetReg("ff", {X: FQ, el: "fq", open: fqOpen, resume: fqResume, render: fqRender, answer: fqAnswer, get: () => fqGet(FQ.setup.p)});
