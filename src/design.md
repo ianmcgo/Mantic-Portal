@@ -1575,6 +1575,40 @@ Tests: headless AI against AI over every mission and skill, and a click bot that
 - Deadzone Play AI is unchanged: it uses second edition units, which have no Piper, Matsudan or starter team. Firefight Play AI takes the new name from ff_units.json.
 - Wiki search ignores accents and long marks (`fold` in wiki.tpl.html), so "osanshouo" finds Ōsanshōuo.
 
+## Pass and play, every Play AI game (v1.205 on)
+
+Ian, 1 Jan 2027: every game, and every future game, must let two people share one device, with an optional turn timer from 30 seconds to 1 day. Shared code: `src/play_pnp.js` and `src/play_pnp.css` (build.py adds them after play_core.js and play_theme.css). Side 0 is always blue (Player 1), side 1 always red (Player 2, the side the AI normally plays). The engine, rules checks and dice do not change: only who answers does.
+
+State: `g.pnp` is null against the AI, else `{n: [names], seat, tl, tk, ck}`. It sits inside the saved game, so saves, exports and reloads keep it. `seat` is the side holding the device. `PNP.g` is the open pass and play game (null otherwise); `pcDice` uses it to put the names on dice screens.
+
+| Helper | Use |
+|---|---|
+| `pcMode(S, render, note)` | Setup screen block: AI or pass and play, names, time limit. Put it above `pcVs`. `S` is the game's setup object |
+| `pcSetG(S)` | Stand-in for `g` on the setup screen, for `pcNar`; `.pnp` is null against the AI |
+| `pcPnpNew(S)` | Value for `g.pnp` in the New function |
+| `pcP(g)`, `pcMe(g)` | Is it pass and play; the side the screen belongs to (always 0 against the AI) |
+| `pcSeat(g, side, {why, hide, key, act, ask, up})` | Call at every human decision, before the save and render. Shows the pass screen if the side changed and starts the clock. `hide: 1` for hidden cards: solid cover that cannot be switched off |
+| `pcPnpOn(g, el)` | First line of the Render function (and with null in Leave): seat colour, name tag on popups, clock |
+| `pcNar(g, t)` | Text written from side 0's view ("You win", "The AI rolls") becomes the two names. For logs, notes, headings, labels |
+| `pcPr(g, t)` | Text spoken to the player deciding: "you" stays, "the AI" becomes the other player |
+| `pcLeg(g, t)` | Legend: AI becomes Player 2, "Blue is you(rs)" becomes Player 1 |
+| `pcOwnT`, `pcWinT`, `pcQuitT`, `pcTitle`, `pcSkipRow` | Owner label on a card, game over heading, surrender text, hero title, pass screen switch in Settings |
+
+Timer: `key` marks a turn or activation (round, side and how many have acted; it must be the same after a reload and change when the go ends). The turn clock stops while the other side answers a question, who gets a fresh clock, and goes on afterwards. `act` set means the question is part of the running activation and uses its clock. Time left and start time are in `g.pnp`, and `PNP.save` saves when a clock starts, so a 1 day limit runs on while the page is closed. It starts only after the pass screen is tapped. At zero `up(n)` runs: a question gets the same answer the AI would give, an activation or Turn is passed. `n` counts repeats on one clock; use the AI pick from the third so a forced step can never hang. `pcClockStop(g)` is the first line of every Run function.
+
+Meant for later: host and join between two devices over a direct browser connection (WebRTC, no server of ours). The state is already one JSON object and every decision is one answer value, so an online game can send answers and use the same clock.
+
+### Checklist for every game with a Play mode, new or changed
+
+1. `xxAI(side)` is false for side 1 when `pcP(g)`, and still true for both in the simulator.
+2. No screen or click code tests `side === 0`, `!u.side` or calls a helper with a fixed 0 for "mine". Use `pcMe(g)`.
+3. `pnp: pcPnpNew(S)` goes into the new game. `pcMode` is on the setup screen. AI skill and the simulator are hidden in pass and play.
+4. `pcSeat` runs at every human decision, deployment and reactions included, with `hide: 1` in games with hidden cards or positions. Panels show hidden cards of the seat only.
+5. `up` is given for every decision. Game flow never waits on a player who ran out of time.
+6. Logs and notes pass through `pcNar` in the log function; prompts through `pcPr`.
+7. Surrender makes the seat lose. Opponent texts ("The AI goes first") go through `pcPr`.
+8. Play a full game with the bot in `src/pnp_test.js` on a desktop and a phone size: both sides act by clicks, no text says "AI", no errors, the log never says "you".
+
 ## Armada Play AI: remaining rules, Quick Reference (v1.204)
 - About 30 ship rules, captains and upgrades now work in battle (names in `AP_OK`). Exact numbers come from Mantic articles (source letter m in ar_desc.json) or, where Mantic gives none, from player guides: Scarhandpainting's faction guide and Empire of Dust article, and TechRaptor's fleet guides (letter g, or x for both). These are not Mantic's own text: recheck when the Companion or a card is available.
 - Balefire, Fury of the Damned, Dead-eye McHardy and Stormwind Captain got a text, so the builder shows them again.

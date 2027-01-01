@@ -14,15 +14,15 @@ function fqScore() {
   if (g.mis === 3 || g.mis === 5) return g.vp.slice();
   return [g.lost[1], g.lost[0]];
 }
-function fqLog(t, side) { const g = FQ.g; if (FQ.fast) return; g.log.push({r: g.round, s: side == null ? -1 : side, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
-function fqNote(t, side, i) { if (FQ.fast) return; FQ.notes.push({t, s: side, i: i || "", at: Date.now()}); }
+function fqLog(t, side) { const g = FQ.g; if (FQ.fast) return; g.log.push({r: g.round, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function fqNote(t, side, i) { if (FQ.fast) return; FQ.notes.push({t: pcNar(FQ.g, t), s: side, i: i || "", at: Date.now()}); }
 function fqSave() { if (FQ.nosave || !FQ.g) return; try { localStorage.setItem(FQ_LS, JSON.stringify(FQ.g)); } catch (e) {} }
 function fqLoadSaved() { try { const g = JSON.parse(localStorage.getItem(FQ_LS) || "null"); return g && g.v === 1 && g.units && g.T ? g : null; } catch (e) { return null; } }
 const fqPace = ms => ({k: "wait", ms});
 function fqNew(pl, ol, o) {
   const mis = +o.mis || 1, seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0], lim = +o.lim || 1000, W = lim >= 1500 ? 72 : 48, D = SK_DIF[o.dif] || SK_DIF.n;
   FQ.masks.clear();
-  FQ.g = {v: 1, rs: seed >>> 0, mis, lim, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: fqMake(pl, 0).concat(fqMake(ol, 1)), T: fqTerrain(o.ter || "c", mis, W, seed), W, H: 48, obj: [], phase: "roll", round: 0, maxR: 5, side: 0, init: 0, log: [], vp: [0, 0], cp: [0, 0], act: null, ta: 0, tn: 0, fin: null, aura: [], over: null, dif: o.dif || "n", err: [0, D[1]], ai: [1, D[3]], eSeed: seed, n: 0, lost: [0, 0], ev: 0, held: 0};
+  FQ.g = {v: 1, rs: seed >>> 0, mis, lim, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: fqMake(pl, 0).concat(fqMake(ol, 1)), T: fqTerrain(o.ter || "c", mis, W, seed), W, H: 48, obj: [], phase: "roll", round: 0, maxR: 5, side: 0, init: 0, log: [], vp: [0, 0], cp: [0, 0], act: null, ta: 0, tn: 0, fin: null, aura: [], over: null, pnp: o.pnp || null, dif: o.dif || "n", err: [0, D[1]], ai: [1, D[3]], eSeed: seed, n: 0, lost: [0, 0], ev: 0, held: 0};
   Object.assign(FQ, {view: null, meas: null, sel: null, mode: null, to: null, tgt: null, rq: [], notes: [], fx: null, ask: null, gen: null, tog: [], way: null, plan: null});
   fqDirty();
   return FQ.g;
@@ -35,7 +35,7 @@ function* fqOff(title) {
   for (;;) {
     const R = [0, 1].map(s => { const D = []; fqSide(s).filter(u => u.type === "Command").forEach(u => (u.K.Tactician || ["Black"]).forEach(c => D.push(c.trim()))); return (D.length ? D : ["Black"]).map(c => ({c, i: fqRoll(6) - 1})); }), v = R.map(L => fqSum(L.map(d => fqCd(d.c, d.i).v)));
     fqQ(`${title}: you ${v[0]}, AI ${v[1]}`, () => R[0].map(d => fqCd(d.c, d.i)).concat(R[1].map(d => fqCd(d.c, d.i))), {res: `You ${v[0]}, AI ${v[1]}`});
-    yield* fqDice(title, "The Command Dice of your Command units");
+    yield* fqDice(title, "The Command Dice of the Command units");
     if (v[0] !== v[1]) return v[0] > v[1] ? 0 : 1;
   }
 }
@@ -668,6 +668,7 @@ function* fqMain() {
 }
 
 function fqRun(v) {
+  pcClockStop(FQ.g);
   for (;;) {
     if (!FQ.gen) return;
     if (FQ.budget && Date.now() > FQ.budget) { FQ.pend = {v}; return; }
@@ -677,7 +678,7 @@ function fqRun(v) {
     const y = r.value;
     if (y.k === "ask") {
       if (fqAI(y.side)) { v = typeof y.ai === "function" ? y.ai() : y.ai; continue; }
-      Object.assign(FQ, {ask: y, to: null, tgt: null, mode: null}); if (y.unit) FQ.sel = y.unit; fqRender(); return;
+      Object.assign(FQ, {ask: y, to: null, tgt: null, mode: null}); if (y.unit) FQ.sel = y.unit; fqSeat(y.side, y); fqRender(); return;
     }
     if (y.k === "turn") {
       if (fqAI(FQ.g.side)) {
@@ -685,9 +686,10 @@ function fqRun(v) {
         clearTimeout(FQ.timer); fqRender();
         FQ.timer = setTimeout(() => { if (FQ.gen) fqRun(fqAIPick()); }, 30); return;
       }
+      fqSeat(FQ.g.side, y);
       Object.assign(FQ, {ask: y, more: 0, mode: null, to: null, tgt: null, opt: null, tog: []}); if (FQ.g.act) FQ.sel = FQ.g.act.id; else if (FQ.sel && !fqMay(fqU(FQ.sel))) { FQ.sel = null; fqZoomOff(); } fqSave(); fqRender(); return;
     }
-    if (y.k === "dep") { FQ.ask = y; FQ.to = null; const q = fqDepNext(0); if (!q.includes(fqU(FQ.sel))) FQ.sel = q[0] ? q[0].id : null; fqSave(); fqRender(); return; }
+    if (y.k === "dep") { fqSeat(y.side, y); FQ.ask = y; FQ.to = null; const q = fqDepNext(fqMe()); if (!q.includes(fqU(FQ.sel))) FQ.sel = q[0] ? q[0].id : null; fqSave(); fqRender(); return; }
     if (y.k === "wait") {
       if (FQ.fast) continue;
       fqRender(); clearTimeout(FQ.timer); FQ.timer = setTimeout(() => fqRun(), y.ms); return;
@@ -705,7 +707,20 @@ function fqRun(v) {
     }
   }
 }
-const fqMay = u => !!u && !u.dead && !u.side && FQ.g.side === 0 && (FQ.g.act ? FQ.g.act.id === u.id : fqUndone(0).includes(u));
+const fqMay = u => !!u && !u.dead && u.side === fqMe() && FQ.g.side === fqMe() && (FQ.g.act ? FQ.g.act.id === u.id : fqUndone(fqMe()).includes(u));
+function fqSeat(s, y) {
+  const g = FQ.g, turn = y.k === "turn";
+  pcSeat(g, s, {why: turn ? "Your Turn." : y.k === "dep" ? "Deploy your side." : "You have a choice to make.", key: turn ? `${g.round}|${g.tn || 0}` : null, ask: y.k === "dep" ? "dep" : null, act: g.act, up: n => fqTimeUp(y, n)});
+}
+function fqTimeUp(y, n) {
+  const g = FQ.g;
+  if (FQ.ask !== y) return;
+  FQ.sel = null; fqZoomOff();
+  if (y.k === "dep") { fqAnswer({all: 1}); return; }
+  if (y.k !== "turn") { fqAnswer(typeof y.ai === "function" ? y.ai() : y.ai); return; }
+  const u = g.act ? fqU(g.act.id) : fqUndone(g.side)[0];
+  fqAnswer(n > 3 ? fqAIPick() : !g.act && g.ta ? {k: "next"} : {k: "end", id: u.id});
+}
 function fqAnswer(v) { if (!FQ.ask) return; Object.assign(FQ, {ask: null, mode: null, to: null, tgt: null, tog: [], opt: null}); fqRun(v); }
 function fqPump(ms) { FQ.budget = Date.now() + ms; const p = FQ.pend; FQ.pend = null; fqRun(p ? p.v : undefined); FQ.budget = 0; return !!FQ.gen; }
 function fqGo() { clearTimeout(FQ.timer); FQ.gen = fqMain(); FQ.pend = null; fqRun(); }
