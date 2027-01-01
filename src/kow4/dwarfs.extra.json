@@ -1,0 +1,46 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 1 January 2027. Refined Magic and Quake are worded after an earlier version of this list, and Battle Presence is a guess. No source so far explains Coldiron Shot and Smoke flares.",
+ "missing": ["Battle Presence", "Coldiron Shot", "Smoke flares"],
+ "rules": [
+  ["Refined Magic", "Its Fireball always hits on 4+, whatever the modifiers. A unit with the Elemental Trait that is hit by its Bane Chant also has Elite (Combat) until the end of the Turn. (After an earlier version of the army list.)"],
+  ["Quake", "A unit with the Elemental Trait that this model moves with Surge has Thunderous Charge (1) for the rest of the Turn. (After an earlier version of the army list.)"],
+  ["Battle Presence", "No text in the app's sources. Best guess: friendly units of the named Trait have the rule in brackets while they fight in the same Combat as this model. Check your rulebook."]
+ ],
+ "orders": {
+  "Throwing Mastiff": {"inf": 1, "k": "dmastiff", "t": "The unit may make this ranged attack: 12\", Att 6, Piercing (1). It always hits on 4+, whatever the modifiers."},
+  "Fury of the Ancients": {"k": "ancients", "t": "The unit gains Retaliate!"},
+  "Natural Sprinters": {"inf": 1, "k": "sprint", "t": "+1 Speed, but the unit cannot get a Charge! order this Turn."},
+  "Stubborn as Old Boots": {"no": "Elemental", "k": "stubborn", "t": "Until the start of its next Turn the unit has +1 Nerve and may re-roll a failed Headstrong test."},
+  "Triangulating Fire": {"k": "triang", "t": "The unit has Vicious (Ranged) when it shoots at an enemy that already took damage in this Ranged Phase."}
+ },
+ "units": {
+  "berserker-lord": {
+   "opts": {"0": {"n": "Stoneclaw Riders as Specialist", "t": "As the General: all units of Stoneclaw Riders are Specialist instead of Support", "p": 0, "need": "berserker-lord", "cat": [{"u": "stoneclaw-riders", "to": "spec"}], "fx": {}}},
+   "gen": {"t": "Regiments of Berserkers are Core. May make all units of Stoneclaw Riders Specialist, with the option below.", "cat": [{"u": "berserkers", "s": "R", "to": "core"}]}},
+  "lord": {
+   "opts": {"0": {"n": "Shieldbearers", "t": "Shieldbearer mount: Hero/Mon, Height 3, Att 7, Ne 16+ and Very Inspiring, but no Individual", "fx": {"type": "Hero/Mon", "ht": 3, "drop": ["Inspiring", "Individual"], "add": ["Very Inspiring"]}}},
+   "gen": {"t": "Gains Command Projection (18\") and Rallying. Regiments of Ironguard are Core.", "add": ["Command Projection (18\")", "Rallying"], "cat": [{"u": "ironguard", "s": "R", "to": "core"}]}},
+  "banick-kholearm": {"stand": "Picture: the Dwarf priest J'zik Gearlund, Mantic has no photo of Banick",
+   "gen": {"t": "Regiments of Earth Elementals are Core.", "cat": [{"u": "earth-elementals", "s": "R", "to": "core"}]}},
+  "faber-ironheart": {"stand": "Picture: the Steel Juggernaut model",
+   "gen": {"t": "One of the Ironbelcher Cannon, the Jarrun Bombard and the Ironbelcher Organ Gun is limited to [R+1]: you may take one more of it.", "lim1": ["ironbelcher-cannon", "jarrun-bombard", "ironbelcher-organ-gun"]}},
+  "lord-on-large-beast": {"stand": "Picture: a Brock Rider officer, Mantic has no model of this Lord",
+   "gen": {"t": "Gains Battle Presence (Thunderous Charge (+1) - Holdfast Trait only). Regiments of Ironguard are Core.", "add": ["Battle Presence (Thunderous Charge (+1) - Holdfast Trait only)"], "cat": [{"u": "ironguard", "s": "R", "to": "core"}]}},
+  "berserker-lord-on-giant-brock": {
+   "gen": {"t": "Regiments of Berserker Brock Riders are Core.", "cat": [{"u": "berserker-brock-riders", "s": "R", "to": "core"}]}},
+  "flame-priest": {"opts": {"1": {"n": "Fireball (5)", "t": "Fireball (5) instead of Fireball (3)", "fx": {"drop": ["Fireball (3)"], "add": ["Fireball (5)"]}}}},
+  "captain": {"stand": "Picture: the Dwarf King with Axe model",
+   "opts": {
+    "0": {"n": "Ranger Captain", "ex": "cap", "t": "Ranger Captain: Scout and a Crossbow (24\", Sh 4+, Piercing (1)). One Regiment of Rangers is Core", "cat": [{"u": "rangers", "s": "R", "to": "core", "n": 1}], "fx": {"sh": "4+", "add": ["Scout", "Crossbow: 24\", Piercing (1)"]}},
+    "1": {"n": "Stoneclaw Captain", "ex": "cap", "t": "Stoneclaw Captain: Hero/Lrg Cav, Sp 10, Att 5, Fly and Thunderous Charge (2), but no Individual", "fx": {"spd": 10, "type": "Hero/Lrg Cav", "ht": 4, "drop": ["Individual"]}},
+    "2": {"n": "Stoneclaw Captain with Riders", "ex": "cap", "p": 40, "t": "Stoneclaw Captain as above, and one unit of Stoneclaw Riders is Specialist instead of Support", "cat": [{"u": "stoneclaw-riders", "to": "spec", "n": 1}], "fx": {"spd": 10, "att": "5", "type": "Hero/Lrg Cav", "ht": 4, "drop": ["Individual"], "add": ["Fly", "Thunderous Charge (2)"]}}}},
+  "ironwatch-crossbows": {"opts": {"0": {"n": "Rifles", "t": "Rifles instead of crossbows: 24\", Piercing (2), Reload", "fx": {"drop": ["Crossbows: 24\", Piercing (1)"], "add": ["Rifles: 24\", Piercing (2), Reload"]}}}},
+  "mastiff-packs": {"stand": "Picture: the Mastiff Packmaster model", "opts": {"0": {"n": "Packmaster", "t": "Packmaster: ranged attack 12\", Sh 4+", "fx": {"sh": "4+", "add": ["Packmaster: 12\""]}}}},
+  "ironwatch-sappers": {"stand": "Picture: an Ironwatch rifleman, no photo of this unit found"},
+  "veteran-juggernauts": {"stand": "Picture: the Steel Juggernaut model"},
+  "stoneclaw-riders": {"stand": "Picture: Mantic sells one kit as Frostclaw and Stoneclaw Riders, painted for the Northern Alliance",
+   "opts": {"0": {"n": "Grenades", "t": "Grenades: 12\", Att 4 (Troop) or 8 (Regiment), Sh 4+, Blast (D3), Piercing (1), Shattering (D3)", "fx": {"sh": "4+", "add": [], "addz": {"T": ["Grenades: 12\", Att: 4, Blast (D3), Piercing (1), Shattering (D3)"], "R": ["Grenades: 12\", Att: 8, Blast (D3), Piercing (1), Shattering (D3)"]}}}}},
+  "steel-juggernaut": {"opts": {"0": {"n": "Battle Driller", "t": "Battle Driller: Brutal (1), Crushing Strength (3), Slayer (3) and Strider, but no Hand Cannon", "fx": {"sh": "-", "drop": ["Crushing Strength (2)", "Hand Cannon: 18\", Piercing (2)"], "add": ["Brutal (1)", "Crushing Strength (3)", "Slayer (3)", "Strider"]}}}},
+  "ironbelcher-cannon": {"rules": ["Cannon: 48\", Blast (D3+1), Piercing (3), Reload, Shattering (D3)", "Grapeshot: 6\", Att: 12, Piercing (1)"]}
+ }
+}

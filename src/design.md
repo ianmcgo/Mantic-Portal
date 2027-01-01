@@ -1188,6 +1188,16 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Guesses: Height 3 for Heroes on a horse or panther; the Basilean Cannon shows a Historical cannon; Aestelle and Orion are cut from the Last Light cover; the Ogre Palace Guard Captain is the second Palace Guard model; the Bearer of the Holy Icon is the Vanguard standard bearer. Group photos stay where no single-model photo was found: Men-at-arms Crossbows, Paladin Foot Knights, Paladin Monster Slayers, Sisterhood Panther Lancers, Paladin Knights, Abyssal Hunt, Elohi.
 - Checked v1.224: 50 automatic games, half against Abyssal Dwarfs, with random Basilean units and options; no units off the table, dead links or bad numbers. Builder and wiki at 1300 and 390 px, no pictures in the printout.
 
+### Dwarfs (v1.225)
+- Source: Ian's saved Companion page (.mht). Its pictures do not decode, so all pictures come from Mantic's store: `cd src && python3 k4_img_dwarfs.py <folder of store pictures>` (needs scipy), cutting code shared with k4_img_basileans.py. dwarfs-battle-driller.webp is an extra, not tied to a unit.
+- kow_parse.py now cuts the last unit at the "<army name>: " token, because the page's list panel followed it.
+- New keys. Orders: `inf` 1 = Infantry and Heavy Infantry only, `no` = not for that Trait. General: `gen.lim1` [unit ids] = one of them, not all, is allowed one more than its limit. An option's `cat` now works on every unit, and only for the General if the option has `need`.
+- Captain: the page has two options. The third, "Stoneclaw Captain with Riders", is the "may choose" half of the second at the same price, because moving Riders to Specialist can also break a list. Same reason for the Berserker Lord's own option.
+- Play: orders dmastiff, ancients, sprint, stubborn, triang in kow_play_cmd.js. "Sp+1" auras become the rule Speed in k4pPr. Radiance of Life checks the Trait of each unit it heals. Stubborn as Old Boots keeps the Turn in `u.stub`, so the re-roll counts at the start of the next own Turn.
+- From an earlier version of the list (fan article at kronikikampanii.pl, state of September 2026), own words: Refined Magic and Quake. Their texts in the current version may differ. Battle Presence is a guess, shown as one in the builder and not used in Play. Coldiron Shot and Smoke flares have no source and are in `missing`.
+- Guess: Height 4 for the Stoneclaw Captain. The Packmaster's attack has no name on the page, the app calls it Packmaster.
+- Stand-in pictures (also named under the picture): Banick (priest J'zik Gearlund), Faber and Veteran Juggernauts (Steel Juggernaut), Lord on Large Beast (Brock Rider officer), Captain (Dwarf King with Axe), Sappers (Ironwatch rifleman), Stoneclaw Riders (Northern Alliance paint), Mastiff Packs (Packmaster).
+
 ### Siege (Beta) and dice roller (v1.166)
 - src/kow_siege.py: the Siege (Beta) chapter from Mantic's Siege Rules (Beta) PDF, plus FORTS (name, Ht, De, Ne, note), which build.py also puts in K4.forts for the dice roller. src/kow_siege_img.py <pdf> takes the 4 paintings out of the PDF without the watermark.
 - The Beta contradicts itself on Siege Artillery (75 or 80 points) and gives no points for Wall Trap; the chapter says so. Siege units are not in the army builder.

@@ -2610,6 +2610,11 @@
    "images/pannithor/kb-stoneheart.webp",
    "Ironclad Sergeant Hadrin Stoneheart of the Imperial Army",
    "Kings of War: The World of Pannithor (Mantic Games), p. 44"
+  ],
+  [
+   "images/kow4/dwarfs-ironclad.webp",
+   "Ironclad",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ironguard": [
@@ -2622,6 +2627,11 @@
    "images/vanguard/dwarfs-ironguard.webp",
    "Ironguard, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/dwarfs-ironguard.webp",
+   "Ironguard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "warsmiths": [
@@ -2634,6 +2644,11 @@
    "images/pannithor/kb-steel-behemoth.webp",
    "Sketch of a Steel Behemoth",
    "Kings of War: The World of Pannithor (Mantic Games), p. 64"
+  ],
+  [
+   "images/kow4/dwarfs-warsmith.webp",
+   "Warsmith",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "dwarf-rangers": [
@@ -2641,6 +2656,11 @@
    "images/pannithor/kb-mastiff.webp",
    "A dwarf war mastiff",
    "Kings of War: The World of Pannithor (Mantic Games), p. 55"
+  ],
+  [
+   "images/kow4/dwarfs-rangers.webp",
+   "Dwarf Rangers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "fall-of-the-halpi-mountains": [
@@ -2662,6 +2682,11 @@
    "images/pannithor/kb-steel-behemoth.webp",
    "Sketch of a Steel Behemoth",
    "Kings of War: The World of Pannithor (Mantic Games), p. 64"
+  ],
+  [
+   "images/kow4/dwarfs-steel-behemoth.webp",
+   "Steel Behemoth",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "abercarri-empire": [
@@ -4737,6 +4762,16 @@
    "images/vanguard/dwarfs-ironwatch.webp",
    "Ironwatch, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/dwarfs-ironwatch-crossbows.webp",
+   "Ironwatch",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/dwarfs-ironwatch-sappers.webp",
+   "Ironwatch rifleman, standing in for the Sappers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "earth-elementals": [
@@ -4749,6 +4784,16 @@
    "images/vanguard/nature-earth-elemental.webp",
    "Earth Elemental, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/dwarfs-earth-elementals.webp",
+   "Earth Elementals",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/dwarfs-greater-earth-elemental.webp",
+   "Greater Earth Elemental",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "order-of-stone": [
@@ -4756,6 +4801,11 @@
    "images/vanguard/dwarfs-stone-priest.webp",
    "Stone Priest, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/dwarfs-stone-priest.webp",
+   "Stone Priest",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "steel-juggernaut": [
@@ -4763,6 +4813,16 @@
    "images/vanguard/dwarfs-steel-juggernaut.webp",
    "Steel Juggernaut, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/dwarfs-veteran-juggernauts.webp",
+   "Steel Juggernaut, standing in for the Veterans",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/dwarfs-steel-juggernaut.webp",
+   "Steel Juggernaut",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "banggits-and-goblin-blaster": [
@@ -5780,6 +5840,136 @@
   [
    "images/kow4/basileans-watchmen-of-tarisios.webp",
    "Watchmen of Tarisios",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "berserkers-and-brock-riders": [
+  [
+   "images/kow4/dwarfs-berserker-lord.webp",
+   "Berserker Lord",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/dwarfs-berserker-lord-on-giant-brock.webp",
+   "Berserker Lord on Giant Brock",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/dwarfs-berserkers.webp",
+   "Berserkers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/dwarfs-berserker-brock-riders.webp",
+   "Berserker Brock Riders",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "dwarf-lord": [
+  [
+   "images/kow4/dwarfs-lord.webp",
+   "Dwarf Lord",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/dwarfs-lord-on-large-beast.webp",
+   "A Brock Rider officer, standing in for the Lord on Large Beast",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "banick-and-craggoth": [
+  [
+   "images/kow4/dwarfs-banick-kholearm.webp",
+   "Dwarf priest J'zik Gearlund, as Mantic has no photo of Banick",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "faber-ironheart": [
+  [
+   "images/kow4/dwarfs-faber-ironheart.webp",
+   "Steel Juggernaut, the armour Faber wears",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "dwarf-army-standard-bearer": [
+  [
+   "images/kow4/dwarfs-army-standard-bearer.webp",
+   "Army Standard Bearer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "flame-priests": [
+  [
+   "images/kow4/dwarfs-flame-priest.webp",
+   "Flame Priest",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "dwarf-captain": [
+  [
+   "images/kow4/dwarfs-captain.webp",
+   "Dwarf King with axe, standing in for the Captain",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "bulwarkers": [
+  [
+   "images/kow4/dwarfs-bulwarkers.webp",
+   "Bulwarkers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "shieldbreakers": [
+  [
+   "images/kow4/dwarfs-shieldbreakers.webp",
+   "Shieldbreakers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "mastiff-packs": [
+  [
+   "images/kow4/dwarfs-mastiff-packs.webp",
+   "Mastiff Packmaster",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "dwarf-sharpshooters": [
+  [
+   "images/kow4/dwarfs-sharpshooters.webp",
+   "Dwarf Sharpshooters",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "stoneclaw-riders": [
+  [
+   "images/kow4/dwarfs-stoneclaw-riders.webp",
+   "Stoneclaw Rider, painted for the Northern Alliance",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "jarrun-bombard": [
+  [
+   "images/kow4/dwarfs-jarrun-bombard.webp",
+   "Jarrun Bombard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ironbelcher-and-organ-gun": [
+  [
+   "images/kow4/dwarfs-ironbelcher-organ-gun.webp",
+   "Ironbelcher Organ Gun",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/dwarfs-ironbelcher-cannon.webp",
+   "Ironbelcher Cannon",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "flamebelcher": [
+  [
+   "images/kow4/dwarfs-flame-belcher.webp",
+   "Flame Belcher",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ]

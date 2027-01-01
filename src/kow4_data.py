@@ -43,7 +43,7 @@ def army(path):
     od = []
     for n, tn in d.get("orders", []):
         o = x.get("orders", {}).get(n) or ORDERS.get(n)
-        od.append({"n": n, "tn": int(tn[0]), "t": o["t"] if o else "", "k": o.get("k", "") if o else "", "who": o.get("who", []) if o else []})
+        od.append({"n": n, "tn": int(tn[0]), "t": o["t"] if o else "", "k": o.get("k", "") if o else "", "who": o.get("who", []) if o else [], **({k: o[k] for k in ("inf", "no") if k in o} if o else {})})
     return {"id": d["id"], "name": d["name"], "units": units, "note": x.get("note", ""), "rules": x.get("rules", []), "missing": x.get("missing", []), "orders": od, "lib": [[n, c] for n, c in d.get("lib", []) if n not in hide]}
 
 
