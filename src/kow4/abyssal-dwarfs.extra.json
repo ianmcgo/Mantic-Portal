@@ -1,0 +1,41 @@
+{
+ "note": "Army list of the Arrogance book (December 2026). Demonic Whip, this army's own spell, is left out because no source so far says what it does.",
+ "hide": ["Demonic Whip"],
+ "missing": ["Arcane Scourge", "Enhance"],
+ "rules": [
+  ["Bonded Soul", "After both armies are set up, Dravak may bond with one friendly Greater Obsidian Golem or Magmaz within 6\". In each Round, up to 3 damage that an opponent does to Dravak may be put on the bonded unit instead. While the bonded unit is within 12\" and not Engaged, Dravak may cast spells from it, using its line of sight and measuring from it."],
+  ["Corrupting Influence", "Enemy units within 9\" of Dravak, or of the unit bonded to Dravak, have the range of their Inspiring and Very Inspiring reduced by 3\"."],
+  ["Magma Blast", "Once per game it may use this ranged attack: 12\", as many Attacks as the damage it has now, Piercing (1), Sustained Attack."]
+ ],
+ "orders": {
+  "Mutated Throwing Mastiff": {"who": ["Ironborn", "Slave"], "k": "mastiff", "t": "The unit may make this ranged attack: 15\", Att 8. It always hits on 4+, whatever the modifiers."},
+  "The Last Breath": {"who": ["Slave", "Mutant"], "k": "breath", "t": "Lasts until the end of the next enemy Turn. If the unit is Routed, every unit that was Engaged with it takes 2D3 hits (4D3 from a Horde) with Crushing Strength (2), without a Nerve test. You may also Rout the unit yourself at once."},
+  "Channel Hatred!": {"who": [], "k": "hatred", "t": "Not for a unit that charges this Turn. In the next Combat Phase it may re-roll missed attacks, two for each command die that succeeded. It takes 1 damage for each of those dice, without a Nerve test."},
+  "Faster You Scum!": {"who": ["Slave", "Mutant"], "k": "faster", "t": "The unit gains Wild Charge (1) and Thunderous Charge (1)."},
+  "Hellfire Rounds": {"who": [], "k": "hellfire", "t": "The unit gains Shattering (+1). In this Ranged Phase its Shattering lowers the Nerve of the enemies it damages, instead of being added to the Nerve test."}
+ },
+ "units": {
+  "overmaster": {"opts": {"0": {"n": "Winged Halfbreed", "t": "Winged Halfbreed: Hero/Titan, Sp 10, De 5+, Att 9, Ne 18+, Fly and Crushing Strength (3), but no Individual", "fx": {"ht": 5}}},
+   "gen": {"t": "Aura (Elite (Combat) - Ironborn only). Hordes of Blacksouls may become Legions.", "add": ["Aura (Elite (Combat) - Ironborn only)"]}},
+  "supreme-iron-caster": {"stand": "Picture: the mounted model", "opts": {"0": {"n": "Winged Halfbreed", "t": "Winged Halfbreed: Hero/Titan, Sp 10, Att 5, Ne 18+, Fly and Crushing Strength (2), but no Individual", "fx": {"ht": 5}}},
+   "gen": {"t": "May cast two different spells in each Ranged Phase, at the same target or at two. Only one of them may come from the Arcane Library.", "two": 1}},
+  "basusu-the-vile": {"stand": "Picture: a Gargoyle, no photo of this model found",
+   "gen": {"t": "Aura (Headstrong - Gargoyles only). One unit of Gargoyles is Core instead of Auxiliary, and may become Ba'su'su's Vile Brood.", "add": ["Aura (Headstrong - Gargoyles only)"], "cat": [{"u": "gargoyles", "to": "core", "n": 1}]}},
+  "brakki-barka": {"stand": "Picture: the Halfbreed Lord model, which Mantic suggests for Brakki",
+   "gen": {"t": "Aura (Brutal (+1)). Regiments of Abyssal Halfbreeds are Core. One unit of Bhardoom Legionnaires may be taken [U].", "add": ["Aura (Brutal (+1))"], "cat": [{"u": "abyssal-halfbreeds", "s": "R", "to": "core"}], "lim": {"bhardoom-legionnaires": "U"}}},
+  "golekh-skinflayer": {
+   "gen": {"t": "Aura (Thunderous Charge (+1) - Slave Trait only). Ratkin Slave Death Engines and Ratkin Slave Tunnel Runners are allowed, limited to [R].", "add": ["Aura (Thunderous Charge (+1) - Slave Trait only)"], "lim": {"ratkin-slave-death-engine": "R", "ratkin-slave-tunnel-runners": "R"}}},
+  "infernox-champion": {"note": "One unit of Infernox Berserkers is Specialist instead of Support.", "cat": [{"u": "infernox-berserkers", "to": "spec", "n": 1}]},
+  "halfbreed-lord": {"note": "One Regiment of Abyssal Halfbreeds is Core instead of Specialist.", "cat": [{"u": "abyssal-halfbreeds", "s": "R", "to": "core", "n": 1}]},
+  "grotesque-champion": {"note": "One unit of Grotesques is Core instead of Specialist.", "cat": [{"u": "grotesques", "to": "core", "n": 1}]},
+  "dravak-dalken": {"note": "May bring Dravak's Company."},
+  "blacksouls": {"opts": {"0": {"n": "Two-handed weapons", "t": "Two-handed weapons instead of shields: De 4+ and Crushing Strength (1)"}, "1": {"n": "Legion", "t": "Legion (Hordes only, Overmaster as General): Att 30, Ne 28+, Unit Strength +1, 200x120mm base", "p": 30, "sz": ["H"], "fx": {"us": 1, "base": "200x120", "size": "Legion"}}}},
+  "bhardoom-legionnaires": {"stand": "Picture: an Immortal Guard, no photo of this unit found"},
+  "gargoyles": {"opts": {"0": {"n": "Ba'su'su's Vile Brood", "t": "Ba'su'su's Vile Brood [U] (Ba'su'su as General): Ne 13+ and Crushing Strength (1)"}}},
+  "lesser-obsidian-golems": {"opts": {"0": {"n": "Magma Cannons", "t": "Magma Cannons: 12\", Att 6 (Troop) or 12 (Regiment), Sh 4+, Piercing (1), Sustained Attack", "fx": {"add": [], "addz": {"T": ["Magma Cannons: 12\", Att: 6, Sh: 4+, Piercing (1), Sustained Attack (Ranged)"], "R": ["Magma Cannons: 12\", Att: 12, Sh: 4+, Piercing (1), Sustained Attack (Ranged)"]}}}}},
+  "hellfane": {"opts": {"0": {"n": "Supreme Taskmaster", "t": "Supreme Taskmaster [U]: Very Inspiring and Rallying"}}},
+  "hounds-of-zarak": {"type": "Infantry"},
+  "magmaz": {"type": "Monster"},
+  "the-iron-legion": {"type": "Infantry"}
+ }
+}

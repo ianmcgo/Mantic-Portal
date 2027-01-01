@@ -1,0 +1,343 @@
+{
+ "note": "Army list of the Fracture book (June 2026) with the points of the Mantic Companion on 1 January 2027. Holy Lance, this army's own spell, is left out because no source so far gives its numbers.",
+ "hide": [
+  "Holy Lance"
+ ],
+ "missing": [
+  "Holy Strike",
+  "Disarm"
+ ],
+ "rules": [],
+ "orders": {},
+ "units": {
+  "abbess": {
+   "rules": [
+    "Aura (Brutal (+1) - Sisterhood Trait only)",
+    "Crushing Strength (1)",
+    "Individual",
+    "Inspiring",
+    "Iron Resolve (1)",
+    "Vicious (Combat)",
+    "Wild Charge (D3)"
+   ],
+   "opts": {
+    "0": {
+     "n": "Gur Panther",
+     "t": "Gur Panther: Sp 9, Pathfinder and Hero/Cav, but no Wild Charge",
+     "fx": {
+      "spd": 9,
+      "type": "Hero/Cav",
+      "ht": 3,
+      "drop": [
+       "Wild Charge (D3)"
+      ],
+      "add": [
+       "Pathfinder"
+      ]
+     }
+    }
+   },
+   "gen": {
+    "t": "Regiments of Sisterhood Panther Lancers are Core.",
+    "cat": [
+     {
+      "u": "sisterhood-panther-lancers",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "high-paladin": {
+   "opts": {
+    "0": {
+     "n": "Horse",
+     "t": "Horse: Sp 8, Thunderous Charge (2) and Hero/Cav",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cav",
+      "ht": 3,
+      "add": [
+       "Thunderous Charge (2)"
+      ]
+     }
+    }
+   },
+   "gen": {
+    "t": "Regiments of Paladin Knights are Core.",
+    "cat": [
+     {
+      "u": "paladin-knights",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "samacris-mother-of-phoenixes": {
+   "gen": {
+    "t": "Gains Radiance of Life. One Phoenix that is not an Ancient Phoenix is Specialist instead of Support.",
+    "add": [
+     "Radiance of Life"
+    ],
+    "cat": [
+     {
+      "u": "phoenix",
+      "to": "spec",
+      "n": 1,
+      "no": 0
+     }
+    ]
+   }
+  },
+  "jullius-dragon-of-heaven": {
+   "opts": {
+    "0": {
+     "n": "Elohi as Specialist",
+     "t": "As the General: all units of Elohi are Specialist instead of Support",
+     "p": 0,
+     "cat": [
+      {
+       "u": "elohi",
+       "to": "spec"
+      }
+     ],
+     "need": "jullius-dragon-of-heaven",
+     "fx": {}
+    }
+   },
+   "gen": {
+    "t": "May make all units of Elohi Specialist, with the option below."
+   }
+  },
+  "high-paladin-on-dragon": {
+   "gen": {
+    "t": "Gains Command Projection (18\") and Aura (Iron Resolve (+1)). Regiments of Paladin Knights are Core.",
+    "add": [
+     "Command Projection (18\")",
+     "Aura (Iron Resolve (+1))"
+    ],
+    "cat": [
+     {
+      "u": "paladin-knights",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "bearer-of-the-holy-icon": {
+   "opts": {
+    "0": {
+     "n": "Horse",
+     "t": "Horse: Sp 8 and Hero/Cav",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "war-priest": {
+   "opts": {
+    "0": {
+     "n": "Horse",
+     "t": "Horse: Sp 8 and Hero/Cav",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "dictator": {
+   "opts": {
+    "0": {
+     "n": "Exemplar Hunter",
+     "t": "Exemplar Hunter: Sp 6, Slayer (D3 - Combat) and Pathfinder, but no Rallying",
+     "fx": {
+      "spd": 6,
+      "drop": [
+       "Rallying (Faithful Trait only)"
+      ],
+      "add": [
+       "Slayer (D3 - Combat)",
+       "Pathfinder"
+      ]
+     }
+    }
+   }
+  },
+  "ogre-palace-guard-captain": {
+   "note": "One Troop or Regiment of Ogre Palace Guard is Core instead of Specialist.",
+   "cat": [
+    {
+     "u": "ogre-palace-guard",
+     "to": "core",
+     "n": 1
+    }
+   ]
+  },
+  "ur-elohi": {
+   "note": "One Troop or Regiment of Elohi is Specialist instead of Support.",
+   "cat": [
+    {
+     "u": "elohi",
+     "to": "spec",
+     "n": 1
+    }
+   ]
+  },
+  "orion": {
+   "stand": "Picture: cover art of the novel Last Light, no model exists yet",
+   "note": "One unit of Paladin Knights is Core instead of Specialist.",
+   "cat": [
+    {
+     "u": "paladin-knights",
+     "to": "core",
+     "n": 1
+    }
+   ]
+  },
+  "aestelle": {
+   "stand": "Picture: cover art of the novel Last Light, no model exists yet"
+  },
+  "men-at-arms": {
+   "opts": {
+    "0": {
+     "n": "Spears",
+     "t": "Spears: Phalanx and more attacks (Troop +2, Regiment +3, Horde +5)",
+     "fx": {
+      "add": [
+       "Phalanx"
+      ],
+      "rz": {
+       "T": {
+        "att": "12"
+       },
+       "R": {
+        "att": "15"
+       },
+       "H": {
+        "att": "30"
+       }
+      }
+     }
+    }
+   }
+  },
+  "men-at-arms-crossbows": {
+   "opts": {
+    "0": {
+     "n": "Fortifications",
+     "t": "Fortifications: Sh 5+, Phalanx and Reload",
+     "fx": {
+      "sh": "5+",
+      "add": [
+       "Phalanx",
+       "Reload"
+      ]
+     }
+    }
+   }
+  },
+  "paladin-foot-knights": {
+   "opts": {
+    "0": {
+     "n": "Two-handed weapons",
+     "t": "Two-handed weapons instead of shields: De 4+ and Crushing Strength (2)"
+    }
+   }
+  },
+  "paladin-monster-slayers": {
+   "opts": {
+    "0": {
+     "n": "Defenders of the Mark",
+     "t": "Defenders of the Mark: De 5+, Ne 25+ and Crushing Strength (1), but no Slayer",
+     "fx": {
+      "drop": [
+       "Slayer (D6 - Combat)",
+       "Crushing Strength (2)"
+      ],
+      "add": [
+       "Crushing Strength (1)"
+      ]
+     }
+    }
+   }
+  },
+  "phoenix": {
+   "opts": {
+    "0": {
+     "n": "Ancient Phoenix",
+     "t": "Ancient Phoenix [U] (Samacris in the army): Cloak of Death, Martyr's Prayer (5) and Regeneration (3+), but 2 attacks less and no Radiance of Life. No other options",
+     "ex": "ph",
+     "one": 1,
+     "with": "samacris-mother-of-phoenixes",
+     "fx": {
+      "att": "3",
+      "drop": [
+       "Radiance of Life",
+       "Regeneration (4+)"
+      ],
+      "add": [
+       "Regeneration (3+)",
+       "Cloak of Death",
+       "Martyr's Prayer (5)"
+      ]
+     }
+    },
+    "1": {
+     "n": "Heal (4)",
+     "t": "Heal (4)",
+     "ex": "ph",
+     "fx": {
+      "add": [
+       "Heal (4)"
+      ]
+     }
+    },
+    "2": {
+     "n": "Firesparks",
+     "t": "Firesparks: 18\", Att 10, Sh 5+",
+     "ex": "ph",
+     "fx": {
+      "add": [
+       "Firesparks: 18\", Att: 10, Sh: 5+"
+      ]
+     }
+    },
+    "3": {
+     "n": "Heal and Firesparks",
+     "t": "Heal (4) and Firesparks: 18\", Att 10, Sh 5+",
+     "ex": "ph",
+     "fx": {
+      "add": [
+       "Heal (4)",
+       "Firesparks: 18\", Att: 10, Sh: 5+"
+      ]
+     }
+    }
+   }
+  },
+  "cannon": {
+   "stand": "Picture: a cannon of Kings of War: Historical, Mantic has no Basilean cannon model",
+   "rules": [
+    "Iron Resolve (1)",
+    "Cannon: 48\", Blast (D3+1), Piercing (3), Reload, Shattering (D3)",
+    "Grapeshot: 6\", Att: 12, Piercing (1)"
+   ]
+  },
+  "gnaeuss-lions": {
+   "type": "Cavalry"
+  },
+  "guardians-of-tarisios": {
+   "type": "Infantry"
+  },
+  "watchmen-of-tarisios": {
+   "type": "Infantry"
+  }
+ }
+}

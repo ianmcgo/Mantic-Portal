@@ -1,0 +1,513 @@
+{
+ "id": "dwarfs",
+ "name": "Dwarfs",
+ "units": [
+  {
+   "id": "berserker-lord",
+   "name": "Berserker Lord",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Individual", "Inspiring", "Vicious (Combat)", "Wild Charge (D3)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "7", "ne": "16+", "ht": 2, "pts": 150 }
+   ],
+   "warlord": 1,
+   "gent": "Regiments of Berserkers in this army are Core choices. May choose to make units of Stoneclaw Riders in this army Specialist choices.",
+   "opts": []
+  },
+  {
+   "id": "lord",
+   "name": "Lord",
+   "type": "Hero/Inf",
+   "rules": [ "Aura (Sp+1 - Holdfast Trait only)", "Crushing Strength (2)", "Headstrong", "Individual", "Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 4, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "5", "ne": "15+", "ht": 2, "pts": 155 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Command Projection (18\") and Rallying. Regiments of Ironguard in this army are Core choices.",
+   "opts": [ { "t": "May take a Shieldbearer mount, gaining Hero/Mon, Height (3), Very Inspiring, Ne 16+ and Att: 7, and losing Inspiring and Individual", "n": "", "p": 25, "fx": { "att": "7", "ne": "16+", "drop": [ "Inspiring" ], "add": [ "Very Inspiring", "Inspiring" ] } }
+   ]
+  },
+  {
+   "id": "banick-kholearm",
+   "name": "Banick Kholearm",
+   "type": "Hero/Inf",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Headstrong", "Individual", "Inspiring", "Pathfinder", "Scout", "Refined Magic", "Bane Chant (2)", "Fireball (5)", "Surge (5)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "14+", "ht": 2, "pts": 230 }
+   ],
+   "warlord": 1,
+   "gent": "Regiments of Earth Elementals in this army are Core choices.",
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "faber-ironheart",
+   "name": "Faber Ironheart",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Inspiring", "Wild Charge (D3)", "Hand Cannon: 18\", Piercing (2)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "5+", "de": "6+", "us": 2, "att": "7", "ne": "15+", "ht": 3, "pts": 205 }
+   ],
+   "warlord": 1,
+   "gent": "One choice of Ironbelcher Cannon, Jarrun Bombard, or Ironbelcher Organ Gun has an [R+1] limitation (you can select an additional one in your army).",
+   "opts": []
+  },
+  {
+   "id": "lord-on-large-beast",
+   "name": "Lord on Large Beast",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (2)", "Headstrong", "Inspiring", "Thunderous Charge (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "7", "ne": "17+", "ht": 4, "pts": 195 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Battle Presence (Thunderous Charge (+1) - Holdfast Trait only). Regiments of Ironguard in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "berserker-lord-on-giant-brock",
+   "name": "Berserker Lord on Giant Brock",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Inspiring", "Vicious (Combat)", "Thunderous Charge (1)", "Wild Charge (D3)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "9", "ne": "18+", "ht": 4, "pts": 210 }
+   ],
+   "warlord": 1,
+   "gent": "Regiments of Berserker Brock Riders in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "army-standard-bearer",
+   "name": "Army Standard Bearer",
+   "type": "Hero/Inf",
+   "rules": [ "Headstrong", "Individual", "Very Inspiring", "Yielding"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 90 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "stone-priest",
+   "name": "Stone Priest",
+   "type": "Hero/Inf",
+   "rules": [ "Headstrong", "Individual", "Inspiring", "Yielding", "Quake"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 4, "me": "5+", "sh": "-", "de": "5+", "us": 1, "att": "1", "ne": "13+", "ht": 2, "pts": 90 }
+   ],
+   "opts": [ { "t": "Bane Chant (2)", "n": "Bane Chant (2)", "p": 20, "g": "sp", "fx": { "add": [ "Bane Chant (2)" ] } }, { "t": "Surge (8)", "n": "Surge (8)", "p": 35, "g": "sp", "fx": { "add": [ "Surge (8)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "flame-priest",
+   "name": "Flame Priest",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Inspiring", "Yielding", "Fireball (3)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "1", "ne": "13+", "ht": 2, "pts": 105 }
+   ],
+   "opts": [ { "t": "Bane Chant (2)", "n": "Bane Chant (2)", "p": 20, "g": "sp", "fx": { "add": [ "Bane Chant (2)" ] } }, { "t": "Replace Fireball(3) with Fireball(5)", "n": "Replace Fireball(3) with Fireball(5)", "p": 15, "g": "sp", "fx": { "add": [ "Replace Fireball(3) with Fireball(5)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "captain",
+   "name": "Captain",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Headstrong", "Individual", "Inspiring"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 4, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "4", "ne": "13+", "ht": 2, "pts": 110 }
+   ],
+   "opts": [ { "t": "Ranger Captain - gaining Scout and Crossbow: Sh4+, 24\", Piercing (1). One Ranger regiment is a Core choice", "n": "", "p": 30, "fx": { "add": [ "Piercing (1)" ] } }, { "t": "Stoneclaw Captain: Lose Individual and change to Hero/Lrg Cav gaining Sp10, Att:5, Fly, Thunderous Charge (2). May choose to make one Stoneclaw Rider unit in this army a Specialist choice", "n": "", "p": 40, "fx": { "att": "5", "add": [ "Fly", "Thunderous Charge (2)" ] } }
+   ]
+  },
+  {
+   "id": "warsmith",
+   "name": "Warsmith",
+   "type": "Hero/Inf",
+   "rules": [ "Aura (Elite (Ranged) - Ironcraft Trait only)", "Individual", "Inspiring", "Radiance of Life (Ironcraft Trait only)", "Yielding", "Pistol: 12\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 4, "me": "5+", "sh": "4+", "de": "5+", "us": 1, "att": "4", "ne": "13+", "ht": 2, "pts": 125 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ironclad",
+   "name": "Ironclad",
+   "type": "Infantry",
+   "rules": [ "Headstrong"
+   ],
+   "traits": [ "Holdfast"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 90 }, { "s": "R", "cat": "core", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 115 }, { "s": "H", "cat": "core", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 4, "att": "25", "ne": "25+", "ht": 2, "pts": 195 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ironwatch-crossbows",
+   "name": "Ironwatch Crossbows",
+   "type": "Infantry",
+   "rules": [ "Headstrong", "Crossbows: 24\", Piercing (1)"
+   ],
+   "traits": [ "Ironcraft"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 4, "me": "4+", "sh": "6+", "de": "4+", "us": 1, "att": "8", "ne": "12+", "ht": 2, "pts": 90 }, { "s": "R", "cat": "core", "sp": 4, "me": "4+", "sh": "6+", "de": "4+", "us": 2, "att": "10", "ne": "16+", "ht": 2, "pts": 120 }, { "s": "H", "cat": "core", "sp": 4, "me": "4+", "sh": "6+", "de": "4+", "us": 4, "att": "20", "ne": "23+", "ht": 2, "pts": 200 }
+   ],
+   "opts": [ { "t": "Upgrade Crossbows to Rifles: 24\", Piercing (2), Reload", "n": "", "p": 0, "fx": { "add": [ "Piercing (2)" ] } }
+   ]
+  },
+  {
+   "id": "bulwarkers",
+   "name": "Bulwarkers",
+   "type": "Infantry",
+   "rules": [ "Headstrong", "Phalanx"
+   ],
+   "traits": [ "Holdfast"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "12", "ne": "12+", "ht": 2, "pts": 100 }, { "s": "R", "cat": "core", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "15", "ne": "16+", "ht": 2, "pts": 130 }, { "s": "H", "cat": "core", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 4, "att": "30", "ne": "25+", "ht": 2, "pts": 220 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "shieldbreakers",
+   "name": "Shieldbreakers",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (2)", "Headstrong"
+   ],
+   "traits": [ "Holdfast"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 4, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 100 }, { "s": "R", "cat": "core", "sp": 4, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 130 }, { "s": "H", "cat": "core", "sp": 4, "me": "3+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "25+", "ht": 2, "pts": 235 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "mastiff-packs",
+   "name": "Mastiff Packs",
+   "type": "Large Infantry",
+   "rules": [ "Height (1)", "Vicious"
+   ],
+   "traits": [ "Swarm"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "4+", "sh": "-", "de": "3+", "us": 1, "att": "8", "ne": "12+", "ht": 1, "pts": 70 }
+   ],
+   "opts": [ { "t": "May take a Packmaster to gain the ranged attack: 12\", Sh 4+", "n": "", "p": 30, "fx": {} }
+   ]
+  },
+  {
+   "id": "ironguard",
+   "name": "Ironguard",
+   "type": "Infantry",
+   "rules": [ "Headstrong"
+   ],
+   "traits": [ "Holdfast"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 4, "me": "3+", "sh": "-", "de": "6+", "us": 1, "att": "12", "ne": "13+", "ht": 2, "pts": 115 }, { "s": "R", "cat": "spec", "sp": 4, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "15", "ne": "17+", "ht": 2, "pts": 150 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "berserkers",
+   "name": "Berserkers",
+   "type": "Infantry",
+   "rules": [ "Fearless", "Thunderous Charge (1)", "Vicious (Combat)", "Wild Charge (D3)"
+   ],
+   "traits": [ "Berserker"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "15", "ne": "15+", "ht": 2, "pts": 125 }, { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "18+", "ht": 2, "pts": 155 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "rangers",
+   "name": "Rangers",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Feint", "Pathfinder", "Scout", "Crossbows: 24\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "4+", "sh": "5+", "de": "4+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 140 }, { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "5+", "de": "4+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 175 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "earth-elementals",
+   "name": "Earth Elementals",
+   "type": "Large Infantry",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Fearless", "Shambling"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "6+", "us": 1, "att": "7", "ne": "14+", "ht": 3, "pts": 130 }, { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "6+", "us": 2, "att": "14", "ne": "17+", "ht": 3, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "berserker-brock-riders",
+   "name": "Berserker Brock Riders",
+   "type": "Cavalry",
+   "rules": [ "Fearless", "Thunderous Charge (3)", "Vicious (Combat)"
+   ],
+   "traits": [ "Berserker"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "T", "cat": "spec", "sp": 8, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "13", "ne": "15+", "ht": 3, "pts": 145 }, { "s": "R", "cat": "spec", "sp": 8, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "26", "ne": "18+", "ht": 3, "pts": 220 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ironwatch-sappers",
+   "name": "Ironwatch Sappers",
+   "type": "Infantry",
+   "rules": [ "Scout", "Stealthy", "Smoke flares", "Ranged Attack: 12\", Blast (D3), Piercing (1)"
+   ],
+   "traits": [ "Ironcraft"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 4, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "4", "ne": "12+", "ht": 2, "pts": 110 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "sharpshooters",
+   "name": "Sharpshooters",
+   "type": "Heavy Infantry",
+   "rules": [ "Big Shield (1)", "Headstrong", "Sustained Attack (Ranged)", "Long Rifles: 36\", Piercing (2), Reload"
+   ],
+   "traits": [ "Ironcraft"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 4, "me": "5+", "sh": "5+", "de": "4+", "us": 1, "att": "5", "ne": "11+", "ht": 2, "pts": 105 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "veteran-juggernauts",
+   "name": "Veteran Juggernauts",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Hand Cannons: 18\", Att: 10, Piercing (2)"
+   ],
+   "traits": [ "Ironcraft"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "T", "cat": "sup", "sp": 5, "me": "3+", "sh": "5+", "de": "6+", "us": 1, "att": "15", "ne": "15+", "ht": 3, "pts": 225 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "stoneclaw-riders",
+   "name": "Stoneclaw Riders",
+   "type": "Large Cavalry",
+   "rules": [ "Feint", "Fly", "Pathfinder", "Thunderous Charge (2)"
+   ],
+   "traits": [ "Berserker"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "T", "cat": "sup", "sp": 10, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "8", "ne": "13+", "ht": 4, "pts": 140 }, { "s": "R", "cat": "sup", "sp": 10, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "16", "ne": "16+", "ht": 4, "pts": 200 }
+   ],
+   "opts": [ { "t": "Grenades: 12\", Sh: 4+, Att:[4/8], Blast (D3), Piercing (1), Shattering (D3)", "n": "", "p": { "T": 45, "R": 80 }, "fx": { "add": [ "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "steel-juggernaut",
+   "name": "Steel Juggernaut",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Hand Cannon: 18\", Piercing (2)"
+   ],
+   "traits": [ "Ironcraft"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "3+", "sh": "5+", "de": "6+", "us": 1, "att": "5", "ne": "13+", "ht": 3, "pts": 145 }
+   ],
+   "opts": [ { "t": "This unit may become a Battle Driller - losing its ranged attack and gaining Brutal (1), Crushing Strength (3), Slayer (3) and Strider", "n": "", "p": 0, "fx": { "drop": [ "Crushing Strength (2)" ], "add": [ "Crushing Strength (3)", "Strider" ] } }
+   ]
+  },
+  {
+   "id": "steel-behemoth",
+   "name": "Steel Behemoth",
+   "type": "Mon/Cht",
+   "rules": [ "Crushing Strength (3)", "Headstrong", "Inspiring", "Strider", "Wild Charge (D3)", "Flame Belcher: 12\", Att: 10, Piercing (1), Shattering (1)"
+   ],
+   "traits": [ "Ironcraft"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "4+", "sh": "5+", "de": "6+", "us": 2, "att": "D6+12", "ne": "19+", "ht": 5, "pts": 275 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "greater-earth-elemental",
+   "name": "Greater Earth Elemental",
+   "type": "Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (3)", "Fearless", "Shambling", "Strider"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "4+", "sh": "-", "de": "6+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "jarrun-bombard",
+   "name": "Jarrun Bombard",
+   "type": "War Engine",
+   "rules": [ "Coldiron Shot", "Ranged Attack: 48\", Blast (D3+1), Indirect, Piercing (1), Reload"
+   ],
+   "traits": [ "Ironcraft"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 4, "me": "-", "sh": "6+", "de": "5+", "us": 1, "att": "2", "ne": "12+", "ht": 2, "pts": 90 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ironbelcher-organ-gun",
+   "name": "Ironbelcher Organ Gun",
+   "type": "War Engine",
+   "rules": [ "Organ Gun: 24\", Piercing (2), Reload"
+   ],
+   "traits": [ "Ironcraft"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 4, "me": "-", "sh": "6+", "de": "5+", "us": 1, "att": "12", "ne": "12+", "ht": 2, "pts": 95 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ironbelcher-cannon",
+   "name": "Ironbelcher Cannon",
+   "type": "War Engine",
+   "rules": [ "Grapeshot", "Cannon: 48\", Blast (D3+1), Piercing (3), Reload, Shattering (D3)", "Grapeshot: 6\", Att: 12, Piercing (1)"
+   ],
+   "traits": [ "Ironcraft"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 4, "me": "-", "sh": "5+", "de": "5+", "us": 1, "att": "2", "ne": "12+", "ht": 2, "pts": 110 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "flame-belcher",
+   "name": "Flame Belcher",
+   "type": "War Engine",
+   "rules": [ "Flame Belch: 14\", Shattering (1)"
+   ],
+   "traits": [ "Ironcraft"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 4, "me": "-", "sh": "4+", "de": "5+", "us": 1, "att": "15", "ne": "12+", "ht": 2, "pts": 115 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [],
+ "lib": [
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": [
+  [
+   "Tenacity!",
+   "3+"
+  ],
+  [
+   "Tactical Retreat!",
+   "4+"
+  ],
+  [
+   "Throwing Mastiff",
+   "4+"
+  ],
+  [
+   "Fury of the Ancients",
+   "5+"
+  ],
+  [
+   "Natural Sprinters",
+   "3+"
+  ],
+  [
+   "Stubborn as Old Boots",
+   "5+"
+  ],
+  [
+   "Triangulating Fire",
+   "5+"
+  ]
+ ]
+}

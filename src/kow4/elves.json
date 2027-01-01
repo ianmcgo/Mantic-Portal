@@ -1,0 +1,422 @@
+{
+ "id": "elves",
+ "name": "Elves",
+ "units": [
+  {
+   "id": "archwraith",
+   "name": "Archwraith",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Elite (Combat)", "Fearless", "Individual", "Inspiring", "Pathfinder", "Wild Charge (2)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "7", "ne": "15+", "ht": 2, "pts": 145 }
+   ],
+   "warlord": 1,
+   "gent": "Units of Palace Guard in this army may become Boskwraiths, gaining the Sylvan Trait, Pathfinder and Wild Charge (2) for +5/+10/+20pts",
+   "opts": []
+  },
+  {
+   "id": "lord",
+   "name": "Lord",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Duellist (2)", "Elite (Combat)", "Individual", "Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "2+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "16+", "ht": 2, "pts": 155 }
+   ],
+   "warlord": 1,
+   "gent": "Units of Palace Guard in this army may take Dragonshard Shields, gaining Big Shield (1) for +10/+15/+25pts.",
+   "opts": [ { "t": "Mount on a horse, increasing Sp to 9, gaining Thunderous Charge (1), and changing to Hero/Cav", "n": "", "p": 30, "fx": { "add": [ "Thunderous Charge (1)" ] } }
+   ]
+  },
+  {
+   "id": "madriga",
+   "name": "Madriga",
+   "type": "Hero/Inf",
+   "rules": [ "Elite", "Individual", "Inspiring", "Scout", "Hunting Bow: 18\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "3+", "de": "4+", "us": 2, "att": "6", "ne": "14+", "ht": 2, "pts": 170 }
+   ],
+   "warlord": 1,
+   "gent": "Units of Therennian Sea Guard in this army are a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "nimue-waydancer",
+   "name": "Nimue Waydancer",
+   "type": "Hero/Inf",
+   "rules": [ "Cloak of Death", "Elite", "Individual", "Inspiring", "Stealthy", "Fireball (5)", "Heal (4)", "Surge (4)", "Wind Blast (5)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "1", "ne": "14+", "ht": 2, "pts": 205 }
+   ],
+   "warlord": 1,
+   "gent": "Regiments of Kindred Gladestalkers in this army are Core choices.",
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "avatar-of-the-green-lady",
+   "name": "Avatar of the Green Lady",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Cloak of Death", "Fearless", "Fly", "Individual", "Pathfinder", "Radiance of Life", "Very Inspiring", "Heal (6)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "15+", "ht": 3, "pts": 250 }
+   ],
+   "warlord": 1,
+   "gent": "Regiments of Forest Shamblers in this army are Core choices.",
+   "opts": [ { "t": "Surge (8)", "n": "Surge (8)", "p": 30, "g": "sp", "fx": { "add": [ "Surge (8)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "dragon-kindred-lord",
+   "name": "Dragon Kindred Lord",
+   "type": "Hero/Titan",
+   "rules": [ "Crushing Strength (3)", "Elite (Combat)", "Fly", "Very Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "19+", "ht": 5, "pts": 280 }
+   ],
+   "warlord": 1,
+   "gent": "May choose to make all units of Drakon Riders in this army Specialist choices.",
+   "opts": [ { "t": "Dragon Breath: 12\", Sh 4+, Att:10", "n": "", "p": 20, "fx": {} }
+   ]
+  },
+  {
+   "id": "army-standard-bearer",
+   "name": "Army Standard Bearer",
+   "type": "Hero/Inf",
+   "rules": [ "Elite (Combat)", "Individual", "Very Inspiring", "Yielding"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 80 }
+   ],
+   "opts": [ { "t": "Mount on a horse, increasing Sp to 9 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }
+   ]
+  },
+  {
+   "id": "mage",
+   "name": "Mage",
+   "type": "Hero/Inf",
+   "rules": [ "Elite (Spells)", "Individual", "Yielding"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "13+", "ht": 2, "pts": 90 }
+   ],
+   "opts": [ { "t": "Mount on a horse, increasing Sp to 9 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }, { "t": "Archmage [U]: this unit gains the Inspiring special rule", "n": "", "p": 10, "one": 1, "fx": { "add": [ "Inspiring" ] } }, { "t": "Bane Chant (2)", "n": "Bane Chant (2)", "p": 20, "g": "sp", "fx": { "add": [ "Bane Chant (2)" ] } }, { "t": "Heal (4)", "n": "Heal (4)", "p": 20, "g": "sp", "fx": { "add": [ "Heal (4)" ] } }, { "t": "Hex (3)", "n": "Hex (3)", "p": 30, "g": "sp", "fx": { "add": [ "Hex (3)" ] } }, { "t": "Lightning Bolt (5)", "n": "Lightning Bolt (5)", "p": 30, "g": "sp", "fx": { "add": [ "Lightning Bolt (5)" ] } }, { "t": "Mind Fog (2)", "n": "Mind Fog (2)", "p": 15, "g": "sp", "fx": { "add": [ "Mind Fog (2)" ] } }, { "t": "Surge (8)", "n": "Surge (8)", "p": 30, "g": "sp", "fx": { "add": [ "Surge (8)" ] } }, { "t": "Wind Blast (6)", "n": "Wind Blast (6)", "p": 20, "g": "sp", "fx": { "add": [ "Wind Blast (6)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "prince",
+   "name": "Prince",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Duellist (2)", "Elite (Combat)", "Individual", "Inspiring"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "13+", "ht": 2, "pts": 125 }
+   ],
+   "opts": [ { "t": "Mount on a horse, increasing Sp to 9 and changing to Hero/Cav", "n": "", "p": 20, "fx": {} }
+   ]
+  },
+  {
+   "id": "master-hunter",
+   "name": "Master Hunter",
+   "type": "Hero/Inf",
+   "rules": [ "Elite", "Feint", "Individual", "Inspiring", "Pathfinder", "Scout", "Stealthy", "Yielding", "Hunting Bow: 18\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "3+", "de": "4+", "us": 1, "att": "3", "ne": "13+", "ht": 2, "pts": 140 }
+   ],
+   "note": "One Regiment of Hunters of the Wild in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "forest-warden",
+   "name": "Forest Warden",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Crushing Strength (2)", "Inspiring (Sylvan Trait only)", "Pathfinder", "Rallying (Elemental Trait only)", "Scout", "Strider"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "13+", "ht": 3, "pts": 160 }
+   ],
+   "note": "One Regiment of Forest Shamblers in this army is a Core choice.",
+   "opts": [ { "t": "Surge (5)", "n": "Surge (5)", "p": 20, "g": "sp", "fx": { "add": [ "Surge (5)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "drakon-lord",
+   "name": "Drakon Lord",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (1)", "Elite (Combat)", "Fly", "Inspiring", "Thunderous Charge (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "15+", "ht": 4, "pts": 160 }
+   ],
+   "note": "One Regiment of Drakon Riders in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "kindred-archers",
+   "name": "Kindred Archers",
+   "type": "Infantry",
+   "rules": [ "Elite (Ranged)", "Bows: 24\""
+   ],
+   "traits": [ "Kindred"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "5+", "sh": "5+", "de": "3+", "us": 1, "att": "8", "ne": "12+", "ht": 2, "pts": 90 }, { "s": "R", "cat": "core", "sp": 6, "me": "5+", "sh": "5+", "de": "3+", "us": 2, "att": "10", "ne": "16+", "ht": 2, "pts": 120 }, { "s": "H", "cat": "core", "sp": 6, "me": "5+", "sh": "5+", "de": "3+", "us": 4, "att": "20", "ne": "22+", "ht": 2, "pts": 195 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "kindred-tallspears",
+   "name": "Kindred Tallspears",
+   "type": "Infantry",
+   "rules": [ "Elite (Combat)", "Phalanx"
+   ],
+   "traits": [ "Kindred"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "13+", "ht": 2, "pts": 95 }, { "s": "R", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "15", "ne": "17+", "ht": 2, "pts": 125 }, { "s": "H", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "30", "ne": "25+", "ht": 2, "pts": 200 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "palace-guard",
+   "name": "Palace Guard",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Elite (Combat)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "13+", "ht": 2, "pts": 110 }, { "s": "R", "cat": "core", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "17+", "ht": 2, "pts": 135 }, { "s": "H", "cat": "core", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "25+", "ht": 2, "pts": 230 }
+   ],
+   "opts": [ { "t": "Units of Palace Guard in this army may become Boskwraiths, gaining the Sylvan Trait, Pathfinder and Wild Charge (2)", "n": "", "p": { "T": 5, "R": 10, "H": 20 }, "need": "archwraith", "fx": { "add": [ "Pathfinder" ] } }, { "t": "Units of Palace Guard in this army may take Dragonshard Shields, gaining Big Shield (1)", "n": "", "p": { "T": 10, "R": 15, "H": 25 }, "need": "lord", "fx": {} }
+   ]
+  },
+  {
+   "id": "hunters-of-the-wild",
+   "name": "Hunters of the Wild",
+   "type": "Heavy Infantry",
+   "rules": [ "Pathfinder", "Scout"
+   ],
+   "traits": [ "Sylvan"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "R", "cat": "aux", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "15", "ne": "14+", "ht": 2, "pts": 115 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "critters",
+   "name": "Critters",
+   "type": "Large Infantry",
+   "rules": [ "Fly", "Height (1)", "Pathfinder", "Vicious (Combat)"
+   ],
+   "traits": [ "Sylvan", "Swarm"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "5+", "sh": "-", "de": "2+", "us": 1, "att": "12", "ne": "11+", "ht": 1, "pts": 65 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "stormwind-cavalry",
+   "name": "Stormwind Cavalry",
+   "type": "Cavalry",
+   "rules": [ "Elite (Combat)", "Thunderous Charge (3)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "13+", "ht": 3, "pts": 140 }, { "s": "R", "cat": "core", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "16+", "ht": 3, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "kindred-gladestalkers",
+   "name": "Kindred Gladestalkers",
+   "type": "Infantry",
+   "rules": [ "Elite", "Pathfinder", "Scout", "Short Bows: 18\""
+   ],
+   "traits": [ "Kindred", "Sylvan"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "4+", "de": "3+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 135 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "4+", "de": "3+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "therennian-sea-guard",
+   "name": "Therennian Sea Guard",
+   "type": "Infantry",
+   "rules": [ "Elite (Combat)", "Phalanx", "Short Bows: 18\", Att: 8/16"
+   ],
+   "traits": [ "Kindred"
+   ],
+   "rows": [ { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "4+", "de": "4+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 145 }, { "s": "H", "cat": "spec", "sp": 6, "me": "4+", "sh": "4+", "de": "4+", "us": 4, "att": "24", "ne": "24+", "ht": 2, "pts": 250 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "forest-shamblers",
+   "name": "Forest Shamblers",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Scout", "Shambling"
+   ],
+   "traits": [ "Sylvan", "Elemental"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 120 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "air-elementals",
+   "name": "Air Elementals",
+   "type": "Large Infantry",
+   "rules": [ "Fearless", "Fly", "Leaper", "Shambling"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "T", "cat": "spec", "sp": 10, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "14+", "ht": 3, "pts": 130 }, { "s": "R", "cat": "spec", "sp": 10, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "17+", "ht": 3, "pts": 185 }
+   ],
+   "opts": [ { "t": "Lightning Bolt (3)", "n": "Lightning Bolt (3)", "p": 20, "g": "sp", "fx": { "add": [ "Lightning Bolt (3)" ] } }, { "t": "Wind Blast (6)", "n": "Wind Blast (6)", "p": 20, "g": "sp", "fx": { "add": [ "Wind Blast (6)" ] } }
+   ]
+  },
+  {
+   "id": "silverbreeze-cavalry",
+   "name": "Silverbreeze Cavalry",
+   "type": "Cavalry",
+   "rules": [ "Elite (Ranged)", "Feint", "Short Bows: 18\""
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 10, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "7", "ne": "13+", "ht": 3, "pts": 130 }, { "s": "R", "cat": "spec", "sp": 10, "me": "4+", "sh": "4+", "de": "4+", "us": 2, "att": "14", "ne": "16+", "ht": 3, "pts": 195 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "drakon-riders",
+   "name": "Drakon Riders",
+   "type": "Large Cavalry",
+   "rules": [ "Crushing Strength (1)", "Elite (Combat)", "Fly", "Thunderous Charge (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 4, "pts": 165 }, { "s": "R", "cat": "sup", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 4, "pts": 250 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "tree-herder",
+   "name": "Tree Herder",
+   "type": "Hero/Mon",
+   "rules": [ "Crushing Strength (3)", "Fearless", "Pathfinder", "Radiance of Life", "Rallying (Sylvan Trait only)", "Scout", "Strider"
+   ],
+   "traits": [ "Sylvan"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "9", "ne": "18+", "ht": 5, "pts": 245 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "bolt-thrower",
+   "name": "Bolt Thrower",
+   "type": "War Engine",
+   "rules": [ "Bolt Thrower: 48\", Blast (D3), Elite (Ranged), Piercing (2), Reload"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "-", "sh": "5+", "de": "4+", "us": 1, "att": "2", "ne": "12+", "ht": 2, "pts": 75 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "dragon-breath",
+   "name": "Dragon Breath",
+   "type": "War Engine",
+   "rules": [ "Dragon Breath: 12\", Elite (Ranged), Shattering (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "-", "sh": "4+", "de": "4+", "us": 1, "att": "15", "ne": "12+", "ht": 2, "pts": 110 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [],
+ "lib": [
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}

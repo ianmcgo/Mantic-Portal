@@ -1,0 +1,233 @@
+{
+ "faction": "dwarfs",
+ "section": [
+  "In the 4th edition the dwarfs are still the army that holds its ground. Ironclads, Bulwarkers and Shieldbreakers make up the Core, slow but heavily armoured, and cannon, rifles and steam machines fire over their heads. Most of the infantry is Headstrong and shakes off fear quickly.\n\nThe General decides what stands beside that wall. A Lord, on foot or on a beast, brings Regiments of Ironguard into the Core. Berserker Lords do the same for Berserkers or Brock Riders, Banick Kholearm for Earth Elementals, and Faber Ironheart makes room for one more war engine.\n\nFive of the army's Command Orders are its own. They let infantry throw mastiffs, hurry, hit back when surrounded or dig in, and let gunners finish off a target that others have already hurt.",
+  [
+   "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)",
+   "Mantic Games website, \"Dwarf Mega Army\""
+  ]
+ ],
+ "units": {
+  "berserker-lord": "berserkers-and-brock-riders",
+  "berserker-lord-on-giant-brock": "berserkers-and-brock-riders",
+  "berserkers": "berserkers-and-brock-riders",
+  "berserker-brock-riders": "berserkers-and-brock-riders",
+  "banick-kholearm": "banick-and-craggoth",
+  "stone-priest": "order-of-stone",
+  "flame-priest": "flame-priests",
+  "warsmith": "warsmiths",
+  "ironclad": "ironclad",
+  "ironwatch-crossbows": "ironwatch",
+  "ironwatch-sappers": "ironwatch",
+  "bulwarkers": "bulwarkers",
+  "shieldbreakers": "shieldbreakers",
+  "ironguard": "ironguard",
+  "rangers": "dwarf-rangers",
+  "earth-elementals": "earth-elementals",
+  "greater-earth-elemental": "earth-elementals",
+  "sharpshooters": "dwarf-sharpshooters",
+  "steel-juggernaut": "steel-juggernaut",
+  "veteran-juggernauts": "steel-juggernaut",
+  "steel-behemoth": "steel-behemoth-and-golloch-s-fury",
+  "jarrun-bombard": "jarrun-bombard",
+  "ironbelcher-organ-gun": "ironbelcher-and-organ-gun",
+  "ironbelcher-cannon": "ironbelcher-and-organ-gun",
+  "flame-belcher": "flamebelcher"
+ },
+ "add": {
+  "banick-and-craggoth": [
+   "Banick Kholearm was once a ranger. He lost his place, his clan and his wife in disgrace after his regiment came to grief, and was sent down the mines. When the Abyssal Dwarfs broke in he fought his way out beside Craggoth, and the two have been brothers in arms ever since. When the magic in Craggoth began to fail, the Stone Priests refused to help an outcast. A Free Dwarf Warsmith did, and taught Banick to keep the machinery that now keeps his friend going.\n\nIn the 4th edition army Banick is a Warlord and a spellcaster who scouts ahead of the army. With him as General the Earth Elementals march as Core.",
+   [
+    "Pannithor Wiki on Fandom, \"Banick Kholearm\" (CC BY-SA)",
+    "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)"
+   ]
+  ],
+  "ironwatch": [
+   "The Ironwatch are mostly old warriors. Dwarfs keep their eyes and their wits to a great age, so veterans take up a crossbow or a black powder rifle and fight from where they stand. The 4th edition army also has Ironwatch Sappers, small troops that go ahead of the army unseen and throw explosives at short range.",
+   [
+    "Mantic Games website, \"Dwarf Ironwatch Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)"
+   ]
+  ],
+  "berserkers-and-brock-riders": [
+   "Dwarfs long preferred to fight with their feet on the ground, and the Brock Riders are the exception that the Berserkers forced on them. Their banners and horns have to be as hard-wearing as the riders, who carry the pride of their hold with them. A Berserker Lord is always found where the fighting is thickest, looking for the strongest enemy on the field.",
+   [
+    "Mantic Games website, \"Dwarf Brock Riders Regiment\"",
+    "Mantic Games website, \"Metal Dwarf Brock Rider Command\"",
+    "Mantic Games website, \"Dwarf Berserker Lord\""
+   ]
+  ],
+  "steel-juggernaut": [
+   "In the 4th edition army a Juggernaut can trade its hand cannon for a drill and become a Battle Driller. The best pilots fight together as Veteran Juggernauts, and an army has room for only one such unit.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)"
+   ]
+  ],
+  "battle-drillers": [
+   "The Miners' guild has always used clever machines in its tunnels. In the 4th edition army the Battle Driller is no longer a unit of its own but a version of the Steel Juggernaut that drills instead of shooting.",
+   [
+    "Mantic Games website, \"Dwarf Battle Driller\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)"
+   ]
+  ],
+  "warsmiths": [
+   "A Warsmith can speak directly with the spirit in an iron construct. Most dwarfs cling to tradition, but Warsmiths do not, and that is why no other arsenal is so inventive or so varied. In the 4th edition army one Warsmith makes all Ironcraft units nearby shoot better and repairs them as he goes.",
+   [
+    "Mantic Games website, \"Dwarf Warsmith\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)"
+   ]
+  ],
+  "flame-priests": [
+   "In the 4th edition army a Flame Priest throws Fireballs and can learn Bane Chant to set the weapons of his friends alight.",
+   [
+    "Mantic Games website, \"Vanguard: Dwarfs in Kings of War (Crossover)\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)"
+   ]
+  ],
+  "order-of-stone": [
+   "On the battlefield a Stone Priest calls the power of the mountains to his side. In the 4th edition army he drives Elementals forward with Surge, and his Quake makes them hit harder when they arrive.",
+   [
+    "Mantic Games website, \"Dwarf Stone Priest\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Faber Ironheart",
+   "kind": "person",
+   "units": [
+    "faber-ironheart"
+   ],
+   "text": "Faber Ironheart is a dwarf Warlord who goes to war in a Steel Juggernaut, the kind of armour that Knorri Ironheart invented. He can lead a dwarf army in the 4th edition of Kings of War. He strides ahead of the infantry, fires a hand cannon and hits like a much larger creature, and an army under his command may bring one more war engine than usual.\n\nMantic's free pages say little about the man himself. His name suggests that he belongs to Knorri's family, but no source we have says so.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)",
+    "Mantic Games website, \"Vanguard Trembles Under the March of the Dwarfs\""
+   ],
+   "aliases": [
+    "Faber Ironheart"
+   ]
+  },
+  {
+   "title": "Dwarf Lord",
+   "kind": "unit",
+   "units": [
+    "lord",
+    "lord-on-large-beast"
+   ],
+   "text": "The lords of the dwarfs come from ancient families, and their people follow them with complete devotion. They have a lifetime of war behind them, carry weapons and armour covered in runes, and never march without their Ironguard.\n\nIn the 4th edition army a Lord is the steady choice of General. He fights on foot, carried on a shield by his bearers, or on the back of a large beast, and under him the Ironguard are Core.",
+   "src": [
+    "Mantic Games website, \"Dwarf King with Axe\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)"
+   ],
+   "aliases": [
+    "Dwarf Lord",
+    "Dwarf Lords"
+   ]
+  },
+  {
+   "title": "Dwarf Captain",
+   "kind": "unit",
+   "units": [
+    "captain"
+   ],
+   "text": "Captains lead the smaller parts of a dwarf army. In the 4th edition a Captain can stay with the infantry or take up one of two special roles. A Ranger Captain scouts ahead with a crossbow and brings a Regiment of Rangers into the Core. A Stoneclaw Captain flies into battle on a giant raven.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)"
+   ],
+   "aliases": [
+    "Dwarf Captain",
+    "Ranger Captain",
+    "Stoneclaw Captain"
+   ]
+  },
+  {
+   "title": "Dwarf Army Standard Bearer",
+   "kind": "unit",
+   "units": [
+    "army-standard-bearer"
+   ],
+   "text": "No duty is more solemn to a dwarf than to carry one of the great banners to war, and the noble houses trust it only to their most loyal retainers. Many banners are older than any living dwarf and carry the deeds of a house in stitching and runes. One well-known bearer is Kernow, Warden of the Southern Watch, who guards the Banner of Vigilance with his life.",
+   "src": [
+    "Mantic Games website, \"Dwarf Army Standard Bearer\"",
+    "Mantic Games website, \"Kernow Dwarf Standard Bearer\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)"
+   ],
+   "aliases": [
+    "Dwarf Army Standard Bearer"
+   ]
+  },
+  {
+   "title": "Stoneclaw Riders",
+   "kind": "unit",
+   "units": [
+    "stoneclaw-riders"
+   ],
+   "text": "Giant mountain ravens live around Abkhazla and in the Halpi Mountains. Dwarfs raise them from the egg, or send rangers to catch and tame the best of the wild ones, and ride them to war. Some riders drop grenades on the enemy before they strike.\n\nMany Free Dwarf refugees who would not join the Imperial Dwarfs went north with their birds to Chill, where the Northern Alliance calls them Frostclaw Riders. Stoneclaw Riders fight for the dwarfs themselves. Mantic sells one kit for both.",
+   "src": [
+    "Mantic Games website, \"Frostclaw / Stoneclaw Riders Troop\"",
+    "Mantic Games website, \"Dwarf Fliers Pack\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)"
+   ],
+   "aliases": [
+    "Stoneclaw Riders",
+    "Stoneclaw Rider"
+   ]
+  },
+  {
+   "title": "Mastiff Packs",
+   "kind": "unit",
+   "units": [
+    "mastiff-packs"
+   ],
+   "text": "Dwarfs breed war dogs with sharp teeth and a taste for ankles. The packmasters who look after them are teased by younger dwarfs for doing work beneath a warrior, until the day they let the pack loose. In battle the dogs run ahead of the slow infantry, and many dwarf regiments keep a mastiff of their own to throw at the enemy.",
+   "src": [
+    "Mantic Games website, \"Vanguard Trembles Under the March of the Dwarfs\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)"
+   ],
+   "aliases": [
+    "Mastiff Packs",
+    "Mastiff Pack",
+    "Mastiff Packmaster"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)"
+ ],
+ "links": {
+  "Mantic Games website, \"Vanguard Trembles Under the March of the Dwarfs\"": "https://www.manticgames.com/news/vanguard-trembles-under-the-march-of-the-dwarfs/",
+  "Mantic Games website, \"Vanguard: Dwarfs in Kings of War (Crossover)\"": "https://www.manticgames.com/news/vanguard-dwarfs-kings-of-war-crossover/",
+  "Mantic Games website, \"Dwarf Mega Army\"": "https://www.manticgames.com/kings-of-war/dwarfs/mega-army/",
+  "Mantic Games website, \"Dwarf Flame Priest\"": "https://www.manticgames.com/kings-of-war/dwarfs/flame-priest/",
+  "Mantic Games website, \"Dwarf Stone Priest\"": "https://www.manticgames.com/kings-of-war/dwarfs/dwarf-stone-priest/",
+  "Mantic Games website, \"Dwarf Warsmith\"": "https://www.manticgames.com/kings-of-war/dwarfs/warsmith/",
+  "Mantic Games website, \"Dwarf King with Axe\"": "https://www.manticgames.com/kings-of-war/dwarfs/dwarf-king-with-axe/",
+  "Mantic Games website, \"Dwarf Army Standard Bearer\"": "https://www.manticgames.com/kings-of-war/dwarfs/dwarf-army-standard-bearer/",
+  "Mantic Games website, \"Kernow Dwarf Standard Bearer\"": "https://www.manticgames.com/mantic-points/kings-of-war-mantic-points/15-points-kings-of-war-mantic-points/15-mantic-points-kernow-dwarf-standard-bearer/",
+  "Mantic Games website, \"Dwarf Ironwatch Regiment\"": "https://www.manticgames.com/kings-of-war/dwarfs/ironwatch-regiment/",
+  "Mantic Games website, \"Dwarf Brock Riders Regiment\"": "https://www.manticgames.com/kings-of-war/dwarfs/brock-riders-regiment/",
+  "Mantic Games website, \"Metal Dwarf Brock Rider Command\"": "https://www.manticgames.com/kings-of-war/dwarfs/metal-dwarf-brock-rider-command/",
+  "Mantic Games website, \"Dwarf Berserker Lord\"": "https://www.manticgames.com/kings-of-war/dwarfs/dwarf-berserker-lord/",
+  "Mantic Games website, \"Dwarf Battle Driller\"": "https://www.manticgames.com/kings-of-war/dwarfs/dwarf-battle-driller/",
+  "Mantic Games website, \"Frostclaw / Stoneclaw Riders Troop\"": "https://www.manticgames.com/kings-of-war/northern-alliance/frostclaw-riders-regiment/",
+  "Mantic Games website, \"Dwarf Fliers Pack\"": "https://www.manticgames.com/armada/dwarfs/fliers/",
+  "Pannithor Wiki on Fandom, \"Banick Kholearm\" (CC BY-SA)": "https://pannithor-kow.fandom.com/wiki/Banick_Kholearm",
+  "Mantic Companion, Kings of War 4th edition list builder (Dwarfs)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/",
+  "Kings of War 4th edition unit picture (Mantic Games)": "https://www.manticgames.com/kings-of-war/"
+ },
+ "captions": {
+  "banick-kholearm": "Dwarf priest J'zik Gearlund, as Mantic has no photo of Banick",
+  "faber-ironheart": "Steel Juggernaut, the armour Faber wears",
+  "lord-on-large-beast": "A Brock Rider officer, standing in for the Lord on Large Beast",
+  "captain": "Dwarf King with axe, standing in for the Captain",
+  "ironwatch-sappers": "Ironwatch rifleman, standing in for the Sappers",
+  "veteran-juggernauts": "Steel Juggernaut, standing in for the Veterans",
+  "stoneclaw-riders": "Stoneclaw Rider, painted for the Northern Alliance",
+  "mastiff-packs": "Mastiff Packmaster",
+  "ironwatch-crossbows": "Ironwatch",
+  "rangers": "Dwarf Rangers",
+  "sharpshooters": "Dwarf Sharpshooters",
+  "lord": "Dwarf Lord"
+ }
+}

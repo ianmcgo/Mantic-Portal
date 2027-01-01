@@ -1,5 +1,6 @@
 from kow_adv import ARTS, SPELLS, SR_ADV, chapters
 from kow_siege import FORTS, siege
+from kow4_data import missing
 
 
 def s(t, p, l, *h):
@@ -50,7 +51,7 @@ BASES = [
 HEIGHTS = [["Infantry", 2], ["Large Infantry", 3], ["Cavalry", 3], ["Large Cavalry", 4], ["Chariot", 4], ["Monster", 5], ["War Engine", 2]]
 
 START = [
-    s("About these rules", "", 1, pic("cover-battle", "Two painted armies fighting on a beach"), p("These are the <b>Kings of War 4th edition</b> rules, rewritten in short form with every number and table kept. Page numbers point to the A5 mini rulebook.", "Mantic's <b>FAQ and Errata v1.2</b> (December 2026) is already worked in. Where it changes or explains a rule there is an FAQ note, and the last chapter holds the rest.", "The mini rulebook leaves out the advanced rules. All special rules, spells, artefacts, Command Orders, Unit Strength and the scenario basics were added from the rules summary of the Esoteric Order of Gamers (March 2026). Sections without a page number come from there.", "Still missing: the army lists with their units and Command Orders, and the scenarios themselves.")),
+    s("About these rules", "", 1, pic("cover-battle", "Two painted armies fighting on a beach"), p("These are the <b>Kings of War 4th edition</b> rules, rewritten in short form with every number and table kept. Page numbers point to the A5 mini rulebook.", "Mantic's <b>FAQ and Errata v1.2</b> (December 2026) is already worked in. Where it changes or explains a rule there is an FAQ note, and the last chapter holds the rest.", "The mini rulebook leaves out the advanced rules. All special rules, spells, artefacts, Command Orders, Unit Strength and the scenario basics were added from the rules summary of the Esoteric Order of Gamers (March 2026). Sections without a page number come from there.", "The army lists are being added one army at a time in the builder. Still missing: the other armies, and the scenarios themselves.")),
     s("What you need", 4, 1, ul("An opponent, and an army each (or the two halves of a starter box).", "About 15 six-sided dice in each of two colours. Spare dice can also show damage behind a unit.", "A ruler or tape measure in inches.", "A flat playing area: 3'x3' or 4'x4' is enough for a first game, <b>6'x4'</b> is standard."), pic("table", "A gaming table with units, dice and movement tools")),
     s("Dice", 5, 1, ul("<b>D6</b>: one six-sided die.", "<b>D3</b>: a D6 halved, rounding up.", "<b>D2</b>: a D6 divided by 3, rounding up.", "<b>D6+1</b>: roll a D6 and add 1.", "<b>2D6</b>: roll two dice and add them up.")),
     s("Modifiers", 5, 2, p("A modifier is added to or taken from each die. With -1, a roll of 5 counts as a 4. Modifiers add together unless a rule says otherwise, so two -1 modifiers make -2.")),
@@ -182,7 +183,7 @@ SR = [
     ("Wild Charge (n)", 38, "+n\" to its charge range, after doubling its Speed. If n is a die roll, roll after giving the order. If the target is then out of range, give the unit another order, but not a charge at someone else."),
 ]
 SR = sorted(SR + [(n, "", x) for n, x in SR_ADV], key=lambda x: x[0].lower())
-MISSING = ["Mindthirst"]
+MISSING = missing()
 
 
 def special():
@@ -190,7 +191,7 @@ def special():
         s("How special rules work", 36, 1, ul("A rule may be limited to a phase or to certain targets, such as Elite (Ranged) or Vicious (Combat - Monsters only).", "Having the same rule twice does nothing extra. With two different (n) values, choose which one to use.", "A bonus written (+n) adds to the value the unit has, or gives the rule at that value if it does not have it."), faq("A rule for \"friendly units\" does not include the unit itself, unless it says so as Aura does.", "Rules such as Brutal (2) and Brutal (+1) add up to Brutal (3).")),
         s("Traits", 36, 2, p("Traits are keywords. They do nothing on their own, but other rules, spells and orders may only work on units with a certain Trait."))]
     out += [s(n, pg, 2, p(t)) for n, pg, t in SR]
-    out.append(s("Rules still missing", "", 1, p("The mini rulebook and the FAQ name <b>" + "</b>, <b>".join(MISSING) + "</b>, but neither they nor the rules summary explain it.")))
+    out.append(s("Rules still missing", "", 1, p("The mini rulebook and the army lists name <b>" + "</b>, <b>".join(MISSING) + "</b>, but none of the sources the app has explains them.")))
     return out
 
 
@@ -201,9 +202,12 @@ MAGIC = [
 
 ARMY = [
     s("Choosing an army", 40, 1, p("Agree a points limit, such as 2,000. Pick a faction and choose units from its army list without going over. Units come in five categories: Core, Auxiliary, Specialist, Support and Commander (Champions and Warlords).")),
-    s("Battalions", 40, 1, p("An army is made of one or more Battalions. Each one is built like this:"), tbl(["Category", "How many"], [["Core", "2 or more"], ["Auxiliary", "Any number, 1 per Core unit"], ["Specialist", "0 to 4, 1 per Core unit"], ["Support", "0 to 4, 1 per 2 Core or Specialist units"], ["Commander", "1 to 4, 1 per 2 Core or Specialist units. Only one may be a Warlord."]]), p("The two Core units you must have already unlock the first Commander. You may only start another Battalion if every earlier one has 4 or more Core units.")),
-    s("Limits and themes", "", 2, ul("A number in square brackets is how often a unit or upgrade may be taken in each Battalion. <b>[U]</b> means unique: once in the whole army.", "Upgrades add their points to the unit, and may only be for some sizes.", "Some units, mostly Commanders, change the category of another unit, so you can build a themed army.")),
-    s("Arrogance changes this", "", 2, p("Mantic's Arrogance book (December 2026) replaces Battalions with limits based on the size of the game. Its rules are not in the app yet, so the army builder checks the Battalions above.")),
+    s("Army structure", "", 1, p("Since the <b>Arrogance</b> book (December 2026) the whole army follows one table. There are no Battalions any more."), tbl(["Category", "How many"], [["Core", "2 or more"], ["Auxiliary", "1 per Core unit"], ["Specialist", "1 per Core unit"], ["Support", "1 per 2 Core or Specialist units"], ["Commander", "1 or more, 1 per 2 Core or Specialist units"], ["Warlord", "1 per full 1,000 points. It also counts as a Commander."]])),
+    s("Limits in square brackets", "", 1, tbl(["Limit", "Meaning"], [["[R]", "One per 1,000 points, or part of it. A 2,000 point army may have two."], ["[U]", "Once in the whole army. Unique units cannot carry an artefact."], ["[0]", "Not allowed, unless your General or another rule changes the limit."]]), p("How [0] works is read from the army lists, where some Generals turn it into [U] or [R].")),
+    s("Your General", "", 1, p("If the army has Warlords, one of them is the <b>General</b>. The General rolls one more command die, gives Command Orders up to 15\" away, and brings the <b>General's Influence</b> written in its entry, such as an Aura or other limits for some units. Other Warlords do not get this.")),
+    s("Formations", "", 1, p("A formation is a small group of units that comes with one Commander for a set price. It is unique and counts as the number of choices its entry says. Its units keep their own stats and act on their own in the game.")),
+    s("Themes", "", 2, p("Some units, mostly Commanders, change the category of another unit, so you can build a themed army. The builder does this for you.")),
+    s("Battalions, the older rule", 40, 2, p("The 4th edition rulebook built armies from Battalions: 2 or more Core, 1 Auxiliary per Core, up to 4 Specialist (1 per Core), up to 4 Support and 1 to 4 Commanders (each 1 per 2 Core or Specialist), with one Warlord. A next Battalion needed 4 Core units in every earlier one. Arrogance replaced this.")),
 ]
 
 GAME = [

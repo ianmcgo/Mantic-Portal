@@ -1,0 +1,300 @@
+{
+ "faction": "elves",
+ "section": [
+  "After the Battle of Callenspire the Xirkaali pushed past Ej and into Elvenholme. The elves are falling back slowly. Old quarrels keep the kindreds from fighting as one people, but the invaders are behind their own plan too, and the war has turned into a long grind. To break it open, the Xirkaali have sent a fleet against Walldeep, the city of the Sea Kindred. The Twilight Kin feed the fighting from the shadows, because it suits their own plans.\n\nThe 4th edition army brings every kindred to the same table. Archers, Tallspears, Palace Guard and Stormwind Cavalry form the Core. Almost every unit is Elite, so it wastes few blows or arrows, but its soldiers are expensive and there are never many of them.\n\nThe General shows which elves have answered the call. Madriga makes the Therennian Sea Guard Core and Nimue Waydancer does the same for Gladestalkers. The Avatar of the Green Lady brings Forest Shamblers, and a Dragon Kindred Lord brings Drakon Riders in greater numbers. Under an Archwraith the Palace Guard can fight as Boskwraiths.\n\nThis list comes from the Arrogance book, and Mantic calls it a temporary one. A new Elf list and new models are planned for the summer of 2027.",
+  [
+   "Mantic Games website, \"Kings of War: Arrogance – Pre-Orders Now Live!\"",
+   "Mantic Games website, \"A First Look at Kings of War: Arrogance\"",
+   "Mantic Games website, \"Kings of War News: Arrogance & Beyond\"",
+   "Mantic Games website, \"2026: A Mammoth Year for Pannithor!\"",
+   "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Elves\"",
+   "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+  ]
+ ],
+ "units": {
+  "madriga": "madriga",
+  "avatar-of-the-green-lady": "avatar-of-the-green-lady",
+  "dragon-kindred-lord": "elven-dragon-riders",
+  "forest-warden": "forest-wardens",
+  "drakon-lord": "drakon-riders",
+  "drakon-riders": "drakon-riders",
+  "kindred-archers": "kindred-archers",
+  "kindred-tallspears": "tallspears",
+  "palace-guard": "elven-palace-guard",
+  "stormwind-cavalry": "stormwind-and-silverbreeze-cavalry",
+  "silverbreeze-cavalry": "stormwind-and-silverbreeze-cavalry",
+  "kindred-gladestalkers": "gladestalkers",
+  "therennian-sea-guard": "therennian-sea-guard",
+  "forest-shamblers": "tree-herders-and-forest-shamblers",
+  "tree-herder": "tree-herders-and-forest-shamblers",
+  "archwraith": "boskwraiths-and-archwraiths",
+  "air-elementals": "fire-air-and-water-elementals"
+ },
+ "add": {
+  "madriga": [
+   "In the 4th edition army Madriga is a unique Warlord. She scouts ahead of the line with her hunting bow, and when she is the General the Therennian Sea Guard march as Core.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "avatar-of-the-green-lady": [
+   "Elves, druids and the creatures of the wild can all find her at their side. In the elven army of the 4th edition the Avatar is a unique Warlord who flies, heals and steadies everyone around her. Regiments of Forest Shamblers are Core when she leads.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "elven-dragon-riders": [
+   "A Dragon Kindred Lord is the largest and most dangerous fighter in the 4th edition army. The dragon flies, needs no help to break a regiment, and can be given a breath of fire. As the General the Lord may bring Drakon Riders as Specialists.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "forest-wardens": [
+   "A Forest Warden also fights in the 4th edition army of the Elves. It knows the magic of the woods, steadies the elementals near it and brings a Regiment of Forest Shamblers into the Core.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "drakon-riders": [
+   "Lords of the kindreds often ride a cold drake themselves. They circle a battlefield in packs before they strike, and the other side has learned to watch the sky. Drakons are easier to tame than dragons but every bit as fierce. In the 4th edition army a Drakon Lord makes one Regiment of Drakon Riders Core.",
+   [
+    "Mantic Games website, \"Elf Lord on Drakon\"",
+    "Mantic Games website, \"Drakon Riders\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "kindred-archers": [
+   "An elven bow outranges those of most other peoples. Elven armour is light enough to draw a bow in, and the archers' shields fold up so that they do not get in the way.",
+   [
+    "Mantic Games website, \"Elf Bowmen Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "tallspears": [
+   "In the 4th edition army the Tallspears fight as a Phalanx, which takes the force out of charging cavalry and fliers.",
+   [
+    "Mantic Games website, \"Elf Spearmen Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "elven-palace-guard": [
+   "In the 4th edition army a Lord can give the Palace Guard Dragonshard Shields. Under an Archwraith the same warriors become Boskwraiths, wild fighters of the Sylvan Kin who slip through woods and charge further than anyone expects.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "stormwind-and-silverbreeze-cavalry": [
+   "Stormwind Cavalry ride in shining armour with long lances and shields. In the 4th edition they are Core as a Regiment, which is rare for heavy cavalry. Silverbreeze Cavalry can slip out of a fight and keep shooting.",
+   [
+    "Mantic Games website, \"Elf Stormwind Cavalry Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "gladestalkers": [
+   "In the 4th edition army Gladestalkers move ahead of everyone else, cross woods with ease and shoot as well as they fight. Nimue Waydancer brings them as Core.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "therennian-sea-guard": [
+   "On land the Sea Guard do two jobs at once. In the 4th edition army they stand in a Phalanx of spears and shoot short bows over it. Madriga brings them as Core.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "tree-herders-and-forest-shamblers": [
+   "Both fight for the Elves in the 4th edition. Shamblers are fearless and move ahead of the army, and magic can push them on. A Tree Herder heals the friends near it and steadies all Sylvan units.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "boskwraiths-and-archwraiths": [
+   "In the 4th edition army an Archwraith is a Warlord who knows no fear. When one is the General, units of Palace Guard may fight as Boskwraiths.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "fire-air-and-water-elementals": [
+   "Elven mages call air elementals to war too. In the 4th edition army of the Elves they are its fastest troops, flying over everything in their way, and they can be given Lightning Bolt or Wind Blast.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ]
+  ],
+  "therennia-adar": [
+   "In the story of the Arrogance book the Xirkaali send a fleet against Walldeep, hoping to end a war that has become a long grind inside Elvenholme.",
+   [
+    "Mantic Games website, \"Kings of War News: Arrogance & Beyond\"",
+    "Mantic Games website, \"Kings of War: Arrogance – Pre-Orders Now Live!\""
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Nimue Waydancer",
+   "kind": "person",
+   "units": [
+    "nimue-waydancer"
+   ],
+   "text": "Nimue is an elven mage from Ileuthar. Her teachers saw great power in her, but she could never keep her mind on one thing. She tried painting, music, singing to trees, riding and the work of a scribe, and gave each of them up.\n\nShe was wandering the Glade of Ways when the Nexus burst open in the Halpi Mountains. The magic pulled her apart and put her together again. Since then she sees the hidden paths of the world and steps along them as if she were dancing. The Mage-Queen named her Waydancer and sent her out on a task of her own. Her power rises and falls with the Nexus.\n\nIn the 4th edition army she is a unique Warlord and one of its strongest spellcasters, and Gladestalkers are Core when she leads.",
+   "src": [
+    "Pannithor Wiki on Fandom, \"Nimue Waydancer\" (CC BY-SA)",
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ],
+   "aliases": [
+    "Nimue Waydancer",
+    "Nimue"
+   ]
+  },
+  {
+   "title": "Elven Lords and Princes",
+   "kind": "unit",
+   "units": [
+    "lord",
+    "prince"
+   ],
+   "text": "The elven realms have their own lords. Many honour the Mage-Queen only with polite words, and the kindreds struggle to fight as one people even with the Xirkaali at their door.\n\nIn the 4th edition army a Lord is a Warlord who hardly ever misses, on foot or on horseback, and as the General may give the Palace Guard Dragonshard Shields. A Prince is a champion of the same kind, a little less deadly. Both are duellists who look for the enemy's own heroes.",
+   "src": [
+    "Kings of War: The World of Pannithor (Mantic Games), pp. 69-89",
+    "Mantic Games website, \"Kings of War: Arrogance – Pre-Orders Now Live!\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ],
+   "aliases": [
+    "Elven Lord",
+    "Elven Lords",
+    "Elven Prince",
+    "Elven Princes"
+   ]
+  },
+  {
+   "title": "Elven Mages",
+   "kind": "unit",
+   "units": [
+    "mage"
+   ],
+   "text": "No people of Pannithor is more gifted in magic than the elves. Their mages bend the weather at sea and sing ships out of living trees. They also taught the young Mhorgoth, without knowing what he would become.\n\nIn the 4th edition army a Mage chooses from a long list of spells and casts them with rare precision. One Mage in the army may be an Archmage, whose presence also steadies the soldiers.",
+   "src": [
+    "Mantic Games website, \"Kings of War Summer Campaign: Introduction to Elves\"",
+    "Kings of War: The World of Pannithor (Mantic Games), pp. 69-89",
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ],
+   "aliases": [
+    "Elven Mage",
+    "Elven Mages",
+    "Elven Archmage"
+   ]
+  },
+  {
+   "title": "Elven Army Standard Bearer",
+   "kind": "unit",
+   "units": [
+    "army-standard-bearer"
+   ],
+   "text": "The army's great standard is carried by a veteran on foot or on horseback. It is not there to fight. In the 4th edition army units within a wide distance of it take heart and stand when they would otherwise have run.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ],
+   "aliases": [
+    "Elven Army Standard Bearer"
+   ]
+  },
+  {
+   "title": "Elven Master Hunter",
+   "kind": "unit",
+   "units": [
+    "master-hunter"
+   ],
+   "text": "A Master Hunter goes ahead of the elven army alone. In the 4th edition he or she is hard to hit, crosses woods with ease, slips out of fights and shoots a hunting bow on the way. A Master Hunter also brings a Regiment of Hunters of the Wild into the Core.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ],
+   "aliases": [
+    "Master Hunter",
+    "Master Hunters"
+   ]
+  },
+  {
+   "title": "Hunters of the Wild",
+   "kind": "unit",
+   "units": [
+    "hunters-of-the-wild"
+   ],
+   "text": "When the forest goes to war it does not send only trees. Dryads, sprites and smaller creatures of the woods hunt together beside the forest shamblers and follow anyone who enters without leave. They are weaker when they are far from their trees, but still stronger than most enemies. In the 4th edition army of the Elves they are Sylvan warriors who scout ahead and pass through woods as if they were open ground.",
+   "src": [
+    "Pannithor Wiki on Fandom, \"Hunters of the Wild\" (CC BY-SA)",
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ],
+   "aliases": [
+    "Hunters of the Wild"
+   ]
+  },
+  {
+   "title": "Woodland Critters",
+   "kind": "unit",
+   "units": [
+    "critters"
+   ],
+   "text": "Elves who live at one with the forest do not fight alone, and its smallest animals come with them. In the 4th edition army of the Elves the Critters are a swarm that is hard to hurt. They fly, slip through woods and are so low to the ground that others can see and shoot over them.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ],
+   "aliases": [
+    "Woodland Critters"
+   ]
+  },
+  {
+   "title": "Elven War Engines",
+   "kind": "unit",
+   "units": [
+    "bolt-thrower",
+    "dragon-breath"
+   ],
+   "text": "Elves use no gunpowder on land. Their best known war engine is the Dragon's Talon, a slim bolt thrower worked by a crew of two. It sends bolts right across a battlefield and into heavy armour.\n\nThe 4th edition army also has the Dragon Breath, a war engine with a very short reach. Its name and its rules suggest a weapon that throws fire, but the free pages of Mantic do not describe it and there is no model of it.",
+   "src": [
+    "Mantic Games website, \"Elf Dragon's Talon Bolt Thrower\"",
+    "Kings of War: The World of Pannithor (Mantic Games), pp. 69-89",
+    "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+   ],
+   "aliases": [
+    "Elven War Engines",
+    "Elven Bolt Thrower",
+    "Dragon's Talon"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Elves)"
+ ],
+ "links": {
+  "Mantic Games website, \"Kings of War: Arrogance – Pre-Orders Now Live!\"": "https://www.manticgames.com/news/kings-of-war-arrogance-pre-orders-now-live/",
+  "Mantic Games website, \"A First Look at Kings of War: Arrogance\"": "https://www.manticgames.com/news/a-first-look-at-kings-of-war-arrogance/",
+  "Mantic Games website, \"Kings of War News: Arrogance & Beyond\"": "https://www.manticgames.com/news/kings-of-war-news-arrogance-beyond/",
+  "Mantic Games website, \"2026: A Mammoth Year for Pannithor!\"": "https://www.manticgames.com/news/2026-a-mammoth-year-for-pannithor/",
+  "Mantic Games website, \"Elf Dragon's Talon Bolt Thrower\"": "https://www.manticgames.com/kings-of-war/elves/elf-dragons-talon-bolt-thrower/",
+  "Mantic Games website, \"Elf Lord on Drakon\"": "https://www.manticgames.com/kings-of-war/elves/elf-lord-on-drakon/",
+  "Mantic Games website, \"Elf Bowmen Regiment\"": "https://www.manticgames.com/kings-of-war/elves/elf-bowmen-regiment/",
+  "Mantic Games website, \"Elf Spearmen Regiment\"": "https://www.manticgames.com/kings-of-war/elves/elf-spearmen-regiment/",
+  "Mantic Games website, \"Elf Stormwind Cavalry Regiment\"": "https://www.manticgames.com/kings-of-war/elves/elf-stormwind-cavalry-regiment/",
+  "Mantic Games website, \"Drakon Riders\"": "https://www.manticgames.com/kings-of-war/elves/drakon-riders/",
+  "Pannithor Wiki on Fandom, \"Nimue Waydancer\" (CC BY-SA)": "https://pannithor-kow.fandom.com/wiki/Nimue_Waydancer",
+  "Pannithor Wiki on Fandom, \"Hunters of the Wild\" (CC BY-SA)": "https://pannithor-kow.fandom.com/wiki/Hunters_of_the_Wild",
+  "Mantic Companion, Kings of War 4th edition list builder (Elves)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/"
+ },
+ "captions": {
+  "archwraith": "A Sylvan warrior, standing in for the Archwraith",
+  "nimue-waydancer": "A Sylvan mage, standing in for Nimue",
+  "forest-warden": "Deeproot, a Forest Warden",
+  "hunters-of-the-wild": "The Sylvan hunter Alynna Rootcaller, standing in for the Hunters",
+  "critters": "An owl from Mantic's Critters set",
+  "therennian-sea-guard": "Therennian Sea Guard, art from the background book",
+  "dragon-breath": "The dragon of a Dragon Kindred Lord, standing in for the war engine",
+  "lord": "Elven Lord",
+  "prince": "Elven Prince",
+  "mage": "Elven Mage",
+  "army-standard-bearer": "Elven Army Standard Bearer",
+  "master-hunter": "Elven Master Hunter",
+  "bolt-thrower": "Elven Bolt Thrower",
+  "dragon-kindred-lord": "Dragon Kindred Lord",
+  "drakon-lord": "Elven Lord on Drakon",
+  "palace-guard": "Palace Guard"
+ }
+}
