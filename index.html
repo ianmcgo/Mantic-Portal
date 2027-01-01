@@ -2550,7 +2550,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.205 · 01 Jan 2027 09:10 UTC</span><br>
+    <span class="ver-foot">v1.206 · 01 Jan 2027 09:12 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2661,7 +2661,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.205 · 01 Jan 2027 09:10 UTC";
+const APP_VERSION = "v1.206 · 01 Jan 2027 09:12 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -37181,7 +37181,7 @@ function bpAiRef(L) { const g = BP.g, E = bpPitch(0).concat(bpPitch(1)).filter(u
 
 const bpF = n => (+n).toFixed(2);
 const bpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-bp="${k}"${d || ""}>${t}</button>`;
-const BP_UPDATES = [["v1.199", "DreadBall Play AI: all 30 teams or your own from the builder, the full 14 Rushes with Sudden Death, Fouls, Fan Checks, cards, Run Interference, Easy, Normal and Hard, and a win-rate simulator."]];
+const BP_UPDATES = [["v1.199", "DreadBall Play AI: all 30 teams or your own from the builder, the full 14 Rushes with Sudden Death, Fouls, Fan Checks, cards, Run Interference, Easy, Normal and Hard, and a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]];
 const bpSel = () => BP.sel ? bpU(BP.sel) : null;
 const bpMy = () => !!(BP.g && BP.ask && BP.ask.k === "turn" && BP.ask.side === bpMe() && !BP.auto);
 const bpMayAct = u => !!(bpMy() && u && u.side === bpMe() && bpKinds(u).length);
@@ -40774,7 +40774,7 @@ const sspF = n => (+n).toFixed(2);
 const sspPc = p => p <= 0 ? "0%" : Math.max(1, Math.min(99, Math.round(p * 100))) + "%";
 const sspBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-ssp="${k}"${d || ""}>${t}</button>`;
 const sspImg = n => `images/starsaga/play/${n}.webp`;
-const SSP_UPDATES = [["v1.197", "Star Saga Play AI: Mission A, Mission B, Mission 1 and a Showdown against a boss, as the Mercenaries or as the Nexus, on Easy, Normal and Hard, with a win-rate simulator."]];
+const SSP_UPDATES = [["v1.197", "Star Saga Play AI: Mission A, Mission B, Mission 1 and a Showdown against a boss, as the Mercenaries or as the Nexus, on Easy, Normal and Hard, with a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]];
 const SSP_FN = ["up", "right", "down", "left"];
 const sspSel = () => SSP.sel ? sspU(SSP.sel) : null;
 const sspMy = () => !!(SSP.g && SSP.ask && SSP.ask.k === "turn" && !sspAI(SSP.ask.side));
@@ -42220,7 +42220,7 @@ function dgpAIInt(I) {
   return b ? b.i : -1;
 }
 
-const DGP_UPDATES = [["v1.198", "Dungeon Saga Play AI: The Path of the Righteous as the Heroes or as the Overlord, with Easy, Normal and Hard and a win-rate simulator."]];
+const DGP_UPDATES = [["v1.198", "Dungeon Saga Play AI: The Path of the Righteous as the Heroes or as the Overlord, with Easy, Normal and Hard and a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]];
 const dgpF = n => (+n).toFixed(2);
 const dgpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-dgp="${k}"${d || ""}>${t}</button>`;
 const dgpPct = p => p > 0 && p < 0.01 ? "<1%" : Math.round(p * 100) + "%";
@@ -42800,7 +42800,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.205", shown = false, last = 0;
+  var cur = "1.206", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
