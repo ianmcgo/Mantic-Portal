@@ -442,7 +442,7 @@ An Army holds one at a time. If its owner loses a game, the winner may take the 
 ''',
 'Errata 1.2 that fits version 2': '''
 # Which entries are used
-FAQ and Errata 1.2 (March 2023) was written for the third edition. The entries below cover rules that are the same in version 2, so they are used here and in Play AI. The rest needs third edition rules.
+FAQ and Errata 1.2 (March 2023) was written for the third edition. The entries below cover rules that are the same in version 2, so they are used here and in Play. The rest needs third edition rules.
 - **Breaking away:** a Pinned enemy cannot attack a model that leaves its cube.
 - **Stand Up:** a Pinned enemy in the cube cannot attack the model that stands up.
 - **Pinned:** a Pinned model is not moved by choice or by a Leader special, only by forced movement.

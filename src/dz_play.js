@@ -2195,7 +2195,7 @@ function zpSetupHtml() {
   const pl = by(S.p), ol = by(S.o), a = zpPts(pl), b = zpPts(ol), scn = +S.scn || (S.scn === "r" ? "r" : 1), size = Math.max(100, Math.ceil(Math.max(a, b) / 50 - 0.001) * 50), bad = [pl, ol].filter(l => !String(l.id).startsWith("pre-") && zpIssues(l).length);
   const pics = l => l.l.map(e => (zpDef(e[0]) || {}).img), inf = l => `${esc(zpFacN(l))} · ${l.l.map(e => esc((zpDef(e[0]) || {n: ""}).n)).filter(Boolean).join(", ")}`;
   const sel = (id, t, L, v) => `<label>${t}<select id="${id}">${L.map(([k, x]) => `<option value="${k}" ${String(v) === String(k) ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label>`;
-  return `<div class="sk-setup">${pcHero(verName("dz"), pcTitle(S, "dz"), `Lead a Strike Team through the ruins. This mode uses the second edition rulebook with FAQ and Errata ${ZP_D.v.errata}, until the third edition rules are in this app.`)}
+  return `<div class="sk-setup">${pcHero(verName("dz"), "Play", `Lead a Strike Team through the ruins. This mode uses the second edition rulebook with FAQ and Errata ${ZP_D.v.errata}, until the third edition rules are in this app.`)}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${zpBtn("resume", "Resume", "", "primary")} ${zpBtn("discard", "Discard")}</div>` : ""}
     ${pcMode(S, zpRender, "", "dz")}
     ${pcVs(pcArmy(0, pcNar(P, "Your Strike Team"), `<select id="zpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI Strike Team"), `<select id="zpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
@@ -2334,7 +2334,7 @@ function zpOpen() {
     el = document.createElement("div");
     el.id = "zp"; el.className = "sk kp zp";
     el.setAttribute("role", "dialog");
-    el.setAttribute("aria-label", "Deadzone, play against the AI");
+    el.setAttribute("aria-label", "Deadzone, play");
     document.body.appendChild(el);
     el.addEventListener("click", zpClick);
     el.addEventListener("change", zpChange);
