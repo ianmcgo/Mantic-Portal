@@ -22,7 +22,8 @@ const FP_UPDATES = [
   ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole arena button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
   ["v1.156", "Model pictures at the sides, as in Epic Warpath: in both Fireteam lists, and left and right of the dice with the attacker on the left and its target on the right"],
   ["v1.159", "Command Dice now carry the six symbols from the rulebook, on the 3D dice, the buttons and the Legend"],
-  ["v1.161", "Terrain can now be your own map from the Map Generator (Halo: Flashpoint home page)"]
+  ["v1.161", "Terrain can now be your own map from the Map Generator (Halo: Flashpoint home page)"],
+  ["v1.209", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];

@@ -28,7 +28,8 @@ const KP_UPDATES = [
   ["v1.150", "New battlefield: painted grass, hills, woods, wheat fields, tiled houses, walls and hedges. Units show their soldiers from above, with spears, pikes, bows, horses and chariots. Each unit has an upright name with its damage beside it, and the turn's phases show along the bottom."],
   ["v1.153", "Measure button in the top bar: tap a unit or any spot, then a second one, to see the distance in inches. Units are measured from their closest edges, and the distance from the first unit's leader point (used for shooting) is shown too"],
   ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole table button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
-  ["v1.156", "Unit pictures at the sides, as in Epic Warpath: in the list of units to place, in both army lists, and left and right of the dice with the attacker on the left and its target on the right"]
+  ["v1.156", "Unit pictures at the sides, as in Epic Warpath: in the list of units to place, in both army lists, and left and right of the dice with the attacker on the left and its target on the right"],
+  ["v1.209", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]
 ];
 const KP_PLANNED = [];
 const KP = {rq: [], notes: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, place: null};
