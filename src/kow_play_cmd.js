@@ -52,7 +52,7 @@ function k4pCmdSpec(c) {
   if (C.o == null) return {...at, h: kpWhy(`${esc(k4pNm(c))} gives a Command Order (${k4pCmdN(c)} dice, within ${k4pCmdR(c)}"):`) + L.map(q => k4pBtn("cmdo", `📣 ${esc(q.o.n)} <small>${k4pCmdTn(c, q.o)}+</small>`, ` data-n="${esc(q.o.n)}"`)).join("") + x};
   const q = L.find(z => z.o.n === C.o);
   if (!q) return {...at, h: kpWhy("No unit can get this order.") + x};
-  return {...at, h: kpWhy(`<b>${esc(q.o.n)}</b> ${esc(q.o.t)}`) + q.L.map(u => k4pBtn("cmdt", esc(k4pNm(u)), ` data-v="${u.id}"`)).join("") + x};
+  return {...at, h: kpWhy(`<b>${esc(q.o.n)}</b><br>${esc(q.o.t)}`) + q.L.map(u => k4pBtn("cmdt", esc(k4pNm(u)), ` data-v="${u.id}"`)).join("") + x};
 }
 function k4pBreath(v, by) {
   by.filter(kpIn).forEach(w => {
