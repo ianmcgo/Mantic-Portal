@@ -1469,6 +1469,11 @@ Tests (Chromium): 60 AI against AI games per pairing, all finished with no overl
 - Chapter titles are looked up by `data-openrules`, and the builder links to "scenarios" (version 3) and "missions" (version 2). Keep those titles.
 - Maps are inline SVG from `grid()`, read from the book's mission pictures.
 - The text is rewritten in short words, numbers kept. Guesses are marked in notes: 16 points in the mercenary fee table, the Plague objective timing in Message Received, and the Enforcers' campaign result line.
+- `src/dz3_rules.py` (v1.203) runs before `dz2_rules.add()` and fills the gaps of the Version 3 chapters: Setup, Recon and Victory, Items and Equipment, 45 keywords (reader, popups and wiki glossary), additions to existing sections (`MORE`) and the chapter Changes Between Printings (`DIFF`). The build stops if a keyword is already in `deadzone_rules.json` or a section name is gone.
+- Source: Ian's Order of Gamers summary v1.4 (Feb 2023, of the 2021 rulebook), written in new words, plus FAQ and Errata v1.2, which wins. The pages transcribed before it (pp. 13-87) are from a later printing: the errata is worked in, page numbers differ and keywords such as Elusive and Toxic Smoke are new. So they win over the summary, and the summary only fills gaps.
+- Still missing for version 3: Recon table, most Leader special orders, and keywords such as Augmented, Quick Reposition, Overwatch, Stalwart and Swarm Lord. The summary has no unit rules, so it does not settle the limit of two Rat Swarms.
+- Guesses, marked in the text: the number after It Burns!, the reach of a Medic's Resilient (1), Stimulants work on Shoot or Assault.
+- Play AI was checked against version 2 and stays on it. Version 3 differs in Blaze Away (4 dice), HP instead of Size, falling (1 die less), Medic, Heavy, Toxic (n), Rampage and more, so a switch needs the third edition units too.
 - When third edition arrives: extend the Version 3 chapters in `deadzone_rules.json`, move them first in `add()`, and change `GAMES.dz` `ver` and `verNote`.
 
 ### Dungeon Saga Play AI (v1.198)
@@ -1570,7 +1575,7 @@ Tests: headless AI against AI over every mission and skill, and a click bot that
 - Deadzone Play AI is unchanged: it uses second edition units, which have no Piper, Matsudan or starter team. Firefight Play AI takes the new name from ff_units.json.
 - Wiki search ignores accents and long marks (`fold` in wiki.tpl.html), so "osanshouo" finds Ōsanshōuo.
 
-## Armada Play AI: remaining rules, Quick Reference (v1.203)
+## Armada Play AI: remaining rules, Quick Reference (v1.204)
 - About 30 ship rules, captains and upgrades now work in battle (names in `AP_OK`). Exact numbers come from Mantic articles (source letter m in ar_desc.json) or, where Mantic gives none, from player guides: Scarhandpainting's faction guide and Empire of Dust article, and TechRaptor's fleet guides (letter g, or x for both). These are not Mantic's own text: recheck when the Companion or a card is available.
 - Balefire, Fury of the Damned, Dead-eye McHardy and Stormwind Captain got a text, so the builder shows them again.
 - Ask and replay: `apTx(fn)` wraps every entry point (click, dice closed, timer through `apTm`). It keeps a snapshot of the match by object identity and tapes every die. `apAsk` throws when a question has no answer yet; the match goes back, the popup shows (`AP.lkq`), and the answer replays the same dice. Any random number used in play must come from `apRoll` or `apRnd`, and no question is asked after the dice window opened. `AP.auto` skips all of it.
