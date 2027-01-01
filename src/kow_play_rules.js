@@ -209,14 +209,14 @@ function k4pCharge(u, t) {
 }
 const k4pCharges = u => k4pFoes(u).map(t => k4pCharge(u, t)).filter(Boolean);
 
-function k4pReform(u) {
+function k4pReform(u, flat) {
   const L = k4pLinks(u);
   if (!L.length || L.some(l => l.f !== L[0].f) || L.length > 2) return null;
   const own = kpFacing(u, L[0].f), foes = L.map(l => l.v), ok = (x, y, a) => k4pClear(u, x, y, a, foes, 1);
   if (L.length === 1) {
     const t = L[0].v, lead = kpLead(u), mid = apPolyD([lead, lead, lead], kpCorners(t)) < 0.06;
     const tries = [];
-    if (L[0].f === "front" && !mid) { const f = k4pFaceOf(t, lead); if (f !== L[0].vf) tries.push([f, 1]); }
+    if (L[0].f === "front" && !mid && !flat) { const f = k4pFaceOf(t, lead); if (f !== L[0].vf) tries.push([f, 1]); }
     tries.push([L[0].vf, 0]);
     for (const [face, wrap] of tries) {
       const fc = kpFacing(t, face), top = wrap ? fc.h : fc.h + u.w / 2 - 0.35;

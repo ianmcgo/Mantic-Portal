@@ -1161,8 +1161,8 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 
 ## Kings of War, 4th edition (v1.163 on)
 - Game id "k4", function prefix k4 (kw is taken by kwChip). Separate from Historical ("kh"). Lists: ewp_k4_lists_v1 / ewp_k4_current_v1.
-- Sources: Ian's KoW 4E Mini Rulebook (A5, 48 pages) and FAQ and Errata v1.2, which wins over the book. Full rules and army lists will come from Ian later.
-- src/kow_rules.py: `kow_rules()` makes the reader (own words, all numbers kept). SR = special rules (name, page, text), also used as the builder's tap descriptions. MISSING = rules named in the book but not explained there (Blast, Elite, Big Shield and others). BASES, HEIGHTS = base sizes and unit heights. `tbl()` tables carry class kow-t, which wraps on phones.
+- Sources: Ian's KoW 4E Mini Rulebook (A5, 48 pages) and FAQ and Errata v1.2, which wins over the book, and since v1.206 the Esoteric Order of Gamers 4th edition summary (fan PDF, personal use: own words only, never post its text or art). The summary has no unit stats, so army lists are still to come from Ian.
+- src/kow_rules.py: `kow_rules()` makes the reader (own words, all numbers kept). SR = special rules (name, page, text), also used as the builder's tap descriptions. src/kow_adv.py (v1.206) holds what the summary added: 27 special rules, 23 spells, artefacts, and the magic, command and scenario chapters; kow_rules.py merges it. MISSING = rules still without a text. K4.spells feeds the dice roller and Play AI. Artefact `fx` is read by both the builder and Play AI. BASES, HEIGHTS = base sizes and unit heights. `tbl()` tables carry class kow-t, which wraps on phones.
 - src/kow_images.py <pdf> (pdfplumber): crops the book's diagrams, unit photos (cut onto black) and wiki art. Coordinates are PDF points per page. Run by hand, not by build.py.
 - src/kow_units.json = {sizes, armies, artefacts, units{armyId: []}}. Unit = {id, name, type, img, page, rules, traits, rows, opts, warlord, soon}. Row = {s size, cat core/aux/spec/sup/cmd, sp, me, sh, de, att, ne, pts}. Option = {t, n, p number or per size, fx {de, drop, add, sp, type}}. `soon: 1` shows a unit with a picture but no stats. To add an army: fill units[armyId]; no code change needed. Saved lists store option indexes, so add new options at the end.
 - src/kow_builder.js/.css: k4Profile(list, unit) = effective stats, k4Unlock/k4Battalions = Battalion check. Printing uses khPrintShell from kh_builder.js, shared with Historical.
@@ -1175,18 +1175,21 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Order of maths: Devastated halves the unit's Attacks, Rampage is added, flank or rear multiplies, then half the dice if more than 6 is needed. Whether Rampage is halved too is a guess (it is not).
 - k4dNerveRes(a, b, {dmg, ne, af}, add) is the Nerve table; Play AI should reuse it.
 - K4D_SIEGE lists the siege rolls; add a row to add one.
-- Guesses: Elite, Blast, Brutal, Ensnare and Stealthy work as in Historical, because the starter rules do not explain them. Shattering is not applied.
+- Since v1.206 every special rule and all 23 spells follow kow_adv.py (`k4dSpell`, `k4dMgSet`). If a unit meets several Shattering, Dread or Brutal sources, only the best counts.
 - Checked by simulation: 10 attack set-ups and 6 Nerve cases match the worked-out odds.
 
-### Play AI bones (v1.169)
-- `src/kow_play.js`, prefix `k4p`, state `P4` (match in `P4.g`), storage `ewp_k4_play_v1`, overlay `#k4p` with class `sk kp` so it wears the Historical look. Opened from `#btnSkirm` when the game is `k4`.
+### Play AI (full rules since v1.206)
+- Files, joined by build.py into `__K4_PLAY_JS__`: `kow_play.js` (set-up, deployment, movement, screens, clicks, saves), `kow_play_rules.js` (pure rules: special-rule parser, states, sight, cover, charge paths, strike and nerve maths), `kow_play_run.js` (turn flow, runs orders and rolls), `kow_play_ai.js` (choices). Prefix `k4p`, state `P4` (match in `P4.g`), storage `ewp_k4_play_v1` (save format v: 2, older saves are dropped), overlay `#k4p` with class `sk kp` so it wears the Historical look. Opened from `#btnSkirm` when the game is `k4`.
 - Borrows drawing and geometry from kh_play.js (`kpUnitSvg`, `kpLabels`, `kpLandImg`, `kpTerrain`, `kpCorners`, `kpFaceOf`). Those that read `KP.g` run inside `k4pBorrow`, which lends them `P4.g` and puts `KP` back. `k4pOpen` empties `#kp` and `k4pClose` empties `#k4p` because both svgs define the same ids.
-- Bases and heights come from `BASES` and `HEIGHTS` in kow_rules.py through `K4.bases` and `K4.heights`. A unit in kow_units.json can override its base with `"base": "50x100"` and its height with the rule `Height (n)`. New units need nothing else to be playable.
-- Built: table edge roll, deployment (more than 12" from the centre line, alternating), first Turn roll, orders Halt, Change Facing, Advance (2 pivots), At the Double (1 pivot), Sidestep and Back (1 pivot), terrain, friends and enemies in the way, Fly, Pathfinder, Individual, War Engine, 6 Rounds and the 4+ roll for Round 7. `k4pTry` checks a move, `k4pStand` a resting place. There is no 1" rule in 4th edition, only no contact with enemies.
-- Not built, listed on screen from `K4P_PLANNED` and `K4P_NOTE`: Charge, Reform, Withdraw, Ranged, Combat, Nerve, spells, artefacts, scenarios, Siege (a disabled choice). Rules an army has that are not in `K4P_USED` are named on the set-up screen. When a phase is added, update those three constants. Terrain heights for LOS: woods and buildings 8, hills 3, fields, rocks, walls and hedges 1. `k4dNerveRes` in kow_dice.js already has the Nerve table.
-- AI: `k4pAIUnit` tries orders in 13 directions and 3 lengths and scores them with `k4pVal` (own charge distance, facing, flanks shown, friends blocked, terrain). Skill uses `SK_DIF`.
-- Guesses: table size by points (500 or less 3x3, 1,000 or less 4x4, more 6x4; the book only names 2,000 points and starter armies), move-pivot-move-pivot is not offered for Advance, Back and Sidestep pivot at the end.
-- Test: set `P4.auto` and `P4.fast`, call `k4pNew` and `k4pEdgeRoll`, then step with `k4pPump(n)`.
+- Bases and heights come from `BASES` and `HEIGHTS` in kow_rules.py. A unit in kow_units.json can override them with `"base": "50x100"` and the rule `Height (n)`. New units need nothing else: guns, spells, artefacts and rules are read from the unit's strings (`k4pPr`, `k4pArms`).
+- Turn: `k4pTurn` > move > `k4pToShoot` > `k4pEndShoot` (Ranged Nerve) > `k4pFights`/`k4pFightGo`/`k4pFightRun` > `k4pRgNext` (post-combat orders) > `k4pEndTurn`. Engaged pairs live in `g.links` ({a, b, face}); always go through `k4pLink`/`k4pUnlink`. Timed states go through `k4pSetSt` and expire by `g.tc` (player turn counter).
+- `k4pAsk(side, why, up)` is the only place a seat changes: it hands over in pass and play, saves and renders. Use `k4pMine`, `k4pWho`, never "You" or "AI" directly. Pass and play and the turn timer come from play_pnp.js.
+- Not built, listed on screen from `K4P_PLANNED`: Command Orders, scenarios and Unit Strength scoring, Siege, Mindthirst. Rules an army has that are not in `K4P_USED` are named on the set-up screen. Update both when adding one.
+- `K4P_VER` and `K4P_UPDATES` are the what's new note; keep `K4P_VER` the same as version.json when Play AI changes.
+- Ranged pop-up: with more than 4 choices over several targets it asks for the target first (`P4.tg`), then the weapon or spell.
+- AI: charges scored by `k4pChVal` (expected damage, chance to Rout by `k4pPRout`, risk), moves by `k4pVal`/`k4pThreat`, shots and spells by `k4pShotVal`, attack splits by `k4pSplit`. Skill uses `SK_DIF`.
+- Guesses: table size by points (500 or less 3x3, 1,000 or less 4x4, more 6x4); a standard game is won by 10% more points Routed; terrain heights for sight (woods and buildings 8, hills 3, the rest 1); Fearless does not stop a Rout on a Devastated unit; Forward! runs into an enemy only after Routing a Yielding unit to its front; one-use healing artefacts are used by themselves when they help; Drain Life heals the most damaged friend in range; friends slide aside in the shortest way that fits; post-combat orders are given one unit at a time.
+- Test: set `P4.auto` and `P4.fast`, call `k4pNew` and `k4pEdgeRoll`, then step with `k4pPump(n)`. After every step check overlaps, units off the table and links to dead units. v1.206: 80 games (half with random extra rules, guns, spells, artefacts) ran clean.
 
 ### Mini rulebook lore in the Pannithor wiki (v1.170)
 - `src/pn_kow4.py` holds the text and pictures of mini rulebook pp. 42-47 and can be run again at any time (after `pn_kow.py` and `pn_kowbook.py`, before build.py). Two new pages, "Good, Neutral and Evil" and "The Six Divisions of Pannithor", and a section "4th edition mini rulebook lore" on Pannithor, Halpi's Rift and Xirkaali Invasion. Only what the wiki did not already say was added.
@@ -1586,3 +1589,36 @@ Tests: headless AI against AI over every mission and skill, and a click bot that
 Guesses: a ship that ploughs through a squadron may still shoot and is not counted as evading; a squadron that survives the collision is pushed clear; a ghost ship that would stop on top of another sails on until clear; a ghost ship emptied by boarding is removed; the AI ploughs on with large ships with more than 16 structure left; Mage-sight always picks the worse result for the target; Grappling Arm allows a target at full speed, not the grappler; Stormwind Captain gives the extra turn after the second step; Madriga once per game; surrendered burning ships use all hands.
 Still without exact text, flagged in the game: Ram, Halo of Light, Aegis Shield, Blessed Hull, Retribution, Glide, Light Oars, Hellforged Engines and others in `apNotYet`. Magic needs the spell cards.
 Tests: unit checks with fixed dice, AI against AI over all 20 scenarios, click bot on desktop and phone landscape.
+## Pass and play, every Play AI game (v1.205 on)
+
+Ian, 1 Jan 2027: every game, and every future game, must let two people share one device, with an optional turn timer from 30 seconds to 1 day. Shared code: `src/play_pnp.js` and `src/play_pnp.css` (build.py adds them after play_core.js and play_theme.css). Side 0 is always blue (Player 1), side 1 always red (Player 2, the side the AI normally plays). The engine, rules checks and dice do not change: only who answers does.
+
+State: `g.pnp` is null against the AI, else `{n: [names], seat, tl, tk, ck}`. It sits inside the saved game, so saves, exports and reloads keep it. `seat` is the side holding the device. `PNP.g` is the open pass and play game (null otherwise); `pcDice` uses it to put the names on dice screens.
+
+| Helper | Use |
+|---|---|
+| `pcMode(S, render, note)` | Setup screen block: AI or pass and play, names, time limit. Put it above `pcVs`. `S` is the game's setup object |
+| `pcSetG(S)` | Stand-in for `g` on the setup screen, for `pcNar`; `.pnp` is null against the AI |
+| `pcPnpNew(S)` | Value for `g.pnp` in the New function |
+| `pcP(g)`, `pcMe(g)` | Is it pass and play; the side the screen belongs to (always 0 against the AI) |
+| `pcSeat(g, side, {why, hide, key, act, ask, up})` | Call at every human decision, before the save and render. Shows the pass screen if the side changed and starts the clock. `hide: 1` for hidden cards: solid cover that cannot be switched off |
+| `pcPnpOn(g, el)` | First line of the Render function (and with null in Leave): seat colour, name tag on popups, clock |
+| `pcNar(g, t)` | Text written from side 0's view ("You win", "The AI rolls") becomes the two names. For logs, notes, headings, labels |
+| `pcPr(g, t)` | Text spoken to the player deciding: "you" stays, "the AI" becomes the other player |
+| `pcLeg(g, t)` | Legend: AI becomes Player 2, "Blue is you(rs)" becomes Player 1 |
+| `pcOwnT`, `pcWinT`, `pcQuitT`, `pcTitle`, `pcSkipRow` | Owner label on a card, game over heading, surrender text, hero title, pass screen switch in Settings |
+
+Timer: `key` marks a turn or activation (round, side and how many have acted; it must be the same after a reload and change when the go ends). The turn clock stops while the other side answers a question, who gets a fresh clock, and goes on afterwards. `act` set means the question is part of the running activation and uses its clock. Time left and start time are in `g.pnp`, and `PNP.save` saves when a clock starts, so a 1 day limit runs on while the page is closed. It starts only after the pass screen is tapped. At zero `up(n)` runs: a question gets the same answer the AI would give, an activation or Turn is passed. `n` counts repeats on one clock; use the AI pick from the third so a forced step can never hang. `pcClockStop(g)` is the first line of every Run function.
+
+Meant for later: host and join between two devices over a direct browser connection (WebRTC, no server of ours). The state is already one JSON object and every decision is one answer value, so an online game can send answers and use the same clock.
+
+### Checklist for every game with a Play mode, new or changed
+
+1. `xxAI(side)` is false for side 1 when `pcP(g)`, and still true for both in the simulator.
+2. No screen or click code tests `side === 0`, `!u.side` or calls a helper with a fixed 0 for "mine". Use `pcMe(g)`.
+3. `pnp: pcPnpNew(S)` goes into the new game. `pcMode` is on the setup screen. AI skill and the simulator are hidden in pass and play.
+4. `pcSeat` runs at every human decision, deployment and reactions included, with `hide: 1` in games with hidden cards or positions. Panels show hidden cards of the seat only.
+5. `up` is given for every decision. Game flow never waits on a player who ran out of time.
+6. Logs and notes pass through `pcNar` in the log function; prompts through `pcPr`.
+7. Surrender makes the seat lose. Opponent texts ("The AI goes first") go through `pcPr`.
+8. Play a full game with the bot in `src/pnp_test.js` on a desktop and a phone size: both sides act by clicks, no text says "AI", no errors, the log never says "you".

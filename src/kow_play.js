@@ -368,7 +368,7 @@ function k4pOrdSet(u) { const O = P4.ord; O.legs = k4pTo(u, O.o, O.px, O.py, O.f
 function k4pOrdTap(p) { const O = P4.ord; O.px = p.x; O.py = p.y; if (O.o === "face") O.fa = null; k4pOrdSet(k4pUnit(O.id)); k4pRender(); }
 function k4pOrdStart(u, o) {
   if (o === "ch") { const L = k4pCharges(u); P4.ord = {id: u.id, o, L, t: L.length === 1 ? L[0].t : null}; k4pRender(); return; }
-  if (o === "reform" || o === "with") { P4.ord = {id: u.id, o, r: o === "reform" ? k4pReform(u) : null}; k4pRender(); return; }
+  if (o === "reform" || o === "with") { const q = o === "reform" ? k4pReform(u) : null; P4.ord = {id: u.id, o, r: q, alt: q && q.wrap ? k4pReform(u, 1) : null}; k4pRender(); return; }
   const V = o === "side" ? apRt(u.a) : apFwd(u.a), M = o === "face" || o === "halt" ? 0 : k4pMax(u, o) * (o === "back" ? -1 : 1);
   const O = P4.ord = {id: u.id, o, fa: null, px: u.x, py: u.y};
   for (let k = 20; k >= 0; k--) { O.px = u.x + V[0] * M * k / 20; O.py = u.y + V[1] * M * k / 20; k4pOrdSet(u); if (!O.r.why) break; }
@@ -433,7 +433,7 @@ function k4pSpec() {
       const v = k4pUnit(c.t), S = k4pStrike(u, v, c.face, {ch: true, hin: !!c.hin});
       return {x: v.x, y: v.y, r: kpRad(v) + 0.4, h: kpWhy(`Charge the ${K4P_FACE[c.face]} of ${esc(k4pNm(v))}${c.hin ? ` (Hindered by ${c.hin}, −1 to hit)` : ""}: about ${Math.round(S.avg)} dice, hit on ${S.need}+, damage on ${S.dn}+.${c.rnd ? ` Wild Charge must roll ${Math.ceil(c.rnd)} or more.` : ""}`) + k4pBtn("ogo", "⚔ Charge!", "", "primary") + (O.L.length > 1 ? k4pBtn("cht", "Other target", ` data-t=""`) : "") + X};
     }
-    if (O.o === "reform") return {...at(O.r.x, O.r.y), h: (O.r.wrap ? kpWhy(`Wraps around into the ${K4P_FACE[O.r.to[0][1]]}.`) : "") + k4pBtn("ogo", "✓ Reform!", "", "primary") + X};
+    if (O.o === "reform") return {...at(O.r.x, O.r.y), h: (O.r.wrap ? kpWhy(`Wraps around into the ${K4P_FACE[O.r.to[0][1]]}.`) : "") + k4pBtn("ogo", "✓ Reform!", "", "primary") + (O.alt ? k4pBtn("flat", O.r.wrap ? "Stay on this side" : "Wrap around") : "") + X};
     if (O.o === "with") { const w = k4pWdPos(u), n = k4pNe(u) - u.dmg - k4pNvMod(u, "withdraw", []); return {...at(u.x, u.y), h: kpWhy(w.free ? `It passes the Nerve test automatically, then moves 2D6" straight back.` : `Nerve test first: ${n > 12 ? "it cannot fail" : `Routed on ${Math.max(3, n)}+`}. Then it moves 2D6" straight back. Touching another enemy Routs it.`) + k4pBtn("ogo", "↩ Withdraw!", "", "primary") + X}; }
     return {...at(O.r.x, O.r.y), h: `${O.r.why ? kpWhy(esc(O.r.why)) : O.o === "face" ? kpWhy("Tap where it should look, or turn it:") : ""}${O.o === "halt" ? "" : k4pBtn("orot", "↺", ` data-d="-15" aria-label="Turn left 15 degrees"`) + k4pBtn("orot", "↻", ` data-d="15" aria-label="Turn right 15 degrees"`)}${k4pBtn("ogo", `✓ ${K4P_ON[O.o]}`, O.r.why ? " disabled" : "", "primary")}${X}`};
   }
@@ -452,7 +452,9 @@ function k4pSpec() {
   if (g.phase === "shoot") {
     if (mine && k4pCan(u)) {
       const all = k4pShList(u), S = P4.tg ? all.filter(s => s.v === P4.tg) : all;
-      return {...at(u.x, u.y), h: (S.length ? (all.length > 1 && !P4.tg ? kpWhy("Tap a marked target, or pick one:") : "") + S.slice(0, 8).map(s => { const v = k4pUnit(s.v), sp = s.k === "spell"; return k4pBtn("fire", `${sp ? "✨ " + esc(s.n0) + ":" : "🏹"} ${v === u ? "itself" : esc(k4pNm(v))} <small>${u.guns.length > 1 && !sp ? esc(s.n0) + ", " : ""}${Math.floor(s.avg)} on ${s.need}+${sp && !s.dm ? "" : `, damage ${s.dn}+`}${s.cov ? ", cover" : ""}</small>`, ` data-v="${s.v}" data-q="${s.q}" data-s="${s.k}"`); }).join("") : kpWhy("No target in range and sight.")) + (P4.tg ? k4pBtn("tgx", "All targets") : "")};
+      const T = [...new Set(all.map(s => s.v))];
+      if (!P4.tg && all.length > 4 && T.length > 1) return {...at(u.x, u.y), h: kpWhy("Tap a marked target, or pick one:") + T.map(id => k4pBtn("tgt", id === u.id ? "Itself" : `${k4pUnit(id).side === u.side ? "✨" : "🎯"} ${esc(k4pNm(k4pUnit(id)))}`, ` data-v="${id}"`)).join("")};
+      return {...at(u.x, u.y), h: (S.length ? (all.length > 1 && !P4.tg ? kpWhy("Tap a marked target, or pick one:") : "") + S.map(s => { const v = k4pUnit(s.v), sp = s.k === "spell"; return k4pBtn("fire", `${sp ? "✨ " + esc(s.n0) + ":" : "🏹"} ${v === u ? "itself" : esc(k4pNm(v))} <small>${u.guns.length > 1 && !sp ? esc(s.n0) + ", " : ""}${Math.floor(s.avg)} on ${s.need}+${sp && !s.dm ? "" : `, damage ${s.dn}+`}${s.cov ? ", cover" : ""}</small>`, ` data-v="${s.v}" data-q="${s.q}" data-s="${s.k}"`); }).join("") : kpWhy("No target in range and sight.") + (k4pShooters().length ? k4pBtn("nexts", "Next unit") : k4pBtn("endsh", "Nerve tests and Combat ▶", "", "primary"))) + (P4.tg ? k4pBtn("tgx", "All targets") : "")};
     }
     const n = k4pShooters().length;
     return {dock: 1, h: kpWhy(`Ranged Phase: tap a unit to shoot or cast. ${n} can.`) + (n ? k4pBtn("nexts", "Next unit") : "") + k4pBtn("endsh", "Nerve tests and Combat ▶", "", n ? "" : "primary")};
@@ -589,14 +591,16 @@ function k4pClick(ev) {
       const snap = JSON.stringify([g.units, g.links, g.log.length]);
       P4.rolled = false;
       if (O.o === "ch") { const c = k4pCharge(u, k4pUnit(O.t)); if (!c) return; k4pDoCharge(u, c); }
-      else if (O.o === "reform") { const q = k4pReform(u); if (!q) return; k4pDoReform(u, q); }
+      else if (O.o === "reform") { k4pDoReform(u, O.r); }
       else if (O.o === "with") k4pDoWithdraw(u);
       else if (!k4pDo(u, O.o, O.legs)) return;
       Object.assign(P4, {undo: P4.rolled ? null : snap, ord: null, sel: u.noCh && !u.ord || u.feint ? u.id : null});
       k4pShow(() => redo("Your Movement Phase."), k4pNm(u), K4P_ON[O.o]);
     },
+    flat: () => { const O = P4.ord; if (O && O.alt) { [O.r, O.alt] = [O.alt, O.r]; k4pRender(); } },
     sskip: () => { if (act && g.phase === "scout") k4pScoutEnd(own && k4pScouts(g.side).includes(u) ? u : k4pScouts(g.side)[0]); },
     tgx: () => { P4.tg = null; k4pRender(); },
+    tgt: () => { P4.tg = D.v; k4pRender(); },
     fire: () => {
       if (!act || g.phase !== "shoot" || !own) return;
       const v = k4pUnit(D.v), s = D.s === "spell" ? k4pSpellOn(u, +D.q, v) : k4pShot(u, +D.q, v);

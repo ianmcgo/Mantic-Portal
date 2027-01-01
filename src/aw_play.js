@@ -16,7 +16,9 @@ const awpD = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const awpTouch = (a, b) => awpD(a, b) <= 1.045;
 const awpEng = u => AWP.g.units.filter(v => !v.dead && awpFoe(u, v) && awpTouch(u, v));
 const awpKZ = (a, b) => awpD(a, b) < 3;
-const awpAI = s => s === 1 || !!AWP.auto;
+const awpAI = s => s === 1 && !pcP(AWP.g) || !!AWP.auto;
+const awpMe = () => pcMe(AWP.g);
+const awpOwn = u => u.side === awpMe();
 const awpCap = s => s[0].toUpperCase() + s.slice(1);
 const awpWho = (s, a, b) => s ? `the AI ${b || a + "s"}` : `you ${a}`;
 const awpHas = (u, id) => u.eq.includes(id);
@@ -39,8 +41,8 @@ function awpBlack() { return awShield(awpDice("K")[0]); }
 function awpQ(lab, L, who, pr, res) { if (!AWP.fast && L.length) AWP.rq.push({lab, L: L.slice(), who, pr, res: res == null ? awTot(L) : res}); }
 function* awpShow(title, sub) { yield {k: "dice", title, sub}; }
 const awpPace = ms => ({k: "wait", ms});
-function awpLog(t, s) { const g = AWP.g; if (AWP.fast) return; g.log.push({r: g.round, s: s == null ? -1 : s, t}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
-function awpNote(t, s, i) { if (!AWP.fast) AWP.notes.push({t, s: s == null ? 2 : s, i: i || "", at: Date.now()}); }
+function awpLog(t, s) { const g = AWP.g; if (AWP.fast) return; g.log.push({r: g.round, s: s == null ? -1 : s, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function awpNote(t, s, i) { if (!AWP.fast) AWP.notes.push({t: pcNar(AWP.g, t), s: s == null ? 2 : s, i: i || "", at: Date.now()}); }
 function awpSave() { if (AWP.nosave || !AWP.g) return; try { localStorage.setItem(AWP_LS, JSON.stringify(AWP.g)); } catch (e) {} }
 function awpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(AWP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
@@ -53,7 +55,7 @@ function awpRect(x, y, l, w, a) { const c = Math.cos(a * Math.PI / 180), s = Mat
 function awpNew(pl, ol, o) {
   const scn = +o.scn === 1 ? 1 : 2, M = AWP_MAPS[scn], W = M.W, seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0], flip = scn === 2 && pl.units.every(m => M.at[m.u] && M.at[m.u][1] < 10);
   const f = p => flip ? [W - p[0], W - p[1]] : [p[0], p[1]];
-  const g = AWP.g = {v: 1, rs: seed >>> 0, eSeed: seed >>> 0, scn, W, names: scn === 1 ? ["Sandra and Patrick", "The Walkers"] : [pl.name, ol.name], units: [], ter: [], ct: [], phase: "start", round: 0, side: 0, ini: 0, threat: scn === 1 ? 4 : 1, log: [], dif: o.dif || "n", err: [0, (SK_DIF[o.dif] || SK_DIF.n)[1]], act: null, over: null, al: [], nw: 0, n: 0, lost: [0, 0], kills: [0, 0]};
+  const g = AWP.g = {v: 1, rs: seed >>> 0, eSeed: seed >>> 0, scn, W, names: scn === 1 ? ["Sandra and Patrick", "The Walkers"] : [pl.name, ol.name], units: [], ter: [], ct: [], phase: "start", round: 0, side: 0, ini: 0, threat: scn === 1 ? 4 : 1, log: [], dif: o.dif || "n", err: [0, (SK_DIF[o.dif] || SK_DIF.n)[1]], act: null, over: null, pnp: o.pnp || null, al: [], nw: 0, n: 0, lost: [0, 0], kills: [0, 0]};
   M.cars.forEach((c, i) => { const p = f(c); g.ter.push({k: "car", i, x: p[0], y: p[1], l: c[2], w: c[3], a: c[4] + (flip ? 180 : 0), c: c[5], p: awpRect(p[0], p[1], c[2], c[3], c[4])}); });
   M.bars.forEach(c => { const p = f(c); g.ter.push({k: "bar", x: p[0], y: p[1], l: 3.33, w: 1.12, a: c[2], p: awpRect(p[0], p[1], 3.33, 1.12, c[2])}); });
   M.sup.forEach((c, i) => { const p = f(c); g.ct.push({id: "c" + i, x: p[0], y: p[1], car: c[2] == null ? null : c[2], done: 0, by: null}); });
@@ -635,7 +637,7 @@ function* awpEnd() {
   if (AWP.rq.length) yield* awpShow("End phase", "");
   const a = awpHu(0).length, b = awpHu(1).length;
   if (g.scn === 1) {
-    if (a && g.ct.every(c => c.by && awpU(c.by) && !awpU(c.by).dead)) return awpOver(0, "All three supply counters are yours.");
+    if (a && g.ct.every(c => c.by && awpU(c.by) && !awpU(c.by).dead)) return awpOver(0, "All three supply counters are held.");
     if (!a) return awpOver(1, "Sandra and Patrick are dead.");
     awpThreat(g.threat < 18 ? 1 : 0, "Solo game");
   } else {
@@ -664,6 +666,7 @@ function* awpMain() {
 }
 
 function awpRun(v) {
+  pcClockStop(AWP.g);
   for (;;) {
     if (!AWP.gen) return;
     if (AWP.budget && Date.now() > AWP.budget) { AWP.pend = {v}; return; }
@@ -673,7 +676,7 @@ function awpRun(v) {
     const y = r.value;
     if (y.k === "wait" || y.k === "card") {
       if (AWP.fast) continue;
-      if (y.k === "card") { AWP.ask = {...y, k: "ask", card: 1, q: "", opts: [{t: "OK", v: 0, cls: "primary"}]}; awpRender(); return; }
+      if (y.k === "card") { AWP.ask = {...y, k: "ask", card: 1, q: "", opts: [{t: "OK", v: 0, cls: "primary"}]}; const q = AWP.ask; if (pcP(AWP.g)) pcSeat(AWP.g, pcMe(AWP.g), {up: () => { if (AWP.ask === q) awpAnswer(0); }}); awpRender(); return; }
       awpRender(); clearTimeout(AWP.timer); AWP.timer = setTimeout(() => awpRun(), y.ms); return;
     }
     if (y.k === "dice") {
@@ -694,12 +697,24 @@ function awpRun(v) {
         AWP.timer = setTimeout(() => { if (AWP.gen) awpRun(awpAIPick()); }, 60); return;
       }
       Object.assign(AWP, {ask: y, to: null, tgt: null, opt: null, more: 0});
+      awpSeat(AWP.g.side, y);
       if (AWP.g.act) AWP.sel = AWP.g.act.id; else if (!awpMayAct(awpU(AWP.sel))) { AWP.sel = null; awpZoomOff(); }
       awpSave(); awpRender(); return;
     }
     if (awpAI(y.side) || (y.k === "walk" && AWP.wkAll) || (y.k === "enter" && AWP.enAll)) { v = typeof y.ai === "function" ? y.ai() : y.ai; continue; }
-    Object.assign(AWP, {ask: y, to: null, tgt: null, sel: null}); awpZoomOff(); awpRender(); return;
+    Object.assign(AWP, {ask: y, to: null, tgt: null, sel: null}); awpSeat(y.side, y); awpZoomOff(); awpRender(); return;
   }
+}
+function awpSeat(s, y) {
+  const g = AWP.g, turn = y.k === "turn";
+  pcSeat(g, s, {why: turn ? "Your activation." : y.k === "enter" ? "Place a Walker." : y.k === "walk" ? "Move a Walker." : "You have a choice to make.", key: turn ? `${g.round}|${g.units.filter(u => u.done || u.dead).length}` : null, act: g.act, up: n => awpTimeUp(y, n)});
+}
+function awpTimeUp(y, n) {
+  const g = AWP.g;
+  if (AWP.ask !== y) return;
+  if (y.k !== "turn") { awpAnswer(typeof y.ai === "function" ? y.ai() : y.ai); return; }
+  const u = g.act ? awpU(g.act.id) : awpReady(g.side)[0];
+  awpAnswer(!u || (!g.act && g.scn === 1) ? {k: "skip"} : awpCan(u).panic ? {k: "panic", id: u.id} : n > 3 ? awpAIPick() : {k: "end", id: u.id});
 }
 function awpAnswer(v) { if (!AWP.ask) return; Object.assign(AWP, {ask: null, to: null, tgt: null, opt: null, more: 0}); awpRun(v); }
 function awpPump(ms) { AWP.budget = Date.now() + ms; const p = AWP.pend; AWP.pend = null; awpRun(p ? p.v : undefined); AWP.budget = 0; return !!AWP.gen; }

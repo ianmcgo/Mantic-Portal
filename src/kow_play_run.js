@@ -71,9 +71,9 @@ function k4pDoWithdraw(u) {
   let x = w.x, y = w.y, d = 0, end = "", ok = [x, y, 0];
   for (;;) {
     const nx = w.x - V[0] * (d + 0.1), ny = w.y - V[1] * (d + 0.1), Q = P(nx, ny);
-    if (d >= n && !pal(P(x, y))) break;
+    if (d >= n - 0.01 && !pal(P(x, y))) break;
     if (wall(Q)) { end = "wall"; if (pal(P(x, y))) [x, y, d] = ok; break; }
-    if (foe(Q)) { if (d >= n) { [x, y, d] = ok; end = "wall"; } else end = "foe"; break; }
+    if (foe(Q)) { if (d >= n - 0.01) { [x, y, d] = ok; end = "wall"; } else end = "foe"; break; }
     d += 0.1; x = nx; y = ny;
     if (!pal(Q)) ok = [x, y, d];
     if (d > n + 0.05 && !end) end = "pal";

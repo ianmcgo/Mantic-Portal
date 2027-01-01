@@ -83,8 +83,9 @@ function pcDice(waves, sum, extra, done, theme) {
   if (typeof play3D !== "function" || !dice.anim3d || reduce || R3.busy) return false;
   let fin = false;
   const go = () => { if (fin) return; fin = true; done(); };
+  const P = PNP.g, N = x => pcNar(P, x);
   R3.onClose = go; R3.askAns = null;
-  Promise.resolve(play3D("sk", {build: () => ({waves: waves(), good: true, sum}), extra, theme})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
+  Promise.resolve(play3D("sk", {build: () => ({waves: P ? waves().map(w => ({...w, label: N(w.label), res: w.res == null ? N(pcWaveRes(w)) : N(w.res), who: pcWho(w)})) : waves(), good: true, sum: N(sum)}), extra, theme, names: P ? P.pnp.n : undefined})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
   return true;
 }
 
