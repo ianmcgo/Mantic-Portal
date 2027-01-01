@@ -243,7 +243,9 @@
    "title": "Alanis's Company",
    "kind": "group",
    "units": [
-    "alanis-s-company"
+    "gnaeuss-lions",
+    "guardians-of-tarisios",
+    "watchmen-of-tarisios"
    ],
    "text": "The company that follows Alanis Sallustis out of Tarisios. It is a Formation: one ready-made group of units bought together that counts as a single Core choice.\n\n- **Alanis Sallustis:** the young war priest herself.\n- **Gnaeus's Lions:** paladin knights said to be picked by Gnaeus Sallustis in person.\n- **Guardians of Tarisios:** hardy spearmen from the barracks between the Mammoth Steppe and the Abyss.\n- **Watchmen of Tarisios:** steady crossbowmen from the north of the Hegemony.\n\nThe same four units form the Basilean box of Kings of War: Champions.",
    "src": [
@@ -290,6 +292,7 @@
   "Kings of War: Champions unit cards, Sallustis (Mantic Games)": "https://www.manticgames.com/kings-of-war-champions/alanis-sallustis-company-box/"
  },
  "captions": {
+  "gnaeuss-lions": "Gnaeus's Lions",
   "aestelle": "Aestelle on the cover art of the novel Last Light",
   "orion": "Orion on the cover art of the novel Last Light",
   "cannon": "A cannon crew from Kings of War: Historical, as Mantic has no Basilean cannon model",

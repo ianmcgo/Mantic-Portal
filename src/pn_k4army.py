@@ -3,6 +3,8 @@ import os
 import re
 import unicodedata
 
+from kow4_data import k4_units
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 HEAD = '## Kings of War 4th edition lore'
 PIC = 'Kings of War 4th edition unit picture (Mantic Games)'
@@ -36,6 +38,7 @@ def put(a, text, src):
 
 
 def main():
+    merged = k4_units()['units']
     d, im, links = read('pannithor_wiki.json'), read('pannithor_images.json'), read('ref_links.json')
     d['articles'] = [a for a in d['articles'] if not a.get('k4new')]
     for a in d['articles']:
@@ -68,8 +71,7 @@ def main():
         put(fac, *w['section'])
         for s, (text, src) in w['add'].items():
             put(by[s], text, src)
-        data = read('kow4/' + army + '.json')
-        units = data['units']
+        units = merged[army]
         for u in units:
             s = w['units'].get(u['id'])
             if not s:

@@ -12,6 +12,8 @@ def merge(u, x):
     for k, v in x.items():
         if k == "opts":
             for i, o in v.items():
+                if int(i) == len(u["opts"]):
+                    u["opts"].append({"p": 0})
                 t = u["opts"][int(i)]
                 f = dict(t.get("fx", {}), **o.get("fx", {}))
                 t.update(o)

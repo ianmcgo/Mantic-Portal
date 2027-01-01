@@ -1,0 +1,460 @@
+{
+ "id": "basileans",
+ "name": "Basileans",
+ "units": [
+  {
+   "id": "abbess",
+   "name": "Abbess",
+   "type": "Hero/Inf",
+   "rules": [ "Aura (Brutal (+1 Sisterhood only))", "Crushing Strength (1)", "Individual", "Inspiring", "Iron Resolve (1)", "Vicious (Combat)", "Wild Charge (D3)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "6", "ne": "14+", "ht": 2, "pts": 140 }
+   ],
+   "warlord": 1,
+   "gent": "Regiments of Sisterhood Panther Lancers in this army are Core choices.",
+   "opts": [ { "t": "Mount on a Gur Panther, losing Wild Charge but increasing Sp to 9, gaining Pathfinder and changing to Hero/Cav", "n": "", "p": 35, "fx": { "drop": [ "Wild" ], "add": [ "Pathfinder" ] } }
+   ]
+  },
+  {
+   "id": "high-paladin",
+   "name": "High Paladin",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Headstrong", "Individual", "Inspiring", "Iron Resolve (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "15+", "ht": 2, "pts": 150 }
+   ],
+   "warlord": 1,
+   "gent": "Regiments of Paladin Knights in this army are Core choices.",
+   "opts": [ { "t": "Mount on a horse, increasing Sp to 8, gaining Thunderous Charge (2), and changing to Hero/Cav", "n": "", "p": 30, "fx": { "add": [ "Thunderous Charge (2)" ] } }
+   ]
+  },
+  {
+   "id": "samacris-mother-of-phoenixes",
+   "name": "Samacris Mother of Phoenixes",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Fly", "Inspiring", "Iron Resolve (1)", "Regeneration (5+)", "Heal (6)", "Fireball (5)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "3", "ne": "16+", "ht": 3, "pts": 260 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Radiance of Life. One non-Ancient Phoenix in this army is a Specialist choice.",
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "jullius-dragon-of-heaven",
+   "name": "Jullius, Dragon of Heaven",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Crushing Strength (3)", "Dread", "Elite (Combat)", "Fearless", "Fly", "Iron Resolve (1)", "Very Inspiring", "Fireball (4)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "8", "ne": "17+", "ht": 3, "pts": 325 }
+   ],
+   "warlord": 1,
+   "gent": "May choose to make all units of Elohi in this army Specialist choices.",
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "gnaeus-sallustis",
+   "name": "Gnaeus Sallustis",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Inspiring", "Iron Resolve (1)", "Strategist"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "17+", "ht": 4, "pts": 230 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "high-paladin-on-dragon",
+   "name": "High Paladin on Dragon",
+   "type": "Hero/Titan",
+   "rules": [ "Crushing Strength (3)", "Fly", "Headstrong", "Inspiring", "Iron Resolve (1)", "Dragon's Breath: 12\""
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "4+", "de": "5+", "us": 2, "att": "10", "ne": "19+", "ht": 5, "pts": 295 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Command Projection (18\") Aura (Iron Resolve (+1)). Regiments of Paladin Knights in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "bearer-of-the-holy-icon",
+   "name": "Bearer of the Holy Icon",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Iron Resolve (1)", "Very Inspiring", "Yielding"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 75 }
+   ],
+   "opts": [ { "t": "Mount on a horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }
+   ]
+  },
+  {
+   "id": "war-priest",
+   "name": "War Priest",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Individual", "Inspiring", "Iron Resolve (1)", "Yielding"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "13+", "ht": 2, "pts": 90 }
+   ],
+   "opts": [ { "t": "Mount on a horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }, { "t": "Fireball (4)", "n": "Fireball (4)", "p": 25, "g": "sp", "fx": { "add": [ "Fireball (4)" ] } }, { "t": "Heal (3)", "n": "Heal (3)", "p": 15, "g": "sp", "fx": { "add": [ "Heal (3)" ] } }, { "t": "Bane Chant (2)", "n": "Bane Chant (2)", "p": 20, "g": "sp", "fx": { "add": [ "Bane Chant (2)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "alanis-sallustis",
+   "name": "Alanis Sallustis",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Headstrong", "Individual", "Inspiring", "Iron Resolve (1)", "Holy Strike"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "5", "ne": "15+", "ht": 2, "pts": 120 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "dictator",
+   "name": "Dictator",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Duellist (D3)", "Headstrong", "Individual", "Inspiring", "Iron Resolve (1)", "Rallying (Faithful Trait only)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "14+", "ht": 2, "pts": 150 }
+   ],
+   "opts": [ { "t": "Exemplar Hunter, gaining Slayer (D3 - Combat) and Pathfinder and Sp 6, losing Rallying", "n": "", "p": 5, "fx": { "spd": 6, "drop": [ "Rallying" ], "add": [ "Pathfinder", "Rallying" ] } }
+   ]
+  },
+  {
+   "id": "aestelle",
+   "name": "Aestelle",
+   "type": "Hero/Inf",
+   "rules": [ "Aura (Stealthy - Sisterhood Trait only)", "Crushing Strength (1)", "Individual", "Inspiring", "Iron Resolve (1)", "Vicious", "Bows: 24\""
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "4+", "de": "4+", "us": 1, "att": "5", "ne": "14+", "ht": 2, "pts": 155 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ogre-palace-guard-captain",
+   "name": "Ogre Palace Guard Captain",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Inspiring", "Iron Resolve (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "15+", "ht": 3, "pts": 150 }
+   ],
+   "note": "One Troop or Regiment of Ogre Palace Guard in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "ur-elohi",
+   "name": "Ur-Elohi",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Crushing Strength (2)", "Dread", "Fearless", "Fly", "Inspiring", "Iron Resolve (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "7", "ne": "16+", "ht": 3, "pts": 230 }
+   ],
+   "note": "One Troop or Regiment of Elohi in this army is a Specialist choice.",
+   "opts": []
+  },
+  {
+   "id": "orion",
+   "name": "Orion",
+   "type": "Hero/Cav",
+   "rules": [ "Crushing Strength (2)", "Duellist (D3+2)", "Elite (Combat)", "Individual", "Inspiring", "Iron Resolve (1)", "Disarm"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "15+", "ht": 3, "pts": 175 }
+   ],
+   "note": "One unit of Paladin Knights in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "men-at-arms",
+   "name": "Men-at-arms",
+   "type": "Infantry",
+   "rules": [ "Iron Resolve (1)"
+   ],
+   "traits": [ "Faithful"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 70 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 95 }, { "s": "H", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "24+", "ht": 2, "pts": 160 }
+   ],
+   "opts": [ { "t": "May have Spears gaining +2/+3/+5 attacks and Phalanx", "n": "", "p": { "T": 10, "R": 15, "H": 20 }, "fx": {} }
+   ]
+  },
+  {
+   "id": "men-at-arms-crossbows",
+   "name": "Men-at-arms Crossbows",
+   "type": "Infantry",
+   "rules": [ "Iron Resolve (1)", "Crossbows: 24\", Piercing (1)"
+   ],
+   "traits": [ "Faithful"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "5+", "sh": "6+", "de": "3+", "us": 1, "att": "8", "ne": "10+", "ht": 2, "pts": 75 }, { "s": "R", "cat": "core", "sp": 5, "me": "5+", "sh": "6+", "de": "3+", "us": 2, "att": "10", "ne": "14+", "ht": 2, "pts": 100 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "6+", "de": "3+", "us": 4, "att": "20", "ne": "21+", "ht": 2, "pts": 170 }
+   ],
+   "opts": [ { "t": "Fortifications: gaining Reload, Phalanx and Sh 5+", "n": "", "p": { "T": 5, "R": 10, "H": 20 }, "fx": {} }
+   ]
+  },
+  {
+   "id": "sisterhood-infantry",
+   "name": "Sisterhood Infantry",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Iron Resolve (1)", "Vicious (Combat)", "Wild Charge (D3)"
+   ],
+   "traits": [ "Faithful", "Sisterhood"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "3+", "us": 1, "att": "12", "ne": "12+", "ht": 2, "pts": 95 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "3+", "us": 2, "att": "15", "ne": "16+", "ht": 2, "pts": 125 }, { "s": "H", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "3+", "us": 4, "att": "30", "ne": "25+", "ht": 2, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "paladin-foot-knights",
+   "name": "Paladin Foot Knights",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Headstrong", "Iron Resolve (1)"
+   ],
+   "traits": [ "Faithful"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "12", "ne": "13+", "ht": 2, "pts": 130 }, { "s": "R", "cat": "core", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "15", "ne": "17+", "ht": 2, "pts": 165 }
+   ],
+   "opts": [ { "t": "Exchange shields for two-handed weapons, lowering De to 4+ and gain Crushing Strength (2)", "n": "", "p": 0, "fx": { "de": "4+", "drop": [ "Crushing Strength (1)" ], "add": [ "Crushing Strength (2)" ] } }
+   ]
+  },
+  {
+   "id": "paladin-monster-slayers",
+   "name": "Paladin Monster Slayers",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (2)", "Headstrong", "Iron Resolve (1)", "Slayer (D6 - Combat)"
+   ],
+   "traits": [ "Faithful"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "H", "cat": "core", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "24+", "ht": 2, "pts": 250 }
+   ],
+   "opts": [ { "t": "This unit may become Defenders of the Mark, changing to Crushing Strength (1), De 5+, Ne 25+, and losing Slayer", "n": "", "p": 0, "fx": { "de": "5+", "ne": "25+", "drop": [ "Slayer", "Crushing Strength (2)" ], "add": [ "Crushing Strength (1)" ] } }
+   ]
+  },
+  {
+   "id": "gur-panthers",
+   "name": "Gur Panthers",
+   "type": "Cavalry",
+   "rules": [ "Height (2)", "Nimble", "Pathfinder", "Vicious (Combat)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 10, "me": "4+", "sh": "-", "de": "3+", "us": 1, "att": "6", "ne": "11+", "ht": 2, "pts": 90 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "sisterhood-scouts",
+   "name": "Sisterhood Scouts",
+   "type": "Infantry",
+   "rules": [ "Iron Resolve (1)", "Scout", "Bows: 24\", Vicious (Ranged)"
+   ],
+   "traits": [ "Faithful", "Sisterhood"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "4+", "sh": "5+", "de": "3+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 110 }, { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "5+", "de": "3+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 140 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ogre-palace-guard",
+   "name": "Ogre Palace Guard",
+   "type": "Large Infantry",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Iron Resolve (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 145 }, { "s": "R", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "sisterhood-panther-lancers",
+   "name": "Sisterhood Panther Lancers",
+   "type": "Cavalry",
+   "rules": [ "Iron Resolve (1)", "Nimble", "Pathfinder", "Thunderous Charge (1)", "Vicious (Combat)"
+   ],
+   "traits": [ "Faithful", "Sisterhood"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 9, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "13+", "ht": 3, "pts": 125 }, { "s": "R", "cat": "spec", "sp": 9, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "16+", "ht": 3, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "paladin-knights",
+   "name": "Paladin Knights",
+   "type": "Cavalry",
+   "rules": [ "Headstrong", "Iron Resolve (1)", "Thunderous Charge (3)"
+   ],
+   "traits": [ "Faithful"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 145 }, { "s": "R", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 210 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "order-of-the-abyssal-hunt",
+   "name": "Order of the Abyssal Hunt",
+   "type": "Cavalry",
+   "rules": [ "Crushing Strength (1)", "Headstrong", "Iron Resolve (1)", "Slayer (D6 - Combat)", "Thunderous Charge (2)"
+   ],
+   "traits": [ "Faithful"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "H", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 5, "att": "30", "ne": "23+", "ht": 3, "pts": 350 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "elohi",
+   "name": "Elohi",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Fly", "Inspiring", "Iron Resolve (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "15+", "ht": 3, "pts": 200 }, { "s": "R", "cat": "sup", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 3, "att": "20", "ne": "18+", "ht": 3, "pts": 285 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "phoenix",
+   "name": "Phoenix",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (1)", "Fly", "Radiance of Life", "Regeneration (4+)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 8, "me": "3+", "sh": "-", "de": "3+", "us": 2, "att": "5", "ne": "17+", "ht": 5, "pts": 165 }
+   ],
+   "opts": [ { "t": "One Phoenix in this army can be upgraded to an Ancient Phoenix [U], gaining Cloak of Death, Martyr's Prayer (5) and Regeneration (3+), losing 2 attacks and Radiance of Life. The Ancient Phoenix may not take any other options. (Requires Samacris)", "n": "", "p": 0, "one": 1, "fx": { "add": [ "Regeneration (3+)" ] } }, { "t": "Heal (4)", "n": "", "p": 0, "fx": {} }, { "t": "Firesparks: 18\", Sh 5+, Att:10", "n": "", "p": 0, "fx": {} }, { "t": "Both Heal (4) and Firesparks: 18\", Sh 5+, Att:10", "n": "", "p": 20, "fx": {} }
+   ]
+  },
+  {
+   "id": "heavy-arbalest",
+   "name": "Heavy Arbalest",
+   "type": "War Engine",
+   "rules": [ "Iron Resolve (1)", "Heavy Arbalest: 48\", Blast (D3), Piercing (2), Reload, Shattering (1)"
+   ],
+   "traits": [ "Faithful"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "5+", "de": "4+", "us": 1, "att": "2", "ne": "12+", "ht": 2, "pts": 75 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "cannon",
+   "name": "Cannon",
+   "type": "War Engine",
+   "rules": [ "Iron Resolve (1)", "Grapeshot", "Cannon: 48\", Blast (D3+1), Piercing (3), Reload, Shattering (D3)", "Grapeshot: 6\", Att: 12, Piercing (1)"
+   ],
+   "traits": [ "Faithful"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "5+", "de": "4+", "us": 1, "att": "2", "ne": "12+", "ht": 2, "pts": 100 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [
+  {
+   "id": "alaniss-company",
+   "name": "Alanis's Company",
+   "p": 365,
+   "cat": "core",
+   "who": "alanis-sallustis",
+   "units": [ { "id": "gnaeuss-lions", "name": "Gnaeus's Lions", "type": "?", "rules": [ "Crushing Strength (1)", "Elite (Combat)", "Iron Resolve (1)" ], "traits": [ "Faithful", "Alanis's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "14+", "ht": 3, "pts": 155 } ], "opts": [], "form": "alaniss-company" }, { "id": "guardians-of-tarisios", "name": "Guardians of Tarisios", "type": "?", "rules": [ "Elite (Combat)", "Iron Resolve (1)", "Phalanx" ], "traits": [ "Faithful", "Alanis's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "10", "ne": "14+", "ht": 2, "pts": 100 } ], "opts": [], "form": "alaniss-company" }, { "id": "watchmen-of-tarisios", "name": "Watchmen of Tarisios", "type": "?", "rules": [ "Elite (Ranged)", "Iron Resolve (1)", "Ranged Attack: 24\", Piercing (1)" ], "traits": [ "Faithful", "Alanis's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 5, "me": "6+", "sh": "5+", "de": "3+", "us": 2, "att": "8", "ne": "14+", "ht": 2, "pts": 110 } ], "opts": [], "form": "alaniss-company" }
+   ]
+  }
+ ],
+ "lib": [
+  [
+   "Holy Lance",
+   [ [ 0, 40 ]
+   ]
+  ],
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}

@@ -318,7 +318,7 @@ function k4UnitsHtml(a) {
   if (!a.k4) return "";
   return `<h2>In Kings of War 4th edition</h2>${a.k4.map(k => {
     const u = k4wUnit(k), list = (n, L) => L && L.length ? `<p><b>${n}:</b> ${L.map(esc).join(", ")}</p>` : "";
-    return `${a.k4.length > 1 ? `<h3>${esc(u.name)}</h3>` : ""}<p>${esc(K4W[k[0]].name)} army list. ${esc([u.type].concat(u.lim || []).join(", "))}.</p>${k4wTable(u.rows.map(r => [esc(r.size), r]), "Size")}${list("Special rules", u.rules)}${list("Ranged attacks", u.ranged)}${list("Spells", u.spells)}${list("Traits", u.traits)}${list("As General", u.gi)}${u.opts && u.opts.length ? `<p><b>Options</b></p><ul>${u.opts.map(o => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}`;
+    return `${a.k4.length > 1 ? `<h3>${esc(u.name)}</h3>` : ""}<p>${esc(K4W[k[0]].name)} army list. ${esc(u.type + (u.lim ? ` [${u.lim}]` : ""))}.</p>${k4wTable(u.rows.map(r => [esc(r.size), r]), "Size")}${list("Special rules", u.rules)}${list("Ranged attacks", u.ranged)}${list("Spells", u.spells)}${list("Traits", u.traits)}${u.gi ? `<p><b>As the General:</b> ${esc(u.gi)}</p>` : ""}${u.note ? `<p>${esc(u.note)}</p>` : ""}${u.opts && u.opts.length ? `<p><b>Options</b></p><ul>${u.opts.map(o => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}`;
   }).join("")}${k4wBtn}`;
 }
 function k4ArmyHtml(a) {

@@ -1,3 +1,4 @@
+import re
 import json, os, sys
 
 data = json.load(open('data.min.json'))
@@ -217,6 +218,20 @@ print(out, len(html), 'bytes')
 
 def js(v):
     return json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+K4_SEC = [('Commanders', 'cmd'), ('Core', 'core'), ('Auxiliary', 'aux'), ('Specialist', 'spec'), ('Support', 'sup'), ('Formation units', 'form')]
+def k4_wiki(ids):
+    out = {}
+    for i in sorted(ids):
+        us = []
+        for u in k4_data['units'][i]:
+            gun = [r for r in u['rules'] if re.search(r': \d+"', r)]
+            mag = [r for r in u['rules'] if any(r == s['n'] or r.startswith(s['n'] + ' (') for s in K4_SPELLS)]
+            us.append({'id': u['id'], 'name': u['name'], 'type': u['type'], 'lim': u.get('lim', ''), 'rows': [dict({k: r.get(k) for k in ('sp', 'me', 'sh', 'de', 'us', 'att', 'ne', 'ht', 'pts')}, size=k4_data['sizes'].get(r['s'], '') or '1') for r in u['rows']],
+                       'rules': [r for r in u['rules'] if r not in gun and r not in mag], 'ranged': gun, 'spells': mag, 'traits': u['traits'], 'gi': u['gen']['t'] if u.get('gen') else '', 'note': u.get('note', ''), 'opts': [o['t'] + (f" (+{'/'.join(str(v) for v in o['p'].values()) if isinstance(o['p'], dict) else o['p']} pts)" if o['p'] else '') for o in u['opts']]})
+        by = {u['id']: u for u in k4_data['units'][i]}
+        cat = lambda u: next((r['cat'] for r in u['rows'] if r['cat'] != 'aux'), 'aux')
+        out[i] = {'name': next(a['name'] for a in k4_data['armies'] if a['id'] == i), 'units': us, 'groups': [[n, [u['id'] for u in us if cat(by[u['id']]) == c]] for n, c in K4_SEC if any(cat(by[u['id']]) == c for u in us)]}
+    return out
 def build_wiki(out_name, articles, images, cfg, wdata, wdz, wgloss):
     missing_src = [x['slug'] for x in articles if not x.get('src')]
     if missing_src:
@@ -224,6 +239,7 @@ def build_wiki(out_name, articles, images, cfg, wdata, wdz, wgloss):
     w = open(os.path.join(base_dir, 'wiki.tpl.html'), encoding='utf-8').read()
     w = w.replace('__WIKI_NAME__', cfg['name']).replace('__WIKI_DESC__', cfg['desc'])
     w = w.replace('__WIKI_CFG__', js(cfg))
+    w = w.replace('__K4W__', js(k4_wiki({a['k4army'] for a in articles if a.get('k4army')})))
     w = w.replace('__ARCARD_JS__', arcard_js).replace('__ARCARD_CSS__', arcard_css)
     w = w.replace('__DATA__', js(wdata))
     w = w.replace('__DZTEAMS__', js(wdz))
