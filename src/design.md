@@ -130,7 +130,6 @@
 ## Firefight units, more factions (v1.23 to v1.29)
 - Enforcers (26 units), Forge Fathers (28), GCPS (27), Marauders (29, v1.24), Mazon Labs (29, v1.25), Nameless (20, v1.26), Nightstalkers (23, v1.27), Plague (27, v1.28), Veer-myn (30, v1.29) parsed with src/ff_parse.py from Ian's saved Companion pages, unchanged parser. After parsing, a trailing "[n]" in the name is removed and stored as max (same as Xyressa Dawnstrike). "(BETA)" is kept in names because the Companion marks those units as beta.
 - Adding a faction: unpack the .mht text/html part, run ff_parse.py, strip "[n]" into max, store the list under the FF_FACTIONS id in src/ff_units.json. No app code change needed.
-- Notes such as "the second upgradeable model only at 5+ (or 8+) models" are shown as text only; the builder does not enforce them.
 - All ten Companion factions now have units (v1.29).
 - Tested 1280 px and 390 px: every unit of the three factions added, every option select set to its last choice, no script errors.
 
@@ -1505,6 +1504,18 @@ Roster pictures, `src/ff_images.json`. Order of choice: the uploaded books, Mant
 - Text: `src/firefight/wiki.txt` (`% new | title | kind | sources | options`, `% add | slug | sources`). Source letters: `B` and `R` are the two halves of the first edition Warpath: Firefight rulebook, `F` is the Free Rules, all with printed page numbers. Pictures: `src/firefight/wiki_pictures.txt` (`file|extracted image|source|caption|pages`), saved as `images/firefight/ff-*.webp`.
 - `src/wiki_firefight.py [folder of extracted pictures]` can be rerun. Without the folder it keeps the pictures on disk. New pages carry `ffb: 1`. Order: `wiki_images.py`, `wiki_starsaga.py`, `wiki_dreadball.py`, `wiki_firefight.py`, `ref_links.py`, `build.py`.
 - The book's other lore was already in the wiki from the sourcebook copy (v1.30). Halftail is the page `hacker`. The book's word "Overkill" for Hellermal and "face of the hammer" for Sikkram are its own translations.
+
+## Firefight list building (v1.201)
+
+- `ffSecond(b)` reads "second upgradeable ... model count is N or more" from the unit note and points at the first optional upgrade slot (`uo`, not drone or `eq`, more than one choice). Six units have it. Option 1 of that slot is the plain model and is always allowed (interpretation: a plain model is not an upgrade); options above 1 need N models, counting that model and not drones. Blocked options are disabled, and `ffIssues` reports a unit that drops below N later.
+- `ffKwAll(u)` = unit keywords plus keywords of bought components (weapon rows with range "-"), with the Hornet note "Reduce to Capacity(10) if Pintle..." applied. The builder and `fqMakeUnit` both use it, so Play AI follows any change.
+- `ffDice`, `ffCap`, `ffRoom`, `ffRideable` feed the Command Dice and Transports parts of the Summary (rules.txt "Rolling for Command Points" and "Transports"). `ffRoom` must match `fqRoomOf`.
+- `ffUnlockNeed` is a hint in Add Units only. It never blocks, so units can be added in any order.
+- Unit field `nm` is the custom name (40 characters, always escape it). Shown on the card, print and share text, not in Play AI. Copying a unit drops the name.
+- Import reads the Export file through `ffCleanList`, which drops unknown units and limits every option to what the unit allows.
+- `FF_LIMITS` is shared with Play AI. `ffLimOpts(lim)` adds a list's own size if it is not in the choices.
+- Play AI ready-made lists put the second slot back to the plain model when the unit is too small.
+- Tested 1400 px and 390 px: options, naming, copy, import of a good and a bad file, print; ready-made lists for all ten factions at all nine sizes are legal; AI games at 500, 1,000 and 3,000 points finish.
 
 ## Firefight Play AI (v1.200)
 

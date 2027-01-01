@@ -67,13 +67,12 @@ function fqWeapon(w, k) {
 function fqMakeUnit(q, side, id) {
   const b = ffBase(q);
   if (!b) return null;
-  const S = b.stats, M = [], C = [], kw = b.kw.slice();
+  const S = b.stats, M = [], C = [], kw = ffKwAll(q);
   let hx = 0;
   b.comps.forEach((c, i) => {
     const ch = ffCh(q, i), n = ffCount(c, ch);
     if (!n) return;
     const ws = c.up && ch.u ? c.up[ch.u - 1].w : c.w, base = ws.map(w => fqWeapon(w, C.length)), k = C.length;
-    ws.forEach(w => { if (w.r === "-" && w.k !== "-") kw.push(...ffSplit(w.k)); });
     if (c.eq) { ws.forEach(w => { hx += /\+1HP/.test(w.k) ? 1 : 0; }); base.filter(w => w.d).forEach(w => { for (let j = 0; j < n; j++) C[0].w.push({...w, c: 0}); }); return; }
     C.push({n: c.n.replace(/^\[Drone\]\s*/, ""), w: base.filter(w => w.d)});
     const g = c.gup && ch.g ? ch.g : 0;
@@ -115,6 +114,8 @@ function fqAuto(fid, lim) {
       if (c.gup && s.g > (ffCount(c, s))) s.g = 0;
       if (ffPts(l) > lim) { q.sel[i] = {n: 0, u: 0, g: 0}; }
     });
+    const z = ffSecondBad(q);
+    if (z) q.sel[z.i].u = 1;
   };
   for (let i = 0; i < 160 && tr.length && cm.length; i++) {
     const l = {id: "pre-" + fid, name: `${ffFacName(fid)} (ready-made)`, faction: fid, limit: lim, units: []}, add = b => {
