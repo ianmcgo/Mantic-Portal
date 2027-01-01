@@ -294,7 +294,7 @@ function hmHtml() {
     ${s.maps.length > 1 ? `<div class="hm-row"><button class="hm-b" data-hm="all">🎲 Random scenario and map for every game</button></div>` : ""}
     <label class="hm-chk"><input type="checkbox" id="hmDice"${s.dice ? " checked" : ""}> Show the D8 roll for who places first</label>
     ${bad.length ? `<p class="hm-warn">A building outlined in red stands on a Respawn Point of this scenario. Move it or make a new map.</p>` : ""}
-    ${m.pc.length && HM_SC[m.sc] && HM_SC[m.sc].book ? `<div class="hm-row"><button class="hm-b" data-hm="play">⚔ Play AI on this map</button></div>` : ""}
+    ${m.pc.length && HM_SC[m.sc] && HM_SC[m.sc].book ? `<div class="hm-row"><button class="hm-b" data-hm="play">⚔ Play on this map</button></div>` : ""}
     ${tray.length && (m.pc.length || m.hand) ? `<h3>${m.hand && ph ? HM_KINDS[ph] : "Not placed"}</h3><p>${m.hand && ph ? "Tap a piece, then a green cube." : "These did not fit, or were taken off. Tap one to add it."}</p><div class="hm-tray">${tray.filter(([k]) => !ph || HM_P[k].t === ph).map(([k, n]) => `<button class="hm-pc${HM.pick === k ? " on" : ""}" data-hmpick="${k}"${hmSpots(m, k).length ? "" : " disabled"}><img src="${HM_IMG[k]}" alt=""><span>${esc(HM_P[k].n)}</span>${n > 1 ? `<i>x${n}</i>` : ""}</button>`).join("")}</div>` : ""}
     <details${HM.kitOpen ? " open" : ""} id="hmKit"><summary>Your terrain</summary><p>Set how many of each piece you own.</p><div class="hm-row">${Object.entries(HM_KITS).map(([k, v]) => `<button class="hm-b" data-hmkit="${k}">${v[0]}</button>`).join("")}</div>
       ${kinds(t => `<div class="hm-kind">${HM_KINDS[t]}</div><div class="hm-tray">${Object.keys(HM_P).filter(k => HM_P[k].t === t).map(step).join("")}</div>`)}</details>

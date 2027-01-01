@@ -923,7 +923,7 @@ function kpTurnTxt() {
 function kpSetupHtml() {
   pcNetSet("kh", KP.setup);
   const ls = kpLists();
-  if (!ls.length) return pcEmpty(verName("kh"), "Build and save an army first. Then come back here to pick it and an opponent.", kpBtn("mload", "📂 Load a saved match") + kpBtn("close", "Back to the builder"));
+  if (!ls.length) return pcEmpty(verName("kh"), "Build and save an army first. Then come back here to pick it and an opponent.", kpBtn("mload", "📂 Load a saved match") + kpBtn("close", "Back to the builder"), pcMode(KP.setup, kpRender, "", "kh", true));
   const S = KP.setup, P0 = pcSetG(S, "kh"), sv = KP.saved;
   if (!ls.some(l => l.id === S.p)) { const c = store(true, KH_CUR); S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
   if (!pcNetPick(ls, S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
@@ -931,7 +931,7 @@ function kpSetupHtml() {
   const pl = ls.find(l => l.id === S.p), ol = pcNetPick(ls, S.o), scn = KP_SCN_OK.includes(+S.scn) ? +S.scn : S.scn === "r" ? "r" : 1;
   const size = Math.max(khLimitOf(pl), khLimitOf(ol)), dif = Math.abs(khPts(pl) - khPts(ol));
   const pics = l => l.units.map(e => { const p = khProfile(l, e); return p && p.b.img; }), inf = l => `${esc(khFacName(l.faction))} · ${l.units.length} units · ${khPts(l)} pts`;
-  return `<div class="sk-setup">${pcHero(verName("kh"), pcTitle(S, "kh"), "Line up two armies of the ancient and medieval world and fight a full battle by the Kings of War: Historical rules in this app.")}
+  return `<div class="sk-setup">${pcHero(verName("kh"), "Play", "Line up two armies of the ancient and medieval world and fight a full battle by the Kings of War: Historical rules in this app.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${kpBtn("resume", "Resume", "", "primary")} ${kpBtn("discard", "Discard")}</div>` : ""}
     ${pcMode(S, kpRender, "", "kh")}
     ${pcVs(pcArmy(0, pcNar(P0, "Your army"), `<select id="kpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, pcNar(P0, "AI opponent's army"), `<select id="kpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
@@ -942,7 +942,7 @@ function kpSetupHtml() {
       ${P0.pnp ? "" : kpDifHtml()}</div>
     <p class="sk-muted">Table: ${scn > 6 ? Math.max(72, kpBoardW(size)) : kpBoardW(size)}" × 48" for ${size} points. You can pick the same army for both sides.</p>
     ${scn > 6 ? `<p class="sk-muted">The book gives the ${scn === 7 ? "defender" : "attacker"} 75% of the other army's points.</p>` : ""}
-    ${kpFlags(pl).concat(kpFlags(ol)).length ? `<p class="sk-warnline">Not used in Play AI yet: ${esc([...new Set(kpFlags(pl).concat(kpFlags(ol)))].join(", "))}.</p>` : ""}
+    ${kpFlags(pl).concat(kpFlags(ol)).length ? `<p class="sk-warnline">Not used in Play yet: ${esc([...new Set(kpFlags(pl).concat(kpFlags(ol)))].join(", "))}.</p>` : ""}
     ${!(scn > 6) && dif > size * 0.1 ? `<p class="sk-warnline">These armies are ${dif} points apart, so the fight will not be even.</p>` : ""}
     <div class="pc-go">${kpBtn("start", "Set up the battle", "", "primary sk-big")}${kpBtn("mload", "📂 Load a saved match")}${kpBtn("close", "Back to the builder")}</div>
     ${pcSec("khscn", "The scenario", `<p class="sk-muted">${scn === "r" ? "Rolled on the book's two Scenario Charts." : `<b>${scn}. ${esc(KP_SCN[scn])}</b> ${esc(KP_SCN_TXT[scn])}`}</p>`, true)}

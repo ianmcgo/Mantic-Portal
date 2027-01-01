@@ -465,7 +465,7 @@ function pcSec(key, title, html, open) {
   return `<details class="pc-sec" data-pcs="${key}" ${on ? "open" : ""}><summary>${esc(title)}</summary><div>${html}</div></details>`;
 }
 
-function pcEmpty(kick, text, btns) { return `<div class="sk-setup">${pcHero(kick, "Play against the AI", text)}<div class="pc-go">${btns}</div></div>`; }
+function pcEmpty(kick, text, btns, modes) { return `<div class="sk-setup">${pcHero(kick, "Play", text)}${modes || ""}<div class="pc-go">${btns}</div></div>`; }
 
 function pcSharp() { return Math.min(innerWidth, innerHeight) < 560 ? 1.1 : 1.6; }
 

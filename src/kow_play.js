@@ -510,13 +510,13 @@ function k4pSetup() {
   const pics = l => l.units.map(e => { const p = k4Profile(l, e); return p && k4Pic(p.b); }), inf = l => `${esc(k4Army(l.faction).name)} · ${l.units.length} units · ${k4Pts(l)} pts`;
   const sel = (id, t, L, v) => `<label>${t}<select id="${id}">${L.map(([k, n, dis]) => `<option value="${k}"${v === k ? " selected" : ""}${dis ? " disabled" : ""}>${n}</option>`).join("")}</select></label>`;
   const miss = [...new Set(k4pFlags(pl).concat(k4pFlags(ol)))];
-  return `<div class="sk-setup">${pcHero(verName("k4"), pcTitle(S, "k4"), "Pick two armies and fight a full battle: deployment, movement, charges, shooting, spells, Combat and Nerve.")}
+  return `<div class="sk-setup">${pcHero(verName("k4"), "Play", "Pick two armies and fight a full battle: deployment, movement, charges, shooting, spells, Combat and Nerve.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${k4pBtn("resume", "Resume", "", "primary")} ${k4pBtn("discard", "Discard")}</div>` : ""}
     ${pcMode(S, k4pRender, "", "k4")}
     ${pcVs(pcArmy(0, pcNar(pcSetG(S, "k4"), "Your army"), `<select id="k4pP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, pcNar(pcSetG(S, "k4"), "AI opponent's army"), `<select id="k4pO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
     <div class="sk-pick">${sel("k4pMode", "Battle", [["f", "Field battle"], ["s", "Siege (Beta): not supported yet", 1]], "f")}${sel("k4pTab", "Table", Object.entries(K4P_TABLES), S.tab || "auto")}${sel("k4pTer", "Terrain", [["l", "Light"], ["n", "Normal"], ["h", "Heavy"]], S.ter || "n")}${pcPnpWant(S) ? "" : sel("k4pDif", "AI skill", Object.keys(SK_DIF).map(k => [k, `${SK_DIF[k][0]}: ${SK_DIF[k][2]}`]), S.dif || "n")}</div>
     <p class="sk-muted">Table: ${T[0] / 12}' × ${T[1] / 12}' for ${size} points. You can pick the same army for both sides.</p>
-    ${miss.length ? `<p class="sk-warnline">Special rules in these armies that Play AI does not use yet: ${esc(miss.join(", "))}.</p>` : ""}
+    ${miss.length ? `<p class="sk-warnline">Special rules in these armies that Play does not use yet: ${esc(miss.join(", "))}.</p>` : ""}
     ${dif > size * 0.1 ? `<p class="sk-warnline">These armies are ${dif} points apart.</p>` : ""}
     <div class="pc-go">${k4pBtn("start", "Set up the battle", "", "primary sk-big")}${k4pBtn("mload", "📂 Load a saved match")}${k4pBtn("close", "Back to the builder")}</div>
     ${pcSec("k4has", "What works and what is missing", `<p class="sk-muted"><b>Works:</b> table edges, deployment and Scouts, every order with Charge!, Reform!, wrap-around and Withdraw!, several units in one charge, Hindered charges, line of sight, cover, ranged attacks, all 23 spells, Combats with several units, flank and rear attacks, Nerve, Devastated units, moves after Combat, War Engines, Individuals, Fly, the special rules and the artefacts.</p><p class="sk-muted"><b>Winning:</b> the standard game. You score the points of the enemy units you Routed and win with a lead of 10% of the size of the game.</p><p class="sk-muted"><b>Missing:</b> ${esc(K4P_PLANNED.join("; "))}.</p>`, false)}</div>`;

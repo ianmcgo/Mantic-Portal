@@ -1,4 +1,4 @@
-const DGP_UPDATES = [["v1.198", "Dungeon Saga Play AI: The Path of the Righteous as the Heroes or as the Overlord, with Easy, Normal and Hard and a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.216", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
+const DGP_UPDATES = [["v1.198", "Dungeon Saga Play: The Path of the Righteous as the Heroes or as the Overlord, with Easy, Normal and Hard and a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.216", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const dgpF = n => (+n).toFixed(2);
 const dgpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-dgp="${k}"${d || ""}>${t}</button>`;
 const dgpPct = p => p > 0 && p < 0.01 ? "<1%" : Math.round(p * 100) + "%";
@@ -258,7 +258,7 @@ function dgpSetupHtml() {
   const hs = +S.hs || 0, P = dgpParty(S.p), pics = P.u.map(k => dsImg(DGP_IMG[k] || k)), F = ["grund", "dwarf-revenant", "skeleton-warrior", "skeleton-archer", "armoured-zombie"];
   const side = `<select id="dgpHs"><option value="0" ${hs ? "" : "selected"}>Heroes</option><option value="1" ${hs ? "selected" : ""}>The Overlord</option></select>`;
   const hero = (s, sel) => pcArmy(s, pcNar(P0, s ? "The AI plays" : "You play"), sel, `${P.u.map(k => esc(dsUnit(k).n)).join(", ")}`, pics, true), ol = (s, sel) => pcArmy(s, pcNar(P0, s ? "The AI plays" : "You play"), sel, "Grund, a Dwarf Revenant, Skeletons, an Archer and 2 Armoured Zombies. 2 Commands per Turn, 22 cards.", F.map(dsImg), true), fix = t => `<b class="dgp-fix">${t}</b>`;
-  return `<div class="sk-setup">${pcHero(verName("ds"), pcTitle(S, "ds"), "The Path of the Righteous. Bring four Arcane Pillars back to life before Grund's dead overrun the hall.")}
+  return `<div class="sk-setup">${pcHero(verName("ds"), "Play", "The Path of the Righteous. Bring four Arcane Pillars back to life before Grund's dead overrun the hall.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.party)}, Round ${sv.round}, ${sv.pnp ? esc(sv.pnp.n.join(" and ")) : `you play ${sv.hs ? "the Overlord" : "the Heroes"}`}. ${dgpBtn("resume", "Resume", "", "primary")} ${dgpBtn("discard", "Discard")}</div>` : ""}
     ${pcMode(S, dgpRender, "The Overlord's cards stay hidden: the screen covers the table when the device goes to that player.", "ds")}
     ${hs ? pcVs(ol(0, side), hero(1, fix("Heroes"))) : pcVs(hero(0, side), ol(1, fix("The Overlord")))}

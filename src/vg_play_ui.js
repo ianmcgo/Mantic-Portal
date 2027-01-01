@@ -1,7 +1,7 @@
 const vpF = n => (+n).toFixed(2);
 const vpPts2 = P => P.map(p => `${vpF(p[0])},${vpF(p[1])}`).join(" ");
 const vpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-vp="${k}"${d || ""}>${t}</button>`;
-const VP_UPDATES = [["v1.181", "Vanguard Play AI: Warbands from the builder or ready-made ones, Supply Grab and Destroy the Baggage Train, Easy, Normal and Hard, and a win-rate simulator."], ["v1.205", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.212", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
+const VP_UPDATES = [["v1.181", "Vanguard Play: Warbands from the builder or ready-made ones, Supply Grab and Destroy the Baggage Train, Easy, Normal and Hard, and a win-rate simulator."], ["v1.205", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.212", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const vpSel = () => VP.sel ? vpU(VP.sel) : null;
 const vpMy = () => !!(VP.g && VP.ask && VP.ask.k === "turn" && VP.g.side === vpMe() && !VP.auto);
 const vpShort = () => innerHeight < 520;
@@ -269,7 +269,7 @@ function vpCardHtml(u) {
   if (vpOn(u) && !u.wag && vpEng(u).length) c.push(["Engaged"]);
   Object.entries({dodge: "Dodge", parry: "Parry", fly: "Fly", stealth: "Stealthy", soul: "+1 Melee die", tink: "+1 to hit", curse: "Cursed", pin: "Cannot move"}).forEach(([k, n]) => { if (u.eff[k]) c.push([n, k === "curse" || k === "pin"]); });
   if (u.eff.sp) c.push([`+${u.eff.sp} Speed`]); if (u.eff.ar || u.eff.armx) c.push(["Better Armour"]); if (u.bounty) c.push(["Bounty", 1]);
-  const nm = n => vpAbOK(n) ? esc(n) : `<s title="Not used in Play AI">${esc(n)}</s>`;
+  const nm = n => vpAbOK(n) ? esc(n) : `<s title="Not used in Play">${esc(n)}</s>`;
   return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${esc(pcOwnT(VP.g, u.side))} · ${esc(u.lb)} · ${esc(u.c.join(", "))} · ${u.pts} pts</small></div></div>
     <div class="sk-stats vp-stats">${S("Sp", 0, vpSp(u))}${S("Me", 0, u.me + "+")}${S("Ra", 0, u.ra ? u.ra + "+" : "-")}${S("Ar", 0, u.ar + "+")}${S("Ne", 0, u.ne + "+")}${S("Wn", 0, `${Math.max(0, u.wn - u.wd)}/${u.wn}`)}${S("H", 0, u.h)}</div>
     <div class="sk-conds"><span class="sk-cond">Melee ${u.md}D8</span>${u.cs ? `<span class="sk-cond">Crushing Strength ${u.cs}</span>` : ""}${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
@@ -285,7 +285,7 @@ function vpLeftHtml() {
 }
 function vpLegend() {
   const sw = (c, t, x) => `<li><span class="fp-sw vp-sw" style="background:${c}">${x || ""}</span><span>${t}</span></li>`;
-  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${vpBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="vp-leg">${sw("#24476f", pcLeg(VP.g, "The square is the model's true base, the arrow is its front. Red is the AI."), "▸")}${sw("#7a1b12", "Knocked-down. It must Stand Up first.", "⬇")}${sw("#a8741c", "Fatigued. Only one short action next time.", "F")}${sw("#2a5f3a", "Braced. Armour 1 better from the front.", "🛡")}${sw("#d9b13c", "A gold ring: this model can act now.")}</ul><h5>Moving</h5><ul class="vp-leg">${sw("#57c072", "Green: Walk, a short action.")}${sw("#e0a93c", "Amber: Run, a long action. Tap an enemy in reach to Charge.")}</ul><h5>Terrain</h5><ul class="vp-leg">${sw("#3d6a2a", "Woods and ruins: Difficult Terrain, every inch counts as 2.")}${sw("#8b8372", "Walls and hedges: obstacles, 2 more inches to cross. You can fight across them.")}${sw("#a9573a", "Houses, towers, rocks and ponds: Impassable. Nobody climbs in Play AI.")}${sw("#9fb25a", "Hills: Height 2. High ground helps shooting at lower targets.")}</ul>${VP.g.scn === 1 ? `<h5>Objectives</h5><ul class="vp-leg">${sw("#4a3a12", "Touch it with a standing model that is not Engaged, and no standing enemy touching. The ring shows who holds it.", "3")}</ul>` : ""}</div></div></div>`;
+  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${vpBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Models</h5><ul class="vp-leg">${sw("#24476f", pcLeg(VP.g, "The square is the model's true base, the arrow is its front. Red is the AI."), "▸")}${sw("#7a1b12", "Knocked-down. It must Stand Up first.", "⬇")}${sw("#a8741c", "Fatigued. Only one short action next time.", "F")}${sw("#2a5f3a", "Braced. Armour 1 better from the front.", "🛡")}${sw("#d9b13c", "A gold ring: this model can act now.")}</ul><h5>Moving</h5><ul class="vp-leg">${sw("#57c072", "Green: Walk, a short action.")}${sw("#e0a93c", "Amber: Run, a long action. Tap an enemy in reach to Charge.")}</ul><h5>Terrain</h5><ul class="vp-leg">${sw("#3d6a2a", "Woods and ruins: Difficult Terrain, every inch counts as 2.")}${sw("#8b8372", "Walls and hedges: obstacles, 2 more inches to cross. You can fight across them.")}${sw("#a9573a", "Houses, towers, rocks and ponds: Impassable. Nobody climbs in Play.")}${sw("#9fb25a", "Hills: Height 2. High ground helps shooting at lower targets.")}</ul>${VP.g.scn === 1 ? `<h5>Objectives</h5><ul class="vp-leg">${sw("#4a3a12", "Touch it with a standing model that is not Engaged, and no standing enemy touching. The ring shows who holds it.", "3")}</ul>` : ""}</div></div></div>`;
 }
 function vpMenuHtml() {
   const g = VP.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-vp="${k}">${t}</button>`;
@@ -307,8 +307,8 @@ function vpSetupHtml() {
   const opt = id => (mine.length ? `<optgroup label="Your Warbands">${mine.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(vgFac(l.faction).n)} · ${vgPts(l)} pts</option>`).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${pre.map(f => `<option value="pre-${f.id}" ${"pre-" + f.id === id ? "selected" : ""}>${esc(f.n)} (ready-made)</option>`).join("")}</optgroup>`;
   const pl = vpGet(S.p), ol = vpGet(S.o), pics = l => l.units.map(m => VG_BY[m.u].img), cnt = l => { const C = {}; l.units.forEach(m => { const n = VG_BY[m.u].n; C[n] = (C[n] || 0) + 1; }); return `${esc(vgFac(l.faction).n)} · ${vgPts(l)} pts · ${Object.entries(C).map(([n, k]) => (k > 1 ? k + " " : "") + esc(n)).join(", ")}`; };
   const un = [...new Set(vpUnused(pl).concat(vpUnused(ol)))], bad = [pl, ol].filter(l => vgIssues(l).length), scn = S.scn === "r" ? "r" : VP_SCN[S.scn] ? +S.scn : 1;
-  const notes = `${un.length ? `<p class="sk-warnline">Not used in Play AI: ${esc(un.join(", "))}.</p>` : ""}<p class="sk-muted">Models fight flat against a side of the enemy's base. Buildings are solid: nobody climbs, jumps or falls. Everything else follows the rules section of this app, with the FAQ rulings.</p>`;
-  return `<div class="sk-setup">${pcHero(verName("vg"), pcTitle(S, "vg"), "Lead a Warband through a 3 by 3 foot skirmish.")}
+  const notes = `${un.length ? `<p class="sk-warnline">Not used in Play: ${esc(un.join(", "))}.</p>` : ""}<p class="sk-muted">Models fight flat against a side of the enemy's base. Buildings are solid: nobody climbs, jumps or falls. Everything else follows the rules section of this app, with the FAQ rulings.</p>`;
+  return `<div class="sk-setup">${pcHero(verName("vg"), "Play", "Lead a Warband through a 3 by 3 foot skirmish.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${vpBtn("resume", "Resume", "", "primary")} ${vpBtn("discard", "Discard")}</div>` : ""}
     ${pcMode(S, vpRender, "", "vg")}
     ${pcVs(pcArmy(0, pcNar(P, "Your Warband"), `<select id="vpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI Warband"), `<select id="vpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
@@ -502,7 +502,7 @@ function vpOpen() {
     el = document.createElement("div");
     el.id = "vp"; el.className = "sk kp vp";
     el.setAttribute("role", "dialog");
-    el.setAttribute("aria-label", "Kings of War: Vanguard, play against the AI");
+    el.setAttribute("aria-label", "Kings of War: Vanguard, play");
     document.body.appendChild(el);
     el.addEventListener("click", vpClick);
     el.addEventListener("change", vpChange);

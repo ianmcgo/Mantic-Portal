@@ -1,4 +1,5 @@
 .pc-mode{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.pc-mode h3{grid-column:1/-1;margin:0;font-family:var(--head);font-size:18px;color:#dfe7ef}
 .pc-mb{text-align:left;padding:13px 16px;border-radius:14px;border:2px solid var(--line2,#3a4655);background:rgba(8,13,20,.72);color:#dfe7ef;cursor:pointer;font-family:var(--body);min-width:0}
 .pc-mb b{display:block;font-family:var(--head);font-size:19px;letter-spacing:.02em}
 .pc-mb small{display:block;font-size:14px;color:#aab6c3;margin-top:2px}

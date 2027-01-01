@@ -199,7 +199,7 @@ function k4Explain(sp) {
   if (miss.length) rows.push(`<p class="k4-miss">Not explained in the rules the app has: ${esc(miss.join(", "))}.</p>`);
   return rows.length ? `<details class="kh-rules"><summary>Special rules explained</summary>${rows.join("")}</details>` : "";
 }
-const k4MiniHtml = b => `<div class="k4-mini">${k4Img(b)}<p><b>${esc(b.name)}</b> · ${esc([K4.sizes[b.rows[0].s], b.type].filter(Boolean).join(", "))}</p><div class="dz-stats kh-stats k4-stats">${K4_STATS.map(([k, n]) => `<div><b>${n}</b><span>${esc(b.rows[0][k])}</span></div>`).join("")}</div><p><b>Special:</b> ${esc(b.rules.join(", "))}</p><p><b>Traits:</b> ${esc(b.traits.join(", "))}</p></div>`;
+const k4MiniHtml = b => `<div class="k4-mini">${k4Img(b)}<p><b>${esc(b.name)}</b> · ${esc([K4.sizes[b.rows[0].s], b.type].filter(Boolean).join(", "))}</p><div class="dz-stats">${K4_STATS.map(([k, n]) => `<div><b>${n}</b><span>${esc(b.rows[0][k])}</span></div>`).join("")}</div><p><b>Special:</b> ${esc(b.rules.join(", "))}</p><p><b>Traits:</b> ${esc(b.traits.join(", "))}</p></div>`;
 function k4UnitHtml(l, u, idx) {
   const p = k4Profile(l, u), b = p.b;
   const size = b.rows.length > 1 ? `<label class="kh-f"><b>Size</b> <select class="dz-input" data-k4size="${idx}">${b.rows.map(r => `<option value="${r.s}"${r.s === p.r.s ? " selected" : ""}>${k4SizeName(r)} (${k4CatName(r.cat)}), ${r.pts} pts</option>`).join("")}</select></label>` : "";
@@ -211,7 +211,7 @@ function k4UnitHtml(l, u, idx) {
   const art = `<label class="kh-f"><b>Magical artefact</b> <select class="dz-input" data-k4art="${idx}"><option value="">None</option>${[["Common", 0], ["Heroic", 1]].map(([t, h]) => { const L = K4.artefacts.filter(a => !!a.hero === !!h && (u.art === a.n || !k4ArtWhy(l, u, a))).sort((x, y) => x.p - y.p || x.n.localeCompare(y.n)); return L.length ? `<optgroup label="${t}">${L.map(a => `<option value="${esc(a.n)}"${u.art === a.n ? " selected" : ""}>${esc(a.n)} (+${a.p})</option>`).join("")}</optgroup>` : ""; }).join("")}</select></label>${p.art ? `<p class="dz-note">${esc(p.art.n)}: ${esc(p.art.t)}</p>` : ""}`;
   return `<article class="dz-unit kh-unit">${k4Img(b)}<header><h4>${esc(b.name)}</h4><span class="dz-pts">${esc(p.type)} · ${k4CatName(p.cat)}</span><span class="dz-pts">[${p.pts}]</span></header>
     ${size}
-    <div class="dz-stats kh-stats k4-stats">${K4_STATS.map(([k, n]) => `<div><b>${n}</b><span>${esc(p.r[k])}</span></div>`).join("")}</div>
+    <div class="dz-stats">${K4_STATS.map(([k, n]) => `<div><b>${n}</b><span>${esc(p.r[k])}</span></div>`).join("")}</div>
     ${p.sp.length ? `<p><b>Special:</b> ${esc(p.sp.join(", "))}</p>` : ""}
     ${b.traits.length ? `<p><b>Traits:</b> ${esc(b.traits.join(", "))}</p>` : ""}
     ${b.note ? `<p class="dz-note">${esc(b.note)}</p>` : ""}${b.stand ? `<p class="dz-note k4-stand">${esc(b.stand)}.</p>` : ""}

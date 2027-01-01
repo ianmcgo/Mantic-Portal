@@ -2,7 +2,7 @@ const sspF = n => (+n).toFixed(2);
 const sspPc = p => p <= 0 ? "0%" : Math.max(1, Math.min(99, Math.round(p * 100))) + "%";
 const sspBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-ssp="${k}"${d || ""}>${t}</button>`;
 const sspImg = n => `images/starsaga/play/${n}.webp`;
-const SSP_UPDATES = [["v1.197", "Star Saga Play AI: Mission A, Mission B, Mission 1 and a Showdown against a boss, as the Mercenaries or as the Nexus, on Easy, Normal and Hard, with a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.216", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
+const SSP_UPDATES = [["v1.197", "Star Saga Play: Mission A, Mission B, Mission 1 and a Showdown against a boss, as the Mercenaries or as the Nexus, on Easy, Normal and Hard, with a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.216", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const SSP_FN = ["up", "right", "down", "left"];
 const sspSel = () => SSP.sel ? sspU(SSP.sel) : null;
 const sspMy = () => !!(SSP.g && SSP.ask && SSP.ask.k === "turn" && !sspAI(SSP.ask.side));
@@ -348,7 +348,7 @@ function sspSetupHtml() {
   const nexSel = M.boss ? `<select id="sspBoss" aria-label="Boss">${sspBosses().map(b => opt(b.id, b.n, b.id === S.boss)).join("")}</select>` : `<select disabled aria-label="Nexus"><option>Set by the mission</option></select>`;
   const names = C.units.map(m => sspMake(m.u, 0, "q").sh).join(", "), cnt = {}; M.en.forEach(e => { const n = SS_BY[e[0] === "BOSS" ? S.boss : e[0]].n; cnt[n] = (cnt[n] || 0) + 1; });
   const A = pcArmy(me ? 1 : 0, pcNar(P0, me ? "AI Mercenaries" : "Your Mercenaries"), crewSel, esc(names) + (M.crew ? "" : ` · ${pts} credits`), C.units.map(m => SS_BY[m.u].img), true), B = pcArmy(me ? 0 : 1, pcNar(P0, me ? "Your Nexus" : "AI Nexus"), nexSel, esc(Object.entries(cnt).map(([n, k]) => (k > 1 ? k + " " : "") + n).join(", ")), nx.map(id => SS_BY[id].img), true);
-  return `<div class="sk-setup">${pcHero(verName("ss"), pcTitle(S, "ss"), "Break into the complex with Blaine's crew, or hunt them down as the Nexus.")}
+  return `<div class="sk-setup">${pcHero(verName("ss"), "Play", "Break into the complex with Blaine's crew, or hunt them down as the Nexus.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(SSP_MAPS[sv.mis].n)}, round ${sv.round || 1}. ${sspBtn("resume", "Resume", "", "primary")} ${sspBtn("discard", "Discard")}</div>` : ""}
     ${pcMode(S, sspRender, "The Nexus player sees hidden rooms and cards, so the screen covers the table when the device goes to that player.", "ss")}
     ${me ? pcVs(B, A) : pcVs(A, B)}

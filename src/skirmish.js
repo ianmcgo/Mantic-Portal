@@ -2197,7 +2197,7 @@ function skImport(file) {
   rd.onload = () => {
     let g = null;
     try { const d = JSON.parse(rd.result); g = d && d.kind === "mantic-portal-play-ai" ? d.game : d; } catch (e) {}
-    if (!g || g.v !== 1 || !Array.isArray(g.units) || !Array.isArray(g.names) || !g.fids || g.fids.some(f => !FAC[f])) { toast("That file is not a saved Play AI match"); return; }
+    if (!g || g.v !== 1 || !Array.isArray(g.units) || !Array.isArray(g.names) || !g.fids || g.fids.some(f => !FAC[f])) { toast("That file is not a saved Play match"); return; }
     pcNetDrop(SK);
     clearTimeout(SK.timer);
     SK.run = null; SK.rq = []; SK.rqSum = null; SK.sel = null; SK.pv = null; SK.meas = null; SK.saved = null;
@@ -3847,13 +3847,14 @@ function skDragEnd(svg, drop) {
 }
 
 const SK_UPDATES = [
+  ["1.222", "1 Jan 2027", "The Play AI button is now called Play. It opens on three choices: against the AI, pass and play on one device, or online on two devices."],
   ["1.221", "1 Jan 2027", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server. Hidden orders stay hidden on the other screen."],
   ["1.211", "1 Jan 2027", "Pass and play: two players can now fight on one device, each with their own names, secret order tokens and an optional time limit for each go, from 30 seconds to a day. Out of time passes that activation. Also fixed: the Take and Hold button at the end of a round did nothing."],
   ["1.154", "23 Dec 2026", "On phones the options now sit in the bottom bar instead of over the map, with the Whole table button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
-  ["1.153", "23 Dec 2026", "Measuring redone and now the same in every Play AI mode. Press Measure, tap a unit or spot, then a second one. Between units it measures the closest bases (or building edges), as shooting does, and the line shows live with a mouse."],
+  ["1.153", "23 Dec 2026", "Measuring redone and now the same in every Play mode. Press Measure, tap a unit or spot, then a second one. Between units it measures the closest bases (or building edges), as shooting does, and the line shows live with a mouse."],
   ["1.148", "23 Dec 2026", "New map look: sharper terrain with tank tracks and shell holes, team colours under every unit, unit names that stay on top and stay readable on phones, moving shot tracers, and the round's phases shown along the bottom."],
   ["1.147", "23 Dec 2026", "New look: bigger and clearer text, new panels, buttons and score bar, and a new setup screen with both sides shown. Dice are now shown one roll at a time, each with its own title, the number needed and the result, on a themed table. Tap to move on, or press Skip to results. A list of every roll follows at the end."],
-  ["1.113", "18 Dec 2026", "Fixed a leftover merge mark in the Play AI styles that stopped the map legend window, the formation buttons and the assault target outlines from being styled."],
+  ["1.113", "18 Dec 2026", "Fixed a leftover merge mark in the Play styles that stopped the map legend window, the formation buttons and the assault target outlines from being styled."],
   ["1.99", "17 Dec 2026", "Shooting checked against Chapter 5. Range and line of sight already went base by base in the Overwatch and Shooting Phases: only firing bases with a target base in range and in sight roll dice, and only target bases that some firing base can see and reach can be removed (for example, 3 bases hidden behind a building can't be removed). Fixed: Overwatch fire at an assaulting unit skipped these checks and used every base. It now uses the same base-by-base range and sight as any other shot, as the rulebook says. Bases in base contact are also checked one by one now."],
   ["1.98", "17 Dec 2026", "Move and fire areas are now one continuous solid outline each. The fire area bends in at the first thing that blocks line of sight in each direction, and the Advance and Sprint outlines bend around what blocks the move. Sprint is a paler blue line instead of a dashed one."],
   ["1.97", "17 Dec 2026", "Fire area checked against the rulebook. Indirect fire ignores line of sight but only with an Overwatch token in the Overwatch Phase, so a unit with an Indirect weapon now shows the full circle only when it has an Overwatch token (Indirect (only) weapons always do). Otherwise it shows the line-of-sight area. The area is worked out for a Height 2 target, which the rulebook gives as man-sized."],
@@ -4018,7 +4019,7 @@ function skFlagHtml(l, who) {
 function skSetupHtml() {
   pcNetSet("ew", SK.setup);
   const ls = skLists();
-  if (!ls.length) return pcEmpty(verName("ew"), "Build and save an Epic Warpath list first. Then come back here to pick it and an opponent list.", `<button class="tbtn" data-sk="mload">📂 Load a saved match</button><button class="tbtn" data-sk="close">Back to the builder</button>`);
+  if (!ls.length) return pcEmpty(verName("ew"), "Build and save an Epic Warpath list first. Then come back here to pick it and an opponent list.", `<button class="tbtn" data-sk="mload">📂 Load a saved match</button><button class="tbtn" data-sk="close">Back to the builder</button>`, pcMode(SK.setup, skRender, "", "ew", true));
   if (!ls.some(l => l.id === SK.setup.p)) SK.setup.p = (typeof cur !== "undefined" && cur && ls.some(l => l.id === cur.id)) ? cur.id : ls[0].id;
   if (!pcNetPick(ls, SK.setup.o)) SK.setup.o = (ls.find(l => l.id !== SK.setup.p) || ls[0]).id;
   const opt = id => ls.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(FAC[l.faction].n)} · ${skListPts(l)} pts</option>`).join("");
@@ -4026,7 +4027,7 @@ function skSetupHtml() {
   const sv = SK.saved, P0 = pcSetG(SK.setup, "ew");
   const ents = l => l.companies.flatMap(c => c.units), pics = l => ents(l).map(e => skImg({fid: l.faction, p: {n: (UNIT[l.faction + ":" + e.key] || {n: ""}).n}})), inf = l => `${esc(FAC[l.faction].n)} · ${ents(l).length} units · ${skListPts(l)} pts`;
   return `<div class="sk-setup">
-    ${pcHero(verName("ew"), pcTitle(SK.setup, "ew"), P0.pnp && pcNetWant("ew") ? "Play a full game on a 6' by 4' table, by the rulebook, two players each on their own device." : P0.pnp ? "Pick two lists and fight a full game on a 6' by 4' table, by the rulebook, two players on one device." : "Pick two lists and fight a full game on a 6' by 4' table, by the rulebook, against an AI that plays its own side.")}
+    ${pcHero(verName("ew"), "Play", P0.pnp && pcNetWant("ew") ? "Play a full game on a 6' by 4' table, by the rulebook, two players each on their own device." : P0.pnp ? "Pick two lists and fight a full game on a 6' by 4' table, by the rulebook, two players on one device." : "Pick two lists and fight a full game on a 6' by 4' table, by the rulebook, against an AI that plays its own side.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: Round ${sv.round || 0}, ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-sk="resume">Resume</button> <button class="tbtn" data-sk="discard">Discard</button></div>` : ""}
     ${pcMode(SK.setup, skRender, pcNetWant("ew") ? "" : "Each round both players pick their hidden orders in turn, so the other should look away when asked.", "ew")}
     ${pcVs(pcArmy(0, pcNar(P0, "Your list"), `<select id="skP">${opt(SK.setup.p)}</select>`, inf(pl), pics(pl)), pcArmy(1, pcNar(P0, "AI opponent's list"), `<select id="skO">${opt(SK.setup.o)}</select>`, inf(ol), pics(ol)))}
@@ -4797,7 +4798,7 @@ function skRender() {
   if (!el || !el.classList.contains("open") || SK.nosave) return;
   PNP.save = skSave; if (SK.g) pcAuto(SK, skNow, skTimeUp); pcPnpOn(SK.g, el, SK);
   const g = SK.g;
-  const title = g ? (g.phase === "deploy" ? "Deployment" : g.phase === "objs" ? "Objectives" : g.phase === "scout" ? "Scout moves" : g.phase === "over" ? "Game over" : `Round ${g.round} · ${skPhN(g.phase)}`) : "Play against the AI";
+  const title = g ? (g.phase === "deploy" ? "Deployment" : g.phase === "objs" ? "Objectives" : g.phase === "scout" ? "Scout moves" : g.phase === "over" ? "Game over" : `Round ${g.round} · ${skPhN(g.phase)}`) : "Play";
   const scroll = el.querySelector(".sk-panel") ? el.querySelector(".sk-panel").scrollTop : 0;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p><button class="tbtn" data-sk="close">⏏ Exit to builder</button></div></div>`;
   const fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen;
