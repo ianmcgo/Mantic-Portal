@@ -1214,7 +1214,8 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Stand-in pictures (also named under the picture): Archwraith and Nimue (Sylvan Kin art), Hunters of the Wild (Alynna Rootcaller art), Critters (owl from Dungeon Adventures), Dragon Breath (the Dragon Kindred Lord's dragon). Forest Warden and Sea Guard use background book art. Mantic's own Critters picture is on vault.manticgames.com and art of Nimue is on the Fandom wiki; both hosts are blocked from the build machine.
 - Checked: 60 simulated games against the four armies, every Elf unit used.
 
-### Empire of Dust (v1.229)
+### Empire of Dust (v1.230)
+- First merged as v1.229 at the same time as the Duplicate button (PR #233), then rebuilt as v1.230 from the combined sources.
 - Source: Ian's saved Companion page (.mht), saved with an empty list, so the parsed `orders` is []. New key: an order in the extra file with its own `tn` is added when the page has none of that name.
 - Command Orders in the app: Casket of the Damned (4+, 6 more Surge dice on the unit) is from a fan article (mandollies.com, February 2026) and a battle report thread on kowforum.com. Tenacity! is named in that thread, its 3+ is a guess from the Abyssal Dwarf and Dwarf lists. Sandstorm is left out because the thread says it has changed. The army note tells the player to check them.
 - Commandments (Monolith) is from Mantic's Fracture preview. In Play it sets `cmd`, so the Monolith gives orders with 2 dice and can never receive one.
