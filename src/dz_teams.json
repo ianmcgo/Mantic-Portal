@@ -544,7 +544,8 @@
       }
      ]
     }
-   ]
+   ],
+   "faction": "forge-fathers"
   },
   {
    "id": "blaine",
@@ -1097,7 +1098,8 @@
       }
      ]
     }
-   ]
+   ],
+   "faction": "nameless"
   },
   {
    "id": "tersia",
@@ -1364,7 +1366,8 @@
       }
      ]
     }
-   ]
+   ],
+   "faction": "rebs"
   },
   {
    "id": "nuts-and-bolts",
@@ -1681,7 +1684,8 @@
       }
      ]
     }
-   ]
+   ],
+   "faction": "marauders"
   },
   {
    "id": "hand",
@@ -1923,7 +1927,8 @@
       }
      ]
     }
-   ]
+   ],
+   "faction": "enforcers"
   },
   {
    "id": "vector-p",
@@ -2222,7 +2227,8 @@
       }
      ]
     }
-   ]
+   ],
+   "faction": "mazon-labs"
   },
   {
    "id": "surge-and-destroy",
@@ -2515,6 +2521,113 @@
       }
      ]
     }
+   ],
+   "faction": "veer-myn"
+  },
+  {
+   "id": "starter-asterians",
+   "name": "Asterian Starter Team",
+   "faction": "asterians",
+   "made": 1,
+   "pick": [
+    "Overseer (Staff of Command + Charge Blast + Energy Pulse)",
+    "Marionette (Noh Rifle)",
+    "Marionette (Noh Rifle)",
+    "Marionette (Noh Rifle)",
+    "Cypher (Force Rifle)",
+    "Cypher (Force Rifle)",
+    "Cypher (Force Rifle)",
+    "Kalyshi (Energy Bow + Glaive)",
+    "Marionette (Sniper Rifle)",
+    "Weapons Drone (Fission Beamer)",
+    "Black Talon (Noh Rifle)",
+    "Spectra (Solar Blade + Plasma Salvo)"
+   ]
+  },
+  {
+   "id": "starter-gcps",
+   "name": "GCPS Starter Team",
+   "faction": "gcps",
+   "made": 1,
+   "pick": [
+    "Corporation Major (Sword + Pistol)",
+    "Corporation Marine (Laser Rifle)",
+    "Corporation Marine (Laser Rifle)",
+    "Corporation Marine (Laser Rifle)",
+    "Corporation Marine (Laser Rifle)",
+    "Corporation Marine (Flamethrower)",
+    "Ranger (Laser Carbine)",
+    "Ranger (Laser Carbine)",
+    "Heavy Weapons Team (Missile Launcher)",
+    "Corporation Marine (Grenade Launcher)",
+    "Corporation Marine (Grenade Launcher)",
+    "Medi-bot (Electric Shock)",
+    "Riot Trooper (Riot Shotgun + Riot Mace)",
+    "Strider (Heavy Burst Laser)"
+   ]
+  },
+  {
+   "id": "starter-matsudan",
+   "name": "Matsudan Starter Team",
+   "faction": "matsudan",
+   "made": 1,
+   "pick": [
+    "Gyoji (Gunbai + Body Slam)",
+    "Haniwa Marionette (Noh Rifle)",
+    "Haniwa Marionette (Noh Rifle)",
+    "Haniwa Marionette (Noh Rifle)",
+    "Haniwa Duellist (Noh Rifle + Wakizashi)",
+    "Haniwa Duellist (Noh Rifle + Wakizashi)",
+    "Matsudan (Ion Rifle + Body Slam)",
+    "Matsudan (Shock Maul + Body Slam)",
+    "Haniwa Marionette (Sniper Rifle)",
+    "Matsudan (Ion Cannon + Body Slam)",
+    "Matsudan Inashi (Dual Light Blades + Body Slam)",
+    "Ōsanshōuo Predator (Razor Talons + Tail Sweep)"
+   ]
+  },
+  {
+   "id": "starter-nightstalkers",
+   "name": "Nightstalker Starter Team",
+   "faction": "nightstalkers",
+   "made": 1,
+   "pick": [
+    "Horror (Shadow Bolts)",
+    "Spectre (Shadow Bolts)",
+    "Spectre (Shadow Bolts)",
+    "Spectre (Astral Beam)",
+    "Reaper (Wicked Talons)",
+    "Reaper (Wicked Talons)",
+    "Butcher (Dread Blades)",
+    "Spectre (Void Blaster)",
+    "Shadow Hound (Razor Talons)",
+    "Shadow Hound (Razor Talons)",
+    "Mind Screech (Psychic Maelstrom + Astral Lance)",
+    "Dread Ravager (Heavy Void Cannon)"
+   ]
+  },
+  {
+   "id": "starter-the-plague",
+   "name": "Plague Starter Team",
+   "faction": "the-plague",
+   "made": 1,
+   "pick": [
+    "Stage 1a 'plaguelord' (Teeth And Claws)",
+    "Stage 3z 'zombie' (Teeth And Claws)",
+    "Stage 3z 'zombie' (Teeth And Claws)",
+    "Stage 3z 'zombie' (Teeth And Claws)",
+    "Stage 3z 'zombie' (Teeth And Claws)",
+    "Stage 3z 'zombie' (Teeth And Claws)",
+    "Stage 3a 'ghoul' (Rifle)",
+    "Stage 3a 'ghoul' (Rifle)",
+    "Stage 3a 'ghoul' (Rifle)",
+    "Stage 3d 'hellhound' (Teeth And Claws)",
+    "Stage 3d 'hellhound' (Teeth And Claws)",
+    "Stage 2a 'leaper' (Teeth And Claws)",
+    "Stage 3a 'ghoul' (Hmg)",
+    "Plague Swarm (Acidic Bite)",
+    "Stage 2b 'Burster' (Pusburst)",
+    "Plague Teraton (Claws)"
    ]
   }
  ],
@@ -27142,7 +27255,7 @@
      "BASE": "40mm"
     },
     "keywords": "Agile, Beast",
-    "orders": "",
+    "orders": "Costs nothing and may only be taken with The Piper, up to two. It does not count as a Living Legend or as a Troop. The limit of two is from the older Deadzone: Infestation book, because the third edition text of Swarm Lord is not available here.",
     "vp": 1,
     "pts": 0,
     "weapons": [

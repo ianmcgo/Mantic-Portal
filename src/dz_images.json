@@ -154,7 +154,9 @@
   "Stalker": "images/units/stalker.webp",
   "Malignus": "images/units/malignus-chem-thrower.webp",
   "Night Terror With Scythes": "images/units/night-terror-with-scythes.webp",
-  "Warmonger Blaine - Legendary Mercenary": "images/units/blaine.webp"
+  "Warmonger Blaine - Legendary Mercenary": "images/units/blaine.webp",
+  "The Piper": "images/wiki/the-piper.webp",
+  "The Piper - Rat Swarm": "https://www.manticgames.com/wp-content/uploads/2022/05/Veer-myn-rat-swarms-x2-500x500.jpg"
  },
  "the-plague": {
   "Murderbirds": "images/units/murderbirds.webp",

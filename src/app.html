@@ -855,6 +855,7 @@ function renderSoon() {
 
 const DZ = __DZTEAMS__;
 const DZ_TEAMS = DZ.teams;
+DZ_TEAMS.forEach(t => { if (t.pick) t.units = t.pick.map(n => JSON.parse(JSON.stringify(DZ.catalogue[t.faction].find(u => u.name === n)))); });
 const DZ_FACTIONS = DZ.factions;
 const DZ_FAC_COLORS = {"asterians":"#7fd3e6","enforcers":"#5b9be6","forge-fathers":"#e0913f","gcps":"#9cbc5e","marauders":"#d6ad3c","matsudan":"#ee7f9f","mazon-labs":"#4fd1b0","nameless":"#bb7ddb","nightstalkers":"#9aa5ff","rebs":"#c9b48a","the-plague":"#8fcc48","veer-myn":"#df6a58"};
 const dzFacColor = fid => DZ_FAC_COLORS[fid] || "#e0a63a";
@@ -895,6 +896,7 @@ function dzEquipHtml(u, idx) {
   return h ? `<div class="dz-equip">${h}</div>` : "";
 }
 const dzFacName = id => (DZ_FACTIONS.find(f => f.id === id) || {name: "Unassigned"}).name;
+const dzCount = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const dzTeamsOf = fid => DZ_TEAMS.map((t, i) => i).filter(i => (DZ_TEAMS[i].faction || null) === fid);
 const dzListsOf = fid => dzLists.filter(l => fid === null || (l.faction || null) === fid);
 const dzFindList = id => dzLists.find(l => l.id === id) || null;
@@ -930,7 +932,7 @@ function dzHome() {
     <div class="dz-actions"><button class="dz-btn primary" data-newlist>New list</button></div>
     <p class="dz-note">Choose a faction to build a list, or open a pre-constructed team.</p>
     <h3 class="dz-h3">Factions</h3>
-    <div class="dz-grid">${DZ_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${dzFacColor(f.id)}" data-fac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${dzTeamsOf(f.id).length} teams, ${dzListsOf(f.id).length} lists</span></button>`).join("")}</div>
+    <div class="dz-grid">${DZ_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${dzFacColor(f.id)}" data-fac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${dzCount(dzTeamsOf(f.id).length, "team")}, ${dzCount(dzListsOf(f.id).length, "list")}</span></button>`).join("")}</div>
     <h3 class="dz-h3">My lists</h3>${dzListCards(null)}
     ${dzPreconFold(false)}`;
 }
@@ -940,6 +942,7 @@ function dzFactionPage(fid) {
     <h2>${esc(dzFacName(fid))}</h2>
     <div class="dz-actions"><button class="dz-btn primary" data-newlist="${esc(fid)}">New list</button></div>
     <h3 class="dz-h3">My lists</h3>${dzListCards(fid)}
+    <h3 class="dz-h3">Teams</h3>${dzTeamCards(dzTeamsOf(fid))}
     ${dzPreconFold(false)}`;
 }
 
@@ -947,7 +950,7 @@ function dzTeamPage(i) {
   const t = DZ_TEAMS[i];
   return `<button class="dz-back" data-back>‹ Back</button>
     <h2>${esc(t.name)}</h2>
-    <p class="dz-note">${dzSum(t.units, "pts")} pts, ${dzSum(t.units, "vp")} VP, ${t.units.length} units. Fixed list: cannot be edited.</p>
+    <p class="dz-note">${dzSum(t.units, "pts")} pts, ${dzSum(t.units, "vp")} VP, ${t.units.length} units. Fixed list: cannot be edited.</p>${t.made ? `<p class="dz-note">Put together for this portal from the army list. It is not a Mantic team and has not been playtested.</p>` : ""}
     <div class="dz-actions"><button class="dz-btn primary" data-copyteam="${i}">Copy to a new list</button></div>
     ${t.units.map(u => dzUnitHtml(u)).join("")}`;
 }
@@ -987,10 +990,18 @@ function dzCatalogueHtml(fid) {
   }).join("") + `<p class="hint dz-pickhint">Tap a unit to see its profile and loadouts. + adds the first loadout. Greyed units explain why they can't be added.</p>`;
 }
 
-function dzCheck(units) {
+const DZ_TIED = {"The Piper - Rat Swarm": ["The Piper", 2], "Recon Drone": ["Recon Unit N32-19", 1]};
+const dzBase = u => u.name.split(" (")[0].trim();
+function dzCheck(all) {
+  const units = all.filter(u => !DZ_TIED[dzBase(u)]);
   const count = t => units.filter(u => u.type === t).length;
   const troops = units.filter(u => u.type === "Troop" && (u.vp || 0) >= 1).length;
   const out = [];
+  Object.entries(DZ_TIED).forEach(([n, [need, max]]) => {
+    const have = all.filter(u => dzBase(u) === n).length;
+    if (have && !units.some(u => dzBase(u) === need)) out.push(`${n} needs ${need} in the list.`);
+    if (have > max) out.push(`A list may have at most ${max} of ${n}.`);
+  });
   if (count("Leader") > 1) out.push(`${count("Leader")} Leaders selected. A list may have at most 1 Leader.`);
   if (count("Living Legend") > 1) out.push(`${count("Living Legend")} Living Legends selected. A list may have at most 1.`);
   if (count("Specialist") > troops) out.push("Selected Specialists exceed number of Troop (1VP+) units. Consider adding Troops (1VP+) or removing Specialist units.");
@@ -1104,13 +1115,13 @@ function dzCreateList(fid) {
 
 function dzNewListDialog() {
   const precons = DZ_TEAMS.map((t, i) => `<button class="dz-card" data-precon="${i}"><b>${esc(t.name)}</b><span>${dzSum(t.units, "pts")} pts, ${dzSum(t.units, "vp")} VP</span><span>${t.units.length} units</span></button>`).join("");
-  const facs = DZ_FACTIONS.map(f => `<button class="facbtn" style="--c:${dzFacColor(f.id)}" data-f="${esc(f.id)}"><b>${esc(f.name)}</b><small>${dzTeamsOf(f.id).length} teams</small></button>`).join("");
+  const facs = DZ_FACTIONS.map(f => `<button class="facbtn" style="--c:${dzFacColor(f.id)}" data-f="${esc(f.id)}"><b>${esc(f.name)}</b><small>${dzCount(dzTeamsOf(f.id).length, "team")}</small></button>`).join("");
   const body = `<div class="dz-wrap"><h3 class="dz-h3">Blank list by faction</h3><div class="facgrid">${facs}</div>
     <details class="dz-fold"><summary>Pre-constructed teams (${DZ_TEAMS.length})</summary><div class="dz-grid">${precons}</div></details></div>`;
   return modal("New list", body, o => {
     o.querySelectorAll("[data-precon]").forEach(b => b.onclick = () => {
       const i = +b.dataset.precon, t = DZ_TEAMS[i];
-      const l = {id: uidGen(), name: `${t.name} (copy)`, faction: t.faction || null, source: i, units: JSON.parse(JSON.stringify(t.units)), updated: Date.now()};
+      const l = {id: uidGen(), name: `${t.name} (copy)`, faction: t.faction || null, source: i, limit: 200, units: JSON.parse(JSON.stringify(t.units)), updated: Date.now()};
       dzLists.unshift(l); dzSaveLists(); o.remove(); dzGo(dzListNav(l));
     });
     o.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { const l = dzCreateList(b.dataset.f); o.remove(); dzGo(dzListNav(l)); });
@@ -1236,7 +1247,7 @@ document.querySelector("main").addEventListener("click", e => {
   if (hit("data-newlist")) return dzNewListDialog();
   if ((x = hit("data-copyteam"))) {
     const i = +x.dataset.copyteam, t = DZ_TEAMS[i];
-    const l = {id: uidGen(), name: `${t.name} (copy)`, faction: t.faction || null, source: i, units: JSON.parse(JSON.stringify(t.units)), updated: Date.now()};
+    const l = {id: uidGen(), name: `${t.name} (copy)`, faction: t.faction || null, source: i, limit: 200, units: JSON.parse(JSON.stringify(t.units)), updated: Date.now()};
     dzLists.unshift(l); dzSaveLists();
     return dzGo(dzListNav(l));
   }

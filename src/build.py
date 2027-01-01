@@ -183,6 +183,14 @@ for fid, units in dz_teams.get('catalogue', {}).items():
             u['img'] = url
             n_dz += 1
 print('deadzone images attached:', n_dz)
+for t in dz_teams['teams']:
+    if t.get('pick'):
+        cat = {u['name']: u for u in dz_teams['catalogue'][t['faction']]}
+        us = [cat[n] for n in t['pick']]
+        cnt = lambda k: sum(u['type'] == k for u in us)
+        troops = sum(u['type'] == 'Troop' and u['vp'] >= 1 for u in us)
+        if sum(u['pts'] for u in us) != 200 or cnt('Leader') > 1 or cnt('Living Legend') > 1 or cnt('Specialist') > troops or cnt('Support') > 3 * troops:
+            raise SystemExit('starter team breaks the rules: ' + t['name'])
 dz_dice = json.load(open(os.path.join(base_dir, 'dz_dice.json'), encoding='utf-8'))
 def dz_dice_uri(rel):
     with open(os.path.join(base_dir, '..', 'images', 'dice', rel), 'rb') as f:

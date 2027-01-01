@@ -17,14 +17,14 @@
 
 ## Deadzone pre-constructed teams
 
-- src/dz_teams.json holds the printed 200-point Deadzone lists (eight unique teams). build.py injects it as DZ_TEAMS.
+- src/dz_teams.json holds the nine printed 200-point Deadzone lists and five starter teams. build.py injects it as DZ_TEAMS.
 - GAMES.dz has teams: true. render() then calls renderTeams(), which shows the team selector and a read-only team sheet, with the Epic Warpath builder chrome hidden through the nogame class.
 - Team points and VP are computed from the unit data and match the printed totals.
 - Custom Deadzone list building needs the full Deadzone unit catalogue, which is not in the app yet.
 
 ## Deadzone faction and list framework
 
-- src/dz_teams.json holds factions (id, name) and the pre-constructed teams. A team can carry a "faction" id; teams without one appear only on Home and under Pre-constructed teams.
+- src/dz_teams.json holds factions (id, name) and the pre-constructed teams. A team can carry a "faction" id; teams without one (the two mercenary teams, Eiras and Blaine) appear only under Pre-constructed teams.
 - Navigation is dzNav {screen: home | faction | team | list}. Faction buttons open a faction page with New list, its saved lists and its teams.
 - Lists are stored in localStorage under ewp_dz_lists_v1 as {id, name, faction, source, units, updated}. source is the team index a list was copied from, or null.
 - A new list starts empty. Unit data for Deadzone is not in the app, so units come only from copying a pre-constructed team. Adding units needs the Deadzone catalogue.
@@ -1497,7 +1497,7 @@ Sources Ian uploaded on 23 Dec 2026, by age: 2016 Warpath Firefight book (two PD
 Roster pictures, `src/ff_images.json`. Order of choice: the uploaded books, Mantic's Firefight store photos, Mantic's Epic Warpath photos of the same vehicle or troop (some are grey renders), a stand-in. Pack photos were cut to one model.
 - Stand-ins (same model or closest model, guesses): Matsuyamori = Toshiyori, Xyressa Dawnstrike = Kalyshi Deathstrike, Matsudan Assault Gravbike = Gravbike, Matsudan Combat/Fire/Support/Heavy Assault Teams = Deadzone Matsudan models, both Daidarabotchi mechs = the Epic Warpath Daidarabotchi, Black Talon Prime, Assault Enforcer Captain, Jetbike Lieutenant, Sniper Team, Thorgarim Huscarl, GCPS Forward Observer, Medic, Ranger Lieutenant and Tank Hunters, Engineer Heavy Weapons, all Black Wing units = the GCPS model, Raptor Warlord, Gooyangii Deadeye, Ravagers, Dread Fiend, Plague Wolverines, Blitzers, Barbtail, Despoiler and Propagator, Master Creeper, both Crones, both Volt units, Scurrier, Overcharger.
 - Nameless guesses from group photos: Psychotroid, Goliath, Gunslingers.
-- No picture found: Marionette Phantom, Osanshouo Predator, Silas Vance, Nyx Shadowclaw, Salvage Engineers, Cyborg Prime, Facility Purge Unit, Jetari Sentinels, Calamiton, Caratids, Culictocite, Void Talon, Portal of Despair, Void Lurker, Kraaw, Technorati Engineer, Thralls.
+- No picture found: Marionette Phantom, Ōsanshōuo Predator, Silas Vance, Nyx Shadowclaw, Salvage Engineers, Cyborg Prime, Facility Purge Unit, Jetari Sentinels, Calamiton, Caratids, Culictocite, Void Talon, Portal of Despair, Void Lurker, Kraaw, Technorati Engineer, Thralls.
 
 ### Firefight lore and pictures in the Warpath wiki
 
@@ -1558,3 +1558,14 @@ Tests: headless AI against AI over every mission and skill, and a click bot that
 - Any DreadBall rules or data change must be carried into these files. `BP_AB` lists the supported abilities; others are shown to the player as not used through `bpUnused`.
 - Guesses: starting line is the own half off the centreline; pitch layout and the 54-card deck (`BP_CARDS`, `BP_DECK`) are made for the app because the free documents lack the deck list; every callable Foul is called; Strong Tail and Martial Artist give attackers from the rear -1; the Entry Area is the neighbours of the Entry Hex; a Stomp hurts only on a double; Giants take one hex; both odd centreline hexes count for launch hits; Sudden Death stops after 14 Rushes as a draw; Phaser ignores threats and passes through Players.
 - Not used: Coaching Assistants, Cheerleaders, support staff, Captain card decks, Punts, and the abilities missing from `BP_AB`.
+
+## Deadzone starter teams, Piper Rat Swarm, Ōsanshōuo (v1.202)
+
+- Every faction now has a team. The seven printed teams of one faction got a `faction` id, matched by their named characters. Faction pages have a Teams section. Saved lists store the team's index as `source`, so new teams must go at the end of `teams`.
+- Asterians, GCPS, Matsudan, Nightstalkers and The Plague have no printed team in the data, so each has a starter team put together here: `made: 1` and `pick`, a list of catalogue names. app.html turns `pick` into units at start-up, so points and pictures follow the catalogue. build.py stops if a pick is missing, the total is not 200 or the list breaks the composition rules. The page says it is not a Mantic team. Chosen for a spread of roles, not playtested.
+- Copies of a team get a 200-point limit. Before, they got the default 150 and showed as over.
+- `DZ_TIED` in app.html lists free companions: unit, the model it needs, and how many. They are left out of the Living Legend and Troop counts. Rat Swarm of The Piper: two at most. Recon Drone: one, with Recon Unit N32-19. Before this The Piper and his swarm blocked each other as two Living Legends.
+- Source for the swarm: 0 points and type Living Legend are in the third edition data, the rule text is not. Two at most comes from the first edition book Deadzone: Infestation ("deploy up to two vermin swarm bases"). Recheck with the third edition book. The normal Rat Swarm Troop (14 points) is a separate entry and unchanged.
+- Ōsanshōuo is the correct spelling (Japanese for giant salamander, as in the Deadzone list). The Firefight data had it without the long marks; ff_parse.py now fixes it. Saved Firefight lists look units up by id, so they show the new name by themselves.
+- Deadzone Play AI is unchanged: it uses second edition units, which have no Piper, Matsudan or starter team. Firefight Play AI takes the new name from ff_units.json.
+- Wiki search ignores accents and long marks (`fold` in wiki.tpl.html), so "osanshouo" finds Ōsanshōuo.

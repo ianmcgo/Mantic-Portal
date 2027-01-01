@@ -83,5 +83,8 @@ for div in soup.select('div.ff_unit_listing'):
         comps.append(c)
     u['comps'] = comps
     units.append(u)
+for u in units:
+    u['name'] = u['name'].replace('Osanshouo', 'Ōsanshōuo')
+    for c in u['comps']: c['n'] = c['n'].replace('OSANSHOUO', 'ŌSANSHŌUO')
 json.dump(units, open(sys.argv[2], 'w'), ensure_ascii=False, indent=1)
 print(len(units))
