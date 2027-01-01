@@ -309,6 +309,24 @@ function troopsHtml(a) {
   const us = ARTICLES.filter(u => (u.fac || []).includes(a.slug)).sort(byTitle);
   return us.length ? `<h2>Units and creatures</h2><div class="grid">${us.map(unitCard).join("")}</div>` : "";
 }
+const K4W = __K4W__;
+const k4wBtn = `<p><a class="btn" href="index.html#kow4">Open the Kings of War 4th edition section</a></p>`;
+const k4wUnit = ([f, id]) => ((K4W[f] || {}).units || []).find(u => u.id === id);
+const K4W_COLS = [["sp", "Sp"], ["me", "Me"], ["sh", "Sh"], ["de", "De"], ["us", "US"], ["att", "Att"], ["ne", "Ne"], ["ht", "Ht"]];
+const k4wTable = (L, first) => `<div class="tablewrap"><table><thead><tr><th>${first}</th>${K4W_COLS.map(c => `<th>${c[1]}</th>`).join("")}<th>Pts</th></tr></thead><tbody>${L.map(([n, r]) => `<tr><td>${n}</td>${K4W_COLS.map(c => `<td class="num">${esc(String(r[c[0]] ?? "-"))}</td>`).join("")}<td class="num">${r.pts ?? ""}</td></tr>`).join("")}</tbody></table></div>`;
+function k4UnitsHtml(a) {
+  if (!a.k4) return "";
+  return `<h2>In Kings of War 4th edition</h2>${a.k4.map(k => {
+    const u = k4wUnit(k), list = (n, L) => L && L.length ? `<p><b>${n}:</b> ${L.map(esc).join(", ")}</p>` : "";
+    return `${a.k4.length > 1 ? `<h3>${esc(u.name)}</h3>` : ""}<p>${esc(K4W[k[0]].name)} army list. ${esc(u.type + (u.lim ? ` [${u.lim}]` : ""))}.</p>${k4wTable(u.rows.map(r => [esc(r.size), r]), "Size")}${list("Special rules", u.rules)}${list("Ranged attacks", u.ranged)}${list("Spells", u.spells)}${list("Traits", u.traits)}${u.gi ? `<p><b>As the General:</b> ${esc(u.gi)}</p>` : ""}${u.note ? `<p>${esc(u.note)}</p>` : ""}${u.opts && u.opts.length ? `<p><b>Options</b></p><ul>${u.opts.map(o => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}`;
+  }).join("")}${k4wBtn}`;
+}
+function k4ArmyHtml(a) {
+  const A = K4W[a.k4army];
+  if (!A) return "";
+  const page = id => ARTICLES.find(x => (x.k4 || []).some(k => k[0] === a.k4army && k[1] === id));
+  return `<h2>Kings of War 4th edition army list</h2>${A.groups.map(([n, ids]) => `<h3>${esc(n)}</h3>${k4wTable(ids.flatMap(id => { const u = A.units.find(x => x.id === id), p = page(id); return u.rows.map((r, i) => [`${i ? "" : p ? `<a class="wl" href="#${p.slug}">${esc(u.name)}</a>` : esc(u.name)}${r.size && u.rows.length > 1 ? ` <small class="muted">${esc(r.size)}</small>` : ""}`, r]); }), "Unit")}`).join("")}${k4wBtn}`;
+}
 function articleHtml(a) {
   const kind = KIND_LABEL[a.kind] || "Game";
   const ent = KINDS.some(k => k[0] === a.kind);
@@ -317,6 +335,7 @@ function articleHtml(a) {
   body = body.split("<p>[[vanguard]]</p>").join(`<p><a class="btn" href="index.html#vanguard">Open the Vanguard section</a></p>`);
   body = body.split("<p>[[dungeon-saga]]</p>").join(`<p><a class="btn" href="index.html#dungeonsaga">Open the Dungeon Saga section</a></p>`);
   body = body.split("<p>[[dreadball]]</p>").join(`<p><a class="btn" href="index.html#dreadball">Open the DreadBall section</a></p>`);
+  body += k4ArmyHtml(a) + k4UnitsHtml(a);
   const extra = (a.kind === "faction" ? factionSections(a) : ent ? (a.rosterT ? rosterHtml(a) : "") + entitySections(a) : gameSections(a)) + (a.slug === "miniatures" ? miniList() : "");
   const facOf = a.fac ? `<p class="kind">Army: ${a.fac.map(s => `<a class="wl" href="#${s}">${esc(BY_SLUG[s].title)}</a>`).join(", ")}</p>` : "";
   const troops = troopsHtml(a);

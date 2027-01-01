@@ -2590,7 +2590,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.223 · 01 Jan 2027 23:10 UTC</span><br>
+    <span class="ver-foot">v1.223 · 01 Jan 2027 23:15 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2701,7 +2701,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.223 · 01 Jan 2027 23:10 UTC";
+const APP_VERSION = "v1.223 · 01 Jan 2027 23:15 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -2734,6 +2734,7 @@ const GAMES = {
 if (location.hash === "#dreadball") { store(false, "ewp.game", "db"); history.replaceState(null, "", location.pathname + location.search); }
 if (location.hash === "#vanguard") { store(false, "ewp.game", "vg"); history.replaceState(null, "", location.pathname + location.search); }
 if (location.hash === "#dungeonsaga") { store(false, "ewp.game", "ds"); history.replaceState(null, "", location.pathname + location.search); }
+if (location.hash === "#kow4") { store(false, "ewp.game", "k4"); history.replaceState(null, "", location.pathname + location.search); }
 if (location.hash === "#starsaga") { store(false, "ewp.game", "ss"); history.replaceState(null, "", location.pathname + location.search); }
 if (/^#join=/.test(location.hash)) { try { const k = ["vg", "ff", "aw", "db", "ds", "hf", "dz", "ss", "k4", "kh", "ar", "ew"][atob(location.hash.slice(6, 10).replace(/-/g, "+").replace(/_/g, "/")).charCodeAt(0) & 15]; if (GAMES[k]) store(false, "ewp.game", k); } catch (e) {} }
 const verTag = id => GAMES[id].ver || "(version unknown)";
@@ -4492,8 +4493,9 @@ const k4GenB = l => { const u = k4General(l); return u ? k4Base(l.faction, u.u) 
 function k4CatMap(l) {
   const M = new Map(), g = k4GenB(l);
   l.units.forEach(u => { const b = k4Base(l.faction, u.u); if (b) M.set(u, k4Row(b, u.s).cat); });
-  const on = c => l.units.filter(u => u.u === c.u && (!c.s || u.s === c.s) && M.get(u) !== c.to).slice(0, c.n || 99).forEach(u => M.set(u, c.to));
+  const on = c => l.units.filter(u => u.u === c.u && (c.no === undefined || !(u.o || []).includes(c.no)) && (!c.s || u.s === c.s) && M.get(u) !== c.to).slice(0, c.n || 99).forEach(u => M.set(u, c.to));
   (g && g.gen && g.gen.cat || []).forEach(on);
+  if (g) (k4General(l).o || []).forEach(i => (g.opts[i] && g.opts[i].cat || []).forEach(on));
   l.units.forEach(u => ((k4Base(l.faction, u.u) || {}).cat || []).forEach(on));
   return M;
 }
@@ -4525,13 +4527,14 @@ function k4Profile(l, u) {
   const r = Object.assign({}, k4Row(b, u.s)), sp = b.rules.slice(), on = (u.o || []).map(i => b.opts[i]).filter(o => o && (!o.sz || o.sz.includes(u.s)));
   const art = K4.artefacts.find(a => a.n === u.art) || null;
   let type = b.type, pts = r.pts, base = b.base || "";
-  if (b.warlord && k4General(l) === u) { sp.push("Command Specialist", 'Command Projection (15")'); (b.gen && b.gen.add || []).forEach(x => k4AddRule(sp, x)); }
+  if (b.warlord && k4General(l) === u) { const ga = b.gen && b.gen.add || []; sp.push("Command Specialist"); if (!ga.some(x => x.startsWith("Command Projection"))) sp.push('Command Projection (15")'); ga.forEach(x => k4AddRule(sp, x)); }
   on.concat(art || []).forEach(o => {
     const fx = o.fx || {};
     pts += k4OptPts(o, r.s);
     (fx.drop || []).forEach(x => { const i = sp.indexOf(x); if (i >= 0) sp.splice(i, 1); });
     (fx.add || []).concat(fx.addz && fx.addz[r.s] || []).forEach(x => k4AddRule(sp, x));
     ["me", "sh", "de", "att", "ne", "ht", "size"].forEach(k => { if (fx[k]) r[k] = fx[k]; });
+    if (fx.rz && fx.rz[r.s]) Object.assign(r, fx.rz[r.s]);
     if (fx.spd) r.sp = fx.spd;
     if (fx.sp) r.sp += fx.sp;
     if (fx.us) r.us += fx.us;
@@ -4566,6 +4569,7 @@ function k4Issues(l) {
     p.on.forEach(o => {
       if (o.one || o.form) one[o.n] = (one[o.n] || 0) + 1;
       if (o.need && (!gb || gb.id !== o.need)) out.push(`${o.n} needs ${k4Base(l.faction, o.need).name} as the General`);
+      if (o.with && !l.units.some(q => q.u === o.with)) out.push(`${o.n} needs ${k4Base(l.faction, o.with).name} in the army`);
     });
     p.lib.forEach(k => { const q = k.split("|")[0]; lb[q] = (lb[q] || 0) + 1; });
   });
@@ -4838,7 +4842,7 @@ document.querySelector("main").addEventListener("change", e => {
   }
   if (t.matches("[data-k4opt]")) {
     const [i, o] = t.dataset.k4opt.split(":").map(Number), u = l.units[i];
-    if (u) k4Change(l, u, x => { x.o = (x.o || []).filter(y => y !== o).concat(t.checked ? [o] : []); });
+    if (u) k4Change(l, u, x => { const b = k4Base(l.faction, x.u), ex = b.opts[o].ex; x.o = (x.o || []).filter(y => y !== o && !(ex && b.opts[y] && b.opts[y].ex === ex)).concat(t.checked ? [o] : []); });
   }
 });
 document.querySelector("main").addEventListener("toggle", e => {
@@ -26075,7 +26079,7 @@ function k4pCmdSpec(c) {
   if (C.o == null) return {...at, h: kpWhy(`${esc(k4pNm(c))} gives a Command Order (${k4pCmdN(c)} dice, within ${k4pCmdR(c)}"):`) + L.map(q => k4pBtn("cmdo", `📣 ${esc(q.o.n)} <small>${k4pCmdTn(c, q.o)}+</small>`, ` data-n="${esc(q.o.n)}"`)).join("") + x};
   const q = L.find(z => z.o.n === C.o);
   if (!q) return {...at, h: kpWhy("No unit can get this order.") + x};
-  return {...at, h: kpWhy(`<b>${esc(q.o.n)}</b> ${esc(q.o.t)}`) + q.L.map(u => k4pBtn("cmdt", esc(k4pNm(u)), ` data-v="${u.id}"`)).join("") + x};
+  return {...at, h: kpWhy(`<b>${esc(q.o.n)}</b><br>${esc(q.o.t)}`) + q.L.map(u => k4pBtn("cmdt", esc(k4pNm(u)), ` data-v="${u.id}"`)).join("") + x};
 }
 function k4pBreath(v, by) {
   by.filter(kpIn).forEach(w => {

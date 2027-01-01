@@ -66,7 +66,7 @@ def rules(tok):
 def gun(tok):
     out, cur = [], None
     for t in tok:
-        m = re.match(r'^(.+?) \((\d+)", ?(.*)$', t)
+        m = re.match(r'^[ ,)]*(.+?) \((\d+)"[,)]? ?(.*)$', t)
         if m:
             cur = [f'{m.group(1)}: {m.group(2)}"']
             cur += [x.strip() for x in m.group(3).split(",") if x.strip()]
@@ -100,7 +100,7 @@ def fx(t, base):
         f["spd"] = int(m.group(1))
     for k, p in (("de", r"\bDe (?:to )?(\d\+)"), ("att", r"\bAtt:? ?(\d+)(?![\d/])"), ("ne", r"\bNe (\d+\+)")):
         m = re.search(p, t)
-        if m:
+        if m and not (k == "att" and re.search(r'\d"', t)):
             f[k] = m.group(1)
     m = re.search(r"becoming (Hero/\w+(?: \w+)?)", t)
     if m:
@@ -221,6 +221,7 @@ def formation(tok):
     starts = [k for k in range(i, len(tok) - 9) if re.match(r"^\d+$", tok[k + 1]) and re.match(r"^(\d\+|-)$", tok[k + 2]) and re.match(r"^\d+\+?$", tok[k + 7])]
     for a, b in zip(starts, starts[1:] + [len(tok)]):
         t = tok[a:b]
+        t = t[:next((n for n in range(len(t) - 1) if re.match(r"^\d+ / \d+ \(", t[n + 1])), len(t))]
         q = re.match(r"^(.*?)(?: \((\w+)\))?$", t[0])
         us.append([q.group(1), [q.group(1), "?", "Pts", q.group(2) or "1"] + t[1:10] + t[10:]])
     f["who"] = slug(us[0][0])
@@ -235,6 +236,8 @@ def formation(tok):
 def orders(s):
     i = s.find("Command Orders", s.find("Total Unit Strength"))
     t = tokens(s[i - 1:i + 20000])
+    if "Description" not in t or "Result" not in t and not any(re.match(r"^\d\+$", x) for x in t[:60]):
+        return []
     k = t.index("Description") + 1
     out = []
     while k + 2 < len(t) and re.match(r"^\d\+$", t[k + 1]):

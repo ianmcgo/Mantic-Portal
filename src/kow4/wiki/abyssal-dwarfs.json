@@ -1,0 +1,258 @@
+{
+ "faction": "abyssal-dwarfs",
+ "section": [
+  "The list comes from the Arrogance expansion of December 2026. It is a slow, heavily armoured army with slaves and mutants to throw away in front of it, and a lot of short-ranged fire behind. Who leads it decides what it looks like. An Overmaster can field whole Legions of Blacksouls, Brakki Barka brings Abyssal Halfbreeds into the Core and the Bhardoom Legionnaires with them, and Dravak Dalken can march with his own company.\n\nFive Command Orders belong to this army alone. The best known is The Last Breath, which spends a unit of slaves or mutants to hurt whoever is fighting it. Hellfire Rounds, new in Arrogance, makes the army's guns better at finishing off a unit that is already badly hurt.",
+  [
+   "Mantic Games website, \"Arrogance Army Focus: Abyssal Dwarfs\"",
+   "Mantic Companion, Kings of War 4th edition list builder (Abyssal Dwarfs)"
+  ]
+ ],
+ "units": {
+  "overmaster": "overmaster-and-iron-caster",
+  "supreme-iron-caster": "overmaster-and-iron-caster",
+  "iron-caster": "overmaster-and-iron-caster",
+  "basusu-the-vile": "ba-su-su-the-vile",
+  "brakki-barka": "brakki-barka",
+  "golekh-skinflayer": "golekh-skinflayer",
+  "slave-driver": "slave-drivers",
+  "halfbreed-lord": "abyssal-halfbreeds",
+  "abyssal-halfbreeds": "abyssal-halfbreeds",
+  "dravak-dalken": "dravak-dalken",
+  "grotesque-champion": "grotesques",
+  "grotesques": "grotesques",
+  "ratkin": "ratkin-warriors-and-shock-troops",
+  "blacksouls": "blacksouls",
+  "decimators": "decimators",
+  "immortal-guard": "immortal-guard",
+  "orcs": "slave-orcs-and-gore-riders",
+  "orc-gore-riders": "slave-orcs-and-gore-riders",
+  "gargoyles": "gargoyles",
+  "lesser-obsidian-golems": "obsidian-golems",
+  "greater-obsidian-golem": "obsidian-golems",
+  "ratkin-slave-tunnel-runners": "tunnel-runners",
+  "hex-caster": "hexcaster",
+  "ratkin-slave-death-engine": "death-engine-and-shredder",
+  "hellfane": "hellfane"
+ },
+ "add": {
+  "dravak-dalken": [
+   "Dravak was hurt in the Darkwater Crusades and now relies on a Hex-throne to carry him into a fight. Dark magic ties him to his golem Magmaz: harm meant for Dravak lands on the golem, and he can send his spells out through it. He still means to become the most powerful iron-caster in Tragar, and he is as unstable as he is ambitious.",
+   [
+    "Mantic Games website, \"Arrogance Army Focus: Abyssal Dwarfs\"",
+    "Mantic Games web store, \"Abyssal Dwarfs Dravak Dalken\""
+   ]
+  ],
+  "brakki-barka": [
+   "In the 4th edition army Brakki makes the creatures around him more savage, turns regiments of Abyssal Halfbreeds into Core troops and is the only General who can call up the Bhardoom Legionnaires.",
+   [
+    "Mantic Games website, \"Arrogance Army Focus: Abyssal Dwarfs\""
+   ]
+  ],
+  "overmaster-and-iron-caster": [
+   "The richest Overmasters and the strongest sorcerers ride a Great Winged Halfbreed, a flying monster that is both a mount and a way to show off. Only a lifetime of forbidden craft can make one. In the 4th edition army an Overmaster leading as General sharpens the Ironborn troops near him, and a Supreme Iron-caster leading as General may cast two different spells in a turn.",
+   [
+    "Mantic Games web store, \"Abyssal Dwarf Great Winged Halfbreed\"",
+    "Mantic Games website, \"Arrogance Army Focus: Abyssal Dwarfs\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Abyssal Dwarfs)"
+   ]
+  ],
+  "abyssal-halfbreeds": [
+   "Halfbreed Lords are the strongest and worst of their kind, and their masters try to send them at the enemy before they turn on their own side. Arrogance brought a new model for them, which can also stand in for Brakki Barka.",
+   [
+    "Mantic Games web store, \"Abyssal Dwarf Halfbreed Lord\"",
+    "Mantic Games website, \"Arrogance Army Focus: Abyssal Dwarfs\""
+   ]
+  ],
+  "grotesques": [
+   "Arrogance made Grotesques tougher and moved them from Support to Specialist. A Grotesque Champion in the army lets one unit of them count as Core.",
+   [
+    "Mantic Games website, \"Arrogance Army Focus: Abyssal Dwarfs\""
+   ]
+  ],
+  "obsidian-golems": [
+   "Lesser Obsidian Golems are hunched and heavily muscled, and taller and much broader than a man. They are slow and dull, and fight with their fists. Since Arrogance they can carry magma cannons for short-ranged fire as well. Greater Obsidian Golems tower over a battlefield and only the greatest Overmasters can get one.",
+   [
+    "Mantic Games web store, \"Lesser Obsidian Golems Troop\"",
+    "Mantic Games web store, \"Abyssal Dwarf Greater Obsidian Golem\"",
+    "Mantic Games website, \"Arrogance Army Focus: Abyssal Dwarfs\""
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Infernox Berserkers",
+   "kind": "unit",
+   "units": [
+    "infernox-berserkers",
+    "infernox-champion"
+   ],
+   "text": "Infernox are Abyssal Dwarfs changed in the workshops of Tragar into something part dwarf, part golem and part machine. Some say the iron-casters do it as a punishment. The berserkers went willingly, because they wanted the strength. They stand far taller than other dwarfs, sealed in huge armour driven by infernal engines and dark magic, and they throw themselves into a fight once it starts.\n\nOn the table they sit between golems and Grotesques: hard to hurt, without fear, and quicker on the charge than most of the army. An Infernox Champion in the army lets one unit of them count as Specialist instead of Support.",
+   "src": [
+    "Mantic Games web store, \"Abyssal Dwarf Infernox Berserkers\"",
+    "Mantic Games web store, \"Abyssal Dwarf Infernox\"",
+    "Mantic Games website, \"Arrogance Army Focus: Abyssal Dwarfs\""
+   ],
+   "aliases": [
+    "Infernox Berserkers",
+    "Infernox Champion"
+   ]
+  },
+  {
+   "title": "Soulless",
+   "kind": "unit",
+   "units": [
+    "soulless"
+   ],
+   "text": "Soulless are rare champions of the Abyssal Dwarfs. They feel no fear, their wounds close up again, and they steady the Ironborn warriors around them. They are good at passing on the order to Channel Hatred.\n\nMantic has not published any free background for them yet, so this page says only what the army list shows.",
+   "src": [
+    "Mantic Games website, \"Arrogance Army Focus: Abyssal Dwarfs\""
+   ],
+   "aliases": [
+    "Soulless Champion",
+    "Soulless Champions"
+   ]
+  },
+  {
+   "title": "Bhardoom Legionnaires",
+   "kind": "unit",
+   "units": [
+    "bhardoom-legionnaires"
+   ],
+   "text": "The elite of the temple-bastion of Bhardoom, and the household troops of its lord, Brakki Barka. They fight much like a large block of Immortal Guard with a wall of spear points in front, and only march when Brakki himself is the General. Mantic has no separate model for them, so the picture shows the Immortal Guard.",
+   "src": [
+    "Mantic Games website, \"Arrogance Army Focus: Abyssal Dwarfs\""
+   ],
+   "aliases": [
+    "Bhardoom Legionnaires"
+   ]
+  },
+  {
+   "title": "Desolator",
+   "kind": "unit",
+   "units": [
+    "desolator"
+   ],
+   "text": "An Abyssal Despoiler chained and fused into an armoured chassis on iron tracks. The demon is the prisoner and the engine at the same time, and its rage drives the machine forward in smoke and furnace heat. It crushes what it reaches and burns what it does not with a magma cannon.\n\nRatkin who escaped from Tragar's foundries saw machines like it being built and tried to copy them. Their death engines are the poor result. The Desolator began as an idea sent in by players in Mantic's 2026 survey.",
+   "src": [
+    "Mantic Games web store, \"Abyssal Dwarf Desolator\"",
+    "Mantic Games website, \"Kings of War: Arrogance Preview - New Units and Formations\""
+   ],
+   "aliases": [
+    "Desolator"
+   ]
+  },
+  {
+   "title": "G'rog Mortar",
+   "kind": "unit",
+   "units": [
+    "grog-mortar"
+   ],
+   "text": "One of the three war engines that can be built from Mantic's 2026 kit. The Abyssal Dwarfs took old dwarf machines and remade them with the iron-casters' arts, with snarling demon faces worked into the metal. The G'rog is the lighter of the two mortars. It throws a shell a very long way, over anything in between, but has to be reloaded after every shot.",
+   "src": [
+    "Mantic Games web store, \"Abyssal Dwarf War Engine Pack\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Abyssal Dwarfs)"
+   ],
+   "aliases": [
+    "G'rog Mortar",
+    "G'rog Mortars"
+   ]
+  },
+  {
+   "title": "Angkor Heavy Mortar",
+   "kind": "unit",
+   "units": [
+    "angkor-heavy-mortar"
+   ],
+   "text": "A heavy mortar from the iron-casters' forges, and among the most feared of their war engines. It lobs huge shells packed with explosive mixtures on to any part of a battlefield. The fleet's Angkor battleships carry the same name.",
+   "src": [
+    "Mantic Games web store, \"Abyssal Dwarf Angkor Heavy Mortar\"",
+    "Mantic Games web store, \"Abyssal Dwarf War Engine Pack\""
+   ],
+   "aliases": [
+    "Angkor Heavy Mortar",
+    "Angkor Heavy Mortars"
+   ]
+  },
+  {
+   "title": "Katsuchan Rocket Launcher",
+   "kind": "unit",
+   "units": [
+    "katsuchan-rocket-launcher"
+   ],
+   "text": "A rocket launcher made to frighten as much as to kill. Its rockets burst in magical fire, and the volleys leave an enemy two bad choices: fall back, or come on into the guns of the Decimators and the axes of the Blacksouls. The fleet has a small ship of the same name.",
+   "src": [
+    "Mantic Games web store, \"Abyssal Dwarf Katsuchan Rocket Launcher\"",
+    "Mantic Games web store, \"Abyssal Dwarf War Engine Pack\""
+   ],
+   "aliases": [
+    "Katsuchan Rocket Launcher",
+    "Katsuchan Rocket Launchers"
+   ]
+  },
+  {
+   "title": "Dragon Fire Team",
+   "kind": "unit",
+   "units": [
+    "dragon-fire-team"
+   ],
+   "text": "Two dwarfs and a flame thrower. The free dwarfs trust gun designs that are thousands of years old, but the iron-casters keep inventing new ones that are dangerous to everybody nearby. A Dragon Fire Team has to get close, and then drenches the enemy in black fire. The name is also used for the flame crews on the fleet's Decimator ships.",
+   "src": [
+    "Mantic Games web store, \"Abyssal Dwarf Dragon Fire Team\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Abyssal Dwarfs)"
+   ],
+   "aliases": [
+    "Dragon Fire Teams"
+   ]
+  },
+  {
+   "title": "Dravak's Company",
+   "kind": "group",
+   "units": [
+    "hounds-of-zarak",
+    "the-iron-legion",
+    "magmaz"
+   ],
+   "text": "The force that follows Dravak Dalken, sold as a Champions box and playable in Kings of War as a formation that only he can lead. It has three parts:\n\n- **Magmaz**, a hulking golem of magma bound to Dravak by dark magic. It takes wounds in his place, and the more it is hurt the more fire it can pour out in one great blast.\n- **The Hounds of Zarak**, dwarfs with blunderbusses.\n- **The Iron Legion**, his armoured foot soldiers.\n\nThe Xirkaali are hunting Dravak, so the company is always on the move.",
+   "src": [
+    "Mantic Games web store, \"Dravak Dalken's Company\"",
+    "Mantic Games website, \"Arrogance Army Focus: Abyssal Dwarfs\""
+   ],
+   "aliases": [
+    "Dravak's Company",
+    "Magmaz",
+    "Hounds of Zarak",
+    "Iron Legion"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Abyssal Dwarfs)"
+ ],
+ "links": {
+  "Mantic Games website, \"Arrogance Army Focus: Abyssal Dwarfs\"": "https://www.manticgames.com/news/arrogance-army-focus-abyssal-dwarfs/",
+  "Mantic Games website, \"Kings of War: Arrogance Preview - New Units and Formations\"": "https://www.manticgames.com/news/kings-of-war-arrogance-preview-new-units-and-formations/",
+  "Mantic Games web store, \"Abyssal Dwarfs Dravak Dalken\"": "https://www.manticgames.com/kings-of-war/abyssal-dwarfs/dravak-dalken/",
+  "Mantic Games web store, \"Dravak Dalken's Company\"": "https://www.manticgames.com/kings-of-war-champions/dravak-dalkens-company/",
+  "Mantic Games web store, \"Abyssal Dwarf Desolator\"": "https://www.manticgames.com/kings-of-war/abyssal-dwarfs/desolator/",
+  "Mantic Games web store, \"Abyssal Dwarf Infernox Berserkers\"": "https://www.manticgames.com/kings-of-war/abyssal-dwarfs/infernox-berserkers/",
+  "Mantic Games web store, \"Abyssal Dwarf Infernox\"": "https://www.manticgames.com/kings-of-war/abyssal-dwarfs/infernox/",
+  "Mantic Games web store, \"Abyssal Dwarf Great Winged Halfbreed\"": "https://www.manticgames.com/kings-of-war/abyssal-dwarfs/great-winged-halfbreed-2026/",
+  "Mantic Games web store, \"Abyssal Dwarf Halfbreed Lord\"": "https://www.manticgames.com/kings-of-war/abyssal-dwarfs/halfbreed-lord/",
+  "Mantic Games web store, \"Abyssal Dwarf War Engine Pack\"": "https://www.manticgames.com/kings-of-war/abyssal-dwarfs/war-engine-pack/",
+  "Mantic Games web store, \"Abyssal Dwarf Greater Obsidian Golem\"": "https://www.manticgames.com/kings-of-war/abyssal-dwarf/abyssal-dwarf-greater-obsidian-golem/",
+  "Mantic Games web store, \"Lesser Obsidian Golems Troop\"": "https://www.manticgames.com/kings-of-war/abyssal-dwarf/lesser-obsidian-golem-regiment/",
+  "Mantic Games web store, \"Abyssal Dwarf Dragon Fire Team\"": "https://www.manticgames.com/kings-of-war/abyssal-dwarf/abyssal-dwarf-dragon-fire-team/",
+  "Mantic Games web store, \"Abyssal Dwarf Katsuchan Rocket Launcher\"": "https://www.manticgames.com/kings-of-war/abyssal-dwarf/abyssal-dwarf-katsuchan-rocket-launcher/",
+  "Mantic Games web store, \"Abyssal Dwarf Angkor Heavy Mortar\"": "https://www.manticgames.com/kings-of-war/abyssal-dwarf/angkor-heavy-mortar/",
+  "Mantic Companion, Kings of War 4th edition list builder (Abyssal Dwarfs)": "https://companion.manticgames.com/"
+ },
+ "captions": {
+  "supreme-iron-caster": "Supreme Iron-caster on Great Winged Halfbreed",
+  "basusu-the-vile": "Gargoyle, standing in for Ba'su'su",
+  "brakki-barka": "Halfbreed Lord, the model Mantic suggests for Brakki Barka",
+  "bhardoom-legionnaires": "Immortal Guard, standing in for the Bhardoom Legionnaires",
+  "gargoyles": "Gargoyles of the Abyssal Dwarf army",
+  "ratkin": "Ratkin slaves"
+ },
+ "credits": {}
+}

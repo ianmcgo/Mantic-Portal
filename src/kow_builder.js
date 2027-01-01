@@ -46,8 +46,9 @@ const k4GenB = l => { const u = k4General(l); return u ? k4Base(l.faction, u.u) 
 function k4CatMap(l) {
   const M = new Map(), g = k4GenB(l);
   l.units.forEach(u => { const b = k4Base(l.faction, u.u); if (b) M.set(u, k4Row(b, u.s).cat); });
-  const on = c => l.units.filter(u => u.u === c.u && (!c.s || u.s === c.s) && M.get(u) !== c.to).slice(0, c.n || 99).forEach(u => M.set(u, c.to));
+  const on = c => l.units.filter(u => u.u === c.u && (c.no === undefined || !(u.o || []).includes(c.no)) && (!c.s || u.s === c.s) && M.get(u) !== c.to).slice(0, c.n || 99).forEach(u => M.set(u, c.to));
   (g && g.gen && g.gen.cat || []).forEach(on);
+  if (g) (k4General(l).o || []).forEach(i => (g.opts[i] && g.opts[i].cat || []).forEach(on));
   l.units.forEach(u => ((k4Base(l.faction, u.u) || {}).cat || []).forEach(on));
   return M;
 }
@@ -79,13 +80,14 @@ function k4Profile(l, u) {
   const r = Object.assign({}, k4Row(b, u.s)), sp = b.rules.slice(), on = (u.o || []).map(i => b.opts[i]).filter(o => o && (!o.sz || o.sz.includes(u.s)));
   const art = K4.artefacts.find(a => a.n === u.art) || null;
   let type = b.type, pts = r.pts, base = b.base || "";
-  if (b.warlord && k4General(l) === u) { sp.push("Command Specialist", 'Command Projection (15")'); (b.gen && b.gen.add || []).forEach(x => k4AddRule(sp, x)); }
+  if (b.warlord && k4General(l) === u) { const ga = b.gen && b.gen.add || []; sp.push("Command Specialist"); if (!ga.some(x => x.startsWith("Command Projection"))) sp.push('Command Projection (15")'); ga.forEach(x => k4AddRule(sp, x)); }
   on.concat(art || []).forEach(o => {
     const fx = o.fx || {};
     pts += k4OptPts(o, r.s);
     (fx.drop || []).forEach(x => { const i = sp.indexOf(x); if (i >= 0) sp.splice(i, 1); });
     (fx.add || []).concat(fx.addz && fx.addz[r.s] || []).forEach(x => k4AddRule(sp, x));
     ["me", "sh", "de", "att", "ne", "ht", "size"].forEach(k => { if (fx[k]) r[k] = fx[k]; });
+    if (fx.rz && fx.rz[r.s]) Object.assign(r, fx.rz[r.s]);
     if (fx.spd) r.sp = fx.spd;
     if (fx.sp) r.sp += fx.sp;
     if (fx.us) r.us += fx.us;
@@ -120,6 +122,7 @@ function k4Issues(l) {
     p.on.forEach(o => {
       if (o.one || o.form) one[o.n] = (one[o.n] || 0) + 1;
       if (o.need && (!gb || gb.id !== o.need)) out.push(`${o.n} needs ${k4Base(l.faction, o.need).name} as the General`);
+      if (o.with && !l.units.some(q => q.u === o.with)) out.push(`${o.n} needs ${k4Base(l.faction, o.with).name} in the army`);
     });
     p.lib.forEach(k => { const q = k.split("|")[0]; lb[q] = (lb[q] || 0) + 1; });
   });
@@ -392,7 +395,7 @@ document.querySelector("main").addEventListener("change", e => {
   }
   if (t.matches("[data-k4opt]")) {
     const [i, o] = t.dataset.k4opt.split(":").map(Number), u = l.units[i];
-    if (u) k4Change(l, u, x => { x.o = (x.o || []).filter(y => y !== o).concat(t.checked ? [o] : []); });
+    if (u) k4Change(l, u, x => { const b = k4Base(l.faction, x.u), ex = b.opts[o].ex; x.o = (x.o || []).filter(y => y !== o && !(ex && b.opts[y] && b.opts[y].ex === ex)).concat(t.checked ? [o] : []); });
   }
 });
 document.querySelector("main").addEventListener("toggle", e => {
