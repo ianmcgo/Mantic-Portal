@@ -8,11 +8,6 @@
  },
  "armies": [
   {
-   "id": "samples",
-   "name": "Rulebook Sample Units",
-   "note": "The two complete stat lines printed in the mini rulebook, to try out the builder, the dice and Play."
-  },
-  {
    "id": "abyssal-dwarfs",
    "name": "Abyssal Dwarfs"
   },
@@ -98,110 +93,6 @@
   }
  ],
  "units": {
-  "samples": [
-   {
-    "id": "human-tribesmen",
-    "name": "Human Tribesmen",
-    "type": "Infantry",
-    "img": "human-tribesmen",
-    "page": 9,
-    "rules": [
-     "Crushing Strength (1)",
-     "Wild Charge (1)"
-    ],
-    "traits": [
-     "Barbarian"
-    ],
-    "rows": [
-     {
-      "s": "T",
-      "cat": "aux",
-      "sp": 5,
-      "me": "3+",
-      "sh": "-",
-      "de": "5+",
-      "att": "10",
-      "ne": "12+",
-      "pts": 110,
-      "us": 1,
-      "ht": 2
-     },
-     {
-      "s": "R",
-      "cat": "core",
-      "sp": 5,
-      "me": "3+",
-      "sh": "-",
-      "de": "5+",
-      "att": "12",
-      "ne": "16+",
-      "pts": 140,
-      "us": 2,
-      "ht": 2
-     },
-     {
-      "s": "H",
-      "cat": "core",
-      "sp": 5,
-      "me": "3+",
-      "sh": "-",
-      "de": "5+",
-      "att": "25",
-      "ne": "23+",
-      "pts": 230,
-      "us": 4,
-      "ht": 2
-     }
-    ],
-    "opts": [
-     {
-      "t": "Two-handed weapons instead of shields: De 4+ and Crushing Strength (2)",
-      "n": "Two-handed weapons",
-      "p": 0,
-      "fx": {
-       "de": "4+",
-       "drop": [
-        "Crushing Strength (1)"
-       ],
-       "add": [
-        "Crushing Strength (2)"
-       ]
-      }
-     }
-    ]
-   },
-   {
-    "id": "butcher-fleshripper",
-    "name": "Butcher Fleshripper",
-    "type": "Hero/Lrg Inf",
-    "img": "butcher-fleshripper",
-    "page": 9,
-    "rules": [
-     "Crushing Strength (2)",
-     "Fearless",
-     "Mindthirst",
-     "Retaliate!",
-     "Stealthy"
-    ],
-    "traits": [],
-    "rows": [
-     {
-      "s": "1",
-      "cat": "cmd",
-      "sp": 6,
-      "me": "3+",
-      "sh": "-",
-      "de": "5+",
-      "att": "6",
-      "ne": "15+",
-      "pts": 165,
-      "us": 1,
-      "ht": 3
-     }
-    ],
-    "opts": []
-   }
-  ],
   "trident-realm": [
    {
     "id": "naiad-ensnarers",
