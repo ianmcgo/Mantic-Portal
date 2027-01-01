@@ -3,9 +3,9 @@ const C={
  aw:{G:'AWP',p:'awp',el:'awp',turn:'awpAIPick()',start:'awpStart()',open:'awpOpen()',shot:'aw'},
  ff:{G:'FQ',p:'fq',el:'fq',turn:'fqAIPick()',start:'fqStart()',open:'fqOpen()'},
  vg:{G:'VP',p:'vp',el:'vp',turn:'vpAIPick()',start:'vpStart()',open:'vpOpen()'},
- db:{G:'BP',p:'bp',el:'bp',turn:'bpAIPick()',start:'bpStart()',open:'bpOpen()'},
- ds:{G:'DGP',p:'dgp',el:'dgp',turn:'dgpAIPick()',start:'dgpStart()',open:'dgpOpen()'},
- ss:{G:'SSP',p:'ssp',el:'ssp',turn:'sspAIPick()',start:'sspStart()',open:'sspOpen()'},
+ db:{G:'BP',p:'bp',el:'bp',turn:'bpAiPick(BP.ask.side)',start:'bpStart()',open:'bpOpen()'},
+ ds:{G:'DGP',p:'dgp',sd:'dgpWho',el:'dgp',turn:'dgpAIPick(DGP.ask.team)',start:'dgpStart()',open:'dgpOpen()'},
+ ss:{G:'SSP',p:'ssp',sd:'(s=>s===SSP.g.me?0:1)',el:'ssp',turn:'sspAIPick(SSP.ask)',start:'sspStart()',open:'sspOpen()'},
 };
 (async()=>{
  const [,,k,secs='60',vw='1400',vh='900',set='{}',tl='0']=process.argv; const c=C[k];
@@ -16,14 +16,14 @@ const C={
  await pg.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');
  await pg.evaluate(k=>{try{game=k}catch(e){}},k);
  await pg.evaluate(`${c.G}.show=false; ${c.open}; Object.assign(${c.G}.setup, ${set}); ${c.start}`);
- if(!(await pg.evaluate(`!!(${c.G}.g&&${c.G}.g.pnp)`))){console.log('NO PNP',errs);process.exit(1)}
+ await pg.evaluate(()=>{const b=document.querySelector('[data-ssp=told]');if(b)b.click()}); if(!(await pg.evaluate(`!!(${c.G}.g&&${c.G}.g.pnp)`))){console.log('NO PNP',errs);process.exit(1)}
  const r=await pg.evaluate(async({c,secs})=>{
   const G=eval(c.G),el=()=>document.getElementById(c.el),sl=ms=>new Promise(r=>setTimeout(r,ms)),st={turn:[0,0],click:[{},{}],fb:[{},{}],cover:0,ai:new Set(),stuck:0,you:new Set()};
-  if(c.idle)G.g.pnp.tl=.001;const t0=Date.now();let same=0,last=null,rnd=Math.random,lastShot=null;
+  if(c.idle){G.g.pnp.tl=.001;const q=G.g.pnp;if(q.tk)q.tk.left=1;if(q.ck)q.ck.left=1;}const t0=Date.now();let same=0,last=null,rnd=Math.random,lastShot=null;
   while(Date.now()-t0<secs*1000&&G.g&&!(G.g.over||G.g.phase==='over')){
    const cov=document.querySelector('#pcPass [data-pcpass=go]'); if(cov){st.cover++;cov.click();}
    const a=G.ask; if(!a){await sl(1);if(++st.stuck>4000){st.hang=JSON.stringify({p:G.g.phase,s:G.g.side});break}continue} st.stuck=0;
-   const seat=G.g.pnp.seat,side=a.side!=null?a.side:a.team!=null?a.team:G.g.side; if(seat!==side)st.mis=(st.mis||0)+1;
+   const seat=G.g.pnp.seat,side=a.side!=null?a.side:a.team!=null?a.team:G.g.side; if(seat!==(c.sd?eval(c.sd)(side):side))st.mis=(st.mis||0)+1;
    const E=el(); if(!E){st.noel=1;break}
    const w=document.createTreeWalker(E,4);let n;while(n=w.nextNode()){if(n.parentNode.closest('.sk-rot,style'))continue;const s=n.data;if(/\bAI\b/.test(s))st.ai.add(s.trim().slice(0,90)+' <'+n.parentNode.className);}
    E.querySelectorAll('.sk-lb3,.sk-llog,.sk-log').forEach(q=>{const m=q.textContent.match(/.{0,30}\b[Yy]ou\b.{0,30}/g);if(m)m.forEach(x=>st.you.add(x))});
@@ -39,7 +39,7 @@ const C={
    }
    await sl(0);
   }
-  return {over:G.g&&G.g.over,phase:G.g&&G.g.phase,round:G.g&&G.g.round,ms:Date.now()-t0,...st,ai:[...st.ai].slice(0,40),you:[...st.you].slice(0,20),log:G.g.log.slice(-25).map(x=>x.t)};
+  return {over:G.g&&G.g.over,phase:G.g&&G.g.phase,round:G.g&&(G.g.round||G.g.rush),ms:Date.now()-t0,...st,ai:[...st.ai].slice(0,40),you:[...st.you].slice(0,20),log:G.g.log.slice(-25).map(x=>x.t)};
  },{c:{...c,idle:+tl,...(process.env.CX?JSON.parse(process.env.CX):{})},secs:+secs}).catch(e=>({crash:String(e).slice(0,600)}));
  console.log(JSON.stringify(r,null,1).slice(0,7000)); console.log('ERR',errs.length,[...new Set(errs)].slice(0,5).join('\n'));
  await pg.screenshot({path:`/tmp/pnp-${k}-${vw}.png`}); await b.close();

@@ -92,12 +92,13 @@ const SSP_GEAR = {
 const sspU = id => SSP.g ? SSP.g.units.find(u => u.id === id) : null;
 const sspOn = u => !!u && !u.dead && u.x != null;
 const sspLive = u => sspOn(u) && !u.off;
-const sspAI = s => s === 1 - SSP.g.me || !!SSP.auto;
+const sspAI = s => s === 1 - SSP.g.me && !pcP(SSP.g) || !!SSP.auto;
+const sspMe = () => pcP(SSP.g) ? SSP.g.pnp.seat < 0 ? 0 : SSP.g.pnp.seat ? 1 - SSP.g.me : SSP.g.me : SSP.g.me;
 const sspMercs = () => SSP.g.units.filter(u => u.k === "merc" && !u.dead && !u.off);
 const sspEns = () => SSP.g.units.filter(u => u.side === 1 && !u.dead && !u.off);
 const sspNm = u => u.lb;
 const sspCap = s => s[0].toUpperCase() + s.slice(1);
-const sspYou = s => s === SSP.g.me ? "You" : s ? "The Nexus" : "The Mercenaries";
+const sspYou = s => pcP(SSP.g) ? `${pcPN(SSP.g, s === SSP.g.me ? 0 : 1)} (${s ? "the Nexus" : "the Mercenaries"})` : s === SSP.g.me ? "You" : s ? "The Nexus" : "The Mercenaries";
 const sspGearN = id => SSP_GEAR[id] ? SSP_GEAR[id][0] : (ssGear(id) || {n: id}).n;
 const sspGearT = id => SSP_GEAR[id] ? SSP_GEAR[id][1] : (ssGear(id) || {t: ""}).t;
 const sspHas = (u, id) => (u.gear || []).includes(id);
