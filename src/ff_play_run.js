@@ -183,7 +183,7 @@ const fqDrop = u => { const T = u.tr && fqU(u.tr); return !!T && fqFlyV(T) && !f
 const fqInvOK = u => fqK(u, "Invigorated") && !fqActOf(u).inv;
 const fqSpd = (u, m) => { const f = fqFx(u), h = fqHand(u) + (f.sp || 0); return fqDrop(u) ? u.r + 0.35 : m === "spr" ? u.sp[1] + h + (f.spr || 0) : u.sp[0] + h + (fqInvOK(u) ? 3 : 0); };
 const fqReOpt = (t, k) => ({...(k === "sup" ? {blz: 1} : {ctl: 1}), clear: 1, re: 1, owp: t.pin ? 1 : 0});
-const fqOwOK = u => !u.in && fqK(u, "Evade") || (fqK(u, "Counter Charge") && u.AS) || (fqK(u, "Controlled Fire") && fqGuns(u).length) || (fqK(u, "Suppressive Fire") && fqGuns(u).some(q => q.w.K["Blaze Away"]));
+const fqOwOK = u => (!u.in && fqReac(u, "Evade")) || (fqReac(u, "Counter Charge") && u.AS) || (fqReac(u, "Controlled Fire") && fqGuns(u).length) || (fqReac(u, "Suppressive Fire") && fqGuns(u).some(q => q.w.K["Blaze Away"]));
 function fqSmk(u) {
   if (u.tr || (u.os.smoke && fqK(u, "One-Shot"))) return null;
   const L = fqGuns(u).filter(q => q.w.K.Smoke != null), A = fqActOf(u), q = L[0];
@@ -517,14 +517,14 @@ function* fqAssaultDo(u, t, c) {
 }
 function fqReacts(t, u) {
   if (t.dead || ((t.done || t.pin) && !t.ow)) return [];
-  const O = [], S = fqK(t, "Suppressive Fire") && fqShots(t, u, fqReOpt(t, "sup")), C = fqK(t, "Controlled Fire") && fqShots(t, u, fqReOpt(t, "con"));
+  const O = [], S = fqReac(t, "Suppressive Fire") && fqShots(t, u, fqReOpt(t, "sup")), C = fqReac(t, "Controlled Fire") && fqShots(t, u, fqReOpt(t, "con"));
   if (fqReac(t, "Counter Charge") && t.AS) O.push({k: "ctr", t: "⚔ Counter Charge: strike at the same time as a Charge, or before an Advance"});
   if (C) O.push({k: "con", t: `🎯 Controlled Fire: about ${C.e.d.toFixed(1)} damage`});
   if (S) O.push({k: "sup", t: `🔥 Suppressive Fire: ${Math.round(S.e.any * 100)}% to pin the attacker`});
   if (fqReac(t, "Evade") && !t.in && !t.pin) O.push({k: "eva", t: `💨 Evade: ${Math.round(fqNerveP(t) * 100)}% to step away`});
   return O;
 }
-const fqReac = (u, n) => fqK(u, n);
+const fqReac = (u, n) => u.rc.includes(n);
 function fqToward(u, x, y, F, bud) {
   let best = null, a = Math.atan2(y - u.y, x - u.x);
   const D = Math.hypot(x - u.x, y - u.y);

@@ -2,7 +2,7 @@ const fqF = n => (+n).toFixed(2);
 const fqPts2 = P => P.map(p => `${fqF(p[0])},${fqF(p[1])}`).join(" ");
 const fqPct = v => `${Math.round(Math.max(0, Math.min(1, v)) * 100)}%`;
 const fqBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-fq="${k}"${d || ""}>${t}</button>`;
-const FQ_UPDATES = [["v1.200", "Firefight Play AI: your lists or ready-made Strike Forces from 750 to 2,000 points, five missions, Faction and Command Orders, Assault Reactions, buildings, transports, Easy, Normal and Hard, and a win-rate simulator."], ["v1.203", "Play AI now follows version 2 of the rules. New actions: Overwatch and Steady Aim. You choose who goes first when you have the Initiative, each Faction Order works once a Round, and cover, charging, vehicles, terrain, smoke and about 30 keywords work the way version 2 says."]];
+const FQ_UPDATES = [["v1.200", "Firefight Play AI: your lists or ready-made Strike Forces from 750 to 2,000 points, five missions, Faction and Command Orders, Assault Reactions, buildings, transports, Easy, Normal and Hard, and a win-rate simulator."], ["v1.206", "Play AI now follows version 2 of the rules. New actions: Overwatch and Steady Aim. You choose who goes first when you have the Initiative, each Faction Order works once a Round, and cover, charging, vehicles, terrain, smoke and about 30 keywords work the way version 2 says. Units now also use their Assault Reactions, which never happened before."]];
 const fqSel = () => FQ.sel ? fqU(FQ.sel) : null;
 const fqMy = () => !!(FQ.g && FQ.ask && FQ.ask.k === "turn" && FQ.g.side === 0 && !FQ.auto);
 const fqSmall = () => innerHeight < 520;

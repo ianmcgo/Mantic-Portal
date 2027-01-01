@@ -1469,6 +1469,11 @@ Tests (Chromium): 60 AI against AI games per pairing, all finished with no overl
 - Chapter titles are looked up by `data-openrules`, and the builder links to "scenarios" (version 3) and "missions" (version 2). Keep those titles.
 - Maps are inline SVG from `grid()`, read from the book's mission pictures.
 - The text is rewritten in short words, numbers kept. Guesses are marked in notes: 16 points in the mercenary fee table, the Plague objective timing in Message Received, and the Enforcers' campaign result line.
+- `src/dz3_rules.py` (v1.203) runs before `dz2_rules.add()` and fills the gaps of the Version 3 chapters: Setup, Recon and Victory, Items and Equipment, 45 keywords (reader, popups and wiki glossary), additions to existing sections (`MORE`) and the chapter Changes Between Printings (`DIFF`). The build stops if a keyword is already in `deadzone_rules.json` or a section name is gone.
+- Source: Ian's Order of Gamers summary v1.4 (Feb 2023, of the 2021 rulebook), written in new words, plus FAQ and Errata v1.2, which wins. The pages transcribed before it (pp. 13-87) are from a later printing: the errata is worked in, page numbers differ and keywords such as Elusive and Toxic Smoke are new. So they win over the summary, and the summary only fills gaps.
+- Still missing for version 3: Recon table, most Leader special orders, and keywords such as Augmented, Quick Reposition, Overwatch, Stalwart and Swarm Lord. The summary has no unit rules, so it does not settle the limit of two Rat Swarms.
+- Guesses, marked in the text: the number after It Burns!, the reach of a Medic's Resilient (1), Stimulants work on Shoot or Assault.
+- Play AI was checked against version 2 and stays on it. Version 3 differs in Blaze Away (4 dice), HP instead of Size, falling (1 die less), Medic, Heavy, Toxic (n), Rampage and more, so a switch needs the third edition units too.
 - When third edition arrives: extend the Version 3 chapters in `deadzone_rules.json`, move them first in `add()`, and change `GAMES.dz` `ver` and `verNote`.
 
 ### Dungeon Saga Play AI (v1.198)
@@ -1529,6 +1534,17 @@ Roster pictures, `src/ff_images.json`. Order of choice: the uploaded books, Mant
 - Tests that found the most: AI against AI with overlap and off-table checks, and a click bot on the real page. Run the click bot over http: Chromium can lose localStorage of a `file://` page on a quick reload, which looks like a save bug.
 - `skPaintTer(ter, seed, W0, H0)` takes an optional table size for this mode.
 
+## Firefight version 2 check (v1.206)
+
+- Source: Firefight_v2.pdf, a fan summary (January 2024) of the 2023 version 2 rulebook. Text is rewritten in own words. Source letter `V` in keywords.txt and the tag "v2 summary" in rules.txt mark what it changed. It replaces older notes above where they differ (half dice, smoke terrain, Regeneration on 5+, Defensible armor).
+- Not in the source: Faction and Command Orders, the eight new missions, texts for Mindthirst, Mines and Rapid Redeployment. Target Lock and Increased Logistics are guesses.
+- Builder rules already matched. The summary may limit Troop copies too ("each unit entry"); Mantic's post exempts them, so that was kept.
+- Assault Reactions are in `u.rc`, never in `u.K`: read them with `fqReac`. Up to v1.205 it read `u.K`, so no unit ever reacted.
+- Readings used: an Overwatch marker stays until a lost or drawn Assault; while Pinned, Counter Charge is -2 in place of the -1 and Controlled Fire gets a further -1; Regeneration comes before the Nerve tests in the End Phase; the vehicle column "on foot and others" is used for Tracked vehicles; Indirect with Slow Reload in a Shoot action hits on 8 (Vehicles 7+); Medic (Self) heals only itself; smoke uses the Shoot action, or is free after shooting with Targeting Systems; a newly Pinned unit Hits the Dirt by itself unless it has Elusive 2+.
+- Play AI keeps simple: placeholder buildings have one floor and hold 5 per 3 inch cube, no hills or fortified terrain, no HVA.
+- State added: unit `ow`, `sm`, `nod`; game `rd`, `t0`, `ouse`. Old saves load: `fqResume` drops smoke terrain and missing fields read as 0.
+- Tested with about 130 AI games at 750 to 2,000 points (overlap, off table, room to deploy), forced smoke games, an old save and a click bot at 1400x850 and 844x390. Mazon Labs and Nameless are still the weakest.
+
 ## Star Saga Play AI (v1.197)
 Files, joined in this order by build.py: ss_play.js (missions, cards, loot, board parser), ss_play_rules.js (geometry, sight, movement field, odds), ss_play_ai.js (both AI sides), ss_play_run.js (engine and driver), ss_play_ui.js (screen), ss_play.css (class ssp). Prefix ssp, state SSP, save key ewp_ss_play_v1 (:open, :dice). Root element is `sk kp ssp`, colours in play_theme.css under `.sk.ssp`.
 - Engine: generators as in Vanguard. sspMain yields {k: turn | ask | wait | dice}; sspRun drives it, sspAnswer replies for the person, sspAIPick picks for an AI side. All game state is in SSP.g (JSON safe), so any yield can be saved and resumed; g.phase is start, merc, int, nexus or over, and g.nx holds the step inside the Nexus Phase.
@@ -1569,3 +1585,15 @@ Tests: headless AI against AI over every mission and skill, and a click bot that
 - Ōsanshōuo is the correct spelling (Japanese for giant salamander, as in the Deadzone list). The Firefight data had it without the long marks; ff_parse.py now fixes it. Saved Firefight lists look units up by id, so they show the new name by themselves.
 - Deadzone Play AI is unchanged: it uses second edition units, which have no Piper, Matsudan or starter team. Firefight Play AI takes the new name from ff_units.json.
 - Wiki search ignores accents and long marks (`fold` in wiki.tpl.html), so "osanshouo" finds Ōsanshōuo.
+
+## Armada Play AI: remaining rules, Quick Reference (v1.204)
+- About 30 ship rules, captains and upgrades now work in battle (names in `AP_OK`). Exact numbers come from Mantic articles (source letter m in ar_desc.json) or, where Mantic gives none, from player guides: Scarhandpainting's faction guide and Empire of Dust article, and TechRaptor's fleet guides (letter g, or x for both). These are not Mantic's own text: recheck when the Companion or a card is available.
+- Balefire, Fury of the Damned, Dead-eye McHardy and Stormwind Captain got a text, so the builder shows them again.
+- Ask and replay: `apTx(fn)` wraps every entry point (click, dice closed, timer through `apTm`). It keeps a snapshot of the match by object identity and tapes every die. `apAsk` throws when a question has no answer yet; the match goes back, the popup shows (`AP.lkq`), and the answer replays the same dice. Any random number used in play must come from `apRoll` or `apRnd`, and no question is asked after the dice window opened. `AP.auto` skips all of it.
+- Lucky Crew: offered on any failed skill test or a boarding roll with under half hits, never on a die that was already re-rolled. The AI uses it on failed nerve tests, a fire test of 1 and a boarding roll of 4+ dice with no hits.
+- Split boarding dice: `apSplOf`, `apRepel(u, id, split)`. The AI splits when the weaker enemy can be finished with dice to spare. Each pair is judged as its own boarding action (guess).
+- The Order of Gamers summary v1.2 that Ian sent again on 1 Jan 2027 is the same file (same checksum) the rules pages were first written from. Checked line by line: nothing was missing from the pages. It did show three Play AI faults, now fixed: a returning ship acted on its next turn (`u.skip`), a burning surrendered ship stopped testing for its fire, and a ship could repair and grapple in one activation.
+- Rules reader: "Quick Reference" chapter, `quick_chapter()` in armada_build.py. Change it with any rules change.
+Guesses: a ship that ploughs through a squadron may still shoot and is not counted as evading; a squadron that survives the collision is pushed clear; a ghost ship that would stop on top of another sails on until clear; a ghost ship emptied by boarding is removed; the AI ploughs on with large ships with more than 16 structure left; Mage-sight always picks the worse result for the target; Grappling Arm allows a target at full speed, not the grappler; Stormwind Captain gives the extra turn after the second step; Madriga once per game; surrendered burning ships use all hands.
+Still without exact text, flagged in the game: Ram, Halo of Light, Aegis Shield, Blessed Hull, Retribution, Glide, Light Oars, Hellforged Engines and others in `apNotYet`. Magic needs the spell cards.
+Tests: unit checks with fixed dice, AI against AI over all 20 scenarios, click bot on desktop and phone landscape.
