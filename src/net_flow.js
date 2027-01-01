@@ -35,14 +35,14 @@ const [,,k='vg',G='VP',p='vp',vw='1400',vh='900']=process.argv,url='http://local
  await re(B,A);ok('same game after linking again the other way round',await g(A,'netHash(X.g)')===await g(B,'netHash(X.g)')&&await g(A,'NET.n')===await g(B,'NET.n'));
  ok('sides kept',await g(A,'X.g.pnp.seat')===0&&await g(B,'X.g.pnp.seat')===1);
  await B.screenshot({path:`/tmp/f-${k}-game-${vw}.png`});
- for(const q of P){await q.keyboard.press('Escape')}
+ if(k!=='ew')for(const q of P){await q.keyboard.press('Escape')}
  await B.evaluate(([p,k])=>{const e=document.createElement('button');e.dataset[p]='surryes';document.querySelector('.sk.open').appendChild(e);e.click()},[process.env.DA||p,k]);await sl(900);
  ok('surrender reaches the other device',await g(A,'[X.g.phase,X.g.over&&X.g.over.w,X.g.over&&X.g.over.txt]'));
  await A.screenshot({path:`/tmp/f-${k}-over-${vw}.png`});
- for(const q of [A,B]){await q.evaluate(([p])=>{const e=document.createElement('button');e.dataset[p]='newgame';document.querySelector('.sk.open').appendChild(e);e.click()},[process.env.DA||p]);await sl(300)}
+ for(const q of [A,B]){await q.evaluate(([p,ng])=>{const e=document.createElement('button');e.dataset[p]=ng;document.querySelector('.sk.open').appendChild(e);e.click()},[process.env.DA||p,k==='ew'?'new':'newgame']);await sl(300)}
  await sl(300);const h=await g(A,'NET.side')===0?A:B,j=h===A?B:A;ok('back to the lobby, still linked',await h.isVisible('.pc-go .sk-big')&&!(await g(A,'X.g'))&&await g(A,'NET.up'));
  await h.click('.pc-go .sk-big');await sl(900);ok('second game runs',await g(j,'X.g.pnp.seat')===1&&await g(A,'netHash(X.g)')===await g(B,'netHash(X.g)'));
- await h.evaluate(([p])=>{const e=document.createElement('button');e.dataset[p]='newgame';document.querySelector('.sk.open').appendChild(e);e.click()},[process.env.DA||p]);await sl(500);ok('leaving a running game tells the other player',!(await g(j,'X.g')));
+ await h.evaluate(([p,ng])=>{const e=document.createElement('button');e.dataset[p]=ng;document.querySelector('.sk.open').appendChild(e);e.click()},[process.env.DA||p,k==='ew'?'new':'newgame']);await sl(500);ok('leaving a running game tells the other player',!(await g(j,'X.g')));
  await j.setViewportSize({width:390,height:844});await j.evaluate(()=>{NET.show=true;netDraw()});await j.screenshot({path:`/tmp/f-${k}-port-${vw}.png`});
  console.log(k,vw,'ERR',JSON.stringify([...new Set(errs)]));await b.close();
 })().catch(e=>{console.log('FAIL',String(e.stack).slice(0,700));process.exit(1)});

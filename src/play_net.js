@@ -75,7 +75,7 @@ function netGather(pc) {
   });
 }
 function netRole(r) { if (r != null) NET.role = r; if (!NET.gid) NET.side = NET.role || 0; }
-async function netHost() {
+async function netHost(again) {
   NET.step = "wait"; NET.err = ""; netDraw();
   netRole(0);
   try {
@@ -87,7 +87,7 @@ async function netHost() {
     NET.code = netPack(pc.localDescription.sdp, 0, NET.k, NET.oid);
     netLS("mantic_net_reply", null);
     NET.step = "host";
-  } catch (e) { netFail(e); return; }
+  } catch (e) { if (again !== 1 && e && e.message !== "none") { await netHost(1); return; } netFail(e); return; }
   netDraw();
 }
 async function netUse(text) {
@@ -226,6 +226,7 @@ function pcNetStart(X) {
   const g = X.g;
   if (!pcNetWant(NET.k) || !NET_R[NET.k] || NET_R[NET.k].X !== X) return false;
   if (!NET.up || !g.pnp) return false;
+  pcCoverOff();
   NET.gid = netB64(crypto.getRandomValues(new Uint8Array(9)));
   Object.assign(NET, {X, side: 0, n: 0, ans: [], seen: null, inq: [], end: null, over: null, rec: null});
   g.pnp = {n: [netMy(), netFoe()], seat: 0, tl: g.pnp ? g.pnp.tl : 0, ck: null, tk: null, net: {gid: NET.gid}};
@@ -412,7 +413,7 @@ function netMirRun() {
       if (!X.show || document.hidden || NET.mq.filter(q => q.t === "d").length > 2 || !Array.isArray(m.w)) continue;
       NET.mshow = true;
       const done = () => { NET.mshow = false; netMirRun(); };
-      if (!pcDice(() => m.w, `<b>${esc(m.h || "Dice")}</b><small>${esc(m.b || "")}</small>`, null, done, m.th, 1)) NET.mshow = false;
+      if (!pcDice(() => m.w.map(w => ({...w, dice: w.dice.map(x => x.kind === "d8" && R3.geo.d8vals ? {...x, face: R3.geo.d8vals.indexOf(x.v)} : x), pics: netPicIn(w.pics)})), `<b>${esc(m.h || "Dice")}</b><small>${esc(m.b || "")}</small>`, null, done, m.th, 1)) NET.mshow = false;
       continue;
     }
     const g0 = X.g, over = pcNetG(g0) && g0.phase === "over";
@@ -437,13 +438,27 @@ function pcNetAns(v) {
 }
 function netGotQa(m) {
   const r = NET_R[NET.k];
-  if (m.gid === NET.gid && NET.X && NET.drv && m.n === NET.n && r.q && r.q()) r.qa(m.v);
+  if (m.gid === NET.gid && NET.X && NET.drv && m.n === NET.n && r.q && r.q()) { NET.mlast = ""; r.qa(m.v); }
 }
 function pcNetDice(waves, sum, theme) {
   const r = NET_R[NET.k], X = NET.X;
   if (!r || !r.mir || !X || !pcNetG(X.g) || !NET.drv || !NET.up) return;
   const N = x => pcNar(X.g, x), P = /<b>(.*?)<\/b>(?:<small>(.*?)<\/small>)?/.exec(N(sum)) || [], T = x => { const e = new DOMParser().parseFromString(String(x || ""), "text/html"); return e.body.textContent; };
-  netSend({t: "d", gid: NET.gid, th: theme, h: T(P[1]), b: T(P[2]), w: waves().map(w => ({label: T(N(w.label)), dice: w.dice, res: T(w.res == null ? N(pcWaveRes(w)) : N(w.res)), who: pcWho(w), pics: w.pics}))});
+  netSend({t: "d", gid: NET.gid, th: theme, h: T(P[1]), b: T(P[2]), w: waves().map(w => ({label: T(N(w.label)), dice: w.dice, res: T(w.res == null ? N(pcWaveRes(w)) : N(w.res)), who: pcWho(w), pics: netPicOut(w.pics)}))});
+}
+function netPicOut(L) {
+  if (!Array.isArray(L)) return null;
+  return L.map(h => {
+    const d = h && new DOMParser().parseFromString(String(h), "text/html"), r = d && d.querySelector(".sk-rpic"), q = s => r.querySelector(s), b = r && q("b");
+    if (!r || !b) return null;
+    const i = q("img"), p = i && i.parentNode, n = q("small");
+    return {k: r.classList.contains("def") ? "def" : "att", i: i ? i.getAttribute("src") : "", c: p && p !== r ? p.className : "", j: i ? i.className : "", l: b.textContent, s: b.className, n: n ? n.textContent : ""};
+  });
+}
+function netPicIn(L) {
+  if (!Array.isArray(L)) return null;
+  const c = x => esc(String(x || "").replace(/[^\w -]/g, ""));
+  return L.map(p => p && typeof p === "object" ? `<div class="sk-rpic ${p.k === "def" ? "def" : "att"}">${/^(images\/|https:\/\/)/.test(p.i || "") ? `<span class="${c(p.c)}"><img class="${c(p.j)}" src="${esc(p.i)}" alt="" onerror="this.remove()"></span>` : ""}<b class="${c(p.s)}">${esc(p.l || "")}</b>${p.n ? `<small>${esc(p.n)}</small>` : ""}</div>` : "");
 }
 function pcNetTake(X) {
   const r = NET_R[NET.k];

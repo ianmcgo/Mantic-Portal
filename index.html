@@ -2582,7 +2582,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.220 · 01 Jan 2027 20:12 UTC</span><br>
+    <span class="ver-foot">v1.221 · 01 Jan 2027 20:25 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2693,7 +2693,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.220 · 01 Jan 2027 20:12 UTC";
+const APP_VERSION = "v1.221 · 01 Jan 2027 20:25 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -10360,7 +10360,7 @@ function netGather(pc) {
   });
 }
 function netRole(r) { if (r != null) NET.role = r; if (!NET.gid) NET.side = NET.role || 0; }
-async function netHost() {
+async function netHost(again) {
   NET.step = "wait"; NET.err = ""; netDraw();
   netRole(0);
   try {
@@ -10372,7 +10372,7 @@ async function netHost() {
     NET.code = netPack(pc.localDescription.sdp, 0, NET.k, NET.oid);
     netLS("mantic_net_reply", null);
     NET.step = "host";
-  } catch (e) { netFail(e); return; }
+  } catch (e) { if (again !== 1 && e && e.message !== "none") { await netHost(1); return; } netFail(e); return; }
   netDraw();
 }
 async function netUse(text) {
@@ -10511,6 +10511,7 @@ function pcNetStart(X) {
   const g = X.g;
   if (!pcNetWant(NET.k) || !NET_R[NET.k] || NET_R[NET.k].X !== X) return false;
   if (!NET.up || !g.pnp) return false;
+  pcCoverOff();
   NET.gid = netB64(crypto.getRandomValues(new Uint8Array(9)));
   Object.assign(NET, {X, side: 0, n: 0, ans: [], seen: null, inq: [], end: null, over: null, rec: null});
   g.pnp = {n: [netMy(), netFoe()], seat: 0, tl: g.pnp ? g.pnp.tl : 0, ck: null, tk: null, net: {gid: NET.gid}};
@@ -10697,7 +10698,7 @@ function netMirRun() {
       if (!X.show || document.hidden || NET.mq.filter(q => q.t === "d").length > 2 || !Array.isArray(m.w)) continue;
       NET.mshow = true;
       const done = () => { NET.mshow = false; netMirRun(); };
-      if (!pcDice(() => m.w, `<b>${esc(m.h || "Dice")}</b><small>${esc(m.b || "")}</small>`, null, done, m.th, 1)) NET.mshow = false;
+      if (!pcDice(() => m.w.map(w => ({...w, dice: w.dice.map(x => x.kind === "d8" && R3.geo.d8vals ? {...x, face: R3.geo.d8vals.indexOf(x.v)} : x), pics: netPicIn(w.pics)})), `<b>${esc(m.h || "Dice")}</b><small>${esc(m.b || "")}</small>`, null, done, m.th, 1)) NET.mshow = false;
       continue;
     }
     const g0 = X.g, over = pcNetG(g0) && g0.phase === "over";
@@ -10722,13 +10723,27 @@ function pcNetAns(v) {
 }
 function netGotQa(m) {
   const r = NET_R[NET.k];
-  if (m.gid === NET.gid && NET.X && NET.drv && m.n === NET.n && r.q && r.q()) r.qa(m.v);
+  if (m.gid === NET.gid && NET.X && NET.drv && m.n === NET.n && r.q && r.q()) { NET.mlast = ""; r.qa(m.v); }
 }
 function pcNetDice(waves, sum, theme) {
   const r = NET_R[NET.k], X = NET.X;
   if (!r || !r.mir || !X || !pcNetG(X.g) || !NET.drv || !NET.up) return;
   const N = x => pcNar(X.g, x), P = /<b>(.*?)<\/b>(?:<small>(.*?)<\/small>)?/.exec(N(sum)) || [], T = x => { const e = new DOMParser().parseFromString(String(x || ""), "text/html"); return e.body.textContent; };
-  netSend({t: "d", gid: NET.gid, th: theme, h: T(P[1]), b: T(P[2]), w: waves().map(w => ({label: T(N(w.label)), dice: w.dice, res: T(w.res == null ? N(pcWaveRes(w)) : N(w.res)), who: pcWho(w), pics: w.pics}))});
+  netSend({t: "d", gid: NET.gid, th: theme, h: T(P[1]), b: T(P[2]), w: waves().map(w => ({label: T(N(w.label)), dice: w.dice, res: T(w.res == null ? N(pcWaveRes(w)) : N(w.res)), who: pcWho(w), pics: netPicOut(w.pics)}))});
+}
+function netPicOut(L) {
+  if (!Array.isArray(L)) return null;
+  return L.map(h => {
+    const d = h && new DOMParser().parseFromString(String(h), "text/html"), r = d && d.querySelector(".sk-rpic"), q = s => r.querySelector(s), b = r && q("b");
+    if (!r || !b) return null;
+    const i = q("img"), p = i && i.parentNode, n = q("small");
+    return {k: r.classList.contains("def") ? "def" : "att", i: i ? i.getAttribute("src") : "", c: p && p !== r ? p.className : "", j: i ? i.className : "", l: b.textContent, s: b.className, n: n ? n.textContent : ""};
+  });
+}
+function netPicIn(L) {
+  if (!Array.isArray(L)) return null;
+  const c = x => esc(String(x || "").replace(/[^\w -]/g, ""));
+  return L.map(p => p && typeof p === "object" ? `<div class="sk-rpic ${p.k === "def" ? "def" : "att"}">${/^(images\/|https:\/\/)/.test(p.i || "") ? `<span class="${c(p.c)}"><img class="${c(p.j)}" src="${esc(p.i)}" alt="" onerror="this.remove()"></span>` : ""}<b class="${c(p.s)}">${esc(p.l || "")}</b>${p.n ? `<small>${esc(p.n)}</small>` : ""}</div>` : "");
 }
 function pcNetTake(X) {
   const r = NET_R[NET.k];
@@ -10939,7 +10954,7 @@ const SK_OKKW = /^(Capacity|Orbital Deployment|Subterranean Deployment|Hover Dep
 const SK_PARTKW = {"Fly": "fliers get -2 to hit, ignore terrain, can't assault or be assaulted and can't be hit by 15\" or shorter weapons; front arc and minimum move are not checked", "Blast": "templates are counted, not placed: each template covers about 3 small, 2 medium or 1 large base of the target only", "Command Radius": "used for pin tests and Strategic Orders; measured from the edge of the unit's footprint", "Primary Weapon": "each Primary Weapon group picks its own target, but one group at a time: main weapons first, then each Primary Weapon (the rulebook declares every target before any attack)"}
 const SK_OKRULE = ["Thunderstomp", "Troop Transport", "Assault Ship", "Homing Beacon", "Armoured Fist", "Alpha Strike", "The Great Tunnel", "The Spawning", "Weapon Master", "Battlemancer", "Command and Conquer", "Rolling Firepower", "Damage Control", "Mind Wipe", "Neurocrine Surge", "Tower of Terror", "Asset Mining"];
 const SK_PARTRULE = {"Displacement": "teleporting works; moving the unit into Reserve is not offered"};
-const SK = {meas: null, rq: [], rqSum: null, g: null, sel: null, pv: null, info: null, zoom: false, timer: 0, cache: {}, setup: {p: "", o: ""}, logAll: false};
+const SK = {show: true, meas: null, rq: [], rqSum: null, g: null, sel: null, pv: null, info: null, zoom: false, timer: 0, cache: {}, setup: {p: "", o: ""}, logAll: false};
 
 function skD(n) {
   let v;
@@ -10983,6 +10998,7 @@ function skRunGo() {
 function skFOAnswer(yes) {
   const R = SK.run;
   if (!R || !R.ask) return;
+  if (R.far) { SK.run = null; pcNetAns(yes); return; }
   R.ans.push(yes); R.ask = null;
   skSnap(R);
   skRunGo();
@@ -13123,6 +13139,7 @@ function skImport(file) {
     let g = null;
     try { const d = JSON.parse(rd.result); g = d && d.kind === "mantic-portal-play-ai" ? d.game : d; } catch (e) {}
     if (!g || g.v !== 1 || !Array.isArray(g.units) || !Array.isArray(g.names) || !g.fids || g.fids.some(f => !FAC[f])) { toast("That file is not a saved Play AI match"); return; }
+    pcNetDrop(SK);
     clearTimeout(SK.timer);
     SK.run = null; SK.rq = []; SK.rqSum = null; SK.sel = null; SK.pv = null; SK.meas = null; SK.saved = null;
     SK.g = skFixLoaded(g); SK.cache = {}; SK.seen = null; SK.view = null; SK.fe = null; SK.busy = false;
@@ -13390,14 +13407,21 @@ function skRollPics(pr) {
   const one = (id, k) => { const u = id && skUnit(id); return u ? `<div class="sk-rpic ${k}">${skPic(u, "roll")}<b class="s${u.side}">${esc(u.lbl)}</b><small>${esc(u.p.n)}</small></div>` : ""; };
   return [one(pr[0], "att"), one(pr[1], "def")];
 }
+function skShown(s) { const g = SK.g; return pcNetG(g) ? s === skMe() ? !SK.ownHide : SK.show : (g.show || [true, true])[s]; }
+function skShowSet(s, v) {
+  const g = SK.g;
+  if (pcNetG(g)) { if (s === skMe()) SK.ownHide = !v; else SK.show = v; return; }
+  g.show = (g.show || [true, true]).slice(); g.show[s] = v; skSave();
+}
 function skPending(side, cb, ask) {
   const g = SK.g;
   if (!SK.rq.length) return false;
   const rq = SK.rq, sum = SK.rqSum || {t: "Dice", s: ""};
   SK.rq = []; SK.rqSum = null;
-  const show = g.show || [true, true];
+  const P0 = g.pnp;
+  if (pcNetG(g)) pcNetDice(() => rq.map(x => x.pair ? {label: x.lab, split: 1, dice: x.pair.map(([v, ok, sd]) => ({kind: "d8", v, hit: ok, dim: !ok, col: SK_DCOL[sd]}))} : x.dice ? {label: x.lab, split: x.split, dice: x.dice, who: x.who, res: x.res} : {label: x.lab, dice: x.vals.map(([v, ok]) => ({kind: "d8", v, hit: ok, dim: !ok, col: SK_DCOL[x.side === 1 ? 1 : 0]})).sort((a, b) => b.v - a.v), pics: skRollPics(x.pr)}), `<b>${esc(sum.t)}</b><small>${esc(sum.s)}</small>`, "ew");
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!show[side] || typeof play3D !== "function" || !dice.anim3d || reduce || R3.busy || g.auto) return false;
+  if (!skShown(side) || typeof play3D !== "function" || !dice.anim3d || reduce || R3.busy || g.auto) return false;
   SK.busy = true;
   skSave(); skRender();
   const nar = x => pcNar(SK.g, x);
@@ -13406,9 +13430,9 @@ function skPending(side, cb, ask) {
     good: true,
     sum: `<b>${esc(nar(sum.t))}</b><small>${esc(nar(sum.s))}</small>`
   });
-  const extra = {txt: pcP(g) ? `Hide ${g.pnp.n[side]}'s rolls` : side === 1 ? "Hide AI rolls" : "Hide my rolls", fn: () => { const g = SK.g; g.show = (g.show || [true, true]).slice(); g.show[side] = false; skSave(); }};
+  const extra = {txt: pcP(g) ? `Hide ${g.pnp.n[side]}'s rolls` : side === 1 ? "Hide AI rolls" : "Hide my rolls", fn: () => skShowSet(side, false)};
   let done = false;
-  const go = () => { if (done) return; done = true; SK.busy = false; const a = R3.askAns; R3.askAns = null; if (ask && a != null && SK.run && SK.run.ask) skFOAnswer(a); else cb(); };
+  const go = () => { if (done) return; done = true; if (pcNetG({pnp: P0}) && (!SK.g || SK.g.pnp !== P0)) return; SK.busy = false; const a = R3.askAns; R3.askAns = null; if (ask && a != null && SK.run && SK.run.ask) skFOAnswer(a); else cb(); };
   R3.onClose = go; R3.askAns = null;
   const ak = ask ? {t: ask.t, q: ask.q, yes: ask.yes, cp: ask.cost ? `You have ${ask.cp} CP left${ask.n ? `. You can re-roll up to ${ask.n} ${ask.n > 1 ? "dice" : "die"}` : ""}.` : ""} : null;
   Promise.resolve(play3D("sk", {build, extra, ask: ak, theme: "ew"})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
@@ -14675,9 +14699,12 @@ function skOpen() {
   if (SK.g && !SK.busy && !(SK.run && SK.run.ask)) skKick(); else skRender();
 }
 
+function skOffClear() { Object.assign(SK, {run: null, dq: null, rec: null, rq: [], rqSum: null, sel: null, pv: null, fe: null, fmP: null, pb: null, drag: null, tele: null, hov: null, bombAim: null}); }
 function skResume() {
   if (!SK.saved) return;
-  skFixLoaded(SK.saved); SK.seen = null; SK.g = SK.saved; SK.saved = null; SK.cache = {}; SK.view = null;
+  if (pcNetResume(SK)) return;
+  skOffClear(); SK.busy = false;
+  skFixLoaded(SK.saved); if (!pcNetG(SK.saved)) SK.seen = null; SK.g = SK.saved; SK.saved = null; SK.cache = {}; SK.view = null;
   skKick();
 }
 
@@ -14720,7 +14747,7 @@ function skZoomBind(svg) { pcZoomBind(svg, SK, {W: SK_W, H: SK_H, zoom: skZoomAt
 
 function skDragUnit(ev) {
   const g = SK.g;
-  if (!g || SK.fe || SK.run || SK.menu || g.turn !== skMe() || g.step || g.phase !== "move") return null;
+  if (!g || SK.fe || SK.run || SK.menu || (pcNetG(g) && netMirOff()) || g.turn !== skMe() || g.step || g.phase !== "move") return null;
   const hit = skHit(skPt(ev));
   if (!hit || hit.side !== skMe() || !skElig(skMe()).includes(hit) || skHeld(hit) || SK.tele === hit.id) return null;
   if (g.actU && g.actU !== hit.id) return null;
@@ -14761,6 +14788,7 @@ function skDragEnd(svg, drop) {
 }
 
 const SK_UPDATES = [
+  ["1.221", "1 Jan 2027", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server. Hidden orders stay hidden on the other screen."],
   ["1.211", "1 Jan 2027", "Pass and play: two players can now fight on one device, each with their own names, secret order tokens and an optional time limit for each go, from 30 seconds to a day. Out of time passes that activation. Also fixed: the Take and Hold button at the end of a round did nothing."],
   ["1.154", "23 Dec 2026", "On phones the options now sit in the bottom bar instead of over the map, with the Whole table button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
   ["1.153", "23 Dec 2026", "Measuring redone and now the same in every Play AI mode. Press Measure, tap a unit or spot, then a second one. Between units it measures the closest bases (or building edges), as shooting does, and the line shows live with a mouse."],
@@ -14822,7 +14850,7 @@ function skMenuHtml() {
   if (SK.menu === "updates") return `<div class="sk-menu wide" role="menu"><button class="sk-mi" data-sk="menuback">‹ Settings</button><h4>Updates</h4><div class="sk-upd"><b>Coming next</b><ul>${SK_PLANNED.length ? SK_PLANNED.map(t => `<li>${esc(t)}</li>`).join("") : "<li>Nothing planned right now.</li>"}</ul><b>Recent changes</b><ul>${SK_UPDATES.map(u => `<li><span class="sk-uv">v${esc(u[0])}</span> <small>${esc(u[1])}</small><br>${esc(u[2])}</li>`).join("")}</ul></div></div>`;
   const ck = (k, on, t) => `<label class="sk-mck"><input type="checkbox" data-sk="${k}" ${on ? "checked" : ""}><span>${t}</span></label>`;
   return `<div class="sk-menu" role="menu">${canFs ? `<button class="sk-mi" role="menuitem" data-sk="fs">${fs ? "⤡ Exit full screen" : "⛶ Full screen"}</button>` : ""}${pcSkipRow(g)}<button class="sk-mi" role="menuitem" data-sk="msave">💾 Save match</button><button class="sk-mi" role="menuitem" data-sk="mload">📂 Load match</button>
-    <div class="sk-msec">Options</div>${ck("mixed", g.mixed, "Rulebook Combat Phase: shooting and assaults in one phase, in any order <small>(off = your order, Shooting then Close Combat)</small>")}${pcP(g) ? "" : ck("fast", g.fast, "Fast AI turns")}${ck("show0", (g.show || [1, 1])[0], pcP(g) ? `Show 3D dice for ${esc(g.pnp.n[0])}'s rolls` : "Show 3D dice for my rolls")}${ck("show1", (g.show || [1, 1])[1], pcP(g) ? `Show 3D dice for ${esc(g.pnp.n[1])}'s rolls` : "Show 3D dice for the AI's rolls")}<p class="sk-mnote">3D dice also follow the 3D dice switch in the Dice roller. Tap the dice to skip the throw.</p>
+    <div class="sk-msec">Options</div>${ck("mixed", g.mixed, "Rulebook Combat Phase: shooting and assaults in one phase, in any order <small>(off = your order, Shooting then Close Combat)</small>")}${pcP(g) ? "" : ck("fast", g.fast, "Fast AI turns")}${ck("show0", skShown(0), pcP(g) ? `Show 3D dice for ${esc(g.pnp.n[0])}'s rolls` : "Show 3D dice for my rolls")}${ck("show1", skShown(1), pcP(g) ? `Show 3D dice for ${esc(g.pnp.n[1])}'s rolls` : "Show 3D dice for the AI's rolls")}<p class="sk-mnote">3D dice also follow the 3D dice switch in the Dice roller. Tap the dice to skip the throw.</p>
     <div class="sk-msec">Info</div><button class="sk-mi" role="menuitem" data-sk="mleg">🗺 Map Legend</button><button class="sk-mi" role="menuitem" data-sk="mupd">🆕 Updates</button>
     ${g.phase !== "over" ? `<button class="sk-mi" role="menuitem" data-sk="msurr">🏳 Surrender</button>` : ""}<button class="sk-mi exit" role="menuitem" data-sk="close">⏏ Exit to builder</button><p class="sk-mnote">The match is kept in this browser, also after a refresh. Save match downloads it as a .json file.</p></div>`;
 }
@@ -14867,6 +14895,7 @@ function skTurnCls() { const g = SK.g; const t = skTurnSide(); return t < 0 ? ""
 function skTurnSide() {
   const g = SK.g;
   if (g.phase === "over") return -1;
+  if (pcNetG(g)) return NET.s;
   if (pcP(g)) return skMe();
   if (g.phase === "objs") return g.oq && g.oq.length ? g.oq[0].side : -1;
   if (g.phase === "deploy") return skOff(0).length ? 0 : -1;
@@ -14878,6 +14907,7 @@ function skTurnSide() {
 function skTurnTxt() {
   const g = SK.g;
   if (g.phase === "over") { const w = skWinner(); return w < 0 ? "Draw" : pcNar(g, w ? "The AI won" : "You won"); }
+  if (pcNetG(g) && NET.s !== skMe()) return `Waiting for ${pcPN(g, NET.s)}`;
   if (pcP(g)) return `${pcPN(g, skMe())}: ${g.phase === "tokens" && g.step !== "cunning" ? "choose order tokens" : "your turn"}`;
   if (g.phase === "tokens") return "Your turn: choose order tokens";
   if (g.phase === "end") return "Your turn: start the next round";
@@ -14927,18 +14957,19 @@ function skFlagHtml(l, who) {
 }
 
 function skSetupHtml() {
+  pcNetSet("ew", SK.setup);
   const ls = skLists();
   if (!ls.length) return pcEmpty(verName("ew"), "Build and save an Epic Warpath list first. Then come back here to pick it and an opponent list.", `<button class="tbtn" data-sk="mload">📂 Load a saved match</button><button class="tbtn" data-sk="close">Back to the builder</button>`);
   if (!ls.some(l => l.id === SK.setup.p)) SK.setup.p = (typeof cur !== "undefined" && cur && ls.some(l => l.id === cur.id)) ? cur.id : ls[0].id;
-  if (!ls.some(l => l.id === SK.setup.o)) SK.setup.o = (ls.find(l => l.id !== SK.setup.p) || ls[0]).id;
+  if (!pcNetPick(ls, SK.setup.o)) SK.setup.o = (ls.find(l => l.id !== SK.setup.p) || ls[0]).id;
   const opt = id => ls.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(FAC[l.faction].n)} · ${skListPts(l)} pts</option>`).join("");
-  const pl = ls.find(l => l.id === SK.setup.p), ol = ls.find(l => l.id === SK.setup.o);
-  const sv = SK.saved, P0 = pcSetG(SK.setup);
+  const pl = ls.find(l => l.id === SK.setup.p), ol = pcNetPick(ls, SK.setup.o);
+  const sv = SK.saved, P0 = pcSetG(SK.setup, "ew");
   const ents = l => l.companies.flatMap(c => c.units), pics = l => ents(l).map(e => skImg({fid: l.faction, p: {n: (UNIT[l.faction + ":" + e.key] || {n: ""}).n}})), inf = l => `${esc(FAC[l.faction].n)} · ${ents(l).length} units · ${skListPts(l)} pts`;
   return `<div class="sk-setup">
-    ${pcHero(verName("ew"), pcTitle(SK.setup), P0.pnp ? "Pick two lists and fight a full game on a 6' by 4' table, by the rulebook, two players on one device." : "Pick two lists and fight a full game on a 6' by 4' table, by the rulebook, against an AI that plays its own side.")}
+    ${pcHero(verName("ew"), pcTitle(SK.setup, "ew"), P0.pnp && pcNetWant("ew") ? "Play a full game on a 6' by 4' table, by the rulebook, two players each on their own device." : P0.pnp ? "Pick two lists and fight a full game on a 6' by 4' table, by the rulebook, two players on one device." : "Pick two lists and fight a full game on a 6' by 4' table, by the rulebook, against an AI that plays its own side.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: Round ${sv.round || 0}, ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-sk="resume">Resume</button> <button class="tbtn" data-sk="discard">Discard</button></div>` : ""}
-    ${pcMode(SK.setup, skRender, "Each round both players pick their hidden orders in turn, so the other should look away when asked.")}
+    ${pcMode(SK.setup, skRender, pcNetWant("ew") ? "" : "Each round both players pick their hidden orders in turn, so the other should look away when asked.", "ew")}
     ${pcVs(pcArmy(0, pcNar(P0, "Your list"), `<select id="skP">${opt(SK.setup.p)}</select>`, inf(pl), pics(pl)), pcArmy(1, pcNar(P0, "AI opponent's list"), `<select id="skO">${opt(SK.setup.o)}</select>`, inf(ol), pics(ol)))}
     <div class="sk-pick"><label>Large buildings<select data-skscn="sec"><option value="0" ${String(SK.setup.sec) === "1" ? "" : "selected"}>One building each</option><option value="1" ${String(SK.setup.sec) === "1" ? "selected" : ""}>Split into sections (optional rule)</option></select></label>${[["dz", "Deployment"], ["ob", "Objectives"], ["sc", "Scoring"], ["rs", "Reserves"]].map(([k, lab]) => `<label>${lab}<select data-skscn="${k}"><option value="r" ${SK.setup[k] == null || SK.setup[k] === "r" ? "selected" : ""}>Roll a D8</option>${SK_SCN[k].map((t, i) => `<option value="${i + 1}" ${String(SK.setup[k]) === String(i + 1) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`).join("")}${P0.pnp ? "" : `<label>AI difficulty<select id="skL">${Object.entries(SK_DIF).map(([k, d]) => `<option value="${k}" ${skDifKey() === k ? "selected" : ""}>${d[0]}: ${d[2]}</option>`).join("")}</select></label>`}</div>
     <div class="pc-go"><button class="tbtn primary sk-big" data-sk="start">Set up the battle</button><button class="tbtn" data-sk="mload">📂 Load a saved match</button><button class="tbtn" data-sk="close">Back to the builder</button></div>
@@ -15260,7 +15291,7 @@ function skPanelHtml() {
     const sum = `<ul class="sk-end">${(g.endInfo || []).map(x => `<li>${esc(pcNar(g, x))}</li>`).join("")}</ul>`;
     if (g.phase === "over") {
       const wn = skWinner(), w = (wn < 0 ? "Draw." : pcWinT(g, wn, "The AI wins.")) + (g.vp[0] === g.vp[1] && g.tb ? ` (Unit Strength ${g.tb[0]} to ${g.tb[1]})` : "");
-      body = `<h3>Game over: ${w}</h3>${sum}<p class="sk-big2">${esc(pcNar(g, `You ${g.vp[0]} VP · AI ${g.vp[1]} VP`))}</p><p class="sk-muted">Points destroyed: ${esc(pcNar(g, `you lost ${Math.round(g.lost[0])}, the AI lost ${Math.round(g.lost[1])}.`))}</p><p><button class="tbtn primary" data-sk="again">Play again (same lists)</button> <button class="tbtn" data-sk="new">New setup</button></p>`;
+      body = `<h3>Game over: ${w}</h3>${sum}<p class="sk-big2">${esc(pcNar(g, `You ${g.vp[0]} VP · AI ${g.vp[1]} VP`))}</p><p class="sk-muted">Points destroyed: ${esc(pcNar(g, `you lost ${Math.round(g.lost[0])}, the AI lost ${Math.round(g.lost[1])}.`))}</p><p><button class="tbtn primary" data-sk="again">${pcNetG(g) ? "New game" : "Play again (same lists)"}</button>${pcNetG(g) ? "" : ` <button class="tbtn" data-sk="new">New setup</button>`}</p>`;
     } else body = `<h3>End of Round ${g.round}</h3>${sum}<p><button class="tbtn primary sk-big" data-sk="next">Start Round ${g.round + 1}</button></p>`;
   } else {
     const ph = skPhN(g.phase);
@@ -15642,17 +15673,23 @@ function skNow() {
   if (p === "over") return null;
   if (R) return own(R.side, `${R.t}: your choice.`, `run${g.actN}${SK.run.ans.length}${p}`);
   if (p === "objs") return ask(g.oq[0].side, "Place an objective.", "ob" + g.oq.length);
-  if (p === "deploy") return st === "zone" ? ask(g.dfirst, "You won the Recon Roll: choose your zone.", "zone") : skOff(0).length + skOff(1).length ? ask(g.depS || 0, "Place a unit.", "dp" + (skOff(0).length + skOff(1).length)) : ask(skMe(), "Start the battle.", "go");
+  if (p === "deploy") return st === "zone" ? ask(g.dfirst, "You won the Recon Roll: choose your zone.", "zone") : skOff(0).length + skOff(1).length ? ask(g.depS || 0, "Place a unit.", "dp" + (skOff(0).length + skOff(1).length)) : ask(pcMe0(g), "Start the battle.", "go");
   if (p === "scout") return ask(g.sc.turn, "Scout moves.", `sc${g.sc.st}${g.sc.moved.length}${g.sc.turn}`);
   if (st === "cunning") return ask(g.cun.turn, "Cunning: you may change a token.", `cu${g.cun.used.length}${g.cun.turn}`);
   if (p === "tokens") return {...ask(g.tkS || 0, "Choose your hidden orders.", "tk" + g.tkS), hide: 1};
-  if (p === "end") return st === "endord" ? ask(g.init, "Choose who gives End Phase orders first.", "eo") : st === "endso" ? ask(g.eq[0], "End Phase orders.", "es") : st === "courage" ? ask(g.courS || 0, "Courage! You may clear Pin markers.", "co") : g.tahOpts ? ask(g.tahS || 0, "You may use Take and Hold.", "th") : ask(skMe(), "Start the next round.", "nx");
+  if (p === "end") return st === "endord" ? ask(g.init, "Choose who gives End Phase orders first.", "eo") : st === "endso" ? ask(g.eq[0], "End Phase orders.", "es") : st === "courage" ? ask(g.courS || 0, "Courage! You may clear Pin markers.", "co") : g.tahOpts ? ask(g.tahS || 0, "You may use Take and Hold.", "th") : ask(pcMe0(g), "Start the next round.", "nx");
   if (st === "order") return ask(g.init, `${skPhN(p)}: go first or second?`, "or" + p);
   const u = st === "pile" ? skUnit(g.pile[0]) : st === "consol" ? skUnit(g.consol[0]) : st === "msold" ? skUnit(g.msId) : st === "disemb" ? skUnit(g.disT) : null;
   if (u) return own(u.side, `${u.lbl} ${{pile: "piles in", consol: "may consolidate", msold: "may move again", disemb: "may unload"}[st]}.`, st + u.id + g.actN);
   return st ? null : own(g.turn, `${skPhN(p)}: activate a unit.`);
 }
 function skTimeUp() {
+  const g = SK.g, P = g.pnp, w = !SK.busy && skNow(), me = P && P.seat;
+  if (!pcNetG(g) || !w || w.s === me) { skTimeUp0(); return; }
+  P.seat = w.s;
+  try { skTimeUp0(); } finally { P.seat = me; skRender(); }
+}
+function skTimeUp0() {
   const g = SK.g, p = g.phase, st = g.step, me = skMe();
   if (SK.busy || p === "over") return;
   if (SK.run && SK.run.ask) { skFOAnswer(false); return; }
@@ -15699,7 +15736,7 @@ function skConsolSkip() {
 function skRender() {
   const el = document.getElementById("sk");
   if (!el || !el.classList.contains("open") || SK.nosave) return;
-  PNP.save = skSave; if (SK.g) pcAuto(SK, skNow, skTimeUp); pcPnpOn(SK.g, el);
+  PNP.save = skSave; if (SK.g) pcAuto(SK, skNow, skTimeUp); pcPnpOn(SK.g, el, SK);
   const g = SK.g;
   const title = g ? (g.phase === "deploy" ? "Deployment" : g.phase === "objs" ? "Objectives" : g.phase === "scout" ? "Scout moves" : g.phase === "over" ? "Game over" : `Round ${g.round} · ${skPhN(g.phase)}`) : "Play against the AI";
   const scroll = el.querySelector(".sk-panel") ? el.querySelector(".sk-panel").scrollTop : 0;
@@ -15740,7 +15777,7 @@ function skConds(u) {
 function skToAct() {
   const g = SK.g;
   if (g.phase === "deploy" && g.step !== "zone") return {t: "Still to deploy", us: skOff(skMe()), ok: skDeployable(skMe())};
-  if (["move", "overwatch", "shoot", "fight"].includes(g.phase)) { const el = skElig(skMe()); return {t: `Still to act: ${skPhN(g.phase)}`, us: el, ok: skTurnSide() === 0 && !g.step ? el : []}; }
+  if (["move", "overwatch", "shoot", "fight"].includes(g.phase)) { const el = skElig(skMe()); return {t: `Still to act: ${skPhN(g.phase)}`, us: el, ok: (pcP(g) ? g.turn === skMe() : skTurnSide() === 0) && !g.step ? el : []}; }
   if (g.phase === "scout") return {t: "Scout moves", us: [], ok: []};
   if (g.phase === "tokens" && !g.step) { const us = g.units.filter(u => u.side === skMe() && (skAlive(u) || skHeld(u))); return {t: "Your units: choose orders", us, ok: us}; }
   return {t: "Still to act", us: [], ok: []};
@@ -15922,6 +15959,7 @@ function skBoardClick(ev) {
   if (!g) return;
   const p = skPt(ev);
   const hit = skHit(p);
+  if (pcNetG(g) && netMirOff()) { SK.info = hit ? hit.id : null; skRender(); return; }
   const sel = SK.sel ? skUnit(SK.sel) : null;
   if (SK.fe && skUnit(SK.fe.id)) { skFreeTap(p); return; }
   if (g.phase === "objs") { SK.pv = Object.assign({x: p.x, y: p.y}, skObjCheck(p.x, p.y, g.oq[0])); skRender(); return; }
@@ -16090,22 +16128,24 @@ function skClick(ev) {
   if (a === "simstop") { if (SK.sim) SK.sim.stop = true; return; }
   if (a === "start") {
     const ls = skLists();
-    const pl = ls.find(l => l.id === SK.setup.p), ol = ls.find(l => l.id === SK.setup.o);
+    const pl = ls.find(l => l.id === SK.setup.p), ol = pcNetPick(ls, SK.setup.o);
     if (!pl || !ol) return;
     SK.saved = null;
     skNew(pl, ol, pcPnpNew(SK.setup));
+    const rq = SK.rq, sum = SK.rqSum;
+    if (pcNetStart(SK)) { if (!NET.drv) return; SK.rq = rq; SK.rqSum = sum; }
     if (!skPending(0, () => { skSave(); skRender(); })) { SK.rq = []; SK.rqSum = null; skRender(); }
     return;
   }
   if (a === "msave") { skExport(); return; }
   if (a === "mload") { const f = document.getElementById("skFile"); if (f) { f.value = ""; f.click(); } return; }
   if (a === "resume") { skResume(); return; }
-  if (a === "discard") { SK.saved = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); return; }
+  if (a === "discard") { pcNetDrop(SK); SK.saved = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); return; }
   if (a === "vreset") { SK.view = null; skApplyView(); return; }
   if (a === "side") { SK.side = !SK.side; try { localStorage.setItem(SK_LS + ":side", SK.side ? "1" : ""); } catch (e) {} skRender(); return; }
   if (a === "fs") { skFull(!document.fullscreenElement); skRender(); return; }
   if (a === "logall") { SK.logAll = !SK.logAll; skRender(); return; }
-  if (a === "new") { SK.g = null; SK.sel = null; SK.pv = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); return; }
+  if (a === "new" || (a === "again" && pcNetG(g))) { pcNetDrop(SK); SK.g = null; SK.sel = null; SK.pv = null; try { localStorage.removeItem(SK_LS); } catch (e) {} skRender(); return; }
   if (a === "again") {
     const ls = skLists();
     const pl = ls.find(l => l.name === g.names[0] && l.faction === g.fids[0]), ol = ls.find(l => l.name === g.names[1] && l.faction === g.fids[1]);
@@ -16182,11 +16222,14 @@ function skChange(ev) {
   if (t.dataset.sk === "ow") { g.owArm = t.checked; skSave(); return; }
   if (t.dataset.sk === "mixed") { g.mixed = t.checked; skLog(g.mixed ? "Rulebook Combat Phase on: shooting and assaults share one Combat Phase from the next phase on." : "Separate Shooting and Close Combat Phases.", 0); skSave(); skRender(); return; }
   if (t.dataset.sk === "fast") { g.fast = t.checked; skSave(); return; }
-  if (t.dataset.sk === "show0" || t.dataset.sk === "show1") { g.show = (g.show || [true, true]).slice(); g.show[+t.dataset.sk.slice(-1)] = t.checked; skSave(); return; }
+  if (t.dataset.sk === "show0" || t.dataset.sk === "show1") { skShowSet(+t.dataset.sk.slice(-1), t.checked); return; }
 }
 
 window.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("sk") && document.getElementById("sk").classList.contains("open")) { if (SK.menu) { SK.menu = false; skRender(); } else if (SK.sel) { SK.sel = null; SK.pv = null; skRender(); } else skClose(); } });
 window.addEventListener("resize", () => { skLeftFit(); clearTimeout(SK.rzT); SK.rzT = setTimeout(() => { const el = document.getElementById("sk"); if (SK.g && el && el.classList.contains("open") && !(typeof R3 !== "undefined" && R3.busy)) skRender(); }, 200); });
+pcNetReg("ew", {X: SK, el: "sk", open: skOpen, resume: skResume, render: skRender, get: () => skLists().find(l => l.id === SK.setup.p), mir: 1, now: skNow, at: "sk", ok: ["close", "menu", "menuback", "mupd", "mleg", "legx", "msurr", "surryes", "surrno", "fs", "msave", "new", "again", "vreset", "side", "logall", "show0", "show1"], no: ["skso", "skur", "skcun", "skmp", "sktok", "skcour", "skmode", "sksel"],
+  qok: ["foyes", "fono"], q: () => { const R = SK.run; if (!R || !R.ask || R.far) return null; const {side, t, q, yes, cost, cp, n} = R.ask; return {side, t, q, yes, cost, cp, n}; }, qs: q => { SK.run = q ? {far: 1, ask: q, ans: []} : null; }, qa: v => skFOAnswer(!!v),
+  off: () => { const R = SK.run; skOffClear(); if (R && R.far) SK.run = R; }});
 
 const AR_MAPS = [{"n":1,"f":[],"s":{"1":2,"2":1,"5":1,"6":1,"8":2},"mirror":true,"note":"Open sea with no terrain."},{"n":2,"f":[["i",14.9,13.8,6.4],["i",34.6,33.7,6.3],["r",31.0,10.1],["r",35.4,13.5],["r",12.5,30.9],["r",16.3,34.4]],"s":{"1":1,"2":1,"5":1,"6":1},"mirror":true,"note":""},{"n":3,"f":[["s",11.5,12.8,125],["s",32.6,30.7,126],["r",28.4,8.0],["r",37.8,9.3],["r",9.0,32.9],["r",17.5,34.5]],"s":{"1":1,"2":2,"6":1},"mirror":true,"note":""},{"n":4,"f":[["s",13.0,10.6,126],["s",35.7,12.6,126],["s",13.4,33.2,127],["s",34.7,37.2,126]],"s":{"1":1,"2":1,"3":2,"5":1,"6":1},"mirror":true,"note":""},{"n":5,"f":[["i",32.6,14.1,6.4],["i",14.5,33.1,6.4]],"s":{"1":1,"2":1,"4":2,"6":1},"mirror":true,"note":"The two islands should be at least 15\" apart."},{"n":6,"f":[["s",34.3,8.3,127],["s",11.1,30.3,-150],["s",32.9,31.9,126],["r",8.5,11.3],["r",14.9,12.2],["r",39.4,13.6],["r",37.7,41.2]],"s":{"5":2},"mirror":false,"note":"The rock pair on the left and the left-hand sandbar are at least 12\" apart."},{"n":7,"f":[["s",32.8,12.3,127],["s",13.2,13.8,126],["s",12.6,33.6,126],["s",31.3,33.6,126]],"s":{"7":2},"mirror":false,"note":"The map marks two dashed zones on the western half, with the sandbars set at least 4\" from the zone and at least 6\" apart."},{"n":8,"f":[["s",35.0,29.6,113],["s",13.1,30.7,68],["r",34.8,9.1],["r",14.7,10.6],["r",39.9,13.2],["r",8.1,13.9]],"s":{"9":1},"mirror":true,"note":""},{"n":9,"f":[["i",38.8,2.0,3.2],["i",7.0,2.1,3.2],["r",39.0,22.4],["r",8.0,23.1],["r",13.1,28.3],["r",33.9,28.4],["h",23.6,2.4]],"s":{"10":2},"mirror":true,"note":"Along the north edge: an island in each corner and a harbour in the middle, with 12\" of open water between the harbour and each island."},{"n":10,"f":[["i",38.6,1.9,3.3],["i",7.1,2.1,3.2],["r",38.5,13.7],["r",9.2,14.3],["r",20.9,23.0],["r",27.7,23.5],["h",23.6,2.4]],"s":{"10":1},"mirror":true,"note":"Along the north edge: an island in each corner and a harbour in the middle, with 12\" of open water between the harbour and each island."},{"n":11,"f":[["i",32.6,14.1,6.4],["i",14.6,33.2,6.2],["r",26.0,9.7],["r",37.9,18.9],["r",9.6,28.5],["r",19.2,38.4]],"s":{"1":1,"2":1,"3":1,"4":1,"6":1},"mirror":true,"note":"The two islands should be at least 15\" apart."},{"n":12,"f":[["s",9.1,12.9,126],["s",18.6,35.9,-143],["i",30.5,13.3,6.4],["r",37.7,22.5],["r",35.1,27.0]],"s":{"1":1,"2":1,"6":1},"mirror":false,"note":""},{"n":13,"f":[["s",32.1,13.4,54],["s",11.6,15.0,126],["i",29.5,30.4,6.4]],"s":{"1":1,"2":1,"6":1},"mirror":false,"note":""},{"n":14,"f":[["s",36.0,14.9,54],["s",15.3,34.0,143],["r",10.2,9.8],["r",19.1,9.8],["r",10.0,18.0],["r",38.1,32.9],["r",33.5,37.6]],"s":{"1":1,"2":1,"6":1},"mirror":false,"note":""},{"n":15,"f":[["s",14.1,26.7,126],["s",32.0,27.0,126],["i",14.6,12.2,6.2],["i",32.6,12.3,6.2],["r",13.2,33.7],["r",22.7,39.0]],"s":{"1":1,"2":1,"3":1,"6":1},"mirror":false,"note":""},{"n":16,"f":[["s",27.6,7.9,126],["s",40.0,21.2,126],["s",12.5,34.5,126],["i",11.9,13.1,6.4],["i",26.0,37.0,6.3],["r",38.7,16.4],["r",33.3,8.6],["r",31.7,37.4]],"s":{"1":1,"2":1,"3":1,"6":1},"mirror":false,"note":""},{"n":17,"f":[["s",41.3,17.3,127],["s",25.3,23.8,126],["i",14.6,12.2,6.4],["i",13.9,35.4,6.4],["r",33.1,37.0],["r",20.3,6.6],["r",36.1,32.6]],"s":{"1":1,"2":1,"3":1,"6":1},"mirror":true,"note":""},{"n":18,"f":[["s",31.3,6.5,127],["s",41.4,17.3,126],["s",25.2,23.9,126],["i",14.6,12.2,6.4],["i",14.0,35.4,6.3],["r",35.2,39.5],["r",9.9,16.7],["r",37.3,33.6]],"s":{"1":1,"2":1,"3":1,"6":1},"mirror":false,"note":""}];
 const AP_LS = "ewp_armada_play_v1";
@@ -44933,7 +44976,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.220", shown = false, last = 0;
+  var cur = "1.221", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
