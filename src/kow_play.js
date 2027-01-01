@@ -1,6 +1,6 @@
 const K4P_LS = "ewp_k4_play_v1";
 const K4P_VER = "v1.208";
-const K4P_UPDATES = [[K4P_VER, "A full game: Charge!, Reform! and Withdraw!, the Ranged Phase with cover and every spell, Combat with flank and rear attacks, Nerve, post-combat moves, artefacts and special rules, victory by points, and pass and play for two people."], ["v1.169", "First version: armies, table, deployment and the Movement Phase against the AI."]];
+const K4P_UPDATES = [[K4P_VER, "A full game: Charge!, Reform! and Withdraw!, the Ranged Phase with cover and every spell, Combat with flank and rear attacks, Nerve, post-combat moves, artefacts and special rules, victory by points, and pass and play for two people."], ["v1.169", "First version: armies, table, deployment and the Movement Phase against the AI."], ["v1.219", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const K4P_PLANNED = ["Command Orders (they are printed in the army lists, which the app does not have yet)", "Scenarios and Unit Strength", "Siege (Beta)", "Mindthirst, which no rules text in the app explains"];
 const K4P_TABLES = {auto: "By points", s: "3' × 3'", m: "4' × 4'", l: "6' × 4'"};
 const K4P_WH = {s: [36, 36], m: [48, 48], l: [72, 48]};
@@ -86,13 +86,15 @@ function k4pNew(pl, ol, opt) {
 function k4pLog(t, s) { const g = P4.g; g.log.push({r: g.turn, s: s == null ? -1 : s, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
 function k4pSave() { if (P4.fast) return; try { localStorage.setItem(K4P_LS, JSON.stringify(P4.g)); } catch (e) {} }
 function k4pLoad() { try { const g = JSON.parse(localStorage.getItem(K4P_LS) || "null"); return g && g.v === 2 && g.units ? g : null; } catch (e) { return null; } }
-function k4pLater(f, ms) { clearTimeout(P4.timer); if (P4.fast) { P4.q = f; return; } pcClockStop(P4.g); k4pSave(); k4pRender(); P4.timer = setTimeout(f, ms); }
+function k4pLater(f, ms) { clearTimeout(P4.timer); if (P4.fast) { P4.q = f; return; } P4.busy = true; pcClockStop(P4.g); k4pSave(); k4pRender(); P4.timer = setTimeout(() => { P4.busy = false; f(); }, ms); }
 function k4pShow(cb, title, sub) {
   const rq = P4.rq; P4.rq = [];
   if (!rq.length || P4.fast || !P4.show || rq.some(r => r.dice.length > KHD_MAX3D)) { cb(); return; }
+  P4.busy = true;
+  const go = () => { P4.busy = false; cb(); };
   pcClockStop(P4.g); k4pSave(); k4pRender();
   const pics = pcSides(rq, k4pUnit);
-  if (!pcDice(() => rq.map((r, i) => ({label: r.lab, dice: r.dice, res: r.res, pics: pics[i]})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "kh")) cb();
+  if (!pcDice(() => rq.map((r, i) => ({label: r.lab, dice: r.dice, res: r.res, pics: pics[i]})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, go, "kh")) go();
 }
 function k4pRollOff(what) {
   let a, b, n = 0;
@@ -307,7 +309,8 @@ function k4pKick() {
 }
 function k4pResume() {
   if (!P4.saved) return;
-  Object.assign(P4, {g: P4.saved, saved: null, view: null, place: null, ord: null, undo: null, fx: null, sel: null, menu: null, rq: []});
+  if (pcNetResume(P4)) return;
+  Object.assign(P4, {g: P4.saved, saved: null, view: null, place: null, ord: null, undo: null, fx: null, sel: null, menu: null, rq: [], busy: false});
   k4pKick();
 }
 window.addEventListener("load", () => {
@@ -338,7 +341,7 @@ function k4pPt(ev) {
   const p = pt.matrixTransform(m.inverse());
   return {x: p.x, y: p.y};
 }
-const k4pMine = () => { const g = P4.g; return !k4pAI(g.phase === "deploy" ? g.depSide : g.side); };
+const k4pMine = () => { const g = P4.g; return !(pcNetG(g) && netMirOff()) && !k4pAI(g.phase === "deploy" ? g.depSide : g.side); };
 const k4pGhost = () => P4.place && P4.place.x != null ? [k4pUnit(P4.place.id), P4.place] : P4.ord && P4.ord.legs ? [k4pUnit(P4.ord.id), P4.ord.r] : null;
 function k4pPick(ev) { const h = k4pGhost(), p = k4pPt(ev); return h && (apInPoly([p.x, p.y], kpCorners(h[0], h[1].x, h[1].y, h[1].a)) || Math.hypot(p.x - h[1].x, p.y - h[1].y) < 1.3) ? h[0] : null; }
 function k4pDrag(svg, ev) {
@@ -498,18 +501,19 @@ function k4pMenu() {
   return `<div class="sk-menu" role="menu">${document.documentElement.requestFullscreen ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}${mi("dice3d", P4.show ? "🎲 3D dice: on" : "🎲 3D dice: off")}${pcSkipRow(P4.g)}${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mrules", "📖 Kings of War rules")}${mi("mupd", "🆕 Updates and what is missing")}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
 function k4pSetup() {
+  pcNetSet("k4", P4.setup);
   const ls = k4pLists(), S = P4.setup, sv = P4.saved;
   if (!ls.some(l => l.id === S.p)) { const c = store(true, K4_CUR); S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
-  if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
-  const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), size = Math.max(k4LimitOf(pl), k4LimitOf(ol)), T = k4pTable(size, S.tab), dif = Math.abs(k4Pts(pl) - k4Pts(ol));
+  if (!pcNetPick(ls, S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
+  const pl = ls.find(l => l.id === S.p), ol = pcNetPick(ls, S.o), size = Math.max(k4LimitOf(pl), k4LimitOf(ol)), T = k4pTable(size, S.tab), dif = Math.abs(k4Pts(pl) - k4Pts(ol));
   const opt = id => ls.map(l => `<option value="${esc(l.id)}"${l.id === id ? " selected" : ""}>${esc(l.name)} · ${k4Pts(l)} pts</option>`).join("");
   const pics = l => l.units.map(e => { const p = k4Profile(l, e); return p && k4Pic(p.b); }), inf = l => `${esc(k4Army(l.faction).name)} · ${l.units.length} units · ${k4Pts(l)} pts`;
   const sel = (id, t, L, v) => `<label>${t}<select id="${id}">${L.map(([k, n, dis]) => `<option value="${k}"${v === k ? " selected" : ""}${dis ? " disabled" : ""}>${n}</option>`).join("")}</select></label>`;
   const miss = [...new Set(k4pFlags(pl).concat(k4pFlags(ol)))];
-  return `<div class="sk-setup">${pcHero(verName("k4"), pcTitle(S), "Pick two armies and fight a full battle: deployment, movement, charges, shooting, spells, Combat and Nerve.")}
+  return `<div class="sk-setup">${pcHero(verName("k4"), pcTitle(S, "k4"), "Pick two armies and fight a full battle: deployment, movement, charges, shooting, spells, Combat and Nerve.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${k4pBtn("resume", "Resume", "", "primary")} ${k4pBtn("discard", "Discard")}</div>` : ""}
-    ${pcMode(S, k4pRender)}
-    ${pcVs(pcArmy(0, pcNar(pcSetG(S), "Your army"), `<select id="k4pP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, pcNar(pcSetG(S), "AI opponent's army"), `<select id="k4pO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
+    ${pcMode(S, k4pRender, "", "k4")}
+    ${pcVs(pcArmy(0, pcNar(pcSetG(S, "k4"), "Your army"), `<select id="k4pP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, pcNar(pcSetG(S, "k4"), "AI opponent's army"), `<select id="k4pO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
     <div class="sk-pick">${sel("k4pMode", "Battle", [["f", "Field battle"], ["s", "Siege (Beta): not supported yet", 1]], "f")}${sel("k4pTab", "Table", Object.entries(K4P_TABLES), S.tab || "auto")}${sel("k4pTer", "Terrain", [["l", "Light"], ["n", "Normal"], ["h", "Heavy"]], S.ter || "n")}${pcPnpWant(S) ? "" : sel("k4pDif", "AI skill", Object.keys(SK_DIF).map(k => [k, `${SK_DIF[k][0]}: ${SK_DIF[k][2]}`]), S.dif || "n")}</div>
     <p class="sk-muted">Table: ${T[0] / 12}' × ${T[1] / 12}' for ${size} points. You can pick the same army for both sides.</p>
     ${miss.length ? `<p class="sk-warnline">Special rules in these armies that Play AI does not use yet: ${esc(miss.join(", "))}.</p>` : ""}
@@ -521,7 +525,8 @@ function k4pRender() {
   const el = document.getElementById("k4p"), g = P4.g;
   if (!el || !el.classList.contains("open") || P4.fast) return;
   const keep = [".sk-lb1", ".sk-lb2"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
-  pcPnpOn(g, el); PNP.save = k4pSave;
+  PNP.save = k4pSave; if (pcNetG(g)) pcAuto(P4, k4pNow, k4pNowUp);
+  pcPnpOn(g, el, P4);
   const vp = g && k4pScore(), who = !g ? "" : pcNar(g, g.phase === "deploy" ? g.depSide ? "AI is placing" : "Your unit to place" : g.turn && g.phase !== "over" ? g.side ? "AI Turn" : "Your Turn" : "");
   el.innerHTML = `<input type="file" id="k4pFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game"><div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp" title="Points of Routed enemy units">💀 <i class="s0">${vp[0]}</i> – <i class="s1">${vp[1]}</i></span><span class="sk-tsp"></span>${pcMeasBtn(P4)}<button class="tbtn${P4.menu ? " on" : ""}" data-k4p="menu" aria-haspopup="menu" aria-expanded="${!!P4.menu}">⚙ Settings ▾</button></div><div class="sk-body">${k4pLeft()}<div class="sk-board">${k4pSvg()}</div></div><div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Round ${g.turn} of ${g.maxTurn}` : "Setup"}</span>${["move", "shoot", "fight"].includes(g.phase) ? pcTrack([["move", "Movement"], ["shoot", "Ranged"], ["fight", "Combat"]], g.phase) : `<span class="sk-bphase">${K4P_PH[g.phase]}</span>`}<span class="sk-bturn s${g.phase === "deploy" ? g.depSide : g.side}">${who}</span><span class="sk-tsp"></span><button class="tbtn sk-vreset" data-k4p="vreset"${P4.view ? "" : " hidden"} title="Show the whole table">⟲ Whole table</button></div>${P4.menu ? k4pMenu() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${k4pSetup()}</div></div>`) + `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play only works in landscape.</p>${k4pBtn("close", "⏏ Exit to builder")}</div></div>`;
   if (!g) return;
@@ -547,7 +552,7 @@ function k4pImport(file) {
     try {
       const d = JSON.parse(r.result), g = d && d.kind === "k4-play" ? d.g : null;
       if (!g || g.v !== 2 || !g.units) throw new Error("bad");
-      clearTimeout(P4.timer); P4.saved = g; k4pResume(); toast("Match loaded");
+      pcNetDrop(P4); clearTimeout(P4.timer); P4.saved = g; k4pResume(); toast("Match loaded");
     } catch (e) { toast("That file is not a saved Kings of War match of this version"); }
   };
   r.readAsText(file);
@@ -568,12 +573,12 @@ function k4pClick(ev) {
   if (D.k4psel) { P4.sel = D.k4psel; P4.ord = null; P4.tg = null; if (g.phase === "fight" && g.rg && k4pMine()) P4.sel = g.rg[0]; k4pRender(); return; }
   const act = g && k4pMine(), mine = act && g.phase === "move", own = u && g && u.side === g.side, redo = why => k4pAsk(g.side, why, g.phase === "shoot" ? k4pEndShoot : k4pToShoot), A = {
     close: k4pClose, resume: k4pResume, edge: k4pEdgeRoll, place: k4pPlaceDone, first: k4pFirst,
-    start: () => { const ls = k4pLists(), S = P4.setup, a = ls.find(l => l.id === S.p), b = ls.find(l => l.id === S.o); if (a && b) { P4.saved = null; k4pNew(a, b, S); k4pRender(); } },
-    discard: () => { P4.saved = null; try { localStorage.removeItem(K4P_LS); } catch (e) {} k4pRender(); },
+    start: () => { const ls = k4pLists(), S = P4.setup, a = ls.find(l => l.id === S.p), b = pcNetPick(ls, S.o); if (a && b) { P4.saved = null; k4pNew(a, b, S); if (pcNetStart(P4)) return; k4pRender(); } },
+    discard: () => { pcNetDrop(P4); P4.saved = null; try { localStorage.removeItem(K4P_LS); } catch (e) {} k4pRender(); },
     menu: () => { P4.menu = P4.menu ? null : "main"; k4pRender(); }, menuback: () => { P4.menu = "main"; k4pRender(); }, mupd: () => { P4.menu = "updates"; k4pRender(); },
     fs: () => { P4.menu = null; pcFull(!document.fullscreenElement); setTimeout(k4pRender, 300); },
     msave: () => { P4.menu = null; k4pExport(); k4pRender(); }, mload: () => document.getElementById("k4pFile").click(), mrules: () => { P4.menu = null; k4pRender(); openRules(); },
-    newgame: () => { clearTimeout(P4.timer); Object.assign(P4, {g: null, menu: null, place: null, ord: null, sel: null}); try { localStorage.removeItem(K4P_LS); } catch (e) {} k4pRender(); },
+    newgame: () => { pcNetDrop(P4); clearTimeout(P4.timer); Object.assign(P4, {g: null, menu: null, place: null, ord: null, sel: null}); try { localStorage.removeItem(K4P_LS); } catch (e) {} k4pRender(); },
     vreset: () => { P4.view = null; k4pApply(); },
     zone: () => { if (D.z === "n") k4pMirror(); k4pLog(`${k4pWho(g.win1, "pick", "picks")} a table edge.`, g.win1); k4pDeploy(g.win1); },
     dice3d: () => { P4.show = !P4.show; try { localStorage.setItem(K4P_LS + ":d", P4.show ? "1" : "0"); } catch (e) {} k4pRender(); },

@@ -1718,7 +1718,7 @@ The Kings of War, Armada and Epic Warpath engines have no generator and roll rea
 
 ### Per game notes
 - Vanguard (v1.212): `g.tk` is a cache, so it is in `skip`.
-- Firefight (v1.213): ready-made lists depend on the game size. The host picks the size, so `fqGet("net-foe")` builds a ready-made list again from its id and only uses the sent copy for the player's own lists.
+- Firefight (v1.213): ready-made lists depend on the game size. The host picks the size, so `fqGet("net-foe")` builds a ready-made list again from its id and only uses the sent copy for the player's own lists. `g.tk` is a cache written when a path is first looked up, so it is in `skip` (missed until v1.219, which could stop a linked game early on).
 - All Out War (v1.214): Event cards are `local` questions, so each device closes its own and nothing is sent. A group is sent with the player's own characters (`oc`), which are also kept in `g.oc` so `awChar` finds them on both devices. The solo scenario cannot be picked while linked.
 - DreadBall, Halo and Deadzone (v1.215): deployment changes `g` directly while the `dep` question is open. `dep(side)` packs the placements into the answer, `undep(side, d)` puts them on the other copy, and the hash sent with it is the one from before the first placement (`NET.h0`).
 - DreadBall: a free Action (`turn` with `fr`) is not a place a save can go on from, so `cp` leaves it out. Your own hand always shows online, the other hand never does.
@@ -1726,6 +1726,9 @@ The Kings of War, Armada and Epic Warpath engines have no generator and roll rea
 - Dungeon Saga and Star Saga (v1.216): `solo: 1`, the host picks both sides and the joiner has nothing to choose. Cards and closed rooms follow `pnp.seat`, so each device shows only what its side may see.
 - Star Saga: `n`, `aiK` and `aiN` are display or AI bookkeeping, so they are in `skip`. `sspAIPick` plans in `g.act`; `sspPick` puts `g.act` back online. Each device shows the story text by itself (`fix`).
 - Kings of War: Historical (v1.217): mirror. Both players need a saved army, since there are no ready-made ones.
+- Kings of War 4th edition (v1.219): mirror. `P4.busy` covers dice and waits, `k4pNow` gives whose go it is, `k4pNowUp` is the time out for each phase (online only, pass and play keeps the one given with each question). `k4pMine` is off while it is not your go.
+- Reopening a closed online game puts it back on the saved copy and asks to link again (`netBack`).
+- Look at where `upd` style scripts put the Updates line: v1.215 and v1.217 first added it to the wrong array (fixed in v1.218).
 
 Not tested: real phones, Safari, Firefox, the camera with a real lens, two different networks.
 
