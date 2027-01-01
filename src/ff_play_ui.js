@@ -2,7 +2,7 @@ const fqF = n => (+n).toFixed(2);
 const fqPts2 = P => P.map(p => `${fqF(p[0])},${fqF(p[1])}`).join(" ");
 const fqPct = v => `${Math.round(Math.max(0, Math.min(1, v)) * 100)}%`;
 const fqBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-fq="${k}"${d || ""}>${t}</button>`;
-const FQ_UPDATES = [["v1.200", "Firefight Play AI: your lists or ready-made Strike Forces from 750 to 2,000 points, five missions, Faction and Command Orders, Assault Reactions, buildings, transports, Easy, Normal and Hard, and a win-rate simulator."]];
+const FQ_UPDATES = [["v1.200", "Firefight Play AI: your lists or ready-made Strike Forces from 750 to 2,000 points, five missions, Faction and Command Orders, Assault Reactions, buildings, transports, Easy, Normal and Hard, and a win-rate simulator."], ["v1.203", "Play AI now follows version 2 of the rules. New actions: Overwatch and Steady Aim. You choose who goes first when you have the Initiative, each Faction Order works once a Round, and cover, charging, vehicles, terrain, smoke and about 30 keywords work the way version 2 says."]];
 const fqSel = () => FQ.sel ? fqU(FQ.sel) : null;
 const fqMy = () => !!(FQ.g && FQ.ask && FQ.ask.k === "turn" && FQ.g.side === 0 && !FQ.auto);
 const fqSmall = () => innerHeight < 520;
@@ -10,7 +10,7 @@ const fqTokR = u => u.in ? 1.25 : Math.max(u.r, 0.72);
 function fqMayAct(u) { return fqMy() && fqMay(u) && (!!FQ.g.act || !FQ.g.ta || FQ.g.cp[0] > 0); }
 
 function fqPaint() {
-  const g = FQ.g, T = g.T.filter(f => f.k !== "smoke" && f.k !== "obs"), sig = JSON.stringify([T, g.W]);
+  const g = FQ.g, T = g.T.filter(f => f.k !== "obs"), sig = JSON.stringify([T, g.W]);
   if (FQ.bg && FQ.bgS === sig) return FQ.bg;
   FQ.bgS = sig;
   return FQ.bg = skPaintTer(T.map(f => ({...f, t: {wood: "wood", ruin: "ruin", crater: "crater"}[f.k] || "block"})), 11 + pcHash(sig) % 9973, g.W, g.H);
@@ -22,7 +22,6 @@ function fqTerSvg() {
       const v = f.h > f.w, n = Math.round(Math.max(f.w, f.h) / 1.25), l = Math.max(f.w, f.h) / n;
       return `<g class="fq-obs"><rect x="${fqF(f.x + 0.12)}" y="${fqF(f.y + 0.16)}" width="${f.w}" height="${f.h}" class="s"/>${Array.from({length: n}, (_, i) => `<rect x="${fqF(f.x + (v ? 0 : i * l + 0.04))}" y="${fqF(f.y + (v ? i * l + 0.04 : 0))}" width="${fqF(v ? f.w : l - 0.08)}" height="${fqF(v ? l - 0.08 : f.h)}" rx=".08" class="${i % 2 ? "a" : "b"}"/>`).join("")}</g>`;
     }
-    if (f.k === "smoke") { const R = pcRng(pcHash(f.x + "," + f.y)); return `<g class="fq-smoke"><rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="1"/>${Array.from({length: 16}, () => `<circle cx="${fqF(f.x + R() * f.w)}" cy="${fqF(f.y + R() * f.h)}" r="${fqF(0.7 + R() * 0.7)}"/>`).join("")}</g>`; }
     if (f.k === "silo") { const r = Math.min(f.w, f.h) * 0.2; return `<g class="fq-silo">${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => `<circle cx="${fqF(cx + a * f.w * 0.24)}" cy="${fqF(cy + b * f.h * 0.24)}" r="${fqF(r)}"/><circle cx="${fqF(cx + a * f.w * 0.24)}" cy="${fqF(cy + b * f.h * 0.24)}" r="${fqF(r * 0.45)}" class="i"/>`).join("")}</g>`; }
     if (f.k === "lab") return `<g class="fq-lab"><rect x="${fqF(f.x + 0.2)}" y="${fqF(f.y + 0.2)}" width="${fqF(f.w - 0.4)}" height="${fqF(f.h - 0.4)}" rx=".2"/><text x="${fqF(cx)}" y="${fqF(cy + 0.45)}">🔬</text></g>`;
     if (f.k === "bld") return `<text x="${fqF(cx)}" y="${fqF(f.y + f.h - 0.45)}" class="fq-cap">Holds ${f.cap}</text>`;
@@ -61,7 +60,7 @@ function fqUcls(u) {
   if (u.done) return "done";
   return !u.side && fqMy() && !g.act && fqMayAct(u) ? "todo" : "";
 }
-function fqBadges(u) { const b = []; if (u.pin) b.push(["📌", "k"]); if (u.dirt) b.push(["▼", "b"]); if (u.shl) b.push([u.shl, "h"]); const n = fqInside(u.id).length; if (n) b.push([`+${n}`, "f"]); if (u.ta) b.push(["◎", "k"]); return b; }
+function fqBadges(u) { const b = []; if (u.pin) b.push(["📌", "k"]); if (u.dirt) b.push(["▼", "b"]); if (u.ow) b.push(["👁", "h"]); if (u.sm) b.push(["☁", "h"]); if (u.shl) b.push([u.shl, "h"]); const n = fqInside(u.id).length; if (n) b.push([`+${n}`, "f"]); if (u.ta) b.push(["◎", "k"]); return b; }
 function fqTokSvg(u, cls) {
   const R = u.r, id = `fqc${u.id}`, M = fqLive(u), n = fqCnt(u), hp = fqHPs(u), full = u.n0 * u.hp, B = fqBadges(u), box = fqFrom(u);
   const pic = r => u.img ? `<circle r="${fqF(r - 0.04)}" fill="url(#${id})"/>` : `<text class="fq-ini" y="${fqF(r * 0.32)}" style="font-size:${fqF(r * 0.9)}px">${esc(u.sh.slice(0, 2))}</text>`;
@@ -131,21 +130,21 @@ function fqOpts(u, t) {
   return fqMemo(`Z${u.id}|${t.id}|${A.used.join()}|${A.n}|${A.lg}|${A.si || 0}|${A.left || ""}`, () => {
     const K = fqCan(u), L = [], dm = (S, e) => `${Math.min(e.d, fqHPs(t)).toFixed(1)} dmg`, d = fqDist(u, t);
     const sh = (o, lab, cmd) => { const S = fqShots(u, t, o); if (!S) return null; L.push({lab, cmd: {...cmd, id: u.id, t: t.id}, S, o, d: S.d, show: S.e.d + (o.blz ? S.e.any * 0.5 : S.e.pin * 0.3) + 0.01, odd: o.blz ? `${fqPct(S.e.any)} pin` : dm(S, S.e)}); return S; };
-    if (K.shoot) { sh({}, "🎯 Shoot", {k: "shoot"}); if (K.long) { const S = fqShots(u, t, {long: 1}); if (S && S.slow) sh({long: 1}, "🎯 Shoot everything (long action)", {k: "shoot", long: 1}); } }
-    if (K.split) sh({only: A.left}, "🎯 Shoot with the other weapons", {k: "shoot", split: 1});
+    if (K.shoot) { sh({}, "🎯 Shoot", {k: "shoot"}); if (K.long) { const a = fqShots(u, t, {}), S = fqShots(u, t, {long: 1}); if (S && (!a || S.e.d > a.e.d + 0.005)) sh({long: 1}, "🎯 Steady Aim (long action)", {k: "shoot", long: 1}); } }
+    if (K.split) sh({only: A.left, long: A.sl}, "🎯 Shoot with the other weapons", {k: "shoot", split: 1});
     if (K.blaze) sh({blz: 1}, "🔥 Blaze Away", {k: "blaze"});
     if (u.AS && !A.landed) [["spr", K.chg], ["adv", K.adv]].forEach(([m, ok]) => {
       if (!ok) return;
       const R = fqReach(u, t, fqSpd(u, m), m);
       if (!R) return;
-      const f = fqFx(u), ch = m === "spr" ? 1 : 0, hz = R.hz && !f.nohz ? 1 : 0, X = fqMel(u, t, {ch, hz}), e = fqAsEv(u, t, {ch, hz});
+      const f = fqFx(u), ch = m === "spr" ? 1 : 0, hz = R.hz && !f.nohz ? 1 : 0, nl = ch && R.nl, X = fqMel(u, t, {ch, hz, nl}), e = fqAsEv(u, t, {ch, hz, nl});
       if (X) L.push({lab: ch ? `⚔ Charge${hz ? " (Hindered)" : ""}` : "⚔ Assault with an Advance", cmd: {k: "assault", mode: m, id: u.id, t: t.id, unfl: A.vir && u.pin && ch ? 1 : 0}, S: X, asl: e, d, show: e.a, odd: `${e.a.toFixed(1)} dmg`});
     });
     return L;
   });
 }
 function fqOddsTxt(q, t) {
-  const L = q.S.L.filter(S => S.N > 0), line = S => `<b>${esc(S.n)}</b> ${S.N} on ${S.need}+${S.nt.length ? ` (${esc(S.nt.join(", "))})` : ""}, damage ${S.dn}+${S.half ? ", half dice" : ""}`;
+  const L = q.S.L.filter(S => S.N > 0), line = S => `<b>${esc(S.n)}</b> ${S.N} on ${S.need}+${S.nt.length ? ` (${esc(S.nt.join(", "))})` : ""}, damage ${S.dn}+${S.dis ? ", no damage but it Disrupts" : ""}`;
   return `${L.map(line).join(". ")}. About ${(q.asl ? q.asl.a : Math.min(q.S.e.d, fqHPs(t))).toFixed(1)} damage, ${esc(fqNm(t))} has ${fqHPs(t)} Health left.${q.cmd.k === "blaze" ? ` ${fqPct(q.S.e.any)} to pin it.` : ""}${q.asl ? ` It strikes back for about ${q.asl.b.toFixed(1)}. ${fqPct(q.asl.win)} to win.` : ""}`;
 }
 function fqWin() { const g = FQ.g; return g.mis === 1 || g.mis === 4 ? `You need a lead of ${g.lim / 10} points to win.` : ""; }
@@ -190,15 +189,16 @@ function fqFloatSpec() {
     }
   }
   const B = [];
-  if (K.dirt) B.push(fqBtn("cmd", "▼ Hit the Dirt", ` data-c="dirt" title="In Cover until it next activates"`));
+  if (K.dirt) B.push(fqBtn("cmd", "▼ Hit the Dirt", ` data-c="dirt" title="Shots at it are at -1 until it next activates"`));
+  if (K.ow) B.push(fqBtn("cmd", "👁 Overwatch", ` data-c="ow" title="Ends its activation. It can still react if it is Assaulted this Round"`));
   if (K.search) B.push(fqBtn("cmd", "🔬 Search", ` data-c="search"`, "primary"));
   if (K.medic) B.push(fqBtn("medic", "✚ Medic"));
-  if (K.smoke) B.push(fqBtn("cmd", "☁ Smoke", ` data-c="smoke" title="A free smoke marker toward the nearest enemy, once per game"`));
+  if (K.smoke) B.push(fqBtn("smoke", "☁ Smoke", ` title="Cover and Stealthy until the unit next activates. Uses the Shoot action"`));
   if (K.skip) B.push(fqBtn("cmd", "Skip this step", ` data-c="skip"`));
   const no = fqOrders(u).length + fqCmds(u).length;
   if (no) B.push(fqBtn("ord", `★ Orders <small>${no}</small>`, "", "fq-ab"));
   const can = K.adv || K.spr, foe = u.x != null && fqFoes(u).some(t => fqOpts(u, t).length), st = A.seq ? `${FQ_ORD[u.fac][A.ord.i].n}: ${{adv: "Advance", shoot: "Shoot", blaze: "Blaze Away", dirt: "Hit the Dirt"}[A.seq[A.si]]} now. ` : !act && u.pin ? "Pinned: its first short action removes the marker. " : !act && g.ta ? "Extra Activation: 1 Command Point. " : "", where = u.tr ? `It is inside ${fqNm(fqU(u.tr))}. ` : "";
-  const how = K.land ? "Tap open ground more than 6\" from every enemy to arrive" : [can ? "tap the map to move" : "", foe ? "tap a ringed enemy to attack" : ""].filter(Boolean).join(", "), must = act && fqMustFly(u);
+  const how = K.land ? "Tap open ground more than 9\" from every enemy to arrive" : [can ? "tap the map to move" : "", foe ? "tap a ringed enemy to attack" : ""].filter(Boolean).join(", "), must = act && fqMustFly(u);
   B.push(fqBtn("end", act ? "■ Done" : "Do nothing", must ? ` disabled title="Flyers must end at least 6 inches from where they started"` : "", act && !can && !foe && !K.search ? "primary" : ""));
   const p = u.x == null ? {x: g.W / 2, y: g.H - 4} : fqPosOf(u), bb = u.x == null || u.in || u.tr ? null : fqShape(u).bb;
   return {x: bb ? (bb[0] + bb[2]) / 2 : p.x, y: bb ? (bb[1] + bb[3]) / 2 : p.y, r: bb ? (bb[3] - bb[1]) / 2 + 0.9 : 2, menu: 1, h: `<h4>${esc(fqNm(u))}${act ? ` <small>${A.seq ? "" : A.lg ? "0 actions left" : `${2 - A.n} action${A.n === 1 ? "" : "s"} left`}</small>` : ""}</h4><p>${esc(st + where)}${must ? "A flyer must end 6\" or more from where it started. " : ""}${how ? fqCap(how) + "." : ""}</p>${B.join("")}`};
@@ -233,14 +233,14 @@ const fqWpTxt = w => `${w.as ? "Assault" : `Range ${w.rm ? w.rm + "-" : ""}${w.r
 function fqCardHtml(u) {
   const g = FQ.g, c = [], S = (n, v) => `<div>${n}<b>${v}</b></div>`, no = new Set(fqUnused({units: [u.q]})), kw = n => no.has(n.replace(/\s*\(.*$/, "").trim()) || no.has(n) ? `<s title="Not used in Play AI">${esc(n)}</s>` : esc(n), W = {};
   if (u.dead) c.push(["Destroyed", 1]); else if (u.res) c.push(["In Reserve"]); else if (u.x == null) c.push(["Not placed yet"]);
-  if (u.pin) c.push(["Pinned", 1]); if (u.dirt) c.push(["Hit the Dirt"]); if (u.done && g.phase === "play") c.push(["Activated"]); if (u.in) c.push(["In a building"]); if (u.tr) c.push([`Inside ${fqNm(fqU(u.tr))}`]); if (u.K.Shield) c.push([`Shields ${u.shl}`]);
+  if (u.pin) c.push(["Pinned", 1]); if (u.dirt) c.push(["Hit the Dirt"]); if (u.ow) c.push(["Overwatch"]); if (u.sm) c.push(["In smoke"]); if (u.nod) c.push(["Disrupted", 1]); if (u.done && g.phase === "play") c.push(["Activated"]); if (u.in) c.push(["In a building"]); if (u.tr) c.push([`Inside ${fqNm(fqU(u.tr))}`]); if (u.K.Shield) c.push([`Shields ${u.shl}`]);
   if (!u.dead && fqCnt(u) * 2 < u.n0) c.push(["Broken", 1]);
   fqAuraOn(u).slice(0, 1).forEach(a => c.push([a.n]));
   if (g.act && g.act.id === u.id && g.act.ord) c.push([FQ_ORD[u.fac][g.act.ord.i].n]);
   u.M.forEach(m => { if (!m.d) u.C[m.c].w.forEach(w => { const k = `<b>${esc(w.n)}:</b> ${fqWpTxt(w)}`; W[k] = (W[k] || 0) + 1; }); });
   const cl = fqInside(u.id);
   return `<div class="sk-lsu">${pcBig(u.img, u.side, "pc-t")}<div><b class="s${u.side}">${esc(u.n)}</b><small>${u.side ? "AI" : "Yours"} · ${esc(u.type)} · ${u.pts} pts</small></div></div>
-    <div class="sk-stats fq-stats">${S("SP", `${fqSpd(u, "adv")}/${fqSpd(u, "spr")}`)}${S("SH", u.SH ? u.SH + "+" : "-")}${S("AS", u.AS ? u.AS + "+" : "-")}${S("AR", u.AR + "+")}${S("NE", u.ne + "+")}${S("HE", u.he)}${S("US", u.dead ? 0 : u.us)}</div>
+    <div class="sk-stats fq-stats">${S("SP", `${fqSpd(u, "adv")}/${fqSpd(u, "spr")}`)}${S("SH", u.SH ? u.SH + "+" : "-")}${S("AS", u.AS ? u.AS + "+" : "-")}${S("AR", u.AR + "+")}${S("NE", u.ne + "+")}${S("HE", u.he)}${S("US", u.dead ? 0 : fqVis(u) ? fqUS(u) : u.us)}</div>
     <div class="sk-conds"><span class="sk-cond">Models ${fqCnt(u)}/${u.n0}</span><span class="sk-cond">Health ${fqHPs(u)}/${u.n0 * u.hp}</span>${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
     ${Object.entries(W).map(([k, n]) => `<p class="kp-sp">${n > 1 ? `${n} × ` : ""}${k}</p>`).join("")}${u.kw.length ? `<p class="kp-sp"><b>Keywords:</b> ${[...new Set(u.kw)].map(kw).join(", ")}</p>` : ""}${u.cmd.length ? `<p class="kp-sp"><b>Command Orders:</b> ${u.cmd.map(x => FQ_CMD[x.n] ? `${esc(x.n)} (${x.c})` : `<s title="Not used: its text is not free">${esc(x.n)}</s>`).join(", ")}</p>` : ""}${cl.length ? `<p class="kp-sp"><b>Inside:</b> ${cl.map(v => esc(fqNm(v))).join(", ")}</p>` : ""}<p>${fqBtn("card", "🂠 Full card", ` data-u="${u.id}"`, "small")}</p>`;
 }
@@ -254,7 +254,7 @@ function fqLeftHtml() {
 }
 function fqLegend() {
   const sw = (c, t, x) => `<li><span class="fp-sw fq-sw" style="background:${c}">${x || ""}</span><span>${t}</span></li>`, g = FQ.g;
-  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${fqBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Units</h5><ul class="fq-leg">${sw("#24476f", "The bright ring is the Leader. Range and sight are worked out from it. Red is the AI.")}${sw("#d9b13c", "A gold ring: this unit can act now.")}${sw("#7a1b12", "Pinned. Its first short action removes the marker.", "📌")}${sw("#2a5f3a", "Hit the Dirt. In Cover until it next activates.", "▼")}${sw("#2f7f9f", "Shields left.", "2")}${sw("#a8741c", "Units riding inside this transport.", "+1")}</ul><h5>Moving</h5><ul class="fq-leg">${sw("#57c072", "Green: Advance, a short action.")}${sw("#e0a93c", "Amber: Sprint, a long action. Tap a ringed enemy in reach to Charge.")}</ul><h5>Terrain</h5><ul class="fq-leg">${sw("#3d6a2a", "Woods: Height 5, Difficult Terrain.")}${sw("#8b8372", "Ruins: Height 2, Difficult Terrain.")}${sw("#7a6045", "Craters: Height 1, Difficult Terrain.")}${sw("#5b6068", "Buildings: Height 4. Tap one to move a unit inside if it fits. Tanks and labs are solid.")}${sw("#c9a23a", "Barricades: Height 1 Obstacles.")}</ul><p>Units can Advance over Difficult Terrain and Obstacles, but not Sprint over them. A Charge can cross them and is Hindered.</p>${g.mis === 3 ? `<h5>Objectives</h5><p>Touch one with a model while the Leader is within 3". The most Unit Strength holds it.</p>` : g.mis === 5 ? "<h5>Labs</h5><p>A unit touching a lab can Search it as a short action.</p>" : ""}</div></div></div>`;
+  return `<div class="sk-legmod"><div class="sk-legbox" role="dialog" aria-label="Legend"><div class="sk-leghd"><h4>Legend</h4>${fqBtn("legx", "✕")}</div><div class="sk-legbody"><h5>Units</h5><ul class="fq-leg">${sw("#24476f", "The bright ring is the Leader. Range and sight are worked out from it. Red is the AI.")}${sw("#d9b13c", "A gold ring: this unit can act now.")}${sw("#7a1b12", "Pinned. Its first short action removes the marker.", "📌")}${sw("#2a5f3a", "Hit the Dirt. Shots at it are at -1 until it next activates.", "▼")}${sw("#2f7f9f", "Overwatch. It can still react if it is Assaulted.", "👁")}${sw("#2f7f9f", "In smoke: cover and Stealthy until it next activates.", "☁")}${sw("#2f7f9f", "Shields left.", "2")}${sw("#a8741c", "Units riding inside this transport.", "+1")}</ul><h5>Moving</h5><ul class="fq-leg">${sw("#57c072", "Green: Advance, a short action.")}${sw("#e0a93c", "Amber: Sprint, a long action. Tap a ringed enemy in reach to Charge.")}</ul><h5>Terrain</h5><ul class="fq-leg">${sw("#3d6a2a", "Woods: Height 6, Difficult Terrain.")}${sw("#8b8372", "Ruins: Height 2, Difficult Terrain. Most vehicles and bikes cannot enter woods or ruins.")}${sw("#7a6045", "Craters: Height 1, Difficult Terrain.")}${sw("#5b6068", "Buildings: Height 4. Tap one to move a unit inside if it fits. Tanks and labs are solid.")}${sw("#c9a23a", "Barricades: Height 1 Obstacles.")}</ul><p>Units can Advance over Difficult Terrain and Obstacles, but not Sprint over them. A Charge can cross them and is Hindered.</p>${g.mis === 3 ? `<h5>Objectives</h5><p>Touch one with a model while the Leader is within 3". The most Unit Strength holds it.</p>` : g.mis === 5 ? "<h5>Labs</h5><p>A unit touching a lab can Search it as a short action.</p>" : ""}</div></div></div>`;
 }
 function fqMenuHtml() {
   const g = FQ.g, fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-fq="${k}">${t}</button>`;
@@ -277,7 +277,7 @@ function fqSetupHtml() {
   const lim = fqLim(), opt = id => (mine.length ? `<optgroup label="Your lists">${mine.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(ffFacName(l.faction))} · ${ffPts(l)} pts</option>`).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${pre.map(f => `<option value="pre-${f.id}" ${"pre-" + f.id === id ? "selected" : ""}>${esc(ffFacName(f.id))} (ready-made)</option>`).join("")}</optgroup>`;
   const pl = fqGet(S.p), ol = fqGet(S.o), pics = l => l.units.map(q => (ffBase(q) || {}).img), cnt = l => { const C = {}; l.units.forEach(q => { const b = ffBase(q); if (b) C[b.name] = (C[b.name] || 0) + 1; }); return `${esc(ffFacName(l.faction))} · ${ffPts(l)} pts · ${Object.entries(C).map(([n, k]) => (k > 1 ? k + " " : "") + esc(n)).join(", ")}`; };
   const un = [...new Set(fqUnused(pl).concat(fqUnused(ol)))], gs = fqGuessed([pl, ol]), bad = [pl, ol].filter(l => ffIssues(l).length), mis = S.mis === "r" ? "r" : FQ_MIS[S.mis] ? +S.mis : 1;
-  const notes = `${un.length ? `<p class="sk-warnline">Not used in Play AI, because Mantic has not published the text for free: ${esc(un.join(", "))}.</p>` : ""}${gs.length ? `<p class="sk-muted"><b>Guessed keywords:</b> ${esc(gs.map(k => `${k} (${FQ_KG[k]})`).join("; "))}.</p>` : ""}<p class="sk-muted"><b>Kept simple:</b> only the Leader is moved, and the rest of the unit forms up around it. Buildings have one floor. There are no hills or roofs. Vehicles without a base count as a circle. A unit falling back may turn a little to find room. "Choose one" weapons use the best choice for the target. Only units with Aerial or Subterranean Deployment can start in Reserve.</p><p class="sk-muted">The rules are the free second edition rules from this app. They will be updated when the official rulebook is added.</p>`;
+  const notes = `${un.length ? `<p class="sk-warnline">Not used in Play AI, because there is no text for it yet: ${esc(un.join(", "))}.</p>` : ""}${gs.length ? `<p class="sk-muted"><b>Guessed keywords:</b> ${esc(gs.map(k => `${k} (${FQ_KG[k]})`).join("; "))}.</p>` : ""}<p class="sk-muted"><b>Kept simple:</b> only the Leader is moved, and the rest of the unit forms up around it. Buildings have one floor. There are no hills or roofs. Vehicles without a base count as a circle. A unit falling back may turn a little to find room. "Choose one" weapons use the best choice for the target. Only units with Aerial or Subterranean Deployment can start in Reserve. Units can start closer than 1\" to friends. Nobody can use psychic powers on units inside transports. Fortified buildings and roofs are not used.</p><p class="sk-muted">The rules are version 2, from a summary of the 2023 rulebook. Orders still come from the free rulebook and the beta, because the summary leaves them out.</p>`;
   return `<div class="sk-setup">${pcHero(verName("ff"), "Play against the AI", "Lead your Strike Force against the AI on a colony world.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${fqBtn("resume", "Resume", "", "primary")} ${fqBtn("discard", "Discard")}</div>` : ""}
     ${pcVs(pcArmy(0, "Your Strike Force", `<select id="fqP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, "AI Strike Force", `<select id="fqO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
@@ -546,6 +546,7 @@ function fqLeave() {
 function fqResume() {
   if (!FQ.saved) return;
   Object.assign(FQ, {g: FQ.saved, saved: null, view: null, az: 0, ask: null, rq: [], notes: [], sel: null, mode: null, to: null, tgt: null, fx: null, way: null, shot: null});
+  FQ.g.T = FQ.g.T.filter(f => FQ_TER[f.k]);
   fqDirty(); FQ.masks.clear();
   if (FQ.g.act) FQ.sel = FQ.g.act.id;
   if (FQ.g.phase === "over") { fqRender(); return; }
@@ -639,6 +640,7 @@ function fqActK(k, d) {
   if (k === "ord") { clr({mode: {k: "ord"}}); return; }
   if (k === "ordgo") { go({k: "order", i: +d.i, b: +d.b}); return; }
   if (k === "cmdgo") { go({k: "cmd", i: +d.i}); return; }
+  if (k === "smoke") { const Z = fqSmk(u); if (!Z) return; if (Z.T.length === 1) { go({k: "smoke", t: Z.T[0].id}); return; } clr({mode: {k: "pick", t: "Smoke: cover which unit?", T: Z.T.map(v => v.id), cmd: {k: "smoke", id: u.id}}}); return; }
   if (k === "medic") { clr({mode: {k: "pick", t: "Medic: help which unit?", T: fqMedT(u).filter(v => !v.in).map(v => v.id), cmd: {k: "medic", id: u.id}}}); return; }
   if (k === "end") { go({k: "end"}); return; }
   if (k === "opt") { FQ.opt = +d.i; FQ.tog = []; fqRender(); return; }

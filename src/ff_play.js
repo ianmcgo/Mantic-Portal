@@ -7,7 +7,7 @@ const FQ_MIS = {
   5: ["Raid the Labs", "Search six research buildings for files. Some hold monsters. The most Victory Points after 5 Rounds wins."]
 };
 const FQ_TER = {
-  wood: {n: "Wood", h: 5, t: "dif"}, ruin: {n: "Ruins", h: 2, t: "dif"}, crater: {n: "Crater", h: 1, t: "dif"}, bld: {n: "Building", h: 4, t: "bld"}, lab: {n: "Research building", h: 4, t: "blk"}, silo: {n: "Storage tanks", h: 4, t: "blk"}, obs: {n: "Barricade", h: 1, t: "obs"}, smoke: {n: "Smoke", h: 3, t: "smk"}
+  wood: {n: "Wood", h: 6, t: "dif"}, ruin: {n: "Ruins", h: 2, t: "dif"}, crater: {n: "Crater", h: 1, t: "dif"}, bld: {n: "Building", h: 4, t: "bld"}, lab: {n: "Research building", h: 4, t: "blk"}, silo: {n: "Storage tanks", h: 4, t: "blk"}, obs: {n: "Barricade", h: 1, t: "obs"}
 };
 const FQ_MAPS = {
   c: ["Colony", [["bld", 9, 17, 7, 6], ["ruin", 20, 13.6, 6.5, 6], ["wood", 33, 16.6, 7, 6.5], ["silo", 42, 15.4, 5, 5], ["crater", 27, 20.8, 4.5, 4], ["obs", 15, 19.6, 5, 0.6], ["obs", 39.6, 20.6, 0.6, 5]]],
@@ -55,6 +55,7 @@ function fqKeyMap(L) {
     if (base === "Designation") { (K.des = K.des || []).push(a); return; }
     if (base === "Tactician") { K.Tactician = (K.Tactician || []).concat((a || "Black").split(/,\s*/)); return; }
     if (base === "Capacity" && a && /^[+-]/.test(a)) { K.capx = (K.capx || 0) + (+a); return; }
+    if (base === "Medic") { K.Medic = [K.Medic, a].filter(Boolean).join(" ") || 1; return; }
     if (base === "Aura") { (K.aur = K.aur || []).push(a); return; }
     K[base === "Vicious" ? q : base] = a == null ? 1 : a;
   });
@@ -74,7 +75,7 @@ function fqMakeUnit(q, side, id) {
     if (!n) return;
     const ws = c.up && ch.u ? c.up[ch.u - 1].w : c.w, base = ws.map(w => fqWeapon(w, C.length)), k = C.length;
     if (c.eq) { ws.forEach(w => { hx += /\+1HP/.test(w.k) ? 1 : 0; }); base.filter(w => w.d).forEach(w => { for (let j = 0; j < n; j++) C[0].w.push({...w, c: 0}); }); return; }
-    C.push({n: c.n.replace(/^\[Drone\]\s*/, ""), w: base.filter(w => w.d)});
+    C.push({n: c.n.replace(/^\[Drone\]\s*/, ""), w: base.filter(w => w.d), hd: ws.some(w => /^Handler/.test(w.k)) ? 1 : 0});
     const g = c.gup && ch.g ? ch.g : 0;
     if (g) C.push({n: c.n, w: c.gup.w.map(w => fqWeapon(w, k + 1)).filter(w => w.d)});
     for (let j = 0; j < n; j++) M.push({x: 0, y: 0, c: j >= n - g && g ? k + 1 : k, dr: c.drone ? 1 : 0});
@@ -87,7 +88,7 @@ function fqMakeUnit(q, side, id) {
   const slowNo = /ignores Slow Reload/.test(b.note || "");
   if (slowNo) C.forEach(c => c.w.forEach(w => { delete w.K["Slow Reload"]; }));
   const smk = kw.some(k => /^Smoke/.test(k)) ? 1 : 0, n0 = M.filter(m => !m.dr).length;
-  return {id, side, cid: b.id, fac: q.fac, q: {cid: q.cid, fac: q.fac, sel: q.sel || {}}, n: nm, sh, type: b.type, pts: ffUnitCost(q), img: b.img || "", sp: sp.length > 1 ? sp : [sp[0], sp[0]], SH: fqNum(S.SH), AS: fqNum(S.AS), AR: fqNum(S.AR) || 5, hp: (+S.HP || 1) + hx, ne: fqNum(S.NE) || 4, he, us: +S.US || 0, r: fqMm[S.BASE] || fqHeRad[he] || 2, K, kw, rc: b.orders.slice(), cmd: ffCmdList(b.cmd).map(fqCmdParse), M, C, n0, wd: 0, x: null, y: null, a: side ? Math.PI / 2 : -Math.PI / 2, pin: 0, done: 0, dirt: 0, dead: 0, shl: K.Shield ? fqNum(K.Shield) : 0, smk, os: {}, rx: {}, leech: /Life Leech/.test(b.note || "") ? 1 : 0, av: /Assault Vehicle/.test(b.note || "") ? 1 : 0};
+  return {id, side, cid: b.id, fac: q.fac, q: {cid: q.cid, fac: q.fac, sel: q.sel || {}}, n: nm, sh, type: b.type, pts: ffUnitCost(q), img: b.img || "", sp: sp.length > 1 ? sp : [sp[0], sp[0]], SH: fqNum(S.SH), AS: fqNum(S.AS), AR: fqNum(S.AR) || 5, hp: (+S.HP || 1) + hx, ne: fqNum(S.NE) || 4, he, us: +S.US || 0, r: fqMm[S.BASE] || fqHeRad[he] || 2, K, kw, rc: b.orders.slice(), cmd: ffCmdList(b.cmd).map(fqCmdParse), M, C, n0, wd: 0, ow: 0, sm: 0, nod: 0, x: null, y: null, a: side ? Math.PI / 2 : -Math.PI / 2, pin: 0, done: 0, dirt: 0, dead: 0, shl: K.Shield ? fqNum(K.Shield) : 0, smk, os: {}, rx: {}, leech: /Life Leech/.test(b.note || "") ? 1 : 0, av: /Assault Vehicle/.test(b.note || "") ? 1 : 0};
 }
 function fqCmdParse(s) {
   const n = ffCmdBase(s), r = s.match(/(\d+)\s*["”]/), c = s.replace(/[\[(][^\])]*(?:Aura|Instant)[^\])]*[\])]/i, "").match(/\((\d+)\)/);
@@ -166,7 +167,7 @@ function fqTerrain(kind, mis, W, seed) {
     for (let i = 0; i < 400 && L.length < 3; i++) { const cx = 4 + R() * (W - 8), cy = 13.8 + R() * 8; if (!clash(cx, cy, 2.6, 2.6, 1.6) && !L.some(q => Math.hypot(q[0] - cx, q[1] - cy) < 9) && !clash(W - cx, H - cy, 2.6, 2.6, 1.6)) { L.push([cx, cy]); two("lab", cx, cy, 2.6, 2.6, 1.6); } }
     if (T.filter(t => t.k === "lab").length < 6) [[8, 15], [W / 2, 17], [W - 8, 15]].forEach(([cx, cy]) => { if (T.filter(t => t.k === "lab").length >= 6) return; for (let i = T.length - 1; i >= 0; i--) { const t = T[i]; if (t.k !== "lab" && [[cx, cy], [W - cx, H - cy]].some(q => q[0] + 3 > t.x && q[0] - 3 < t.x + t.w && q[1] + 3 > t.y && q[1] - 3 < t.y + t.h)) T.splice(i, 1); } two("lab", cx, cy, 2.6, 2.6, 0.2); });
   }
-  T.forEach((t, i) => { t.i = i; if (t.k === "bld") { t.cap = mis === 2 && i === 0 ? 10 : 10; t.id = "b" + i; } });
+  T.forEach((t, i) => { t.i = i; if (t.k === "bld") { t.cap = mis === 2 && i === 0 ? 10 : Math.min(30, 5 * Math.max(1, Math.floor(t.w / 3)) * Math.max(1, Math.floor(t.h / 3))); t.id = "b" + i; } });
   return T;
 }
 const fqTerAt = (x, y, t) => FQ.g.T.find(f => FQ_TER[f.k].t === t && fqIn(f, x, y)) || null;
@@ -213,12 +214,12 @@ function fqLos(a, t, ax, ay, o) {
   return v;
 }
 function fqLos0(a, t, x, y, own) {
-  const g = FQ.g, A = own ? fqFrom(a) : null, B = fqFrom(t), hA = a.he, hT = t.he, top = Math.max(hA, hT), bl = [];
+  const g = FQ.g, A = own ? fqFrom(a) : null, B = fqFrom(t), hA = A ? FQ_TER[A.k].h : a.he, hT = B ? FQ_TER[B.k].h : t.he, top = Math.max(hA, hT), bl = [];
   let P = B ? [[B.x + B.w / 2, B.y + B.h / 2]] : t.M.filter(q => !q.d).map(q => [q.x, q.y]);
   if (!B && P.length > 7) P = P.filter((q, i) => i % 2 === 0);
   const X0 = Math.min(x, ...P.map(p => p[0])) - 3.5, X1 = Math.max(x, ...P.map(p => p[0])) + 3.5, Y0 = Math.min(y, ...P.map(p => p[1])) - 3.5, Y1 = Math.max(y, ...P.map(p => p[1])) + 3.5;
   for (const u of g.units) {
-    if (u === a || u === t || !fqVis(u) || u.in || fqFly(u) || u.he + 3 <= top) continue;
+    if (u === a || u === t || !fqVis(u) || u.in || fqFly(u) || u.he + 4 <= top) continue;
     if (u.x < X0 - 4 || u.x > X1 + 4 || u.y < Y0 - 4 || u.y > Y1 + 4) continue;
     const s = fqShape(u);
     bl.push({P: s.P, bb: s.bb, h: u.he});
@@ -227,13 +228,13 @@ function fqLos0(a, t, x, y, own) {
   for (const f of g.T) {
     const k = FQ_TER[f.k];
     if (f === A || f === B || f.x > X1 || f.x + f.w < X0 || f.y > Y1 || f.y + f.h < Y0) continue;
-    if (k.t === "dif" || k.t === "smk") {
-      if (!B && fqIn(f, t.x, t.y) && k.h + 3 > top) { let n = 0; for (const p of P) if (fqIn(f, p[0], p[1])) n++; if (n * 2 >= P.length) capT = 1; }
-      if (k.h + 3 <= top && k.t === "dif") continue;
-      bl.push({R: f, h: k.h, d: k.t === "dif" ? 1 : 2, a: !A && fqIn(f, x, y) ? 1 : 0});
+    if (k.t === "dif") {
+      if (!B && fqIn(f, t.x, t.y) && k.h + 4 > top) { let n = 0; for (const p of P) if (fqIn(f, p[0], p[1])) n++; if (n * 2 >= P.length) capT = 1; }
+      if (k.h + 4 <= top) continue;
+      bl.push({R: f, h: k.h, d: 1, a: !A && fqIn(f, x, y) ? 1 : 0});
       continue;
     }
-    if (k.h + 3 <= top) continue;
+    if (k.h + 4 <= top) continue;
     if (k.t === "obs" && !A && fqRectD(f, x, y) <= a.r + 0.35 && hA > k.h) continue;
     bl.push({R: f, h: k.h});
   }
@@ -257,8 +258,7 @@ function fqLos0(a, t, x, y, own) {
           if (!c) continue;
           if (b.d) {
             const len = (c[1] - c[0]) * L;
-            if (b.d === 2) { if (tall && c[0] > 0.02 && c[1] < 0.98) s = 0; else s = Math.min(s, 1); }
-            else if (tall && len > 3) s = 0;
+            if (tall && len > 3) s = 0;
             else if (!(b.a && len <= 3.2) && len > 0.1) s = Math.min(s, 1);
           } else s = tall ? 0 : Math.min(s, 1);
         } else if (apSegPoly([sx, sy], [tx, ty], b.P, b.bb)) s = tall ? 0 : Math.min(s, 1);
@@ -273,25 +273,27 @@ function fqLos0(a, t, x, y, own) {
   return n2 * 2 > P.length ? capT : 1;
 }
 
-function fqWay(u) {
-  return {w: fqK(u, "Wheeled") ? 1 : 0, fr: fqK(u, "Tracked") || fqK(u, "Sure-Footed") ? 1 : 0, ag: fqK(u, "Anti-Grav") ? 1 : 0, wk: fqK(u, "Walker") ? 1 : 0};
-}
+const fqTele = u => fqK(u, "Teleport") || !!fqFx(u).tele;
+const fqSure = u => fqK(u, "Sure-Footed") || fqTele(u);
+function fqWay(u) { return (fqVeh(u) ? "V" : "N") + (fqFly(u) ? "f" : fqK(u, "Anti-Grav") ? "g" : fqK(u, "Walker") ? "w" : fqK(u, "Wheeled") ? "r" : "o"); }
 function fqSlow(W, f) {
-  const k = FQ_TER[f.k];
-  if (k.t !== "dif" && k.t !== "obs") return 0;
-  if (W.w) return 2;
-  if (W.fr || (W.ag && k.h <= 2) || (W.ag && k.t === "obs") || (W.wk && k.t === "obs")) return 0;
-  return 1;
+  const k = FQ_TER[f.k], m = W[1], hi = k.h >= 2;
+  if (k.t !== "dif" && k.t !== "obs" || m === "f") return 0;
+  if (k.t === "obs") return m === "w" || m === "g" || (W[0] === "V" && m === "o") ? 0 : 1;
+  if (m === "w") return 1;
+  if (m === "r") return hi ? 2 : 1;
+  if (W[0] === "V") return hi ? 2 : 0;
+  return m === "g" ? 0 : 1;
 }
 function fqMask(u) {
-  const g = FQ.g, W = fqWay(u), key = `${Math.round(u.r * 20)}|${W.w}${W.fr}${W.ag}${W.wk}|${g.tk = g.tk || pcHash(JSON.stringify(g.T.filter(f => f.k !== "smoke")) + g.W)}`;
+  const g = FQ.g, W = fqWay(u), key = `${Math.round(u.r * 20)}|${W}|${g.tk = g.tk || pcHash(JSON.stringify(g.T) + g.W)}`;
   let M = FQ.masks.get(key);
   if (M) return M;
   const NX = g.W * FQ_Q + 1, NY = g.H * FQ_Q + 1, imp = new Uint8Array(NX * NY), slow = new Uint8Array(NX * NY), q = u.r * 0.96;
   for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const x = i / FQ_Q, y = j / FQ_Q; if (x < q || y < q || x > g.W - q || y > g.H - q) imp[j * NX + i] = 1; }
   g.T.forEach(f => {
     const t = FQ_TER[f.k].t, s = fqSlow(W, f), hard = t === "bld" || t === "blk" || s === 2;
-    if (t === "smk" || (!hard && !s)) return;
+    if (!hard && !s) return;
     const e = hard ? q : t === "obs" ? 0.25 : 0;
     for (let j = Math.max(0, Math.floor((f.y - e) * FQ_Q)); j <= Math.min(NY - 1, Math.ceil((f.y + f.h + e) * FQ_Q)); j++) for (let i = Math.max(0, Math.floor((f.x - e) * FQ_Q)); i <= Math.min(NX - 1, Math.ceil((f.x + f.w + e) * FQ_Q)); i++) {
       if (hard ? fqRectD(f, i / FQ_Q, j / FQ_Q) < e - 0.02 : fqIn(f, i / FQ_Q, j / FQ_Q, e)) (hard ? imp : slow)[j * NX + i] = 1;
@@ -304,9 +306,9 @@ function fqMask(u) {
 }
 const FQ_NB = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1], [2, 1], [2, -1], [-2, 1], [-2, -1], [1, 2], [1, -2], [-1, 2], [-1, -2]].map(([a, b]) => [a, b, Math.hypot(a, b) / FQ_Q]);
 function fqField(u, bud, mode, ign) {
-  const key = `F${u.id}|${bud}|${mode}|${ign || ""}|${u.rx && u.rx.tele ? 1 : 0}`, had = FQ.memo.get(key);
+  const key = `F${u.id}|${bud}|${mode}|${ign || ""}|${fqTele(u) ? 1 : 0}`, had = FQ.memo.get(key);
   if (had) return had;
-  const g = FQ.g, M = fqMask(u), NX = M.NX, NY = M.NY, N = NX * NY, c = new Float32Array(N).fill(1e9), hz = new Uint8Array(N), par = new Int32Array(N).fill(-1), blk = new Uint8Array(M.imp), B = fqFrom(u) || null, T = u.tr ? fqU(u.tr) : null, sx = u.x, sy = u.y, fly = fqFly(u) || (mode === "spr" && (fqK(u, "Teleport") || fqFx(u).tele)), r0 = T ? T.r + u.r : u.r;
+  const g = FQ.g, M = fqMask(u), NX = M.NX, NY = M.NY, N = NX * NY, c = new Float32Array(N).fill(1e9), hz = new Uint8Array(N), par = new Int32Array(N).fill(-1), blk = new Uint8Array(M.imp), B = fqFrom(u) || null, T = u.tr ? fqU(u.tr) : null, sx = u.x, sy = u.y, fly = fqFly(u) || fqTele(u), r0 = T ? T.r + u.r : u.r;
   const D0 = B ? (x, y) => fqRectD(B, x, y) : T ? (x, y) => Math.max(0, Math.hypot(x - sx, y - sy) - T.r) : (x, y) => Math.hypot(x - sx, y - sy);
   const F = {c, hz, par, blk, slow: M.slow, NX, NY, bud, mode, x: sx, y: sy, fly, D0, box: B || T ? 1 : 0};
   FQ.memo.set(key, F);
@@ -406,13 +408,14 @@ function fqBusy(u, o) {
 }
 function fqForm(u, x, y, a, o) {
   o = o || {};
-  if (o.gap == null) o.gap = 0.5;
+  if (o.gap == null) o.gap = 1;
   const g = FQ.g, r = u.r, M = fqLive(u), n = M.length, E = fqBusy(u, o).filter(e => Math.abs(e[0] - x) < 11 && Math.abs(e[1] - y) < 11), W = fqWay(u);
   const free = (p, q) => { for (const e of E) if ((e[0] - p) * (e[0] - p) + (e[1] - q) * (e[1] - q) < e[2] * e[2] - 1e-3) return false; return true; };
-  const T = g.T.filter(f => FQ_TER[f.k].t !== "smk" && Math.abs(f.x + f.w / 2 - x) < f.w / 2 + 10 && Math.abs(f.y + f.h / 2 - y) < f.h / 2 + 10);
-  const solid = (p, q) => { for (const f of T) { const t = FQ_TER[f.k].t; if ((t === "bld" || t === "blk" || (W.w && (t === "dif" || t === "obs"))) && fqRectD(f, p, q) < r - 0.03) return true; } return false; };
+  const T = g.T.filter(f => Math.abs(f.x + f.w / 2 - x) < f.w / 2 + 10 && Math.abs(f.y + f.h / 2 - y) < f.h / 2 + 10);
+  const solid = (p, q) => { for (const f of T) { const t = FQ_TER[f.k].t; if ((t === "bld" || t === "blk" || fqSlow(W, f) === 2) && fqRectD(f, p, q) < r - 0.03) return true; } return false; };
   const zone = (p, q) => { for (const f of T) if (FQ_TER[f.k].t === "dif" && fqIn(f, p, q)) return f.i; return -1; };
   if (x < r - 0.02 || y < r - 0.02 || x > g.W - r + 0.02 || y > g.H - r + 0.02 || solid(x, y) || !free(x, y)) return null;
+  if (fqFly(u) && g.obj.some(q => Math.hypot(q.x - x, q.y - y) < r + 1.79)) return null;
   const P = [[x, y]];
   if (n === 1) return P;
   const z0 = zone(x, y), co = Math.cos(a + Math.PI / 2), si = Math.sin(a + Math.PI / 2), coh = fqCoh(u) + 2 * r + 0.02, L = fqLattice(r), late = [];
@@ -457,7 +460,7 @@ function fqReach(u, t, max, mode) {
 function fqReach0(u, t, max, mode) {
   if (!u.AS || u.tr && fqFlyV(fqU(u.tr)) || fqFlyV(u) || t.tr) return null;
   if (fqFlyV(t) && !fqK(u, "Anti-Grav") && !fqFly(u)) return null;
-  if (t.in && fqVeh(u)) return null;
+  if (t.in && fqVeh(u) && !fqK(u, "Walker")) return null;
   if (fqDist(u, t) > max + 0.01) return null;
   const B = fqFrom(t), F = fqField(u, max, "chg", t.id), box = u.in || u.tr, C = [];
   if (B) {
@@ -470,7 +473,7 @@ function fqReach0(u, t, max, mode) {
     M.slice(0, 5).forEach((m, i) => { const w = Math.atan2(u.y - m.y, u.x - m.x); for (const d of i < 2 ? [0, 0.4, -0.4, 0.8, -0.8, 1.3, -1.3, 2, -2] : [0, 0.6, -0.6]) C.push([m.x + Math.cos(w + d) * R, m.y + Math.sin(w + d) * R]); });
   }
   let best = null;
-  const los = fqLos(u, t);
+  const los = u.tr ? 0 : fqLos(u, t), sure = fqSure(u), tele = fqTele(u);
   for (const [x, y] of C) {
     const d = F.D0(x, y) + (box ? 0 : 0);
     if (d > max + 0.01 || (best && d >= best.cost - 0.3 && (best.str || d >= best.cost))) continue;
@@ -485,8 +488,9 @@ function fqReach0(u, t, max, mode) {
     if (cost > max + 1e-6) continue;
     const a = Math.atan2(t.y - y, t.x - x), P = fqForm(u, x, y, a, {eng: t.id, gap: 0.05});
     if (!P) continue;
-    const q = {x, y, a, P, cost, str, hz: hz || !str || !los || box || B ? 1 : 0};
-    if (u.tr && fqU(u.tr).av && str && !hz && los) q.hz = 0;
+    if (sure) hz = 0;
+    const q = {x, y, a, P, cost, str, nl: los ? 0 : 1, hz: !tele && (hz || !str || box || B) ? 1 : 0};
+    if (u.tr && fqU(u.tr).av && str && !hz) q.hz = 0;
     if (!best || q.hz < best.hz || (q.hz === best.hz && q.cost < best.cost)) best = q;
   }
   return best;

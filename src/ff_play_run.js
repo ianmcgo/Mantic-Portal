@@ -1,5 +1,5 @@
 const fqZone = s => s ? [0, 12] : [FQ.g.H - 12, FQ.g.H];
-const fqUS = u => !fqOn(u) || u.tr ? 0 : (u.type === "Troop" || u.type === "Specialist") && u.n0 > 1 && fqCnt(u) === 1 ? 0 : u.us;
+const fqUS = u => !fqOn(u) || u.tr ? 0 : (u.type === "Troop" || u.type === "Specialist") && u.n0 > 1 && fqCnt(u) === 1 ? 0 : u.us + (u.K.Overwhelm != null && fqCnt(u) >= fqNum(u.K.Overwhelm) ? 1 : 0);
 const fqCenter = (x, y, r) => Math.hypot(x - FQ.g.W / 2, y - FQ.g.H / 2) + (r || 0) <= 6.05;
 const fqClaims = u => fqVis(u) && !fqVeh(u) && !fqK(u, "Beast");
 const fqTouchO = (u, o) => !u.in && Math.hypot(u.x - o.x, u.y - o.y) <= 3 + u.r + 0.79 && u.M.some(m => !m.d && Math.hypot(m.x - o.x, m.y - o.y) <= u.r + 0.89);
@@ -22,7 +22,7 @@ const fqPace = ms => ({k: "wait", ms});
 function fqNew(pl, ol, o) {
   const mis = +o.mis || 1, seed = o.seed != null ? o.seed : crypto.getRandomValues(new Uint32Array(1))[0], lim = +o.lim || 1000, W = lim >= 1500 ? 72 : 48, D = SK_DIF[o.dif] || SK_DIF.n;
   FQ.masks.clear();
-  FQ.g = {v: 1, rs: seed >>> 0, mis, lim, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: fqMake(pl, 0).concat(fqMake(ol, 1)), T: fqTerrain(o.ter || "c", mis, W, seed), W, H: 48, obj: [], phase: "roll", round: 0, maxR: 5, side: 0, init: 0, log: [], vp: [0, 0], cp: [0, 0], act: null, ta: 0, tn: 0, fin: null, aura: [], over: null, dif: o.dif || "n", err: [0, D[1]], ai: [1, D[3]], eSeed: seed, n: 0, lost: [0, 0], ev: 0, held: 0};
+  FQ.g = {v: 1, rs: seed >>> 0, mis, lim, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: fqMake(pl, 0).concat(fqMake(ol, 1)), T: fqTerrain(o.ter || "c", mis, W, seed), W, H: 48, obj: [], phase: "roll", round: 0, maxR: 5, side: 0, init: 0, log: [], vp: [0, 0], cp: [0, 0], act: null, ta: 0, tn: 0, fin: null, aura: [], over: null, dif: o.dif || "n", err: [0, D[1]], ai: [1, D[3]], eSeed: seed, n: 0, lost: [0, 0], ev: 0, held: 0, rd: 0, t0: 0, ouse: [[], []]};
   Object.assign(FQ, {view: null, meas: null, sel: null, mode: null, to: null, tgt: null, rq: [], notes: [], fx: null, ask: null, gen: null, tog: [], way: null, plan: null});
   fqDirty();
   return FQ.g;
@@ -36,7 +36,7 @@ function* fqOff(title) {
     const R = [0, 1].map(s => { const D = []; fqSide(s).filter(u => u.type === "Command").forEach(u => (u.K.Tactician || ["Black"]).forEach(c => D.push(c.trim()))); return (D.length ? D : ["Black"]).map(c => ({c, i: fqRoll(6) - 1})); }), v = R.map(L => fqSum(L.map(d => fqCd(d.c, d.i).v)));
     fqQ(`${title}: you ${v[0]}, AI ${v[1]}`, () => R[0].map(d => fqCd(d.c, d.i)).concat(R[1].map(d => fqCd(d.c, d.i))), {res: `You ${v[0]}, AI ${v[1]}`});
     yield* fqDice(title, "The Command Dice of your Command units");
-    if (v[0] !== v[1]) return v[0] > v[1] ? 0 : 1;
+    if (v[0] !== v[1]) { g.rd = Math.abs(v[0] - v[1]); return v[0] > v[1] ? 0 : 1; }
   }
 }
 
@@ -101,11 +101,17 @@ function* fqDepSide(s, keep) {
 function* fqDeploy() {
   const g = FQ.g, a = g.init, b = 1 - a, n = s => fqDepNext(s).length;
   g.dstep = g.dstep || 1;
-  if (g.dstep === 1) { yield* fqDepSide(a, Math.max(0, g.units.filter(u => u.side === a).length - g.units.filter(u => u.side === b).length)); g.dstep = 2; fqSave(); }
+  if (g.dstep === 1) { yield* fqDepSide(a, g.rd || 0); g.dstep = 2; fqSave(); }
   if (g.dstep === 2) { yield* fqDepSide(b, 0); g.dstep = 3; fqSave(); }
   if (n(a)) yield* fqDepSide(a, 0);
   let s = a;
-  const S = [0, 1].map(k => fqPlay(k).filter(u => fqK(u, "Scout") && !u.tr));
+  const S = [0, 1].map(k => fqPlay(k).filter(u => (fqK(u, "Scout") || fqK(u, "Aerial Deployment")) && !u.tr));
+  if (S[0].length && S[1].length) {
+    let q;
+    do { q = [fqRoll(8), fqRoll(8)]; fqQ("Scouts: who moves first", () => q.map((v, k) => fqD8(v, k)), {res: `You ${q[0]}, AI ${q[1]}`}); } while (q[0] === q[1]);
+    s = q[0] > q[1] ? 0 : 1;
+    yield* fqDice("Scouts", "The higher roll moves a Scout first");
+  }
   while (S[0].length || S[1].length) {
     if (S[s].length) { const u = S[s].shift(); yield* fqFree(u, u.sp[1], `Scout: ${fqNm(u)} can move before the first Round.`, 1); }
     s = 1 - s;
@@ -121,10 +127,9 @@ function* fqFree(u, max, q, sc) {
 function* fqStep(u, x, y, a, bud, mode) {
   const F = fqField(u, bud, mode), q = fqNearForm(u, x, y, a, {}, F, bud);
   if (!q) return false;
-  const from = u.in || u.tr;
   FQ.way = FQ.fast ? null : {id: u.id, P: fqPath(F, q.x, q.y), at: Date.now()};
+  fqOut(u);
   fqPut(u, q.P, a);
-  if (from) u.outR = FQ.g.round;
   yield fqPace(520);
   return true;
 }
@@ -149,8 +154,8 @@ function* fqPower() {
 const FQ_EV = [null, ["Unstable ground", "Every unit takes a Nerve test or is Pinned."], ["Cracked earth", "Nobody can Sprint this Round."], ["Rumbling ground", "Shoot actions are at an extra -1 this Round."], ["Eruptions", "Every unit takes 1 point of damage, or 2 in a building."]];
 function* fqRoundStart() {
   const g = FQ.g;
-  g.round++; g.phase = "start"; g.act = null; g.ta = 0; g.fin = null; g.ev = 0; g.aura = [];
-  g.units.forEach(u => { u.done = 0; u.rx = {}; u.ta = 0; });
+  g.round++; g.phase = "start"; g.act = null; g.ta = 0; g.fin = null; g.ev = 0; g.aura = []; g.ouse = [[], []];
+  g.units.forEach(u => { u.done = 0; u.rx = {}; u.ta = 0; u.ow = 0; u.nod = 0; });
   fqDirty();
   fqLog(`Round ${g.round}`, null); fqNote(`Round ${g.round}`, 0, "⚔");
   if (g.mis === 4) {
@@ -164,10 +169,27 @@ function* fqRoundStart() {
     fqDirty();
   }
   yield* fqPower();
-  g.side = g.init; g.phase = "play";
+  const a = g.init;
+  let f = a;
+  if (g.round > 1) {
+    f = yield {k: "ask", side: a, q: "You have the Initiative. Who acts first this Round?", opts: [{t: "I go first", v: a, cls: "primary"}, {t: "The AI goes first", v: 1 - a}], ai: () => g.round === g.maxR && (g.mis === 2 || g.mis === 3) ? 1 - a : a};
+    fqLog(`${a ? "The AI has" : "You have"} the Initiative. ${f ? "The AI goes" : "You go"} first.`, a);
+  }
+  g.side = f; g.t0 = g.tn; g.phase = "play";
 }
 const fqUndone = s => FQ.g.units.filter(u => u.side === s && !u.dead && !u.done && (u.x != null || (u.res && FQ.g.round >= 2)));
-const fqSpd = (u, m) => { const f = fqFx(u); return m === "spr" ? u.sp[1] + (f.sp || 0) + (f.spr || 0) : Math.max(u.sp[0], fqK(u, "Invigorated") ? 9 : 0) + (f.sp || 0); };
+const fqHand = u => { let n = 0; for (const m of u.M) if (!m.d && u.C[m.c].hd) n++; return n; };
+const fqDrop = u => { const T = u.tr && fqU(u.tr); return !!T && fqFlyV(T) && !fqK(u, "Anti-Grav") && !fqFly(u); };
+const fqInvOK = u => fqK(u, "Invigorated") && !fqActOf(u).inv;
+const fqSpd = (u, m) => { const f = fqFx(u), h = fqHand(u) + (f.sp || 0); return fqDrop(u) ? u.r + 0.35 : m === "spr" ? u.sp[1] + h + (f.spr || 0) : u.sp[0] + h + (fqInvOK(u) ? 3 : 0); };
+const fqReOpt = (t, k) => ({...(k === "sup" ? {blz: 1} : {ctl: 1}), clear: 1, re: 1, owp: t.pin ? 1 : 0});
+const fqOwOK = u => !u.in && fqK(u, "Evade") || (fqK(u, "Counter Charge") && u.AS) || (fqK(u, "Controlled Fire") && fqGuns(u).length) || (fqK(u, "Suppressive Fire") && fqGuns(u).some(q => q.w.K["Blaze Away"]));
+function fqSmk(u) {
+  if (u.tr || (u.os.smoke && fqK(u, "One-Shot"))) return null;
+  const L = fqGuns(u).filter(q => q.w.K.Smoke != null), A = fqActOf(u), q = L[0];
+  if (q) { const slow = fqSlowW(u, q.w); if (slow && (A.n || A.used.length)) return u.smk ? {T: [u]} : null; return {q, slow, T: fqPals(u).concat(u).filter(v => !v.tr && !v.sm && (v === u || (!(q.w.K.Indirect && u.in) && fqDist(u, v) <= q.w.r && fqDist(u, v) >= q.w.rm && (q.w.K.Indirect || fqLos(u, v)))))}; }
+  return u.smk && !u.sm ? {T: [u]} : null;
+}
 const fqActOf = u => FQ.g.act && FQ.g.act.id === u.id ? FQ.g.act : {id: u.id, n: u.pin ? 1 : 0, used: [], lg: 0, pin0: u.pin ? 1 : 0, vir: 1};
 function fqCan(u) {
   const g = FQ.g, A = fqActOf(u), K = {A}, f = fqFx(u);
@@ -184,31 +206,34 @@ function fqCan(u) {
     K.cmd = !A.cmd && u.cmd.some(c => FQ_CMD[c.n]);
     return K;
   }
-  if (u.tr) { K.out = 1; K.adv = left > 0 && !A.used.length && u.inR !== g.round; K.spr = fresh && g.ev !== 2 && u.inR !== g.round; K.chg = K.spr && !fqFlyV(fqU(u.tr)); K.cmd = !A.cmd && u.cmd.some(c => FQ_CMD[c.n]); return K; }
+  if (u.tr) { K.out = 1; K.adv = left > 0 && !A.used.length && u.inR !== g.round; K.spr = fresh && g.ev !== 2 && u.inR !== g.round; K.chg = K.spr && !fqFlyV(fqU(u.tr)); K.cmd = !A.cmd && u.cmd.some(c => FQ_CMD[c.n]); const T = fqU(u.tr), ran = T.sprR === g.round, fl = fqFlyV(T); if (ran) K.spr = K.chg = false; if (ran && fl) K.adv = false; if (fqDrop(u)) K.adv = K.chg = false; return K; }
   const stuck = u.in && u.inR === g.round;
   K.adv = left > 0 && !us("adv") && !(f.ptn && us("chg")) && !stuck;
-  K.spr = fresh && g.ev !== 2 && !stuck;
+  K.spr = fresh && g.ev !== 2 && !stuck && !(fqFlyV(u) && u.exR === g.round);
   K.chg = !stuck && g.ev !== 2 && (fresh || (f.ptn && left > 0 && !us("adv") && !us("chg")) || (A.vir && u.pin && fqK(u, "Unflinching")));
   K.shoot = left > 0 && !us("sh") && fqGuns(u).length > 0;
   K.long = K.shoot && fresh;
   K.blaze = K.shoot && fqGuns(u).some(q => q.w.K["Blaze Away"]);
   K.dirt = left > 0 && !us("dirt") && fqDirtOK(u) && !u.dirt;
   if (g.mis === 5 && left > 0 && !us("search") && fqLabAt(u)) K.search = 1;
-  K.medic = left > 0 && !us("medic") && u.K.Medic != null && !/self/i.test(u.K.Medic) && fqMedT(u).length > 0;
-  K.smoke = u.smk && !u.os.smoke;
-  K.ord = !A.used.length && !A.n && !A.ord && !A.pin0 && !u.pin ? 1 : 0;
+  K.medic = left > 0 && !us("medic") && u.K.Medic != null && fqMedT(u).length > 0;
+  const Z = (left > 0 && !us("sh")) || (fqK(u, "Targeting Systems") && us("sh") && !us("smk")) ? fqSmk(u) : null;
+  K.smoke = Z && Z.T.length ? 1 : 0;
+  K.ow = !u.ow && !A.lg && A.n === 1 && fqOwOK(u) ? 1 : 0;
+  K.ord = !u.nod && !A.used.length && !A.n && !A.ord && !A.pin0 && !u.pin ? 1 : 0;
   K.cmd = !A.cmd && u.cmd.some(c => FQ_CMD[c.n]);
   K.split = A.left && A.left.length ? 1 : 0;
   return K;
 }
 const fqLabAt = u => ["Walker", "Vehicle", "Fly", "Beast", "Bulky"].some(k => fqK(u, k)) || u.in ? null : FQ.g.T.find(t => t.k === "lab" && u.M.some(m => !m.d && fqRectD(t, m.x, m.y) <= u.r + 0.12)) || null;
-const fqMedT = u => fqPals(u).concat(u).filter(v => (v.type === "Troop" || v.type === "Specialist") && !v.tr && !fqK(v, "Construct") && fqHPs(v) < v.n0 * v.hp && fqDist(u, v) <= (/12/.test(u.K.Medic) ? 12 : 6) && (!/Black Wing/.test(u.K.Medic) || (v.K.des || []).includes("Black Wing")));
+const fqMedT = u => (/self/i.test(u.K.Medic) ? [u] : fqPals(u).concat(u)).filter(v => !fqVeh(v) && (v.type === "Troop" || v.type === "Specialist") && !v.tr && !fqK(v, "Construct") && fqHPs(v) < v.n0 * v.hp && fqDist(u, v) <= (/12/.test(u.K.Medic) ? 12 : 6) && (!/Black Wing/.test(u.K.Medic) || (v.K.des || []).includes("Black Wing")));
+const fqOrdK = d => d.n.split(",")[0];
 function fqOrders(u) {
   const g = FQ.g, L = FQ_ORD[u.fac] || [], K = fqCan(u);
   if (!K.ord || u.x == null) return [];
-  if (!fqK(u, "Advanced Training") && !fqPlay(u.side).some(v => v.type === "Command" && (v === u || fqDist(v, u) <= 12))) return [];
-  const out = [];
-  L.forEach((d, i) => { if (d.ok && !d.ok(u)) return; if (u.tr && !d.a) return; if (d.a && !u.AS) return; if ((d.s || d.bz) && !fqGuns(u).length) return; if (d.c <= g.cp[u.side]) out.push({i, b: 0, c: d.c, d}); if (d.b && d.c + d.b <= g.cp[u.side]) out.push({i, b: 1, c: d.c + d.b, d}); });
+  if (!fqK(u, "Advanced Training") && !fqPlay(u.side).some(v => v.type === "Command" && (v === u || (fqBoxOK(v, u) && fqDist(v, u) <= 12)))) return [];
+  const out = [], had = (g.ouse || [[], []])[u.side];
+  L.forEach((d, i) => { if (had.includes(fqOrdK(d))) return; if (d.ok && !d.ok(u)) return; if (u.tr && !d.a) return; if (d.a && !u.AS) return; if ((d.s || d.bz) && !fqGuns(u).length) return; if (d.c <= g.cp[u.side]) out.push({i, b: 0, c: d.c, d}); if (d.b && d.c + d.b <= g.cp[u.side]) out.push({i, b: 1, c: d.c + d.b, d}); });
   return out;
 }
 function fqCmds(u) {
@@ -218,7 +243,7 @@ function fqCmds(u) {
 }
 function fqCmdL(u, c) {
   const d = c.d || FQ_CMD[c.n], r = c.r || 12;
-  return fqPlay(u.side).filter(v => (v === u || fqDist(u, v) <= r) && !v.tr && (!d.re || d.re.test(v.n)) && (!d.trp || v.type === "Troop") && (!d.ok || d.ok(v)) && !((d.move || d.fire) && (v.pin || v.in)) && !(d.fire === 2 && !fqGuns(v).some(q => q.w.K["Blaze Away"])));
+  return fqPlay(u.side).filter(v => (v === u || (fqBoxOK(u, v) && fqDist(u, v) <= r)) && !v.nod && (!v.tr || v.tr === u.tr) && !(v.tr && (d.move || d.fire)) && (!d.re || d.re.test(v.n)) && (!d.trp || v.type === "Troop") && (!d.ok || d.ok(v)) && !((d.move || d.fire) && (v.pin || v.in)) && !(d.fire === 2 && !fqGuns(v).some(q => q.w.K["Blaze Away"])));
 }
 function fqCmdN(u, c) {
   const d = c.d;
@@ -227,20 +252,23 @@ function fqCmdN(u, c) {
   return fqCmdL(u, c).length;
 }
 function fqTake(k, long) { const A = FQ.g.act; A.used.push(k); if (A.seq) { A.si++; if (A.si >= A.seq.length) A.lg = 1; } else if (long) A.lg = 1; else A.n++; fqDirty(); }
-function fqRegen(u) { const L = []; if (fqK(u, "Regeneration") || (u.x != null && fqAur(u, "Regeneration") && (u.K.des || []).includes("Expendable"))) L.push(fqNum(u.K.Regeneration) > 1 ? fqNum(u.K.Regeneration) : 5); const f = fqFx(u).regen; if (f) L.push(f); return L.length ? Math.min(...L) : 0; }
+function* fqRegen(u) {
+  if (fqHPs(u) >= u.n0 * u.hp) return;
+  const f = fqFx(u).regen;
+  let ok = fqK(u, "Regeneration") || (fqAur(u, "Regeneration") && (u.K.des || []).some(d => /Expendable/.test(d)));
+  if (!ok && f) { const v = fqRoll(8); fqQ(`${fqNm(u)}: Regeneration, ${f}+`, fqDs([v], u.side, q => q >= f), {pr: [u.id, null]}); ok = v >= f; yield* fqDice("Regeneration", ok ? "1 Health Point back" : "No luck"); }
+  if (ok) fqHeal(u, 1, 1);
+}
 function* fqOpen1(u, keep) {
   const g = FQ.g;
   if (g.act && g.act.id === u.id) return;
   if (g.act) yield* fqClose1();
   if (g.ta === 1) { g.cp[u.side]--; fqLog(`${u.side ? "The AI buys" : "You buy"} an Extra Activation (1 Command Point).`, u.side); }
   g.act = {id: u.id, n: 0, used: [], lg: 0, pin0: u.pin ? 1 : 0, sx: u.x, sy: u.y};
-  if (u.dirt) u.dirt = 0;
+  u.dirt = 0; u.ow = 0; u.sm = 0;
   fqDirty();
   if (u.x == null) return;
-  const one = (t, n) => { const v = fqRoll(8), ok = q => q >= n; fqQ(`${fqNm(u)}: ${t}, ${n}+`, fqDs([v], u.side, ok), {pr: [u.id, null]}); return ok(v); };
-  const rg = fqRegen(u);
-  if (rg && fqHPs(u) < u.n0 * u.hp && one("Regeneration", rg)) fqHeal(u, 1, 1);
-  if (u.pin && fqK(u, "Headstrong") && !keep && one("Headstrong", 5)) { u.pin = 0; g.act.pin0 = 0; fqLog(`${fqNm(u)} shakes off the Pin Marker.`, u.side); }
+  if (u.pin && fqK(u, "Headstrong") && !keep && fqNerve(u, "Headstrong", 1)) { u.pin = 0; g.act.pin0 = 0; fqLog(`${fqNm(u)} shakes off the Pin Marker.`, u.side); }
   if (u.pin && !keep) { u.pin = 0; g.act.n = 1; fqLog(`${fqNm(u)} uses a short action to remove its Pin Marker.`, u.side); fqNote(`${fqNm(u)} unpinned`, u.side, "▲"); }
   fqDirty();
   yield* fqDice(fqNm(u), "");
@@ -252,14 +280,16 @@ function* fqClose1() {
   if (u && !u.dead) {
     if (A.inv) { const v = fqRoll(8); fqQ(`${fqNm(u)}: Invigorated, takes 1 damage on 5+`, fqDs([v], 1 - u.side, q => q >= 5), {pr: [u.id, null]}); yield* fqDice("Invigorated", ""); if (v >= 5) fqHurt(u, 1, {as: 1}); }
     u.done = 1;
+    if (!u.dead && u.x != null && !u.tr && (u.in || fqK(u, "Defensible")) && fqOwOK(u) && !A.noow) u.ow = 1;
   }
   g.act = null; g.ta++;
   fqDirty();
 }
 function fqMore(u) {
   const K = fqCan(u);
-  return !!(K.adv || K.spr || K.shoot || K.blaze || K.dirt || K.search || K.medic || K.land || K.skip || K.split || (K.cmd && fqCmds(u).length));
+  return !!(K.adv || K.spr || K.shoot || K.blaze || K.dirt || K.ow || K.smoke || K.search || K.medic || K.land || K.skip || K.split || (K.cmd && fqCmds(u).length));
 }
+function fqOut(u) { const g = FQ.g, T = u.tr && fqU(u.tr); if (u.in || u.tr) u.outR = g.round; if (T) T.exR = g.round; }
 function* fqExec(c) {
   const g = FQ.g, u = fqU(c.id), s = u.side;
   yield* fqOpen1(u, c.unfl);
@@ -271,7 +301,7 @@ function* fqExec(c) {
   if (c.k === "order") {
     const d = FQ_ORD[u.fac][c.i], cost = d.c + (c.b ? d.b : 0);
     if (!K.ord || g.cp[s] < cost) return;
-    g.cp[s] -= cost; A.ord = {i: c.i, b: c.b || 0};
+    g.cp[s] -= cost; A.ord = {i: c.i, b: c.b || 0}; (g.ouse = g.ouse || [[], []])[s].push(fqOrdK(d));
     if (d.seq) { A.seq = d.seq; A.si = 0; }
     fqLog(`${fqNm(u)}: ${d.n}${c.b ? ", Boosted" : ""} (${cost} Command Point${cost > 1 ? "s" : ""}).`, s); fqNote(d.n, s, "★");
     fqDirty();
@@ -282,7 +312,17 @@ function* fqExec(c) {
   }
   if (c.k === "cmd") { yield* fqCmdDo(u, c); return; }
   if (c.k === "dirt") { if (!K.dirt) return; u.dirt = 1; fqTake("dirt"); fqLog(`${fqNm(u)}: Hit the Dirt.`, s); fqNote(`${fqNm(u)}: Hit the Dirt`, s, "▼"); yield fqPace(350); return; }
-  if (c.k === "smoke") { if (K.smoke) { fqSmoke(u, c.dir); u.os.smoke = 1; } yield fqPace(400); return; }
+  if (c.k === "ow") { if (!K.ow) return; u.ow = 1; A.used.push("ow"); A.lg = 1; A.dead = 1; fqLog(`${fqNm(u)}: Overwatch.`, s); fqNote(`${fqNm(u)}: Overwatch`, s, "👁"); fqDirty(); yield fqPace(350); return; }
+  if (c.k === "smoke") {
+    const Z = K.smoke ? fqSmk(u) : null, t = fqU(c.t) || u;
+    if (!Z || !Z.T.includes(t)) return;
+    if (A.used.includes("sh")) A.used.push("smk"); else fqTake("sh", !!(Z.slow && t !== u));
+    u.os.smoke = 1;
+    let ok = t === u;
+    if (!ok) { const V = fqRollN(Z.q.n * Z.q.w.d), n = Math.max(2, u.SH || 8), hit = v => v >= n; fqQ(`${fqNm(u)}: smoke for ${fqNm(t)}, ${n}+`, fqDs(V, s, hit), {pr: [u.id, t.id]}); ok = V.some(hit); yield* fqDice("Smoke", ok ? "It lands" : "It drifts away"); }
+    if (ok) { t.sm = 1; fqLog(`Smoke covers ${fqNm(t)}.`, s); fqNote(`Smoke covers ${fqNm(t)}`, s, "☁"); }
+    fqDirty(); yield fqPace(400); return;
+  }
   if (c.k === "land") {
     const P = fqLandOK(u, c.x, c.y) ? null : fqForm(u, c.x, c.y, 0, {});
     if (P) { fqPut(u, P, s ? Math.PI / 2 : -Math.PI / 2); u.res = 0; A.used.push("adv", "land"); A.n = 1; A.landed = 1; fqLog(`${fqNm(u)} arrives from Reserve.`, s); fqNote(`${fqNm(u)} arrives`, s, "⤓"); }
@@ -296,14 +336,15 @@ function* fqExec(c) {
       const B = c.in[0] === "b" ? fqBox(c.in) : fqU(c.in), q = fqGoIn(u, B, b, c.mode);
       if (!q) return;
       FQ.way = FQ.fast ? null : {id: u.id, P: fqPath(fqField(u, b, c.mode), q.x, q.y), at: Date.now()};
-      if (u.in || u.tr) u.outR = g.round;
+      fqOut(u);
       fqSetIn(u, B); ok = true;
       fqLog(`${fqNm(u)} goes into ${B.k ? "a building" : fqNm(B)}.`, s);
       yield fqPace(520);
     } else ok = yield* fqStep(u, c.x, c.y, c.a != null ? c.a : Math.atan2(c.y - u.y, c.x - u.x), b, c.mode);
     if (!ok) return;
-    if (c.mode === "adv" && d0 > u.sp[0] + (fqFx(u).sp || 0) + 0.3 && fqK(u, "Invigorated")) A.inv = 1;
+    if (c.mode === "adv" && !c.in && d0 > b - 2.95 && fqInvOK(u)) A.inv = 1;
     fqTake(c.mode, c.mode === "spr");
+    if (c.mode === "spr") u.sprR = g.round;
     if (!c.in) fqLog(`${fqNm(u)} ${c.mode === "spr" ? "Sprints" : "Advances"}.`, s);
     return;
   }
@@ -311,45 +352,37 @@ function* fqExec(c) {
   if (c.k === "blaze") { yield* fqBlazeDo(u, c); return; }
   if (c.k === "assault") { yield* fqAssaultDo(u, fqU(c.t), c); return; }
   if (c.k === "medic") {
-    const t = fqU(c.t), v = fqRoll(8);
+    const t = fqU(c.t);
     if (!K.medic || !t) return;
     fqTake("medic");
-    fqQ(`${fqNm(u)}: Medic, 1 Health Point back on 5+`, fqDs([v], s, q => q >= 5), {pr: [u.id, t.id]});
-    yield* fqDice("Medic", v >= 5 ? "It works" : "No luck");
-    if (v >= 5) fqHeal(t, 1, 1);
+    fqHeal(t, 1, 1);
+    yield fqPace(400);
     return;
   }
   if (c.k === "search") { yield* fqSearch(u); }
 }
 function fqLandOK(u, x, y) {
   const g = FQ.g;
-  if (g.T.some(t => FQ_TER[t.k].t !== "smk" && fqRectD(t, x, y) < u.r)) return "It must arrive on open ground.";
+  if (g.T.some(t => fqRectD(t, x, y) < u.r)) return "It must arrive on open ground.";
   const P = fqForm(u, x, y, 0, {});
   if (!P) return "There is no room there.";
-  if (P.some(p => fqFoes(u).some(v => v.M.some(m => !m.d && Math.hypot(m.x - p[0], m.y - p[1]) - v.r - u.r <= 6)))) return "It must arrive more than 6\" from every enemy.";
+  if (P.some(p => fqFoes(u).some(v => v.M.some(m => !m.d && Math.hypot(m.x - p[0], m.y - p[1]) - v.r - u.r <= 9)))) return "It must arrive more than 9\" from every enemy.";
   return "";
-}
-function fqSmoke(u, t) {
-  const g = FQ.g, E = t ? fqU(t) : fqFoes(u).sort((a, b) => fqDist(u, a) - fqDist(u, b))[0], a = E ? Math.atan2(E.y - u.y, E.x - u.x) : u.a, hor = Math.abs(Math.sin(a)) > 0.7, w = hor ? 6 : 3, h = hor ? 3 : 6, x = u.x + Math.cos(a) * 4, y = u.y + Math.sin(a) * 4;
-  g.T.push({k: "smoke", x: +(x - w / 2).toFixed(2), y: +(y - h / 2).toFixed(2), w, h, i: 900 + g.T.length});
-  fqLog(`${fqNm(u)} fires smoke.`, u.side); fqNote("Smoke", u.side, "☁");
-  fqDirty();
 }
 const fqSay = S => S.L.map(q => q.n).join(", ");
 function* fqShootDo(u, c) {
   const g = FQ.g, A = g.act, K = fqCan(u), t = fqU(c.t), sp = c.split;
   if (!fqVis(t) || !(sp ? K.split : K.shoot)) return;
-  const S = fqShots(u, t, {long: c.long && K.long, ws: c.ws && c.ws.length ? c.ws : null, only: sp ? A.left : null});
+  const S = fqShots(u, t, {long: sp ? A.sl : c.long && K.long, ws: c.ws && c.ws.length ? c.ws : null, only: sp ? A.left : null});
   if (!S) return;
   u.a = Math.atan2(t.y - u.y, t.x - u.x);
-  if (sp) A.left = null; else fqTake("sh", c.long && K.long);
-  fqLog(`${fqNm(u)} shoots ${fqNm(t)} with ${fqSay(S)}.`, u.side);
+  if (sp) A.left = null; else { A.sl = c.long && K.long ? 1 : 0; fqTake("sh", A.sl); }
+  fqLog(`${fqNm(u)} ${c.long ? "takes Steady Aim at" : "shoots"} ${fqNm(t)} with ${fqSay(S)}.`, u.side);
   if (!FQ.fast) FQ.shot = {a: [u.x, u.y], b: [t.x, t.y], s: u.side, at: Date.now()};
   const R = fqAttack(u, t, S.L, {});
-  if (!sp && fqK(u, "Targeting Systems")) { const f = S.L.map(q => q.g.k); const L = fqGuns(u).filter(q => !f.includes(q.k) && !S.L.some(z => fqTwin(z.g, q))).map(q => q.k); if (L.length && fqFoes(u).some(v => fqShots(u, v, {only: L, long: c.long}))) A.left = L; }
+  if (!sp && fqK(u, "Targeting Systems")) { const f = S.L.map(q => q.g.k); const L = fqGuns(u).filter(q => !f.includes(q.k) && !S.L.some(z => fqTwin(z.g, q))).map(q => q.k); if (L.length && fqFoes(u).some(v => fqShots(u, v, {only: L, long: A.sl}))) A.left = L; }
   yield* fqDice(`${fqNm(u)} shoots ${fqNm(t)}`, `${R.h} hit${R.h === 1 ? "" : "s"}, ${R.d} damage`);
   yield* fqAfterHit(u, t, R);
-  if (R.smk) fqSmoke(u, t.id);
   yield* fqDice(fqNm(t), "");
   yield fqPace(250);
 }
@@ -431,31 +464,36 @@ function* fqAssaultDo(u, t, c) {
   const ch = sp ? 1 : 0, pre = [0, 0];
   if (A.seq || (sp && !f.ptn) || unfl) fqTake("chg", !A.seq); else fqTake(sp ? "chg" : "adv");
   fqLog(`${fqNm(u)} ${ch ? "Charges" : "Assaults"} ${fqNm(t)}.`, u.side); fqNote(`${fqNm(u)} ${ch ? "Charges" : "Assaults"}`, u.side, "⚔");
-  if (ch && (fqK(u, "Terrifying") || f.terr) && !fqVeh(t)) fqPin(t, {as: 1});
+  if (ch && f.terr === 2 && !fqVeh(t)) fqPin(t, {as: 1});
+  else if (ch && (fqK(u, "Terrifying") || f.terr) && !fqK(t, "Terrifying") && !fqFx(t).terr && !fqVeh(t) && !fqK(t, "Construct") && !t.pin) { const ok = fqNerve(t, "Terrifying"); yield* fqDice(`${fqNm(u)} is Terrifying`, ok ? "It holds" : "It is Pinned"); if (!ok) fqPin(t, {as: 1}); }
+  let shk = 0;
+  if (t.pin && !t.done && fqK(t, "Headstrong")) { shk = fqNerve(t, "Headstrong", 1) ? 1 : 0; if (shk) { t.pin = 0; fqDirty(); fqLog(`${fqNm(t)} shakes off the Pin Marker.`, t.side); } yield* fqDice("Headstrong", shk ? "The Pin Marker is gone" : "Still Pinned"); }
+  let inv = 0;
+  if (fqInvOK(u)) { if (!sp && R.cost > max - 2.95) A.inv = 1; else if (yield {k: "ask", side: u.side, unit: u.id, q: `Invigorated: ${fqNm(u)} can gain Frenzy (1). It takes 1 damage on 5+ afterwards.`, opts: [{t: "Gain Frenzy (1)", v: 1, cls: "primary"}, {t: "No", v: 0}], ai: () => fqHPs(u) > 2 ? 1 : 0}) { A.inv = 1; inv = 1; } }
   let ctr = 0, hz = R.hz && !f.nohz ? 1 : 0;
-  const O = fqReacts(t, u);
+  const O = shk || fqTele(u) ? [] : fqReacts(t, u), cp = t.pin;
   if (O.length) {
-    const r = yield {k: "ask", side: t.side, unit: t.id, foes: [u.id], q: `${fqNm(u)} ${ch ? "Charges" : "Assaults"} your ${fqNm(t)}. React?`, opts: O.map((o, i) => ({t: o.t, v: o.k, cls: i ? "" : "primary"})).concat([{t: "No reaction", v: null}]), ai: () => fqAIReact(t, u, O, {ch, hz})};
+    const r = yield {k: "ask", side: t.side, unit: t.id, foes: [u.id], q: `${fqNm(u)} ${ch ? "Charges" : "Assaults"} your ${fqNm(t)}. React?`, opts: O.map((o, i) => ({t: o.t, v: o.k, cls: i ? "" : "primary"})).concat([{t: "No reaction", v: null}]), ai: () => fqAIReact(t, u, O, {ch, hz, nl: ch && R.nl})};
     if (r) {
       t.done = 1; fqDirty();
       if (r === "sup" || r === "con") {
-        const S = fqShots(t, u, r === "sup" ? {blz: 1, clear: 1, re: 1} : {clear: 1, ctl: 1, re: 1});
+        const S = fqShots(t, u, fqReOpt(t, r));
         fqLog(`${fqNm(t)} answers with ${r === "sup" ? "Suppressive" : "Controlled"} Fire.`, t.side);
         const Q = fqAttack(t, u, S.L, r === "sup" ? {blz: 1} : {ctl: 1});
         yield* fqDice(`${fqNm(t)}: ${r === "sup" ? "Suppressive" : "Controlled"} Fire`, `${Q.d} damage`);
         pre[1] = fqHurt(u, Q.d, {snip: Q.snip});
-        if (!u.dead) { if (!fqVeh(u) && Q.pin && Q.h) fqPin(u, {as: 1}); else if (fqVeh(u) && (fqFly(u) ? Q.aa : Q.at)) fqPin(u); }
+        if (!u.dead) { if (!fqVeh(u) && Q.pin && Q.h) fqPin(u, {as: 1}); else if (fqVeh(u) && (Q.at || (fqFly(u) && Q.aa))) fqPin(u); if (Q.dis) { u.nod = 1; u.rx = {}; fqDirty(); } }
         if (u.dead) return;
       } else if (r === "eva") {
         const ok = fqNerve(t, "Evade");
         yield* fqDice(`${fqNm(t)} tries to Evade`, ok ? "It steps away" : "It stays put");
-        if (ok) { const q = fqAwayTo(t, u, t.sp[0]); if (q) { fqPut(t, q.P); yield fqPace(500); } fqLog(`${fqNm(t)} Evades.`, t.side); }
+        if (ok) { const q = fqAwayTo(t, u, t.sp[0] + fqHand(t)); if (q) { fqPut(t, q.P); yield fqPace(500); } fqLog(`${fqNm(t)} Evades.`, t.side); }
       } else { ctr = 1; fqLog(`${fqNm(t)} Counter Charges.`, t.side); }
       R = fqReach(u, t, max, c.mode);
       if (!R) {
         fqLog(`${fqNm(u)} cannot reach any more.`, u.side); fqNote("The Assault fails", u.side, "✖");
         const F = fqField(u, u.sp[0], "adv"), q = fqToward(u, t.x, t.y, F, u.sp[0]);
-        if (q) { if (u.in || u.tr) u.outR = g.round; fqPut(u, q.P, q.a); }
+        if (q) { fqOut(u); fqPut(u, q.P, q.a); }
         A.lg = 1; A.dead = 1;
         yield fqPace(500);
         return;
@@ -463,27 +501,27 @@ function* fqAssaultDo(u, t, c) {
       hz = R.hz && !f.nohz ? 1 : 0;
     }
   }
-  if (u.in || u.tr) u.outR = g.round;
+  fqOut(u);
   fqPut(u, R.P, R.a);
   yield fqPace(450);
-  const w = yield* fqFight(u, t, {ch, hz, ctr, pre});
+  const w = yield* fqFight(u, t, {ch, hz, ctr, pre, nl: ch && R.nl, cp: ctr && cp, inv});
   if (u.dead) return;
-  if (w !== 0) { A.lg = 1; A.dead = 1; return; }
+  if (w !== 0) { A.lg = 1; A.dead = 1; A.noow = 1; return; }
   if (f.tfb && !c.again) {
     const T = fqFoes(u).filter(v => fqReach(u, v, 3, "spr"));
     if (T.length) {
       const id = yield* fqPick(u, T, "Thirst for Blood: attack another enemy at once?", v => { const e = fqAsEv(u, v, {ch: f.tfb === 2 ? 1 : 0, hz: 1}); return e.v; });
-      if (id) { const v = fqU(id), q = fqReach(u, v, 3, "spr"); fqPut(u, q.P, q.a); fqLog(`${fqNm(u)} attacks ${fqNm(v)} as well.`, u.side); yield fqPace(400); const z = yield* fqFight(u, v, {ch: f.tfb === 2 ? 1 : 0, hz: 1, nomod: 1, pre: [0, 0]}); if (z !== 0) { A.lg = 1; A.dead = 1; return; } }
+      if (id) { const v = fqU(id), q = fqReach(u, v, 3, "spr"); fqPut(u, q.P, q.a); fqLog(`${fqNm(u)} attacks ${fqNm(v)} as well.`, u.side); yield fqPace(400); const z = yield* fqFight(u, v, {ch: f.tfb === 2 ? 1 : 0, hz: 1, nomod: 1, pre: [0, 0]}); if (z !== 0) { A.lg = 1; A.dead = 1; A.noow = 1; return; } }
     }
   }
 }
 function fqReacts(t, u) {
-  if (t.done || t.pin || t.dead) return [];
-  const O = [], S = fqK(t, "Suppressive Fire") && !fqVeh(u) && !fqK(u, "Construct") && fqShots(t, u, {blz: 1, clear: 1, re: 1}), C = fqK(t, "Controlled Fire") && fqShots(t, u, {clear: 1, ctl: 1, re: 1});
-  if (fqReac(t, "Counter Charge") && t.AS) O.push({k: "ctr", t: "⚔ Counter Charge: strike at the same time, and the attacker loses +1"});
+  if (t.dead || ((t.done || t.pin) && !t.ow)) return [];
+  const O = [], S = fqK(t, "Suppressive Fire") && fqShots(t, u, fqReOpt(t, "sup")), C = fqK(t, "Controlled Fire") && fqShots(t, u, fqReOpt(t, "con"));
+  if (fqReac(t, "Counter Charge") && t.AS) O.push({k: "ctr", t: "⚔ Counter Charge: strike at the same time as a Charge, or before an Advance"});
   if (C) O.push({k: "con", t: `🎯 Controlled Fire: about ${C.e.d.toFixed(1)} damage`});
   if (S) O.push({k: "sup", t: `🔥 Suppressive Fire: ${Math.round(S.e.any * 100)}% to pin the attacker`});
-  if (fqReac(t, "Evade") && !t.in) O.push({k: "eva", t: `💨 Evade: ${Math.round(fqNerveP(t) * 100)}% to step away`});
+  if (fqReac(t, "Evade") && !t.in && !t.pin) O.push({k: "eva", t: `💨 Evade: ${Math.round(fqNerveP(t) * 100)}% to step away`});
   return O;
 }
 const fqReac = (u, n) => fqK(u, n);
@@ -512,10 +550,10 @@ function fqAwayTo(t, u, d) {
   return null;
 }
 function fqAsEv(u, t, o) {
-  const A = fqMel(u, t, {ch: o.ch && !o.ctr, hz: o.hz, nomod: o.nomod}), a = A ? Math.min(A.e.d, fqHPs(t)) : 0;
+  const A = fqMel(u, t, {ch: o.ch, hz: o.hz, nl: o.nl, nomod: o.nomod, inv: o.inv}), a = A ? Math.min(A.e.d, fqHPs(t)) : 0;
   let k = 1;
   if (o.ch && !o.ctr) k = Math.max(0, 1 - a / Math.max(1, fqHPs(t)));
-  const B = fqMel(t, u, {}), b = B ? B.e.d * k : 0;
+  const B = fqMel(t, u, {bk: 1}), b = B ? B.e.d * k : 0;
   let v = fqGain(t, a) - fqGain(u, b) * 0.9;
   const df = a - b - (o.pre || 0), win = 1 / (1 + Math.exp(-df * 1.5));
   v += (win - 0.35) * (2 + fqWorth(t) * 0.12) - (1 - win) * (1 + fqWorth(u) * 0.1);
@@ -524,7 +562,7 @@ function fqAsEv(u, t, o) {
 function* fqFight(u, t, o) {
   const g = FQ.g, D = o.pre.slice();
   const hit = function* (a, b, k, wait) {
-    const S = fqMel(a, b, {ch: k ? 0 : o.ch && !o.ctr ? 1 : 0, hz: o.hz, nomod: k ? 0 : o.nomod});
+    const S = fqMel(a, b, k ? {bk: 1, cp: o.cp} : {ch: o.ch, hz: o.hz, nl: o.nl, nomod: o.nomod, inv: o.inv});
     if (!S) return null;
     const R = fqAttack(a, b, S.L, {as: 1});
     yield* fqDice(`${fqNm(a)} ${k ? "strikes back at" : "attacks"} ${fqNm(b)}`, `${R.d} damage`);
@@ -546,9 +584,9 @@ function* fqFight(u, t, o) {
   const w = t.dead ? 0 : u.dead ? 1 : D[0] > D[1] ? 0 : D[1] > D[0] ? 1 : 2, AT = q => fqMelW(q).some(z => z.w.K["Anti-Tank"]) || fqVeh(q);
   const B = fqFrom(t);
   const gone = function* (x, y, d, att) {
-    x.dirt = 0;
+    x.dirt = 0; x.ow = 0;
     if (!fqVeh(x) || att || w === 2) x.done = 1;
-    if (!fqK(x, "Construct")) { x.pin = 1; }
+    if (!fqK(x, "Construct") && !(w === 2 && fqVeh(x))) { x.pin = 1; }
     const q = fqAwayTo(x, y, d);
     if (q) { fqPut(x, q.P, q.a); fqLog(`${fqNm(x)} falls back ${d}".`, x.side); }
     else if (fqVeh(x) && !AT(y)) { x.done = 1; }
@@ -559,8 +597,8 @@ function* fqFight(u, t, o) {
   fqLog(w === 2 ? `The Assault is a draw, ${D[0]} to ${D[1]}.` : `${fqNm(w ? t : u)} wins the Assault, ${Math.max(...D)} to ${Math.min(...D)}.`, w === 2 ? null : w ? t.side : u.side);
   fqNote(w === 2 ? "Assault drawn" : `${fqNm(w ? t : u)} wins`, w === 2 ? 0 : w ? t.side : u.side, "⚔");
   if (w === 2) {
-    if (!B) yield* gone(t, u, 3); else { t.done = 1; t.dirt = 0; if (!fqK(t, "Construct")) t.pin = 1; fqDirty(); }
-    if (!u.dead && !t.dead) yield* gone(u, t, 3, 1); else if (!u.dead) { u.done = 1; if (!fqK(u, "Construct")) u.pin = 1; }
+    if (!B) yield* gone(t, u, 3); else { t.done = 1; t.dirt = 0; t.ow = 0; if (!fqK(t, "Construct")) t.pin = 1; fqDirty(); }
+    if (!u.dead && !t.dead) yield* gone(u, t, 3, 1); else if (!u.dead) { u.done = 1; if (!fqK(u, "Construct") && !fqVeh(u)) u.pin = 1; }
     return 2;
   }
   const W = w ? t : u, L = w ? u : t;
@@ -590,7 +628,7 @@ function* fqPlayLoop() {
     yield* fqDice("", "");
     if (g.act) { const u = fqU(g.act.id); if (!u || u.dead || g.act.dead || (!fqAI(s) && !fqMore(u) && !fqMustFly(u)) || (fqAI(s) && !fqMore(u))) yield* fqClose1(); }
     if (!g.act && g.ta) {
-      const can = g.ta === 1 && g.cp[s] > 0 && fqUndone(s).length && fqUndone(1 - s).length;
+      const can = g.ta === 1 && g.tn > (g.t0 || 0) && g.cp[s] > 0 && fqUndone(s).length && fqUndone(1 - s).length;
       if (!can) fqPass();
     }
     fqSave();
@@ -611,19 +649,18 @@ function* fqEndPhase() {
       if (!id) break;
       g.cp[s]--; fqU(id).pin = 0; fqLog(`${fqNm(fqU(id))} loses its Pin Marker (1 Command Point).`, s); fqDirty();
     }
+    for (const u of fqPlay(s)) yield* fqRegen(u);
     for (const u of fqPlay(s)) if (u.type !== "Command" && fqCnt(u) * 2 < u.n0) {
       const ok = fqNerve(u, "Broken unit");
       yield* fqDice(`${fqNm(u)} is Broken`, ok ? "It holds on" : "It runs");
       if (!ok) fqKill(u, "it lost its nerve");
     }
     fqPlay(s).forEach(u => {
-      if (fqK(u, "Shield Generator") && u.K.Shield) { const m = fqNum(u.K.Shield) - u.shl; if (m > 0) { const V = fqRollN(m), ok = v => v >= 5; fqQ(`${fqNm(u)}: Shield Generator, 5+`, fqDs(V, s, ok), {pr: [u.id, null]}); u.shl += V.filter(ok).length; } }
+      if (fqK(u, "Shield Generator") && u.K.Shield) { const m = fqNum(u.K.Shield) - u.shl; if (m > 0) { const V = fqRollN(m), ok = v => v >= 6; fqQ(`${fqNm(u)}: Shield Generator, 6+`, fqDs(V, s, ok), {pr: [u.id, null]}); u.shl += V.filter(ok).length; } }
     });
     yield* fqDice("Shield Generators", "");
   }
   if (g.round >= 3) for (const u of g.units.filter(q => q.res && !q.dead)) { const q = fqAILand(u); if (q) { fqPut(u, fqForm(u, q.x, q.y, 0, {})); u.res = 0; fqLog(`${fqNm(u)} arrives from Reserve.`, u.side); } else fqKill(u, "it found no room to arrive"); }
-  const S = g.T.filter(t => t.k === "smoke");
-  if (S.length) { const V = S.map(() => fqRoll(8)); fqQ("Smoke clears on 5+", fqDs(V, 0, v => v >= 5)); yield* fqDice("Smoke", ""); g.T = g.T.filter(t => t.k !== "smoke" || V[S.indexOf(t)] < 5); }
   fqDirty();
   if (g.mis === 3) { const H = g.obj.map(fqHold); [0, 1].forEach(s => { const n = H.filter(h => h === s).length; g.vp[s] += n; if (n) { fqLog(`${s ? "The AI scores" : "You score"} ${n} for objectives.`, s); fqNote(`+${n} Victory Point${n > 1 ? "s" : ""}`, s, "🏅"); } }); }
   g.init = f;

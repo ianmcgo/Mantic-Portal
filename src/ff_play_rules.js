@@ -27,7 +27,7 @@ const FQ_ORD = {
   ],
   plague: [
     {n: "Infection", c: 2, t: "Gets back D4 Health Points", ok: u => (u.type === "Troop" || u.type === "Specialist") && fqHPs(u) < u.n0 * u.hp, now: u => { const v = Math.ceil(fqRoll(8) / 2); fqHeal(u, v, 1); }, fx: () => ({})},
-    {n: "Transfixed by Fear", c: 2, t: "When it Charges, the target is Pinned first", a: 1, fx: () => ({terr: 1})},
+    {n: "Transfixed by Fear", c: 2, t: "When it Charges, the target is Pinned first", a: 1, fx: () => ({terr: 2})},
     {n: "Thirst for Blood", c: 1, b: 1, t: "After winning an Assault it can move 3\" into another enemy and fight again", tb: "the second fight counts as a Hindered Charge", a: 1, fx: b => ({tfb: b ? 2 : 1})}
   ],
   "veer-myn": [
@@ -57,10 +57,10 @@ const FQ_CMD = {
   "Incite the Lair": {t: "Friends in range lose their Pin Markers", ok: u => u.pin, each: u => { u.pin = 0; }},
   "On Your Feet Soldier!": {t: "Two friends in range lose their Pin Markers", ok: u => u.pin, each: u => { u.pin = 0; }, max: 2}
 };
-const FQ_KNO = ["Disruption", "Mindthirst", "Handler", "Mines", "Rapid Redeployment", "Knockback", "Seismic", "Special"];
-const FQ_KG = {Devastating: "each point of damage becomes the number in brackets", Elite: "one missed die is rolled again", Elusive: "the shooter rolls this many hits again", "Target Lock": "ignores one -1 to hit", "Sure-Footed": "terrain does not slow it", Overwhelm: "this many extra dice when it Charges", "One-Shot": "fires once per game", Regeneration: "5+"};
+const FQ_KNO = ["Mindthirst", "Mines", "Rapid Redeployment", "Special"];
+const FQ_KG = {"Target Lock": "ignores one -1 to hit"};
 const fqWpn = (u, re) => u.M.some(m => !m.d && u.C[m.c].w.some(w => !w.as && re.test(w.n)));
-const fqDirtOK = u => !["Bulky", "Fly", "Wheeled", "Vehicle", "Walker"].some(k => fqK(u, k)) && !u.in && !u.tr;
+const fqDirtOK = u => !["Bulky", "Fly", "Wheeled", "Vehicle", "Walker", "Construct"].some(k => fqK(u, k)) && !u.in && !u.tr;
 function fqUnused(l) {
   const S = new Set();
   l.units.forEach(q => {
@@ -68,7 +68,7 @@ function fqUnused(l) {
     if (!u) return;
     u.cmd.forEach(c => { if (!FQ_CMD[c.n]) S.add(c.n); });
     const ks = u.kw.concat(...u.C.map(c => c.w.flatMap(w => ffSplit(w.kt))));
-    ks.forEach(k => { const b = k.replace(/\s*\(.*$/, "").trim(); if (FQ_KNO.includes(b) && !/Chain Lightning/.test(k)) S.add(b); if (b === "Overwhelm" && /\+/.test(k)) S.add("Overwhelm with a +"); if (b === "Special" && /Defensive Shielding/.test(k)) S.add("Defensive Shielding"); });
+    ks.forEach(k => { const b = k.replace(/\s*\(.*$/, "").trim(); if (FQ_KNO.includes(b) && !/Chain Lightning|Cutting Edge/.test(k)) S.add(b); if (b === "Special" && /Defensive Shielding/.test(k)) S.add("Defensive Shielding"); });
   });
   S.delete("Special");
   return [...S];
@@ -79,12 +79,14 @@ function fqGuessed(L) {
   return [...S];
 }
 
-const fqAuraOn = u => FQ.g.aura.filter(a => { if (a.s !== u.side) return false; const c = fqU(a.id), d = FQ_CMD[a.n]; if (!fqOn(c) || !d || (d.re && !d.re.test(u.n)) || (d.trp && u.type !== "Troop")) return false; return c === u || fqDist(c, u) <= a.r; });
+const fqBoxOK = (c, v) => !(c.in || c.tr) || (v.in || v.tr) === (c.in || c.tr);
+const fqAuraOn = u => FQ.g.aura.filter(a => { if (a.s !== u.side) return false; const c = fqU(a.id), d = FQ_CMD[a.n]; if (!fqOn(c) || !d || (d.re && !d.re.test(u.n)) || (d.trp && u.type !== "Troop")) return false; return c === u || (fqBoxOK(c, u) && fqDist(c, u) <= a.r); });
 function fqFx(u) {
   const g = FQ.g, key = "X" + u.id, had = FQ.memo.get(key);
   if (had) return had;
   const A = g.act;
   let f = {};
+  if (u.nod) { FQ.memo.set(key, f); return f; }
   if (A && A.id === u.id && A.ord) f = {...FQ_ORD[u.fac][A.ord.i].fx(A.ord.b)};
   else if (u.x != null && g.aura.length) { const a = fqAuraOn(u)[0]; if (a) f = {...FQ_CMD[a.n].fx}; }
   for (const k in u.rx) if (u.rx[k]) f[k] = typeof u.rx[k] === "number" && f[k] ? Math.max(f[k], u.rx[k]) : u.rx[k];
@@ -97,11 +99,11 @@ function fqAur(u, n) {
 const fqHas = (u, n) => fqK(u, n) || (u.x != null && fqAur(u, n));
 function fqMedic(u) {
   if (u.type !== "Troop" && u.type !== "Specialist") return null;
-  return fqPals(u).concat(u).find(v => { const m = v.K.Medic; if (m == null || v.tr) return false; const s = String(m); if (/self/i.test(s)) return v === u; if (/Black Wing/.test(s) && !(u.K.des || []).includes("Black Wing")) return false; if (/Lab Exp/.test(s) && !(u.K.des || []).some(d => /Lab|Exper/.test(d))) return false; return v === u || fqDist(v, u) <= (/12/.test(s) ? 12 : 6); }) || null;
+  return fqPals(u).concat(u).find(v => { const m = v.K.Medic; if (m == null || v.tr) return false; const s = String(m); if (/self/i.test(s)) return v === u; if (/Black Wing/.test(s) && !(u.K.des || []).includes("Black Wing")) return false; if (/Lab Exp/.test(s) && !(u.K.des || []).some(d => /Lab|Exper/.test(d))) return false; return v === u || fqDist(v, u) <= (/12/.test(s) ? 12 : 9); }) || null;
 }
 function fqResil(t) {
   if (fqK(t, "Construct") || fqVeh(t)) return 0;
-  return fqKn(t, "Resilient") + (fqFx(t).resil || 0) + (t.x != null && fqMemo("M" + t.id, () => fqMedic(t) ? 1 : 0));
+  return Math.min(3, fqKn(t, "Resilient") + (fqFx(t).resil || 0) + (t.x != null && fqMemo("M" + t.id, () => fqMedic(t) ? 1 : 0)));
 }
 const fqMemo = (k, f) => { const h = FQ.memo.get(k); if (h !== undefined) return h; const v = f(); FQ.memo.set(k, v); return v; };
 
@@ -122,72 +124,82 @@ function fqGuns(u) {
 const fqTwin = (a, b) => a !== b && a.w.ch && b.w.ch && a.cs.some(c => b.cs.includes(c));
 const fqDie = s => { s = String(s); const m = s.match(/^D(\d)(?:\+(\d))?$/); return m ? {d: +m[1], p: +m[2] || 0} : {d: 1, p: fqNum(s) - 1}; };
 const fqDieAv = s => { const q = fqDie(s); return (q.d + 1) / 2 + q.p; };
+const fqDevAv = (s, hp) => { const q = fqDie(s); let n = 0; for (let i = 1; i <= q.d; i++) n += Math.min(hp, i + q.p); return n / q.d; };
+const fqSlowW = (u, w) => !!w.K["Slow Reload"] || (!w.as && fqK(u, "Slow Reload"));
+const fqMoved = u => { const A = FQ.g.act; return !!A && A.id === u.id && A.used.some(k => k === "adv" || k === "spr"); };
+const fqStl = t => fqK(t, "Stealthy") || t.sm;
 function fqSpec(u, t, w, n, o) {
   o = o || {};
   const fx = o.fx || fqFx(u), hit = !fx.re || fx.re.test(w.n), nt = [], S = {n: w.n, w, u, t}, psy = w.K.Psychic, ind = w.K.Indirect;
-  let N = w.d + (hit && fx.die && !o.blz && !w.as ? fx.die : 0), need, ap = w.ap;
+  const kb = w.K.Knockback && (w.as || (!o.blz && o.d != null && o.d <= w.r / 2)) ? 1 : 0;
+  let N = w.d + kb + (hit && fx.die && !o.blz && !w.as ? fx.die : 0), need, ap = w.ap;
+  if (kb) nt.push("Knockback +1 die");
   if (w.as) {
     need = u.AS;
-    if (o.ch && !o.hz) { need--; nt.push("charge +1"); }
-    if (u.pin && !o.nomod) { need++; nt.push("Pinned -1"); }
-    if (o.nomod) need = u.AS;
-    if (fqK(u, "Horde") && fqCnt(u) >= 10) { need--; nt.push("Horde +1"); }
+    if (!o.nomod) {
+      if (o.ch && !o.hz) { need--; nt.push("charge +1"); }
+      if (fqK(u, "Horde") && fqCnt(u) > 10) { need--; nt.push("Horde +1"); }
+      if (o.cp) { need += 2; nt.push("Pinned on Overwatch -2"); } else if (u.pin) { need++; nt.push("Pinned -1"); }
+      if (o.nl) { need++; nt.push("charged without sight -1"); }
+      if (t.dirt && !o.bk) { need++; nt.push("Hit the Dirt -1"); }
+    }
     ap += fx.apA || 0;
     N *= n;
-    if (o.ch && o.first && !/\+/.test(u.K.Overwhelm || "+")) N += fqNum(u.K.Overwhelm);
   } else if (o.blz) {
-    N = (N + 1) * n; need = fx.blz && !o.re ? fx.blz : 8;
-    if (hit && (!fx.apre || fx.apre.test(w.n)) && !o.re) ap += 0;
+    N = (w.d + (o.owp ? 0 : 1)) * n; need = fx.blz && !o.re ? fx.blz : 8;
   } else {
     N *= n; need = u.SH;
-    let m = 0;
-    const cov = o.clear || psy ? 0 : ind && !t.in ? (t.dirt && o.los === 2 ? 1 : 0) : o.los === 1 || t.dirt || t.in ? 1 : 0;
-    if (cov) { m++; nt.push("cover -1"); }
-    if (fqK(t, "Small Unit") && (t.K["Small Unit"] === 1 || fqCnt(t) <= fqNum(t.K["Small Unit"]))) { m++; nt.push("Small Unit -1"); }
+    let m = 0, b = 0;
+    const slow = fqSlowW(u, w) && !o.long;
+    if (!o.clear && !psy && (o.los < 2 || t.in || t.sm)) { m++; nt.push("cover -1"); }
+    if (t.dirt && !psy) { m++; nt.push("Hit the Dirt -1"); }
+    if (fqK(t, "Small Unit") && (t.K["Small Unit"] === 1 || fqLive(t).length <= fqNum(t.K["Small Unit"]))) { m++; nt.push("Small Unit -1"); }
     if (fqFlyV(t) && !w.K["Anti-Aircraft"]) { m++; nt.push("flyer -1"); }
-    if (fqK(t, "Stealthy") && !psy) { m++; nt.push("Stealthy -1"); }
+    if (fqStl(t) && !psy) { m++; nt.push("Stealthy -1"); }
     if (o.ctl) { m++; nt.push("reaction -1"); }
+    if (o.owp) { m++; nt.push("Pinned -1"); }
     if (FQ.g.ev === 3) { m++; nt.push("shaking ground -1"); }
+    if (slow) { m++; nt.push("Slow Reload -1"); }
     if (w.K["Target Lock"] && m) { m--; nt.push("Target Lock +1"); }
-    if (w.K["Sniper Scope"] && !o.ctl) { m--; nt.push("Scope +1"); }
-    if (t.ta === u.side + 1 && /Genling|TAG/.test(w.n)) { m--; nt.push("Target Acquired +1"); }
-    need += m;
+    if (o.long && m) { m--; nt.push("Steady Aim +1"); }
+    if (w.K["Sniper Scope"]) { b++; nt.push("Scope +1"); }
+    if (t.ta === u.side + 1 && /Genling|TAG/.test(w.n)) { b++; nt.push("Target Acquired +1"); }
+    need += m - b;
+    if (slow && !fqVeh(u)) { need = 8; nt.length = 0; nt.push("Slow Reload, 8s only"); }
+    else if (ind && !o.re && (!o.los || need > 7)) { need = 7; nt.length = 0; nt.push("Indirect, always 7+"); }
     if (hit && (!fx.apre || fx.apre.test(w.n))) ap += fx.ap || 0;
   }
-  if (w.K["It Burns!"] && !w.as && !o.blz) need = 4;
-  S.half = need >= 9 ? 1 : 0;
-  if (S.half) { N = Math.floor(N / 2); need = 8; }
-  S.need = Math.max(2, need); S.N = N; S.nt = nt;
-  const sh = !w.as && !o.blz, el = w.K.Elite || fqK(u, "Elite");
-  S.r1 = sh && (w.K.Marksman || fqHas(u, "Marksman") || (hit && fx.mark)) ? 1 : 0;
-  S.elite = el && !o.blz ? 1 : 0;
-  S.frz = w.as ? fqKn(w, "Frenzy", 1) + fqKn(u, "Frenzy", 1) + (fx.frz || 0) : sh ? fqKn(w, "Weight of Fire", 1) + (hit ? fx.wof || 0 : 0) + (t.ta === u.side + 1 && /Genling|TAG/.test(w.n) ? 1 : 0) : 0;
+  if (w.K["It Burns!"] && !w.as && !o.blz) { need = 4; nt.length = 0; }
+  S.need = Math.max(2, Math.min(8, need)); S.N = N; S.nt = nt;
+  const sh = !w.as && !o.blz, seis = w.K.Seismic, mach = fqVeh(t) || fqK(t, "Construct");
+  if (seis && mach) ap++;
+  S.r1 = (w.as ? w.K.Elite || fqK(u, "Elite") : w.K.Marksman || fqHas(u, "Marksman") || (sh && hit && fx.mark)) ? 1 : 0;
+  S.frz = w.as ? fqKn(w, "Frenzy", 1) + fqKn(u, "Frenzy", 1) + (fx.frz || 0) + (o.inv ? 1 : 0) : fqKn(w, "Weight of Fire", 1) + (sh && hit ? fx.wof || 0 : 0) + (sh && t.ta === u.side + 1 && /Genling|TAG/.test(w.n) ? 1 : 0);
   S.bl = w.K.Blast ? w.K.Blast : w.as && fx.blA ? "D2" : null;
-  const at = w.K["Anti-Tank"] ? 1 : 0, burn = w.K["It Burns!"] ? 1 : 0, def = !w.as && (t.in || fqK(t, "Defensible")) && !(ind || burn || at) ? 1 : 0;
-  S.dn = Math.max(2, Math.min(8, t.AR + def - ap)); S.ap = ap; S.at = at; S.burn = burn && sh;
-  S.vic = (w.as ? w.K["Vicious (Assault)"] || fqK(u, "Vicious (Assault)") || fx.vicA : w.K["Vicious (Shoot)"] || fqK(u, "Vicious (Shoot)") || (hit && fx.vicS)) && !o.blz ? 1 : 0;
-  S.ha = fqK(t, "Heavy Armour") && !at ? 1 : 0;
-  S.dev = w.K.Devastating || null; S.tox = w.K.Toxic ? 1 : 0;
-  S.pin = (w.K.Pinning && sh) || o.blz ? 1 : 0; S.snip = w.K["Sniper Scope"] && sh ? 1 : 0; S.aa = w.K["Anti-Aircraft"] ? 1 : 0; S.smk = w.K.Smoke != null && !w.as ? 1 : 0;
-  S.chain = /Chain Lightning/.test(w.kt) ? 1 : 0;
+  const at = w.K["Anti-Tank"] ? 1 : 0, burn = w.K["It Burns!"] ? 1 : 0;
+  S.dn = Math.max(2, Math.min(8, t.AR - ap)); S.ap = ap; S.at = at; S.burn = burn && sh;
+  S.vic = (w.as ? w.K["Vicious (Assault)"] || fqK(u, "Vicious (Assault)") || fx.vicA : w.K["Vicious (Shoot)"] || fqK(u, "Vicious (Shoot)") || (sh && hit && fx.vicS)) ? 1 : 0;
+  S.ha = fqK(t, "Heavy Armour") && !at ? (seis ? 4 : 5) : 0;
+  S.dev = w.K.Devastating || null; S.tox = w.K.Toxic ? 1 : 0; S.hp = t.hp; S.dis = w.K.Disruption ? 1 : 0;
+  S.pin = (w.K.Pinning && sh) || o.blz ? 1 : 0; S.snip = w.K["Sniper Scope"] && sh ? 1 : 0; S.aa = w.K["Anti-Aircraft"] ? 1 : 0;
+  S.chain = /Chain Lightning/.test(w.kt) ? "Chain Lightning" : /Cutting Edge/.test(w.kt) ? "Cutting Edge" : "";
   return S;
 }
 function fqBudget(u, t, L, o) {
   const as = L[0] && L[0].w.as;
-  return {frz: Math.max(0, ...L.map(S => S.frz)), el: as || (o && o.blz) ? 0 : fqKn(t, "Elusive", 1), res: fqResil(t), sh: t.shl || 0, elite: L.some(S => S.elite) ? 1 : 0};
+  return {frz: Math.max(0, ...L.map(S => S.frz)), el: as || t.dirt || (o && o.blz) ? 0 : fqKn(t, "Elusive", 1), res: fqResil(t), sh: t.shl || 0};
 }
 function fqEv(L, B) {
-  let D = 0, H = 0, none = 1, pin = 0, burn = 0, pn = 1, at = 0;
+  let D = 0, H = 0, none = 1, pin = 0, burn = 0, pn = 1, at = 0, dis = 0;
   const b = {...B};
   for (const S of L) {
-    if (S.smk) continue;
     const p = (9 - S.need) / 8, miss = S.N * (1 - p);
     let h = S.N * p * (S.chain ? 1.14 : 1);
     if (S.r1) h += S.N / 8 * p;
     const w = Math.min(b.frz, miss); h += w * p; b.frz -= w;
-    if (S.elite && b.elite) { h += Math.min(1, miss) * p; }
     const e = Math.min(b.el, h); h -= e * (1 - p); b.el -= e;
-    const q = Math.pow(1 - p, S.N + (S.elite ? 0.7 : 0) + w * 0.6);
+    const q = Math.pow(1 - p, S.N * (S.r1 ? 1.125 : 1) + w * 0.6);
+    if (S.dis) { dis = Math.max(dis, 1 - q); continue; }
     none *= q;
     if (S.pin) pn *= q;
     if (S.burn) burn = Math.max(burn, 1 - q);
@@ -196,14 +208,14 @@ function fqEv(L, B) {
     let r = (9 - S.dn) / 8; const r0 = r;
     if (S.vic) r += r0 / 8;
     let d = h * r;
-    const z = Math.min(b.res, d); d -= z * (1 - r0); b.res -= z;
-    if (S.ha) d *= 0.5;
-    if (S.dev) d *= fqDieAv(S.dev);
+    const z = S.ap >= 3 ? 0 : Math.min(b.res, d); d -= z * (1 - r0); b.res -= z;
+    if (S.ha) d *= (9 - S.ha) / 8;
+    if (S.dev) d *= fqDevAv(S.dev, S.hp);
     if (S.tox) d *= 1.375;
     D += d;
     if (S.at) at += d;
   }
-  return {d: D, h: H, any: 1 - none, pin: 1 - pn, burn, at};
+  return {d: D, h: H, any: 1 - none, pin: 1 - pn, burn, at, dis};
 }
 function fqShots(u, t, o) {
   o = o || {};
@@ -211,20 +223,20 @@ function fqShots(u, t, o) {
   if (t.tr || u.tr || (!u.SH && !o.blz)) return null;
   const ok = q => {
     const w = q.w;
-    if (o.re ? d < w.rm : d > w.r + 0.005 || d < w.rm) return false;
-    if (!los && !w.K.Psychic && !(w.K.Indirect && !o.blz)) return false;
+    if (w.K.Smoke != null || (!o.re && (d > w.r + 0.005 || d < w.rm))) return false;
+    if (w.K.Indirect && (u.in || fqFly(t))) return false;
+    if (w.K["It Burns!"] && !o.blz && fqFly(t)) return false;
+    if (!los && !w.K.Psychic && !(w.K.Indirect && !o.blz && !(fqSlowW(u, w) && (o.pos || fqMoved(u))))) return false;
     if (o.blz && !w.K["Blaze Away"]) return false;
-    if (w.K["Slow Reload"] && !o.long) return false;
     if (o.only && !o.only.includes(q.k)) return false;
-    if (!o.ws && (w.K.Smoke != null)) return false;
     return !o.ws || o.ws.includes(q.k);
   };
-  let G = fqGuns(u).filter(ok).map(q => { const S = fqSpec(u, t, q.w, q.n, {...o, los}); S.g = q; return S; }).filter(S => S.N > 0 || S.g);
+  let G = fqGuns(u).filter(ok).map(q => { const S = fqSpec(u, t, q.w, q.n, {...o, los, d}); S.g = q; return S; }).filter(S => S.N > 0 || S.g);
   if (!G.length) return null;
   const sc = S => { const e = fqEv([S], fqBudget(u, t, [S], o)); return e.d + e.pin * 0.3; };
   G = G.filter(S => !G.some(Z => fqTwin(S.g, Z.g) && (sc(Z) > sc(S) || (sc(Z) === sc(S) && Z.g.k < S.g.k))));
   const e = fqEv(G, fqBudget(u, t, G, o));
-  return {L: G, e, d, los, slow: G.some(S => S.w.K["Slow Reload"])};
+  return {L: G, e, d, los};
 }
 function fqMelW(u) {
   const L = [];
@@ -239,7 +251,7 @@ function fqMelW(u) {
 }
 function fqMel(u, t, o) {
   if (!u.AS) return null;
-  const L = fqMelW(u).map((q, i) => fqSpec(u, t, q.w, q.n, {...o, first: !i}));
+  const L = fqMelW(u).map(q => fqSpec(u, t, q.w, q.n, o));
   if (!L.length) return null;
   return {L, e: fqEv(L, fqBudget(u, t, L, o))};
 }
@@ -250,20 +262,22 @@ const fqDs = (V, side, ok) => { const s = V.slice().sort((a, b) => b - a); retur
 const fqRollN = n => Array.from({length: Math.max(0, n)}, () => fqRoll(8));
 function* fqDice(title, sub) { yield {k: "dice", title, sub}; }
 function fqAttack(u, t, L, o) {
-  const B = fqBudget(u, t, L, o), pr = [u.id, t.id], s = u.side, R = {d: 0, h: 0, pin: 0, at: 0, aa: 0, burn: 0, snip: 0, smk: 0};
+  const B = fqBudget(u, t, L, o), pr = [u.id, t.id], s = u.side, R = {d: 0, h: 0, pin: 0, at: 0, aa: 0, burn: 0, snip: 0, dis: 0};
+  let cw = t.wd;
+  const eat = v => { const a = Math.min(v, t.hp - cw); cw = (cw + a) % t.hp; return a; };
   for (const S of L) {
     if (S.N <= 0) continue;
     const ok = v => v !== 1 && (v === 8 || v >= S.need), nm = L.length > 1 || S.N > 0 ? S.n : "";
     let V = fqRollN(S.N), ex = S.chain ? V.filter(v => v === 8).length : 0;
-    fqQ(`${nm}: ${S.N} ${S.N === 1 ? "die" : "dice"} to hit, ${S.need}+${S.half ? " (half dice)" : ""}`, fqDs(V, s, ok), {pr});
-    while (ex > 0) { const X = fqRollN(ex); fqQ(`Chain Lightning, more dice to hit, ${S.need}+`, fqDs(X, s, ok), {pr}); V = V.concat(X); ex = X.filter(v => v === 8).length; }
+    fqQ(`${nm}: ${S.N} ${S.N === 1 ? "die" : "dice"} to hit, ${S.need}+`, fqDs(V, s, ok), {pr});
+    while (ex > 0) { const X = fqRollN(ex); fqQ(`${S.chain}, more dice to hit, ${S.need}+`, fqDs(X, s, ok), {pr}); V = V.concat(X); ex = X.filter(v => v === 8).length; }
     let h = V.filter(ok).length;
-    const miss = V.filter(v => !ok(v)), one = S.r1 ? miss.filter(v => v === 1).length : 0, more = Math.min(miss.length - one, B.frz + (S.elite && B.elite ? 1 : 0));
-    if (one + more > 0) { if (S.elite) B.elite = 0; B.frz = Math.max(0, B.frz - more); const X = fqRollN(one + more); fqQ(`${nm}: re-roll ${one + more} missed, to hit ${S.need}+`, fqDs(X, s, ok), {pr}); h += X.filter(ok).length; }
+    const miss = V.filter(v => !ok(v)), one = S.r1 ? miss.filter(v => v === 1).length : 0, more = Math.min(miss.length - one, B.frz);
+    if (one + more > 0) { B.frz = Math.max(0, B.frz - more); const X = fqRollN(one + more); fqQ(`${nm}: re-roll ${one + more} missed, to hit ${S.need}+`, fqDs(X, s, ok), {pr}); h += X.filter(ok).length; }
     if (B.el && h) { const k = Math.min(B.el, h); B.el -= k; const X = fqRollN(k); fqQ(`Elusive: ${k} of the hits rolled again, ${S.need}+`, fqDs(X, s, ok), {pr}); h += X.filter(ok).length - k; }
     if (!h) continue;
     R.h += h;
-    if (S.smk) { R.smk = 1; continue; }
+    if (S.dis) { R.dis = 1; continue; }
     if (S.pin) R.pin = 1;
     if (S.burn) R.burn = 1;
     if (S.bl) { const q = fqDie(S.bl); if (q.d > 1) { const X = fqRollN(h), f = v => Math.ceil(v * q.d / 8) + q.p; h = fqSum(X.map(f)); fqQ(`Blast (${S.bl}): how many hits`, fqDs(X, s, () => undefined), {pr, res: `${h} hits`}); } else h *= q.p + 1; }
@@ -272,10 +286,10 @@ function fqAttack(u, t, L, o) {
     let X = fqRollN(h), d = X.filter(dk).length;
     fqQ(`${nm}: ${h} ${h === 1 ? "die" : "dice"} to damage, ${S.dn}+${S.ap ? ` (AP${S.ap})` : ""}`, fqDs(X, s, dk), {pr});
     if (S.vic) { const k = X.filter(v => v === 1).length; if (k) { const Y = fqRollN(k); fqQ(`Vicious: re-roll 1s to damage, ${S.dn}+`, fqDs(Y, s, dk), {pr}); d += Y.filter(dk).length; } }
-    if (B.res && d) { const k = Math.min(B.res, d); B.res -= k; const Y = fqRollN(k); fqQ(`Resilient: ${k} damage rolled again, ${S.dn}+`, fqDs(Y, s, dk), {pr}); d += Y.filter(dk).length - k; }
-    if (S.ha && d) { const Y = fqRollN(d), z = v => v >= 5; fqQ(`Heavy Armour: damage again on 5+`, fqDs(Y, s, z), {pr}); d = Y.filter(z).length; }
-    if (S.dev && d) { const q = fqDie(S.dev); if (q.d > 1) { const Y = fqRollN(d), f = v => Math.ceil(v * q.d / 8) + q.p; d = fqSum(Y.map(f)); fqQ(`Devastating (${S.dev}): damage from each`, fqDs(Y, s, () => undefined), {pr, res: `${d} damage`}); } else d *= q.p + 1; }
-    if (S.tox && d) { const Y = fqRollN(d), z = v => v >= 6; fqQ(`Toxic: 1 more damage on 6+`, fqDs(Y, s, z), {pr}); d += Y.filter(z).length; }
+    if (B.res && d && S.ap < 3) { const k = Math.min(B.res, d); B.res -= k; const Y = fqRollN(k); fqQ(`Resilient: ${k} damage rolled again, ${S.dn}+`, fqDs(Y, s, dk), {pr}); d += Y.filter(dk).length - k; }
+    if (S.ha && d) { const Y = fqRollN(d), z = v => v >= S.ha; fqQ(`Heavy Armour: damage again on ${S.ha}+`, fqDs(Y, s, z), {pr}); d = Y.filter(z).length; }
+    if (S.dev && d) { const q = fqDie(S.dev), Y = q.d > 1 ? fqRollN(d) : Array(d).fill(1), f = v => Math.ceil(v * q.d / 8) + q.p; d = fqSum(Y.map(v => eat(q.d > 1 ? f(v) : q.p + 1))); if (q.d > 1) fqQ(`Devastating (${S.dev}): damage from each`, fqDs(Y, s, () => undefined), {pr, res: `${d} damage`}); } else cw = (cw + d) % t.hp;
+    if (S.tox && d) { const Y = fqRollN(d), z = v => v >= 6; fqQ(`Toxic: 1 more damage on 6+`, fqDs(Y, s, z), {pr}); const k = Y.filter(z).length; d += k; cw = (cw + k) % t.hp; }
     R.d += d;
     if (S.at) R.at += d;
     if (S.aa) R.aa += d;
@@ -296,10 +310,11 @@ function fqHurt(t, d, o) {
   }
   t.wd += d;
   let lost = 0;
+  FQ.lostM = 0;
   while (t.wd >= t.hp && !t.dead) {
     const L = t.M.filter(m => !m.d && !m.dr);
     let m = L.length > 1 ? L.slice(1).sort((a, b) => fqMVal(t, a) - fqMVal(t, b))[o.snip && !lost ? L.length - 2 : 0] : L[0];
-    m.d = 1; t.wd -= t.hp; lost++;
+    m.d = 1; t.wd -= t.hp; lost++; FQ.lostM++;
     if (L.length <= 1) fqKill(t);
   }
   if (!t.dead) { if (t.wd < 0) t.wd = 0; if (lost) { fqLog(`${fqNm(t)} loses ${lost} model${lost > 1 ? "s" : ""}, ${fqCnt(t)} left.`, t.side); fqNote(`${fqNm(t)} −${lost}`, t.side, "✖"); } else fqLog(`${fqNm(t)} takes ${d} damage.`, t.side); }
@@ -318,7 +333,7 @@ function fqKill(t, why) {
     if (fqFlyV(t) && !fqK(v, "Anti-Grav") && !fqFly(v)) { fqKill(v, "it was inside a flyer"); return; }
     v.tr = null;
     const q = fqNearForm(v, t.x, t.y, v.a, {gap: 0.1, far: 5});
-    if (q) { fqPut(v, q.P); if (!fqK(v, "Construct")) v.pin = 1; v.done = 1; v.dirt = 0; } else fqKill(v, "there was no room to get out");
+    if (q) { fqPut(v, q.P); if (!fqK(v, "Construct")) v.pin = 1; v.done = 1; v.dirt = 0; v.ow = 0; } else fqKill(v, "there was no room to get out");
   });
 }
 function fqHeal(u, n, rev) {
@@ -339,7 +354,7 @@ function fqHeal(u, n, rev) {
 }
 function fqInspired(u) {
   if (fqK(u, "Inspiring") || fqK(u, "Very Inspiring")) return true;
-  return fqPals(u).some(v => (fqK(v, "Very Inspiring") && fqDist(v, u) <= 9) || (v.K.Inspiring === 1 && fqDist(v, u) <= 6));
+  return fqPals(u).filter(v => fqBoxOK(v, u)).some(v => (fqK(v, "Very Inspiring") && fqDist(v, u) <= 9) || (v.K.Inspiring === 1 && fqDist(v, u) <= 6));
 }
 const fqNerveN = (u, flat) => u.ne + (flat ? 0 : (u.pin ? 1 : 0) + ((u.type === "Troop" || u.type === "Specialist") && u.n0 > 1 && fqCnt(u) === 1 ? 2 : 0) - (u.in ? 1 : 0));
 const fqNerveP = (u, flat) => { const p = Math.max(1, Math.min(7, 9 - fqNerveN(u, flat))) / 8; return fqInspired(u) ? 1 - (1 - p) * (1 - p) : p; };
@@ -355,16 +370,17 @@ function fqPin(u, o) {
   if (u.dead || fqK(u, "Construct")) return false;
   if (o.wp && fqFx(u).nopin) return false;
   if (!u.pin) { u.pin = 1; fqLog(`${fqNm(u)} is Pinned.`, u.side); fqNote(`${fqNm(u)} Pinned`, u.side, "📌"); }
-  if (!o.as && fqDirtOK(u) && !u.dirt) { u.dirt = 1; }
+  if (!o.as && fqDirtOK(u) && !u.dirt && fqKn(u, "Elusive", 1) < 2) { u.dirt = 1; }
   fqDirty();
   return true;
 }
 function* fqAfterHit(u, t, R, o) {
-  const did = fqHurt(t, R.d, {snip: R.snip, as: o && o.as});
+  const did = fqHurt(t, R.d, {snip: R.snip, as: o && o.as}), gone = FQ.lostM;
   if (!t.dead) {
-    if (!fqVeh(t)) { if (R.pin && !(o && o.as)) fqPin(t, {wp: 1}); else if (R.snip && did) fqPin(t); }
-    else if (fqFly(t) ? R.aa : R.at) fqPin(t);
-    if (R.burn && !(o && o.as)) { if (!fqNerve(t, "on fire", 1) && !t.done) { t.done = 1; fqLog(`${fqNm(t)} panics in the flames and counts as Activated.`, t.side); fqNote(`${fqNm(t)} Activated`, t.side, "🔥"); } }
+    if (!fqVeh(t)) { if (R.pin && !(o && o.as)) fqPin(t, {wp: 1}); else if (R.snip && did && gone) fqPin(t); }
+    else if (R.at || (fqFly(t) && R.aa)) fqPin(t);
+    if (R.dis && !t.nod) { t.nod = 1; t.rx = {}; fqDirty(); fqLog(`${fqNm(t)} is Disrupted: no Orders help it this Round.`, t.side); fqNote(`${fqNm(t)} Disrupted`, t.side, "📵"); }
+    if (R.burn && !(o && o.as)) { if (!fqNerve(t, "on fire", 1) && (!t.done || t.ow)) { t.done = 1; t.ow = 0; fqLog(`${fqNm(t)} panics in the flames and counts as Activated.`, t.side); fqNote(`${fqNm(t)} Activated`, t.side, "🔥"); } }
   }
   return did;
 }
@@ -373,6 +389,7 @@ function fqGain(t, d, o) {
   const H = fqHPs(t) || 1, f = Math.min(1, d / H), W = fqWorth(t) * H / (t.n0 * t.hp);
   let v = W * (0.75 * f + 0.45 * f * f);
   if (o && o.pin && !t.pin && !fqVeh(t) && !fqK(t, "Construct")) v += o.pin * (1 - f) * (0.6 + fqWorth(t) * 0.1);
+  if (o && o.dis && !t.nod && !t.done) v += o.dis * 0.6;
   if (o && o.burn && !t.done) v += o.burn * (1 - f) * (1 - fqNerveP(t, 1)) * fqWorth(t) * 0.22;
   return v;
 }
