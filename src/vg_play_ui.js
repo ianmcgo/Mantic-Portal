@@ -1,7 +1,7 @@
 const vpF = n => (+n).toFixed(2);
 const vpPts2 = P => P.map(p => `${vpF(p[0])},${vpF(p[1])}`).join(" ");
 const vpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-vp="${k}"${d || ""}>${t}</button>`;
-const VP_UPDATES = [["v1.181", "Vanguard Play AI: Warbands from the builder or ready-made ones, Supply Grab and Destroy the Baggage Train, Easy, Normal and Hard, and a win-rate simulator."], ["v1.205", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]];
+const VP_UPDATES = [["v1.181", "Vanguard Play AI: Warbands from the builder or ready-made ones, Supply Grab and Destroy the Baggage Train, Easy, Normal and Hard, and a win-rate simulator."], ["v1.205", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.212", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const vpSel = () => VP.sel ? vpU(VP.sel) : null;
 const vpMy = () => !!(VP.g && VP.ask && VP.ask.k === "turn" && VP.g.side === vpMe() && !VP.auto);
 const vpShort = () => innerHeight < 520;
@@ -298,18 +298,19 @@ function vpMenuHtml() {
 const VP_PH = {roll: "Setting up", deploy: "Deployment", next: "", start: "Rolling for Power", play: "", end: "End Phase", over: "Game over"};
 const vpPre = () => VG_FACS.filter(f => f.id !== "mercs" && vgUnitsOf(f.id).length);
 const vpLists = () => vgLists.filter(l => l.units && l.units.length && l.faction !== "mercs" && VG_FACS.some(f => f.id === l.faction));
-const vpGet = id => String(id || "").startsWith("pre-") && vpPre().some(f => "pre-" + f.id === id) ? vpAuto(id.slice(4)) : vpLists().find(l => l.id === id) || null;
+const vpGet = id => id === "net-foe" ? NET.foe : String(id || "").startsWith("pre-") && vpPre().some(f => "pre-" + f.id === id) ? vpAuto(id.slice(4)) : vpLists().find(l => l.id === id) || null;
 function vpSetupHtml() {
-  const S = VP.setup, P = pcSetG(S), sv = VP.saved, mine = vpLists(), pre = vpPre();
+  pcNetSet("vg", VP.setup);
+  const S = VP.setup, P = pcSetG(S, "vg"), sv = VP.saved, mine = vpLists(), pre = vpPre();
   if (!vpGet(S.p)) { const c = store(true, VG_CUR); S.p = vpGet(c) ? c : mine.length ? mine[0].id : "pre-basilea"; }
   if (!vpGet(S.o)) S.o = "pre-" + (vpGet(S.p).faction === "abyss" ? "basilea" : "abyss");
   const opt = id => (mine.length ? `<optgroup label="Your Warbands">${mine.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(vgFac(l.faction).n)} · ${vgPts(l)} pts</option>`).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${pre.map(f => `<option value="pre-${f.id}" ${"pre-" + f.id === id ? "selected" : ""}>${esc(f.n)} (ready-made)</option>`).join("")}</optgroup>`;
   const pl = vpGet(S.p), ol = vpGet(S.o), pics = l => l.units.map(m => VG_BY[m.u].img), cnt = l => { const C = {}; l.units.forEach(m => { const n = VG_BY[m.u].n; C[n] = (C[n] || 0) + 1; }); return `${esc(vgFac(l.faction).n)} · ${vgPts(l)} pts · ${Object.entries(C).map(([n, k]) => (k > 1 ? k + " " : "") + esc(n)).join(", ")}`; };
   const un = [...new Set(vpUnused(pl).concat(vpUnused(ol)))], bad = [pl, ol].filter(l => vgIssues(l).length), scn = S.scn === "r" ? "r" : VP_SCN[S.scn] ? +S.scn : 1;
   const notes = `${un.length ? `<p class="sk-warnline">Not used in Play AI: ${esc(un.join(", "))}.</p>` : ""}<p class="sk-muted">Models fight flat against a side of the enemy's base. Buildings are solid: nobody climbs, jumps or falls. Everything else follows the rules section of this app, with the FAQ rulings.</p>`;
-  return `<div class="sk-setup">${pcHero(verName("vg"), pcTitle(S), "Lead a Warband through a 3 by 3 foot skirmish.")}
+  return `<div class="sk-setup">${pcHero(verName("vg"), pcTitle(S, "vg"), "Lead a Warband through a 3 by 3 foot skirmish.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${vpBtn("resume", "Resume", "", "primary")} ${vpBtn("discard", "Discard")}</div>` : ""}
-    ${pcMode(S, vpRender)}
+    ${pcMode(S, vpRender, "", "vg")}
     ${pcVs(pcArmy(0, pcNar(P, "Your Warband"), `<select id="vpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI Warband"), `<select id="vpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
     <div class="sk-pick"><label>Scenario<select id="vpScn">${Object.entries(VP_SCN).concat([["r", "Pick one at random"]]).map(([k, t]) => `<option value="${k}" ${String(scn) === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
       <label>Table<select id="vpTer">${Object.entries(VP_MAPS).map(([k, m]) => [k, m[0]]).concat([["x", "Random terrain"]]).map(([k, t]) => `<option value="${k}" ${(S.ter || "v") === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
@@ -328,7 +329,7 @@ const vpPwr = s => `<span class="vp-pw s${s}" title="${esc(pcNar(VP.g, s ? "The 
 function vpRender() {
   const el = document.getElementById("vp");
   if (!el || !el.classList.contains("open") || VP.nosave || VP.fast) return;
-  pcPnpOn(VP.g, el); PNP.save = vpSave;
+  pcPnpOn(VP.g, el, VP); PNP.save = vpSave;
   const g = VP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = VP.sel + "|" + VP.tgt;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${vpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const sc = g ? g.vpF || vpScore() : null;
@@ -513,7 +514,7 @@ function vpOpen() {
   if (matchMedia("(pointer:coarse)").matches) pcFull(true);
   if (!VP.fsL) { VP.fsL = true; const f = () => { const e = document.getElementById("vp"); if (e && e.classList.contains("open") && VP.g) vpRender(); }; document.addEventListener("fullscreenchange", f); window.addEventListener("resize", f); }
   vpRender();
-  if (VP.g && !VP.ask && VP.g.phase !== "over") vpGo();
+  if (VP.g && !VP.ask && !VP.wait && VP.g.phase !== "over") vpGo();
 }
 const vpSimSetup = () => `<p class="sk-muted">The AI plays both Warbands against each other at the skill picked above (Hard does not plan ahead here, to keep it quick), on the table and scenario picked above. They swap sides every game.</p>
     <div class="sk-pick"><label>Games<select id="vpSimN" ${VP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(+VP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
@@ -576,6 +577,7 @@ function vpLeave() {
 }
 function vpResume() {
   if (!VP.saved) return;
+  if (pcNetResume(VP)) return;
   Object.assign(VP, {g: VP.saved, saved: null, view: null, az: 0, ask: null, rq: [], notes: [], sel: null, mode: null, to: null, tgt: null, fx: null, way: null});
   vpDirty();
   if (VP.g.act) VP.sel = VP.g.act.id;
@@ -593,6 +595,7 @@ function vpStart() {
   if (!pl || !ol) return;
   VP.saved = null; VP.way = null; VP.az = 0;
   vpNew(pl, ol, {pnp: pcPnpNew(S), dif: S.dif, scn: vpScnPick(S.scn), ter: S.ter});
+  if (pcNetStart(VP)) return;
   vpGo();
 }
 function vpExport() {
@@ -610,7 +613,7 @@ function vpImport(file) {
       const d = JSON.parse(r.result), g = d && d.kind === "vg-play" ? d.g : null;
       if (!g || g.v !== 1 || !g.units) throw new Error("bad");
       clearTimeout(VP.timer);
-      VP.saved = g; VP.menu = null; vpResume(); toast("Match loaded");
+      pcNetDrop(VP); VP.saved = g; VP.menu = null; vpResume(); toast("Match loaded");
     } catch (e) { toast("That file is not a saved Vanguard match"); }
   };
   r.readAsText(file);
@@ -628,13 +631,13 @@ function vpClick(ev) {
   const k = t.dataset.vp, set = m => () => { VP.menu = m; vpRender(); };
   const A = {
     close: vpLeave, start: () => { if (!VP.sim) vpStart(); }, resume: () => { if (!VP.sim) vpResume(); }, simrun: vpSimRun, simstop: vpSimStop,
-    discard: () => { VP.saved = null; try { localStorage.removeItem(VP_LS); } catch (e) {} vpRender(); },
+    discard: () => { pcNetDrop(VP); VP.saved = null; try { localStorage.removeItem(VP_LS); } catch (e) {} vpRender(); },
     menu: () => set(VP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), legx: set(null), msurr: set("surr"), card: () => { VP.cardU = t.dataset.u; set("card")(); },
     surryes: () => { VP.menu = null; if (g && g.phase !== "over") { clearTimeout(VP.timer); VP.gen = null; VP.ask = null; g.over = {w: 1 - vpMe(), v: vpScore(), txt: pcQuitT(g) || "You surrender."}; g.phase = "over"; vpLog(pcQuitT(g) || "You surrender. The AI wins.", 1 - vpMe()); vpSave(); } vpRender(); },
     fs: () => { VP.menu = null; pcFull(!document.fullscreenElement); setTimeout(vpRender, 300); },
     msave: () => { VP.menu = null; vpExport(); vpRender(); }, mload: () => { const f = document.getElementById("vpFile"); if (f) f.click(); },
     mrules: () => { VP.menu = null; vpRender(); openRules(); },
-    newgame: () => { clearTimeout(VP.timer); Object.assign(VP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null}); try { localStorage.removeItem(VP_LS); } catch (e) {} vpRender(); },
+    newgame: () => { pcNetDrop(VP); clearTimeout(VP.timer); Object.assign(VP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null}); try { localStorage.removeItem(VP_LS); } catch (e) {} vpRender(); },
     vreset: () => { VP.view = null; VP.az = 0; vpApplyView(); },
     sel: () => { if (VP.ask && VP.ask.k === "dep") { VP.sel = t.dataset.u; VP.to = null; vpRender(); } else vpSelect(t.dataset.u); }
   };
@@ -680,3 +683,4 @@ function vpActK(k, d) {
   if (k === "grp") { clr({mode: {k: "grp", g: d.g, ids: []}}); return; }
   if (k === "grpgo" && VP.mode && VP.mode.k === "grp") { vpAnswer({k: "group", g: VP.mode.g, ids: [u.id].concat(VP.mode.ids), t: VP.tgt}); return; }
 }
+pcNetReg("vg", {X: VP, el: "vp", open: vpOpen, resume: vpResume, render: vpRender, answer: vpAnswer, get: () => vpGet(VP.setup.p), skip: ["tk"]});

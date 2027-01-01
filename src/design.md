@@ -1677,3 +1677,34 @@ Older engines draw from state and have no single `ask` object. They use `pcAuto(
 Guesses: a ship that ploughs through a squadron may still shoot and is not counted as evading; a squadron that survives the collision is pushed clear; a ghost ship that would stop on top of another sails on until clear; a ghost ship emptied by boarding is removed; the AI ploughs on with large ships with more than 16 structure left; Mage-sight always picks the worse result for the target; Grappling Arm allows a target at full speed, not the grappler; Stormwind Captain gives the extra turn after the second step; Madriga once per game; surrendered burning ships use all hands.
 Still without exact text, flagged in the game: Ram, Halo of Light, Aegis Shield, Blessed Hull, Retribution, Glide, Light Oars, Hellforged Engines and others in `apNotYet`. Magic needs the spell cards.
 Tests: unit checks with fixed dice, AI against AI over all 20 scenarios, click bot on desktop and phone landscape.
+
+## Online play between two devices (v1.212 on)
+
+Ian, 1 Jan 2027: one player hosts from their device, the other joins, with no server of ours. Shared code: `src/play_net.js` (build.py adds it after play_pnp.js, with `src/vendor/qrcode.min.js` and `src/vendor/jsqr.min.js`). It sits on top of pass and play: `g.pnp.net = {gid}` marks an online game and `g.pnp.seat` is always the side of this device.
+
+### Link
+- WebRTC data channel, negotiated id 0. There is no signalling server, so the players pass two codes by hand: an invitation from the host and a reply back. Each is about 115 characters (fingerprint, ICE name and password, up to 7 addresses, checksum), packed by `netPack` and turned back into an SDP by `netUnpack`. It can be shown as a QR code, a link (`#join=`, `#reply=`) or plain text. A reply link opened in a second tab reaches the hosting tab through localStorage.
+- Byte 0 low nibble is the game's place in `NET_K`, also listed in app.html for `#join=`. Only add to the end.
+- "Same Wi-Fi" uses no outside service. "Somewhere else" asks a public STUN service (Google, Cloudflare) for the device's internet address. No relay (TURN) is used: two strict networks cannot link. A relay or a small signalling service would fix that and allow a short 4 to 6 letter code and automatic rejoin. Do not add one without asking Ian.
+- Both devices must run the same version stamp.
+- Heartbeat every 2.5 s, lost after 12 s. A screen wake lock is held while linked.
+
+### Same game on both devices
+- Each device runs the whole engine. Only answers travel (`{t: "a", n, v, h}`), since every engine is a generator with a seeded die (`g.rs`). `n` counts answers, `h` is `netHash(g)` before the answer.
+- `NET.base` is the saved game at the last `turn` or `dep` question and `NET.ans` the answers since. Reload, rejoin and repair all do the same: load base, replay answers with `X.fast` and `PNP.rep`. It is stored in `mantic_net_<game>`.
+- A hash that differs means the host's copy is sent and loaded on both. Numbers are rounded for the hash, since browsers differ in the last digits.
+- A question for the other side is moved from `X.ask` to `X.wait`, so the screen offers nothing. When the link is down your own questions are moved there too.
+- Clock: the device whose go it is decides. If that device is gone for 12 s, the other one counts the time out and passes it, and the longer game wins at rejoin. So a dropped link cannot be used to stop the clock.
+- Everything received passes `netClean` (no angle brackets, no attribute quotes).
+- Hidden cards: both devices hold the whole game, the screen shows only your own. Fair between friends, not proof against someone who opens the browser's developer tools.
+
+### Adding a game with an `ask` and `Answer`
+1. `pcNetReg("id", {X, el, open, resume, render, answer, get, cp, skip})`. `get` gives the chosen list, `cp` the question kinds where a save can be resumed (default turn, dep), `skip` the fields of g that are only caches.
+2. `pcPnpOn(X.g, el, X)` in Render. `v = pcNetOut(X, v)` in Answer. `if (pcNetResume(X)) return;` in Resume. `if (pcNetStart(X)) return;` in Start before Go. `pcNetDrop(X)` in New game, Discard and Load. `!X.wait` next to `!X.ask` in Open. `&& !PNP.rep` next to `X.fast` in Log.
+3. Setup: `pcNetSet(id, S)` first, the id as last argument of `pcSetG`, `pcTitle` and `pcMode`, and list id `net-foe` gives `NET.foe`.
+4. Nothing outside an answer may change `g`, and no die may be rolled while a question is open (`g.rs` is put back before the answer).
+5. Run `net_test.js` (two bots, random cuts and reloads) and `net_flow.js` (links, QR, clock, surrender, new game). Both need `python3 -m http.server 8765` in the repo root; file:// loses localStorage on reload in headless Chromium.
+
+Not tested: real phones, Safari, Firefox, the camera with a real lens, two different networks.
+
+Libraries: qrcode-generator 2.0.4 (Kazuhiko Arase, MIT) and jsQR 1.4.0 (Cosmo Wolfe, Apache 2.0), licences in `src/vendor/`.

@@ -40,7 +40,9 @@ function pcWinT(g, w, other) { return pcP(g) ? `${esc(g.pnp.n[w])} wins!` : w ? 
 function pcLoser(g) { return pcP(g) ? pcMe(g) : 0; }
 function pcQuitT(g) { return pcP(g) ? `${g.pnp.n[pcMe(g)]} surrenders. ${g.pnp.n[1 - pcMe(g)]} wins.` : null; }
 
-function pcPnpOn(g, el) {
+function pcPnpOn(g, el, X) {
+  if (!g && !el) pcNetLeave();
+  if (X) pcNetAsk(X);
   PNP.g = pcP(g) ? g : null;
   if (!PNP.g) { pcCoverOff(); if (el) { el.removeAttribute("data-seat"); el.style.removeProperty("--seatn"); } return; }
   if (el) { el.dataset.seat = pcMe(g); el.style.setProperty("--seatn", JSON.stringify(g.pnp.n[pcMe(g)])); }
@@ -71,6 +73,7 @@ function pcClockSet(g, s, o, wait) {
 function pcClockGo() {
   const g = PNP.armed, c = pcClockOf(g);
   if (!c || c.at || document.querySelector("#pcPass button")) return;
+  if (pcNetG(g) && c.s === g.pnp.seat && !NET.up) return;
   c.at = Date.now();
   if (PNP.save) PNP.save();
   if (!PNP.tick) PNP.tick = setInterval(pcClockTick, 250);
@@ -86,13 +89,13 @@ function pcClockTick() {
   const g = PNP.armed, c = pcClockOf(g);
   if (!c || !c.at) return;
   pcClockDraw();
-  if (pcClockLeft(g) > 0 || !PNP.up) return;
+  if (pcClockLeft(g) > 0 || !PNP.up || (pcNetG(g) && !pcNetMayUp(c))) return;
   const up = PNP.up, n = c.n++;
   PNP.armed = null; PNP.up = null;
   c.left = 0; c.at = 0;
   const e = document.getElementById("pcPass"); if (e) e.remove();
   if (!n) toast(`Time is up for ${g.pnp.n[c.s]}.`);
-  up(n);
+  if (pcNetG(g)) pcNetUp(up, n); else up(n);
 }
 function pcClockTxt(ms) {
   const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, p = x => String(x).padStart(2, "0");
@@ -113,6 +116,7 @@ function pcClockDraw() {
 function pcSeat(g, s, o) {
   if (!pcP(g)) return false;
   o = o || {};
+  if (pcNetG(g)) { NET.s = s; PNP.cur = g; pcClockSet(g, s, o); return false; }
   const same = g.pnp.seat === s && (PNP.cur === g || !o.hide), skip = PNP.skip && !o.hide;
   g.pnp.seat = s;
   PNP.cur = g;
@@ -140,7 +144,9 @@ document.addEventListener("click", ev => {
     return;
   }
   if (m && PNP.mode) {
-    PNP.want = m.dataset.pcmode === "pnp";
+    const net = m.dataset.pcmode === "net";
+    PNP.want = m.dataset.pcmode !== "ai";
+    if (PNP.mode.k) { NET.want = net; netLS("mantic_net_on", net ? "1" : "0"); if (!net && NET.pc) pcNetLeave(); }
     PNP.mode.S.pnp = PNP.want;
     try { localStorage.setItem("mantic_pnp_on", PNP.want ? "1" : "0"); } catch (e) {}
     PNP.mode.render();
@@ -157,12 +163,12 @@ document.addEventListener("change", ev => {
   if (PNP.mode) PNP.mode.render();
 });
 function pcSkipSet(v) { PNP.skip = !!v; try { localStorage.setItem("mantic_pnp_skip", v ? "1" : "0"); } catch (e) {} }
-function pcSkipRow(g) { return pcP(g) ? `<label class="sk-mck"><input type="checkbox" data-pcskip="1" ${PNP.skip ? "" : "checked"}><span>Pass screens<small>Off: no stop between players, except to hide cards</small></span></label>` : ""; }
-function pcSetG(S) { return pcPnpWant(S) ? {pnp: pcPnpNew(S)} : {pnp: null}; }
-function pcTitle(S) { return pcPnpWant(S) ? "Pass and play" : "Play against the AI"; }
-function pcMode(S, render, note) {
-  PNP.mode = {S, render};
-  const on = pcPnpWant(S), b = (k, t, d, a) => `<button type="button" role="radio" aria-checked="${a}" class="pc-mb${a ? " on" : ""}" data-pcmode="${k}"><b>${t}</b><small>${d}</small></button>`;
-  return `<div class="pc-mode" role="radiogroup" aria-label="Who is playing">${b("ai", "🤖 Against the AI", "You take one side, the AI takes the other", !on)}${b("pnp", "👥 Pass and play", "Two players share this device", on)}</div>${on ? `<div class="pc-names">${[0, 1].map(i => `<label class="s${i}">${i ? "Red" : "Blue"} player<input type="text" maxlength="14" data-pcname="${i}" value="${esc(PNP.names[i])}" autocomplete="off"></label>`).join("")}<label class="t">Time for each go<select data-pctime="1">${PC_TIMES.map(([v, t]) => `<option value="${v}" ${PNP.tl === v ? "selected" : ""}>${t}</option>`).join("")}</select></label><p>A player who runs out of time passes that activation or Turn. A choice they had to make is made for them.</p>${note ? `<p>${esc(note)}</p>` : ""}</div>` : ""}`;
+function pcSkipRow(g) { return pcP(g) && !pcNetG(g) ? `<label class="sk-mck"><input type="checkbox" data-pcskip="1" ${PNP.skip ? "" : "checked"}><span>Pass screens<small>Off: no stop between players, except to hide cards</small></span></label>` : ""; }
+function pcSetG(S, k) { return pcPnpWant(S) && pcNetWant(k) ? {pnp: {n: [netMy(), NET.up ? netFoe() : "Player 2"], seat: 0}} : pcPnpWant(S) ? {pnp: pcPnpNew(S)} : {pnp: null}; }
+function pcTitle(S, k) { return pcPnpWant(S) && pcNetWant(k) ? "Play online" : pcPnpWant(S) ? "Pass and play" : "Play against the AI"; }
+function pcMode(S, render, note, k) {
+  PNP.mode = {S, render, k};
+  const any = pcPnpWant(S), net = any && pcNetWant(k), on = any && !net, b = (k, t, d, a) => `<button type="button" role="radio" aria-checked="${a}" class="pc-mb${a ? " on" : ""}" data-pcmode="${k}"><b>${t}</b><small>${d}</small></button>`;
+  return `<div class="pc-mode${k ? " n3" : ""}${net ? pcNetCls(k) : ""}" role="radiogroup" aria-label="Who is playing">${b("ai", "🤖 Against the AI", "You take one side, the AI takes the other", !any)}${b("pnp", "👥 Pass and play", "Two players share this device", on)}${k ? b("net", "🌐 Online", "Two players, each on their own device", net) : ""}</div>${net ? pcNetModeHtml(k) : ""}${on ? `<div class="pc-names">${[0, 1].map(i => `<label class="s${i}">${i ? "Red" : "Blue"} player<input type="text" maxlength="14" data-pcname="${i}" value="${esc(PNP.names[i])}" autocomplete="off"></label>`).join("")}<label class="t">Time for each go<select data-pctime="1">${PC_TIMES.map(([v, t]) => `<option value="${v}" ${PNP.tl === v ? "selected" : ""}>${t}</option>`).join("")}</select></label><p>A player who runs out of time passes that activation or Turn. A choice they had to make is made for them.</p>${note ? `<p>${esc(note)}</p>` : ""}</div>` : ""}`;
 }
 function pcOwnT(g, s) { return pcP(g) ? g.pnp.n[s] : s ? "AI" : "Yours"; }
