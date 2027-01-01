@@ -1,0 +1,394 @@
+const K4P_TH = {wood: 8, bldg: 8, hill: 3, field: 1, rock: 1, wall: 1, hedge: 1, road: 0};
+const K4P_FACE = {front: "front", left: "flank", right: "flank", rear: "rear"};
+const K4P_PC = {}, K4P_RW = new WeakMap();
+const k4pQ = (lab, dice, res, pr) => { P4.rolled = true; if (!P4.fast) P4.rq.push({lab, dice, res, pr}); };
+const k4pCol = u => u.side ? "A" : "S";
+const k4pPl = (n, w) => `${n} ${w === "dice" ? n === 1 ? "die" : w : n === 1 || w === "damage" ? w : w + "s"}`;
+
+function k4pPr(s) {
+  if (K4P_PC[s]) return K4P_PC[s];
+  const m = s.match(/^([^(]+?)(?: \((.*)\))?$/), o = {raw: s, n: m ? m[1].trim() : s, v: "", plus: false, ph: "", vs: "", self: false};
+  let b = m && m[2] || "";
+  if (o.n === "Aura" && b) {
+    const q = b.match(/^(.+?)(?: - (.+?)(?: only)?)?(?:,? (\d+)")?$/);
+    o.in = k4pPr(q[1]); o.only = q[2] || ""; o.r = +q[3] || 6;
+  } else if (b) {
+    const q = b.match(/^(.*?) ?vs\.? (.+)$/);
+    if (q) { b = q[1]; o.vs = q[2]; }
+    b.split(" - ").filter(Boolean).forEach(t => {
+      if (/^\+?\d*(D\d+)?(\+\d*)?$/.test(t)) { o.v = t.replace(/^\+/, ""); o.plus = t[0] === "+"; }
+      else if (/^(ranged|shooting)$/i.test(t)) o.ph = "r";
+      else if (/^(combat|melee)$/i.test(t)) o.ph = "c";
+      else if (/^self$/i.test(t)) o.self = true;
+      else o.vs = t.replace(/ only$/i, "");
+    });
+  }
+  return K4P_PC[s] = o;
+}
+const k4pOwn = u => { let r = K4P_RW.get(u.R); if (!r) K4P_RW.set(u.R, r = u.R.map(k4pPr)); return r; };
+function k4pIsT(t, vs) {
+  return vs.split(/,| and | or /).map(x => x.trim()).filter(Boolean).some(x => {
+    const k = x.replace(/ies$/, "y").replace(/s$/, "");
+    return k === "Hero" ? t.hero : k === "War Engine" ? k4pEng(t) : t.cls.startsWith(k) || t.R.some(r => r.startsWith(k)) || (t.tr || []).includes(x);
+  });
+}
+const k4pReachA = (v, r) => r === 6 && v.R.includes("Sacred Horn") ? 9 : r;
+function k4pAll(u) {
+  const own = k4pOwn(u), g = P4.g;
+  if (!g || !g.aura || !kpIn(u)) return own;
+  const B = {};
+  g.units.forEach(v => {
+    if (v.side !== u.side || !kpIn(v)) return;
+    const L = k4pOwn(v).filter(r => r.in);
+    if (k4pSt(v, "veil")) L.push(k4pPr("Aura (Stealthy)"));
+    L.forEach(r => {
+      if (r.only && !k4pIsT(u, r.only) && u.nm !== r.only) return;
+      if (v !== u && kpDist(u, v) > k4pReachA(v, r.r)) return;
+      const k = r.in.n + r.in.plus + r.in.ph + r.in.vs;
+      if (!B[k] || parseInt(r.in.v) > parseInt(B[k].v)) B[k] = r.in;
+    });
+  });
+  const add = Object.values(B);
+  return add.length ? own.concat(add) : own;
+}
+const k4pOn = (r, n, ph, t) => r.n === n && (!r.ph || !ph || r.ph === ph) && (!r.vs || (t && k4pIsT(t, r.vs)));
+const k4pHas = (u, n, ph, t) => k4pAll(u).some(r => k4pOn(r, n, ph, t));
+const k4pDv = s => { const m = String(s == null ? "" : s).match(/^(\d*)D(\d+)(?:\+(\d+))?$/); return m ? {f: +(m[3] || 0), k: +(m[1] || 1), d: +m[2]} : {f: parseInt(s) || 0, k: 0, d: 0}; };
+const k4pAvg = v => v.f + v.k * (v.d + 1) / 2;
+const k4pTop = v => v.f + v.k * v.d;
+function k4pVar(u, n, ph, t, extra) {
+  let b = {f: 0, k: 0, d: 0}, f = 0;
+  const P = [];
+  k4pAll(u).concat(extra || []).forEach(r => { if (!k4pOn(r, n, ph, t)) return; const v = k4pDv(r.v || 1); if (!r.plus) { if (k4pAvg(v) > k4pAvg(b)) b = v; } else if (v.k) P.push(v); else f += v.f; });
+  if (!b.k && P.length) { const p = P.shift(); b = {f: b.f + p.f, k: p.k, d: p.d}; }
+  return {f: b.f + f, k: b.k, d: b.d};
+}
+const k4pNum = (u, n, ph, t, x) => Math.floor(k4pAvg(k4pVar(u, n, ph, t, x)));
+function k4pRollV(v, lab, pr) {
+  let n = v.f;
+  if (v.k) { const D = Array.from({length: v.k}, () => kpRoll(6)), q = D.map(x => v.d === 3 ? Math.ceil(x / 2) : v.d === 2 ? Math.ceil(x / 3) : x); n += q.reduce((a, b) => a + b, 0); k4pQ(lab, D.map(x => pcDie("d6", x, "W")), String(n), pr); }
+  return n;
+}
+
+const k4pSt = (u, k) => u.st && u.st[k] ? u.st[k][1] : 0;
+const k4pSetSt = (u, k, v, next) => { (u.st = u.st || {})[k] = [P4.g.tc + (next ? 1 : 0), v]; };
+const k4pSp = u => Math.max(0, u.sp - (k4pSt(u, "frz") && u.sp > 4 ? 1 : 0));
+const k4pNeB = u => { const n = parseInt(u.ne); return isNaN(n) ? 99 : n; };
+const k4pDev = u => u.dmg > k4pNeB(u);
+const k4pPals = u => P4.g.units.filter(v => v !== u && v.side === u.side && kpIn(v));
+const k4pNe = u => k4pNeB(u) + (k4pSt(u, "bast") ? 1 : 0) + (k4pPals(u).some(v => (k4pHas(v, "Rallying") || k4pSt(v, "bast")) && kpDist(u, v) <= 6) ? 1 : 0);
+const k4pHillOf = u => P4.g.ter.find(t => t.k === "hill" && apInPoly([u.x, u.y], t.p));
+const k4pHt = u => u.ht + (k4pHillOf(u) ? 3 : 0);
+const k4pYield = u => u.R.includes("Yielding");
+
+const k4pLinks = u => P4.g.links.filter(l => l.a === u.id || l.b === u.id).map(l => l.a === u.id ? {v: k4pUnit(l.b), f: l.fa, vf: l.fb, l} : {v: k4pUnit(l.a), f: l.fb, vf: l.fa, l});
+const k4pBusy = u => P4.g.links.some(l => l.a === u.id || l.b === u.id);
+const k4pUnlink = u => { P4.g.links = P4.g.links.filter(l => l.a !== u.id && l.b !== u.id); };
+function k4pFaceOf(t, p) {
+  const [s, f] = kpLocal(t, p), out = Math.max(0, Math.abs(s) - t.w / 2);
+  if (f - t.d / 2 >= out - 1e-6) return "front";
+  if (-f - t.d / 2 >= out - 1e-6) return "rear";
+  return s > 0 ? "right" : "left";
+}
+const k4pInArc = (u, p) => { const [s, f] = kpLocal(u, p); return f - u.d / 2 >= Math.max(0, Math.abs(s) - u.w / 2) - 1e-6; };
+
+function k4pBlockers(u, v, cov) {
+  const g = P4.g, hu = k4pHt(u) + (!cov && u.R.includes("Leaper") ? 1 : 0), hv = k4pHt(v), H = Math.max(hu, hv), B = [], hills = [k4pHillOf(u), k4pHillOf(v)], L = cov ? kpRectC(u.x, u.y, u.a, u.w / 2, u.d / 2 + 0.05, -u.d / 2 + 0.05) : null;
+  g.units.forEach(w => {
+    if (w === u || w === v || !kpIn(w) || k4pYield(w)) return;
+    const h = k4pHt(w);
+    if (cov ? h <= H - 3 : h < H) return;
+    const P = kpCorners(w);
+    B.push({P, bb: apBB(P)});
+  });
+  g.ter.forEach(t => {
+    const k = k4pTk(t), h = K4P_TH[t.k];
+    if (t.k === "road" || hills.includes(t) || (cov ? h <= H - 3 : h < H)) return;
+    if (cov) {
+      if (k === "difficult" && apInPoly([u.x, u.y], t.p) && !apInPoly([v.x, v.y], t.p)) return;
+      if (k === "obstacle" && apOverlap(L, t.p, 0)) return;
+    }
+    B.push({P: t.p, bb: t.bb, area: !cov && k !== "blocking"});
+  });
+  return B;
+}
+const k4pFree = (a, b, B) => !B.some(o => apSegPoly(a, b, o.P, o.bb) && !(o.area && (apInPoly(a, o.P) || apInPoly(b, o.P))));
+function k4pSees(u, v) {
+  const P = kpCorners(v), pts = kpPerim(P, 1).filter(p => k4pInArc(u, p));
+  if (!pts.length) return false;
+  const B = k4pBlockers(u, v);
+  if (!B.length) return true;
+  const L = kpLead(u), R = apRt(u.a), F = [0, 0.49, -0.49, 0.25, -0.25].map(k => [L[0] + R[0] * u.w * k, L[1] + R[1] * u.w * k]);
+  return F.some(a => pts.some(p => k4pFree(a, p, B)));
+}
+function k4pCover(u, v) {
+  const hv = k4pHt(v);
+  if (P4.g.ter.some(t => k4pTk(t) === "difficult" && hv < K4P_TH[t.k] + 3 && apInPoly([v.x, v.y], t.p))) return true;
+  const B = k4pBlockers(u, v, 1);
+  if (!B.length) return false;
+  const L = kpLead(u), f = kpFacing(v, k4pFaceOf(v, L));
+  let n = 0;
+  for (let i = 0; i < 9; i++) { const s = f.h * (i - 4) / 4.05; if (!k4pFree(L, [f.E[0] + f.T[0] * s + f.n[0] * 0.02, f.E[1] + f.T[1] * s + f.n[1] * 0.02], B)) n++; }
+  return n >= 5;
+}
+
+function k4pClear(u, x, y, a, ign, touch) {
+  const P = kpCorners(u, x, y, a), g = P4.g;
+  if (k4pOff(P) || g.ter.some(q => k4pTk(q) === "blocking" && apOverlap(P, q.p, -0.02))) return false;
+  return !g.units.some(v => v !== u && kpIn(v) && !ign.includes(v) && Math.hypot(v.x - x, v.y - y) < kpRad(v) + kpRad(u) + 0.1 && (apOverlap(P, kpCorners(v), -0.03) || (touch && v.side !== u.side && !k4pYield(v) && apPolyD(P, kpCorners(v)) < 0.02)));
+}
+function k4pFit(u, t, face) {
+  const fc = kpFacing(t, face), on = P4.g.units.filter(v => v !== u && v.side === u.side && kpIn(v) && k4pLinks(v).some(l => l.v === t && l.vf === face));
+  if (on.length > 1) return null;
+  const co = on.filter(v => (v.ord === "ch" || v.ord === "reform") && v.side === P4.g.side && k4pLinks(v).length === 1);
+  const lat = v => { const s = v === u || !v.from ? [v.x, v.y] : v.from; return (s[0] - fc.E[0]) * fc.T[0] + (s[1] - fc.E[1]) * fc.T[1]; };
+  const it = co.concat([u]).sort((p, q) => lat(p) - lat(q)), min = 0.35, G = 0.03, top = it.length === 1 ? fc.h + it[0].w / 2 - min : fc.h - min;
+  for (let s = 0; s <= top + 1e-6; s += 0.25) for (const sg of s ? [1, -1] : [1]) {
+    const o = s * sg, c = it.length === 1 ? [o] : [o - it[0].w / 2 - G, o + it[1].w / 2 + G];
+    const L = it.map((v, i) => ({u: v, x: fc.E[0] + fc.T[0] * c[i] + fc.n[0] * (v.d / 2 + 0.02), y: fc.E[1] + fc.T[1] * c[i] + fc.n[1] * (v.d / 2 + 0.02), a: fc.a}));
+    if (L.every(p => k4pClear(p.u, p.x, p.y, p.a, [t].concat(it)))) return L;
+  }
+  return null;
+}
+function k4pChPath(u, F, t) {
+  const g = P4.g, max = k4pChR(u).max, hw = u.w / 2, hd = u.d / 2, fly = k4pFly(u), ind = k4pInd(u), Q = kpCorners(t);
+  const near = v => Math.hypot(v.x - u.x, v.y - u.y) < max + 6 + kpRad(v) + kpRad(u);
+  const B = fly ? [] : g.units.filter(v => v !== u && v !== t && kpIn(v) && !k4pYield(v) && near(v) && !(v.ord === "ch" && v.side === u.side && k4pLinks(v).some(l => l.v === t))).map(v => kpCorners(v)).concat(g.ter.filter(q => k4pTk(q) === "blocking").map(q => q.p));
+  const swp = (x, y, a, d) => kpRectC(x, y, a, hw - 0.02, hd + d, hd - 0.02), clear = S => !k4pOff(S) && !B.some(b => apOverlap(S, b, -0.02));
+  const st = [{x: u.x, y: u.y, a: u.a, l: 0, S: []}];
+  const ext = (a, stp) => { for (let d = stp; d <= max; d += stp) { const S = swp(u.x, u.y, a, d); if (!clear(S)) break; const V = apFwd(a); st.push({x: u.x + V[0] * d, y: u.y + V[1] * d, a, l: d, S: [S]}); } };
+  ext(u.a, 1.5);
+  if (ind || u.R.includes("Nimble")) [30, -30, 60, -60, 90, -90].concat(ind ? [120, -120, 150, -150, 180] : []).forEach(r => ext(u.a + r, 3));
+  let best = null;
+  st.forEach(s => {
+    const D = Math.hypot(F.x - s.x, F.y - s.y);
+    if (best && s.l + D * 0.5 >= best.l) return;
+    const dir = D < 0.2 ? F.a : kpDir(F.x - s.x, F.y - s.y);
+    if (!(ind && !s.l) && Math.abs(kpNorm(dir - s.a)) > 90.5) return;
+    let L = 0;
+    const V = apFwd(dir);
+    while (L < D && !apOverlap(kpCorners(u, s.x + V[0] * L, s.y + V[1] * L, dir), Q)) L += 0.4;
+    L = Math.max(0, Math.min(D, L) - 0.2);
+    const S = swp(s.x, s.y, dir, L);
+    if (!clear(S)) return;
+    if (!best || s.l + L < best.l) best = {l: s.l + L, S: s.S.concat([S])};
+  });
+  return best;
+}
+const k4pRough = t => ["difficult", "obstacle"].includes(k4pTk(t));
+function k4pHind(u, t, face, P0, F, S) {
+  if (k4pSt(u, "scor")) return "scorched";
+  if (face === "front" && k4pHas(t, "Phalanx", "c") && (/^(Large )?Cavalry/.test(u.cls) || k4pFly(u))) return "Phalanx";
+  if (k4pHas(u, "Strider")) return "";
+  const end = [P0, kpCorners(u, F.x, F.y, F.a)], all = k4pFly(u) ? end : S.concat(end), pad = k4pFly(u) ? 0.01 : -0.02;
+  return P4.g.ter.some(q => k4pRough(q) && all.some(p => apOverlap(p, q.p, pad))) ? "terrain" : "";
+}
+const k4pChR = u => { const w = k4pVar(u, "Wild Charge", "c"), b = k4pSp(u) * 2; return {min: b + w.f, max: b + k4pTop(w), w}; };
+function k4pCharge(u, t) {
+  if (u.ord || u.noCh || u.wav || !u.sp || k4pEng(u) || !kpIn(u) || !kpIn(t) || !parseInt(u.me) || k4pBusy(u)) return null;
+  const R = k4pChR(u), d = kpDist(u, t);
+  if (d > R.max + 0.001) return null;
+  const a0 = u.a, ind = k4pInd(u);
+  let r = null;
+  if (ind) u.a = kpDir(t.x - u.x, t.y - u.y);
+  if (k4pSees(u, t)) {
+    const face = k4pFaceOf(t, kpLead(u)), fit = k4pFit(u, t, face);
+    u.a = a0;
+    if (fit) {
+      const F = fit.find(q => q.u === u), p = k4pChPath(u, F, t);
+      if (p) {
+        let hin = k4pHind(u, t, face, kpCorners(u), F, p.S);
+        const bt = hin === "terrain" && u.R.includes("Sir Jesse's Boots of Striding") && !(u.used || {}).boots;
+        if (bt) hin = "";
+        r = {t: t.id, face, x: F.x, y: F.y, a: F.a, d, hin, bt, rnd: d > R.min + 0.001 ? d - R.min : 0, mv: fit.filter(q => q.u !== u).map(q => [q.u.id, q.x, q.y]), l: p.l};
+      }
+    }
+  }
+  u.a = a0;
+  return r;
+}
+const k4pCharges = u => k4pFoes(u).map(t => k4pCharge(u, t)).filter(Boolean);
+
+function k4pReform(u) {
+  const L = k4pLinks(u);
+  if (!L.length || L.some(l => l.f !== L[0].f) || L.length > 2) return null;
+  const own = kpFacing(u, L[0].f), foes = L.map(l => l.v), ok = (x, y, a) => k4pClear(u, x, y, a, foes, 1);
+  if (L.length === 1) {
+    const t = L[0].v, lead = kpLead(u), mid = apPolyD([lead, lead, lead], kpCorners(t)) < 0.06;
+    const tries = [];
+    if (L[0].f === "front" && !mid) { const f = k4pFaceOf(t, lead); if (f !== L[0].vf) tries.push([f, 1]); }
+    tries.push([L[0].vf, 0]);
+    for (const [face, wrap] of tries) {
+      const fc = kpFacing(t, face), top = wrap ? fc.h : fc.h + u.w / 2 - 0.35;
+      for (let s = 0; s <= top + 1e-6; s += 0.25) for (const sg of s ? [1, -1] : [1]) {
+        const x = fc.E[0] + fc.T[0] * s * sg + fc.n[0] * (u.d / 2 + 0.02), y = fc.E[1] + fc.T[1] * s * sg + fc.n[1] * (u.d / 2 + 0.02);
+        if (ok(x, y, fc.a)) return !wrap && Math.hypot(x - u.x, y - u.y) < 0.05 ? null : {x, y, a: fc.a, wrap, to: [[t.id, face]]};
+      }
+    }
+    return null;
+  }
+  const iv = foes.map(v => { const q = kpCorners(v).map(p => (p[0] - own.E[0]) * own.T[0] + (p[1] - own.E[1]) * own.T[1]); return [Math.min(...q), Math.max(...q)]; }).sort((p, q) => p[0] - q[0]);
+  const c = (iv[0][1] + iv[1][0]) / 2;
+  if (u.w / 2 - Math.abs(iv[1][0] - iv[0][1]) / 2 < 0.35) return null;
+  const x = own.E[0] + own.T[0] * c - own.n[0] * u.d / 2, y = own.E[1] + own.T[1] * c - own.n[1] * u.d / 2, a = kpDir(own.n[0], own.n[1]);
+  return Math.hypot(x - u.x, y - u.y) < 0.05 && Math.abs(kpNorm(a - u.a)) < 1 || !ok(x, y, a) ? null : {x, y, a, to: L.map(l => [l.v.id, l.vf])};
+}
+function k4pWdPos(u) {
+  const L = k4pLinks(u);
+  if (!L.length || L.some(l => l.f !== L[0].f) || u.R.includes("Retaliate!")) return null;
+  const f = kpFacing(u, L[0].f), x = f.E[0] - f.n[0] * u.d / 2, y = f.E[1] - f.n[1] * u.d / 2, a = kpDir(f.n[0], f.n[1]), P = kpCorners(u, x, y, a);
+  if (L[0].f !== "front" && (k4pOff(P) || P4.g.ter.some(t => k4pTk(t) === "blocking" && apOverlap(P, t.p, -0.02)) || k4pFoes(u).some(v => !k4pYield(v) && apOverlap(P, kpCorners(v), -0.04)))) return null;
+  return {x, y, a, foes: L.map(l => l.v), free: k4pHas(u, "Feint") || (!k4pInd(u) && L.every(l => k4pInd(l.v)))};
+}
+
+const k4pNeed = n => ({need: Math.min(6, Math.max(2, n)), half: n > 6});
+const k4pExp = S => {
+  const ph = (7 - S.need) / 6, pd = (7 - S.dn) / 6, h = (S.avg * (ph + (S.el ? ph / 6 : 0)) + (S.r1 ? ph * 0.9 : 0)) * (S.bl ? k4pAvg(k4pDv(S.bl)) : 1);
+  return h * (pd + (S.vi ? pd / 6 : 0)) + (S.host ? S.host * 2 / 3 * (7 - Math.max(2, S.de - 3)) / 6 : 0);
+};
+const k4pMul = (u, t, face) => k4pEng(t) ? 3 : k4pInd(u) ? 1 : face === "front" ? 1 : face === "rear" ? 3 : 2;
+function k4pExtra(u, t) {
+  const o = [];
+  if (/^(Infantry|Cavalry|War Engine)/.test(t.cls)) o.push(["Rampage", k4pVar(u, "Rampage", "c", t)]);
+  if (/^(Large|Monster)/.test(t.cls)) o.push(["Slayer", k4pVar(u, "Slayer", "c", t)]);
+  if (t.hero && !k4pHas(t, "Duellist")) o.push(["Duellist", k4pVar(u, "Duellist", "c", t)]);
+  return o.filter(e => k4pTop(e[1]) > 0);
+}
+function k4pStrike(u, t, face, o) {
+  const ch = o.ch, hin = ch && o.hin, fr = face === "front", big = fr && k4pHas(t, "Big Shield", "c"), de = big ? 6 : parseInt(t.de);
+  const h = k4pNeed(parseInt(u.me) + (hin ? 1 : 0) + (fr && k4pHas(t, "Ensnare", "c") ? 1 : 0) - (u.R.includes("Brew of Sharpness") ? 1 : 0));
+  const cs = k4pNum(u, "Crushing Strength", "c", t) + (ch && !hin ? k4pNum(u, "Thunderous Charge", "c", t) : 0) + (k4pSt(u, "bane") ? 1 : 0) + (o.ret ? 1 : 0) - (k4pSt(u, "weak") ? 1 : 0);
+  const x = k4pExtra(u, t), base = o.n != null ? o.n : k4pAvg(k4pDv(u.att)) * (k4pDev(u) ? 0.5 : 1), mul = k4pMul(u, t, face), bl = k4pVar(u, "Blast", "c", t);
+  const avg = (base + (o.noX ? 0 : x.reduce((s, e) => s + k4pAvg(e[1]), 0))) * mul * (h.half ? 0.5 : 1);
+  return {t: t.id, face, mul, need: h.need, half: h.half, dn: u.R.includes("Hammer of Measured Force") ? 4 : k4pNeed(de - cs).need, de, avg, x, el: k4pHas(u, "Elite", "c", t), vi: k4pHas(u, "Vicious", "c", t), r1: u.R.includes("Blade of Slashing"), d1: u.R.includes("Mace of Crushing"), bl: bl.k ? k4pDs(bl) : "", host: k4pSt(u, "host"), hin};
+}
+const k4pDs = v => `${v.k > 1 ? v.k : ""}D${v.d}${v.f ? "+" + v.f : ""}`;
+
+const k4pCan = u => kpIn(u) && !u.shot && !u.wav && u.ord !== "dbl" && u.ord !== "ch" && !k4pBusy(u) && (u.guns.length || u.mag.length);
+function k4pShot(u, i, v, ord) {
+  const q = u.guns[i], o = ord === undefined ? u.ord : ord, still = !o || o === "halt", rules = (q.art ? [] : k4pOwn(u)).concat(q.R), has = n => rules.some(r => k4pOn(r, n, "r", v)), d = kpDist(u, v);
+  if (d > q.r + 0.001 || k4pBusy(v) || (!still && has("Reload")) || (has("Indirect") && d <= 12)) return null;
+  const a0 = u.a;
+  if (k4pInd(u)) u.a = kpDir(v.x - u.x, v.y - u.y);
+  let r = null;
+  if (k4pSees(u, v)) {
+    const cov = !has("Indirect") && k4pCover(u, v), fr = k4pFaceOf(v, kpLead(u)) === "front", big = fr && k4pHas(v, "Big Shield", "r");
+    const h = k4pNeed(parseInt(q.sh) + (cov ? 1 : 0) + (k4pInd(v) ? 1 : 0) + (k4pHas(v, "Stealthy", "r") ? 1 : 0) - (still ? 1 : 0));
+    const nm = n => { let b = 0, p = 0; rules.forEach(x => { if (k4pOn(x, n, "r", v)) { const y = Math.round(k4pAvg(k4pDv(x.v || 1))); if (x.plus) p += y; else b = Math.max(b, y); } }); return b + p; };
+    const A = k4pDv(q.att), bl = rules.find(x => k4pOn(x, "Blast", "r", v)), sh = rules.filter(x => k4pOn(x, "Shattering", "r", v)).map(x => x.v || "1")[0] || "";
+    r = {k: "gun", q: i, v: v.id, n0: q.n, d, cov, need: h.need, half: h.half, dn: k4pNeed((big ? 6 : parseInt(v.de)) - nm("Piercing") + (k4pSt(u, "weak") ? 1 : 0)).need, A, avg: k4pAvg(A) * (k4pDev(u) ? 0.5 : 1) * (h.half ? 0.5 : 1), el: has("Elite"), vi: has("Vicious"), bl: bl ? bl.v : "", sh, fb: has("Frostbite")};
+    r.e = k4pExp(r);
+  }
+  u.a = a0;
+  return r;
+}
+function k4pShots(u, ord) {
+  const out = [];
+  if (u.guns.length) k4pFoes(u).forEach(v => u.guns.forEach((q, i) => { const s = k4pShot(u, i, v, ord); if (s) out.push(s); }));
+  return out;
+}
+const k4pSpDef = n => K4.spells.find(s => s.n === n);
+function k4pSpellOn(u, i, v, ord) {
+  const m = u.mag[i], D = k4pSpDef(m.n), K = D.k.split(" "), fr = K.includes("friend"), self = v === u, o = ord === undefined ? u.ord : ord, still = !o || o === "halt", mm = K.includes("mm");
+  if (D.k === "self only") { if (!self) return null; } else if (self ? !K.includes("self") : fr !== (v.side === u.side)) return null;
+  if (!self && k4pBusy(v) && !K.includes("cc")) return null;
+  const d = self ? 0 : kpDist(u, v), r = D.r + (fr && u.R.includes("Crown of the Wizard King") ? 6 : 0);
+  if (!self && (d > r + 0.001 || (K.includes("indirect") && d <= 12))) return null;
+  if (D.n === "Surge" && (!v.R.includes("Shambling") || !v.sp || v.ord === "with")) return null;
+  if (D.n === "Host Shadowbeast" && !(v.hero && /^(Infantry|Cavalry)/.test(v.cls))) return null;
+  if (/^(Wind Blast|Enthral)$/.test(D.n) && !v.sp) return null;
+  if (D.n === "Bloodboil" && !v.dmg) return null;
+  const a0 = u.a;
+  if (k4pInd(u) && !self) u.a = kpDir(v.x - u.x, v.y - u.y);
+  const see = self || k4pSees(u, v), cov = see && mm && k4pCover(u, v), fc = !self && k4pFaceOf(v, kpLead(u));
+  u.a = a0;
+  if (!see) return null;
+  const ward = k4pHas(v, "Spellward"), base = D.n === "Barkskin" ? parseInt(v.de) : 4;
+  const h = k4pNeed(base + (mm ? (cov ? 1 : 0) + (k4pInd(v) ? 1 : 0) + (k4pHas(v, "Stealthy", "r") ? 1 : 0) - (still ? 1 : 0) : 0)), need = Math.min(6, h.need + (ward ? 1 : 0));
+  const own = m.art ? [] : k4pOwn(u), has = n => own.some(x => k4pOn(x, n, "r", v)), pi = (D.pi || 0) + (D.d && !m.art ? k4pNum(u, "Piercing", "r", v) : 0), de = fc === "front" && k4pHas(v, "Big Shield", "r") ? 6 : parseInt(v.de);
+  let n = D.blood ? v.dmg : m.d + (D.acid ? parseInt(v.de) : 0);
+  if (mm && k4pDev(u)) n = Math.floor(n / 2);
+  if (mm && h.half) n = Math.floor(n / 2);
+  const S = {k: "spell", q: i, v: v.id, n0: D.n, d, cov, n, avg: n, need, half: mm && h.half, dn: k4pNeed(de - pi + (k4pSt(u, "weak") ? 1 : 0)).need, el: has("Elite") && !D.noel, vi: has("Vicious"), bl: D.bl || "", sh: D.sh || "", fb: D.fb, dm: !!D.d, hits: n * (7 - need) / 6 * (D.bl ? 2 : 1)};
+  S.e = D.d ? k4pExp(S) : 0;
+  return S;
+}
+function k4pSpells(u, ord) {
+  const out = [];
+  u.mag.forEach((m, i) => { if (u.amu && u.amu === m.n) return; P4.g.units.filter(kpIn).forEach(v => { const s = k4pSpellOn(u, i, v, ord); if (s) out.push(s); }); });
+  return out;
+}
+
+function k4pRollHits(who, S, n, col, pr) {
+  const H = Array.from({length: n}, () => kpRoll(6));
+  let ok = H.filter(v => v >= S.need).length;
+  if (n) k4pQ(`${who}: hit on ${S.need}+`, H.map(v => pcDie("d6", v, col, v >= S.need)), null, pr);
+  const rr = S.el ? H.filter(v => v === 1).length : S.r1 && ok < n ? 1 : 0;
+  if (rr) { const R = Array.from({length: rr}, () => kpRoll(6)); k4pQ(`${who}: ${S.el ? "Elite re-rolls 1s" : "Blade of Slashing, one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.need)), null, pr); ok += R.filter(v => v >= S.need).length; }
+  let hits = ok;
+  if (S.bl && ok) { const V = k4pDv(S.bl), B = Array.from({length: ok}, () => kpRoll(6)); hits = B.reduce((s, b) => s + V.f + (V.d === 3 ? Math.ceil(b / 2) : b), 0); k4pQ(`${who}: Blast (${S.bl}) for each hit`, B.map(b => pcDie("d6", b, "W")), k4pPl(hits, "hit"), pr); }
+  return {raw: ok, hits};
+}
+function k4pRollDmg(who, S, hits, col, pr) {
+  if (!hits) return 0;
+  const D = Array.from({length: hits}, () => kpRoll(6));
+  let dmg = D.filter(v => v >= S.dn).length;
+  k4pQ(`${who}: ${k4pPl(hits, "hit")}, damage on ${S.dn}+`, D.map(v => pcDie("d6", v, col, v >= S.dn)), null, pr);
+  const vr = S.vi ? D.filter(v => v === 1).length : S.d1 && dmg < hits ? 1 : 0;
+  if (vr) { const R = Array.from({length: vr}, () => kpRoll(6)); k4pQ(`${who}: ${S.vi ? "Vicious re-rolls 1s" : "Mace of Crushing, one re-roll"}`, R.map(v => pcDie("d6", v, col, v >= S.dn)), null, pr); dmg += R.filter(v => v >= S.dn).length; }
+  return dmg;
+}
+function k4pHurt(v, n) {
+  const b = Math.min(n, k4pSt(v, "bark"));
+  if (b) { v.st.bark[1] -= b; k4pLog(`${k4pNm(v)} loses ${k4pPl(b, "Barkskin token")} instead of taking damage.`, v.side); }
+  v.dmg += n - b;
+  return n - b;
+}
+const k4pHeal = (v, n) => { const k = Math.min(n, v.dmg); v.dmg -= k; return k; };
+
+function k4pInspired(v) {
+  if (k4pAll(v).some(r => r.n === "Inspiring" || r.n === "Very Inspiring")) return v;
+  return k4pPals(v).find(w => k4pAll(w).some(r => (r.n === "Inspiring" || r.n === "Very Inspiring") && !r.self && (!r.vs || k4pIsT(v, r.vs)) && kpDist(v, w) <= (r.n === "Inspiring" ? 6 : 9)));
+}
+function k4pNvMod(v, af, by, sh) {
+  if (v.R.includes("Liliana's Tear")) return 0;
+  const dr = k4pFoes(v).some(w => k4pHas(w, "Dread") && kpDist(v, w) <= 6) ? 1 : 0, br = af === "combat" ? Math.max(0, ...by.map(u => k4pNum(u, "Brutal", "c", v))) : af === "ranged" ? sh || 0 : 0;
+  return Math.max(dr, br);
+}
+const K4P_RES = ["Steady", "Wavering", "Routed"];
+function k4pNerve(v, af, by, sh) {
+  const m = k4pNvMod(v, af, by || [], sh), ne = k4pNe(v), col = v.side ? "S" : "A", rg = af === "ranged", dev = k4pDev(v);
+  let doom = false;
+  const one = lab => {
+    const a = kpRoll(6), b = kpRoll(6), t = a + b + v.dmg + m, need = Math.max(3, ne - v.dmg - m);
+    let r = a + b !== 2 && t >= ne ? rg ? 1 : 2 : 0;
+    doom = !r && a + b === 12;
+    if (doom && rg) r = 1;
+    if (r === 1) r = dev ? 2 : k4pHas(v, "Fearless") ? 0 : 1;
+    k4pQ(`${lab}: fails on ${need > 12 ? "nothing" : need + "+"}`, [pcDie("d6", a, col), pcDie("d6", b, col)], `${a} + ${b} = ${a + b}: ${K4P_RES[r]}`, [null, v.id]);
+    k4pLog(`${lab}: 2D6 ${a + b} + ${v.dmg} damage${m ? ` + ${m}` : ""} = ${t} against ${ne}+: ${K4P_RES[r]}.`, v.side);
+    return r;
+  };
+  let r = one(`${af === "withdraw" ? "Withdraw test" : "Nerve test"}, ${k4pNm(v)}`);
+  const ins = r && k4pInspired(v);
+  if (ins) r = one(`Inspiring re-roll, ${k4pNm(v)}`);
+  if (r === 2) k4pRout(v);
+  else if (r === 1) v.wav = true;
+  else {
+    const ir = Math.min(3, k4pNum(v, "Iron Resolve")), n = ir ? k4pHeal(v, ir) : 0;
+    if (n) k4pLog(`${k4pNm(v)} regains ${n} damage (Iron Resolve).`, v.side);
+    if (doom && !rg) { const x = kpRoll(6); k4pQ(`We Are Doomed! D6 more damage on ${k4pNm(v)}`, [pcDie("d6", x, "W")], String(x), [null, v.id]); k4pHurt(v, x); k4pLog(`Double 6: ${k4pNm(v)} takes ${x} more damage.`, v.side); }
+  }
+  return r;
+}
+function k4pRout(v) {
+  const near = k4pLinks(v).map(l => l.v).concat(k4pPals(v).filter(w => kpDist(v, w) < 0.05));
+  v.dead = true; v.wav = false;
+  k4pUnlink(v);
+  k4pLog(`${k4pNm(v)} is Routed.`, v.side);
+  if (!v.R.includes("Crystal Pendant of Retribution")) return;
+  [...new Set(near)].filter(kpIn).forEach(w => {
+    const n = k4pRollV({f: 0, k: 2, d: 6}, `Crystal Pendant: 2D6 hits on ${k4pNm(w)}`, [v.id, w.id]), d = k4pRollDmg("Crystal Pendant", {dn: k4pNeed(parseInt(w.de) - 3).need}, n, k4pCol(v), [v.id, w.id]);
+    k4pLog(`The Crystal Pendant does ${k4pHurt(w, d)} damage to ${k4pNm(w)}.`, v.side);
+  });
+}

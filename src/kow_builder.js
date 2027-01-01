@@ -39,6 +39,24 @@ function k4AddRule(sp, r) {
   const n = /\((\d+)\)$/.exec(sp[i]);
   if (n) sp[i] = `${m[1]} (${+n[1] + +m[2]})`;
 }
+const k4Plus = (v, n) => /^\d+/.test(v) ? `${parseInt(v) + n}+` : v;
+const k4SpellOf = x => K4.spells.find(s => x === s.n || x.startsWith(s.n + " (")) || null;
+function k4AddSpell(sp, [n, base, inc]) {
+  const i = sp.findIndex(x => x.startsWith(n + " ("));
+  if (i < 0) { sp.push(`${n} (${base})`); return; }
+  sp[i] = `${n} (${parseInt(sp[i].slice(n.length + 2)) + inc})`;
+}
+function k4ArtWhy(l, u, a) {
+  const b = k4Base(l.faction, u.u), t = b.type, hero = /^Hero/.test(t), x = t.replace(/^Hero\//, ""), ind = b.rules.includes("Individual");
+  if (b.uniq) return "unique units cannot carry artefacts";
+  if (!hero && /^(Mon|War Eng)/i.test(t)) return "this unit type cannot carry artefacts";
+  if (a.hero && !hero) return "Heroes only";
+  if (a.only === "i" && !/^(Inf|Heavy)/i.test(x)) return "Infantry only";
+  if (a.only === "ic" && !/^(Inf|Heavy|Cav)/i.test(x)) return "Infantry and Cavalry only";
+  if ((a.only === "ni" || a.only === "nif") && ind) return "not for Individuals";
+  if (a.only === "nif" && b.rules.includes("Fly")) return "not for units with Fly";
+  return l.units.some(q => q !== u && q.art === a.n) ? "already in this army" : "";
+}
 function k4Profile(l, u) {
   const b = k4Base(l.faction, u.u);
   if (!b) return null;
@@ -52,6 +70,9 @@ function k4Profile(l, u) {
     (fx.add || []).forEach(x => k4AddRule(sp, x));
     ["me", "sh", "de", "att", "ne"].forEach(k => { if (fx[k]) r[k] = fx[k]; });
     if (fx.sp) r.sp += fx.sp;
+    if (fx.nep) r.ne = k4Plus(r.ne, fx.nep);
+    if (fx.dep) r.de = `${Math.max(2, parseInt(r.de) + fx.dep)}+`;
+    if (fx.spell) k4AddSpell(sp, fx.spell);
     if (fx.type) type = fx.type;
   });
   return {b, r, sp, type, pts, on, art, cat: r.cat};
@@ -91,6 +112,7 @@ function k4Battalions(c) {
 function k4Issues(l) {
   const out = [], c = k4Counts(l), pts = k4Pts(l), lim = k4LimitOf(l);
   if (pts > lim) out.push(`${pts - lim} points over the limit`);
+  l.units.forEach((u, i) => { const a = K4.artefacts.find(x => x.n === u.art), w = a && (l.units.findIndex(q => q.art === u.art) < i ? "only one per army" : k4ArtWhy({faction: l.faction, units: [u]}, u, a)); if (w) out.push(`${k4Base(l.faction, u.u).name} with ${a.n}: ${w}`); });
   if (!l.units.length || k4Battalions(c)) return out;
   const n0 = out.length;
   if (c.core < 2) out.push(`A Battalion needs 2 Core units, this army has ${c.core}`);
@@ -116,11 +138,11 @@ function k4ListCards(fid) {
   if (!ls.length) return `<p class="dz-note">No saved armies yet.</p>`;
   return `<div class="dz-grid">${ls.map(l => `<button class="dz-card dz-fac" style="--c:${k4Color(l.faction)}" data-k4list="${esc(l.id)}"><b>${esc(l.name)}</b><span>${esc(k4Army(l.faction).name)}</span><span>${k4Pts(l)} / ${k4LimitOf(l)} pts</span></button>`).join("")}</div>`;
 }
-const k4Soon = `<p class="k4-soon"><b>Units are coming.</b> The mini rulebook has no army lists. The units go in when the full rules and unit stats are available.</p>`;
+const k4Soon = `<p class="k4-soon"><b>Units are coming.</b> The rules are in, but the army lists are not. The units go in when their stats are available.</p>`;
 function k4Home() {
   return `<h2>${verName("k4")} army builder</h2>
     <img class="kh-banner k4-banner" src="images/kow4/cover-battle.webp" alt="Two armies fighting on a beach" onerror="this.remove()">
-    <p class="dz-note">4th edition, from the starter rules and FAQ v1.2.</p>
+    <p class="dz-note">4th edition, with FAQ v1.2, all special rules, spells and artefacts.</p>
     ${k4Soon}
     <div class="dz-actions"><button class="dz-btn primary" data-k4new="samples">Try it with the sample units</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button> <button class="dz-btn" data-openrules="army building">📖 Army Building</button> <a class="dz-btn" href="pannithor.html#kings-of-war">📚 Lore in the Pannithor wiki</a></div>
     <h3 class="dz-h3">My armies</h3>${k4ListCards(null)}
@@ -144,19 +166,22 @@ function k4FactionPage(fid) {
 function k4Explain(sp) {
   const rows = [], miss = [];
   sp.forEach(x => {
+    const mg = k4SpellOf(x);
+    if (mg) { rows.push(`<p><b>${esc(x)}, spell:</b> ${mg.r ? mg.r + '". ' : ""}${esc(mg.t)}</p>`); return; }
+    if (/: \d+"/.test(x)) return;
     const n = x.replace(/\s*\(.*$/, ""), hit = K4.gloss.find(g => g[0].replace(/\s*\(.*$/, "") === n), art = K4.artefacts.find(a => a.n === x);
     if (hit) rows.push(`<p><b>${esc(hit[0])}:</b> ${esc(hit[1])}</p>`);
     else if (art) rows.push(`<p><b>${esc(art.n)}:</b> ${esc(art.t)}</p>`);
     else miss.push(n);
   });
-  if (miss.length) rows.push(`<p class="k4-miss">Not explained in the mini rulebook: ${esc(miss.join(", "))}.</p>`);
+  if (miss.length) rows.push(`<p class="k4-miss">Not explained in the rules the app has: ${esc(miss.join(", "))}.</p>`);
   return rows.length ? `<details class="kh-rules"><summary>Special rules explained</summary>${rows.join("")}</details>` : "";
 }
 function k4UnitHtml(l, u, idx) {
   const p = k4Profile(l, u), b = p.b;
   const size = b.rows.length > 1 ? `<label class="kh-f"><b>Size</b> <select class="dz-input" data-k4size="${idx}">${b.rows.map(r => `<option value="${r.s}"${r.s === p.r.s ? " selected" : ""}>${k4SizeName(r)} (${k4CatName(r.cat)}), ${r.pts} pts</option>`).join("")}</select></label>` : "";
   const opts = b.opts.map((o, i) => { const c = k4OptPts(o, p.r.s); return `<label class="kh-opt"><input type="checkbox" data-k4opt="${idx}:${i}"${(u.o || []).includes(i) ? " checked" : ""}> <span>${esc(o.t)}</span> <b>${c ? `+${c}` : "free"}</b></label>`; }).join("");
-  const art = `<label class="kh-f"><b>Magical artefact</b> <select class="dz-input" data-k4art="${idx}"><option value="">None</option>${K4.artefacts.map(a => `<option value="${esc(a.n)}"${u.art === a.n ? " selected" : ""}>${esc(a.n)} (+${a.p})</option>`).join("")}</select></label>${p.art ? `<p class="dz-note">${esc(p.art.n)}: ${esc(p.art.t)}</p>` : ""}`;
+  const art = `<label class="kh-f"><b>Magical artefact</b> <select class="dz-input" data-k4art="${idx}"><option value="">None</option>${[["Common", 0], ["Heroic", 1]].map(([t, h]) => { const L = K4.artefacts.filter(a => !!a.hero === !!h && (u.art === a.n || !k4ArtWhy(l, u, a))).sort((x, y) => x.p - y.p || x.n.localeCompare(y.n)); return L.length ? `<optgroup label="${t}">${L.map(a => `<option value="${esc(a.n)}"${u.art === a.n ? " selected" : ""}>${esc(a.n)} (+${a.p})</option>`).join("")}</optgroup>` : ""; }).join("")}</select></label>${p.art ? `<p class="dz-note">${esc(p.art.n)}: ${esc(p.art.t)}</p>` : ""}`;
   return `<article class="dz-unit kh-unit">${k4Img(b)}<header><h4>${esc(b.name)}</h4><span class="dz-pts">${esc(p.type)} · ${k4CatName(p.cat)}</span><span class="dz-pts">[${p.pts}]</span></header>
     ${size}
     <div class="dz-stats kh-stats">${K4_STATS.map(([k, n]) => `<div><b>${n}</b><span>${esc(p.r[k])}</span></div>`).join("")}</div>
@@ -197,7 +222,7 @@ function k4AddHtml(l) {
   };
   const main = b => b.rows.some(r => r.cat === "core") ? "core" : b.rows[0].cat;
   return K4_CATS.map(([g, n, v]) => { const bs = cat.filter(b => main(b) === g); return bs.length ? `<div class="grp dz-grp"><i class="sw" style="background:var(${v})"></i>${n}</div>${bs.map(row).join("")}` : ""; }).join("")
-    + `<p class="hint dz-pickhint">Tap a unit to see every size. + adds the smallest size. More units come with the full rulebook.</p>`;
+    + `<p class="hint dz-pickhint">Tap a unit to see every size. + adds the smallest size. More units come with the army lists.</p>`;
 }
 function k4SummaryHtml(l) {
   const c = k4Counts(l), st = k4Status(l), bt = k4Battalions(c);
@@ -206,7 +231,7 @@ function k4SummaryHtml(l) {
   return `<p class="dz-note">${esc(k4Army(l.faction).name)} · ${k4Pts(l)} / ${k4LimitOf(l)} pts · ${l.units.length} units${bt ? ` · ${bt.n} Battalion${bt.n > 1 ? "s" : ""}` : ""}</p>
     ${st.iss.length ? st.iss.map(x => `<p class="dz-note dz-over">${esc(x)}.</p>`).join("") : `<p class="dz-note">${esc(st.txt)}.</p>`}
     <table class="dz-wp"><thead><tr><th>Battalion</th><th>In army</th><th>Allowed</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>
-    <p class="dz-note" style="margin-top:10px">These are the Battalion rules of the mini rulebook. Mantic's Arrogance book (December 2026) replaces them with other limits, which are not in the app yet.</p>
+    <p class="dz-note" style="margin-top:10px">These are the Battalion rules of the 4th edition rulebook. Mantic's Arrogance book (December 2026) replaces them with other limits, which are not in the app yet.</p>
     <div class="side-sec"><h3>Rules</h3><button class="tbtn" data-openrules="army building">📖 Army Building</button> <button class="tbtn" data-openrules="special rules">📖 Special Rules</button> <button class="tbtn" data-openrules="playing a game">📖 Playing a Game</button></div>`;
 }
 function k4BarHtml(l) {
