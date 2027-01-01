@@ -42,7 +42,7 @@ const FP_MAP = {
   5: {z: [[[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [0, 2], [0, 3]], [[7, 4], [7, 5], [7, 6], [7, 7], [4, 7], [5, 7], [6, 7]]], r: [[[4, 0, "t"], [0, 1, "l"]], [[7, 6, "r"], [3, 7, "b"]]], w: [[4, 2], [2, 3], [5, 4], [3, 5]], s: [[7, 0], [6, 1], [5, 2], [4, 3], [3, 4], [2, 5], [1, 6], [0, 7]], ps: [[0, 4], [7, 3]]}
 };
 const FP_MAXR = {2: 6, 3: 8, 4: 6, 5: 8};
-const FP_BLD = [[1, 1, 2], [2, 1, 1], [1, 2, 1], [2, 2, 1], [5, 4, 2], [4, 5, 1], [5, 5, 1], [4, 6, 2]];
+const FP_BLD = [[1, 1, 2], [2, 1, 1], [1, 2, 1], [2, 2, 1], [5, 4, 2], [4, 5, 1], [5, 5, 1], [4, 6, 2], ["v1.215", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const FP_EDGE = {n: [["v", 6, 1, 2], ["h", 6, 2, 1], ["v", 4, 2, 1], ["h", 4, 3, 1], ["v", 3, 3, 2], ["h", 3, 4, 1], ["v", 7, 4, 1], ["h", 7, 3, 1], ["h", 1, 5, 2], ["v", 2, 6, 1], ["h", 2, 7, 1], ["v", 7, 6, 1], ["h", 0, 3, 1], ["v", 5, 1, 1], ["v", 3, 5, 1]], l: [["v", 6, 1, 1], ["v", 3, 3, 2], ["h", 7, 3, 1], ["h", 1, 5, 1], ["v", 2, 6, 1], ["v", 7, 4, 2]]};
 const FP = {g: null, gen: null, ask: null, rq: [], notes: [], show: true, view: null, drag: null, dragT: 0, menu: null, sel: null, mode: null, to: null, tgt: null, add: 0, tog: [], setup: {}, saved: null, fx: null, stats: null, edit: false};
 try { FP.show = localStorage.getItem(FP_LS + ":dice") !== "0"; } catch (e) {}
@@ -491,7 +491,7 @@ function fpTimeUp(y) {
   const n = (y.opts || []).find(o => /^No\b/.test(o.t));
   fpAnswer(n ? n.v : typeof y.ai === "function" ? y.ai() : y.ai);
 }
-function fpAnswer(v) { if (!FP.ask) return; FP.ask = null; FP.mode = null; FP.to = null; FP.tgt = null; fpRun(v); }
+function fpAnswer(v) { if (!FP.ask) return; v = pcNetOut(FP, v); FP.ask = null; FP.mode = null; FP.to = null; FP.tgt = null; fpRun(v); }
 function fpPump(ms) { FP.budget = Date.now() + ms; const p = FP.pend; FP.pend = null; fpRun(p ? p.v : undefined); FP.budget = 0; return !!FP.gen; }
 function fpGo() { clearTimeout(FP.timer); FP.gen = fpMain(); FP.pend = null; fpRun(); }
 const fpPace = (ms) => ({k: "wait", ms});
@@ -1394,7 +1394,7 @@ function* fpMain() {
     } else if (g.phase === "zone") {
       const v = yield {k: "ask", side: g.first, q: `Pick your deployment zone. Your side is always drawn in ${g.first ? "red" : "blue"}.`, opts: [{t: "The marked zone", v: 0, cls: "primary"}, {t: "The other zone", v: 1}], ai: () => fpRoll(2) - 1};
       if (v) { fpMirror(); g.z.reverse(); g.r.reverse(); g.sta.reverse(); g.obj.forEach(x => { if (x.s != null) x.s = 1 - x.s; }); }
-      if (!FP.fast) fpLog(g.first ? "The AI picked its zone." : "You picked your zone.", g.first);
+      if (!FP.fast || PNP.rep) fpLog(g.first ? "The AI picked its zone." : "You picked your zone.", g.first);
       g.dep = g.first; g.phase = "deploy";
     } else if (g.phase === "deploy") {
       const s = g.dep;
@@ -2042,18 +2042,19 @@ function fpMenuHtml() {
 }
 const FP_PH = {recon: "Recon effects", roll: "Who starts", zone: "Pick a zone", deploy: "Deployment", scout: "Scouts", round: "Command Dice", turn: "", end: "End Phase", over: "Game over"};
 function fpSetupHtml() {
-  const ls = fpLists(), S = FP.setup, sv = FP.saved, P = pcSetG(S);
+  pcNetSet("hf", FP.setup);
+  const ls = fpLists(), S = FP.setup, sv = FP.saved, P = pcSetG(S, "hf");
   if (!ls.some(l => l.id === S.p)) { const c = store(true, HF_CUR); S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
-  if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id === "pre-brute" && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p && l.id.startsWith("pre-") && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p) || ls[0]).id;
+  if (S.o !== "net-foe" && !ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id === "pre-brute" && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p && l.id.startsWith("pre-") && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p) || ls[0]).id;
   const opt = id => { const o = l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(hfFacName(l.faction))} · ${fpSize(l)}</option>`, mine = ls.filter(l => !String(l.id).startsWith("pre-")); return (mine.length ? `<optgroup label="Your Fireteams">${mine.map(o).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${FP_PRE.map(o).join("")}</optgroup>`; };
-  const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), a = fpFlags(pl), b = fpFlags(ol), nk = [...new Set(a.nk.concat(b.nk))], est = [...new Set(a.est.concat(b.est))], scn = FP_SCN[S.scn] || S.scn === "r" ? S.scn : 1;
+  const pl = ls.find(l => l.id === S.p), ol = pcNetPick(ls, S.o), a = fpFlags(pl), b = fpFlags(ol), nk = [...new Set(a.nk.concat(b.nk))], est = [...new Set(a.est.concat(b.est))], scn = FP_SCN[S.scn] || S.scn === "r" ? S.scn : 1;
   const notes = `${nk.length ? `<p class="sk-warnline">Not used in Play AI, because Mantic has not published the text: ${esc(nk.join(", "))}.</p>` : ""}
     ${[pl, ol].some(l => fpOrder0(l) === "") ? `<p class="sk-warnline">No Special Order is published for ${esc([...new Set([pl, ol].filter(l => fpOrder0(l) === "").map(l => l.name))].join(" and "))}, so its Special Order dice do nothing.</p>` : ""}
     ${est.length ? `<p class="sk-warnline">Estimated numbers: ${esc(est.join(", "))}. Mantic keeps most stat cards behind a sign-in, so these are my best guess. You can type in the real ones with the Stat cards button.</p>` : ""}`.trim();
   const pics = l => l.units.map(e => (fpProfile(l.faction, e) || {}).img), inf = l => `${esc(hfFacName(l.faction))} · ${l.units.map(e => esc((fpProfile(l.faction, e) || {b: {name: ""}}).b.name)).filter(Boolean).join(", ")}`;
-  return `<div class="sk-setup">${pcHero(verName("hf"), pcTitle(S), "Drop your Fireteam into the arena. This follows the 2024 rulebook in this app, not version 1.5.")}
+  return `<div class="sk-setup">${pcHero(verName("hf"), pcTitle(S, "hf"), "Drop your Fireteam into the arena. This follows the 2024 rulebook in this app, not version 1.5.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${fpBtn("resume", "Resume", "", "primary")} ${fpBtn("discard", "Discard")}</div>` : ""}
-    ${pcMode(S, fpRender)}
+    ${pcMode(S, fpRender, "", "hf")}
     ${pcVs(pcArmy(0, pcNar(P, "Your Fireteam"), `<select id="fpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI Fireteam"), `<select id="fpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
     <div class="sk-pick">
       <label>Scenario<select id="fpScn">${Object.entries(FP_SCN).map(([k, t]) => `<option value="${k}" ${String(scn) === k ? "selected" : ""}>${esc(t)}</option>`).join("")}${Object.keys(FP_SCN).length > 1 ? `<option value="r" ${scn === "r" ? "selected" : ""}>Roll a d8</option>` : ""}</select></label>
@@ -2099,7 +2100,7 @@ function fpMeasNote(a, b) { const h = FP.g.H[b.c] - FP.g.H[a.c]; return h ? ` ($
 function fpRender() {
   const el = document.getElementById("fp");
   if (!el || !el.classList.contains("open") || FP.nosave) return;
-  pcPnpOn(FP.g, el); PNP.save = fpSave;
+  pcPnpOn(FP.g, el, FP); PNP.save = fpSave;
   const g = FP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${fpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${fpVpUnit()}</span><span class="sk-tsp"></span>${pcMeasBtn(FP)}<button class="tbtn${FP.menu ? " on" : ""}" data-fp="menu" aria-haspopup="menu" aria-expanded="${FP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
@@ -2232,13 +2233,13 @@ function fpOpen() {
   if (matchMedia("(pointer:coarse)").matches) pcFull(true);
   if (!FP.fsL) { FP.fsL = true; const f = () => { const e = document.getElementById("fp"); if (e && e.classList.contains("open") && FP.g) fpRender(); }; document.addEventListener("fullscreenchange", f); window.addEventListener("resize", f); }
   fpRender();
-  if (FP.g && !FP.ask && FP.g.phase !== "over") fpGo();
+  if (FP.g && !FP.ask && !FP.wait && FP.g.phase !== "over") fpGo();
 }
 const fpSimSetup = () => `<p class="sk-muted">The AI plays both Fireteams against each other at the skill picked above, with the scenario and arena picked above. The Fireteams swap sides every game. To keep it quick the AI looks less far ahead here than in a real game. The 2024 rulebook has no points values, so four models against four can be very one-sided: check a match here first.</p>
     <div class="sk-pick"><label>Games<select id="fpSimN" ${FP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(+FP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
     <p>${FP.sim ? fpBtn("simstop", "■ Stop") : fpBtn("simrun", "▶ Run simulation")}</p><div id="fpSimOut">${fpSimHtml()}</div>`;
 function fpSimRun() {
-  const ls = fpLists(), S = FP.setup, pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o);
+  const ls = fpLists(), S = FP.setup, pl = ls.find(l => l.id === S.p), ol = pcNetPick(ls, S.o);
   if (!pl || !ol || FP.sim) return;
   FP.sim = {n: +S.simN || 20, i: 0, r: [0, 0, 0], pts: [0, 0], k: [0, 0], first: [0, 0], rd: 0, lost: [{}, {}], names: [pl.name, ol.name], pl, ol, set: {...S}, dif: SK_DIF[S.dif] ? S.dif : "n", t0: Date.now()};
   Object.assign(FP, {simRes: null, g: null, gen: null, pend: null, ask: null, edit: false});
@@ -2300,6 +2301,7 @@ function fpClose() {
 }
 function fpResume() {
   if (!FP.saved) return;
+  if (pcNetResume(FP)) return;
   Object.assign(FP, {g: FP.saved, saved: null, view: null, ask: null, rq: [], notes: [], sel: null, mode: null, to: null, tgt: null, fx: null, los: null, bg: null});
   FP.g.depth = 0;
   fpFix(FP.g);
@@ -2315,10 +2317,11 @@ window.addEventListener("load", () => {
 });
 const fpScnPick = s => s === "r" ? 2 + (crypto.getRandomValues(new Uint8Array(1))[0] & 3) : +s || 1;
 function fpStart() {
-  const ls = fpLists(), S = FP.setup, pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o);
+  const ls = fpLists(), S = FP.setup, pl = ls.find(l => l.id === S.p), ol = pcNetPick(ls, S.o);
   if (!pl || !ol) return;
   FP.saved = null; FP.edit = false;
   fpNew(pl, ol, {pnp: pcPnpNew(S), dif: S.dif, scn: fpScnPick(S.scn), ter: S.ter, target: S.target, rec: S.rec, items: S.items});
+  if (pcNetStart(FP)) return;
   fpGo();
 }
 function fpExport() {
@@ -2336,7 +2339,7 @@ function fpImport(file) {
       const d = JSON.parse(r.result), g = d && d.kind === "hf-play" ? d.g : null;
       if (!g || g.v !== 1 || !g.units) throw new Error("bad");
       clearTimeout(FP.timer);
-      FP.saved = g; FP.menu = null; fpResume(); toast("Match loaded");
+      pcNetDrop(FP); FP.saved = g; FP.menu = null; fpResume(); toast("Match loaded");
     } catch (e) { toast("That file is not a saved Halo match"); }
   };
   r.readAsText(file);
@@ -2356,14 +2359,14 @@ function fpClick(ev) {
   const A = {
     close: fpClose, start: () => { if (!FP.sim) fpStart(); }, resume: () => { if (!FP.sim) fpResume(); }, edit: () => { FP.edit = !FP.edit; fpRender(); }, simrun: fpSimRun, simstop: fpSimStop,
     edreset: () => { const q = t.dataset.k; delete FP.stats[q[0]][q.slice(2)]; try { localStorage.setItem(FP_STLS, JSON.stringify(FP.stats)); } catch (e) {} fpRender(); },
-    discard: () => { FP.saved = null; try { localStorage.removeItem(FP_LS); } catch (e) {} fpRender(); },
+    discard: () => { pcNetDrop(FP); FP.saved = null; try { localStorage.removeItem(FP_LS); } catch (e) {} fpRender(); },
     menu: () => { FP.menu = FP.menu ? null : "main"; fpRender(); }, menuback: () => { FP.menu = "main"; fpRender(); }, mupd: () => { FP.menu = "updates"; fpRender(); }, mleg: () => { FP.menu = "legend"; fpRender(); }, legx: () => { FP.menu = null; fpRender(); },
     msurr: () => { FP.menu = "surr"; fpRender(); },
     surryes: () => { FP.menu = null; if (g && g.phase !== "over") { clearTimeout(FP.timer); FP.gen = null; FP.ask = null; const me = fpMe(), q = pcQuitT(g); pcClockStop(g); g.over = {w: 1 - me, txt: q ? `${pcPN(g, me)} surrenders.` : "You surrender."}; g.phase = "over"; fpLog(q || "You surrender. The AI wins.", 1 - me); fpSave(); } fpRender(); },
     fs: () => { FP.menu = null; pcFull(!document.fullscreenElement); setTimeout(fpRender, 300); },
     msave: () => { FP.menu = null; fpExport(); fpRender(); }, mload: () => { const f = document.getElementById("fpFile"); if (f) f.click(); },
     mrules: () => { FP.menu = null; fpRender(); openRules(); },
-    newgame: () => { clearTimeout(FP.timer); Object.assign(FP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null}); try { localStorage.removeItem(FP_LS); } catch (e) {} fpRender(); },
+    newgame: () => { pcNetDrop(FP); clearTimeout(FP.timer); Object.assign(FP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null}); try { localStorage.removeItem(FP_LS); } catch (e) {} fpRender(); },
     vreset: () => { FP.view = null; fpApplyView(); },
     sel: () => { if (FP.ask && FP.ask.k === "dep") { FP.sel = t.dataset.u; FP.moveD = true; fpRender(); } else fpSelect(t.dataset.u); }
   };
@@ -2398,3 +2401,4 @@ function fpAct(k, d) {
   if (fpActHook) fpActHook(k, d);
 }
 let fpActHook = null;
+pcNetReg("hf", {X: FP, el: "fp", open: fpOpen, resume: fpResume, render: fpRender, answer: fpAnswer, get: () => pcNetPick(fpLists(), FP.setup.p), dep: s => fpSide(s).map(u => [u.id, u.c]), undep: (s, d) => fpSide(s).forEach(u => { const q = (d || []).find(x => x[0] === u.id); u.c = q ? q[1] : u.c; })});

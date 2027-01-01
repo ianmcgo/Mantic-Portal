@@ -76,7 +76,7 @@ function bpMemo(k, f) { let v = BP.memo.get(k); if (v === undefined) BP.memo.set
 function bpRnd() { const g = BP.g; g.rs = (g.rs + 0x6D2B79F5) >>> 0; let t = g.rs; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
 const bpD6 = () => 1 + Math.floor(bpRnd() * 6);
 function bpShuf(L) { for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(bpRnd() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; }
-function bpLog(t, side) { if (BP.fast) return; const g = BP.g; g.log.push({r: g.rush, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function bpLog(t, side) { if (BP.fast && !PNP.rep) return; const g = BP.g; g.log.push({r: g.rush, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
 function bpNote(t, side, i) { if (!BP.fast) BP.notes.push({t: pcNar(BP.g, t), s: side == null ? 0 : side, i: i || "", at: Date.now()}); }
 function bpSave() { if (BP.nosave || !BP.g) return; try { localStorage.setItem(BP_LS, JSON.stringify(BP.g)); } catch (e) {} }
 function bpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(BP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
