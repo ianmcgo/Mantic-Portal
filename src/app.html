@@ -799,7 +799,7 @@ function store(get, key, val) {
 
 const GAMES = {
   ew: {name: "Epic Warpath", ver: "v1.1", verNote: "1.1 (1st edition rulebook), with the keyword changes of FAQ and Errata v1.2.", ready: true, rules: true, source: "Data from the Epic Warpath Rulebook (1st Edition)."},
-  ff: {name: "Firefight", ver: "v2.0", verNote: "2nd edition. Rules: Mantic's free rulebook (2022), with 2021 beta 0.4 text where marked. Units and points: the newer Mantic Companion lists. Classic missions come from the older 1st edition book.", ready: false, rules: true, ff: true},
+  ff: {name: "Firefight", ver: "v2.0", verNote: "2nd edition, version 2 (2023), checked against a January 2024 summary of the full rulebook. Orders are older: Mantic's free rulebook (2022) or the 2021 beta 0.4, where marked. Units and points: the newer Mantic Companion lists. Classic missions come from the older 1st edition book.", ready: false, rules: true, ff: true},
   dz: {name: "Deadzone", ver: "v2.0", verNote: "2nd edition (2016) with the Nexus Psi book is the edition to go by, also in Play AI, until the 3rd edition rulebook is uploaded. The chapters under Version 3 and the army builder are already 3rd edition, with gaps filled from a player-made summary of the 2021 printing. FAQ and Errata v1.2 was written for the 3rd edition, so only the entries that fit are used for version 2.", ready: false, rules: true, teams: true},
   ar: {name: "Armada", ver: "v1.0", verNote: "1st edition rulebook, with Errata and FAQ v1.1 (June 2023) and the Seas Aflame supplement.", ready: false, rules: true, fleet: true, ar: true, wiki: ["pannithor.html", "Pannithor"], kind: "Fleet Builder"},
   hf: {name: "Halo: Flashpoint", ver: "v1.0", verNote: "1st edition rulebook (2024). Mantic's 1.5 update (September 2026) is not included.", owner: "Mantic Games and Microsoft", ready: false, rules: true, hf: true, wiki: ["halo.html", "Halo Wiki"], kind: "Fireteam Builder"},
@@ -1322,7 +1322,7 @@ const FF_FACTIONS = [{id: "asterians", name: "Asterians"}, {id: "enforcers", nam
 const ffFacColor = fid => FAC_COLORS[fid] || DZ_FAC_COLORS[fid] || "#e0a63a";
 const FF_UNITS = __FFUNITS__;
 const FF_REF = __FFREF__;
-const FF_SRC = {"": "", B: "Beta 0.4 text. The current wording may differ.", M: "From Mantic's public posts.", G: "Guess: Mantic has not published this text for free.", N: ""};
+const FF_SRC = {"": "", V: "From a summary of the version 2 rulebook (2023).", B: "Beta 0.4 text. The current wording may differ.", M: "From Mantic's public posts.", G: "Guess: Mantic has not published this text for free.", N: ""};
 const ffKwBase = k => FF_REF.kw[k] ? k : k.replace(/\s*\(.*$/, "").trim();
 const ffSplit = s => String(s || "").split(/,\s*(?![^()]*\))/).map(x => x.trim()).filter(x => x && x !== "-");
 const ffCmdList = s => String(s || "").split(/(?<=\)),\s*/).map(x => x.trim().replace(/:$/, "")).filter(Boolean);
@@ -4843,7 +4843,7 @@ function finishRoll(kind, arg, spec) {
 const RULESETS = {
   ew: {rules: __RULES__, ext: true, ref: true, intro: "From the Mantic Companion online rules, with FAQ &amp; Errata v1.2 keyword changes."},
   dz: {rules: __DZRULES__, ext: false, ref: false, intro: "Deadzone rules, summarised with page references. Version 2 and Nexus Psi come first. The Version 3 chapters belong to the army builder. Set-up, items, scoring and the missing keywords come from a summary of the 2021 printing with FAQ and Errata v1.2, and are marked."},
-  ff: {rules: __FFRULES__, ext: false, ref: false, intro: "Firefight second edition rules in new words, with page references to Mantic's free rulebook. Parts that come from the beta or are guesses are marked."},
+  ff: {rules: __FFRULES__, ext: false, ref: false, intro: "Firefight version 2 rules in new words. Page numbers are for Mantic's free rulebook, and \"v2 summary\" marks what version 2 added or changed. Orders that come from the beta are marked."},
   hf: {rules: __HFRULES__, ext: false, ref: false, intro: "Halo: Flashpoint 2024 rulebook (first edition), rewritten in short form with page references. Every number and table is kept. Mantic's 1.5 update (September 2026) is not included. The last three chapters cover tournament play and map making, from Mantic's Organised Play Season 1 kit and Map Generator guide."},
   k4: {rules: __K4RULES__, ext: false, ref: false, intro: "Kings of War 4th edition starter rules, rewritten in short form with page references and the pictures of the mini rulebook. FAQ and Errata v1.2 (December 2026) is worked in, and the Siege Rules (Beta) have their own chapter."},
   kc: {rules: __KCRULES__, ext: false, ref: false, intro: "The full rules are coming. For now this holds what the unit cards explain, in short form."},

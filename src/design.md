@@ -1534,6 +1534,17 @@ Roster pictures, `src/ff_images.json`. Order of choice: the uploaded books, Mant
 - Tests that found the most: AI against AI with overlap and off-table checks, and a click bot on the real page. Run the click bot over http: Chromium can lose localStorage of a `file://` page on a quick reload, which looks like a save bug.
 - `skPaintTer(ter, seed, W0, H0)` takes an optional table size for this mode.
 
+## Firefight version 2 check (v1.206)
+
+- Source: Firefight_v2.pdf, a fan summary (January 2024) of the 2023 version 2 rulebook. Text is rewritten in own words. Source letter `V` in keywords.txt and the tag "v2 summary" in rules.txt mark what it changed. It replaces older notes above where they differ (half dice, smoke terrain, Regeneration on 5+, Defensible armor).
+- Not in the source: Faction and Command Orders, the eight new missions, texts for Mindthirst, Mines and Rapid Redeployment. Target Lock and Increased Logistics are guesses.
+- Builder rules already matched. The summary may limit Troop copies too ("each unit entry"); Mantic's post exempts them, so that was kept.
+- Assault Reactions are in `u.rc`, never in `u.K`: read them with `fqReac`. Up to v1.205 it read `u.K`, so no unit ever reacted.
+- Readings used: an Overwatch marker stays until a lost or drawn Assault; while Pinned, Counter Charge is -2 in place of the -1 and Controlled Fire gets a further -1; Regeneration comes before the Nerve tests in the End Phase; the vehicle column "on foot and others" is used for Tracked vehicles; Indirect with Slow Reload in a Shoot action hits on 8 (Vehicles 7+); Medic (Self) heals only itself; smoke uses the Shoot action, or is free after shooting with Targeting Systems; a newly Pinned unit Hits the Dirt by itself unless it has Elusive 2+.
+- Play AI keeps simple: placeholder buildings have one floor and hold 5 per 3 inch cube, no hills or fortified terrain, no HVA.
+- State added: unit `ow`, `sm`, `nod`; game `rd`, `t0`, `ouse`. Old saves load: `fqResume` drops smoke terrain and missing fields read as 0.
+- Tested with about 130 AI games at 750 to 2,000 points (overlap, off table, room to deploy), forced smoke games, an old save and a click bot at 1400x850 and 844x390. Mazon Labs and Nameless are still the weakest.
+
 ## Star Saga Play AI (v1.197)
 Files, joined in this order by build.py: ss_play.js (missions, cards, loot, board parser), ss_play_rules.js (geometry, sight, movement field, odds), ss_play_ai.js (both AI sides), ss_play_run.js (engine and driver), ss_play_ui.js (screen), ss_play.css (class ssp). Prefix ssp, state SSP, save key ewp_ss_play_v1 (:open, :dice). Root element is `sk kp ssp`, colours in play_theme.css under `.sk.ssp`.
 - Engine: generators as in Vanguard. sspMain yields {k: turn | ask | wait | dice}; sspRun drives it, sspAnswer replies for the person, sspAIPick picks for an AI side. All game state is in SSP.g (JSON safe), so any yield can be saved and resumed; g.phase is start, merc, int, nexus or over, and g.nx holds the step inside the Nexus Phase.
