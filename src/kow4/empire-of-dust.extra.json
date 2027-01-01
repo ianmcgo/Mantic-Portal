@@ -1,0 +1,53 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 1 January 2027. The saved page did not show the army's own Command Orders. Tenacity! and Casket of the Damned are here as players described them in earlier 2026 versions, so check them against your book. Sandstorm and any others are left out.",
+ "missing": ["Conduit of Authority", "Crashing Path", "Deadly Reach", "From the Sands!", "Redeploy", "Unholy Power"],
+ "rules": [
+  ["Commandments", "In the Movement Phase it may try to give a Command Order with 2 dice, like a Champion. No Command Order can ever be given to it."]
+ ],
+ "orders": {
+  "Tenacity!": {"tn": "3+", "k": "tenacity", "t": "The unit may re-roll one failed die to hit in Combat this Turn, but not of an attack with Blast."},
+  "Casket of the Damned": {"tn": "4+", "k": "casket", "t": "Surge spells cast on this unit this Turn roll 6 more dice."}
+ },
+ "units": {
+  "ahmunite-pharaoh": {"gen": {"t": "Regiments of Mummies are Core.", "cat": [{"u": "mummies", "s": "R", "to": "core"}]}},
+  "sandbourne-wyrmrider-king": {"stand": "Picture: one of the Sandborne Wyrmriders, as Mantic has no photo of the King",
+   "opts": {"0": {"n": "Redeploy (2)", "t": "Redeploy (2)", "fx": {"add": ["Redeploy (2)"]}}}},
+  "ahmunite-pharaoh-on-chariot": {"stand": "Picture: a Revenant Chariot, as Mantic has no photo of this model",
+   "gen": {"t": "Regiments of Revenant Chariots are Core. One of them may be The Royal Guard, with the option on the unit.", "cat": [{"u": "revenant-chariots", "s": "R", "to": "core"}]}},
+  "revenant-king-on-undead-winged-great-wyrm": {"stand": "Picture: the Great Wyrm without its wings, which Mantic sells as a separate pack",
+   "gen": {"t": "One Regiment of Sandbourne Wyrm Riders may gain Sp 9 and Fly, with the option on the unit."},
+   "opts": {"0": {"n": "Plague Breath", "t": "Plague Breath: 12\", Sh 4+", "fx": {"add": ["Plague Breath: 12\", Sh: 4+"]}}}},
+  "revenant-king-on-undead-great-wyrm": {
+   "opts": {"0": {"n": "Plague Breath", "t": "Plague Breath: 12\", Sh 4+", "fx": {"add": ["Plague Breath: 12\", Sh: 4+"]}}}},
+  "apaphys-champion-of-death": {"stand": "Picture: Mantic's Vampire Lord on Undead Dragon, no photo of Apaphys was found",
+   "rules": ["Cloak of Death", "Crushing Strength (3)", "Fearless", "Fly", "Lifeleech (1)", "Very Inspiring", "Wither and Perish (4)"],
+   "gen": {"t": "Scion of N'Jem D'ru: may make one Undead Wyrm Specialist, with the option below."},
+   "opts": {"0": {"n": "Scion of N'Jem D'ru", "t": "As the General: one Undead Wyrm is Specialist instead of Support", "p": 0, "need": "apaphys-champion-of-death", "cat": [{"u": "undead-wyrm", "to": "spec", "n": 1}], "fx": {}}}},
+  "army-standard-bearer": {"opts": {"0": {"n": "Horse", "t": "Undead horse: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}}},
+  "cursed-high-priest": {"opts": {"0": {"n": "Horse", "t": "Undead horse: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}}},
+  "revenant-champion": {"opts": {"0": {"n": "Horse", "t": "Undead horse: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}}},
+  "ahmunite-prince": {"stand": "Picture: the Ahmunite Pharaoh, as Mantic has no photo of a Prince"},
+  "ahmunite-prince-on-chariot": {"stand": "Picture: a Revenant Chariot, as Mantic has no photo of this model"},
+  "naphet-et-ahem": {"note": "May bring Naphet's Company."},
+  "skeleton-archers": {"opts": {"0": {"n": "Deadeye Crossbows", "t": "Deadeye Crossbows instead of Bows: 24\", Elite (Ranged), Piercing (1)", "fx": {"drop": ["Bows: 24\""], "add": ["Deadeye Crossbows: 24\", Elite (Ranged), Piercing (1)"]}}}},
+  "skeleton-warriors": {"opts": {"0": {"n": "Spears", "t": "Spears: Phalanx and +2 (Troop), +3 (Regiment) or +5 (Horde) Attacks", "fx": {"add": ["Phalanx"], "rz": {"T": {"att": "12"}, "R": {"att": "15"}, "H": {"att": "30"}}}}}},
+  "revenants": {"opts": {"0": {"n": "Shields", "t": "De 5+ instead of Crushing Strength (1), for free", "fx": {"add": []}}}},
+  "scavengers": {"stand": "Picture: the Scavengers of Kings of War: Armada"},
+  "skeleton-archer-cavalry": {"stand": "Picture: small, from the Mantic Companion"},
+  "sandbourne-wyrm-riders": {"opts": {
+   "0": {"n": "Desert Outriders", "ex": "wr", "t": "Desert Outriders: Scout", "fx": {"add": ["Scout"]}},
+   "1": {"n": "Winged Wyrms", "ex": "wr", "t": "Sp 9 and Fly, one Regiment, with a Revenant King on Undead Winged Great Wyrm as the General", "p": 50, "sz": ["R"], "need": "revenant-king-on-undead-winged-great-wyrm", "fx": {"spd": 9}}}},
+  "revenant-chariots": {"opts": {
+   "0": {"n": "Shortbows", "t": "Shortbows: 18\", Att 6, Sh 5+", "fx": {"add": ["Shortbows: 18\", Att: 6, Sh: 5+"]}},
+   "1": {"n": "The Royal Guard", "t": "The Royal Guard: Me 3+, one unit, with an Ahmunite Pharaoh on Chariot as the General", "need": "ahmunite-pharaoh-on-chariot", "fx": {"me": "3+"}}}},
+  "giant-scarab": {"stand": "Picture: small, from the Mantic Companion"},
+  "undead-wyrm": {"stand": "Picture: the Bone Dragon of Kings of War: Armada, as Mantic has no photo of a wyrm without a rider"},
+  "bone-giant": {"stand": "Picture: the Idol of Shobik with its skull head, as Mantic has no model of a Bone Giant",
+   "opts": {"0": {"n": "Giant Club", "ex": "bg", "t": "Giant Club: Rampage (D6 - Combat)", "fx": {"add": ["Rampage (D6 - Combat)"]}},
+    "1": {"n": "Giant Cleaver", "ex": "bg", "t": "Giant Cleaver: Slayer (D6 - Combat)", "fx": {"add": ["Slayer (D6 - Combat)"]}}}},
+  "soul-snare": {"stand": "Picture: the Well of Souls, the model Mantic sells for the Soul Snare"},
+  "eternal-sentinels": {"type": "Infantry"},
+  "piercing-winds": {"type": "Infantry"},
+  "the-thundering-storm": {"type": "Cavalry"}
+ }
+}

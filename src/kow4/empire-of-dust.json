@@ -1,0 +1,464 @@
+{
+ "id": "empire-of-dust",
+ "name": "Empire of Dust",
+ "units": [
+  {
+   "id": "ahmunite-pharaoh",
+   "name": "Ahmunite Pharaoh",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Individual", "Inspiring", "Lifeleech (1)", "Regeneration (5+)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "5", "ne": "16+", "ht": 2, "pts": 195 }
+   ],
+   "warlord": 1,
+   "gent": "Mummies Regiments in this army are Core choices.",
+   "opts": [ { "t": "Surge (5)", "n": "Surge (5)", "p": 20, "g": "sp", "fx": { "add": [ "Surge (5)" ] } }
+   ]
+  },
+  {
+   "id": "sandbourne-wyrmrider-king",
+   "name": "Sandbourne Wyrmrider King",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (2)", "Inspiring", "Lifeleech (2)", "Pathfinder"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "16+", "ht": 4, "pts": 175 }
+   ],
+   "opts": [ { "t": "May take Redeploy (2) for +20pts", "n": "", "p": 20, "fx": {} }
+   ]
+  },
+  {
+   "id": "ahmunite-pharaoh-on-chariot",
+   "name": "Ahmunite Pharaoh on Chariot",
+   "type": "Hero/Cht",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Inspiring", "Lifeleech (1)", "Regeneration (5+)", "Thunderous Charge (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "7", "ne": "16+", "ht": 4, "pts": 230 }
+   ],
+   "warlord": 1,
+   "gent": "Revenant Chariots Regiments in this army are Core choices. The Royal Guard: one unit of Revenant Chariots in this army may be given Me 3+ for +25pts.",
+   "opts": [ { "t": "Surge (5)", "n": "Surge (5)", "p": 20, "g": "sp", "fx": { "add": [ "Surge (5)" ] } }
+   ]
+  },
+  {
+   "id": "revenant-king-on-undead-winged-great-wyrm",
+   "name": "Revenant King on Undead Winged Great Wyrm",
+   "type": "Hero/Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (3)", "Fearless", "Fly", "Inspiring", "Lifeleech (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 9, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 245 }
+   ],
+   "warlord": 1,
+   "gent": "One Regiment of Sandbourne Wyrm Riders in this army may gain Sp9 and Fly for +50pts. This upgraded unit cannot also be given the Desert Outriders Scout option.",
+   "opts": [ { "t": "May take Plague Breath: 12\", Sh: 4+ for +20pts", "n": "", "p": 20, "fx": {} }, { "t": "Surge (5)", "n": "Surge (5)", "p": 20, "g": "sp", "fx": { "add": [ "Surge (5)" ] } }
+   ]
+  },
+  {
+   "id": "revenant-king-on-undead-great-wyrm",
+   "name": "Revenant King on Undead Great Wyrm",
+   "type": "Hero/Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (3)", "Fearless", "Inspiring", "Lifeleech (1)", "Strider", "Crashing Path"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "15", "ne": "18+", "ht": 5, "pts": 255 }
+   ],
+   "opts": [ { "t": "May take Plague Breath: 12\", Sh: 4+ for +20pts", "n": "", "p": 20, "fx": {} }, { "t": "Surge (5)", "n": "Surge (5)", "p": 20, "g": "sp", "fx": { "add": [ "Surge (5)" ] } }
+   ]
+  },
+  {
+   "id": "apaphys-champion-of-death",
+   "name": "Apaphys, Champion of Death",
+   "type": "Hero/Titan",
+   "rules": [ "Cloak of Death", "Crushing Strength (3)", "Fearless", "Fly", "Lifeleech (1)", "Very Inspiring", "Wither and Perish", "Wither and Perish (4)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "19+", "ht": 5, "pts": 320 }
+   ],
+   "warlord": 1,
+   "gent": "Scion of N'Jem D'ru - May choose to make one Undead Wyrm in this army a Specialist choice.",
+   "opts": []
+  },
+  {
+   "id": "army-standard-bearer",
+   "name": "Army Standard Bearer",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Fearless", "Lifeleech (1)", "Very Inspiring", "Yielding"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "11+", "ht": 2, "pts": 80 }
+   ],
+   "opts": [ { "t": "Mount on an undead horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }
+   ]
+  },
+  {
+   "id": "cursed-high-priest",
+   "name": "Cursed High Priest",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Inspiring", "Yielding", "Conduit of Authority"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "13+", "ht": 2, "pts": 95 }
+   ],
+   "opts": [ { "t": "Mount on an undead horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }, { "t": "Drain Life (6)", "n": "Drain Life (6)", "p": 30, "g": "sp", "fx": { "add": [ "Drain Life (6)" ] } }, { "t": "Fireball (6)", "n": "Fireball (6)", "p": 35, "g": "sp", "fx": { "add": [ "Fireball (6)" ] } }, { "t": "Heal (5)", "n": "Heal (5)", "p": 25, "g": "sp", "fx": { "add": [ "Heal (5)" ] } }, { "t": "Hex (3)", "n": "Hex (3)", "p": 30, "g": "sp", "fx": { "add": [ "Hex (3)" ] } }, { "t": "Surge (8)", "n": "Surge (8)", "p": 30, "g": "sp", "fx": { "add": [ "Surge (8)" ] } }, { "t": "Weakness (3)", "n": "Weakness (3)", "p": 20, "g": "sp", "fx": { "add": [ "Weakness (3)" ] } }, { "t": "Wind Blast (6)", "n": "Wind Blast (6)", "p": 20, "g": "sp", "fx": { "add": [ "Wind Blast (6)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "revenant-champion",
+   "name": "Revenant Champion",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Individual", "Inspiring", "Lifeleech (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "4", "ne": "14+", "ht": 2, "pts": 130 }
+   ],
+   "opts": [ { "t": "Mount on an undead horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }, { "t": "Surge (5)", "n": "Surge (5)", "p": 20, "g": "sp", "fx": { "add": [ "Surge (5)" ] } }
+   ]
+  },
+  {
+   "id": "ahmunite-prince",
+   "name": "Ahmunite Prince",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Individual", "Inspiring", "Lifeleech (1)", "Rallying (Household Trait only)", "Regeneration (5+)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "4", "ne": "15+", "ht": 2, "pts": 170 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "naphet-et-ahem",
+   "name": "Naphet-et-Ahem",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Aura (Lifeleech (+1))", "Crushing Strength (2)", "Inspiring", "Lifeleech (1)", "Pathfinder", "Strider"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "14+", "ht": 4, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ahmunite-prince-on-chariot",
+   "name": "Ahmunite Prince on Chariot",
+   "type": "Hero/Cht",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Inspiring", "Lifeleech (1)", "Regeneration (5+)", "Thunderous Charge (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "6", "ne": "15+", "ht": 4, "pts": 190 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "skeleton-archers",
+   "name": "Skeleton Archers",
+   "type": "Infantry",
+   "rules": [ "Fearless", "Lifeleech (1)", "Shambling", "Bows: 24\""
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "6+", "sh": "6+", "de": "3+", "us": 1, "att": "8", "ne": "11+", "ht": 2, "pts": 65 }, { "s": "R", "cat": "core", "sp": 5, "me": "6+", "sh": "6+", "de": "3+", "us": 2, "att": "10", "ne": "15+", "ht": 2, "pts": 90 }, { "s": "H", "cat": "core", "sp": 5, "me": "6+", "sh": "6+", "de": "3+", "us": 4, "att": "20", "ne": "22+", "ht": 2, "pts": 155 }
+   ],
+   "opts": [ { "t": "May upgrade to Deadeye Crossbows: 24\", Elite (Ranged), Piercing (1) for +5/+10/+20pts", "n": "", "p": { "T": 5, "R": 10, "H": 20 }, "fx": { "add": [ "Elite (Ranged)", "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "skeleton-warriors",
+   "name": "Skeleton Warriors",
+   "type": "Infantry",
+   "rules": [ "Fearless", "Lifeleech (1)", "Shambling"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 65 }, { "s": "R", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 90 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "22+", "ht": 2, "pts": 145 }
+   ],
+   "opts": [ { "t": "May have Spears gaining +2/+3/+5 attacks and Phalanx", "n": "", "p": { "T": 10, "R": 15, "H": 20 }, "fx": {} }
+   ]
+  },
+  {
+   "id": "revenants",
+   "name": "Revenants",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Lifeleech (1)", "Shambling"
+   ],
+   "traits": [ "Household"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "13+", "ht": 2, "pts": 95 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "17+", "ht": 2, "pts": 125 }, { "s": "H", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "25+", "ht": 2, "pts": 205 }
+   ],
+   "opts": [ { "t": "May lose Crushing Strength (1) and gain De 5+ for free", "n": "", "p": 0, "fx": { "de": "5+", "drop": [ "Crushing Strength (1)" ], "add": [ "Crushing Strength (1)" ] } }
+   ]
+  },
+  {
+   "id": "desert-swarm",
+   "name": "Desert Swarm",
+   "type": "Large Infantry",
+   "rules": [ "Fearless", "Height (1)", "Lifeleech (1)", "Scout", "Shambling"
+   ],
+   "traits": [ "Swarm"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "5+", "sh": "-", "de": "2+", "us": 1, "att": "9", "ne": "12+", "ht": 1, "pts": 55 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "scavengers",
+   "name": "Scavengers",
+   "type": "Large Infantry",
+   "rules": [ "Fly", "Lifeleech (2)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 10, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "9", "ne": "12+", "ht": 3, "pts": 100 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "revenant-cavalry",
+   "name": "Revenant Cavalry",
+   "type": "Cavalry",
+   "rules": [ "Fearless", "Lifeleech (1)", "Shambling", "Thunderous Charge (2)"
+   ],
+   "traits": [ "Household"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 8, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 125 }, { "s": "R", "cat": "core", "sp": 8, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "mummies",
+   "name": "Mummies",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Lifeleech (1)", "Regeneration (5+)", "Shambling"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "14+", "ht": 2, "pts": 145 }, { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "18+", "ht": 2, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "enslaved-guardian-archers",
+   "name": "Enslaved Guardian Archers",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Lifeleech (1)", "Shambling", "Heavy Crossbows: 30\", Piercing (2), Reload"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "6+", "de": "4+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 125 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "6+", "de": "4+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 200 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "enslaved-guardians",
+   "name": "Enslaved Guardians",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Lifeleech (1)", "Shambling"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 135 }, { "s": "R", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 200 }
+   ],
+   "opts": [ { "t": "Wind Blast (5)", "n": "Wind Blast (5)", "p": 20, "g": "sp", "fx": { "add": [ "Wind Blast (5)" ] } }
+   ]
+  },
+  {
+   "id": "skeleton-archer-cavalry",
+   "name": "Skeleton Archer Cavalry",
+   "type": "Cavalry",
+   "rules": [ "Feint", "Fearless", "Lifeleech (1)", "Shambling", "Shortbows: 18\""
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 9, "me": "5+", "sh": "5+", "de": "3+", "us": 1, "att": "7", "ne": "12+", "ht": 3, "pts": 95 }, { "s": "R", "cat": "spec", "sp": 9, "me": "5+", "sh": "5+", "de": "3+", "us": 2, "att": "14", "ne": "15+", "ht": 3, "pts": 145 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "sandbourne-wyrm-riders",
+   "name": "Sandbourne Wyrm Riders",
+   "type": "Large Cavalry",
+   "rules": [ "Crushing Strength (1)", "Lifeleech (2)", "Pathfinder", "Strider"
+   ],
+   "traits": [ "Household"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "15+", "ht": 4, "pts": 160 }, { "s": "R", "cat": "spec", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "20", "ne": "18+", "ht": 4, "pts": 235 }
+   ],
+   "opts": [ { "t": "Desert Outriders: May take Scout for +10/+15pts", "n": "", "p": { "T": 10, "R": 15 }, "fx": {} }, { "t": "One Regiment of Sandbourne Wyrm Riders in this army may gain Sp9 and Fly for +50pts. This upgraded unit cannot also be given the Desert Outriders Scout option", "n": "", "p": { "T": 0, "R": 50 }, "one": 1, "fx": { "add": [ "Fly" ] } }
+   ]
+  },
+  {
+   "id": "revenant-chariots",
+   "name": "Revenant Chariots",
+   "type": "Chariot",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Fearless", "Lifeleech (1)", "Rampage (7 - Combat)", "Shambling", "Thunderous Charge (2)"
+   ],
+   "traits": [ "Household"
+   ],
+   "rows": [ { "s": "R", "cat": "spec", "sp": 8, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "15", "ne": "17+", "ht": 4, "pts": 185 }
+   ],
+   "opts": [ { "t": "Shortbows: 18\", Att: 6, Sh: 5+", "n": "", "p": 15, "fx": {} }, { "t": "The Royal Guard: one unit of Revenant Chariots in this army may be given Me 3+ for +25pts", "n": "", "p": 25, "one": 1, "fx": {} }
+   ]
+  },
+  {
+   "id": "giant-scarab",
+   "name": "Giant Scarab",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (2)", "Height (4)", "Scout", "Strider", "Vicious"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "14+", "ht": 4, "pts": 135 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "idol-of-shobik",
+   "name": "Idol of Shobik",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (3)", "Fearless", "Lifeleech (1)", "Shambling", "Strider", "Very Inspiring", "Heal (5)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 260 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "monolith",
+   "name": "Monolith",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (4)", "Fearless", "Inspiring", "Unholy Power", "Commandments", "Surge (8)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "6+", "sh": "-", "de": "5+", "us": 2, "att": "1", "ne": "17+", "ht": 5, "pts": 170 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "undead-wyrm",
+   "name": "Undead Wyrm",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (3)", "Fearless", "Fly", "Lifeleech (1)", "Shambling"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 9, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "bone-giant",
+   "name": "Bone Giant",
+   "type": "Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (4)", "Fearless", "Height (6)", "Lifeleech (1)", "Shambling", "Strider"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "D6+8", "ne": "19+", "ht": 6, "pts": 235 }
+   ],
+   "opts": [ { "t": "Giant Club: Gain Rampage (D6 - Combat)", "n": "", "p": 0, "fx": {} }, { "t": "Giant Cleaver: Gain Slayer (D6 - Combat)", "n": "", "p": 0, "fx": {} }
+   ]
+  },
+  {
+   "id": "balefire-catapult",
+   "name": "Balefire Catapult",
+   "type": "War Engine",
+   "rules": [ "Fearless", "Shambling", "Balefire: 48\", Blast (D3+1), Indirect, Piercing (2), Reload, Vicious (Ranged)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "6+", "de": "4+", "us": 1, "att": "2", "ne": "11+", "ht": 2, "pts": 85 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "soul-snare",
+   "name": "Soul Snare",
+   "type": "War Engine",
+   "rules": [ "Fearless", "Height (5)", "Stealthy", "Deadly Reach", "Drain Life (9)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "-", "de": "4+", "us": 1, "att": "-", "ne": "15+", "ht": 5, "pts": 135 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [
+  {
+   "id": "naphets-company",
+   "name": "Naphet's Company",
+   "p": 270,
+   "cat": "core",
+   "who": "naphet-et-ahem",
+   "units": [ { "id": "eternal-sentinels", "name": "Eternal Sentinels", "type": "?", "rules": [ "Lifeleech (1)", "Fearless", "From the Sands!", "Shambling" ], "traits": [ "Naphet's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 70 } ], "opts": [], "form": "naphets-company" }, { "id": "piercing-winds", "name": "Piercing Winds", "type": "?", "rules": [ "Lifeleech (1)", "Fearless", "From the Sands!", "Shambling", "Bows: 24\"" ], "traits": [ "Naphet's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 5, "me": "6+", "sh": "6+", "de": "3+", "us": 1, "att": "8", "ne": "11+", "ht": 2, "pts": 70 } ], "opts": [], "form": "naphets-company" }, { "id": "the-thundering-storm", "name": "The Thundering Storm", "type": "?", "rules": [ "Lifeleech (1)", "Thunderous Charge (2)", "Fearless", "From the Sands!", "Shambling" ], "traits": [ "Household", "Naphet's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 8, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 130 } ], "opts": [], "form": "naphets-company" }
+   ]
+  }
+ ],
+ "lib": [
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}

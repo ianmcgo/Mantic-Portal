@@ -1,0 +1,258 @@
+{
+ "faction": "empire-of-dust",
+ "section": [
+  "In the 4th edition the Empire of Dust is an army that does not tire, panic or run. Nearly all of its soldiers are Fearless and heal themselves as they fight. What they lack is speed. Most of them shamble and can never march at the double, so their heroes and priests push them forward with the Surge spell. A battle line that seemed safely out of reach can suddenly be in contact.\n\nSkeletons and Revenants form the Core, with Mummies, Enslaved Guardians, chariots and Sandborne Wyrmriders as Specialists. Behind them stand the great constructs of the empire: the Monolith, the Idol of Shobik, the Bone Giant and the Soul Snare.\n\nThe General changes what marches in the ranks. An Ahmunite Pharaoh makes Mummies Core, and one on a chariot does the same for Revenant Chariots. A Revenant King on a winged wyrm can give one regiment of Wyrmriders wings. Apaphys, Champion of Death, makes room for an Undead Wyrm.\n\nThe Arrogance book of December 2026 added Naphet-et-Ahem and his company, who can join a larger army as a Formation.",
+  [
+   "Mantic Games website, \"Kings of War: Arrogance – Pre-Orders Now Live!\"",
+   "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+  ]
+ ],
+ "units": {
+  "ahmunite-pharaoh": "pharaoh",
+  "ahmunite-pharaoh-on-chariot": "pharaoh",
+  "revenant-king-on-undead-winged-great-wyrm": "undead-wyrms-and-worms",
+  "revenant-king-on-undead-great-wyrm": "undead-wyrms-and-worms",
+  "undead-wyrm": "undead-wyrms-and-worms",
+  "apaphys-champion-of-death": "apaphys-champion-of-death",
+  "cursed-high-priest": "cursed-high-priest",
+  "skeleton-archers": "ahmunite-skeletons",
+  "skeleton-warriors": "ahmunite-skeletons",
+  "skeleton-archer-cavalry": "ahmunite-skeletons",
+  "revenants": "royal-guard",
+  "revenant-cavalry": "royal-guard",
+  "revenant-chariots": "royal-guard",
+  "desert-swarm": "scavengers-and-swarms",
+  "scavengers": "scavengers-and-swarms",
+  "mummies": "mummies",
+  "enslaved-guardian-archers": "enslaved-guardians",
+  "enslaved-guardians": "enslaved-guardians",
+  "idol-of-shobik": "idol-of-shobik",
+  "bone-giant": "bone-giant",
+  "balefire-catapult": "balefire-catapult",
+  "soul-snare": "soul-snare"
+ },
+ "add": {
+  "pharaoh": [
+   "In the 4th edition army a Pharaoh is a Warlord on foot or in a chariot. His old armour turns most blows, and what gets through soon closes again. Pharaohs on foot bring Mummies as Core. Those who ride bring their Revenant Chariots, and one unit of them may be the Royal Guard.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ]
+  ],
+  "undead-wyrms-and-worms": [
+   "Wyrms are distant relatives of the great drakes and change to suit the land they live in. Ancient kings rode them, and many were buried with their mounts. In the 4th edition army a Revenant King rides a Great Wyrm with or without wings. Either one can breathe plague at the enemy. An Undead Wyrm can also fly into battle with no rider.",
+   [
+    "Mantic Games website, \"Revenant King on Undead Wyrm\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ]
+  ],
+  "apaphys-champion-of-death": [
+   "In the 4th edition army Apaphys is a unique Warlord and the strongest single fighter the empire has. The air around him kills, and his spells wither those who stand against him. When he leads, an Undead Wyrm can join the army as a Specialist.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ]
+  ],
+  "cursed-high-priest": [
+   "In the 4th edition army the Cursed High Priest is its main spellcaster, on foot or on an undead horse. The priest's Surge is stronger than any other hero's, and only the Monolith can match it. Fire, healing, curses and spells of the Arcane Library can be added.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ]
+  ],
+  "ahmunite-skeletons": [
+   "At its height the empire had thousands of trained soldiers. As necromancy spread, raised corpses took their places until the legions were dead to the last rank. They carry tall shields with spears, khopeshes or axes. In the 4th edition army archers can swap their bows for Deadeye crossbows, and mounted archers slip out of fights to shoot again.",
+   [
+    "Mantic Games website, \"Empire of Dust Skeleton Warriors Regiment\"",
+    "Mantic Games website, \"Dead-Eye Crossbows Troop\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ]
+  ],
+  "royal-guard": [
+   "The 4th edition calls these warriors Revenants. They belong to the royal Household and fight on foot, on horseback and in heavy chariots. The chariots once rolled in parades as well as in wars, and now know only war. A Pharaoh on a chariot may name one unit of them the Royal Guard.",
+   [
+    "Mantic Games website, \"Revenant Chariots Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ]
+  ],
+  "scavengers-and-swarms": [
+   "In the 4th edition army both go ahead of the line. Scavengers are the fastest creatures in it and can fly over anything. Desert Swarms scout forward, low enough to the ground that others see and shoot over them.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ]
+  ],
+  "mummies": [
+   "Arrows, blades and spears go into a mummy without any effect that can be seen. In the 4th edition army Mummies hit far harder than other infantry of the empire and close their own wounds. They are Specialists, unless a Pharaoh on foot leads.",
+   [
+    "Mantic Games website, \"Mummies Troop\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ]
+  ],
+  "enslaved-guardians": [
+   "In the 4th edition army the guardians come with axes or with heavy crossbows that reach across most of a battlefield. Those with axes can also be given a Wind Blast to throw the enemy back.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ]
+  ],
+  "idol-of-shobik": [
+   "In the 4th edition army there is only one Idol. Its stone is as hard as anything in the game, it heals the dead around it and it steadies them over a wide distance.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ]
+  ],
+  "bone-giant": [
+   "In the 4th edition army a Bone Giant carries a club for sweeping away ranks of infantry, or a cleaver for larger prey.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ]
+  ],
+  "balefire-catapult": [
+   "In the 4th edition army the catapult lobs its skulls over friend and cover alike. It cannot hit anything that is already close.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ]
+  ],
+  "soul-snare": [
+   "In the 4th edition army there is only one Soul Snare. It cannot fight or shoot. It drains the life from the enemy to mend the dead, more strongly than any other caster of the army.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Naphet-et-Ahem",
+   "kind": "person",
+   "units": [
+    "naphet-et-ahem",
+    "eternal-sentinels",
+    "piercing-winds",
+    "the-thundering-storm"
+   ],
+   "text": "Naphet-et-Ahem was trained as a soldier from childhood, and his loyalty won him an officer's rank in the king's own guard. When the city of Aaru was lost he was trapped there and slowly starved to death.\n\nThe magic that poured out of Halpi's Rift woke him. He had lost none of his skill, and now he could not tire or die. He rides the dead sand-wyrm Dakar-am and carries a khopesh, and the living have learned to fear him.\n\n## His company\n\nNaphet has his own warband in Kings of War: Champions. In the 4th edition of Kings of War the same warriors can join a whole army as a Formation called Naphet's Company. The Eternal Sentinels hold the line with spears, the Piercing Winds shoot and the Thundering Storm rides down what is left. Those near Naphet take more life from the enemies they strike.",
+   "src": [
+    "Mantic Games website, \"Naphet-Et-Ahem\"",
+    "Mantic Games website, \"Kings of War: Arrogance – Pre-Orders Now Live!\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ],
+   "aliases": [
+    "Naphet-et-Ahem",
+    "Naphet",
+    "Naphet's Company",
+    "Dakar-am"
+   ]
+  },
+  {
+   "title": "Ahmunite Princes",
+   "kind": "unit",
+   "units": [
+    "ahmunite-prince",
+    "ahmunite-prince-on-chariot"
+   ],
+   "text": "Not every noble of Ahmun wore the crown. Princes of the empire still command its armies, and on the sea its great Monoliths.\n\nIn the 4th edition army a Prince is a champion on foot or in a chariot, a little less mighty than a Pharaoh. On foot he gives heart to the warriors of the royal Household, so that they stand longer when he is near.",
+   "src": [
+    "Armada rulebook (Mantic Games)",
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ],
+   "aliases": [
+    "Ahmunite Prince",
+    "Ahmunite Princes"
+   ]
+  },
+  {
+   "title": "Ahmunite Champions and Standard Bearers",
+   "kind": "unit",
+   "units": [
+    "revenant-champion",
+    "army-standard-bearer"
+   ],
+   "text": "The champions of the Ahmunites carry out the will of their masters. Sometimes they lead from the front, and sometimes they carry the holy icons of the gods.\n\nIn the 4th edition army a Revenant Champion is a fighter who can learn the Surge spell, and the Army Standard Bearer steadies units over a wide distance. Both can ride undead horses.",
+   "src": [
+    "Mantic Games website, \"Revenant Champion / Standard Bearer\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ],
+   "aliases": [
+    "Revenant Champion",
+    "Ahmunite Standard Bearer"
+   ]
+  },
+  {
+   "title": "Sandborne Wyrmriders",
+   "kind": "unit",
+   "units": [
+    "sandbourne-wyrmrider-king",
+    "sandbourne-wyrm-riders"
+   ],
+   "text": "The nobles of Ahmun caught and rode the great sand wyrms of the desert for sport. They gave the finest beasts to their champions as a reward for loyalty. The riders have kept their skill in death, and wyrms are still caught today to carry them.\n\nIn the 4th edition army they are among the few warriors who do not shamble, and neither broken ground nor walls slow their charge. Desert Outriders scout ahead of the army. A Wyrmrider King can lead them, and under a Revenant King on a winged wyrm one regiment can take to the air. The army list spells the name Sandbourne.",
+   "src": [
+    "Mantic Games website, \"Sandborne Wyrmriders Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ],
+   "aliases": [
+    "Sandborne Wyrmriders",
+    "Sandborne Wyrmrider",
+    "Sandbourne Wyrm Riders",
+    "Sandbourne Wyrmrider King"
+   ]
+  },
+  {
+   "title": "Giant Scarab",
+   "kind": "unit",
+   "units": [
+    "giant-scarab"
+   ],
+   "text": "A beetle grown to the size of a war beast. In the 4th edition army of the Empire of Dust it scouts ahead, climbs over anything in its way and bites hard. Unlike most of the army it is not Fearless and does not shamble. Mantic's free pages do not tell its story.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ],
+   "aliases": [
+    "Giant Scarab",
+    "Giant Scarabs"
+   ]
+  },
+  {
+   "title": "Monolith (standing stone)",
+   "kind": "unit",
+   "units": [
+    "monolith"
+   ],
+   "text": "Ancient standing stones are scattered over the deserts of the south, tapered with great skill and covered in signs. Elven scholars have studied them from afar. They believe the stones form a net of magical power, but not what it is for or how it works. In battle the signs glow from within and feed the spells of the empire's priests.\n\nIn the 4th edition army there is one Monolith. It can push the dead forward with a strong Surge, and it can even give orders, as if the stone itself remembered how to command. The great warships of the empire are called Monoliths too.",
+   "src": [
+    "Mantic Games website, \"Empire of Dust Monolith\"",
+    "Mantic Games website, \"Kings of War Fracture Preview: Armies and Rules\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+   ],
+   "aliases": [
+    "Ahmunite standing stones"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)"
+ ],
+ "links": {
+  "Mantic Games website, \"Kings of War Fracture Preview: Armies and Rules\"": "https://www.manticgames.com/news/kings-of-war-fracture-preview-armies-and-rules/",
+  "Mantic Games website, \"Kings of War: Arrogance – Pre-Orders Now Live!\"": "https://www.manticgames.com/news/kings-of-war-arrogance-pre-orders-now-live/",
+  "Mantic Games website, \"Designing the New Empire of Dust Plastics\"": "https://www.manticgames.com/news/designing-the-new-empire-of-dust-plastics/",
+  "Mantic Games website, \"Naphet-Et-Ahem\"": "https://www.manticgames.com/kings-of-war/empire-of-dust/naphet-et-ahem/",
+  "Mantic Games website, \"Empire of Dust Monolith\"": "https://www.manticgames.com/kings-of-war/empire-of-dust/monolith/",
+  "Mantic Games website, \"Sandborne Wyrmriders Regiment\"": "https://www.manticgames.com/kings-of-war/empire-of-dust/sandborne-wyrmriders-regiment/",
+  "Mantic Games website, \"Revenant Champion / Standard Bearer\"": "https://www.manticgames.com/kings-of-war/empire-of-dust/revenant-champion-standard-bearer/",
+  "Mantic Games website, \"Empire of Dust Skeleton Warriors Regiment\"": "https://www.manticgames.com/kings-of-war/empire-of-dust/skeleton-warriors-regiment/",
+  "Mantic Games website, \"Revenant Chariots Regiment\"": "https://www.manticgames.com/kings-of-war/empire-of-dust/revenant-chariots-regiment/",
+  "Mantic Games website, \"Revenant King on Undead Wyrm\"": "https://www.manticgames.com/kings-of-war/undead/revenant-king-on-undead-wyrm/",
+  "Mantic Games website, \"Mummies Troop\"": "https://www.manticgames.com/kings-of-war/undead/mummies-troop/",
+  "Mantic Games website, \"Dead-Eye Crossbows Troop\"": "https://www.manticgames.com/kings-of-war/empire-of-dust/dead-eye-crossbows-troop/",
+  "Mantic Companion, Kings of War 4th edition list builder (Empire of Dust)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/"
+ },
+ "captions": {
+  "sandbourne-wyrmrider-king": "A Sandborne Wyrmrider, standing in for the King",
+  "ahmunite-pharaoh-on-chariot": "A Revenant Chariot, standing in for the Pharaoh's",
+  "ahmunite-prince-on-chariot": "A Revenant Chariot, standing in for the Prince's",
+  "ahmunite-prince": "The Ahmunite Pharaoh, standing in for a Prince",
+  "revenant-king-on-undead-winged-great-wyrm": "Revenant King on Undead Great Wyrm, without the wings",
+  "apaphys-champion-of-death": "Vampire Lord on Undead Dragon, standing in for Apaphys",
+  "scavengers": "Scavengers, from Kings of War: Armada",
+  "undead-wyrm": "The Bone Dragon of Kings of War: Armada, standing in for an Undead Wyrm",
+  "bone-giant": "The Idol of Shobik with its skull head, standing in for a Bone Giant",
+  "soul-snare": "The Well of Souls, the model sold for the Soul Snare",
+  "army-standard-bearer": "Ahmunite Army Standard Bearer"
+ }
+}
