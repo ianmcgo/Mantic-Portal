@@ -88,8 +88,7 @@ function apFtNextPlace() {
   }
   if (g.depSide === 1 || AP.auto) {
     apSave(); apRender();
-    clearTimeout(AP.timer);
-    AP.timer = setTimeout(() => apFtAIPlace(u), AP.fast ? 0 : 350);
+    apTm(() => apFtAIPlace(u), AP.fast ? 0 : 350);
     return;
   }
   AP.place = {id: u.id, x: null, y: null, a: 0};

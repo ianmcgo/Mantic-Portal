@@ -10,6 +10,7 @@ function apFlFree(u, x, y, a, left) {
   for (let d = 0; d <= left + 1e-6; d += 0.25) { const p = apFwdPos(x, y, a, d); if (apFlOff(u, p.x, p.y, a)) return false; if (!apFlHits(u, p.x, p.y, a).length) return true; }
   return false;
 }
+function apFlSg(u) { return apHas(u, "Nimble") ? 3 : 4; }
 function apFlMin(F) { return F.hov ? Math.min(4, F.M) : F.tot > 0 ? 0 : Math.min(4, F.M); }
 function apFlWhy(u, F, d, S) {
   S = S || u;
@@ -37,7 +38,7 @@ function apFlTargets(u, F, S) {
       if (o) on = true; else if (on) { dc = d; break; }
     }
     if (dc == null) return;
-    const need = 4 - F.seg, d = dc < need && need <= F.left + 1e-6 ? need : dc, p = apFwdPos(S.x, S.y, S.a, d);
+    const need = apFlSg(u) - F.seg, d = dc < need && need <= F.left + 1e-6 ? need : dc, p = apFwdPos(S.x, S.y, S.a, d);
     if (apFlOff(u, p.x, p.y, S.a) || !apFlFree(u, p.x, p.y, S.a, F.left - d)) return;
     out.push({v: v.id, d});
   });
@@ -69,11 +70,10 @@ function apFlReady(u) {
   if (apIsAI(u)) {
     if (!F.plan) F.plan = apFlPlan(u);
     apSave(); apRender();
-    clearTimeout(AP.timer);
-    AP.timer = setTimeout(() => apFlAIGo(u), AP.fast ? 0 : 380);
+    apTm(() => apFlAIGo(u), AP.fast ? 0 : 380);
     return;
   }
-  if (F.tot > 0 && F.left < 0.05 && F.seg < 4 - 1e-6) { apFlEnd(u); return; }
+  if (F.tot > 0 && F.left < 0.05 && F.seg < apFlSg(u) - 1e-6) { apFlEnd(u); return; }
   AP.fd = apFlDef(u, F);
   apSave(); apRender();
 }
@@ -97,7 +97,7 @@ function apFlGo(u, d, vid) {
 function apFlTurn(u, d) {
   const g = AP.g, F = g.act.fl, mx = apTurnMax(u);
   d = Math.max(-mx, Math.min(mx, d));
-  if (F.seg < 4 - 1e-6 || !d) { apFlReady(u); return; }
+  if (F.seg < apFlSg(u) - 1e-6 || !d) { apFlReady(u); return; }
   const p = apPivot(u, u.x, u.y, u.a, d);
   u.x = p.x; u.y = p.y; u.a = p.a;
   F.seg = 0;
@@ -218,7 +218,7 @@ function apFlPlan(u) {
     const L = [];
     if (F.left > 0.05) {
       apFlTargets(u, F, S).forEach(t => L.push(t));
-      const lo = F.tot > 0 ? Math.min(F.left, Math.max(1, 4 - F.seg)) : mn;
+      const lo = F.tot > 0 ? Math.min(F.left, Math.max(1, apFlSg(u) - F.seg)) : mn;
       [lo, (lo + F.left) / 2, F.left].forEach(d => { d = Math.round(d * 2) / 2; if (d > 0 && d <= F.left && !L.some(q => !q.v && q.d === d) && !apFlWhy(u, F, d, S)) L.push({d}); });
     }
     L.forEach(t => {
@@ -227,7 +227,7 @@ function apFlPlan(u) {
       const Q = Object.assign({}, F, {left: F.left - t.d, seg: F.seg + t.d, tot: F.tot + t.d, att: F.att || !!t.v}), o = ops.concat([{t: "go", d: t.d, v: t.v || null}]), v1 = v0 + (t.v ? val(t.v) : 0);
       add(N, Q, o, v1);
       if (t.v && Q.left >= 0.5 && dep < 3) go(N, Q, o, v1, dep + 1);
-      if (Q.seg >= 4 - 1e-6 && dep < 3) [-mx, -mx / 2, mx / 2, mx].forEach(d => {
+      if (Q.seg >= apFlSg(u) - 1e-6 && dep < 3) [-mx, -mx / 2, mx / 2, mx].forEach(d => {
         const q = apPivot(u, N.x, N.y, N.a, d);
         if (apFlOff(u, q.x, q.y, q.a) || !apFlFree(u, q.x, q.y, q.a, Q.left)) return;
         const Z = {x: q.x, y: q.y, a: q.a}, W = Object.assign({}, Q, {seg: 0}), o2 = o.concat([{t: "turn", d}]);
@@ -264,7 +264,7 @@ function apFlFloat(u) {
   }
   const d = AP.fd || 0, T = apFlTargets(u, F), stuck = !apFlLegal(u, F), why = stuck ? "" : d ? apFlWhy(u, F, d) : "", p = apFwdPos(u.x, u.y, u.a, d), off = d && apFlOff(u, p.x, p.y, u.a);
   const can = F.left >= 0.95, over = apFlHits(u, u.x, u.y, u.a).length, end = F.tot >= Math.min(4, F.M) - 1e-6 && !over;
-  return {...at, h: `<span class="sk-fwhy">${lbl}: ${apFlN(F.left)}" of ${F.M}" left.${F.seg < 4 - 1e-6 && F.left > 0.05 ? ` ${apFlN(4 - F.seg)}" more before a turn.` : ""}${why ? ` <b>${esc(why)}</b>` : off ? " <b>Warning: leaves the table.</b>" : ""}</span>${T.map(t => { const v = apUnit(t.v); return `<button class="tbtn primary" data-ap="flatt" data-v="${v.id}">⚔ ${esc(v.lbl)} <small>over it, ${apFlN(t.d)}"${apFl(v) ? "" : ` · ${apFlNeed(v)}+ · ${apFlRet(u, v).cs} dice back`}</small></button>`; }).join("")}${can ? `<button class="tbtn" data-ap="fldm" data-d="-1" ${d <= 1 ? "disabled" : ""}>−1"</button><button class="tbtn" data-ap="fldm" data-d="1" ${d + 1 > F.left + 1e-6 ? "disabled" : ""}>+1"</button><button class="tbtn" data-ap="flgo" ${!d || why ? "disabled" : ""}>✈ Fly ${d}"</button>` : ""}${F.seg >= 4 - 1e-6 ? `<button class="tbtn" data-ap="flt">↻ Turn</button>` : ""}${F.hov && !F.tot ? `<button class="tbtn" data-ap="flhv">⟳ Hover</button>` : ""}${end || (stuck && !F.hov) ? `<button class="tbtn" data-ap="flend">✓ End move</button>` : ""}`};
+  return {...at, h: `<span class="sk-fwhy">${lbl}: ${apFlN(F.left)}" of ${F.M}" left.${F.seg < apFlSg(u) - 1e-6 && F.left > 0.05 ? ` ${apFlN(apFlSg(u) - F.seg)}" more before a turn.` : ""}${why ? ` <b>${esc(why)}</b>` : off ? " <b>Warning: leaves the table.</b>" : ""}</span>${T.map(t => { const v = apUnit(t.v); return `<button class="tbtn primary" data-ap="flatt" data-v="${v.id}">⚔ ${esc(v.lbl)} <small>over it, ${apFlN(t.d)}"${apFl(v) ? "" : ` · ${apFlNeed(v)}+ · ${apFlRet(u, v).cs} dice back`}</small></button>`; }).join("")}${can ? `<button class="tbtn" data-ap="fldm" data-d="-1" ${d <= 1 ? "disabled" : ""}>−1"</button><button class="tbtn" data-ap="fldm" data-d="1" ${d + 1 > F.left + 1e-6 ? "disabled" : ""}>+1"</button><button class="tbtn" data-ap="flgo" ${!d || why ? "disabled" : ""}>✈ Fly ${d}"</button>` : ""}${F.seg >= 4 - 1e-6 ? `<button class="tbtn" data-ap="flt">↻ Turn</button>` : ""}${F.hov && !F.tot ? `<button class="tbtn" data-ap="flhv">⟳ Hover</button>` : ""}${end || (stuck && !F.hov) ? `<button class="tbtn" data-ap="flend">✓ End move</button>` : ""}`};
 }
 function apFlDefFloat(u, v) {
   const n = apFlAtt(u);

@@ -82,6 +82,31 @@ def keyword_chapter(r, base_dir):
     return {'t': 'Keywords', 's': s}
 
 
+def quick_chapter():
+    def sec(t, h, l=2):
+        return {'m': '', 't': t, 'p': '', 'l': l, 'h': h}
+    def tab(head, rows):
+        return '<table><thead><tr>' + ''.join('<th>%s</th>' % x for x in head) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join('<td>%s</td>' % x for x in r) + '</tr>' for r in rows) + '</tbody></table>'
+    def ul(*x):
+        return '<ul>' + ''.join('<li>%s</li>' % i for i in x) + '</ul>'
+    return {'t': 'Quick Reference', 's': [
+        sec('Quick Reference', '<p>The numbers you look up most, on one page. Each topic has its full rules in its own chapter.</p>', 1),
+        sec('The turn', '<ol><li><b>Wind</b>, from turn 2: 2D6. 2-4 one point clockwise, 5-9 no change, 10-12 one point anti-clockwise.</li><li><b>Magic</b>, if a fleet has a spellcaster.</li><li><b>Initiative</b>: nearest the wind first. Level ships: better crew, then the ship that started the grapple, then at random.</li><li><b>Activations</b>: move, shoot, board.</li><li><b>End phase</b>: clear markers, check for the end of the game, bring ships back to the table last.</li></ol>'),
+        sec('Skill test', tab(['Crew', 'D6 needed'], [['Inexperienced', '6'], ['Regular', '5+'], ['Veteran', '4+']]) + '<p>A natural 1 always fails. Any die is re-rolled once at most.</p>'),
+        sec('Skill test modifiers', tab(['Test', 'Modifier'], [['Evade a ship', '+1, and +2 more if two or more sizes smaller'], ['Cross a sandbank', '+2 if medium or smaller'], ['Fight a fire with all hands', '+2 (no speed change, turn, shooting, repair or grapple)'], ['Nerve test after losing a boarding action', '-1'], ['Disengage while crippled', '-1']])),
+        sec('Speed', tab(['Speed', 'Move steps'], [['Anchored', '0, one turn allowed'], ['Steady', '1'], ['Battle', '2, the most when crippled'], ['Full', '3']]) + '<p>Change by one level a turn. One turn after each step: yellow 30°, red 45°. Steady to anchored still makes one step.</p>'),
+        sec('To hit: 6+ on a D10', tab(['Situation', 'Modifier'], [['Within 3" (point blank)', '+2'], ['Over 10" (not indirect)', '-1'], ['Veteran / inexperienced shooter', '+1 / -1'], ['Shooter or target anchored or grounded', '+1'], ['Shooter at full speed', '-1'], ['Target at full speed', '-1'], ['Target tiny / small', '-2 / -1'], ['Target large or extra large', '+1'], ['Target partially visible', '-1'], ['Indirect weapon', '-2'], ['Fire as she bears', '-2'], ['Shooter rolled to evade this activation', '-1']]) + '<p>A natural 1 misses. A hit on a natural 10 is critical (9 or 10 for indirect weapons).</p>'),
+        sec('Damage', tab(['Weapon', 'Damage', 'Point blank'], [['Heavy (H)', '2', '4'], ['Light (L)', '1', '2'], ['Close quarter (C)', '3', '6'], ['Indirect (IDW)', 'D6', 'D6']]) + ul('Bow rake: +1 for each hit, added after point blank doubling.', 'Stern rake: double damage, treble at point blank.', 'Indirect miss: drifts D6+2 inches.')),
+        sec('Critical hits', tab(['2D6', 'Extra damage'], [['2-3', 'D6+2 and one speed lower (D3 more if already stopped)'], ['4-5', 'D6+2'], ['6-8', 'D3+1'], ['9-10', 'D6+2'], ['11-12', 'D6+4 and the ship catches fire']])),
+        sec('Fire', tab(['Ship size', 'Damage on a failed test'], [['Tiny, small', 'D3'], ['Medium', 'D6'], ['Large, extra large', 'D10']]) + '<p>Catching fire does D3 at once. A natural 1 on the test explodes the ship: D10 to every other ship within 4". With all hands on the fire a 1 does not explode.</p>'),
+        sec('Crippled and surrendered', ul('Crippled when damage is above NERVE: battle speed at most, half the weapons and half the CREW STRENGTH, rounding up.', 'Nerve test when it activates within 10" of a visible enemy of medium size or larger, and after losing a boarding action. Fail: it surrenders.', 'Surrendered: no activations, but it still evades, fights fires and defends itself when boarded, at -1.')),
+        sec('Repairs', '<p>D6, +2 for a veteran crew, +2 if large or extra large. No shooting, grappling or boarding that activation. Not while burning or after firing as she bears.</p>'),
+        sec('Boarding', ul('Grapple within 3" with a skill test, neither ship at full speed.', 'Each side rolls a D10 for each point of CREW STRENGTH: 6+ does 2 damage, a natural 10 does 4.', 'More ships and more total CREW STRENGTH in a multiple grapple: +1 to hit.', 'Later activations: fight on, or disengage with a skill test.')),
+        sec('Collisions', ul('Both ships roll to evade; one pass is enough.', 'Damage dealt: D10, plus a D10 for each size bigger than the other ship. +5 if the moving ship is at full speed. Tiny ships deal half.', 'Land and rocks: a D10 for each point of size (tiny 1 to extra large 5). Rocks cannot be evaded.', 'Then both ships drop one speed level, or take D3 if already stopped, and the moving ship is done.')),
+        sec('Sandbanks', '<p>Failed test: D3 damage at steady speed, 2D3 at battle speed, 3D3 at full speed. Large and extra large ships run aground.</p>'),
+    ]}
+
+
 def armada_rules(base_dir):
     r = json.load(open(os.path.join(base_dir, 'armada_rules.json'), encoding='utf-8'))
     embed_scen(r, base_dir)
@@ -92,4 +117,5 @@ def armada_rules(base_dir):
     maps = json.load(open(os.path.join(base_dir, 'armada_maps.json'), encoding='utf-8'))
     r['c'].append(map_chapter(maps, r['scen']))
     r['c'].append(solo_chapter())
+    r['c'].insert(1, quick_chapter())
     return r

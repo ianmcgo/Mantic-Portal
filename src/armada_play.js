@@ -25,6 +25,7 @@ const AP_SCN_TXT = {
   6: "Like Maritime Patrol, with a rain squall in each half. The wind turns one point clockwise every turn instead of rolling. Squalls drift D6+2\" each turn, block sight and slow ships inside to battle speed. Lightning can strike ships in a squall (D10 of 9 or 10: catches fire)."
 };
 const AP_UPDATES = [
+  ["v1.203", "About thirty more ship rules work in battle, for you and the AI. Ghost ships sail through others, never burn and do D3 damage a hit. Elven ships get their extra turn, Trident ships turn by speed, and Curse of Undeath, Hellmortar, Ice Kin Assault, Madriga, Shroud and more are in. Lucky Crew can now re-roll a failed skill test or a poor boarding roll. Grappled by several enemies, you can split your dice between them. Big ships may plough through enemy squadrons, and rain squalls limit grappling. Checked against the Order of Gamers summary: a ship that came back to the table now misses its next turn, a burning ship that surrendered keeps fighting its fire, and a ship that repaired cannot grapple."],
   ["v1.182", "The last two Seas Aflame scenarios, so all twenty Armada scenarios can be played. Capture the Fort: anchor by the island, put your crew ashore, storm the fort and fire its guns in the end phase. The Hunt for Dread Orctober: board the giant orc hulk for VP while it ploughs across the table, rams what is in its way and fires at both fleets."],
   ["v1.180", "Three more Seas Aflame scenarios: Prize Salvage (grapple the abandoned ship, search it and get the artefact away), A Daring Rescue (free a captured captain by boarding, with half the attackers arriving on turn 3) and The Haunted Isles (dig treasure while two ghost ships hunt the nearest ship). The AI plays both sides of each."],
   ["v1.179", "Five Seas Aflame scenarios can be played: Blockade, Smugglers' Run, Trapped!, Coastal Raid and In Hot Water. Pick one, or roll for a scenario from either book. The AI fights for sections, runs hidden loot, breaks for the estuary and pulls sailors from the water. A deployment zone that is too small for a fleet is widened."],
@@ -47,7 +48,7 @@ const AP_UPDATES = [
   ["v1.153", "Measure button in the top bar: tap a ship or any spot, then a second one, to see the distance in inches. Ships are measured from the closest edges of their bases"],
   ["v1.156", "Ship pictures at the sides, as in Epic Warpath: beside the chosen ship, in the deployment list, in a new list of both fleets (tap one to choose it), and left and right of the dice with the attacker on the left and its target on the right"]
 ];
-const AP_PLANNED = ["Lucky Crew re-rolls for skill tests and boarding actions (shooting works)", "Magic, once the spell cards are in the app"];
+const AP_PLANNED = ["Magic, once the spell cards are in the app"];
 const AP = {rq: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, side: false};
 
 function apB(u) { if (u.kr) return u.nb ? AP_NB[u.nb] : AP_KRB; return ((AR_UNITS[u.fac] || []).find(s => s.id === u.cid)) || null; }
@@ -74,7 +75,64 @@ function apWid(u) { const b = apB(u); if (b && b.type === "Fortification") retur
 function apImg(u) { const b = apB(u); return b && (b.cut || b.img) || ""; }
 function apUnit(id) { return AP.g ? AP.g.units.find(u => u.id === id) : null; }
 function apIn(u) { return u.x != null && !u.dead && !u.off; }
-function apRoll(n) { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n + 1; }
+function apTape(f) {
+  const T = AP.tx;
+  if (!T) return f();
+  if (T.i === T.tape.length) T.tape.push(f());
+  return T.tape[T.i++];
+}
+function apRoll(n) { return apTape(() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n + 1; }); }
+function apRnd() { return apTape(Math.random); }
+const AP_TXK = ["tx", "lkq", "view", "drag", "dragT", "g", "timer"];
+function apSnap() {
+  const m = new Map(), q = [AP.g, AP.rq, AP.place];
+  while (q.length) { const o = q.pop(); if (!o || typeof o !== "object" || m.has(o)) continue; m.set(o, Array.isArray(o) ? o.slice() : {...o}); Object.values(o).forEach(v => { if (v && typeof v === "object") q.push(v); }); }
+  const top = {...AP};
+  AP_TXK.forEach(k => delete top[k]);
+  return {m, top, g: AP.g};
+}
+function apUnsnap(S) {
+  S.m.forEach((c, o) => { if (Array.isArray(o)) { o.length = 0; c.forEach(v => o.push(v)); } else { Object.keys(o).forEach(k => { if (!(k in c)) delete o[k]; }); Object.assign(o, c); } });
+  AP.g = S.g;
+  Object.assign(AP, S.top);
+}
+function apTx(fn) {
+  if (AP.tx || AP.auto || !AP.g) { fn(); return; }
+  apTxRun({fn, S: apSnap(), tape: [], i: 0});
+}
+function apTxRun(T) {
+  T.i = 0; T.shown = false; AP.tx = T;
+  try { T.fn(); }
+  catch (e) {
+    if (!e || !e.apAsk) throw e;
+    clearTimeout(AP.timer);
+    AP.tx = null;
+    apUnsnap(T.S);
+    AP.lkq = {g: AP.g, T, q: e.apAsk};
+    apSave(); apRender();
+  } finally { AP.tx = null; }
+}
+function apAsk(q) {
+  const T = AP.tx;
+  if (!T || T.shown) return 0;
+  if (T.i < T.tape.length) return T.tape[T.i++];
+  throw {apAsk: q};
+}
+function apAnswer(n) { const L = AP.lkq; AP.lkq = null; if (!L || L.g !== AP.g) { apRender(); return; } L.T.tape.push(n); apTxRun(L.T); }
+function apTm(fn, ms) { clearTimeout(AP.timer); AP.timer = setTimeout(() => apTx(fn), ms); }
+function apLucky(u, txt, ai) {
+  if (!apOnce(u, "Lucky Crew")) return false;
+  let yes = !!ai;
+  if (!apIsAI(u)) {
+    if (u.lkSkip === AP.g.turn) return false;
+    const r = apAsk({u: u.id, txt: `${esc(u.lbl)} ${esc(u.nm)} ${txt} Use its Lucky Crew (once per game, the new roll stands)?`, b: [["🍀 Re-roll", 1], ["Not this turn", 2], ["Keep the roll", 0]]});
+    if (r === 2) u.lkSkip = AP.g.turn;
+    yes = r === 1;
+  }
+  if (yes) { apUse(u, "Lucky Crew"); apLog(AP.g, `${u.lbl} uses its Lucky Crew to re-roll.`, u.side); }
+  return yes;
+}
+function apAskFloat() { const q = AP.lkq.q, u = apUnit(q.u), n = q.b.length; return {x: u.x, y: u.y, r: apLen(u) / 2 + 0.3, h: `<span class="sk-fwhy">${q.txt}</span>${q.b.map((b, i) => `<button class="tbtn${i === n - 1 ? " primary" : ""}" data-ap="ask" data-n="${b[1]}">${b[0]}</button>`).join("")}`}; }
 
 function apLists() { return (typeof arLists !== "undefined" ? arLists : []).filter(l => l.faction !== "sea-monsters" && (l.units || []).some(u => { const b = arBase(u); return b && b.type !== "Flier" && b.type !== "Fortification" && !AP_OUT.includes(b.type); })); }
 
@@ -198,7 +256,7 @@ function apNew(pl, ol, opt) {
     cnt[k] = (cnt[k] || 0) + 1;
     g.units.push({id: "u" + g.nid++, side, e: JSON.parse(JSON.stringify(e)), cid: e.cid, fac: e.fac || l.faction, crew: e.crew || 0, cn: e.cn || "", nm: e.cn || b.name, ini, x: null, y: null, a: side ? 180 : 0, sp: 2, dmg: 0, act: false});
   }));
-  g.units.forEach(u => apRules(u));
+  g.units.forEach(u => { apRules(u); if (apGh(u)) u.crew = 0; });
   g.units.forEach(u => { const n = g.units.filter(v => v.side === u.side && v.ini === u.ini).length; u.lbl = u.ini + (n > 1 ? g.units.filter(v => v.side === u.side && v.ini === u.ini).indexOf(u) + 1 : ""); });
   apLog(g, `Scenario ${apScnNo(scn)}, ${AP_SCN[scn]}, on Map Pack map ${g.map}${g.fw ? ", with the Full Wind rules" : ""}. ${scn === 9 ? "Pick the ship carrying your emissary." : "Roll off to choose deployment zones."}`);
   if (scn === 9) g.phase = "emis";
@@ -278,8 +336,7 @@ function apDeployNext() {
   if (g.depSide === 1 || AP.auto) {
     const sd = g.depSide;
     apSave(); apRender();
-    clearTimeout(AP.timer);
-    AP.timer = setTimeout(() => { apAIDeploy(sd); }, AP.fast ? 0 : 350);
+    apTm(() => { apAIDeploy(sd); }, AP.fast ? 0 : 350);
     return;
   }
   const nxt = apToDeploy(0)[0];
@@ -650,6 +707,7 @@ function apSvg() {
 function apFloatSpec() {
   const g = AP.g;
   if (!g) return null;
+  if (AP.lkq && AP.lkq.g === g && g.phase !== "over") return apAskFloat();
   if (g.phase === "roll") return {x: 24, y: 24, r: 0, h: `<button class="tbtn primary" data-ap="rolloff">🎲 Roll off for deployment</button>`};
   if (g.phase === "cargo") return apCargoFloat();
   if (g.phase === "pick") return apPickFloat();
@@ -690,7 +748,7 @@ function apFloatSpec() {
   if (A.ph === "grap") {
     const L = (u.grap || []).map(apUnit).filter(Boolean), live = L.filter(v => !v.surr), pz = L.find(v => v.nb === "prize");
     if (pz && !live.length) return {x: u.x, y: u.y, r: apLen(u) / 2 + 0.3, h: `<span class="sk-fwhy">${lbl} lies alongside the abandoned ship. ${AP.g.pz ? `Search her for the artefact (skill test ${AP_SKILL[u.crew || 0]}+)` : "The artefact is gone"}, or disengage (automatic) and move off at steady speed.</span>${AP.g.pz ? `<button class="tbtn" data-ap="repel" data-v="${pz.id}">🏺 Search the ship</button>` : ""}<button class="tbtn primary" data-ap="disen">⛵ Disengage</button>`};
-    return {x: u.x, y: u.y, r: apLen(u) / 2 + 0.3, h: `<span class="sk-fwhy">${lbl} is grappled. Fight on (your crew ${apCS(u)} dice), or disengage${live.length ? ` (skill test ${AP_SKILL[u.crew || 0]}+${apCrippled(u) ? ", −1 crippled" : ""}${apHas(u, "Boarding Axes") ? ", +1 boarding axes" : ""}; on a fail you fight anyway)` : " (automatic: the enemy has surrendered)"}, then move off at steady speed or stay anchored.</span>${L.filter(v => !v.nb || v.nb === "hulk").map(v => `<button class="tbtn" data-ap="repel" data-v="${v.id}">⚔ Fight ${esc(v.lbl)} <small>crew ${apCS(v)}</small></button>`).join("")}<button class="tbtn primary" data-ap="disen">⛵ Disengage</button>`};
+    return {x: u.x, y: u.y, r: apLen(u) / 2 + 0.3, h: `<span class="sk-fwhy">${lbl} is grappled. Fight on (your crew ${apCS(u)} dice), or disengage${live.length ? ` (skill test ${AP_SKILL[u.crew || 0]}+${apCrippled(u) ? ", −1 crippled" : ""}${apHas(u, "Boarding Axes") ? ", +1 boarding axes" : ""}${apEnsn(u) ? ", −2 ensnared" : ""}; on a fail you fight anyway)` : " (automatic: the enemy has surrendered)"}, then move off at steady speed or stay anchored.</span>${L.filter(v => !v.nb || v.nb === "hulk").map(v => `<button class="tbtn" data-ap="repel" data-v="${v.id}">⚔ Fight ${esc(v.lbl)} <small>crew ${apCS(v)}</small></button>`).join("")}${apSplHtml(u)}<button class="tbtn primary" data-ap="disen">⛵ Disengage</button>`};
   }
   if (A.ph === "fasb") {
     const d = AP.fasb || 1;
@@ -710,7 +768,7 @@ function apFloatSpec() {
   }
   if (A.ph === "turn") {
     const mx = apTurnMax(u);
-    return {x: u.x, y: u.y, r: apLen(u) / 2 + 0.3, h: `<span class="sk-fwhy">${A.anch ? "Anchored: one turn on the spot." : A.kt ? `Kedge Anchor: second turn, up to ${mx}°.` : `After step ${A.i} of ${A.n}: turn up to ${mx}°.`} ${AP.turn ? `${Math.abs(AP.turn)}° to ${AP.turn > 0 ? "starboard" : "port"}` : "Straight on"}</span>${apTurnBtns(mx)}<button class="tbtn primary" data-ap="turn">✓ ${AP.turn ? "Turn" : "No turn"}</button>`};
+    return {x: u.x, y: u.y, r: apLen(u) / 2 + 0.3, h: `<span class="sk-fwhy">${A.anch ? "Anchored: one turn on the spot." : A.kt ? `Kedge Anchor: second turn, up to ${mx}°.` : `After step ${A.i} of ${A.n}: turn up to ${mx}°${apMast(u) >= A.i && A.i ? " (Masters of the waves: +30°)" : ""}.`} ${AP.turn ? `${Math.abs(AP.turn)}° to ${AP.turn > 0 ? "starboard" : "port"}` : "Straight on"}</span>${apTurnBtns(mx)}<button class="tbtn primary" data-ap="turn">✓ ${AP.turn ? "Turn" : "No turn"}</button>`};
   }
   if (A.ph === "sq") {
     const q = AP.sqp;
@@ -899,6 +957,12 @@ function apImport(file) {
 }
 
 function apClick(ev) {
+  const b = ev.target.closest("[data-ap]");
+  if (AP.lkq && b && b.dataset.ap === "ask") { apAnswer(+b.dataset.n); return; }
+  if (b && ["newgame", "surryes", "start"].includes(b.dataset.ap)) AP.lkq = null;
+  apTx(() => apClick0(ev));
+}
+function apClick0(ev) {
   const t = ev.target.closest("[data-ap],[data-apdep],[data-apsel]");
   if (!t) { if (AP.menu && !ev.target.closest(".sk-menu")) { AP.menu = null; apRender(); } return; }
   if (t.dataset.apsel) { AP.sel = t.dataset.apsel; AP.menu = null; apRender(); return; }
@@ -961,6 +1025,9 @@ function apClick(ev) {
   if (k === "rudq" && A.ph === "speed" && apRudOK(u)) { A.rudq = !A.rudq; apRender(); return; }
   if (k === "disstay" && A.ph === "step" && A.disO && !A.i) { apDisStay(u); return; }
   if (k === "shchain" && A.ph === "shoot" && A.sh && apOnce(u, "Chain Shot")) { A.sh.ch = A.sh.ch === t.dataset.k ? null : t.dataset.k; if (A.sh.ch) A.sh.sel[A.sh.ch] = true; apRender(); return; }
+  if (k === "shmad" && A.ph === "shoot" && A.sh && apOnce(u, "Madriga")) { A.sh.md = A.sh.md === t.dataset.k ? null : t.dataset.k; if (A.sh.md) A.sh.sel[A.sh.md] = true; apRender(); return; }
+  if (k === "spl" && A.ph === "grap") { apSplSet(u, t.dataset.v); apRender(); return; }
+  if (k === "splgo" && A.ph === "grap") { apRepel(u, null, apSplOf(u)); return; }
   if (k === "shump" && A.ph === "shoot" && A.sh && apOnce(u, "Unstable Magic Powder")) { A.sh.ump = !A.sh.ump; apRender(); return; }
   if (/^sf/.test(k) && A.ph === "sfort") { apSfClick(k, u); return; }
   if (k === "grapple" && A.ph === "grapple") { const v = apUnit(t.dataset.v); if (v) apGrapple(u, v); return; }
@@ -1008,9 +1075,9 @@ function apChange(ev) {
 }
 
 function apSpec(u) { return (apB(u) || {}).special || []; }
-const AP_OK = ["Oars", "Engines", "Advanced Engines", "Boarding Nets", "Grappling Hooks", "Master Carpenter", "Sturdy Construction", "Swivel Guns", "Fire-oil", "Brew of Strength", "Crystal Keel of Retribution", "Sails of Honeymaze", "Mind Fog Scroll", "Hex Scroll", "Ocarina of Korgaan", "Enthral Scroll", "Headstrong", "Accurate Ordnance", "Assault vessel", "Kindred Bond", "Red Hot Shot", "Arhkblash Deelezo", "Mastery of Flame", "Corsairs", "Firebrand", "Trapper", "Enchanted Bolt Thrower", "Elemental Roar", "Legends of Adar", "Increased Storage", "Katrina von Specctra", "Master Gunner", "Lucky Crew", "Lightweight Weaponry", "Additional Weaponry (Broadside)", "Additional Weaponry (Front / Rear)", "Ogre Mercenaries", "Magical Rudder", "Boarding Axes", "Crow's Nest", "Chain Shot", "Unstable Magic Powder", "Kedge Anchor", "Vial of Sacred Water", "The Scrying Gem", "Attrition", "Hover", "Captain of the Guard", "Artillery Master", "Reinforced Walls", "Mangonel", "Hand Cannons", "Repair Dock", "Witch-fire"];
+const AP_OK = ["Oars", "Engines", "Advanced Engines", "Boarding Nets", "Grappling Hooks", "Master Carpenter", "Sturdy Construction", "Swivel Guns", "Fire-oil", "Brew of Strength", "Crystal Keel of Retribution", "Sails of Honeymaze", "Mind Fog Scroll", "Hex Scroll", "Ocarina of Korgaan", "Enthral Scroll", "Headstrong", "Accurate Ordnance", "Assault vessel", "Kindred Bond", "Red Hot Shot", "Arhkblash Deelezo", "Mastery of Flame", "Corsairs", "Firebrand", "Trapper", "Enchanted Bolt Thrower", "Elemental Roar", "Legends of Adar", "Increased Storage", "Katrina von Specctra", "Master Gunner", "Lucky Crew", "Lightweight Weaponry", "Additional Weaponry (Broadside)", "Additional Weaponry (Front / Rear)", "Ogre Mercenaries", "Magical Rudder", "Boarding Axes", "Crow's Nest", "Chain Shot", "Unstable Magic Powder", "Kedge Anchor", "Vial of Sacred Water", "The Scrying Gem", "Attrition", "Hover", "Captain of the Guard", "Artillery Master", "Reinforced Walls", "Mangonel", "Hand Cannons", "Repair Dock", "Witch-fire", "Masters of the waves", "Stormwind Captain", "Nimble", "Ice Kin Assault", "Ice Naiad Ensnarers", "Madriga", "Mage-sight", "Privateer", "Elven Eyes", "Shroud", "Partially Submerged", "Ariagful’s Flame", "Hellmortar", "Advanced Construction", "Grappling Arm", "Ensnared", "The Hunters", "Curse of Undeath", "Terror", "Vicious", "Ethereal", "Spectral Fire", "Spectral Form", "Hellfire and Brimstone", "Fury of the Damned", "Balefire", "Dead-eye McHardy"];
 const AP_FREE = {"Firebrand": ["Swivel Guns", "Grappling Hooks", "Corsairs"], "Assault vessel": ["Grappling Hooks"], "Arhkblash Deelezo": ["Red Hot Shot"]};
-const AP_ONCE = {"Sails of Honeymaze": "honey", "Mind Fog Scroll": "fog", "Hex Scroll": "hex", "Ocarina of Korgaan": "oca", "Enthral Scroll": "enth", "Katrina von Specctra": "kat", "Master Gunner": "mg", "Lucky Crew": "lucky", "Magical Rudder": "rud", "Chain Shot": "chain", "Unstable Magic Powder": "ump", "Kedge Anchor": "kedge", "Vial of Sacred Water": "vial", "The Scrying Gem": "gem", "Captain of the Guard": "cotg", "Artillery Master": "arm", "Witch-fire": "wf"};
+const AP_ONCE = {"Sails of Honeymaze": "honey", "Mind Fog Scroll": "fog", "Hex Scroll": "hex", "Ocarina of Korgaan": "oca", "Enthral Scroll": "enth", "Katrina von Specctra": "kat", "Master Gunner": "mg", "Lucky Crew": "lucky", "Magical Rudder": "rud", "Chain Shot": "chain", "Unstable Magic Powder": "ump", "Kedge Anchor": "kedge", "Vial of Sacred Water": "vial", "The Scrying Gem": "gem", "Captain of the Guard": "cotg", "Artillery Master": "arm", "Witch-fire": "wf", "Madriga": "mad"};
 function apRules(u) {
   if (u.rl) return u.rl;
   const b = apB(u) || {}, e = u.e || {}, L = (b.special || []).slice();
@@ -1033,14 +1100,26 @@ function apGrapMod(u, v) {
   if (apHas(v, "Boarding Nets")) add(-1, "boarding nets");
   if (apHooks(u)) add(1, "grappling hooks");
   if (apHas(u, "Corsairs")) add(1, "corsairs");
+  if (apHas(u, "Privateer") && apSize(v) <= apSize(u)) add(1, "privateer");
   return {m, t: w.join(", ")};
 }
+function apGh(u) { return !!u.e && apHas(u, "Ethereal"); }
+function apGhSweep() {
+  AP.g.units.forEach(u => {
+    if (u.dead || !(u.ground || u.surr || u.wreck) || !apGh(u)) return;
+    apLog(AP.g, `${u.lbl} ${u.nm} ${u.ground ? "runs aground" : u.surr ? "surrenders" : "has no crew left"} and fades away: ghost ships are removed.`, u.side);
+    u.dead = AP.g.turn || 1; u.surr = false; u.wreck = false; apUngrap(u);
+    if (u.lt && u.lt.length) apFlotDrop(u, u.x, u.y);
+  });
+}
+function apHunt(u) { return !!u.e && apHas(u, "The Hunters"); }
+function apMast(u) { return !u.e ? 0 : (apHas(u, "Masters of the waves") ? 1 : 0) + (apHas(u, "Masters of the waves") && apHas(u, "Stormwind Captain") ? 1 : 0); }
 function apOars(u) { return apHas(u, "Oars") || apHas(u, "Engines") || apHas(u, "Advanced Engines") || !!(apActOf(u) || {}).rud; }
 function apSq(u) { const b = apB(u); return !!(b && b.sq); }
 function apSize(u) { return AP_SZN[(apB(u) || {}).size] || 3; }
 function apActOf(u) { const A = AP.g && AP.g.act; return A && A.id === u.id ? A : null; }
 function apRedAng(u) { return (apB(u) || {}).turn === "red" && !apAddW(u); }
-function apTurnMax(u) { const A = apActOf(u); if (A && A.kt) return 30; return apRedAng(u) || apRl(u, "Magical Rudder") ? 45 : 30; }
+function apTurnMax(u) { const A = apActOf(u); if (A && A.kt) return 30; if (apHunt(u)) return [180, 180, 45, 30][u.hs != null ? u.hs : u.sp]; if (A && A.ph === "turn" && !A.anch && A.i >= 1 && A.i <= apMast(u)) return (apRedAng(u) || apRl(u, "Magical Rudder") ? 45 : 30) + 30; return apRedAng(u) || apRl(u, "Magical Rudder") ? 45 : 30; }
 function apRudOK(u) { const A = apActOf(u); return !!A && !A.rud && apOnce(u, "Magical Rudder") && apRedAng(u) && !apOars(u); }
 function apRudUse(u) { const A = apActOf(u); A.rud = true; apUse(u, "Magical Rudder"); apLog(AP.g, `${u.lbl}'s Magical Rudder works like oars for this activation.`, u.side); }
 function apCrippled(u) { return !apFt(u) && u.dmg > apSt(u, "Nv"); }
@@ -1048,14 +1127,18 @@ function apAlive(u) { return apIn(u) && !u.wreck; }
 function apActive(u) { return apAlive(u) && !u.surr && !u.nb; }
 function apObst(u) { return AP.g.units.filter(v => v !== u && apIn(v) && !apNs(v) && v.nb !== "ghost"); }
 
-function apSkill(u, mod, why, col, v) {
+function apSkill(u, mod, why, col, v, lk) {
   if (u.flag) mod = (mod || 0) + 1;
   if (u.hex === AP.g.turn) mod = (mod || 0) - 1;
   if (apHaunt(u)) mod = (mod || 0) - 1;
   if (apHas(u, "Kindred Bond") && apNearFriend(u, "Kindred Bond", 8)) mod = (mod || 0) + 1;
-  const r = apRoll(6), need = AP_SKILL[u.crew || 0], tot = r + (mod || 0), ok = r !== 1 && tot >= need;
-  AP.rq.push({pr: [u.id, v && v.id], lab: `${u.lbl} ${why}: ${need}+ needed${mod ? ` (${mod > 0 ? "+" : ""}${mod})` : ""}`, dice: [pcDie("d6", r, col || (u.side ? "A" : "S"), ok)]});
-  apLog(AP.g, `${u.lbl} ${why}: rolled ${r}${mod ? ` ${mod > 0 ? "+" : ""}${mod}` : ""}, needed ${need}+, ${ok ? "passed" : "failed"}.`, u.side);
+  const need = AP_SKILL[u.crew || 0], one = (r, ok, w) => {
+    AP.rq.push({pr: [u.id, v && v.id], lab: `${u.lbl} ${w}: ${need}+ needed${mod ? ` (${mod > 0 ? "+" : ""}${mod})` : ""}`, dice: [pcDie("d6", r, col || (u.side ? "A" : "S"), ok)]});
+    apLog(AP.g, `${u.lbl} ${w}: rolled ${r}${mod ? ` ${mod > 0 ? "+" : ""}${mod}` : ""}, needed ${need}+, ${ok ? "passed" : "failed"}.`, u.side);
+  }, test = r => r !== 1 && r + (mod || 0) >= need;
+  let r = apRoll(6), ok = test(r);
+  one(r, ok, why);
+  if (!ok && lk !== -1 && apLucky(u, `${esc(why)}: rolled ${r}${mod ? ` ${mod > 0 ? "+" : ""}${mod}` : ""}, ${need}+ needed, failed.`, lk === 1)) { r = apRoll(6); ok = test(r); one(r, ok, `${why}, Lucky Crew re-roll`); }
   return ok;
 }
 function apD(n, s, u, why, col) {
@@ -1071,6 +1154,7 @@ function apDamage(u, n, why, brd) {
   if (u.nb) { apNbDamage(u, n, brd); return; }
   if (u.kr) { const g = AP.g, sd = g.kAtk; u.dmg += n; if (sd === 0 || sd === 1) { g.kt = g.kt || [0, 0]; g.kt[sd] += n; } apLog(g, `The kraken takes ${n} damage${why ? ` (${why})` : ""}, but it cannot be killed.`, 2); return; }
   if (u.wreck) { if (!brd) { u.dead = AP.g.turn || 1; u.blaze = false; apLog(AP.g, `The wreck of ${u.lbl} ${u.nm} is hit and sinks.`, u.side); } return; }
+  if (u.e && apHas(u, "Advanced Construction")) { n -= 2; if (n <= 0) { apLog(AP.g, `${u.lbl}'s Advanced Construction shrugs off the damage${why ? ` (${why})` : ""}.`, u.side); return; } }
   const was = apCrippled(u);
   u.dmg += n;
   apLog(AP.g, `${u.lbl} ${u.nm} takes ${n} damage${why ? ` (${why})` : ""}. Damage ${u.dmg} of ${apSt(u, "SP")}.`, u.side);
@@ -1086,6 +1170,7 @@ function apDamage(u, n, why, brd) {
 
 function apPivot(u, x, y, a, d) {
   if (!d) return {x, y, a};
+  if (apHunt(u) && (u.hs != null ? u.hs : u.sp) <= 1) return {x, y, a: ((a + d) % 360 + 360) % 360};
   const f = apFwd(a), r = apRt(a), L = apLen(u) / 2, W = apWid(u) / 2, s = d > 0 ? 1 : -1;
   const px = x - f[0] * L + s * r[0] * W, py = y - f[1] * L + s * r[1] * W;
   const t = d * Math.PI / 180, c = Math.cos(t), sn = Math.sin(t), dx = x - px, dy = y - py;
@@ -1167,6 +1252,29 @@ function apHitTerrain(u, full, what) {
   apSlow(u);
 }
 
+function apSweptPoly(u, x, y, a, d) { const A = apCorners(u, x, y, a), e = apFwdPos(x, y, a, d), B = apCorners(u, e.x, e.y, a); return [B[0], B[1], A[2], A[3]]; }
+function apNudge(v, u, x, y, a, d) {
+  const g = AP.g, P = apSweptPoly(u, x, y, a, d), oth = g.units.filter(w => w !== v && w !== u && apIn(w) && !apFl(w));
+  for (let r = 0.1; r <= 9; r += 0.1) for (let k = 0; k < 16; k++) {
+    const t = k * Math.PI / 8, nx = v.x + Math.sin(t) * r, ny = v.y - Math.cos(t) * r, C = apCorners(v, nx, ny, v.a);
+    if (apOverlap(C, P) || apOffTable(C) || oth.some(w => apOverlap(C, apCorners(w))) || g.ter.some(q => apSolid(q) && apOverlap(C, q.poly))) continue;
+    v.x = nx; v.y = ny;
+    apLog(g, `${v.lbl} is pushed ${r.toFixed(1)}" clear of ${u.lbl}.`, v.side);
+    return true;
+  }
+  return false;
+}
+function apGhPass(u, v, x, y, a, rem) {
+  const g = AP.g, ru = apD(1, 10, u, `meets ${v.lbl} as a ghost: D10 + Crew Strength ${apCS(u)}`, u.side ? "A" : "S")[0], rv = apD(1, 10, v, `meets ${u.lbl} as a ghost: D10 + Crew Strength ${apCS(v)}`, v.side ? "A" : "S")[0], cu = apCS(u), cv = apCS(v);
+  apLog(g, `${u.lbl} and ${v.lbl} pass through each other.`, u.side);
+  g.kAtk = u.side; apDamage(v, ru + cu, `passed through by ${u.lbl}`);
+  g.kAtk = v.side; apDamage(u, rv + cv, `passing through ${v.lbl}`);
+  if (v.dead) return rem;
+  const V = apCorners(v), on = d => { const p = apFwdPos(x, y, a, d); return apOverlap(apCorners(u, p.x, p.y, a), V); };
+  if (!on(rem)) return rem;
+  for (let d = rem; d <= rem + 9; d += 0.1) { const p = apFwdPos(x, y, a, d); if (!on(d) && !apHitAt(u, p.x, p.y, a, [v.id]).length && !apOffTable(apCorners(u, p.x, p.y, a))) return d; }
+  return 0;
+}
 function apStep(u, dist, opt) {
   const g = AP.g, A = g.act, full = u.sp === 3 && !apSq(u);
   const res = {evd: false, end: false, ground: false};
@@ -1224,10 +1332,24 @@ function apStep(u, dist, opt) {
       if (c) { a = c.p.a; x = c.p.x; y = c.p.y; }
       res.end = true; rem = 0; break;
     }
+    if (h.k === "ship" && (apGh(u) || apGh(h.v))) { rem = apGhPass(u, h.v, x, y, a, rem); ign.push(h.v.id); continue; }
+    if (h.k === "ship" && apSq(h.v) && h.v.side !== u.side && !apSq(u) && apSize(u) >= 3 && !u.ground && !apGd(u)) {
+      const v = h.v, go = apIsAI(u) ? apSize(u) >= 4 && apSt(u, "SP") - u.dmg > 16 : apAsk({u: u.id, txt: `The squadron ${esc(v.lbl)} is in ${esc(u.lbl)}'s way. Plough on, or try to evade it? Ploughing on means no evade roll: if the squadron evades it is pushed aside, otherwise you collide. Either way your ship finishes its move.`, b: [["⚔ Plough on", 1], ["Evade as normal", 0]]}) === 1;
+      if (go) {
+        apLog(g, `${u.lbl} holds its course at ${v.lbl}.`, u.side);
+        if (g.act) (g.act.evs = g.act.evs || []).push(v.id);
+        if (!apSkill(v, 1 + (apSize(v) <= apSize(u) - 2 ? 2 : 0), `evades ${u.lbl}`, null, u)) apCollide(u, v, full);
+        if (!u.dead && !v.dead && !apNudge(v, u, x, y, a, rem)) { res.end = true; rem = 0; break; }
+        ign.push(v.id);
+        continue;
+      }
+    }
     if (h.k === "ship") {
       const v = h.v, bonus = s => (apSize(s) <= apSize(s === u ? v : u) - 2 ? 2 : 0);
-      const e1 = u.ground || apGd(u) ? false : apSkill(u, 1 + bonus(u), `evades ${v.lbl}`, null, v);
-      const e2 = v.ground || apGd(v) || v.wreck ? false : apSkill(v, v.kr ? 0 : 1 + bonus(v), `evades ${u.lbl}`, null, u);
+      const f1 = lk => u.ground || apGd(u) ? false : apSkill(u, 1 + bonus(u), `evades ${v.lbl}`, null, v, lk);
+      const f2 = lk => v.ground || apGd(v) || v.wreck ? false : apSkill(v, v.kr ? 0 : 1 + bonus(v), `evades ${u.lbl}`, null, u, lk);
+      let e1, e2;
+      if (apIsAI(u)) { e1 = f1(); e2 = f2(e1 ? -1 : 0); } else { e2 = f2(); e1 = f1(e2 ? -1 : 0); }
       res.evd = true;
       if (g.act && !(v.ground || apGd(v) || v.wreck)) (g.act.evs = g.act.evs || []).push(v.id);
       if (e1 || e2) {
@@ -1253,7 +1375,7 @@ function apStep(u, dist, opt) {
 function apTurnOrder(g) {
   const w = g.wind == null ? 6 : g.wind, src = apFwd(w * 45), dir = [-src[0], -src[1]];
   const key = u => Math.min(...apCorners(u).map(p => p[0] * dir[0] + p[1] * dir[1]));
-  return g.units.filter(u => !u.kr && !apFt(u) && (apActive(u) || (u.wreck && u.blaze && apIn(u))) && !u.act).sort((p, q) => {
+  return g.units.filter(u => !u.kr && !apFt(u) && (apActive(u) || (u.blaze && apIn(u) && (u.wreck || u.surr))) && !u.act).sort((p, q) => {
     const d = key(p) - key(q);
     if (Math.abs(d) > 0.05) return d;
     const cr = c => [0, -1, 1][c || 0];
@@ -1284,17 +1406,18 @@ function apWindRoll() {
 
 function apShow(cb, title, sub) {
   const rq = AP.rq.slice(); AP.rq = [];
-  if (!rq.length || AP.fast || !AP.show) { cb(); return; }
+  if (!rq.length || AP.fast || !AP.show) { apTx(cb); return; }
+  if (AP.tx) AP.tx.shown = true;
   apSave(); apRender();
   const pics = pcSides(rq, id => { const u = apUnit(id); return u && {img: apImg(u), side: u.side, lbl: u.lbl, nm: u.nm, cls: "pc-c"}; });
-  if (!pcDice(() => rq.map((r, i) => ({label: r.lab, dice: r.dice, res: r.res, pics: pics[i]})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "ar")) cb();
+  if (!pcDice(() => rq.map((r, i) => ({label: r.lab, dice: r.dice, res: r.res, pics: pics[i]})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, () => apTx(cb), "ar")) { if (AP.tx) AP.tx.shown = false; apTx(cb); }
 }
 
 function apBeginTurn() {
   const g = AP.g;
   if (g.phase === "over") return;
   if (g.phase === "ready") g.phase = "turn";
-  g.units.forEach(u => { u.act = false; u.evd = false; u.fd = {}; u.tie = Math.random(); });
+  g.units.forEach(u => { u.act = u.skip === g.turn && !u.blaze; if (u.act) apLog(g, `${u.lbl} only came back to the table last turn, so it counts as having acted.`, u.side); u.evd = false; u.fd = {}; u.tie = apRnd(); });
   g.wmod = 0; g.kt = [0, 0];
   apAIItems();
   if (apItemOpts().length) { g.phase = "items"; apSave(); apRender(); return; }
@@ -1441,6 +1564,10 @@ function apActStart(u) {
     apShow(() => apAfterMove(u), `Wreck of ${u.lbl}`, "");
     return;
   }
+  if (u.surr || u.skip === g.turn) {
+    if (u.blaze && !A.fire) { apFireTest(u, apCanHands(u)); return; }
+    A.ph = "done"; A.stop = true; apAfterMove(u); return;
+  }
   if (u.blaze && !A.fire) {
     const can = apCanHands(u), vial = apOnce(u, "Vial of Sacred Water");
     if (apIsAI(u) && vial) { apVial(u); apActStart(u); return; }
@@ -1451,14 +1578,14 @@ function apActStart(u) {
   if (!A.nerve) {
     A.nerve = true;
     if (apNeedNerve(u)) {
-      if (!apSkill(u, 0, "takes a nerve test (crippled near the enemy)") && !((u.flag || apHas(u, "Headstrong")) && apSkill(u, 0, `re-rolls the nerve test (${u.flag ? "flagship" : "Headstrong"})`))) { u.surr = true; A.ph = "done"; apLog(g, `${u.lbl} ${u.nm} strikes its colours and surrenders.`, u.side); if (u.lt && u.lt.length) { const o = g.units.filter(e => e.side !== u.side && !e.kr && !apNs(e) && apActive(e)).sort((p, q) => Math.hypot(p.x - u.x, p.y - u.y) - Math.hypot(q.x - u.x, q.y - u.y))[0]; if (o) apFlotGive(u, o, "handed over on surrender"); } if (u.loot) { const o = g.units.filter(e => e.side !== u.side && !e.kr && !apNs(e) && apActive(e)).sort((p, q) => Math.hypot(p.x - u.x, p.y - u.y) - Math.hypot(q.x - u.x, q.y - u.y))[0]; if (o) apLootGive(u, o, "handed over on surrender"); else u.loot = 0; } }
+      if (!apSkill(u, 0, "takes a nerve test (crippled near the enemy)", null, null, u.flag || apHas(u, "Headstrong") ? -1 : 1) && !((u.flag || apHas(u, "Headstrong")) && apSkill(u, 0, `re-rolls the nerve test (${u.flag ? "flagship" : "Headstrong"})`, null, null, -1))) { u.surr = true; A.ph = "done"; apLog(g, `${u.lbl} ${u.nm} strikes its colours and surrenders.`, u.side); if (u.lt && u.lt.length) { const o = g.units.filter(e => e.side !== u.side && !e.kr && !apNs(e) && apActive(e)).sort((p, q) => Math.hypot(p.x - u.x, p.y - u.y) - Math.hypot(q.x - u.x, q.y - u.y))[0]; if (o) apFlotGive(u, o, "handed over on surrender"); } if (u.loot) { const o = g.units.filter(e => e.side !== u.side && !e.kr && !apNs(e) && apActive(e)).sort((p, q) => Math.hypot(p.x - u.x, p.y - u.y) - Math.hypot(q.x - u.x, q.y - u.y))[0]; if (o) apLootGive(u, o, "handed over on surrender"); else u.loot = 0; } }
       apShow(() => { if (u.surr) apAfterMove(u); else apActStart(u); }, `${u.lbl} nerve test`, "");
       return;
     }
   }
   if (g.scn === 16 && !A.sf && !A.conc && apSfStart(u)) return;
   if (apGd(u) && !A.dis) {
-    if (apIsAI(u)) { const o = apAIGrapChoice(u); if (o.dis) apDisengage(u); else apRepel(u, o.v); }
+    if (apIsAI(u)) { const o = apAIGrapChoice(u); if (o.dis) apDisengage(u); else apRepel(u, o.v, o.spl); }
     else { A.ph = "grap"; apSave(); apRender(); }
     return;
   }
@@ -1484,7 +1611,7 @@ function apActStart(u) {
     return;
   }
   A.ph = apSq(u) ? "sq" : "speed";
-  if (apIsAI(u)) { apSave(); apRender(); clearTimeout(AP.timer); AP.timer = setTimeout(() => apAIAct(u), AP.fast ? 0 : 300); return; }
+  if (apIsAI(u)) { apSave(); apRender(); apTm(() => apAIAct(u), AP.fast ? 0 : 300); return; }
   apSave(); apRender();
 }
 
@@ -1561,6 +1688,7 @@ function apAfterShoot(u) {
 
 function apAfterMove(u) {
   const g = AP.g;
+  apGhSweep();
   if (g.pcrit && g.pcrit.length) {
     const L = g.pcrit; g.pcrit = [];
     L.forEach(c => { const v = apUnit(c.id); for (let i = 0; v && i < c.n && !v.dead; i++) apCritRoll(v); });
@@ -1584,8 +1712,7 @@ function apAfterMove(u) {
   apScore();
   g.act = null;
   apSave(); apRender();
-  clearTimeout(AP.timer);
-  AP.timer = setTimeout(apFt(u) ? apFtNext : apNext, AP.fast ? 0 : (u.side ? 350 : 150));
+  apTm(apFt(u) ? apFtNext : apNext, AP.fast ? 0 : (u.side ? 350 : 150));
 }
 
 function apOffCheck(u) {
@@ -1641,7 +1768,7 @@ function apReturnShips() {
       if (!apOffTable(P) && !g.units.some(v => v !== u && apIn(v) && apOverlap(P, apCorners(v))) && !g.ter.some(t => apSolid(t) && apOverlap(P, t.poly))) { best = {x, y}; break; }
     }
     if (!best) return;
-    u.x = best.x; u.y = best.y; u.a = a; u.sp = 1; u.off = null; u.act = true;
+    u.x = best.x; u.y = best.y; u.a = a; u.sp = 1; u.off = null; u.act = true; u.skip = g.turn + 1;
     apLog(g, `${u.lbl} ${u.nm} returns to the table${apFl(u) ? "" : " at steady speed"}.`, u.side);
   });
 }
@@ -1664,8 +1791,7 @@ function apEndRest() {
   if (apGameEnd(true)) return;
   g.turn++;
   apSave(); apRender();
-  clearTimeout(AP.timer);
-  AP.timer = setTimeout(apBeginTurn, AP.fast ? 0 : 500);
+  apTm(apBeginTurn, AP.fast ? 0 : 500);
 }
 
 function apGameEnd(endOfTurn) {
@@ -1687,6 +1813,13 @@ function apFinish() {
 }
 
 function apSimPlan(u, sp, turns, fe) {
+  if (!apHunt(u)) return apSimPlan0(u, sp, turns, fe);
+  u.hs = sp;
+  const r = apSimPlan0(u, sp, turns, fe);
+  delete u.hs;
+  return r;
+}
+function apSimPlan0(u, sp, turns, fe) {
   const g = AP.g;
   let x = u.x, y = u.y, a = u.a, bad = 0;
   const n = sp === 0 ? (u.sp === 1 ? 1 : 0) : sp;
@@ -1739,11 +1872,15 @@ function apPosScore0(u, x, y, a) {
 }
 
 function apAIPlan(u) {
-  const g = AP.g, mx = apTurnMax(u), opts = apSpeedOpts(u), T = [-mx, -mx / 2, 0, mx / 2, mx];
+  const g = AP.g, opts = apSpeedOpts(u), hu = apHunt(u), ms = apMast(u);
   const cands = [];
   opts.forEach(sp => {
+    if (hu) u.hs = sp;
+    const mx = apTurnMax(u);
+    delete u.hs;
+    const T = mx > 90 ? [-135, -90, -45, 0, 45, 90, 135, 180] : [-mx, -mx / 2, 0, mx / 2, mx], T1 = ms ? [-mx - 30].concat(T, mx + 30) : T, T2 = ms > 1 ? T1 : T;
     const n = sp === 0 ? (u.sp === 1 ? 1 : 0) : sp;
-    const seqs = n === 0 ? (u.sp === 0 ? T.map(t => [t]) : [[]]) : n === 1 ? T.map(t => [t]) : n === 2 ? T.flatMap(a => T.map(b => [a, b])) : T.flatMap(a => T.flatMap(b => [-mx, 0, mx].map(c => [a, b, c])));
+    const seqs = n === 0 ? (u.sp === 0 ? T.map(t => [t]) : [[]]) : n === 1 ? T1.map(t => [t]) : n === 2 ? T1.flatMap(a => T2.map(b => [a, b])) : T1.flatMap(a => T.flatMap(b => [-mx, 0, mx].map(c => [a, b, c])));
     seqs.forEach(tr => {
       const fe = {};
       const r = apSimPlan(u, sp, tr, fe);
@@ -1769,7 +1906,7 @@ function apAIPlan(u) {
 }
 
 function apIsAI(u) { return u.side === 1 || AP.auto; }
-function apAIGoLater(u) { clearTimeout(AP.timer); AP.timer = setTimeout(() => apAIGo(u), AP.fast ? 0 : 320); if (!AP.fast) { apSave(); apRender(); } }
+function apAIGoLater(u) { apTm(() => apAIGo(u), AP.fast ? 0 : 320); if (!AP.fast) { apSave(); apRender(); } }
 
 function apAIAct(u) {
   const g = AP.g, A = g.act;
@@ -1837,7 +1974,7 @@ function apAISq(u) {
 }
 
 function apTurnBtns(mx) {
-  return `<button class="tbtn" data-ap="tset" data-d="${-mx}">⟲ ${mx}°</button><button class="tbtn" data-ap="tadd" data-d="-5">↺ 5°</button><button class="tbtn" data-ap="tset" data-d="0">Straight</button><button class="tbtn" data-ap="tadd" data-d="5">5° ↻</button><button class="tbtn" data-ap="tset" data-d="${mx}">${mx}° ⟳</button>`;
+  return `<button class="tbtn" data-ap="tset" data-d="${-mx}">⟲ ${mx}°</button>${mx > 45 ? `<button class="tbtn" data-ap="tadd" data-d="-30">↺ 30°</button>` : ""}<button class="tbtn" data-ap="tadd" data-d="-5">↺ 5°</button><button class="tbtn" data-ap="tset" data-d="0">Straight</button><button class="tbtn" data-ap="tadd" data-d="5">5° ↻</button>${mx > 45 ? `<button class="tbtn" data-ap="tadd" data-d="30">30° ↻</button>` : ""}<button class="tbtn" data-ap="tset" data-d="${mx}">${mx}° ⟳</button>`;
 }
 
 function apStepPreview(u, pre) {
@@ -2116,11 +2253,20 @@ function apShotMods(u, v, o, fb) {
   if (apHaunt(u)) add(-1, "ghost ship near");
   if (u.nb === "tower") apTowerMods(add);
   if (v.fog === AP.g.turn) add(-2, "mind fog");
+  if (o.d > 8 && apRl(v, "Shroud")) add(-1, "shroud over 8\"");
+  if (apRl(v, "Partially Submerged")) add(-1, "partially submerged");
   return {m, why};
 }
-function apNeed(m, t, d, ao) { return 6 - m - (t === "IDW" ? (ao ? -1 : -2) : d > 10 ? -1 : 0); }
-function apNeedTxt(p, m, d) {
-  const L = Object.keys(p.w).filter(t => apWr(p, t) >= d).map(t => [t, Math.max(2, apNeed(m, t, d))]);
+function apIdw(u) { return apRl(u, "Accurate Ordnance") || apRl(u, "Hellmortar") ? -1 : -2; }
+function apLong(u) { return apRl(u, "Elven Eyes") ? 0 : -1; }
+function apNeed(m, t, d, u) { return 6 - m - (t === "IDW" ? apIdw(u) : d > 10 ? apLong(u) : 0); }
+function apHitD(u, t, d) {
+  const gh = apRl(u, "Spectral Fire"), f = apRl(u, "Fury of the Damned") ? 1 : 0;
+  if (t === "IDW") return (apRl(u, "Hellfire and Brimstone") ? 5 : gh ? 2 : apRl(u, "Hellmortar") ? 4.47 : 3.5) + f + (apRl(u, "Balefire") ? 2 : 0);
+  return (gh ? 2 : AP_WDMG[t] * (d <= 3 ? 2 : 1)) + f;
+}
+function apNeedTxt(p, m, d, sh) {
+  const L = Object.keys(p.w).filter(t => apWr(p, t) >= d).map(t => [t, Math.max(2, apNeed(m, t, d, sh))]);
   const u = [...new Set(L.map(x => x[1]))];
   const f = n => n > 10 ? "no chance" : n + "+";
   return u.length === 1 ? f(u[0]) : L.map(x => `${x[0]} ${f(x[1])}`).join(", ");
@@ -2132,7 +2278,7 @@ function apDice(p, d) { return Object.keys(p.w).filter(t => apWr(p, t) >= d).red
 function apExpDmg(u, p, v, o, fb) {
   const M = apShotMods(u, v, o, fb);
   let e = 0;
-  Object.keys(p.w).forEach(t => { if (apWr(p, t) < o.d) return; const ph = apPHit(apNeed(M.m, t, o.d)); e += p.w[t] * ph * (t === "IDW" ? 3.5 : AP_WDMG[t] * (o.d <= 3 ? 2 : 1)); });
+  Object.keys(p.w).forEach(t => { if (apWr(p, t) < o.d) return; e += p.w[t] * apPHit(apNeed(M.m, t, o.d, u)) * apHitD(u, t, o.d); });
   return e;
 }
 
@@ -2157,19 +2303,22 @@ function apFire(u, k, v, o, fb, react) {
   g.kAtk = u.side;
   if (o.ch) { if (o.d <= 3 && apOnce(u, "Chain Shot")) { apUse(u, "Chain Shot"); apLog(g, `${u.lbl} loads chain shot.`, u.side); } else o.ch = false; }
   const M = apShotMods(u, v, o, fb), D = [];
-  let bolt = p.bolt && !apSq(v);
+  let bolt = p.bolt && !apSq(v), nfl = 0;
   ["H", "L", "C", "IDW"].forEach(t => {
     if (!p.w[t] || apWr(p, t) < o.d) return;
-    const need = apNeed(M.m, t, o.d, apHas(u, "Accurate Ordnance"));
+    const need = apNeed(M.m, t, o.d, u), fl = t === "C" && apRl(u, "Ariagful’s Flame");
     for (let i = 0; i < p.w[t]; i++) {
-      const r = apRoll(10), bt = t === "L" && bolt;
+      let r = apRoll(10), rr = false;
+      const bt = t === "L" && bolt;
       if (bt) bolt = false;
-      D.push({t, r, need, bt, hit: r !== 1 && r >= need});
+      if (fl && r === 1) { r = apRoll(10); rr = true; nfl++; }
+      D.push({t, r, need, bt, rr, hit: r !== 1 && r >= need});
     }
   });
-  const extra = [o.d > 10 && (p.w.H || p.w.L || p.w.C) ? "−1 over 10\" (not IDW)" : "", p.w.IDW ? (apHas(u, "Accurate Ordnance") ? "IDW −1 (Accurate Ordnance)" : "IDW −2") : ""].filter(Boolean);
-  AP.rq.push({pr: [u.id, v.id], lab: `${u.lbl} ${AP_PNM[k].toLowerCase()} at ${v.lbl}, ${o.d.toFixed(1)}": ${D.length} D10, hit ${apNeedTxt(p, M.m, o.d)}${M.why.concat(extra).length ? ` (${M.why.concat(extra).join(", ")})` : ""}`, dice: D.map(d => pcDie("d10", d.r, d.t, d.hit))});
-  const miss = D.filter(d => !d.hit).length;
+  if (nfl) apLog(g, `Ariagful's Flame: ${u.lbl} re-rolled ${nfl} one${nfl === 1 ? "" : "s"}.`, u.side);
+  const extra = [o.d > 10 && apLong(u) && (p.w.H || p.w.L || p.w.C) ? "−1 over 10\" (not IDW)" : "", p.w.IDW ? `IDW −${-apIdw(u)}${apIdw(u) === -1 ? ` (${apRl(u, "Hellmortar") ? "Hellmortar" : "Accurate Ordnance"})` : ""}` : "", nfl ? `${nfl} one${nfl === 1 ? "" : "s"} re-rolled by Ariagful's Flame` : ""].filter(Boolean);
+  AP.rq.push({pr: [u.id, v.id], lab: `${u.lbl} ${AP_PNM[k].toLowerCase()} at ${v.lbl}, ${o.d.toFixed(1)}": ${D.length} D10, hit ${apNeedTxt(p, M.m, o.d, u)}${M.why.concat(extra).length ? ` (${M.why.concat(extra).join(", ")})` : ""}`, dice: D.map(d => pcDie("d10", d.r, d.t, d.hit))});
+  const miss = D.filter(d => !d.hit && !d.rr).length;
   if (miss && (apMG(u) || apLC(u))) {
     if (!apIsAI(u)) { g.act.rr = {sid: u.id, k, v: v.id, o, fb: !!fb, react: !!react, D}; return "wait"; }
     if (apMG(u) && miss >= Math.max(2, Math.ceil(D.length / 2)) && pcErrH("mg" + g.turn + u.id + k) > 0.15) apReroll(u, D, "mg", v);
@@ -2178,28 +2327,39 @@ function apFire(u, k, v, o, fb, react) {
   apFireApply(u, k, v, o, fb, react, D);
 }
 function apReroll(u, D, how, v) {
-  const L = how === "mg" ? D.filter(d => !d.hit) : D;
+  const L = D.filter(d => !d.rr && (how !== "mg" || !d.hit));
   L.forEach(d => { d.r = apRoll(10); d.hit = d.r !== 1 && d.r >= d.need; });
   const rn = how === "mg" ? apMG(u) : apLC(u);
   apUse(u, rn);
-  AP.rq.push({pr: [u.id, v && v.id], lab: `${u.lbl} re-rolls ${how === "mg" ? `${L.length} miss${L.length === 1 ? "" : "es"} (${rn})` : `all ${L.length} dice (${rn})`}`, dice: L.map(d => pcDie("d10", d.r, d.t, d.hit))});
+  AP.rq.push({pr: [u.id, v && v.id], lab: `${u.lbl} re-rolls ${how === "mg" ? `${L.length} miss${L.length === 1 ? "" : "es"} (${rn})` : `${L.length} dice (${rn})`}`, dice: L.map(d => pcDie("d10", d.r, d.t, d.hit))});
   apLog(AP.g, `${u.lbl} uses ${how === "mg" ? `its ${rn} to re-roll the misses` : `its ${rn} to re-roll every die`}.`, u.side);
 }
 function apFireApply(u, k, v, o, fb, react, D) {
-  const g = AP.g, h = {H: 0, L: 0, C: 0, IDW: 0};
+  const g = AP.g, h = {H: 0, L: 0, C: 0, IDW: 0}, gh = apRl(u, "Spectral Fire"), de = apRl(u, "Dead-eye McHardy");
   let crits = 0, idwMiss = 0;
-  D.forEach(d => { if (d.hit) { h[d.t]++; if (!apSq(v) && (d.bt || d.r === 10 || (d.t === "IDW" && d.r === 9))) crits++; } else if (d.t === "IDW") idwMiss++; });
-  if (v.kr || apFt(v)) crits = 0;
+  D.forEach(d => { if (d.hit) { h[d.t]++; if (!apSq(v) && (d.bt || d.r === 10 || (d.r === 9 && (de || d.t === "IDW")))) crits++; } else if (d.t === "IDW") idwMiss++; });
+  if (v.kr || apFt(v) || gh || apGh(v)) crits = 0;
   const pw = !react && (apActOf(u) || {}).ump;
   if (pw) { pw.h += h.L; pw.m += D.filter(d => d.t === "L").length - h.L; }
   const n = D.length, pb = o.d <= 3, rake = apRake(u, k, v), nd = h.H + h.L + h.C;
   const base = h.H * 2 + h.L * (pw ? 2 : 1) + h.C * 3;
-  let dmg = rake === "stern" ? base * (pb ? 3 : 2) : base * (pb ? 2 : 1) + (rake === "bow" ? nd : 0);
-  const ext = [];
-  if (pb && base) ext.push("point blank");
-  if (rake && nd) ext.push(rake === "bow" ? "bow rake" : "stern rake");
-  if (h.IDW) { const r = apD(h.IDW, 6, u, `indirect hits: D6 damage each`, "W"); dmg += r.reduce((s, x) => s + x, 0); }
+  const mad = o.md && !pb && !gh && !fb && !react && nd && apOnce(u, "Madriga"), ext = [], sum = L => L.reduce((t, x) => t + x, 0);
+  let dmg = base * (rake === "stern" ? 2 : 1) + (rake === "bow" ? nd : 0) + (pb ? base : mad ? base - D.filter(d => d.hit && d.bt).length : 0), fire = false;
+  if (gh) { dmg = nd ? sum(apD3(nd, u, "ghostly hits: D3 each")) : 0; if (nd) ext.push("D3 a hit"); }
+  else {
+    if (pb && base) ext.push("point blank");
+    if (mad) { apUse(u, "Madriga"); ext.push("Madriga, as if point blank"); }
+    if (rake && nd) ext.push(rake === "bow" ? "bow rake" : "stern rake");
+  }
+  if (h.IDW) {
+    const hb = apRl(u, "Hellfire and Brimstone");
+    if (hb || gh) dmg += sum(apD3(h.IDW, u, hb ? "Hellfire and Brimstone: D3+3 each" : "ghostly hits: D3 each")) + (hb ? 3 * h.IDW : 0);
+    else if (apRl(u, "Hellmortar")) for (let i = 0; i < h.IDW; i++) dmg += Math.max(...apD(2, 6, u, "Hellmortar: 2D6, keep the highest", "W"));
+    else dmg += sum(apD(h.IDW, 6, u, `indirect hits: D6 damage each`, "W"));
+    if (apRl(u, "Balefire")) { dmg += h.IDW; fire = true; ext.push("Balefire"); }
+  }
   const nh = nd + h.IDW;
+  if (nh && apRl(u, "Fury of the Damned")) { dmg += nh; ext.push("Fury of the Damned"); }
   if (pw && h.L) ext.push("magic powder");
   if (o.ch && nh) {
     dmg += nh; ext.push("chain shot");
@@ -2211,19 +2371,20 @@ function apFireApply(u, k, v, o, fb, react, D) {
   if (grp.length > 1 && dmg > 0) { const per = Math.ceil(dmg / grp.length); apLog(g, `The damage is split between the ${grp.length} ships in the grapple: ${per} each.`, u.side); grp.forEach(w => apDamage(w, per, `${u.lbl} ${AP_PNM[k].toLowerCase()}, into the grapple`)); }
   else apDamage(v, dmg, `${u.lbl} ${AP_PNM[k].toLowerCase()}`);
   apFtWitch(u, v, dmg);
+  if (fire && dmg > 0 && !v.dead && !v.wreck && !v.blaze) apIgnite(v);
   if (crits && !v.dead) {
     if (react) { g.pcrit = g.pcrit || []; g.pcrit.push({id: v.id, n: crits}); apLog(g, `${v.lbl}'s ${crits} critical hit${crits > 1 ? "s are" : " is"} applied at the end of its activation.`, v.side); }
     else for (let i = 0; i < crits && !v.dead; i++) apCritRoll(v);
     if (apHas(u, "Red Hot Shot")) for (let i = 0; i < crits && !v.dead && !v.kr; i++) {
       const r = apD(1, 6, u, "Red Hot Shot: 5+ sets the target ablaze", "W")[0];
-      if (r >= 5) { const was = v.blaze; apIgnite(v); if (apHas(u, "Arhkblash Deelezo") && !v.dead) { v.blaze2 = true; if (was) apLog(g, `${v.lbl} gets a second blaze marker.`, v.side); } }
+      if (r >= 5) { const was = v.blaze; apIgnite(v); if (apHas(u, "Arhkblash Deelezo") && !v.dead && v.blaze) { v.blaze2 = true; if (was) apLog(g, `${v.lbl} gets a second blaze marker.`, v.side); } }
     }
   }
   for (let i = 0; i < idwMiss; i++) apDrift(u, v);
 }
 function apRRHtml() {
-  const R = AP.g.act.rr, u = apUnit(R.sid), v = apUnit(R.v), miss = R.D.filter(d => !d.hit).length;
-  return `<span class="sk-fwhy">${esc(u.lbl)} ${AP_PNM[R.k].toLowerCase()} at ${esc(v.lbl)}: ${R.D.length - miss} hit${R.D.length - miss === 1 ? "" : "s"}, ${miss} miss${miss === 1 ? "" : "es"} (rolled ${R.D.map(d => d.r).join(", ")}). Use a once-per-game re-roll?</span>${apMG(u) ? `<button class="tbtn" data-ap="rrmg">🎯 ${apMG(u)}: re-roll the ${miss} miss${miss === 1 ? "" : "es"}</button>` : ""}${apLC(u) ? `<button class="tbtn" data-ap="rrlc">🍀 ${apLC(u)}: re-roll all ${R.D.length} dice</button>` : ""}<button class="tbtn primary" data-ap="rrkeep">Keep the roll</button>`;
+  const R = AP.g.act.rr, u = apUnit(R.sid), v = apUnit(R.v), miss = R.D.filter(d => !d.hit).length, free = R.D.filter(d => !d.hit && !d.rr).length;
+  return `<span class="sk-fwhy">${esc(u.lbl)} ${AP_PNM[R.k].toLowerCase()} at ${esc(v.lbl)}: ${R.D.length - miss} hit${R.D.length - miss === 1 ? "" : "s"}, ${miss} miss${miss === 1 ? "" : "es"} (rolled ${R.D.map(d => d.r).join(", ")}). Use a once-per-game re-roll?</span>${apMG(u) ? `<button class="tbtn" data-ap="rrmg">🎯 ${apMG(u)}: re-roll ${free} miss${free === 1 ? "" : "es"}</button>` : ""}${apLC(u) ? `<button class="tbtn" data-ap="rrlc">🍀 ${apLC(u)}: re-roll ${R.D.filter(d => !d.rr).length} dice</button>` : ""}<button class="tbtn primary" data-ap="rrkeep">Keep the roll</button>`;
 }
 function apRRDone(how) {
   const g = AP.g, A = g.act, R = A.rr, u = apUnit(R.sid), v = apUnit(R.v);
@@ -2236,9 +2397,14 @@ function apRRDone(how) {
 
 function apCritRoll(v) {
   if (v.kr) return;
-  const d = [apRoll(6), apRoll(6)];
-  AP.rq.push({pr: [null, v.id], lab: `${v.lbl} critical hit (2D6): 2-3 sails, 4-5 heavy, 6-8 light, 9-10 heavy, 11-12 crippling`, dice: d.map(x => pcDie("d6", x, "W"))});
-  apCrit(v, d[0] + d[1]);
+  const d = [apRoll(6), apRoll(6)], P = apCorners(v), ms = AP.g.units.find(w => w.side === 1 - v.side && apActive(w) && apHas(w, "Mage-sight") && apPolyD(P, apCorners(w)) <= 3);
+  let s = d[0] + d[1];
+  if (ms) {
+    const val = x => x < 2 || x > 12 ? -1 : x <= 3 ? 7.5 : x <= 5 ? 5.5 : x <= 8 ? 3 : x <= 10 ? 5.5 : 10, b = [s, s - 1, s + 1].sort((p, q) => val(q) - val(p))[0];
+    if (val(b) > val(s)) { apLog(AP.g, `${ms.lbl}'s Mage-sight shifts the critical hit roll from ${s} to ${b}.`, ms.side); s = b; }
+  }
+  AP.rq.push({pr: [null, v.id], lab: `${v.lbl} critical hit (2D6): 2-3 sails, 4-5 heavy, 6-8 light, 9-10 heavy, 11-12 crippling${s !== d[0] + d[1] ? ` (Mage-sight: counts as ${s})` : ""}`, dice: d.map(x => pcDie("d6", x, "W"))});
+  apCrit(v, s);
 }
 function apCrit(v, s) {
   const g = AP.g;
@@ -2255,6 +2421,7 @@ function apCrit(v, s) {
 }
 function apIgnite(v) {
   if (v.dead || v.kr) return;
+  if (apGh(v)) { apLog(AP.g, `${v.lbl} is a ghost ship and cannot burn.`, v.side); return; }
   if (v.blaze) { apLog(AP.g, `${v.lbl} is already on fire.`, v.side); return; }
   v.blaze = true;
   apLog(AP.g, `${v.lbl} ${v.nm} catches fire.`, v.side);
@@ -2262,7 +2429,7 @@ function apIgnite(v) {
 }
 
 function apDrift(u, v) {
-  const g = AP.g, d = apRoll(6), t = Math.random() * Math.PI * 2, L = d + 2;
+  const g = AP.g, d = apRoll(6), t = apRnd() * Math.PI * 2, L = d + 2;
   AP.rq.push({pr: [u.id, v.id], lab: `${u.lbl} indirect miss drifts D6+2`, res: `${d} + 2 = ${L}"`, dice: [pcDie("d6", d, "W")]});
   const x = v.x + Math.sin(t) * L, y = v.y - Math.cos(t) * L;
   const w = g.units.find(s => apIn(s) && !apFl(s) && apInPoly([x, y], apCorners(s)));
@@ -2327,6 +2494,7 @@ function apShotOne(u, S, pk) {
     const v = apUnit(o.v);
     if (!v || !apIn(v)) return;
     if (pk.ch) o.ch = true;
+    if (pk.md) o.md = true;
     if (apGd(v) && !apHulkOnly(u, v) && !apSkill(u, 0, `fires into the grapple around ${v.lbl}`, null, v)) { u.fd = u.fd || {}; u.fd[s.k] = true; apLog(g, `${u.lbl}'s ${AP_PNM[s.k].toLowerCase()} shot is wasted.`, u.side); return; }
     return apFire(u, s.k, v, o, A.fb, false);
   }
@@ -2356,7 +2524,7 @@ function apReactStart(u) {
   A.mv = false;
   const rx = [];
   g.units.forEach(e => {
-    if (e.side === u.side || !apActive(e) || e.act || apGd(e) || (A.evs || []).includes(e.id)) return;
+    if (e.side === u.side || !apActive(e) || e.act || e.skip === g.turn || apGd(e) || (A.evs || []).includes(e.id)) return;
     apPosns(e).forEach(p => {
       if ((p.k !== "port" && p.k !== "stbd") || (e.fd && e.fd[p.k])) return;
       if (Math.hypot(e.x - u.x, e.y - u.y) > p.mr + 6) return;
@@ -2398,6 +2566,7 @@ function apFireTest(u, conc) {
   const need = AP_SKILL[u.crew || 0], hm = u.hex === g.turn ? -1 : 0;
   const one = why => { const r = apRoll(6), ok = r !== 1 && r + (conc ? 2 : 0) + hm >= need; AP.rq.push({pr: [u.id], lab: `${u.lbl} ${why}: ${need}+ needed${conc ? " (+2 all hands)" : ""}${hm ? " (−1 hexed)" : ""}`, dice: [pcDie("d6", r, u.side ? "A" : "S", ok)]}); apLog(g, `${u.lbl} ${why}${conc ? " with all hands" : ""}: rolled ${r}${conc ? " +2" : ""}${hm ? " −1" : ""}, needed ${need}+, ${ok ? "passed" : "failed"}.`, u.side); return {r, ok}; };
   let {r, ok} = one("fights the fire");
+  if (!ok && !apHas(u, "Mastery of Flame") && apLucky(u, `fights the fire: rolled ${r}, ${need}+ needed, failed.`, r === 1)) ({r, ok} = one("re-rolls the fire test (Lucky Crew)"));
   const both = apHas(u, "Mastery of Flame") && u.blaze2;
   if (both) apLog(g, `Mastery of Flame and the second blaze marker cancel out: no re-roll.`, u.side);
   if (!ok && !both && apHas(u, "Mastery of Flame")) ({r, ok} = one("re-rolls the fire test (Mastery of Flame)"));
@@ -2445,6 +2614,8 @@ function apAIShoot(u, S) {
   });
   const cs = apOnce(u, "Chain Shot") && picks.filter(p => p.d <= 3 && p.n >= 4 && !apUnit(p.v).surr && !apUnit(p.v).kr).sort((p, q) => q.n - p.n)[0];
   if (cs) cs.ch = true;
+  const md = !A.fb && apOnce(u, "Madriga") && picks.filter(p => p.d > 3 && p.n >= 5 && !apUnit(p.v).surr).sort((p, q) => q.n - p.n)[0];
+  if (md) md.md = true;
   if (!A.fb && apOnce(u, "Unstable Magic Powder") && !apCrippled(u) && picks.some(p => p.d <= 3 && p.L >= 3)) apPowder(u);
   if (!picks.length) { apShotsDone(u); return; }
   apDoShots(u, picks);
@@ -2459,7 +2630,7 @@ function apShootFloat(u) {
     const o = s.list.find(q => q.v === A.sh.tgt[s.k]) || s.list[0], v = apUnit(o.v), on = !!A.sh.sel[s.k];
     if (on) nsel++;
     const M = apShotMods(u, v, o, A.fb), n = apDice(s, o.d), test = !s.al.includes(o.v);
-    return `<div class="ap-srow">${apOnce(u, "Enthral Scroll") && !A.fb ? `<button class="tbtn" data-ap="enth" data-k="${s.k}" title="Enthral Scroll instead of firing: skill test −1, pull the closest enemy in this arc 3&quot; closer">🔮 Enthral</button>` : ""}<button class="tbtn${on ? " on" : ""}" data-ap="shpos" data-k="${s.k}">${on ? "☑" : "☐"} ${AP_PNM[s.k]} → <b>${esc(v.lbl)}</b> ${o.d.toFixed(1)}" · ${apDiceTxt(n)} · hit ${apNeedTxt(s, M.m, o.d)}${o.part ? " · partly seen" : ""}${test ? " · skill test" : ""}</button>${s.list.length > 1 ? `<button class="tbtn" data-ap="shtgt" data-k="${s.k}" title="Other target">↻</button>` : ""}${o.d <= 3 && apOnce(u, "Chain Shot") ? `<button class="tbtn${A.sh.ch === s.k ? " on" : ""}" data-ap="shchain" data-k="${s.k}" title="Once per game, point blank: +1 damage a hit, a critical costs the target 1 Movement">${A.sh.ch === s.k ? "☑" : "☐"} ⛓<span class="ap-lg"> Chain shot</span></button>` : ""}</div>`;
+    return `<div class="ap-srow">${apOnce(u, "Enthral Scroll") && !A.fb ? `<button class="tbtn" data-ap="enth" data-k="${s.k}" title="Enthral Scroll instead of firing: skill test −1, pull the closest enemy in this arc 3&quot; closer">🔮 Enthral</button>` : ""}<button class="tbtn${on ? " on" : ""}" data-ap="shpos" data-k="${s.k}">${on ? "☑" : "☐"} ${AP_PNM[s.k]} → <b>${esc(v.lbl)}</b> ${o.d.toFixed(1)}" · ${apDiceTxt(n)} · hit ${apNeedTxt(s, M.m, o.d, u)}${o.part ? " · partly seen" : ""}${test ? " · skill test" : ""}</button>${s.list.length > 1 ? `<button class="tbtn" data-ap="shtgt" data-k="${s.k}" title="Other target">↻</button>` : ""}${o.d <= 3 && apOnce(u, "Chain Shot") ? `<button class="tbtn${A.sh.ch === s.k ? " on" : ""}" data-ap="shchain" data-k="${s.k}" title="Once per game, point blank: +1 damage a hit, a critical costs the target 1 Movement">${A.sh.ch === s.k ? "☑" : "☐"} ⛓<span class="ap-lg"> Chain shot</span></button>` : ""}${o.d > 3 && !A.fb && apOnce(u, "Madriga") ? `<button class="tbtn${A.sh.md === s.k ? " on" : ""}" data-ap="shmad" data-k="${s.k}" title="Madriga, once per game: this position does damage as if at point blank range">${A.sh.md === s.k ? "☑" : "☐"} 🎖<span class="ap-lg"> Madriga</span></button>` : ""}</div>`;
   }).join("");
   return `<span class="sk-fwhy">${A.fb ? "As she bears (−2). " : ""}${esc(u.lbl)}: ${S.length ? apFt(u) ? "all weapons fire at one target, skill test unless it is the closest" : "fire now or hold for a later step" : "hand over its loot instead of shooting?"}</span>${rows}${S.some(s => s.w.L) && apOnce(u, "Unstable Magic Powder") ? `<button class="tbtn${A.sh.ump ? " on" : ""}" data-ap="shump" title="Once per game, for this whole activation: red dice do +1 damage, but every miss with them does 1 damage to this ship, and more misses than hits sets it on fire">${A.sh.ump ? "☑" : "☐"} 💥 <span class="ap-lg">Unstable Magic </span>Powder</button>` : ""}${to ? `<button class="tbtn" data-ap="handover">💰 Hand ${u.loot} loot to ${esc(to.lbl)} (no shooting)</button>` : ""}${S.length ? `<button class="tbtn primary" data-ap="shfire" ${nsel ? "" : "disabled"}>🔥 Fire ${nsel}</button>` : ""}<button class="tbtn" data-ap="shhold">${S.length ? "Hold fire" : "Keep it"}</button>`;
 }
@@ -2496,11 +2667,12 @@ function apGrapGroup(u, nh) {
 }
 function apCS(u) { if (u.ash || u.cs0) return 0; const c = apSt(u, "CS"); return apCrippled(u) || u.surr ? Math.ceil(c / 2) : c; }
 
+function apInSquall(u) { return AP.g.ter.some(t => t.k === "q" && apCorners(u).every(p => apInPoly(p, t.poly))); }
 function apGrapOpts(u) {
   const g = AP.g, A = g.act;
-  if (u.ash || apSq(u) || apNs(u) || u.surr || u.wreck || u.dead || u.sp === 3 || apGd(u) || (A && (A.conc || A.dis)) || !apIn(u)) return [];
-  const P = apCorners(u);
-  return g.units.filter(v => v.side !== u.side && (!v.kr || apNbGrap(v)) && apIn(v) && !v.wreck && !apSq(v) && !apNs(v) && v.sp !== 3 && apPolyD(P, apCorners(v)) <= 3);
+  if (u.ash || apSq(u) || apNs(u) || u.surr || u.wreck || u.dead || u.sp === 3 || apGd(u) || (A && (A.conc || A.dis || A.rep)) || !apIn(u)) return [];
+  const P = apCorners(u), sq = apInSquall(u), R = sq ? 1 : 3, arm = apHas(u, "Grappling Arm");
+  return g.units.filter(v => v.side !== u.side && (!v.kr || apNbGrap(v)) && apIn(v) && !v.wreck && !apSq(v) && !apNs(v) && (v.sp !== 3 || arm) && apPolyD(P, apCorners(v)) <= R && (sq || !apInSquall(v)));
 }
 
 function apGrapCheck(u) {
@@ -2516,7 +2688,8 @@ function apGrapple(u, v) {
   const g = AP.g, A = g.act;
   A.ph = "done";
   const GM = apGrapMod(u, v);
-  if (!apSkill(u, GM.m, `tries to grapple ${v.lbl}${GM.t ? ` (${GM.t})` : ""}`, null, v)) { apLog(g, `${u.lbl} fails to grapple ${v.lbl}.`, u.side); apShow(() => apAfterMove(u), `${u.lbl} grapple`, ""); return; }
+  const vic = apHas(u, "Vicious");
+  if (!apSkill(u, GM.m, `tries to grapple ${v.lbl}${GM.t ? ` (${GM.t})` : ""}`, null, v, vic ? -1 : 0) && !(vic && apSkill(u, GM.m, `tries to grapple ${v.lbl} again (Vicious)`, null, v, -1))) { apLog(g, `${u.lbl} fails to grapple ${v.lbl}.`, u.side); apShow(() => apAfterMove(u), `${u.lbl} grapple`, ""); return; }
   u.grap = (u.grap || []).concat([v.id]); v.grap = (v.grap || []).concat([u.id]);
   u.gstart = u.gstart || g.turn * 100 + g.units.indexOf(u);
   [u, v].forEach(s => { if (!s.ground) s.sp = 0; });
@@ -2552,7 +2725,7 @@ function apAlign(a, d) {
   apLog(g, `${m.lbl} is pulled alongside ${f.lbl}.`, m.side);
 }
 
-function apBoard(u, v) {
+function apBoard(u, v, nu) {
   const g = AP.g;
   const grp = apGrapGroup(u, true), sides = [0, 1].map(s => grp.filter(w => w.side === s));
   let plus = -1;
@@ -2562,16 +2735,35 @@ function apBoard(u, v) {
   }
   if (v.nb) { const F = (v.grap || []).map(apUnit).filter(w => w && w.side === u.side && apActive(w)); plus = F.length > 1 && F.reduce((t, w) => t + apCS(w), 0) > apCS(v) ? u.side : -1; }
   const no0 = [u, v].filter(w => !w.nb && apCS(w) === 0);
-  const roll = (s, o) => {
+  const curse = {};
+  [[u, v], [v, u]].forEach(([s, o]) => {
+    if (o.nb || s.nb || no0.includes(s) || !apHas(o, "Curse of Undeath")) return;
+    let ok = apSkill(s, 0, `faces the undead of ${o.lbl} (Curse of Undeath)`, null, o, apHas(o, "Terror") ? -1 : 0);
+    if (ok && apHas(o, "Terror")) ok = apSkill(s, 0, `must re-roll (Terror)`, null, o, -1);
+    if (!ok) curse[s.id] = 1;
+  });
+  const hits = {};
+  const roll = (s, o, nn) => {
     if (no0.includes(s)) return 0;
     const six = no0.includes(o);
-    const n = apCS(s), m = (s.surr ? -1 : 0) + (plus === s.side ? 1 : 0) + (s.hex === g.turn ? -1 : 0) + (apHaunt(s) ? -1 : 0), dice = [], cb = apHas(s, "Brew of Strength") ? 9 : 10, og = apHas(s, "Ogre Mercenaries");
-    let dmg = 0;
-    for (let i = 0; i < n; i++) { const r = apRoll(10), hit = r + m >= 6; if (hit) dmg += six ? 6 : r >= cb || (og && i === n - 1) ? 4 : 2; dice.push(pcDie("d10", r, s.side ? "A" : "S", hit)); }
-    AP.rq.push({pr: [u.id, v.id], lab: `${s.lbl} boarding: ${n} D10 (Crew Strength${apCrippled(s) || s.surr ? ", halved" : ""}), 6+ = ${six ? "6 damage (no crew aboard)" : `2 damage, ${cb === 9 ? "9-10" : "10"} = 4${og ? ", last die (Ogre) = 4 on any hit" : ""}`}${m ? ` (${m > 0 ? "+" : ""}${m})` : ""}`, dice});
-    return dmg;
+    const n = nn != null ? nn : apCS(s), m = (s.surr ? -1 : 0) - (curse[s.id] || 0) + (plus === s.side ? 1 : 0) + (s.hex === g.turn ? -1 : 0) + (apHaunt(s) ? -1 : 0), cb = apHas(s, "Brew of Strength") || apHas(s, "Privateer") ? 9 : 10, og = apHas(s, "Ogre Mercenaries");
+    const go = (n, og, why) => {
+      const R = [];
+      for (let i = 0; i < n; i++) R.push(apRoll(10));
+      const H = R.filter(r => r + m >= 6);
+      AP.rq.push({pr: [u.id, v.id], lab: `${s.lbl} ${why}: ${n} D10 (${nn != null ? "its share of the Crew Strength" : "Crew Strength"}${apCrippled(s) || s.surr ? ", halved" : ""}), 6+ = ${six ? "6 damage (no crew aboard)" : `2 damage, ${cb === 9 ? "9-10" : "10"} = 4${og ? ", last die (Ogre) = 4 on any hit" : ""}`}${m ? ` (${m > 0 ? "+" : ""}${m})` : ""}`, dice: R.map(r => pcDie("d10", r, s.side ? "A" : "S", r + m >= 6))});
+      return {h: H.length, d: R.reduce((t, r, i) => t + (r + m < 6 ? 0 : six ? 6 : r >= cb || (og && i === n - 1) ? 4 : 2), 0), R};
+    };
+    let x = go(n, og, "boarding");
+    if (n && x.h * 2 < n && apLucky(s, `boarding ${esc(o.lbl)}: rolled ${x.R.join(", ")}, ${x.h} hit${x.h === 1 ? "" : "s"} for ${x.d} damage.`, x.h === 0 && n >= 4)) x = go(n, og, "boarding, Lucky Crew re-roll");
+    hits[s.id] = x.h;
+    extra[s.id] = () => go(3, false, "Ice Kin Assault, 3 more attacks").d;
+    return x.d;
   };
-  const du = roll(u, v), dv = roll(v, u);
+  const extra = {};
+  let du = roll(u, v, nu), dv = roll(v, u);
+  [[u, v], [v, u]].forEach(([s, o]) => { if (s.nb || !apHas(s, "Ice Naiad Ensnarers") || !hits[s.id]) return; const was = s === u ? dv : du, now = Math.max(0, was - hits[s.id]); if (s === u) dv = now; else du = now; if (was !== now) apLog(g, `${s.lbl}'s Ice Naiads cut the damage it takes by ${was - now}.`, s.side); });
+  if (du !== dv) { const w = du > dv ? u : v; if (!w.nb && apHas(w, "Ice Kin Assault") && extra[w.id]) { const x = extra[w.id](); if (w === u) du += x; else dv += x; apLog(g, `${w.lbl}'s Ice Kin Berserkers fight on for ${x} more damage.`, w.side); } }
   apLog(g, `Boarding action: ${u.lbl} deals ${du} damage, ${v.lbl} deals ${dv}.`, u.side);
   if (apSA(g) && apSA(g).fought) apSA(g).fought(u, v, du, dv);
   g.kAtk = u.side;
@@ -2581,25 +2773,53 @@ function apBoard(u, v) {
     const lo = du > dv ? v : u, wi = lo === u ? v : u;
     if (apHas(wi, "Fire-oil") && !lo.dead && !lo.wreck) { apLog(g, `${wi.lbl}'s fire-oil sets ${lo.lbl} alight.`, wi.side); apIgnite(lo); }
     if (!lo.wreck && !lo.dead && !lo.surr && (apCrippled(lo) || no0.includes(lo))) {
-      const nm = no0.includes(lo) ? -2 : -1;
-      if (!apSkill(lo, nm, "loses the boarding action: nerve test") && !((lo.flag || apHas(lo, "Headstrong")) && apSkill(lo, nm, "re-rolls the nerve test"))) { lo.surr = true; apLog(g, `${lo.lbl} ${lo.nm} surrenders.`, lo.side); }
+      const nm = no0.includes(lo) ? -2 : -1, hs = lo.flag || apHas(lo, "Headstrong");
+      if (!apSkill(lo, nm, "loses the boarding action: nerve test", null, null, hs ? -1 : 1) && !(hs && apSkill(lo, nm, "re-rolls the nerve test", null, null, -1))) { lo.surr = true; apLog(g, `${lo.lbl} ${lo.nm} surrenders.`, lo.side); }
     }
   }
   [[u, v], [v, u]].forEach(([s, o]) => { if ((s.wreck || s.surr) && s.loot && apActive(o)) apLootGive(s, o, "captured in the boarding action"); if ((s.wreck || s.surr) && s.lt && s.lt.length && apActive(o)) apFlotGive(s, o, "captured in the boarding action"); });
   if (apSA(g) && apSA(g).board) apSA(g).board(u, v, du, dv);
 }
 
-function apRepel(u, vid) {
+function apSplList(u) { return (u.grap || []).map(apUnit).filter(v => v && !v.surr && !v.wreck && (!v.nb || v.nb === "hulk")); }
+function apSplOf(u) {
+  const A = AP.g.act, L = apSplList(u), n = apCS(u), S = {};
+  let left = n;
+  L.forEach((v, i) => { const q = A.spl && A.spl[v.id] != null ? Math.min(left, A.spl[v.id]) : i === L.length - 1 ? left : Math.min(left, Math.ceil(n / L.length)); S[v.id] = q; left -= q; });
+  if (left > 0 && L.length) S[L[0].id] += left;
+  return S;
+}
+function apSplSet(u, id) {
+  const A = AP.g.act, S = apSplOf(u), o = Object.keys(S).filter(k => k !== id && S[k] > 0).sort((p, q) => S[q] - S[p])[0];
+  if (o && S[id] != null) { S[o]--; S[id]++; }
+  A.spl = S;
+}
+function apSplHtml(u) {
+  const L = apSplList(u);
+  if (L.length < 2 || apCS(u) < 2) return "";
+  const S = apSplOf(u);
+  return `<div class="ap-srow">${L.map(v => `<button class="tbtn" data-ap="spl" data-v="${v.id}" title="Move one die to this enemy">+1 ${esc(v.lbl)} <b>${S[v.id]}</b></button>`).join("")}<button class="tbtn" data-ap="splgo">⚔ Split the dice</button></div>`;
+}
+function apRepel(u, vid, spl) {
   const g = AP.g, A = g.act, v = apUnit(vid) || apUnit((u.grap || [])[0]);
   A.ph = "done"; A.stop = true;
   if (!v) { apAfterMove(u); return; }
   if (v.nb === "prize") { apPrizeSearch(u, 0); apShow(() => apAfterMove(u), `${u.lbl} searches the abandoned ship`, ""); return; }
-  apLog(g, `${u.lbl} fights on against ${v.lbl}.`, u.side);
-  apBoard(u, v);
+  const two = spl ? Object.keys(spl).filter(id => spl[id] > 0 && apUnit(id)) : [];
+  if (two.length > 1) {
+    apLog(g, `${u.lbl} splits its crew: ${two.map(id => `${spl[id]} against ${apUnit(id).lbl}`).join(", ")}.`, u.side);
+    two.forEach(id => { const w = apUnit(id); if (!u.dead && !u.wreck && !u.surr && (u.grap || []).includes(id)) apBoard(u, w, spl[id]); });
+    apShow(() => apAfterMove(u), `${u.lbl} boarding action`, "");
+    return;
+  }
+  const v1 = two.length ? apUnit(two[0]) : v;
+  apLog(g, `${u.lbl} fights on against ${v1.lbl}.`, u.side);
+  apBoard(u, v1);
   apShow(() => apAfterMove(u), `${u.lbl} boarding action`, "");
 }
 
-function apDisMod(u) { return (apCrippled(u) ? -1 : 0) + (apHas(u, "Boarding Axes") ? 1 : 0); }
+function apEnsn(u) { return (u.grap || []).some(id => { const v = apUnit(id); return v && apActive(v) && apHas(v, "Ensnared"); }); }
+function apDisMod(u) { return (apCrippled(u) ? -1 : 0) + (apHas(u, "Boarding Axes") ? 1 : 0) - (apEnsn(u) ? 2 : 0); }
 function apDisStay(u) {
   const g = AP.g, A = g.act;
   for (const k of [0, 180, 90, 270]) {
@@ -2613,7 +2833,7 @@ function apDisStay(u) {
 function apDisengage(u) {
   const g = AP.g, A = g.act, L = (u.grap || []).map(apUnit).filter(Boolean);
   const live = L.filter(v => !v.surr);
-  const ok = !live.length || apSkill(u, apDisMod(u), `tries to disengage${apHas(u, "Boarding Axes") ? " (boarding axes)" : ""}`);
+  const ok = !live.length || apSkill(u, apDisMod(u), `tries to disengage${apHas(u, "Boarding Axes") ? " (boarding axes)" : ""}${apEnsn(u) ? " (ensnared)" : ""}`);
   if (!ok) { apLog(g, `${u.lbl} cannot break free and repels boarders instead.`, u.side); A.dis = true; const v = live[0]; A.ph = "done"; A.stop = true; apBoard(u, v); apShow(() => apAfterMove(u), `${u.lbl} boarding action`, ""); return; }
   apUngrap(u);
   A.dis = true;
@@ -2646,10 +2866,12 @@ function apAIGrapChoice(u) {
   if (!live.length) return {dis: true};
   const v = live.slice().sort((p, q) => apCS(p) - apCS(q))[0];
   if (apCS(u) + 1 < apCS(v)) return {dis: true};
+  const n = apCS(u), w = live.filter(q => q !== v && (!q.nb || q.nb === "hulk")).sort((p, q) => (apSt(p, "SP") - p.dmg) - (apSt(q, "SP") - q.dmg))[0];
+  if (w && !v.nb) { const fin = Math.ceil((apSt(v, "SP") - v.dmg) / 1.1) + 1; if (fin <= n - 2) return {dis: false, v: v.id, spl: {[v.id]: fin, [w.id]: n - fin}}; }
   return {dis: false, v: v.id};
 }
 
-function apEstHit(m, t, d) { return apPHit(apNeed(m, t, d)); }
+function apEstHit(m, t, d, u) { return apPHit(apNeed(m, t, d, u)); }
 function apEstShot(u, p, e, d, sp, fb) {
   let m = 0;
   if (d <= 3) m += 2;
@@ -2659,8 +2881,10 @@ function apEstShot(u, p, e, d, sp, fb) {
   if (!apSq(e) && e.sp === 3) m--;
   const z = apSize(e); m += z === 1 ? -2 : z === 2 ? -1 : z >= 4 ? 1 : 0;
   if (fb) m -= 2;
+  if (d > 8 && apRl(e, "Shroud")) m--;
+  if (apRl(e, "Partially Submerged")) m--;
   let v = 0;
-  Object.keys(p.w).forEach(t => { if (apWr(p, t) < d) return; v += p.w[t] * apEstHit(m, t, d) * (t === "IDW" ? 3.5 : AP_WDMG[t] * (d <= 3 ? 2 : 1)); });
+  Object.keys(p.w).forEach(t => { if (apWr(p, t) < d) return; v += p.w[t] * apEstHit(m, t, d, u) * apHitD(u, t, d); });
   return v;
 }
 function apInArcAt(u, k, R, x, y, a, px, py) {
@@ -2801,7 +3025,7 @@ function apVortexEnd() {
   const g = AP.g, V = apVort();
   if (!V) return;
   const c = [V.f[1], V.f[2]];
-  g.units.filter(u => apIn(u) && !apNs(u) && apVortD(u) <= 8).map(u => ({u, d: apVortD(u), r: Math.random()})).sort((p, q) => p.d - q.d || p.r - q.r).forEach(({u}) => {
+  g.units.filter(u => apIn(u) && !apNs(u) && apVortD(u) <= 8).map(u => ({u, d: apVortD(u), r: apRnd()})).sort((p, q) => p.d - q.d || p.r - q.r).forEach(({u}) => {
     if (u.dead || !apIn(u)) return;
     if (u.ground) { apDamage(u, apD(1, 10, u, "aground by the vortex: D10", "W")[0], "the vortex"); return; }
     const dd = apD3(1, u, "dragged towards the vortex")[0];
