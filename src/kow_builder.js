@@ -4,7 +4,7 @@ const k4Army = id => K4_ARMIES.find(a => a.id === id) || K4_ARMIES[0];
 const k4All = id => K4.units[id] || [];
 const k4Units = id => k4All(id).filter(b => !b.form);
 const k4Ready = id => k4Units(id).some(b => !b.soon);
-const k4Color = id => { const i = K4_ARMIES.findIndex(a => a.id === id); return i < 1 ? "#e0a63a" : `hsl(${(i * 47 + 8) % 360} 52% 63%)`; };
+const k4Color = id => { const i = K4_ARMIES.findIndex(a => a.id === id); return i < 0 ? "#e0a63a" : `hsl(${((i + 1) * 47 + 8) % 360} 52% 63%)`; };
 const K4_CATS = [["core", "Core", "--troop"], ["aux", "Auxiliary", "--spec"], ["spec", "Specialist", "--trans"], ["sup", "Support", "--sup"], ["cmd", "Commanders", "--hq"]];
 const k4CatName = k => (K4_CATS.find(c => c[0] === k) || K4_CATS[0])[1];
 const K4_STATS = [["sp", "Sp"], ["me", "Me"], ["sh", "Sh"], ["de", "De"], ["us", "US"], ["att", "Att"], ["ne", "Ne"], ["ht", "Ht"]];
@@ -15,7 +15,7 @@ const K4_CUR = "ewp_k4_current_v1";
 const k4OpenAdd = new Set();
 const k4OpenUnits = new WeakSet();
 let k4Lists = [];
-try { k4Lists = JSON.parse(store(true, K4_LS) || "[]"); } catch (e) { k4Lists = []; }
+try { k4Lists = JSON.parse(store(true, K4_LS) || "[]").filter(l => l.faction !== "samples"); } catch (e) { k4Lists = []; }
 const k4SaveLists = () => store(false, K4_LS, JSON.stringify(k4Lists));
 const k4LimitOf = l => (l && l.limit) || K4_LIMIT;
 const k4Find = id => k4Lists.find(l => l.id === id) || null;
@@ -166,21 +166,20 @@ function k4ListCards(fid) {
   return `<div class="dz-grid">${ls.map(l => `<button class="dz-card dz-fac" style="--c:${k4Color(l.faction)}" data-k4list="${esc(l.id)}"><b>${esc(l.name)}</b><span>${esc(k4Army(l.faction).name)}</span><span>${k4Pts(l)} / ${k4LimitOf(l)} pts</span></button>`).join("")}</div>`;
 }
 const k4Soon = `<p class="k4-soon"><b>Units are coming.</b> This army list is not in the app yet. Its units go in when their stats are available.</p>`;
-const k4HomeNote = () => { const r = K4_ARMIES.filter(a => a.id !== "samples" && k4Ready(a.id)).map(a => a.name); return `<p class="k4-soon"><b>Army lists so far:</b> ${esc(r.join(", "))}. The others go in when their stats are available.</p>`; };
+const k4HomeNote = () => { const r = K4_ARMIES.filter(a => k4Ready(a.id)).map(a => a.name); return `<p class="k4-soon"><b>Army lists so far:</b> ${esc(r.join(", "))}. The others go in when their stats are available.</p>`; };
 function k4Home() {
   return `<h2>${verName("k4")} army builder</h2>
     <img class="kh-banner k4-banner" src="images/kow4/cover-battle.webp" alt="Two armies fighting on a beach" onerror="this.remove()">
     <p class="dz-note">4th edition, with FAQ v1.2, all special rules, spells and artefacts.</p>
     ${k4HomeNote()}
-    <div class="dz-actions"><button class="dz-btn" data-k4new="samples">Try the sample units</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button> <button class="dz-btn" data-openrules="army building">📖 Army Building</button> <a class="dz-btn" href="pannithor.html#kings-of-war">📚 Lore in the Pannithor wiki</a></div>
+    <div class="dz-actions"><button class="dz-btn" data-openrules="getting started">📖 Rules</button> <button class="dz-btn" data-openrules="army building">📖 Army Building</button> <a class="dz-btn" href="pannithor.html#kings-of-war">📚 Lore in the Pannithor wiki</a></div>
     <h3 class="dz-h3">My armies</h3>${k4ListCards(null)}
     <h3 class="dz-h3">Armies</h3>
     <div class="dz-grid">${K4_ARMIES.map(a => `<button class="dz-card dz-fac" style="--c:${k4Color(a.id)}" data-k4fac="${esc(a.id)}"><b>${esc(a.name)}</b><span>${k4Ready(a.id) ? `${k4Units(a.id).length} units` : "Units coming"}</span></button>`).join("")}</div>`;
 }
 const k4Img = b => k4Pic(b) ? `<div class="uimg"><img src="${esc(k4Pic(b))}" alt="${esc(b.name)} miniatures" loading="lazy" onerror="this.parentNode.remove()"></div>` : "";
 const k4Thumb = b => k4Pic(b) ? `<img class="thumb" src="${esc(k4Pic(b))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;thumb none&quot;></span>'">` : `<span class="thumb none"></span>`;
-const K4_WIKI = {samples: "kings-of-war"};
-const k4WikiBtn = a => `<a class="dz-btn" href="pannithor.html#${esc(K4_WIKI[a.id] || a.id)}">📚 ${a.id === "samples" ? "Lore" : esc(a.name)} in the Pannithor wiki</a>`;
+const k4WikiBtn = a => `<a class="dz-btn" href="pannithor.html#${esc(a.id)}">📚 ${esc(a.name)} in the Pannithor wiki</a>`;
 const k4FormName = (fid, b) => (k4All(fid).flatMap(u => u.opts || []).find(o => o.form && o.form.includes(b.id)) || {}).n || "";
 const k4OrdWho = o => [o.who.length ? `${o.who.join(" or ")} only.` : "", o.inf ? "Infantry only." : "", o.no ? `Not for units with the ${o.no} Trait.` : ""].filter(Boolean).join(" ");
 function k4OrdersHtml(fid) {
@@ -303,7 +302,7 @@ function renderK4() {
 }
 function k4Touch(l) { l.updated = Date.now(); k4SaveLists(); renderK4(); }
 function k4Create(fid) {
-  const l = {id: uidGen(), name: fid === "samples" ? "Sample Army" : `${k4Army(fid).name} Army`, faction: fid, limit: K4_LIMIT, units: [], updated: Date.now()};
+  const l = {id: uidGen(), name: `${k4Army(fid).name} Army`, faction: fid, limit: K4_LIMIT, units: [], updated: Date.now()};
   k4Lists.unshift(l); k4SaveLists();
   return l;
 }
