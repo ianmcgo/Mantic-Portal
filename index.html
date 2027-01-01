@@ -2550,7 +2550,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.206 · 01 Jan 2027 09:12 UTC</span><br>
+    <span class="ver-foot">v1.206 · 01 Jan 2027 09:14 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2661,7 +2661,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.206 · 01 Jan 2027 09:12 UTC";
+const APP_VERSION = "v1.206 · 01 Jan 2027 09:14 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -10058,7 +10058,7 @@ const pcFoeN = g => pcPN(g, 1 - pcMe(g));
 const PC_V1 = {have: "has", are: "is", do: "does", go: "goes", pass: "passes", "re-roll": "re-rolls"};
 const PC_V2 = "win surrender place take hold score roll deploy choose play attack pick defend lose add control spend reach leave keep use start draw answer buy act need send fight capture stand look move drop rout redeploy concede clear guard activate declare aim switch destroy want remove put build hide bring discard gain call set finish shoot race board sail open support turn redraw charge give lead get repair steal throw".split(" ");
 const pcConj = v => PC_V1[v] || (PC_V2.includes(v) ? v + (/(s|x|sh|ch)$/.test(v) ? "es" : "s") : v);
-const PC_GRP = "(?=(?:Turn|turn|Strike|group|army|Warband|fleet|Fireteam|team|deployment|zone|Mercenaries|Nexus|Crew|crew|side|units|models|Warship|Fort|list|cards|Rush|Overlord)\\b)";
+const PC_GRP = "(?=(?:Turn|turn|set-up|unit|marker|opponent|Strike|group|army|Warband|fleet|Fireteam|team|deployment|zone|Mercenaries|Nexus|Crew|crew|side|units|models|Warship|Fort|list|cards|Rush|Overlord)\\b)";
 const PC_AIG = new RegExp("\\b(?:[Tt]he )?AI " + PC_GRP, "g");
 function pcAIto(t, n) {
   return t.replace(/\b[Tt]he AI(?:'|’|&#39;)s\b|\bAI(?:'|’|&#39;)s\b/g, n + "'s").replace(/\b[Tt]he AI opponent(?:'|’|&#39;)s\b|\bAI opponent(?:'|’|&#39;)s\b/g, n + "'s").replace(PC_AIG, n + "'s ").replace(/\b[Tt]he AI\b(?! skill)|\bAI\b(?! skill)/g, n);
@@ -10087,6 +10087,13 @@ function pcPnpOn(g, el) {
   if (el) { el.dataset.seat = pcMe(g); el.style.setProperty("--seatn", JSON.stringify(g.pnp.n[pcMe(g)])); }
   if (g.pnp.tl) queueMicrotask(pcClockDraw);
 }
+function pcAuto(X, now, up) {
+  const g = X.g;
+  if (!pcP(g)) return;
+  const n = X.busy ? null : now();
+  if (!n) { pcClockStop(g); return; }
+  pcSeat(g, n.s, {...n, up});
+}
 function pcCoverOff() { const e = document.getElementById("pcPass"); if (e) e.remove(); PNP.cur = null; clearInterval(PNP.tick); PNP.tick = 0; PNP.up = null; }
 function pcClockOf(g) { const c = pcP(g) && g.pnp.ck; return !c ? null : c.turn ? g.pnp.tk : c; }
 function pcClockLeft(g) { const c = pcClockOf(g); return c ? c.left - (c.at ? Date.now() - c.at : 0) : 0; }
@@ -10104,7 +10111,7 @@ function pcClockSet(g, s, o, wait) {
 }
 function pcClockGo() {
   const g = PNP.armed, c = pcClockOf(g);
-  if (!c || c.at) return;
+  if (!c || c.at || document.querySelector("#pcPass button")) return;
   c.at = Date.now();
   if (PNP.save) PNP.save();
   if (!PNP.tick) PNP.tick = setInterval(pcClockTick, 250);
@@ -21848,6 +21855,7 @@ const KP_SCN_TXT = {
   8: "The defender marches down a road lined with trees. The attacker (75% of the points) comes from both sides and takes the first turn. Five turns. The attacker must score 10% more or the defender wins."
 };
 const KP_SIDE = ["You", "AI"];
+const kpMe = () => pcMe(KP.g);
 const KP_FILES = {T: 5, R: 5, H: 10, L: 10};
 const KP_TER = {
   wood: ["Wood", "difficult", 4], field: ["Crop field", "difficult", 1], rock: ["Rocky ground", "difficult", 1],
@@ -22005,13 +22013,13 @@ function kpNew(pl, ol, opt) {
   const W = scn > 6 ? Math.max(72, W0) : W0, lim = [khLimitOf(pl), khLimitOf(ol)], tot = [khPts(pl), khPts(ol)];
   const small = lim[0] !== lim[1] ? (lim[0] < lim[1] ? 0 : 1) : tot[0] <= tot[1] ? 0 : 1, att = scn < 7 ? null : opt.role === "a" ? 0 : opt.role === "d" ? 1 : scn === 7 ? 1 - small : small;
   const mk = (l, side) => l.units.filter(e => khProfile(l, e)).map((e, i) => Object.assign(kpMk(l, e, side, (side ? "e" : "p") + (i + 1)), {lbl: String(i + 1)}));
-  const g = {v: 1, W, H, size, scn, dif, names: [pl.name, ol.name], fac: [pl.faction, ol.faction], units: mk(pl, 0).concat(mk(ol, 1)), ter: kpScnTer(scn, W, H, Math.floor(Math.random() * 1e9), opt.ter), att, lim, obj: [], loot: [], safe: [0, 0], phase: "roll", turn: 0, side: 0, maxTurn: scn > 6 ? 5 : 6, log: [], eSeed: Math.floor(Math.random() * 1e9), vp: [0, 0], first: 0, ai: [1, SK_DIF[dif][3]], err: [0, SK_DIF[dif][1]]};
-  KP.g = g; KP.place = null; KP.sel = null; KP.view = null; KP.menu = null; KP.meas = null; KP.rq = []; KP.ord = null; KP.notes = [];
+  const g = {v: 1, W, H, size, scn, dif, names: [pl.name, ol.name], pnp: opt.pnp || null, fac: [pl.faction, ol.faction], units: mk(pl, 0).concat(mk(ol, 1)), ter: kpScnTer(scn, W, H, Math.floor(Math.random() * 1e9), opt.ter), att, lim, obj: [], loot: [], safe: [0, 0], phase: "roll", turn: 0, side: 0, maxTurn: scn > 6 ? 5 : 6, log: [], eSeed: Math.floor(Math.random() * 1e9), vp: [0, 0], first: 0, ai: [1, SK_DIF[dif][3]], err: [0, SK_DIF[dif][1]]};
+  KP.g = g; KP.busy = false; KP.place = null; KP.sel = null; KP.view = null; KP.menu = null; KP.meas = null; KP.rq = []; KP.ord = null; KP.notes = [];
   kpLog(`${KP_SCN[scn]} ${size} points on a ${W}" × ${H}" table: ${pl.name} against ${ol.name}.`);
   kpSave();
 }
-function kpLog(t, side) { const g = KP.g; g.log.push({r: g.turn, s: side == null ? -1 : side, t}); if (g.log.length > 500) g.log.splice(0, g.log.length - 500); }
-function kpNote(t, side, icon) { if (KP.fast) return; KP.notes.push({t, s: side, i: icon || "", at: Date.now()}); }
+function kpLog(t, side) { const g = KP.g; g.log.push({r: g.turn, s: side == null ? -1 : side, t: pcNar(g, t)}); if (g.log.length > 500) g.log.splice(0, g.log.length - 500); }
+function kpNote(t, side, icon) { if (KP.fast) return; KP.notes.push({t: pcNar(KP.g, t), s: side, i: icon || "", at: Date.now()}); }
 function kpSave() { if (KP.nosave) return; try { localStorage.setItem(KP_LS, JSON.stringify(KP.g)); } catch (e) {} }
 function kpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(KP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
@@ -22019,9 +22027,11 @@ function kpQ(lab, dice, res, pr) { if (!KP.fast) KP.rq.push({lab, dice, res, pr}
 function kpShow(cb, title, sub) {
   const rq = KP.rq.slice(); KP.rq = [];
   if (!rq.length || KP.fast || !KP.show || rq.some(r => r.dice.length > KHD_MAX3D)) { cb(); return; }
+  KP.busy = true;
+  const go = () => { KP.busy = false; cb(); };
   kpSave(); kpRender();
   const pics = pcSides(rq, kpUnit);
-  if (!pcDice(() => rq.map((r, i) => ({label: r.lab, dice: r.dice, res: r.res, pics: pics[i]})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, cb, "kh")) cb();
+  if (!pcDice(() => rq.map((r, i) => ({label: r.lab, dice: r.dice, res: r.res, pics: pics[i]})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, go, "kh")) go();
 }
 function kpRollOff(what) {
   const w = [];
@@ -22082,7 +22092,7 @@ function kpObjNext() {
   const g = KP.g, S = g.objN > 0 ? kpObjSpots() : [];
   KP.mk = null;
   if (!S.length) { g.objDone = true; g.phase = "roll"; if (KP.auto) kpStartRoll(); else { kpSave(); kpRender(); } return; }
-  if (g.objS === 1 || KP.auto) {
+  if (kpAI(g.objS)) {
     const b = S.map(q => [q, pcErrH(`${g.eSeed}:obj:${g.objN}:${q}`) * 14 - Math.abs(q[1] - g.H / 2) * 0.7 - Math.abs(q[0] - g.W / 2) * 0.12]).sort((p, q) => q[1] - p[1])[0][0];
     kpObjPut(b[0], b[1]);
     return;
@@ -22119,7 +22129,7 @@ function kpStartRoll() {
   const r = kpRollOff("Pick a table edge");
   g.rollWin = r.win;
   kpLog(`Roll for table edges: you ${r.a}, AI ${r.b}. ${r.win ? "The AI picks its edge and places first." : "You pick your edge and place first."}`, r.win);
-  kpShow(() => { if (r.win) { if (kpRoll(2) === 1) kpMirror(); kpStartDeploy(1); } else if (KP.auto) { if (kpRoll(2) === 1) kpMirror(); kpStartDeploy(0); } else { g.phase = "zone"; kpSave(); kpRender(); } }, r.win ? "The AI won the roll" : "You won the roll", "");
+  kpShow(() => { if (kpAI(r.win)) { if (kpRoll(2) === 1) kpMirror(); kpStartDeploy(r.win); } else { g.phase = "zone"; kpSave(); kpRender(); } }, r.win ? "The AI won the roll" : "You won the roll", "");
 }
 function kpStartDeploy(first) {
   const g = KP.g;
@@ -22139,10 +22149,9 @@ function kpDeployNext() {
   const g = KP.g;
   if (!kpToDeploy(0).length && !kpToDeploy(1).length) { kpEndDeploy(); return; }
   if (!kpToDeploy(g.depSide).length) g.depSide = 1 - g.depSide;
-  if (g.depSide === 1) { kpAIDeploy(); kpDepDone(); return; }
-  const L = kpToDeploy(0);
-  if (KP.auto) { kpAIDeployFor(0); kpDepDone(); return; }
-  if (!KP.place || !L.some(u => u.id === KP.place.id)) KP.place = {id: L[0].id, x: null, y: null, a: kpDefA(L[0], kpZones(0)[0])};
+  if (kpAI(g.depSide)) { kpAIDeployFor(g.depSide); kpDepDone(); return; }
+  const L = kpToDeploy(g.depSide);
+  if (!KP.place || !L.some(u => u.id === KP.place.id)) KP.place = {id: L[0].id, x: null, y: null, a: kpDefA(L[0], kpZones(g.depSide)[0])};
   kpSave(); kpRender();
 }
 function kpDepDone() {
@@ -22173,7 +22182,7 @@ function kpRestWhy(u, x, y, a, dep) {
 function kpPlaceTap(p) {
   const g = KP.g, pl = KP.place;
   if (!pl) return;
-  const u = kpUnit(pl.id), Z = kpZones(0).slice().sort((A, B) => Math.abs((A[0] + A[2]) / 2 - p.x) - Math.abs((B[0] + B[2]) / 2 - p.x))[0];
+  const u = kpUnit(pl.id), Z = kpZones(u.side).slice().sort((A, B) => Math.abs((A[0] + A[2]) / 2 - p.x) - Math.abs((B[0] + B[2]) / 2 - p.x))[0];
   const zk = Z.join();
   if (g.scn > 6 && pl.zk !== zk) { pl.zk = zk; if (!kpRoad(u)) pl.a = kpDefA(u, Z); }
   const P = kpCorners(u, 0, 0, pl.a), bb = apBB(P);
@@ -22186,7 +22195,7 @@ function kpPlaceRot(d) { const pl = KP.place; pl.a = (pl.a + d + 360) % 360; if 
 function kpFits(u) {
   const g = KP.g, k = `${u.id}:${g.units.filter(kpIn).length}:${g.altS}`;
   if (KP.fitC && KP.fitC.k === k) return KP.fitC.v;
-  const f = () => kpZones(0).some(z => (g.scn === 8 && kpRoad(u) ? [g.f8 != null ? g.f8 : 0] : [0, 90]).some(a => { const bb = apBB(kpCorners(u, 0, 0, a)); for (let i = 0; i <= 40; i++) for (let j = 0; j <= 40; j++) if (!kpPlaceWhy(u, kpMix(z[0] - bb[0], z[2] - bb[2], i / 40), kpMix(z[1] - bb[1], z[3] - bb[3], j / 40), a)) return true; return false; }));
+  const f = () => kpZones(u.side).some(z => (g.scn === 8 && kpRoad(u) ? [g.f8 != null ? g.f8 : 0] : [0, 90]).some(a => { const bb = apBB(kpCorners(u, 0, 0, a)); for (let i = 0; i <= 40; i++) for (let j = 0; j <= 40; j++) if (!kpPlaceWhy(u, kpMix(z[0] - bb[0], z[2] - bb[2], i / 40), kpMix(z[1] - bb[1], z[3] - bb[3], j / 40), a)) return true; return false; }));
   let v = f();
   if (!v && g.altS != null) { g.altS = null; v = f(); }
   KP.fitC = {k: `${u.id}:${g.units.filter(kpIn).length}:${g.altS}`, v};
@@ -22199,8 +22208,8 @@ function kpPlaceDone() {
   if (kpRoad(u)) KP.g.f8 = pl.a;
   KP.lastP = u;
   KP.place = null;
-  if (KP.g.phase === "redep") { kpLog(`You redeploy ${kpNm(u)}.`, 0); KP.g.redN[0]--; KP.sel = null; kpRedepNext(); return; }
-  kpLog(`You place ${kpNm(u)}.`, 0);
+  if (KP.g.phase === "redep") { kpLog(`${u.side ? "The AI redeploys" : "You redeploy"} ${kpNm(u)}.`, u.side); KP.g.redN[u.side]--; KP.sel = null; kpRedepNext(); return; }
+  kpLog(`${u.side ? "The AI places" : "You place"} ${kpNm(u)}.`, u.side);
   kpDepDone();
 }
 const kpNm = u => `${u.lbl} ${u.nm}`;
@@ -22268,7 +22277,7 @@ function kpRedepNext() {
   const g = KP.g;
   if (!g.redN[g.side]) g.side = 1 - g.side;
   if (!g.redN[g.side]) { kpVangStart(); return; }
-  if (g.side === 0 && !KP.auto) { kpSave(); kpRender(); return; }
+  if (!kpAI(g.side)) { kpSave(); kpRender(); return; }
   const s = g.side, foes = g.units.filter(v => v.side !== s && kpIn(v)), F = u => Math.min(...foes.map(v => Math.hypot(v.x - u.x, v.y - u.y)));
   const u = g.units.filter(v => v.side === s && kpIn(v) && !v.red && !v.hero && !kpEng(v)).sort((a, b) => F(b) - F(a))[0];
   if (!u) { g.redN[s] = 0; kpRedepNext(); return; }
@@ -22293,13 +22302,13 @@ function kpVangNext() {
   if (!kpVangL(g.side).length) g.side = 1 - g.side;
   const L = kpVangL(g.side);
   if (!L.length) { kpReady(); return; }
-  if (g.side === 0 && !KP.auto) { kpSave(); kpRender(); return; }
+  if (!kpAI(g.side)) { kpSave(); kpRender(); return; }
   const u = L[0], b = kpCandScores(u).find(c => c.o === "adv" || c.o === "dbl");
   if (b) { kpDoOrder(u, b.o, b.legs); u.ord = null; }
   kpVangEnd(u);
 }
 function kpVangEnd(u) { u.vg = 1; KP.g.side = 1 - u.side; KP.sel = null; KP.ord = null; kpLater(kpVangNext, 250); }
-function kpReady() { const g = KP.g; g.phase = "ready"; g.side = 0; kpSave(); kpRender(); }
+function kpReady() { const g = KP.g; g.phase = "ready"; g.side = kpMe(); kpSave(); kpRender(); }
 
 function kpOpen() {
   let el = document.getElementById("kp");
@@ -22308,7 +22317,7 @@ function kpOpen() {
     el.id = "kp";
     el.className = "sk kp";
     el.setAttribute("role", "dialog");
-    el.setAttribute("aria-label", "Kings of War: Historical, play against the AI");
+    el.setAttribute("aria-label", "Kings of War: Historical, play");
     document.body.appendChild(el);
     el.addEventListener("click", kpClick);
     el.addEventListener("change", kpChange);
@@ -22322,6 +22331,7 @@ function kpOpen() {
   kpRender();
 }
 function kpClose() {
+  pcPnpOn(null);
   if (KP.sim) kpSimEnd();
   clearTimeout(KP.timer);
   const el = document.getElementById("kp");
@@ -22332,15 +22342,15 @@ function kpClose() {
 }
 function kpResume() {
   if (!KP.saved) return;
-  Object.assign(KP, {g: KP.saved, saved: null, view: null, place: null, ord: null, rq: [], notes: [], sel: null});
+  Object.assign(KP, {busy: false, g: KP.saved, saved: null, view: null, place: null, ord: null, rq: [], notes: [], sel: null});
   const g = KP.g;
   if (g.phase === "deploy") kpDeployNext();
   else if (g.phase === "obj") kpObjNext();
   else if (g.phase === "redep") kpRedepNext();
   else if (g.phase === "vang") kpVangNext();
   else if (g.phase === "melee") kpMeleeNext();
-  else if (g.side === 1 && g.phase === "move") kpAIMove();
-  else if (g.side === 1 && g.phase === "shoot") kpAIShoot();
+  else if (kpAI(g.side) && g.phase === "move") kpAIMove();
+  else if (kpAI(g.side) && g.phase === "shoot") kpAIShoot();
   else kpRender();
 }
 window.addEventListener("load", () => {
@@ -22395,10 +22405,10 @@ function kpBoardClick(ev) {
   if (KP.dragT && Date.now() - KP.dragT < 300) return;
   const g = KP.g, p = kpPt(ev);
   if (KP.menu) { KP.menu = null; kpRender(); return; }
-  if (g.phase === "obj") { if (!g.objS && !KP.auto) kpObjTap(p); return; }
+  if (g.phase === "obj") { if (!kpAI(g.objS)) kpObjTap(p); return; }
   if (KP.place && (g.phase === "deploy" || g.phase === "redep")) { kpPlaceTap(p); return; }
   const h = kpHit(p);
-  if (KP.ord && KP.ord.o !== "ch" && !(h && h.side === 0 && !h.ord && h.id !== KP.ord.id)) { kpOrdTap(p); return; }
+  if (KP.ord && KP.ord.o !== "ch" && !(h && h.side === kpMe() && !h.ord && h.id !== KP.ord.id)) { kpOrdTap(p); return; }
   if (h) { kpSelect(h.id); return; }
   if (g.rg) return;
   KP.sel = null; KP.ord = null;
@@ -22553,10 +22563,10 @@ function kpTerSvg(t) {
 const kpTerOrder = {road: 0, hill: 1, field: 2, rock: 3, wall: 4, hedge: 4, bldg: 5, wood: 6};
 function kpUcls(u) {
   const g = KP.g;
-  if (g.phase === "vang") return !u.side && kpVangL(0).includes(u) ? "todo" : "";
+  if (g.phase === "vang") return u.side === kpMe() && kpVangL(kpMe()).includes(u) ? "todo" : "";
   if (g.side !== u.side || !["move", "shoot"].includes(g.phase)) return u.ch ? "eng" : "";
-  if (g.phase === "move") return u.ord ? "done" : u.side ? "" : "todo";
-  return u.side ? "" : kpShooters().includes(u) ? "todo" : "done";
+  if (g.phase === "move") return u.ord ? "done" : u.side !== kpMe() ? "" : "todo";
+  return u.side !== kpMe() ? "" : kpShooters().includes(u) ? "todo" : "done";
 }
 function kpArcSvg(u, r, cls) {
   const F = apFwd(u.a), R = apRt(u.a), L = kpLead(u), hw = kpEng(u) ? Math.min(u.w / 2, 25 / KP_MM) : u.w / 2, pts = [], g = KP.g;
@@ -22588,8 +22598,8 @@ function kpOverSvg() {
   if (f && kpUnit(f.id)) o.push(`<line x1="${kpF(f.x)}" y1="${kpF(f.y)}" x2="${kpF(f.to[0])}" y2="${kpF(f.to[1])}" class="kp-fx s${kpUnit(f.id).side}${f.sh ? " sh" : ""}"/>${f.sh ? `<line x1="${kpF(f.x)}" y1="${kpF(f.y)}" x2="${kpF(f.to[0])}" y2="${kpF(f.to[1])}" class="pc-tr s${kpUnit(f.id).side}"/><circle cx="${kpF(f.to[0])}" cy="${kpF(f.to[1])}" r="1.5" class="pc-hit"/>` : ""}`);
   if (O && O.o === "ch") { const u = kpUnit(O.id); O.L.forEach(c => { const t = kpUnit(c.t); o.push(`<polygon points="${kpPts(kpCorners(t))}" class="kp-tgt${c.t === O.t ? " on" : ""}"/>`); }); const c = O.L.find(x => x.t === O.t); if (c) o.push(`<line x1="${kpF(u.x)}" y1="${kpF(u.y)}" x2="${kpF(c.x)}" y2="${kpF(c.y)}" class="kp-way"/>` + kpUnitSvg(u, c.x, c.y, c.a, "ghost")); }
   else if (O && O.r) { const u = kpUnit(O.id), r = O.r, d = O.legs.reduce((s, l) => s + Math.abs(l.d || 0), 0); o.push(kpUnitSvg(u, r.x, r.y, r.a, "ghost" + (r.why ? " bad" : ""))); if (d > 0.05) o.push(`<text x="${kpF(r.x)}" y="${kpF(r.y - kpRad(u) - 0.5)}" class="kp-dist">${d.toFixed(1)}"</text>`); }
-  if (g.phase === "shoot" && !g.side && KP.sel) { const u = kpUnit(KP.sel); if (u && !u.side && kpCanShoot(u)) [...new Set(kpShots(u).concat(kpSpells(u)).map(s => s.v))].forEach(id => o.push(`<polygon points="${kpPts(kpCorners(kpUnit(id)))}" class="kp-tgt"/>`)); }
-  if (g.phase === "melee" && g.rg && !g.side && KP.sel) { const u = kpUnit(KP.sel); if (u && KP.rgA !== u.a) o.push(kpUnitSvg(u, u.x, u.y, KP.rgA, "ghost")); }
+  if (g.phase === "shoot" && g.side === kpMe() && KP.sel) { const u = kpUnit(KP.sel); if (u && u.side === kpMe() && kpCanShoot(u)) [...new Set(kpShots(u).concat(kpSpells(u)).map(s => s.v))].forEach(id => o.push(`<polygon points="${kpPts(kpCorners(kpUnit(id)))}" class="kp-tgt"/>`)); }
+  if (g.phase === "melee" && g.rg && g.side === kpMe() && KP.sel) { const u = kpUnit(KP.sel); if (u && KP.rgA !== u.a) o.push(kpUnitSvg(u, u.x, u.y, KP.rgA, "ghost")); }
   return o.join("");
 }
 function kpSvg() {
@@ -22598,7 +22608,7 @@ function kpSvg() {
   o.push(`<defs>${KP_FIGS}</defs><rect x="-30" y="-10" width="${W + 60}" height="${H + 20}" class="kp-surr"/><rect width="${W}" height="${H}" fill="url(#kpGrass)"/>${im ? `<image href="${im}" width="${W}" height="${H}" preserveAspectRatio="none"/>` : `<rect width="${W}" height="${H}" fill="url(#kpTuft)"/>`}`);
   if (im) g.ter.forEach(t => o.push(`<polygon points="${kpPts(t.p)}" class="kp-edge"/>`));
   else g.ter.slice().sort((a, b) => kpTerOrder[a.k] - kpTerOrder[b.k]).forEach(t => o.push(kpTerSvg(t)));
-  if (["roll", "zone", "deploy", "redep"].includes(g.phase)) [0, 1].forEach(s => kpZones(s).forEach(z => o.push(`<rect x="${z[0]}" y="${z[1]}" width="${z[2] - z[0]}" height="${z[3] - z[1]}" class="kp-zone z${s}"/><text x="${(z[0] + z[2]) / 2}" y="${s ? z[1] + 1.8 : z[3] - 0.8}" class="kp-ztxt">${s ? "AI set-up area" : "Your set-up area"}</text>`)));
+  if (["roll", "zone", "deploy", "redep"].includes(g.phase)) [0, 1].forEach(s => kpZones(s).forEach(z => o.push(`<rect x="${z[0]}" y="${z[1]}" width="${z[2] - z[0]}" height="${z[3] - z[1]}" class="kp-zone z${s}"/><text x="${(z[0] + z[2]) / 2}" y="${s ? z[1] + 1.8 : z[3] - 0.8}" class="kp-ztxt">${esc(pcNar(g, s ? "AI set-up area" : "Your set-up area"))}</text>`)));
   if (g.scn < 7) o.push(`<line x1="0" y1="${H / 2}" x2="${W}" y2="${H / 2}" class="kp-mid"/>`);
   if (g.scn === 3) o.push(`<circle cx="${W / 2}" cy="${H / 2}" r="12" class="kp-dom"/>`);
   (g.obj || []).forEach(m => { const c = g.turn ? kpHolds(m) : -1; o.push(`<circle cx="${m.x}" cy="${m.y}" r="3" class="kp-ctl c${c}"/><circle cx="${m.x}" cy="${m.y}" r=".55" class="kp-mark c${c}"/>`); });
@@ -22617,30 +22627,30 @@ const kpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" dat
 const kpWhy = t => `<span class="sk-fwhy">${t}</span>`;
 function kpFloatSpec() {
   const g = KP.g, C = {x: g.W / 2, y: g.H / 2, r: 0};
-  if (g.phase === "roll") return {...C, h: (g.scn > 6 ? kpWhy(g.att ? "You defend, the AI attacks." : "You attack, the AI defends.") : "") + kpBtn("rolloff", g.scn > 6 ? "Start set-up" : g.scn > 3 && !g.objDone ? "🎲 Roll to place the markers" : "🎲 Roll for table edges", "", "primary")};
+  if (g.phase === "roll") return {...C, h: (g.scn > 6 ? kpWhy(esc(pcNar(g, g.att ? "You defend, the AI attacks." : "You attack, the AI defends."))) : "") + kpBtn("rolloff", g.scn > 6 ? "Start set-up" : g.scn > 3 && !g.objDone ? "🎲 Roll to place the markers" : "🎲 Roll for table edges", "", "primary")};
   if (g.phase === "obj") {
     const w = g.scn === 5 ? "loot counter" : "marker", M = KP.mk;
-    if (g.objS || KP.auto) return null;
-    if (!M) return {...C, h: kpWhy(`Tap ${g.scn === 5 ? "the middle line" : "the table"} to place a ${w}. ${g.objN} left between you and the AI.`)};
+    if (kpAI(g.objS)) return null;
+    if (!M) return {...C, h: kpWhy(`Tap ${g.scn === 5 ? "the middle line" : "the table"} to place a ${w}. ${g.objN} left between you and ${esc(pcPr(g, "the AI"))}.`)};
     return {x: M.x, y: M.y, r: 1, h: (M.why ? kpWhy(esc(M.why)) : "") + kpBtn("mkput", `✓ Place ${w}`, M.why ? " disabled" : "", "primary")};
   }
-  if (g.phase === "redep" && !g.side && !KP.auto && !KP.place) {
+  if (g.phase === "redep" && g.side === kpMe() && !KP.auto && !KP.place) {
     const u = KP.sel && kpUnit(KP.sel);
-    if (u && !u.side && kpIn(u)) return {x: u.x, y: u.y, r: kpRad(u) + 0.4, h: kpBtn("redo", `⇄ Redeploy ${esc(kpNm(u))}`, "", "primary")};
-    return {dock: 1, h: kpWhy(`Tap a unit to set it up again. ${g.redN[0]} left.`) + kpBtn("redend", "Done", "", "primary")};
+    if (u && u.side === kpMe() && kpIn(u)) return {x: u.x, y: u.y, r: kpRad(u) + 0.4, h: kpBtn("redo", `⇄ Redeploy ${esc(kpNm(u))}`, "", "primary")};
+    return {dock: 1, h: kpWhy(`Tap a unit to set it up again. ${g.redN[kpMe()]} left.`) + kpBtn("redend", "Done", "", "primary")};
   }
-  if (g.phase === "zone") return {...C, h: kpWhy("You won the roll. Pick your table edge; you place the first unit. Your side is always drawn at the bottom.") + kpBtn("zone", "This edge", ` data-z="s"`, "primary") + kpBtn("zone", "The other edge", ` data-z="n"`)};
+  if (g.phase === "zone") return {...C, h: kpWhy(`You won the roll. Pick your table edge; you place the first unit. ${kpMe() ? "Your side is drawn at the top" : "Your side is always drawn at the bottom"}.`) + kpBtn("zone", "This edge", ` data-z="s"`, "primary") + kpBtn("zone", "The other edge", ` data-z="n"`)};
   if ((g.phase === "deploy" || g.phase === "redep") && KP.place) {
     const pl = KP.place, u = kpUnit(pl.id), rd = kpRoad(u), rs = rd ? kpBtn("rot", "↻ Turn around", ` data-d="180"`) : kpBtn("rot", "↺ 15°", ` data-d="-15"`) + kpBtn("rot", "↻ 15°", ` data-d="15"`);
     if (pl.x == null && !kpFits(u)) return {...C, h: kpWhy(`There is no room left for ${esc(kpNm(u))}.`) + kpBtn("noroom", "Leave it out")};
     if (pl.x == null) return {...C, h: kpWhy(`Tap inside your set-up area to place ${esc(kpNm(u))}${u.sz ? ` (${u.sz})` : ""}`)};
     return {x: pl.x, y: pl.y, r: kpRad(u) + 0.3, h: `${pl.why ? kpWhy(esc(pl.why)) : ""}${rs}${kpBtn("place", `✓ Place ${esc(u.lbl)}`, pl.why ? " disabled" : "", "primary")}`};
   }
-  if (g.phase === "ready") return {...C, h: g.scn > 6 ? kpWhy(`Both armies are set up. ${kpFirst7() ? "The AI has" : "You have"} the first turn.`) + kpBtn("first", "▶ Start the battle", "", "primary") : kpWhy("Both armies are set up.") + kpBtn("first", "🎲 Roll for the first turn", "", "primary")};
+  if (g.phase === "ready") return {...C, h: g.scn > 6 ? kpWhy(`Both armies are set up. ${esc(pcNar(g, kpFirst7() ? "The AI has" : "You have"))} the first turn.`) + kpBtn("first", "▶ Start the battle", "", "primary") : kpWhy("Both armies are set up.") + kpBtn("first", "🎲 Roll for the first turn", "", "primary")};
   if (g.phase === "pick1") return {...C, h: kpWhy("You won the roll. Who takes the first turn?") + kpBtn("go1", "Go first", ` data-v="0"`, "primary") + kpBtn("go1", "Go second", ` data-v="1"`)};
   if (g.phase === "over") return {...C, h: kpWhy(`<b>Game over.</b> ${esc(g.res.txt)}`) + kpBtn("newgame", "↺ New game") + kpBtn("close", "⏏ Exit")};
-  if (g.side !== 0 || KP.auto) return null;
-  const u = KP.sel && kpUnit(KP.sel), mine = u && u.side === 0 && kpIn(u), at = (x, y) => ({x, y, r: kpRad(u) + 0.4});
+  if (g.side !== kpMe() || KP.auto) return null;
+  const u = KP.sel && kpUnit(KP.sel), mine = u && u.side === kpMe() && kpIn(u), at = (x, y) => ({x, y, r: kpRad(u) + 0.4});
   if (g.phase === "move" || g.phase === "vang") {
     const O = KP.ord;
     if (mine && O && O.o === "ch") {
@@ -22655,8 +22665,8 @@ function kpFloatSpec() {
       return {...at(r.x, r.y), h: `${r.why ? kpWhy(esc(r.why)) : O.o === "face" ? kpWhy("Tap where it should look, or turn it:") : ""}${turn ? kpBtn("orot", "↺", ` data-d="-15" aria-label="Turn left 15 degrees"`) + kpBtn("orot", "↻", ` data-d="15" aria-label="Turn right 15 degrees"`) : ""}${kpBtn("ogo", `✓ ${KP_ON[O.o]}`, r.why ? " disabled" : "", "primary")}${kpBtn("ocancel", "✕")}`};
     }
     if (g.phase === "vang") {
-      if (mine && kpVangL(0).includes(u)) return {...at(u.x, u.y), h: kpWhy(`Vanguard: one free move for ${esc(kpNm(u))}.`) + kpBtn("ord", "⬆ Advance", ` data-o="adv"`, "primary") + (kpEng(u) ? "" : kpBtn("ord", "⏫ Double", ` data-o="dbl"`)) + kpBtn("vskip", "Stay")};
-      return {dock: 1, h: kpWhy(`Vanguard: tap a marked unit to move it. ${kpVangL(0).length} left.`) + kpBtn("vend", "Done")};
+      if (mine && kpVangL(kpMe()).includes(u)) return {...at(u.x, u.y), h: kpWhy(`Vanguard: one free move for ${esc(kpNm(u))}.`) + kpBtn("ord", "⬆ Advance", ` data-o="adv"`, "primary") + (kpEng(u) ? "" : kpBtn("ord", "⏫ Double", ` data-o="dbl"`)) + kpBtn("vskip", "Stay")};
+      return {dock: 1, h: kpWhy(`Vanguard: tap a marked unit to move it. ${kpVangL(kpMe()).length} left.`) + kpBtn("vend", "Done")};
     }
     const lt = mine && u.loot && u.loot.length ? (kpAtEdge(u) ? kpBtn("leave", "💰 Leave with the loot", "", "primary") : "") + (u.ord ? "" : kpBtn("drop", "Drop loot")) : "";
     if (mine && u.ord && kpAtEdge(u) && lt) return {...at(u.x, u.y), h: lt};
@@ -22664,7 +22674,7 @@ function kpFloatSpec() {
       const L = kpOrders(u), nc = kpCharges(u).length, b = (o, i) => L.includes(o) ? kpBtn("ord", `${i} ${KP_ON[o]}`, ` data-o="${o}"`) : "";
       return {...at(u.x, u.y), h: `${u.wav ? kpWhy("Wavering: only Halt, Change Facing or Back.") : u.guns.length && u.guns.every(q => q.rel) ? kpWhy("Reload!: it can only shoot if it Halts.") : ""}${nc ? kpBtn("chlist", `⚔ Charge${nc > 1 ? ` (${nc})` : ""}`, "", "primary") : ""}${b("adv", "⬆")}${b("dbl", "⏫")}${b("side", "↔")}${b("back", "⬇")}${b("face", "⟳")}${b("halt", "✋")}${lt}`};
     }
-    const n = g.units.filter(x => x.side === 0 && kpIn(x) && !x.ord).length;
+    const n = g.units.filter(x => x.side === kpMe() && kpIn(x) && !x.ord).length;
     return {dock: 1, h: kpWhy(n ? `Move phase: tap a unit to give it an order. ${n} left.` : "Every unit has its order.") + (n ? kpBtn("nextu", "Next unit") : "") + (KP.undo ? kpBtn("undo", "↶ Undo") : "") + kpBtn("endmove", "Shoot phase ▶", "", n ? "" : "primary")};
   }
   if (g.phase === "shoot") {
@@ -22705,7 +22715,7 @@ function kpCardHtml(u) {
   if (u.dis || u.wav) c.push(["Disordered: no shooting", 1]);
   if (u.ord) c.push([KP_ORD[u.ord] || u.ord]);
   if (u.loot && u.loot.length) c.push([`💰 Loot ${u.loot.length}`]);
-  return `<div class="sk-lsu">${pcBig(u.img, u.side)}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${u.side ? "AI" : "Yours"} · ${u.sz ? esc(u.sz) + " · " : ""}${esc(u.type)} · ${u.pts} pts</small></div></div>
+  return `<div class="sk-lsu">${pcBig(u.img, u.side)}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${esc(pcOwnT(KP.g, u.side))} · ${u.sz ? esc(u.sz) + " · " : ""}${esc(u.type)} · ${u.pts} pts</small></div></div>
     <div class="sk-stats sm">${[["Sp", u.sp || "-"], ["Me", u.me ? u.me + "+" : "-"], ["Ra", u.guns.length ? u.guns[0].ra + "+" : "-"], ["De", u.de + "+"], ["Att", u.ad6 ? `D6+${u.att}` : u.att], ["Ne", u.ne]].map(([n, v]) => `<div>${n}<b>${esc(v)}</b></div>`).join("")}</div>
     <div class="sk-conds"><span class="sk-cond${u.dmg ? " bad" : ""}">Damage ${u.dmg}</span><span class="sk-cond">Height ${u.ht}</span>${c.map(x => `<span class="sk-cond${x[1] ? " bad" : ""}">${esc(x[0])}</span>`).join("")}</div>
     ${u.R.length ? `<p class="kp-sp"><b>Special:</b> ${esc(u.R.join(", "))}</p>` : ""}${u.vet ? `<p class="kp-sp"><b>Veteran:</b> ${esc(u.vet)}</p>` : ""}
@@ -22717,15 +22727,15 @@ function kpLeftHtml() {
   const a = `<div class="sk-lh">Selected unit</div>${u ? kpCardHtml(u) : `<p class="sk-muted">Tap a unit on the map to see it here.</p>`}`;
   let mid;
   if (["roll", "zone", "obj", "deploy"].includes(g.phase)) {
-    const L = kpToDeploy(0);
-    mid = `<div class="sk-lh">Still to place <small>${L.length}</small></div>${L.length ? `<div class="sk-lact">${L.map(x => `<button class="sk-lu ${KP.place && KP.place.id === x.id ? "on" : ""}" data-kpdep="${x.id}" ${g.phase === "deploy" && g.depSide === 0 ? "" : "disabled"}>${pcPic(x.img, 0)}<span><b>${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.sz ? esc(x.sz) + " · " : ""}${esc(x.type)}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">All your units are placed.</p>`}`;
+    const L = kpToDeploy(kpMe());
+    mid = `<div class="sk-lh">Still to place <small>${L.length}</small></div>${L.length ? `<div class="sk-lact">${L.map(x => `<button class="sk-lu ${KP.place && KP.place.id === x.id ? "on" : ""}" data-kpdep="${x.id}" ${g.phase === "deploy" && g.depSide === kpMe() ? "" : "disabled"}>${pcPic(x.img, x.side)}<span><b>${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.sz ? esc(x.sz) + " · " : ""}${esc(x.type)}</small></span></button>`).join("")}</div>` : `<p class="sk-muted">All your units are placed.</p>`}`;
   } else mid = kpRosterHtml();
   const c = `<div class="sk-lh">Battle log</div><ol class="sk-llog">${g.log.slice(-150).reverse().map(l => `<li class="ls${l.s}">${l.r ? `<small>T${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol>`;
   return `<aside class="sk-left"><section class="sk-lb sk-lb1">${a}</section><section class="sk-lb sk-lb2">${mid}</section><section class="sk-lb sk-lb3">${c}</section></aside>`;
 }
 function kpRosterHtml() {
   const g = KP.g;
-  return [0, 1].map(s => `<div class="sk-lh">${s ? "AI army" : "Your army"} <small>${g.units.filter(x => x.side === s && kpIn(x)).length}</small></div><div class="sk-lact">${g.units.filter(x => x.side === s && kpIn(x)).map(x => `<button class="sk-lu${KP.sel === x.id ? " on" : ""}" data-kpsel="${x.id}">${pcPic(x.img, s)}<span><b class="s${s}">${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.sz ? esc(x.sz) + " · " : ""}Nerve ${esc(x.ne)} · damage ${x.dmg}${x.wav ? " · wavering" : x.dis ? " · disordered" : ""}</small></span></button>`).join("")}</div>`).join("");
+  return [0, 1].map(s => `<div class="sk-lh">${esc(pcNar(g, s ? "AI army" : "Your army"))} <small>${g.units.filter(x => x.side === s && kpIn(x)).length}</small></div><div class="sk-lact">${g.units.filter(x => x.side === s && kpIn(x)).map(x => `<button class="sk-lu${KP.sel === x.id ? " on" : ""}" data-kpsel="${x.id}">${pcPic(x.img, s)}<span><b class="s${s}">${esc(x.lbl)}</b> ${esc(x.nm)}<small>${x.sz ? esc(x.sz) + " · " : ""}Nerve ${esc(x.ne)} · damage ${x.dmg}${x.wav ? " · wavering" : x.dis ? " · disordered" : ""}</small></span></button>`).join("")}</div>`).join("");
 }
 function kpLeftFit() {
   const b = document.querySelector("#kp .sk-game .sk-body");
@@ -22735,9 +22745,9 @@ function kpLeftFit() {
 }
 function kpMenuHtml() {
   const fs = !!document.fullscreenElement, canFs = !!document.documentElement.requestFullscreen, mi = (k, t, c) => `<button class="sk-mi${c ? " " + c : ""}" role="menuitem" data-kp="${k}">${t}</button>`;
-  if (KP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? The AI wins.</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
+  if (KP.menu === "surr") return `<div class="sk-menu" role="menu"><p class="sk-muted">Surrender this battle? ${esc(pcPr(KP.g, "The AI wins."))}</p>${mi("surryes", "🏳 Yes, surrender", "exit")}${mi("menuback", "Cancel")}</div>`;
   if (KP.menu === "updates") return `<div class="sk-menu wide" role="menu">${mi("menuback", "‹ Settings")}<h4>Updates</h4><div class="sk-upd">${KP_PLANNED.length ? `<b>Coming next</b><ul>${KP_PLANNED.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}<b>Done</b><ul>${KP_UPDATES.slice().reverse().map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li>`).join("")}</ul></div></div>`;
-  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}<label class="sk-mck"><input type="checkbox" id="kpDice" ${KP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mrules", "📖 Historical rules")}${mi("mupd", "🆕 Updates")}${KP.g && KP.g.phase !== "over" && KP.g.turn ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
+  return `<div class="sk-menu" role="menu">${canFs ? mi("fs", fs ? "⤡ Exit full screen" : "⛶ Full screen") : ""}${pcSkipRow(KP.g)}<label class="sk-mck"><input type="checkbox" id="kpDice" ${KP.show ? "checked" : ""}><span>3D dice<small>Off: results appear at once in the log</small></span></label>${mi("msave", "💾 Save match")}${mi("mload", "📂 Load match")}<div class="sk-msec">Info</div>${mi("mrules", "📖 Historical rules")}${mi("mupd", "🆕 Updates")}${KP.g && KP.g.phase !== "over" && KP.g.turn ? mi("msurr", "🏳 Surrender") : ""}${mi("newgame", "↺ New game")}${mi("close", "⏏ Exit to builder", "exit")}</div>`;
 }
 const KP_ON = {halt: "Halt", face: "Turn", adv: "Advance", back: "Back", side: "Sidestep", dbl: "Double"};
 const KP_PH = {obj: "Markers", redep: "Redeployment", vang: "Vanguard", pick1: "First turn", roll: "Table edges", zone: "Pick an edge", deploy: "Set-up", ready: "Ready", first: "Who goes first", move: "Move", shoot: "Shoot", melee: "Melee", over: "Game over"};
@@ -22752,28 +22762,29 @@ function kpTurnTxt() {
 function kpSetupHtml() {
   const ls = kpLists();
   if (!ls.length) return pcEmpty(verName("kh"), "Build and save an army first. Then come back here to pick it and an opponent.", kpBtn("mload", "📂 Load a saved match") + kpBtn("close", "Back to the builder"));
-  const S = KP.setup, sv = KP.saved;
+  const S = KP.setup, P0 = pcSetG(S), sv = KP.saved;
   if (!ls.some(l => l.id === S.p)) { const c = store(true, KH_CUR); S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
   if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
   const opt = id => ls.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(khFacName(l.faction))} · ${khPts(l)} pts</option>`).join("");
   const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), scn = KP_SCN_OK.includes(+S.scn) ? +S.scn : S.scn === "r" ? "r" : 1;
   const size = Math.max(khLimitOf(pl), khLimitOf(ol)), dif = Math.abs(khPts(pl) - khPts(ol));
   const pics = l => l.units.map(e => { const p = khProfile(l, e); return p && p.b.img; }), inf = l => `${esc(khFacName(l.faction))} · ${l.units.length} units · ${khPts(l)} pts`;
-  return `<div class="sk-setup">${pcHero(verName("kh"), "Play against the AI", "Line up two armies of the ancient and medieval world and fight a full battle by the Kings of War: Historical rules in this app.")}
+  return `<div class="sk-setup">${pcHero(verName("kh"), pcTitle(S), "Line up two armies of the ancient and medieval world and fight a full battle by the Kings of War: Historical rules in this app.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${kpBtn("resume", "Resume", "", "primary")} ${kpBtn("discard", "Discard")}</div>` : ""}
-    ${pcVs(pcArmy(0, "Your army", `<select id="kpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, "AI opponent's army", `<select id="kpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
+    ${pcMode(S, kpRender)}
+    ${pcVs(pcArmy(0, pcNar(P0, "Your army"), `<select id="kpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, pcNar(P0, "AI opponent's army"), `<select id="kpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
     <div class="sk-pick">
       <label>Scenario<select id="kpScn">${KP_SCN_OK.map(n => `<option value="${n}" ${scn === n ? "selected" : ""}>${n}. ${esc(KP_SCN[n])}</option>`).join("")}${KP_SCN_OK.length > 1 ? `<option value="r" ${scn === "r" ? "selected" : ""}>Roll on the Scenario Charts</option>` : ""}</select></label>
       <label>Terrain<select id="kpTer">${[["l", "Light"], ["n", "Normal"], ["h", "Heavy"]].map(([k, t]) => `<option value="${k}" ${(S.ter || "n") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
-      ${scn === 7 || scn === 8 || scn === "r" ? `<label>${scn === "r" ? "In scenarios 7 and 8 you" : "You"}<select id="kpRole">${[["", "Take the side that fits the points"], ["a", "Attack"], ["d", "Defend"]].map(([k, t]) => `<option value="${k}" ${(S.role || "") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}
-      ${kpDifHtml()}</div>
+      ${scn === 7 || scn === 8 || scn === "r" ? `<label>${esc(pcNar(P0, scn === "r" ? "In scenarios 7 and 8 you" : "You"))}<select id="kpRole">${[["", "Take the side that fits the points"], ["a", "Attack"], ["d", "Defend"]].map(([k, t]) => `<option value="${k}" ${(S.role || "") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}
+      ${P0.pnp ? "" : kpDifHtml()}</div>
     <p class="sk-muted">Table: ${scn > 6 ? Math.max(72, kpBoardW(size)) : kpBoardW(size)}" × 48" for ${size} points. You can pick the same army for both sides.</p>
     ${scn > 6 ? `<p class="sk-muted">The book gives the ${scn === 7 ? "defender" : "attacker"} 75% of the other army's points.</p>` : ""}
     ${kpFlags(pl).concat(kpFlags(ol)).length ? `<p class="sk-warnline">Not used in Play AI yet: ${esc([...new Set(kpFlags(pl).concat(kpFlags(ol)))].join(", "))}.</p>` : ""}
     ${!(scn > 6) && dif > size * 0.1 ? `<p class="sk-warnline">These armies are ${dif} points apart, so the fight will not be even.</p>` : ""}
     <div class="pc-go">${kpBtn("start", "Set up the battle", "", "primary sk-big")}${kpBtn("mload", "📂 Load a saved match")}${kpBtn("close", "Back to the builder")}</div>
     ${pcSec("khscn", "The scenario", `<p class="sk-muted">${scn === "r" ? "Rolled on the book's two Scenario Charts." : `<b>${scn}. ${esc(KP_SCN[scn])}</b> ${esc(KP_SCN_TXT[scn])}`}</p>`, true)}
-    ${pcSec("khsim", "Win-rate simulator", kpSimSetup(), !!KP.sim)}</div>`;
+    ${P0.pnp ? "" : pcSec("khsim", "Win-rate simulator", kpSimSetup(), !!KP.sim)}</div>`;
 }
 const kpDifHtml = () => `<label>AI skill<select id="kpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(KP.setup.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`;
 const kpSimSetup = () => `<p class="sk-muted">The AI plays both armies against each other at the skill picked above. Who sets up first swaps every game. Use it to see how your army does against the opponent before you play.</p>
@@ -22842,13 +22853,40 @@ function kpMeasNote(a, b) {
   const L = kpLead(u), d = v && kpIn(v) ? kpLD(u, v) : Math.hypot(L[0] - b.x, L[1] - b.y);
   return ` (${d.toFixed(1)}" from its leader point)`;
 }
+function kpNow() {
+  const g = KP.g, p = g.phase, me = kpMe(), T = {s: g.side, why: "Your turn.", key: "t" + g.turn};
+  if (p === "over") return null;
+  if (p === "roll" || p === "ready") return {s: me, why: "Set up the battle.", ask: p};
+  if (p === "zone" || p === "pick1") return {s: p === "zone" ? g.rollWin : g.pw, why: "You won the roll.", ask: p};
+  if (p === "obj") return {s: g.objS, why: "Place a marker.", ask: p + g.objN};
+  if (p === "deploy") return {s: g.depSide, why: "Place a unit.", ask: p + kpToDeploy(g.depSide).length};
+  if (p === "redep" || p === "vang") return {s: g.side, why: p === "vang" ? "Make a Vanguard move." : "Redeploy.", ask: p + g.units.filter(u => u.vg || u.red).length};
+  return T;
+}
+function kpTimeUp() {
+  const g = KP.g, p = g.phase, s = g.side;
+  Object.assign(KP, {menu: null, sel: null, ord: null, mk: null, undo: null, fx: null});
+  if (p === "roll") kpStartRoll();
+  else if (p === "ready") kpFirst();
+  else if (p === "zone") kpStartDeploy(g.rollWin);
+  else if (p === "pick1") kpGoFirst(g.pw);
+  else if (p === "obj") { const S = kpObjSpots(), q = S[Math.floor(Math.random() * S.length)]; if (q) kpObjPut(q[0], q[1]); else kpObjNext(); }
+  else if (p === "deploy") { KP.place = null; kpAIDeployFor(g.depSide); kpDepDone(); }
+  else if (p === "redep") { KP.place = null; g.redN[s] = 0; kpRedepNext(); }
+  else if (p === "vang") { const u = kpVangL(s)[0]; if (u) kpVangEnd(u); else kpVangNext(); }
+  else if (p === "move") kpToShoot();
+  else if (p === "shoot") kpEndShoot();
+  else if (p === "melee" && g.rg) { const u = g.rg.q.map(kpUnit).find(x => kpIn(x)); if (u) { kpRegroup(u, "face", u.a); g.rg.q = g.rg.q.filter(i => i !== u.id); } kpShow(kpRgNext, "Regroup", ""); }
+  else if (p === "melee" && g.fights.length) kpDoFight(g.fights[0]);
+}
 function kpRender() {
   const el = document.getElementById("kp");
   if (!el || !el.classList.contains("open") || KP.nosave) return;
+  PNP.save = kpSave; pcAuto(KP, kpNow, kpTimeUp); pcPnpOn(KP.g, el);
   const g = KP.g, keep = [".sk-lb1", ".sk-lb2"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
-  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>Play against the AI only works in landscape.</p>${kpBtn("close", "⏏ Exit to builder")}</div></div>`;
+  const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${kpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> ${kpVpUnit()}</span><span class="sk-tsp"></span>${pcMeasBtn(KP)}<button class="tbtn${KP.menu ? " on" : ""}" data-kp="menu" aria-haspopup="menu" aria-expanded="${KP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
-  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(KP_SCN[g.scn])}</span>${["move", "shoot", "melee"].includes(g.phase) ? pcTrack([["move", "Move"], ["shoot", "Shoot"], ["melee", "Melee"]], g.phase) : `<span class="sk-bphase">${KP_PH[g.phase] || ""}</span>`}<span class="sk-bturn s${g.side}">${kpTurnTxt()}</span><span class="sk-tsp"></span><button class="tbtn sk-vreset" data-kp="vreset" ${KP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
+  const bot = g ? `<div class="sk-bbar"><span class="sk-bround">${g.phase === "over" ? "Game over" : g.turn ? `Turn ${g.turn} of ${g.maxTurn}` : "Setup"} · ${esc(KP_SCN[g.scn])}</span>${["move", "shoot", "melee"].includes(g.phase) ? pcTrack([["move", "Move"], ["shoot", "Shoot"], ["melee", "Melee"]], g.phase) : `<span class="sk-bphase">${KP_PH[g.phase] || ""}</span>`}<span class="sk-bturn s${pcP(g) && !g.turn ? kpMe() : g.side}">${esc(pcNar(g, kpTurnTxt()))}</span><span class="sk-tsp"></span><button class="tbtn sk-vreset" data-kp="vreset" ${KP.view ? "" : "hidden"} title="Show the whole table">⟲ Whole table</button></div>` : "";
   el.innerHTML = `<input type="file" id="kpFile" accept=".json,application/json" hidden>` + (g ? `<div class="sk-game">${top}<div class="sk-body">${kpLeftHtml()}<div class="sk-board">${kpSvg()}${kpNotesHtml()}</div></div>${bot}${KP.menu ? kpMenuHtml() : ""}</div>` : `<div class="sk-body setup"><div class="sk-panel">${kpSetupHtml()}</div></div>`) + rot;
   kpLeftFit();
   [".sk-lb1", ".sk-lb2"].forEach((s, i) => { const e = el.querySelector(s); if (e && keep[i]) e.scrollTop = keep[i]; });
@@ -22866,7 +22904,7 @@ function kpStart() {
   const ls = kpLists(), S = KP.setup, pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o);
   if (!pl || !ol) return;
   KP.saved = null;
-  kpNew(pl, ol, {dif: S.dif, scn: S.scn || 1, ter: S.ter, role: S.role});
+  kpNew(pl, ol, {pnp: pcPnpNew(S), dif: S.dif, scn: S.scn || 1, ter: S.ter, role: S.role});
   kpRender();
 }
 function kpExport() {
@@ -22893,7 +22931,7 @@ function kpClick(ev) {
   const t = ev.target.closest("[data-kp],[data-kpdep],[data-kpsel]"), g = KP.g;
   if (!t) return;
   if (t.dataset.kpdep) {
-    if (g && g.phase === "deploy" && g.depSide === 0) { const o = KP.place; KP.place = {id: t.dataset.kpdep, x: o ? o.x : null, y: o ? o.y : null, a: o ? o.a : kpDefA(kpUnit(t.dataset.kpdep), kpZones(0)[0])}; KP.sel = t.dataset.kpdep; if (KP.place.x != null) kpPlaceTap(KP.place); else kpRender(); }
+    if (g && g.phase === "deploy" && g.depSide === kpMe()) { const o = KP.place; KP.place = {id: t.dataset.kpdep, x: o ? o.x : null, y: o ? o.y : null, a: o ? o.a : kpDefA(kpUnit(t.dataset.kpdep), kpZones(kpMe())[0])}; KP.sel = t.dataset.kpdep; if (KP.place.x != null) kpPlaceTap(KP.place); else kpRender(); }
     return;
   }
   if (t.dataset.kpsel) { kpSelect(t.dataset.kpsel); return; }
@@ -22911,7 +22949,7 @@ function kpClick(ev) {
     mrules: () => { KP.menu = null; kpRender(); openRules(); },
     newgame: () => { clearTimeout(KP.timer); Object.assign(KP, {menu: null, g: null, place: null, ord: null}); try { localStorage.removeItem(KP_LS); } catch (e) {} kpRender(); },
     vreset: () => { KP.view = null; kpApplyView(); },
-    zone: () => { if (g.phase !== "zone") return; if (t.dataset.z === "n") kpMirror(); kpLog("You picked your table edge."); kpStartDeploy(0); },
+    zone: () => { if (g.phase !== "zone") return; if (t.dataset.z === "n") kpMirror(); kpLog(`${g.rollWin ? "The AI" : "You"} picked the table edge.`, g.rollWin); kpStartDeploy(g.rollWin); },
     rot: () => kpPlaceRot(+t.dataset.d)
   };
   if (A[k]) { A[k](); return; }
@@ -22920,35 +22958,35 @@ function kpClick(ev) {
 function kpAct(k, d) {
   const g = KP.g, u = KP.sel && kpUnit(KP.sel);
   if (!g) return;
-  if (k === "mkput" && g.phase === "obj" && !g.objS && KP.mk && !KP.mk.why) { kpObjPut(KP.mk.x, KP.mk.y); return; }
-  if (k === "noroom" && KP.place) { const v = kpUnit(KP.place.id); v.dead = true; v.nodep = true; KP.place = null; kpLog(`${kpNm(v)} does not fit and is left out.`, 0); kpDepDone(); return; }
-  if (g.phase === "redep" && !g.side) {
-    if (k === "redo" && u) { KP.place = {id: u.id, x: u.x, y: u.y, a: u.a}; kpRender(); }
-    if (k === "redend") { g.redN[0] = 0; kpRedepNext(); }
+  if (k === "mkput" && g.phase === "obj" && !kpAI(g.objS) && KP.mk && !KP.mk.why) { kpObjPut(KP.mk.x, KP.mk.y); return; }
+  if (k === "noroom" && KP.place) { const v = kpUnit(KP.place.id); v.dead = true; v.nodep = true; KP.place = null; kpLog(`${kpNm(v)} does not fit and is left out.`, v.side); kpDepDone(); return; }
+  if (g.phase === "redep" && g.side === kpMe()) {
+    if (k === "redo" && u && u.side === kpMe()) { KP.place = {id: u.id, x: u.x, y: u.y, a: u.a}; kpRender(); }
+    if (k === "redend") { g.redN[kpMe()] = 0; kpRedepNext(); }
     return;
   }
   if (k === "first" && g.phase === "ready") { kpFirst(); return; }
-  if (k === "go1" && g.phase === "pick1") { kpLog(`You take the ${d.v === "0" ? "first" : "second"} turn.`, 0); kpGoFirst(+d.v); return; }
-  if (k === "surryes") { KP.menu = null; if (g.phase !== "over") { clearTimeout(KP.timer); g.gaveUp = true; kpOver("You surrender the battle."); } return; }
-  if (g.side !== 0 || KP.auto) return;
+  if (k === "go1" && g.phase === "pick1") { kpLog(`${g.pw ? "The AI takes" : "You take"} the ${d.v === "0" ? "first" : "second"} turn.`, g.pw || 0); kpGoFirst(d.v === "0" ? g.pw || 0 : 1 - (g.pw || 0)); return; }
+  if (k === "surryes") { KP.menu = null; if (g.phase !== "over") { clearTimeout(KP.timer); g.gaveUp = pcQuitT(g) || true; g.quit = kpMe(); kpOver(pcP(g) ? "" : "You surrender the battle."); } return; }
+  if (g.side !== kpMe() || KP.auto || KP.busy) return;
   if (g.phase === "vang") {
-    if (k === "vend") { kpVangL(0).forEach(x => { x.vg = 1; }); KP.sel = null; KP.ord = null; g.side = 1; kpVangNext(); return; }
-    if (!u || u.side || !kpVangL(0).includes(u)) return;
+    if (k === "vend") { kpVangL(kpMe()).forEach(x => { x.vg = 1; }); KP.sel = null; KP.ord = null; g.side = 1 - g.side; kpVangNext(); return; }
+    if (!u || u.side !== kpMe() || !kpVangL(kpMe()).includes(u)) return;
     if (k === "vskip") { kpVangEnd(u); return; }
     if (k === "ord") { kpOrdStart(u, d.o); return; }
     if (k === "ogo" && KP.ord) { if (kpDoOrder(u, KP.ord.o, KP.ord.legs)) return; u.ord = null; KP.fx = null; kpVangEnd(u); return; }
   }
   if (g.phase === "move" || (g.phase === "vang" && (k === "orot" || k === "ocancel"))) {
-    if (u && !u.side && u.loot && u.loot.length && (k === "leave" || k === "drop")) {
+    if (u && u.side === kpMe() && u.loot && u.loot.length && (k === "leave" || k === "drop")) {
       KP.undo = null; KP.ord = null;
       if (k === "leave" && kpAtEdge(u)) { kpLeave(u); KP.sel = null; }
-      if (k === "drop" && !u.ord) { const F = apFwd(u.a); kpLog(`${kpNm(u)} drops the loot.`, 0); kpDropLoot(u, Math.max(1, Math.min(g.W - 1, u.x - F[0] * (u.d / 2 + 0.6))), Math.max(1, Math.min(g.H - 1, u.y - F[1] * (u.d / 2 + 0.6)))); kpScoreNow(); }
+      if (k === "drop" && !u.ord) { const F = apFwd(u.a); kpLog(`${kpNm(u)} drops the loot.`, u.side); kpDropLoot(u, Math.max(1, Math.min(g.W - 1, u.x - F[0] * (u.d / 2 + 0.6))), Math.max(1, Math.min(g.H - 1, u.y - F[1] * (u.d / 2 + 0.6)))); kpScoreNow(); }
       kpSave(); kpRender(); return;
     }
     if (k === "undo" && KP.undo) { g.units = JSON.parse(KP.undo); KP.undo = null; KP.ord = null; g.log.pop(); kpSave(); kpRender(); return; }
     if (k === "endmove") { kpToShoot(); return; }
-    if (k === "nextu") { const L = g.units.filter(x => x.side === 0 && kpIn(x) && !x.ord), i = L.findIndex(x => x.id === KP.sel); if (L.length) kpSelect(L[(i + 1) % L.length].id); return; }
-    if (!u || u.side || u.ord) return;
+    if (k === "nextu") { const L = g.units.filter(x => x.side === kpMe() && kpIn(x) && !x.ord), i = L.findIndex(x => x.id === KP.sel); if (L.length) kpSelect(L[(i + 1) % L.length].id); return; }
+    if (!u || u.side !== kpMe() || u.ord) return;
     if (k === "ord") { kpOrdStart(u, d.o); return; }
     if (k === "chlist") { KP.ord = {id: u.id, o: "ch", L: kpCharges(u), t: null}; if (KP.ord.L.length === 1) KP.ord.t = KP.ord.L[0].t; kpRender(); return; }
     if (k === "cht" && KP.ord) { KP.ord.t = d.t; kpRender(); return; }
@@ -22960,7 +22998,7 @@ function kpAct(k, d) {
       else if (kpDoOrder(u, O.o, O.legs)) return;
       KP.undo = KP.rq.length > n || (kpHas(u, "Yellow Bellied") && O.o === "ch") || u.R.some(s => /^Regeneration/.test(s)) ? null : snap;
       KP.ord = null; KP.fx = null;
-      const nx = g.units.find(x => x.side === 0 && kpIn(x) && !x.ord);
+      const nx = g.units.find(x => x.side === kpMe() && kpIn(x) && !x.ord);
       KP.sel = null;
       kpShow(() => { kpSave(); kpRender(); }, kpNm(u), nx ? "" : "All units have orders");
     }
@@ -22969,7 +23007,7 @@ function kpAct(k, d) {
   if (g.phase === "shoot") {
     if (k === "endshoot") { kpEndShoot(); return; }
     if (k === "nexts") { const L = kpShooters(), i = L.findIndex(x => x.id === KP.sel); if (L.length) kpSelect(L[(i + 1) % L.length].id); return; }
-    if (k === "cast" && u && !u.side && kpCanShoot(u)) {
+    if (k === "cast" && u && u.side === kpMe() && kpCanShoot(u)) {
       const c = kpSpells(u).find(x => x.v === d.v && String(x.q) === d.q);
       if (!c) return;
       const t = kpCast(u, c);
@@ -22977,7 +23015,7 @@ function kpAct(k, d) {
       kpShow(() => { kpSave(); if (!kpShooters().length) kpEndShoot(); else kpRender(); }, t, "");
       return;
     }
-    if (k === "fire" && u && !u.side && kpCanShoot(u)) {
+    if (k === "fire" && u && u.side === kpMe() && kpCanShoot(u)) {
       const s = kpShots(u).find(x => x.v === d.v && String(x.q) === d.q);
       if (!s) return;
       const v = kpUnit(s.v), b = v.dmg;
@@ -23008,11 +23046,11 @@ function kpOrdStart(u, o) {
 function kpOrdSet(u) { const O = KP.ord; O.legs = kpTo(u, O.o, O.px, O.py, O.fa); const r = kpTry(u, O.legs, O.o); O.r = r; }
 function kpOrdTap(p) { const O = KP.ord, u = kpUnit(O.id); O.px = p.x; O.py = p.y; if (O.o === "face") O.fa = null; kpOrdSet(u); kpRender(); }
 function kpSelect(id) {
-  const g = KP.g, u = kpUnit(id), my = g.side === 0 && !KP.auto;
+  const g = KP.g, u = kpUnit(id), my = g.side === kpMe() && !KP.auto;
   if (g.rg && my) { return; }
-  if (my && u && u.side === 1 && KP.sel) {
+  if (my && u && u.side !== kpMe() && KP.sel) {
     const s = kpUnit(KP.sel);
-    if (g.phase === "move" && s && s.side === 0 && !s.ord) { const L = kpCharges(s); if (L.some(c => c.t === id)) { KP.ord = {id: s.id, o: "ch", L, t: id}; kpRender(); return; } }
+    if (g.phase === "move" && s && s.side === kpMe() && !s.ord) { const L = kpCharges(s); if (L.some(c => c.t === id)) { KP.ord = {id: s.id, o: "ch", L, t: id}; kpRender(); return; } }
   }
   KP.sel = id; KP.ord = null;
   kpRender();
@@ -23419,13 +23457,13 @@ function kpTally() {
 }
 function kpScore() {
   const g = KP.g, pts = kpTally(), d = pts[0] - pts[1], un = kpVpUnit() === "loot" ? "loot counters" : kpVpUnit() === "pts" ? "points" : "markers";
-  if (g.gaveUp) return {pts, w: 1, txt: "You surrendered, the AI wins."};
+  if (g.gaveUp) return {pts, w: 1 - (g.quit || 0), txt: pcP(g) ? g.gaveUp : "You surrendered, the AI wins."};
   if (g.scn > 6) {
     const m = (g.scn === 7 ? g.lim[g.att] : g.lim[1 - g.att]) / 10, w = (g.att ? -d : d) >= m ? g.att : 1 - g.att;
-    return {pts, w, txt: `${w ? "The AI wins" : "You win"} as the ${w === g.att ? "attacker" : "defender"}: ${pts[0]} to ${pts[1]} points (the attacker needs ${m} more than the defender).`};
+    return {pts, w, txt: `${pcNar(g, w ? "The AI wins" : "You win")} as the ${w === g.att ? "attacker" : "defender"}: ${pts[0]} to ${pts[1]} points (the attacker needs ${m} more than the defender).`};
   }
   const m = g.scn === 4 || g.scn === 5 ? 1 : g.size / 10, w = Math.abs(d) >= m ? (d > 0 ? 0 : 1) : -1;
-  return {pts, w, txt: `${w < 0 ? "A draw" : w ? "The AI wins" : "You win"}: ${pts[0]} to ${pts[1]} ${un}${m > 1 ? ` (a win needs ${m} more)` : ""}.`};
+  return {pts, w, txt: `${w < 0 ? "A draw" : pcNar(g, w ? "The AI wins" : "You win")}: ${pts[0]} to ${pts[1]} ${un}${m > 1 ? ` (a win needs ${m} more)` : ""}.`};
 }
 
 function kpSpells(u) {
@@ -23574,16 +23612,16 @@ function kpRegroup(u, how, arg) {
   return null;
 }
 
-function kpLater(f, ms) { clearTimeout(KP.timer); if (KP.fast) { KP.q = f; return; } kpSave(); kpRender(); KP.timer = setTimeout(f, ms); }
+function kpLater(f, ms) { clearTimeout(KP.timer); if (KP.fast) { KP.q = f; return; } KP.busy = true; kpSave(); kpRender(); KP.timer = setTimeout(() => { KP.busy = false; f(); }, ms); }
 function kpPump(ms) { const t = Date.now(); while (KP.q && Date.now() - t < ms) { const f = KP.q; KP.q = null; f(); } return !!KP.q; }
-const kpAI = side => side === 1 || KP.auto;
+const kpAI = side => side === 1 && !pcP(KP.g) || KP.auto;
 const kpFirst7 = () => KP.g.scn === 7 ? 1 - KP.g.att : KP.g.att;
 function kpFirst() {
   const g = KP.g;
   if (g.scn > 6) { kpGoFirst(kpFirst7()); return; }
-  const r = kpRollOff("Who takes the first turn?");
+  const r = kpRollOff("Who takes the first turn?"); g.pw = r.win;
   kpLog(`Roll for the first turn: you ${r.a}, AI ${r.b}.`, r.win);
-  kpShow(() => { if (r.win || KP.auto) { const t = g.scn > 1 && (g.ai || [1, 1])[r.win] ? 1 - r.win : r.win; kpLog(`${r.win ? "The AI" : "You"} won. ${t ? "The AI takes" : "You take"} the first turn.`, r.win); kpGoFirst(t); } else { g.phase = "pick1"; kpSave(); kpRender(); } }, r.win ? "The AI won the roll" : "You won the roll", "");
+  kpShow(() => { if (kpAI(r.win)) { const t = g.scn > 1 && (g.ai || [1, 1])[r.win] ? 1 - r.win : r.win; kpLog(`${r.win ? "The AI" : "You"} won. ${t ? "The AI takes" : "You take"} the first turn.`, r.win); kpGoFirst(t); } else { g.phase = "pick1"; kpSave(); kpRender(); } }, r.win ? "The AI won the roll" : "You won the roll", "");
 }
 function kpGoFirst(s) { const g = KP.g; g.first = s; g.turn = 1; kpTurn(s); }
 function kpTurn(side) {
@@ -23662,6 +23700,7 @@ function kpEndTurn() {
 }
 function kpOver(t) {
   const g = KP.g;
+  KP.busy = false;
   if (t) kpLog(t);
   g.phase = "over"; g.res = kpScore(); g.vp = g.res.pts;
   kpLog(g.res.txt);
