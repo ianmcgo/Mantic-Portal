@@ -704,6 +704,6 @@ function bpTimeUp(y) {
   if (y.k === "dep") { if (!bpPitch(y.side).length) bpLine(y.side); bpAnswer(1); }
   else bpAnswer(y.k === "ask" ? y.ai() : {k: y.fr ? "skip" : "end"});
 }
-function bpAnswer(v) { if (!BP.ask) return; Object.assign(BP, {ask: null, mode: null, to: null, tgt: null, opt: null, more: 0}); bpRun(v); }
+function bpAnswer(v) { if (!BP.ask) return; v = pcNetOut(BP, v); Object.assign(BP, {ask: null, mode: null, to: null, tgt: null, opt: null, more: 0}); bpRun(v); }
 function bpPump(ms) { BP.budget = Date.now() + ms; const p = BP.pend; BP.pend = null; bpRun(p ? p.v : undefined); BP.budget = 0; return !!BP.gen; }
 function bpGo() { clearTimeout(BP.timer); BP.gen = bpMain(); BP.pend = null; bpRun(); }

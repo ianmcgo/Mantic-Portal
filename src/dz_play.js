@@ -23,7 +23,7 @@ const ZP_CF = ["M", "D", "A", "S", "F", "O"];
 const ZP_FT = {M: "+1 Model", D: "Dice", A: "Move", S: "Shoot", F: "Fight", O: "Splat"};
 const zpSym = f => `<span class="dzf zp-sy" style="--body:${ZP.set.body};--ink:${ZP.set.ink}"><i class="zp-m${ZP_CF.indexOf(f)}"></i></span>`;
 const ZP_FACE = Object.fromEntries(ZP_CF.map(f => [f, {get 0() { return zpSym(f); }, 1: ZP_FT[f]}]));
-const ZP_UPDATES = [["v1.203", "Checked against a summary of the third edition rules. Nothing changed here, because this mode plays version 2. The reader now has the version 3 set-up, items, scoring and keywords"], ["v1.192", "The rules reader now has the version 2 rules, Nexus Psi, its zombies, elite lists and campaigns"], ["v1.190", "First full game: all seven version 2 factions, Mercs, every weapon and item, four missions, Command Dice with every Leader special, Recon effects, secret missions, roaming Stage 3Z zombies, a Strike Team builder, three skill levels and a win-rate simulator"], ["v1.209", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]];
+const ZP_UPDATES = [["v1.203", "Checked against a summary of the third edition rules. Nothing changed here, because this mode plays version 2. The reader now has the version 3 set-up, items, scoring and keywords"], ["v1.192", "The rules reader now has the version 2 rules, Nexus Psi, its zombies, elite lists and campaigns"], ["v1.190", "First full game: all seven version 2 factions, Mercs, every weapon and item, four missions, Command Dice with every Leader special, Recon effects, secret missions, roaming Stage 3Z zombies, a Strike Team builder, three skill levels and a win-rate simulator"], ["v1.209", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.215", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const ZP_PLANNED = ["Third edition rules, once that rulebook is uploaded"];
 const ZP_NOTES = [
   "Rules: the second edition rulebook (2016) and the Nexus Psi book, with the entries of FAQ and Errata 1.2 that match a second edition rule. The errata was written for the third edition, so its other entries are left out. The same goes for the third edition rules in the reader.",
@@ -549,7 +549,7 @@ function zpTimeUp(y) {
   const n = (y.opts || []).find(o => /^No\b/.test(o.t));
   zpAnswer(n ? n.v : typeof y.ai === "function" ? y.ai() : y.ai);
 }
-function zpAnswer(v) { if (!ZP.ask) return; ZP.ask = null; ZP.mode = null; ZP.to = null; ZP.tgt = null; zpRun(v); }
+function zpAnswer(v) { if (!ZP.ask) return; v = pcNetOut(ZP, v); ZP.ask = null; ZP.mode = null; ZP.to = null; ZP.tgt = null; zpRun(v); }
 function zpPump(ms) { ZP.budget = Date.now() + ms; const p = ZP.pend; ZP.pend = null; zpRun(p ? p.v : undefined); ZP.budget = 0; return !!ZP.gen; }
 function zpGo() { clearTimeout(ZP.timer); ZP.gen = zpMain(); ZP.pend = null; zpRun(); }
 const zpPace = (ms) => ({k: "wait", ms});
@@ -1391,7 +1391,7 @@ function* zpMain() {
       if (g.sec) { yield* zpSecond(0); yield* zpSecond(1); }
       const v = yield {k: "ask", side: g.first, q: "You won the Recon test. Pick your deployment zone. You also deploy first and have Initiative.", opts: [{t: "The marked zone", v: 0, cls: "primary"}, {t: "The other zone", v: 1}], ai: () => zpRoll(2) - 1};
       if (v) { zpMirror(); g.z.reverse(); }
-      if (!ZP.fast) zpLog(g.first ? "The AI picked its zone." : "You picked your zone.", g.first);
+      if (!ZP.fast || PNP.rep) zpLog(g.first ? "The AI picked its zone." : "You picked your zone.", g.first);
       g.dep = g.first; g.phase = "deploy";
     } else if (g.phase === "deploy") {
       const s = g.dep;
@@ -2187,16 +2187,17 @@ function zpEditHtml() {
     <p>${zpBtn("esave", "💾 Save and use it", l.l.length ? "" : " disabled", "primary")} ${ZP.teams.some(t => t.id === l.id) ? zpBtn("ekill", "🗑 Delete") : ""} ${zpBtn("eclose", "Cancel")}</p></div>`;
 }
 function zpSetupHtml() {
-  const ls = zpLists(), S = ZP.setup, sv = ZP.saved, P = pcSetG(S), by = id => ls.find(l => l.id === id);
+  pcNetSet("dz", ZP.setup);
+  const ls = zpLists(), S = ZP.setup, sv = ZP.saved, P = pcSetG(S, "dz"), by = id => pcNetPick(ls, id);
   if (!by(S.p)) S.p = by("pre-enforcers") ? "pre-enforcers" : ls[0].id;
   if (!by(S.o)) S.o = (ls.find(l => l.id === "pre-plague" && l.id !== S.p) || ls.find(l => l.id !== S.p)).id;
   const opt = id => { const o = l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(zpFacN(l))} · ${zpPts(l)} pts</option>`, mine = ls.filter(l => !String(l.id).startsWith("pre-")); return (mine.length ? `<optgroup label="Your Strike Teams">${mine.map(o).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${ZP_PRE.map(o).join("")}</optgroup>`; };
   const pl = by(S.p), ol = by(S.o), a = zpPts(pl), b = zpPts(ol), scn = +S.scn || (S.scn === "r" ? "r" : 1), size = Math.max(100, Math.ceil(Math.max(a, b) / 50 - 0.001) * 50), bad = [pl, ol].filter(l => !String(l.id).startsWith("pre-") && zpIssues(l).length);
   const pics = l => l.l.map(e => (zpDef(e[0]) || {}).img), inf = l => `${esc(zpFacN(l))} · ${l.l.map(e => esc((zpDef(e[0]) || {n: ""}).n)).filter(Boolean).join(", ")}`;
   const sel = (id, t, L, v) => `<label>${t}<select id="${id}">${L.map(([k, x]) => `<option value="${k}" ${String(v) === String(k) ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label>`;
-  return `<div class="sk-setup">${pcHero(verName("dz"), pcTitle(S), `Lead a Strike Team through the ruins. This mode uses the second edition rulebook with FAQ and Errata ${ZP_D.v.errata}, until the third edition rules are in this app.`)}
+  return `<div class="sk-setup">${pcHero(verName("dz"), pcTitle(S, "dz"), `Lead a Strike Team through the ruins. This mode uses the second edition rulebook with FAQ and Errata ${ZP_D.v.errata}, until the third edition rules are in this app.`)}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${zpBtn("resume", "Resume", "", "primary")} ${zpBtn("discard", "Discard")}</div>` : ""}
-    ${pcMode(S, zpRender)}
+    ${pcMode(S, zpRender, "", "dz")}
     ${pcVs(pcArmy(0, pcNar(P, "Your Strike Team"), `<select id="zpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI Strike Team"), `<select id="zpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
     <div class="sk-pick">${sel("zpScn", "Mission", Object.entries(ZP_SCN).concat([["r", "Random"]]), scn)}${sel("zpTer", "Terrain", [["n", "Standard"], ["l", "Light"], ["d", "Dense"]], S.ter || "n")}${sel("zpIt", "Items on the field", [["", "As the mission says"], [0, "None"], [4, "4"], [8, "8"], [12, "12"]], S.items == null ? "" : S.items)}${P.pnp ? "" : sel("zpDif", "AI skill", Object.entries(SK_DIF).map(([k, d]) => [k, `${d[0]}: ${d[2]}`]), S.dif || "n")}${sel("zpRfx", "Recon effects", [["1", "Yes, winner and loser roll"], ["0", "No"]], S.rfx || "1")}${sel("zpSec", "Secret missions", [["0", "No"], ["1", "Yes, one each"]], S.sec || "0")}${sel("zpZom", "Roaming zombies", [["0", "No"], ["1", "Yes, Nexus Psi rules"]], S.zom || "0")}</div>
     <p class="sk-muted">${esc(ZP_SCN_TXT[scn] || "One of the four missions is picked at random.")} First to ${Math.round(ZP_R.vp * size / ZP_R.per)} VP at the end of a Round.</p>
@@ -2219,7 +2220,7 @@ function zpMeasNote(a, b) { const h = ZP.g.H[b.c] - ZP.g.H[a.c]; return h ? ` ($
 function zpRender() {
   const el = document.getElementById("zp");
   if (!el || !el.classList.contains("open") || ZP.nosave) return;
-  pcPnpOn(ZP.g, el); PNP.save = zpSave;
+  pcPnpOn(ZP.g, el, ZP); PNP.save = zpSave;
   const g = ZP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${zpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚔ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b><span class="sk-tvp"><i class="s0">${g.vp[0]}</i> – <i class="s1">${g.vp[1]}</i> VP, ${g.target} wins</span><span class="sk-tsp"></span>${pcMeasBtn(ZP)}<button class="tbtn${ZP.menu ? " on" : ""}" data-zp="menu" aria-haspopup="menu" aria-expanded="${ZP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
@@ -2347,7 +2348,7 @@ function zpOpen() {
   if (matchMedia("(pointer:coarse)").matches) pcFull(true);
   if (!ZP.fsL) { ZP.fsL = true; const f = () => { const e = document.getElementById("zp"); if (e && e.classList.contains("open") && ZP.g) zpRender(); }; document.addEventListener("fullscreenchange", f); window.addEventListener("resize", f); }
   zpRender();
-  if (ZP.g && !ZP.ask && ZP.g.phase !== "over") zpGo();
+  if (ZP.g && !ZP.ask && !ZP.wait && ZP.g.phase !== "over") zpGo();
 }
 const zpOpts = S => ({dif: S.dif, scn: zpScnPick(S.scn), ter: S.ter, items: S.items === "" ? null : S.items, rfx: (S.rfx || "1") === "1", sec: S.sec === "1", zom: S.zom === "1"});
 const zpScnPick = s => s === "r" ? 1 + (crypto.getRandomValues(new Uint8Array(1))[0] & 3) : +s || 1;
@@ -2355,7 +2356,7 @@ const zpSimSetup = () => `<p class="sk-muted">The AI plays both Strike Teams aga
     <div class="sk-pick"><label>Games<select id="zpSimN" ${ZP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(+ZP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
     <p>${ZP.sim ? zpBtn("simstop", "■ Stop") : zpBtn("simrun", "▶ Run simulation")}</p><div id="zpSimOut">${zpSimHtml()}</div>`;
 function zpSimRun() {
-  const ls = zpLists(), S = ZP.setup, pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o);
+  const ls = zpLists(), S = ZP.setup, pl = ls.find(l => l.id === S.p), ol = pcNetPick(ls, S.o);
   if (!pl || !ol || ZP.sim) return;
   ZP.sim = {n: +S.simN || 20, i: 0, r: [0, 0, 0], pts: [0, 0], k: [0, 0], first: [0, 0], rd: 0, lost: [{}, {}], names: [pl.name, ol.name], pl, ol, set: {...S}, dif: SK_DIF[S.dif] ? S.dif : "n", t0: Date.now()};
   Object.assign(ZP, {simRes: null, g: null, gen: null, pend: null, ask: null, edit: null});
@@ -2417,6 +2418,7 @@ function zpClose() {
 }
 function zpResume() {
   if (!ZP.saved) return;
+  if (pcNetResume(ZP)) return;
   Object.assign(ZP, {g: ZP.saved, saved: null, view: null, ask: null, rq: [], notes: [], sel: null, mode: null, to: null, tgt: null, fx: null, los: null, bg: null});
   if (ZP.g.act) ZP.sel = ZP.g.act.id;
   if (ZP.g.phase === "over") { zpRender(); return; }
@@ -2429,10 +2431,11 @@ window.addEventListener("load", () => {
   setTimeout(() => { try { zpOpen(); if (ZP.saved) zpResume(); } catch (e) {} }, 60);
 });
 function zpStart() {
-  const ls = zpLists(), S = ZP.setup, pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o);
+  const ls = zpLists(), S = ZP.setup, pl = ls.find(l => l.id === S.p), ol = pcNetPick(ls, S.o);
   if (!pl || !ol) return;
   ZP.saved = null; ZP.edit = null;
   zpNew(pl, ol, {...zpOpts(S), pnp: pcPnpNew(S)});
+  if (pcNetStart(ZP)) return;
   zpGo();
 }
 function zpExport() {
@@ -2450,7 +2453,7 @@ function zpImport(file) {
       const d = JSON.parse(r.result), g = d && d.kind === "dz-play" ? d.g : null;
       if (!g || g.v !== 1 || !g.units) throw new Error("bad");
       clearTimeout(ZP.timer);
-      ZP.saved = g; ZP.menu = null; zpResume(); toast("Match loaded");
+      pcNetDrop(ZP); ZP.saved = g; ZP.menu = null; zpResume(); toast("Match loaded");
     } catch (e) { toast("That file is not a saved Deadzone match"); }
   };
   r.readAsText(file);
@@ -2483,14 +2486,14 @@ function zpClick(ev) {
     eclose: () => { ZP.edit = null; zpRender(); }, edel: () => { E.l.splice(+d.i, 1); zpRender(); }, edup: () => { E.l.splice(+d.i + 1, 0, JSON.parse(JSON.stringify(E.l[+d.i]))); zpRender(); }, ewx: () => { E.l[+d.i][1].splice(+d.j, 1); zpRender(); },
     esave: () => { const i = ZP.teams.findIndex(x => x.id === E.id); if (i >= 0) ZP.teams[i] = E; else ZP.teams.unshift(E); ZP.setup.p = E.id; ZP.edit = null; zpStore(); zpRender(); toast("Strike Team saved"); },
     ekill: () => { ZP.teams = ZP.teams.filter(x => x.id !== E.id); ZP.edit = null; zpStore(); zpRender(); },
-    discard: () => { ZP.saved = null; try { localStorage.removeItem(ZP_LS); } catch (e) {} zpRender(); },
+    discard: () => { pcNetDrop(ZP); ZP.saved = null; try { localStorage.removeItem(ZP_LS); } catch (e) {} zpRender(); },
     menu: () => { ZP.menu = ZP.menu ? null : "main"; zpRender(); }, menuback: () => { ZP.menu = "main"; zpRender(); }, mupd: () => { ZP.menu = "updates"; zpRender(); }, mleg: () => { ZP.menu = "legend"; zpRender(); }, legx: () => { ZP.menu = null; zpRender(); },
     msurr: () => { ZP.menu = "surr"; zpRender(); },
     surryes: () => { ZP.menu = null; if (g && g.phase !== "over") { clearTimeout(ZP.timer); ZP.gen = null; ZP.ask = null; const me = zpMe(), q = pcQuitT(g); pcClockStop(g); g.over = {w: 1 - me, txt: q ? `${pcPN(g, me)} surrenders.` : "You surrender."}; g.phase = "over"; zpLog(q || "You surrender. The AI wins.", 1 - me); zpSave(); } zpRender(); },
     fs: () => { ZP.menu = null; pcFull(!document.fullscreenElement); setTimeout(zpRender, 300); },
     msave: () => { ZP.menu = null; zpExport(); zpRender(); }, mload: () => { const f = document.getElementById("zpFile"); if (f) f.click(); },
     mrules: () => { ZP.menu = null; zpRender(); openRules(); },
-    newgame: () => { clearTimeout(ZP.timer); Object.assign(ZP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null}); try { localStorage.removeItem(ZP_LS); } catch (e) {} zpRender(); },
+    newgame: () => { pcNetDrop(ZP); clearTimeout(ZP.timer); Object.assign(ZP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null}); try { localStorage.removeItem(ZP_LS); } catch (e) {} zpRender(); },
     secshow: () => { ZP.secS = !ZP.secS; zpRender(); },
     vreset: () => { ZP.view = null; zpApplyView(); },
     sel: () => { if (ZP.ask && ZP.ask.k === "dep") { ZP.sel = d.u; ZP.moveD = true; zpRender(); } else zpSelect(d.u); }
@@ -2526,3 +2529,4 @@ function zpAct(k, d) {
   if (k === "fire" && ZP.tgt) { const t = zpUnit(ZP.tgt), q = zpShots(u).find(x => x.t === t.id && x.wi === +d.w && x.m === d.m); if (q) zpAnswer({c: "shoot", id: u.id, wi: q.wi, m: q.m, t: t.id, cell: t.c, free: q.free ? 1 : 0, add: q.area || q.w.K.burn ? 0 : ZP.add, ammo: zpAmmoOk(u, q) ? ZP.ammo : ""}); return; }
   if (k === "agot") zpAnswer({c: "aslt", id: u.id, t: d.t, wi: +d.w, free: ZP.mode === "faslt" ? 1 : 0, add: ZP.add});
 }
+pcNetReg("dz", {X: ZP, el: "zp", open: zpOpen, resume: zpResume, render: zpRender, answer: zpAnswer, get: () => pcNetPick(zpLists(), ZP.setup.p), dep: s => zpSide(s).map(u => [u.id, u.c]), undep: (s, d) => zpSide(s).forEach(u => { const q = (d || []).find(x => x[0] === u.id); u.c = q ? q[1] : u.c; })});

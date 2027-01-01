@@ -1,6 +1,6 @@
 const bpF = n => (+n).toFixed(2);
 const bpBtn = (k, t, d, cls) => `<button class="tbtn${cls ? " " + cls : ""}" data-bp="${k}"${d || ""}>${t}</button>`;
-const BP_UPDATES = [["v1.199", "DreadBall Play AI: all 30 teams or your own from the builder, the full 14 Rushes with Sudden Death, Fouls, Fan Checks, cards, Run Interference, Easy, Normal and Hard, and a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]];
+const BP_UPDATES = [["v1.199", "DreadBall Play AI: all 30 teams or your own from the builder, the full 14 Rushes with Sudden Death, Fouls, Fan Checks, cards, Run Interference, Easy, Normal and Hard, and a win-rate simulator."], ["v1.206", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.215", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const bpSel = () => BP.sel ? bpU(BP.sel) : null;
 const bpMy = () => !!(BP.g && BP.ask && BP.ask.k === "turn" && BP.ask.side === bpMe() && !BP.auto);
 const bpMayAct = u => !!(bpMy() && u && u.side === bpMe() && bpKinds(u).length);
@@ -215,7 +215,7 @@ function bpHandHtml() {
   const g = BP.g, H = g.hand[bpMe()], C = {};
   H.forEach((c, i) => { (C[c] = C[c] || []).push(i); });
   const ok = bpMy() && !g.fr;
-  if (pcP(g) && H.length && g.phase !== "over" && !BP.hv) return `<p class="sk-muted">Hidden now. Your cards show when you can use them.</p>`;
+  if (pcP(g) && H.length && g.phase !== "over" && !BP.hv && !pcNetG(g)) return `<p class="sk-muted">Hidden now. Your cards show when you can use them.</p>`;
   return H.length ? `<ul class="bp-hand">${Object.entries(C).map(([c, L]) => { const q = BP_CARDS[c]; return `<li class="${q.sp ? "sp" : "ac"}"><b>${esc(q.n)}${L.length > 1 ? ` ×${L.length}` : ""}</b><span>${esc(q.t)}</span>${q.sp && ok ? bpBtn("play", "Play", ` data-i="${L[0]}"`, "small") : ""}</li>`; }).join("")}</ul>` : `<p class="sk-muted">No cards in hand.</p>`;
 }
 function bpLeftHtml() {
@@ -236,9 +236,10 @@ function bpMenuHtml() {
 const bpLists = () => dbLists.filter(l => l.units && l.units.length && l.units.every(m => dbKnown(m.u)));
 const bpPre = id => bpMemoP[id] || (bpMemoP[id] = {id: "pre-" + id, name: dbTeam(id).n, team: id, limit: DB_LIMIT, ...dbRecommended(id)});
 const bpMemoP = {};
-const bpGet = id => { id = String(id || ""); return id.startsWith("pre-") && DB_T.some(t => t.id === id.slice(4)) ? bpPre(id.slice(4)) : bpLists().find(l => l.id === id) || null; };
+const bpGet = id => { if (id === "net-foe") return NET.foe; id = String(id || ""); return id.startsWith("pre-") && DB_T.some(t => t.id === id.slice(4)) ? bpPre(id.slice(4)) : bpLists().find(l => l.id === id) || null; };
 function bpSetupHtml() {
-  const S = BP.setup, P = pcSetG(S), sv = BP.saved, mine = bpLists();
+  pcNetSet("db", BP.setup);
+  const S = BP.setup, P = pcSetG(S, "db"), sv = BP.saved, mine = bpLists();
   if (!bpGet(S.p)) { const c = store(true, DB_CUR); S.p = bpGet(c) ? c : mine.length ? mine[0].id : "pre-trontek"; }
   if (!bpGet(S.o)) S.o = "pre-" + (bpGet(S.p).team === "smackers" ? "trontek" : "smackers");
   const opt = id => (mine.length ? `<optgroup label="Your teams">${mine.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${dbPts(l)} mc</option>`).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${DB_T.map(t => `<option value="pre-${t.id}" ${"pre-" + t.id === id ? "selected" : ""}>${esc(t.n)} (${esc(t.r)})</option>`).join("")}</optgroup>`;
@@ -246,9 +247,9 @@ function bpSetupHtml() {
   const un = [...new Set(bpUnused(pl).concat(bpUnused(ol)))], staff = [pl, ol].some(l => l.x && (l.x.asst || l.x.cheer)), giant = [pl, ol].some(l => l.units.some(m => dbPlayer(l, m).giant)), bad = [pl, ol].filter(l => dbIssues(l).length);
   const notes = `${un.length ? `<p class="sk-warnline">Not used in Play AI: ${esc(un.join(", "))}.</p>` : ""}${staff ? `<p class="sk-warnline">Coaching Assistants and Cheerleaders do nothing here.</p>` : ""}${giant ? `<p class="sk-warnline">Giants take up one hex here, not more.</p>` : ""}<p class="sk-muted">The card deck is made for this app, because the free rulebook does not list the real one. The pitch is drawn for this app too. Both coaches always call a Foul they could call. Captains' own card decks and Punts are left out.</p>`;
   const p = l => (l.units || []).length;
-  return `<div class="sk-setup">${pcHero(verName("db"), pcTitle(S), "Fourteen Rushes, one steel ball. Lead by seven points and the match is over at once.")}
+  return `<div class="sk-setup">${pcHero(verName("db"), pcTitle(S, "db"), "Fourteen Rushes, one steel ball. Lead by seven points and the match is over at once.")}
     ${sv ? `<div class="sk-resume"><b>Match in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${bpBtn("resume", "Resume", "", "primary")} ${bpBtn("discard", "Discard")}</div>` : ""}
-    ${pcMode(S, bpRender, "Cards in hand stay hidden: the screen covers the table when the device changes hands.")}
+    ${pcMode(S, bpRender, "Cards in hand stay hidden: the screen covers the table when the device changes hands.", "db")}
     ${pcVs(pcArmy(0, pcNar(P, "Your team"), `<select id="bpP">${opt(S.p)}</select>`, cnt(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI team"), `<select id="bpO">${opt(S.o)}</select>`, cnt(ol), pics(ol), true))}
     <div class="sk-pick"><label>${esc(pcNar(P, "You are"))}<select id="bpHome">${[["h", "The Home team (first Rush)"], ["v", "The Visiting team"], ["r", "Toss a coin"]].map(([k, t]) => `<option value="${k}" ${(S.home || "h") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
       ${P.pnp ? "" : `<label>AI skill<select id="bpDif">${Object.keys(SK_DIF).map(k => `<option value="${k}" ${(S.dif || "n") === k ? "selected" : ""}>${SK_DIF[k][0]}: ${SK_DIF[k][2]}</option>`).join("")}</select></label>`}</div>
@@ -265,7 +266,7 @@ function bpTrack() { const s = BP.g.score; return `<span class="bp-trk" role="im
 function bpRender() {
   const el = document.getElementById("bp");
   if (!el || !el.classList.contains("open") || BP.nosave || BP.fast) return;
-  pcPnpOn(BP.g, el); PNP.save = bpSave;
+  pcPnpOn(BP.g, el, BP); PNP.save = bpSave;
   const g = BP.g, keep = [".sk-lb1", ".sk-lb2", ".sk-panel"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; }), sig = BP.sel + "|" + BP.tgt;
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p>${bpBtn("close", "⏏ Exit to builder")}</div></div>`;
   const top = g ? `<div class="sk-tbar"><b class="sk-tname">⚾ <i class="s0">${esc(g.names[0])}</i> <span>vs</span> <i class="s1">${esc(g.names[1])}</i></b>${bpTrack()}<span class="sk-tsp"></span>${pcMeasBtn(BP)}<button class="tbtn${BP.menu ? " on" : ""}" data-bp="menu" aria-haspopup="menu" aria-expanded="${BP.menu ? "true" : "false"}">⚙ Settings ▾</button></div>` : "";
@@ -396,7 +397,7 @@ function bpOpen() {
   if (matchMedia("(pointer:coarse)").matches) pcFull(true);
   if (!BP.fsL) { BP.fsL = true; const f = () => { const e = document.getElementById("bp"); if (e && e.classList.contains("open") && BP.g) bpRender(); }; document.addEventListener("fullscreenchange", f); window.addEventListener("resize", f); }
   bpRender();
-  if (BP.g && !BP.ask && BP.g.phase !== "over") bpGo();
+  if (BP.g && !BP.ask && !BP.wait && BP.g.phase !== "over") bpGo();
 }
 const bpSimSetup = () => `<p class="sk-muted">The AI plays both teams against each other at the skill picked above. They swap Home and Visiting every match.</p>
     <div class="sk-pick"><label>Matches<select id="bpSimN" ${BP.sim ? "disabled" : ""}>${[10, 20, 50, 100].map(n => `<option value="${n}" ${(+BP.setup.simN || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
@@ -457,6 +458,7 @@ function bpLeave() {
 }
 function bpResume() {
   if (!BP.saved) return;
+  if (pcNetResume(BP)) return;
   Object.assign(BP, {g: BP.saved, saved: null, view: null, az: 0, ask: null, rq: [], notes: [], sel: null, mode: null, to: null, tgt: null, zone: null, fx: null, way: null, bw: null, cdn: 0, card: null, sp: 0});
   bpDirty();
   if (BP.g.phase === "over") { bpRender(); return; }
@@ -473,6 +475,7 @@ function bpStart() {
   if (!pl || !ol) return;
   BP.saved = null; BP.az = 0;
   bpNew(pl, ol, {pnp: pcPnpNew(S), dif: S.dif, home: S.home});
+  if (pcNetStart(BP)) return;
   bpGo();
 }
 function bpExport() {
@@ -490,7 +493,7 @@ function bpImport(file) {
       const d = JSON.parse(r.result), g = d && d.kind === "db-play" ? d.g : null;
       if (!g || g.v !== 1 || !g.units) throw new Error("bad");
       clearTimeout(BP.timer);
-      BP.saved = g; BP.menu = null; bpResume(); toast("Match loaded");
+      pcNetDrop(BP); BP.saved = g; BP.menu = null; bpResume(); toast("Match loaded");
     } catch (e) { toast("That file is not a saved DreadBall match"); }
   };
   r.readAsText(file);
@@ -509,13 +512,13 @@ function bpClick(ev) {
   const k = t.dataset.bp, set = m => () => { BP.menu = m; bpRender(); };
   const A = {
     close: bpLeave, start: () => { if (!BP.sim) bpStart(); }, resume: () => { if (!BP.sim) bpResume(); }, simrun: bpSimRun, simstop: bpSimStop,
-    discard: () => { BP.saved = null; try { localStorage.removeItem(BP_LS); } catch (e) {} bpRender(); },
+    discard: () => { pcNetDrop(BP); BP.saved = null; try { localStorage.removeItem(BP_LS); } catch (e) {} bpRender(); },
     menu: () => set(BP.menu ? null : "main")(), menuback: set("main"), mupd: set("updates"), mleg: set("legend"), legx: set(null), msurr: set("surr"), cards: set("cards"), card: () => { BP.cardU = t.dataset.u; set("card")(); },
     surryes: () => { BP.menu = null; if (g && g.phase !== "over") { clearTimeout(BP.timer); BP.gen = null; BP.ask = null; bpFinish(1 - bpMe(), pcQuitT(g) || "You concede. The AI wins."); bpSave(); } bpRender(); },
     fs: () => { BP.menu = null; pcFull(!document.fullscreenElement); setTimeout(bpRender, 300); },
     msave: () => { BP.menu = null; bpExport(); bpRender(); }, mload: () => { const f = document.getElementById("bpFile"); if (f) f.click(); },
     mrules: () => { BP.menu = null; bpRender(); openRules(); },
-    newgame: () => { clearTimeout(BP.timer); Object.assign(BP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null, bw: null, fx: null, to: null, tgt: null, zone: null}); try { localStorage.removeItem(BP_LS); } catch (e) {} bpRender(); },
+    newgame: () => { pcNetDrop(BP); clearTimeout(BP.timer); Object.assign(BP, {menu: null, g: null, gen: null, ask: null, sel: null, view: null, way: null, bw: null, fx: null, to: null, tgt: null, zone: null}); try { localStorage.removeItem(BP_LS); } catch (e) {} bpRender(); },
     vreset: () => { BP.view = null; BP.az = 0; bpApplyView(); },
     sel: () => { if (g.fr && bpMy()) return; const u = bpU(t.dataset.u); if (BP.ask && BP.ask.k === "turn" && BP.sel && BP.tgt == null && u.h != null && u.id !== BP.sel && u.side !== bpMe() && bpMayAct(bpSel())) { bpTapHex(u.h); return; } bpSelect(u.id); }
   };
@@ -566,3 +569,4 @@ function bpActK(k, d) {
   if (k === "form") { go({k: "form", to: d.r}); return; }
   if (k === "leave") { go({k: "run", h: bpEntry(bpMe()), f: u.f, sp: 0, off: 1}); return; }
 }
+pcNetReg("db", {X: BP, el: "bp", open: bpOpen, resume: bpResume, render: bpRender, answer: bpAnswer, get: () => bpGet(BP.setup.p), cp: a => a.k === "dep" || (a.k === "turn" && !a.fr), dep: s => bpSide(s).map(u => [u.id, u.loc, u.h == null ? null : u.h, u.f]), undep: (s, d) => { const q = u => (d || []).find(x => x[0] === u.id); bpPitch(s).slice().forEach(u => bpOff(u, "b")); bpSide(s).forEach(u => { const x = q(u); if (x && x[1] === "p" && bpDepOK(u, x[2])) { bpPut(u, x[2]); u.f = x[3]; } }); }});

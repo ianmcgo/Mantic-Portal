@@ -289,7 +289,8 @@ function pcNetAsk(X) {
   }
   if (X.ask && !X.ask.local && X.ask !== NET.seen) {
     NET.seen = X.ask; NET.askS = NET.s; NET.rs = g.rs;
-    if ((r.cp || ["turn", "dep"]).includes(X.ask.k)) { NET.base = JSON.stringify(g); NET.ans = []; netKeep(); }
+    NET.h0 = X.ask.k === "dep" && r.dep ? netHash(g) : 0;
+    if (r.cp ? r.cp(X.ask) : X.ask.k === "turn" || X.ask.k === "dep") { NET.base = JSON.stringify(g); NET.ans = []; netKeep(); }
   }
   if (X.ask && !X.ask.local && (NET.askS !== NET.side || !NET.up)) { X.wait = X.ask; X.ask = null; }
   else if (!X.ask && X.wait && NET.up && NET.askS === NET.side) { X.ask = X.wait; X.wait = null; }
@@ -298,13 +299,16 @@ function pcNetAsk(X) {
 }
 function pcNetOut(X, v) {
   if (!pcNetG(X.g) || (X.ask && X.ask.local)) return v;
+  const r = NET_R[NET.k], dep = X.ask && X.ask.k === "dep" && r.dep;
+  if (dep && NET.app) { r.undep(X.ask.side, v.d); v = v.v; }
+  else if (dep) v = {d: r.dep(X.ask.side), v};
   v = v === undefined ? null : JSON.parse(JSON.stringify(v));
   if (NET.rs !== undefined) X.g.rs = NET.rs;
   if (NET.app) return v;
-  netSend({t: "a", n: NET.n, v, h: netHash(X.g), c: netCk(X.g)});
+  netSend({t: "a", n: NET.n, v, h: NET.h0 || netHash(X.g), c: netCk(X.g)});
   NET.ans.push(v); NET.n++;
   netKeep();
-  return v;
+  return dep ? v.v : v;
 }
 function netGotAns(m) { if (m.n >= NET.n) { NET.inq.push(m); netDrain(); } else if (NET.side === 0) netSync(); }
 function netDrain() {
@@ -496,5 +500,6 @@ function pcNetModeHtml(k) {
   queueMicrotask(() => pcNetLobby(k));
   return `<div class="pc-names"><label class="s0">Your name<input type="text" maxlength="14" data-pcnname="1" value="${esc(NET.name)}" placeholder="Player 1" autocomplete="off"></label>${!up || host ? `<label class="t">Time for each go<select data-pctime="1">${PC_TIMES.map(([v, t]) => `<option value="${v}" ${PNP.tl === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}<div class="pc-nst${up ? " ok" : ""}"><b>${up ? `Connected to ${esc(netFoe())}` : "Not connected yet"}</b><span>${!up ? "Link the two devices first. Then each of you picks an army on your own device." : host ? NET.foe ? `${esc(netFoe())} is ready. Pick your army and the battle, then start.` : `Waiting for ${esc(netFoe())}.` : `Pick your army below. ${esc(netFoe())} picks the battle and starts it.`}</span><button class="tbtn${up ? "" : " primary"}" data-pcnet="open" data-k="${k}">${up ? "Connection" : "Connect"}</button></div><p>A player who runs out of time passes that activation or Turn. If the link drops, the game is saved on both devices and you can link up again.</p></div>`;
 }
+function pcNetPick(ls, id) { return id === "net-foe" ? NET.foe : ls.find(l => l.id === id); }
 function pcNetSet(k, S) { if (pcNetWant(k) && NET.up && NET.side === 0 && NET.foe) S.o = "net-foe"; else if (S.o === "net-foe") S.o = null; }
 const pcNetCls = k => !pcNetWant(k) ? "" : ` net${NET.up && NET.k === k ? NET.side === 0 ? NET.foe ? " nhost" : " nfoe" : " njoin" : " nfoe"}`;

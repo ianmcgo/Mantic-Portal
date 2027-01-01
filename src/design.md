@@ -1699,7 +1699,7 @@ Ian, 1 Jan 2027: one player hosts from their device, the other joins, with no se
 - Hidden cards: both devices hold the whole game, the screen shows only your own. Fair between friends, not proof against someone who opens the browser's developer tools.
 
 ### Adding a game with an `ask` and `Answer`
-1. `pcNetReg("id", {X, el, open, resume, render, answer, get, cp, skip})`. `get` gives the chosen list, `cp` the question kinds where a save can be resumed (default turn, dep), `skip` the fields of g that are only caches.
+1. `pcNetReg("id", {X, el, open, resume, render, answer, get, cp, skip, dep, undep})`. `get` gives the chosen list, `cp(ask)` says if a save can be resumed at that question (default turn, dep), `skip` the fields of g that are only caches.
 2. `pcPnpOn(X.g, el, X)` in Render. `v = pcNetOut(X, v)` in Answer. `if (pcNetResume(X)) return;` in Resume. `if (pcNetStart(X)) return;` in Start before Go. `pcNetDrop(X)` in New game, Discard and Load. `!X.wait` next to `!X.ask` in Open. `&& !PNP.rep` next to `X.fast` in Log.
 3. Setup: `pcNetSet(id, S)` first, the id as last argument of `pcSetG`, `pcTitle` and `pcMode`, and list id `net-foe` gives `NET.foe`.
 4. Nothing outside an answer may change `g`, and no die may be rolled while a question is open (`g.rs` is put back before the answer).
@@ -1709,6 +1709,9 @@ Ian, 1 Jan 2027: one player hosts from their device, the other joins, with no se
 - Vanguard (v1.212): `g.tk` is a cache, so it is in `skip`.
 - Firefight (v1.213): ready-made lists depend on the game size. The host picks the size, so `fqGet("net-foe")` builds a ready-made list again from its id and only uses the sent copy for the player's own lists.
 - All Out War (v1.214): Event cards are `local` questions, so each device closes its own and nothing is sent. A group is sent with the player's own characters (`oc`), which are also kept in `g.oc` so `awChar` finds them on both devices. The solo scenario cannot be picked while linked.
+- DreadBall, Halo and Deadzone (v1.215): deployment changes `g` directly while the `dep` question is open. `dep(side)` packs the placements into the answer, `undep(side, d)` puts them on the other copy, and the hash sent with it is the one from before the first placement (`NET.h0`).
+- DreadBall: a free Action (`turn` with `fr`) is not a place a save can go on from, so `cp` leaves it out. Your own hand always shows online, the other hand never does.
+- Halo and Deadzone pick lists with `pcNetPick(list, id)` instead of a Get function.
 
 Not tested: real phones, Safari, Firefox, the camera with a real lens, two different networks.
 
