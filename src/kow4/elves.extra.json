@@ -1,0 +1,34 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 1 January 2027. It is the list of the Arrogance book, which Mantic calls a temporary update until a new Elf list comes with new models in summer 2027. The army's own Command Orders are not in the app yet, because the saved page did not show them.",
+ "units": {
+  "archwraith": {"stand": "Picture: a Sylvan warrior from Mantic's Sylvan Kin art, as Mantic has no photo of an Archwraith",
+   "gen": {"t": "Units of Palace Guard may become Boskwraiths, with the option on the unit."}},
+  "lord": {
+   "opts": {"0": {"n": "Horse", "fx": {"spd": 9, "type": "Hero/Cav", "ht": 3, "add": ["Thunderous Charge (1)"]}}},
+   "gen": {"t": "Units of Palace Guard may take Dragonshard Shields, with the option on the unit."}},
+  "madriga": {"gen": {"t": "All units of Therennian Sea Guard are Core.", "cat": [{"u": "therennian-sea-guard", "to": "core"}]}},
+  "nimue-waydancer": {"stand": "Picture: a Sylvan mage from Mantic's Sylvan Kin art, standing in for Nimue",
+   "gen": {"t": "Regiments of Kindred Gladestalkers are Core.", "cat": [{"u": "kindred-gladestalkers", "s": "R", "to": "core"}]}},
+  "avatar-of-the-green-lady": {"gen": {"t": "Regiments of Forest Shamblers are Core.", "cat": [{"u": "forest-shamblers", "s": "R", "to": "core"}]}},
+  "dragon-kindred-lord": {
+   "opts": {
+    "0": {"n": "Dragon Breath", "fx": {"add": ["Dragon Breath: 12\", Att: 10, Sh: 4+"]}},
+    "1": {"n": "Drakon Riders as Specialist", "t": "As the General: all units of Drakon Riders are Specialist instead of Support", "p": 0, "need": "dragon-kindred-lord", "cat": [{"u": "drakon-riders", "to": "spec"}], "fx": {}}},
+   "gen": {"t": "May make all units of Drakon Riders Specialist, with the option below."}},
+  "army-standard-bearer": {"opts": {"0": {"n": "Horse", "fx": {"spd": 9, "type": "Hero/Cav", "ht": 3}}}},
+  "mage": {"opts": {"0": {"n": "Horse", "fx": {"spd": 9, "type": "Hero/Cav", "ht": 3}}, "1": {"n": "Archmage"}}},
+  "prince": {"opts": {"0": {"n": "Horse", "fx": {"spd": 9, "type": "Hero/Cav", "ht": 3}}}},
+  "master-hunter": {"note": "One Regiment of Hunters of the Wild is Core.", "cat": [{"u": "hunters-of-the-wild", "s": "R", "to": "core", "n": 1}]},
+  "forest-warden": {"stand": "Picture: Deeproot, a Forest Warden, from the background book",
+   "note": "One Regiment of Forest Shamblers is Core.", "cat": [{"u": "forest-shamblers", "s": "R", "to": "core", "n": 1}]},
+  "drakon-lord": {"note": "One Regiment of Drakon Riders is Core.", "cat": [{"u": "drakon-riders", "s": "R", "to": "core", "n": 1}]},
+  "palace-guard": {
+   "opts": {
+    "0": {"n": "Boskwraiths", "t": "Boskwraiths: the Sylvan Trait, Pathfinder and Wild Charge (2), with an Archwraith as the General", "fx": {"trait": ["Sylvan"], "add": ["Pathfinder", "Wild Charge (2)"]}},
+    "1": {"n": "Dragonshard Shields", "t": "Dragonshard Shields: Big Shield (1), with a Lord as the General", "fx": {"add": ["Big Shield (1)"]}}}},
+  "hunters-of-the-wild": {"stand": "Picture: the Sylvan hunter Alynna Rootcaller, as no photo of this unit was found"},
+  "critters": {"stand": "Picture: an owl from Mantic's Critters set for Dungeon Adventures"},
+  "therennian-sea-guard": {"stand": "Picture: art from the background book, Mantic has no model of the Sea Guard"},
+  "dragon-breath": {"stand": "Picture: the dragon of the Dragon Kindred Lord, Mantic has no model of this war engine"}
+ }
+}
