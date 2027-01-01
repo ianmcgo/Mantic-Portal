@@ -162,7 +162,7 @@ function netIn(d) {
   NET.buf = "";
   if (!m) return;
   if (!NET.up && NET.hi && m.t !== "hi") { NET.up = true; netHi(); netUpd(); }
-  const f = {m: netGotMir, d: netGotMir, hi: netGotHi, l: netGotList, a: netGotAns, s: netGotSync, q: () => netSync(), o: netGotOver, x: netGotBye}[m.t];
+  const f = {m: netGotMir, d: netGotMir, qa: netGotQa, hi: netGotHi, l: netGotList, a: netGotAns, s: netGotSync, q: () => netSync(), o: netGotOver, x: netGotBye}[m.t];
   if (f) f(m);
 }
 function netHi() {
@@ -194,7 +194,8 @@ function netUpd() {
   netDraw();
   if (!r) return;
   if (NET.up && pcNetG(r.X.g)) pcClockGo();
-  if (r.mir && NET.up && pcNetG(r.X.g) && !NET.drv && NET.s === NET.side && r.X.g.phase !== "over") { netMirLoad(r.X.g, 1); return; }
+  if (r.mir && NET.up && NET.drv && r.q && r.q()) NET.mlast = "";
+  if (r.mir && NET.up && pcNetG(r.X.g) && !NET.drv && !NET.q && NET.s === NET.side && r.X.g.phase !== "over") { netMirLoad(r.X.g, 1); return; }
   r.render();
 }
 function netLost(hard) {
@@ -347,7 +348,7 @@ function netFix() {
 }
 function netMirOff() {
   const r = NET_R[NET.k], g = r && r.mir && NET.X === r.X && r.X.g;
-  return !!(g && pcNetG(g) && g.phase !== "over" && !(NET.up && NET.drv && NET.s === NET.side));
+  return !!(g && pcNetG(g) && g.phase !== "over" && !(NET.up && (NET.drv || NET.q) && NET.s === NET.side));
 }
 function netMirUi() {
   const r = NET_R[NET.k], el = document.getElementById(r.el), off = netMirOff();
@@ -366,33 +367,34 @@ function netMir() {
   const X = NET.X, r = NET_R[NET.k], g = X && X.g;
   if (!r || !r.mir || !pcNetG(g) || g.pnp.net.gid !== NET.gid || X.fast) return;
   const over = g.phase === "over", w = X.busy || over ? null : r.now();
-  if (over) { X.timer && clearTimeout(X.timer); if (NET.over === g) return; NET.over = g; }
+  if (over) { X.timer && clearTimeout(X.timer); NET.q = 0; if (NET.over === g) return; NET.over = g; }
   else {
     if (!w) return;
     NET.s = w.s;
     if (!NET.drv) { netMirUi(); return; }
   }
-  const j = netMirStrip(g);
+  const q = !over && r.q && w.s !== NET.side ? r.q() : null, j = netMirStrip(g) + (q ? `|${JSON.stringify(q)}` : "");
   if (j !== NET.mlast || over) {
     NET.mlast = j; NET.n++; NET.base = JSON.stringify(g); NET.ans = [];
     netKeep();
     const u = {};
     (r.ui || []).forEach(k => { u[k] = X[k] == null ? null : X[k]; });
-    netSend({t: "m", gid: NET.gid, n: NET.n, g: NET.base, p: netPn(g), u, o: over ? 1 : 0});
+    netSend({t: "m", gid: NET.gid, n: NET.n, g: NET.base, p: netPn(g), u, q, o: over ? 1 : 0});
   }
-  if (!over && w.s !== NET.side && NET.up) { NET.drv = false; r.off(); r.render(); }
+  if (!over && w.s !== NET.side && NET.up && !q) { NET.drv = false; r.off(); r.render(); }
   else netMirUi();
 }
-function netMirLoad(g, keep) {
+function netMirLoad(g, keep, q) {
   const r = NET_R[NET.k], X = r.X, view = pcNetG(X.g) ? X.view : null;
-  NET.X = X;
+  NET.X = X; NET.q = q ? NET.n : 0;
   if (!keep) { clearTimeout(X.timer); X.busy = false; }
   X.g = g; X.saved = null;
+  if (r.q) r.qs(q || null);
   NET.mlast = netMirStrip(g);
   NET.over = g.phase === "over" ? g : null;
   const w = NET.over ? null : r.now();
   NET.s = w ? w.s : NET.side;
-  NET.drv = !!w && w.s === NET.side;
+  NET.drv = !!w && w.s === NET.side && !NET.q;
   if (NET.drv) { X.saved = g; r.resume(); X.view = view; if (view) r.render(); }
   else { r.off(); r.render(); }
 }
@@ -422,8 +424,20 @@ function netMirRun() {
     Object.assign(NET, {n: Math.max(NET.n, m.n), base: m.g, ans: []});
     netKeep();
     (r.ui || []).forEach(k => { X[k] = m.u && m.u[k] != null ? m.u[k] : null; });
-    netMirLoad(g);
+    netMirLoad(g, 0, m.q);
   }
+}
+function pcNetAns(v) {
+  const r = NET_R[NET.k];
+  netSend({t: "qa", gid: NET.gid, n: NET.q, v});
+  NET.q = 0; r.qs(null);
+  pcClockStop(r.X.g);
+  NET.s = 1 - NET.side;
+  r.render();
+}
+function netGotQa(m) {
+  const r = NET_R[NET.k];
+  if (m.gid === NET.gid && NET.X && NET.drv && m.n === NET.n && r.q && r.q()) r.qa(m.v);
 }
 function pcNetDice(waves, sum, theme) {
   const r = NET_R[NET.k], X = NET.X;
@@ -441,11 +455,11 @@ function pcNetTake(X) {
   r.resume();
 }
 document.addEventListener("click", ev => {
-  if (!NET.X || !netMirOff()) return;
+  if (!NET.X || !(netMirOff() || NET.q)) return;
   const r = NET_R[NET.k], el = document.getElementById(r.el), b = ev.target.closest && ev.target.closest("button, [data-" + r.at + "]");
-  if (!el || !b || !el.contains(b) || b.closest("svg") || netMirFree(b)) return;
+  if (!el || !b || !el.contains(b) || b.closest("svg") || netMirFree(b) || (!netMirOff() && r.qok.includes(b.dataset[r.at]))) return;
   ev.stopPropagation(); ev.preventDefault();
-  toast(NET.up ? `It is ${netFoe()}'s go.` : "Not connected.");
+  toast(NET.up && !netMirOff() ? "Answer the question first." : NET.up ? `It is ${netFoe()}'s go.` : "Not connected.");
 }, true);
 function netGotOver(m) { if (m.gid !== NET.gid || !NET.X) return; const g = NET.X.g; if (!pcNetG(g) || g.phase === "over") return; NET.end = m.g; netDrain(); }
 function netEnd(X, s) {
@@ -458,20 +472,20 @@ function netGotBye() {
   NET.sent = "";
   if (!pcNetG(g)) return;
   toast(`${netFoe()} left the game.`);
-  if (g.phase !== "over") { netLS("mantic_net_" + NET.k, null); NET.gid = null; NET.n = 0; netRole(); netLobby0(X); NET_R[NET.k].render(); }
+  if (g.phase !== "over") { netLS("mantic_net_" + NET.k, null); NET.gid = null; NET.n = NET.q = 0; netRole(); netLobby0(X); NET_R[NET.k].render(); }
 }
 function pcNetDrop(X) {
   if (!pcNetG(X.g) && !pcNetG(X.saved)) return;
   X.wait = null;
   const k = Object.keys(NET_R).find(q => NET_R[q].X === X);
   netLS("mantic_net_" + k, null);
-  if (NET.X === X) { netSend({t: "x"}); Object.assign(NET, {gid: null, n: 0, ans: [], base: null, sent: "", rec: null}); netRole(); }
+  if (NET.X === X) { netSend({t: "x"}); Object.assign(NET, {gid: null, n: 0, q: 0, ans: [], base: null, sent: "", rec: null}); netRole(); }
 }
 function pcNetLeave() {
   const X = NET.X;
   if (X) X.wait = null;
   if (NET.pc || NET.step) { netClose(); }
-  Object.assign(NET, {gid: null, X: null, rec: null, show: false, step: null, n: 0, seen: null});
+  Object.assign(NET, {gid: null, X: null, q: 0, rec: null, show: false, step: null, n: 0, seen: null});
   netDraw();
 }
 function pcNetResume(X) {

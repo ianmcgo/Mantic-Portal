@@ -2582,7 +2582,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.219 · 01 Jan 2027 20:01 UTC</span><br>
+    <span class="ver-foot">v1.220 · 01 Jan 2027 20:12 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2693,7 +2693,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.219 · 01 Jan 2027 20:01 UTC";
+const APP_VERSION = "v1.220 · 01 Jan 2027 20:12 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -10447,7 +10447,7 @@ function netIn(d) {
   NET.buf = "";
   if (!m) return;
   if (!NET.up && NET.hi && m.t !== "hi") { NET.up = true; netHi(); netUpd(); }
-  const f = {m: netGotMir, d: netGotMir, hi: netGotHi, l: netGotList, a: netGotAns, s: netGotSync, q: () => netSync(), o: netGotOver, x: netGotBye}[m.t];
+  const f = {m: netGotMir, d: netGotMir, qa: netGotQa, hi: netGotHi, l: netGotList, a: netGotAns, s: netGotSync, q: () => netSync(), o: netGotOver, x: netGotBye}[m.t];
   if (f) f(m);
 }
 function netHi() {
@@ -10479,7 +10479,8 @@ function netUpd() {
   netDraw();
   if (!r) return;
   if (NET.up && pcNetG(r.X.g)) pcClockGo();
-  if (r.mir && NET.up && pcNetG(r.X.g) && !NET.drv && NET.s === NET.side && r.X.g.phase !== "over") { netMirLoad(r.X.g, 1); return; }
+  if (r.mir && NET.up && NET.drv && r.q && r.q()) NET.mlast = "";
+  if (r.mir && NET.up && pcNetG(r.X.g) && !NET.drv && !NET.q && NET.s === NET.side && r.X.g.phase !== "over") { netMirLoad(r.X.g, 1); return; }
   r.render();
 }
 function netLost(hard) {
@@ -10632,7 +10633,7 @@ function netFix() {
 }
 function netMirOff() {
   const r = NET_R[NET.k], g = r && r.mir && NET.X === r.X && r.X.g;
-  return !!(g && pcNetG(g) && g.phase !== "over" && !(NET.up && NET.drv && NET.s === NET.side));
+  return !!(g && pcNetG(g) && g.phase !== "over" && !(NET.up && (NET.drv || NET.q) && NET.s === NET.side));
 }
 function netMirUi() {
   const r = NET_R[NET.k], el = document.getElementById(r.el), off = netMirOff();
@@ -10651,33 +10652,34 @@ function netMir() {
   const X = NET.X, r = NET_R[NET.k], g = X && X.g;
   if (!r || !r.mir || !pcNetG(g) || g.pnp.net.gid !== NET.gid || X.fast) return;
   const over = g.phase === "over", w = X.busy || over ? null : r.now();
-  if (over) { X.timer && clearTimeout(X.timer); if (NET.over === g) return; NET.over = g; }
+  if (over) { X.timer && clearTimeout(X.timer); NET.q = 0; if (NET.over === g) return; NET.over = g; }
   else {
     if (!w) return;
     NET.s = w.s;
     if (!NET.drv) { netMirUi(); return; }
   }
-  const j = netMirStrip(g);
+  const q = !over && r.q && w.s !== NET.side ? r.q() : null, j = netMirStrip(g) + (q ? `|${JSON.stringify(q)}` : "");
   if (j !== NET.mlast || over) {
     NET.mlast = j; NET.n++; NET.base = JSON.stringify(g); NET.ans = [];
     netKeep();
     const u = {};
     (r.ui || []).forEach(k => { u[k] = X[k] == null ? null : X[k]; });
-    netSend({t: "m", gid: NET.gid, n: NET.n, g: NET.base, p: netPn(g), u, o: over ? 1 : 0});
+    netSend({t: "m", gid: NET.gid, n: NET.n, g: NET.base, p: netPn(g), u, q, o: over ? 1 : 0});
   }
-  if (!over && w.s !== NET.side && NET.up) { NET.drv = false; r.off(); r.render(); }
+  if (!over && w.s !== NET.side && NET.up && !q) { NET.drv = false; r.off(); r.render(); }
   else netMirUi();
 }
-function netMirLoad(g, keep) {
+function netMirLoad(g, keep, q) {
   const r = NET_R[NET.k], X = r.X, view = pcNetG(X.g) ? X.view : null;
-  NET.X = X;
+  NET.X = X; NET.q = q ? NET.n : 0;
   if (!keep) { clearTimeout(X.timer); X.busy = false; }
   X.g = g; X.saved = null;
+  if (r.q) r.qs(q || null);
   NET.mlast = netMirStrip(g);
   NET.over = g.phase === "over" ? g : null;
   const w = NET.over ? null : r.now();
   NET.s = w ? w.s : NET.side;
-  NET.drv = !!w && w.s === NET.side;
+  NET.drv = !!w && w.s === NET.side && !NET.q;
   if (NET.drv) { X.saved = g; r.resume(); X.view = view; if (view) r.render(); }
   else { r.off(); r.render(); }
 }
@@ -10707,8 +10709,20 @@ function netMirRun() {
     Object.assign(NET, {n: Math.max(NET.n, m.n), base: m.g, ans: []});
     netKeep();
     (r.ui || []).forEach(k => { X[k] = m.u && m.u[k] != null ? m.u[k] : null; });
-    netMirLoad(g);
+    netMirLoad(g, 0, m.q);
   }
+}
+function pcNetAns(v) {
+  const r = NET_R[NET.k];
+  netSend({t: "qa", gid: NET.gid, n: NET.q, v});
+  NET.q = 0; r.qs(null);
+  pcClockStop(r.X.g);
+  NET.s = 1 - NET.side;
+  r.render();
+}
+function netGotQa(m) {
+  const r = NET_R[NET.k];
+  if (m.gid === NET.gid && NET.X && NET.drv && m.n === NET.n && r.q && r.q()) r.qa(m.v);
 }
 function pcNetDice(waves, sum, theme) {
   const r = NET_R[NET.k], X = NET.X;
@@ -10726,11 +10740,11 @@ function pcNetTake(X) {
   r.resume();
 }
 document.addEventListener("click", ev => {
-  if (!NET.X || !netMirOff()) return;
+  if (!NET.X || !(netMirOff() || NET.q)) return;
   const r = NET_R[NET.k], el = document.getElementById(r.el), b = ev.target.closest && ev.target.closest("button, [data-" + r.at + "]");
-  if (!el || !b || !el.contains(b) || b.closest("svg") || netMirFree(b)) return;
+  if (!el || !b || !el.contains(b) || b.closest("svg") || netMirFree(b) || (!netMirOff() && r.qok.includes(b.dataset[r.at]))) return;
   ev.stopPropagation(); ev.preventDefault();
-  toast(NET.up ? `It is ${netFoe()}'s go.` : "Not connected.");
+  toast(NET.up && !netMirOff() ? "Answer the question first." : NET.up ? `It is ${netFoe()}'s go.` : "Not connected.");
 }, true);
 function netGotOver(m) { if (m.gid !== NET.gid || !NET.X) return; const g = NET.X.g; if (!pcNetG(g) || g.phase === "over") return; NET.end = m.g; netDrain(); }
 function netEnd(X, s) {
@@ -10743,20 +10757,20 @@ function netGotBye() {
   NET.sent = "";
   if (!pcNetG(g)) return;
   toast(`${netFoe()} left the game.`);
-  if (g.phase !== "over") { netLS("mantic_net_" + NET.k, null); NET.gid = null; NET.n = 0; netRole(); netLobby0(X); NET_R[NET.k].render(); }
+  if (g.phase !== "over") { netLS("mantic_net_" + NET.k, null); NET.gid = null; NET.n = NET.q = 0; netRole(); netLobby0(X); NET_R[NET.k].render(); }
 }
 function pcNetDrop(X) {
   if (!pcNetG(X.g) && !pcNetG(X.saved)) return;
   X.wait = null;
   const k = Object.keys(NET_R).find(q => NET_R[q].X === X);
   netLS("mantic_net_" + k, null);
-  if (NET.X === X) { netSend({t: "x"}); Object.assign(NET, {gid: null, n: 0, ans: [], base: null, sent: "", rec: null}); netRole(); }
+  if (NET.X === X) { netSend({t: "x"}); Object.assign(NET, {gid: null, n: 0, q: 0, ans: [], base: null, sent: "", rec: null}); netRole(); }
 }
 function pcNetLeave() {
   const X = NET.X;
   if (X) X.wait = null;
   if (NET.pc || NET.step) { netClose(); }
-  Object.assign(NET, {gid: null, X: null, rec: null, show: false, step: null, n: 0, seen: null});
+  Object.assign(NET, {gid: null, X: null, q: 0, rec: null, show: false, step: null, n: 0, seen: null});
   netDraw();
 }
 function pcNetResume(X) {
@@ -16224,8 +16238,7 @@ const AP_UPDATES = [
   ["v1.120", "Armada Play AI opens: pick two fleets, a Map Pack sea, roll off and deploy ship by ship."],
   ["v1.153", "Measure button in the top bar: tap a ship or any spot, then a second one, to see the distance in inches. Ships are measured from the closest edges of their bases"],
   ["v1.156", "Ship pictures at the sides, as in Epic Warpath: beside the chosen ship, in the deployment list, in a new list of both fleets (tap one to choose it), and left and right of the dice with the attacker on the left and its target on the right"],
-  ["v1.210", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]
-];
+  ["v1.210", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."], ["v1.220", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const AP_PLANNED = ["Magic, once the spell cards are in the app"];
 const AP = {rq: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, side: false};
 
@@ -16297,7 +16310,7 @@ function apAsk(q) {
   if (T.i < T.tape.length) return T.tape[T.i++];
   throw {apAsk: q};
 }
-function apAnswer(n) { const L = AP.lkq; AP.lkq = null; if (!L || L.g !== AP.g) { apRender(); return; } L.T.tape.push(n); apTxRun(L.T); }
+function apAnswer(n) { const L = AP.lkq; AP.lkq = null; if (!L || L.g !== AP.g) { apRender(); return; } if (L.far) { pcNetAns(n); return; } L.T.tape.push(n); apTxRun(L.T); }
 function apTm(fn, ms) { clearTimeout(AP.timer); AP.busy = true; AP.timer = setTimeout(() => { AP.busy = false; apTx(fn); }, ms); }
 function apLucky(u, txt, ai) {
   if (!apOnce(u, "Lucky Crew")) return false;
@@ -16658,6 +16671,7 @@ function apClose() {
 
 function apResume() {
   if (!AP.saved) return;
+  if (pcNetResume(AP)) return;
   AP.g = AP.saved; AP.saved = null; AP.view = null; AP.place = null; AP.busy = false; AP.peek = null; AP.lkq = null;
   const g = AP.g;
   g.units.forEach(u => apRules(u));
@@ -16723,6 +16737,7 @@ function apDragEnd(svg, ok) { if (AP.drag && AP.drag.moved) AP.dragT = Date.now(
 function apBoardClick(ev) {
   if (AP.dragT && Date.now() - AP.dragT < 300) return;
   const g = AP.g, p = apPt(ev);
+  if (pcNetG(g) && (netMirOff() || NET.q)) { const h = apHit(p); AP.sel = h ? h.id : null; apRender(); return; }
   if (AP.place && (g.phase === "deploy" || g.phase === "forts")) { apPlaceTap(p); return; }
   if (g.act && g.act.ph === "sq") { const u = apUnit(g.act.id); if (u && u.side === apMe()) { const fa = AP.sqp && AP.sqp.fa != null ? AP.sqp.fa : null; const a = Math.hypot(p.x - u.x, p.y - u.y) > 0.05 ? (Math.atan2(p.x - u.x, -(p.y - u.y)) * 180 / Math.PI + 360) % 360 : u.a; AP.sqp = {x: p.x, y: p.y, fa: fa == null ? a : fa, why: apSqOK(u, p.x, p.y)}; apRender(); return; } }
   const h = apHit(p);
@@ -16904,7 +16919,7 @@ function apFloatSpec() {
     return {x: pl.x, y: pl.y, r: apLen(u) / 2 + 0.4, h: `${pl.why ? `<span class="sk-fwhy">${esc(pl.why)}</span>` : ""}<button class="tbtn" data-ap="rot" data-d="-15">↺ 15°</button><button class="tbtn" data-ap="rot" data-d="15">↻ 15°</button><button class="tbtn primary" data-ap="place" ${pl.why ? "disabled" : ""}>✓ Place ${esc(u.lbl)}</button>`};
   }
   if (g.phase === "items") return {x: 24, y: 24, r: 0, h: apItemsHtml()};
-  if (g.phase === "ready") return {x: 24, y: 24, r: 0, h: `<span class="sk-fwhy">Deployment is done. Ships act one at a time, nearest the wind first.</span>${g.units.filter(x => (x.side === 0 || pcP(g)) && apIn(x) && apOnce(x, "Katrina von Specctra")).map(x => `<button class="tbtn" data-ap="kat" data-v="${x.id}">⚓ ${esc(x.lbl)}: free move step (Katrina von Specctra)</button>`).join("")}<button class="tbtn primary" data-ap="begin">▶ Start turn 1</button>`};
+  if (g.phase === "ready") return {x: 24, y: 24, r: 0, h: `<span class="sk-fwhy">Deployment is done. Ships act one at a time, nearest the wind first.</span>${g.units.filter(x => (pcNetG(g) ? x.side === apMe() : x.side === 0 || pcP(g)) && apIn(x) && apOnce(x, "Katrina von Specctra")).map(x => `<button class="tbtn" data-ap="kat" data-v="${x.id}">⚓ ${esc(x.lbl)}: free move step (Katrina von Specctra)</button>`).join("")}<button class="tbtn primary" data-ap="begin">${apKatWait(g) ? "Done" : "▶ Start turn 1"}</button>`};
   if (g.phase === "over") return {x: 24, y: 24, r: 0, h: apOverHtml()};
   if (g.phase === "turn" && g.gemq) {
     const q = apUnit(g.gemq.u), nx = apUnit(g.gemq.nx);
@@ -17057,20 +17072,21 @@ function apFlagHtml(l, t) {
 }
 
 function apSetupHtml() {
+  pcNetSet("ar", AP.setup);
   const ls = apLists();
   if (!ls.length) return pcEmpty(verName("ar"), "Build and save an Armada fleet first (with at least one ship besides fliers and fortifications). Then come back here to pick it and an opponent fleet.", `<button class="tbtn" data-ap="mload">📂 Load a saved match</button><button class="tbtn" data-ap="close">Back to the builder</button>`);
-  const S = AP.setup, P0 = pcSetG(S);
+  const S = AP.setup, P0 = pcSetG(S, "ar");
   if (!ls.some(l => l.id === S.p)) { let c = null; try { c = store(true, AR_CUR); } catch (e) {} S.p = ls.some(l => l.id === c) ? c : ls[0].id; }
-  if (!ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
+  if (!pcNetPick(ls, S.o)) S.o = (ls.find(l => l.id !== S.p) || ls[0]).id;
   const fname = id => (AR_FACTIONS.find(f => f.id === id) || {name: id}).name;
   const opt = id => ls.map(l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(fname(l.faction))} · ${arPts(l)} pts</option>`).join("");
-  const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o), sv = AP.saved;
+  const pl = ls.find(l => l.id === S.p), ol = pcNetPick(ls, S.o), sv = AP.saved;
   const scn = AP_SCN_OK.includes(+S.scn) || AP_SA[+S.scn] ? +S.scn : ["r", "s", "b"].includes(S.scn) ? S.scn : 1, maps = apMaps(typeof scn === "string" ? 1 : scn);
   const pics = l => l.units.map(e => (arBase(e) || {}).img), inf = l => `${esc(fname(l.faction))} · ${l.units.length} ships · ${arPts(l)} pts`;
   return `<div class="sk-setup">
-    ${pcHero(verName("ar"), pcTitle(S), "Take your fleet to sea. Ships act one at a time in wind order, moving, firing and boarding by the Armada rulebook.")}
+    ${pcHero(verName("ar"), pcTitle(S, "ar"), "Take your fleet to sea. Ships act one at a time in wind order, moving, firing and boarding by the Armada rulebook.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. <button class="tbtn primary" data-ap="resume">Resume</button> <button class="tbtn" data-ap="discard">Discard</button></div>` : ""}
-    ${pcMode(S, apRender, "In Precious Cargo each player hides loot in secret, so the other should look away when asked.")}
+    ${pcMode(S, apRender, pcNetWant("ar") ? "" : "In Precious Cargo each player hides loot in secret, so the other should look away when asked.", "ar")}
     ${pcVs(pcArmy(0, pcNar(P0, "Your fleet"), `<select id="apP">${opt(S.p)}</select>`, inf(pl), pics(pl)), pcArmy(1, pcNar(P0, "AI opponent's fleet"), `<select id="apO">${opt(S.o)}</select>`, inf(ol), pics(ol)))}
     <div class="sk-pick">
       <label>Scenario<select id="apScn"><optgroup label="Armada rulebook">${AP_SCN_OK.map(n => `<option value="${n}" ${scn === n ? "selected" : ""}>${n}. ${esc(AP_SCN[n])}</option>`).join("")}</optgroup><optgroup label="Seas Aflame">${AP_SA_OK.map(n => `<option value="${n}" ${scn === n ? "selected" : ""}>${n - 10}. ${esc(AP_SCN[n])}</option>`).join("")}</optgroup><optgroup label="Roll for it">${[["r", "Rulebook scenario"], ["s", "Seas Aflame scenario"], ["b", "Either book"]].map(([v, t]) => `<option value="${v}" ${scn === v ? "selected" : ""}>${t}</option>`).join("")}</optgroup></select></label>
@@ -17088,12 +17104,13 @@ function apSetupHtml() {
   </div>`;
 }
 
+function apKatWait(g) { return pcNetG(g) && g.phase === "ready" && !g.kt1 && g.units.some(u => u.side === 1 && apIn(u) && apOnce(u, "Katrina von Specctra")); }
 function apNow() {
   const g = AP.g, p = g.phase, A = g.act, u = A && apUnit(A.id), ask = (s, why, k) => ({s, why, ask: k});
   if (p === "over" || p === "rolled" || p === "wind0") return null;
   const own = (s, why, k) => u && u.side === s ? {s, why: `${u.lbl} ${u.nm} activates.`, key: `${g.turn}|${p}|${u.id}`} : ask(s, why, k);
   if (AP.lkq && AP.lkq.g === g) { const q = apUnit(AP.lkq.q.u); return own(q.side, `A choice for ${q.lbl} ${q.nm}.`, `lk${g.turn}${q.id}${g.log.length}`); }
-  if (p === "roll" || p === "ready") return ask(apMe(), "Set up the battle.", p);
+  if (p === "roll" || p === "ready") return ask(apKatWait(g) ? 1 : pcMe0(g), "Set up the battle.", p);
   if (p === "emis") return ask(g.emS || 0, "Choose the ship for your emissary.", p);
   if (p === "zone") return ask(g.rollWin || 0, "You won the roll-off.", p);
   if (p === "cargo") return {...ask(g.cgS || 0, "Hide your loot on your ships.", p), hide: 1};
@@ -17125,6 +17142,7 @@ function apTimeUp0(g, p) {
   else if (p === "forts") { AP.place = null; apFtAIPlace(apFtLeft(g.depSide)[0]); }
   else if (p === "deploy") { AP.place = null; apAIDeploy(g.depSide); }
   else if (p === "items") apItemClick("igo", {});
+  else if (apKatWait(g)) { g.kt1 = 1; apSave(); apRender(); }
   else if (p === "ready") { AP.show = true; apBeginTurn(); }
   else if (g.gemq) apActBegin(apUnit(g.gemq.nx));
   else if (A && A.rr) apRRDone("keep");
@@ -17154,11 +17172,11 @@ function apOutPlan(u) {
   const pl = {sp, tr: Array(n || 1).fill(0)};
   return u.sp === 0 || (apSimPlan(u, sp, pl.tr).bad < 100) ? pl : apAIPlan(u);
 }
-function apCgHid(u) { const g = AP.g; return g.phase !== "over" && (pcP(g) ? !(AP.peek === u.side && u.side === apMe()) : !!u.side); }
+function apCgHid(u) { const g = AP.g; return g.phase !== "over" && (pcNetG(g) ? u.side !== apMe() : pcP(g) ? !(AP.peek === u.side && u.side === apMe()) : !!u.side); }
 function apRender() {
   const el = document.getElementById("ap");
   if (!el || !el.classList.contains("open") || AP.nosave) return;
-  PNP.save = apSave; pcAuto(AP, apNow, apTimeUp); pcPnpOn(AP.g, el);
+  PNP.save = apSave; pcAuto(AP, apNow, apTimeUp); pcPnpOn(AP.g, el, AP);
   if (AP.peek != null && AP.peek !== apMe()) AP.peek = null;
   const g = AP.g, keep = [".sk-lb1", ".sk-lb2"].map(s => { const e = el.querySelector(s); return e ? e.scrollTop : 0; });
   const rot = `<div class="sk-rot"><div><div class="sk-rot-i">📱↻</div><b>Turn your phone sideways</b><p>The game only works in landscape.</p><button class="tbtn" data-ap="close">⏏ Exit to builder</button></div></div>`;
@@ -17179,10 +17197,11 @@ function apRender() {
 
 function apStart() {
   const ls = apLists(), S = AP.setup;
-  const pl = ls.find(l => l.id === S.p), ol = ls.find(l => l.id === S.o);
+  const pl = ls.find(l => l.id === S.p), ol = pcNetPick(ls, S.o);
   if (!pl || !ol) return;
   AP.saved = null;
   apNew(JSON.parse(JSON.stringify(pl)), JSON.parse(JSON.stringify(ol)), {map: S.map, dif: S.dif, scn: S.scn || 1, fw: S.fw, pnp: pcPnpNew(S)});
+  if (pcNetStart(AP)) return;
   apRender();
 }
 
@@ -17203,7 +17222,7 @@ function apImport(file) {
     try {
       const d = JSON.parse(r.result), g = d && d.kind === "armada-play" ? d.g : null;
       if (!g || g.v !== 1 || !g.units) throw new Error("bad");
-      AP.saved = g; AP.menu = null; apResume(); toast("Match loaded");
+      pcNetDrop(AP); AP.saved = g; AP.menu = null; apResume(); toast("Match loaded");
     } catch (e) { toast("That file is not a saved Armada match"); }
   };
   r.readAsText(file);
@@ -17230,7 +17249,7 @@ function apClick0(ev) {
   if (k === "simrun") { if (!AP.sim) apSimRun(AP.setup.simN || 20); return; }
   if (k === "simstop") { apSimStop(); return; }
   if (k === "resume") { apResume(); return; }
-  if (k === "discard") { AP.saved = null; try { localStorage.removeItem(AP_LS); } catch (e) {} apRender(); return; }
+  if (k === "discard") { pcNetDrop(AP); AP.saved = null; try { localStorage.removeItem(AP_LS); } catch (e) {} apRender(); return; }
   if (k === "menu") { AP.menu = AP.menu ? null : "main"; apRender(); return; }
   if (k === "menuback") { AP.menu = "main"; apRender(); return; }
   if (k === "mupd") { AP.menu = "updates"; apRender(); return; }
@@ -17238,7 +17257,7 @@ function apClick0(ev) {
   if (k === "msave") { AP.menu = null; apExport(); apRender(); return; }
   if (k === "mload") { AP.menu = null; const f = document.getElementById("apFile"); if (f) f.click(); return; }
   if (k === "mrules") { AP.menu = null; apRender(); if (typeof openRules === "function") openRules(); return; }
-  if (k === "newgame") { AP.menu = null; clearTimeout(AP.timer); AP.busy = false; AP.g = null; AP.place = null; try { localStorage.removeItem(AP_LS); } catch (e) {} apRender(); return; }
+  if (k === "newgame") { pcNetDrop(AP); AP.menu = null; clearTimeout(AP.timer); AP.busy = false; AP.g = null; AP.place = null; try { localStorage.removeItem(AP_LS); } catch (e) {} apRender(); return; }
   if (k === "vreset") { AP.view = null; apApplyView(); return; }
   if (k === "rolloff") { apRollOff(); return; }
   if (k === "emis" && AP.g && AP.g.phase === "emis") { apEmisPick(t.dataset.v); return; }
@@ -17249,6 +17268,7 @@ function apClick0(ev) {
   if (k === "cgput" || k === "cgauto") { apCargoClick(k, t.dataset); return; }
   if (k === "toreserve") { const g0 = AP.g; if (AP.place && g0.phase === "deploy" && g0.depSide === apMe() && apResStep(g0.depSide)) { apToRes(apUnit(AP.place.id)); AP.place = null; g0.depSide = 1 - g0.depSide; apDeployNext(); } return; }
   const g = AP.g, A = g && g.act, u = A && apUnit(A.id);
+  if (k === "begin" && apKatWait(AP.g)) { AP.show = true; AP.g.kt1 = 1; apSave(); apRender(); return; }
   if (k === "begin") { AP.show = true; apBeginTurn(); return; }
   if (k === "kat" && g && g.phase === "ready") { const v = apUnit(t.dataset.v); if (v && apOnce(v, "Katrina von Specctra")) apKat(v, () => { apSave(); apRender(); }); return; }
   if (g && g.gemq && ["gemuse", "gemno", "gemskip"].includes(k)) {
@@ -19734,6 +19754,9 @@ function apSimUI() {
   const el = document.getElementById("apSimOut");
   if (el) el.innerHTML = apSimHtml();
 }
+pcNetReg("ar", {X: AP, el: "ap", open: apOpen, resume: apResume, render: apRender, get: () => apLists().find(l => l.id === AP.setup.p), mir: 1, now: apNow, at: "ap", ok: ["close", "menu", "menuback", "mupd", "msurr", "surryes", "fs", "msave", "mrules", "newgame", "vreset"], no: ["apdep"],
+  qok: ["ask"], q: () => AP.lkq && AP.lkq.g === AP.g && !AP.lkq.far ? AP.lkq.q : null, qs: q => { AP.lkq = q ? {g: AP.g, q, far: 1} : null; }, qa: v => { if (AP.lkq.q.b.some(b => b[1] === v)) apAnswer(v); },
+  off: () => Object.assign(AP, {place: null, sqp: null, turn: 0, rq: []})});
 function apFl(u) { const b = apB(u); return !!b && b.type === "Flier"; }
 function apFlAtt(u) { const n = apSt(u, "Att"); return apCrippled(u) ? Math.ceil(n / 2) : n; }
 function apFlHover(u) { return apHas(u, "Hover"); }
@@ -20571,7 +20594,7 @@ function apSaBox(g) {
   const S = apSA(g);
   let x = "";
   if (S.att && g.att != null) x += `<p class="sk-muted">${g.att ? "You defend" : "You attack"}.</p>`;
-  if (g.scn === 12) { const L = g.units.filter(u => u.cg && u.cg.length && !u.dead); x += L.length ? `<p class="sk-muted">Loot: ${L.map(u => `<b class="s${u.side}">${esc(u.lbl)}</b> ${apCgHid(u) ? "?".repeat(u.cg.length) : u.cg.join("+")}`).join(", ")}</p>${pcP(g) && g.phase !== "over" && g.cgDone ? `<button class="tbtn" data-ap="peek">${AP.peek === apMe() ? "Hide my loot" : "👁 Show my loot"}</button>` : ""}` : ""; }
+  if (g.scn === 12) { const L = g.units.filter(u => u.cg && u.cg.length && !u.dead); x += L.length ? `<p class="sk-muted">Loot: ${L.map(u => `<b class="s${u.side}">${esc(u.lbl)}</b> ${apCgHid(u) ? "?".repeat(u.cg.length) : u.cg.join("+")}`).join(", ")}</p>${pcP(g) && !pcNetG(g) && g.phase !== "over" && g.cgDone ? `<button class="tbtn" data-ap="peek">${AP.peek === apMe() ? "Hide my loot" : "👁 Show my loot"}</button>` : ""}` : ""; }
   if (g.scn === 14 && g.att != null) x += `<p class="sk-muted">${esc(apTrapScore().txt.replace(/ (You win!|The AI wins\.)$/, ""))}</p>`;
   if (g.scn === 13) { const h = apArtHolder(); x += `<p class="sk-muted">${g.pz ? "The artefact is still on the abandoned ship." : h ? `<b class="s${h.side}">${esc(h.lbl)}</b> ${esc(h.nm)} carries the artefact.` : g.artxy ? "The artefact is floating in the sea." : "The artefact is lost."}</p>`; }
   if (g.scn === 15 && g.att != null) { const c = g.units.find(u => u.capt), R = g.units.filter(u => u.res && u.x == null); x += `<p class="sk-muted">${g.capDead ? "The captain is dead." : c ? `<b class="s${c.side}">${esc(c.lbl)}</b> ${esc(c.nm)} holds the captain.` : "No ship holds the captain yet."}${R.length ? ` Arriving on turn 3: ${R.map(u => esc(u.lbl)).join(", ")}.` : ""}</p>`; }
@@ -44910,7 +44933,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.219", shown = false, last = 0;
+  var cur = "1.220", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
