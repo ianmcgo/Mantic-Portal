@@ -86,7 +86,7 @@ function apFtNextPlace() {
     apFtNextPlace();
     return;
   }
-  if (g.depSide === 1 || AP.auto) {
+  if (apAI(g.depSide)) {
     apSave(); apRender();
     apTm(() => apFtAIPlace(u), AP.fast ? 0 : 350);
     return;
@@ -117,7 +117,7 @@ function apFtAIPlace(u) {
 }
 function apFtTap(p) {
   const g = AP.g, pl = AP.place;
-  if (!pl || g.phase !== "forts" || g.depSide !== 0) return;
+  if (!pl || g.phase !== "forts" || g.depSide !== apMe()) return;
   const u = apUnit(pl.id);
   let x = p.x, y = p.y, why = apFtWhy(u, x, y, pl.a);
   if (why) {

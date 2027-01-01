@@ -200,24 +200,31 @@ function apCargoAuto(side, from) {
 function apCargoPre(first) {
   const g = AP.g;
   if (g.cgDone) return false;
-  apCargoAuto(1);
-  apLog(g, "The AI hides its five loot counters on its ships.", 1);
+  if (!pcP(g)) { apCargoAuto(1); apLog(g, "The AI hides its five loot counters on its ships.", 1); }
   if (AP.auto) { apCargoAuto(0); g.cgDone = true; return false; }
-  g.phase = "cargo"; g.depFirst = first; g.cgi = 0;
+  g.phase = "cargo"; g.depFirst = first; g.cgi = 0; g.cgS = 0;
   apSave(); apRender();
   return true;
 }
-function apCargoEnd() { const g = AP.g; g.cgDone = true; apLog(g, `You hide your loot: ${g.units.filter(u => u.side === 0 && u.cg && u.cg.length).map(u => `${u.lbl} ${u.cg.join("+")}`).join(", ")}.`, 0); apStartDeploy(g.depFirst); }
+function apCargoEnd() {
+  const g = AP.g;
+  if (pcP(g)) {
+    apLog(g, `${g.cgS ? "The AI hides" : "You hide"} five loot counters.`, g.cgS);
+    if (!g.cgS) { g.cgS = 1; g.cgi = 0; apSave(); apRender(); return; }
+  }
+  g.cgDone = true;
+  if (pcP(g)) { apStartDeploy(g.depFirst); return; }
+  apLog(g, `You hide your loot: ${g.units.filter(u => u.side === 0 && u.cg && u.cg.length).map(u => `${u.lbl} ${u.cg.join("+")}`).join(", ")}.`, 0); apStartDeploy(g.depFirst); }
 function apCargoFloat() {
   const g = AP.g, v = AP_LOOTS[g.cgi];
-  return {x: 24, y: 24, r: 0, h: `<span class="sk-fwhy">Loot counter ${g.cgi + 1} of 5, worth <b>${v}</b>. Which ship hides it? Two at most on a ship. The AI only sees how many a ship carries.</span>${apCargoShips(0).map(u => `<button class="tbtn" data-ap="cgput" data-v="${u.id}">${esc(u.lbl)} ${esc(u.nm)}${u.cg && u.cg.length ? ` <small>has ${u.cg.join("+")}</small>` : ""}</button>`).join("")}<button class="tbtn primary" data-ap="cgauto">Share them out for me</button>`};
+  return {x: 24, y: 24, r: 0, h: `<span class="sk-fwhy">Loot counter ${g.cgi + 1} of 5, worth <b>${v}</b>. Which ship hides it? Two at most on a ship. ${esc(pcPr(g, "The AI"))} only sees how many a ship carries.</span>${apCargoShips(g.cgS || 0).map(u => `<button class="tbtn" data-ap="cgput" data-v="${u.id}">${esc(u.lbl)} ${esc(u.nm)}${u.cg && u.cg.length ? ` <small>has ${u.cg.join("+")}</small>` : ""}</button>`).join("")}<button class="tbtn primary" data-ap="cgauto">Share them out for me</button>`};
 }
 function apCargoClick(k, d) {
   const g = AP.g;
   if (g.phase !== "cargo") return;
-  if (k === "cgauto") { apCargoAuto(0, g.cgi); apCargoEnd(); return; }
+  if (k === "cgauto") { apCargoAuto(g.cgS || 0, g.cgi); apCargoEnd(); return; }
   const u = apUnit(d.v);
-  if (!u || !apCargoShips(0).includes(u)) return;
+  if (!u || !apCargoShips(g.cgS || 0).includes(u)) return;
   apCargoPut(u, AP_LOOTS[g.cgi++]);
   if (g.cgi >= AP_LOOTS.length) { apCargoEnd(); return; }
   apSave(); apRender();
@@ -235,7 +242,7 @@ function apCargoScore() {
   const g = AP.g, pts = [0, 0], over = g.phase === "over";
   g.units.forEach(u => { if (u.cg && u.cg.length && apIn(u) && !u.surr && !u.wreck && !u.dead && apInRdv(apCorners(u))) pts[u.side] += u.cg.reduce((t, v) => t + v, 0); });
   const r = apSaResult(pts, over ? `The counters are revealed: you bring in ${pts[0]} loot, the AI ${pts[1]}.` : "");
-  if (!over && !AP.auto) g.vp = [pts[0], "?"];
+  if (!over && !AP.auto) g.vp = [pcP(g) ? "?" : pts[0], "?"];
   return r;
 }
 
@@ -297,7 +304,7 @@ function apSaBox(g) {
   const S = apSA(g);
   let x = "";
   if (S.att && g.att != null) x += `<p class="sk-muted">${g.att ? "You defend" : "You attack"}.</p>`;
-  if (g.scn === 12) { const L = g.units.filter(u => u.cg && u.cg.length && !u.dead); x += L.length ? `<p class="sk-muted">Loot: ${L.map(u => `<b class="s${u.side}">${esc(u.lbl)}</b> ${u.side && g.phase !== "over" ? "?".repeat(u.cg.length) : u.cg.join("+")}`).join(", ")}</p>` : ""; }
+  if (g.scn === 12) { const L = g.units.filter(u => u.cg && u.cg.length && !u.dead); x += L.length ? `<p class="sk-muted">Loot: ${L.map(u => `<b class="s${u.side}">${esc(u.lbl)}</b> ${apCgHid(u) ? "?".repeat(u.cg.length) : u.cg.join("+")}`).join(", ")}</p>${pcP(g) && g.phase !== "over" && g.cgDone ? `<button class="tbtn" data-ap="peek">${AP.peek === apMe() ? "Hide my loot" : "👁 Show my loot"}</button>` : ""}` : ""; }
   if (g.scn === 14 && g.att != null) x += `<p class="sk-muted">${esc(apTrapScore().txt.replace(/ (You win!|The AI wins\.)$/, ""))}</p>`;
   if (g.scn === 13) { const h = apArtHolder(); x += `<p class="sk-muted">${g.pz ? "The artefact is still on the abandoned ship." : h ? `<b class="s${h.side}">${esc(h.lbl)}</b> ${esc(h.nm)} carries the artefact.` : g.artxy ? "The artefact is floating in the sea." : "The artefact is lost."}</p>`; }
   if (g.scn === 15 && g.att != null) { const c = g.units.find(u => u.capt), R = g.units.filter(u => u.res && u.x == null); x += `<p class="sk-muted">${g.capDead ? "The captain is dead." : c ? `<b class="s${c.side}">${esc(c.lbl)}</b> ${esc(c.nm)} holds the captain.` : "No ship holds the captain yet."}${R.length ? ` Arriving on turn 3: ${R.map(u => esc(u.lbl)).join(", ")}.` : ""}</p>`; }
@@ -321,7 +328,7 @@ function apNbDamage(u, n, brd) {
 }
 function apNbSvg(u) {
   const C = apCorners(u), y = u.nb === "prize" ? Math.min(...C.map(p => p[1])) - 0.7 : Math.max(...C.map(p => p[1])) + 1.1;
-  return apShipSvg(u, u.x, u.y, u.a, "nb " + u.nb) + `<text x="${u.x.toFixed(2)}" y="${y.toFixed(2)}" class="ap-satxt nb">${u.nb === "tower" ? AP.g.tf.own == null ? "The Fort" : AP.g.tf.own ? "AI Fort" : "Your Fort" : u.nb === "hulk" ? "Dread Orctober" : u.nb === "prize" ? AP.g.pz ? "Abandoned 🏺" : "Abandoned" : "👻 Ghost"}</text>`;
+  return apShipSvg(u, u.x, u.y, u.a, "nb " + u.nb) + `<text x="${u.x.toFixed(2)}" y="${y.toFixed(2)}" class="ap-satxt nb">${u.nb === "tower" ? AP.g.tf.own == null ? "The Fort" : esc(pcNar(AP.g, AP.g.tf.own ? "AI Fort" : "Your Fort")) : u.nb === "hulk" ? "Dread Orctober" : u.nb === "prize" ? AP.g.pz ? "Abandoned 🏺" : "Abandoned" : "👻 Ghost"}</text>`;
 }
 
 function apArtHolder() { return AP.g.units.find(u => u.art && !u.dead && !u.wreck); }
@@ -417,16 +424,16 @@ function apCaptSet(u) { u.capt = true; apLog(AP.g, `${u.side ? "The AI's" : "You
 function apWaveAuto() { const L = apWaveOpts().sort((p, q) => apCost(q) - apCost(p)); for (let i = 1; i < L.length && apWaveLeft() > 0; i += 2) L[i].res = true; }
 function apWaveEnd() { const g = AP.g; g.wvDone = true; const L = g.units.filter(u => u.res); if (L.length) apLog(g, `Held back until turn 3: ${L.map(u => u.lbl).join(", ")}.`, g.att); }
 function apRescuePre(first) {
-  const g = AP.g, me = !AP.auto;
+  const g = AP.g;
   g.depFirst = first;
   if (!g.capDone) {
-    if (me && g.att === 1) { g.phase = "pick"; g.pk = "capt"; apSave(); apRender(); return true; }
+    if (!apAI(1 - g.att)) { g.phase = "pick"; g.pk = "capt"; apSave(); apRender(); return true; }
     const c = apCaptAuto();
     if (c) apCaptSet(c.u);
     g.capDone = true;
   }
   if (!g.wvDone) {
-    if (me && g.att === 0 && apWaveLeft() > 0) { g.phase = "pick"; g.pk = "wave"; apSave(); apRender(); return true; }
+    if (!apAI(g.att) && apWaveLeft() > 0) { g.phase = "pick"; g.pk = "wave"; apSave(); apRender(); return true; }
     apWaveAuto(); apWaveEnd();
   }
   return false;
@@ -610,7 +617,7 @@ function apSfStart(u) {
     A.ph = "sfort"; apSave(); apRender();
     return true;
   }
-  if (g.tf.own !== 1 - u.side || u.sfT === g.turn || !apSfReady(u)) return false;
+  if (A.out || g.tf.own !== 1 - u.side || u.sfT === g.turn || !apSfReady(u)) return false;
   if (apIsAI(u)) { if (apSfBase(u) < g.tf.cs - 1 && g.turn < g.maxTurn - 1) return false; apSfStorm(u); return true; }
   A.ph = "sfort"; apSave(); apRender();
   return true;
