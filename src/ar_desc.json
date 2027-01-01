@@ -6,7 +6,9 @@
     "c": "Mantic Companion list builder script",
     "b": "Armada rulebook",
     "s": "Seas Aflame supplement",
-    "e": "Armada FAQ & Errata v1.1"
+    "e": "Armada FAQ & Errata v1.1",
+    "g": "player guides (Scarhandpainting, TechRaptor), not Mantic's own text",
+    "x": "player guides (Scarhandpainting, TechRaptor) and Mantic articles"
   },
   "items": {
     "Regular Crew": [
@@ -138,16 +140,16 @@
       "m"
     ],
     "Masters of the waves": [
-      "After its first move step, the ship may make an extra yellow turn.",
-      "m"
+      "After its first move step the ship may make an extra turn of up to 30°, on top of its normal turn.",
+      "x"
     ],
     "Mage-sight": [
       "May shift the critical hit roll by 1 up or down for an enemy ship within 3\".",
       "m"
     ],
     "Privateer": [
-      "Bonus when grappling ships of the same size or smaller, and more likely to cause Crushing Blows in boarding.",
-      "m"
+      "+1 to grapple ships of the same size or smaller, and natural 9s and 10s are Crushing Blows in boarding actions.",
+      "x"
     ],
     "Accurate Ordnance": [
       "Indirect fire from this ship takes only -1 to hit.",
@@ -250,8 +252,8 @@
       "m"
     ],
     "Shroud": [
-      "Sorcerers summon a dark shroud over the ship, so shots at long range against it are very unlikely to hit.",
-      "m"
+      "-1 to hit this ship from more than 8\" away.",
+      "g"
     ],
     "Decimate": [
       "In a boarding action the ship can try to lower the enemy ship's crew strength (CS), as its assassins pick off the enemy's leaders.",
@@ -372,6 +374,82 @@
     "Attrition": [
       "A normal shooting attack from one of this ship's weapon positions does 1 extra damage for each other friendly ship with Attrition within 6\", if the attack did at least 1 damage by itself. Added after point blank or raking multiplying, never to critical hit table results.",
       "e"
+    ],
+    "Elven Eyes": [
+      "Ignore the -1 to hit for shooting at a target more than 10\" away.",
+      "g"
+    ],
+    "Ariagful’s Flame": [
+      "Re-roll to-hit rolls of 1 made with close quarter (C) weapons.",
+      "g"
+    ],
+    "Hellmortar": [
+      "The ship's indirect weapon has only -1 to hit instead of -2. On a hit roll 2D6 and keep the highest for damage.",
+      "g"
+    ],
+    "Advanced Construction": [
+      "Reduce all damage this ship takes by 2 each time.",
+      "g"
+    ],
+    "Grappling Arm": [
+      "The ship may grapple enemies that are at full speed.",
+      "g"
+    ],
+    "Ensnared": [
+      "Ships trying to disengage from this ship take -2 to the skill test.",
+      "g"
+    ],
+    "Partially Submerged": [
+      "-1 to hit when shooting at this model.",
+      "g"
+    ],
+    "The Hunters": [
+      "Turns by speed instead of a turn angle: up to 30° at full speed, 45° at battle speed, and any way, on the spot, at steady speed or anchored.",
+      "g"
+    ],
+    "Curse of Undeath": [
+      "An enemy in a boarding action with this ship must first pass a skill test or fights that action at -1.",
+      "g"
+    ],
+    "Terror": [
+      "An enemy that passes its skill test for Curse of Undeath must re-roll it.",
+      "g"
+    ],
+    "Vicious": [
+      "Re-roll a failed test to grapple.",
+      "g"
+    ],
+    "Ethereal": [
+      "Ghost ships never collide with other ships: they pass through each other, and each takes a D10 plus the other's Crew Strength in damage. They cannot catch fire, always have a regular crew, and are removed if they run aground or surrender.",
+      "g"
+    ],
+    "Spectral Fire": [
+      "Every weapon hit does D3 damage. It is never multiplied by point blank range or raking.",
+      "g"
+    ],
+    "Spectral Form": [
+      "The ship never deals critical hits and never suffers them.",
+      "g"
+    ],
+    "Hellfire and Brimstone": [
+      "Each indirect hit does D3+3 damage.",
+      "g"
+    ],
+    "Fury of the Damned": [
+      "+1 damage for each weapon hit.",
+      "g"
+    ],
+    "Balefire": [
+      "Each indirect hit does 1 more damage, and the target catches fire if it took any damage.",
+      "g"
+    ],
+    "Dead-eye McHardy": [
+      "Captain. Natural 9s to hit are critical hits too.",
+      "g"
+    ],
+    "Stormwind Captain": [
+      "Captain. The ship gets another extra turn from Masters of the waves.",
+      "g"
     ]
   }
 }
