@@ -94,7 +94,8 @@ function dsCat(k) {
     <div class="dz-actions"><button class="dz-btn primary" data-dsnew="${k === "hero" ? "party" : "force"}">New ${k === "hero" ? "party" : "Overlord force"}</button></div>
     ${DS.units.filter(u => u.k === K[0]).map(u => dsRow(u, "data-dsview", false, "")).join("")}`;
 }
-const dsStep = (l, u) => u.k === "minion" ? `<span class="ds-step"><button class="ibtn" data-dssub="${esc(u.id)}" aria-label="One ${esc(u.n)} fewer">−</button><b>${l.u[u.id]}</b><button class="ibtn" data-dsadd="${esc(u.id)}" aria-label="One more ${esc(u.n)}">+</button></span>` : `<button class="ibtn danger" data-dsrm="${esc(u.id)}" title="Remove" aria-label="Remove ${esc(u.n)}">✕</button>`;
+const DS_ONE = {hero: "Each Hero is in a party once", boss: "There is only one of each Boss"};
+const dsStep = (l, u) => u.k === "minion" ? `<span class="ds-step"><button class="ibtn" data-dssub="${esc(u.id)}" aria-label="One ${esc(u.n)} fewer">−</button><b>${l.u[u.id]}</b><button class="ibtn" data-dsadd="${esc(u.id)}" aria-label="One more ${esc(u.n)}">+</button></span>` : `${dupBtn("dsdup", u.id, u.n, DS_ONE[u.k])}<button class="ibtn danger" data-dsrm="${esc(u.id)}" title="Remove" aria-label="Remove ${esc(u.n)}">✕</button>`;
 function dsListPage(l) {
   const us = dsUnits(l), st = dsStatus(l), w = dsParty(l) ? "Heroes" : "followers";
   const groups = dsKinds(l).map(([k, n, v]) => { const g = us.filter(u => u.k === k); return g.length ? kcSwatch(n, v) + g.map(u => dsRow(u, "data-dsunit", dsOpenUnits.has(u.id), dsStep(l, u))).join("") : ""; }).join("");
@@ -194,6 +195,7 @@ function dsClick(e) {
   if ((x = hit("data-dslist"))) { const f = dsFind(x.dataset.dslist); if (f) return dsGo(dsListNav(f)); }
   if ((x = hit("data-dsadd"))) { e.preventDefault(); const u = l && dsUnit(x.dataset.dsadd); if (u && !dsFull(l, u)) { l.u[u.id] = (l.u[u.id] || 0) + 1; dsTouch(l); toast(`${u.n} added`); } return; }
   if ((x = hit("data-dssub"))) { e.preventDefault(); if (l) { l.u[x.dataset.dssub]--; dsTouch(l); } return; }
+  if ((x = hit("data-dsdup"))) { e.preventDefault(); const u = dsUnit(x.dataset.dsdup); if (u) dupNo(u.n, DS_ONE[u.k]); return; }
   if ((x = hit("data-dsrm"))) { e.preventDefault(); if (l) { delete l.u[x.dataset.dsrm]; dsTouch(l); } return; }
   if (hit("data-dsgoadd")) { tab = "add"; renderDS(); window.scrollTo(0, 0); return; }
   if ((x = hit("data-dsdel"))) {

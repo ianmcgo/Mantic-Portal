@@ -166,6 +166,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:1
 .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:20px;background:var(--fac);color:#111}
 .ibtn{background:transparent;border:1px solid transparent;border-radius:6px;padding:4px 7px;color:var(--muted);font-size:14px;line-height:1}
 .ibtn:hover{border-color:var(--line2);color:var(--text)}
+.dup.off{opacity:.4}
 .ibtn.danger:hover{color:var(--bad);border-color:var(--bad)}
 .slots{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}
 .slot{display:flex;align-items:center;gap:6px;font-size:13px;padding:4px 8px;border-radius:7px;border:1px solid var(--line2);background:var(--panel)}
@@ -273,7 +274,7 @@ textarea.out{width:100%;min-height:260px;background:#0d1014;border:1px solid var
 .facbtn small{color:var(--muted)}
 .brand .ver{display:block;font-size:10px;font-weight:400;letter-spacing:0;color:var(--muted);text-transform:none;line-height:1.1}
 .ver-foot{color:var(--muted)}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20262f;border:1px solid var(--fac);padding:9px 16px;border-radius:8px;z-index:120;font-weight:600}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20262f;border:1px solid var(--fac);padding:9px 16px;border-radius:8px;z-index:120;font-weight:600;width:max-content;max-width:min(92vw,560px)}
 .thumb{width:44px;height:44px;border-radius:7px;object-fit:cover;background:#0d1014;border:1px solid var(--line);flex:none;cursor:pointer}
 .thumb.none{display:inline-block;background:repeating-linear-gradient(45deg,#14181d,#14181d 4px,#181d23 4px,#181d23 8px)}
 .uimg{background:#0d1014;border-bottom:1px solid var(--line);display:flex;justify-content:center}
@@ -2592,7 +2593,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.228 · 01 Jan 2027 23:45 UTC</span><br>
+    <span class="ver-foot">v1.229 · 01 Jan 2027 23:52 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2703,7 +2704,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.228 · 01 Jan 2027 23:45 UTC";
+const APP_VERSION = "v1.229 · 01 Jan 2027 23:52 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -2835,7 +2836,7 @@ function dzUnitHtml(u, removeIdx, variants) {
   const loadSel = removeIdx !== undefined && variants && variants.length > 1 ? `<label class="dz-field">Loadout <select class="dz-input" data-setloadout="${removeIdx}">${variants.map(v => `<option value="${esc(v.name)}"${v.name === u.name ? " selected" : ""}>${esc(dzLoadoutName(v.name))}: ${v.pts} pts, ${v.vp} VP</option>`).join("")}</select></label>` : "";
   const stats = `<div class="dz-stats">${DZ_STATS.map(k => `<div><b>${k}</b><span>${esc(u.stats[k])}</span></div>`).join("")}</div>`;
   const wp = dzWeapons(u).map(w => `<tr><td>${esc(w.name)}</td><td>${esc(w.range)}</td><td>${esc(w.ap)}</td><td>${w.keywords ? dzKwChips(w.keywords) : "-"}</td></tr>`).join("");
-  const rm = removeIdx === undefined ? "" : `<button class="dz-btn small" data-rmunit="${removeIdx}">Remove</button>`;
+  const rm = removeIdx === undefined ? "" : `<span class="ff-btns">${dupBtnT("dupunit", removeIdx, dzAddBlock(dzCurList(), u))}<button class="dz-btn small" data-rmunit="${removeIdx}">Remove</button></span>`;
   return `<article class="dz-unit">${u.img ? `<div class="uimg"><img src="${esc(u.img)}" alt="${esc(u.name)} miniatures" loading="lazy" onerror="this.parentNode.remove()"></div>` : ""}<header><h4>${esc(u.name)}</h4><span class="dz-vp">${u.vp}VP</span>${dzUnitCost(u) ? `<span class="dz-pts">[+${dzUnitCost(u)}]</span>` : ""}${rm}</header>${loadSel}${typeRow}${stats}${kw}${dzEquipHtml(u, removeIdx)}${ord}<table class="dz-wp"><thead><tr><th>Weapon</th><th>Range</th><th>AP</th><th>Keywords</th></tr></thead><tbody>${wp}</tbody></table></article>`;
 }
 
@@ -3185,6 +3186,14 @@ document.querySelector("main").addEventListener("click", e => {
     if (u) { l.units.push(JSON.parse(JSON.stringify(u))); l.updated = Date.now(); dzSaveLists(); renderTeams(); }
     return;
   }
+  if ((x = hit("data-dupunit"))) {
+    const l = dzCurList(), i = +x.dataset.dupunit, u = l && l.units[i];
+    if (!u) return;
+    const why = dzAddBlock(l, u);
+    if (why) { dupNo(u.name, why); return; }
+    l.units.splice(i + 1, 0, JSON.parse(JSON.stringify(u))); l.updated = Date.now(); dzSaveLists(); renderTeams(); dupOk(u.name);
+    return;
+  }
   if ((x = hit("data-rmunit"))) {
     const l = dzFindList(dzNav.list);
     if (l) { l.units.splice(+x.dataset.rmunit, 1); l.updated = Date.now(); dzSaveLists(); renderTeams(); }
@@ -3417,7 +3426,7 @@ function ffCompHtml(b, u, idx) {
   }).join("");
 }
 function ffUnitHtml(b, u, idx) {
-  const rm = idx === undefined ? "" : `<span class="ff-btns"><button class="dz-btn small" data-ffname="${idx}">Name</button><button class="dz-btn small" data-ffdup="${idx}">Copy</button><button class="dz-btn small" data-ffrm="${idx}">Remove</button></span>`;
+  const rm = idx === undefined ? "" : `<span class="ff-btns"><button class="dz-btn small" data-ffname="${idx}">Name</button>${dupBtnT("ffdup", idx, ffAddBlock(ffCurList(), b, ffUnitCost(u)))}<button class="dz-btn small" data-ffrm="${idx}">Remove</button></span>`;
   const cost = u ? ffUnitCost(u) : b.pts;
   const models = u ? ` · ${ffModels(u)} model${ffModels(u) === 1 ? "" : "s"}` : "";
   return `<article class="dz-unit">${b.img ? `<div class="uimg"><img src="${esc(b.img)}" alt="${esc(b.name)} miniature" loading="lazy" onerror="this.parentNode.remove()"></div>` : ""}<header><h4>${esc(u ? ffUnitName(u, b) : b.name)}${u && u.nm ? `<small>${esc(b.name)}</small>` : ""}</h4><span class="dz-pts">${esc(b.type)}${models}</span><span class="dz-pts">[${cost}${u ? "" : "+"}]</span>${rm}</header>
@@ -3645,10 +3654,10 @@ function ffClick(e) {
     const l = ffCurList(), i = +x.dataset.ffdup, u = l && l.units[i], b = u && ffBase(u);
     if (!b) return;
     const why = ffAddBlock(l, b, ffUnitCost(u));
-    if (why) { toast(why); return; }
+    if (why) { dupNo(b.name, why); return; }
     const c = JSON.parse(JSON.stringify(u));
     delete c.nm;
-    l.units.splice(i + 1, 0, c); l.updated = Date.now(); ffSaveLists(); renderFF(); toast(`${b.name} copied`);
+    l.units.splice(i + 1, 0, c); l.updated = Date.now(); ffSaveLists(); renderFF(); dupOk(b.name);
     return;
   }
   if ((x = hit("data-ffcopy"))) {
@@ -3771,7 +3780,7 @@ function hfLoSel(b, idx, val) {
 function hfUnitHtml(b, u, idx) {
   const edit = idx !== undefined;
   const lo = hfLo(b, u ? u.lo : 0);
-  const rm = edit ? `<button class="dz-btn small" data-hfrm="${idx}">Remove</button>` : "";
+  const rm = edit ? `<span class="ff-btns">${dupBtnT("hfdup", idx, hfAddBlock(hfCurList(), b))}<button class="dz-btn small" data-hfrm="${idx}">Remove</button></span>` : "";
   const tag = b.legend ? `${esc(b.tag)} · counts as 2 models` : "1 model";
   const body = edit ? hfLoSel(b, idx, u.lo || 0) : `<p><b>Weapon options:</b> ${b.lo.map(o => esc(o.w)).join(", ")}</p>`;
   const pics = !edit && b.lo.length > 1 ? `<div class="hf-pics">${b.lo.map(o => `<figure><img src="${esc(o.img)}" alt="${esc(b.name)} with ${esc(o.w)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(o.w)}</figcaption></figure>`).join("")}</div>` : `<div class="uimg"><img src="${esc(lo.img)}" alt="${esc(b.name)} with ${esc(lo.w)}" loading="lazy" onerror="this.parentNode.remove()"></div>`;
@@ -3912,6 +3921,14 @@ function hfClick(e) {
     const why = hfAddBlock(l, b);
     if (why) { toast(why); return; }
     if (b) { l.units.push({u: b.id, lo: 0}); l.updated = Date.now(); hfSaveLists(); renderHF(); toast(`${b.name} added`); }
+    return;
+  }
+  if ((x = hit("data-hfdup"))) {
+    const l = hfCurList(), i = +x.dataset.hfdup, u = l && l.units[i], b = u && hfBase(l.faction, u.u);
+    if (!b) return;
+    const why = hfAddBlock(l, b);
+    if (why) { dupNo(b.name, why); return; }
+    l.units.splice(i + 1, 0, Object.assign({}, u)); l.updated = Date.now(); hfSaveLists(); renderHF(); dupOk(b.name);
     return;
   }
   if ((x = hit("data-hfrm"))) { const l = hfCurList(); if (l) { l.units.splice(+x.dataset.hfrm, 1); l.updated = Date.now(); hfSaveLists(); renderHF(); } return; }
@@ -4152,6 +4169,9 @@ function khAddBlock(l, b, r) {
   return "";
 }
 
+const khDup = u => Object.assign(JSON.parse(JSON.stringify(u)), {v: ""});
+const khDupWhy = (l, u) => khAddBlock(l, khB(l, u), {pts: khUnitCost(l, khDup(u))});
+
 function khListCards(fid) {
   const ls = khListsOf(fid);
   if (!ls.length) return `<p class="dz-note">No saved armies yet.</p>`;
@@ -4216,7 +4236,7 @@ const khThumb = b => b.img ? `<img class="thumb" src="${esc(b.img)}" alt="" load
 function khUnitRow(l, u, idx) {
   const p = khProfile(l, u), b = p.b;
   const sub = [khSizeName(b, p.r), p.type].concat(khExtras(p), u.a || [], p.vet ? [p.vet.n] : []).filter(Boolean).map(esc).join(" · ");
-  return `<details class="dz-addunit" data-khunit="${idx}"${khOpenUnits.has(u) ? " open" : ""}><summary class="prow">${khThumb(b)}<div class="nm"><b>${esc(b.name)}</b><span class="sub">${sub}</span></div><span class="p">${p.pts}</span><button class="ibtn danger" data-khrm="${idx}" title="Remove" aria-label="Remove ${esc(b.name)}">✕</button></summary><div class="dz-addbody">${khUnitHtml(l, u, idx)}</div></details>`;
+  return `<details class="dz-addunit" data-khunit="${idx}"${khOpenUnits.has(u) ? " open" : ""}><summary class="prow">${khThumb(b)}<div class="nm"><b>${esc(b.name)}</b><span class="sub">${sub}</span></div><span class="p">${p.pts}</span>${dupBtn("khdup", idx, b.name, khDupWhy(l, u))}<button class="ibtn danger" data-khrm="${idx}" title="Remove" aria-label="Remove ${esc(b.name)}">✕</button></summary><div class="dz-addbody">${khUnitHtml(l, u, idx)}</div></details>`;
 }
 function khAddUnitHtml(l, b) {
   return `<article class="dz-unit kh-unit">${khImg(b)}<header><h4>${esc(b.name)}</h4><span class="dz-pts">${khTags(b)}${esc(b.type)}</span></header>
@@ -4384,6 +4404,15 @@ function khClick(e) {
     const why = khAddBlock(l, b, khRow(b, s));
     if (why) { toast(why); return; }
     l.units.push({u: key, s, o: [], a: [], v: ""}); khTouch(l); toast(`${b.name} added`);
+    return;
+  }
+  if ((x = hit("data-khdup"))) {
+    e.preventDefault();
+    const i = +x.dataset.khdup, u = l && l.units[i];
+    if (!u) return;
+    const why = khDupWhy(l, u), n = khB(l, u).name, was = khIssues(l);
+    if (why) { dupNo(n, why); return; }
+    l.units.splice(i + 1, 0, khDup(u)); khTouch(l); dupOk(n, u.v ? [u.v] : [], dupNew(was, khIssues(l)));
     return;
   }
   if ((x = hit("data-khrm"))) { e.preventDefault(); if (l) { l.units.splice(+x.dataset.khrm, 1); khTouch(l); } return; }
@@ -4609,6 +4638,15 @@ function k4Status(l) {
 }
 const k4AddBlock = (l, r) => k4Pts(l) + r.pts > k4LimitOf(l) ? `Over the ${k4LimitOf(l)} point limit` : "";
 
+function k4Dup(l, u) {
+  const b = k4Base(l.faction, u.u), c = JSON.parse(JSON.stringify(u)), once = i => b.opts[i] && (b.opts[i].one || b.opts[i].form), lost = (c.o || []).filter(once).map(i => b.opts[i].n || b.opts[i].t).concat((c.lb || []).map(k4LibName), c.art || []);
+  delete c.gen;
+  delete c.lb;
+  c.o = (c.o || []).filter(i => !once(i));
+  c.art = "";
+  return {c, lost, why: k4AddBlock(l, {pts: k4Profile(l, c).pts})};
+}
+
 function k4ListCards(fid) {
   const ls = k4Lists.filter(l => fid === null || l.faction === fid);
   if (!ls.length) return `<p class="dz-note">No saved armies yet.</p>`;
@@ -4681,7 +4719,7 @@ function k4UnitHtml(l, u, idx) {
 }
 function k4UnitRow(l, u, idx) {
   const p = k4Profile(l, u), b = p.b, sub = [k4SizeName(p.r), p.type].concat(k4Extras(p).filter(x => x !== p.r.size)).filter(Boolean).map(esc).join(" · ");
-  return `<details class="dz-addunit" data-k4unit="${idx}"${k4OpenUnits.has(u) ? " open" : ""}><summary class="prow">${k4Thumb(b)}<div class="nm"><b>${esc(b.name)}${b.warlord && k4General(l) === u ? " ★" : ""}</b><span class="sub">${sub}</span></div><span class="p">${p.pts}</span><button class="ibtn danger" data-k4rm="${idx}" title="Remove" aria-label="Remove ${esc(b.name)}">✕</button></summary><div class="dz-addbody">${k4UnitHtml(l, u, idx)}</div></details>`;
+  return `<details class="dz-addunit" data-k4unit="${idx}"${k4OpenUnits.has(u) ? " open" : ""}><summary class="prow">${k4Thumb(b)}<div class="nm"><b>${esc(b.name)}${b.warlord && k4General(l) === u ? " ★" : ""}</b><span class="sub">${sub}</span></div><span class="p">${p.pts}</span>${dupBtn("k4dup", idx, b.name, k4Dup(l, u).why)}<button class="ibtn danger" data-k4rm="${idx}" title="Remove" aria-label="Remove ${esc(b.name)}">✕</button></summary><div class="dz-addbody">${k4UnitHtml(l, u, idx)}</div></details>`;
 }
 function k4AddUnitHtml(l, b) {
   return `<article class="dz-unit kh-unit">${k4Img(b)}<header><h4>${esc(b.name)}${b.lim ? ` [${b.lim}]` : ""}</h4><span class="dz-pts">${esc(b.type)}</span></header>
@@ -4820,6 +4858,15 @@ function k4Click(e) {
     l.units.push({u: id, s, o: [], art: ""}); k4Touch(l); toast(`${b.name} added`);
     return;
   }
+  if ((x = hit("data-k4dup"))) {
+    e.preventDefault();
+    const i = +x.dataset.k4dup, u = l && l.units[i];
+    if (!u) return;
+    const d = k4Dup(l, u), n = k4Base(l.faction, u.u).name, was = k4Issues(l);
+    if (d.why) { dupNo(n, d.why); return; }
+    l.units.splice(i + 1, 0, d.c); k4Touch(l); dupOk(n, d.lost, dupNew(was, k4Issues(l)));
+    return;
+  }
   if ((x = hit("data-k4rm"))) { e.preventDefault(); if (l) { l.units.splice(+x.dataset.k4rm, 1); k4Touch(l); } return; }
   if (hit("data-k4goadd")) { tab = "add"; renderK4(); window.scrollTo(0, 0); return; }
   if ((x = hit("data-k4del"))) {
@@ -4950,6 +4997,7 @@ function kcHome() {
     <h3 class="dz-h3">Companies</h3>
     <div class="dz-grid">${KC_ALL.filter(kcReady).concat(KC_ALL.filter(c => !kcReady(c))).map(kcTile).join("")}</div>`;
 }
+const KC_ONE = "Each unit is in a Company once";
 function kcRow(cid, u, attr, open, right) {
   return `<details class="dz-addunit" ${attr}="${esc(u.id)}"${open ? " open" : ""}><summary class="prow">${kcThumb(u)}<div class="nm"><b>${esc(u.name)}</b><span class="sub">${esc([u.type].concat(kcRanged(u), u.rules).join(" · "))}</span></div>${right}</summary><div class="dz-addbody">${kcUnitHtml(cid, u)}</div></details>`;
 }
@@ -4967,7 +5015,7 @@ function kcListPage(l) {
   const us = kcUnits(l), c = kcCo(l.company), st = kcStatus(l);
   const groups = kcTypes(us).map(([t, v]) => {
     const g = us.filter(u => u.type === t);
-    return g.length ? kcSwatch(t, v) + g.map(u => kcRow(c.id, u, "data-kcunit", kcOpenUnits.has(u.id), `<button class="ibtn danger" data-kcrm="${esc(u.id)}" title="Remove" aria-label="Remove ${esc(u.name)}">✕</button>`)).join("") : "";
+    return g.length ? kcSwatch(t, v) + g.map(u => kcRow(c.id, u, "data-kcunit", kcOpenUnits.has(u.id), `${dupBtn("kcdup", u.name, u.name, KC_ONE)}<button class="ibtn danger" data-kcrm="${esc(u.id)}" title="Remove" aria-label="Remove ${esc(u.name)}">✕</button>`)).join("") : "";
   }).join("");
   const empty = window.innerWidth <= 900 ? `No units yet.<br><br><button class="tbtn primary" data-kcgoadd>Add units</button>` : "No units yet. Pick units from the Add Units list on the right.";
   return `<div class="panel"><div class="ph"><h2>Units</h2><span class="cpts">${us.length} / ${c.units.length} units</span></div><div class="dz-body">
@@ -5076,6 +5124,7 @@ function kcClick(e) {
     l.units.push(u.id); kcTouch(l); toast(`${u.name} added`);
     return;
   }
+  if ((x = hit("data-kcdup"))) { e.preventDefault(); dupNo(x.dataset.kcdup, KC_ONE); return; }
   if ((x = hit("data-kcrm"))) { e.preventDefault(); if (l) { l.units = l.units.filter(q => q !== x.dataset.kcrm); kcTouch(l); } return; }
   if (hit("data-kcgoadd")) { tab = "add"; renderKC(); window.scrollTo(0, 0); return; }
   if ((x = hit("data-kcdel"))) {
@@ -5268,14 +5317,17 @@ function vgListPage(l) {
   const iss = vgIssues(l), empty = window.innerWidth <= 900 ? `No models yet.<br><br><button class="tbtn primary" data-vggoadd>Add models</button>` : "No models yet. Pick them from the Add Units list on the right.";
   return `<div class="panel"><div class="ph"><h2>Units</h2><span class="cpts">${l.units.length} models · ${vgPts(l)} pts</span></div><div class="dz-body">
     ${iss.map(t => `<p class="dz-note dz-over">${esc(t)}.</p>`).join("")}
-    ${l.units.length ? vgGroups(l.units, m => vgRow(VG_BY[m.u], "data-vgunit", m.id, vgOpenUnits.has(m.id), `<button class="ibtn danger" data-vgrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(VG_BY[m.u].n)}">✕</button>`, m)) + `<p class="hint dz-pickhint">Tap a model for its picture, stats, options and rules. Card shows it as a unit card.</p>` : `<p class="dz-note">${empty}</p>`}
+    ${l.units.length ? vgGroups(l.units, m => vgRow(VG_BY[m.u], "data-vgunit", m.id, vgOpenUnits.has(m.id), `${dupBtn("vgdup", m.id, VG_BY[m.u].n, vgWhy(l, VG_BY[m.u], vgModelPts(m)))}<button class="ibtn danger" data-vgrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(VG_BY[m.u].n)}">✕</button>`, m)) + `<p class="hint dz-pickhint">Tap a model for its picture, stats, options and rules. Card shows it as a unit card.</p>` : `<p class="dz-note">${empty}</p>`}
     <div class="dz-actions"><button class="dz-btn danger" data-vgdel="${esc(l.id)}">Delete Warband</button></div></div></div>`;
 }
 const vgHireable = l => vgUnitsOf("mercs").filter(u => !(l.faction === "abyss" && u.id === "mercs-magnilde") && !(l.faction === "salamanders" && u.id === "mercs-firebrand"));
-function vgAddHtml(l) {
+function vgWhy(l, u, cost) {
   const left = vgLimitOf(l) - vgPts(l), c = vgCaps(l);
+  return cost > left ? `Only ${Math.max(0, left)} points left` : l.units.filter(m => m.u === u.id).length >= vgKindMax(l, u, c) ? "You have the most allowed" : u.star && c.stars ? "Only one named character allowed" : "";
+}
+function vgAddHtml(l) {
   const row = u => {
-    const n = l.units.filter(m => m.u === u.id).length, why = u.p > left ? `Only ${Math.max(0, left)} points left` : n >= vgKindMax(l, u, c) ? "You have the most allowed" : u.star && c.stars ? "Only one named character allowed" : "";
+    const why = vgWhy(l, u, u.p);
     return vgRow(u, "data-vgbase", u.id, vgOpenAdd.has(u.id), `<button class="add" data-vgadd="${esc(u.id)}"${why ? ` disabled title="${esc(why)}"` : ` title="Add to Warband"`} aria-label="Add ${esc(u.n)}">+</button>`);
   };
   return vgGroups(vgUnitsOf(l.faction), row) + `<details class="vg-mercs" data-vgmercs${vgOpenAdd.has("mercs") ? " open" : ""}><summary>Mercenaries</summary><p class="hint">The free documents do not say how mercenaries are hired. Here any Warband may take them inside the normal limits.</p>${vgHireable(l).map(row).join("")}</details>`;
@@ -5377,6 +5429,15 @@ function vgClick(e) {
     e.preventDefault();
     if (!l || x.disabled) return;
     l.units.push({id: uidGen(), u: x.dataset.vgadd, o: []}); vgTouch(l); toast(`${VG_BY[x.dataset.vgadd].n} added`);
+    return;
+  }
+  if ((x = hit("data-vgdup"))) {
+    e.preventDefault();
+    const i = l ? l.units.findIndex(m => m.id === x.dataset.vgdup) : -1, m = l && l.units[i];
+    if (!m) return;
+    const n = VG_BY[m.u].n, why = vgWhy(l, VG_BY[m.u], vgModelPts(m)), was = vgIssues(l);
+    if (why) { dupNo(n, why); return; }
+    l.units.splice(i + 1, 0, Object.assign(JSON.parse(JSON.stringify(m)), {id: uidGen()})); vgTouch(l); dupOk(n, [], dupNew(was, vgIssues(l)));
     return;
   }
   if ((x = hit("data-vgrm"))) { e.preventDefault(); if (l) { l.units = l.units.filter(m => m.id !== x.dataset.vgrm); vgTouch(l); } return; }
@@ -5524,7 +5585,7 @@ function dbUnitHtml(p, m, u) {
     <p class="vg-line">${esc(p.type)} · ${esc(DB_BONUS[p.role])}</p>${dbStatRow(p)}
     ${(p.alt || []).map(a => `<p class="vg-line">${esc(a.n)} (${esc(a.role)})</p>${dbStatRow(a)}`).join("")}
     ${p.a.map(a => dbP(a, DB.ab[a])).join("")}${p.lore ? `<p class="hint">${esc(p.lore)}</p>` : ""}${m && p.build ? dbPartsHtml(p, m) : ""}
-    <div class="kc-acts"><button class="dz-btn small" data-dbcard="${esc(u)}${m ? "|" + esc(m.id) : ""}">Card</button>${more ? `<button class="dz-btn small" data-dbpose="${esc(m.id)}">Next picture</button>` : ""}${m && p.build ? `<button class="dz-btn small" data-dbcopy="${esc(m.id)}">Copy</button>` : ""}${dbWiki(p.wiki)}</div></article>`;
+    <div class="kc-acts"><button class="dz-btn small" data-dbcard="${esc(u)}${m ? "|" + esc(m.id) : ""}">Card</button>${more ? `<button class="dz-btn small" data-dbpose="${esc(m.id)}">Next picture</button>` : ""}${dbWiki(p.wiki)}</div></article>`;
 }
 function dbPartsHtml(p, m) {
   const g = DB.parts[p.build], k = dbBase(m.u).k, eff = q => q.e.map(e => e === "Mv" ? "Move" : e in DB_KEY ? DB_STATS[DB_KEY[e]] : e).join(", ") || "no change";
@@ -5593,17 +5654,21 @@ function dbListPage(l) {
   const iss = dbIssues(l), empty = window.innerWidth <= 900 ? `No Players yet.<br><br><button class="tbtn primary" data-dbgoadd>Add Players</button>` : "No Players yet. Pick them from the Add Units list on the right.";
   return `<div class="panel"><div class="ph"><h2>Players</h2><span class="cpts">${dbHeads(l)} Players · ${dbPts(l)} mc</span></div><div class="dz-body">
     ${iss.map(t => `<p class="dz-note dz-over">${esc(t)}.</p>`).join("")}
-    ${l.units.length ? dbGroups(l.units, m => { const p = dbPlayer(l, m); return dbRow(p, m.u, "data-dbunit", m.id, dbOpenUnits.has(m.id), `<button class="ibtn danger" data-dbrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(p.n)}">✕</button>`, m); }, l) + `<p class="hint dz-pickhint">Tap a Player for the picture, stats and abilities.</p>` : `<p class="dz-note">${empty}</p>`}
+    ${l.units.length ? dbGroups(l.units, m => { const p = dbPlayer(l, m); return dbRow(p, m.u, "data-dbunit", m.id, dbOpenUnits.has(m.id), `${p.form ? "" : dupBtn("dbdup", m.id, p.n, dbWhy(l, m))}<button class="ibtn danger" data-dbrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(p.n)}">✕</button>`, m); }, l) + `<p class="hint dz-pickhint">Tap a Player for the picture, stats and abilities.</p>` : `<p class="dz-note">${empty}</p>`}
     ${dbSwatch("Coaching and support", "--sup")}${DB_EXTRA.map(x => `<div class="db-ex"><span><b>${esc(x.n)}</b><small>${x.c} mc each</small></span><button class="ibtn" data-dbx="${x.k}|-1" aria-label="One less"${l.x[x.k] ? "" : " disabled"}>−</button><b>${l.x[x.k] || 0}</b><button class="ibtn" data-dbx="${x.k}|1" aria-label="One more">+</button></div>`).join("")}
     <div class="dz-actions"><button class="dz-btn danger" data-dbdel="${esc(l.id)}">Delete team</button></div></div></div>`;
 }
 let dbXfer = "";
+function dbWhy(l, m) {
+  const p = dbPlayer(l, m), left = dbLimitOf(l) - dbPts(l);
+  return p.c > left ? `Only ${Math.max(0, left)} mc left` : dbHeads(l) >= 14 ? "A team may have only 14 Players" : l.units.filter(q => q.u === m.u).length >= dbTeamMax(l, m.u) ? "You have the most allowed" : p.cap && l.units.some(q => DB_PEOPLE[q.u] && DB_PEOPLE[q.u].t === "C") ? "Only one Captain allowed" : "";
+}
 function dbAddHtml(l) {
-  const left = dbLimitOf(l) - dbPts(l), heads = dbHeads(l), cap = dbCapOf(l.team), hasCap = l.units.some(m => DB_PEOPLE[m.u] && DB_PEOPLE[m.u].t === "C"), t = dbTeam(l.team);
+  const cap = dbCapOf(l.team), t = dbTeam(l.team);
   const row = u => {
-    const p = dbPlayer(l, {u}), n = l.units.filter(m => m.u === u).length;
+    const p = dbPlayer(l, {u});
     if (p.form) return "";
-    const why = p.c > left ? `Only ${Math.max(0, left)} mc left` : heads >= 14 ? "A team may have only 14 Players" : n >= dbTeamMax(l, u) ? "You have the most allowed" : p.cap && hasCap ? "Only one Captain allowed" : "";
+    const why = dbWhy(l, {u});
     return dbRow(p, u, "data-dbbase", u, dbOpenAdd.has(u), `<button class="add" data-dbadd="${esc(u)}"${why ? ` disabled title="${esc(why)}"` : ` title="Add to team"`} aria-label="Add ${esc(p.n)}">+</button>`);
   };
   const x = DB_T.find(q => q.id === dbXfer && q.id !== l.team);
@@ -5727,10 +5792,18 @@ function dbClick(e) {
     l.units.push(m); dbTouch(l); toast(`${dbPlayer(l, m).n} added`);
     return;
   }
+  if ((x = hit("data-dbdup"))) {
+    e.preventDefault();
+    const i = l ? l.units.findIndex(m => m.id === x.dataset.dbdup) : -1, m = l && l.units[i];
+    if (!m) return;
+    const n = dbPlayer(l, m).n, why = dbWhy(l, m), was = dbIssues(l);
+    if (why) { dupNo(n, why); return; }
+    l.units.splice(i + 1, 0, Object.assign(JSON.parse(JSON.stringify(m)), {id: uidGen()}, dbPlayer(l, m).build ? {} : {v: l.units.filter(q => q.u === m.u).length})); dbTouch(l); dupOk(n, [], dupNew(was, dbIssues(l)));
+    return;
+  }
   if ((x = hit("data-dbrm"))) { e.preventDefault(); if (l) { l.units = l.units.filter(m => m.id !== x.dataset.dbrm); dbTouch(l); } return; }
   if ((x = hit("data-dbx"))) { if (l) { const [k, d] = x.dataset.dbx.split("|"); l.x[k] = Math.max(0, Math.min(9, (l.x[k] || 0) + +d)); dbTouch(l); } return; }
   if ((x = hit("data-dbpose"))) { const m = l && l.units.find(q => q.id === x.dataset.dbpose); if (m) { m.v = (m.v || 0) + 1; dbTouch(l); } return; }
-  if ((x = hit("data-dbcopy"))) { const m = l && l.units.find(q => q.id === x.dataset.dbcopy); if (m) { l.units.push(Object.assign({}, m, {id: uidGen(), o: (m.o || []).slice()})); dbTouch(l); toast("Player copied"); } return; }
   if (hit("data-dbgoadd")) { tab = "add"; renderDB(); window.scrollTo(0, 0); return; }
   if ((x = hit("data-dbdel"))) {
     if (!confirm("Delete this team?")) return;
@@ -5882,13 +5955,16 @@ function ssListPage(l) {
   const iss = ssIssues(l), crew = l.faction === "crew", empty = window.innerWidth <= 900 ? `No models yet.<br><br><button class="tbtn primary" data-ssgoadd>Add models</button>` : "No models yet. Pick them from the Add Units list on the right.";
   return `<div class="panel"><div class="ph"><h2>${crew ? "Crew" : "Force"}</h2><span class="cpts">${l.units.length} models · ${ssPts(l)} ${ssWord(l)}</span></div><div class="dz-body">
     ${iss.map(t => `<p class="dz-note dz-over">${esc(t)}.</p>`).join("")}
-    ${l.units.length ? ssGroups(l.units, m => ssRow(SS_BY[m.u], "data-ssunit", m.id, ssOpenUnits.has(m.id), `<button class="ibtn danger" data-ssrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(SS_BY[m.u].n)}">✕</button>`, m)) + `<p class="hint dz-pickhint">Tap a model for its picture, stats and rules${crew ? ", and to buy equipment and skills" : ""}.</p>` : `<p class="dz-note">${empty}</p>`}
+    ${l.units.length ? ssGroups(l.units, m => ssRow(SS_BY[m.u], "data-ssunit", m.id, ssOpenUnits.has(m.id), `${dupBtn("ssdup", m.id, SS_BY[m.u].n, ssWhy(l, SS_BY[m.u]))}<button class="ibtn danger" data-ssrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(SS_BY[m.u].n)}">✕</button>`, m)) + `<p class="hint dz-pickhint">Tap a model for its picture, stats and rules${crew ? ", and to buy equipment and skills" : ""}.</p>` : `<p class="dz-note">${empty}</p>`}
     <div class="dz-actions"><button class="dz-btn danger" data-ssdel="${esc(l.id)}">Delete ${crew ? "crew" : "force"}</button></div></div></div>`;
 }
+function ssWhy(l, u) {
+  const left = ssLimitOf(l) - ssPts(l), n = l.units.filter(m => m.u === u.id).length;
+  return l.faction === "crew" ? n ? "Already in the crew" : u.c > left ? `Only ${Math.max(0, left)} credits left` : "" : n >= (u.num || 1) ? "The box has no more" : "";
+}
 function ssAddHtml(l) {
-  const crew = l.faction === "crew", left = ssLimitOf(l) - ssPts(l);
   return ssGroups(ssUnitsOf(l.faction).filter(u => u.t !== "deploy"), u => {
-    const n = l.units.filter(m => m.u === u.id).length, why = crew ? n ? "Already in the crew" : u.c > left ? `Only ${Math.max(0, left)} credits left` : "" : n >= (u.num || 1) ? "The box has no more" : "";
+    const why = ssWhy(l, u);
     return ssRow(u, "data-ssbase", u.id, ssOpenAdd.has(u.id), `<button class="add" data-ssadd="${esc(u.id)}"${why ? ` disabled title="${esc(why)}"` : ` title="Add"`} aria-label="Add ${esc(u.n)}">+</button>`);
   });
 }
@@ -5978,6 +6054,15 @@ function ssClick(e) {
     if (!l || x.disabled) return;
     const u = SS_BY[x.dataset.ssadd];
     l.units.push(u.t === "merc" ? {id: uidGen(), u: u.id, g: [], k: []} : {id: uidGen(), u: u.id}); ssTouch(l); toast(`${u.n} added`);
+    return;
+  }
+  if ((x = hit("data-ssdup"))) {
+    e.preventDefault();
+    const i = l ? l.units.findIndex(m => m.id === x.dataset.ssdup) : -1, m = l && l.units[i];
+    if (!m) return;
+    const n = SS_BY[m.u].n, why = ssWhy(l, SS_BY[m.u]), was = ssIssues(l);
+    if (why) { dupNo(n, why); return; }
+    l.units.splice(i + 1, 0, Object.assign(JSON.parse(JSON.stringify(m)), {id: uidGen()})); ssTouch(l); dupOk(n, [], dupNew(was, ssIssues(l)));
     return;
   }
   if ((x = hit("data-ssrm"))) { e.preventDefault(); if (l) { l.units = l.units.filter(m => m.id !== x.dataset.ssrm); ssTouch(l); } return; }
@@ -6106,7 +6191,8 @@ function dsCat(k) {
     <div class="dz-actions"><button class="dz-btn primary" data-dsnew="${k === "hero" ? "party" : "force"}">New ${k === "hero" ? "party" : "Overlord force"}</button></div>
     ${DS.units.filter(u => u.k === K[0]).map(u => dsRow(u, "data-dsview", false, "")).join("")}`;
 }
-const dsStep = (l, u) => u.k === "minion" ? `<span class="ds-step"><button class="ibtn" data-dssub="${esc(u.id)}" aria-label="One ${esc(u.n)} fewer">−</button><b>${l.u[u.id]}</b><button class="ibtn" data-dsadd="${esc(u.id)}" aria-label="One more ${esc(u.n)}">+</button></span>` : `<button class="ibtn danger" data-dsrm="${esc(u.id)}" title="Remove" aria-label="Remove ${esc(u.n)}">✕</button>`;
+const DS_ONE = {hero: "Each Hero is in a party once", boss: "There is only one of each Boss"};
+const dsStep = (l, u) => u.k === "minion" ? `<span class="ds-step"><button class="ibtn" data-dssub="${esc(u.id)}" aria-label="One ${esc(u.n)} fewer">−</button><b>${l.u[u.id]}</b><button class="ibtn" data-dsadd="${esc(u.id)}" aria-label="One more ${esc(u.n)}">+</button></span>` : `${dupBtn("dsdup", u.id, u.n, DS_ONE[u.k])}<button class="ibtn danger" data-dsrm="${esc(u.id)}" title="Remove" aria-label="Remove ${esc(u.n)}">✕</button>`;
 function dsListPage(l) {
   const us = dsUnits(l), st = dsStatus(l), w = dsParty(l) ? "Heroes" : "followers";
   const groups = dsKinds(l).map(([k, n, v]) => { const g = us.filter(u => u.k === k); return g.length ? kcSwatch(n, v) + g.map(u => dsRow(u, "data-dsunit", dsOpenUnits.has(u.id), dsStep(l, u))).join("") : ""; }).join("");
@@ -6206,6 +6292,7 @@ function dsClick(e) {
   if ((x = hit("data-dslist"))) { const f = dsFind(x.dataset.dslist); if (f) return dsGo(dsListNav(f)); }
   if ((x = hit("data-dsadd"))) { e.preventDefault(); const u = l && dsUnit(x.dataset.dsadd); if (u && !dsFull(l, u)) { l.u[u.id] = (l.u[u.id] || 0) + 1; dsTouch(l); toast(`${u.n} added`); } return; }
   if ((x = hit("data-dssub"))) { e.preventDefault(); if (l) { l.u[x.dataset.dssub]--; dsTouch(l); } return; }
+  if ((x = hit("data-dsdup"))) { e.preventDefault(); const u = dsUnit(x.dataset.dsdup); if (u) dupNo(u.n, DS_ONE[u.k]); return; }
   if ((x = hit("data-dsrm"))) { e.preventDefault(); if (l) { delete l.u[x.dataset.dsrm]; dsTouch(l); } return; }
   if (hit("data-dsgoadd")) { tab = "add"; renderDS(); window.scrollTo(0, 0); return; }
   if ((x = hit("data-dsdel"))) {
@@ -6340,10 +6427,11 @@ function awHome() {
     <details class="kh-rules"><summary>Supplies (${AW.sup.length})</summary><div class="aw-cards">${AW.sup.map(awItemCard).join("")}</div></details>
     <details class="kh-rules"><summary>Events (${AW.ev.length})</summary><div class="aw-cards">${AW.ev.map(awEvCard).join("")}</div></details>`;
 }
+const AW_ONE = "There is only one of each Survivor";
 function awListPage(l) {
   const iss = awIssues(l), empty = window.innerWidth <= 900 ? `No Survivors yet.<br><br><button class="tbtn primary" data-awgoadd>Add Survivors</button>` : "No Survivors yet. Pick them from the list on the right.";
   return `<div class="panel"><div class="ph"><h2>Survivors</h2><span class="cpts">${l.units.length} · ${awPts(l)} pts</span></div><div class="dz-body">${iss.map(t => `<p class="dz-note dz-over">${esc(t)}.</p>`).join("")}
-    ${l.units.length ? l.units.map(m => awRow(awChar(m.u), "data-awunit", m.id, awOpenU.has(m.id), `<button class="ibtn danger" data-awrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(awChar(m.u).n)}">✕</button>`, m)).join("") + `<p class="hint dz-pickhint">Tap a Survivor to give it equipment, make it the leader or see its card.</p>` : `<p class="dz-note">${empty}</p>`}
+    ${l.units.length ? l.units.map(m => awRow(awChar(m.u), "data-awunit", m.id, awOpenU.has(m.id), `${dupBtn("awdup", awChar(m.u).n, awChar(m.u).n, AW_ONE)}<button class="ibtn danger" data-awrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(awChar(m.u).n)}">✕</button>`, m)).join("") + `<p class="hint dz-pickhint">Tap a Survivor to give it equipment, make it the leader or see its card.</p>` : `<p class="dz-note">${empty}</p>`}
     <div class="dz-actions"><button class="dz-btn danger" data-awdel="${esc(l.id)}">Delete group</button></div></div></div>`;
 }
 function awAddHtml(l) {
@@ -6458,6 +6546,7 @@ function awClick(e) {
   if ((x = hit("data-awlist"))) { const f = awFind(x.dataset.awlist); if (f) awGo(awListNav(f)); return; }
   if (!l) return;
   if ((x = hit("data-awadd"))) { e.preventDefault(); if (!x.disabled) { l.units.push({id: uidGen(), u: x.dataset.awadd, e: []}); toast(`${awChar(x.dataset.awadd).n} added`); awTouch(l); } return; }
+  if ((x = hit("data-awdup"))) { e.preventDefault(); dupNo(x.dataset.awdup, AW_ONE); return; }
   if ((x = hit("data-awrm"))) { e.preventDefault(); l.units = l.units.filter(m => m.id !== x.dataset.awrm); awTouch(l); return; }
   if ((x = hit("data-awlead"))) { l.lead = x.dataset.awlead; awTouch(l); return; }
   if (hit("data-awgoadd")) { tab = "add"; renderAW(); window.scrollTo(0, 0); return; }
@@ -6571,12 +6660,15 @@ function arIssues(l) {
   l.units.forEach(u => { const b = arBase(u); if (b && arUpCount(u) > arUpLimit(u)) out.push(`${u.cn || b.name} has too many upgrades`); });
   return out;
 }
-function arAddBlock(l, b) {
+function arAddBlock(l, b, cost) {
   if (!l || !b) return "";
-  if (arPts(l) + b.pts > arLimitOf(l)) return `Over the ${arLimitOf(l)} point limit`;
+  if (arPts(l) + (cost === undefined ? b.pts : cost) > arLimitOf(l)) return `Over the ${arLimitOf(l)} point limit`;
   if (b.max && arCountOf(l, b.id) >= b.max) return `Limited to ${b.max} per fleet`;
   return "";
 }
+const AR_ONCE = ["cap", "mag", "wiz"];
+const arDup = u => Object.assign(JSON.parse(JSON.stringify(u)), {cap: 0, mag: 0, wiz: 0, cn: ""});
+const arDupWhy = (l, u) => l && u ? arAddBlock(l, arBase(u), arUnitCost(arDup(u))) : "";
 const arFindList = id => arLists.find(l => l.id === id) || null;
 const arListsOf = fid => arLists.filter(l => fid === null || (l.faction || null) === fid);
 let arNav = {screen: "home", fac: null, list: null};
@@ -6679,10 +6771,10 @@ function arShowCard(b, u, fid, idx) {
   modal("Ship card", arCardHtml(b, o));
 }
 function arUnitHtml(b, u, idx) {
-  const rm = `<button class="dz-btn small" data-arcard="${idx === undefined ? "b" + b.id : idx}">Card</button>` + (idx === undefined ? "" : `<button class="dz-btn small" data-arrm="${idx}">Remove</button>`);
+  const rm = `<button class="dz-btn small" data-arcard="${idx === undefined ? "b" + b.id : idx}">Card</button>` + (idx === undefined ? "" : `${dupBtnT("ardup", idx, arDupWhy(arCurList(), u))}<button class="dz-btn small" data-arrm="${idx}">Remove</button>`);
   const cost = u ? arUnitCost(u) : b.pts;
   const stats = Object.entries(b.stats);
-  return `<article class="dz-unit">${b.img ? `<div class="uimg"><img src="${esc(b.img)}" alt="${esc(b.name)} model" loading="lazy" onerror="this.parentNode.remove()"></div>` : ""}<header><h4>${u && u.cn ? `${esc(u.cn)} <small class="ff-x">(${esc(b.name)})</small>` : esc(b.name)}</h4><span class="dz-pts">${esc(b.type)}${b.sq ? " squadron" : ""} · ${esc(AR_SIZE[b.size] || b.size)}</span><span class="dz-pts">[${cost}${u ? "" : "+"}]</span>${rm}</header>
+  return `<article class="dz-unit">${b.img ? `<div class="uimg"><img src="${esc(b.img)}" alt="${esc(b.name)} model" loading="lazy" onerror="this.parentNode.remove()"></div>` : ""}<header><h4>${u && u.cn ? `${esc(u.cn)} <small class="ff-x">(${esc(b.name)})</small>` : esc(b.name)}</h4><span class="dz-pts">${esc(b.type)}${b.sq ? " squadron" : ""} · ${esc(AR_SIZE[b.size] || b.size)}</span><span class="dz-pts">[${cost}${u ? "" : "+"}]</span>${idx === undefined ? rm : `<span class="ff-btns">${rm}</span>`}</header>
     <div class="dz-stats ar-stats" style="grid-template-columns:repeat(${stats.length},minmax(0,1fr))">${stats.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>
     ${b.special.length ? `<p><b>Special:</b> ${b.special.map(arInfo).join(", ")}</p>` : ""}
     ${b.turn ? `<p class="dz-note">Turn template: ${b.turn === "yellow" ? "yellow" : "red"}</p>` : ""}
@@ -6903,6 +6995,15 @@ function arClick(e) {
     if (!l) return;
     if (v[0] === "b") { const b = arCat(l.faction).find(c => c.id === +v.slice(1)); if (b) arDescListModal(k, b, null); }
     else { const u = l.units[+v], b = u && arBase(u); if (b) arDescListModal(k, b, u); }
+    return;
+  }
+  if ((x = hit("data-ardup"))) {
+    const l = arCurList(), i = +x.dataset.ardup, u = l && l.units[i], b = u && arBase(u);
+    if (!b) return;
+    const why = arDupWhy(l, u), was = arIssues(l);
+    if (why) { dupNo(b.name, why); return; }
+    l.units.splice(i + 1, 0, arDup(u)); l.updated = Date.now(); arSaveLists(); renderAR();
+    dupOk(b.name, AR_ONCE.map(k => (arOpt(b[k], u[k]) || {}).n).filter(Boolean), dupNew(was, arIssues(l)));
     return;
   }
   if ((x = hit("data-arrm"))) { const l = arCurList(); if (l) { l.units.splice(+x.dataset.arrm, 1); l.updated = Date.now(); arSaveLists(); renderAR(); } return; }
@@ -7312,7 +7413,7 @@ function renderList() {
           ${u.ct ? `<label class="ct" onclick="event.stopPropagation()"><input type="checkbox" data-act="ct" data-ci="${ci}" data-i="${i}" ${e.ct ? "checked" : ""}> Command Transport: ${esc(u.ct.name)} (+${u.ct.p})</label>` : ""}
         </div>
         <span class="p">${unitPts(e)}</span>
-        <button class="ibtn" data-act="dup" data-ci="${ci}" data-i="${i}" title="Add another">⧉</button>
+        ${(why => `<button class="ibtn dup${why ? " off" : ""}" data-act="dup" data-ci="${ci}" data-i="${i}" title="${why ? esc(why) : "Duplicate"}" aria-label="Duplicate ${esc(u.n)}">⧉</button>`)(whyNot(u, co))}
         ${cur.companies.length > 1 ? `<select class="ibtn" data-act="move" data-ci="${ci}" data-i="${i}" title="Move to company" style="width:auto">${cur.companies.map((_, k) => `<option value="${k}" ${k === ci ? "selected" : ""}>C${k + 1}</option>`).join("")}</select>` : ""}
         <button class="ibtn danger" data-act="del" data-ci="${ci}" data-i="${i}" title="Remove">✕</button>
       </div>`;
@@ -7490,8 +7591,8 @@ document.addEventListener("click", e => {
     const e2 = cur.companies[ci].units[i];
     const u = unitOf(e2);
     const why = whyNot(u, cur.companies[ci]);
-    if (why) { toast("Can't add another: " + why); return; }
-    cur.companies[ci].units.push({id: uidGen(), key: e2.key, ct: e2.ct}); save(); render();
+    if (why) { dupNo(u.n, why); return; }
+    cur.companies[ci].units.splice(i + 1, 0, {id: uidGen(), key: e2.key, ct: e2.ct}); save(); render(); dupOk(u.n);
   }
   else if (a === "goadd") { tab = "add"; render(); window.scrollTo(0, 0); }
   else if (a === "recon") { const c = t.dataset.c; cur.strat.recon[c] = Math.max(0, (cur.strat.recon[c] || 0) + +t.dataset.d); save(); render(); }
@@ -7533,13 +7634,18 @@ function showPop(el) {
 function hidePop() { if (popEl) { popEl.remove(); popEl = null; } }
 window.addEventListener("scroll", hidePop, {passive: true});
 
+const dupBtn = (at, v, name, why) => `<button class="ibtn dup${why ? " off" : ""}" data-${at}="${esc(v)}" title="${why ? esc(why) : "Duplicate"}" aria-label="Duplicate ${esc(name)}">⧉</button>`;
+const dupBtnT = (at, v, why) => `<button class="dz-btn small dup${why ? " off" : ""}" data-${at}="${esc(v)}"${why ? ` title="${esc(why)}"` : ""}>Duplicate</button>`;
+const dupNo = (name, why) => toast(`Can't duplicate ${name}. ${why}`);
+const dupNew = (was, now) => { const k = x => x.replace(/\d+/g, "#"), w = was.map(k); return now.find(x => !w.includes(k(x))) || ""; };
+const dupOk = (name, lost, iss) => toast(`${name} duplicated${lost && lost.length ? ` without ${lost.join(", ")} (only once per list)` : ""}${iss ? `. ${iss}` : ""}`);
 function toast(msg) {
   document.querySelectorAll(".toast").forEach(x => x.remove());
   const t = document.createElement("div");
   t.className = "toast";
   t.textContent = msg;
   document.body.appendChild(t);
-  setTimeout(() => t.remove(), 1800);
+  setTimeout(() => t.remove(), Math.max(1800, String(msg).length * 55));
 }
 
 function modal(title, body, after) {
@@ -45192,7 +45298,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.228", shown = false, last = 0;
+  var cur = "1.229", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();

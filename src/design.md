@@ -1796,3 +1796,14 @@ The Kings of War, Armada and Epic Warpath engines have no generator and roll rea
 Not tested: real phones, Safari, Firefox, the camera with a real lens, two different networks.
 
 Libraries: qrcode-generator 2.0.4 (Kazuhiko Arase, MIT) and jsQR 1.4.0 (Cosmo Wolfe, Apache 2.0), licences in `src/vendor/`.
+
+## Duplicate on every list unit (v1.229)
+
+Ian, 1 Jan 2027: any unit in a list can be duplicated, in every builder. A new builder must have it too.
+
+- Shared in `src/app.html` next to `toast`: `dupBtn` (⧉ icon for row lists), `dupBtnT` (text button for card lists: Deadzone, Firefight, Halo, Armada), `dupNo` (refusal), `dupOk(name, lost, issue)` (success), `dupNew(was, now)` (first new list problem). A `why` text dims the button (`.dup.off`). It stays tappable, so a phone user can read the reason.
+- The copy keeps size, options and upgrades, and goes right after the original. It follows the same limits as the + button of its game. Where + only warns (Kings of War [U], [R] and [0], army structure), the copy is made and the toast gives the new problem. Where + refuses (points, per-list maximums), the copy is refused.
+- Guess: things allowed once per list are left off the copy instead of blocking it, and the toast names them. Kings of War: artefact, Arcane Library spells, [U] upgrades and formations (`one` or `form` options), the General mark. Historical: Veteran Ability. Armada: captain, magical upgrade, spellcaster. Custom names (Armada `cn`, Firefight `nm`) are dropped too.
+- Always refused, with a reason: Champions units, Dungeon Saga Heroes and Bosses, All Out War Survivors, Star Saga mercenaries, and Vanguard named characters, Halo Legends, DreadBall MVPs and Captains. Dungeon Saga Minions have a + counter instead.
+- Epic Warpath already had ⧉. A unit loaded in a transport is its own unit, so it is not copied with the transport.
+- Saved lists keep their format, so Play reads copies like any other unit.

@@ -77,6 +77,7 @@ function kcHome() {
     <h3 class="dz-h3">Companies</h3>
     <div class="dz-grid">${KC_ALL.filter(kcReady).concat(KC_ALL.filter(c => !kcReady(c))).map(kcTile).join("")}</div>`;
 }
+const KC_ONE = "Each unit is in a Company once";
 function kcRow(cid, u, attr, open, right) {
   return `<details class="dz-addunit" ${attr}="${esc(u.id)}"${open ? " open" : ""}><summary class="prow">${kcThumb(u)}<div class="nm"><b>${esc(u.name)}</b><span class="sub">${esc([u.type].concat(kcRanged(u), u.rules).join(" · "))}</span></div>${right}</summary><div class="dz-addbody">${kcUnitHtml(cid, u)}</div></details>`;
 }
@@ -94,7 +95,7 @@ function kcListPage(l) {
   const us = kcUnits(l), c = kcCo(l.company), st = kcStatus(l);
   const groups = kcTypes(us).map(([t, v]) => {
     const g = us.filter(u => u.type === t);
-    return g.length ? kcSwatch(t, v) + g.map(u => kcRow(c.id, u, "data-kcunit", kcOpenUnits.has(u.id), `<button class="ibtn danger" data-kcrm="${esc(u.id)}" title="Remove" aria-label="Remove ${esc(u.name)}">✕</button>`)).join("") : "";
+    return g.length ? kcSwatch(t, v) + g.map(u => kcRow(c.id, u, "data-kcunit", kcOpenUnits.has(u.id), `${dupBtn("kcdup", u.name, u.name, KC_ONE)}<button class="ibtn danger" data-kcrm="${esc(u.id)}" title="Remove" aria-label="Remove ${esc(u.name)}">✕</button>`)).join("") : "";
   }).join("");
   const empty = window.innerWidth <= 900 ? `No units yet.<br><br><button class="tbtn primary" data-kcgoadd>Add units</button>` : "No units yet. Pick units from the Add Units list on the right.";
   return `<div class="panel"><div class="ph"><h2>Units</h2><span class="cpts">${us.length} / ${c.units.length} units</span></div><div class="dz-body">
@@ -203,6 +204,7 @@ function kcClick(e) {
     l.units.push(u.id); kcTouch(l); toast(`${u.name} added`);
     return;
   }
+  if ((x = hit("data-kcdup"))) { e.preventDefault(); dupNo(x.dataset.kcdup, KC_ONE); return; }
   if ((x = hit("data-kcrm"))) { e.preventDefault(); if (l) { l.units = l.units.filter(q => q !== x.dataset.kcrm); kcTouch(l); } return; }
   if (hit("data-kcgoadd")) { tab = "add"; renderKC(); window.scrollTo(0, 0); return; }
   if ((x = hit("data-kcdel"))) {

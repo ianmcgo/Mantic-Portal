@@ -112,13 +112,16 @@ function ssListPage(l) {
   const iss = ssIssues(l), crew = l.faction === "crew", empty = window.innerWidth <= 900 ? `No models yet.<br><br><button class="tbtn primary" data-ssgoadd>Add models</button>` : "No models yet. Pick them from the Add Units list on the right.";
   return `<div class="panel"><div class="ph"><h2>${crew ? "Crew" : "Force"}</h2><span class="cpts">${l.units.length} models · ${ssPts(l)} ${ssWord(l)}</span></div><div class="dz-body">
     ${iss.map(t => `<p class="dz-note dz-over">${esc(t)}.</p>`).join("")}
-    ${l.units.length ? ssGroups(l.units, m => ssRow(SS_BY[m.u], "data-ssunit", m.id, ssOpenUnits.has(m.id), `<button class="ibtn danger" data-ssrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(SS_BY[m.u].n)}">✕</button>`, m)) + `<p class="hint dz-pickhint">Tap a model for its picture, stats and rules${crew ? ", and to buy equipment and skills" : ""}.</p>` : `<p class="dz-note">${empty}</p>`}
+    ${l.units.length ? ssGroups(l.units, m => ssRow(SS_BY[m.u], "data-ssunit", m.id, ssOpenUnits.has(m.id), `${dupBtn("ssdup", m.id, SS_BY[m.u].n, ssWhy(l, SS_BY[m.u]))}<button class="ibtn danger" data-ssrm="${esc(m.id)}" title="Remove" aria-label="Remove ${esc(SS_BY[m.u].n)}">✕</button>`, m)) + `<p class="hint dz-pickhint">Tap a model for its picture, stats and rules${crew ? ", and to buy equipment and skills" : ""}.</p>` : `<p class="dz-note">${empty}</p>`}
     <div class="dz-actions"><button class="dz-btn danger" data-ssdel="${esc(l.id)}">Delete ${crew ? "crew" : "force"}</button></div></div></div>`;
 }
+function ssWhy(l, u) {
+  const left = ssLimitOf(l) - ssPts(l), n = l.units.filter(m => m.u === u.id).length;
+  return l.faction === "crew" ? n ? "Already in the crew" : u.c > left ? `Only ${Math.max(0, left)} credits left` : "" : n >= (u.num || 1) ? "The box has no more" : "";
+}
 function ssAddHtml(l) {
-  const crew = l.faction === "crew", left = ssLimitOf(l) - ssPts(l);
   return ssGroups(ssUnitsOf(l.faction).filter(u => u.t !== "deploy"), u => {
-    const n = l.units.filter(m => m.u === u.id).length, why = crew ? n ? "Already in the crew" : u.c > left ? `Only ${Math.max(0, left)} credits left` : "" : n >= (u.num || 1) ? "The box has no more" : "";
+    const why = ssWhy(l, u);
     return ssRow(u, "data-ssbase", u.id, ssOpenAdd.has(u.id), `<button class="add" data-ssadd="${esc(u.id)}"${why ? ` disabled title="${esc(why)}"` : ` title="Add"`} aria-label="Add ${esc(u.n)}">+</button>`);
   });
 }
@@ -208,6 +211,15 @@ function ssClick(e) {
     if (!l || x.disabled) return;
     const u = SS_BY[x.dataset.ssadd];
     l.units.push(u.t === "merc" ? {id: uidGen(), u: u.id, g: [], k: []} : {id: uidGen(), u: u.id}); ssTouch(l); toast(`${u.n} added`);
+    return;
+  }
+  if ((x = hit("data-ssdup"))) {
+    e.preventDefault();
+    const i = l ? l.units.findIndex(m => m.id === x.dataset.ssdup) : -1, m = l && l.units[i];
+    if (!m) return;
+    const n = SS_BY[m.u].n, why = ssWhy(l, SS_BY[m.u]), was = ssIssues(l);
+    if (why) { dupNo(n, why); return; }
+    l.units.splice(i + 1, 0, Object.assign(JSON.parse(JSON.stringify(m)), {id: uidGen()})); ssTouch(l); dupOk(n, [], dupNew(was, ssIssues(l)));
     return;
   }
   if ((x = hit("data-ssrm"))) { e.preventDefault(); if (l) { l.units = l.units.filter(m => m.id !== x.dataset.ssrm); ssTouch(l); } return; }
