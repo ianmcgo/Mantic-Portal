@@ -1497,6 +1497,11 @@
    "images/pannithor/idol-of-shobik.webp",
    "Idol of Shobik",
    "Mantic Games website (manticgames.com), picture KoW-EoD-Idol-of-Shobik-right-isolated-painted_WEB-1024x1024.webp"
+  ],
+  [
+   "images/kow4/empire-of-dust-idol-of-shobik.webp",
+   "Idol of Shobik",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "hemicyons": [
@@ -3869,6 +3874,11 @@
    "images/pannithor/kb-dust-battle.webp",
    "Ahmunite dead at war under a dark sky",
    "Kings of War: The World of Pannithor (Mantic Games), p. 224"
+  ],
+  [
+   "images/kow4/empire-of-dust-cursed-high-priest.webp",
+   "Cursed High Priest",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "royal-guard": [
@@ -3876,6 +3886,21 @@
    "images/pannithor/kb-ahmunite-guard.webp",
    "An armoured warrior of the Ahmunites",
    "Kings of War: The World of Pannithor (Mantic Games), p. 217"
+  ],
+  [
+   "images/kow4/empire-of-dust-revenants.webp",
+   "Revenants",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-revenant-cavalry.webp",
+   "Revenant Cavalry",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-revenant-chariots.webp",
+   "Revenant Chariots",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "pharaoh": [
@@ -3883,6 +3908,16 @@
    "images/pannithor/kb-pharaoh-skull.webp",
    "Sketch of a crowned Ahmunite skull",
    "Kings of War: The World of Pannithor (Mantic Games), p. 218"
+  ],
+  [
+   "images/kow4/empire-of-dust-ahmunite-pharaoh.webp",
+   "Ahmunite Pharaoh",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-ahmunite-pharaoh-on-chariot.webp",
+   "A Revenant Chariot, standing in for the Pharaoh's",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "curse-of-ahmun": [
@@ -3904,6 +3939,21 @@
    "images/pannithor/kb-dust-models.webp",
    "Empire of Dust miniatures in ranks",
    "Kings of War: The World of Pannithor (Mantic Games), p. 220"
+  ],
+  [
+   "images/kow4/empire-of-dust-skeleton-archers.webp",
+   "Skeleton Archers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-skeleton-warriors.webp",
+   "Skeleton Warriors",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-skeleton-archer-cavalry.webp",
+   "Skeleton Archer Cavalry",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "nehkesharr": [
@@ -3923,6 +3973,16 @@
    "images/vanguard/dust-enslaved-guardian.webp",
    "Enslaved Guardian, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-enslaved-guardian-archers.webp",
+   "Enslaved Guardian Archers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-enslaved-guardians.webp",
+   "Enslaved Guardians",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "incantation-of-cleansing": [
@@ -5174,6 +5234,11 @@
    "images/vanguard/dust-mummy.webp",
    "Mummy, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-mummies.webp",
+   "Mummies",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "orc-godspeakers": [
@@ -6129,6 +6194,135 @@
   [
    "images/kow4/elves-dragon-breath.webp",
    "The dragon of a Dragon Kindred Lord, standing in for the war engine",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "sandborne-wyrmriders": [
+  [
+   "images/kow4/empire-of-dust-sandbourne-wyrmrider-king.webp",
+   "A Sandborne Wyrmrider, standing in for the King",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-sandbourne-wyrm-riders.webp",
+   "Sandbourne Wyrm Riders",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "undead-wyrms-and-worms": [
+  [
+   "images/kow4/empire-of-dust-revenant-king-on-undead-winged-great-wyrm.webp",
+   "Revenant King on Undead Great Wyrm, without the wings",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-revenant-king-on-undead-great-wyrm.webp",
+   "Revenant King on Undead Great Wyrm",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-undead-wyrm.webp",
+   "The Bone Dragon of Kings of War: Armada, standing in for an Undead Wyrm",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "apaphys-champion-of-death": [
+  [
+   "images/kow4/empire-of-dust-apaphys-champion-of-death.webp",
+   "Vampire Lord on Undead Dragon, standing in for Apaphys",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ahmunite-champions-and-standard-bearers": [
+  [
+   "images/kow4/empire-of-dust-army-standard-bearer.webp",
+   "Ahmunite Army Standard Bearer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-revenant-champion.webp",
+   "Revenant Champion",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ahmunite-princes": [
+  [
+   "images/kow4/empire-of-dust-ahmunite-prince.webp",
+   "The Ahmunite Pharaoh, standing in for a Prince",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-ahmunite-prince-on-chariot.webp",
+   "A Revenant Chariot, standing in for the Prince's",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "naphet-et-ahem": [
+  [
+   "images/kow4/empire-of-dust-naphet-et-ahem.webp",
+   "Naphet-et-Ahem",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-eternal-sentinels.webp",
+   "Eternal Sentinels",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-piercing-winds.webp",
+   "Piercing Winds",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-the-thundering-storm.webp",
+   "The Thundering Storm",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "scavengers-and-swarms": [
+  [
+   "images/kow4/empire-of-dust-desert-swarm.webp",
+   "Desert Swarm",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/empire-of-dust-scavengers.webp",
+   "Scavengers, from Kings of War: Armada",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "giant-scarab": [
+  [
+   "images/kow4/empire-of-dust-giant-scarab.webp",
+   "Giant Scarab",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "monolith-standing-stone": [
+  [
+   "images/kow4/empire-of-dust-monolith.webp",
+   "Monolith",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "bone-giant": [
+  [
+   "images/kow4/empire-of-dust-bone-giant.webp",
+   "The Idol of Shobik with its skull head, standing in for a Bone Giant",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "balefire-catapult": [
+  [
+   "images/kow4/empire-of-dust-balefire-catapult.webp",
+   "Balefire Catapult",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "soul-snare": [
+  [
+   "images/kow4/empire-of-dust-soul-snare.webp",
+   "The Well of Souls, the model sold for the Soul Snare",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ]

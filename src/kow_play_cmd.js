@@ -6,6 +6,7 @@ const k4pCmdTn = (c, o) => Math.max(2, o.tn - (k4pOwn(c).some(r => r.n === "Comm
 const k4pCmdOdds = (c, o) => 1 - Math.pow((k4pCmdTn(c, o) - 1) / 6, k4pCmdN(c));
 const k4pShooty = u => kpIn(u) && !u.wav && u.ord !== "dbl" && u.ord !== "ch" && !k4pBusy(u);
 const k4pGunSh = u => u.guns.some(q => q.R.some(r => r.n === "Shattering")) || k4pOwn(u).some(r => r.n === "Shattering");
+const k4pSurgeGain = u => k4pFoes(u).some(f => k4pInArc(u, [f.x, f.y]) && Math.abs(kpLocal(u, [f.x, f.y])[0]) < (u.w + f.w) / 2 - 0.5 && kpDist(u, f) > 1.5 && kpDist(u, f) <= 7) ? 1 : 0;
 const K4P_CMD = {
   tenacity: {on: u => k4pSetSt(u, "ten", 1, 0), ai: u => u.ord && k4pBusy(u) ? 2 + u.pts * 0.01 : 0},
   retreat: {ok: u => !u.ord && !k4pBusy(u) && u.sp, on: u => k4pSetSt(u, "retr", 1, 0), ai: () => 0},
@@ -22,6 +23,7 @@ const K4P_CMD = {
   ancients: {ok: u => u.ord !== "ch" && k4pLinks(u).length > 1 && !k4pHas(u, "Retaliate!"), on: u => { k4pSetSt(u, "anc", 1, 0); u.ret = true; }, ai: u => u.ord && k4pLinks(u).length > 1 ? 6 : 0},
   sprint: {ok: u => !u.ord && !k4pBusy(u) && u.sp, on: u => k4pSetSt(u, "spr", 1, 0), ai: u => u.ord || k4pBusy(u) || u.wav || k4pRole(u) !== "foot" || k4pFoes(u).some(v => kpDist(u, v) <= k4pChR(u).max + 1) ? 0 : 1.5},
   stubborn: {on: u => { k4pSetSt(u, "stub", 1, 1); u.stub = P4.g.tc; }, ai: u => u.ord && (k4pBusy(u) || k4pFoes(u).some(v => kpDist(u, v) <= 14)) ? 2 + 8 * u.dmg / k4pNeB(u) : 0},
+  casket: {ok: u => u.R.includes("Shambling") && u.sp && u.ord !== "with" && !k4pBusy(u), on: u => k4pSetSt(u, "cask", 1, 0), ai: u => u.ord && !k4pBusy(u) && k4pPals(u).some(c => c.mag.some((m, i) => m.n === "Surge" && k4pSpellAt(c, i, u))) ? 7 * k4pSurgeGain(u) : 0},
   triang: {ok: u => k4pShooty(u) && u.guns.length, on: u => k4pSetSt(u, "tri", 1, 0), ai: u => u.ord && k4pShots(u).length && k4pPals(u).some(v => k4pShooty(v) && v.guns.length && k4pShots(v).length) ? 4 : 0}
 };
 function k4pCmdFor(c, o) {

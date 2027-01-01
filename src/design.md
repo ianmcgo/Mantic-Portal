@@ -1214,6 +1214,18 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Stand-in pictures (also named under the picture): Archwraith and Nimue (Sylvan Kin art), Hunters of the Wild (Alynna Rootcaller art), Critters (owl from Dungeon Adventures), Dragon Breath (the Dragon Kindred Lord's dragon). Forest Warden and Sea Guard use background book art. Mantic's own Critters picture is on vault.manticgames.com and art of Nimue is on the Fandom wiki; both hosts are blocked from the build machine.
 - Checked: 60 simulated games against the four armies, every Elf unit used.
 
+### Empire of Dust (v1.229)
+- Source: Ian's saved Companion page (.mht), saved with an empty list, so the parsed `orders` is []. New key: an order in the extra file with its own `tn` is added when the page has none of that name.
+- Command Orders in the app: Casket of the Damned (4+, 6 more Surge dice on the unit) is from a fan article (mandollies.com, February 2026) and a battle report thread on kowforum.com. Tenacity! is named in that thread, its 3+ is a guess from the Abyssal Dwarf and Dwarf lists. Sandstorm is left out because the thread says it has changed. The army note tells the player to check them.
+- Commandments (Monolith) is from Mantic's Fracture preview. In Play it sets `cmd`, so the Monolith gives orders with 2 dice and can never receive one.
+- No text found, in `missing`: Conduit of Authority, Crashing Path, Deadly Reach, From the Sands!, Redeploy, Unholy Power. Play lists them as not used.
+- The page lists "Wither and Perish" for Apaphys as a rule and as a spell (4). Only the spell is kept (guess: same thing). The Wyrm Riders' Sp 9 and Fly option is for the General's army only, `ex` with Desert Outriders. Club and Cleaver of the Bone Giant are `ex`, and neither is forced.
+- Guess: Height 3 for heroes on an undead horse.
+- Pictures: `cd src && python3 k4_img_empire_of_dust.py <folder of store pictures> [unit ids]`. The folder also needs two pictures taken out of the .mht (skeleton archer cavalry, giant scarab, both tiny) and the Well of Souls picture as well.png.
+- Stand-in pictures are named under each picture (`stand`): Wyrmrider King, both chariot heroes, Prince, winged Great Wyrm, Apaphys, Scavengers, Undead Wyrm, Bone Giant, Soul Snare. Skeleton Warriors, Archers, cavalry, Wyrm Riders and chariots stay group photos, no single model photo was found.
+- Play: order `casket` in kow_play_cmd.js, state `cask`, read in k4pSpellAt.
+- Checked: 412 simulated games against all five armies, every unit used.
+
 ### Siege (Beta) and dice roller (v1.166)
 - src/kow_siege.py: the Siege (Beta) chapter from Mantic's Siege Rules (Beta) PDF, plus FORTS (name, Ht, De, Ne, note), which build.py also puts in K4.forts for the dice roller. src/kow_siege_img.py <pdf> takes the 4 paintings out of the PDF without the watermark.
 - The Beta contradicts itself on Siege Artillery (75 or 80 points) and gives no points for Wall Trap; the chapter says so. Siege units are not in the army builder.
