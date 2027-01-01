@@ -1638,6 +1638,17 @@ Older engines draw from state and have no single `ask` object. They use `pcAuto(
 - Set `X.busy = true` while dice or a delayed step run and clear it in the callback, on a new game, at the end and on resume. Otherwise the pass screen flashes up for the wrong player.
 - Replace a fixed side 0 with `xxMe()` only in drawing and click code. Engine loops use `xxAI(side)` and the unit's own side.
 
+### Epic Warpath (v1.211)
+
+- `skAI(side)` says whether the computer plays a side, `skMe()` is the player holding the device, `skHum(side)` is side 0 or either side in pass and play (used where the simulator must keep its old path), `skNow()` names who must act. `SK.busy` covers dice, the short delay before a skipped unit, and the AI's delay (`skWait`, `skKick`).
+- Questions in the middle of an action (Fight On!, Energise, Vibroshield) replay the action from a snapshot. `skSnap` puts the live `g.pnp` back on the restored game, so a question never gives time back. In pass and play the question is asked after the dice close, not inside the dice window, because the other player may have to answer.
+- Hidden orders: `g.tkS` is the player choosing. Blue then red, each behind a pass screen that always stops, both stored in `g.ptok`. `g.qt0` and `g.qt1` hold the Quick Thinking stratagem.
+- Deployment: `g.depS` is the player to place. Keeping a unit in Reserve or aboard does not use up the turn. "Place the rest for me" places only that player's units.
+- Order of choices when both have some: pile-in goes to the player with the Initiative first, Courage! goes blue then red (`skCourNext`), Take and Hold is asked one player at a time (`g.tahQ`).
+- Time up: the unit in hand, or the first ready one, stays where it is or holds fire. In the Close Combat Phase it fights, since a fight cannot be passed. A question is answered No.
+- Fixed in the same update, also against the AI: the Take and Hold button at the end of a round did nothing, and after "Pass with all" later phases stopped skipping units without a target.
+- Tests: `src/pnp_test_ew.js` plays whole games through the buttons (`CX="$(python3 src/pnp_test_ew_lists.py null 6)" node src/pnp_test_ew.js 42 1400 900 '{"dz":1}' pnp`, or `ai` as the last word).
+
 ### Armada (v1.210)
 
 - `apAI(side)` says whether the computer plays a side, `apMe()` is the player holding the device, `apNow()` names who must act. `AP.busy` covers dice and the short delays of `apTm`.
