@@ -45,9 +45,10 @@ async function link(A,B){
    await sl(0);
   }
  },{c}).catch(e=>errs[0].push('BOT '+String(e).slice(0,300)));
- const info=p=>p.evaluate(c=>{const G=eval(c.G),g=G.g;return g?{n:NET.n,h:netHash(g),ph:g.phase,r:g.round||g.turn||g.rush,over:g.over,fix:NET.fixes,ask:!!G.ask,wait:!!G.wait,up:NET.up,clk:g.pnp&&g.pnp.tl,len:JSON.stringify(g).length,log:g.log.length,net:!!(g.pnp&&g.pnp.net)}:{none:1,up:NET.up}},c);
+ const info=p=>p.evaluate(c=>{const G=eval(c.G),g=G.g;return g?{n:NET.n,h:netHash(g),ph:g.phase,r:g.round||g.turn||g.rush,over:g.over,fix:NET.fixes,ask:!!G.ask,wait:!!G.wait,up:NET.up,clk:g.pnp&&g.pnp.tl,len:JSON.stringify(g).length,log:g.log.length,net:!!(g.pnp&&g.pnp.net),nm:g.names}:{none:1,up:NET.up}},c);
  await Promise.all(P.map(p=>open(p)));
  if(process.env.SHOT){for(const i of[0,1])await P[i].screenshot({path:`/tmp/net-setup${i}-${vw}.png`,fullPage:true})}
+ if(process.env.PRE)await P[1].evaluate(process.env.PRE);
  for(const p of P)await p.evaluate(k=>{NET.k=k},k);
  for(const p of P)await dbg(p);console.log('code length',await link(P[0],P[1]));await sl(600);
  if(process.env.SHOT){for(const i of[0,1])await P[i].screenshot({path:`/tmp/net-lobby${i}-${vw}.png`})}

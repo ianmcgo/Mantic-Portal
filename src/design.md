@@ -1708,6 +1708,7 @@ Ian, 1 Jan 2027: one player hosts from their device, the other joins, with no se
 ### Per game notes
 - Vanguard (v1.212): `g.tk` is a cache, so it is in `skip`.
 - Firefight (v1.213): ready-made lists depend on the game size. The host picks the size, so `fqGet("net-foe")` builds a ready-made list again from its id and only uses the sent copy for the player's own lists.
+- All Out War (v1.214): Event cards are `local` questions, so each device closes its own and nothing is sent. A group is sent with the player's own characters (`oc`), which are also kept in `g.oc` so `awChar` finds them on both devices. The solo scenario cannot be picked while linked.
 
 Not tested: real phones, Safari, Firefox, the camera with a real lens, two different networks.
 

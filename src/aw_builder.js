@@ -16,7 +16,7 @@ const awOpenA = new Set();
 const awSaveLists = () => store(false, AW_LS, JSON.stringify(awLists));
 const awSaveOwn = () => store(false, AW_OWN, JSON.stringify(awOwn));
 const awChars = () => AW.chars.concat(awOwn);
-const awChar = id => AW.chars.find(c => c.id === id) || awOwn.find(c => c.id === id) || null;
+const awChar = id => AW.chars.find(c => c.id === id) || awOwn.find(c => c.id === id) || (AWP.g && AWP.g.oc || []).concat(NET.foe && NET.foe.oc || []).find(c => c.id === id) || null;
 const awFind = id => awLists.find(l => l.id === id) || null;
 const awListNav = l => ({screen: "list", list: l.id});
 const awResumeNav = () => { const l = awFind(store(true, AW_CUR)); return l ? awListNav(l) : {screen: "home"}; };

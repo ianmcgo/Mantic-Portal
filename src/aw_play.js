@@ -41,13 +41,14 @@ function awpBlack() { return awShield(awpDice("K")[0]); }
 function awpQ(lab, L, who, pr, res) { if (!AWP.fast && L.length) AWP.rq.push({lab, L: L.slice(), who, pr, res: res == null ? awTot(L) : res}); }
 function* awpShow(title, sub) { yield {k: "dice", title, sub}; }
 const awpPace = ms => ({k: "wait", ms});
-function awpLog(t, s) { const g = AWP.g; if (AWP.fast) return; g.log.push({r: g.round, s: s == null ? -1 : s, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
+function awpLog(t, s) { const g = AWP.g; if (AWP.fast && !PNP.rep) return; g.log.push({r: g.round, s: s == null ? -1 : s, t: pcNar(g, t)}); if (g.log.length > 400) g.log.splice(0, g.log.length - 400); }
 function awpNote(t, s, i) { if (!AWP.fast) AWP.notes.push({t: pcNar(AWP.g, t), s: s == null ? 2 : s, i: i || "", at: Date.now()}); }
 function awpSave() { if (AWP.nosave || !AWP.g) return; try { localStorage.setItem(AWP_LS, JSON.stringify(AWP.g)); } catch (e) {} }
 function awpLoadSaved() { try { const g = JSON.parse(localStorage.getItem(AWP_LS) || "null"); return g && g.v === 1 && g.units ? g : null; } catch (e) { return null; } }
 
 function awpShuffle(L) { for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(awpRnd() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; }
 const AWP_DECK = {stick: 3, pads: 3, ammo: 4, lurker: 3, trap: 3};
+const awOwnOf = l => l.units.map(m => awChar(m.u)).filter((c, i, L) => c && c.own && L.indexOf(c) === i);
 function awpNewEv() { const g = AWP.g; return awpShuffle(AW.ev.filter(e => g.scn === 2 || e.tut).flatMap(e => [e.id, e.id, e.id])); }
 function awpNewSup() { const g = AWP.g; return awpShuffle(AW.sup.filter(s => AWP_DECK[s.id] && (g.scn === 2 || s.tut)).flatMap(s => Array(g.scn === 2 ? AWP_DECK[s.id] : 3).fill(s.id))); }
 
@@ -69,6 +70,7 @@ function awpNew(pl, ol, o) {
   });
   const T = {};
   g.units.filter(u => u.side < 2).forEach(u => { T[u.lb] = (T[u.lb] || 0) + 1; if (T[u.lb] > 1 && !g.units.some(v => v !== u && v.lb === u.lb && v.side !== u.side)) u.lb += " " + T[u.lb]; });
+  g.oc = awOwnOf(pl).concat(scn === 1 ? [] : awOwnOf(ol));
   g.ev = awpNewEv(); g.sup = awpNewSup();
   Object.assign(AWP, {view: null, az: 0, meas: null, sel: null, to: null, tgt: null, opt: null, rq: [], notes: [], fx: null, ways: [], ask: null, gen: null, bg: null});
   AWP.sm = null; AWP.memo.clear();
@@ -676,7 +678,7 @@ function awpRun(v) {
     const y = r.value;
     if (y.k === "wait" || y.k === "card") {
       if (AWP.fast) continue;
-      if (y.k === "card") { AWP.ask = {...y, k: "ask", card: 1, q: "", opts: [{t: "OK", v: 0, cls: "primary"}]}; const q = AWP.ask; if (pcP(AWP.g)) pcSeat(AWP.g, pcMe(AWP.g), {up: () => { if (AWP.ask === q) awpAnswer(0); }}); awpRender(); return; }
+      if (y.k === "card") { AWP.ask = {...y, k: "ask", card: 1, local: 1, q: "", opts: [{t: "OK", v: 0, cls: "primary"}]}; const q = AWP.ask; if (pcP(AWP.g)) pcSeat(AWP.g, pcMe(AWP.g), {up: () => { if (AWP.ask === q) awpAnswer(0); }}); awpRender(); return; }
       awpRender(); clearTimeout(AWP.timer); AWP.timer = setTimeout(() => awpRun(), y.ms); return;
     }
     if (y.k === "dice") {
@@ -716,6 +718,6 @@ function awpTimeUp(y, n) {
   const u = g.act ? awpU(g.act.id) : awpReady(g.side)[0];
   awpAnswer(!u || (!g.act && g.scn === 1) ? {k: "skip"} : awpCan(u).panic ? {k: "panic", id: u.id} : n > 3 ? awpAIPick() : {k: "end", id: u.id});
 }
-function awpAnswer(v) { if (!AWP.ask) return; Object.assign(AWP, {ask: null, to: null, tgt: null, opt: null, more: 0}); awpRun(v); }
+function awpAnswer(v) { if (!AWP.ask) return; v = pcNetOut(AWP, v); Object.assign(AWP, {ask: null, to: null, tgt: null, opt: null, more: 0}); awpRun(v); }
 function awpPump(ms) { AWP.budget = Date.now() + ms; const p = AWP.pend; AWP.pend = null; awpRun(p ? p.v : undefined); AWP.budget = 0; return !!AWP.gen; }
-function awpGo() { clearTimeout(AWP.timer); AWP.gen = awpMain(); AWP.pend = null; awpRun(); }
+function awpGo() { clearTimeout(AWP.timer); AWP.wkAll = AWP.enAll = 0; AWP.gen = awpMain(); AWP.pend = null; awpRun(); }
