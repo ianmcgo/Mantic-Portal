@@ -205,7 +205,7 @@ It uses no abilities, brings no reinforcements and draws no cards. It only makes
 # The Artificial Nexus
 ## Playing without a Nexus player|4
 !explosives|A device from the rulebook's art
-No starting hand is drawn. The player to the left of the last Mercenary to act draws the cards, moves the models and rolls the dice for the Nexus. This is what the computer does in Play AI.
+No starting hand is drawn. The player to the left of the last Mercenary to act draws the cards, moves the models and rolls the dice for the Nexus. This is what the computer does in Play.
 ## The phase|16
 - **1. Special abilities.** Draw the top card and do what it says, if possible. If it has no target, ignore the text.
 - **2. Activations.** Make the mission's number. The first minion is the one **closest** to the Target Mercenary, the second the one **furthest** away, and so on in turn.

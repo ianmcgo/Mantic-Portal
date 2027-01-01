@@ -149,7 +149,7 @@ Only a model with Shooting Dice. It cannot shoot while it stands in an enemy's f
 ## Range|16
 !r-range|Measuring range
 Measure from any part of the shooter's square to any part of the target's. If the ruler reaches, the target is in range. All bows in The Dwarf King's Quest are Long range.
-> **The rulers' lengths are not printed in the rulebook.** The game's designer gave 4.5 and 8.5 inches for an early version, and the squares are about an inch, so Play AI uses 4.5 squares for Short and 8.5 for Long. This is our best guess.
+> **The rulers' lengths are not printed in the rulebook.** The game's designer gave 4.5 and 8.5 inches for an early version, and the squares are about an inch, so Play uses 4.5 squares for Short and 8.5 for Long. This is our best guess.
 ## Line of sight|16
 !r-sight|A bookcase blocks the shot at the Zombie
 **Errata:** this replaces the printed section.
@@ -269,7 +269,7 @@ The Heroes are tough, but none of them hits like Orlaf. Dwarf Revenants and Armo
 ## Aftermath|Adventure p. 2
 The pillars shine again. Mortibris must already be deep below, but at least his army cannot follow him easily. Davarius has sent a wizard to help those who hunt him, and Venetia takes one last look at the dark doorway before the party goes back up.
 ## Playing it here
-Play AI has this adventure. Several of its cards are not in any file we have, so the game uses stand-ins for them. They are listed in the game under Settings, Rules and stand-ins.
+Play has this adventure. Several of its cards are not in any file we have, so the game uses stand-ins for them. They are listed in the game under Settings, Rules and stand-ins.
 # Expansion Errata and FAQ
 ## Return of Valandor|Expansions FAQ p. 1
 - **Spellbane** is wrongly marked as Paraphernalia. It should have the Shield icon.
