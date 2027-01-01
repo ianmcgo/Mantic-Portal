@@ -67,3 +67,4 @@
 @media (max-width:900px) and (max-height:520px){.pc-net{font-size:12.5px;padding:5px 9px}}
 .pc-nw .pc-mb small{letter-spacing:0;font-family:var(--body);color:#c6d0db}
 .pc-nq p{margin:0}
+.sk.pc-noff .sk-float{display:none}
