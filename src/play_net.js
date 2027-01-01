@@ -46,9 +46,13 @@ function netUnpack(code) {
     C.push(`a=candidate:${j + 1} 1 udp ${(t & 16 ? 1677729535 : 2113937151) - j} ${ip} ${port} typ ${t & 16 ? `srflx raddr ${y === 2 ? "::" : "0.0.0.0"} rport 0` : "host"}`);
   }
   const ans = !!(fl & 1);
-  return {k, ans, far: !!(fl & 2), oid, sdp: ["v=0", `o=- ${1e9 + oid} 2 IN IP4 127.0.0.1`, "s=-", "t=0 0", "a=group:BUNDLE 0", "m=application 9 UDP/DTLS/SCTP webrtc-datachannel", "c=IN IP4 0.0.0.0", ...C, `a=ice-ufrag:${uf}`, `a=ice-pwd:${pw}`, `a=fingerprint:sha-256 ${fp}`, `a=setup:${ans ? "active" : "actpass"}`, "a=mid:0", "a=sctp-port:5000", "a=max-message-size:262144", ""].join("\r\n")};
+  return {k, ans, far: !!(fl & 2), oid, sdp: ["v=0", `o=- ${1e9 + oid} 2 IN IP4 127.0.0.1`, "s=-", "t=0 0", "a=group:BUNDLE 0", "m=application 9 UDP/DTLS/SCTP webrtc-datachannel", "c=IN IP4 0.0.0.0", ...C, `a=ice-ufrag:${uf}`, `a=ice-pwd:${pw}`, `a=fingerprint:sha-256 ${fp}`, `a=setup:${ans ? "passive" : "active"}`, "a=mid:0", "a=sctp-port:5000", "a=max-message-size:262144", ""].join("\r\n")};
 }
-function netFind(t) { const m = String(t || "").replace(/\s+/g, "").match(/(?:#(?:join|reply)=)?([\w-]{80,})$/); return m ? m[1] : null; }
+function netFind(t) {
+  const s = String(t || ""), ok = c => { try { return !!netUnpack(c); } catch (e) { return false; } };
+  const L = [/#(?:join|reply)=([\w-]{80,})/.exec(s), ...s.matchAll(/(?:^|\s)([\w-]{80,})(?=\s|$)/g), s.replace(/\s+/g, "").match(/(?:#(?:join|reply)=)?([\w-]{80,})$/)].filter(Boolean).map(m => m[1]);
+  return L.find(ok) || L[L.length - 1] || null;
+}
 
 function netClose() {
   netCamOff();
@@ -64,7 +68,7 @@ function netPc() {
   dc.onopen = () => { if (NET.pc === pc) netOpen(); };
   dc.onclose = () => { if (NET.pc === pc) netLost(1); };
   dc.onmessage = ev => { if (NET.pc === pc) netIn(ev.data); };
-  pc.onconnectionstatechange = () => { if (NET.pc === pc && /failed|closed/.test(pc.connectionState)) netLost(1); };
+  pc.onconnectionstatechange = () => { if (NET.pc === pc && /failed|closed/.test(pc.connectionState) && !(NET.step === "reply" && pc.connectionState === "failed")) netLost(1); };
   return pc;
 }
 function netGather(pc) {
@@ -114,8 +118,15 @@ async function netUse(text) {
     if (NET.pc !== pc) return;
     NET.code = netPack(pc.localDescription.sdp, 1, NET.k, d.oid);
     NET.step = "reply";
+    netHold(pc, d.sdp);
   } catch (e) { netFail(e); return; }
   netDraw();
+}
+function netHold(pc, sdp) {
+  const L = sdp.match(/candidate:.*/g) || [], t = setInterval(() => {
+    if (NET.pc !== pc || NET.up || NET.step !== "reply") { clearInterval(t); return; }
+    L.forEach(c => pc.addIceCandidate({candidate: c, sdpMid: "0"}).catch(() => {}));
+  }, 5000);
 }
 function netSlow(pc) { setTimeout(() => { if (NET.pc === pc && !NET.up && NET.step === "link") { NET.err = NET.far ? "No link yet. One of the two networks may block direct connections. Try the same Wi-Fi, or a phone hotspot." : "No link yet. Check that both devices are on the same Wi-Fi, and that it is not a guest network."; netDraw(); } }, 15000); }
 function netFail(e) {
@@ -547,12 +558,22 @@ function netQr(t) {
 }
 const netWeb = () => /^https?:$/.test(location.protocol);
 const netLink = () => netWeb() ? `${location.origin}${location.pathname}#${NET.step === "host" ? "join" : "reply"}=${NET.code}` : NET.code;
+const NET_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1), NET_MAC = /Mac/.test(navigator.platform) && !NET_IOS, NET_PHONE = NET_IOS || /Android/i.test(navigator.userAgent);
+function netSay() {
+  const n = GAMES[NET.k].name, host = NET.step === "host", web = netWeb();
+  return {s: host ? `Play ${n} with me` : `My reply for our ${n} game`, t: host ? web ? `Play ${n} with me. Open this link, then send me the reply it shows:` : `Play ${n} with me. Open Mantic Portal, choose Play, Online, Connect, and paste this code:` : web ? "Here is my reply. Open this link on the device you are hosting from:" : "Here is my reply. Paste this code on the device you are hosting from:"};
+}
+function netSendTo(k) {
+  const m = netSay(), b = encodeURIComponent(`${m.t}${k === "mail" ? "\r\n\r\n" : "\n"}${netLink()}${k === "mail" ? "\r\n" : ""}`);
+  return k === "mail" ? `mailto:?subject=${encodeURIComponent(m.s)}&body=${b}` : `sms:${NET_IOS || NET_MAC ? "&" : "?"}body=${b}`;
+}
 function netDraw() {
   let e = document.getElementById("pcNet");
   if (!NET.show) { if (e) { netCamOff(); e.remove(); } return; }
   if (!e) { e = document.createElement("div"); e.id = "pcNet"; e.className = "pc-pass pc-netd"; document.body.appendChild(e); }
   const b = (k, t, c) => `<button class="tbtn ${c || ""}" data-pcnet="${k}">${t}</button>`, old = e.querySelector("textarea"), txt = old ? old.value : "", X = NET.X, ing = !!(X && pcNetG(X.g) && X.g.phase !== "over"), st = NET.up ? "up" : NET.step || "start";
-  const give = w => `<div class="pc-nq">${netQr(netLink())}<div><p>${w}</p><div class="pc-nb">${navigator.share ? b("share", "Share") : ""}${b("copy", netWeb() ? "Copy link" : "Copy code")}${netWeb() ? b("copyc", "Copy code only") : ""}</div></div></div>`;
+  const to = (k, t) => `<a class="tbtn primary" href="${esc(netSendTo(k))}"${NET_PHONE ? "" : ' target="_blank" rel="noopener"'}>${t}</a>`;
+  const give = w => `<div class="pc-nq">${netQr(netLink())}<div><p>${w}</p><div class="pc-nb">${to("sms", "Text")}${to("mail", "Email")}${navigator.share ? b("share", "Share") : ""}${b("copy", netWeb() ? "Copy link" : "Copy code")}${netWeb() ? b("copyc", "Copy code only") : ""}</div></div></div><p class="pc-ps">Text and Email open your own app with the message written. You pick who gets it. ${NET_PHONE ? "Come back to this page after you send it." : "If nothing opens, use Copy."}${NET.step === "host" && !NET.far ? " This invitation only works on the same Wi-Fi. For someone elsewhere, cancel and pick Somewhere else first." : ""}</p>`;
   const take = (w, go) => `<p>${w}</p>${navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? b("scan", NET.cam ? "Stop the camera" : "Scan their QR code") : ""}<div class="pc-cam"></div><textarea rows="2" aria-label="Code from the other player" placeholder="or paste their link or code here" autocomplete="off" spellcheck="false"></textarea>${b("use", go, "primary")}`;
   const H = {
     start: [ing ? "Link the devices again" : "Play on two devices", `<p>${ing ? `This game is saved on both devices. To go on, link the two devices again. Either of you can make the invitation.` : "One player makes an invitation, the other answers it. The two devices then talk to each other directly, with no account and no game server."}</p><div class="pc-nw" role="radiogroup" aria-label="Where is the other player">${[[0, "Same Wi-Fi", "Nothing leaves your network"], [1, "Somewhere else", "Asks a free Google or Cloudflare service for your internet address. Some networks block this"]].map(([v, t, s]) => `<button role="radio" aria-checked="${!!v === NET.far}" class="pc-mb${!!v === NET.far ? " on" : ""}" data-pcnet="far${v}"><b>${t}</b><small>${s}</small></button>`).join("")}</div>${b("host", "Make an invitation", "primary")}<h4>Or answer one</h4>${take("Got an invitation? Scan it, or paste it here.", "Answer it")}`],
@@ -605,7 +626,7 @@ document.addEventListener("click", ev => {
   else if (a === "use") netUse(t ? t.value : "");
   else if (a === "copy") netCopy(netLink());
   else if (a === "copyc") netCopy(NET.code);
-  else if (a === "share") navigator.share(netWeb() ? {title: "Mantic Portal", text: NET.step === "host" ? `Play ${GAMES[NET.k].name} with me` : "My reply, open it on the device that is hosting", url: netLink()} : {text: NET.code}).catch(() => {});
+  else if (a === "share") navigator.share(netWeb() ? {title: "Mantic Portal", text: netSay().t, url: netLink()} : {text: `${netSay().t}\n${NET.code}`}).catch(() => {});
 });
 document.addEventListener("change", ev => {
   if (!ev.target.dataset || ev.target.dataset.pcnname == null) return;
@@ -625,8 +646,9 @@ function netArrive(h) {
     if (NET.step === "host") { netUse(r[1]); return; }
     netLS("mantic_net_reply", r[1]);
     const e = document.createElement("div");
-    e.className = "pc-pass"; e.innerHTML = `<div class="pc-pb" role="dialog"><b>Reply received</b><p>Go back to the tab where you made the invitation. It links up by itself. You can close this tab.</p><button class="tbtn primary">OK</button></div>`;
-    e.querySelector("button").onclick = () => e.remove();
+    e.className = "pc-pass"; e.innerHTML = `<div class="pc-pb" role="dialog"><b>Reply received</b><p>Go back to the tab where you made the invitation. It links up by itself. You can close this tab.</p><p>If it does not, this link opened in a different browser. Copy the reply and paste it into the page with the invitation.</p><button class="tbtn">Copy the reply</button><button class="tbtn primary" style="margin-top:8px">OK</button></div>`;
+    const [cp, ok] = e.querySelectorAll("button");
+    cp.onclick = () => netCopy(r[1]); ok.onclick = () => e.remove();
     document.body.appendChild(e);
     return;
   }
