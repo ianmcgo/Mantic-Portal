@@ -262,6 +262,7 @@ def parse(path):
         cat = SECT[[h for p, h in heads if p < a][-1]]
         nx = [p for p, _ in heads if a < p < b]
         tok = [t for t in tokens(s[a:nx[0] if nx else b] + ">") if t not in ("Buy Unit", "Close", "Size", ">", "+")]
+        tok = tok[:next((n for n, t in enumerate(tok) if t.startswith(name + ": ")), len(tok))]
         if cat == "form":
             d["forms"].append(formation(tok))
             continue
