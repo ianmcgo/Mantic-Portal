@@ -96,36 +96,6 @@
    "name": "Xirkaali Empire"
   }
  ],
- "artefacts": [
-  {
-   "n": "Blade of Slashing",
-   "p": 5,
-   "t": "Re-roll one failed die each time the unit rolls to hit in Combat.",
-   "fx": {
-    "add": [
-     "Blade of Slashing"
-    ]
-   }
-  },
-  {
-   "n": "Brew of Haste",
-   "p": 20,
-   "t": "+1 Speed.",
-   "fx": {
-    "sp": 1
-   }
-  },
-  {
-   "n": "Mead of Madness",
-   "p": 15,
-   "t": "Wild Charge (+1).",
-   "fx": {
-    "add": [
-     "Wild Charge (+1)"
-    ]
-   }
-  }
- ],
  "units": {
   "samples": [
    {
