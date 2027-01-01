@@ -2049,11 +2049,11 @@ function fpSetupHtml() {
   if (S.o !== "net-foe" && !ls.some(l => l.id === S.o)) S.o = (ls.find(l => l.id === "pre-brute" && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p && l.id.startsWith("pre-") && l.faction !== (ls.find(q => q.id === S.p) || {}).faction) || ls.find(l => l.id !== S.p) || ls[0]).id;
   const opt = id => { const o = l => `<option value="${esc(l.id)}" ${l.id === id ? "selected" : ""}>${esc(l.name)} · ${esc(hfFacName(l.faction))} · ${fpSize(l)}</option>`, mine = ls.filter(l => !String(l.id).startsWith("pre-")); return (mine.length ? `<optgroup label="Your Fireteams">${mine.map(o).join("")}</optgroup>` : "") + `<optgroup label="Ready-made">${FP_PRE.map(o).join("")}</optgroup>`; };
   const pl = ls.find(l => l.id === S.p), ol = pcNetPick(ls, S.o), a = fpFlags(pl), b = fpFlags(ol), nk = [...new Set(a.nk.concat(b.nk))], est = [...new Set(a.est.concat(b.est))], scn = FP_SCN[S.scn] || S.scn === "r" ? S.scn : 1;
-  const notes = `${nk.length ? `<p class="sk-warnline">Not used in Play AI, because Mantic has not published the text: ${esc(nk.join(", "))}.</p>` : ""}
+  const notes = `${nk.length ? `<p class="sk-warnline">Not used in Play, because Mantic has not published the text: ${esc(nk.join(", "))}.</p>` : ""}
     ${[pl, ol].some(l => fpOrder0(l) === "") ? `<p class="sk-warnline">No Special Order is published for ${esc([...new Set([pl, ol].filter(l => fpOrder0(l) === "").map(l => l.name))].join(" and "))}, so its Special Order dice do nothing.</p>` : ""}
     ${est.length ? `<p class="sk-warnline">Estimated numbers: ${esc(est.join(", "))}. Mantic keeps most stat cards behind a sign-in, so these are my best guess. You can type in the real ones with the Stat cards button.</p>` : ""}`.trim();
   const pics = l => l.units.map(e => (fpProfile(l.faction, e) || {}).img), inf = l => `${esc(hfFacName(l.faction))} · ${l.units.map(e => esc((fpProfile(l.faction, e) || {b: {name: ""}}).b.name)).filter(Boolean).join(", ")}`;
-  return `<div class="sk-setup">${pcHero(verName("hf"), pcTitle(S, "hf"), "Drop your Fireteam into the arena. This follows the 2024 rulebook in this app, not version 1.5.")}
+  return `<div class="sk-setup">${pcHero(verName("hf"), "Play", "Drop your Fireteam into the arena. This follows the 2024 rulebook in this app, not version 1.5.")}
     ${sv ? `<div class="sk-resume"><b>Game in progress</b>: ${esc(sv.names[0])} vs ${esc(sv.names[1])}. ${fpBtn("resume", "Resume", "", "primary")} ${fpBtn("discard", "Discard")}</div>` : ""}
     ${pcMode(S, fpRender, "", "hf")}
     ${pcVs(pcArmy(0, pcNar(P, "Your Fireteam"), `<select id="fpP">${opt(S.p)}</select>`, inf(pl), pics(pl), true), pcArmy(1, pcNar(P, "AI Fireteam"), `<select id="fpO">${opt(S.o)}</select>`, inf(ol), pics(ol), true))}
@@ -2222,7 +2222,7 @@ function fpOpen() {
     el = document.createElement("div");
     el.id = "fp"; el.className = "sk kp fp";
     el.setAttribute("role", "dialog");
-    el.setAttribute("aria-label", "Halo: Flashpoint, play against the AI");
+    el.setAttribute("aria-label", "Halo: Flashpoint, play");
     document.body.appendChild(el);
     el.addEventListener("click", fpClick);
     el.addEventListener("change", fpChange);

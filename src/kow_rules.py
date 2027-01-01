@@ -211,7 +211,7 @@ GAME = [
     s("Deployment", 41, 1, p("Roll off. The winner picks a long table edge and places one unit on that side, <b>more than 12\" from the centre line</b>. The other player does the same on the other side. Take turns until every unit is down."), pic("deployment", "Deployment zones on both sides of the table")),
     s("First Turn", 41, 1, p("Roll off again. The winner takes the first Turn or gives it away.")),
     s("Length of the game", 41, 1, p("Each player takes <b>six</b> Turns. At the end of Round 6 the player who went second rolls a die: on 1-3 the game ends, on 4-6 play one more Round. You may also agree another number of Turns or a time limit.")),
-    s("Winning", 41, 1, p("<b>Starter game</b> (mini rulebook): the player with the most units left on the table wins. If it is a tie and only one player still has their Hero, that player wins. Otherwise it is a draw.", "<b>Standard game</b> (full rules): add up the points of the enemy units you Routed. You win if you are ahead by at least <b>10%</b> of the size of the game, such as 200 points in a 2,000 point game. Otherwise it is a draw. Play AI uses this one.")),
+    s("Winning", 41, 1, p("<b>Starter game</b> (mini rulebook): the player with the most units left on the table wins. If it is a tie and only one player still has their Hero, that player wins. Otherwise it is a draw.", "<b>Standard game</b> (full rules): add up the points of the enemy units you Routed. You win if you are ahead by at least <b>10%</b> of the size of the game, such as 200 points in a 2,000 point game. Otherwise it is a draw. Play uses this one.")),
 ]
 
 BASEFAQ = [

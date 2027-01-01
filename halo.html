@@ -834,7 +834,7 @@ render();
 </style>
 <script>
 (function () {
-  var cur = "1.221", shown = false, last = 0;
+  var cur = "1.222", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
@@ -847,7 +847,7 @@ render();
       var d = document.createElement("div");
       d.className = "vnote";
       d.setAttribute("role", "status");
-      d.innerHTML = "<span>A new version (v" + j.v + ") is out. Refresh the page to update. Your lists and any Play AI match are kept.</span><button type=\"button\">Refresh</button><button type=\"button\" class=\"x\">Later</button>";
+      d.innerHTML = "<span>A new version (v" + j.v + ") is out. Refresh the page to update. Your lists and any Play match are kept.</span><button type=\"button\">Refresh</button><button type=\"button\" class=\"x\">Later</button>";
       d.querySelector("button").onclick = function () { location.reload(); };
       d.querySelector(".x").onclick = function () { d.remove(); };
       document.body.appendChild(d);

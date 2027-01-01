@@ -1597,7 +1597,7 @@ State: `g.pnp` is null against the AI, else `{n: [names], seat, tl, tk, ck}`. It
 
 | Helper | Use |
 |---|---|
-| `pcMode(S, render, note)` | Setup screen block: AI or pass and play, names, time limit. Put it above `pcVs`. `S` is the game's setup object |
+| `pcMode(S, render, note, k, bare)` | Setup screen block: AI or pass and play, names, time limit. Put it above `pcVs`. `S` is the game's setup object |
 | `pcSetG(S)` | Stand-in for `g` on the setup screen, for `pcNar`; `.pnp` is null against the AI |
 | `pcPnpNew(S)` | Value for `g.pnp` in the New function |
 | `pcP(g)`, `pcMe(g)` | Is it pass and play; the side the screen belongs to (always 0 against the AI) |
@@ -1607,6 +1607,8 @@ State: `g.pnp` is null against the AI, else `{n: [names], seat, tl, tk, ck}`. It
 | `pcPr(g, t)` | Text spoken to the player deciding: "you" stays, "the AI" becomes the other player |
 | `pcLeg(g, t)` | Legend: AI becomes Player 2, "Blue is you(rs)" becomes Player 1 |
 | `pcOwnT`, `pcWinT`, `pcQuitT`, `pcTitle`, `pcSkipRow` | Owner label on a card, game over heading, surrender text, hero title, pass screen switch in Settings |
+
+v1.222 (Ian, 1 Jan 2027): the header button "Play AI" is now "Play", and so is every other on-screen mention of the mode. "AI" stays only where it means the computer opponent. Older notes in this file still say Play AI for the same mode. The setup heading is always "Play", with the three `pcMode` choices under "How do you want to play?". `bare` draws only the three buttons, used by `pcEmpty` when the player has no list yet (Epic Warpath, Armada, Historical). All Out War's "Learning to Survive" is a solo game: picking it goes back to Against the AI (`pcModeAi`), and picking pass and play or online goes back to the two group game.
 
 Timer: `key` marks a turn or activation (round, side and how many have acted; it must be the same after a reload and change when the go ends). The turn clock stops while the other side answers a question, who gets a fresh clock, and goes on afterwards. `act` set means the question is part of the running activation and uses its clock. Time left and start time are in `g.pnp`, and `PNP.save` saves when a clock starts, so a 1 day limit runs on while the page is closed. It starts only after the pass screen is tapped. At zero `up(n)` runs: a question gets the same answer the AI would give, an activation or Turn is passed. `n` counts repeats on one clock; use the AI pick from the third so a forced step can never hang. `pcClockStop(g)` is the first line of every Run function.
 
