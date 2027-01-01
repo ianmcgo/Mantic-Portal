@@ -2593,7 +2593,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.229 · 01 Jan 2027 23:52 UTC</span><br>
+    <span class="ver-foot">v1.230 · 01 Jan 2027 23:55 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2704,7 +2704,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.229 · 01 Jan 2027 23:52 UTC";
+const APP_VERSION = "v1.230 · 01 Jan 2027 23:55 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -25115,7 +25115,7 @@ function kpAIRegroup(u) {
 pcNetReg("kh", {X: KP, el: "kp", open: kpOpen, resume: kpResume, render: kpRender, get: () => kpLists().find(l => l.id === KP.setup.p), mir: 1, now: kpNow, at: "kp", ok: ["close", "menu", "menuback", "mupd", "msurr", "surryes", "fs", "msave", "mrules", "newgame", "vreset"], no: ["kpdep"], ui: ["fx"], off: () => Object.assign(KP, {place: null, ord: null, mk: null, undo: null, rq: []})});
 
 const K4P_LS = "ewp_k4_play_v1";
-const K4P_VER = "v1.229";
+const K4P_VER = "v1.230";
 const K4P_UPDATES = [[K4P_VER, "The Empire of Dust with its Generals, options and Naphet's Company. The Monolith can give Command Orders, and Casket of the Damned adds 6 dice to Surge. Six rules without a text in the app are left out: Conduit of Authority, Crashing Path, Deadly Reach, From the Sands!, Redeploy and Unholy Power."], ["v1.228", "The rulebook sample army is gone. Play uses the armies you build and save."], ["v1.226", "The Elves with their Generals, mounts, Boskwraiths, Dragonshard Shields and the Arcane Library. Elite (Spells) works, and a unit whose Inspiring is limited to a Trait no longer inspires itself without that Trait. The Elves' own Command Orders are left out until their text is in the app."], ["v1.225", "The Dwarfs with Generals, their five own Command Orders, Refined Magic, Quake and the Arcane Library. Auras that give Speed work, and Radiance of Life can be limited to a Trait."], ["v1.224", "The Basileans with their Generals, options, Phoenixes and Alanis's Company. Their own Command Orders, Holy Lance, Holy Strike and Disarm are left out until their rules text is in the app."], ["v1.223", "The Abyssal Dwarfs with Generals, Dravak's Company, Bonded Soul and the Arcane Library, and Command Orders for armies that have an army list."], ["v1.208", "A full game: Charge!, Reform! and Withdraw!, the Ranged Phase with cover and every spell, Combat with flank and rear attacks, Nerve, post-combat moves, artefacts and special rules, victory by points, and pass and play for two people."], ["v1.169", "First version: armies, table, deployment and the Movement Phase against the AI."], ["v1.219", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const K4P_PLANNED = ["Command Orders of armies whose list is not in the app yet", "The new core rules of the Arrogance book beyond its army lists, because the app does not have that text", "Scenarios and Unit Strength", "Siege (Beta)", "Mindthirst, Enhance and Arcane Scourge, which no rules text in the app explains", "Battle Presence, Coldiron Shot and Smoke flares of the Dwarfs, for the same reason", "Conduit of Authority, Crashing Path, Deadly Reach, From the Sands!, Redeploy and Unholy Power of the Empire of Dust, for the same reason"];
 const K4P_TABLES = {auto: "By points", s: "3' × 3'", m: "4' × 4'", l: "6' × 4'"};
@@ -45300,7 +45300,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.229", shown = false, last = 0;
+  var cur = "1.230", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
