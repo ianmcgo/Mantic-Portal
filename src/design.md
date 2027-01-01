@@ -1469,6 +1469,11 @@ Tests (Chromium): 60 AI against AI games per pairing, all finished with no overl
 - Chapter titles are looked up by `data-openrules`, and the builder links to "scenarios" (version 3) and "missions" (version 2). Keep those titles.
 - Maps are inline SVG from `grid()`, read from the book's mission pictures.
 - The text is rewritten in short words, numbers kept. Guesses are marked in notes: 16 points in the mercenary fee table, the Plague objective timing in Message Received, and the Enforcers' campaign result line.
+- `src/dz3_rules.py` (v1.203) runs before `dz2_rules.add()` and fills the gaps of the Version 3 chapters: Setup, Recon and Victory, Items and Equipment, 45 keywords (reader, popups and wiki glossary), additions to existing sections (`MORE`) and the chapter Changes Between Printings (`DIFF`). The build stops if a keyword is already in `deadzone_rules.json` or a section name is gone.
+- Source: Ian's Order of Gamers summary v1.4 (Feb 2023, of the 2021 rulebook), written in new words, plus FAQ and Errata v1.2, which wins. The pages transcribed before it (pp. 13-87) are from a later printing: the errata is worked in, page numbers differ and keywords such as Elusive and Toxic Smoke are new. So they win over the summary, and the summary only fills gaps.
+- Still missing for version 3: Recon table, most Leader special orders, and keywords such as Augmented, Quick Reposition, Overwatch, Stalwart and Swarm Lord. The summary has no unit rules, so it does not settle the limit of two Rat Swarms.
+- Guesses, marked in the text: the number after It Burns!, the reach of a Medic's Resilient (1), Stimulants work on Shoot or Assault.
+- Play AI was checked against version 2 and stays on it. Version 3 differs in Blaze Away (4 dice), HP instead of Size, falling (1 die less), Medic, Heavy, Toxic (n), Rampage and more, so a switch needs the third edition units too.
 - When third edition arrives: extend the Version 3 chapters in `deadzone_rules.json`, move them first in `add()`, and change `GAMES.dz` `ver` and `verNote`.
 
 ### Dungeon Saga Play AI (v1.198)
