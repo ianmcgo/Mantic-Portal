@@ -60,8 +60,8 @@ async function link(A,B){
  while(Date.now()-t0<secs*1000){await sl(500);const I=await Promise.all(P.map(info));if(I.every(x=>x.ph==='over'||x.none)){await sl(300);break}
   if(cut<+cuts&&Date.now()-t0>(cut+1)*secs*1000/(+cuts+2)){cut++;
    for(const p of P)await p.evaluate(()=>{window.STOP=true});await sl(80);
-   const before=await Promise.all(P.map(info)),w=cut%3;
-   if(w===1)await open(P[1],1);else if(w===2)await open(P[0],1);else await Promise.all(P.map(p=>open(p,1)));
+   const before=await Promise.all(P.map(info)),w=process.env.REOPEN?9:cut%3;
+   if(w===9){await P[cut%2].evaluate(c=>{eval(c.p+'Close()')},c);await sl(300);await P[cut%2].evaluate(c=>{eval(c.p+'Open()')},c)}else    if(w===1)await open(P[1],1);else if(w===2)await open(P[0],1);else await Promise.all(P.map(p=>open(p,1)));
    await sl(400);
    await link(P[cut%2],P[1-cut%2]);await sl(700);
    const after=await Promise.all(P.map(info));console.log('cut',cut,JSON.stringify(before.map(x=>[x.n,x.h,x.r])),JSON.stringify(after.map(x=>[x.n,x.h,x.r,x.ask,x.wait,x.log])));

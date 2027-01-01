@@ -3,8 +3,27 @@ const k4pWho = (s, you, it) => s ? `The AI ${it}` : `You ${you}`;
 const k4pHer = s => s ? "the AI's" : "your";
 function k4pAsk(s, why, up) {
   const g = P4.g;
-  if (!P4.auto) pcSeat(g, s, {why, key: g.turn ? `${g.turn}|${s}` : null, ask: g.turn ? null : `${g.phase}|${g.units.filter(kpIn).length}`, up});
+  if (!P4.auto && !pcNetG(g)) pcSeat(g, s, {why, key: g.turn ? `${g.turn}|${s}` : null, ask: g.turn ? null : `${g.phase}|${g.units.filter(kpIn).length}`, up});
   k4pSave(); k4pRender();
+}
+
+function k4pNow() {
+  const g = P4.g, p = g.phase;
+  if (p === "over") return null;
+  return {s: p === "roll" || p === "ready" ? 0 : p === "zone" || p === "pick1" ? g.win1 : p === "deploy" ? g.depSide : g.side, key: g.turn ? `${g.turn}|${g.side}` : null, ask: g.turn ? null : `${p}|${g.units.filter(kpIn).length}`};
+}
+function k4pNowUp() {
+  const g = P4.g, p = g.phase;
+  Object.assign(P4, {menu: null, ord: null, undo: null, tg: null});
+  if (p === "roll") k4pEdgeRoll();
+  else if (p === "zone") k4pDeploy(g.win1);
+  else if (p === "deploy") { const s = g.depSide; P4.place = null; k4pAIPlace(s); k4pDepSwap(s); k4pDepNext(); }
+  else if (p === "scout") k4pScoutEnd(k4pScouts(g.side)[0]);
+  else if (p === "ready") k4pFirst();
+  else if (p === "pick1") k4pGo(g.win1);
+  else if (p === "move") k4pToShoot();
+  else if (p === "shoot") k4pEndShoot();
+  else if (p === "fight") { if (g.cur) k4pFightRun(); else if (g.rg) k4pRegroup(k4pUnit(g.rg[0]), "hold"); else k4pFightGo(k4pAIPickFight(k4pFights())); }
 }
 
 function k4pPrep(u) {
@@ -347,4 +366,5 @@ function k4pScoutNext() {
   k4pAsk(g.side, "Move a Scout.", () => k4pScoutEnd(k4pScouts(g.side)[0]));
 }
 function k4pScoutEnd(u) { u.sct = true; u.ord = null; P4.ord = P4.sel = null; P4.g.side = 1 - P4.g.side; k4pScoutNext(); }
-function k4pReady() { const g = P4.g; g.phase = "ready"; g.side = 0; P4.place = null; if (P4.auto) k4pFirst(); else k4pAsk(pcMe(g), "", k4pFirst); }
+function k4pReady() { const g = P4.g; g.phase = "ready"; g.side = 0; P4.place = null; if (P4.auto) k4pFirst(); else k4pAsk(pcMe0(g), "", k4pFirst); }
+pcNetReg("k4", {X: P4, el: "k4p", open: k4pOpen, resume: k4pResume, render: k4pRender, get: () => k4pLists().find(l => l.id === P4.setup.p), mir: 1, now: k4pNow, at: "k4p", ok: ["close", "menu", "menuback", "mupd", "fs", "msave", "mrules", "newgame", "vreset", "dice3d"], no: ["k4pdep"], ui: ["fx"], off: () => Object.assign(P4, {place: null, ord: null, undo: null, tg: null, rq: []})});

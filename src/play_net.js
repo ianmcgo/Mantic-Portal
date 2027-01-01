@@ -288,6 +288,7 @@ function pcNetAsk(X) {
   const g = X.g;
   if (!pcNetG(g) || NET.X !== X || g.pnp.net.gid !== NET.gid) {
     if (pcNetG(g) && X.ask && !X.ask.local) { X.wait = X.ask; X.ask = null; }
+    if (pcNetG(g) && g.phase !== "over" && !PNP.rep) setTimeout(() => netBack(X, g), 0);
     queueMicrotask(netChip); return;
   }
   const r = NET_R[NET.k];
@@ -483,6 +484,12 @@ function pcNetResume(X) {
   NET.hi = {name: g.pnp.n[1 - r.side]};
   netDraw();
   return true;
+}
+function netBack(X, g) {
+  const r = Object.values(NET_R).find(q => q.X === X), el = r && document.getElementById(r.el);
+  if (X.g !== g || !pcNetG(g) || NET.gid === g.pnp.net.gid || !el || !el.classList.contains("open")) return;
+  X.saved = g;
+  if (!pcNetResume(X)) { X.saved = null; r.render(); }
 }
 function pcNetMayUp(c) {
   if (c.s === NET.side) return NET.up;

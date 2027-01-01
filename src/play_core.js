@@ -87,7 +87,7 @@ function pcDice(waves, sum, extra, done, theme, far) {
   const P = PNP.g, N = x => far ? esc(x) : pcNar(P, x), own = done;
   if (!far && pcNetG(P) && NET_R[NET.k].mir) done = () => { if (PNP.g === P) own(); };
   R3.onClose = go; R3.askAns = null;
-  Promise.resolve(play3D("sk", {build: () => ({waves: P ? waves().map(w => ({...w, label: N(w.label), res: w.res == null ? N(pcWaveRes(w)) : N(w.res), who: pcWho(w)})) : waves(), good: true, sum: far ? sum : N(sum)}), extra, theme, names: P ? P.pnp.n : undefined})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
+  Promise.resolve(play3D("sk", {build: () => ({waves: P ? waves().map(w => ({...w, label: far ? w.label : N(w.label), res: w.res == null ? N(pcWaveRes(w)) : N(w.res), who: pcWho(w)})) : waves(), good: true, sum: far ? sum : N(sum)}), extra, theme, names: P ? P.pnp.n : undefined})).then(() => { if (!R3.el || !R3.el.classList.contains("open")) { R3.onClose = null; go(); } });
   return true;
 }
 

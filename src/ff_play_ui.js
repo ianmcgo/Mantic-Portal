@@ -658,4 +658,4 @@ function fqActK(k, d) {
   }
   if (k === "fire" && FQ.tgt) { const L = fqOpts(u, fqU(FQ.tgt)), q = FQ.opt != null ? L[FQ.opt] : L[0]; if (q) fqAnswer({...q.cmd, ws: FQ.tog.slice()}); }
 }
-pcNetReg("ff", {X: FQ, el: "fq", open: fqOpen, resume: fqResume, render: fqRender, answer: fqAnswer, get: () => fqGet(FQ.setup.p)});
+pcNetReg("ff", {X: FQ, el: "fq", open: fqOpen, resume: fqResume, render: fqRender, answer: fqAnswer, get: () => fqGet(FQ.setup.p), skip: ["tk"]});
