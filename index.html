@@ -2582,7 +2582,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.217 · 01 Jan 2027 19:53 UTC</span><br>
+    <span class="ver-foot">v1.218 · 01 Jan 2027 19:55 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2693,7 +2693,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.217 · 01 Jan 2027 19:53 UTC";
+const APP_VERSION = "v1.218 · 01 Jan 2027 19:55 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -22809,7 +22809,8 @@ const KP_UPDATES = [
   ["v1.153", "Measure button in the top bar: tap a unit or any spot, then a second one, to see the distance in inches. Units are measured from their closest edges, and the distance from the first unit's leader point (used for shooting) is shown too"],
   ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole table button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
   ["v1.156", "Unit pictures at the sides, as in Epic Warpath: in the list of units to place, in both army lists, and left and right of the dice with the attacker on the left and its target on the right"],
-  ["v1.209", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]
+  ["v1.209", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."],
+  ["v1.217", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]
 ];
 const KP_PLANNED = [];
 const KP = {rq: [], notes: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, place: null};
@@ -22845,7 +22846,7 @@ function kpGuns(p, R) {
   const pi = R.reduce((a, s) => { const m = s.match(/^Piercing \(([+-]?\d+)\)$/); return m ? a + +m[1] : a; }, 0);
   const vi = R.includes("Vicious") || R.includes("Vicious (ranged attacks only)"), el = R.includes("Elite");
   if (ra) {
-    const W = [[/Repeating Crossbow/i, 18, "Repeating crossbows"], [/Crossbow/i, 24, "Crossbows"], [/Arquebus/i, 24, "Arquebuses"], [/Hand Cannon/i, 18, "Hand cannons"], [/Short ?bow/i, 18, "Short bows"], [/\bBows?\b/i, 24, "Bows"], [/Sling/i, 24, "Slings"], [/Atlatl/i, 18, "Atlatls", 1], [/Pistol/i, 12, "Pistols", 1], [/Thrown Weapon|Throwing Weapon/i, 12, "Thrown weapons", 1], ["v1.217", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
+    const W = [[/Repeating Crossbow/i, 18, "Repeating crossbows"], [/Crossbow/i, 24, "Crossbows"], [/Arquebus/i, 24, "Arquebuses"], [/Hand Cannon/i, 18, "Hand cannons"], [/Short ?bow/i, 18, "Short bows"], [/\bBows?\b/i, 24, "Bows"], [/Sling/i, 24, "Slings"], [/Atlatl/i, 18, "Atlatls", 1], [/Pistol/i, 12, "Pistols", 1], [/Thrown Weapon|Throwing Weapon/i, 12, "Thrown weapons", 1]];
     let w = p.type === "War Engine" ? [0, 48, p.b.name] : W.find(x => x[0].test(all)) || [0, 24, "Ranged attack"];
     const rg = all.match(/(\d+)" Range/i), bl = all.match(/Blast \((D\d(?:\+\d)?)\)/);
     out.push({n: w[2], r: rg ? +rg[1] : w[1] + (/Atlatl \(\+6/.test(all) ? 6 : 0), n1: per ? +per[1] : one ? +one[1] : att, d6: per || one ? 0 : d6, ra, pi, vi, el, bl: bl ? bl[1] : "", ind: R.includes("Indirect Fire"), rel: R.includes("Reload!"), nomv: !!w[3], dev: R.includes("Devastating")});
@@ -26395,7 +26396,8 @@ const FP_UPDATES = [
   ["v1.156", "Model pictures at the sides, as in Epic Warpath: in both Fireteam lists, and left and right of the dice with the attacker on the left and its target on the right"],
   ["v1.159", "Command Dice now carry the six symbols from the rulebook, on the 3D dice, the buttons and the Legend"],
   ["v1.161", "Terrain can now be your own map from the Map Generator (Halo: Flashpoint home page)"],
-  ["v1.209", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]
+  ["v1.209", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."],
+  ["v1.215", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -26414,7 +26416,7 @@ const FP_MAP = {
   5: {z: [[[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [0, 2], [0, 3]], [[7, 4], [7, 5], [7, 6], [7, 7], [4, 7], [5, 7], [6, 7]]], r: [[[4, 0, "t"], [0, 1, "l"]], [[7, 6, "r"], [3, 7, "b"]]], w: [[4, 2], [2, 3], [5, 4], [3, 5]], s: [[7, 0], [6, 1], [5, 2], [4, 3], [3, 4], [2, 5], [1, 6], [0, 7]], ps: [[0, 4], [7, 3]]}
 };
 const FP_MAXR = {2: 6, 3: 8, 4: 6, 5: 8};
-const FP_BLD = [[1, 1, 2], [2, 1, 1], [1, 2, 1], [2, 2, 1], [5, 4, 2], [4, 5, 1], [5, 5, 1], [4, 6, 2], ["v1.215", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
+const FP_BLD = [[1, 1, 2], [2, 1, 1], [1, 2, 1], [2, 2, 1], [5, 4, 2], [4, 5, 1], [5, 5, 1], [4, 6, 2]];
 const FP_EDGE = {n: [["v", 6, 1, 2], ["h", 6, 2, 1], ["v", 4, 2, 1], ["h", 4, 3, 1], ["v", 3, 3, 2], ["h", 3, 4, 1], ["v", 7, 4, 1], ["h", 7, 3, 1], ["h", 1, 5, 2], ["v", 2, 6, 1], ["h", 2, 7, 1], ["v", 7, 6, 1], ["h", 0, 3, 1], ["v", 5, 1, 1], ["v", 3, 5, 1]], l: [["v", 6, 1, 1], ["v", 3, 3, 2], ["h", 7, 3, 1], ["h", 1, 5, 1], ["v", 2, 6, 1], ["v", 7, 4, 2]]};
 const FP = {g: null, gen: null, ask: null, rq: [], notes: [], show: true, view: null, drag: null, dragT: 0, menu: null, sel: null, mode: null, to: null, tgt: null, add: 0, tog: [], setup: {}, saved: null, fx: null, stats: null, edit: false};
 try { FP.show = localStorage.getItem(FP_LS + ":dice") !== "0"; } catch (e) {}
@@ -44876,7 +44878,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.217", shown = false, last = 0;
+  var cur = "1.218", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();
