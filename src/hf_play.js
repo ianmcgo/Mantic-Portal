@@ -23,7 +23,8 @@ const FP_UPDATES = [
   ["v1.156", "Model pictures at the sides, as in Epic Warpath: in both Fireteam lists, and left and right of the dice with the attacker on the left and its target on the right"],
   ["v1.159", "Command Dice now carry the six symbols from the rulebook, on the 3D dice, the buttons and the Legend"],
   ["v1.161", "Terrain can now be your own map from the Map Generator (Halo: Flashpoint home page)"],
-  ["v1.209", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]
+  ["v1.209", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."],
+  ["v1.215", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]
 ];
 const FP_PLANNED = [];
 const FP_NOTUSED = ["Concussive", "Spartan Killer", "Counter Intelligence", "Comms Relay", "Reckless", "Honour Guard", "Ablative Armour"];
@@ -42,7 +43,7 @@ const FP_MAP = {
   5: {z: [[[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [0, 2], [0, 3]], [[7, 4], [7, 5], [7, 6], [7, 7], [4, 7], [5, 7], [6, 7]]], r: [[[4, 0, "t"], [0, 1, "l"]], [[7, 6, "r"], [3, 7, "b"]]], w: [[4, 2], [2, 3], [5, 4], [3, 5]], s: [[7, 0], [6, 1], [5, 2], [4, 3], [3, 4], [2, 5], [1, 6], [0, 7]], ps: [[0, 4], [7, 3]]}
 };
 const FP_MAXR = {2: 6, 3: 8, 4: 6, 5: 8};
-const FP_BLD = [[1, 1, 2], [2, 1, 1], [1, 2, 1], [2, 2, 1], [5, 4, 2], [4, 5, 1], [5, 5, 1], [4, 6, 2], ["v1.215", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
+const FP_BLD = [[1, 1, 2], [2, 1, 1], [1, 2, 1], [2, 2, 1], [5, 4, 2], [4, 5, 1], [5, 5, 1], [4, 6, 2]];
 const FP_EDGE = {n: [["v", 6, 1, 2], ["h", 6, 2, 1], ["v", 4, 2, 1], ["h", 4, 3, 1], ["v", 3, 3, 2], ["h", 3, 4, 1], ["v", 7, 4, 1], ["h", 7, 3, 1], ["h", 1, 5, 2], ["v", 2, 6, 1], ["h", 2, 7, 1], ["v", 7, 6, 1], ["h", 0, 3, 1], ["v", 5, 1, 1], ["v", 3, 5, 1]], l: [["v", 6, 1, 1], ["v", 3, 3, 2], ["h", 7, 3, 1], ["h", 1, 5, 1], ["v", 2, 6, 1], ["v", 7, 4, 2]]};
 const FP = {g: null, gen: null, ask: null, rq: [], notes: [], show: true, view: null, drag: null, dragT: 0, menu: null, sel: null, mode: null, to: null, tgt: null, add: 0, tog: [], setup: {}, saved: null, fx: null, stats: null, edit: false};
 try { FP.show = localStorage.getItem(FP_LS + ":dice") !== "0"; } catch (e) {}

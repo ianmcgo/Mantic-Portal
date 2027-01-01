@@ -29,7 +29,8 @@ const KP_UPDATES = [
   ["v1.153", "Measure button in the top bar: tap a unit or any spot, then a second one, to see the distance in inches. Units are measured from their closest edges, and the distance from the first unit's leader point (used for shooting) is shown too"],
   ["v1.154", "On phones the options now sit in the bottom bar instead of over the map, with the Whole table button beside them. Lists too long for the bar open beside the map or in a spot that covers no units, and can be folded away when nothing else fits."],
   ["v1.156", "Unit pictures at the sides, as in Epic Warpath: in the list of units to place, in both army lists, and left and right of the dice with the attacker on the left and its target on the right"],
-  ["v1.209", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."]
+  ["v1.209", "Pass and play: two people on one device, with your own names, a pass the device screen and a turn timer from 30 seconds to 1 day."],
+  ["v1.217", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]
 ];
 const KP_PLANNED = [];
 const KP = {rq: [], notes: [], show: true, g: null, view: null, drag: null, dragT: 0, menu: null, sel: null, setup: {}, saved: null, place: null};
@@ -65,7 +66,7 @@ function kpGuns(p, R) {
   const pi = R.reduce((a, s) => { const m = s.match(/^Piercing \(([+-]?\d+)\)$/); return m ? a + +m[1] : a; }, 0);
   const vi = R.includes("Vicious") || R.includes("Vicious (ranged attacks only)"), el = R.includes("Elite");
   if (ra) {
-    const W = [[/Repeating Crossbow/i, 18, "Repeating crossbows"], [/Crossbow/i, 24, "Crossbows"], [/Arquebus/i, 24, "Arquebuses"], [/Hand Cannon/i, 18, "Hand cannons"], [/Short ?bow/i, 18, "Short bows"], [/\bBows?\b/i, 24, "Bows"], [/Sling/i, 24, "Slings"], [/Atlatl/i, 18, "Atlatls", 1], [/Pistol/i, 12, "Pistols", 1], [/Thrown Weapon|Throwing Weapon/i, 12, "Thrown weapons", 1], ["v1.217", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
+    const W = [[/Repeating Crossbow/i, 18, "Repeating crossbows"], [/Crossbow/i, 24, "Crossbows"], [/Arquebus/i, 24, "Arquebuses"], [/Hand Cannon/i, 18, "Hand cannons"], [/Short ?bow/i, 18, "Short bows"], [/\bBows?\b/i, 24, "Bows"], [/Sling/i, 24, "Slings"], [/Atlatl/i, 18, "Atlatls", 1], [/Pistol/i, 12, "Pistols", 1], [/Thrown Weapon|Throwing Weapon/i, 12, "Thrown weapons", 1]];
     let w = p.type === "War Engine" ? [0, 48, p.b.name] : W.find(x => x[0].test(all)) || [0, 24, "Ranged attack"];
     const rg = all.match(/(\d+)" Range/i), bl = all.match(/Blast \((D\d(?:\+\d)?)\)/);
     out.push({n: w[2], r: rg ? +rg[1] : w[1] + (/Atlatl \(\+6/.test(all) ? 6 : 0), n1: per ? +per[1] : one ? +one[1] : att, d6: per || one ? 0 : d6, ra, pi, vi, el, bl: bl ? bl[1] : "", ind: R.includes("Indirect Fire"), rel: R.includes("Reload!"), nomv: !!w[3], dev: R.includes("Devastating")});
