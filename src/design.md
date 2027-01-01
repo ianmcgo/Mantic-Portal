@@ -1712,6 +1712,8 @@ Ian, 1 Jan 2027: one player hosts from their device, the other joins, with no se
 - DreadBall, Halo and Deadzone (v1.215): deployment changes `g` directly while the `dep` question is open. `dep(side)` packs the placements into the answer, `undep(side, d)` puts them on the other copy, and the hash sent with it is the one from before the first placement (`NET.h0`).
 - DreadBall: a free Action (`turn` with `fr`) is not a place a save can go on from, so `cp` leaves it out. Your own hand always shows online, the other hand never does.
 - Halo and Deadzone pick lists with `pcNetPick(list, id)` instead of a Get function.
+- Dungeon Saga and Star Saga (v1.216): `solo: 1`, the host picks both sides and the joiner has nothing to choose. Cards and closed rooms follow `pnp.seat`, so each device shows only what its side may see.
+- Star Saga: `n`, `aiK` and `aiN` are display or AI bookkeeping, so they are in `skip`. `sspAIPick` plans in `g.act`; `sspPick` puts `g.act` back online. Each device shows the story text by itself (`fix`).
 
 Not tested: real phones, Safari, Firefox, the camera with a real lens, two different networks.
 
