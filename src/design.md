@@ -130,7 +130,6 @@
 ## Firefight units, more factions (v1.23 to v1.29)
 - Enforcers (26 units), Forge Fathers (28), GCPS (27), Marauders (29, v1.24), Mazon Labs (29, v1.25), Nameless (20, v1.26), Nightstalkers (23, v1.27), Plague (27, v1.28), Veer-myn (30, v1.29) parsed with src/ff_parse.py from Ian's saved Companion pages, unchanged parser. After parsing, a trailing "[n]" in the name is removed and stored as max (same as Xyressa Dawnstrike). "(BETA)" is kept in names because the Companion marks those units as beta.
 - Adding a faction: unpack the .mht text/html part, run ff_parse.py, strip "[n]" into max, store the list under the FF_FACTIONS id in src/ff_units.json. No app code change needed.
-- Notes such as "the second upgradeable model only at 5+ (or 8+) models" are shown as text only; the builder does not enforce them.
 - All ten Companion factions now have units (v1.29).
 - Tested 1280 px and 390 px: every unit of the three factions added, every option select set to its last choice, no script errors.
 
@@ -1506,6 +1505,18 @@ Roster pictures, `src/ff_images.json`. Order of choice: the uploaded books, Mant
 - `src/wiki_firefight.py [folder of extracted pictures]` can be rerun. Without the folder it keeps the pictures on disk. New pages carry `ffb: 1`. Order: `wiki_images.py`, `wiki_starsaga.py`, `wiki_dreadball.py`, `wiki_firefight.py`, `ref_links.py`, `build.py`.
 - The book's other lore was already in the wiki from the sourcebook copy (v1.30). Halftail is the page `hacker`. The book's word "Overkill" for Hellermal and "face of the hammer" for Sikkram are its own translations.
 
+## Firefight list building (v1.201)
+
+- `ffSecond(b)` reads "second upgradeable ... model count is N or more" from the unit note and points at the first optional upgrade slot (`uo`, not drone or `eq`, more than one choice). Six units have it. Option 1 of that slot is the plain model and is always allowed (interpretation: a plain model is not an upgrade); options above 1 need N models, counting that model and not drones. Blocked options are disabled, and `ffIssues` reports a unit that drops below N later.
+- `ffKwAll(u)` = unit keywords plus keywords of bought components (weapon rows with range "-"), with the Hornet note "Reduce to Capacity(10) if Pintle..." applied. The builder and `fqMakeUnit` both use it, so Play AI follows any change.
+- `ffDice`, `ffCap`, `ffRoom`, `ffRideable` feed the Command Dice and Transports parts of the Summary (rules.txt "Rolling for Command Points" and "Transports"). `ffRoom` must match `fqRoomOf`.
+- `ffUnlockNeed` is a hint in Add Units only. It never blocks, so units can be added in any order.
+- Unit field `nm` is the custom name (40 characters, always escape it). Shown on the card, print and share text, not in Play AI. Copying a unit drops the name.
+- Import reads the Export file through `ffCleanList`, which drops unknown units and limits every option to what the unit allows.
+- `FF_LIMITS` is shared with Play AI. `ffLimOpts(lim)` adds a list's own size if it is not in the choices.
+- Play AI ready-made lists put the second slot back to the plain model when the unit is too small.
+- Tested 1400 px and 390 px: options, naming, copy, import of a good and a bad file, print; ready-made lists for all ten factions at all nine sizes are legal; AI games at 500, 1,000 and 3,000 points finish.
+
 ## Firefight Play AI (v1.200)
 
 - Files: `ff_play.js` (state `FQ`, match `FQ.g`, unit building, ready-made lists, terrain, sight, movement field, formations), `ff_play_rules.js` (orders, attacks, damage, Nerve, Pin), `ff_play_run.js` (deployment, Rounds, Turns, actions, assaults, missions, scoring, runner), `ff_play_ai.js`, `ff_play_ui.js`, `ff_play.css`. Prefix fq, class and element id `fq`, data attribute `data-fq`, storage `ewp_ff_play_v1`.
@@ -1548,13 +1559,13 @@ Tests: headless AI against AI over every mission and skill, and a click bot that
 - Guesses: starting line is the own half off the centreline; pitch layout and the 54-card deck (`BP_CARDS`, `BP_DECK`) are made for the app because the free documents lack the deck list; every callable Foul is called; Strong Tail and Martial Artist give attackers from the rear -1; the Entry Area is the neighbours of the Entry Hex; a Stomp hurts only on a double; Giants take one hex; both odd centreline hexes count for launch hits; Sudden Death stops after 14 Rushes as a draw; Phaser ignores threats and passes through Players.
 - Not used: Coaching Assistants, Cheerleaders, support staff, Captain card decks, Punts, and the abilities missing from `BP_AB`.
 
-## Deadzone starter teams, Piper Rat Swarm, Ōsanshōuo (v1.201)
+## Deadzone starter teams, Piper Rat Swarm, Ōsanshōuo (v1.202)
 
 - Every faction now has a team. The seven printed teams of one faction got a `faction` id, matched by their named characters. Faction pages have a Teams section. Saved lists store the team's index as `source`, so new teams must go at the end of `teams`.
 - Asterians, GCPS, Matsudan, Nightstalkers and The Plague have no printed team in the data, so each has a starter team put together here: `made: 1` and `pick`, a list of catalogue names. app.html turns `pick` into units at start-up, so points and pictures follow the catalogue. build.py stops if a pick is missing, the total is not 200 or the list breaks the composition rules. The page says it is not a Mantic team. Chosen for a spread of roles, not playtested.
 - Copies of a team get a 200-point limit. Before, they got the default 150 and showed as over.
 - `DZ_TIED` in app.html lists free companions: unit, the model it needs, and how many. They are left out of the Living Legend and Troop counts. Rat Swarm of The Piper: two at most. Recon Drone: one, with Recon Unit N32-19. Before this The Piper and his swarm blocked each other as two Living Legends.
 - Source for the swarm: 0 points and type Living Legend are in the third edition data, the rule text is not. Two at most comes from the first edition book Deadzone: Infestation ("deploy up to two vermin swarm bases"). Recheck with the third edition book. The normal Rat Swarm Troop (14 points) is a separate entry and unchanged.
-- Ōsanshōuo is the correct spelling (Japanese for giant salamander, as in the Deadzone list). The Firefight data had it without the long marks; ff_parse.py now fixes it. `ffFixNames` renames it in saved Firefight lists.
+- Ōsanshōuo is the correct spelling (Japanese for giant salamander, as in the Deadzone list). The Firefight data had it without the long marks; ff_parse.py now fixes it. Saved Firefight lists look units up by id, so they show the new name by themselves.
 - Deadzone Play AI is unchanged: it uses second edition units, which have no Piper, Matsudan or starter team. Firefight Play AI takes the new name from ff_units.json.
 - Wiki search ignores accents and long marks (`fold` in wiki.tpl.html), so "osanshouo" finds Ōsanshōuo.
