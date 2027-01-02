@@ -1364,6 +1364,16 @@
    "images/vanguard/nalliance-snow-troll.webp",
    "Snow Troll, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-snow-troll-prime.webp",
+   "Snow Troll Prime",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-snow-trolls.webp",
+   "Snow Trolls",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "obsidian-golems": [
@@ -2186,6 +2196,26 @@
    "images/pannithor/jorden-talensen.webp",
    "Jorden Talensen and Swoop",
    "Mantic Games website (manticgames.com), picture kings-of-war-champions-jorden-talensen-iso-nobg.webp"
+  ],
+  [
+   "images/kow4/northern-alliance-jorden-talensen.webp",
+   "Jorden Talensen",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-brock-brockersen.webp",
+   "A Frostclaw Rider, the model used for Brock Brockersen",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-wolfpack-hunters.webp",
+   "Clansmen with spears, used for the Wolfpack Hunters",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-wolfpack-warriors.webp",
+   "Clansmen with two-handed weapons, used for the Wolfpack Warriors",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "la-theal-voidheart": [
@@ -3035,6 +3065,16 @@
    "images/vanguard/nalliance-ice-blade.webp",
    "Ice Blade, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-ice-blade.webp",
+   "Ice Blade",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-half-elf-berserkers.webp",
+   "Half-elf Berserkers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "half-elves": [
@@ -3049,6 +3089,11 @@
    "images/pannithor/kb-ice-naiad.webp",
    "An ice naiad with crystal trident",
    "Kings of War: The World of Pannithor (Mantic Games), p. 99"
+  ],
+  [
+   "images/kow4/northern-alliance-ice-naiads.webp",
+   "Ice Naiads",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ice-queens-and-magi": [
@@ -3056,6 +3101,11 @@
    "images/pannithor/kb-ice-queen.webp",
    "An Ice Queen at work",
    "Kings of War: The World of Pannithor (Mantic Games), p. 100"
+  ],
+  [
+   "images/kow4/northern-alliance-ice-queen.webp",
+   "Ice Queen",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "chill": [
@@ -3085,6 +3135,26 @@
    "images/vanguard/nalliance-thegn.webp",
    "Thegn, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-thegn.webp",
+   "Thegn",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-human-tribesmen.webp",
+   "Human Tribesmen",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-pack-hunters.webp",
+   "Pack Hunters",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-hearthguard.webp",
+   "Hearthguard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "retreat-to-wraithsight": [
@@ -3116,6 +3186,16 @@
    "images/pannithor/kb-frostfang.webp",
    "A clansman riding a Frostfang",
    "Kings of War: The World of Pannithor (Mantic Games), p. 105"
+  ],
+  [
+   "images/kow4/northern-alliance-lord-on-frostfang.webp",
+   "Thegn on Frostfang, standing in for a Lord",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-frostfang-cavalry.webp",
+   "Frostfang Cavalry",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "forest-wardens": [
@@ -5807,6 +5887,11 @@
    "images/vanguard/mercs-magnilde-of-the-fallen.webp",
    "Magnilde of the Fallen, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-magnilde-of-the-fallen.webp",
+   "Magnilde of the Fallen",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "mummies": [
@@ -7513,6 +7598,127 @@
   [
    "images/kow4/nightstalkers-shadow-hulk.webp",
    "Shadow-hulk",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "northern-alliance-clan-lords": [
+  [
+   "images/kow4/northern-alliance-lord.webp",
+   "The Varangur Chieftain of Vanguard, used for a Lord",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-lord-on-chimera.webp",
+   "Lord on Chimera",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "serakina": [
+  [
+   "images/kow4/northern-alliance-serakina.webp",
+   "An Ice Queen, standing in for Serakina",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "clarion": [
+  [
+   "images/kow4/northern-alliance-clarion.webp",
+   "Clarion",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "hrimm": [
+  [
+   "images/kow4/northern-alliance-hrimm-legendary-ice-giant.webp",
+   "The Frost Giant model, also used for Hrimm",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "skalds": [
+  [
+   "images/kow4/northern-alliance-skald.webp",
+   "Skald",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ice-kin-hunters": [
+  [
+   "images/kow4/northern-alliance-ice-kin-master-hunter.webp",
+   "Ice Kin Master Hunter",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-ice-kin-hunters.webp",
+   "Ice Kin Hunters",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-ice-kin-bolt-thrower.webp",
+   "Ice Kin Bolt Thrower",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "frostclaw-riders": [
+  [
+   "images/kow4/northern-alliance-frostclaw-champion.webp",
+   "Frostclaw Champion",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-frostclaw-riders.webp",
+   "Frostclaw Riders",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "dwarf-clan-warriors": [
+  [
+   "images/kow4/northern-alliance-dwarf-clan-warriors.webp",
+   "Dwarf Clan Warriors",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "tundra-wolves-and-snow-foxes": [
+  [
+   "images/kow4/northern-alliance-snow-foxes.webp",
+   "Snow Foxes",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-tundra-wolves.webp",
+   "Tundra Wolves",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ice-elementals": [
+  [
+   "images/kow4/northern-alliance-ice-elementals.webp",
+   "Ice Elementals",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "hearthguard-thunderers-and-the-fallen": [
+  [
+   "images/kow4/northern-alliance-hearthguard-thunderers.webp",
+   "Varangur on the march, standing in for Hearthguard Thunderers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/northern-alliance-fallen.webp",
+   "A Varangur warrior, standing in for the Fallen",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "cavern-dweller": [
+  [
+   "images/kow4/northern-alliance-cavern-dweller.webp",
+   "Cavern Dweller",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "frost-giants": [
+  [
+   "images/kow4/northern-alliance-frost-giant.webp",
+   "Frost Giant",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
