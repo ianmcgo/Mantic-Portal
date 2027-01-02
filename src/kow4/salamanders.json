@@ -1,0 +1,493 @@
+{
+ "id": "salamanders",
+ "name": "Salamanders",
+ "units": [
+  {
+   "id": "clan-lord",
+   "name": "Clan Lord",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Individual", "Inspiring", "Rallying"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "15+", "ht": 2, "pts": 150 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Command Affinity (Path of Fire). Regiments and Hordes of Ceremonial Guard in this army are Core choices.",
+   "opts": [ { "t": "Mount on a Kaisenor Raptor, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 25, "fx": {} }
+   ]
+  },
+  {
+   "id": "firebrand",
+   "name": "Firebrand",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Duellist (D3)", "Fearless", "Individual", "Inspiring", "Pistol: 12\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "4+", "de": "5+", "us": 2, "att": "5", "ne": "15+", "ht": 2, "pts": 160 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Aura (Elite - Corsair Trait only). Regiments of Corsairs in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "ylatar",
+   "name": "Ylatar",
+   "type": "Hero/Inf",
+   "rules": [ "Blast (2)", "Crushing Strength (2)", "Individual", "Inspiring"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "16+", "ht": 2, "pts": 170 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Aura (Iron Resolve (+1)).",
+   "opts": []
+  },
+  {
+   "id": "hraath-flamespitter",
+   "name": "Hraath Flamespitter",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Individual", "Iron Resolve (1)", "Rallying", "Vicious", "Inspiring", "Wildfire Phoenix", "Fireball (4)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "14+", "ht": 2, "pts": 180 }
+   ],
+   "warlord": 1,
+   "gent": "Regiments of Fire Elementals in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "clan-lord-on-fire-drake",
+   "name": "Clan Lord on Fire Drake",
+   "type": "Hero/Titan",
+   "rules": [ "Crushing Strength (2)", "Inspiring", "Rallying (Monster only)", "Firebreath: 12\""
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "4+", "sh": "4+", "de": "5+", "us": 2, "att": "15", "ne": "18+", "ht": 5, "pts": 240 }
+   ],
+   "warlord": 1,
+   "gent": "This unit may select either Lord of the Hunt, or Lord of Thunder:",
+   "opts": [ { "t": "May have Wings, gaining Fly and Sp 10", "n": "", "p": 40, "fx": { "spd": 10, "add": [ "Fly" ] } }, { "t": "Lord of the Hunt: Gain Aura (Thunderous Charge (+1) - Monster only). Units of Lekelidons in this army are Specialist choices and have the Killer Instinct upgrade (losing Caustic Spit and changing Sh to - but gain Sp 7, Wild Charge (D3) and Att:7) for free. [army General only]", "n": "", "p": 0, "fx": { "spd": 7, "att": "7", "drop": [ "Caustic" ] } }, { "t": "Lord of Thunder: Gain Aura (Brutal (+1) - Rhinosaur Cavalry only). Units of Rhinosaur Cavalry in this army are Specialist choices. [army General only]", "n": "", "p": 0, "fx": {} }
+   ]
+  },
+  {
+   "id": "rakwas",
+   "name": "Rakwas",
+   "type": "Hero/Titan",
+   "rules": [ "Crushing Strength (2)", "Iron Resolve (2)", "Very Inspiring", "Firebreath: 12\""
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "4+", "de": "5+", "us": 2, "att": "12", "ne": "19+", "ht": 5, "pts": 255 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Aura (Vicious (Combat)).",
+   "opts": []
+  },
+  {
+   "id": "herald",
+   "name": "Herald",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Individual", "Very Inspiring", "Yielding"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 90 }
+   ],
+   "opts": [ { "t": "Mount on a Kaisenor Raptor, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }
+   ]
+  },
+  {
+   "id": "mage-priest",
+   "name": "Mage Priest",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Individual", "Inspiring", "Yielding", "Fuel for the Fire"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 105 }
+   ],
+   "opts": [ { "t": "Mount on a Kaisenor Raptor, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }, { "t": "Fireball (5)", "n": "Fireball (5)", "p": 30, "g": "sp", "fx": { "add": [ "Fireball (5)" ] } }, { "t": "Bane Chant (3)", "n": "Bane Chant (3)", "p": 30, "g": "sp", "fx": { "add": [ "Bane Chant (3)" ] } }, { "t": "Heal (3)", "n": "Heal (3)", "p": 15, "g": "sp", "fx": { "add": [ "Heal (3)" ] } }, { "t": "Surge (8)", "n": "Surge (8)", "p": 30, "g": "sp", "fx": { "add": [ "Surge (8)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "battle-captain",
+   "name": "Battle Captain",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Individual", "Inspiring"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "3", "ne": "13+", "ht": 2, "pts": 110 }
+   ],
+   "opts": [ { "t": "Mount on a Kaisenor Raptor, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }, { "t": "Mount on a Rhinosaur, increasing Sp to 7, Ne to 15+, Att to 6, changing to Hero/Lrg Cav, losing Individual, gaining Brutal(1), Fearless and Thunderous Charge(1)", "n": "", "p": 50, "fx": { "drop": [ "Individual" ] } }
+   ]
+  },
+  {
+   "id": "ghekkotah-clutch-warden",
+   "name": "Ghekkotah Clutch Warden",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Inspiring (Ghekkotah Trait only)", "Pathfinder", "Scout", "Stealthy", "Vicious", "Deadly Blow", "Favoured Hatchlings", "Poisoned Edges", "Blowpipes: 18\""
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "4+", "de": "4+", "us": 1, "att": "4", "ne": "12+", "ht": 2, "pts": 140 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "artakl",
+   "name": "Artakl",
+   "type": "Hero/Inf",
+   "rules": [ "Duellist (2)", "Individual", "Inspiring", "Pathfinder", "Scout", "Slayer (3)", "Stealthy", "Vicious", "Deadly Blow", "Blowpipe: 18\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "3+", "de": "4+", "us": 1, "att": "5", "ne": "13+", "ht": 2, "pts": 185 }
+   ],
+   "note": "One Regiment of Ghekkotah Hunters in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "zakke",
+   "name": "Z'akke",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Inspiring", "Fuel for the Fire", "Elemental Spark", "Conflagration of Pain", "Fireball (6)", "Bane Chant (2)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "D6", "ne": "13+", "ht": 2, "pts": 185 }
+   ],
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "ghekkotah-skylord",
+   "name": "Ghekkotah Skylord",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Fly", "Inspiring", "Pathfinder", "Thunderous Charge (1)", "Vicious", "Deadly Blow", "Firesparks: 18\""
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "3+", "de": "4+", "us": 1, "att": "4", "ne": "13+", "ht": 4, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ghekkotah-warriors",
+   "name": "Ghekkotah Warriors",
+   "type": "Infantry",
+   "rules": [ "Pathfinder", "Vicious (Combat)"
+   ],
+   "traits": [ "Ghekkotah"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "5+", "sh": "-", "de": "3+", "us": 1, "att": "10", "ne": "10+", "ht": 2, "pts": 60 }, { "s": "R", "cat": "core", "sp": 6, "me": "5+", "sh": "-", "de": "3+", "us": 2, "att": "12", "ne": "14+", "ht": 2, "pts": 80 }, { "s": "H", "cat": "core", "sp": 6, "me": "5+", "sh": "-", "de": "3+", "us": 3, "att": "25", "ne": "21+", "ht": 2, "pts": 125 }
+   ],
+   "opts": [ { "t": "Hordes in this army may upgrade to a Legion (30 Att, Ne 27+, Unit Strength (+1), base size 200x120mm - Requires Ghekkotah Clutch Warden)", "n": "", "p": { "T": 0, "R": 0, "H": 35 }, "fx": { "ne": "27+" } }, { "t": "Poisoned Edges: gain Deadly Blow (Combat)", "n": "", "p": { "T": 5, "R": 10, "H": 15 }, "fx": {} }
+   ]
+  },
+  {
+   "id": "salamander-unblooded",
+   "name": "Salamander Unblooded",
+   "type": "Heavy Infantry",
+   "rules": [ "Thunderous Charge (1)", "Wild Charge (D3)"
+   ],
+   "traits": [ "Flamebound"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "11+", "ht": 2, "pts": 80 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "15", "ne": "15+", "ht": 2, "pts": 105 }, { "s": "H", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "30", "ne": "23+", "ht": 2, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "salamander-primes",
+   "name": "Salamander Primes",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (1)"
+   ],
+   "traits": [ "Flamebound"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 95 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 125 }, { "s": "H", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 4, "att": "25", "ne": "24+", "ht": 2, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ember-sprites",
+   "name": "Ember Sprites",
+   "type": "Large Infantry",
+   "rules": [ "Fearless", "Height (1)", "Shambling", "Vicious", "Embersparks: 12\""
+   ],
+   "traits": [ "Elemental", "Swarm"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "5+", "sh": "5+", "de": "3+", "us": 1, "att": "7", "ne": "11+", "ht": 1, "pts": 75 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "kaisenor-lancers",
+   "name": "Kaisenor Lancers",
+   "type": "Cavalry",
+   "rules": [ "Crushing Strength (1)", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Flamebound"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 8, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "13+", "ht": 3, "pts": 125 }, { "s": "R", "cat": "core", "sp": 8, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "20", "ne": "16+", "ht": 3, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ghekkotah-hunters",
+   "name": "Ghekkotah Hunters",
+   "type": "Infantry",
+   "rules": [ "Feint", "Pathfinder", "Scout", "Stealthy", "Blowpipes: 18\", Vicious (Ranged)"
+   ],
+   "traits": [ "Ghekkotah"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 7, "me": "5+", "sh": "5+", "de": "3+", "us": 1, "att": "8", "ne": "10+", "ht": 2, "pts": 105 }, { "s": "R", "cat": "spec", "sp": 7, "me": "5+", "sh": "5+", "de": "3+", "us": 2, "att": "10", "ne": "14+", "ht": 2, "pts": 135 }
+   ],
+   "opts": [ { "t": "Exchange Blowpipes for Bows: 24\", Vicious (Ranged)", "n": "", "p": { "T": 5, "R": 10 }, "fx": { "add": [ "Vicious (Ranged)" ] } }, { "t": "Favoured Hatchlings: One Regiment of Ghekkotah Hunters may be upgraded to Favoured Hatchlings gaining Me 4+", "n": "", "p": { "T": 0, "R": 5 }, "one": 1, "fx": {} }, { "t": "Poisoned Edges: gain Deadly Blow", "n": "", "p": 10, "fx": {} }
+   ]
+  },
+  {
+   "id": "corsairs",
+   "name": "Corsairs",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (1)", "Firelocks: 18\", Piercing (1)"
+   ],
+   "traits": [ "Corsair", "Flamebound"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "4+", "sh": "5+", "de": "4+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 110 }, { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "5+", "de": "4+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 140 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ceremonial-guard",
+   "name": "Ceremonial Guard",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (1)", "Headstrong", "Phalanx"
+   ],
+   "traits": [ "Flamebound"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "12", "ne": "12+", "ht": 2, "pts": 115 }, { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "15", "ne": "16+", "ht": 2, "pts": 150 }, { "s": "H", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 4, "att": "30", "ne": "24+", "ht": 2, "pts": 245 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ancients",
+   "name": "Ancients",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Rallying"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 4, "me": "3+", "sh": "-", "de": "6+", "us": 1, "att": "10", "ne": "13+", "ht": 2, "pts": 145 }, { "s": "R", "cat": "spec", "sp": 4, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "12", "ne": "17+", "ht": 2, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "fire-elementals",
+   "name": "Fire Elementals",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Shambling", "Vicious (Combat)"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 135 }, { "s": "R", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "tyrants",
+   "name": "Tyrants",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Wild Charge (D3)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "15", "ne": "14+", "ht": 3, "pts": 145 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "30", "ne": "17+", "ht": 3, "pts": 235 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "scorchwings",
+   "name": "Scorchwings",
+   "type": "Large Cavalry",
+   "rules": [ "Feint", "Fly", "Pathfinder", "Thunderous Charge (1)", "Firesparks: 18\""
+   ],
+   "traits": [ "Elemental"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 10, "me": "3+", "sh": "5+", "de": "4+", "us": 1, "att": "7", "ne": "13+", "ht": 4, "pts": 140 }, { "s": "R", "cat": "sup", "sp": 10, "me": "3+", "sh": "5+", "de": "4+", "us": 2, "att": "14", "ne": "16+", "ht": 4, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "rhinosaur-cavalry",
+   "name": "Rhinosaur Cavalry",
+   "type": "Large Cavalry",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Fearless", "Thunderous Charge (2)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "15+", "ht": 4, "pts": 165 }, { "s": "R", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "18+", "ht": 4, "pts": 235 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "lekelidon",
+   "name": "Lekelidon",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (1)", "Height (3)", "Caustic Spit: 18\", Piercing (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "5+", "de": "4+", "us": 2, "att": "5", "ne": "13+", "ht": 3, "pts": 105 }
+   ],
+   "opts": [ { "t": "Killer Instinct: losing Caustic Spit and changing Sh to - but gain Sp 7, Wild Charge (D3) and Att:7 (Lord of the Hunt)", "n": "", "p": 0, "fx": { "spd": 7, "att": "7", "drop": [ "Caustic" ] } }
+   ]
+  },
+  {
+   "id": "komodon",
+   "name": "Komodon",
+   "type": "Monster",
+   "rules": [ "Blast (D3 - Combat)", "Crushing Strength (1)", "Height (3)", "Bile Globbule: 36\", Blast (D3+1), Indirect, Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "4+", "sh": "5+", "de": "4+", "us": 2, "att": "3", "ne": "13+", "ht": 3, "pts": 150 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "greater-fire-elemental",
+   "name": "Greater Fire Elemental",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (3)", "Fearless", "Shambling", "Strider", "Vicious (Combat)", "Fireball (4)"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "phoenix",
+   "name": "Phoenix",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (1)", "Fly", "Radiance of Life", "Regeneration (4+)"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 8, "me": "3+", "sh": "-", "de": "3+", "us": 2, "att": "5", "ne": "17+", "ht": 5, "pts": 165 }
+   ],
+   "opts": [ { "t": "Heal (4)", "n": "", "p": 0, "fx": {} }, { "t": "Firesparks: 18\", Sh 5+, Att:10", "n": "", "p": 0, "fx": {} }, { "t": "Both Heal (4) and Firesparks: 18\", Sh 5+, Att:10", "n": "", "p": 20, "fx": {} }, { "t": "Hraath may upgrade one Phoenix in this army to a Wildfire Phoenix [U], gaining +3 attacks, Vicious (Combat) and Battle Presence (Vicious - Flamebound Trait only). The Wildfire Phoenix may not take any other options", "n": "", "p": 10, "one": 1, "fx": { "add": [ "Vicious (Combat)" ] } }
+   ]
+  },
+  {
+   "id": "fire-drake",
+   "name": "Fire Drake",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (2)", "Rampage (3 - Combat)", "Firebreath: 12\""
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "4+", "sh": "4+", "de": "5+", "us": 2, "att": "12", "ne": "18+", "ht": 5, "pts": 185 }
+   ],
+   "opts": [ { "t": "May have Wings, gaining Fly and Sp 10", "n": "", "p": 40, "fx": { "spd": 10, "add": [ "Fly" ] } }
+   ]
+  },
+  {
+   "id": "ghekkotah-slasher",
+   "name": "Ghekkotah Slasher",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (2)", "Strider", "Sharpstick Thrower: 36\", Att: 2, Blast (D3), Piercing (2)"
+   ],
+   "traits": [ "Ghekkotah"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "5+", "de": "5+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 200 }
+   ],
+   "opts": [ { "t": "Poisoned Edges: gain Deadly Blow (Ranged)", "n": "", "p": 5, "fx": {} }
+   ]
+  }
+ ],
+ "forms": [
+  {
+   "id": "defenders-of-haelthorn",
+   "name": "Defenders of Haelthorn",
+   "p": 325,
+   "cat": "core",
+   "who": "zakke",
+   "units": [ { "id": "haelthorn-salamanders", "name": "Haelthorn Salamanders", "type": "?", "rules": [ "Crushing Strength (1)", "Glory of Old", "Unbreakable Spirit" ], "traits": [ "Defenders of Haelthorn" ], "rows": [ { "s": "T", "cat": "form", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "10+", "ht": 2, "pts": 105 } ], "opts": [], "form": "defenders-of-haelthorn" }, { "id": "jandrixs-scouts", "name": "Jandrix's Scouts", "type": "?", "rules": [ "Deadly Blow", "Pathfinder", "Vicious (Combat)" ], "traits": [ "Ghekkotah", "Defenders of Haelthorn" ], "rows": [ { "s": "T", "cat": "form", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "10+", "ht": 2, "pts": 85 } ], "opts": [], "form": "defenders-of-haelthorn" }, { "id": "valths-lancers", "name": "Val'th's Lancers", "type": "?", "rules": [ "Crushing Strength (1)", "Thunderous Charge (1)" ], "traits": [ "Flamebound", "Defenders of Haelthorn" ], "rows": [ { "s": "T", "cat": "form", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "13+", "ht": 3, "pts": 135 } ], "opts": [], "form": "defenders-of-haelthorn" }
+   ]
+  }
+ ],
+ "lib": [
+  [
+   "Smoulder",
+   [ [ 3, 20 ]
+   ]
+  ],
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}

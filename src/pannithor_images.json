@@ -2335,6 +2335,26 @@
    "images/pannithor/z-akke.webp",
    "Z'akke miniature",
    "Mantic Games website (manticgames.com), picture champions-salamander-champion-zakke-isolated-web.png"
+  ],
+  [
+   "images/kow4/salamanders-zakke.webp",
+   "Z'akke",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-haelthorn-salamanders.webp",
+   "Haelthorn Salamanders",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-jandrixs-scouts.webp",
+   "Jandrix's Scouts",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-valths-lancers.webp",
+   "Val'th's Lancers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "xorxoi-prowlmaster": [
@@ -2429,6 +2449,11 @@
    "images/pannithor/rakwas.webp",
    "Rakwas the Pale Rider, painted by Mich Cie",
    "Mantic Games website (manticgames.com), picture rakwas-store-listing.webp"
+  ],
+  [
+   "images/kow4/salamanders-rakwas.webp",
+   "Rakwas",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "armada-rulebook": [
@@ -3264,6 +3289,16 @@
    "images/vanguard/salamanders-ceremonial-guard.webp",
    "Ceremonial Guard, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-salamander-primes.webp",
+   "Salamander Primes",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-ceremonial-guard.webp",
+   "Ceremonial Guard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ghekkotah-warriors-and-clutch-wardens": [
@@ -3271,6 +3306,26 @@
    "images/pannithor/kb-ghekkotah.webp",
    "A reptilian warrior with a hatchet",
    "Kings of War: The World of Pannithor (Mantic Games), p. 125"
+  ],
+  [
+   "images/kow4/salamanders-ghekkotah-clutch-warden.webp",
+   "Ghekkotah Clutch Warden",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-ghekkotah-warriors.webp",
+   "Ghekkotah Warriors",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-ghekkotah-hunters.webp",
+   "A Ghekkotah, art from the background book",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-ghekkotah-slasher.webp",
+   "Ghekkotah Slasher",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ghekkotah": [
@@ -3331,6 +3386,16 @@
   [
    "images/kow4/forces-of-nature-greater-water-elemental.webp",
    "Greater Water Elemental",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-fire-elementals.webp",
+   "Fire Elementals",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-greater-fire-elemental.webp",
+   "Greater Fire Elemental",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
@@ -5989,6 +6054,11 @@
    "images/vanguard/salamanders-unblooded.webp",
    "Unblooded, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-salamander-unblooded.webp",
+   "Salamander Unblooded",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "corsairs": [
@@ -5996,6 +6066,11 @@
    "images/vanguard/salamanders-corsair.webp",
    "Corsair, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-corsairs.webp",
+   "Corsairs",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "tyrants": [
@@ -6003,6 +6078,11 @@
    "images/vanguard/salamanders-tyrant.webp",
    "Tyrant, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-tyrants.webp",
+   "Tyrants",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "lekelidon-and-komodon": [
@@ -6010,6 +6090,16 @@
    "images/vanguard/salamanders-lekelidon.webp",
    "Lekelidon, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-lekelidon.webp",
+   "Lekelidon",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-komodon.webp",
+   "Komodon",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "mage-priest": [
@@ -6017,6 +6107,11 @@
    "images/vanguard/salamanders-mage-priest.webp",
    "Mage-Priest, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-mage-priest.webp",
+   "Mage Priest",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "firebrand": [
@@ -6029,6 +6124,11 @@
    "images/vanguard/mercs-firebrand.webp",
    "Firebrand, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-firebrand.webp",
+   "Firebrand",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "clan-lord-and-battle-captain": [
@@ -6036,6 +6136,26 @@
    "images/vanguard/salamanders-battle-captain.webp",
    "Battle-Captain, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-clan-lord.webp",
+   "Clan Lord",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-clan-lord-on-fire-drake.webp",
+   "Clan Lord on Fire Drake",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-herald.webp",
+   "A Ceremonial Guard, standing in for a Herald",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-battle-captain.webp",
+   "Battle Captain",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "rordin": [
@@ -6810,6 +6930,11 @@
    "images/kow4/basileans-phoenix.webp",
    "Phoenix",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-phoenix.webp",
+   "Phoenix",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "heavy-arbalest": [
@@ -7299,6 +7424,11 @@
  "scorchwings": [
   [
    "images/kow4/forces-of-nature-scorchwings.webp",
+   "Scorchwings",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/salamanders-scorchwings.webp",
    "Scorchwings",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
@@ -8030,6 +8160,69 @@
   [
    "images/kow4/ratkin-blight-spewer.webp",
    "Blight Spewer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ylatar": [
+  [
+   "images/kow4/salamanders-ylatar.webp",
+   "A veteran Salamander from Vanguard, standing in for Ylatar",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "hraath-flamespitter": [
+  [
+   "images/kow4/salamanders-hraath-flamespitter.webp",
+   "A veteran Salamander from Vanguard, standing in for Hraath",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "artakl": [
+  [
+   "images/kow4/salamanders-artakl.webp",
+   "Artakl",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ghekkotah-skylord": [
+  [
+   "images/kow4/salamanders-ghekkotah-skylord.webp",
+   "Ghekkotah Skylord",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ember-sprites": [
+  [
+   "images/kow4/salamanders-ember-sprites.webp",
+   "Ember Sprites",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "kaisenor-lancers": [
+  [
+   "images/kow4/salamanders-kaisenor-lancers.webp",
+   "Kaisenor Lancers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "salamander-ancients": [
+  [
+   "images/kow4/salamanders-ancients.webp",
+   "Ancients riding Rhinosaurs",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "rhinosaur-cavalry": [
+  [
+   "images/kow4/salamanders-rhinosaur-cavalry.webp",
+   "Rhinosaur Cavalry",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "fire-drakes": [
+  [
+   "images/kow4/salamanders-fire-drake.webp",
+   "The Fire Drake of the Clan Lord kit",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],

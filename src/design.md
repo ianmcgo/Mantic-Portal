@@ -1842,6 +1842,21 @@ Ian, 1 Jan 2027: any unit in a list can be duplicated, in every builder. A new b
 - Epic Warpath already had ⧉. A unit loaded in a transport is its own unit, so it is not copied with the transport.
 - Saved lists keep their format, so Play reads copies like any other unit.
 
+## Salamanders (v1.242)
+
+Source: Ian's saved Mantic Companion page (2 Jan 2027, 32 units, Defenders of Haelthorn), saved with an empty list, so Command Orders and rule texts were missing.
+
+- Orders and rules come from autumn 2026 printouts (kowmasters.com/files/lists/491/595, a tournament list on puggimer.net) and the Tabletop Battles article on the Arrogance changes, in own words.
+- No text found: the spell Smoulder (`hide` and `missing`).
+- Guesses: Path of Fire succeeds on 4+ (the older Will of the Ancients does). Height 3 on a raptor, 4 on a rhinosaur. Poisoned Edges and Favoured Hatchlings need a Ghekkotah Clutch Warden in the army (`with`), because both are rules of that unit.
+- New option key `gopt`: the General must have the option of that name (Killer Instinct needs Lord of the Hunt). Checked in `k4Issues`.
+- Orders in K4P_CMD: `cflame` (a Fireball in `u.mag` with `tmp`, removed in `k4pTurn`), `kshield` (order key `min: 2`, +1 in `k4pDe`), Rekindle uses `tonic`. `pathfire` is split by `k4pOrds` into Path of Fire: Speed (`pfsp`) and Path of Fire: Pathfinder (`pfpa`); two successes give both. States spr and pf both stop a Charge!.
+- Unbreakable Spirit: `k4pSpirit`, no Nerve test while not Devastated, no Withdraw!. Glory of Old: `k4pGlory`, three dice, the two lowest count; the AI reckons it as +1.5 Nerve.
+- Fuel for the Fire and Elemental Spark skip spells with `lib` or `art`.
+- Pictures: `k4_img_salamanders.py <folder>`, needs scipy. `@` is a picture of this repository, `=` a photo with its scene. Stand-ins are named under the picture: Ylatar, Hraath, Herald, Ghekkotah Hunters, Ancients, Fire Drake.
+- Wiki: the Herald is on the Clan Lord page, because `salamander-herald` is an Armada ship. The Slasher and the Hunters are on the Ghekkotah Warriors page.
+- Test: 222 AI games covering every unit against the other armies (50 of them after merging v1.241); builder, wiki and printout at 1300 and 390 px, Play at 1300 px.
+
 ## Kingdoms of Men (v1.236)
 
 Source: Ian's saved Mantic Companion page (30 units, no Formations), saved with an empty list, so Command Orders and some rules were missing.
@@ -1942,7 +1957,7 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Pictures: `k4_img_ratkin.py <folder>`. Stand-ins, named under the picture: Mother Cryza (Brood Mother in Veer-myn colours), Tunnel Runners and Tangle (Veer-myn), Wretches (Ratkin Slave). Warriors, Shock Troops, Scurriers and Hackpaws are small Vanguard pictures. Clawshots stay a group photo, no single model found.
 - Checked: 90 automatic games, and 44 more after the merges with the other new armies, every unit fielded, no overlaps, units off the table or dead links; Tunnel Warfare by hand at 1300 and 844x390; builder and wiki at 1300 and 390 px; no pictures in the printout.
 
-### Undead (v1.242)
+### Undead (v1.243)
 - Source: Ian's saved Companion page (2 January 2027), 27 units, no Formations. Saved with an empty list, so order and rule texts come from tournament printouts on kowmasters.com (491/883, 506/701, autumn 2026, before Arrogance) and an article on kronikikampanii.pl, in own words.
 - Raise the Dead: one printout says +n Lifeleech, a later one +n+1. The app uses n+1.
 - No text found: Grave Guardian (Barrow Wight), Master of Death (Necromancer), Crashing Path (Revenant King on Undead Giant Wyrm). Listed in `missing` and K4P_PLANNED.
@@ -1951,7 +1966,7 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - New data: `s` in a `cat` rule may hold several sizes ("TR" = Troop or Regiment).
 - Play: orders raise and dance, states rais, danc (2 = also Pathfinder) and utter. Always test Shambling with `k4pSham(u)`, never `u.R.includes`, because Dance of Death takes it away.
 - Pictures: `k4_img_undead.py <folder>` (needs scipy). Ziunok uses Mantic's Arkosaur Necromancer, as the Companion does. Stand-in: the winged Giant Wyrm King is shown without wings. Revenants is a group photo.
-- Checked: 40 automatic games against all twelve other armies and itself, all 27 units fielded, no overlaps, units off the table or dead links; options, General's unlocks, both orders and Whispers by script; builder, wiki and Play at desktop and phone size; no pictures in the printout.
+- Checked: about 100 automatic games against every other army in the app and itself, all 27 units fielded, no overlaps, units off the table or dead links; options, General's unlocks, both orders and Whispers by script; builder, wiki and Play at desktop and phone size; no pictures in the printout.
 
 ## Kings of War 4th formations in force building (v1.232)
 
