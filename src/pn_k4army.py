@@ -32,9 +32,21 @@ def cut(text):
 
 
 def put(a, text, src):
-    a['text'] = (cut(a['text']) + '\n\n' + HEAD + '\n\n' + text).strip()
-    a['k4src'] = [s for s in src if s not in a['src']]
-    a['src'] = a['src'] + a['k4src']
+    i = a['text'].find(HEAD)
+    if i < 0:
+        a['text'] = (a['text'] + '\n\n' + HEAD + '\n\n' + text).strip()
+    else:
+        j = a['text'].find('\n## ', i + len(HEAD))
+        j = len(a['text']) if j < 0 else j
+        a['text'] = (a['text'][:j].rstrip() + '\n\n' + text + '\n' + a['text'][j:]).strip()
+    fresh = [s for s in src if s not in a['src']]
+    a['k4src'] = a.get('k4src', []) + fresh
+    a['src'] = a['src'] + fresh
+
+
+def same(path, img):
+    a, b = os.path.join(BASE, '..', path), os.path.join(BASE, '..', 'images', 'kow4', img + '.webp')
+    return os.path.exists(a) and open(a, 'rb').read() == open(b, 'rb').read()
 
 
 def main():
@@ -80,7 +92,7 @@ def main():
             if not any(x in by[s]['src'] for x in w['stats']):
                 by[s]['src'] = by[s]['src'] + w['stats']
                 by[s]['k4src'] = by[s].get('k4src', []) + w['stats']
-            if u.get('img'):
+            if u.get('img') and not any(same(e[0], u['img']) for e in im.get(s, [])):
                 im.setdefault(s, []).append([f'images/kow4/{u["img"]}.webp', w.get('captions', {}).get(u['id'], u['name']), PIC + (', ' + w['credits'][u['id']] if u['id'] in w.get('credits', {}) else '')])
         extra = set(w['units']) - {u['id'] for u in units}
         if extra:

@@ -1,0 +1,453 @@
+{
+ "id": "kingdoms-of-men",
+ "name": "Kingdoms of Men",
+ "units": [
+  {
+   "id": "baron",
+   "name": "Baron",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Individual", "Very Inspiring", "Duellist (2)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "14+", "ht": 2, "pts": 135 }
+   ],
+   "warlord": 1,
+   "gent": "Aura (Elite (Combat) - Noble Trait only).",
+   "opts": [ { "t": "Mount on a horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 25, "fx": {} }
+   ]
+  },
+  {
+   "id": "duke",
+   "name": "Duke",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Elite (Combat)", "Individual", "Very Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "14+", "ht": 2, "pts": 140 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Aura (Iron Resolve (+1) - Noble Trait only). Foot Guard Regiments and Hordes in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "agitator",
+   "name": "Agitator",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Inspiring", "Wild Charge (D3)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "6", "ne": "15+", "ht": 2, "pts": 145 }
+   ],
+   "warlord": 1,
+   "gent": "Aura (Retaliate! - Mob Trait only); Fanatics Regiments or Hordes in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "the-captain",
+   "name": "The Captain",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Rallying (Stoic and Mercenary Traits only)", "Individual", "Very Inspiring", "Redeploy (2)", "Strategist", "The Captain"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "15+", "ht": 2, "pts": 185 }
+   ],
+   "warlord": 1,
+   "gent": "Drilled militia: All Militia Mob units lose the Mob Trait and gain the Mercenary Trait. Any Militia Mob Hordes in this army may upgrade to a Legion (gaining Att:30, Ne 27+, Unit Strength (+1), and with Base: 200x120mm) for +30pts.",
+   "opts": [ { "t": "Mount on a horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 20, "fx": {} }
+   ]
+  },
+  {
+   "id": "duke-on-great-winged-beast",
+   "name": "Duke (on Great Winged Beast)",
+   "type": "Hero/Titan",
+   "rules": [ "Crushing Strength (3)", "Elite (Combat)", "Fly", "Very Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "17+", "ht": 5, "pts": 250 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Aura (Iron Resolve (+1) - Noble Trait only). May choose to make one Regiment of Beast Knights in this army a Specialist choice.",
+   "opts": []
+  },
+  {
+   "id": "army-standard-bearer",
+   "name": "Army Standard Bearer",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Very Inspiring", "Yielding"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "11+", "ht": 2, "pts": 65 }
+   ],
+   "opts": [ { "t": "Mount on a horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 20, "fx": {} }
+   ]
+  },
+  {
+   "id": "wizard",
+   "name": "Wizard",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Yielding"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 70 }
+   ],
+   "opts": [ { "t": "Mount on a horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 20, "fx": {} }, { "t": "Fireball (3)", "n": "Fireball (3)", "p": 20, "g": "sp", "fx": { "add": [ "Fireball (3)" ] } }, { "t": "Bane Chant (2)", "n": "Bane Chant (2)", "p": 20, "g": "sp", "fx": { "add": [ "Bane Chant (2)" ] } }, { "t": "Heal (3)", "n": "Heal (3)", "p": 15, "g": "sp", "fx": { "add": [ "Heal (3)" ] } }, { "t": "Lightning Bolt (3)", "n": "Lightning Bolt (3)", "p": 20, "g": "sp", "fx": { "add": [ "Lightning Bolt (3)" ] } }, { "t": "Wind Blast (5)", "n": "Wind Blast (5)", "p": 20, "g": "sp", "fx": { "add": [ "Wind Blast (5)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "hero",
+   "name": "Hero",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Individual", "Inspiring", "Bob or Amanda"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "3", "ne": "12+", "ht": 2, "pts": 100 }
+   ],
+   "opts": [ { "t": "Mount on a horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 20, "fx": {} }, { "t": "The Hood: Gain Rallying (Stoic and Mob Traits only), Aura (Pathfinder (Stoic or Mob Traits only)) and a Longbow: 24\", Sh 4+. This option can't be taken with the horse mount option", "n": "", "p": 35, "one": 1, "fx": { "add": [ "Pathfinder" ] } }, { "t": "Veteran of Many Battles: Gain Rallying (Stoic and Noble Traits only) and +2 Att", "n": "", "p": 15, "fx": {} }
+   ]
+  },
+  {
+   "id": "hero-on-winged-beast",
+   "name": "Hero on Winged Beast",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (2)", "Fly", "Very Inspiring"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "14+", "ht": 4, "pts": 160 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "shield-wall",
+   "name": "Shield Wall",
+   "type": "Infantry",
+   "rules": [ "Big Shield (1)"
+   ],
+   "traits": [ "Stoic"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "3+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 65 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "3+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 85 }, { "s": "H", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "3+", "us": 4, "att": "25", "ne": "24+", "ht": 2, "pts": 150 }
+   ],
+   "opts": [ { "t": "May upgrade with chainmail, gaining De 4+", "n": "", "p": { "T": 15, "R": 20, "H": 25 }, "fx": { "de": "4+" } }
+   ]
+  },
+  {
+   "id": "bowmen",
+   "name": "Bowmen",
+   "type": "Infantry",
+   "rules": [ "Bows: 24\""
+   ],
+   "traits": [ "Stoic"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "5+", "sh": "6+", "de": "3+", "us": 1, "att": "8", "ne": "11+", "ht": 2, "pts": 70 }, { "s": "R", "cat": "core", "sp": 5, "me": "5+", "sh": "6+", "de": "3+", "us": 2, "att": "10", "ne": "15+", "ht": 2, "pts": 95 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "6+", "de": "3+", "us": 4, "att": "20", "ne": "22+", "ht": 2, "pts": 155 }
+   ],
+   "opts": [ { "t": "Upgrade to Crossbowmen: 24\", Piercing (1)", "n": "", "p": { "T": 5, "R": 5, "H": 10 }, "fx": { "add": [ "Piercing (1)" ] } }, { "t": "Upgrade to Fusiliers: 24\", Piercing (2), Reload", "n": "", "p": { "T": 5, "R": 5, "H": 10 }, "fx": { "add": [ "Piercing (2)" ] } }, { "t": "Hatchets: gain Me 4+", "n": "", "p": { "T": 5, "R": 10, "H": 15 }, "fx": {} }
+   ]
+  },
+  {
+   "id": "militia-mob",
+   "name": "Militia Mob",
+   "type": "Infantry",
+   "rules": [],
+   "traits": [ "Mob"
+   ],
+   "rows": [ { "s": "R", "cat": "aux", "sp": 5, "me": "5+", "sh": "-", "de": "3+", "us": 2, "att": "12", "ne": "14+", "ht": 2, "pts": 70 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "3+", "us": 3, "att": "25", "ne": "21+", "ht": 2, "pts": 110 }
+   ],
+   "opts": [ { "t": "Any Militia Mob Hordes in this army may upgrade to a Legion (gaining Att:30, Ne 27+, Unit Strength (+1), and with Base: 200x120mm) - Requires The Captain as the army General", "n": "", "p": { "R": 0, "H": 30 }, "fx": { "att": "30", "ne": "27+" } }
+   ]
+  },
+  {
+   "id": "polearms",
+   "name": "Polearms",
+   "type": "Infantry",
+   "rules": [],
+   "traits": [ "Stoic"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "3+", "us": 1, "att": "12", "ne": "11+", "ht": 2, "pts": 75 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "3+", "us": 2, "att": "15", "ne": "15+", "ht": 2, "pts": 100 }, { "s": "H", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "3+", "us": 4, "att": "30", "ne": "24+", "ht": 2, "pts": 170 }
+   ],
+   "opts": [ { "t": "Halberdiers: gain Crushing Strength (1) for free", "n": "", "p": 0, "fx": { "add": [ "Crushing Strength (1)" ] } }, { "t": "Spearmen: gain De 4+ and Phalanx", "n": "", "p": { "T": 0, "R": 5, "H": 5 }, "fx": { "de": "4+" } }, { "t": "Pikemen: gain Ensnare and Phalanx", "n": "", "p": { "T": 5, "R": 5, "H": 15 }, "fx": {} }
+   ]
+  },
+  {
+   "id": "knights",
+   "name": "Knights",
+   "type": "Cavalry",
+   "rules": [ "Headstrong", "Thunderous Charge (3)"
+   ],
+   "traits": [ "Noble"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "13+", "ht": 3, "pts": 135 }, { "s": "R", "cat": "core", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "16+", "ht": 3, "pts": 195 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "halfling-braves",
+   "name": "Halfling Braves",
+   "type": "Infantry",
+   "rules": [ "Spellward"
+   ],
+   "traits": [ "Stoic"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "R", "cat": "spec", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "14+", "ht": 2, "pts": 85 }
+   ],
+   "opts": [ { "t": "May have Spears gaining +3 attacks and Phalanx", "n": "", "p": 10, "fx": {} }
+   ]
+  },
+  {
+   "id": "fanatics",
+   "name": "Fanatics",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Wild Charge (D3)", "Headstrong"
+   ],
+   "traits": [ "Mob"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "3+", "us": 1, "att": "12", "ne": "11+", "ht": 2, "pts": 95 }, { "s": "R", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "3+", "us": 2, "att": "15", "ne": "15+", "ht": 2, "pts": 125 }, { "s": "H", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "3+", "us": 4, "att": "25", "ne": "24+", "ht": 2, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "foot-guard",
+   "name": "Foot Guard",
+   "type": "Infantry",
+   "rules": [ "Headstrong"
+   ],
+   "traits": [ "Noble"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "12", "ne": "12+", "ht": 2, "pts": 105 }, { "s": "R", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "15", "ne": "16+", "ht": 2, "pts": 135 }, { "s": "H", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 4, "att": "25", "ne": "25+", "ht": 2, "pts": 215 }
+   ],
+   "opts": [ { "t": "Exchange shields for two-handed weapons, lowering De to 4+ and gain Crushing Strength (1)", "n": "", "p": 0, "fx": { "de": "4+", "add": [ "Crushing Strength (1)" ] } }, { "t": "Foot Guard Regiments in this army may be upgraded to Duke's Retainers gaining Elite (Combat) and Ne 17+ - Requires Duke [R]", "n": "", "p": { "T": 0, "R": 10, "H": 0 }, "fx": { "ne": "17+", "add": [ "Elite (Combat)" ] } }
+   ]
+  },
+  {
+   "id": "halfling-poachers",
+   "name": "Halfling Poachers",
+   "type": "Infantry",
+   "rules": [ "Pathfinder", "Scout", "Spellward", "Stealthy", "Bows: 24\""
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "5+", "de": "3+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 140 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "dogs-of-war",
+   "name": "Dogs of War",
+   "type": "Infantry",
+   "rules": [],
+   "traits": [ "Mercenary"
+   ],
+   "rows": [ { "s": "H", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "30", "ne": "24+", "ht": 2, "pts": 205 }
+   ],
+   "opts": [ { "t": "The Icebound Frostblades gaining Me 3+, Phalanx and Vicious (Combat) for free", "n": "", "p": 0, "one": 1, "fx": { "add": [ "Vicious (Combat)" ] } }, { "t": "Flaxhoof's Golden Horns gaining Crushing Strength (1), +1 Sp, Strider and Pathfinder", "n": "", "p": 15, "one": 1, "fx": { "add": [ "Crushing Strength (1)", "Strider", "Pathfinder" ] } }, { "t": "The Trident Company gaining Ensnare, Phalanx and De 5+", "n": "", "p": 35, "one": 1, "fx": { "de": "5+" } }
+   ]
+  },
+  {
+   "id": "light-cavalry",
+   "name": "Light Cavalry",
+   "type": "Cavalry",
+   "rules": [ "Feint", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Noble"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 9, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "7", "ne": "12+", "ht": 3, "pts": 95 }, { "s": "R", "cat": "spec", "sp": 9, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "14", "ne": "15+", "ht": 3, "pts": 130 }
+   ],
+   "opts": [ { "t": "Shortbows: 18\", Sh 5+, lose Thunderous Charge", "n": "", "p": { "T": 15, "R": 30 }, "fx": {} }, { "t": "Carbines: 18\", Sh 5+, Piercing (1) - lose Thunderous Charge", "n": "", "p": { "T": 20, "R": 35 }, "fx": { "add": [ "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "chariots",
+   "name": "Chariots",
+   "type": "Chariot",
+   "rules": [ "Brutal (1)", "Thunderous Charge (2)"
+   ],
+   "traits": [ "Noble"
+   ],
+   "rows": [ { "s": "R", "cat": "spec", "sp": 8, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "15", "ne": "15+", "ht": 4, "pts": 135 }
+   ],
+   "opts": [ { "t": "May take Shortbows: 18\", Sh 5+, Att:8", "n": "", "p": 15, "fx": {} }, { "t": "May take Black Powder weapons: 18\", Sh 5+, Att:8, Piercing (1)", "n": "", "p": 20, "fx": { "add": [ "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "beast-knights",
+   "name": "Beast Knights",
+   "type": "Large Cavalry",
+   "rules": [ "Crushing Strength (2)", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Noble"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "14+", "ht": 4, "pts": 150 }, { "s": "R", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "20", "ne": "17+", "ht": 4, "pts": 230 }
+   ],
+   "opts": [ { "t": "Change Sp to 9 and Gain Fly", "n": "", "p": { "T": 30, "R": 50 }, "fx": { "add": [ "Fly" ] } }
+   ]
+  },
+  {
+   "id": "assassin",
+   "name": "Assassin",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Duellist (2)", "Individual", "Stealthy", "Assassinate", "Leaper", "Nimble", "Throwing Dagger: 12\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "4+", "de": "4+", "us": 1, "att": "4", "ne": "12+", "ht": 2, "pts": 120 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "shrine",
+   "name": "Shrine",
+   "type": "Mon/Cht",
+   "rules": [ "Fearless", "Rallying", "Crushing Strength (1)", "Thunderous Charge (1)", "Faith in Humanity", "Lightning Bolt (6)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "15+", "ht": 5, "pts": 190 }
+   ],
+   "opts": [ { "t": "Judgement of Man: Gain Battle Presence (Vicious (Combat) - Mob, Stoic and Noble Traits only)", "n": "", "p": 0, "fx": { "add": [ "Vicious (Combat)" ] } }, { "t": "Valour of Man: This unit may issue the Indomitable Will Command Order, rolling three dice with a +1 modifier", "n": "", "p": 0, "fx": {} }
+   ]
+  },
+  {
+   "id": "giant",
+   "name": "Giant",
+   "type": "Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (4)", "Height (6)", "Strider"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "D6+8", "ne": "20+", "ht": 6, "pts": 210 }
+   ],
+   "opts": [ { "t": "Giant Club: Gain Rampage (D6 - Combat)", "n": "", "p": 0, "fx": {} }, { "t": "Giant Cleaver: Gain Slayer (D6 - Combat)", "n": "", "p": 0, "fx": {} }
+   ]
+  },
+  {
+   "id": "mammoth",
+   "name": "Mammoth",
+   "type": "Titan",
+   "rules": [ "Brutal (2)", "Crushing Strength (2)", "Fearless", "Rampage (6 - Combat)", "Strider", "Thunderous Charge (2)", "Wild Charge (1)", "Base (80x100mm)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 8, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "18+", "ht": 5, "pts": 260 }
+   ],
+   "opts": [ { "t": "May take Light Artillery: 36\", Sh: 5+, Att:2, Blast (D3), Piercing (2)", "n": "", "p": 30, "fx": { "add": [ "Piercing (2)" ] } }
+   ]
+  },
+  {
+   "id": "ballista",
+   "name": "Ballista",
+   "type": "War Engine",
+   "rules": [ "Ballista: 48\", Blast (D3), Piercing (2), Reload"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "5+", "de": "4+", "us": 1, "att": "2", "ne": "11+", "ht": 2, "pts": 65 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "halfling-volley-gun",
+   "name": "Halfling Volley Gun",
+   "type": "War Engine",
+   "rules": [ "Volley Gun: 24\", Piercing (2), Reload"
+   ],
+   "traits": [ "Mercenary"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "6+", "de": "4+", "us": 1, "att": "12", "ne": "11+", "ht": 2, "pts": 75 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "siege-artillery",
+   "name": "Siege Artillery",
+   "type": "War Engine",
+   "rules": [ "Artillery Strike: 48\", Blast (D3+1), Indirect, Piercing (3), Reload"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "6+", "de": "4+", "us": 1, "att": "2", "ne": "11+", "ht": 2, "pts": 75 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "cannon",
+   "name": "Cannon",
+   "type": "War Engine",
+   "rules": [ "Grapeshot", "Cannon: 48\", Blast (D3+1), Piercing (3), Reload, Shattering (D3)", "Grapeshot: 6\", Att: 12, Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "5+", "de": "4+", "us": 1, "att": "2", "ne": "11+", "ht": 2, "pts": 90 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [],
+ "lib": [
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}
