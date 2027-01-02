@@ -5095,6 +5095,16 @@
    "images/pannithor/kb-felkhan.webp",
    "Felkhan the Lost, wight of Mhorgoth's legions",
    "Kings of War: The World of Pannithor (Mantic Games), p. 306"
+  ],
+  [
+   "images/kow4/undead-barrow-wight.webp",
+   "Barrow Wight",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-wights.webp",
+   "Wights",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "felkhan-the-lost": [
@@ -5119,6 +5129,11 @@
    "images/vanguard/undead-necromancer.webp",
    "Necromancer, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-necromancer.webp",
+   "Necromancer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "jarvis": [
@@ -5158,6 +5173,16 @@
    "images/dungeonsaga/r-bones.webp",
    "A Pile of Bones",
    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-skeleton-archers.webp",
+   "Skeleton Archers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-skeleton-warriors.webp",
+   "Skeleton Warriors",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "balefire": [
@@ -5196,6 +5221,16 @@
    "images/dungeonsaga/dwarf-revenant.webp",
    "Dwarf Revenant, Dungeon Saga model",
    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-revenants.webp",
+   "Revenants",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-revenant-cavalry.webp",
+   "Revenant Cavalry",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "lady-ilona": [
@@ -5203,6 +5238,11 @@
    "images/pannithor/kb-vampire.webp",
    "A vampire leads the dead",
    "Kings of War: The World of Pannithor (Mantic Games), p. 314"
+  ],
+  [
+   "images/kow4/undead-lady-ilona.webp",
+   "Lady Ilona",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "vampire-lord": [
@@ -5210,6 +5250,21 @@
    "images/pannithor/kb-vampire.webp",
    "A vampire leads the dead",
    "Kings of War: The World of Pannithor (Mantic Games), p. 314"
+  ],
+  [
+   "images/kow4/undead-vampire-lord.webp",
+   "Vampire Lord",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-vampire-lord-on-undead-pegasus.webp",
+   "Vampire Lord on Undead Pegasus",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-vampire-lord-on-undead-dragon.webp",
+   "Vampire Lord on Undead Dragon",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "soul-reavers": [
@@ -5227,6 +5282,16 @@
    "images/vanguard/undead-soul-reaver.webp",
    "Soul Reaver, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-soul-reaver-infantry.webp",
+   "Soul Reaver Infantry",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-soul-reaver-cavalry.webp",
+   "Soul Reaver Cavalry",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "revenant-king": [
@@ -5234,6 +5299,21 @@
    "images/pannithor/kb-revenant-king.webp",
    "A crowned lord of the dead",
    "Kings of War: The World of Pannithor (Mantic Games), p. 318"
+  ],
+  [
+   "images/kow4/undead-revenant-king-on-undead-winged-giant-wyrm.webp",
+   "Revenant King on Undead Giant Wyrm, shown without its wings",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-revenant-king-on-undead-giant-wyrm.webp",
+   "Revenant King on Undead Giant Wyrm",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-revenant-king.webp",
+   "Revenant King",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "mortibris": [
@@ -5557,6 +5637,11 @@
    "images/dungeonsaga/armoured-zombie.webp",
    "Armoured Zombie, Dungeon Saga model",
    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-zombies.webp",
+   "Zombies",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ghouls": [
@@ -5571,6 +5656,11 @@
    "images/vanguard/undead-wraith.webp",
    "Wraith, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-wraiths.webp",
+   "Wraiths",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "werewolves": [
@@ -5578,6 +5668,16 @@
    "images/vanguard/undead-werewolf.webp",
    "Werewolf, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-lykanis.webp",
+   "Lykanis",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-werewolves.webp",
+   "Werewolves",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "goreblight": [
@@ -5585,6 +5685,11 @@
    "images/vanguard/undead-goreblight.webp",
    "Goreblight, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-goreblight.webp",
+   "Goreblight",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "zombie-trolls": [
@@ -5602,6 +5707,11 @@
    "images/dungeonsaga/r-large-1.webp",
    "A Zombie Troll on the move",
    "Dungeon Saga: The Dwarf King's Quest Rulebook (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-zombie-trolls.webp",
+   "Zombie Trolls",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "abyssal-halfbreeds": [
@@ -6892,6 +7002,11 @@
    "images/kow4/empire-of-dust-balefire-catapult.webp",
    "Balefire Catapult",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-balefire-catapult.webp",
+   "Balefire Catapult",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "soul-snare": [
@@ -7614,6 +7729,32 @@
   [
    "images/kow4/northern-alliance-frost-giant.webp",
    "Frost Giant",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ziunok-iceblood": [
+  [
+   "images/kow4/undead-ziunok-iceblood.webp",
+   "Ziunok Iceblood, the Arkosaur Necromancer model",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "undead-army-standard-bearer": [
+  [
+   "images/kow4/undead-army-standard-bearer.webp",
+   "Army Standard Bearer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ghoul-packs": [
+  [
+   "images/kow4/undead-crypt-gouger.webp",
+   "Crypt Gouger",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/undead-ghouls.webp",
+   "Ghouls",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ]
