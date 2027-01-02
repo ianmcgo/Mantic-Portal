@@ -285,13 +285,23 @@ function k4pExtra(u, t) {
   if (t.hero && !k4pHas(t, "Duellist")) o.push(["Duellist", k4pVar(u, "Duellist", "c", t)]);
   return o.filter(e => k4pTop(e[1]) > 0);
 }
+const k4pArtCS = (u, t) => { const a = u.art && K4.artefacts.find(x => x.n === u.art); return a ? (a.fx.add || []).filter(x => x.startsWith("Crushing Strength (+")).map(k4pPr).filter(r => k4pOn(r, "Crushing Strength", "c", t)).reduce((s, r) => s + (parseInt(r.v) || 0), 0) : 0; };
+function k4pBetr(u, t, o) {
+  if (!parseInt(t.me) || (o.bt == null && !k4pSt(t, "betr"))) return false;
+  if (o.bt != null) return !!o.bt;
+  if (t.btr && t.btr[0] === P4.g.tc) return t.btr[1] === u.id;
+  const L = k4pLinks(t);
+  return L.length < 2 || k4pBetrPick(t) === u.id;
+}
+const k4pBetrPick = t => k4pLinks(t).map(l => { const q = {ch: l.v.ch, hin: l.v.hin}; return [l.v.id, k4pHits(l.v, t, l.f, Object.assign({bt: 0}, q)) - k4pHits(l.v, t, l.f, Object.assign({bt: 1}, q))]; }).sort((a, b) => a[1] - b[1])[0][0];
 function k4pStrike(u, t, face, o) {
+  const bt = k4pBetr(u, t, o);
   const ch = o.ch, hin = ch && o.hin, fr = face === "front", de = fr ? k4pShield(t, "c", parseInt(t.de)) : parseInt(t.de), as = t.hero && k4pHas(u, "Assassinate");
-  const h = k4pNeed(parseInt(u.me) + (hin ? 1 : 0) + (fr && k4pHas(t, "Ensnare", "c") ? 1 : 0) - (u.R.includes("Brew of Sharpness") ? 1 : 0));
-  const cs = Math.max(as ? 2 : 0, k4pNum(u, "Crushing Strength", "c", t)) + (ch && !hin ? Math.max(k4pNum(u, "Thunderous Charge", "c", t), k4pSt(u, "quak") ? 1 : 0) : 0) + (k4pSt(u, "bane") ? 1 : 0) + (o.ret ? 1 : 0) - (k4pSt(u, "weak") ? 1 : 0);
+  const h = k4pNeed(parseInt(bt ? t.me : u.me) + (hin ? 1 : 0) + (fr && k4pHas(t, "Ensnare", "c") ? 1 : 0) - (u.R.includes("Brew of Sharpness") ? 1 : 0));
+  const cs = Math.max(as ? 2 : 0, bt ? k4pNum(t, "Crushing Strength", "c", u) + k4pArtCS(u, t) : k4pNum(u, "Crushing Strength", "c", t)) + (ch && !hin ? Math.max(k4pNum(u, "Thunderous Charge", "c", t), k4pSt(u, "quak") ? 1 : 0) : 0) + (k4pSt(u, "bane") ? 1 : 0) + (o.ret ? 1 : 0) - (k4pSt(u, "weak") ? 1 : 0);
   const x = k4pExtra(u, t), base = o.n != null ? o.n : (k4pAvg(k4pDv(u.att)) + k4pThund(u, ch)) * (k4pDev(u) ? 0.5 : 1) + k4pPlus(u), mul = k4pMul(u, t, face), bl = k4pVar(u, "Blast", "c", t);
   const avg = (base + (o.noX ? 0 : x.reduce((s, e) => s + k4pAvg(e[1]), 0))) * mul * (h.half ? 0.5 : 1);
-  return {t: t.id, face, mul, need: h.need, half: h.half, dn: u.R.includes("Hammer of Measured Force") ? 4 : k4pNeed(de - cs).need, de, avg, x, el: k4pHas(u, "Elite", "c", t) || !!k4pSt(u, "ref"), vi: k4pHas(u, "Vicious", "c", t), r1: u.R.includes("Blade of Slashing"), d1: u.R.includes("Mace of Crushing"), bl: k4pTop(bl) ? k4pDs(bl) : as ? "2" : "", su: k4pHas(u, "Sustained Attack", "c", t), db: k4pHas(u, "Deadly Blow", "c", t), host: k4pSt(u, "host"), maw: k4pSt(u, "mawp"), hin};
+  return {t: t.id, face, mul, need: h.need, half: h.half, dn: u.R.includes("Hammer of Measured Force") ? 4 : k4pNeed(de - cs).need, de, avg, x, bt, el: k4pHas(u, "Elite", "c", t) || !!k4pSt(u, "ref") || !!k4pSt(u, "bless"), vi: k4pHas(u, "Vicious", "c", t) || !!k4pSt(u, "bless"), r1: u.R.includes("Blade of Slashing"), d1: u.R.includes("Mace of Crushing"), bl: k4pTop(bl) ? k4pDs(bl) : as ? "2" : "", su: k4pHas(u, "Sustained Attack", "c", t), db: k4pHas(u, "Deadly Blow", "c", t), host: k4pSt(u, "host"), maw: k4pSt(u, "mawp"), hin};
 }
 const k4pDs = v => !v.k ? String(v.f) : `${v.k > 1 ? v.k : ""}D${v.d}${v.f ? "+" + v.f : ""}`;
 
@@ -341,6 +351,10 @@ function k4pSpellAt(u, i, v, ord) {
   if (D.k === "terrain" || (D.n === "Barkskin" && k4pSt(v, "nobk"))) return null;
   if (D.k === "self only" || m.self) { if (!self) return null; } else if (self ? !K.includes("self") : fr !== (v.side === u.side)) return null;
   if (!self && k4pBusy(v) && !K.includes("cc")) return null;
+  if (D.n === "The Dark Pit") {
+    const d = kpDist(u, v), p = d <= 18 && (ord !== undefined || k4pPitSpot(u, v));
+    return p ? {k: "spell", q: i, v: v.id, n0: D.n, d, n: m.d, avg: m.d, need: 4, half: false, dn: 0, bl: "", sh: "", el: k4pOwn(u).some(x => k4pOn(x, "Elite", "s", v)), dm: false, hits: m.d / 2, e: 0, L: p.L || [v.id]} : null;
+  }
   const d = self ? 0 : kpDist(u, v), r = D.r + (fr && u.R.includes("Crown of the Wizard King") ? 6 : 0);
   if (!self && (d > r + 0.001 || (K.includes("indirect") && d <= 12))) return null;
   if (D.n === "Surge" && (!v.R.includes("Shambling") || !v.sp || v.ord === "with")) return null;
@@ -399,7 +413,7 @@ function k4pHurt(v, n) {
   v.dmg += n - b - (v.bond && P4.g.side !== v.side ? k4pShift(v, n - b) : 0);
   return n - b;
 }
-const k4pHeal = (v, n) => { const k = Math.min(n, v.dmg); v.dmg -= k; return k; };
+const k4pHeal = (v, n) => { const k = k4pSt(v, "sear") ? 0 : Math.min(n, v.dmg); v.dmg -= k; return k; };
 
 function k4pInspired(v) {
   if (k4pAll(v).some(r => (r.n === "Inspiring" || r.n === "Very Inspiring") && (!r.vs || k4pIsT(v, r.vs)))) return v;
@@ -407,7 +421,7 @@ function k4pInspired(v) {
 }
 function k4pNvMod(v, af, by, sh) {
   if (v.R.includes("Liliana's Tear")) return 0;
-  const dr = k4pFoes(v).some(w => k4pHas(w, "Dread") && kpDist(v, w) <= 6) ? 1 : 0, br = af === "combat" ? Math.max(0, ...by.map(u => k4pNum(u, "Brutal", "c", v))) : af === "ranged" ? sh || 0 : 0;
+  const dr = k4pFoes(v).some(w => k4pHas(w, "Dread") && kpDist(v, w) <= 6) || k4pPits(v).length ? 1 : 0, br = af === "combat" ? Math.max(0, ...by.map(u => k4pNum(u, "Brutal", "c", v))) : af === "ranged" ? sh || 0 : 0;
   return Math.max(dr, br);
 }
 const K4P_RES = ["Steady", "Wavering", "Routed"];
