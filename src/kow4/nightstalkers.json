@@ -1,0 +1,404 @@
+{
+ "id": "nightstalkers",
+ "name": "Nightstalkers",
+ "units": [
+  {
+   "id": "the-dream-hunter",
+   "name": "The Dream Hunter",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Dread", "Fearless", "Individual", "Lifeleech (2)", "Mindthirst", "Stealthy"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "16+", "ht": 2, "pts": 225 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Battle Presence (Elite (Combat) Nightmare Trait only) and Command Affinity (Hunt for Flesh). Any Scarecrows Hordes in this Army may upgrade to a Legion (Gaining Att:30 and Ne 27+, Unit Strength (+1), with Base: 200x120mm) for +40pts.",
+   "opts": []
+  },
+  {
+   "id": "esenyshra",
+   "name": "Esenyshra",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (3)", "Dread", "Fearless", "Fly", "Individual", "Mindthirst", "Stealthy", "Strider", "Beguilement", "Enthral (7)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "14+", "ht": 2, "pts": 280 }
+   ],
+   "warlord": 1,
+   "gent": "Gain the Strategist special rule.",
+   "opts": []
+  },
+  {
+   "id": "dread-fiend",
+   "name": "Dread-fiend",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (1)", "Dread", "Stealthy", "Vicious (Combat)", "Mindthirst", "Thunderous Charge (1)", "Strider"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "8", "ne": "18+", "ht": 4, "pts": 195 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Command Affinity (Cacophonous Screams). One Regiment of Fiends in this Army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "void-lurker",
+   "name": "Void Lurker",
+   "type": "Hero/Titan",
+   "rules": [ "Crushing Strength (2)", "Fly", "Regeneration (5+)", "Stealthy", "Thunderous Charge (1)", "Mindthirst"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "10", "ne": "19+", "ht": 5, "pts": 245 }
+   ],
+   "warlord": 1,
+   "gent": "Change the Regeneration value of this unit from 5+ to 4+. May choose to make all units of Soulflayers in this army Specialist choices.",
+   "opts": []
+  },
+  {
+   "id": "portal-of-despair",
+   "name": "Portal of Despair",
+   "type": "Monster",
+   "rules": [ "Dread", "Fearless", "Radiance of Life", "Very Inspiring", "Visions from the Void", "Drain Life (6)", "Weakness (2)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "6+", "us": 2, "att": "3", "ne": "16+", "ht": 5, "pts": 235 }
+   ],
+   "warlord": 1,
+   "gent": "One regiment of Reapers may be upgraded to The Voidfeasters [U] Horde (Gaining Att:30 and Ne 24+ with Base: 200x80mm) for +80 pts.",
+   "opts": []
+  },
+  {
+   "id": "horror",
+   "name": "Horror",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Mindthirst", "Stealthy", "Yielding"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "5+", "sh": "-", "de": "3+", "us": 1, "att": "1", "ne": "13+", "ht": 2, "pts": 85 }
+   ],
+   "opts": [ { "t": "Lightning Bolt (3)", "n": "Lightning Bolt (3)", "p": 20, "g": "sp", "fx": { "add": [ "Lightning Bolt (3)" ] } }, { "t": "Bane Chant (2)", "n": "Bane Chant (2)", "p": 20, "g": "sp", "fx": { "add": [ "Bane Chant (2)" ] } }, { "t": "Mind Fog (2)", "n": "Mind Fog (2)", "p": 15, "g": "sp", "fx": { "add": [ "Mind Fog (2)" ] } }, { "t": "Weakness (2)", "n": "Weakness (2)", "p": 15, "g": "sp", "fx": { "add": [ "Weakness (2)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "reaper-souldrinker",
+   "name": "Reaper Souldrinker",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Duellist (D3)", "Individual", "Mindthirst", "Stealthy", "Assassinate"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "4", "ne": "12+", "ht": 2, "pts": 100 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "shade",
+   "name": "Shade",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Dread", "Fly", "Individual", "Stealthy", "Mindthirst"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "5", "ne": "13+", "ht": 2, "pts": 160 }
+   ],
+   "note": "One Regiment of Phantoms in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "banshee",
+   "name": "Banshee",
+   "type": "Hero/Inf",
+   "rules": [ "Dread", "Fearless", "Fly", "Individual", "Mindthirst", "Stealthy", "Yielding", "Screaming Symphony", "Enthral (7)", "Wind Blast (7)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "6+", "sh": "-", "de": "3+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 195 }
+   ],
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "butcher-fleshripper",
+   "name": "Butcher Fleshripper",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Mindthirst", "Retaliate!", "Stealthy"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "6", "ne": "15+", "ht": 3, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "the-voidtalon",
+   "name": "The Voidtalon",
+   "type": "Hero/Mon",
+   "rules": [ "Cloak of Death", "Dread", "Fly", "Lifeleech (1)", "Rallying", "Stealthy", "Thunderous Charge (1)", "Vicious (Combat)", "Mindthirst"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "6", "ne": "14+", "ht": 5, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "scarecrows",
+   "name": "Scarecrows",
+   "type": "Infantry",
+   "rules": [ "Fearless", "Mindthirst", "Stealthy", "Wild Charge (D3)"
+   ],
+   "traits": [ "Nightmare"
+   ],
+   "rows": [ { "s": "R", "cat": "core", "sp": 4, "me": "5+", "sh": "-", "de": "3+", "us": 2, "att": "12", "ne": "14+", "ht": 2, "pts": 85 }, { "s": "H", "cat": "core", "sp": 4, "me": "5+", "sh": "-", "de": "3+", "us": 3, "att": "25", "ne": "21+", "ht": 2, "pts": 135 }
+   ],
+   "opts": [ { "t": "Any Scarecrows Hordes in this Army may upgrade to a Legion (Gaining Att:30 and Ne 27+, Unit Strength (+1), with Base: 200x120mm) - Requires The Dream Hunter as the army General", "n": "", "p": { "R": 0, "H": 40 }, "fx": { "att": "30", "ne": "27+" } }
+   ]
+  },
+  {
+   "id": "reapers",
+   "name": "Reapers",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Mindthirst", "Stealthy"
+   ],
+   "traits": [ "Nightmare"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "15", "ne": "12+", "ht": 2, "pts": 125 }, { "s": "R", "cat": "core", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "16+", "ht": 2, "pts": 165 }
+   ],
+   "opts": [ { "t": "One regiment of Reapers may be upgraded to The Voidfeasters Horde (Gaining Att:30 and Ne 24+ with Base: 200x80mm) - Requires Portal of Despair as the army General", "n": "", "p": { "T": 0, "R": 80 }, "one": 1, "fx": { "att": "30", "ne": "24+" } }
+   ]
+  },
+  {
+   "id": "doppelgangers",
+   "name": "Doppelgangers",
+   "type": "Infantry",
+   "rules": [ "Mindthirst", "Stealthy", "Doppelganger"
+   ],
+   "traits": [],
+   "rows": [ { "s": "R", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "10", "ne": "17+", "ht": 2, "pts": 155 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "needle-fangs",
+   "name": "Needle-fangs",
+   "type": "Large Infantry",
+   "rules": [ "Fly", "Height (1)", "Mindthirst", "Pathfinder", "Stealthy"
+   ],
+   "traits": [ "Swarm"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 7, "me": "5+", "sh": "-", "de": "2+", "us": 1, "att": "12", "ne": "11+", "ht": 1, "pts": 75 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "butchers",
+   "name": "Butchers",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (2)", "Mindthirst", "Retaliate!", "Stealthy"
+   ],
+   "traits": [ "Nightmare"
+   ],
+   "rows": [ { "s": "T", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "15+", "ht": 3, "pts": 140 }, { "s": "R", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "18+", "ht": 3, "pts": 195 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "shadowhounds",
+   "name": "Shadowhounds",
+   "type": "Cavalry",
+   "rules": [ "Mindthirst", "Nimble", "Stealthy", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Nightmare"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 10, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "13+", "ht": 3, "pts": 125 }, { "s": "R", "cat": "core", "sp": 10, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "16+", "ht": 3, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "blood-worms",
+   "name": "Blood Worms",
+   "type": "Infantry",
+   "rules": [ "Lifeleech (2)", "Mindthirst", "Stealthy", "Retaliate!"
+   ],
+   "traits": [ "Nightmare"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 115 }, { "s": "H", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "22+", "ht": 2, "pts": 185 }
+   ],
+   "opts": [ { "t": "One Horde in this army can be upgraded to The Seething Hunger Legion (gaining Att:30, Ne 28+, Unit Strength (+1), Base: 200x120mm)", "n": "", "p": { "R": 0, "H": 45 }, "one": 1, "fx": { "att": "30", "ne": "28+" } }
+   ]
+  },
+  {
+   "id": "tormentors",
+   "name": "Tormentors",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Fly", "Leaper", "Mindthirst", "Stealthy", "Strider"
+   ],
+   "traits": [ "Nightmare"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 7, "me": "3+", "sh": "-", "de": "3+", "us": 1, "att": "12", "ne": "12+", "ht": 2, "pts": 135 }, { "s": "R", "cat": "spec", "sp": 7, "me": "3+", "sh": "-", "de": "3+", "us": 2, "att": "15", "ne": "16+", "ht": 2, "pts": 170 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "phantoms",
+   "name": "Phantoms",
+   "type": "Heavy Infantry",
+   "rules": [ "Fly", "Mindthirst", "Stealthy"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 10, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "12+", "ht": 2, "pts": 120 }, { "s": "R", "cat": "spec", "sp": 10, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "15", "ne": "16+", "ht": 2, "pts": 155 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ravagers",
+   "name": "Ravagers",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Mindthirst", "Stealthy", "Void Cannons: 12\", Piercing (1)"
+   ],
+   "traits": [ "Nightmare"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "8", "ne": "15+", "ht": 3, "pts": 140 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "4+", "de": "4+", "us": 2, "att": "16", "ne": "18+", "ht": 3, "pts": 210 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "fiends",
+   "name": "Fiends",
+   "type": "Large Cavalry",
+   "rules": [ "Mindthirst", "Stealthy", "Vicious (Combat)", "Thunderous Charge (2)", "Strider"
+   ],
+   "traits": [ "Nightmare"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "9", "ne": "15+", "ht": 4, "pts": 155 }, { "s": "R", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "18", "ne": "18+", "ht": 4, "pts": 235 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "soulflayers",
+   "name": "Soulflayers",
+   "type": "Large Cavalry",
+   "rules": [ "Crushing Strength (1)", "Fly", "Mindthirst", "Stealthy", "Thunderous Charge (1)", "Wind Blast (5)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "15+", "ht": 4, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "mind-screech",
+   "name": "Mind-screech",
+   "type": "Monster",
+   "rules": [ "Fly", "Mindthirst", "Stealthy", "Drain Life (6)", "Lightning Bolt (6)", "Wind Blast (6)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "5", "ne": "15+", "ht": 5, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "shadow-hulk",
+   "name": "Shadow-hulk",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (3)", "Fearless", "Height (6)", "Mindthirst", "Slayer (D6 - Combat)", "Stealthy", "Strider"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "D6+6", "ne": "20+", "ht": 6, "pts": 230 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "terror",
+   "name": "Terror",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (1)", "Ensnare", "Fearless", "Rampage (8)", "Regeneration (4+)", "Stealthy", "Strider", "Mindthirst"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "18+", "ht": 5, "pts": 230 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [
+  {
+   "id": "talons-shroud",
+   "name": "Talon's Shroud",
+   "p": 345,
+   "cat": "core",
+   "who": "the-voidtalon",
+   "units": [ { "id": "hammers-of-the-void", "name": "Hammers of the Void", "type": "?", "rules": [ "Crushing Strength (2)", "Lifeleech (1)", "Mindthirst", "Retaliate!", "Stealthy" ], "traits": [ "Nightmare", "Talon's Shroud" ], "rows": [ { "s": "T", "cat": "form", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "15+", "ht": 3, "pts": 145 } ], "opts": [], "form": "talons-shroud" }, { "id": "shadow-harvesters", "name": "Shadow Harvesters", "type": "?", "rules": [ "Fearless", "Mindthirst", "Stealthy", "Wild Charge (D3+2)" ], "traits": [ "Nightmare", "Talon's Shroud" ], "rows": [ { "s": "T", "cat": "form", "sp": 4, "me": "5+", "sh": "-", "de": "3+", "us": 1, "att": "10", "ne": "10+", "ht": 2, "pts": 65 } ], "opts": [], "form": "talons-shroud" }, { "id": "the-bloody-mist", "name": "The Bloody Mist", "type": "?", "rules": [ "Crushing Strength (1)", "Mindthirst", "Stealthy", "Strider" ], "traits": [ "Nightmare", "Talon's Shroud" ], "rows": [ { "s": "T", "cat": "form", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "15", "ne": "12+", "ht": 2, "pts": 135 } ], "opts": [], "form": "talons-shroud" }
+   ]
+  }
+ ],
+ "lib": [
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}

@@ -33,15 +33,33 @@ const K4P_CMD = {
     return l && k4pLinks(u).length === 1 && k4pFoes(u).some(f => f !== l.v && (f.x - u.x) * V[0] + (f.y - u.y) * V[1] > 0 && Math.abs(kpLocal(u, [f.x, f.y])[0]) < (u.w + f.w) / 2 && kpDist(l.v, f) < 3) ? 12 * k4pPRout(l.v, k4pHits(u, l.v, l.vf, {ch: true, hin: !!u.hin}), "combat", [u]) : 0;
   }},
   force: {on: (u, n) => k4pSetSt(u, "forc", n + 2, 0), ai: u => u.ord && k4pLinks(u).some(l => /^(Infantry|Cavalry|War Engine)/.test(l.v.cls)) ? 7 : 0},
+  shard: {on: (u, n) => k4pSetSt(u, "shard", n, 0), ai: u => u.ord && k4pBusy(u) && u.dmg ? 2 + 2.5 * Math.min(u.dmg, 3) * (k4pBack(u) ? 1 : 0.5) : 0},
+  plane: {ok: u => !u.ord && !k4pBusy(u) && u.sp && !k4pFly(u) && !k4pPath(u), on: u => k4pSetSt(u, "plane", 1, 1), ai: u => {
+    if (u.ord || k4pBusy(u) || k4pFly(u) || k4pPath(u) || k4pCharges(u).length) return 0;
+    const fr = kpRectC(u.x, u.y, u.a, u.w / 2, u.d / 2 + u.sp, 0);
+    return P4.g.ter.some(t => k4pTk(t) === "difficult" && apOverlap(fr, t.p)) ? 4 : 0;
+  }},
   thorns: {on: u => k4pSetSt(u, "ent", 1, 1), ai: u => u.ord && k4pBusy(u) ? 9 * k4pPRout(u, k4pBack(u), "combat", k4pLinks(u).map(l => l.v)) : 0}
 };
 function k4pCmdFor(c, o) {
   const K = K4P_CMD[o.k];
   return !K ? [] : k4pPals(c).filter(u => !u.cmd && u.cmdT !== P4.g.tc && kpDist(c, u) <= k4pCmdR(c) + 0.001 && (!o.who.length || o.who.some(t => u.tr.includes(t))) && (!o.inf || /^Infantry/.test(u.cls)) && !(o.no && u.tr.includes(o.no)) && (!K.ok || K.ok(u)));
 }
+const K4P_VIS = {n: "Visions from the Void", t: "This unit has Inspiring until the start of your next Turn.", vis: 1};
+const k4pVisCan = c => !!c && kpIn(c) && P4.g.phase === "shoot" && c.side === P4.g.side && c.R.includes("Visions from the Void") && c.visT !== P4.g.tc;
+function k4pVisGo(c, u) {
+  c.visT = P4.g.tc;
+  k4pSetSt(u, "vis", 1, 1);
+  k4pLog(`${k4pNm(c)}: Visions from the Void, ${u === c ? "it" : k4pNm(u)} has Inspiring.`, c.side);
+}
+function k4pVisPick(c) {
+  const near = u => Math.min(40, ...k4pFoes(u).map(f => kpDist(u, f))), val = u => u.pts * (k4pInspired(u) ? 0.1 : 1) * (k4pBusy(u) ? 1.6 : 1.2 - near(u) / 40) * (1 + u.dmg / k4pNeB(u));
+  return k4pPals(c).sort((a, b) => val(b) - val(a))[0] || c;
+}
 const k4pCmdCan = c => !!c && c.cmd && kpIn(c) && P4.g.phase === "move" && (c.cmdN || 0) < k4pCmdMax(c);
-const k4pCmds = c => k4pCmdCan(c) ? k4pOrds(c.side).map(o => ({o, L: k4pCmdFor(c, o)})).filter(x => x.L.length) : [];
+const k4pCmds = c => k4pVisCan(c) ? [{o: K4P_VIS, L: [c].concat(k4pPals(c))}] : k4pCmdCan(c) ? k4pOrds(c.side).map(o => ({o, L: k4pCmdFor(c, o)})).filter(x => x.L.length) : [];
 function k4pCmdGo(c, o, u) {
+  if (o.vis) { k4pVisGo(c, u); return 1; }
   const tn = k4pCmdTn(c, o, u), D = Array.from({length: k4pCmdN(c)}, () => kpRoll(6)), n = D.filter(v => v >= tn).length;
   c.cmdN = (c.cmdN || 0) + 1;
   k4pQ(`${k4pNm(c)}: ${o.n} ${tn}+`, D.map(v => pcDie("d6", v, k4pCol(c), v >= tn)), n ? "It works" : "It fails", [c.id, u.id]);
@@ -63,7 +81,7 @@ function k4pCmdSpec(c) {
   if (C.o == null) return {...at, h: kpWhy(`${esc(k4pNm(c))} gives a Command Order (${k4pCmdN(c)} dice, within ${k4pCmdR(c)}"):`) + L.map(q => k4pBtn("cmdo", `📣 ${esc(q.o.n)} <small>${k4pCmdTn(c, q.o)}+</small>`, ` data-n="${esc(q.o.n)}"`)).join("") + x};
   const q = L.find(z => z.o.n === C.o);
   if (!q) return {...at, h: kpWhy("No unit can get this order.") + x};
-  return {...at, h: kpWhy(`<b>${esc(q.o.n)}</b><br>${esc(q.o.t)}`) + q.L.map(u => k4pBtn("cmdt", `${esc(k4pNm(u))}${k4pCmdTn(c, q.o, u) < k4pCmdTn(c, q.o) ? ` <small>${k4pCmdTn(c, q.o, u)}+</small>` : ""}`, ` data-v="${u.id}"`)).join("") + x};
+  return {...at, h: kpWhy(`<b>${esc(q.o.n)}</b><br>${esc(q.o.t)}`) + q.L.map(u => k4pBtn("cmdt", `${esc(k4pNm(u))}${!q.o.vis && k4pCmdTn(c, q.o, u) < k4pCmdTn(c, q.o) ? ` <small>${k4pCmdTn(c, q.o, u)}+</small>` : ""}`, ` data-v="${u.id}"`)).join("") + x};
 }
 function k4pBreath(v, by) {
   by.filter(kpIn).forEach(w => {

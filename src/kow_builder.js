@@ -92,7 +92,7 @@ function k4Profile(l, u) {
   const r = Object.assign({}, k4Row(b, u.s)), ri = b.rows.findIndex(x => x.s === r.s), sp = b.rules.map(x => x.replace(/Att: (\d+(?:\/\d+)+)/, (m, v) => `Att: ${v.split("/")[ri] || v}`)), tr = b.traits.slice(), on = (u.o || []).map(i => b.opts[i]).filter(o => o && (!o.sz || o.sz.includes(u.s)));
   const art = K4.artefacts.find(a => a.n === u.art) || null;
   let type = b.type, pts = r.pts, base = b.base || "";
-  if (b.warlord && k4General(l) === u) { const ga = b.gen && b.gen.add || []; sp.push("Command Specialist"); if (!ga.some(x => x.startsWith("Command Projection"))) sp.push('Command Projection (15")'); ga.forEach(x => k4AddRule(sp, x)); }
+  if (b.warlord && k4General(l) === u) { const ga = b.gen && b.gen.add || []; (b.gen && b.gen.drop || []).forEach(x => { const i = sp.indexOf(x); if (i >= 0) sp.splice(i, 1); }); sp.push("Command Specialist"); if (!ga.some(x => x.startsWith("Command Projection"))) sp.push('Command Projection (15")'); ga.forEach(x => k4AddRule(sp, x)); }
   on.concat(art || []).forEach(o => {
     const fx = o.fx || {};
     pts += k4OptPts(o, r.s);
