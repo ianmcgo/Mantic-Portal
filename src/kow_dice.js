@@ -5,7 +5,7 @@ const K4D_MENU = [
   ["shoot", "Shoot", "Hits, Blast, damage", "shoot"],
   ["melee", "Combat", "Charge, flank, rear", "board"],
   ["nerve", "Nerve", "2D6 + damage", "crit"],
-  ["magic", "Magic", "All 23 spells", "magic"],
+  ["magic", "Magic", "All 25 spells", "magic"],
   ["tests", "Tests and Moves", "Headstrong, Withdraw!", "skill"],
   ["game", "Game", "Sides, first Turn, Round 7", "scn"],
   ["siege", "Siege (Beta)", "Rams, traps, artillery", ""],
