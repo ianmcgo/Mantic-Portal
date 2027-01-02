@@ -463,13 +463,13 @@ function netPicOut(L) {
     const d = h && new DOMParser().parseFromString(String(h), "text/html"), r = d && d.querySelector(".sk-rpic"), q = s => r.querySelector(s), b = r && q("b");
     if (!r || !b) return null;
     const i = q("img"), p = i && i.parentNode, n = q("small");
-    return {k: r.classList.contains("def") ? "def" : "att", i: i ? i.getAttribute("src") : "", c: p && p !== r ? p.className : "", j: i ? i.className : "", l: b.textContent, s: b.className, n: n ? n.textContent : ""};
+    return {k: r.classList.contains("def") ? "def" : "att", i: i ? i.getAttribute("src") : "", c: p && p !== r ? p.className : "", j: i ? i.className : "", l: b.textContent, s: b.className, n: n ? n.textContent : "", h: q(".pc-hp") ? [+q(".pc-hp").dataset.d, +q(".pc-hp").dataset.m] : 0};
   });
 }
 function netPicIn(L) {
   if (!Array.isArray(L)) return null;
   const c = x => esc(String(x || "").replace(/[^\w -]/g, ""));
-  return L.map(p => p && typeof p === "object" ? `<div class="sk-rpic ${p.k === "def" ? "def" : "att"}">${/^(images\/|https:\/\/)/.test(p.i || "") ? `<span class="${c(p.c)}"><img class="${c(p.j)}" src="${esc(p.i)}" alt="" onerror="this.remove()"></span>` : ""}<b class="${c(p.s)}">${esc(p.l || "")}</b>${p.n ? `<small>${esc(p.n)}</small>` : ""}</div>` : "");
+  return L.map(p => p && typeof p === "object" ? `<div class="sk-rpic ${p.k === "def" ? "def" : "att"}">${/^(images\/|https:\/\/)/.test(p.i || "") ? `<span class="${c(p.c)}"><img class="${c(p.j)}" src="${esc(p.i)}" alt="" onerror="this.remove()"></span>` : ""}<b class="${c(p.s)}">${esc(p.l || "")}</b>${p.n ? `<small>${esc(p.n)}</small>` : ""}${Array.isArray(p.h) ? pcHp(+p.h[0] || 0, +p.h[1] || 0) : ""}</div>` : "");
 }
 function pcNetTake(X) {
   const r = NET_R[NET.k];

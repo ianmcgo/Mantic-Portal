@@ -2383,6 +2383,24 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
 .sk.ssp .tbtn{background:linear-gradient(180deg,#36424f,#1c242d);border-color:#5b6d7e}
 .sk.ssp .tbtn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 82%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 78%,#000));border-color:color-mix(in srgb,var(--acc) 60%,#fff)}
 .sk.ssp .tbtn.on{background:var(--acc);border-color:#fff;color:#14100a}
+
+.pc-hp{position:relative;display:block;width:100%;height:19px;margin-top:5px;border-radius:6px;overflow:hidden;background:#0b0d10;border:1px solid rgba(255,255,255,.4);box-sizing:border-box;color:#fff}
+.pc-hp i{position:absolute;left:0;top:0;bottom:0;background:#2e8b45}.pc-hp.h1 i{background:#b06a00}.pc-hp.h2 i{background:#c22a1e}
+.sk .pc-hp b,.sk-rpic .pc-hp b{position:relative;display:block;font:700 14px/17px var(--head);text-align:center;color:#fff;text-shadow:0 1px 2px #000,0 0 2px #000}
+.pc-hpb{fill:#07090c}.pc-hpf{fill:#4fd06c}.pc-hpf.h1{fill:#ffb02e}.pc-hpf.h2{fill:#ff4a3a}
+.pc-hpc{display:inline-block;padding:0 6px;border-radius:6px;font:700 .92em/1.45 var(--head);color:#fff;background:#23703a;border:1px solid rgba(255,255,255,.35);white-space:nowrap}
+.pc-hpc.h1{background:#8a5300}.pc-hpc.h2{background:#a8231a}
+.k4p-hp{margin:8px 0}.k4p-hp .pc-hp{height:25px;margin:0}.sk .k4p-hp .pc-hp b{font-size:17px;line-height:23px}.k4p-hp small{display:block;margin-top:3px;font-size:13.5px;color:#e3d8c4}
+.r3h-rp{display:flex;flex:none;gap:5px;align-items:center}
+.r3h-rp .sk-rpic{background:none;border:0;padding:0;gap:0}.r3h-rp .sk-rpic b,.r3h-rp .sk-rpic small,.r3h-rp .pc-hp{display:none}
+.r3h-rp .sk-rpic .sk-pic{width:44px;height:44px;border-width:2px}
+@media (max-height:520px){
+  .r3-pic{width:min(128px,16vw)}.sk-rpic{gap:2px}.sk-rpic .sk-pic{width:min(74px,10vw);height:min(74px,10vw)}.sk-rpic b{font-size:14px}.sk-rpic small{font-size:12.5px;line-height:1.15}
+  .r3h-rp .sk-rpic .sk-pic{width:34px;height:34px}
+  .k4p-hp{margin:5px 0}.k4p-hp .pc-hp{height:21px}.sk .k4p-hp .pc-hp b{font-size:15px;line-height:19px}.k4p-hp small{font-size:12.5px;margin-top:1px}
+  .sk .pc-hp b,.sk-rpic .pc-hp b{font-size:13px}
+}
+@media (max-width:760px){.r3h-rp .sk-rpic .sk-pic{width:34px;height:34px}}
 .pc-mode{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
 .pc-mode h3{grid-column:1/-1;margin:0;font-family:var(--head);font-size:18px;color:#dfe7ef}
 .pc-mb{text-align:left;padding:13px 16px;border-radius:14px;border:2px solid var(--line2,#3a4655);background:rgba(8,13,20,.72);color:#dfe7ef;cursor:pointer;font-family:var(--body);min-width:0}
@@ -2593,7 +2611,7 @@ button.hm-pc:disabled{opacity:.35;cursor:not-allowed}
     <section class="col" data-tab="info" id="colInfo"></section>
   </main>
   <footer>
-    <span class="ver-foot">v1.230 · 01 Jan 2027 23:55 UTC</span><br>
+    <span class="ver-foot">v1.231 · 02 Jan 2027 00:06 UTC</span><br>
     Created by Ian McGonigal · <a href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Website</a> · <a href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Patreon</a><br>
     <span id="footCredit"></span>
   </footer>
@@ -2704,7 +2722,7 @@ let lists = [];
 let cur = null;
 let activeCompany = 0;
 let openCards = new Set();
-const APP_VERSION = "v1.230 · 01 Jan 2027 23:55 UTC";
+const APP_VERSION = "v1.231 · 02 Jan 2027 00:06 UTC";
 let pickerQuery = "";
 let tab = "list";
 
@@ -9952,7 +9970,7 @@ async function pcRollSteps(spec, arg) {
     H.classList.add("end");
     showPics(null);
     q(".r3h-n").textContent = "All rolls";
-    q(".r3h-rec").innerHTML = W.map((w, i) => { const who = pcWho(w); return `<div class="r3h-row${who >= 0 ? " s" + who : ""}"><div class="r3h-rt"><small>${i + 1}</small><span>${pcLab(w.label || "")}</span></div><div class="r3h-rd">${w.dice.map(pcMini).join("")}</div><div class="r3h-rr">${pcWaveRes(w)}</div></div>`; }).join("");
+    q(".r3h-rec").innerHTML = W.map((w, i) => { const who = pcWho(w); return `<div class="r3h-row${who >= 0 ? " s" + who : ""}"><div class="r3h-rt"><small>${i + 1}</small>${w.pics && w.pics.some(Boolean) ? `<div class="r3h-rp">${w.pics.map(x => x || "").join("")}</div>` : ""}<span>${pcLab(w.label || "")}</span></div><div class="r3h-rd">${w.dice.map(pcMini).join("")}</div><div class="r3h-rr">${pcWaveRes(w)}</div></div>`; }).join("");
   }
   finishRoll("sk", arg, spec);
   if (many) { const b = R3.el.querySelector(".r3-bar"), r = q(".r3h-rec"); r.style.bottom = `${b.offsetHeight + 34}px`; r.scrollTop = 0; }
@@ -9971,7 +9989,7 @@ function pcArmy(side, label, sel, info, imgs, top) {
 }
 
 function pcPic(src, side, cls) {
-  return `<span class="sk-pic pc-f s${side}${cls ? " " + cls : ""}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
+  return `<span class="sk-pic pc-f s${side}${cls ? " " + cls : ""}">${src ? `<img src="${esc(src)}" alt="" ${/\broll\b/.test(cls || "") ? "" : ` loading="lazy"`} onerror="this.remove()">` : ""}</span>`;
 }
 function pcBig(src, side, cls) { return src ? pcPic(src, side, `big${cls ? " " + cls : ""}`) : ""; }
 function pcSides(rq, find) {
@@ -9983,10 +10001,15 @@ function pcSides(rq, find) {
     if (one && last && last.includes(one)) p = last;
     last = p;
     return p.map((id, i) => {
-      const u = id && find(id);
-      return u ? `<div class="sk-rpic ${i ? "def" : "att"}">${u.img ? pcPic(u.img, u.side, `roll ${u.cls || ""}`) : ""}<b class="s${u.side}">${esc(u.lbl)}</b>${u.nm && u.nm !== u.lbl ? `<small>${esc(u.nm)}</small>` : ""}</div>` : "";
+      const u = id && find(id, r);
+      return u ? `<div class="sk-rpic ${i ? "def" : "att"}">${u.img ? pcPic(u.img, u.side, `roll ${u.cls || ""}`) : ""}<b class="s${u.side}">${esc(u.lbl)}</b>${u.nm && u.nm !== u.lbl ? `<small>${esc(u.nm)}</small>` : ""}${u.hp ? pcHp(u.hp[0], u.hp[1]) : ""}</div>` : "";
     });
   });
+}
+const pcHpC = (d, m) => !m ? "" : m - d > 12 ? "h0" : m - d > 7 ? "h1" : "h2";
+const pcHpT = (d, m) => m ? `${d}/${m}` : String(d);
+function pcHp(d, m, t) {
+  return `<span class="pc-hp ${pcHpC(d, m)}" data-d="${+d}" data-m="${+m || 0}"><i style="width:${m ? Math.min(100, d / m * 100).toFixed(0) : 0}%"></i><b>${t ? `${esc(t)} ` : ""}${pcHpT(d, m)}</b></span>`;
 }
 
 function pcVs(a, b) { return `<div class="pc-vs">${a}<div class="pc-vsx" aria-hidden="true">VS</div>${b}</div>`; }
@@ -10915,13 +10938,13 @@ function netPicOut(L) {
     const d = h && new DOMParser().parseFromString(String(h), "text/html"), r = d && d.querySelector(".sk-rpic"), q = s => r.querySelector(s), b = r && q("b");
     if (!r || !b) return null;
     const i = q("img"), p = i && i.parentNode, n = q("small");
-    return {k: r.classList.contains("def") ? "def" : "att", i: i ? i.getAttribute("src") : "", c: p && p !== r ? p.className : "", j: i ? i.className : "", l: b.textContent, s: b.className, n: n ? n.textContent : ""};
+    return {k: r.classList.contains("def") ? "def" : "att", i: i ? i.getAttribute("src") : "", c: p && p !== r ? p.className : "", j: i ? i.className : "", l: b.textContent, s: b.className, n: n ? n.textContent : "", h: q(".pc-hp") ? [+q(".pc-hp").dataset.d, +q(".pc-hp").dataset.m] : 0};
   });
 }
 function netPicIn(L) {
   if (!Array.isArray(L)) return null;
   const c = x => esc(String(x || "").replace(/[^\w -]/g, ""));
-  return L.map(p => p && typeof p === "object" ? `<div class="sk-rpic ${p.k === "def" ? "def" : "att"}">${/^(images\/|https:\/\/)/.test(p.i || "") ? `<span class="${c(p.c)}"><img class="${c(p.j)}" src="${esc(p.i)}" alt="" onerror="this.remove()"></span>` : ""}<b class="${c(p.s)}">${esc(p.l || "")}</b>${p.n ? `<small>${esc(p.n)}</small>` : ""}</div>` : "");
+  return L.map(p => p && typeof p === "object" ? `<div class="sk-rpic ${p.k === "def" ? "def" : "att"}">${/^(images\/|https:\/\/)/.test(p.i || "") ? `<span class="${c(p.c)}"><img class="${c(p.j)}" src="${esc(p.i)}" alt="" onerror="this.remove()"></span>` : ""}<b class="${c(p.s)}">${esc(p.l || "")}</b>${p.n ? `<small>${esc(p.n)}</small>` : ""}${Array.isArray(p.h) ? pcHp(+p.h[0] || 0, +p.h[1] || 0) : ""}</div>` : "");
 }
 function pcNetTake(X) {
   const r = NET_R[NET.k];
@@ -23665,14 +23688,14 @@ function kpUnitSvg(u, x, y, a, cls) {
   return `<g class="kp-u s${u.side} ${cls || ""}${u.hero ? " hero" : ""}${u.wav ? " wav" : ""}${KP.sel === u.id && !ghost ? " sel" : ""}" transform="translate(${kpF(x)} ${kpF(y)}) rotate(${kpF(a)})">${ghost ? "" : `<g transform="rotate(${kpF(-a)}) translate(.14 .2) rotate(${kpF(a)})"><rect x="${kpF(-hw)}" y="${kpF(-hd)}" width="${kpF(u.w)}" height="${kpF(u.d)}" rx=".08" class="kp-shd"/></g>`}<rect x="${kpF(-hw)}" y="${kpF(-hd)}" width="${kpF(u.w)}" height="${kpF(u.d)}" rx=".06" class="kp-base"/><g class="kp-m">${m}</g><path d="M${kpF(-hw)},${kpF(-hd)} H${kpF(hw)}" class="kp-front"/><path d="M${kpF(-tip)},${kpF(-hd - .04)} L0,${kpF(-hd - 0.62)} L${kpF(tip)},${kpF(-hd - .04)} Z" class="kp-tip"/></g>`;
 }
 
-function kpLabels(K) {
+function kpLabels(K, hp) {
   const g = KP.g, boxes = [], full = K < 1.5, hid = KP.place && KP.place.id;
   const L = g.units.filter(u => kpIn(u) && u.id !== hid).sort((a, b) => (b.id === KP.sel) - (a.id === KP.sel));
   return L.map(u => {
     const C = kpCorners(u), y0 = Math.min(...C.map(p => p[1])) - .35, y1 = Math.max(...C.map(p => p[1])) + .25, f = .82;
-    const nm = full ? " " + (u.nm.length > 15 ? u.nm.slice(0, 14).trim() + "…" : u.nm) : "", st = (u.wav ? "〰" : "") + (u.dis && !u.wav ? "!" : "") + (u.loot && u.loot.length ? "💰" : ""), dm = u.dmg ? String(u.dmg) : "";
-    const w1 = (String(u.lbl).length * .6 + nm.length * .43 + (st ? [...st].length * .75 + .2 : 0)) * f + .6, w2 = dm ? dm.length * .55 * f + .6 : 0, w = w1 + w2, h = f * 1.4, p = pcSpot(boxes, u.x, y0, y1, w * K, h * K, g.W, g.H);
-    return `<g class="pc-lb kp-nm s${u.side}${u.id === KP.sel ? " on" : ""}" style="transform:translate(${kpF(p.x)}px,${kpF(p.y)}px) scale(var(--lz,1))"><rect x="${kpF(-w / 2)}" y="${kpF(-h / 2)}" width="${kpF(w)}" height="${kpF(h)}" rx=".22" class="kp-pill"/>${dm ? `<path d="M${kpF(w / 2 - w2)},${kpF(-h / 2)}H${kpF(w / 2 - .22)}Q${kpF(w / 2)},${kpF(-h / 2)} ${kpF(w / 2)},${kpF(-h / 2 + .22)}V${kpF(h / 2 - .22)}Q${kpF(w / 2)},${kpF(h / 2)} ${kpF(w / 2 - .22)},${kpF(h / 2)}H${kpF(w / 2 - w2)}Z" class="kp-dmg"/><text x="${kpF(w / 2 - w2 / 2)}" y="${kpF(f * .36)}" font-size="${f}">${dm}</text>` : ""}<text x="${kpF(-w / 2 + w1 / 2)}" y="${kpF(f * .36)}" font-size="${f}"><tspan class="n">${esc(u.lbl)}</tspan>${esc(nm)}${st ? ` <tspan class="st">${st}</tspan>` : ""}</text></g>`;
+    const nm = full ? " " + (u.nm.length > 15 ? u.nm.slice(0, 14).trim() + "…" : u.nm) : "", st = (u.wav ? "〰" : "") + (u.dis && !u.wav ? "!" : "") + (u.loot && u.loot.length ? "💰" : ""), H = hp && hp(u), dm = u.dmg ? H ? pcHpT(H[0], H[1]) : String(u.dmg) : "", hb = H && H[1] ? .34 : 0;
+    const w1 = (String(u.lbl).length * .6 + nm.length * .43 + (st ? [...st].length * .75 + .2 : 0)) * f + .6, w2 = dm ? dm.length * .55 * f + .6 : 0, w = w1 + w2, h0 = f * 1.4, h = h0 + hb, p = pcSpot(boxes, u.x, y0, y1, w * K, h * K, g.W, g.H);
+    return `<g class="pc-lb kp-nm s${u.side}${u.id === KP.sel ? " on" : ""}" style="transform:translate(${kpF(p.x)}px,${kpF(p.y)}px) scale(var(--lz,1))"><rect x="${kpF(-w / 2)}" y="${kpF(-h / 2)}" width="${kpF(w)}" height="${kpF(h)}" rx=".22" class="kp-pill"/>${dm ? `<path d="M${kpF(w / 2 - w2)},${kpF(-h / 2)}H${kpF(w / 2 - .22)}Q${kpF(w / 2)},${kpF(-h / 2)} ${kpF(w / 2)},${kpF(-h / 2 + .22)}V${kpF(h / 2 - .22)}Q${kpF(w / 2)},${kpF(h / 2)} ${kpF(w / 2 - .22)},${kpF(h / 2)}H${kpF(w / 2 - w2)}Z" class="kp-dmg"/><text x="${kpF(w / 2 - w2 / 2)}" y="${kpF(f * .36 - hb / 2)}" font-size="${f}">${dm}</text>` : ""}${hb ? `<rect x="${kpF(-w / 2 + .12)}" y="${kpF(h / 2 - hb - .04)}" width="${kpF(w - .24)}" height="${hb}" rx=".1" class="pc-hpb"/><rect x="${kpF(-w / 2 + .12)}" y="${kpF(h / 2 - hb - .04)}" width="${kpF((w - .24) * Math.min(1, H[0] / H[1]))}" height="${hb}" rx=".1" class="pc-hpf ${pcHpC(H[0], H[1])}"/>` : ""}<text x="${kpF(-w / 2 + w1 / 2)}" y="${kpF(f * .36 - hb / 2)}" font-size="${f}"><tspan class="n">${esc(u.lbl)}</tspan>${esc(nm)}${st ? ` <tspan class="st">${st}</tspan>` : ""}</text></g>`;
   }).join("");
 }
 
@@ -25115,8 +25138,8 @@ function kpAIRegroup(u) {
 pcNetReg("kh", {X: KP, el: "kp", open: kpOpen, resume: kpResume, render: kpRender, get: () => kpLists().find(l => l.id === KP.setup.p), mir: 1, now: kpNow, at: "kp", ok: ["close", "menu", "menuback", "mupd", "msurr", "surryes", "fs", "msave", "mrules", "newgame", "vreset"], no: ["kpdep"], ui: ["fx"], off: () => Object.assign(KP, {place: null, ord: null, mk: null, undo: null, rq: []})});
 
 const K4P_LS = "ewp_k4_play_v1";
-const K4P_VER = "v1.230";
-const K4P_UPDATES = [[K4P_VER, "The Empire of Dust with its Generals, options and Naphet's Company. The Monolith can give Command Orders, and Casket of the Damned adds 6 dice to Surge. Six rules without a text in the app are left out: Conduit of Authority, Crashing Path, Deadly Reach, From the Sands!, Redeploy and Unholy Power."], ["v1.228", "The rulebook sample army is gone. Play uses the armies you build and save."], ["v1.226", "The Elves with their Generals, mounts, Boskwraiths, Dragonshard Shields and the Arcane Library. Elite (Spells) works, and a unit whose Inspiring is limited to a Trait no longer inspires itself without that Trait. The Elves' own Command Orders are left out until their text is in the app."], ["v1.225", "The Dwarfs with Generals, their five own Command Orders, Refined Magic, Quake and the Arcane Library. Auras that give Speed work, and Radiance of Life can be limited to a Trait."], ["v1.224", "The Basileans with their Generals, options, Phoenixes and Alanis's Company. Their own Command Orders, Holy Lance, Holy Strike and Disarm are left out until their rules text is in the app."], ["v1.223", "The Abyssal Dwarfs with Generals, Dravak's Company, Bonded Soul and the Arcane Library, and Command Orders for armies that have an army list."], ["v1.208", "A full game: Charge!, Reform! and Withdraw!, the Ranged Phase with cover and every spell, Combat with flank and rear attacks, Nerve, post-combat moves, artefacts and special rules, victory by points, and pass and play for two people."], ["v1.169", "First version: armies, table, deployment and the Movement Phase against the AI."], ["v1.219", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
+const K4P_VER = "v1.231";
+const K4P_UPDATES = [[K4P_VER, "Every unit has a damage bar against its Nerve, on the map, in the lists, on its card and beside the dice, and targets show their damage in the pop-ups. Unit pictures are bigger on phones and also stand in the list of all rolls."], ["v1.230", "The Empire of Dust with its Generals, options and Naphet's Company. The Monolith can give Command Orders, and Casket of the Damned adds 6 dice to Surge. Six rules without a text in the app are left out: Conduit of Authority, Crashing Path, Deadly Reach, From the Sands!, Redeploy and Unholy Power."], ["v1.228", "The rulebook sample army is gone. Play uses the armies you build and save."], ["v1.226", "The Elves with their Generals, mounts, Boskwraiths, Dragonshard Shields and the Arcane Library. Elite (Spells) works, and a unit whose Inspiring is limited to a Trait no longer inspires itself without that Trait. The Elves' own Command Orders are left out until their text is in the app."], ["v1.225", "The Dwarfs with Generals, their five own Command Orders, Refined Magic, Quake and the Arcane Library. Auras that give Speed work, and Radiance of Life can be limited to a Trait."], ["v1.224", "The Basileans with their Generals, options, Phoenixes and Alanis's Company. Their own Command Orders, Holy Lance, Holy Strike and Disarm are left out until their rules text is in the app."], ["v1.223", "The Abyssal Dwarfs with Generals, Dravak's Company, Bonded Soul and the Arcane Library, and Command Orders for armies that have an army list."], ["v1.208", "A full game: Charge!, Reform! and Withdraw!, the Ranged Phase with cover and every spell, Combat with flank and rear attacks, Nerve, post-combat moves, artefacts and special rules, victory by points, and pass and play for two people."], ["v1.169", "First version: armies, table, deployment and the Movement Phase against the AI."], ["v1.219", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const K4P_PLANNED = ["Command Orders of armies whose list is not in the app yet", "The new core rules of the Arrogance book beyond its army lists, because the app does not have that text", "Scenarios and Unit Strength", "Siege (Beta)", "Mindthirst, Enhance and Arcane Scourge, which no rules text in the app explains", "Battle Presence, Coldiron Shot and Smoke flares of the Dwarfs, for the same reason", "Conduit of Authority, Crashing Path, Deadly Reach, From the Sands!, Redeploy and Unholy Power of the Empire of Dust, for the same reason"];
 const K4P_TABLES = {auto: "By points", s: "3' × 3'", m: "4' × 4'", l: "6' × 4'"};
 const K4P_WH = {s: [36, 36], m: [48, 48], l: [72, 48]};
@@ -25209,7 +25232,7 @@ function k4pShow(cb, title, sub) {
   P4.busy = true;
   const go = () => { P4.busy = false; cb(); };
   pcClockStop(P4.g); k4pSave(); k4pRender();
-  const pics = pcSides(rq, k4pUnit);
+  const pics = pcSides(rq, (id, r) => { const u = k4pUnit(id); return u && {...u, hp: k4pHp(u, r.dm && r.dm[id])}; });
   if (!pcDice(() => rq.map((r, i) => ({label: r.lab, dice: r.dice, res: r.res, pics: pics[i]})), `<b>${esc(title || "Dice")}</b><small>${esc(sub || "")}</small>`, null, go, "kh")) go();
 }
 function k4pRollOff(what) {
@@ -25526,7 +25549,7 @@ function k4pSvg() {
   if (f && k4pUnit(f.id)) o.push(`<line x1="${kpF(f.x)}" y1="${kpF(f.y)}" x2="${kpF(f.to[0])}" y2="${kpF(f.to[1])}" class="kp-fx s${k4pUnit(f.id).side}${f.sh ? " sh" : ""}"/>${f.sh ? `<line x1="${kpF(f.x)}" y1="${kpF(f.y)}" x2="${kpF(f.to[0])}" y2="${kpF(f.to[1])}" class="pc-tr s${k4pUnit(f.id).side}"/><circle cx="${kpF(f.to[0])}" cy="${kpF(f.to[1])}" r="1.5" class="pc-hit"/>` : ""}`);
   o.push(k4pMarks());
   if (pl && pl.x != null) { const u = k4pUnit(pl.id); o.push(k4pBorrow(() => kpUnitSvg(u, pl.x, pl.y, pl.a, "ghost" + (pl.why ? " bad" : ""))), pcTag(pl.x, pl.y - kpRad(u) - .5, esc(k4pNm(u)), "fire")); }
-  o.push(`<rect width="${W}" height="${H}" class="kp-frame"/>`, k4pBorrow(() => kpLabels(K)));
+  o.push(`<rect width="${W}" height="${H}" class="kp-frame"/>`, k4pBorrow(() => kpLabels(K, k4pHp)));
   return `<svg id="k4pSvg" style="--lz:${K.toFixed(3)}" viewBox="${pcVB(P4, W, H)}" preserveAspectRatio="${pcPar()}" xmlns="http://www.w3.org/2000/svg">${o.join("")}</svg>`;
 }
 function k4pSpec() {
@@ -25548,9 +25571,9 @@ function k4pSpec() {
     if (O.o === "ch") {
       const c = O.L.find(x => x.t === O.t);
       if (!O.L.length) return {...at(u.x, u.y), h: kpWhy("No enemy can be charged from here.") + X};
-      if (!c) return {...at(u.x, u.y), h: kpWhy("Charge which enemy?") + O.L.map(x => k4pBtn("cht", `⚔ ${esc(k4pNm(k4pUnit(x.t)))} <small>${K4P_FACE[x.face]}${x.hin ? ", Hindered" : ""}</small>`, ` data-t="${x.t}"`)).join("") + X};
+      if (!c) return {...at(u.x, u.y), h: kpWhy("Charge which enemy?") + O.L.map(x => k4pBtn("cht", `⚔ ${k4pNd(k4pUnit(x.t))} <small>${K4P_FACE[x.face]}${x.hin ? ", Hindered" : ""}</small>`, ` data-t="${x.t}"`)).join("") + X};
       const v = k4pUnit(c.t), S = k4pStrike(u, v, c.face, {ch: true, hin: !!c.hin});
-      return {x: v.x, y: v.y, r: kpRad(v) + 0.4, h: kpWhy(`Charge the ${K4P_FACE[c.face]} of ${esc(k4pNm(v))}${c.hin ? ` (Hindered by ${c.hin}, −1 to hit)` : ""}: about ${Math.round(S.avg)} dice, hit on ${S.need}+, damage on ${S.dn}+.${c.rnd ? ` Wild Charge must roll ${Math.ceil(c.rnd)} or more.` : ""}`) + k4pBtn("ogo", "⚔ Charge!", "", "primary") + (O.L.length > 1 ? k4pBtn("cht", "Other target", ` data-t=""`) : "") + X};
+      return {x: v.x, y: v.y, r: kpRad(v) + 0.4, h: kpWhy(`Charge the ${K4P_FACE[c.face]} of ${k4pNd(v)}${c.hin ? ` (Hindered by ${c.hin}, −1 to hit)` : ""}: about ${Math.round(S.avg)} dice, hit on ${S.need}+, damage on ${S.dn}+.${c.rnd ? ` Wild Charge must roll ${Math.ceil(c.rnd)} or more.` : ""}`) + k4pBtn("ogo", "⚔ Charge!", "", "primary") + (O.L.length > 1 ? k4pBtn("cht", "Other target", ` data-t=""`) : "") + X};
     }
     if (O.o === "reform") return {...at(O.r.x, O.r.y), h: (O.r.wrap ? kpWhy(`Wraps around into the ${K4P_FACE[O.r.to[0][1]]}.`) : "") + k4pBtn("ogo", "✓ Reform!", "", "primary") + (O.alt ? k4pBtn("flat", O.r.wrap ? "Stay on this side" : "Wrap around") : "") + X};
     if (O.o === "with") { const w = k4pWdPos(u), n = k4pNe(u) - u.dmg - k4pNvMod(u, "withdraw", []); return {...at(u.x, u.y), h: kpWhy(w.free ? `It passes the Nerve test automatically, then moves 2D6" straight back.` : `Nerve test first: ${n > 12 ? "it cannot fail" : `Routed on ${Math.max(3, n)}+`}. Then it moves 2D6" straight back. Touching another enemy Routs it.`) + k4pBtn("ogo", "↩ Withdraw!", "", "primary") + X}; }
@@ -25576,16 +25599,16 @@ function k4pSpec() {
     if (mine && k4pCan(u)) {
       const all = k4pShList(u), S = P4.tg ? all.filter(s => s.v === P4.tg) : all;
       const T = [...new Set(all.map(s => s.v))];
-      if (!P4.tg && all.length > 4 && T.length > 1) return {...at(u.x, u.y), h: kpWhy("Tap a marked target, or pick one:") + T.map(id => k4pBtn("tgt", id === u.id ? "Itself" : `${k4pUnit(id).side === u.side ? "✨" : "🎯"} ${esc(k4pNm(k4pUnit(id)))}`, ` data-v="${id}"`)).join("")};
-      return {...at(u.x, u.y), h: (S.length ? (all.length > 1 && !P4.tg ? kpWhy("Tap a marked target, or pick one:") : "") + S.map(s => { const v = k4pUnit(s.v), sp = s.k === "spell"; return k4pBtn("fire", `${sp ? "✨ " + esc(s.n0) + ":" : "🏹"} ${v === u ? "itself" : esc(k4pNm(v))} <small>${u.guns.length > 1 && !sp ? esc(s.n0) + ", " : ""}${Math.floor(s.avg)} on ${s.need}+${sp && !s.dm ? "" : `, damage ${s.dn}+`}${s.cov ? ", cover" : ""}</small>`, ` data-v="${s.v}" data-q="${s.q}" data-s="${s.k}"`); }).join("") : kpWhy("No target in range and sight.") + (k4pShooters().length ? k4pBtn("nexts", "Next unit") : k4pBtn("endsh", "Nerve tests and Combat ▶", "", "primary"))) + (P4.tg ? k4pBtn("tgx", "All targets") : "")};
+      if (!P4.tg && all.length > 4 && T.length > 1) return {...at(u.x, u.y), h: kpWhy("Tap a marked target, or pick one:") + T.map(id => k4pBtn("tgt", id === u.id ? "Itself" : `${k4pUnit(id).side === u.side ? "✨" : "🎯"} ${k4pNd(k4pUnit(id))}`, ` data-v="${id}"`)).join("")};
+      return {...at(u.x, u.y), h: (S.length ? (all.length > 1 && !P4.tg ? kpWhy("Tap a marked target, or pick one:") : "") + S.map(s => { const v = k4pUnit(s.v), sp = s.k === "spell"; return k4pBtn("fire", `${sp ? "✨ " + esc(s.n0) + ":" : "🏹"} ${v === u ? "itself" : k4pNd(v)} <small>${u.guns.length > 1 && !sp ? esc(s.n0) + ", " : ""}${Math.floor(s.avg)} on ${s.need}+${sp && !s.dm ? "" : `, damage ${s.dn}+`}${s.cov ? ", cover" : ""}</small>`, ` data-v="${s.v}" data-q="${s.q}" data-s="${s.k}"`); }).join("") : kpWhy("No target in range and sight.") + (k4pShooters().length ? k4pBtn("nexts", "Next unit") : k4pBtn("endsh", "Nerve tests and Combat ▶", "", "primary"))) + (P4.tg ? k4pBtn("tgx", "All targets") : "")};
     }
     const n = k4pShooters().length;
     return {dock: 1, h: kpWhy(`Ranged Phase: tap a unit to shoot or cast. ${n} can.`) + (n ? k4pBtn("nexts", "Next unit") : "") + k4pBtn("endsh", "Nerve tests and Combat ▶", "", n ? "" : "primary")};
   }
   if (g.phase === "fight") {
     if (g.rg && mine) return {...at(u.x, u.y), h: kpWhy(`${esc(k4pNm(u))} is free. Give it one order:`) + k4pBtn("rgrot", "↺", ` data-d="-15" aria-label="Turn left"`) + k4pBtn("rgrot", "↻", ` data-d="15" aria-label="Turn right"`) + k4pBtn("rgo", "✋ Hold!", ` data-h="hold"${k4pStand(u, u.x, u.y, P4.rgA, 0) && P4.rgA !== u.a ? " disabled" : ""}`, "primary") + k4pBtn("rgo", "⬆ Forward! D6", ` data-h="fwd"`) + k4pBtn("rgo", "⬇ Fall Back! D3", ` data-h="back"`) + k4pBtn("rgo", "⬅ Left D3", ` data-h="left"`) + k4pBtn("rgo", "➡ Right D3", ` data-h="right"`)};
-    if (g.cur) return {dock: 1, h: g.cur.own.map(k4pUnit).filter(v => k4pLinks(v).length > 1).map(v => kpWhy(`${esc(k4pNm(v))} splits ${k4pPl(g.cur.n[v.id], "attack")}:`) + k4pLinks(v).map(l => `<span class="kp-spl">${esc(k4pNm(l.v))} <small>${K4P_FACE[l.vf]} ×${k4pMul(v, l.v, l.vf)}</small> ${k4pBtn("spl", "−", ` data-u="${v.id}" data-t="${l.v.id}" data-d="-1" aria-label="One less"`)}<b>${g.cur.al[v.id][l.v.id]}</b>${k4pBtn("spl", "+", ` data-u="${v.id}" data-t="${l.v.id}" data-d="1" aria-label="One more"`)}</span>`).join("")).join("") + k4pBtn("fgo", "⚔ Strike", "", "primary")};
-    return {dock: 1, h: kpWhy("Combat Phase: pick the next Combat.") + k4pFights().map((f, i) => k4pBtn("fight", `⚔ ${f.own.map(v => esc(k4pNm(v))).join(" and ")} <small>against ${f.foes.map(v => esc(k4pNm(v))).join(" and ")}</small>`, ` data-i="${i}"`, "primary")).join("")};
+    if (g.cur) return {dock: 1, h: g.cur.own.map(k4pUnit).filter(v => k4pLinks(v).length > 1).map(v => kpWhy(`${esc(k4pNm(v))} splits ${k4pPl(g.cur.n[v.id], "attack")}:`) + k4pLinks(v).map(l => `<span class="kp-spl">${k4pNd(l.v)} <small>${K4P_FACE[l.vf]} ×${k4pMul(v, l.v, l.vf)}</small> ${k4pBtn("spl", "−", ` data-u="${v.id}" data-t="${l.v.id}" data-d="-1" aria-label="One less"`)}<b>${g.cur.al[v.id][l.v.id]}</b>${k4pBtn("spl", "+", ` data-u="${v.id}" data-t="${l.v.id}" data-d="1" aria-label="One more"`)}</span>`).join("")).join("") + k4pBtn("fgo", "⚔ Strike", "", "primary")};
+    return {dock: 1, h: kpWhy("Combat Phase: pick the next Combat.") + k4pFights().map((f, i) => k4pBtn("fight", `⚔ ${f.own.map(k4pNd).join(" and ")} <small>against ${f.foes.map(k4pNd).join(" and ")}</small>`, ` data-i="${i}"`, "primary")).join("")};
   }
   return null;
 }
@@ -25605,14 +25628,15 @@ function k4pFloat() {
 const K4P_STN = {bane: "Bane Chant", bark: "Barkskin", bast: "Bastion", weak: "Weakened", hex: "Hexed", frz: "Frozen", scor: "Scorched Earth", ten: "Tenacity!", retr: "Tactical Retreat!", hate: "Channel Hatred!", fast: "Faster You Scum!", hell: "Hellfire Rounds", breath: "The Last Breath", anc: "Fury of the Ancients", spr: "Natural Sprinters", stub: "Stubborn as Old Boots", tri: "Triangulating Fire", ref: "Refined Magic", quak: "Quake", host: "Shadowbeast", veil: "Veil of Shadows"};
 function k4pCard(u) {
   return `<div class="sk-lsu">${pcBig(u.img, u.side)}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${esc(pcOwnT(P4.g, u.side))} · ${u.sz ? esc(u.sz) + " · " : ""}${esc(u.ty)} · ${u.pts} pts</small></div></div>
+    <div class="k4p-hp">${pcHp(...k4pHp(u), "Damage")}<small>${k4pHpSay(u)}</small></div>
     <div class="sk-stats sm">${[["Sp", k4pSp(u) || "-"], ["Me", u.me], ["Sh", u.sh], ["De", u.de], ["US", u.us || 1], ["Att", u.att], ["Ne", u.ne]].map(([n, v]) => `<div>${n}<b>${esc(v)}</b></div>`).join("")}</div>
-    <div class="sk-conds"><span class="sk-cond">Height ${u.ht}</span>${u.tr && u.tr.length ? `<span class="sk-cond">${esc(u.tr.join(", "))}</span>` : ""}${k4pBondOf(u) ? `<span class="sk-cond">Bonded: ${esc(k4pNm(k4pBondOf(u)))}</span>` : ""}<span class="sk-cond">Base ${Math.round(u.w * KP_MM)} × ${Math.round(u.d * KP_MM)} mm</span>${u.dmg ? `<span class="sk-cond bad">${u.dmg} damage</span>` : ""}${k4pDev(u) ? `<span class="sk-cond bad">Devastated</span>` : ""}${u.wav ? `<span class="sk-cond bad">Wavering</span>` : ""}${k4pLinks(u).map(l => `<span class="sk-cond">Engaged: ${esc(k4pNm(l.v))}</span>`).join("")}${u.hin ? `<span class="sk-cond bad">Hindered</span>` : ""}${Object.keys(K4P_STN).filter(k => k4pSt(u, k)).map(k => `<span class="sk-cond">${K4P_STN[k]}${k === "bark" || k === "host" ? ` (${k4pSt(u, k)})` : ""}</span>`).join("")}${u.ord ? `<span class="sk-cond">${esc(K4P_ON[u.ord])}</span>` : ""}</div>
+    <div class="sk-conds"><span class="sk-cond">Height ${u.ht}</span>${u.tr && u.tr.length ? `<span class="sk-cond">${esc(u.tr.join(", "))}</span>` : ""}${k4pBondOf(u) ? `<span class="sk-cond">Bonded: ${esc(k4pNm(k4pBondOf(u)))}</span>` : ""}<span class="sk-cond">Base ${Math.round(u.w * KP_MM)} × ${Math.round(u.d * KP_MM)} mm</span>${k4pDev(u) ? `<span class="sk-cond bad">Devastated</span>` : ""}${u.wav ? `<span class="sk-cond bad">Wavering</span>` : ""}${k4pLinks(u).map(l => `<span class="sk-cond">Engaged: ${esc(k4pNm(l.v))}</span>`).join("")}${u.hin ? `<span class="sk-cond bad">Hindered</span>` : ""}${Object.keys(K4P_STN).filter(k => k4pSt(u, k)).map(k => `<span class="sk-cond">${K4P_STN[k]}${k === "bark" || k === "host" ? ` (${k4pSt(u, k)})` : ""}</span>`).join("")}${u.ord ? `<span class="sk-cond">${esc(K4P_ON[u.ord])}</span>` : ""}</div>
     ${u.R.length || u.art ? `<p class="kp-sp"><b>Special:</b> ${esc(u.R.concat(u.art || []).join(", "))}</p>` : ""}`;
 }
 function k4pLeft() {
   const g = P4.g, u = P4.sel && k4pUnit(P4.sel), dep = ["roll", "zone", "deploy"].includes(g.phase);
-  const row = (x, d, dis, sm) => `<button class="sk-lu${(d === "k4pdep" ? P4.place && P4.place.id : P4.sel) === x.id ? " on" : ""}" data-${d}="${x.id}"${dis ? " disabled" : ""}>${pcPic(x.img, x.side)}<span><b class="s${x.side}">${esc(x.lbl)}</b> ${esc(x.nm)}<small>${sm}</small></span></button>`;
-  const me = pcMe(g), L = k4pToPlace(me), dead = s => g.units.filter(x => x.side === s && x.dead).length, mid = dep ? `<div class="sk-lh">Still to place <small>${L.length}</small></div><div class="sk-lact">${L.map(x => row(x, "k4pdep", g.phase !== "deploy" || !k4pMine(), `${x.sz ? esc(x.sz) + " · " : ""}${esc(x.ty)}`)).join("")}</div>` : [0, 1].map(s => { const M = g.units.filter(x => x.side === s && kpIn(x)); return `<div class="sk-lh">${esc(pcNar(g, s ? "AI army" : "Your army"))} <small>${M.length}${dead(s) ? `, ${dead(s)} Routed` : ""}</small></div><div class="sk-lact">${M.map(x => row(x, "k4psel", 0, `${x.sz ? esc(x.sz) + " · " : ""}${x.dmg ? `${x.dmg} damage · ` : ""}${x.wav ? "Wavering · " : ""}${k4pBusy(x) ? "Engaged · " : ""}Ne ${x.ne}${x.ord ? " · " + esc(K4P_ON[x.ord]) : ""}`)).join("")}</div>`; }).join("");
+  const row = (x, d, dis, sm) => `<button class="sk-lu${(d === "k4pdep" ? P4.place && P4.place.id : P4.sel) === x.id ? " on" : ""}" data-${d}="${x.id}"${dis ? " disabled" : ""}>${pcPic(x.img, x.side)}<span><b class="s${x.side}">${esc(x.lbl)}</b> ${esc(x.nm)}<small>${sm}</small>${d === "k4psel" ? pcHp(...k4pHp(x)) : ""}</span></button>`;
+  const me = pcMe(g), L = k4pToPlace(me), dead = s => g.units.filter(x => x.side === s && x.dead).length, mid = dep ? `<div class="sk-lh">Still to place <small>${L.length}</small></div><div class="sk-lact">${L.map(x => row(x, "k4pdep", g.phase !== "deploy" || !k4pMine(), `${x.sz ? esc(x.sz) + " · " : ""}${esc(x.ty)}`)).join("")}</div>` : [0, 1].map(s => { const M = g.units.filter(x => x.side === s && kpIn(x)); return `<div class="sk-lh">${esc(pcNar(g, s ? "AI army" : "Your army"))} <small>${M.length}${dead(s) ? `, ${dead(s)} Routed` : ""}</small></div><div class="sk-lact">${M.map(x => row(x, "k4psel", 0, `${x.sz ? esc(x.sz) + " · " : ""}${x.wav ? "Wavering · " : ""}${k4pBusy(x) ? "Engaged · " : ""}${x.ord ? esc(K4P_ON[x.ord]) : `Ne ${esc(x.ne)}`}`)).join("")}</div>`; }).join("");
   return `<aside class="sk-left"><section class="sk-lb sk-lb1"><div class="sk-lh">Selected unit</div>${u ? k4pCard(u) : `<p class="sk-muted">Tap a unit on the map to see it here.</p>`}</section><section class="sk-lb sk-lb2">${mid}</section><section class="sk-lb sk-lb3"><div class="sk-lh">Battle log</div><ol class="sk-llog">${g.log.slice(-150).reverse().map(l => `<li class="ls${l.s}">${l.r ? `<small>R${l.r}</small> ` : ""}${esc(l.t)}</li>`).join("")}</ol></section></aside>`;
 }
 function k4pMenu() {
@@ -25770,7 +25794,14 @@ function k4pClick(ev) {
 const K4P_TH = {wood: 8, bldg: 8, hill: 3, field: 1, rock: 1, wall: 1, hedge: 1, road: 0};
 const K4P_FACE = {front: "front", left: "flank", right: "flank", rear: "rear"};
 const K4P_PC = {}, K4P_RW = new WeakMap();
-const k4pQ = (lab, dice, res, pr) => { P4.rolled = true; if (!P4.fast) P4.rq.push({lab, dice, res, pr}); };
+const k4pQ = (lab, dice, res, pr) => { P4.rolled = true; if (!P4.fast) P4.rq.push({lab, dice, res, pr, dm: pr && Object.fromEntries(P4.g.units.map(u => [u.id, u.dmg]))}); };
+const k4pHp = (u, d) => { const n = k4pNeB(u); return [d == null ? u.dmg : d, n === 99 ? 0 : n]; };
+const k4pChip = u => { const [d, m] = k4pHp(u); return `<span class="pc-hpc ${pcHpC(d, m)}">${pcHpT(d, m)}</span>`; };
+const k4pNd = u => `${esc(k4pNm(u))} ${k4pChip(u)}`;
+function k4pHpSay(u) {
+  const m = k4pNvMod(u, "withdraw", []), n = k4pNe(u) - u.dmg - m;
+  return k4pNeB(u) === 99 ? "" : n > 12 ? "A Nerve test in Combat cannot Rout it yet." : `Nerve test in Combat: Routed on ${Math.max(3, n)}+`;
+}
 const k4pCol = u => u.side ? "A" : "S";
 const k4pPl = (n, w) => `${n} ${w === "dice" ? n === 1 ? "die" : w : n === 1 || w === "damage" ? w : w + "s"}`;
 
@@ -45300,7 +45331,7 @@ if (cur) render(); else { cur = newList("asterians"); render(); start(); }
 </style>
 <script>
 (function () {
-  var cur = "1.230", shown = false, last = 0;
+  var cur = "1.231", shown = false, last = 0;
   function check() {
     if (shown || location.protocol === "file:" || Date.now() - last < 60000) return;
     last = Date.now();

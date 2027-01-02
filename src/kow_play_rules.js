@@ -1,7 +1,14 @@
 const K4P_TH = {wood: 8, bldg: 8, hill: 3, field: 1, rock: 1, wall: 1, hedge: 1, road: 0};
 const K4P_FACE = {front: "front", left: "flank", right: "flank", rear: "rear"};
 const K4P_PC = {}, K4P_RW = new WeakMap();
-const k4pQ = (lab, dice, res, pr) => { P4.rolled = true; if (!P4.fast) P4.rq.push({lab, dice, res, pr}); };
+const k4pQ = (lab, dice, res, pr) => { P4.rolled = true; if (!P4.fast) P4.rq.push({lab, dice, res, pr, dm: pr && Object.fromEntries(P4.g.units.map(u => [u.id, u.dmg]))}); };
+const k4pHp = (u, d) => { const n = k4pNeB(u); return [d == null ? u.dmg : d, n === 99 ? 0 : n]; };
+const k4pChip = u => { const [d, m] = k4pHp(u); return `<span class="pc-hpc ${pcHpC(d, m)}">${pcHpT(d, m)}</span>`; };
+const k4pNd = u => `${esc(k4pNm(u))} ${k4pChip(u)}`;
+function k4pHpSay(u) {
+  const m = k4pNvMod(u, "withdraw", []), n = k4pNe(u) - u.dmg - m;
+  return k4pNeB(u) === 99 ? "" : n > 12 ? "A Nerve test in Combat cannot Rout it yet." : `Nerve test in Combat: Routed on ${Math.max(3, n)}+`;
+}
 const k4pCol = u => u.side ? "A" : "S";
 const k4pPl = (n, w) => `${n} ${w === "dice" ? n === 1 ? "die" : w : n === 1 || w === "damage" ? w : w + "s"}`;
 
