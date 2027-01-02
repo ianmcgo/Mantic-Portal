@@ -146,6 +146,7 @@ function k4Issues(l) {
       if (o.one1) lb[o.one1] = (lb[o.one1] || 0) + 1;
       if (o.lim) many[o.n] = [((many[o.n] || [0])[0]) + 1, o.lim];
       if (o.need && (!gb || gb.id !== o.need)) out.push(`${o.n} needs ${k4Base(l.faction, o.need).name} as the General`);
+      if (o.gopt && !(((k4General(l) || {}).o || []).some(i => (gb.opts[i] || {}).n === o.gopt))) out.push(`${o.n} needs ${o.gopt} on the General`);
       if (o.with && !l.units.some(q => q.u === o.with)) out.push(`${o.n} needs ${k4Base(l.faction, o.with).name} in the army`);
     });
     p.lib.forEach(k => { const q = k.split("|")[0]; lb[q] = (lb[q] || 0) + 1; });

@@ -1842,6 +1842,21 @@ Ian, 1 Jan 2027: any unit in a list can be duplicated, in every builder. A new b
 - Epic Warpath already had ⧉. A unit loaded in a transport is its own unit, so it is not copied with the transport.
 - Saved lists keep their format, so Play reads copies like any other unit.
 
+## Salamanders (v1.242)
+
+Source: Ian's saved Mantic Companion page (2 Jan 2027, 32 units, Defenders of Haelthorn), saved with an empty list, so Command Orders and rule texts were missing.
+
+- Orders and rules come from autumn 2026 printouts (kowmasters.com/files/lists/491/595, a tournament list on puggimer.net) and the Tabletop Battles article on the Arrogance changes, in own words.
+- No text found: the spell Smoulder (`hide` and `missing`).
+- Guesses: Path of Fire succeeds on 4+ (the older Will of the Ancients does). Height 3 on a raptor, 4 on a rhinosaur. Poisoned Edges and Favoured Hatchlings need a Ghekkotah Clutch Warden in the army (`with`), because both are rules of that unit.
+- New option key `gopt`: the General must have the option of that name (Killer Instinct needs Lord of the Hunt). Checked in `k4Issues`.
+- Orders in K4P_CMD: `cflame` (a Fireball in `u.mag` with `tmp`, removed in `k4pTurn`), `kshield` (order key `min: 2`, +1 in `k4pDe`), Rekindle uses `tonic`. `pathfire` is split by `k4pOrds` into Path of Fire: Speed (`pfsp`) and Path of Fire: Pathfinder (`pfpa`); two successes give both. States spr and pf both stop a Charge!.
+- Unbreakable Spirit: `k4pSpirit`, no Nerve test while not Devastated, no Withdraw!. Glory of Old: `k4pGlory`, three dice, the two lowest count; the AI reckons it as +1.5 Nerve.
+- Fuel for the Fire and Elemental Spark skip spells with `lib` or `art`.
+- Pictures: `k4_img_salamanders.py <folder>`, needs scipy. `@` is a picture of this repository, `=` a photo with its scene. Stand-ins are named under the picture: Ylatar, Hraath, Herald, Ghekkotah Hunters, Ancients, Fire Drake.
+- Wiki: the Herald is on the Clan Lord page, because `salamander-herald` is an Armada ship. The Slasher and the Hunters are on the Ghekkotah Warriors page.
+- Test: 222 AI games covering every unit against the other armies (50 of them after merging v1.241); builder, wiki and printout at 1300 and 390 px, Play at 1300 px.
+
 ## Kingdoms of Men (v1.236)
 
 Source: Ian's saved Mantic Companion page (30 units, no Formations), saved with an empty list, so Command Orders and some rules were missing.

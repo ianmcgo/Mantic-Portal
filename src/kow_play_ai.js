@@ -1,8 +1,8 @@
 const k4pH = k => pcErrH(`${P4.g.eSeed}:${P4.g.turn}:${P4.g.side}:${k}`);
 const k4pErr = () => P4.g.side && !pcP(P4.g) ? P4.g.err : 0.2;
 function k4pPRout(v, e, af, by) {
-  if (e < 0.05) return 0;
-  const sd = Math.sqrt(e * 0.7), m = k4pNe(v) - v.dmg - k4pNvMod(v, af, by);
+  if (e < 0.05 || (k4pSpirit(v) && v.dmg + e <= k4pNeB(v))) return 0;
+  const sd = Math.sqrt(e * 0.7), m = k4pNe(v) - v.dmg - k4pNvMod(v, af, by) + (k4pGlory(v) ? 1.5 : 0);
   let p = 0;
   [[-1.2, 0.22], [0, 0.56], [1.2, 0.22]].forEach(([k, w]) => { p += w * kpCDF(Math.round(m - Math.max(0, e + k * sd))); });
   return k4pInspired(v) || k4pMind(v) ? p * p : p;
