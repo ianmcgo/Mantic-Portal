@@ -74,7 +74,7 @@ function k4pAfter(u) {
   const g = P4.g;
   if (!kpIn(u)) return;
   k4pCmdLose(u);
-  if (k4pHas(u, "Cloak of Death")) k4pFoes(u).forEach(v => { if (v.clk === g.tc || kpDist(u, v) > 6) return; v.clk = g.tc; k4pHurt(v, 1); k4pLog(`Cloak of Death: ${k4pNm(v)} takes 1 damage.`, u.side); });
+  if (k4pHas(u, "Cloak of Death")) k4pFoes(u).forEach(v => { if (v.clk === g.tc || kpDist(u, v) > 6) return; v.clk = g.tc; k4pHurt(v, 1); k4pLog(`Cloak of Death: ${k4pNm(v)} takes 1 damage.`, u.side); if (k4pSt(u, "chil")) k4pFrost(v); });
   if (k4pOwn(u).some(r => r.n === "Radiance of Life")) [u].concat(k4pPals(u)).forEach(v => { if (v.rad === g.tc || !v.dmg || k4pSt(v, "sear") || kpDist(u, v) > 6 || !k4pHas(u, "Radiance of Life", "", v)) return; v.rad = g.tc; v.dmg--; k4pLog(`Radiance of Life: ${k4pNm(v)} regains 1 damage.`, u.side); });
 }
 const k4pLink = (u, t, face) => { P4.g.links.push({a: u.id, b: t.id, fa: "front", fb: face}); };
