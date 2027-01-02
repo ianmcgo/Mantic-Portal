@@ -68,6 +68,7 @@ function k4pAll(u) {
   if (k4pSt(u, "pots")) st.push("Ensnare");
   if (k4pSt(u, "juice")) st.push(`Wild Charge (+${k4pSt(u, "juice")})`);
   if (k4pSt(u, "fuel")) st.push(`Brutal (${k4pSt(u, "fuel")})`);
+  if (k4pSt(u, "rais")) st.push(`Lifeleech (+${k4pSt(u, "rais")})`);
   if (k4pSt(u, "tonic")) st.push(`Lifeleech (+${k4pSt(u, "tonic")})`);
   if (k4pSt(u, "camo")) st.push("Stealthy");
   if (k4pSt(u, "tribe") || k4pSt(u, "rage")) st.push("Vicious (Combat)");
@@ -397,7 +398,7 @@ function k4pSpellAt(u, i, v, ord) {
   }
   const d = self ? 0 : kpDist(u, v), r = D.r + (fr && u.R.includes("Crown of the Wizard King") ? 6 : 0);
   if (!self && (d > r + 0.001 || (K.includes("indirect") && d <= 12))) return null;
-  if (D.n === "Surge" && (!v.R.includes("Shambling") || !v.sp || v.ord === "with")) return null;
+  if (D.n === "Surge" && (!k4pSham(v) || !v.sp || v.ord === "with")) return null;
   if (D.n === "Host Shadowbeast" && !(v.hero && /^(Infantry|Cavalry)/.test(v.cls))) return null;
   if (/^(Wind Blast|Enthral)$/.test(D.n) && !v.sp) return null;
   if (u.sym && (D.n !== u.sym[0] || !u.sym[1].includes(v.id))) return null;

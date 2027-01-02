@@ -1,0 +1,417 @@
+{
+ "id": "undead",
+ "name": "Undead",
+ "units": [
+  {
+   "id": "ziunok-iceblood",
+   "name": "Ziunok Iceblood",
+   "type": "Hero/Inf",
+   "rules": [ "Elite (Ranged)", "Fearless", "Individual", "Inspiring", "Whispers in the Utterdark", "Fireball (5)", "Surge (8)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "1", "ne": "13+", "ht": 2, "pts": 170 }
+   ],
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "vampire-lord",
+   "name": "Vampire Lord",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Dread", "Duellist (D3)", "Individual", "Inspiring", "Lifeleech (2)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "16+", "ht": 2, "pts": 200 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Aura (Vicious - Fleshfeast Trait only). Soul Reaver Infantry Regiments in this army are Core choices.",
+   "opts": [ { "t": "Mount on an undead horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 25, "fx": {} }, { "t": "Surge (5)", "n": "Surge (5)", "p": 20, "g": "sp", "fx": { "add": [ "Surge (5)" ] } }
+   ]
+  },
+  {
+   "id": "barrow-wight",
+   "name": "Barrow Wight",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (3)", "Fearless", "Fly", "Individual", "Inspiring", "Lifeleech (1)", "Strider", "Grave Guardian"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "4", "ne": "16+", "ht": 2, "pts": 235 }
+   ],
+   "warlord": 1,
+   "gent": "May choose to make all units of Wights in this army Specialist choices.",
+   "opts": [ { "t": "Surge (5)", "n": "Surge (5)", "p": 20, "g": "sp", "fx": { "add": [ "Surge (5)" ] } }, { "t": "Heal (6)", "n": "Heal (6)", "p": 30, "g": "sp", "fx": { "add": [ "Heal (6)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "lady-ilona",
+   "name": "Lady Ilona",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Dread", "Duellist (D3)", "Individual", "Inspiring", "Lifeleech (2)", "Enthral (7)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "8", "ne": "16+", "ht": 2, "pts": 260 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Aura (Vicious - Fleshfeast Trait only). May choose to make all Soul Reaver Cavalry units in this army Specialist choices.",
+   "opts": []
+  },
+  {
+   "id": "vampire-lord-on-undead-pegasus",
+   "name": "Vampire Lord on Undead Pegasus",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (2)", "Dread", "Fly", "Inspiring", "Lifeleech (2)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "16+", "ht": 4, "pts": 220 }
+   ],
+   "opts": [ { "t": "Surge (5)", "n": "Surge (5)", "p": 20, "g": "sp", "fx": { "add": [ "Surge (5)" ] } }
+   ]
+  },
+  {
+   "id": "revenant-king-on-undead-winged-giant-wyrm",
+   "name": "Revenant King on Undead Winged Giant Wyrm",
+   "type": "Hero/Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (3)", "Fearless", "Fly", "Inspiring", "Lifeleech (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 9, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 245 }
+   ],
+   "opts": [ { "t": "May take Plague Breath: 12\", Sh: 4+", "n": "", "p": 20, "fx": {} }, { "t": "Surge (8)", "n": "Surge (8)", "p": 30, "g": "sp", "fx": { "add": [ "Surge (8)" ] } }
+   ]
+  },
+  {
+   "id": "revenant-king-on-undead-giant-wyrm",
+   "name": "Revenant King on Undead Giant Wyrm",
+   "type": "Hero/Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (3)", "Fearless", "Inspiring", "Lifeleech (1)", "Strider", "Crashing Path"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "15", "ne": "18+", "ht": 5, "pts": 255 }
+   ],
+   "opts": [ { "t": "May take Plague Breath: 12\", Sh: 4+", "n": "", "p": 20, "fx": {} }, { "t": "Surge (8)", "n": "Surge (8)", "p": 30, "g": "sp", "fx": { "add": [ "Surge (8)" ] } }
+   ]
+  },
+  {
+   "id": "vampire-lord-on-undead-dragon",
+   "name": "Vampire Lord on Undead Dragon",
+   "type": "Hero/Titan",
+   "rules": [ "Crushing Strength (3)", "Dread", "Fly", "Inspiring", "Lifeleech (2)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "19+", "ht": 5, "pts": 275 }
+   ],
+   "opts": [ { "t": "Surge (5)", "n": "Surge (5)", "p": 20, "g": "sp", "fx": { "add": [ "Surge (5)" ] } }
+   ]
+  },
+  {
+   "id": "necromancer",
+   "name": "Necromancer",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Yielding", "Master of Death"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 75 }
+   ],
+   "note": "One unit of Zombie Trolls in this army is a Core choice.",
+   "opts": [ { "t": "Mount on an undead horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }, { "t": "Heal (3)", "n": "Heal (3)", "p": 15, "g": "sp", "fx": { "add": [ "Heal (3)" ] } }, { "t": "Bane Chant (2)", "n": "Bane Chant (2)", "p": 20, "g": "sp", "fx": { "add": [ "Bane Chant (2)" ] } }, { "t": "Surge (6)", "n": "Surge (6)", "p": 20, "g": "sp", "fx": { "add": [ "Surge (6)" ] } }, { "t": "Drain Life (4)", "n": "Drain Life (4)", "p": 20, "g": "sp", "fx": { "add": [ "Drain Life (4)" ] } }, { "t": "Weakness (2)", "n": "Weakness (2)", "p": 15, "g": "sp", "fx": { "add": [ "Weakness (2)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "army-standard-bearer",
+   "name": "Army Standard Bearer",
+   "type": "Hero/Inf",
+   "rules": [ "Fearless", "Individual", "Lifeleech (1)", "Very Inspiring", "Yielding"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "-", "de": "5+", "us": 1, "att": "1", "ne": "11+", "ht": 2, "pts": 95 }
+   ],
+   "opts": [ { "t": "Mount on an undead horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }
+   ]
+  },
+  {
+   "id": "crypt-gouger",
+   "name": "Crypt Gouger",
+   "type": "Hero/Inf",
+   "rules": [ "Aura (Wild Charge (+1) - Fleshfeast Trait only)", "Crushing Strength (1)", "Individual", "Inspiring", "Lifeleech (2)", "Wild Charge (D3)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "6", "ne": "14+", "ht": 2, "pts": 135 }
+   ],
+   "note": "Regiments and Hordes of Ghouls in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "revenant-king",
+   "name": "Revenant King",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Individual", "Inspiring", "Lifeleech (1)", "Rallying (Decaying Horde Trait only)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "3", "ne": "14+", "ht": 2, "pts": 140 }
+   ],
+   "opts": [ { "t": "Mount on an undead horse, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }, { "t": "Surge (5)", "n": "Surge (5)", "p": 20, "g": "sp", "fx": { "add": [ "Surge (5)" ] } }
+   ]
+  },
+  {
+   "id": "lykanis",
+   "name": "Lykanis",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Crushing Strength (2)", "Inspiring", "Lifeleech (1)", "Nimble", "Rallying (Fleshfeast Trait only)", "Strider"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "15+", "ht": 3, "pts": 180 }
+   ],
+   "note": "One Troop or Regiment of Werewolves in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "skeleton-archers",
+   "name": "Skeleton Archers",
+   "type": "Infantry",
+   "rules": [ "Fearless", "Lifeleech (1)", "Shambling", "Bows: 24\""
+   ],
+   "traits": [ "Decaying Horde"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "6+", "sh": "6+", "de": "3+", "us": 1, "att": "8", "ne": "11+", "ht": 2, "pts": 65 }, { "s": "R", "cat": "core", "sp": 5, "me": "6+", "sh": "6+", "de": "3+", "us": 2, "att": "10", "ne": "15+", "ht": 2, "pts": 90 }, { "s": "H", "cat": "core", "sp": 5, "me": "6+", "sh": "6+", "de": "3+", "us": 4, "att": "20", "ne": "22+", "ht": 2, "pts": 155 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "skeleton-warriors",
+   "name": "Skeleton Warriors",
+   "type": "Infantry",
+   "rules": [ "Fearless", "Lifeleech (1)", "Shambling"
+   ],
+   "traits": [ "Decaying Horde"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 65 }, { "s": "R", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 90 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "22+", "ht": 2, "pts": 145 }
+   ],
+   "opts": [ { "t": "May have Spears gaining +2/+3/+5 attacks and Phalanx", "n": "", "p": { "T": 10, "R": 15, "H": 20 }, "fx": {} }
+   ]
+  },
+  {
+   "id": "zombies",
+   "name": "Zombies",
+   "type": "Infantry",
+   "rules": [ "Fearless", "Lifeleech (1)", "Shambling"
+   ],
+   "traits": [ "Decaying Horde", "Fleshfeast"
+   ],
+   "rows": [ { "s": "R", "cat": "aux", "sp": 5, "me": "5+", "sh": "-", "de": "2+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 65 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "2+", "us": 3, "att": "25", "ne": "22+", "ht": 2, "pts": 110 }
+   ],
+   "opts": [ { "t": "Any Zombies Hordes in this army may upgrade to a Legion (gaining Att:30, Ne 28+, Unit Strength (+1), and with Base: 200x120mm) - Requires Goreblight", "n": "", "p": { "R": 0, "H": 30 }, "fx": { "att": "30", "ne": "28+" } }
+   ]
+  },
+  {
+   "id": "ghouls",
+   "name": "Ghouls",
+   "type": "Infantry",
+   "rules": [ "Lifeleech (1)", "Wild Charge (D3)"
+   ],
+   "traits": [ "Fleshfeast"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "4+", "sh": "-", "de": "3+", "us": 1, "att": "12", "ne": "11+", "ht": 2, "pts": 80 }, { "s": "R", "cat": "aux", "sp": 6, "me": "4+", "sh": "-", "de": "3+", "us": 2, "att": "15", "ne": "15+", "ht": 2, "pts": 100 }, { "s": "H", "cat": "aux", "sp": 6, "me": "4+", "sh": "-", "de": "3+", "us": 4, "att": "30", "ne": "24+", "ht": 2, "pts": 175 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "revenants",
+   "name": "Revenants",
+   "type": "Infantry",
+   "rules": [ "Fearless", "Lifeleech (1)", "Shambling"
+   ],
+   "traits": [ "Decaying Horde"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "13+", "ht": 2, "pts": 95 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "17+", "ht": 2, "pts": 125 }, { "s": "H", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 4, "att": "25", "ne": "25+", "ht": 2, "pts": 205 }
+   ],
+   "opts": [ { "t": "May gain Crushing Strength (1) and change to De 4+ for free", "n": "", "p": 0, "fx": { "de": "4+", "add": [ "Crushing Strength (1)" ] } }
+   ]
+  },
+  {
+   "id": "revenant-cavalry",
+   "name": "Revenant Cavalry",
+   "type": "Cavalry",
+   "rules": [ "Lifeleech (1)", "Fearless", "Shambling", "Thunderous Charge (2)"
+   ],
+   "traits": [ "Decaying Horde"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 8, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 125 }, { "s": "R", "cat": "core", "sp": 8, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "wraiths",
+   "name": "Wraiths",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Fly", "Lifeleech (1)", "Shambling", "Strider"
+   ],
+   "traits": [ "Phantasm"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 7, "me": "4+", "sh": "-", "de": "6+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 140 }, { "s": "R", "cat": "spec", "sp": 7, "me": "4+", "sh": "-", "de": "6+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "soul-reaver-infantry",
+   "name": "Soul Reaver Infantry",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Elite (Combat)", "Lifeleech (2)"
+   ],
+   "traits": [ "Fleshfeast", "Vampiric"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "15", "ne": "13+", "ht": 2, "pts": 160 }, { "s": "R", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "20", "ne": "17+", "ht": 2, "pts": 210 }
+   ],
+   "opts": [ { "t": "Bloodlust: Gain the Headstrong special rule", "n": "", "p": { "T": 5, "R": 10 }, "fx": {} }
+   ]
+  },
+  {
+   "id": "zombie-trolls",
+   "name": "Zombie Trolls",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Lifeleech (1)", "Shambling"
+   ],
+   "traits": [ "Decaying Horde", "Fleshfeast"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 125 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "werewolves",
+   "name": "Werewolves",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Lifeleech (1)", "Nimble", "Strider"
+   ],
+   "traits": [ "Fleshfeast"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "14+", "ht": 3, "pts": 170 }, { "s": "R", "cat": "spec", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "20", "ne": "17+", "ht": 3, "pts": 260 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "wights",
+   "name": "Wights",
+   "type": "Large Infantry",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Fearless", "Fly", "Lifeleech (1)", "Shambling"
+   ],
+   "traits": [ "Phantasm"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 160 }, { "s": "R", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 235 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "soul-reaver-cavalry",
+   "name": "Soul Reaver Cavalry",
+   "type": "Cavalry",
+   "rules": [ "Crushing Strength (1)", "Elite (Combat)", "Lifeleech (2)", "Thunderous Charge (2)"
+   ],
+   "traits": [ "Fleshfeast", "Vampiric"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 165 }, { "s": "R", "cat": "sup", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 250 }
+   ],
+   "opts": [ { "t": "Bloodlust: Gain the Headstrong special rule", "n": "", "p": { "T": 5, "R": 10 }, "fx": {} }
+   ]
+  },
+  {
+   "id": "goreblight",
+   "name": "Goreblight",
+   "type": "Monster",
+   "rules": [ "Cloak of Death", "Crushing Strength (2)", "Height (3)", "Fearless", "Lifeleech (1)", "Shambling", "Strider"
+   ],
+   "traits": [ "Decaying Horde", "Fleshfeast"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "D6+6", "ne": "17+", "ht": 3, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "balefire-catapult",
+   "name": "Balefire Catapult",
+   "type": "War Engine",
+   "rules": [ "Fearless", "Shambling", "Balefire: 48\", Blast (D3+1), Indirect, Piercing (2), Reload, Vicious (Ranged)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "6+", "de": "4+", "us": 1, "att": "2", "ne": "11+", "ht": 2, "pts": 85 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [],
+ "lib": [
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}

@@ -227,6 +227,15 @@ function k4pPushDir(u, v, pull) {
   const f = k4pFaceOf(v, kpLead(u)), F = apFwd(v.a), R = apRt(v.a), to = f === "front" ? F : f === "rear" ? [-F[0], -F[1]] : f === "right" ? R : [-R[0], -R[1]];
   return pull ? to : [-to[0], -to[1]];
 }
+function k4pUtter(u, d) {
+  for (let n = Math.min(d, 3 - k4pSt(u, "utter")); n > 0; n--) {
+    const w = k4pPals(u).filter(v => v.dmg && v.tr.includes("Decaying Horde") && !k4pSt(v, "sear") && kpDist(u, v) <= 12).sort((a, b) => b.dmg / k4pNeB(b) - a.dmg / k4pNeB(a))[0];
+    if (!w) return;
+    k4pHeal(w, 1);
+    k4pSetSt(u, "utter", k4pSt(u, "utter") + 1, 0);
+    k4pLog(`Whispers in the Utterdark: ${k4pNm(w)} regains 1 damage.`, u.side);
+  }
+}
 function k4pCast(u, S) {
   const v = k4pUnit(S.v), D = k4pSpDef(S.n0), pr = [u.id, v.id], nm = `${k4pNm(u)}, ${D.n}`, self = u === v, L = t => k4pLog(t, u.side);
   const mates = S.sy ? k4pFoes(u).filter(w => w !== v && kpDist(v, w) <= 6).map(w => w.id) : [];
@@ -246,6 +255,7 @@ function k4pCast(u, S) {
     L(`${head}, ${d} damage${S.eat ? " (Eat the Weak)" : ""}.`);
     if (!S.eat) k4pShotHurt(v, d, S);
     if (d && D.fb) k4pFrost(v);
+    if (d && D.n === "Fireball" && u.R.includes("Whispers in the Utterdark")) k4pUtter(u, d);
     if (D.n === "Fireball") k4pSear(u, v, d);
     if (D.n === "Drain Life" && d) { const w = [u].concat(k4pPals(u).filter(x => kpDist(u, x) <= 6 && !(S.eat && x === v))).sort((a, b) => !!k4pSt(a, "sear") - !!k4pSt(b, "sear") || b.dmg - a.dmg)[0], k = k4pHeal(w, d); if (k) L(`${k4pNm(w)} regains ${k} damage.`); }
     if (S.eat && k4pDev(v)) { L(`${k4pNm(v)} is Devastated by its own side.`); k4pRout(v); }

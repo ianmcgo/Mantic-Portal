@@ -61,7 +61,7 @@ function k4pVal(u, x, y, a, o) {
 function k4pAIUnit(u, only) {
   const foes = k4pFoes(u), slip = k4pH(u.id + "e") < k4pErr() ? 9 : 0.6, w = k4pInd(u) ? 180 : 90, O = k4pOrders(u).filter(o => !only || only.includes(o)), C = [];
   let best = null, n = 0;
-  const near = foes.slice().sort((p, q) => Math.hypot(p.x - u.x, p.y - u.y) - Math.hypot(q.x - u.x, q.y - u.y)).slice(0, 2), sham = u.R.includes("Shambling");
+  const near = foes.slice().sort((p, q) => Math.hypot(p.x - u.x, p.y - u.y) - Math.hypot(q.x - u.x, q.y - u.y)).slice(0, 2), sham = k4pSham(u);
   const add = (o, legs) => { if (!O.includes(o) && !(only && o === "halt")) return; n++; const r = k4pTry(u, legs, o); if (r.why) return; const s = k4pVal(u, r.x, r.y, r.a, o) + k4pH(u.id + n) * slip; if (!best || s > best.s) best = {s, o, legs}; };
   add("halt", []);
   near.forEach(f => add("face", [{a: kpDir(f.x - u.x, f.y - u.y)}]));
