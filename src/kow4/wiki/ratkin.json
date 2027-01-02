@@ -1,0 +1,210 @@
+{
+ "faction": "ratkin",
+ "section": [
+  "In the 4th edition of Kings of War the Ratkin fight as a swarm with a few horrors in the middle of it. Warriors and Shock Troops carry the Ratpack Trait, and the army's own Command Orders work on that Trait: plague pots blind the charging enemy and scurrying claws carry the pack over rough ground. Wretches and Vermintide are Vermin. They are weak alone, but fight much better in a Combat beside a Mutant Rat-Fiend.\n\nTwo of its leaders are Warlords who change how a nest goes to war. A War Chief drives his Hordes into Legions, or digs tunnels ahead of the army. Mother Cryza empties the slave pits into the front line.\n\n### Takers of the whip\n\nThe Ratkin were born as slaves and did not learn mercy from it. They keep slaves of their own, and to them whoever holds the whip is in charge. Their weapons are barbed, their armour is patched with broken Abyssal Dwarf metal kept as trophies, and they wear gloves because they handle poison and caustic brews every day.\n\nTwo schools of inventors compete in every nest. Engineers build machines driven by alchemy, splicers work on living bodies. The splicers made the Nightmares, the Brutes and the Night Terrors.",
+  [
+   "Mantic Companion, Kings of War 4th edition list builder (Ratkin)",
+   "Mantic Games website, \"Designing the Ratkin\"",
+   "Mantic Games website, \"Ratkin scurry into Vanguard\""
+  ]
+ ],
+ "units": {
+  "war-chief": "war-chiefs-and-warlocks",
+  "warlock": "war-chiefs-and-warlocks",
+  "brood-mother": "brood-mother",
+  "mother-cryza": "mother-cryza",
+  "scudku-zluk": "scudku-z-luk",
+  "swarm-crier": "swarm-criers",
+  "birthing-daughter": "birthing-daughter",
+  "twitch-keenear": "twitch-keenear",
+  "brute-enforcer": "ratkin-brutes-and-enforcers",
+  "warriors": "ratkin-warriors-and-shock-troops",
+  "shock-troops": "ratkin-warriors-and-shock-troops",
+  "wretches": "ratkin-wretches-and-vermintide",
+  "vermintide": "ratkin-wretches-and-vermintide",
+  "nightmares": "night-terrors-nightmares-and-rat-fiends",
+  "night-terror": "night-terrors-nightmares-and-rat-fiends",
+  "mutant-rat-fiend": "night-terrors-nightmares-and-rat-fiends",
+  "scurriers": "scurriers-and-assassins",
+  "master-scurrier": "scurriers-and-assassins",
+  "hackpaws": "hackpaws",
+  "tunnel-runners": "tunnel-runners",
+  "clawshots": "clawshots",
+  "death-engine-spewer": "death-engine-and-shredder",
+  "shredder": "death-engine-and-shredder",
+  "tangle": "the-tangle"
+ },
+ "add": {
+  "war-chiefs-and-warlocks": [
+   "War Chiefs stand second only to the Brood Mother, and the pack fears and adores them. A nest has many, all trying to outdo each other in front of her.\n\nWarlocks are few. Many say they still hear the Wicked Ones whisper, and repeat the words like scripture. Magic comes to a Ratkin as a kind of fever that drives it to ever stronger spells, and often to madness or death.\n\nIn the 4th edition army a War Chief is Very Inspiring and steadies those around him. As the General he can turn Hordes of Warriors into Legions or send part of the army ahead through tunnels. A Warlock is a weak fighter who buys his spells one by one. Both may ride a fleabag.",
+   [
+    "Mantic Games website, \"Ratkin scurry into Vanguard\"",
+    "Mantic Games web store, \"Ratkin War-Chief\"",
+    "Mantic Games web store, \"Ratkin Warlock\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "brood-mother": [
+   "Only females may enter her cave. Her birthing-daughters tend the blind pups there and carry her orders up through the nest, where each message is bent a little to suit whoever hears it.\n\nIn the 4th edition army she heals the units around her. She Eats the Weak as well: her Drain Life may feed on her own Ratpack and Vermin, at twice the strength, to heal something she values more.",
+   [
+    "Mantic Games website, \"Ratkin scurry into Vanguard\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "mother-cryza": [
+   "In the 4th edition army Mother Cryza is a unique Warlord. A Cloak of Death surrounds her, she throws lightning and strengthens her children with Bane Chant, and with her as the General Wretches become Core units.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "scudku-z-luk": [
+   "The Ratkin fear and worship him as their own demon prince. In the 4th edition army he is a unique flying Titan, one of the strongest fighters the nest can call on, and he can learn to throw lightning.",
+   [
+    "Mantic Games web store, \"Scudku-Z'luk, Demonspawn of Diew\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "swarm-criers": [
+   "Their banners and totems are made of bone, dried skin, fur and skulls, painted with runes of the underworld. In the 4th edition army a Swarm-Crier hardly fights, but is Very Inspiring, and may ride a fleabag to keep up with the pack.",
+   [
+    "Mantic Games web store, \"Ratkin Swarm-Crier\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "birthing-daughter": [
+   "She spreads the will of the Brood Mother, and in battle stays near the hidden entrances to hear what her mother wants next. In the 4th edition army she gives Command Orders over a longer distance than usual and carries a blight pistol.",
+   [
+    "Mantic Games web store, \"Ratkin Birthing Daughter\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "twitch-keenear": [
+   "Twitch is a one-eyed Warlock with reddened fur and few teeth left. With the Eye of the Abyss Twitch summoned Anag'rha'su, Lord of the Sixth Circle, and the arch-fiend sent the Warlock to the Halpi Mountains to gather artefacts of power.\n\nIn the 4th edition army Twitch is a unique hero. The Eye lets a unit under Twitch's Bane Chant take back a poor round of blows and strike again.",
+   [
+    "Mantic Games web store, \"Twitch Keenear\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "ratkin-brutes-and-enforcers": [
+   "Enforcers walk between the Hordes and kill the stragglers, which the others find very motivating. In the 4th edition army the Brute Enforcer is a Command choice who hits hard and steadies the units nearby. One Regiment of Nightmares can become the Brute Squad.",
+   [
+    "Mantic Games web store, \"Ratkin Brute Enforcer\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "ratkin-warriors-and-shock-troops": [
+   "A Shock Trooper's place cannot be given, only taken. A warrior who kills one inherits the weapons and the rank, and wears the cleaned skull of the loser as a helmet.\n\nIn the 4th edition army Warriors are the cheap Core. They can carry spears against cavalry, and their Hordes steady other units. Shock Troops are also Core in Regiments and Hordes, and hit harder.",
+   [
+    "Mantic Games web store, \"Ratkin Shock Troops Upgrade\"",
+    "Mantic Games web store, \"Ratkin Warriors Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "ratkin-wretches-and-vermintide": [
+   "Wretches are most of the nest. Brute Enforcers drive them out of the pits, and many are trampled in the first rush for freedom. Vermintide come before the army does: starved rats that ruin the food stores and spread panic.\n\nIn the 4th edition army Wretches come only as a Horde, with many attacks and almost no armour. Vermintide are quick, low and Vicious, and nobody can say how far they will charge.",
+   [
+    "Mantic Games website, \"Ratkin scurry into Vanguard\"",
+    "Mantic Games web store, \"Ratkin Vermintide\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "night-terrors-nightmares-and-rat-fiends": [
+   "Most experiments die soon after birth. Now and then one holds together and can be put to work, and a Mutant Rat-Fiend is let loose on the enemy, or whenever it gets hungry.\n\nIn the 4th edition army Nightmares are Core and can carry blight cannons. A Night Terror is a fast, cheap monster that may take wicked scythes or a blight cloud generator. The Mutant Rat-Fiend heals itself, is made to bring down large foes, and makes Vermin in the same Combat fight far better.",
+   [
+    "Mantic Games web store, \"Ratkin Mutant Rat-Fiend\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "scurriers-and-assassins": [
+   "Scurriers watch camps and towns ahead of the army and sabotage what they can. Those who show promise become Master Scurriers and are sent on nearly impossible missions.\n\nIn the 4th edition army both scout ahead and can slip out of a fight. The Master Scurrier is a unique assassin who hunts enemy heroes.",
+   [
+    "Mantic Games web store, \"Ratkin Scurrier Upgrade\"",
+    "Mantic Games web store, \"Ratkin Master Scurrier\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "hackpaws": [
+   "Scurriers raid the goblins' pens for them. The best beasts are trained, the rest are eaten. In the 4th edition army Hackpaws are Nimble cavalry with the Ratpack Trait, so they can use the plague pots too.",
+   [
+    "Mantic Games web store, \"Ratkin Hackpaws Troop\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "tunnel-runners": [
+   "In the 4th edition army of the free Ratkin they are a Regiment of chariots with a heavy, Brutal charge.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "clawshots": [
+   "In the 4th edition army a Troop of Clawshots has long rifles with a reach of 36\" that go through heavy armour but must be reloaded, and a big shield to hide behind.",
+   [
+    "Mantic Games web store, \"Ratkin Clawshots Troop\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "death-engine-and-shredder": [
+   "A Night Terror is the motor of a Death Engine. Its legs have been cut off, and the stumps are joined to metal arms that drive the machine.\n\nIn the 4th edition army the Death Engine Spewer carries a rattlecannon, or swaps it for spikes and speed as the Impaler. The Shredder shoots 48\" and its blades hit in clusters.",
+   [
+    "Mantic Games website, \"Designing the Ratkin\"",
+    "Mantic Games web store, \"Ratkin Death Engine\"",
+    "Mantic Games web store, \"Ratkin Shredder War Engine\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ],
+  "the-tangle": [
+   "In the 4th edition army only one Tangle can join. It inspires and steadies the units around it and knows four spells.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Blight Spewer",
+   "kind": "unit",
+   "units": [
+    "blight-spewer"
+   ],
+   "text": "The Blight Spewer is a small war engine of the Ratkin, which pours poisonous blight over anything that comes close.\n\nIn the 4th edition army it reaches only 12\", but it shoots with ten dice and moves as fast as the infantry it goes with.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+   ],
+   "aliases": [
+    "Blight Spewers"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Ratkin)"
+ ],
+ "links": {
+  "Mantic Companion, Kings of War 4th edition list builder (Ratkin)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/",
+  "Mantic Games website, \"Designing the Ratkin\"": "https://www.manticgames.com/news/designing-the-ratkin/",
+  "Mantic Games website, \"Ratkin scurry into Vanguard\"": "https://www.manticgames.com/news/ratkin-swarm-into-vanguard/",
+  "Mantic Games web store, \"Ratkin War-Chief\"": "https://www.manticgames.com/kings-of-war/ratkin/war-chief/",
+  "Mantic Games web store, \"Ratkin Warlock\"": "https://www.manticgames.com/kings-of-war/ratkin/ratkin-warlock/",
+  "Mantic Games web store, \"Scudku-Z'luk, Demonspawn of Diew\"": "https://www.manticgames.com/kings-of-war/ratkin/scudku-zluk-demonspawn-of-diew/",
+  "Mantic Games web store, \"Ratkin Swarm-Crier\"": "https://www.manticgames.com/kings-of-war/ratkin/swarm-crier/",
+  "Mantic Games web store, \"Ratkin Birthing Daughter\"": "https://www.manticgames.com/new/ratkin-birthing-daughter/",
+  "Mantic Games web store, \"Twitch Keenear\"": "https://www.manticgames.com/kings-of-war/ratkin/twitch-keenear/",
+  "Mantic Games web store, \"Ratkin Brute Enforcer\"": "https://www.manticgames.com/kings-of-war/ratkin/web-only-ratkin-brute-enforcer/",
+  "Mantic Games web store, \"Ratkin Shock Troops Upgrade\"": "https://www.manticgames.com/kings-of-war/ratkin/shock-troops-upgrade/",
+  "Mantic Games web store, \"Ratkin Warriors Regiment\"": "https://www.manticgames.com/kings-of-war/ratkin/ratkin-warriors-regiment/",
+  "Mantic Games web store, \"Ratkin Vermintide\"": "https://www.manticgames.com/vanguard/ratkin-vanguard/ratkin-vermintide/",
+  "Mantic Games web store, \"Ratkin Mutant Rat-Fiend\"": "https://www.manticgames.com/ratkin-veer-myn/mutant-ratfiend/",
+  "Mantic Games web store, \"Ratkin Scurrier Upgrade\"": "https://www.manticgames.com/kings-of-war/ratkin/scurrier-upgrade/",
+  "Mantic Games web store, \"Ratkin Master Scurrier\"": "https://www.manticgames.com/kings-of-war/ratkin/master-scurrier/",
+  "Mantic Games web store, \"Ratkin Hackpaws Troop\"": "https://www.manticgames.com/kings-of-war/ratkin/hackpaws-troop/",
+  "Mantic Games web store, \"Ratkin Clawshots Troop\"": "https://www.manticgames.com/ratkin-veer-myn/clawshots-troop/",
+  "Mantic Games web store, \"Ratkin Death Engine\"": "https://www.manticgames.com/ratkin-veer-myn/death-engine/",
+  "Mantic Games web store, \"Ratkin Shredder War Engine\"": "https://www.manticgames.com/kings-of-war/ratkin/ratkin-shredder-warengine/"
+ },
+ "captions": {
+  "mother-cryza": "The Brood Mother in Veer-myn colours, standing in for Mother Cryza",
+  "tunnel-runners": "A Veer-myn Tunnel Runner, standing in for the Ratkin one",
+  "tangle": "The Veer-myn Tangle, standing in for the Ratkin one",
+  "wretches": "A Ratkin Slave, standing in for a Wretch"
+ },
+ "credits": {}
+}

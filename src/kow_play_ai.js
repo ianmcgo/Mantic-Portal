@@ -112,6 +112,7 @@ function k4pLure(u, s, v) {
 }
 function k4pShotVal(u, s) {
   const v = k4pUnit(s.v), w = v.pts;
+  if (s.eat) { const t = [u].concat(k4pPals(u).filter(x => x !== v && kpDist(u, x) <= 6)).sort((a, b) => b.dmg - a.dmg)[0], tot = k4pNeB(v), e = s.e; return v.dmg + e * 1.5 > tot * 0.6 ? 0 : Math.min(e, t.dmg) * t.pts / k4pNeB(t) * 0.9 - e * w / tot * (k4pBusy(v) ? 1.3 : 0.7); }
   if (s.k === "cute") return k4pBusy(v) ? 0.87 * K4P_CMD.mawpups.ai(v) * 1.6 : 0;
   if (s.k === "gun" || s.dm) {
     const m = k4pNe(v) - v.dmg - Math.max(k4pNvMod(v, "ranged", [], s.sh ? 1 : 0), 0), p = k4pBusy(v) ? 0 : kpCDF(Math.round(m - s.e));
@@ -121,7 +122,7 @@ function k4pShotVal(u, s) {
   return ({
     "Life Awakening": () => s.foe.map(k4pUnit).reduce((q, w) => q + h * (7 - Math.max(2, parseInt(w.de) - 2)) / 6 / k4pNeB(w) * w.pts * 0.7, 0) + any * s.pal.map(k4pUnit).reduce((q, w) => q + w.pts / (k4pBusy(w) ? 25 : 45), 0),
     "Heal": () => Math.min(h, v.dmg) * w / 22, "Celestial Restoration": () => Math.min(h, v.dmg) * w / 22, "Martyr's Prayer": () => Math.min(h, v.dmg) * (w / 22 - u.pts / 30),
-    "Bane Chant": () => busy ? any * w * 0.16 : 0, "Host Shadowbeast": () => busy ? h * 9 : h * 1.5, "Barkskin": () => h * (busy ? w / 25 : w / 45), "Bastion": () => any * w * (busy || v.dmg ? 0.09 : 0.03),
+    "Bane Chant": () => busy ? any * w * (u.R.includes("Eye of the Abyss") ? 0.22 : 0.16) : 0, "Host Shadowbeast": () => busy ? h * 9 : h * 1.5, "Barkskin": () => h * (busy ? w / 25 : w / 45), "Bastion": () => any * w * (busy || v.dmg ? 0.09 : 0.03),
     "Weakness": () => any * w * (busy ? 0.14 : 0.04), "Steppe Storm": () => (busy || v.guns.length) && !k4pSt(v, "strm") ? any * w * (busy ? 0.09 : 0.06) : 0, "Hex": () => v.mag.length ? any * w * 0.15 : 0, "Mind Fog": () => v.wav ? 0 : any * kpCDF(Math.max(3, Math.round(k4pNe(v) - v.dmg - 2))) * w * 0.35,
     "The Dark Pit": () => any * s.L.map(k4pUnit).reduce((a, x) => a + x.pts * (k4pBusy(x) || x.dmg ? 0.08 : 0.045), 0), "Whispers of Wickedness": () => v.cmd || k4pSt(v, "whis") || !k4pOrds(v.side).length || !k4pPals(v).some(c => c.cmd && kpDist(c, v) <= 20) ? 0 : any * w * 0.05,
     "Scorched Earth": () => v.sp && !v.wav ? any * w * 0.06 : 0, "Veil of Shadows": () => any * 6,
