@@ -1,0 +1,263 @@
+{
+ "faction": "salamanders",
+ "section": [
+  "The salamander army of the 4th edition is slow on foot and hits hard. Most of its warriors carry the Flamebound mark: Unblooded, Primes, Corsairs, Ceremonial Guard and the Kaisenor Lancers. Their Commanders can call fire out of them, let them heal in battle or send them quickly across bad ground.\n\nThe ghekkotah are the light side of the army. Warriors, hunters, a Clutch Warden and a great slasher with a bolt thrower move fast through cover and poison their blades. Beside them come fire in living form, from ember sprites to the Greater Fire Elemental, and the beasts of the volcanic islands: rhinosaurs, lekelidons, komodons, drakes and the phoenix.\n\nSix Warlords can lead the army. A Clan Lord brings more Ceremonial Guard, Firebrand brings her Corsairs, and Hraath brings Fire Elementals. Ylatar helps nearby units to recover. Rakwas makes nearby warriors more deadly. A Clan Lord on a Fire Drake chooses between a hunt with lekelidons and a thunder of rhinosaurs.",
+  [
+   "Mantic Companion, Kings of War 4th edition list builder (Salamanders)",
+   "Tabletop Battles (fan site), \"Kings of War: Arrogance favourite faction updates\""
+  ]
+ ],
+ "units": {
+  "clan-lord": "clan-lord-and-battle-captain",
+  "clan-lord-on-fire-drake": "clan-lord-and-battle-captain",
+  "battle-captain": "clan-lord-and-battle-captain",
+  "herald": "clan-lord-and-battle-captain",
+  "firebrand": "firebrand",
+  "rakwas": "rakwas",
+  "mage-priest": "mage-priest",
+  "ghekkotah-clutch-warden": "ghekkotah-warriors-and-clutch-wardens",
+  "ghekkotah-warriors": "ghekkotah-warriors-and-clutch-wardens",
+  "ghekkotah-hunters": "ghekkotah-warriors-and-clutch-wardens",
+  "ghekkotah-slasher": "ghekkotah-warriors-and-clutch-wardens",
+  "artakl": "artakl",
+  "zakke": "z-akke",
+  "haelthorn-salamanders": "z-akke",
+  "jandrixs-scouts": "z-akke",
+  "valths-lancers": "z-akke",
+  "salamander-unblooded": "unblooded",
+  "salamander-primes": "salamander-primes-and-ceremonial-guard",
+  "ceremonial-guard": "salamander-primes-and-ceremonial-guard",
+  "kaisenor-lancers": "kaisenor-lancers",
+  "corsairs": "corsairs",
+  "ancients": "salamander-ancients",
+  "fire-elementals": "fire-air-and-water-elementals",
+  "greater-fire-elemental": "fire-air-and-water-elementals",
+  "tyrants": "tyrants",
+  "scorchwings": "scorchwings",
+  "rhinosaur-cavalry": "rhinosaur-cavalry",
+  "lekelidon": "lekelidon-and-komodon",
+  "komodon": "lekelidon-and-komodon",
+  "phoenix": "phoenixes",
+  "fire-drake": "fire-drakes"
+ },
+ "add": {
+  "clan-lord-and-battle-captain": [
+   "A Clan Lord can walk, ride a Kaisenor Raptor or go to war on a Fire Drake, with or without wings. On the drake, a Clan Lord who leads the army is either the Lord of the Hunt, with lekelidons as the main beasts, or the Lord of Thunder, with rhinosaurs.\n\nBattle Captains may ride a raptor or a rhinosaur. Heralds carry little in the way of weapons, but keep the warriors around them steady better than any other Champion of the army.",
+   [
+    "Mantic Games website, store page \"Salamander Battle Captain\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "firebrand": [
+   "In the 4th edition Firebrand is a unique Warlord who fights on foot with a pistol and is hard to beat in a duel. As the General she makes Regiments of Corsairs Core, and Corsairs close to her miss less often. Mantic describes her as the corsair that all the others want to be.",
+   [
+    "Mantic Games website, store page \"Firebrand\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "rakwas": [
+   "Rakwas is the most expensive unit of the 4th edition list. The Pale Rider breathes fire, heals during the battle and steadies friends over a longer distance than most leaders.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "mage-priest": [
+   "A Mage Priest of the 4th edition casts better with Flamebound warriors nearby, because they are the fuel for the fire. The priest may ride a Kaisenor Raptor and can learn further spells from the Arcane Library.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "ghekkotah-warriors-and-clutch-wardens": [
+   "Warriors are the cheapest Core of the salamander army. With a Clutch Warden around, a Horde can grow into a Legion, blades and darts can be poisoned, and one Regiment of Hunters can be Favoured Hatchlings, who strike more surely. Hunters use blowpipes or bows, and slip away from a fight when they like.\n\n### The Ghekkotah Slasher\n\nThe slasher is a recent idea. Hunters catch the huge beast and train it to carry a rickety howdah with a crew and a bolt thrower, much like the ones goblins build. It fights with its teeth as well as it shoots.",
+   [
+    "Mantic Games website, store page \"Ghekkotah Troop\"",
+    "Mantic Games website, store page \"Salamander Ghekkotah Slasher\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "artakl": [
+   "Artakl is a unique Champion of the 4th edition list. Artakl scouts ahead, is hard to hit, shoots a blowpipe and is dangerous to Heroes and monsters alike. One Regiment of Ghekkotah Hunters joins the army as Core when Artakl is there.",
+   [
+    "Mantic Games website, store page \"Artakl\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "z-akke": [
+   "In the 4th edition Z'akke is a unique Champion and the best Fireball caster of the army. The fire hits armour harder than that of other priests, Flamebound units nearby make it surer, and elementals nearby make it bigger.\n\n### The Defenders of Haelthorn\n\nZ'akke's company fights as a Formation: one Troop each of Haelthorn Salamanders, Jandrix's Scouts and Val'th's Lancers, together one Core choice. The Haelthorn Salamanders never leave a fight of their own will and do not waver until they are almost destroyed. Their example keeps the rest of the company in place.",
+   [
+    "Mantic Games website, store page \"Z'akke's Company\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "unblooded": [
+   "Unblooded are Core in the 4th edition. They charge a random distance further than other infantry and hit hard when they arrive, but they wear less armour than the Primes.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "salamander-primes-and-ceremonial-guard": [
+   "Primes are the solid Core of the army. The Ceremonial Guard are Specialists, with more attacks, a wall of weapons against cavalry and a cool head. Under a Clan Lord their Regiments and Hordes are Core.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "kaisenor-lancers": [
+   "The lancers are fast Core cavalry, something few 4th edition armies have. The raptors also serve as mounts for Clan Lords, Battle Captains, Mage Priests and Heralds.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "corsairs": [
+   "On land, small bands of Corsairs work as skirmishers to keep their skills sharp. In the 4th edition they carry firelocks and are Specialists. With Firebrand as the General, their Regiments are Core.",
+   [
+    "Mantic Games website, store page \"Salamander Corsairs\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "salamander-ancients": [
+   "Ancients on foot have the best armour of the salamander army in the 4th edition and never waver. They are slow, and steady the units beside them.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "fire-air-and-water-elementals": [
+   "Salamander armies bring Fire Elementals as Specialists, or as Core in Regiments when Hraath Flamespitter leads. They burn what is in their path until their strength is spent or their summoner stops them. A Greater Fire Elemental can melt rock, and is only let loose when the need is great.",
+   [
+    "Mantic Games website, store page \"Fire Elementals Troop\"",
+    "Mantic Games website, store page \"Greater Fire Elemental\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "tyrants": [
+   "Tyrants are Specialists in the 4th edition. They strike with more attacks than any other infantry of the army and never waver. Nobody knows quite how far their charge will carry.",
+   [
+    "Mantic Games website, store page \"Tyrants Troop\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "scorchwings": [
+   "Salamanders field the same Scorchwings as Support. They count as elementals, so they also feed the magic of Z'akke.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "rhinosaur-cavalry": [
+   "Rhinosaur Cavalry is the heaviest charge of the salamander army. It is Support, or a Specialist choice when a Clan Lord on a Fire Drake leads as Lord of Thunder. A Battle Captain may also ride a rhinosaur.",
+   [
+    "Mantic Games website, store page \"Rhinosaur Cavalry Troop\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "lekelidon-and-komodon": [
+   "Lekelidons have short tempers and have to be prodded into battle. A few that are caught young learn to act mostly alone. Under the Lord of the Hunt they stop spitting and hunt instead: faster, with more attacks and a wild charge.\n\nA komodon waits in the high passes, hidden against the black rock. In the 4th edition it throws bile over the heads of other units.",
+   [
+    "Mantic Games website, store page \"Salamander Lekelidon\"",
+    "Mantic Games website, store page \"Komodon\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "phoenixes": [
+   "The salamanders also call a phoenix to war. It heals the units around it, and can learn to heal more or to rain sparks. With Hraath Flamespitter in the army one phoenix can become the Wildfire Phoenix, which fights harder and spurs on the Flamebound warriors beside it.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ],
+  "fire-drakes": [
+   "A Fire Drake without a rider is a Titan in the 4th edition list. It breathes fire and tears through infantry. Wings cost extra, which fits how rare winged drakes have become.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Ylatar",
+   "kind": "person",
+   "units": [
+    "ylatar"
+   ],
+   "text": "Ylatar is a unique Warlord of the salamanders in the 4th edition of Kings of War. Each of Ylatar's blows strikes more than one enemy. As the General, Ylatar helps nearby units to shake off damage in the middle of a battle.\n\nThe app has no background story for Ylatar from Mantic yet.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ],
+   "aliases": []
+  },
+  {
+   "title": "Hraath Flamespitter",
+   "kind": "person",
+   "units": [
+    "hraath-flamespitter"
+   ],
+   "text": "Hraath Flamespitter is a unique Warlord of the salamanders who throws fireballs and recovers from wounds while fighting. With Hraath in the army one phoenix can become a Wildfire Phoenix. As the General, Hraath makes Regiments of Fire Elementals Core.\n\nA fan article tells that Hraath lost all brood kin in a battle, was sold as a slave and fought in the arena before coming home.",
+   "src": [
+    "Kroniki Kampanii (fan site), \"Salamanders KoW 4 Tier List\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ],
+   "aliases": [
+    "Hraath",
+    "Wildfire Phoenix"
+   ]
+  },
+  {
+   "title": "Ghekkotah Skylord",
+   "kind": "unit",
+   "units": [
+    "ghekkotah-skylord"
+   ],
+   "text": "A Skylord is one of the few ghekkotah hunters who have tamed a scorchwing. Mage-priests enchant the saddle so that the rider does not burn. It takes years of training, and the other hunters hold Skylords in deep respect.\n\nIn the 4th edition a Skylord is a flying Champion who throws sparks from above and steadies nearby friends.",
+   "src": [
+    "Mantic Games website, store page \"Salamander Ghekkotah Skylord on Scorchwing\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ],
+   "aliases": [
+    "Ghekkotah Skylords",
+    "Skylord"
+   ]
+  },
+  {
+   "title": "Ember Sprites",
+   "kind": "unit",
+   "units": [
+    "ember-sprites"
+   ],
+   "text": "Ember Sprites are the smallest fire spirits. They are born in the molten rock of the fire pits under the Three Kings, where mage-priests gather them. Some melt together and become fire elementals. The rest crackle about the world and play tricks until they go out.\n\nIn the 4th edition they fight as swarms, an Auxiliary unit that throws sparks over a short distance.",
+   "src": [
+    "Mantic Games website, store page \"Ember Sprites Troop\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+   ],
+   "aliases": [
+    "Ember Sprite"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Salamanders)"
+ ],
+ "links": {
+  "Mantic Games website, store page \"Artakl\"": "https://www.manticgames.com/kings-of-war/artakl-ghekkotah-clutch-warrior/",
+  "Mantic Games website, store page \"Greater Fire Elemental\"": "https://www.manticgames.com/kings-of-war/greater-fire-elemental/",
+  "Mantic Games website, store page \"Fire Elementals Troop\"": "https://www.manticgames.com/kings-of-war/fire-elemental-regiment/",
+  "Mantic Games website, store page \"Salamander Corsairs\"": "https://www.manticgames.com/kings-of-war/salamanders/corsairs-troop/",
+  "Mantic Games website, store page \"Ember Sprites Troop\"": "https://www.manticgames.com/kings-of-war/salamanders/ember-sprites-troop/",
+  "Mantic Games website, store page \"Firebrand\"": "https://www.manticgames.com/kings-of-war/salamanders/firebrand/",
+  "Mantic Games website, store page \"Salamander Ghekkotah Skylord on Scorchwing\"": "https://www.manticgames.com/kings-of-war/salamanders/ghekkotah-skylord/",
+  "Mantic Games website, store page \"Salamander Ghekkotah Slasher\"": "https://www.manticgames.com/kings-of-war/salamanders/ghekkotah-slasher/",
+  "Mantic Games website, store page \"Ghekkotah Troop\"": "https://www.manticgames.com/kings-of-war/salamanders/ghekkotah-troop/",
+  "Mantic Games website, store page \"Komodon\"": "https://www.manticgames.com/kings-of-war/salamanders/komodon/",
+  "Mantic Games website, store page \"Salamander Lekelidon\"": "https://www.manticgames.com/kings-of-war/salamanders/lekelidon/",
+  "Mantic Games website, store page \"Rhinosaur Cavalry Troop\"": "https://www.manticgames.com/kings-of-war/salamanders/rhinosaur-cavalry-regiment/",
+  "Mantic Games website, store page \"Tyrants Troop\"": "https://www.manticgames.com/kings-of-war/salamanders/tyrant-regiment/",
+  "Mantic Games website, store page \"Z'akke's Company\"": "https://www.manticgames.com/kings-of-war/kings-of-war-champions/zakke-company-box/",
+  "Mantic Games website, store page \"Salamander Battle Captain\"": "https://www.manticgames.com/kings-of-war/salamanders/salamander-battle-captain/",
+  "Kroniki Kampanii (fan site), \"Salamanders KoW 4 Tier List\"": "https://kronikikampanii.pl/articles/salamanders-kow-4-tier-list",
+  "Tabletop Battles (fan site), \"Kings of War: Arrogance favourite faction updates\"": "https://www.tabletopbattles.com/kings-of-war-arrogance-favourite-faction-updates"
+ },
+ "captions": {
+  "ylatar": "A veteran Salamander from Vanguard, standing in for Ylatar",
+  "hraath-flamespitter": "A veteran Salamander from Vanguard, standing in for Hraath",
+  "herald": "A Ceremonial Guard, standing in for a Herald",
+  "ghekkotah-hunters": "A Ghekkotah, art from the background book",
+  "ancients": "Ancients riding Rhinosaurs",
+  "fire-drake": "The Fire Drake of the Clan Lord kit"
+ }
+}

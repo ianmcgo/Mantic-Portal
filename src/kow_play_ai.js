@@ -1,8 +1,8 @@
 const k4pH = k => pcErrH(`${P4.g.eSeed}:${P4.g.turn}:${P4.g.side}:${k}`);
 const k4pErr = () => P4.g.side && !pcP(P4.g) ? P4.g.err : 0.2;
 function k4pPRout(v, e, af, by) {
-  if (e < 0.05) return 0;
-  const sd = Math.sqrt(e * 0.7), m = k4pNe(v) - v.dmg - k4pNvMod(v, af, by);
+  if (e < 0.05 || (k4pSpirit(v) && v.dmg + e <= k4pNeB(v))) return 0;
+  const sd = Math.sqrt(e * 0.7), m = k4pNe(v) - v.dmg - k4pNvMod(v, af, by) + (k4pGlory(v) ? 1.5 : 0);
   let p = 0;
   [[-1.2, 0.22], [0, 0.56], [1.2, 0.22]].forEach(([k, w]) => { p += w * kpCDF(Math.round(m - Math.max(0, e + k * sd))); });
   return k4pInspired(v) || k4pMind(v) ? p * p : p;
@@ -71,7 +71,7 @@ function k4pAIUnit(u, only) {
     for (let i = -6; i <= 6; i++) for (const k of i % 2 ? [1] : [0.5, 1]) {
       const V = apFwd(u.a + w * i / 6), px = u.x + V[0] * k4pMax(u, o) * k, py = u.y + V[1] * k4pMax(u, o) * k;
       add(o, k4pTo(u, o, px, py, null));
-      if (near[0] && o === "adv" && !sham) add(o, k4pTo(u, o, px, py, kpDir(near[0].x - px, near[0].y - py)));
+      if (near[0] && (o === "adv" && !sham || o === "dbl" && k4pSt(u, "marc"))) add(o, k4pTo(u, o, px, py, kpDir(near[0].x - px, near[0].y - py)));
     }
   });
   if (!best || !k4pDo(u, best.o, best.legs)) u.ord = "halt";
@@ -114,6 +114,7 @@ function k4pShotVal(u, s) {
   const v = k4pUnit(s.v), w = v.pts;
   if (s.leech) return k4pShotVal(u, {...s, leech: null}) - s.leech.reduce((a, [id, k]) => { const q = k4pUnit(id); return a + k * q.pts / k4pNeB(q) * (k4pBusy(q) ? 0.9 : 0.45); }, 0);
   if (s.scg) return k4pShotVal(u, {...s, scg: false}) + k4pShotVal(u, {...s, scg: false, dm: true});
+  if (s.eat) { const t = [u].concat(k4pPals(u).filter(x => x !== v && kpDist(u, x) <= 6)).sort((a, b) => b.dmg - a.dmg)[0], tot = k4pNeB(v), e = s.e; return v.dmg + e * 1.5 > tot * 0.6 ? 0 : Math.min(e, t.dmg) * t.pts / k4pNeB(t) * 0.9 - e * w / tot * (k4pBusy(v) ? 1.3 : 0.7); }
   if (s.k === "cute") return k4pBusy(v) ? 0.87 * K4P_CMD.mawpups.ai(v) * 1.6 : 0;
   if (s.k === "gun" || s.dm) {
     const m = k4pNe(v) - v.dmg - Math.max(k4pNvMod(v, "ranged", [], s.sh ? 1 : 0), 0), p = k4pBusy(v) ? 0 : kpCDF(Math.round(m - s.e));
@@ -123,8 +124,8 @@ function k4pShotVal(u, s) {
   return ({
     "Life Awakening": () => s.foe.map(k4pUnit).reduce((q, w) => q + h * (7 - Math.max(2, parseInt(w.de) - 2)) / 6 / k4pNeB(w) * w.pts * 0.7, 0) + any * s.pal.map(k4pUnit).reduce((q, w) => q + w.pts / (k4pBusy(w) ? 25 : 45), 0),
     "Heal": () => Math.min(h, v.dmg) * w / 22, "Celestial Restoration": () => Math.min(h, v.dmg) * w / 22, "Martyr's Prayer": () => Math.min(h, v.dmg) * (w / 22 - u.pts / 30),
-    "Bane Chant": () => busy ? any * w * 0.16 : 0, "Host Shadowbeast": () => busy ? h * 9 : h * 1.5, "Barkskin": () => h * (busy ? w / 25 : w / 45), "Bastion": () => any * w * (busy || v.dmg ? 0.09 : 0.03),
-    "Weakness": () => any * w * (busy ? 0.14 : 0.04), "Hex": () => v.mag.length ? any * w * 0.15 : 0, "Mind Fog": () => v.wav ? 0 : any * kpCDF(Math.max(3, Math.round(k4pNe(v) - v.dmg - 2))) * w * 0.35,
+    "Bane Chant": () => busy ? any * w * (u.R.includes("Eye of the Abyss") ? 0.22 : 0.16) : 0, "Host Shadowbeast": () => busy ? h * 9 : h * 1.5, "Barkskin": () => h * (busy ? w / 25 : w / 45), "Bastion": () => any * w * (busy || v.dmg ? 0.09 : 0.03),
+    "Weakness": () => any * w * (busy ? 0.14 : 0.04), "Steppe Storm": () => (busy || v.guns.length) && !k4pSt(v, "strm") ? any * w * (busy ? 0.09 : 0.06) : 0, "Hex": () => v.mag.length ? any * w * 0.15 : 0, "Mind Fog": () => v.wav ? 0 : any * kpCDF(Math.max(3, Math.round(k4pNe(v) - v.dmg - 2))) * w * 0.35,
     "The Dark Pit": () => any * s.L.map(k4pUnit).reduce((a, x) => a + x.pts * (k4pBusy(x) || x.dmg ? 0.08 : 0.045), 0), "Whispers of Wickedness": () => v.cmd || k4pSt(v, "whis") || !k4pOrds(v.side).length || !k4pPals(v).some(c => c.cmd && kpDist(c, v) <= 20) ? 0 : any * w * 0.05,
     "Scorched Earth": () => v.sp && !v.wav ? any * w * 0.06 : 0, "Veil of Shadows": () => any * 6,
     "Wind Blast": () => k4pFoes(v).some(f => k4pInArc(v, [f.x, f.y]) && kpDist(f, v) < v.sp * 2 && kpDist(f, v) + h > v.sp * 2) ? any * w * 0.15 : 0, "Enthral": () => 0.5 + k4pLure(u, s, v),
