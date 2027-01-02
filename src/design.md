@@ -1849,6 +1849,16 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Pictures: `k4_img_forces_of_nature.py <folder>`. Stand-ins are named under each picture: Flaxhoof, Wiltfather, Forest Warden, Knight Champion, Order of the Thorn, Nature's Knights, Critters, Spirit Walkers, Grymbrocks, Primal Chorus (collage), Great Totem and the three company units.
 - Test: 60 AI games with five lists that cover every unit against the other five armies.
 
+### Goblins (v1.234)
+- Source: Ian's saved Companion page (2 January 2027), 31 units and Grunk's Goons. It was saved with an empty list, so orders and rules texts come from the Tabletop Battles article on the Arrogance changes and older tournament printouts on kowmasters.com, in own words. "You're standing on me 'ead!" of older lists is left out, because the article names five orders without it.
+- Guesses: Overcharge! succeeds on 4+ (no source has the number); Sneaky Git lasts until the unit's next Turn; Incendiary is D6 damage on each Engaged enemy without a Nerve test; the one-per-army Legion option is not locked (older lists ask for a Biggit or King).
+- New data: `gen.drop` takes rules away from the General (Caelbog's Headstrong). The rule "No minimum range" replaces the sentence inside the Banggit's weapon.
+- Play states: mawp (Unleash the Mawpups, 6 dice beside the normal attacks, like host), cute (Vicious (Combat) from the Mawpup Launcher), gwav, runa (3D6 Withdraw, then Wavering), snky, ovch, embg, eye. "Command Specialist (order)" gives its die for that order only (`k4pCmdN(c, o)`). `K4P_CMD[k].ok` now also gets the Commander.
+- The Mawpup Launcher's friendly target is a shot with `k: "cute"`. It counts as the target's Command Order for the Turn. Embiggen and Eye in the Sky pick the best unit by themselves. Boom is resolved in `k4pEndTurn`.
+- Wiki army files: write plain names, the wiki links them itself; `[[slug|name]]` is not supported.
+- Pictures: `k4_img_goblins.py`. Stand-ins: King on Chariot (Fleabag Chariots), Caelbog (Mantic Giant). Groany Snark is a photo of an unpainted model. Groany Snark and the Slasher are not cut out.
+- Checked: 28 automatic games against all six other armies and Goblins, every unit fielded, no overlaps, units off the table or dead links; orders and the friendly mawpup shot by hand; builder and wiki at 1300 and 390 px, Play at 1300 and 844x390; no pictures in the printout.
+
 ## Kings of War 4th formations in force building (v1.232)
 
 Ian asked why formations were not an option. They were in since v1.223, but only as a tick box inside their Commander's options. Now:
