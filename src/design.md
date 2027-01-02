@@ -1920,7 +1920,29 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Pictures: `k4_img_northern_alliance.py`. Stand-ins: Serakina, Lord on Frostfang, Hearthguard Thunderers and Fallen (Varangur art). Pack Hunters is a colour shot that is not cut out. The Lord uses the Vanguard Varangur Chieftain, as the Companion does.
 - Checked: 42 automatic games against every army in the app, every unit and formation unit fielded, no overlaps, units off the table or dead links; orders, Battle Presence, Chilling Accuracy and the steelclaw by script; builder and wiki at 1300 and 390 px; no pictures in the printout.
 
-### Undead (v1.240)
+### Ogres (v1.240)
+- Source: Ian's saved Companion page (2 January 2027), 29 units and Arokamorra's Company. Saved with an empty list, so orders and rules texts come from the honest4s.com Ogre review and older tournament printouts on kowmasters.com, in own words.
+- No text found, in `missing`: Snap!, Through the legs, Redeploy. That's Our Stash (+1 Unit Strength) is listed but has no `k`, because Play has no Unit Strength.
+- Guesses: Power of the Plains also helps Drain Life (printout names Fireball and Lightning Bolt, the newer review counts Drain Life in); Tenacity! 3+ and Tactical Retreat! 4+ as in other armies; Garomakak is a Chariot and the other company units Large Infantry (the page gives no type); chariot Heroes are Height 4, fleabag Height 3.
+- The Warriors Horde uses the option key `lim`: "R".
+- Play states: tribe and rage (Vicious (Combat)), smok (Stealthy), expl (Goblin Explosives, same as Deadly Blow on guns), marc (At the Double! as pivot, move, pivot in `k4pTo`), doc (+2 Nerve, `k4pDoc` at the start of the Turn, picks by itself), strm (Steppe Storm). `strm` on a shot or strike re-rolls natural 6s once in `k4pRollHits`, before Elite; not for spells. `k4pPlain` gives the extra dice of both Plains rules. Protect the Tribe is 1 easier through `k4pGobBy`.
+- Pictures: `k4_img_ogres.py <folder>`. Stand-ins, named under each picture: Nomagarok, The Big Deal, Warlord on Chariot, Red Goblins, Scouts, Sniffs, Slasher, Boomer Chariots.
+- Checked: 48 automatic games with four lists that field every Ogre unit against the other armies and Ogres, no overlaps, units off the table or dead links; Steppe Storm, Bloodrage, Plains dice, Goblin Explosives and Marching Orders by hand; builder and wiki at 1300 and 390 px, Play at 1300 and 844x390; no pictures in the printout.
+
+### Ratkin (v1.241)
+- Source: Ian's saved Companion page (2 January 2027), 25 units, no formation, saved with an empty list. Orders and rules texts come from Companion printouts of 2026 tournament lists on kowmasters.com (files/lists/498/204, 504/401, 491/285, 491/598, 473/204, 491/884), all from before Arrogance, in own words. Where a printout and the page differ, the page wins.
+- No text found: The Will of the Nest (Tangle), Ratsassin's Blades (Scurriers). Both are in `missing`.
+- Guesses: The Brute Squad rule (link between the Brute Enforcer and the Nightmares option); Height 3 on a fleabag; the two rules below where marked.
+- Battle Presence uses the code of v1.238 (Nightstalkers). Older lists call the Ratkin one The Chittering Throng. "Me 4+" as a rule is read by `k4pMe`, the better value counts.
+- New option key `fx.attp`: Attacks added on top of the size's own value. `k4Profile` now drops or keeps "(Only when X Unit Size is chosen)" by the chosen size.
+- Eat the Weak: `S.eat` on a Drain Life shot at a friendly Ratpack or Vermin unit, twice the dice, no Nerve test, heals another unit, Routs a friend it leaves Devastated.
+- Eye of the Abyss: state `abys` (not `eye`, which is the Goblins' Eye in the Sky). The re-roll is automatic when the main target took less than average damage, which is a simplification.
+- Tunnel Warfare: phase `tunnel` between the table edges and deployment (`k4pTunNext`, `k4pTunEnd`). It writes "Scout" into `u.R`. The AI takes its most expensive units that fit.
+- Orders: pots (Ensnare), and Scurrying Claws reuses `trails`.
+- Pictures: `k4_img_ratkin.py <folder>`. Stand-ins, named under the picture: Mother Cryza (Brood Mother in Veer-myn colours), Tunnel Runners and Tangle (Veer-myn), Wretches (Ratkin Slave). Warriors, Shock Troops, Scurriers and Hackpaws are small Vanguard pictures. Clawshots stay a group photo, no single model found.
+- Checked: 90 automatic games, and 44 more after the merges with the other new armies, every unit fielded, no overlaps, units off the table or dead links; Tunnel Warfare by hand at 1300 and 844x390; builder and wiki at 1300 and 390 px; no pictures in the printout.
+
+### Undead (v1.242)
 - Source: Ian's saved Companion page (2 January 2027), 27 units, no Formations. Saved with an empty list, so order and rule texts come from tournament printouts on kowmasters.com (491/883, 506/701, autumn 2026, before Arrogance) and an article on kronikikampanii.pl, in own words.
 - Raise the Dead: one printout says +n Lifeleech, a later one +n+1. The app uses n+1.
 - No text found: Grave Guardian (Barrow Wight), Master of Death (Necromancer), Crashing Path (Revenant King on Undead Giant Wyrm). Listed in `missing` and K4P_PLANNED.

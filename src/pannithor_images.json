@@ -2301,6 +2301,26 @@
    "images/pannithor/arokamorra.webp",
    "Arokamorra and her crocodog",
    "Mantic Games website (manticgames.com), picture kings-of-war-champions-arokamorra.webp"
+  ],
+  [
+   "images/kow4/ogres-arokamorra.webp",
+   "Arokamorra",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-bruisers.webp",
+   "Bruisers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-korroka-and-kurruka.webp",
+   "Korroka and Kurruka",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-garomakak.webp",
+   "Garomakak",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "axel-tricklebrook": [
@@ -3922,6 +3942,16 @@
    "images/vanguard/ogres-boomer.webp",
    "Boomer, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-boomers.webp",
+   "Boomers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-shooters.webp",
+   "Shooters",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ogre-warriors": [
@@ -3934,6 +3964,11 @@
    "images/pannithor/kb-ogre-battle.webp",
    "Ogres in battle",
    "Kings of War: The World of Pannithor (Mantic Games), p. 186"
+  ],
+  [
+   "images/kow4/ogres-warriors.webp",
+   "Warriors",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ogre-warlord-and-sergeants": [
@@ -3951,6 +3986,26 @@
    "images/vanguard/ogres-boomer-sergeant.webp",
    "Boomer Sergeant, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-warlord.webp",
+   "Warlord",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-warlord-on-chariot.webp",
+   "An older Ogre standard bearer on a chariot, standing in for a Warlord",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-boomer-sergeant.webp",
+   "Boomer Sergeant",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-sergeant.webp",
+   "Sergeant",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "grokagamok": [
@@ -3963,6 +4018,11 @@
    "images/pannithor/kb-ogre-boomers.webp",
    "Ogres with handcannon in the thick of the fight",
    "Kings of War: The World of Pannithor (Mantic Games), p. 191"
+  ],
+  [
+   "images/kow4/ogres-grokagamok.webp",
+   "Grokagamok",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "placoderms": [
@@ -4888,6 +4948,11 @@
    "images/vanguard/ratkin-brute-enforcer.webp",
    "Brute Enforcer, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-brute-enforcer.webp",
+   "Brute Enforcer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ratkin-wretches-and-vermintide": [
@@ -4900,6 +4965,16 @@
    "images/vanguard/ratkin-vermintide.webp",
    "Vermintide, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-wretches.webp",
+   "A Ratkin Slave, standing in for a Wretch",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-vermintide.webp",
+   "Vermintide",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ratkin-warriors-and-shock-troops": [
@@ -4917,6 +4992,16 @@
    "images/kow4/abyssal-dwarfs-ratkin.webp",
    "Ratkin slaves",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-warriors.webp",
+   "Warriors",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-shock-troops.webp",
+   "Shock Troops",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "night-terrors-nightmares-and-rat-fiends": [
@@ -4929,6 +5014,21 @@
    "images/vanguard/ratkin-night-terror.webp",
    "Night Terror, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-nightmares.webp",
+   "Nightmares",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-night-terror.webp",
+   "Night Terror",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-mutant-rat-fiend.webp",
+   "Mutant Rat-fiend",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "brood-mother": [
@@ -4936,6 +5036,11 @@
    "images/pannithor/kb-ratkin-monster.webp",
    "Sketch of a Ratkin creature",
    "Kings of War: The World of Pannithor (Mantic Games), p. 287"
+  ],
+  [
+   "images/kow4/ratkin-brood-mother.webp",
+   "Brood Mother",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ratkin-nest": [
@@ -4950,6 +5055,16 @@
    "images/pannithor/kb-ratkin-gunner.webp",
    "Sketch of an armed Ratkin",
    "Kings of War: The World of Pannithor (Mantic Games), p. 290"
+  ],
+  [
+   "images/kow4/ratkin-war-chief.webp",
+   "War Chief",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-warlock.webp",
+   "Warlock",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "weapon-teams": [
@@ -5784,6 +5899,36 @@
    "images/vanguard/ogres-red-goblin.webp",
    "Red Goblin, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-red-goblins.webp",
+   "A Goblin Spitter, standing in for a Red Goblin",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-red-goblin-scouts.webp",
+   "Goblin Fleabag Riders, standing in for Red Goblin Scouts",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-red-goblin-scout-sniffs.webp",
+   "Goblin Fleabag Rider Sniffs, standing in for Red Goblin Scout Sniffs",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-red-goblin-biggit.webp",
+   "Red Goblin Biggit",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-red-goblin-blaster.webp",
+   "Red Goblin Blaster",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-red-goblin-slasher.webp",
+   "The Goblin Slasher, standing in for a Red Goblin Slasher",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "siege-breakers": [
@@ -5791,6 +5936,11 @@
    "images/vanguard/ogres-siege-breaker.webp",
    "Siege Breaker, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-siege-breakers.webp",
+   "Siege Breakers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "hackpaws": [
@@ -5798,6 +5948,11 @@
    "images/vanguard/ratkin-hackpaw.webp",
    "Hackpaw, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-hackpaws.webp",
+   "Hackpaws",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "swarm-criers": [
@@ -5805,6 +5960,11 @@
    "images/vanguard/ratkin-swarm-crier.webp",
    "Swarm-crier, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-swarm-crier.webp",
+   "Swarm-crier",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "scurriers-and-assassins": [
@@ -5812,6 +5972,16 @@
    "images/vanguard/ratkin-scurrier.webp",
    "Scurrier, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-scurriers.webp",
+   "Scurriers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-master-scurrier.webp",
+   "Master Scurrier",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "unblooded": [
@@ -5947,6 +6117,11 @@
    "images/vanguard/ogres-the-matriarch.webp",
    "The Matriarch",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-matriarch.webp",
+   "Matriarch",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "twitch-keenear": [
@@ -5954,6 +6129,11 @@
    "images/vanguard/ratkin-twitch-keenear.webp",
    "Twitch Keenear",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-twitch-keenear.webp",
+   "Twitch Keenear",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "birthing-daughter": [
@@ -5961,6 +6141,11 @@
    "images/vanguard/ratkin-birthing-daughter.webp",
    "Birthing Daughter",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-birthing-daughter.webp",
+   "Birthing Daughter",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "m-win-daji": [
@@ -6418,6 +6603,11 @@
    "images/kow4/abyssal-dwarfs-ratkin-slave-tunnel-runners.webp",
    "Ratkin Slave Tunnel Runners",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-tunnel-runners.webp",
+   "A Veer-myn Tunnel Runner, standing in for the Ratkin one",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "dragon-fire-team": [
@@ -6431,6 +6621,16 @@
   [
    "images/kow4/abyssal-dwarfs-ratkin-slave-death-engine.webp",
    "Ratkin Slave Death Engine",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-death-engine-spewer.webp",
+   "Death Engine Spewer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ratkin-shredder.webp",
+   "Shredder",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
@@ -7421,6 +7621,11 @@
    "images/kow4/kingdoms-of-men-mammoth.webp",
    "The Northern Alliance Mammoth, standing in for Mammoth",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-mammoth.webp",
+   "Mammoth",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "human-war-engines": [
@@ -7729,6 +7934,102 @@
   [
    "images/kow4/northern-alliance-frost-giant.webp",
    "Frost Giant",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "nomagarok": [
+  [
+   "images/kow4/ogres-nomagarok.webp",
+   "An older Ogre Warlord model, standing in for Nomagarok",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "the-big-deal": [
+  [
+   "images/kow4/ogres-the-big-deal.webp",
+   "The Ogre Mammoth, standing in for The Big Deal",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ogre-paymaster": [
+  [
+   "images/kow4/ogres-paymaster.webp",
+   "Paymaster",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ogre-warlock": [
+  [
+   "images/kow4/ogres-ogre-warlock.webp",
+   "Ogre Warlock",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ogre-berserkers": [
+  [
+   "images/kow4/ogres-berserker-bully.webp",
+   "Berserker Bully",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-berserker-braves.webp",
+   "Berserker Braves",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ogre-hunters": [
+  [
+   "images/kow4/ogres-hunters.webp",
+   "Hunters",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ogre-chariots": [
+  [
+   "images/kow4/ogres-boomer-chariots.webp",
+   "Boomer Chariots",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "crocodogs": [
+  [
+   "images/kow4/ogres-crocodog-pack.webp",
+   "Crocodog Pack",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "mother-cryza": [
+  [
+   "images/kow4/ratkin-mother-cryza.webp",
+   "The Brood Mother in Veer-myn colours, standing in for Mother Cryza",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "scudku-z-luk": [
+  [
+   "images/kow4/ratkin-scudku-zluk.webp",
+   "Scudku-z'luk",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "clawshots": [
+  [
+   "images/kow4/ratkin-clawshots.webp",
+   "Clawshots",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "the-tangle": [
+  [
+   "images/kow4/ratkin-tangle.webp",
+   "The Veer-myn Tangle, standing in for the Ratkin one",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "blight-spewer": [
+  [
+   "images/kow4/ratkin-blight-spewer.webp",
+   "Blight Spewer",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],

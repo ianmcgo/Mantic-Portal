@@ -1,0 +1,382 @@
+{
+ "id": "ratkin",
+ "name": "Ratkin",
+ "units": [
+  {
+   "id": "war-chief",
+   "name": "War Chief",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Individual", "Rallying", "Very Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "15+", "ht": 2, "pts": 160 }
+   ],
+   "warlord": 1,
+   "gent": "Any Warriors Hordes in this army may upgrade to a Legion (gaining 5 Attacks, Ne 27+, Unit Strength (+1), and with Base: 200x120mm) for +40pts.",
+   "opts": [ { "t": "Mount on a fleabag, increasing Sp to 10 and changing to Hero/Cav", "n": "", "p": 20, "fx": {} }, { "t": "May take Tunnel Warfare: After choosing sides, the controlling player can choose up to three units with a total Unit Strength of up to 5 to each gain the Scout rule. The units selected for the tunnels must be Sp 7 or lower. [army General only]", "n": "", "p": 15, "fx": { "spd": 7 } }
+   ]
+  },
+  {
+   "id": "brood-mother",
+   "name": "Brood Mother",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Crushing Strength (1)", "Radiance of Life", "Inspiring", "Eat the Weak", "Drain Life (7)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "14+", "ht": 3, "pts": 195 }
+   ],
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "mother-cryza",
+   "name": "Mother Cryza",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Cloak of Death", "Crushing Strength (1)", "Ensnare", "Very Inspiring", "Lightning Bolt (5)", "Bane Chant (3)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "15+", "ht": 3, "pts": 225 }
+   ],
+   "warlord": 1,
+   "gent": "Units of Wretches in this Army are Core choices (instead of Auxiliary).",
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "scudku-zluk",
+   "name": "Scudku-z'luk",
+   "type": "Hero/Titan",
+   "rules": [ "Crushing Strength (3)", "Fly", "Inspiring", "Rallying"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "13", "ne": "19+", "ht": 5, "pts": 285 }
+   ],
+   "opts": [ { "t": "Lightning Bolt (5)", "n": "Lightning Bolt (5)", "p": 30, "g": "sp", "fx": { "add": [ "Lightning Bolt (5)" ] } }
+   ]
+  },
+  {
+   "id": "warlock",
+   "name": "Warlock",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Yielding"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "11+", "ht": 2, "pts": 75 }
+   ],
+   "opts": [ { "t": "Mount on a fleabag, increasing Sp to 10 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }, { "t": "Lightning Bolt (5)", "n": "Lightning Bolt (5)", "p": 30, "g": "sp", "fx": { "add": [ "Lightning Bolt (5)" ] } }, { "t": "Bane Chant (3)", "n": "Bane Chant (3)", "p": 30, "g": "sp", "fx": { "add": [ "Bane Chant (3)" ] } }, { "t": "Heal (4)", "n": "Heal (4)", "p": 20, "g": "sp", "fx": { "add": [ "Heal (4)" ] } }, { "t": "Hex (2)", "n": "Hex (2)", "p": 20, "g": "sp", "fx": { "add": [ "Hex (2)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "swarm-crier",
+   "name": "Swarm-crier",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Very Inspiring", "Yielding"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "10+", "ht": 2, "pts": 80 }
+   ],
+   "opts": [ { "t": "Mount on a fleabag, increasing Sp to 10 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }
+   ]
+  },
+  {
+   "id": "birthing-daughter",
+   "name": "Birthing Daughter",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Inspiring", "Command Projection (15\")", "Blight Pistol: 12\", Att: 3, Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "3", "ne": "13+", "ht": 2, "pts": 120 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "twitch-keenear",
+   "name": "Twitch Keenear",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Inspiring", "Eye of the Abyss", "Bane Chant (3)", "Hex (3)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 150 }
+   ],
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "brute-enforcer",
+   "name": "Brute Enforcer",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Rallying", "The Brute Squad"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "13+", "ht": 3, "pts": 140 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "warriors",
+   "name": "Warriors",
+   "type": "Infantry",
+   "rules": [ "Rallying (Only when Horde Unit Size is chosen)"
+   ],
+   "traits": [ "Ratpack"
+   ],
+   "rows": [ { "s": "R", "cat": "core", "sp": 6, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "14+", "ht": 2, "pts": 85 }, { "s": "H", "cat": "core", "sp": 6, "me": "5+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "21+", "ht": 2, "pts": 145 }
+   ],
+   "opts": [ { "t": "May have Spears gaining +3/+5 attacks and Phalanx", "n": "", "p": { "R": 10, "H": 15 }, "fx": {} }, { "t": "Any Warriors Hordes in this army may upgrade to a Legion (gaining 5 Attacks, Ne 27+, Unit Strength (+1), and with Base: 200x120mm)", "n": "", "p": { "R": 0, "H": 40 }, "fx": { "ne": "27+" } }
+   ]
+  },
+  {
+   "id": "shock-troops",
+   "name": "Shock Troops",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Rallying (Only when Horde Unit Size is chosen)"
+   ],
+   "traits": [ "Ratpack"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "11+", "ht": 2, "pts": 90 }, { "s": "R", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "15", "ne": "15+", "ht": 2, "pts": 115 }, { "s": "H", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "30", "ne": "24+", "ht": 2, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "wretches",
+   "name": "Wretches",
+   "type": "Infantry",
+   "rules": [],
+   "traits": [ "Vermin"
+   ],
+   "rows": [ { "s": "H", "cat": "aux", "sp": 6, "me": "5+", "sh": "-", "de": "2+", "us": 3, "att": "25", "ne": "20+", "ht": 2, "pts": 100 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "vermintide",
+   "name": "Vermintide",
+   "type": "Large Infantry",
+   "rules": [ "Height (1)", "Vicious (Combat)", "Wild Charge (D3)"
+   ],
+   "traits": [ "Vermin", "Swarm"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "5+", "sh": "-", "de": "3+", "us": 1, "att": "8", "ne": "11+", "ht": 1, "pts": 60 }, { "s": "R", "cat": "aux", "sp": 6, "me": "5+", "sh": "-", "de": "3+", "us": 2, "att": "16", "ne": "15+", "ht": 1, "pts": 90 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "nightmares",
+   "name": "Nightmares",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Rallying (Only when Regiment Unit Size is chosen)", "Vicious"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "13+", "ht": 3, "pts": 105 }, { "s": "R", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "16+", "ht": 3, "pts": 165 }
+   ],
+   "opts": [ { "t": "May take Blight Cannons: 12\" Sh4+", "n": "", "p": { "T": 30, "R": 60 }, "fx": {} }, { "t": "One Regiment of Nightmares in this army may be upgraded to The Brute Squad [U], gaining Me 3+ and Brutal (1)", "n": "", "p": { "T": 0, "R": 25 }, "one": 1, "fx": {} }
+   ]
+  },
+  {
+   "id": "scurriers",
+   "name": "Scurriers",
+   "type": "Infantry",
+   "rules": [ "Feint", "Scout", "Stealthy", "Vicious", "Strider", "Nimble", "Ratsassin's Blades"
+   ],
+   "traits": [ "Ratpack"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "T", "cat": "spec", "sp": 7, "me": "3+", "sh": "-", "de": "3+", "us": 1, "att": "12", "ne": "12+", "ht": 2, "pts": 120 }, { "s": "R", "cat": "spec", "sp": 7, "me": "3+", "sh": "-", "de": "3+", "us": 2, "att": "15", "ne": "15+", "ht": 2, "pts": 155 }
+   ],
+   "opts": [ { "t": "This unit may take Blight Throwers: 18\", Sh: 5+", "n": "", "p": { "T": 25, "R": 30 }, "fx": {} }
+   ]
+  },
+  {
+   "id": "hackpaws",
+   "name": "Hackpaws",
+   "type": "Cavalry",
+   "rules": [ "Nimble", "Thunderous Charge (1)", "Vicious (Combat)"
+   ],
+   "traits": [ "Ratpack"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 10, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "8", "ne": "12+", "ht": 3, "pts": 105 }, { "s": "R", "cat": "spec", "sp": 10, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "16", "ne": "15+", "ht": 3, "pts": 155 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "tunnel-runners",
+   "name": "Tunnel Runners",
+   "type": "Chariot",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Thunderous Charge (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "R", "cat": "spec", "sp": 8, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "24", "ne": "16+", "ht": 4, "pts": 210 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "clawshots",
+   "name": "Clawshots",
+   "type": "Heavy Infantry",
+   "rules": [ "Big Shield (1)", "Long Rifles: 36\", Piercing (2), Reload, Sustained Attack (Ranged)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 6, "me": "5+", "sh": "5+", "de": "4+", "us": 1, "att": "5", "ne": "10+", "ht": 2, "pts": 105 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "master-scurrier",
+   "name": "Master Scurrier",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Duellist (D3)", "Feint", "Individual", "Scout", "Stealthy", "Vicious", "Assassinate", "Blight Pistol: 12\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "4+", "de": "4+", "us": 1, "att": "4", "ne": "12+", "ht": 2, "pts": 130 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "night-terror",
+   "name": "Night Terror",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (2)", "Height (3)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "14+", "ht": 3, "pts": 125 }
+   ],
+   "opts": [ { "t": "May take Wicked Scythes, gaining Att:6 and Nimble", "n": "", "p": 15, "fx": { "att": "6" } }, { "t": "May take Blight Cloud Generator [U] gaining Cloak of Death", "n": "", "p": 15, "one": 1, "fx": {} }
+   ]
+  },
+  {
+   "id": "death-engine-spewer",
+   "name": "Death Engine Spewer",
+   "type": "Mon/Cht",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Rattlecannon: 18\", Piercing (2)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "4+", "sh": "5+", "de": "4+", "us": 2, "att": "D6+7", "ne": "16+", "ht": 5, "pts": 170 }
+   ],
+   "opts": [ { "t": "Impaler Variant, gaining Sp 8, De 5+, Crushing Strength (2), Rampage (D6 - Combat), Vicious (Combat) and losing the Rattlecannon", "n": "", "p": 10, "fx": { "spd": 8, "de": "5+", "drop": [ "Crushing Strength (1)" ], "add": [ "Crushing Strength (2)", "Vicious (Combat)" ] } }
+   ]
+  },
+  {
+   "id": "tangle",
+   "name": "Tangle",
+   "type": "Titan",
+   "rules": [ "Aura (Headstrong)", "Inspiring", "Fearless", "Height (4)", "Rallying", "Vicious (Combat)", "The Will of the Nest", "Bane Chant (1)", "Lightning Bolt (3)", "Hex (1)", "Weakness (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "9", "ne": "14+", "ht": 4, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "mutant-rat-fiend",
+   "name": "Mutant Rat-fiend",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Regeneration (4+)", "Strider", "Slayer (6)", "Vicious (Combat)", "Battle Presence (Me 4+ - Vermin Trait only)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "9", "ne": "18+", "ht": 5, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "blight-spewer",
+   "name": "Blight Spewer",
+   "type": "War Engine",
+   "rules": [ "Blight Spewer: 12\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "-", "sh": "4+", "de": "5+", "us": 1, "att": "10", "ne": "10+", "ht": 2, "pts": 95 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "shredder",
+   "name": "Shredder",
+   "type": "War Engine",
+   "rules": [ "Shredder: 48\", Blast (D3), Piercing (1), Reload, Shattering (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "5+", "de": "5+", "us": 1, "att": "4", "ne": "10+", "ht": 2, "pts": 95 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [],
+ "lib": [
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}

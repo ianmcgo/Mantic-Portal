@@ -1,0 +1,451 @@
+{
+ "id": "ogres",
+ "name": "Ogres",
+ "units": [
+  {
+   "id": "matriarch",
+   "name": "Matriarch",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Rallying", "Very Inspiring", "Nimble"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "5", "ne": "15+", "ht": 3, "pts": 145 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Redeploy (D3). Regiments of Berserker Braves in this army are Core choices.",
+   "opts": [ { "t": "Mount on a chariot, changing Sp to 8, gaining Thunderous Charge (1) and Rampage (D3 - Combat), losing Nimble and changing to Hero/Cht", "n": "", "p": 15, "fx": { "drop": [ "Nimble" ], "add": [ "Thunderous Charge (1)" ] } }
+   ]
+  },
+  {
+   "id": "warlord",
+   "name": "Warlord",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Inspiring", "Nimble"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "17+", "ht": 3, "pts": 175 }
+   ],
+   "warlord": 1,
+   "gent": "[R] Warriors Regiments in this army may be upgraded to a Horde (gaining Att:30, Ne 25+ and Unit Strength (4) with Base: 240x80mm) for +85pts.",
+   "opts": [ { "t": "Exchange shields for two-handed weapons, lowering De to 4+ and gain Crushing Strength (3)", "n": "", "p": 0, "fx": { "de": "4+", "drop": [ "Crushing Strength (2)" ], "add": [ "Crushing Strength (3)" ] } }
+   ]
+  },
+  {
+   "id": "nomagarok",
+   "name": "Nomagarok",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Inspiring", "Nimble", "Master of the Plains", "Bloodrage", "Bane Chant (3)", "Heal (4)", "Lightning Bolt (4)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "14+", "ht": 3, "pts": 220 }
+   ],
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "grokagamok",
+   "name": "Grokagamok",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Blast (D3)", "Brutal (1)", "Crushing Strength (3)", "Fearless", "Very Inspiring", "Nimble"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "17+", "ht": 3, "pts": 245 }
+   ],
+   "warlord": 1,
+   "gent": "May choose to make all units of Siege Breaker in this army Specialist choices.",
+   "opts": []
+  },
+  {
+   "id": "warlord-on-chariot",
+   "name": "Warlord on Chariot",
+   "type": "Hero/Cht",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Inspiring", "Thunderous Charge (1)", "Rampage (D3 - Combat)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "17+", "ht": 4, "pts": 190 }
+   ],
+   "warlord": 1,
+   "gent": "Regiments of Warrior Chariots in this army are Core choices.",
+   "opts": [ { "t": "Exchange shields for two-handed weapons, lowering De to 4+ and gain Crushing Strength (3)", "n": "", "p": 0, "fx": { "de": "4+", "drop": [ "Crushing Strength (2)" ], "add": [ "Crushing Strength (3)" ] } }
+   ]
+  },
+  {
+   "id": "the-big-deal",
+   "name": "The Big Deal",
+   "type": "Hero/Titan",
+   "rules": [ "Base (80x100mm)", "Brutal (2)", "Crushing Strength (2)", "Fearless", "Inspiring", "Rampage (6 - Combat)", "Strider", "Thunderous Charge (2)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 3, "att": "15", "ne": "20+", "ht": 5, "pts": 305 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Aura (Wild Charge (+1) - Hunters and Mammoths only). May choose to make all Mammoth units in this army Specialist choices.",
+   "opts": []
+  },
+  {
+   "id": "paymaster",
+   "name": "Paymaster",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Very Inspiring", "Nimble"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "3", "ne": "13+", "ht": 3, "pts": 110 }
+   ],
+   "opts": [ { "t": "Upgrade to Docamorragrok - At the start of Doc's Turn, one friendly unit within 6\" of him gains +2 to its Ne value until the beginning of its next Turn", "n": "", "p": 20, "one": 1, "fx": {} }, { "t": "Mount on a chariot, changing Sp to 8, gaining Thunderous Charge (1) and Rampage (D3 - Combat), losing Nimble and changing to Hero/Cht", "n": "", "p": 15, "fx": { "drop": [ "Nimble" ], "add": [ "Thunderous Charge (1)" ] } }
+   ]
+  },
+  {
+   "id": "ogre-warlock",
+   "name": "Ogre Warlock",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Inspiring", "Power of the Plains"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "2", "ne": "14+", "ht": 3, "pts": 135 }
+   ],
+   "opts": [ { "t": "Drain Life (5)", "n": "Drain Life (5)", "p": 25, "g": "sp", "fx": { "add": [ "Drain Life (5)" ] } }, { "t": "Fireball (4)", "n": "Fireball (4)", "p": 25, "g": "sp", "fx": { "add": [ "Fireball (4)" ] } }, { "t": "Mind Fog (2)", "n": "Mind Fog (2)", "p": 15, "g": "sp", "fx": { "add": [ "Mind Fog (2)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "boomer-sergeant",
+   "name": "Boomer Sergeant",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Inspiring", "Nimble", "Boomstick Brace: 12\", Att: 8, Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "4", "ne": "13+", "ht": 3, "pts": 140 }
+   ],
+   "opts": [ { "t": "Replace Boomstick Brace with Heavy Crossbow: 30\", Piercing (2), Reload", "n": "", "p": 0, "fx": { "add": [ "Piercing (2)" ] } }
+   ]
+  },
+  {
+   "id": "sergeant",
+   "name": "Sergeant",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Inspiring", "Nimble", "Command Projection (15\")"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "15+", "ht": 3, "pts": 155 }
+   ],
+   "opts": [ { "t": "Exchange shields for two-handed weapons, lowering De to 4+ and gain Crushing Strength (3)", "n": "", "p": 0, "fx": { "de": "4+", "drop": [ "Crushing Strength (2)" ], "add": [ "Crushing Strength (3)" ] } }, { "t": "Mount on a chariot, changing Sp to 8, gaining Thunderous Charge (1) and Rampage (D3 - Combat) losing Nimble and changing to Hero/Cht", "n": "", "p": 15, "fx": { "drop": [ "Nimble" ], "add": [ "Thunderous Charge (1)" ] } }
+   ]
+  },
+  {
+   "id": "berserker-bully",
+   "name": "Berserker Bully",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Fearless", "Inspiring", "Wild Charge (D3)", "Nimble"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 165 }
+   ],
+   "note": "Regiments of Berserker Braves in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "arokamorra",
+   "name": "Arokamorra",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Aura (Brutal (+1) - Large infantry and Chariots only)", "Base (50mm)", "Crushing Strength (1)", "Ensnare", "Pathfinder", "Slayer (D6 - Combat)", "Nimble", "Inspiring", "Snap!", "Snapper: 12\", Att: 5, Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "4+", "de": "4+", "us": 1, "att": "6", "ne": "14+", "ht": 3, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "red-goblins",
+   "name": "Red Goblins",
+   "type": "Infantry",
+   "rules": [ "Phalanx", "Shortbows: 18\""
+   ],
+   "traits": [ "Goblin"
+   ],
+   "rows": [ { "s": "R", "cat": "aux", "sp": 5, "me": "5+", "sh": "6+", "de": "4+", "us": 2, "att": "10", "ne": "14+", "ht": 2, "pts": 100 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "6+", "de": "4+", "us": 4, "att": "20", "ne": "21+", "ht": 2, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "warriors",
+   "name": "Warriors",
+   "type": "Large Infantry",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)"
+   ],
+   "traits": [ "Tribal Strength"
+   ],
+   "rows": [ { "s": "T", "cat": "core", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 130 }, { "s": "R", "cat": "core", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 180 }
+   ],
+   "opts": [ { "t": "Exchange shields for two-handed weapons, lowering De to 4+ and gain Crushing Strength (2)", "n": "", "p": 0, "fx": { "de": "4+", "drop": [ "Crushing Strength (1)" ], "add": [ "Crushing Strength (2)" ] } }, { "t": "Warriors Regiments in this army may be upgraded to a Horde (gaining Att:30, Ne 25+ and Unit Strength (4) with Base: 240x80mm) [R]", "n": "", "p": { "T": 0, "R": 85 }, "fx": { "att": "30", "ne": "25+" } }
+   ]
+  },
+  {
+   "id": "boomers",
+   "name": "Boomers",
+   "type": "Large Infantry",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Boomsticks: 12\", Piercing (1)"
+   ],
+   "traits": [ "Tribal Strength"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 145 }, { "s": "R", "cat": "core", "sp": 6, "me": "4+", "sh": "4+", "de": "4+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 225 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "hunters",
+   "name": "Hunters",
+   "type": "Large Infantry",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Ensnare", "Pathfinder", "Slayer (3 - Combat)"
+   ],
+   "traits": [ "Tribal Strength"
+   ],
+   "rows": [ { "s": "T", "cat": "core", "sp": 7, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 145 }, { "s": "R", "cat": "core", "sp": 7, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "red-goblin-scouts",
+   "name": "Red Goblin Scouts",
+   "type": "Cavalry",
+   "rules": [ "Nimble", "Thunderous Charge (1)", "Vicious (Combat)"
+   ],
+   "traits": [ "Goblin"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 10, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "7", "ne": "12+", "ht": 3, "pts": 100 }, { "s": "R", "cat": "aux", "sp": 10, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "14", "ne": "15+", "ht": 3, "pts": 145 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "red-goblin-scout-sniffs",
+   "name": "Red Goblin Scout Sniffs",
+   "type": "Cavalry",
+   "rules": [ "Feint", "Vicious (Combat)", "Shortbows: 18\""
+   ],
+   "traits": [ "Goblin"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 10, "me": "4+", "sh": "5+", "de": "3+", "us": 1, "att": "7", "ne": "11+", "ht": 3, "pts": 115 }, { "s": "R", "cat": "aux", "sp": 10, "me": "4+", "sh": "5+", "de": "3+", "us": 2, "att": "14", "ne": "14+", "ht": 3, "pts": 155 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "shooters",
+   "name": "Shooters",
+   "type": "Large Infantry",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Heavy Crossbows: 30\", Piercing (2), Reload"
+   ],
+   "traits": [ "Tribal Strength"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "6+", "de": "4+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 140 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "6+", "de": "4+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "berserker-braves",
+   "name": "Berserker Braves",
+   "type": "Large Infantry",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Fearless", "Wild Charge (D3)"
+   ],
+   "traits": [ "Tribal Strength"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "15", "ne": "15+", "ht": 3, "pts": 145 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "30", "ne": "18+", "ht": 3, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "boomer-chariots",
+   "name": "Boomer Chariots",
+   "type": "Chariot",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Thunderous Charge (1)", "Boomsticks: 12\", Att: 15, Piercing (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "R", "cat": "spec", "sp": 8, "me": "4+", "sh": "4+", "de": "4+", "us": 2, "att": "9", "ne": "15+", "ht": 4, "pts": 170 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "warrior-chariots",
+   "name": "Warrior Chariots",
+   "type": "Chariot",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Thunderous Charge (2)", "Rampage (D6 - Combat)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "R", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "15", "ne": "17+", "ht": 4, "pts": 210 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "siege-breakers",
+   "name": "Siege Breakers",
+   "type": "Large Infantry",
+   "rules": [ "Big Shield (1)", "Brutal (1)", "Crushing Strength (2)", "Headstrong"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 145 }, { "s": "R", "cat": "sup", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "red-goblin-biggit",
+   "name": "Red Goblin Biggit",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Individual", "Inspiring (Goblin Trait only)", "Rallying (Goblin Trait only)"
+   ],
+   "traits": [ "Goblin"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "3", "ne": "11+", "ht": 2, "pts": 75 }
+   ],
+   "opts": [ { "t": "Mount on a fleabag, increasing Sp to 10 and changing to Hero/Cav", "n": "", "p": 30, "fx": {} }
+   ]
+  },
+  {
+   "id": "crocodog-pack",
+   "name": "Crocodog Pack",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (1)", "Duellist (5)", "Height (1)", "Individual", "Wild Charge (D3)", "Vicious (Combat)", "Yielding", "Through the legs"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "5", "ne": "11+", "ht": 1, "pts": 95 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "red-goblin-blaster",
+   "name": "Red Goblin Blaster",
+   "type": "Mon/Cht",
+   "rules": [ "Blast (D6 - Combat)", "Brutal (1)", "Crushing Strength (3)", "Fearless", "Height (3)", "Boom", "Makeshift Grenades: 12\", Blast (D3), Piercing (1)"
+   ],
+   "traits": [ "Goblin"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "3+", "sh": "6+", "de": "5+", "us": 1, "att": "3", "ne": "10+", "ht": 3, "pts": 70 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "red-goblin-slasher",
+   "name": "Red Goblin Slasher",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (2)", "Strider", "Sharpstick Thrower: 36\", Att: 2, Blast (D3), Piercing (2)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "5+", "de": "5+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "giant",
+   "name": "Giant",
+   "type": "Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (4)", "Height (6)", "Strider"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "D6+8", "ne": "20+", "ht": 6, "pts": 210 }
+   ],
+   "opts": [ { "t": "Giant Club: Gain Rampage (D6 - Combat)", "n": "", "p": 0, "fx": {} }, { "t": "Giant Cleaver: Gain Slayer (D6 - Combat)", "n": "", "p": 0, "fx": {} }
+   ]
+  },
+  {
+   "id": "mammoth",
+   "name": "Mammoth",
+   "type": "Titan",
+   "rules": [ "Base (80x100mm)", "Brutal (2)", "Crushing Strength (2)", "Fearless", "Rampage (6 - Combat)", "Strider", "Thunderous Charge (2)", "Wild Charge (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 8, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "18+", "ht": 5, "pts": 260 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [
+  {
+   "id": "arokamorras-company",
+   "name": "Arokamorra's Company",
+   "p": 435,
+   "cat": "core",
+   "who": "arokamorra",
+   "units": [ { "id": "bruisers", "name": "Bruisers", "type": "?", "rules": [ "Brutal (1)", "Crushing Strength (1)", "Strider" ], "traits": [ "Tribal Strength", "Arokamorra's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 135 } ], "opts": [], "form": "arokamorras-company" }, { "id": "korroka-and-kurruka", "name": "Korroka and Kurruka", "type": "?", "rules": [ "Brutal (1)", "Crushing Strength (1)", "Strider", "Boomsticks: 12\", Piercing (1)" ], "traits": [ "Tribal Strength", "Arokamorra's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 6, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 150 } ], "opts": [], "form": "arokamorras-company" }, { "id": "garomakak", "name": "Garomakak", "type": "?", "rules": [ "Base (50x100mm)", "Brutal (1)", "Crushing Strength (2)", "Height (4)", "Rampage (D3 - Combat)", "Strider", "Thunderous Charge (1)" ], "traits": [ "Arokamorra's Company" ], "rows": [ { "s": "1", "cat": "form", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "6", "ne": "14+", "ht": 4, "pts": 150 } ], "opts": [], "form": "arokamorras-company" }
+   ]
+  }
+ ],
+ "lib": [
+  [
+   "Steppe Storm",
+   [ [ 2, 25 ]
+   ]
+  ],
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}
