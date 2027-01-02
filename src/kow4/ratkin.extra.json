@@ -1,0 +1,250 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 2 January 2027. The saved page did not show the army's own Command Orders and some rules texts. They are here as army lists printed from the Companion gave them in autumn 2026, before the Arrogance book, so check them against your book. No source so far explains The Will of the Nest (Tangle) and Ratsassin's Blades (Scurriers).",
+ "missing": [
+  "The Will of the Nest",
+  "Ratsassin's Blades"
+ ],
+ "rules": [
+  [
+   "Eat the Weak",
+   "Its Drain Life may also target a friendly unit with the Ratpack or Vermin Trait, and then has twice as many dice. The damage takes no Nerve test and is healed back on another unit as usual, but a friend it leaves Devastated is Routed at once."
+  ],
+  [
+   "Eye of the Abyss",
+   "After a successful Bane Chant by this model, the target may throw away all the damage it did in Combat that Turn and roll its attacks again, to hit and to damage. It must do so before any Nerve test and before another unit strikes, and the second result stands."
+  ],
+  [
+   "Tunnel Warfare",
+   "After the table edges are picked, choose up to three units with a Speed of 7 or less and a total Unit Strength of 5 or less. Each of them gains Scout."
+  ],
+  [
+   "The Brute Squad",
+   "Best guess: with a Brute Enforcer in the army, one Regiment of Nightmares may be upgraded to The Brute Squad. No source gives the text of the rule itself, only the upgrade."
+  ]
+ ],
+ "orders": {
+  "Tenacity!": {
+   "tn": "3+"
+  },
+  "Tactical Retreat!": {
+   "tn": "4+"
+  },
+  "Plague Pots": {
+   "tn": "5+",
+   "k": "pots",
+   "who": [
+    "Ratpack"
+   ],
+   "t": "The unit has Ensnare until the start of its next Turn."
+  },
+  "Scurrying Claws": {
+   "tn": "5+",
+   "k": "trails",
+   "who": [
+    "Ratpack"
+   ],
+   "t": "The unit has Strider this Turn."
+  }
+ },
+ "units": {
+  "war-chief": {
+   "opts": {
+    "0": {
+     "n": "Fleabag",
+     "t": "Fleabag mount: Hero/Cav, Sp 10",
+     "fx": {
+      "spd": 10,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    },
+    "1": {
+     "n": "Tunnel Warfare",
+     "t": "Tunnel Warfare, for the General only: after the table edges are picked, up to three units of Sp 7 or less and a total Unit Strength of 5 or less gain Scout",
+     "need": "war-chief",
+     "fx": {
+      "spd": 0,
+      "add": [
+       "Tunnel Warfare"
+      ]
+     }
+    }
+   },
+   "gen": {
+    "t": "Hordes of Warriors may become Legions, with the option on the unit."
+   }
+  },
+  "mother-cryza": {
+   "stand": "Picture: the Brood Mother model in Veer-myn colours, as Mantic has no large photo of Mother Cryza",
+   "gen": {
+    "t": "Wretches are Core.",
+    "cat": [
+     {
+      "u": "wretches",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "warlock": {
+   "opts": {
+    "0": {
+     "n": "Fleabag",
+     "t": "Fleabag mount: Hero/Cav, Sp 10",
+     "fx": {
+      "spd": 10,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "swarm-crier": {
+   "opts": {
+    "0": {
+     "n": "Fleabag",
+     "t": "Fleabag mount: Hero/Cav, Sp 10",
+     "fx": {
+      "spd": 10,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "warriors": {
+   "opts": {
+    "0": {
+     "n": "Spears",
+     "t": "Spears: Phalanx and +3 (Regiment) or +5 (Horde) Attacks",
+     "fx": {
+      "add": [
+       "Phalanx"
+      ],
+      "rz": {
+       "R": {
+        "att": "15"
+       },
+       "H": {
+        "att": "30"
+       }
+      }
+     }
+    },
+    "1": {
+     "n": "Legion",
+     "t": "Legion, with a War Chief as the General: +5 Attacks, Ne 27+, +1 Unit Strength, base 200x120 mm",
+     "p": 40,
+     "sz": [
+      "H"
+     ],
+     "need": "war-chief",
+     "fx": {
+      "size": "Legion",
+      "attp": 5,
+      "ne": "27+",
+      "us": 1,
+      "base": "200x120"
+     }
+    }
+   }
+  },
+  "nightmares": {
+   "opts": {
+    "0": {
+     "n": "Blight Cannons",
+     "t": "Blight Cannons: 12\", Sh 4+",
+     "fx": {
+      "sh": "4+",
+      "add": [
+       "Blight Cannons: 12\", Sh: 4+"
+      ]
+     }
+    },
+    "1": {
+     "n": "The Brute Squad",
+     "t": "The Brute Squad [U], with a Brute Enforcer in the army: Me 3+ and Brutal (1)",
+     "p": 25,
+     "sz": [
+      "R"
+     ],
+     "with": "brute-enforcer",
+     "fx": {
+      "me": "3+",
+      "add": [
+       "Brutal (1)"
+      ]
+     }
+    }
+   }
+  },
+  "scurriers": {
+   "opts": {
+    "0": {
+     "n": "Blight Throwers",
+     "t": "Blight Throwers: 18\", Sh 5+",
+     "fx": {
+      "sh": "5+",
+      "add": [
+       "Blight Throwers: 18\", Sh: 5+"
+      ]
+     }
+    }
+   }
+  },
+  "tunnel-runners": {
+   "stand": "Picture: a Tunnel Runner in Veer-myn colours, the same model"
+  },
+  "night-terror": {
+   "opts": {
+    "0": {
+     "n": "Wicked Scythes",
+     "t": "Wicked Scythes: Att 6 and Nimble",
+     "fx": {
+      "att": "6",
+      "add": [
+       "Nimble"
+      ]
+     }
+    },
+    "1": {
+     "n": "Blight Cloud Generator",
+     "t": "Blight Cloud Generator [U]: Cloak of Death",
+     "fx": {
+      "add": [
+       "Cloak of Death"
+      ]
+     }
+    }
+   }
+  },
+  "death-engine-spewer": {
+   "opts": {
+    "0": {
+     "n": "Impaler",
+     "t": "Impaler: Sp 8, De 5+, Crushing Strength (2), Rampage (D6 - Combat) and Vicious (Combat), but no Rattlecannon",
+     "fx": {
+      "spd": 8,
+      "de": "5+",
+      "sh": "-",
+      "drop": [
+       "Crushing Strength (1)",
+       "Rattlecannon: 18\", Piercing (2)"
+      ],
+      "add": [
+       "Crushing Strength (2)",
+       "Rampage (D6 - Combat)",
+       "Vicious (Combat)"
+      ]
+     }
+    }
+   }
+  },
+  "tangle": {
+   "stand": "Picture: a Tangle in Veer-myn colours, the same model"
+  },
+  "wretches": {
+   "stand": "Picture: a Ratkin Slave of the Abyssal Dwarfs, the model the Companion shows too"
+  }
+ }
+}

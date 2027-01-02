@@ -76,6 +76,7 @@ const K4P_CMD = {
   triang: {ok: u => k4pShooty(u) && u.guns.length, on: u => k4pSetSt(u, "tri", 1, 0), ai: u => u.ord && k4pShots(u).length && k4pPals(u).some(v => k4pShooty(v) && v.guns.length && k4pShots(v).length) ? 4 : 0},
   blessing: {on: (u, n) => { k4pSetSt(u, "bark", k4pSt(u, "bark") + n, 1); k4pSetSt(u, "nobk", 1, 0); k4pLog(`${k4pNm(u)} gets ${k4pPl(n, "Barkskin token")}.`, u.side); }, ai: u => u.ord && (k4pBusy(u) || k4pFoes(u).some(v => kpDist(u, v) <= 16)) ? 3 + u.pts * 0.01 : 0},
   trails: {ok: u => !k4pHas(u, "Strider"), on: u => k4pSetSt(u, "trail", 1, 0), ai: u => !u.ord && k4pCharges(u).some(c => c.hin === "terrain" && !c.rnd) ? 8 : 0},
+  pots: {ok: u => !k4pHas(u, "Ensnare"), on: u => k4pSetSt(u, "pots", 1, 1), ai: u => u.ord && (k4pBusy(u) || k4pFoes(u).some(v => kpDist(u, v) <= k4pChR(v).max)) ? 4 + u.pts * 0.02 : 0},
   stampede: {ok: u => !k4pBusy(u) && !u.ord || u.ord === "ch", on: u => k4pSetSt(u, "stamp", 1, 0), ai: u => {
     if (u.ord !== "ch") return 0;
     const l = k4pLinks(u)[0], V = apFwd(u.a);
