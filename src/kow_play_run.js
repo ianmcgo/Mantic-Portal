@@ -18,6 +18,7 @@ function k4pNowUp() {
   if (p === "roll") k4pEdgeRoll();
   else if (p === "zone") k4pDeploy(g.win1);
   else if (p === "tunnel") k4pTunEnd(g.side, k4pTunBest(g.side));
+  else if (p === "redep") k4pRedEnd(g.side, k4pAI(g.side) ? k4pRedBest(g.side) : []);
   else if (p === "deploy") { const s = g.depSide; P4.place = null; k4pAIPlace(s); k4pDepSwap(s); k4pDepNext(); }
   else if (p === "scout") k4pScoutEnd(k4pScouts(g.side)[0]);
   else if (p === "ready") k4pFirst();
@@ -286,7 +287,8 @@ function k4pCast(u, S) {
     const d = k4pHurt(v, k4pRollDmg(nm, S, n, k4pCol(u), pr));
     L(`${head}, ${d} damage${S.eat ? " (Eat the Weak)" : ""}.`);
     if (!S.eat) k4pShotHurt(v, d, S);
-    if (d && D.fb) k4pFrost(v);
+    if (d && S.fb) k4pFrost(v);
+    if (d && D.n === "Lightning Bolt" && !u.mag[S.q].art && u.R.includes("Chain Lightning")) k4pChain(u, v, S, d);
     if (d && D.n === "Fireball" && u.R.includes("Whispers in the Utterdark")) k4pUtter(u, d);
     if (D.n === "Fireball") k4pSear(u, v, d);
     if (D.n === "Drain Life" && d) { const w = [u].concat(k4pPals(u).filter(x => kpDist(u, x) <= 6 && !(S.eat && x === v))).sort((a, b) => !!k4pSt(a, "sear") - !!k4pSt(b, "sear") || b.dmg - a.dmg)[0], k = k4pHeal(w, d); if (k) L(`${k4pNm(w)} regains ${k} damage.`); }
@@ -314,6 +316,13 @@ function k4pCast(u, S) {
   else if (u.two && !u.amu && u.mag.length > 1) { u.amu = D.n; u.twL = !!u.mag[S.q].lib; L(`${k4pNm(u)} is the General and may cast a second, different spell.`); }
   else if (u.R.includes("Void Magic") && !u.amu && u.mag.length > 1) { u.amu = D.n; u.twN = !k4pVmOk(u, v); L(`${k4pNm(u)} may cast a second, different spell${u.twN ? " on itself or a friendly Voidtouched unit" : ""}.`); }
   else u.shot = true;
+}
+function k4pChain(u, v, S, d0) {
+  const L = k4pFoes(u).filter(w => w !== v && !k4pBusy(w) && Math.max(0, kpDist(v, w)) <= 6).map(w => { const a = {...S, v: w.id, dn: k4pNeed((k4pFaceOf(w, kpLead(u)) === "front" ? k4pShield(w, "r", k4pDe(w)) : k4pDe(w)) - 1 + (k4pSt(u, "weak") ? 1 : 0)).need, need: k4pHas(w, "Spellward") ? 5 : 4, half: false, n: d0, avg: d0, leech: null}; a.e = k4pExp(a); return {w, a, s: k4pShotVal(u, a)}; }).sort((a, b) => b.s - a.s)[0];
+  if (!L) return;
+  const nm = `${k4pNm(u)}, Chain Lightning`, pr = [u.id, L.w.id], h = k4pRollHits(nm, L.a, d0, k4pCol(u), pr), d = k4pHurt(L.w, k4pRollDmg(nm, L.a, h.hits, k4pCol(u), pr));
+  k4pLog(`Chain Lightning jumps to ${k4pNm(L.w)}: ${k4pPl(d0, "dice")}, ${k4pPl(h.hits, "hit")}, ${d} damage.`, u.side);
+  k4pShotHurt(L.w, d, L.a);
 }
 function k4pSing(u, v, S, n, nm, pr) {
   const d = k4pHurt(v, k4pRollDmg(nm, S, n, k4pCol(u), pr));
@@ -347,7 +356,7 @@ function k4pTurn(s) {
   k4pLog(`Round ${g.turn}, ${k4pHer(s)} Turn.`, s);
   g.units.forEach(u => {
     if (u.side !== s || !kpIn(u)) return;
-    Object.assign(u, {ord: null, shot: false, ch: false, hin: false, noCh: false, fought: false, amu: null, sym: null, dop: null, twL: false, twN: false, cmdN: 0, guns: u.guns.filter(q => !q.tmp), mag: u.mag.filter(q => !q.tmp), cmdX: null, feint: false, from: null, wavS: !!u.wav, ret: k4pHas(u, "Retaliate!") && k4pLinks(u).length > 1});
+    Object.assign(u, {ord: null, shot: false, ch: false, hin: false, noCh: false, fought: false, amu: null, sym: null, dop: null, twL: false, twN: false, cmdN: 0, cmdL: null, eng0: k4pBusy(u) ? g.tc : 0, guns: u.guns.filter(q => !q.tmp), mag: u.mag.filter(q => !q.tmp), cmdX: null, feint: false, from: null, wavS: !!u.wav, ret: k4pHas(u, "Retaliate!") && k4pLinks(u).length > 1});
     if (u.dmg && !k4pSt(u, "sear") && u.R.includes("Darklord's Onyx Ring") && !u.used.onyx) { u.used.onyx = 1; const D = Array.from({length: u.dmg}, () => kpRoll(6)), n = D.filter(v => v > 3).length; k4pQ(`${k4pNm(u)}, Darklord's Onyx Ring: 4+`, D.map(v => pcDie("d6", v, k4pCol(u), v > 3)), null, [u.id]); u.dmg -= n; k4pLog(`The Onyx Ring heals ${n} damage on ${k4pNm(u)}.`, s); }
     if (u.wav && (k4pHas(u, "Headstrong") || (u.will && u.will === g.tc - 2))) k4pHs(u);
   });
@@ -445,6 +454,7 @@ function k4pFightRun() {
       d = k4pHurt(t, d);
       if (d) hurt[t.id] = (hurt[t.id] || 0) + d;
       k4pSear(u, t, d);
+      if (d && u.R.includes("Thunderstruck") && !k4pSt(t, "thun")) { k4pSetSt(t, "thun", 1, 1); k4pLog(`${k4pNm(t)} is Thunderstruck: -1 to hit in its next Turn.`, u.side); }
       if (d && u.R.includes("Temporal Ruptures")) k4pRupture(u, d);
       const ll = d ? k4pVar(u, "Lifeleech", "c", t) : null;
       if (ll && k4pTop(ll) && u.dmg) { const k = k4pHeal(u, Math.min(d, k4pRollV(ll, `${who}: Lifeleech`, pr))); if (k) k4pLog(`${who} regains ${k} damage (Lifeleech).`, u.side); }

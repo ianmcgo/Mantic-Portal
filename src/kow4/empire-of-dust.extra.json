@@ -1,6 +1,6 @@
 {
  "note": "Army list with the stats and points of the Mantic Companion on 1 January 2027. The saved page did not show the army's own Command Orders. Tenacity! and Casket of the Damned are here as players described them in earlier 2026 versions, so check them against your book. Sandstorm and any others are left out.",
- "missing": ["Conduit of Authority", "Crashing Path", "Deadly Reach", "From the Sands!", "Redeploy", "Unholy Power"],
+ "missing": ["Conduit of Authority", "Crashing Path", "Deadly Reach", "From the Sands!", "Unholy Power"],
  "rules": [
   ["Commandments", "In the Movement Phase it may try to give a Command Order with 2 dice, like a Champion. No Command Order can ever be given to it."]
  ],
