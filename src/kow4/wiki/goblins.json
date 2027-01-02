@@ -1,0 +1,280 @@
+{
+ "faction": "goblins",
+ "section": [
+  "In the 4th edition of Kings of War a goblin army can be huge. Hordes of Rabble and Sharpsticks are cheap, and a King can press them into Legions. Behind them stands everything a goblin tinkerer can dream up: Mincers, Banggits, Winggits, a Mawpup Launcher and a cart of explosives that destroys itself when it hits.\n\nOne of six leaders can be the General: a King on foot or fleabag, a King on a chariot, Grupp Longnail, Kuzlo and Madfall, or Caelbog the giant. Their Command Orders suit goblins. They set mawpups on the enemy, hide in the shadow of trolls and giants, overload their machines, or simply run away.\n\nGrunk Blackclaw may bring his own company, Grunk's Goons, as a formation.",
+  [
+   "Mantic Companion, Kings of War 4th edition list builder (Goblins)",
+   "Tabletop Battles, \"Kings of War: Arrogance, favourite faction updates\""
+  ]
+ ],
+ "units": {
+  "king": "goblin-king-and-biggits",
+  "king-on-chariot": "goblin-king-and-biggits",
+  "biggit": "goblin-king-and-biggits",
+  "flaggit": "goblin-king-and-biggits",
+  "groany-snark": "groany-snark",
+  "grupp-longnail": "grupp-longnail",
+  "kuzlo-and-madfall": "kuzlo-and-madfall",
+  "caelbog": "caelbog",
+  "wiz": "goblin-wiz",
+  "stinggit": "stinggits",
+  "troll-bruiser": "trolls-and-troll-bruisers",
+  "trolls": "trolls-and-troll-bruisers",
+  "grunk-blackclaw": "grunk-blackclaw",
+  "rabble": "goblin-rabble",
+  "spitters": "goblin-spitters",
+  "sharpsticks": "goblin-sharpsticks",
+  "luggit-gang": "luggits",
+  "fleabag-riders": "fleabag-riders",
+  "fleabag-rider-sniffs": "fleabag-riders",
+  "fleabag-chariots": "fleabag-riders",
+  "mawbeast-pack": "mawbeast-pack",
+  "mincer-mob": "mincer",
+  "banggit": "banggits-and-goblin-blaster",
+  "goblin-blaster": "banggits-and-goblin-blaster",
+  "winggit": "winggit",
+  "goblin-slasher": "goblin-slasher",
+  "giant": "goblin-giants",
+  "sharpstick-thrower": "big-rocks-and-sharpstick-throwers",
+  "big-rocks-thrower": "big-rocks-and-sharpstick-throwers",
+  "mawpup-launcher": "mawpup-launcher",
+  "war-trombone": "war-trombone",
+  "grunks-grinder": "grunks-goons",
+  "grunks-jabbers": "grunks-goons",
+  "grunks-stabbers": "grunks-goons"
+ },
+ "add": {
+  "goblin-king-and-biggits": [
+   "In the 4th edition army a King can be the General on foot, on a fleabag or on a chariot. On foot he turns Hordes of Rabble and Sharpsticks into Legions. On a chariot he becomes Nimble and makes Fleabag Chariots a Core choice. A Biggit inspires those around him and steadies every Green Horde unit nearby, while a Flaggit is the army's expert in running away.\n\nRed Goblin Biggits serve among the goblins who follow the Ogres and copy their customs.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)",
+    "Mantic Games web store, \"Goblin Flaggit\"",
+    "Mantic Games web store, \"Red Goblin Biggit\""
+   ]
+  ],
+  "kuzlo-and-madfall": [
+   "In the 4th edition army Kuzlo and Madfall are a unique Warlord choice. They spread Dread, heal quickly and bite savagely, and with them as General Regiments of Mawbeasts are Core.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ]
+  ],
+  "grunk-blackclaw": [
+   "A damaged dwarf juggernaut was the answer to Grunk's prayers. Safe inside its armour, with a small mawpup launcher on the arm, he is one of the few goblins who likes a fight. In the 4th edition army he is a unique hero who knows how to overcharge goblin machines, and Grunk's Goons can follow him as a formation.",
+   [
+    "Mantic Games web store, \"Grunk Blackclaw\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ]
+  ],
+  "goblin-rabble": [
+   "In the 4th edition army Rabble are the cheapest Core unit, and a Horde can grow into a Legion with 30 attacks.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ]
+  ],
+  "goblin-spitters": [
+   "In the 4th edition army Spitters shoot 24\" with plenty of dice and little skill. Only a limited number of units may join an army.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ]
+  ],
+  "goblin-sharpsticks": [
+   "In the 4th edition army Sharpsticks are Core and fight as a Phalanx, which blunts cavalry charges. Like the Rabble, a Horde can become a Legion.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ]
+  ],
+  "luggits": [
+   "In the 4th edition army a Luggit Gang hits harder than any other goblin infantry, and its charge is hard to predict.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ]
+  ],
+  "fleabag-riders": [
+   "In the 4th edition army the riders are Nimble flankers, and some of them are Maniacs who charge harder still. Sniffs shoot from the saddle and can slip out of a fight. The chariots may carry shortbows.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ]
+  ],
+  "mawbeast-pack": [
+   "In the 4th edition army a pack is fast to strike and quick to fall. A handler usually goes with it, for as long as he lasts.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)",
+    "Mantic Games web store, \"Goblin Mawbeast Pack Troop\""
+   ]
+  ],
+  "trolls-and-troll-bruisers": [
+   "In the 4th edition army Trolls regrow their wounds. Goblins nearby find it easier to be a Sneaky Git with something that large to hide behind. A Troll Bruiser makes one Regiment of Trolls a Core choice.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)",
+    "Tabletop Battles, \"Kings of War: Arrogance, favourite faction updates\""
+   ]
+  ],
+  "goblin-wiz": [
+   "In the 4th edition army a Wiz chooses from Lightning Bolt, Bane Chant, Hex and Weakness, and from the Arcane Library.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ]
+  ],
+  "stinggits": [
+   "In the 4th edition army a Stinggit scouts ahead, is hard to shoot, throws knives and is made for murdering enemy heroes.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ]
+  ],
+  "mincer": [
+   "In the 4th edition army a Mincer Mob rolls a great many attacks, a different number every time. The machine runs on a steam engine that nobody would call reliable.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)",
+    "Mantic Games web store, \"Goblin Mincer Mob\""
+   ]
+  ],
+  "goblin-slasher": [
+   "In the 4th edition army the Slasher is a Titan that both shoots and bites.\n\nA king sends his most experienced Snaggits into the cave first. When they do not come out, he sends anybody.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)",
+    "Mantic Games web store, \"Goblin Slasher\""
+   ]
+  ],
+  "banggits-and-goblin-blaster": [
+   "In the 4th edition army a Banggit throws grenades at any range up to 12\" and explodes if he is beaten in combat. The Blaster does terrible damage once, and is gone at the end of the Turn.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)",
+    "Tabletop Battles, \"Kings of War: Arrogance, favourite faction updates\""
+   ]
+  ],
+  "winggit": [
+   "In the 4th edition army a Winggit drops firebombs and spots targets for the goblin war engines.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)",
+    "Tabletop Battles, \"Kings of War: Arrogance, favourite faction updates\""
+   ]
+  ],
+  "big-rocks-and-sharpstick-throwers": [
+   "In the 4th edition army both machines shoot 48\" and must stand still to reload. Crews cheer wildly after every shot, whatever it hits.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)",
+    "Mantic Games web store, \"Goblin Big Rock Thrower\""
+   ]
+  ],
+  "mawpup-launcher": [
+   "In the 4th edition army the launcher can also fire its mawpups at a friendly goblin unit in the middle of a fight, so that they bite whatever is in front of it.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)",
+    "Tabletop Battles, \"Kings of War: Arrogance, favourite faction updates\""
+   ]
+  ],
+  "war-trombone": [
+   "In the 4th edition army the War-Trombone blasts everything within 12\" with a dozen attacks.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Grupp Longnail",
+   "kind": "person",
+   "units": [
+    "grupp-longnail"
+   ],
+   "text": "Grupp is a goblin who found a pair of magical gauntlets deep below the Halpi Mountains. They pulled her into the war against Dravak Dalken and the fight to close the magical rift. She has no idea how important the old gauntlets are, or what part she may still play in the future of Pannithor.\n\nIn the 4th edition army she is a unique Warlord. She throws lightning, curses enemy wizards and drains the strength of whatever she hits, and as the General she is especially good at hiding goblins.",
+   "src": [
+    "Mantic Games web store, \"Grupp Longnail\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ],
+   "aliases": [
+    "Grupp Longnail",
+    "Grupp"
+   ]
+  },
+  {
+   "title": "Groany Snark",
+   "kind": "person",
+   "units": [
+    "groany-snark"
+   ],
+   "text": "Groany Snark is a would-be goblin king and the rival of Grogger. This goblin goes to war on a pair of home-made wings, with a spiked mace and a shield.\n\nIn the 4th edition army Groany is a unique flying hero. The machine is dubious: any move may end in a small explosion that hurts everybody nearby, friend or enemy.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)",
+    "Tabletop Battles, \"Kings of War: Arrogance, favourite faction updates\""
+   ],
+   "aliases": [
+    "Groany Snark",
+    "Groany"
+   ]
+  },
+  {
+   "title": "Caelbog",
+   "kind": "person",
+   "units": [
+    "caelbog"
+   ],
+   "text": "Caelbog is a giant who leads goblins. We have found no story about this giant on Mantic's pages yet.\n\nIn the 4th edition army Caelbog is a unique Warlord and a Titan with a Nerve of 20. Goblins stand firmer with a giant beside them, and as the General Caelbog makes one big friend nearby even harder to break.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ],
+   "aliases": [
+    "Caelbog"
+   ]
+  },
+  {
+   "title": "Goblin Giants",
+   "kind": "unit",
+   "units": [
+    "giant"
+   ],
+   "text": "Giants fight for orcs, goblins, ogres and men alike. Mantic's model stands almost 19 cm tall and can be built with different heads and weapons.\n\nIn the 4th edition goblin army a Giant carries a cleaver, which is best against large enemies, or a club, which is best against crowds. Green Horde units near it hold their ground better.",
+   "src": [
+    "Mantic Games web store, \"Kings of War Giant Three Pack\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ],
+   "aliases": [
+    "Goblin Giant",
+    "Goblin Giants"
+   ]
+  },
+  {
+   "title": "Grunk's Goons",
+   "kind": "unit",
+   "units": [
+    "grunks-grinder",
+    "grunks-jabbers",
+    "grunks-stabbers"
+   ],
+   "text": "The Goons are the goblins who follow Grunk Blackclaw, first seen in the Grunk Blackclaw Company box for Kings of War: Champions. They come in three units: the Grinder, a steam machine with a huge drill, the Jabbers with their long spears, and the Stabbers with anything sharp.\n\nIn the 4th edition army they are a formation that counts as one Core choice. While they are there, Grunk makes the ones near him Vicious.",
+   "src": [
+    "Mantic Games web store, \"Grunk Blackclaw Company\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+   ],
+   "aliases": [
+    "Grunk's Goons",
+    "Grunk's Grinder",
+    "Grunk's Jabbers",
+    "Grunk's Stabbers"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Goblins)"
+ ],
+ "links": {
+  "Mantic Companion, Kings of War 4th edition list builder (Goblins)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/",
+  "Tabletop Battles, \"Kings of War: Arrogance, favourite faction updates\"": "https://www.tabletopbattles.com/kings-of-war-arrogance-favourite-faction-updates",
+  "Mantic Games web store, \"Grunk Blackclaw Company\"": "https://www.manticgames.com/kings-of-war-champions/grunk-blackclaw-company/",
+  "Mantic Games web store, \"Goblin Flaggit\"": "https://www.manticgames.com/kings-of-war/goblins/goblin-flaggit/",
+  "Mantic Games web store, \"Red Goblin Biggit\"": "https://www.manticgames.com/kings-of-war/goblins/red-goblin-biggit/",
+  "Mantic Games web store, \"Grunk Blackclaw\"": "https://www.manticgames.com/kings-of-war/goblins/grunk-blackclaw/",
+  "Mantic Games web store, \"Goblin Mawbeast Pack Troop\"": "https://www.manticgames.com/kings-of-war/goblins/goblin-mawbeast-pack-troop/",
+  "Mantic Games web store, \"Goblin Mincer Mob\"": "https://www.manticgames.com/kings-of-war/goblins/goblin-mincer-mob/",
+  "Mantic Games web store, \"Goblin Slasher\"": "https://www.manticgames.com/kings-of-war/goblins/goblin-slasher/",
+  "Mantic Games web store, \"Goblin Big Rock Thrower\"": "https://www.manticgames.com/kings-of-war/goblins/goblin-big-rock-thrower/",
+  "Mantic Games web store, \"Grupp Longnail\"": "https://www.manticgames.com/kings-of-war/goblins/grupp-longnail/",
+  "Mantic Games web store, \"Kings of War Giant Three Pack\"": "https://www.manticgames.com/kings-of-war/goblins/kings-of-war-giant-three-pack/"
+ },
+ "captions": {
+  "king-on-chariot": "Fleabag Chariots, standing in for a King on a chariot",
+  "caelbog": "A Mantic Giant, standing in for Caelbog",
+  "groany-snark": "An unpainted model of Groany Snark"
+ },
+ "credits": {}
+}

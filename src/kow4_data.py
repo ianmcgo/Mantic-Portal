@@ -43,15 +43,14 @@ def army(path):
     hide = x.get("hide", [])
     od = []
     for n, tn in d.get("orders", []) + [[n, o["tn"]] for n, o in x.get("orders", {}).items() if "tn" in o and n not in dict(d.get("orders", []))]:
-        o = x.get("orders", {}).get(n) or ORDERS.get(n)
+        o = {**ORDERS.get(n, {}), **x.get("orders", {}).get(n, {})}
         od.append({"n": n, "tn": int(tn[0]), "t": o["t"] if o else "", "k": o.get("k", "") if o else "", "who": o.get("who", []) if o else [], **({k: o[k] for k in ("inf", "no") if k in o} if o else {})})
-    return {"id": d["id"], "name": d["name"], "units": units, "note": x.get("note", ""), "rules": x.get("rules", []), "missing": x.get("missing", []), "orders": od, "lib": [[n, c] for n, c in d.get("lib", []) if n not in hide]}
+    return {"id": d["id"], "name": d["name"], "units": units, "note": x.get("note", ""), "rules": x.get("rules", []), "missing": x.get("missing", []), "orders": od, "own": x.get("own", []), "lib": [[n, c] for n, c in d.get("lib", []) if n not in hide]}
 
 
 def k4_units():
     d = json.load(open(os.path.join(BASE, "kow_units.json"), encoding="utf-8"))
     d["orders"], d["lib"], d["xr"] = {}, [], []
-    own = {}
     for p in sorted(glob.glob(os.path.join(BASE, "kow4", "*.json"))):
         if p.endswith(".extra.json"):
             continue
@@ -60,13 +59,11 @@ def k4_units():
         d["orders"][a["id"]] = a["orders"]
         d["xr"] += [r for r in a["rules"] if r[0] not in [q[0] for q in d["xr"]]]
         for n, c in a["lib"]:
-            own.setdefault(n, []).append(a["id"])
             if n not in [q[0] for q in d["lib"]]:
-                d["lib"].append([n, c])
+                d["lib"].append([n, c, a["id"]] if n in a["own"] else [n, c])
         row = next(r for r in d["armies"] if r["id"] == a["id"])
         if a["note"]:
             row["note"] = a["note"]
-    d["libOf"] = {n: v for n, v in own.items() if len(v) < len(d["orders"])}
     return d
 
 

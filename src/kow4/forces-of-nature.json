@@ -1,0 +1,555 @@
+{
+ "id": "forces-of-nature",
+ "name": "Forces of Nature",
+ "units": [
+  {
+   "id": "gladewalker-druid",
+   "name": "Gladewalker Druid",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Inspiring", "Pathfinder", "Rallying (Elemental Trait only)", "Elemental Affinity"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "-", "de": "5+", "us": 2, "att": "1", "ne": "14+", "ht": 2, "pts": 140 }
+   ],
+   "warlord": 1,
+   "gent": "Units of Water and Earth Elementals in this army are Core choices.",
+   "opts": [ { "t": "Mount on a steed, increasing Sp to 9 and changing to Hero/Cav", "n": "", "p": 30, "fx": {} }, { "t": "Fireball (4)", "n": "Fireball (4)", "p": 25, "g": "sp", "fx": { "add": [ "Fireball (4)" ] } }, { "t": "Heal (4)", "n": "Heal (4)", "p": 20, "g": "sp", "fx": { "add": [ "Heal (4)" ] } }, { "t": "Hex (3)", "n": "Hex (3)", "p": 15, "g": "sp", "fx": { "add": [ "Hex (3)" ] } }, { "t": "Surge (8)", "n": "Surge (8)", "p": 30, "g": "sp", "fx": { "add": [ "Surge (8)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "chieftain",
+   "name": "Chieftain",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Individual", "Inspiring", "Pathfinder", "Strider", "Thunderous Charge (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "16+", "ht": 2, "pts": 165 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Aura (Wild Charge (+1) - Herd Trait only).",
+   "opts": []
+  },
+  {
+   "id": "avatar-of-the-green-lady",
+   "name": "Avatar of the Green Lady",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Cloak of Death", "Fearless", "Fly", "Individual", "Pathfinder", "Radiance of Life", "Very Inspiring", "Heal (6)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "15+", "ht": 3, "pts": 250 }
+   ],
+   "warlord": 1,
+   "gent": "Units of Fire, Water, Air and Earth Elementals in this Army are Core choices.",
+   "opts": [ { "t": "Surge (8)", "n": "Surge (8)", "p": 30, "g": "sp", "fx": { "add": [ "Surge (8)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "flaxhoof",
+   "name": "Flaxhoof",
+   "type": "Hero/Cav",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Individual", "Inspiring", "Nimble", "Pathfinder"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "6", "ne": "15+", "ht": 3, "pts": 180 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Aura (Brutal (+1) - Herd Trait only).",
+   "opts": []
+  },
+  {
+   "id": "the-wiltfather",
+   "name": "The Wiltfather",
+   "type": "Hero/Mon",
+   "rules": [ "Cloak of Death", "Crushing Strength (3)", "Fearless", "Pathfinder", "Scout", "Strider", "Very Inspiring"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "10", "ne": "19+", "ht": 5, "pts": 275 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Command Affinity (Forest Shamblers only). Units of Forest Shamblers in this army may reduce De to 4+ but gain Me 3+ and Sp 7 for free.",
+   "opts": []
+  },
+  {
+   "id": "avatar-of-the-father",
+   "name": "Avatar of the Father",
+   "type": "Hero/Mon",
+   "rules": [ "Crushing Strength (2)", "Fly", "Inspiring", "Pathfinder", "Strider", "Thunderous Charge (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "9", "ne": "19+", "ht": 5, "pts": 280 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Aura (Vicious (Combat) - Herd Trait only).",
+   "opts": []
+  },
+  {
+   "id": "druid",
+   "name": "Druid",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Inspiring", "Pathfinder", "Yielding"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 80 }
+   ],
+   "opts": [ { "t": "Mount on a steed, increasing Sp to 9 and changing to Hero/Cav", "n": "", "p": 30, "fx": {} }, { "t": "Bane Chant (2)", "n": "Bane Chant (2)", "p": 20, "g": "sp", "fx": { "add": [ "Bane Chant (2)" ] } }, { "t": "Heal (4)", "n": "Heal (4)", "p": 20, "g": "sp", "fx": { "add": [ "Heal (4)" ] } }, { "t": "Lightning Bolt (5)", "n": "Lightning Bolt (5)", "p": 30, "g": "sp", "fx": { "add": [ "Lightning Bolt (5)" ] } }, { "t": "Surge (4)", "n": "Surge (4)", "p": 15, "g": "sp", "fx": { "add": [ "Surge (4)" ] } }, { "t": "Wind Blast (4)", "n": "Wind Blast (4)", "p": 15, "g": "sp", "fx": { "add": [ "Wind Blast (4)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "tribal-songweaver",
+   "name": "Tribal Songweaver",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Pathfinder", "Very Inspiring", "Yielding"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 80 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ydrin-thorncreeper",
+   "name": "Ydrin Thorncreeper",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Feint", "Individual", "Inspiring (Herd Trait only)", "Leaper", "Pathfinder", "Stealthy", "Thunderous Charge (1)", "Heroic Leap"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "3+", "us": 1, "att": "7", "ne": "13+", "ht": 2, "pts": 125 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "forest-warden",
+   "name": "Forest Warden",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Crushing Strength (2)", "Inspiring (Elemental Trait only)", "Pathfinder", "Rallying (Elemental Trait only)", "Scout", "Strider"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "13+", "ht": 3, "pts": 160 }
+   ],
+   "opts": [ { "t": "Surge (5)", "n": "Surge (5)", "p": 20, "g": "sp", "fx": { "add": [ "Surge (5)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "centaur-chief",
+   "name": "Centaur Chief",
+   "type": "Hero/Cav",
+   "rules": [ "Crushing Strength (1)", "Individual", "Inspiring", "Nimble", "Pathfinder", "Thunderous Charge (2)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "5", "ne": "14+", "ht": 3, "pts": 140 }
+   ],
+   "opts": [ { "t": "May take Hunting bow (18\", Sh 4+)", "n": "", "p": 10, "fx": {} }
+   ]
+  },
+  {
+   "id": "knight-champion",
+   "name": "Knight Champion",
+   "type": "Hero/Cav",
+   "rules": [ "Crushing Strength (1)", "Duellist (2)", "Headstrong", "Individual", "Inspiring", "Thunderous Charge (2)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "13+", "ht": 3, "pts": 145 }
+   ],
+   "note": "Regiments of Nature's Knights in this army have the [R] limitation, Regiments of Order of the Thorn in this army have the [R] limitation.",
+   "opts": []
+  },
+  {
+   "id": "tribal-warriors",
+   "name": "Tribal Warriors",
+   "type": "Infantry",
+   "rules": [ "Pathfinder", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Herd"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 80 }, { "s": "R", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 100 }, { "s": "H", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "24+", "ht": 2, "pts": 175 }
+   ],
+   "opts": [ { "t": "May have Spears gaining +2/+3/+5 attacks and Phalanx", "n": "", "p": { "T": 10, "R": 15, "H": 25 }, "fx": {} }
+   ]
+  },
+  {
+   "id": "tribal-hunters",
+   "name": "Tribal Hunters",
+   "type": "Infantry",
+   "rules": [ "Pathfinder", "Scout", "Stealthy", "Slings: 18\", Piercing (1)"
+   ],
+   "traits": [ "Herd"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "4+", "sh": "5+", "de": "4+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 130 }, { "s": "R", "cat": "core", "sp": 6, "me": "4+", "sh": "5+", "de": "4+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "order-of-the-thorn",
+   "name": "Order of the Thorn",
+   "type": "Infantry",
+   "rules": [ "Headstrong", "Phalanx"
+   ],
+   "traits": [ "Brotherhood"
+   ],
+   "lim": "0",
+   "rows": [ { "s": "R", "cat": "aux", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "15", "ne": "16+", "ht": 2, "pts": 145 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "critters",
+   "name": "Critters",
+   "type": "Large Infantry",
+   "rules": [ "Fly", "Height (1)", "Pathfinder", "Vicious (Combat)"
+   ],
+   "traits": [ "Herd", "Swarm"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "5+", "sh": "-", "de": "2+", "us": 1, "att": "12", "ne": "11+", "ht": 1, "pts": 65 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "forest-shamblers",
+   "name": "Forest Shamblers",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Scout", "Shambling"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "rows": [ { "s": "T", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 120 }, { "s": "R", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 165 }
+   ],
+   "opts": [ { "t": "Units of Forest Shamblers in this army may reduce De to 4+ but gain Me 3+ and Sp 7 for free", "n": "", "p": 0, "fx": { "spd": 7, "de": "4+" } }
+   ]
+  },
+  {
+   "id": "centaur-bray-striders",
+   "name": "Centaur Bray Striders",
+   "type": "Cavalry",
+   "rules": [ "Crushing Strength (1)", "Nimble", "Pathfinder", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Herd"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "8", "ne": "13+", "ht": 3, "pts": 125 }, { "s": "R", "cat": "core", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "16", "ne": "16+", "ht": 3, "pts": 190 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "natures-knights",
+   "name": "Nature's Knights",
+   "type": "Cavalry",
+   "rules": [ "Headstrong", "Thunderous Charge (3)"
+   ],
+   "traits": [ "Brotherhood"
+   ],
+   "lim": "0",
+   "rows": [ { "s": "R", "cat": "aux", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 200 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "spirit-walkers",
+   "name": "Spirit Walkers",
+   "type": "Infantry",
+   "rules": [ "Dread", "Headstrong", "Pathfinder", "Stealthy", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Herd"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 7, "me": "3+", "sh": "-", "de": "3+", "us": 1, "att": "10", "ne": "13+", "ht": 2, "pts": 120 }, { "s": "R", "cat": "spec", "sp": 7, "me": "3+", "sh": "-", "de": "3+", "us": 2, "att": "15", "ne": "17+", "ht": 2, "pts": 155 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "grymbrocks",
+   "name": "Grymbrocks",
+   "type": "Heavy Infantry",
+   "rules": [ "Brutal (2)", "Pathfinder", "Retaliate!", "Thunderous Charge (3)"
+   ],
+   "traits": [ "Herd"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 2, "pts": 135 }, { "s": "R", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 2, "pts": 190 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "air-elementals",
+   "name": "Air Elementals",
+   "type": "Large Infantry",
+   "rules": [ "Fly", "Fearless", "Leaper", "Shambling"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 10, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "14+", "ht": 3, "pts": 130 }, { "s": "R", "cat": "spec", "sp": 10, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "17+", "ht": 3, "pts": 185 }
+   ],
+   "opts": [ { "t": "Lightning Bolt (3)", "n": "Lightning Bolt (3)", "p": 20, "g": "sp", "fx": { "add": [ "Lightning Bolt (3)" ] } }, { "t": "Wind Blast (6)", "n": "Wind Blast (6)", "p": 20, "g": "sp", "fx": { "add": [ "Wind Blast (6)" ] } }
+   ]
+  },
+  {
+   "id": "earth-elementals",
+   "name": "Earth Elementals",
+   "type": "Large Infantry",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Fearless", "Shambling"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "6+", "us": 1, "att": "7", "ne": "14+", "ht": 3, "pts": 130 }, { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "6+", "us": 2, "att": "14", "ne": "17+", "ht": 3, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "fire-elementals",
+   "name": "Fire Elementals",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Shambling", "Vicious (Combat)"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 135 }, { "s": "R", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "water-elementals",
+   "name": "Water Elementals",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Regeneration (5+)", "Shambling", "Thunderous Charge (2)"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 145 }, { "s": "R", "cat": "spec", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "centaur-bray-hunters",
+   "name": "Centaur Bray Hunters",
+   "type": "Cavalry",
+   "rules": [ "Feint", "Nimble", "Pathfinder", "Thunderous Charge (1)", "Shortbows: 18\""
+   ],
+   "traits": [ "Herd"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 8, "me": "4+", "sh": "5+", "de": "4+", "us": 1, "att": "7", "ne": "13+", "ht": 3, "pts": 120 }, { "s": "R", "cat": "spec", "sp": 8, "me": "4+", "sh": "5+", "de": "4+", "us": 2, "att": "14", "ne": "16+", "ht": 3, "pts": 175 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "beast-of-nature",
+   "name": "Beast of Nature",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (2)", "Pathfinder", "Vicious (Combat)", "Enraged"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "spec", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "17+", "ht": 5, "pts": 180 }
+   ],
+   "opts": [ { "t": "Elemental Breath: 12\", Att:10, Sh: 4+", "n": "", "p": 10, "fx": {} }, { "t": "Gain Fly", "n": "", "p": 15, "fx": { "add": [ "Fly" ] } }
+   ]
+  },
+  {
+   "id": "primal-chorus",
+   "name": "Primal Chorus",
+   "type": "Large Infantry",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Fearless", "Leaper", "Regeneration (5+)", "Shambling", "Vicious (Combat)", "Primal Scream", "Primal Scream Surge"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "R", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 230 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "guardian-brutes",
+   "name": "Guardian Brutes",
+   "type": "Monstrous Infantry",
+   "rules": [ "Crushing Strength (2)", "Pathfinder", "Wild Charge (D3)"
+   ],
+   "traits": [ "Herd"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "14+", "ht": 3, "pts": 130 }, { "s": "R", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "17+", "ht": 3, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "scorchwings",
+   "name": "Scorchwings",
+   "type": "Large Cavalry",
+   "rules": [ "Feint", "Fly", "Pathfinder", "Thunderous Charge (1)", "Firesparks: 18\""
+   ],
+   "traits": [ "Elemental"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 10, "me": "3+", "sh": "5+", "de": "4+", "us": 1, "att": "7", "ne": "13+", "ht": 4, "pts": 140 }, { "s": "R", "cat": "sup", "sp": 10, "me": "3+", "sh": "5+", "de": "4+", "us": 2, "att": "14", "ne": "16+", "ht": 4, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "tree-herder",
+   "name": "Tree Herder",
+   "type": "Hero/Mon",
+   "rules": [ "Crushing Strength (3)", "Fearless", "Pathfinder", "Radiance of Life", "Scout", "Strider", "Very Inspiring (Elemental Trait only)"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "9", "ne": "18+", "ht": 5, "pts": 250 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "greater-air-elemental",
+   "name": "Greater Air Elemental",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Fly", "Shambling", "Strider"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 10, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "18+", "ht": 5, "pts": 190 }
+   ],
+   "opts": [ { "t": "Lightning Bolt (3)", "n": "Lightning Bolt (3)", "p": 20, "g": "sp", "fx": { "add": [ "Lightning Bolt (3)" ] } }, { "t": "Wind Blast (6)", "n": "Wind Blast (6)", "p": 20, "g": "sp", "fx": { "add": [ "Wind Blast (6)" ] } }
+   ]
+  },
+  {
+   "id": "greater-fire-elemental",
+   "name": "Greater Fire Elemental",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (3)", "Fearless", "Shambling", "Strider", "Vicious (Combat)", "Fireball (4)"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "greater-water-elemental",
+   "name": "Greater Water Elemental",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Regeneration (5+)", "Shambling", "Strider", "Thunderous Charge (3)"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 225 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "greater-earth-elemental",
+   "name": "Greater Earth Elemental",
+   "type": "Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (3)", "Fearless", "Shambling", "Strider"
+   ],
+   "traits": [ "Elemental"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "4+", "sh": "-", "de": "6+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "great-totem",
+   "name": "Great Totem",
+   "type": "War Engine",
+   "rules": [ "Aura (9\", Vicious(Combat))", "Height (5)", "Rallying", "Very Inspiring", "Advanced Deployment", "Call of Nature"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 0, "me": "-", "sh": "-", "de": "6+", "us": 1, "att": "0", "ne": "18+", "ht": 5, "pts": 160 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [
+  {
+   "id": "ydrin-thorncreepers-company",
+   "name": "Ydrin Thorncreeper's Company",
+   "p": 380,
+   "cat": "core",
+   "who": "ydrin-thorncreeper",
+   "units": [ { "id": "the-swift-shots", "name": "The Swift Shots", "type": "?", "rules": [ "Elite (Ranged)", "Pathfinder", "Stealthy", "Ranged Attack: 18\", Piercing (1)" ], "traits": [ "Herd", "Ydrin's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 6, "me": "5+", "sh": "4+", "de": "4+", "us": 1, "att": "8", "ne": "13+", "ht": 2, "pts": 135 } ], "opts": [], "form": "ydrin-thorncreepers-company" }, { "id": "warriors-of-the-oak-and-ash", "name": "Warriors of the Oak and Ash", "type": "?", "rules": [ "Elite (Combat)", "Pathfinder", "Thunderous Charge (1)" ], "traits": [ "Herd", "Ydrin's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "13+", "ht": 2, "pts": 95 } ], "opts": [], "form": "ydrin-thorncreepers-company" }, { "id": "flaxhoofs-finest", "name": "Flaxhoof's Finest", "type": "?", "rules": [ "Crushing Strength (1)", "Elite (Combat)", "Nimble", "Pathfinder" ], "traits": [ "Herd", "Ydrin's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "14+", "ht": 3, "pts": 150 } ], "opts": [], "form": "ydrin-thorncreepers-company" }
+   ]
+  }
+ ],
+ "lib": [
+  [
+   "Life Awakening",
+   [ [ 4, 25 ]
+   ]
+  ],
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}

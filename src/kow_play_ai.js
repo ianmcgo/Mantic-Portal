@@ -105,12 +105,14 @@ function k4pAIMove() {
 }
 function k4pShotVal(u, s) {
   const v = k4pUnit(s.v), w = v.pts;
+  if (s.k === "cute") return k4pBusy(v) ? 0.87 * K4P_CMD.mawpups.ai(v) * 1.6 : 0;
   if (s.k === "gun" || s.dm) {
     const m = k4pNe(v) - v.dmg - Math.max(k4pNvMod(v, "ranged", [], s.sh ? 1 : 0), 0), p = k4pBusy(v) ? 0 : kpCDF(Math.round(m - s.e));
     return Math.min(1, s.e / Math.max(4, k4pNe(v) - v.dmg)) * w * 0.6 + p * w * (v.dmg + s.e > k4pNeB(v) ? 1 : 0.3) * (v.wav ? 0.4 : 1) + (s.fb ? s.e * 2 : 0);
   }
   const any = 1 - Math.pow(1 - (7 - s.need) / 6, s.n), busy = k4pBusy(v), h = s.hits, hit = busy ? k4pLinks(v) : [];
   return ({
+    "Life Awakening": () => s.foe.map(k4pUnit).reduce((q, w) => q + h * (7 - Math.max(2, parseInt(w.de) - 2)) / 6 / k4pNeB(w) * w.pts * 0.7, 0) + any * s.pal.map(k4pUnit).reduce((q, w) => q + w.pts / (k4pBusy(w) ? 25 : 45), 0),
     "Heal": () => Math.min(h, v.dmg) * w / 22, "Celestial Restoration": () => Math.min(h, v.dmg) * w / 22, "Martyr's Prayer": () => Math.min(h, v.dmg) * (w / 22 - u.pts / 30),
     "Bane Chant": () => busy ? any * w * 0.16 : 0, "Host Shadowbeast": () => busy ? h * 9 : h * 1.5, "Barkskin": () => h * (busy ? w / 25 : w / 45), "Bastion": () => any * w * (busy || v.dmg ? 0.09 : 0.03),
     "Weakness": () => any * w * (busy ? 0.14 : 0.04), "Hex": () => v.mag.length ? any * w * 0.15 : 0, "Mind Fog": () => v.wav ? 0 : any * kpCDF(Math.max(3, Math.round(k4pNe(v) - v.dmg - 2))) * w * 0.35,

@@ -61,11 +61,12 @@ const k4Num = (l, id) => l.units.filter(u => u.u === id).length;
 function k4LimOf(l, b) {
   const q = (k4GenB(l) || {}).gen || {}, x = b.lim || "";
   if (q.lim1 && q.lim1.includes(b.id) && !q.lim1.some(id => id !== b.id && k4Num(l, id) > k4LimMax(l, x))) return x + "+1";
-  return q.lim && q.lim[b.id] || x;
+  const w = l.units.map(u => k4Base(l.faction, u.u)).find(c => c && c.unl && c.unl[b.id]);
+  return q.lim && q.lim[b.id] || (w ? w.unl[b.id] : x);
 }
 const k4LimMax = (l, x) => { const q = /^(U|R)?(?:\+?(\d+))?$/.exec(x); return x === "" || !q ? 99 : (q[1] === "U" ? 1 : q[1] === "R" ? Math.ceil(k4LimitOf(l) / 1000) : 0) + (+q[2] || 0); };
+const k4Lib = fid => K4.lib.filter(x => !x[2] || x[2] === fid);
 const k4LibPts = (n, d) => { const r = (K4.lib.find(x => x[0] === n) || [0, []])[1].find(x => x[0] === d); return r ? r[1] : 0; };
-const k4LibHas = (l, n) => !K4.libOf[n] || K4.libOf[n].includes(l.faction);
 const k4LibBy = (l, u, n) => l.units.some(q => q !== u && ((q.lb || []).some(z => z.startsWith(n + "|")) || (q.o || []).some(i => ((k4Base(l.faction, q.u) || {opts: []}).opts[i] || {}).one1 === n)));
 const k4LibName = k => { const [n, d] = k.split("|"); return +d ? `${n} (${d})` : n; };
 const k4Plus = (v, n) => /^\d+/.test(v) ? `${parseInt(v) + n}+` : v;
@@ -92,7 +93,7 @@ function k4Profile(l, u) {
   const r = Object.assign({}, k4Row(b, u.s)), ri = b.rows.findIndex(x => x.s === r.s), sp = b.rules.map(x => x.replace(/Att: (\d+(?:\/\d+)+)/, (m, v) => `Att: ${v.split("/")[ri] || v}`)), tr = b.traits.slice(), on = (u.o || []).map(i => b.opts[i]).filter(o => o && (!o.sz || o.sz.includes(u.s)));
   const art = K4.artefacts.find(a => a.n === u.art) || null;
   let type = b.type, pts = r.pts, base = b.base || "";
-  if (b.warlord && k4General(l) === u) { const ga = b.gen && b.gen.add || []; sp.push("Command Specialist"); if (!ga.some(x => x.startsWith("Command Projection"))) sp.push('Command Projection (15")'); ga.forEach(x => k4AddRule(sp, x)); }
+  if (b.warlord && k4General(l) === u) { const ga = b.gen && b.gen.add || []; sp.push("Command Specialist"); if (!ga.some(x => x.startsWith("Command Projection"))) sp.push('Command Projection (15")'); (b.gen && b.gen.drop || []).forEach(x => { const i = sp.indexOf(x); if (i >= 0) sp.splice(i, 1); }); ga.forEach(x => k4AddRule(sp, x)); }
   on.concat(art || []).forEach(o => {
     const fx = o.fx || {};
     pts += k4OptPts(o, r.s);
@@ -150,7 +151,7 @@ function k4Issues(l) {
   Object.keys(n).forEach(id => {
     const b = k4Base(l.faction, id), x = k4LimOf(l, b), q = k4LimMax(l, x);
     if (n[id] <= q) return;
-    if (x === "0") { const g = k4Units(l.faction).filter(w => w.gen && w.gen.lim && w.gen.lim[id]).map(w => w.name); out.push(`${b.name} [0] may not be taken${g.length ? `, unless ${g.join(" or ")} is the General` : ""}`); }
+    if (x === "0") { const U = k4Units(l.faction), g = U.filter(w => w.gen && w.gen.lim && w.gen.lim[id]).map(w => `${w.name} is the General`).concat(U.filter(w => w.unl && w.unl[id]).map(w => `${w.name} is in the army`)); out.push(`${b.name} [0] may not be taken${g.length ? `, unless ${g.join(" or ")}` : ""}`); }
     else out.push(`${n[id]} units of ${b.name} [${x}], but only ${q} allowed`);
   });
   Object.keys(one).forEach(k => { if (one[k] > 1) out.push(`${k} [U] may be taken once`); });
@@ -252,7 +253,7 @@ function k4UnitHtml(l, u, idx) {
   const optRow = (o, i) => { const c = k4OptPts(o, p.r.s); return o.sz && !o.sz.includes(u.s) ? "" : `<label class="kh-opt"><input type="checkbox" data-k4opt="${idx}:${i}"${(u.o || []).includes(i) ? " checked" : ""}> <span>${esc(o.t)}</span> <b>${c ? `+${c}` : "free"}</b></label>`; };
   const pick = g => b.opts.map((o, i) => (o.g || "") === g ? optRow(o, i) : "").join(""), opts = pick(""), sps = pick("sp"), isG = b.warlord && k4General(l) === u;
   const gen = b.warlord ? `<div class="k4-gen"><label class="kh-opt"><input type="checkbox" data-k4gen="${idx}"${isG ? " checked" : ""}> <span><b>Army General</b></span></label>${b.gen ? `<p>${esc(b.gen.t)}</p>` : ""}</div>` : "";
-  const libr = b.lib ? `<details class="kh-rules"${(u.lb || []).length ? " open" : ""}><summary>Arcane Library spells${p.lib.length ? ` (${p.lib.length})` : ""}</summary><p class="dz-note">Each spell may be taken once in the army.</p><div class="kh-opts">${K4.lib.filter(([n]) => k4LibHas(l, n)).flatMap(([n, c]) => c.map(([d, pt]) => { const k = `${n}|${d}`, by = k4LibBy(l, u, n); return `<label class="kh-opt${by ? " off" : ""}"><input type="checkbox" data-k4lib="${idx}:${esc(k)}"${(u.lb || []).includes(k) ? " checked" : by ? " disabled" : ""}> <span>${esc(k4LibName(k))}</span> <b>+${pt}</b></label>`; })).join("")}</div></details>` : "";
+  const libr = b.lib ? `<details class="kh-rules"${(u.lb || []).length ? " open" : ""}><summary>Arcane Library spells${p.lib.length ? ` (${p.lib.length})` : ""}</summary><p class="dz-note">Each spell may be taken once in the army.</p><div class="kh-opts">${k4Lib(l.faction).flatMap(([n, c]) => c.map(([d, pt]) => { const k = `${n}|${d}`, by = k4LibBy(l, u, n); return `<label class="kh-opt${by ? " off" : ""}"><input type="checkbox" data-k4lib="${idx}:${esc(k)}"${(u.lb || []).includes(k) ? " checked" : by ? " disabled" : ""}> <span>${esc(k4LibName(k))}</span> <b>+${pt}</b></label>`; })).join("")}</div></details>` : "";
   const form = p.form.length ? `<p class="dz-note">${esc(k4FormName(l.faction, p.form[0]))} stands under Formations in this army.</p>` : "";
   const art = `<label class="kh-f"><b>Magical artefact</b> <select class="dz-input" data-k4art="${idx}"><option value="">None</option>${[["Common", 0], ["Heroic", 1]].map(([t, h]) => { const L = K4.artefacts.filter(a => !!a.hero === !!h && (u.art === a.n || !k4ArtWhy(l, u, a))).sort((x, y) => x.p - y.p || x.n.localeCompare(y.n)); return L.length ? `<optgroup label="${t}">${L.map(a => `<option value="${esc(a.n)}"${u.art === a.n ? " selected" : ""}>${esc(a.n)} (+${a.p})</option>`).join("")}</optgroup>` : ""; }).join("")}</select></label>${p.art ? `<p class="dz-note">${esc(p.art.n)}: ${esc(p.art.t)}</p>` : ""}`;
   return `<article class="dz-unit kh-unit">${k4Img(b)}<header><h4>${esc(b.name)}</h4><span class="dz-pts">${esc(p.type)} · ${k4CatName(p.cat)}</span><span class="dz-pts">[${p.pts - k4FormPts(p)}]</span></header>

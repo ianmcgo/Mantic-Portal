@@ -1,0 +1,316 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 2 January 2027. The saved page did not show the army's own Command Orders and some rules texts. They are here as army lists printed from the Companion gave them in autumn 2026, before the Arrogance book, so check them against your book.",
+ "own": [
+  "Life Awakening"
+ ],
+ "forms": {
+  "ydrin-thorncreepers-company": {
+   "fx": {
+    "add": [
+     "Aura (Thunderous Charge (+1) - Ydrin's Company Trait only)"
+    ]
+   },
+   "note": "While the company is in the army, Ydrin gives its units within 6\" +1 Thunderous Charge."
+  }
+ },
+ "rules": [
+  [
+   "Advanced Deployment",
+   "It is placed after both armies have deployed and before Scouts move, anywhere in its own half of the table. It must stand on Open Terrain, and not on a token or marker. It can never move."
+  ],
+  [
+   "Call of Nature",
+   "In the Movement Phase it may try to give a Command Order with 2 dice, like a Champion. No Command Order can ever be given to it."
+  ],
+  [
+   "Elemental Affinity",
+   "It has Elite while it is within 6\" of a friendly unit with the Elemental Trait."
+  ],
+  [
+   "Enraged",
+   "In Combat it has as many extra Attacks as it has damage."
+  ],
+  [
+   "Heroic Leap",
+   "A guess: it has Fly while it Charges. Only a player review describes this rule, so check it against your book."
+  ],
+  [
+   "Primal Scream",
+   "It has the Surge (5) spell, but can only cast it on itself. If that Surge brings it into contact with an enemy, it has 3 more Attacks in the Combat Phase of that Turn."
+  ]
+ ],
+ "orders": {
+  "Tenacity!": {
+   "tn": "3+"
+  },
+  "Tactical Retreat!": {
+   "tn": "4+"
+  },
+  "Blessing of the Lady": {
+   "tn": "4+",
+   "k": "blessing",
+   "t": "The unit gets one Barkskin token for each die that succeeds. It cannot get Barkskin tokens in any other way this Turn."
+  },
+  "Elemental Force": {
+   "tn": "4+",
+   "k": "force",
+   "who": [
+    "Elemental"
+   ],
+   "t": "The unit has Rampage (n+2 - Combat) this Turn. n is the number of dice that succeed."
+  },
+  "Entanglement of Thorns": {
+   "tn": "4+",
+   "k": "thorns",
+   "t": "If the unit is Routed in Combat this Round, the enemies it was Engaged with may only Hold! after that Combat."
+  },
+  "Nature Trails": {
+   "tn": "5+",
+   "k": "trails",
+   "who": [
+    "Herd",
+    "Elemental"
+   ],
+   "t": "The unit has Strider this Turn."
+  },
+  "Stampede": {
+   "tn": "5+",
+   "k": "stampede",
+   "who": [
+    "Herd"
+   ],
+   "t": "If the unit charged an enemy this Movement Phase and Routs it in Combat this Turn, that enemy counts as Yielding. The unit must then go Forward! after the Combat. If it reaches another enemy, that charge is Hindered."
+  }
+ },
+ "units": {
+  "gladewalker-druid": {
+   "opts": {
+    "0": {
+     "n": "Steed",
+     "t": "Steed: Hero/Cav, Sp 9",
+     "fx": {
+      "spd": 9,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   },
+   "gen": {
+    "t": "Water and Earth Elementals are Core.",
+    "cat": [
+     {
+      "u": "water-elementals",
+      "to": "core"
+     },
+     {
+      "u": "earth-elementals",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "chieftain": {
+   "gen": {
+    "t": "Aura (Wild Charge (+1) - Herd Trait only).",
+    "add": [
+     "Aura (Wild Charge (+1) - Herd Trait only)"
+    ]
+   }
+  },
+  "avatar-of-the-green-lady": {
+   "gen": {
+    "t": "Fire, Water, Air and Earth Elementals are Core.",
+    "cat": [
+     {
+      "u": "fire-elementals",
+      "to": "core"
+     },
+     {
+      "u": "water-elementals",
+      "to": "core"
+     },
+     {
+      "u": "air-elementals",
+      "to": "core"
+     },
+     {
+      "u": "earth-elementals",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "flaxhoof": {
+   "stand": "Picture: an older Centaur Chief, as Mantic has no photo of Flaxhoof",
+   "gen": {
+    "t": "Aura (Brutal (+1) - Herd Trait only).",
+    "add": [
+     "Aura (Brutal (+1) - Herd Trait only)"
+    ]
+   }
+  },
+  "the-wiltfather": {
+   "stand": "Picture: the Tree Herder, as Mantic has no photo of the Wiltfather",
+   "gen": {
+    "t": "Command Affinity (Forest Shamblers only). Forest Shamblers may take De 4+, Me 3+ and Sp 7 for free, with the option on the unit.",
+    "add": [
+     "Command Affinity (Forest Shamblers only)"
+    ]
+   }
+  },
+  "avatar-of-the-father": {
+   "gen": {
+    "t": "Aura (Vicious (Combat) - Herd Trait only).",
+    "add": [
+     "Aura (Vicious (Combat) - Herd Trait only)"
+    ]
+   }
+  },
+  "druid": {
+   "opts": {
+    "0": {
+     "n": "Steed",
+     "t": "Steed: Hero/Cav, Sp 9",
+     "fx": {
+      "spd": 9,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "ydrin-thorncreeper": {
+   "note": "May bring Ydrin Thorncreeper's Company."
+  },
+  "forest-warden": {
+   "stand": "Picture: art from the Mantic Companion, as Mantic has no photo"
+  },
+  "centaur-chief": {
+   "opts": {
+    "0": {
+     "n": "Hunting Bow",
+     "t": "Hunting Bow: 18\", Sh 4+",
+     "fx": {
+      "add": [
+       "Hunting Bow: 18\", Sh: 4+"
+      ]
+     }
+    }
+   }
+  },
+  "knight-champion": {
+   "stand": "Picture: Mantic's art of the Brotherhood and the Green Lady",
+   "unl": {
+    "natures-knights": "R",
+    "order-of-the-thorn": "R"
+   },
+   "note": "With a Knight Champion in the army, Regiments of Nature's Knights and of the Order of the Thorn become [R] instead of [0]."
+  },
+  "tribal-warriors": {
+   "opts": {
+    "0": {
+     "n": "Spears",
+     "t": "Spears: Phalanx and +2 (Troop), +3 (Regiment) or +5 (Horde) Attacks",
+     "fx": {
+      "add": [
+       "Phalanx"
+      ],
+      "rz": {
+       "T": {
+        "att": "12"
+       },
+       "R": {
+        "att": "15"
+       },
+       "H": {
+        "att": "30"
+       }
+      }
+     }
+    }
+   }
+  },
+  "order-of-the-thorn": {
+   "stand": "Picture: a Brotherhood foot knight of Vanguard",
+   "note": "Needs a Knight Champion in the army."
+  },
+  "natures-knights": {
+   "stand": "Picture: a mounted Brotherhood knight of Vanguard",
+   "note": "Needs a Knight Champion in the army."
+  },
+  "critters": {
+   "stand": "Picture: animals of Dungeon Adventures"
+  },
+  "forest-shamblers": {
+   "opts": {
+    "0": {
+     "n": "Wilted",
+     "t": "De 4+, Me 3+ and Sp 7, for free, with the Wiltfather as the General",
+     "need": "the-wiltfather",
+     "fx": {
+      "me": "3+"
+     }
+    }
+   }
+  },
+  "spirit-walkers": {
+   "stand": "Picture: Mantic's art of a tribal warrior, as Mantic has no model"
+  },
+  "grymbrocks": {
+   "stand": "Picture: a Chieftain, the Longhorn model Mantic suggests for them"
+  },
+  "beast-of-nature": {
+   "opts": {
+    "0": {
+     "n": "Elemental Breath",
+     "t": "Elemental Breath: 12\", Att 10, Sh 4+",
+     "fx": {
+      "add": [
+       "Elemental Breath: 12\", Att: 10, Sh: 4+"
+      ]
+     }
+    },
+    "1": {
+     "n": "Wings",
+     "t": "Wings: Fly"
+    }
+   }
+  },
+  "primal-chorus": {
+   "stand": "Picture: four single elementals, as Mantic has no model",
+   "rules": [
+    "Brutal (1)",
+    "Crushing Strength (1)",
+    "Fearless",
+    "Leaper",
+    "Regeneration (5+)",
+    "Shambling",
+    "Vicious (Combat)",
+    "Primal Scream"
+   ]
+  },
+  "great-totem": {
+   "stand": "Picture: a totem of the Herd from an older background book, as Mantic has no model",
+   "rules": [
+    "Aura (Vicious (Combat), 9\")",
+    "Height (5)",
+    "Rallying",
+    "Very Inspiring",
+    "Advanced Deployment",
+    "Call of Nature"
+   ]
+  },
+  "the-swift-shots": {
+   "stand": "Picture: Tribal Hunters",
+   "type": "Infantry"
+  },
+  "warriors-of-the-oak-and-ash": {
+   "stand": "Picture: Tribal Warriors",
+   "type": "Infantry"
+  },
+  "flaxhoofs-finest": {
+   "stand": "Picture: Centaur Bray-Striders",
+   "type": "Cavalry"
+  }
+ }
+}

@@ -1,10 +1,10 @@
 const K4P_LS = "ewp_k4_play_v1";
-const K4P_VER = "v1.233";
-const K4P_UPDATES = [[K4P_VER, "The Forces of the Abyss with their Generals, options and The Cardinal's Company. New: their four Command Orders, the spells The Dark Pit and Whispers of Wickedness, Temporal Ruptures, Demonic Life-force, Searing Pain and Seeds of Distrust. The app places the Dark Pit itself, and picks which attacker suffers an Ultimate Betrayal."], ["v1.232", "Formations can now be picked straight from Add Units in the army builder. Their units take the field as before, and the unit counts on this screen include them."], ["v1.231", "Every unit has a damage bar against its Nerve, on the map, in the lists, on its card and beside the dice, and targets show their damage in the pop-ups. Unit pictures are bigger on phones and also stand in the list of all rolls."], ["v1.230", "The Empire of Dust with its Generals, options and Naphet's Company. The Monolith can give Command Orders, and Casket of the Damned adds 6 dice to Surge. Six rules without a text in the app are left out: Conduit of Authority, Crashing Path, Deadly Reach, From the Sands!, Redeploy and Unholy Power."], ["v1.228", "The rulebook sample army is gone. Play uses the armies you build and save."], ["v1.226", "The Elves with their Generals, mounts, Boskwraiths, Dragonshard Shields and the Arcane Library. Elite (Spells) works, and a unit whose Inspiring is limited to a Trait no longer inspires itself without that Trait. The Elves' own Command Orders are left out until their text is in the app."], ["v1.225", "The Dwarfs with Generals, their five own Command Orders, Refined Magic, Quake and the Arcane Library. Auras that give Speed work, and Radiance of Life can be limited to a Trait."], ["v1.224", "The Basileans with their Generals, options, Phoenixes and Alanis's Company. Their own Command Orders, Holy Lance, Holy Strike and Disarm are left out until their rules text is in the app."], ["v1.223", "The Abyssal Dwarfs with Generals, Dravak's Company, Bonded Soul and the Arcane Library, and Command Orders for armies that have an army list."], ["v1.208", "A full game: Charge!, Reform! and Withdraw!, the Ranged Phase with cover and every spell, Combat with flank and rear attacks, Nerve, post-combat moves, artefacts and special rules, victory by points, and pass and play for two people."], ["v1.169", "First version: armies, table, deployment and the Movement Phase against the AI."], ["v1.219", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
+const K4P_VER = "v1.235";
+const K4P_UPDATES = [[K4P_VER, "The Forces of the Abyss with their Generals, options and The Cardinal's Company. New: their four Command Orders, the spells The Dark Pit and Whispers of Wickedness, Temporal Ruptures, Demonic Life-force, Searing Pain and Seeds of Distrust. The app places the Dark Pit itself, and picks which attacker suffers an Ultimate Betrayal."], ["v1.234", "The Goblins with their Generals, Legions, fleabags and Grunk's Goons. Five new Command Orders work: Unleash the Mawpups, The Green Wave, Run Away!, Sneaky Git and Overcharge!. New rules: Boom, Drain Power, Dubious Tech, Embiggen, Eye in the Sky, Incendiary and They look so cute. Eye in the Sky and Embiggen pick the best unit by themselves. The 4+ of Overcharge! is a guess."], ["v1.233", "The Forces of Nature with their Generals, options and Ydrin Thorncreeper's Company. Five new Command Orders work: Blessing of the Lady, Nature Trails, Stampede, Elemental Force and Entanglement of Thorns. New rules: Life Awakening on difficult terrain, Enraged, Elemental Affinity, Primal Scream, and the Great Totem with Advanced Deployment and Call of Nature. Heroic Leap is a guess: Ydrin flies while charging."], ["v1.232", "Formations can now be picked straight from Add Units in the army builder. Their units take the field as before, and the unit counts on this screen include them."], ["v1.231", "Every unit has a damage bar against its Nerve, on the map, in the lists, on its card and beside the dice, and targets show their damage in the pop-ups. Unit pictures are bigger on phones and also stand in the list of all rolls."], ["v1.230", "The Empire of Dust with its Generals, options and Naphet's Company. The Monolith can give Command Orders, and Casket of the Damned adds 6 dice to Surge. Six rules without a text in the app are left out: Conduit of Authority, Crashing Path, Deadly Reach, From the Sands!, Redeploy and Unholy Power."], ["v1.228", "The rulebook sample army is gone. Play uses the armies you build and save."], ["v1.226", "The Elves with their Generals, mounts, Boskwraiths, Dragonshard Shields and the Arcane Library. Elite (Spells) works, and a unit whose Inspiring is limited to a Trait no longer inspires itself without that Trait. The Elves' own Command Orders are left out until their text is in the app."], ["v1.225", "The Dwarfs with Generals, their five own Command Orders, Refined Magic, Quake and the Arcane Library. Auras that give Speed work, and Radiance of Life can be limited to a Trait."], ["v1.224", "The Basileans with their Generals, options, Phoenixes and Alanis's Company. Their own Command Orders, Holy Lance, Holy Strike and Disarm are left out until their rules text is in the app."], ["v1.223", "The Abyssal Dwarfs with Generals, Dravak's Company, Bonded Soul and the Arcane Library, and Command Orders for armies that have an army list."], ["v1.208", "A full game: Charge!, Reform! and Withdraw!, the Ranged Phase with cover and every spell, Combat with flank and rear attacks, Nerve, post-combat moves, artefacts and special rules, victory by points, and pass and play for two people."], ["v1.169", "First version: armies, table, deployment and the Movement Phase against the AI."], ["v1.219", "Online play: two people, each on their own device. One makes an invitation, the other answers with a QR code, link or code. No account and no server."]];
 const K4P_PLANNED = ["Command Orders of armies whose list is not in the app yet", "The new core rules of the Arrogance book beyond its army lists, because the app does not have that text", "Scenarios and Unit Strength", "Siege (Beta)", "Mindthirst, Enhance and Arcane Scourge, which no rules text in the app explains", "Battle Presence, Coldiron Shot and Smoke flares of the Dwarfs, for the same reason", "Conduit of Authority, Crashing Path, Deadly Reach, From the Sands!, Redeploy and Unholy Power of the Empire of Dust, for the same reason"];
 const K4P_TABLES = {auto: "By points", s: "3' × 3'", m: "4' × 4'", l: "6' × 4'"};
 const K4P_WH = {s: [36, 36], m: [48, 48], l: [72, 48]};
-const K4P_USED = new Set(["Assassinate", "Bonded Soul", "Command Affinity", "Command Projection", "Command Specialist", "Demonic Life-force", "Searing Pain", "Seeds of Distrust", "Temporal Ruptures", "Corrupting Influence", "Deadly Blow", "Magma Blast", "Quake", "Refined Magic", "Speed", "Strategist", "Sustained Attack", "Aura", "Big Shield", "Blast", "Brutal", "Cloak of Death", "Commandments", "Crushing Strength", "Dread", "Duellist", "Elite", "Ensnare", "Fearless", "Feint", "Fly", "Frostbite", "Headstrong", "Height", "Indirect", "Individual", "Inspiring", "Iron Resolve", "Leaper", "Lifeleech", "Nimble", "Pathfinder", "Phalanx", "Piercing", "Radiance of Life", "Rallying", "Rampage", "Regeneration", "Reload", "Retaliate!", "Scout", "Shambling", "Shattering", "Slayer", "Spellward", "Stealthy", "Strider", "Thunderous Charge", "Very Inspiring", "Vicious", "Wild Charge", "Yielding", "Blade of Slashing", "Mace of Crushing", "Hammer of Measured Force", "Brew of Sharpness", "Healing Brew", "Liliana's Tear", "Sir Jesse's Boots of Striding", "Sacred Horn", "The Scrying Gem", "Crystal Pendant of Retribution", "Darklord's Onyx Ring", "Amulet of the Fireheart", "Crown of the Wizard King"]);
+const K4P_USED = new Set(["Base", "Boom", "Drain Power", "Dubious Tech", "Embiggen", "Eye in the Sky", "Incendiary", "They look so cute", "Advanced Deployment", "Call of Nature", "Elemental Affinity", "Enraged", "Heroic Leap", "Primal Scream", "Assassinate", "Bonded Soul", "Command Affinity", "Command Projection", "Command Specialist", "Demonic Life-force", "Searing Pain", "Seeds of Distrust", "Temporal Ruptures", "Corrupting Influence", "Deadly Blow", "Magma Blast", "Quake", "Refined Magic", "Speed", "Strategist", "Sustained Attack", "Aura", "Big Shield", "Blast", "Brutal", "Cloak of Death", "Commandments", "Crushing Strength", "Dread", "Duellist", "Elite", "Ensnare", "Fearless", "Feint", "Fly", "Frostbite", "Headstrong", "Height", "Indirect", "Individual", "Inspiring", "Iron Resolve", "Leaper", "Lifeleech", "Nimble", "Pathfinder", "Phalanx", "Piercing", "Radiance of Life", "Rallying", "Rampage", "Regeneration", "Reload", "Retaliate!", "Scout", "Shambling", "Shattering", "Slayer", "Spellward", "Stealthy", "Strider", "Thunderous Charge", "Very Inspiring", "Vicious", "Wild Charge", "Yielding", "Blade of Slashing", "Mace of Crushing", "Hammer of Measured Force", "Brew of Sharpness", "Healing Brew", "Liliana's Tear", "Sir Jesse's Boots of Striding", "Sacred Horn", "The Scrying Gem", "Crystal Pendant of Retribution", "Darklord's Onyx Ring", "Amulet of the Fireheart", "Crown of the Wizard King"]);
 const K4P_ON = {halt: "Halt!", face: "Change Facing!", adv: "Advance!", dbl: "At the Double!", side: "Sidestep!", back: "Back!", ch: "Charge!", reform: "Reform!", with: "Withdraw!"};
 const K4P_ICO = {halt: "✋", face: "⟳", adv: "⬆", dbl: "⏫", side: "↔", back: "⬇", ch: "⚔", reform: "⇆", with: "↩"};
 const K4P_DONE = {halt: "halts", face: "changes facing", adv: "advances", dbl: "moves at the double", side: "sidesteps", back: "goes back"};
@@ -19,7 +19,7 @@ const k4pTk = t => KP_TER[t.k][1];
 const k4pEng = u => u.cls === "War Engine";
 const k4pInd = u => u.R.includes("Individual");
 const k4pFly = u => u.R.includes("Fly");
-const k4pPath = u => u.R.includes("Pathfinder") && !k4pSt(u, "scor");
+const k4pPath = u => (u.R.includes("Pathfinder") || !!k4pSt(u, "gwav")) && !k4pSt(u, "scor");
 const k4pMax = (u, o) => k4pSp(u) * (o === "dbl" ? 2 : o === "adv" || (o === "back" && k4pSt(u, "retr")) ? 1 : 0.5);
 const k4pLists = () => k4Lists.filter(l => l.units.some(u => k4Profile(l, u)));
 const k4pBorrow = f => { const o = {g: KP.g, sel: KP.sel, place: KP.place}; Object.assign(KP, {g: P4.g, sel: P4.sel, place: P4.place}); try { return f(); } finally { Object.assign(KP, o); } };
@@ -57,6 +57,7 @@ function k4pArms(p) {
     const m = s.match(/^(.+?)(?: \((\d+)\))?$/), D = m && K4.spells.find(x => x.n === m[1]);
     if (D) mag.push({n: D.n, d: +m[2] || 0, art: !!(sa && sa[0] === D.n && !p.b.rules.concat(p.on.flatMap(o => o.fx && o.fx.add || []), p.lib.map(k4LibName)).some(x => x.startsWith(D.n))), lib: p.lib.some(k => k.startsWith(D.n + "|"))});
   });
+  if (p.sp.includes("Primal Scream")) mag.push({n: "Surge", d: 5, art: false, lib: false, self: 1});
   if (p.sp.includes("Magma Blast")) guns.push({n: "Magma Blast", r: 12, att: "dmg", sh: p.r.sh, R: ["Piercing (1)", "Sustained Attack"].map(k4pPr), art: true, once: 1});
   if (!guns.length && /war eng/i.test(p.type) && parseInt(p.r.sh)) guns.push({n: "War engine", r: 48, att: p.r.att, sh: p.r.sh, R: [], art: false});
   return {guns, mag};
@@ -65,7 +66,7 @@ function k4pMk(l, e, side, i) {
   const p = k4Profile(l, e), cls = k4pClass(p), B = k4pBase(p, cls, p.r.s), one = p.r.s === "1", cell = one ? B : K4P_CELL[cls] || B;
   const fl = Math.max(1, Math.round(B[0] / cell[0])), rk = Math.max(1, Math.round(B[1] / cell[1])), hm = p.sp.join(",").match(/Height \((\d+)\)/);
   const ht = hm ? +hm[1] : p.r.ht || (K4.heights.find(h => h[0] === cls.replace(/ \(.*$/, "")) || [0, 2])[1];
-  return {id: (side ? "e" : "p") + i, lbl: String(i), side, nm: p.b.name, sz: k4SizeName(p.r), ty: p.type, cls, type: K4P_DRAW[cls] || "Infantry", hero: /^Hero/.test(p.type), img: k4Pic(p.b), pts: p.pts - p.on.filter(o => o.form).reduce((a, o) => a + o.p, 0), n: fl * rk, fl, rk, mw: B[0] / fl / KP_MM, md: B[1] / rk / KP_MM, w: B[0] / KP_MM, d: B[1] / KP_MM, ht, sp: parseInt(p.r.sp) || 0, me: p.r.me, sh: p.r.sh, de: p.r.de, att: p.r.att, ne: p.r.ne, R: p.sp.slice(), art: p.art ? p.art.n : "", tr: p.tr, used: {}, us: p.r.us || 1, cmd: p.r.cat === "cmd" || p.sp.includes("Commandments"), war: !!p.b.warlord, two: !!(p.b.gen && p.b.gen.two && p.sp.includes("Command Specialist")), ...k4pArms(p), x: null, y: null, a: side ? 180 : 0, dmg: 0, ord: null};
+  return {id: (side ? "e" : "p") + i, lbl: String(i), side, nm: p.b.name, sz: k4SizeName(p.r), ty: p.type, cls, type: K4P_DRAW[cls] || "Infantry", hero: /^Hero/.test(p.type), img: k4Pic(p.b), pts: p.pts - p.on.filter(o => o.form).reduce((a, o) => a + o.p, 0), n: fl * rk, fl, rk, mw: B[0] / fl / KP_MM, md: B[1] / rk / KP_MM, w: B[0] / KP_MM, d: B[1] / KP_MM, ht, sp: parseInt(p.r.sp) || 0, me: p.r.me, sh: p.r.sh, de: p.r.de, att: p.r.att, ne: p.r.ne, R: p.sp.slice(), art: p.art ? p.art.n : "", tr: p.tr, used: {}, us: p.r.us || 1, cmd: p.r.cat === "cmd" || p.sp.includes("Commandments") || p.sp.includes("Call of Nature"), war: !!p.b.warlord, two: !!(p.b.gen && p.b.gen.two && p.sp.includes("Command Specialist")), ...k4pArms(p), x: null, y: null, a: side ? 180 : 0, dmg: 0, ord: null};
 }
 function k4pFlags(l) {
   const o = new Set(), sp = new Set(K4.spells.map(s => s.n));
@@ -103,8 +104,9 @@ function k4pRollOff(what) {
 }
 
 function k4pZone(s) { const g = P4.g, m = g.H / 2; return s ? [0, 0, g.W, m - 12.02] : [0, m + 12.02, g.W, g.H]; }
+const k4pZoneU = u => { const g = P4.g, m = g.H / 2; return !k4pFix(u) ? k4pZone(u.side) : u.side ? [0, 0, g.W, m] : [0, m, g.W, g.H]; };
 function k4pMirror() { const g = P4.g; g.ter.forEach(t => { t.p = t.p.map(([x, y]) => [g.W - x, g.H - y]).reverse(); t.bb = apBB(t.p); t.x = g.W - t.x; t.y = g.H - t.y; }); }
-const k4pToPlace = s => P4.g.units.filter(u => u.side === s && u.x == null && !u.off);
+const k4pToPlace = s => P4.g.units.filter(u => u.side === s && u.x == null && !u.off && (P4.g.advd || !k4pFix(u)));
 function k4pEdgeRoll() {
   const g = P4.g, r = k4pRollOff("Pick a table edge");
   g.win1 = r.win;
@@ -115,6 +117,7 @@ function k4pDeploy(first) { Object.assign(P4.g, {phase: "deploy", depSide: first
 function k4pDepSwap(s) { const g = P4.g; if (g.gem[s] > 1) g.gem[s]--; else { g.gem[s] = 0; g.depSide = 1 - s; } }
 function k4pDepNext() {
   const g = P4.g;
+  if (!k4pToPlace(0).length && !k4pToPlace(1).length && !g.advd) { g.advd = true; g.gem = [0, 0]; }
   if (!k4pToPlace(0).length && !k4pToPlace(1).length) { P4.place = null; k4pScoutStart(); return; }
   if (!k4pToPlace(g.depSide).length) g.depSide = 1 - g.depSide;
   const s = g.depSide;
@@ -141,9 +144,9 @@ function k4pStand(u, x, y, a, noPals) {
   }
   return "";
 }
-function k4pPlaceWhy(u, x, y, a) { return kpCorners(u, x, y, a).every(p => { const z = k4pZone(u.side); return p[0] >= z[0] - 0.01 && p[0] <= z[2] + 0.01 && p[1] >= z[1] - 0.01 && p[1] <= z[3] + 0.01; }) ? k4pStand(u, x, y, a) : `Must be more than 12" from the centre line`; }
+function k4pPlaceWhy(u, x, y, a) { const P = kpCorners(u, x, y, a), z = k4pZoneU(u), fix = k4pFix(u); return fix && P4.g.ter.some(t => t.k !== "road" && apOverlap(P, t.p, -0.01)) ? "Must stand on open terrain" : P.every(p => { return p[0] >= z[0] - 0.01 && p[0] <= z[2] + 0.01 && p[1] >= z[1] - 0.01 && p[1] <= z[3] + 0.01; }) ? k4pStand(u, x, y, a) : fix ? "Must be in your own half" : `Must be more than 12" from the centre line`; }
 function k4pPlaceTap(p) {
-  const pl = P4.place, u = k4pUnit(pl.id), z = k4pZone(u.side), bb = apBB(kpCorners(u, 0, 0, pl.a));
+  const pl = P4.place, u = k4pUnit(pl.id), z = k4pZoneU(u), bb = apBB(kpCorners(u, 0, 0, pl.a));
   pl.x = Math.max(z[0] - bb[0], Math.min(z[2] - bb[2], p.x));
   pl.y = Math.max(z[1] - bb[1], Math.min(z[3] - bb[3], p.y));
   pl.why = k4pPlaceWhy(u, pl.x, pl.y, pl.a);
@@ -160,20 +163,20 @@ function k4pPlaceDone() {
 }
 function k4pLeaveOut(u) { u.off = true; k4pLog(`${k4pNm(u)} does not fit in the deployment zone and is left out.`, u.side); }
 function k4pRoom(u) {
-  const z = k4pZone(u.side);
+  const z = k4pZoneU(u);
   return [0, 90].some(a => { const bb = apBB(kpCorners(u, 0, 0, a)); for (let i = 0; i <= 48; i++) for (let j = 0; j <= 10; j++) if (!k4pPlaceWhy(u, kpMix(z[0] - bb[0], z[2] - bb[2], i / 48), kpMix(z[1] - bb[1], z[3] - bb[3], j / 10), a)) return true; return false; });
 }
 function k4pRole(u) { return k4pEng(u) ? "eng" : u.hero ? "hero" : u.guns.some(q => !q.art) ? "shoot" : /Cav|Chariot|Monster/.test(u.cls) || u.sp >= 8 ? "fast" : "foot"; }
 function k4pAIPlace(side) {
   const g = P4.g, ord = {foot: 0, shoot: 1, eng: 2, fast: 3, hero: 4}, u = k4pToPlace(side).sort((a, b) => ord[k4pRole(a)] - ord[k4pRole(b)] || b.pts - a.pts)[0];
   if (!u) return;
-  const z = k4pZone(side), a = side ? 180 : 0, F = apFwd(a), bb = apBB(kpCorners(u, 0, 0, a)), role = k4pRole(u), pals = g.units.filter(v => v.side === side && kpIn(v)), foes = k4pFoes(u);
+  const z = k4pZoneU(u), a = side ? 180 : 0, F = apFwd(a), bb = apBB(kpCorners(u, 0, 0, a)), role = k4pRole(u), pals = g.units.filter(v => v.side === side && kpIn(v)), foes = k4pFoes(u);
   let best = null;
   for (let i = 0; i <= 28; i++) for (let j = 0; j <= 4; j++) {
     const x = kpMix(z[0] - bb[0], z[2] - bb[2], i / 28), y = kpMix(z[1] - bb[1], z[3] - bb[3], j / 4);
     if (k4pPlaceWhy(u, x, y, a)) continue;
     const deep = Math.abs(g.H / 2 - y), off = Math.abs(x - g.W / 2);
-    let s = role === "fast" ? -Math.abs(off - g.W * 0.33) * 0.5 - deep * 0.3 : role === "foot" ? -deep * 0.6 - off * 0.3 : role === "hero" ? -Math.abs(deep - 17) * 0.4 : -Math.abs(deep - 18) * 0.4 - off * 0.2;
+    let s = role === "fast" ? -Math.abs(off - g.W * 0.33) * 0.5 - deep * 0.3 : role === "foot" ? -deep * 0.6 - off * 0.3 : role === "hero" ? -Math.abs(deep - 17) * 0.4 : -Math.abs(deep - (k4pFix(u) ? 11 : 18)) * 0.4 - off * 0.2;
     pals.forEach(v => {
       const ahead = (v.x - x) * F[0] + (v.y - y) * F[1], lat = Math.abs(v.x - x), gap = apPolyD(kpCorners(u, x, y, a), kpCorners(v));
       if (role === "hero") s += Math.max(0, 7 - Math.hypot(v.x - x, v.y - y)) * 0.3;
@@ -247,6 +250,7 @@ function k4pTo(u, o, px, py, fa) {
 function k4pOrders(u) {
   if (u.ord && !u.feint || !kpIn(u)) return [];
   if (u.feint) return ["face", "halt"];
+  if (k4pFix(u)) return ["halt"];
   if (k4pBusy(u)) return ["halt"].concat(k4pReform(u) ? ["reform"] : [], k4pWdPos(u) ? ["with"] : []);
   if (!u.sp) return ["face", "halt"];
   if (u.wav) return ["halt", "face", "back"];
@@ -255,6 +259,7 @@ function k4pOrders(u) {
 function k4pDo(u, o, legs) {
   const r = k4pTry(u, legs, o);
   if (r.why) return false;
+  if (!u.feint && !["halt", "face"].includes(o)) k4pTech(u);
   if (!u.feint) k4pPrep(u);
   P4.fx = r.d > 0.05 ? {id: u.id, x: u.x, y: u.y, to: [r.x, r.y]} : null;
   Object.assign(u, {x: r.x, y: r.y, a: r.a, ord: u.feint ? "with" : o, feint: false});
@@ -404,7 +409,7 @@ function k4pSvg() {
   o.push(`<defs><radialGradient id="kpGrass" cx="50%" cy="45%" r="80%"><stop offset="0" stop-color="#66793f"/><stop offset="1" stop-color="#435229"/></radialGradient><pattern id="kpCrop" width=".8" height=".8" patternUnits="userSpaceOnUse"><path d="M0,.4 H.8" stroke="rgba(90,65,10,.5)" stroke-width=".16"/></pattern>${KP_FIGS}</defs><rect x="-30" y="-10" width="${W + 60}" height="${H + 20}" class="kp-surr"/><rect width="${W}" height="${H}" fill="url(#kpGrass)"/>`);
   if (im) o.push(`<image href="${im}" width="${W}" height="${H}" preserveAspectRatio="none"/>`, ...g.ter.map(t => `<polygon points="${kpPts(t.p)}" class="kp-edge"/>`));
   else o.push(...g.ter.slice().sort((a, b) => kpTerOrder[a.k] - kpTerOrder[b.k]).map(kpTerSvg));
-  if (["roll", "zone", "deploy"].includes(g.phase)) [0, 1].forEach(s => { const z = k4pZone(s); o.push(`<rect x="${z[0]}" y="${z[1]}" width="${z[2] - z[0]}" height="${z[3] - z[1]}" class="kp-zone z${s}"/><text x="${W / 2}" y="${s ? z[1] + 2.4 : z[3] - 1}" class="kp-ztxt">${esc(pcNar(g, s ? "AI deployment zone" : "Your deployment zone"))}</text>`); });
+  if (["roll", "zone", "deploy"].includes(g.phase)) [0, 1].forEach(s => { const z = pl && k4pUnit(pl.id).side === s ? k4pZoneU(k4pUnit(pl.id)) : k4pZone(s); o.push(`<rect x="${z[0]}" y="${z[1]}" width="${z[2] - z[0]}" height="${z[3] - z[1]}" class="kp-zone z${s}"/><text x="${W / 2}" y="${s ? z[1] + 2.4 : z[3] - 1}" class="kp-ztxt">${esc(pcNar(g, s ? "AI deployment zone" : "Your deployment zone"))}</text>`); });
   o.push(`<line x1="0" y1="${H / 2}" x2="${W}" y2="${H / 2}" class="kp-mid"/>`, k4pReach(k4pMine() && k4pUnit(O ? O.id : P4.sel && k4pUnit(P4.sel).side === g.side ? P4.sel : null)));
   (g.pits || []).forEach(p => o.push(`<circle cx="${kpF(p.x)}" cy="${kpF(p.y)}" r="${kpF(6 + K4P_PIT)}" class="k4p-pitr s${p.side}"/><circle cx="${kpF(p.x)}" cy="${kpF(p.y)}" r="${kpF(K4P_PIT)}" class="k4p-pit s${p.side}"><title>The Dark Pit: Dread and Cloak of Death within 6"</title></circle>`));
   o.push(k4pBorrow(() => g.units.filter(kpIn).map(u => kpUnitSvg(u, u.x, u.y, u.a, k4pUc(u))).join("")));
@@ -421,7 +426,7 @@ function k4pSpec() {
   if (g.phase === "zone") return {...C, h: kpWhy(`You won the roll. Pick your table edge; you place the first unit. Your side is always drawn at the ${g.win1 ? "top" : "bottom"}.`) + k4pBtn("zone", "This edge", ` data-z="s"`, "primary") + k4pBtn("zone", "The other edge", ` data-z="n"`)};
   if (g.phase === "deploy" && P4.place) {
     const pl = P4.place, u = k4pUnit(pl.id);
-    if (pl.x == null) return !k4pRoom(u) ? {...C, h: kpWhy(`There is no room left for ${esc(k4pNm(u))}.`) + k4pBtn("noroom", "Leave it out")} : {...C, h: kpWhy(`Tap inside your deployment zone to place ${esc(k4pNm(u))}${u.sz ? ` (${esc(u.sz)})` : ""}${g.gem[u.side] > 1 ? `. The Scrying Gem: ${g.gem[u.side]} left in a row` : ""}`)};
+    if (pl.x == null) return !k4pRoom(u) ? {...C, h: kpWhy(`There is no room left for ${esc(k4pNm(u))}.`) + k4pBtn("noroom", "Leave it out")} : {...C, h: kpWhy(`${k4pFix(u) ? "Advanced Deployment: tap open ground anywhere in your own half" : "Tap inside your deployment zone"} to place ${esc(k4pNm(u))}${u.sz ? ` (${esc(u.sz)})` : ""}${g.gem[u.side] > 1 ? `. The Scrying Gem: ${g.gem[u.side]} left in a row` : ""}`)};
     return {x: pl.x, y: pl.y, r: kpRad(u) + 0.3, h: `${pl.why ? kpWhy(esc(pl.why)) : ""}${k4pBtn("rot", "↺ 15°", ` data-d="-15"`)}${k4pBtn("rot", "↻ 15°", ` data-d="15"`)}${k4pBtn("place", `✓ Place ${esc(u.lbl)}`, pl.why ? " disabled" : "", "primary")}`};
   }
   if (g.phase === "ready") return {...C, h: kpWhy("Both armies are deployed.") + k4pBtn("first", "🎲 Roll for the first Turn", "", "primary")};
@@ -467,13 +472,13 @@ function k4pSpec() {
       const all = k4pShList(u), S = P4.tg ? all.filter(s => s.v === P4.tg) : all;
       const T = [...new Set(all.map(s => s.v))];
       if (!P4.tg && all.length > 4 && T.length > 1) return {...at(u.x, u.y), h: kpWhy("Tap a marked target, or pick one:") + T.map(id => k4pBtn("tgt", id === u.id ? "Itself" : `${k4pUnit(id).side === u.side ? "✨" : "🎯"} ${k4pNd(k4pUnit(id))}`, ` data-v="${id}"`)).join("")};
-      return {...at(u.x, u.y), h: (S.length ? (all.length > 1 && !P4.tg ? kpWhy("Tap a marked target, or pick one:") : "") + S.map(s => { const v = k4pUnit(s.v), sp = s.k === "spell"; return k4pBtn("fire", `${sp ? "✨ " + esc(s.n0) + ":" : "🏹"} ${v === u ? "itself" : k4pNd(v)} <small>${u.guns.length > 1 && !sp ? esc(s.n0) + ", " : ""}${Math.floor(s.avg)} on ${s.need}+${sp && !s.dm ? "" : `, damage ${s.dn}+`}${s.cov ? ", cover" : ""}</small>`, ` data-v="${s.v}" data-q="${s.q}" data-s="${s.k}"`); }).join("") : kpWhy("No target in range and sight.") + (k4pShooters().length ? k4pBtn("nexts", "Next unit") : k4pBtn("endsh", "Nerve tests and Combat ▶", "", "primary"))) + (P4.tg ? k4pBtn("tgx", "All targets") : "")};
+      return {...at(u.x, u.y), h: (S.length ? (all.length > 1 && !P4.tg ? kpWhy("Tap a marked target, or pick one:") : "") + S.map(s => { const v = k4pUnit(s.v), sp = s.k !== "gun"; return s.ter != null ? k4pBtn("fire", `✨ ${esc(s.n0)}: ${esc(k4pTerNm(s))} <small>${s.n} on ${s.need}+</small>`, ` data-v="${s.v}" data-q="${s.q}" data-s="spell" data-r="${s.ter}"`) : k4pBtn("fire", `${sp ? (s.k === "cute" ? "📣 " : "✨ ") + esc(s.n0) + ":" : "🏹"} ${v === u ? "itself" : k4pNd(v)} <small>${u.guns.length > 1 && !sp ? esc(s.n0) + ", " : ""}${Math.floor(s.avg)} on ${s.need}+${sp && !s.dm ? "" : `, damage ${s.dn}+`}${s.cov ? ", cover" : ""}</small>`, ` data-v="${s.v}" data-q="${s.q}" data-s="${s.k}"`); }).join("") : kpWhy("No target in range and sight.") + (k4pShooters().length ? k4pBtn("nexts", "Next unit") : k4pBtn("endsh", "Nerve tests and Combat ▶", "", "primary"))) + (P4.tg ? k4pBtn("tgx", "All targets") : "")};
     }
     const n = k4pShooters().length;
     return {dock: 1, h: kpWhy(`Ranged Phase: tap a unit to shoot or cast. ${n} can.`) + (n ? k4pBtn("nexts", "Next unit") : "") + k4pBtn("endsh", "Nerve tests and Combat ▶", "", n ? "" : "primary")};
   }
   if (g.phase === "fight") {
-    if (g.rg && mine) return {...at(u.x, u.y), h: kpWhy(`${esc(k4pNm(u))} is free. Give it one order:`) + k4pBtn("rgrot", "↺", ` data-d="-15" aria-label="Turn left"`) + k4pBtn("rgrot", "↻", ` data-d="15" aria-label="Turn right"`) + k4pBtn("rgo", "✋ Hold!", ` data-h="hold"${k4pStand(u, u.x, u.y, P4.rgA, 0) && P4.rgA !== u.a ? " disabled" : ""}`, "primary") + k4pBtn("rgo", "⬆ Forward! D6", ` data-h="fwd"`) + k4pBtn("rgo", "⬇ Fall Back! D3", ` data-h="back"`) + k4pBtn("rgo", "⬅ Left D3", ` data-h="left"`) + k4pBtn("rgo", "➡ Right D3", ` data-h="right"`)};
+    if (g.rg && mine) { const hd = k4pRgDo(u); return {...at(u.x, u.y), h: kpWhy(`${esc(k4pNm(u))} ${hd === "hold" ? "is held by thorns and may only Hold!" : hd ? "is in a Stampede and must go Forward!" : "is free. Give it one order:"}`) + (hd === "fwd" ? "" : k4pBtn("rgrot", "↺", ` data-d="-15" aria-label="Turn left"`) + k4pBtn("rgrot", "↻", ` data-d="15" aria-label="Turn right"`) + k4pBtn("rgo", "✋ Hold!", ` data-h="hold"${k4pStand(u, u.x, u.y, P4.rgA, 0) && P4.rgA !== u.a ? " disabled" : ""}`, "primary")) + (hd === "hold" ? "" : k4pBtn("rgo", "⬆ Forward! D6", ` data-h="fwd"`, hd ? "primary" : "") + (hd ? "" : k4pBtn("rgo", "⬇ Fall Back! D3", ` data-h="back"`) + k4pBtn("rgo", "⬅ Left D3", ` data-h="left"`) + k4pBtn("rgo", "➡ Right D3", ` data-h="right"`)))}; }
     if (g.cur) return {dock: 1, h: g.cur.own.map(k4pUnit).filter(v => k4pLinks(v).length > 1).map(v => kpWhy(`${esc(k4pNm(v))} splits ${k4pPl(g.cur.n[v.id], "attack")}:`) + k4pLinks(v).map(l => `<span class="kp-spl">${k4pNd(l.v)} <small>${K4P_FACE[l.vf]} ×${k4pMul(v, l.v, l.vf)}</small> ${k4pBtn("spl", "−", ` data-u="${v.id}" data-t="${l.v.id}" data-d="-1" aria-label="One less"`)}<b>${g.cur.al[v.id][l.v.id]}</b>${k4pBtn("spl", "+", ` data-u="${v.id}" data-t="${l.v.id}" data-d="1" aria-label="One more"`)}</span>`).join("")).join("") + k4pBtn("fgo", "⚔ Strike", "", "primary")};
     return {dock: 1, h: kpWhy("Combat Phase: pick the next Combat.") + k4pFights().map((f, i) => k4pBtn("fight", `⚔ ${f.own.map(k4pNd).join(" and ")} <small>against ${f.foes.map(k4pNd).join(" and ")}</small>`, ` data-i="${i}"`, "primary")).join("")};
   }
@@ -492,7 +497,7 @@ function k4pFloat() {
   if (top + d.offsetHeight > board.clientHeight - 4) top = m.d * (f.y - f.r) + m.f - br.top - d.offsetHeight - 6;
   pcPlace(board, svg, d, f.h, m.a * f.x + m.e - br.left - d.offsetWidth / 2, top);
 }
-const K4P_STN = {bane: "Bane Chant", bark: "Barkskin", bast: "Bastion", weak: "Weakened", hex: "Hexed", frz: "Frozen", scor: "Scorched Earth", ten: "Tenacity!", retr: "Tactical Retreat!", hate: "Channel Hatred!", fast: "Faster You Scum!", hell: "Hellfire Rounds", breath: "The Last Breath", anc: "Fury of the Ancients", spr: "Natural Sprinters", stub: "Stubborn as Old Boots", tri: "Triangulating Fire", flesh: "Fleshknit", bless: "Blessing of the Dark Gods", betr: "Ultimate Betrayal", whis: "Whispers of Wickedness", sear: "Searing Pain", ref: "Refined Magic", quak: "Quake", host: "Shadowbeast", veil: "Veil of Shadows"};
+const K4P_STN = {bane: "Bane Chant", bark: "Barkskin", bast: "Bastion", weak: "Weakened", hex: "Hexed", frz: "Frozen", scor: "Scorched Earth", ten: "Tenacity!", retr: "Tactical Retreat!", hate: "Channel Hatred!", fast: "Faster You Scum!", hell: "Hellfire Rounds", breath: "The Last Breath", anc: "Fury of the Ancients", spr: "Natural Sprinters", stub: "Stubborn as Old Boots", tri: "Triangulating Fire", flesh: "Fleshknit", bless: "Blessing of the Dark Gods", betr: "Ultimate Betrayal", whis: "Whispers of Wickedness", sear: "Searing Pain", ref: "Refined Magic", quak: "Quake", host: "Shadowbeast", veil: "Veil of Shadows", nobk: "Blessing of the Lady", trail: "Nature Trails", stamp: "Stampede", forc: "Elemental Force", ent: "Entanglement of Thorns", scream: "Primal Scream", mawp: "Mawpups", cute: "Vicious mawpups", gwav: "The Green Wave", runa: "Run Away!", snky: "Sneaky Git", ovch: "Overcharge!", embg: "Embiggen: +2 Nerve", eye: "Eye in the Sky: Elite"};
 function k4pCard(u) {
   return `<div class="sk-lsu">${pcBig(u.img, u.side)}<div><b class="s${u.side}">${esc(u.lbl)}</b> ${esc(u.nm)}<small>${esc(pcOwnT(P4.g, u.side))} · ${u.sz ? esc(u.sz) + " · " : ""}${esc(u.ty)} · ${u.pts} pts</small></div></div>
     <div class="k4p-hp">${pcHp(...k4pHp(u), "Damage")}<small>${k4pHpSay(u)}</small></div>
@@ -620,7 +625,7 @@ function k4pClick(ev) {
     tgt: () => { P4.tg = D.v; k4pRender(); },
     fire: () => {
       if (!act || g.phase !== "shoot" || !own) return;
-      const v = k4pUnit(D.v), s = D.s === "spell" ? k4pSpellOn(u, +D.q, v) : k4pShot(u, +D.q, v);
+      const v = k4pUnit(D.v), s = D.r != null ? k4pLifeAt(u, +D.q, +D.r) : D.s === "cute" ? k4pShots(u).find(x => x.k === "cute" && x.v === D.v) : D.s === "spell" ? k4pSpellOn(u, +D.q, v) : k4pShot(u, +D.q, v);
       if (!s || !k4pCan(u)) return;
       P4.tg = null;
       k4pDoShot(u, s);
