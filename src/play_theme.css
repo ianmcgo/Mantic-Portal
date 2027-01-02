@@ -404,3 +404,5 @@
   .sk .pc-hp b,.sk-rpic .pc-hp b{font-size:13px}
 }
 @media (max-width:760px){.r3h-rp .sk-rpic .sk-pic{width:34px;height:34px}}
+.k4p-pit{fill:#0d0508;stroke-width:.2;stroke:#ff5a3c}.k4p-pitr{fill:rgba(40,0,10,.22);stroke:#ff5a3c;stroke-width:.1;stroke-dasharray:.5 .4;pointer-events:none}.k4p-pit.s0,.k4p-pitr.s0{stroke:#7de38f}
+#k4p .sk-float .tbtn[data-l]{white-space:normal;max-width:100%;min-width:0;line-height:1.2}

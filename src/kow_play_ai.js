@@ -5,7 +5,7 @@ function k4pPRout(v, e, af, by) {
   const sd = Math.sqrt(e * 0.7), m = k4pNe(v) - v.dmg - k4pNvMod(v, af, by);
   let p = 0;
   [[-1.2, 0.22], [0, 0.56], [1.2, 0.22]].forEach(([k, w]) => { p += w * kpCDF(Math.round(m - Math.max(0, e + k * sd))); });
-  return k4pInspired(v) ? p * p : p;
+  return k4pInspired(v) || k4pMind(v) ? p * p : p;
 }
 const k4pHits = (u, t, face, o) => k4pExp(k4pStrike(u, t, face, o || {}));
 function k4pBack(u) { return k4pLinks(u).reduce((s, l) => s + k4pHits(l.v, u, l.f) / Math.max(1, k4pLinks(l.v).length), 0); }
@@ -103,6 +103,13 @@ function k4pAIMove() {
   k4pAIUnit(u);
   on("Movement Phase");
 }
+function k4pLure(u, s, v) {
+  if (!u.R.includes("Beguilement") || k4pBusy(u) || u.wav) return 0;
+  const p = (7 - s.need) / 6, need = Math.max(1, Math.ceil(kpDist(u, v))), face = k4pFaceOf(v, kpLead(u));
+  let q = 0, c = Math.pow(1 - p, s.n);
+  for (let k = 0; k <= s.n; k++) { if (k >= need) q += c; c *= (s.n - k) / (k + 1) * p / (1 - p); }
+  return q < 0.05 || !k4pFit(u, v, face) ? 0 : q * k4pChVal(u, {t: v.id, face, hin: ""}, 0);
+}
 function k4pShotVal(u, s) {
   const v = k4pUnit(s.v), w = v.pts;
   if (s.leech) return k4pShotVal(u, {...s, leech: null}) - s.leech.reduce((a, [id, k]) => { const q = k4pUnit(id); return a + k * q.pts / k4pNeB(q) * (k4pBusy(q) ? 0.9 : 0.45); }, 0);
@@ -118,10 +125,11 @@ function k4pShotVal(u, s) {
     "Heal": () => Math.min(h, v.dmg) * w / 22, "Celestial Restoration": () => Math.min(h, v.dmg) * w / 22, "Martyr's Prayer": () => Math.min(h, v.dmg) * (w / 22 - u.pts / 30),
     "Bane Chant": () => busy ? any * w * 0.16 : 0, "Host Shadowbeast": () => busy ? h * 9 : h * 1.5, "Barkskin": () => h * (busy ? w / 25 : w / 45), "Bastion": () => any * w * (busy || v.dmg ? 0.09 : 0.03),
     "Weakness": () => any * w * (busy ? 0.14 : 0.04), "Hex": () => v.mag.length ? any * w * 0.15 : 0, "Mind Fog": () => v.wav ? 0 : any * kpCDF(Math.max(3, Math.round(k4pNe(v) - v.dmg - 2))) * w * 0.35,
+    "The Dark Pit": () => any * s.L.map(k4pUnit).reduce((a, x) => a + x.pts * (k4pBusy(x) || x.dmg ? 0.08 : 0.045), 0), "Whispers of Wickedness": () => v.cmd || k4pSt(v, "whis") || !k4pOrds(v.side).length || !k4pPals(v).some(c => c.cmd && kpDist(c, v) <= 20) ? 0 : any * w * 0.05,
     "Scorched Earth": () => v.sp && !v.wav ? any * w * 0.06 : 0, "Veil of Shadows": () => any * 6,
-    "Wind Blast": () => k4pFoes(v).some(f => k4pInArc(v, [f.x, f.y]) && kpDist(f, v) < v.sp * 2 && kpDist(f, v) + h > v.sp * 2) ? any * w * 0.15 : 0, "Enthral": () => 0.5,
+    "Wind Blast": () => k4pFoes(v).some(f => k4pInArc(v, [f.x, f.y]) && kpDist(f, v) < v.sp * 2 && kpDist(f, v) + h > v.sp * 2) ? any * w * 0.15 : 0, "Enthral": () => 0.5 + k4pLure(u, s, v),
     "Surge": () => k4pFoes(v).some(f => k4pInArc(v, [f.x, f.y]) && Math.abs(kpLocal(v, [f.x, f.y])[0]) < (v.w + f.w) / 2 - 0.5 && kpDist(v, f) <= h) ? w * 0.4 : Math.min(h, 6) * 0.3
-  })[s.n0]() || 0;
+  })[s.n0]() + (s.sy ? k4pShotVal(u, {...s, dm: 1}) : 0) || 0;
 }
 function k4pAIShoot() {
   const g = P4.g;
