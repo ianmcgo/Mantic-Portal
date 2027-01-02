@@ -220,6 +220,7 @@ function k4pPushDir(u, v, pull) {
 }
 function k4pCast(u, S) {
   const v = k4pUnit(S.v), D = k4pSpDef(S.n0), pr = [u.id, v.id], nm = `${k4pNm(u)}, ${D.n}`, self = u === v, L = t => k4pLog(t, u.side);
+  const mates = S.sy ? k4pFoes(u).filter(w => w !== v && kpDist(v, w) <= 6).map(w => w.id) : [];
   if (k4pInd(u) && !self) k4pTurnTo(u, S.ter != null ? P4.g.ter[S.ter] : v);
   const h = k4pRollHits(nm, S, S.n, k4pCol(u), pr), n = h.hits;
   P4.fx = self ? null : {id: u.id, x: u.x, y: u.y, to: [v.x, v.y], sh: 1};
@@ -247,13 +248,32 @@ function k4pCast(u, S) {
       "Hex": () => k4pSetSt(v, "hex", 1, 1), "Host Shadowbeast": () => k4pSetSt(v, "host", Math.max(n, k4pSt(v, "host")), 1), "Mind Fog": () => k4pShotHurt(v, 0, S, 1),
       "Scorched Earth": () => k4pSetSt(v, "scor", 1, 1), "Veil of Shadows": () => { k4pSetSt(u, "veil", 1, 1); P4.g.aura = true; }, "Weakness": () => k4pSetSt(v, "weak", 1, 1),
       "The Dark Pit": () => k4pPitPut(u, v), "Whispers of Wickedness": () => k4pSetSt(v, "whis", 1, 1),
-      "Wind Blast": () => { const r = k4pSlide(v, k4pPushDir(u, v, 0), n); L(`${k4pNm(v)} is pushed ${r.m.toFixed(1)}".`); }, "Enthral": () => { const r = k4pSlide(v, k4pPushDir(u, v, 1), n); L(`${k4pNm(v)} is pulled ${r.m.toFixed(1)}".`); },
+      "Wind Blast": () => { if (S.sy) k4pSing(u, v, S, n, nm, pr); const r = k4pSlide(v, k4pPushDir(u, v, 0), n); L(`${k4pNm(v)} is pushed ${r.m.toFixed(1)}".`); }, "Enthral": () => { if (S.sy) k4pSing(u, v, S, n, nm, pr); const r = k4pSlide(v, k4pPushDir(u, v, 1), n); L(`${k4pNm(v)} is pulled ${r.m.toFixed(1)}".`); if (r.hit === u && u.R.includes("Beguilement")) k4pBeguile(u, v); },
       "Surge": () => { const r = k4pSlide(v, apFwd(v.a), n); if (u.R.includes("Quake") && v.tr.includes("Elemental")) k4pSetSt(v, "quak", 1, 0); L(`${k4pNm(v)} surges ${r.m.toFixed(1)}".`); if (r.hit && k4pRunInto(v, r) && self && v.R.includes("Primal Scream")) { k4pSetSt(v, "scream", 1, 0); L(`Primal Scream: ${k4pNm(v)} has 3 more Attacks in this Combat Phase.`); } }
     })[D.n]();
   }
+  if (S.sy && !u.sym) {
+    u.sym = [D.n, mates];
+    if (k4pSpells(u).length) { L(`Screaming Symphony: ${k4pNm(u)} may cast ${D.n} at a second enemy within 6" of the first.`); return; }
+  }
+  u.sym = null;
   if (u.R.includes("Amulet of the Fireheart") && !u.used.amu && u.mag.length > 1) { u.used.amu = 1; u.amu = D.n; L(`The Amulet of the Fireheart lets ${k4pNm(u)} cast a second, different spell.`); }
   else if (u.two && !u.amu && u.mag.length > 1) { u.amu = D.n; u.twL = !!u.mag[S.q].lib; L(`${k4pNm(u)} is the General and may cast a second, different spell.`); }
   else u.shot = true;
+}
+function k4pSing(u, v, S, n, nm, pr) {
+  const d = k4pHurt(v, k4pRollDmg(nm, S, n, k4pCol(u), pr));
+  k4pLog(`Screaming Symphony: ${k4pNm(v)} takes ${d} damage.`, u.side);
+  k4pShotHurt(v, d, S);
+}
+function k4pBeguile(u, v) {
+  const g = P4.g, face = k4pFaceOf(v, kpLead(u)), fit = !k4pBusy(u) && k4pFit(u, v, face);
+  if (!fit) return;
+  fit.forEach(q => Object.assign(q.u, {x: q.x, y: q.y, a: q.a}));
+  Object.assign(u, {ch: true, hin: false});
+  k4pLink(u, v, face);
+  delete g.shotAt[v.id];
+  k4pLog(`Beguilement: ${k4pNm(v)} walks into the arms of ${k4pNm(u)}, who counts as charging its ${K4P_FACE[face]}.`, u.side);
 }
 function k4pCute(u, S) {
   const v = k4pUnit(S.v), D = Array.from({length: 3}, () => kpRoll(6)), n = D.filter(x => x >= S.need).length;
@@ -273,7 +293,7 @@ function k4pTurn(s) {
   k4pLog(`Round ${g.turn}, ${k4pHer(s)} Turn.`, s);
   g.units.forEach(u => {
     if (u.side !== s || !kpIn(u)) return;
-    Object.assign(u, {ord: null, shot: false, ch: false, hin: false, noCh: false, fought: false, amu: null, twL: false, cmdN: 0, guns: u.guns.filter(q => !q.tmp), mag: u.mag.filter(q => !q.tmp), cmdX: null, feint: false, from: null, wavS: !!u.wav, ret: k4pHas(u, "Retaliate!") && k4pLinks(u).length > 1});
+    Object.assign(u, {ord: null, shot: false, ch: false, hin: false, noCh: false, fought: false, amu: null, sym: null, dop: null, twL: false, cmdN: 0, guns: u.guns.filter(q => !q.tmp), mag: u.mag.filter(q => !q.tmp), cmdX: null, feint: false, from: null, wavS: !!u.wav, ret: k4pHas(u, "Retaliate!") && k4pLinks(u).length > 1});
     if (u.dmg && !k4pSt(u, "sear") && u.R.includes("Darklord's Onyx Ring") && !u.used.onyx) { u.used.onyx = 1; const D = Array.from({length: u.dmg}, () => kpRoll(6)), n = D.filter(v => v > 3).length; k4pQ(`${k4pNm(u)}, Darklord's Onyx Ring: 4+`, D.map(v => pcDie("d6", v, k4pCol(u), v > 3)), null, [u.id]); u.dmg -= n; k4pLog(`The Onyx Ring heals ${n} damage on ${k4pNm(u)}.`, s); }
     if (u.wav && (k4pHas(u, "Headstrong") || (u.will && u.will === g.tc - 2))) k4pHs(u);
   });
@@ -286,12 +306,15 @@ function k4pToShoot() {
   Object.assign(P4, {ord: null, undo: null, sel: null, fx: null, cmd: null, brk: null});
   k4pEye();
   k4pShow(() => {
-    if (!k4pShooters().length) { k4pToFight(); return; }
     g.phase = "shoot";
+    const V = g.units.filter(k4pVisCan);
+    if (k4pAI(g.side)) V.forEach(c => k4pVisGo(c, k4pVisPick(c)));
+    if (!k4pShooters().length && (k4pAI(g.side) || !V.length)) { k4pToFight(); return; }
     if (k4pAI(g.side)) k4pLater(k4pAIShoot, 450); else k4pAsk(g.side, "Your Ranged Phase.", k4pEndShoot);
   }, "Orders");
 }
 function k4pEndShoot() {
+  P4.g.units.filter(k4pVisCan).forEach(c => k4pVisGo(c, k4pVisPick(c)));
   const g = P4.g, L = Object.keys(g.shotAt).map(k4pUnit).filter(u => kpIn(u) && !k4pBusy(u));
   Object.assign(P4, {sel: null, fx: null, shL: null});
   const next = () => {
@@ -332,7 +355,9 @@ function k4pFightGo(f) {
   f.own.forEach(k4pBlessPay);
   f.own.forEach(u => {
     const pr = [u.id, k4pLinks(u)[0].v.id];
-    let k = parseInt(u.me) ? k4pRollV(k4pDv(u.att), `${k4pNm(u)}: number of attacks`, pr) + k4pSt(u, "rt") : 0;
+    u.dop = k4pDopFor(u, k4pLinks(u));
+    if (u.dop) k4pLog(`${k4pNm(u)} copies the Me, Attacks and Crushing Strength of ${k4pNm(k4pUnit(u.dop))}.`, u.side);
+    let k = parseInt(u.me) ? k4pRollV(k4pDv(k4pCopy(u, k4pLinks(u)[0].v, u.dop && k4pUnit(u.dop)).att), `${k4pNm(u)}: number of attacks`, pr) + k4pSt(u, "rt") : 0;
     if (k4pDev(u)) k = Math.floor(k / 2);
     if (parseInt(u.me)) k += k4pPlus(u);
     n[u.id] = k; al[u.id] = k4pSplit(u, k);
@@ -409,7 +434,7 @@ function k4pEndTurn() {
   g.units.forEach(u => {
     if (u.st) Object.keys(u.st).forEach(k => { if (u.st[k][0] <= g.tc) delete u.st[k]; });
     if (u.side === s && u.wav && u.wavS) { u.wav = false; if (kpIn(u)) k4pLog(`${k4pNm(u)} is no longer Wavering.`, s); }
-    Object.assign(u, {ch: false, hin: false, ret: false, yf: false, mf: false});
+    Object.assign(u, {ch: false, hin: false, ret: false, yf: false, mf: false, dop: null});
   });
   if (k4pWiped()) { k4pOver("One army has no units left."); return; }
   if (s === g.first) { k4pTurn(1 - s); return; }

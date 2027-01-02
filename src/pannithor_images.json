@@ -2205,6 +2205,26 @@
    "images/pannithor/the-voidtalon.webp",
    "The Voidtalon miniature",
    "Mantic Games website (manticgames.com), picture kings-of-war-champions-void-talon-iso-nobg.webp"
+  ],
+  [
+   "images/kow4/nightstalkers-the-voidtalon.webp",
+   "The Voidtalon",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/nightstalkers-hammers-of-the-void.webp",
+   "Hammers of the Void (a Butcher)",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/nightstalkers-shadow-harvesters.webp",
+   "Shadow Harvesters (a Scarecrow)",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/nightstalkers-the-bloody-mist.webp",
+   "The Bloody Mist (a Reaper)",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "grunk-blackclaw": [
@@ -4881,6 +4901,16 @@
    "images/vanguard/nightstalkers-reaper-souldrinker.webp",
    "Reaper Souldrinker, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/nightstalkers-reaper-souldrinker.webp",
+   "Reaper Souldrinker (Vanguard model)",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/nightstalkers-reapers.webp",
+   "Reapers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "butchers-and-fleshrippers": [
@@ -4898,6 +4928,16 @@
    "images/vanguard/nightstalkers-butcher-fleshripper.webp",
    "Butcher Fleshripper, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/nightstalkers-butcher-fleshripper.webp",
+   "Butcher Fleshripper",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/nightstalkers-butchers.webp",
+   "Butchers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "battle-of-tarisios": [
@@ -4917,6 +4957,11 @@
    "images/vanguard/nightstalkers-phantom.webp",
    "Phantom, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/nightstalkers-phantoms.webp",
+   "Phantoms",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "scarecrows": [
@@ -4929,6 +4974,11 @@
    "images/vanguard/nightstalkers-scarecrow.webp",
    "Scarecrow, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/nightstalkers-scarecrows.webp",
+   "Scarecrows",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "mind-screech": [
@@ -4941,6 +4991,11 @@
    "images/vanguard/nightstalkers-mind-screech.webp",
    "Mind-screech, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/nightstalkers-mind-screech.webp",
+   "Mind-screech",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "terrors": [
@@ -4948,6 +5003,11 @@
    "images/pannithor/kb-terror.webp",
    "A nightstalker terror",
    "Kings of War: The World of Pannithor (Mantic Games), p. 303"
+  ],
+  [
+   "images/kow4/nightstalkers-terror.webp",
+   "Terror",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "wights": [
@@ -5390,6 +5450,11 @@
    "images/vanguard/nightstalkers-shadowhound.webp",
    "Shadowhound, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/nightstalkers-shadowhounds.webp",
+   "Shadowhounds",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "zombies": [
@@ -7235,6 +7300,114 @@
   [
    "images/kow4/forces-of-the-abyss-abyssal-fiend.webp",
    "Abyssal Fiend, from the kit it shares with the Archfiend",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "the-dream-hunter": [
+  [
+   "images/kow4/nightstalkers-the-dream-hunter.webp",
+   "The Dream Hunter",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "esenyshra": [
+  [
+   "images/kow4/nightstalkers-esenyshra.webp",
+   "Esenyshra (Mantic's art of a Banshee)",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "fiends-and-void-lurkers": [
+  [
+   "images/kow4/nightstalkers-dread-fiend.webp",
+   "Dread-fiend",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/nightstalkers-void-lurker.webp",
+   "Void Lurker",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/nightstalkers-fiends.webp",
+   "Fiends",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "portal-of-despair": [
+  [
+   "images/kow4/nightstalkers-portal-of-despair.webp",
+   "Portal of Despair",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "horrors": [
+  [
+   "images/kow4/nightstalkers-horror.webp",
+   "Horror",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "shades": [
+  [
+   "images/kow4/nightstalkers-shade.webp",
+   "Shade",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "nightstalker-banshee": [
+  [
+   "images/kow4/nightstalkers-banshee.webp",
+   "Banshee",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "doppelgangers": [
+  [
+   "images/kow4/nightstalkers-doppelgangers.webp",
+   "Doppelgangers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "needle-fangs": [
+  [
+   "images/kow4/nightstalkers-needle-fangs.webp",
+   "Needle-fangs",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "blood-worms-nightstalkers": [
+  [
+   "images/kow4/nightstalkers-blood-worms.webp",
+   "Blood Worms (Scarecrows shown, Mantic has no photo of the worms)",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "tormentors": [
+  [
+   "images/kow4/nightstalkers-tormentors.webp",
+   "Tormentors",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ravagers": [
+  [
+   "images/kow4/nightstalkers-ravagers.webp",
+   "Ravagers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "soulflayers": [
+  [
+   "images/kow4/nightstalkers-soulflayers.webp",
+   "Soulflayers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "shadowhulks": [
+  [
+   "images/kow4/nightstalkers-shadow-hulk.webp",
+   "Shadow-hulk",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ]

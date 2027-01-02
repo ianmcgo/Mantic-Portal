@@ -1,0 +1,251 @@
+{
+ "faction": "nightstalkers",
+ "section": [
+  "In the 4th edition almost everything in this army is hard to shoot at, and much of it flies. Scarecrows, Reapers, Butchers, Doppelgangers and Shadowhounds make up the body of the host. Phantoms, Fiends, Tormentors and Ravagers are its specialists, and the great horrors, the Shadow-hulk, the Terror, the Mind-screech and the Soulflayers, come in support.\n\n**Mindthirst** is what ties them together. The creatures feed on the strong minds of enemy leaders. Where an enemy captain steadies their own soldiers, the nightstalkers near them are steadied too.\n\nThe General shapes the host. Under the Dream Hunter, Scarecrows gather in Legions, and creatures of the Nightmare kind fight better beside him. The Portal of Despair calls up the Voidfeasters, a great mass of Reapers. A Void Lurker can lead wings of Soulflayers, and a Dread-fiend brings its lesser kin.\n\nPeople on Pannithor cannot agree on what the creatures look like, as each mind gives them a shape of its own. Scholars say they are neither dead nor demons. They slip in through tears between the worlds, and wherever there is fear they stay longer.",
+  [
+   "Mantic Games website, \"What are the Nightstalkers?\"",
+   "Mantic Games website, \"How To Terrorise Your Opponent – Kyle Talks Nightstalker Tactics\"",
+   "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+  ]
+ ],
+ "units": {
+  "the-dream-hunter": "the-dream-hunter",
+  "dread-fiend": "fiends-and-void-lurkers",
+  "void-lurker": "fiends-and-void-lurkers",
+  "fiends": "fiends-and-void-lurkers",
+  "portal-of-despair": "portal-of-despair",
+  "horror": "horrors",
+  "reaper-souldrinker": "reapers-and-souldrinkers",
+  "reapers": "reapers-and-souldrinkers",
+  "banshee": "nightstalker-banshee",
+  "butcher-fleshripper": "butchers-and-fleshrippers",
+  "butchers": "butchers-and-fleshrippers",
+  "the-voidtalon": "the-voidtalon",
+  "hammers-of-the-void": "the-voidtalon",
+  "shadow-harvesters": "the-voidtalon",
+  "the-bloody-mist": "the-voidtalon",
+  "scarecrows": "scarecrows",
+  "doppelgangers": "doppelgangers",
+  "needle-fangs": "needle-fangs",
+  "shadowhounds": "shadowhounds",
+  "phantoms": "phantoms",
+  "soulflayers": "soulflayers",
+  "mind-screech": "mind-screech",
+  "shadow-hulk": "shadowhulks",
+  "terror": "terrors"
+ },
+ "add": {
+  "the-dream-hunter": [
+   "On the battlefield the Dream Hunter is a Warlord, one of a kind. As the General it makes the Nightmare creatures that fight next to it strike more surely, and Hordes of Scarecrows can grow into Legions.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "fiends-and-void-lurkers": [
+   "Void Lurkers can feel a tear between the worlds before it opens. They fix themselves to the nightstalkers that pass through and come into Pannithor with them.\n\nIn the army Fiends are heavy cavalry that is not slowed by rough ground. The **Dread-fiend** is the largest of their kind and has become a Warlord. A Void Lurker is a Warlord too, a winged titan whose wounds close by themselves, faster still when it is the General.",
+   [
+    "Mantic Games website, \"What are the Nightstalkers?\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "portal-of-despair": [
+   "The Portal can itself be the General of an army. Friends near it are healed and hard to break, and at the start of each Ranged Phase it sends a vision to one unit anywhere on the field, which then keeps its nerve. Under its command one Regiment of Reapers can become the **Voidfeasters**.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "horrors": [
+   "On the table a Horror is the army's cheap spellcaster. It stays out of fights and throws lightning, fog of the mind and weakness, or learns a spell from the Arcane Library.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "reapers-and-souldrinkers": [
+   "Reapers were among the first nightstalkers to be seen on Pannithor, and people take them for a sign that worse is coming. They are among the best fighters a player can take as Core. A Reaper Souldrinker hunts enemy heroes, whose armour and skill count for little against it.",
+   [
+    "Mantic Games website, \"What are the Nightstalkers?\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "nightstalker-banshee": [
+   "A Banshee's scream can be aimed twice in a Turn, at two enemies that stand close together. It pushes them back or pulls them in, and hurts them as well. She flies, and neither friend nor enemy is blocked by her.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "butchers-and-fleshrippers": [
+   "Butchers are the hammer of the army: slow to die, hard to shoot, and never willing to step back once they are surrounded. Ravagers grew out of them.",
+   [
+    "Mantic Games website, \"How To Terrorise Your Opponent – Kyle Talks Nightstalker Tactics\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "the-voidtalon": [
+   "**Talon's Shroud** is the company that follows the Voidtalon in the 4th edition: the Butchers called Hammers of the Void, the Scarecrows called Shadow Harvesters, and the Reapers called the Bloody Mist.\n\nBretta Becken wrote her last account of the Voidtalon by the last light of a fire in a hut near Blackridge, while the bird sat on a dead tree outside and waited.",
+   [
+    "Mantic Games website, \"The Tale of the Voidtalon – A Champion’s Story\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "scarecrows": [
+   "Scarecrows are cheap and never waver, so they hold ground while the killers move. When a Dream Hunter leads them they gather in Legions.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "doppelgangers": [
+   "In the 4th edition this is a rule of its own. Doppelgangers are poor fighters, but in Combat they can use the skill, the number of attacks and the strength of the enemy in front of them. They are at their best against the enemy's best.",
+   [
+    "Mantic Games website, \"What are the Nightstalkers?\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "needle-fangs": [
+   "On the battlefield a swarm of Needle-fangs is a small, fast, cheap unit that flies just above the ground. It gets in the way while the larger creatures come up.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "shadowhounds": [
+   "Shadowhounds are sent after enemies who run. The last cries of their victims are said to sound under their skin. In the army they are its fast cavalry, able to turn twice in one charge.",
+   [
+    "Mantic Games website, \"How To Terrorise Your Opponent – Kyle Talks Nightstalker Tactics\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "phantoms": [
+   "Phantoms cross the field faster than cavalry and pass over anything in the way. Where a Shade leads, one Regiment of them counts as Core.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "soulflayers": [
+   "Before the third edition of the game these creatures were simply called Nightmares. In the 4th edition they fly, and the cold wind that comes with them pushes an enemy back before they charge.",
+   [
+    "Mantic Games website, \"Road to Third Edition: Martin’s Nightstalkers\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "mind-screech": [
+   "The Mind-screech floats behind the line and attacks with three spells of its own: it drains life, throws lightning and pushes enemies away.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "shadowhulks": [
+   "A Shadow-hulk is built from the souls of several cyclopes. It is the strongest thing the army has in a fight, above all against other monsters.",
+   [
+    "Mantic Games website, \"What are the Nightstalkers?\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ],
+  "terrors": [
+   "A Terror still has the shape of the kraken it once was, with dark magic in place of a mind. Its tentacles spoil the aim of anyone in front of it, its wounds close again, and against ranks of infantry it strikes many more times.",
+   [
+    "Mantic Games website, \"How To Terrorise Your Opponent – Kyle Talks Nightstalker Tactics\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Esenyshra",
+   "kind": "person",
+   "units": [
+    "esenyshra"
+   ],
+   "text": "Esenyshra, the Wailing Shadow, was a mage-queen of the elves, beautiful and hungry for power. She sat in the Conclave of Heaven and followed Oskan.\n\nWhen the Fenulian Mirror broke, the Conclave was deep in the paths between the worlds and nearly all of it was torn to pieces. Esenyshra almost got away. She was spared the worst of the blast, but was lost between the planes and became a creature of the void. For centuries she searched for the missing parts of her soul, so that she could return and take her place as Queen of the Elves.\n\nAt last an opening led her home, to the Mouth of Leith. She found a ruin, and her people turned into a dark mirror of themselves. The only thing left in her was hate, and her scream is the scream of a Banshee.\n\n## On the battlefield\n\nShe is a Warlord of the Nightstalkers and there is only one of her. Her voice pulls enemies towards her. If it draws them all the way, she strikes as if she had charged them.",
+   "src": [
+    "Pannithor Wiki on Fandom, \"Esenyshra\" (CC BY-SA)",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ],
+   "aliases": [
+    "Esenyshra",
+    "The Wailing Shadow",
+    "Wailing Shadow"
+   ]
+  },
+  {
+   "title": "Shades",
+   "kind": "unit",
+   "units": [
+    "shade"
+   ],
+   "text": "A Shade is several Phantoms that have fused into one. It is a champion of the Nightstalkers, quick and airborne, and spreads dread around it. An army with a Shade can take one Regiment of Phantoms as Core.",
+   "src": [
+    "Mantic Games website, \"Kings of War: Vanguard – Who are the Nightstalkers?\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ],
+   "aliases": [
+    "Nightstalker Shade",
+    "Shades"
+   ]
+  },
+  {
+   "title": "Tormentors",
+   "kind": "unit",
+   "units": [
+    "tormentors"
+   ],
+   "text": "Tormentors are close kin of the Reapers. Their faces are stretched and split, and in place of arms they have long talons. They leap on their prey from far away.\n\nIn the army they fly over whatever stands between them and the enemy, see over the heads of others, and do not mind rough ground. They hit hard and break easily.",
+   "src": [
+    "Mantic Games website, \"How To Terrorise Your Opponent – Kyle Talks Nightstalker Tactics\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ],
+   "aliases": [
+    "Tormentors",
+    "Tormentor"
+   ]
+  },
+  {
+   "title": "Ravagers",
+   "kind": "unit",
+   "units": [
+    "ravagers"
+   ],
+   "text": "Ravagers were Butchers once. One arm has grown into a cannon with a living mouth for a barrel, and when it fires it sounds like people screaming.\n\nTheir Void Cannons reach only a short way, so Ravagers walk towards the enemy, shoot, and then fight with what is left of their hands.",
+   "src": [
+    "Mantic Games website, \"How To Terrorise Your Opponent – Kyle Talks Nightstalker Tactics\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ],
+   "aliases": [
+    "Ravagers"
+   ]
+  },
+  {
+   "title": "Blood Worms (Nightstalkers)",
+   "kind": "unit",
+   "units": [
+    "blood-worms"
+   ],
+   "text": "Swarms of swollen worms come to the places where nightstalkers have killed. They suck the blood of the dead, and do not wait for the dying to finish.\n\nFor a time they were only an upgrade for Scarecrows, and then they vanished from the army list. The Arrogance book of December 2026 brought them back as a unit of their own. They heal themselves with the damage they do. The largest swarm is called the **Seething Hunger**.",
+   "src": [
+    "Mantic Games website, \"What are the Nightstalkers?\"",
+    "Mantic Games website, \"A First Look at Kings of War: Arrogance\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+   ],
+   "aliases": [
+    "Seething Hunger"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)"
+ ],
+ "links": {
+  "Mantic Games website, \"What are the Nightstalkers?\"": "https://www.manticgames.com/news/what-are-the-nightstalkers/",
+  "Mantic Games website, \"How To Terrorise Your Opponent – Kyle Talks Nightstalker Tactics\"": "https://www.manticgames.com/news/how-to-terrorise-your-opponent-kyle-talks-nightstalker-tactics/",
+  "Pannithor Wiki on Fandom, \"Esenyshra\" (CC BY-SA)": "https://pannithor-kow.fandom.com/wiki/Esenyshra",
+  "Mantic Companion, Kings of War 4th edition list builder (Nightstalkers)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/",
+  "Mantic Games website, \"Road to Third Edition: Martin’s Nightstalkers\"": "https://www.manticgames.com/news/road-to-third-edition-martins-nightstalkers/"
+ },
+ "captions": {
+  "esenyshra": "Esenyshra (Mantic's art of a Banshee)",
+  "blood-worms": "Blood Worms (Scarecrows shown, Mantic has no photo of the worms)",
+  "reaper-souldrinker": "Reaper Souldrinker (Vanguard model)",
+  "hammers-of-the-void": "Hammers of the Void (a Butcher)",
+  "shadow-harvesters": "Shadow Harvesters (a Scarecrow)",
+  "the-bloody-mist": "The Bloody Mist (a Reaper)"
+ },
+ "credits": {}
+}

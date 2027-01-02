@@ -1,0 +1,192 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 2 January 2027. The saved page did not show the army's Command Orders and the texts of its own rules. They are here as army lists printed from the Companion gave them in autumn 2026, before the Arrogance book, so check them against your book. Two Command Orders that only the General's Influence names, Hunt for Flesh and Cacophonous Screams, have no text in any source yet.",
+ "missing": [
+  "Hunt for Flesh",
+  "Cacophonous Screams"
+ ],
+ "rules": [
+  [
+   "Beguilement",
+   "If its Enthral scores enough hits to pull the enemy into contact with it, it lines up with the side of the enemy it touches, as near the middle as it can. It counts as having charged and attacks in the Combat Phase. The enemy takes no Nerve test for the damage it took in this Ranged Phase."
+  ],
+  [
+   "Doppelganger",
+   "In Combat it may use the Me, Attacks and Crushing Strength of an enemy it is Engaged with instead of its own, for that Turn. Artefacts of that enemy are ignored, its own artefact still works. Bonuses and penalties are added after this choice."
+  ],
+  [
+   "Screaming Symphony",
+   "It may cast Enthral twice or Wind Blast twice in each of its Turns, at two different enemies within 6\" of each other. Besides moving the enemy, each hit of these spells is also rolled for damage."
+  ],
+  [
+   "Visions from the Void",
+   "At the start of each of your Ranged Phases, pick one friendly unit anywhere on the table. It has Inspiring until the start of your next Turn."
+  ]
+ ],
+ "orders": {
+  "Tenacity!": {
+   "tn": "3+"
+  },
+  "Tactical Retreat!": {
+   "tn": "4+"
+  },
+  "Screamshard": {
+   "tn": "3+",
+   "k": "shard",
+   "who": [
+    "Nightmare"
+   ],
+   "t": "The unit has Lifeleech (+n) this Turn. n is the number of dice that succeed."
+  },
+  "Planeshifter": {
+   "tn": "4+",
+   "k": "plane",
+   "t": "The unit has Pathfinder until the start of its next Turn."
+  }
+ },
+ "units": {
+  "the-dream-hunter": {
+   "gen": {
+    "t": "Gains Battle Presence (Elite (Combat) - Nightmare Trait only) and Command Affinity (Hunt for Flesh). Hordes of Scarecrows may become Legions, with the option on the unit.",
+    "add": [
+     "Battle Presence (Elite (Combat) - Nightmare Trait only)",
+     "Command Affinity (Hunt for Flesh)"
+    ]
+   }
+  },
+  "esenyshra": {
+   "stand": "Picture: Mantic's art of a Banshee, as Mantic has no model of Esenyshra",
+   "gen": {
+    "t": "Gains Strategist.",
+    "add": [
+     "Strategist"
+    ]
+   }
+  },
+  "dread-fiend": {
+   "gen": {
+    "t": "Gains Command Affinity (Cacophonous Screams). One Regiment of Fiends is Core.",
+    "add": [
+     "Command Affinity (Cacophonous Screams)"
+    ],
+    "cat": [
+     {
+      "u": "fiends",
+      "s": "R",
+      "to": "core",
+      "n": 1
+     }
+    ]
+   }
+  },
+  "void-lurker": {
+   "opts": {
+    "0": {
+     "n": "Soulflayers as Specialist",
+     "t": "As the General: all units of Soulflayers are Specialist instead of Support",
+     "p": 0,
+     "need": "void-lurker",
+     "cat": [
+      {
+       "u": "soulflayers",
+       "to": "spec"
+      }
+     ],
+     "fx": {}
+    }
+   },
+   "gen": {
+    "t": "Regeneration (4+) instead of (5+). May make all units of Soulflayers Specialist, with the option below.",
+    "drop": [
+     "Regeneration (5+)"
+    ],
+    "add": [
+     "Regeneration (4+)"
+    ]
+   }
+  },
+  "portal-of-despair": {
+   "gen": {
+    "t": "One Regiment of Reapers may become the Voidfeasters, with the option on the unit."
+   }
+  },
+  "reaper-souldrinker": {
+   "stand": "Picture: the Vanguard model"
+  },
+  "shade": {
+   "cat": [
+    {
+     "u": "phantoms",
+     "s": "R",
+     "to": "core",
+     "n": 1
+    }
+   ],
+   "note": "One Regiment of Phantoms in the army is Core."
+  },
+  "the-voidtalon": {
+   "note": "May bring Talon's Shroud."
+  },
+  "scarecrows": {
+   "opts": {
+    "0": {
+     "n": "Legion",
+     "t": "Legion (Hordes only, with the Dream Hunter as the General): Att 30, Ne 27+, Unit Strength +1, base 200x120 mm",
+     "sz": [
+      "H"
+     ],
+     "need": "the-dream-hunter",
+     "fx": {
+      "us": 1,
+      "base": "200x120",
+      "size": "Legion"
+     }
+    }
+   }
+  },
+  "reapers": {
+   "opts": {
+    "0": {
+     "n": "The Voidfeasters",
+     "t": "The Voidfeasters [U] (one Regiment, with the Portal of Despair as the General): Horde with Att 30, Ne 24+, base 200x80 mm",
+     "sz": [
+      "R"
+     ],
+     "need": "portal-of-despair",
+     "fx": {
+      "base": "200x80",
+      "size": "Horde"
+     }
+    }
+   }
+  },
+  "blood-worms": {
+   "stand": "Picture: Scarecrows, as Mantic has no photo of Blood Worms",
+   "opts": {
+    "0": {
+     "n": "The Seething Hunger",
+     "t": "The Seething Hunger [U] (one Horde): Legion with Att 30, Ne 28+, Unit Strength +1, base 200x120 mm",
+     "sz": [
+      "H"
+     ],
+     "fx": {
+      "us": 1,
+      "base": "200x120",
+      "size": "Legion"
+     }
+    }
+   }
+  },
+  "hammers-of-the-void": {
+   "stand": "Picture: a Butcher",
+   "type": "Large Infantry"
+  },
+  "shadow-harvesters": {
+   "stand": "Picture: a Scarecrow",
+   "type": "Infantry"
+  },
+  "the-bloody-mist": {
+   "stand": "Picture: a Reaper",
+   "type": "Infantry"
+  }
+ }
+}
