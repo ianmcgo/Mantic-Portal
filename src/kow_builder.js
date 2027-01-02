@@ -47,7 +47,7 @@ const k4GenB = l => { const u = k4General(l); return u ? k4Base(l.faction, u.u) 
 function k4CatMap(l) {
   const M = new Map(), g = k4GenB(l);
   l.units.forEach(u => { const b = k4Base(l.faction, u.u); if (b) M.set(u, k4Row(b, u.s).cat); });
-  const on = c => l.units.filter(u => u.u === c.u && (c.no === undefined || !(u.o || []).includes(c.no)) && (!c.s || u.s === c.s) && M.get(u) !== c.to).slice(0, c.n || 99).forEach(u => M.set(u, c.to));
+  const on = c => l.units.filter(u => u.u === c.u && (c.no === undefined || !(u.o || []).includes(c.no)) && (!c.s || c.s.includes(u.s)) && M.get(u) !== c.to).slice(0, c.n || 99).forEach(u => M.set(u, c.to));
   (g && g.gen && g.gen.cat || []).forEach(on);
   l.units.forEach(u => {
     const b = k4Base(l.faction, u.u);

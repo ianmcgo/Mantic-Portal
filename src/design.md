@@ -1957,7 +1957,18 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Pictures: `k4_img_ratkin.py <folder>`. Stand-ins, named under the picture: Mother Cryza (Brood Mother in Veer-myn colours), Tunnel Runners and Tangle (Veer-myn), Wretches (Ratkin Slave). Warriors, Shock Troops, Scurriers and Hackpaws are small Vanguard pictures. Clawshots stay a group photo, no single model found.
 - Checked: 90 automatic games, and 44 more after the merges with the other new armies, every unit fielded, no overlaps, units off the table or dead links; Tunnel Warfare by hand at 1300 and 844x390; builder and wiki at 1300 and 390 px; no pictures in the printout.
 
-### Trident Realm of Neritica (v1.243)
+### Undead (v1.243)
+- Source: Ian's saved Companion page (2 January 2027), 27 units, no Formations. Saved with an empty list, so order and rule texts come from tournament printouts on kowmasters.com (491/883, 506/701, autumn 2026, before Arrogance) and an article on kronikikampanii.pl, in own words.
+- Raise the Dead: one printout says +n Lifeleech, a later one +n+1. The app uses n+1.
+- No text found: Grave Guardian (Barrow Wight), Master of Death (Necromancer), Crashing Path (Revenant King on Undead Giant Wyrm). Listed in `missing` and K4P_PLANNED.
+- Guesses: Dance of Death gives Pathfinder to Infantry only, not Large Infantry; the app picks the most damaged units for Whispers in the Utterdark (`k4pUtter`); a mounted hero has Height 3.
+- The page's "may choose" influences of the Barrow Wight and Lady Ilona are free options, because moving units to Specialist can also break a list.
+- New data: `s` in a `cat` rule may hold several sizes ("TR" = Troop or Regiment).
+- Play: orders raise and dance, states rais, danc (2 = also Pathfinder) and utter. Always test Shambling with `k4pSham(u)`, never `u.R.includes`, because Dance of Death takes it away.
+- Pictures: `k4_img_undead.py <folder>` (needs scipy). Ziunok uses Mantic's Arkosaur Necromancer, as the Companion does. Stand-in: the winged Giant Wyrm King is shown without wings. Revenants is a group photo.
+- Checked: about 100 automatic games against every other army in the app and itself, all 27 units fielded, no overlaps, units off the table or dead links; options, General's unlocks, both orders and Whispers by script; builder, wiki and Play at desktop and phone size; no pictures in the printout.
+
+### Trident Realm of Neritica (v1.244)
 - Source: Ian's saved Companion page (2 January 2027), 33 units and Axel's Company. It was saved with an empty list, so orders and rules texts come from 2026 tournament printouts on kowmasters.com and the honest4s.com review, in own words, before Arrogance.
 - Id: the army row in kow_units.json was `trident-realm` with four units without stats. It is now `trident-realm-of-neritica` like the Companion address, and those four are gone. Armada and the wiki still use `trident-realm`.
 - Guesses: Arcane Scourge (each hit of its spells that do no damage also rolls for damage, a number in brackets is Piercing; only hints in reviews; it now works for the Abyssal Dwarfs as well); the 6" of Siren's Call is measured before the first pull, as for Screaming Symphony; Ocean's Bounty is taken as an Aura, because as printed it would only count against Oceanspawn enemies; The Healing Tide on 4+ (one later printout says 5+); the types of the three Company units, which the page does not give (Large Cavalry, Infantry, Infantry).
