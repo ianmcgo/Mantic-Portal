@@ -26,6 +26,8 @@ SR_ADV = [
     ("Thunderous Charge (n)", "If it charged into this Combat this Turn, +n when rolling to damage, on top of Crushing Strength. Lost when the charge was Hindered."),
     ("Yielding", "Friends and enemies may ignore it when moving and shooting, as if it was not there, even when Engaged with it. They must still end their move clear of it. If your units Rout a Yielding unit in their front and a Forward! move then reaches another enemy, that is a successful charge. It is Hindered if the move crossed Difficult Terrain or an Obstacle."),
     ("Assassinate", "Its attacks against enemy Heroes have Blast (2 - Combat) and Crushing Strength (2)."),
+    ("Battle Presence (rule)", "Other friendly units have the rule in brackets while they fight in the same Combat as this unit. If a Trait is named, only units with that Trait."),
+    ("Mindthirst", "If this unit gets a Wavering or Rout result while an enemy with Inspiring or Very Inspiring is within 12\", also when Withdrawing, the Nerve test must be re-rolled. The second result stands."),
     ("Big Shield (n)", "+n Defence against attacks on its front facing, at range and in Combat. Without a number, its Defence there counts as 6+."),
     ("Command Affinity (order)", "+1 to the dice when it gives the named Command Order."),
     ("Command Projection (n)", "It may give Command Orders to units up to n\" away instead of 12\". Your General has Command Projection (15\")."),
