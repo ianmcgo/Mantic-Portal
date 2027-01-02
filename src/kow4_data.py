@@ -38,7 +38,8 @@ def army(path):
     for f in d["forms"]:
         f["units"] = [u["id"] for u in f["units"]]
         who = ids[f.pop("who")]
-        who["opts"].append({"t": f"{f['name']} [U]: {', '.join(ids[i]['name'] for i in f['units'])}. Counts as one Core choice.", "n": f["name"], "p": f["p"], "form": f["units"], "fx": {}})
+        fx = x.get("forms", {}).get(f["id"], {})
+        who["opts"].append({"t": f"{f['name']} [U]: {', '.join(ids[i]['name'] for i in f['units'])}. Counts as one Core choice.", "n": f["name"], "p": f["p"], "form": f["units"], "fx": fx.get("fx", {}), **({"note": fx["note"]} if fx.get("note") else {})})
     hide = x.get("hide", [])
     od = []
     for n, tn in d.get("orders", []) + [[n, o["tn"]] for n, o in x.get("orders", {}).items() if "tn" in o and n not in dict(d.get("orders", []))]:

@@ -14,6 +14,7 @@ const K4_LS = "ewp_k4_lists_v1";
 const K4_CUR = "ewp_k4_current_v1";
 const k4OpenAdd = new Set();
 const k4OpenUnits = new WeakSet();
+const k4OpenForms = new Set();
 let k4Lists = [];
 try { k4Lists = JSON.parse(store(true, K4_LS) || "[]").filter(l => l.faction !== "samples"); } catch (e) { k4Lists = []; }
 const k4SaveLists = () => store(false, K4_LS, JSON.stringify(k4Lists));
@@ -111,12 +112,19 @@ function k4Profile(l, u) {
   lib.forEach(k => { pts += k4LibPts(k.split("|")[0], +k.split("|")[1]); sp.push(k4LibName(k)); });
   return {b, r, sp, tr, type, pts, on, art, lib, base, cat: k4CatMap(l).get(u) || r.cat, form: on.flatMap(o => o.form || []).map(id => k4Base(l.faction, id)).filter(Boolean)};
 }
+const k4FormPts = p => p.on.reduce((a, o) => a + (o.form ? o.p : 0), 0);
+const k4FormList = fid => k4Units(fid).flatMap(c => c.opts.map((o, i) => o.form ? {id: `${c.id}|${i}`, c, o, i, us: o.form.map(x => k4Base(fid, x)).filter(Boolean)} : null).filter(Boolean));
+const k4FormIn = (l, f) => l.units.find(u => u.u === f.c.id && (u.o || []).includes(f.i)) || null;
+const k4FormHost = (l, f) => l.units.find(u => u.u === f.c.id) || null;
+const k4FormCost = (l, f) => f.o.p + (k4FormHost(l, f) ? 0 : f.c.rows[0].pts);
+const k4FormWhy = (l, f) => k4FormIn(l, f) ? "Already in this army" : k4Pts(l) + k4FormCost(l, f) > k4LimitOf(l) ? `Over the ${k4LimitOf(l)} point limit` : "";
+const k4UnitN = l => l.units.reduce((a, u) => { const p = k4Profile(l, u); return a + (p ? 1 + p.form.length : 0); }, 0);
 const k4Pts = l => l.units.reduce((a, u) => { const p = k4Profile(l, u); return a + (p ? p.pts : 0); }, 0);
-const k4Extras = p => p.on.map(o => o.n || o.t).concat(p.lib.map(k4LibName), p.art ? [p.art.n] : []);
+const k4Extras = p => p.on.filter(o => !o.form).map(o => o.n || o.t).concat(p.lib.map(k4LibName), p.art ? [p.art.n] : []);
 
 function k4Counts(l) {
-  const c = {core: 0, aux: 0, spec: 0, sup: 0, cmd: 0, war: 0, us: 0};
-  l.units.forEach(u => { const p = k4Profile(l, u); if (!p) return; c[p.cat]++; c.us += p.r.us || 0; if (p.b.warlord) c.war++; if (p.form.length) { c.core++; p.form.forEach(b => { c.us += b.rows[0].us; }); } });
+  const c = {core: 0, aux: 0, spec: 0, sup: 0, cmd: 0, war: 0, us: 0, form: 0};
+  l.units.forEach(u => { const p = k4Profile(l, u); if (!p) return; c[p.cat]++; c.us += p.r.us || 0; if (p.b.warlord) c.war++; if (p.form.length) { c.core++; c.form++; p.form.forEach(b => { c.us += b.rows[0].us; }); } });
   return c;
 }
 const k4Caps = (l, c) => ({core: 99, aux: c.core, spec: c.core, sup: Math.floor((c.core + c.spec) / 2), cmd: Math.floor((c.core + c.spec) / 2), war: Math.floor(k4LimitOf(l) / 1000)});
@@ -222,6 +230,19 @@ function k4Explain(sp) {
   return rows.length ? `<details class="kh-rules"><summary>Special rules explained</summary>${rows.join("")}</details>` : "";
 }
 const k4MiniHtml = b => `<div class="k4-mini">${k4Img(b)}<p><b>${esc(b.name)}</b> · ${esc([K4.sizes[b.rows[0].s], b.type].filter(Boolean).join(", "))}</p><div class="dz-stats">${K4_STATS.map(([k, n]) => `<div><b>${n}</b><span>${esc(b.rows[0][k])}</span></div>`).join("")}</div><p><b>Special:</b> ${esc(b.rules.join(", "))}</p><p><b>Traits:</b> ${esc(b.traits.join(", "))}</p></div>`;
+const k4FormText = f => `One choice for the whole army [U]. ${f.c.name} leads it and is a Commander. The formation counts as one Core choice and its units need no slots of their own.${f.o.note ? " " + f.o.note : ""}`;
+function k4FormHtml(l, f, add) {
+  const why = add ? k4FormWhy(l, f) : "", host = k4FormHost(l, f);
+  return `<article class="dz-unit kh-unit"><header><h4>${esc(f.o.n)} [U]</h4><span class="dz-pts">Formation · Core</span><span class="dz-pts">[${add ? f.c.rows[0].pts + f.o.p : f.o.p}]</span></header>
+    <p>${esc(k4FormText(f))}</p>
+    ${add ? `<p><b>Cost:</b> ${esc(f.c.name)} ${f.c.rows[0].pts} + formation ${f.o.p} = ${f.c.rows[0].pts + f.o.p} pts.${host && !k4FormIn(l, f) ? ` ${esc(f.c.name)} is already in this army, so adding it costs ${f.o.p} pts.` : ""}</p><button class="dz-btn primary" data-k4form="${esc(f.id)}"${why ? ` disabled title="${esc(why)}"` : ""}>Add formation</button>` : ""}
+    ${(add ? [f.c] : []).concat(f.us).map(k4MiniHtml).join("")}
+    ${k4Explain((add ? f.c.rules : []).concat(f.us.flatMap(b => b.rules)).filter((x, i, A) => A.indexOf(x) === i))}</article>`;
+}
+function k4FormRow(l, f) {
+  const u = k4FormIn(l, f), idx = l.units.indexOf(u), k = f.id;
+  return `<details class="dz-addunit" data-k4formrow="${esc(k)}"${k4OpenForms.has(l.id + k) ? " open" : ""}><summary class="prow">${k4Thumb(f.us[0])}<div class="nm"><b>${esc(f.o.n)}</b><span class="sub">${esc(f.us.map(b => b.name).join(" · "))}</span><span class="sub">Led by ${esc(f.c.name)}</span></div><span class="p">${f.o.p}</span><button class="ibtn danger" data-k4formrm="${idx}:${f.i}" title="Remove the formation, keep ${esc(f.c.name)}" aria-label="Remove ${esc(f.o.n)}">✕</button></summary><div class="dz-addbody">${k4FormHtml(l, f, false)}</div></details>`;
+}
 function k4UnitHtml(l, u, idx) {
   const p = k4Profile(l, u), b = p.b;
   const size = b.rows.length > 1 ? `<label class="kh-f"><b>Size</b> <select class="dz-input" data-k4size="${idx}">${b.rows.map(r => `<option value="${r.s}"${r.s === p.r.s ? " selected" : ""}>${k4SizeName(r)} (${k4CatName(r.cat)}), ${r.pts} pts</option>`).join("")}</select></label>` : "";
@@ -229,19 +250,19 @@ function k4UnitHtml(l, u, idx) {
   const pick = g => b.opts.map((o, i) => (o.g || "") === g ? optRow(o, i) : "").join(""), opts = pick(""), sps = pick("sp"), isG = b.warlord && k4General(l) === u;
   const gen = b.warlord ? `<div class="k4-gen"><label class="kh-opt"><input type="checkbox" data-k4gen="${idx}"${isG ? " checked" : ""}> <span><b>Army General</b></span></label>${b.gen ? `<p>${esc(b.gen.t)}</p>` : ""}</div>` : "";
   const libr = b.lib ? `<details class="kh-rules"${(u.lb || []).length ? " open" : ""}><summary>Arcane Library spells${p.lib.length ? ` (${p.lib.length})` : ""}</summary><p class="dz-note">Each spell may be taken once in the army.</p><div class="kh-opts">${K4.lib.flatMap(([n, c]) => c.map(([d, pt]) => { const k = `${n}|${d}`, by = l.units.some(q => q !== u && (q.lb || []).some(z => z.startsWith(n + "|"))); return `<label class="kh-opt${by ? " off" : ""}"><input type="checkbox" data-k4lib="${idx}:${esc(k)}"${(u.lb || []).includes(k) ? " checked" : by ? " disabled" : ""}> <span>${esc(k4LibName(k))}</span> <b>+${pt}</b></label>`; })).join("")}</div></details>` : "";
-  const form = p.form.length ? `<div class="k4-form"><p><b>${esc(k4FormName(l.faction, p.form[0]))}</b> adds these units:</p>${p.form.map(k4MiniHtml).join("")}</div>` : "";
+  const form = p.form.length ? `<p class="dz-note">${esc(k4FormName(l.faction, p.form[0]))} stands under Formations in this army.</p>` : "";
   const art = `<label class="kh-f"><b>Magical artefact</b> <select class="dz-input" data-k4art="${idx}"><option value="">None</option>${[["Common", 0], ["Heroic", 1]].map(([t, h]) => { const L = K4.artefacts.filter(a => !!a.hero === !!h && (u.art === a.n || !k4ArtWhy(l, u, a))).sort((x, y) => x.p - y.p || x.n.localeCompare(y.n)); return L.length ? `<optgroup label="${t}">${L.map(a => `<option value="${esc(a.n)}"${u.art === a.n ? " selected" : ""}>${esc(a.n)} (+${a.p})</option>`).join("")}</optgroup>` : ""; }).join("")}</select></label>${p.art ? `<p class="dz-note">${esc(p.art.n)}: ${esc(p.art.t)}</p>` : ""}`;
-  return `<article class="dz-unit kh-unit">${k4Img(b)}<header><h4>${esc(b.name)}</h4><span class="dz-pts">${esc(p.type)} · ${k4CatName(p.cat)}</span><span class="dz-pts">[${p.pts}]</span></header>
+  return `<article class="dz-unit kh-unit">${k4Img(b)}<header><h4>${esc(b.name)}</h4><span class="dz-pts">${esc(p.type)} · ${k4CatName(p.cat)}</span><span class="dz-pts">[${p.pts - k4FormPts(p)}]</span></header>
     ${size}
     <div class="dz-stats">${K4_STATS.map(([k, n]) => `<div><b>${n}</b><span>${esc(p.r[k])}</span></div>`).join("")}</div>
     ${p.sp.length ? `<p><b>Special:</b> ${esc(p.sp.join(", "))}</p>` : ""}
     ${p.tr.length ? `<p><b>Traits:</b> ${esc(p.tr.join(", "))}</p>` : ""}
     ${b.note ? `<p class="dz-note">${esc(b.note)}</p>` : ""}${b.stand ? `<p class="dz-note k4-stand">${esc(b.stand)}.</p>` : ""}
-    ${gen}${opts ? `<div class="kh-opts">${opts}</div>` : ""}${sps ? `<p><b>Spells</b></p><div class="kh-opts">${sps}</div>` : ""}${libr}${form}${b.uniq || !K4.artefacts.some(a => !k4ArtWhy({faction: l.faction, units: [u]}, u, a)) ? "" : art}${k4Explain(p.sp.concat(p.form.flatMap(f => f.rules)).filter((x, i, A) => A.indexOf(x) === i))}</article>`;
+    ${gen}${opts ? `<div class="kh-opts">${opts}</div>` : ""}${sps ? `<p><b>Spells</b></p><div class="kh-opts">${sps}</div>` : ""}${libr}${form}${b.uniq || !K4.artefacts.some(a => !k4ArtWhy({faction: l.faction, units: [u]}, u, a)) ? "" : art}${k4Explain(p.sp)}</article>`;
 }
 function k4UnitRow(l, u, idx) {
   const p = k4Profile(l, u), b = p.b, sub = [k4SizeName(p.r), p.type].concat(k4Extras(p).filter(x => x !== p.r.size)).filter(Boolean).map(esc).join(" · ");
-  return `<details class="dz-addunit" data-k4unit="${idx}"${k4OpenUnits.has(u) ? " open" : ""}><summary class="prow">${k4Thumb(b)}<div class="nm"><b>${esc(b.name)}${b.warlord && k4General(l) === u ? " ★" : ""}</b><span class="sub">${sub}</span></div><span class="p">${p.pts}</span>${dupBtn("k4dup", idx, b.name, k4Dup(l, u).why)}<button class="ibtn danger" data-k4rm="${idx}" title="Remove" aria-label="Remove ${esc(b.name)}">✕</button></summary><div class="dz-addbody">${k4UnitHtml(l, u, idx)}</div></details>`;
+  return `<details class="dz-addunit" data-k4unit="${idx}"${k4OpenUnits.has(u) ? " open" : ""}><summary class="prow">${k4Thumb(b)}<div class="nm"><b>${esc(b.name)}${b.warlord && k4General(l) === u ? " ★" : ""}</b><span class="sub">${sub}</span></div><span class="p">${p.pts - k4FormPts(p)}</span>${dupBtn("k4dup", idx, b.name, k4Dup(l, u).why)}<button class="ibtn danger" data-k4rm="${idx}" title="Remove" aria-label="Remove ${esc(b.name)}">✕</button></summary><div class="dz-addbody">${k4UnitHtml(l, u, idx)}</div></details>`;
 }
 function k4AddUnitHtml(l, b) {
   return `<article class="dz-unit kh-unit">${k4Img(b)}<header><h4>${esc(b.name)}${b.lim ? ` [${b.lim}]` : ""}</h4><span class="dz-pts">${esc(b.type)}</span></header>
@@ -258,11 +279,12 @@ function k4ListPage(l) {
     const rows = l.units.map((u, i) => [u, i]).filter(([u]) => { const p = k4Profile(l, u); return p && p.cat === g; });
     return rows.length ? `<div class="grp dz-grp"><i class="sw" style="background:var(${v})"></i>${name}</div>${rows.map(([u, i]) => k4UnitRow(l, u, i)).join("")}` : "";
   }).join("");
+  const forms = k4FormList(l.faction).filter(f => k4FormIn(l, f)), fg = forms.length ? `<div class="grp dz-grp"><i class="sw" style="background:var(--fac)"></i>Formations</div>${forms.map(f => k4FormRow(l, f)).join("")}` : "";
   const empty = window.innerWidth <= 900 ? `No units yet.<br><br><button class="tbtn primary" data-k4goadd>Add units</button>` : "No units yet. Pick units from the Add Units list on the right.";
   return `<div class="panel"><div class="ph"><h2>Units</h2><span class="cpts">${pts} / ${lim} pts</span></div><div class="dz-body">
-    <p class="dz-note">${esc(k4Army(l.faction).name)} · ${l.units.length} units</p>
+    <p class="dz-note">${esc(k4Army(l.faction).name)} · ${k4UnitN(l)} units</p>
     ${st.iss.map(x => `<p class="dz-note dz-over">${esc(x)}.</p>`).join("")}
-    ${l.units.length ? groups + `<p class="hint dz-pickhint">Tap a unit to show or hide its picture, stats, size and options.</p>` : `<p class="dz-note">${empty}</p>`}
+    ${l.units.length ? groups + fg + `<p class="hint dz-pickhint">Tap a unit to show or hide its picture, stats, size and options.</p>` : `<p class="dz-note">${empty}</p>`}
     <div class="dz-actions"><button class="dz-btn danger" data-k4del="${esc(l.id)}">Delete army</button></div></div></div>`;
 }
 function k4AddHtml(l) {
@@ -271,14 +293,19 @@ function k4AddHtml(l) {
     const why = k4AddBlock(l, b.rows[0]);
     return `<details class="dz-addunit" data-k4base="${esc(b.id)}"${k4OpenAdd.has(b.id) ? " open" : ""}><summary class="prow${why ? " off" : ""}">${k4Thumb(b)}<div class="nm"><b>${esc(b.name)}${b.lim ? ` <small>[${k4LimOf(l, b)}]</small>` : ""}</b><span class="sub">${b.rows[0].s === "1" ? esc(b.type) : b.rows.map(k4SizeName).join(", ")}</span><span class="why">${esc(why)}</span></div><span class="p">${b.rows[0].pts}${b.rows.length > 1 ? "+" : ""}</span><button class="add" data-k4add="${esc(b.id)}|${b.rows[0].s}"${why ? ` disabled title="${esc(why)}"` : ` title="Add to army"`} aria-label="Add ${esc(b.name)}">+</button></summary><div class="dz-addbody">${k4OpenAdd.has(b.id) ? k4AddUnitHtml(l, b) : ""}</div></details>`;
   };
+  const forms = k4FormList(l.faction), fRow = f => {
+    const why = k4FormWhy(l, f), k = "form:" + f.id;
+    return `<details class="dz-addunit" data-k4base="${esc(k)}"${k4OpenAdd.has(k) ? " open" : ""}><summary class="prow${why ? " off" : ""}">${k4Thumb(f.c)}<div class="nm"><b>${esc(f.o.n)} <small>[U]</small></b><span class="sub">${esc([f.c.name].concat(f.us.map(b => b.name)).join(", "))}</span><span class="why">${esc(why)}</span></div><span class="p">${k4FormCost(l, f)}</span><button class="add" data-k4form="${esc(f.id)}"${why ? ` disabled title="${esc(why)}"` : ` title="Add to army"`} aria-label="Add ${esc(f.o.n)}">+</button></summary><div class="dz-addbody">${k4OpenAdd.has(k) ? k4FormHtml(l, f, true) : ""}</div></details>`;
+  };
   const main = b => b.rows.some(r => r.cat === "core") ? "core" : b.rows[0].cat;
-  return K4_CATS.map(([g, n, v]) => { const bs = cat.filter(b => main(b) === g); return bs.length ? `<div class="grp dz-grp"><i class="sw" style="background:var(${v})"></i>${n}</div>${bs.map(row).join("")}` : ""; }).join("")
+  return (forms.length ? `<div class="grp dz-grp"><i class="sw" style="background:var(--fac)"></i>Formations</div>${forms.map(fRow).join("")}` : "") + K4_CATS.map(([g, n, v]) => { const bs = cat.filter(b => main(b) === g); return bs.length ? `<div class="grp dz-grp"><i class="sw" style="background:var(${v})"></i>${n}</div>${bs.map(row).join("")}` : ""; }).join("")
     + `<p class="hint dz-pickhint">Tap a unit to see every size. + adds the smallest size. ★ marks your General. [R] is one per 1,000 points or part of it, [U] once per army, [0] only when a General allows it.</p>`;
 }
 function k4SummaryHtml(l) {
   const c = k4Counts(l), st = k4Status(l), m = k4Caps(l, c), g = k4General(l), gb = k4GenB(l);
-  const rows = [["Core", c.core, "2 or more"], ["Auxiliary", c.aux, `up to ${m.aux}`], ["Specialist", c.spec, `up to ${m.spec}`], ["Support", c.sup, `up to ${m.sup}`], ["Commanders", c.cmd, m.cmd > 1 ? `1 to ${m.cmd}` : "1"], ["of them Warlords", c.war, m.war ? `up to ${m.war}` : "none below 1,000 pts"]];
-  return `<p class="dz-note">${esc(k4Army(l.faction).name)} · ${k4Pts(l)} / ${k4LimitOf(l)} pts · ${l.units.length} units · Unit Strength ${c.us}</p>
+  const rows = [["Core", c.core, "2 or more"], ["Auxiliary", c.aux, `up to ${m.aux}`], ["Specialist", c.spec, `up to ${m.spec}`], ["Support", c.sup, `up to ${m.sup}`], ["Commanders", c.cmd, m.cmd > 1 ? `1 to ${m.cmd}` : "1"], ["of them Warlords", c.war, m.war ? `up to ${m.war}` : "none below 1,000 pts"]], fl = k4FormList(l.faction);
+  if (fl.length) rows.push(["Formations", c.form, `${fl.map(f => f.o.n).join(", ")}: once, counts as 1 Core`]);
+  return `<p class="dz-note">${esc(k4Army(l.faction).name)} · ${k4Pts(l)} / ${k4LimitOf(l)} pts · ${k4UnitN(l)} units · Unit Strength ${c.us}</p>
     ${st.iss.length ? st.iss.map(x => `<p class="dz-note dz-over">${esc(x)}.</p>`).join("") : `<p class="dz-note">${esc(st.txt)}.</p>`}
     <table class="dz-wp"><thead><tr><th>Army</th><th>In army</th><th>Allowed</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>
     ${g ? `<p class="dz-note" style="margin-top:10px"><b>General: ${esc(gb.name)}.</b> ${gb.gen ? esc(gb.gen.t) : ""}</p>` : ""}
@@ -334,8 +361,9 @@ function k4ShareText(l) {
     const p = k4Profile(l, u);
     if (!p || p.cat !== g) return;
     const ex = k4Extras(p);
-    lines.push(`- ${n}: ${p.b.name}${k4SizeName(p.r) ? ", " + k4SizeName(p.r) : ""} ${p.pts} pts${ex.length ? ` (${ex.join("; ")})` : ""}`);
+    lines.push(`- ${n}: ${p.b.name}${k4SizeName(p.r) ? ", " + k4SizeName(p.r) : ""} ${p.pts - k4FormPts(p)} pts${ex.length ? ` (${ex.join("; ")})` : ""}`);
   }));
+  k4FormList(l.faction).filter(f => k4FormIn(l, f)).forEach(f => lines.push(`- Formation: ${f.o.n} ${f.o.p} pts (${f.us.map(b => b.name).join("; ")})`));
   return lines.join("\n");
 }
 function k4HeaderExport() { const l = k4CurList(); if (l) dzExport(l); else toast("Open an army, then press Export"); }
@@ -347,10 +375,11 @@ function k4HeaderShare() {
 function k4PrintHtml(l) {
   const body = K4_CATS.map(([g, name]) => {
     const us = l.units.map(u => k4Profile(l, u)).filter(p => p && p.cat === g);
-    return us.length ? `<h2>${name}</h2>${us.map(p => `<div class="pu"><div class="t"><b>${esc(p.b.name)}</b><span>${esc([k4SizeName(p.r), p.type].filter(Boolean).join(" · "))}</span><em>${p.pts} pts</em></div><table><tr>${K4_STATS.map(s => `<th>${s[1]}</th>`).join("")}</tr><tr>${K4_STATS.map(([k]) => `<td>${esc(p.r[k])}</td>`).join("")}</tr></table>${p.sp.length ? `<div class="kw">${esc(p.sp.join(", "))}</div>` : ""}${p.tr.length ? `<div class="kw">Traits: ${esc(p.tr.join(", "))}</div>` : ""}${p.b.warlord && l.units[0] && k4GenB(l) === p.b && p.sp.includes("Command Specialist") ? `<div class="ex">General. ${p.b.gen ? esc(p.b.gen.t) : ""}</div>` : ""}${p.form.map(f => `<div class="ex">${esc(f.name)}${f.rows[0].s === "T" ? ", Troop" : ""}: ${K4_STATS.map(([k, n]) => `${n} ${esc(f.rows[0][k])}`).join(", ")}. ${esc(f.rules.join(", "))}</div>`).join("")}${k4Extras(p).length ? `<div class="ex">${esc(k4Extras(p).join("; "))}</div>` : ""}</div>`).join("")}` : "";
+    return us.length ? `<h2>${name}</h2>${us.map(p => `<div class="pu"><div class="t"><b>${esc(p.b.name)}</b><span>${esc([k4SizeName(p.r), p.type].filter(Boolean).join(" · "))}</span><em>${p.pts - k4FormPts(p)} pts</em></div><table><tr>${K4_STATS.map(s => `<th>${s[1]}</th>`).join("")}</tr><tr>${K4_STATS.map(([k]) => `<td>${esc(p.r[k])}</td>`).join("")}</tr></table>${p.sp.length ? `<div class="kw">${esc(p.sp.join(", "))}</div>` : ""}${p.tr.length ? `<div class="kw">Traits: ${esc(p.tr.join(", "))}</div>` : ""}${p.b.warlord && l.units[0] && k4GenB(l) === p.b && p.sp.includes("Command Specialist") ? `<div class="ex">General. ${p.b.gen ? esc(p.b.gen.t) : ""}</div>` : ""}${k4Extras(p).length ? `<div class="ex">${esc(k4Extras(p).join("; "))}</div>` : ""}</div>`).join("")}` : "";
   }).join("");
+  const fm = k4FormList(l.faction).filter(f => k4FormIn(l, f)).map(f => `<div class="pu"><div class="t"><b>${esc(f.o.n)}</b><span>Led by ${esc(f.c.name)} · counts as one Core choice</span><em>${f.o.p} pts</em></div>${f.o.note ? `<div class="ex">${esc(f.o.note)}</div>` : ""}</div>${f.us.map(b => `<div class="pu"><div class="t"><b>${esc(b.name)}</b><span>${esc([K4.sizes[b.rows[0].s], b.type].filter(Boolean).join(" · "))}</span></div><table><tr>${K4_STATS.map(s => `<th>${s[1]}</th>`).join("")}</tr><tr>${K4_STATS.map(([k]) => `<td>${esc(b.rows[0][k])}</td>`).join("")}</tr></table><div class="kw">${esc(b.rules.join(", "))}</div><div class="kw">Traits: ${esc(b.traits.join(", "))}</div></div>`).join("")}`).join("");
   const od = (K4.orders[l.faction] || []).map(o => `<div class="kw"><b>${esc(o.n)} ${o.tn}+</b> ${esc(k4OrdWho(o))} ${esc(o.t)}</div>`).join("");
-  return khPrintShell(l.name, `${k4Army(l.faction).name} · ${verName("k4")}`, `${k4Pts(l)} / ${k4LimitOf(l)} pts · ${l.units.length} units`, body + (od ? `<h2>Command Orders</h2>${od}` : ""), "Kings of War Army Builder");
+  return khPrintShell(l.name, `${k4Army(l.faction).name} · ${verName("k4")}`, `${k4Pts(l)} / ${k4LimitOf(l)} pts · ${k4UnitN(l)} units`, body + (fm ? `<h2>Formations</h2>${fm}` : "") + (od ? `<h2>Command Orders</h2>${od}` : ""), "Kings of War Army Builder");
 }
 function k4HeaderPrint() {
   const l = k4CurList();
@@ -380,6 +409,22 @@ function k4Click(e) {
     l.units.push({u: id, s, o: [], art: ""}); k4Touch(l); toast(`${b.name} added`);
     return;
   }
+  if ((x = hit("data-k4form"))) {
+    e.preventDefault();
+    const f = l && k4FormList(l.faction).find(q => q.id === x.dataset.k4form);
+    if (!f) return;
+    const why = k4FormWhy(l, f), h = k4FormHost(l, f);
+    if (why) { toast(why); return; }
+    if (h) h.o = (h.o || []).concat(f.i); else l.units.push({u: f.c.id, s: f.c.rows[0].s, o: [f.i], art: ""});
+    k4Touch(l); toast(h ? `${f.o.n} added to ${f.c.name}` : `${f.o.n} added with ${f.c.name}`);
+    return;
+  }
+  if ((x = hit("data-k4formrm"))) {
+    e.preventDefault();
+    const [i, o] = x.dataset.k4formrm.split(":").map(Number), u = l && l.units[i];
+    if (u) { u.o = (u.o || []).filter(y => y !== o); k4Touch(l); toast(`${k4Base(l.faction, u.u).opts[o].n} removed, ${k4Base(l.faction, u.u).name} stays`); }
+    return;
+  }
   if ((x = hit("data-k4dup"))) {
     e.preventDefault();
     const i = +x.dataset.k4dup, u = l && l.units[i];
@@ -389,7 +434,7 @@ function k4Click(e) {
     l.units.splice(i + 1, 0, d.c); k4Touch(l); dupOk(n, d.lost, dupNew(was, k4Issues(l)));
     return;
   }
-  if ((x = hit("data-k4rm"))) { e.preventDefault(); if (l) { l.units.splice(+x.dataset.k4rm, 1); k4Touch(l); } return; }
+  if ((x = hit("data-k4rm"))) { e.preventDefault(); if (l) { const u = l.units[+x.dataset.k4rm], p = u && k4Profile(l, u); l.units.splice(+x.dataset.k4rm, 1); k4Touch(l); if (p && p.form.length) toast(`${p.b.name} removed, and ${k4FormName(l.faction, p.form[0])} with them`); } return; }
   if (hit("data-k4goadd")) { tab = "add"; renderK4(); window.scrollTo(0, 0); return; }
   if ((x = hit("data-k4del"))) {
     if (!confirm("Delete this army?")) return;
@@ -436,6 +481,9 @@ document.querySelector("main").addEventListener("toggle", e => {
     if (!d.open) { k4OpenAdd.delete(d.dataset.k4base); return; }
     k4OpenAdd.add(d.dataset.k4base);
     const body = d.querySelector(".dz-addbody"), l = k4CurList();
-    if (!body.innerHTML && l) body.innerHTML = k4AddUnitHtml(l, k4Base(l.faction, d.dataset.k4base));
+    if (!body.innerHTML && l) { const k = d.dataset.k4base, f = k.startsWith("form:") && k4FormList(l.faction).find(q => q.id === k.slice(5)); body.innerHTML = f ? k4FormHtml(l, f, true) : k4AddUnitHtml(l, k4Base(l.faction, k)); }
+  } else if (d.matches("details[data-k4formrow]")) {
+    const l = k4CurList();
+    if (l) k4OpenForms[d.open ? "add" : "delete"](l.id + d.dataset.k4formrow);
   }
 }, true);

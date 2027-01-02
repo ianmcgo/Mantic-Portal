@@ -1830,3 +1830,15 @@ Ian, 1 Jan 2027: any unit in a list can be duplicated, in every builder. A new b
 - Always refused, with a reason: Champions units, Dungeon Saga Heroes and Bosses, All Out War Survivors, Star Saga mercenaries, and Vanguard named characters, Halo Legends, DreadBall MVPs and Captains. Dungeon Saga Minions have a + counter instead.
 - Epic Warpath already had ⧉. A unit loaded in a transport is its own unit, so it is not copied with the transport.
 - Saved lists keep their format, so Play reads copies like any other unit.
+
+## Kings of War 4th formations in force building (v1.232)
+
+Ian asked why formations were not an option. They were in since v1.223, but only as a tick box inside their Commander's options. Now:
+
+- Saved format unchanged: a formation is still an option with `form` on its Commander (`u.o`). `k4FormList(fid)` derives the list of formations `{id, c Commander, o option, i option index, us units}`.
+- Add Units starts with a Formations group. + adds the Commander and the formation together, or only the formation if the Commander is already in the army (`k4FormHost`, `k4FormCost`). `k4FormWhy` gives the reason when it is blocked (already taken, or points).
+- The army page, printout and share text show the formation as its own entry with its own points; the Commander's row shows points without it (`k4FormPts`). ✕ on the formation keeps the Commander, ✕ on the Commander removes both. The tick box in the Commander's options still works.
+- `k4UnitN` counts formation units, used on the army page, summary, printout and Play set-up.
+- Army check: one Core choice, [U]. The units use no slots. Source: each Companion page says "which counts as a single Core choice".
+- If a formation changes its Commander, put `"forms": {formation id: {fx, note}}` in the army's extra.json. `fx` applies to the Commander while the formation is taken, `note` is shown with the formation.
+- The Companion pages have no Formations section for Dwarfs and Elves.
