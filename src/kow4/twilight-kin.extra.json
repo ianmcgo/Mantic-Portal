@@ -1,0 +1,107 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 2 January 2027. The saved page did not show the army's Command Orders. Those here follow Mantic's FAQ v1.2 and list printouts of this army from autumn 2026, before the Arrogance book. Flesh Hooks may have another name now, perhaps Cruel Reach. Check them against your book.",
+ "missing": ["Cruel Reach", "Drenarchi Blades", "Harpoon Reel", "Redeploy", "Shadowstride", "Siphon Lifeforce", "Sowing Chaos", "Void Slip"],
+ "own": ["Maelstrom of Darkness"],
+ "rules": [["Arcane Scourge", "After it has rolled to hit with one of the named spells, it also rolls to damage for each hit, on top of what the spell does."], ["Crone Hag's Influence", "In the Ranged Phase up to four friendly Cronebound or Spellcaster units within 12\" may take 1 damage each. For each of them she rolls 1 more die for Enthral, Host Shadowbeast, Weakness, Wind Blast or Maelstrom of Darkness."], ["Crone Leech", "Before she rolls to hit with Lightning Bolt, she may put up to 4 damage on one friendly Cronebound or Voidtouched unit within 12\", but not on herself. Each of these damage gives the spell 2 more dice. The unit takes no Nerve test for it."], ["Method in Madness", "In the Movement Phase each unit of Voidheart's Company within 12\" of La'theal may take 1 damage, without a Nerve test, to have Rampage (+D3) until the end of the Turn."], ["Void Magic", "Avranthian may cast two spells in a Turn, if one of them is aimed at him or at a friendly Voidtouched unit."]],
+ "orders": {
+  "Tenacity!": {
+   "tn": "3+"
+  },
+  "Tactical Retreat!": {
+   "tn": "4+"
+  },
+  "Flesh Hooks": {
+   "tn": "5+",
+   "k": "hooks",
+   "who": ["Dark Kin"],
+   "t": "Until the start of this unit's next Turn, enemies Engaged with it cannot Withdraw!, and when they fight they lose D6 Attacks (a Hero loses D3), but always keep at least one."
+  },
+  "Fear the Darkness": {
+   "tn": "5+",
+   "k": "feardark",
+   "t": "The unit has Dread and Mindthirst until the start of its next Turn."
+  }
+ },
+ "forms": {
+  "voidhearts-company": {
+   "fx": {"add": ["Method in Madness"]},
+   "note": "While the company is in the army, La'theal has Method in Madness for its three units."
+  }
+ },
+ "units": {
+  "crone-hag": {
+   "stand": "Picture: the Summoner Crone on a Shadowmare, as Mantic has no model of the Crone Hag yet",
+   "gen": {"t": "Crone Hag's Influence: up to four friendly Cronebound or Spellcaster units within 12\" may take 1 damage each to give some of her spells 1 more die each. Regiments of Bound Reapers are Core.", "add": ["Crone Hag's Influence"], "cat": [{"u": "bound-reapers", "s": "R", "to": "core"}]}
+  },
+  "avranthian": {
+   "gen": {"t": "Gains Aura (Spellward - Voidtouched Trait only). May cast two spells per Turn if one is aimed at him or a friendly Voidtouched unit. Impaler Berserkers may become Impaler Bloodpriests for free, with the option on the unit.", "add": ["Aura (Spellward - Voidtouched Trait only)", "Void Magic"]}
+  },
+  "void-captain": {
+   "opts": {"0": {"n": "Void-Skiff", "t": "Void-Skiff: Hero/Cht, Sp 7, Sh 4+, Fly, Thunderous Charge (1) and Corsair Deck Harpoons (18\", Broadside, Piercing (1)), but no Individual", "fx": {"spd": 7, "sh": "4+", "type": "Hero/Cht", "ht": 4, "drop": ["Individual"], "add": ["Fly", "Thunderous Charge (1)", "Corsair Deck Harpoons: 18\", Broadside, Piercing (1)"]}}},
+   "gen": {"t": "Gains Battle Presence (Vicious (Combat)). Corsair Void-Skiffs are Core.", "add": ["Battle Presence (Vicious (Combat))"], "cat": [{"u": "corsair-void-skiffs", "to": "core"}]}
+  },
+  "impaler-soulbane": {
+   "opts": {"0": {"n": "Impaler Berserkers as Specialist", "t": "As the General: all Impaler Berserkers are Specialist instead of Support", "p": 0, "need": "impaler-soulbane", "cat": [{"u": "impaler-berserkers", "to": "spec"}], "fx": {}}},
+   "gen": {"t": "May make all Impaler Berserkers Specialist, with the option below."}
+  },
+  "impaler-soulbane-on-nightmare": {
+   "stand": "Picture: Mikayel, as Mantic has no model of another Soulbane on a Nightmare",
+   "gen": {"t": "Impalers are Core.", "cat": [{"u": "impalers", "to": "core"}]}
+  },
+  "mikayel-lord-of-nightmares": {
+   "note": "One Troop or Regiment of Impalers is Core.",
+   "cat": [{"u": "impalers", "to": "core", "n": 1}],
+   "gen": {"t": "Ignores Trait limits when giving the Command Orders Fear the Darkness and Shadowstride. One unit of Nightmare's Creepers may be taken [U].", "lim": {"nightmares-creepers": "U"}}
+  },
+  "summoner-crone": {
+   "opts": {"0": {"n": "Shadowmare", "t": "Shadowmare: Hero/Cav, Sp 9", "fx": {"spd": 9, "type": "Hero/Cav", "ht": 3}}}
+  },
+  "latheal-voidheart": {
+   "base": "50x50"
+  },
+  "navigator-on-void-skiff": {
+   "stand": "Picture: a Corsair Void-Skiff, as Mantic has no photo of a Navigator on one"
+  },
+  "voidtouched-weavers": {
+   "stand": "Picture: the Firefight paint of the same Voidtouched model"
+  },
+  "voidtouched-mutants": {
+   "stand": "Picture: the Firefight paint of the same Voidtouched model"
+  },
+  "nightmares-creepers": {
+   "stand": "Picture: a Voidtouched Mutant, as Mantic has no model of the Creepers"
+  },
+  "bound-butchers": {
+   "stand": "Picture: the Firefight paint of the same Butcher model"
+  },
+  "bound-reapers": {
+   "stand": "Picture: the Firefight paint of the same Reaper model"
+  },
+  "bound-ravagers": {
+   "stand": "Picture: the Firefight paint of the same Ravager model"
+  },
+  "bound-butcher-fleshripper": {
+   "stand": "Picture: the Firefight paint of the same Fleshripper model"
+  },
+  "corsair-void-skiffs": {
+   "opts": {"0": {"n": "Corsair Deck Harpoons", "t": "Corsair Deck Harpoons: 18\", Att 8, Sh 5+, Broadside, Piercing (1)", "fx": {"add": ["Corsair Deck Harpoons: 18\", Att: 8, Sh: 5+, Broadside, Piercing (1)"]}}}
+  },
+  "impaler-berserkers": {
+   "stand": "Picture: Mantic's render of an Impaler Voidblight, as there is no photo of the Berserkers yet",
+   "opts": {"0": {"n": "Impaler Bloodpriests", "t": "Impaler Bloodpriests (Avranthian as General): Me 4+, Crushing Strength (1) instead of (2), Hex (3) and Lightning Bolt (3)", "sz": ["T"], "fx": {"me": "4+", "drop": ["Crushing Strength (2)"], "add": ["Crushing Strength (1)", "Hex (3)", "Lightning Bolt (3)"]}}, "1": {"n": "Impaler Bloodpriests", "t": "Impaler Bloodpriests (Avranthian as General): Me 4+, Crushing Strength (1) instead of (2), Hex (3) and Lightning Bolt (6)", "p": 0, "need": "avranthian", "sz": ["R"], "fx": {"me": "4+", "drop": ["Crushing Strength (2)"], "add": ["Crushing Strength (1)", "Hex (3)", "Lightning Bolt (6)"]}}}
+  },
+  "skiff-reel": {
+   "stand": "Picture: a Corsair Void-Skiff, as Mantic has no photo of the Skiff Reel",
+   "base": "50x100"
+  },
+  "captain-grimdance": {
+   "type": "Mon/Cht"
+  },
+  "the-rejects": {
+   "type": "Heavy Infantry"
+  },
+  "the-void-sisters": {
+   "type": "Monstrous Infantry"
+  }
+ }
+}

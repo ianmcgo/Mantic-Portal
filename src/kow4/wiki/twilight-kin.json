@@ -1,0 +1,324 @@
+{
+ "faction": "twilight-kin",
+ "section": [
+  "The elves of the Twilight Kin turned their backs on the mercy and honour of old Elvenholme, and mean to rebuild its glory by any means. They call that day the Great Return, and the Dark Conclave plans for it. Long years in caves below the ground have left them pale, and those who bargained with the things of the Void have eyes that are hard to meet.\n\nOn the field the army has three faces. **Corsairs**, the Dark Kin, are its elf soldiers and raiders. The **Voidtouched** are people the Void has changed, from crazed Mutants to Impalers sealed in living armour. The **Cronebound** are nightstalkers that the Crones have tied to their will.\n\nThe General decides which face leads. A Void Captain takes Void-Skiffs as Core and makes the soldiers near them more vicious. A Crone Hag brings Regiments of Bound Reapers and lets her followers bleed to feed her spells. Avranthian turns Impaler Berserkers into Bloodpriests. Under Mikayel one unit of Nightmare's Creepers joins the host.",
+  [
+   "Mantic Games website, store page \"Twilight Kin Army\"",
+   "Mantic Games website, store page \"Twilight Kin Ambush Box\"",
+   "Mantic Games website, store page \"Twilight Kin Corsair Wranglers Regiment\"",
+   "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+  ]
+ ],
+ "units": {
+  "latheal-voidheart": "la-theal-voidheart",
+  "mikayel-lord-of-nightmares": "mikayel",
+  "bound-phantoms": "phantoms",
+  "bound-reapers": "reapers-and-souldrinkers",
+  "bound-soulflayers": "soulflayers",
+  "bound-butchers": "butchers-and-fleshrippers",
+  "bound-butcher-fleshripper": "butchers-and-fleshrippers",
+  "bound-ravagers": "ravagers",
+  "bound-mind-screech": "mind-screech",
+  "bound-terror": "terrors",
+  "bound-voidlurker": "fiends-and-void-lurkers",
+  "captain-grimdance": "la-theal-voidheart",
+  "the-rejects": "la-theal-voidheart",
+  "the-void-sisters": "la-theal-voidheart"
+ },
+ "add": {
+  "la-theal-voidheart": [
+   "In the 4th edition La'theal is a Commander who walks the field herself, and the nightmarish half of her shows: few things slow her down, and she is hard to hit. With **Crone Leech** she can draw power for her lightning from a Cronebound or Voidtouched unit nearby, which pays for it in damage.\n\nVoidheart's Company brings Captain Grimdance's skiff, the Rejects and the Void Sisters with her. All three are hard to shoot at, and her **Method in Madness** drives them to sudden fury.",
+   [
+    "Mantic Games website, \"Kings of War ARROGANCE: Preview of New Units and Formations\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ]
+  ],
+  "mikayel": [
+   "In the 4th edition Mikayel rides to war as a Warlord on a nightmare steed. A whole army draws courage from this duellist, and hardly anyone wants to stand near. One unit of Nightmare's Creepers may serve under Mikayel.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ]
+  ],
+  "phantoms": [
+   "Crones of the Twilight Kin bind Phantoms to their will. They fly with the kin's armies as Bound Phantoms.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ]
+  ],
+  "reapers-and-souldrinkers": [
+   "Reapers also fight for the Twilight Kin, bound by a Crone. The boxed set of the Corsair Wranglers holds the Reapers they have caught. Under a Crone Hag, Regiments of Bound Reapers are Core.",
+   [
+    "Mantic Games website, store page \"Twilight Kin Corsair Wranglers Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ]
+  ],
+  "soulflayers": [
+   "The Twilight Kin send Bound Soulflayers ahead of their lines. They fly, strike hard on the charge, and push enemies away with an icy Wind Blast.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ]
+  ],
+  "butchers-and-fleshrippers": [
+   "Bound Butchers and their Fleshripper are the muscle the Crones lend to the Twilight Kin. They hit back at once when someone attacks them.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ]
+  ],
+  "ravagers": [
+   "Ravagers bound by the Crones bring their Void Cannons to the Twilight Kin too.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ]
+  ],
+  "mind-screech": [
+   "A Bound Mind-screech floats with the Twilight Kin and throws lightning and stolen life about for its masters.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ]
+  ],
+  "terrors": [
+   "The Twilight Kin sometimes drag a Bound Terror onto the field. Its wounds close again as it fights.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ]
+  ],
+  "fiends-and-void-lurkers": [
+   "Even a Voidlurker can be bound. In an army of the Twilight Kin it is one of the Titans.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Avranthian",
+   "kind": "unit",
+   "units": [
+    "avranthian"
+   ],
+   "text": "Avranthian was one of the founders of the Twilight Kin's society after the elves were torn apart. Avranthian helped to open the secrets of the Void and to plan the road to the Great Return.\n\nIn the 4th edition Avranthian is a powerful wizard. As the General, Avranthian shields nearby Voidtouched units from enemy magic, can cast a second spell on them, and may raise Impaler Berserkers to Bloodpriests.",
+   "src": [
+    "Mantic Games website, store page \"Twilight Kin Command Pack\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ],
+   "aliases": [
+    "Arvanthian"
+   ]
+  },
+  {
+   "title": "Crones",
+   "kind": "unit",
+   "units": [
+    "crone-hag",
+    "summoner-crone"
+   ],
+   "text": "Crones are the witches of the Twilight Kin. They call creatures out of the Void and bind them, and any host is glad of their help. Mantic's designers said the Summoner Crone shows how much these elves will give up for power.\n\n### Summoner Crones\n\nA Summoner Crone goes to war on foot or on the back of a mare. Her curses wound as well as weaken.\n\n### Crone Hags\n\nCrone Hags are the eldest and worst. Life drains from those who stand close to one. Her bound creatures and lesser wizards give up their own blood so that her spells strike harder.",
+   "src": [
+    "Mantic Games website, store page \"Twilight Kin Heroes\"",
+    "Mantic Games website, \"Twilight Kin - April 2023 Update\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ],
+   "aliases": [
+    "Summoner Crone",
+    "Summoner Crones",
+    "Crone Hag",
+    "Crone Hags"
+   ]
+  },
+  {
+   "title": "Twilight Kin Corsairs",
+   "kind": "unit",
+   "units": [
+    "void-captain",
+    "navigator",
+    "corsair-voidwalkers",
+    "corsair-fleetwardens"
+   ],
+   "text": "Corsairs crew the Nightships of the Twilight Kin and fight their battles on land. Voidwalkers carry blades and hooks that trip the enemy. Fleetwardens keep a wall of long weapons that cavalry would rather avoid.\n\n### Void Captains and Navigators\n\nA Void Captain leads the Corsairs, at sea and ashore, and turns broken soldiers back into the fight. The Navigator finds the way through the Void. In the army a Navigator is a voice of command rather than a fighter, and some ride a Void-Skiff.",
+   "src": [
+    "Mantic Games website, store page \"Twilight Kin Heroes\"",
+    "Mantic Games website, store page \"Twilight Kin Corsair Wranglers Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ],
+   "aliases": [
+    "Void Captain",
+    "Void Captains",
+    "Navigator",
+    "Navigators",
+    "Corsair Voidwalkers",
+    "Voidwalkers",
+    "Corsair Fleetwardens",
+    "Fleetwardens"
+   ]
+  },
+  {
+   "title": "Corsair Wranglers",
+   "kind": "unit",
+   "units": [
+    "corsair-wranglers"
+   ],
+   "text": "Most sailors of a Nightship pray that the things outside never come near. Wranglers are the boldest of the crew and lure them closer on purpose. Their tools were made by the Wyrmbreakers to catch beasts under the earth, and they work just as well on horrors.\n\nThey bring their catch to war and let Tormentors off the leash when the enemy is near.",
+   "src": [
+    "Mantic Games website, store page \"Twilight Kin Corsair Wranglers Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ],
+   "aliases": [
+    "Wranglers",
+    "Corsair Voidwranglers",
+    "Voidwranglers"
+   ]
+  },
+  {
+   "title": "Void-Skiffs",
+   "kind": "unit",
+   "units": [
+    "navigator-on-void-skiff",
+    "corsair-void-skiffs",
+    "skiff-reel"
+   ],
+   "text": "A Void-Skiff rides the currents that flow between worlds. It floats over land as easily as over water, is a little bigger than a chariot, and needs one or two Corsairs to sail it. Its harpoon guns were made for the giants of the Void.\n\nRegiments of skiffs charge over hedges, walls and heads. A Skiff Reel mounts a much heavier harpoon and counts as a war engine.",
+   "src": [
+    "Mantic Games website, store page \"Twilight Kin Void Skiffs Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ],
+   "aliases": [
+    "Void-Skiff",
+    "Void Skiff",
+    "Void Skiffs",
+    "Skiff Reel",
+    "Corsair Void-Skiffs"
+   ]
+  },
+  {
+   "title": "Voidtouched",
+   "kind": "unit",
+   "units": [
+    "voidtouched-weavers",
+    "voidtouched-mutants",
+    "nightmares-creepers"
+   ],
+   "text": "The Voidtouched are mortals twisted by what leaks between the worlds. Not all of them were elves.\n\n### Mutants\n\nMutants are misshapen and mad. Their masters do not lead them so much as let them loose.\n\n### Weavers\n\nWeavers can still shape the power that changed them, and throw bolts of it over a short range.\n\n### Nightmare's Creepers\n\nThe Creepers follow Mikayel, Lord of Nightmares. They are hard to see and harder to slow down.",
+   "src": [
+    "Mantic Games website, store page \"Twilight Kin Voidtouched Mutants / Weavers Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ],
+   "aliases": [
+    "Voidtouched Mutants",
+    "Voidtouched Weavers",
+    "Nightmare's Creepers"
+   ]
+  },
+  {
+   "title": "Impalers and Soulbanes",
+   "kind": "unit",
+   "units": [
+    "impaler-soulbane",
+    "impaler-soulbane-on-nightmare",
+    "impalers",
+    "impaler-berserkers"
+   ],
+   "text": "Impalers are elves who were shut inside heavy armour lined with needles of obsidian. The needles fill the wearer with the Void, and something from there moves in. Those who live through it grow into one with the armour, stand far taller than other elves, and swing weapons that no normal elf could lift.\n\nImpalers hold a line behind great shields. **Berserkers** give up the shield for killing power, and **Bloodpriests** among them serve Avranthian. **Voidblights** are another kind new in the 4th edition.\n\n### Soulbanes\n\nSoulbanes chose the same change for themselves because they wanted its strength. What is left is a stable mutant that nobody would recognise as the elf it was. Some ride a nightmare.",
+   "src": [
+    "Mantic Games website, store page \"Twilight Kin Impalers Regiment\"",
+    "Mantic Games website, store page \"Twilight Kin Heroes\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ],
+   "aliases": [
+    "Impaler",
+    "Impalers",
+    "Impaler Soulbane",
+    "Soulbanes",
+    "Impaler Berserkers",
+    "Impaler Bloodpriests",
+    "Impaler Voidblights",
+    "Impaler Voidblight"
+   ]
+  },
+  {
+   "title": "Twilight Assassins",
+   "kind": "unit",
+   "units": [
+    "twilight-assassin"
+   ],
+   "text": "The Twilight Kin have always preferred a knife in the dark to an open battle. Their assassins creep forward before the fighting starts, cross any ground at a run, and go for the enemy's leaders. Thrown Void Stars deal with those who stay out of reach.",
+   "src": [
+    "Mantic Games website, store page \"Twilight Kin Command Pack\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ],
+   "aliases": [
+    "Twilight Assassin",
+    "Master Assassin"
+   ]
+  },
+  {
+   "title": "Xursia",
+   "kind": "unit",
+   "units": [
+    "xursia"
+   ],
+   "text": "Centuries after Avranthian, Xursia took up the cause of the Great Return with the same fire. Xursia became a skinstalker assassin, and is sent on missions so far away that no help could ever come.\n\nIn the 4th edition few heroes can stand against Xursia in a duel.",
+   "src": [
+    "Mantic Games website, store page \"Twilight Kin Command Pack\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ],
+   "aliases": []
+  },
+  {
+   "title": "Goredrake",
+   "kind": "unit",
+   "units": [
+    "goredrake"
+   ],
+   "text": "A Goredrake is a winged horror with two heads. Beastmasters break them or spellcasters summon them out of the Void, and one alone can wipe out a village.",
+   "src": [
+    "Mantic Games website, store page \"Twilight Kin Goredrake\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ],
+   "aliases": [
+    "Goredrakes"
+   ]
+  },
+  {
+   "title": "Void Shard",
+   "kind": "unit",
+   "units": [
+    "void-shard"
+   ],
+   "text": "The Twilight Kin speak of the Void Shards in whispers. They believe the shards are pieces of lost Ileureleith. Each is a mass of stone and crystal shaped like the twilight moon, the old emblem of the kin, and the Dark Conclave takes that as a sign.\n\nA zealous Shrinethrall attends each shard. Power streams through it, draws the life out of enemies nearby and gives it to the Twilight Kin.",
+   "src": [
+    "Mantic Games website, store page \"Twilight Kin Void Shard\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+   ],
+   "aliases": [
+    "Void Shards"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Twilight Kin)"
+ ],
+ "links": {
+  "Mantic Games website, store page \"Twilight Kin Command Pack\"": "https://www.manticgames.com/kings-of-war/twilight-kin/command-pack/",
+  "Mantic Games website, store page \"Twilight Kin Void Shard\"": "https://www.manticgames.com/kings-of-war/twilight-kin/void-shard/",
+  "Mantic Games website, store page \"Twilight Kin Battalion\"": "https://www.manticgames.com/kings-of-war/twilight-kin/batallion/",
+  "Mantic Games website, store page \"Twilight Kin Goredrake\"": "https://www.manticgames.com/kings-of-war/twilight-kin/goredrake/",
+  "Mantic Games website, store page \"Twilight Kin Heroes\"": "https://www.manticgames.com/kings-of-war/twilight-kin/heroes/",
+  "Mantic Games website, store page \"Twilight Kin Corsair Wranglers Regiment\"": "https://www.manticgames.com/kings-of-war/twilight-kin/voidwranglers/",
+  "Mantic Games website, store page \"Twilight Kin Army\"": "https://www.manticgames.com/kings-of-war/twilight-kin/army/",
+  "Mantic Games website, store page \"Twilight Kin Ambush Box\"": "https://www.manticgames.com/kings-of-war/twilight-kin/ambush-starter-set/",
+  "Mantic Games website, store page \"Twilight Kin Void Skiffs Regiment\"": "https://www.manticgames.com/kings-of-war/twilight-kin/void-skiffs/",
+  "Mantic Games website, store page \"Twilight Kin Impalers Regiment\"": "https://www.manticgames.com/kings-of-war/twilight-kin/impalers/",
+  "Mantic Games website, store page \"Twilight Kin Voidtouched Mutants / Weavers Regiment\"": "https://www.manticgames.com/kings-of-war/twilight-kin/voidtouched/",
+  "Mantic Games website, \"Twilight Kin - April 2023 Update\"": "https://www.manticgames.com/news/twilight-kin-update/",
+  "Mantic Games website, \"Kings of War ARROGANCE: Preview of New Units and Formations\"": "https://www.manticgames.com/news/kings-of-war-arrogance-preview-new-units-and-formations/"
+ },
+ "captions": {
+  "crone-hag": "A mounted Summoner Crone, standing in for the Crone Hag",
+  "impaler-soulbane-on-nightmare": "Mikayel, standing in for a Soulbane on Nightmare",
+  "navigator-on-void-skiff": "A Void-Skiff, standing in for a Navigator's skiff",
+  "skiff-reel": "A Void-Skiff, standing in for the Skiff Reel",
+  "nightmares-creepers": "A Voidtouched Mutant, standing in for the Creepers",
+  "impaler-berserkers": "An Impaler Voidblight, standing in for the Berserkers"
+ },
+ "credits": {}
+}

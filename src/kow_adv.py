@@ -68,6 +68,7 @@ SPELLS = [
     sp("Icy Breath", 12, "mm", "Frostbite.", d=1, fb=1),
     sp("Life Awakening", 18, "terrain", "Forces of Nature only. The target is a piece of Difficult Terrain, not a unit. If any hit is scored, each friendly unit in or touching it gets one Barkskin token. For each hit, each enemy unit in or touching it takes one Piercing (2) hit, even if Engaged. These hits are never against its front. Engaged units take no Nerve test for this damage at the end of the Ranged Phase."),
     sp("Lightning Bolt", 24, "mm", "Piercing (1).", d=1, pi=1),
+    sp("Maelstrom of Darkness", 18, "cc", "Twilight Kin only. Blast (D3), Piercing (1). Cast into a Combat it causes no Nerve test at the end of the Ranged Phase.", d=1, bl="D3", pi=1),
     sp("Martyr's Prayer", 12, "friend cc", "Each hit moves 1 damage from the target to the caster. The caster takes no Nerve test for it."),
     sp("Mind Fog", 36, "", "Shattering (D3). If any hit is scored, the target takes a Nerve test at the end of the Ranged Phase, damaged or not.", sh="D3"),
     sp("Scorched Earth", 18, "", "If any hit is scored, the target's charges in its next Turn are Hindered, and it cannot use Strider or Pathfinder in that Turn."),

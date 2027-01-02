@@ -2228,6 +2228,26 @@
    "images/vanguard/mercs-la-theal-bleakheart.webp",
    "La'theal Bleakheart, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-latheal-voidheart.webp",
+   "La'theal Voidheart",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-captain-grimdance.webp",
+   "Captain Grimdance",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-the-rejects.webp",
+   "The Rejects",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-the-void-sisters.webp",
+   "The Void Sisters",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "the-voidtalon": [
@@ -5271,6 +5291,11 @@
    "images/kow4/nightstalkers-reapers.webp",
    "Reapers",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-bound-reapers.webp",
+   "Bound Reapers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "butchers-and-fleshrippers": [
@@ -5298,6 +5323,16 @@
    "images/kow4/nightstalkers-butchers.webp",
    "Butchers",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-bound-butchers.webp",
+   "Bound Butchers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-bound-butcher-fleshripper.webp",
+   "Bound Butcher Fleshripper",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "battle-of-tarisios": [
@@ -5321,6 +5356,11 @@
   [
    "images/kow4/nightstalkers-phantoms.webp",
    "Phantoms",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-bound-phantoms.webp",
+   "Bound Phantoms",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
@@ -8030,12 +8070,22 @@
    "images/kow4/nightstalkers-ravagers.webp",
    "Ravagers",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-bound-ravagers.webp",
+   "Bound Ravagers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "soulflayers": [
   [
    "images/kow4/nightstalkers-soulflayers.webp",
    "Soulflayers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-bound-soulflayers.webp",
+   "Bound Soulflayers",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
@@ -8439,6 +8489,135 @@
   [
    "images/kow4/trident-realm-of-neritica-medusas-spear.webp",
    "Medusa's Spear",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "crones": [
+  [
+   "images/kow4/twilight-kin-crone-hag.webp",
+   "A mounted Summoner Crone, standing in for the Crone Hag",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-summoner-crone.webp",
+   "Summoner Crone",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "avranthian": [
+  [
+   "images/kow4/twilight-kin-avranthian.webp",
+   "Avranthian",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "twilight-kin-corsairs": [
+  [
+   "images/kow4/twilight-kin-void-captain.webp",
+   "Void Captain",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-navigator.webp",
+   "Navigator",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-corsair-voidwalkers.webp",
+   "Corsair Voidwalkers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-corsair-fleetwardens.webp",
+   "Corsair Fleetwardens",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "impalers-and-soulbanes": [
+  [
+   "images/kow4/twilight-kin-impaler-soulbane.webp",
+   "Impaler Soulbane",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-impaler-soulbane-on-nightmare.webp",
+   "Mikayel, standing in for a Soulbane on Nightmare",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-impalers.webp",
+   "Impalers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-impaler-berserkers.webp",
+   "An Impaler Voidblight, standing in for the Berserkers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "mikayel": [
+  [
+   "images/kow4/twilight-kin-mikayel-lord-of-nightmares.webp",
+   "Mikayel, Lord of Nightmares",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "void-skiffs": [
+  [
+   "images/kow4/twilight-kin-navigator-on-void-skiff.webp",
+   "A Void-Skiff, standing in for a Navigator's skiff",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "corsair-wranglers": [
+  [
+   "images/kow4/twilight-kin-corsair-wranglers.webp",
+   "Corsair Wranglers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "voidtouched": [
+  [
+   "images/kow4/twilight-kin-voidtouched-weavers.webp",
+   "Voidtouched Weavers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-nightmares-creepers.webp",
+   "A Voidtouched Mutant, standing in for the Creepers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/twilight-kin-voidtouched-mutants.webp",
+   "Voidtouched Mutants",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "twilight-assassins": [
+  [
+   "images/kow4/twilight-kin-twilight-assassin.webp",
+   "Twilight Assassin",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "xursia": [
+  [
+   "images/kow4/twilight-kin-xursia.webp",
+   "Xursia",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "goredrake": [
+  [
+   "images/kow4/twilight-kin-goredrake.webp",
+   "Goredrake",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "void-shard": [
+  [
+   "images/kow4/twilight-kin-void-shard.webp",
+   "Void Shard",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ]

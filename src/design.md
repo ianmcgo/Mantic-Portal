@@ -1238,6 +1238,15 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Stand-ins named under the picture: Esenyshra (Banshee art), Blood Worms (Scarecrows), Reaper Souldrinker (Vanguard model), the three Talon's Shroud units.
 - Checked: 207 simulated games (52 of them on the final merged build), every unit used, no overlaps, units off the table or dead links; builder, wiki and Play on desktop and phone sizes, no pictures in the printout.
 
+### Twilight Kin (v1.245)
+- Source: Ian's saved Companion page (.mht), empty list, so `orders` is []. Own rules in own words after Mantic's Arrogance preview (Crone Leech, Method in Madness), kowmasters.com printouts (events 493, 536: Flesh Hooks 5+) and the FAQ (Fear the Darkness).
+- No text found, in `missing`: Cruel Reach, Drenarchi Blades, Harpoon Reel, Redeploy, Shadowstride, Siphon Lifeforce, Sowing Chaos, Void Slip. The Void Beam's number of dice is given as "n", so `k4pArms` skips it and the Void Shard cannot fire.
+- Guesses: Unit Strength 1 for the Fleshripper (blank on the page; `rows()` in kow_parse.py fills it in); Arcane Scourge means hits also roll to damage (from the older Essence of the Bloodshrine); Avranthian's second spell must be another one; Flesh Hooks may now be Cruel Reach; Fear the Darkness has no Trait limit; Heights of the mounted heroes and the skiff.
+- Play: `S.leech` [[unit id, damage]] marks a spell variant that draws power, `u.xd` adds the dice while it is worked out. `k4pLeech` picks who pays: units that lose the least and stay below Devastated. One unit for Crone Leech, up to four for the Crone Hag (`K4P_HAG` lists her spells). Arcane Scourge is shared with the Trident Realm (`S.scg`); spells named in its brackets limit it. `u.twN` limits Avranthian's second spell to friends (`k4pVmOk`). States: hook, fear, mad. `k4pMad` uses Method in Madness by itself before shooting.
+- Bloodpriests are two options, one per size, that need Avranthian as the General.
+- Pictures: `cd src && python3 k4_img_twilight_kin.py <folder>`. Stand-ins are named under the picture (`cap`): Crone Hag, Soulbane on Nightmare, Navigator on Void-Skiff, Skiff Reel, Nightmare's Creepers, Impaler Berserkers. Soulflayers come from a 124 px Companion picture.
+- Checked: 240 simulated games, every unit used, no overlaps, units off the table or dead links; builder, wiki and Play on desktop and phone sizes; no pictures in the printout.
+
 ### Siege (Beta) and dice roller (v1.166)
 - src/kow_siege.py: the Siege (Beta) chapter from Mantic's Siege Rules (Beta) PDF, plus FORTS (name, Ht, De, Ne, note), which build.py also puts in K4.forts for the dice roller. src/kow_siege_img.py <pdf> takes the 4 paintings out of the PDF without the watermark.
 - The Beta contradicts itself on Siege Artillery (75 or 80 points) and gives no points for Wall Trap; the chapter says so. Siege units are not in the army builder.

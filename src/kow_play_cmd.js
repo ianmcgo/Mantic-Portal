@@ -119,6 +119,12 @@ const K4P_CMD = {
     return 2.4 * n.length + n.filter(f => f.sp > 4 && !k4pBusy(f)).length;
   }},
   overch: {ok: u => !u.ord, on: (u, n) => { k4pSetSt(u, "ovch", 1, 0); k4pLog(`${k4pNm(u)} takes ${k4pHurt(u, n)} damage (Overcharge!).`, u.side); }, ai: u => u.ord || u.dmg > k4pNeB(u) * 0.5 ? 0 : 2.2 * k4pFoes(u).filter(f => kpDist(u, f) <= 6).length - 2.2},
+  hooks: {on: u => k4pSetSt(u, "hook", 1, 1), ai: u => u.ord && k4pBusy(u) && u.ord !== "with" ? 2 + 6 * k4pPRout(u, k4pBack(u), "combat", k4pLinks(u).map(l => l.v)) : 0},
+  feardark: {ok: u => !k4pSt(u, "fear"), on: u => k4pSetSt(u, "fear", 1, 1), ai: u => {
+    if (!u.ord) return 0;
+    const F = k4pFoes(u), d = k4pHas(u, "Dread") ? 0 : F.filter(v => kpDist(u, v) <= 6).length, near = !k4pInspired(u) && F.some(v => kpDist(u, v) <= 12 && k4pAll(v).some(r => r.n === "Inspiring" || r.n === "Very Inspiring"));
+    return d * 2 + (near && (k4pBusy(u) || d) ? 3 : 0);
+  }},
   thorns: {on: u => k4pSetSt(u, "ent", 1, 1), ai: u => u.ord && k4pBusy(u) ? 9 * k4pPRout(u, k4pBack(u), "combat", k4pLinks(u).map(l => l.v)) : 0},
   nimble: {ok: u => !u.ord && !k4pBusy(u) && u.sp, on: (u, n) => k4pSetSt(u, "spr", n, 0), ai: u => K4P_CMD.sprint.ai(u) * 1.4},
   tribe: {ok: u => parseInt(u.me) && (!k4pBusy(u) || u.ord === "ch") && !k4pHas(u, "Vicious", "c"), on: u => k4pSetSt(u, "tribe", 1, 0), ai: u => u.ord === "ch" && k4pBusy(u) ? 7 + u.pts * 0.01 : 0},

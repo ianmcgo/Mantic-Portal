@@ -1,0 +1,515 @@
+{
+ "id": "twilight-kin",
+ "name": "Twilight Kin",
+ "units": [
+  {
+   "id": "crone-hag",
+   "name": "Crone Hag",
+   "type": "Hero/Inf",
+   "rules": [ "Arcane Scourge (Enthral, Weakness, Wind Blast)", "Individual", "Inspiring", "Ensnare", "Cloak of Death"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "3", "ne": "16+", "ht": 2, "pts": 165 }
+   ],
+   "warlord": 1,
+   "gent": "During the Ranged Phase, up to four different friendly Cronebound or Spellcaster units within 12\" of the Crone Hag may take one damage each. For each damage suffered this way, the Crone Hag gets that many extra dice when casting the Enthral, Host Shadowbeast, Weakness, Wind Blast, or Maelstrom of Darkness spells. Bound Reapers Regiments in this army are Core choices.",
+   "opts": [ { "t": "Enthral (4)", "n": "Enthral (4)", "p": 20, "g": "sp", "fx": { "add": [ "Enthral (4)" ] } }, { "t": "Weakness (2)", "n": "Weakness (2)", "p": 15, "g": "sp", "fx": { "add": [ "Weakness (2)" ] } }, { "t": "Wind Blast (4)", "n": "Wind Blast (4)", "p": 15, "g": "sp", "fx": { "add": [ "Wind Blast (4)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "avranthian",
+   "name": "Avranthian",
+   "type": "Hero/Inf",
+   "rules": [ "Elite (Spells)", "Individual", "Drain Life (8)", "Bane Chant (2)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "1", "ne": "15+", "ht": 2, "pts": 175 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Aura (Spellward - Voidtouched Trait only). Avranthian may cast two spells per Turn if one of those spells targets himself or a friendly unit with the Voidtouched Trait. Units of Impaler Berserkers can be upgraded to Impaler Bloodpriests, gaining Hex (3), Lightning Bolt (3) on Troops and (6) on Regiments, Me 4+ and Crushing Strength (1), for free.",
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "void-captain",
+   "name": "Void Captain",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Elite (Combat)", "Individual", "Inspiring", "Rallying (Dark Kin Trait only)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "17+", "ht": 2, "pts": 180 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Battle Presence (Vicious (Combat)). Units of Corsair Void-Skiffs in this army are Core choices.",
+   "opts": [ { "t": "May take a Void-Skiff changing to Hero/Cht, gaining Sp 7, Sh 4+, Fly, Thunderous Charge (1); Corsair Deck Harpoons: 18\", Broadside, Piercing (1); losing Individual", "n": "", "p": 30, "fx": { "spd": 7, "drop": [ "Individual" ], "add": [ "Fly", "Thunderous Charge (1)", "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "impaler-soulbane",
+   "name": "Impaler Soulbane",
+   "type": "Hero/Mon Inf",
+   "rules": [ "Crushing Strength (2)", "Elite (Combat)", "Fearless", "Inspiring", "Wild Charge (D3)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "9", "ne": "15+", "ht": 3, "pts": 160 }
+   ],
+   "warlord": 1,
+   "gent": "May choose to make all units of Impaler Berserkers in this army Specialist choices.",
+   "opts": []
+  },
+  {
+   "id": "impaler-soulbane-on-nightmare",
+   "name": "Impaler Soulbane on Nightmare",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (2)", "Dread", "Elite (Combat)", "Fearless", "Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "16+", "ht": 4, "pts": 195 }
+   ],
+   "warlord": 1,
+   "gent": "Units of Impalers in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "mikayel-lord-of-nightmares",
+   "name": "Mikayel, Lord of Nightmares",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (2)", "Dread", "Duellist (D3+2)", "Elite (Combat)", "Fearless", "Iron Resolve (1)", "Stealthy", "Very Inspiring"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "9", "ne": "17+", "ht": 4, "pts": 260 }
+   ],
+   "note": "One Troop or Regiment of Impalers in this army is a Core choice.",
+   "warlord": 1,
+   "gent": "Mikayel can ignore Trait restrictions when issuing the Fear the Darkness and Shadowstride Command Orders. The Nightmare's Creepers unit has a [U] restriction.",
+   "opts": []
+  },
+  {
+   "id": "navigator",
+   "name": "Navigator",
+   "type": "Hero/Inf",
+   "rules": [ "Command Affinity (Cruel Reach, Void Slip)", "Individual", "Very Inspiring"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "11+", "ht": 2, "pts": 90 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "summoner-crone",
+   "name": "Summoner Crone",
+   "type": "Hero/Inf",
+   "rules": [ "Arcane Scourge (Enthral, Hex, Weakness, Wind Blast)", "Individual", "Inspiring", "Yielding"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "13+", "ht": 2, "pts": 90 }
+   ],
+   "opts": [ { "t": "Mount on a Shadowmare, increasing Sp to 9 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }, { "t": "Bane Chant (3)", "n": "Bane Chant (3)", "p": 30, "g": "sp", "fx": { "add": [ "Bane Chant (3)" ] } }, { "t": "Enthral (5)", "n": "Enthral (5)", "p": 35, "g": "sp", "fx": { "add": [ "Enthral (5)" ] } }, { "t": "Hex (3)", "n": "Hex (3)", "p": 30, "g": "sp", "fx": { "add": [ "Hex (3)" ] } }, { "t": "Weakness (4)", "n": "Weakness (4)", "p": 35, "g": "sp", "fx": { "add": [ "Weakness (4)" ] } }, { "t": "Wind Blast (5)", "n": "Wind Blast (5)", "p": 35, "g": "sp", "fx": { "add": [ "Wind Blast (5)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "latheal-voidheart",
+   "name": "La'theal Voidheart",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Base (50mm)", "Inspiring", "Pathfinder", "Stealthy", "Strider", "Vicious", "Crone Leech", "Lightning Bolt (3)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "4", "ne": "15+", "ht": 3, "pts": 170 }
+   ],
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "navigator-on-void-skiff",
+   "name": "Navigator on Void-Skiff",
+   "type": "Hero/Cht",
+   "rules": [ "Command Affinity (Cruel Reach, Void Slip)", "Fly", "Thunderous Charge (2)", "Very Inspiring", "Corsair Deck Harpoons: 18\", Att: 4, Piercing (1), Broadside"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "5", "ne": "14+", "ht": 4, "pts": 135 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "corsair-voidwalkers",
+   "name": "Corsair Voidwalkers",
+   "type": "Infantry",
+   "rules": [ "Elite (Combat)", "Ensnare"
+   ],
+   "traits": [ "Dark Kin"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 95 }, { "s": "R", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 120 }, { "s": "H", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "24+", "ht": 2, "pts": 195 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "corsair-fleetwardens",
+   "name": "Corsair Fleetwardens",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Elite (Combat)", "Phalanx"
+   ],
+   "traits": [ "Dark Kin"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "12+", "ht": 2, "pts": 105 }, { "s": "R", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "15", "ne": "16+", "ht": 2, "pts": 135 }, { "s": "H", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "30", "ne": "24+", "ht": 2, "pts": 230 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "corsair-wranglers",
+   "name": "Corsair Wranglers",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (1)", "Stealthy", "Elite (Combat)", "Unleashed Tormentors: 9\", Frostbite, Piercing (1)"
+   ],
+   "traits": [ "Dark Kin", "Cronebound"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 7, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "7", "ne": "13+", "ht": 2, "pts": 115 }, { "s": "R", "cat": "core", "sp": 7, "me": "4+", "sh": "4+", "de": "4+", "us": 2, "att": "14", "ne": "16+", "ht": 2, "pts": 170 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "voidtouched-weavers",
+   "name": "Voidtouched Weavers",
+   "type": "Heavy Infantry",
+   "rules": [ "Elite (Ranged)", "Void Bolts: 18\", Piercing (1)"
+   ],
+   "traits": [ "Voidtouched"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "5+", "sh": "5+", "de": "4+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 120 }, { "s": "R", "cat": "core", "sp": 6, "me": "5+", "sh": "5+", "de": "4+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 150 }, { "s": "H", "cat": "core", "sp": 6, "me": "5+", "sh": "5+", "de": "4+", "us": 4, "att": "25", "ne": "24+", "ht": 2, "pts": 270 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "nightmares-creepers",
+   "name": "Nightmare's Creepers",
+   "type": "Heavy Infantry",
+   "rules": [ "Elite (Combat)", "Stealthy", "Strider"
+   ],
+   "traits": [ "Voidtouched"
+   ],
+   "lim": "0",
+   "rows": [ { "s": "H", "cat": "core", "sp": 7, "me": "5+", "sh": "-", "de": "4+", "us": 4, "att": "30", "ne": "23+", "ht": 2, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "bound-butchers",
+   "name": "Bound Butchers",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (2)", "Retaliate!", "Stealthy"
+   ],
+   "traits": [ "Cronebound"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "T", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "15+", "ht": 3, "pts": 135 }, { "s": "R", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "18+", "ht": 3, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "bound-reapers",
+   "name": "Bound Reapers",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Stealthy"
+   ],
+   "traits": [ "Cronebound"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "15", "ne": "12+", "ht": 2, "pts": 120 }, { "s": "R", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "16+", "ht": 2, "pts": 160 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "bound-phantoms",
+   "name": "Bound Phantoms",
+   "type": "Heavy Infantry",
+   "rules": [ "Fly", "Stealthy"
+   ],
+   "traits": [ "Cronebound"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 10, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "12+", "ht": 2, "pts": 115 }, { "s": "R", "cat": "spec", "sp": 10, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "15", "ne": "16+", "ht": 2, "pts": 150 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "voidtouched-mutants",
+   "name": "Voidtouched Mutants",
+   "type": "Heavy Infantry",
+   "rules": [ "Elite (Combat)", "Strider", "Thunderous Charge (2)"
+   ],
+   "traits": [ "Voidtouched"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 7, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "15", "ne": "13+", "ht": 2, "pts": 160 }, { "s": "R", "cat": "spec", "sp": 7, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "17+", "ht": 2, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "bound-ravagers",
+   "name": "Bound Ravagers",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Stealthy", "Void Cannons: 12\", Piercing (1)"
+   ],
+   "traits": [ "Cronebound"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "8", "ne": "15+", "ht": 3, "pts": 140 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "4+", "de": "4+", "us": 2, "att": "16", "ne": "18+", "ht": 3, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "impalers",
+   "name": "Impalers",
+   "type": "Monster",
+   "rules": [ "Big Shield (2)", "Crushing Strength (1)", "Elite (Combat)", "Fearless"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 130 }, { "s": "R", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "corsair-void-skiffs",
+   "name": "Corsair Void-Skiffs",
+   "type": "Chariot",
+   "rules": [ "Brutal (1)", "Elite (Combat)", "Fly", "Thunderous Charge (2)"
+   ],
+   "traits": [ "Dark Kin"
+   ],
+   "rows": [ { "s": "R", "cat": "spec", "sp": 7, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "16", "ne": "16+", "ht": 4, "pts": 155 }
+   ],
+   "opts": [ { "t": "Corsair Deck Harpoons: 18\", Sh: 5+, Att: 8, Broadside, Piercing (1)", "n": "", "p": 20, "fx": { "add": [ "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "impaler-berserkers",
+   "name": "Impaler Berserkers",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (2)", "Elite (Combat)", "Fearless"
+   ],
+   "traits": [ "Voidtouched"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "14+", "ht": 3, "pts": 140 }, { "s": "R", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "17+", "ht": 3, "pts": 215 }
+   ],
+   "opts": [ { "t": "Upgrade to Impaler Bloodpriests, gaining Hex (3), Lightning Bolt (3) on Troops and (6) on Regiments, Me 4+ and Crushing Strength (1), for free", "n": "", "p": 0, "need": "avranthian", "fx": { "drop": [ "Crushing Strength (2)" ], "add": [ "Crushing Strength (1)" ] } }
+   ]
+  },
+  {
+   "id": "bound-soulflayers",
+   "name": "Bound Soulflayers",
+   "type": "Large Cavalry",
+   "rules": [ "Crushing Strength (1)", "Fly", "Stealthy", "Thunderous Charge (1)", "Wind Blast (5)"
+   ],
+   "traits": [ "Cronebound"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "T", "cat": "sup", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "15+", "ht": 4, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "twilight-assassin",
+   "name": "Twilight Assassin",
+   "type": "Hero/Inf",
+   "rules": [ "Assassinate", "Crushing Strength (1)", "Duellist (2)", "Elite", "Individual", "Inspiring (Self)", "Leaper", "Nimble", "Scout", "Stealthy", "Drenarchi Blades", "Void Stars: 12\", Piercing (1)"
+   ],
+   "traits": [ "Dark Kin"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "4+", "de": "4+", "us": 1, "att": "4", "ne": "13+", "ht": 2, "pts": 140 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "xursia",
+   "name": "Xursia",
+   "type": "Hero/Inf",
+   "rules": [ "Assassinate", "Crushing Strength (1)", "Duellist (6)", "Elite (Combat)", "Individual", "Inspiring (Self)", "Nimble", "Leaper", "Redeploy (Self)", "Scout", "Stealthy", "Drenarchi Blades", "Sowing Chaos"
+   ],
+   "traits": [ "Dark Kin"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "3", "ne": "14+", "ht": 2, "pts": 175 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "bound-butcher-fleshripper",
+   "name": "Bound Butcher Fleshripper",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Retaliate!", "Stealthy"
+   ],
+   "traits": [ "Cronebound"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "6", "ne": "15+", "ht": 3, "pts": 150 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "bound-mind-screech",
+   "name": "Bound Mind-screech",
+   "type": "Monster",
+   "rules": [ "Fly", "Stealthy", "Drain Life (6)", "Lightning Bolt (6)", "Wind Blast (6)"
+   ],
+   "traits": [ "Cronebound"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "5", "ne": "15+", "ht": 5, "pts": 160 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "goredrake",
+   "name": "Goredrake",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (2)", "Fly", "Strider", "Vicious"
+   ],
+   "traits": [ "Voidtouched"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "8", "ne": "17+", "ht": 5, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "void-shard",
+   "name": "Void Shard",
+   "type": "Titan",
+   "rules": [ "Fearless", "Shambling", "Very Inspiring", "Siphon Lifeforce", "Void Beam: 24\", Att: n, Blast (D3+1), Piercing (2)"
+   ],
+   "traits": [ "Cronebound", "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "5+", "de": "5+", "us": 2, "att": "1", "ne": "17+", "ht": 5, "pts": 215 }
+   ],
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "bound-terror",
+   "name": "Bound Terror",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (1)", "Ensnare", "Fearless", "Rampage (8)", "Regeneration (4+)", "Stealthy", "Strider"
+   ],
+   "traits": [ "Cronebound"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "18+", "ht": 5, "pts": 225 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "bound-voidlurker",
+   "name": "Bound Voidlurker",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (2)", "Fly", "Regeneration (5+)", "Stealthy", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Cronebound"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 10, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "10", "ne": "19+", "ht": 5, "pts": 230 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "skiff-reel",
+   "name": "Skiff Reel",
+   "type": "War Engine",
+   "rules": [ "Base (50x100mm)", "Elite (Ranged)", "Fly", "Harpoon Reel", "Harpoon Reel: 18\", Broadside, Blast (D3), Piercing (2)"
+   ],
+   "traits": [ "Dark Kin"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "6+", "sh": "4+", "de": "4+", "us": 1, "att": "2", "ne": "13+", "ht": 2, "pts": 110 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [
+  {
+   "id": "voidhearts-company",
+   "name": "Voidheart's Company",
+   "p": 440,
+   "cat": "core",
+   "who": "latheal-voidheart",
+   "units": [ { "id": "captain-grimdance", "name": "Captain Grimdance", "type": "?", "rules": [ "Crushing Strength (1)", "Elite (Combat)", "Fly", "Height (4)", "Stealthy", "Thunderous Charge (1)" ], "traits": [ "Dark Kin", "Voidheart's Company" ], "rows": [ { "s": "1", "cat": "form", "sp": 7, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "7", "ne": "15+", "ht": 4, "pts": 130 } ], "opts": [], "form": "voidhearts-company" }, { "id": "the-rejects", "name": "The Rejects", "type": "?", "rules": [ "Elite (Combat)", "Thunderous Charge (2)", "Stealthy", "Strider" ], "traits": [ "Voidtouched", "Voidheart's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 7, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "15", "ne": "13+", "ht": 2, "pts": 170 } ], "opts": [], "form": "voidhearts-company" }, { "id": "the-void-sisters", "name": "The Void Sisters", "type": "?", "rules": [ "Big Shield (2)", "Crushing Strength (1)", "Elite (Combat)", "Fearless", "Stealthy" ], "traits": [ "Voidtouched", "Voidheart's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 140 } ], "opts": [], "form": "voidhearts-company" }
+   ]
+  }
+ ],
+ "lib": [
+  [
+   "Maelstrom of Darkness",
+   [ [ 4, 50 ]
+   ]
+  ],
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}

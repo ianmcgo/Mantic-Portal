@@ -112,6 +112,7 @@ function k4pLure(u, s, v) {
 }
 function k4pShotVal(u, s) {
   const v = k4pUnit(s.v), w = v.pts;
+  if (s.leech) return k4pShotVal(u, {...s, leech: null}) - s.leech.reduce((a, [id, k]) => { const q = k4pUnit(id); return a + k * q.pts / k4pNeB(q) * (k4pBusy(q) ? 0.9 : 0.45); }, 0);
   if (s.eat) { const t = [u].concat(k4pPals(u).filter(x => x !== v && kpDist(u, x) <= 6)).sort((a, b) => b.dmg - a.dmg)[0], tot = k4pNeB(v), e = s.e; return v.dmg + e * 1.5 > tot * 0.6 ? 0 : Math.min(e, t.dmg) * t.pts / k4pNeB(t) * 0.9 - e * w / tot * (k4pBusy(v) ? 1.3 : 0.7); }
   if (s.k === "cute") return k4pBusy(v) ? 0.87 * K4P_CMD.mawpups.ai(v) * 1.6 : 0;
   const tow = n => k4pTow(v, n) ? w * 0.12 : 0;
