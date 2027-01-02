@@ -1,7 +1,7 @@
 {
  "note": "Army list of the Arrogance book (December 2026). Demonic Whip, this army's own spell, is left out because no source so far says what it does.",
  "hide": ["Demonic Whip"],
- "missing": ["Arcane Scourge", "Enhance"],
+ "missing": ["Enhance"],
  "rules": [
   ["Bonded Soul", "After both armies are set up, Dravak may bond with one friendly Greater Obsidian Golem or Magmaz within 6\". In each Round, up to 3 damage that an opponent does to Dravak may be put on the bonded unit instead. While the bonded unit is within 12\" and not Engaged, Dravak may cast spells from it, using its line of sight and measuring from it."],
   ["Corrupting Influence", "Enemy units within 9\" of Dravak, or of the unit bonded to Dravak, have the range of their Inspiring and Very Inspiring reduced by 3\"."],

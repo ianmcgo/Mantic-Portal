@@ -1,0 +1,499 @@
+{
+ "id": "trident-realm-of-neritica",
+ "name": "Trident Realm of Neritica",
+ "units": [
+  {
+   "id": "naiad-centurion",
+   "name": "Naiad Centurion",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Ensnare", "Individual", "Inspiring", "Pathfinder", "Rallying (Oceanspawn Trait only)", "Regeneration (5+)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "15+", "ht": 2, "pts": 185 }
+   ],
+   "warlord": 1,
+   "gent": "This unit can ignore all Trait restrictions when issuing a Command Order. Regiments of Naiad Heartpiercers in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "eckter",
+   "name": "Eckter",
+   "type": "Hero/Inf",
+   "rules": [ "Arcane Scourge", "Crushing Strength (1)", "Elite", "Headstrong", "Individual", "Inspiring", "Phalanx", "Wind Blast (8)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "5", "ne": "15+", "ht": 2, "pts": 200 }
+   ],
+   "warlord": 1,
+   "gent": "Change the limit for Placoderm Razorsword Defenders from [0] to [U].",
+   "opts": []
+  },
+  {
+   "id": "depth-horror-eternal",
+   "name": "Depth Horror Eternal",
+   "type": "Hero/Mon Inf",
+   "rules": [ "Crushing Strength (2)", "Inspiring", "Rampage (3 - Combat)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "7", "ne": "16+", "ht": 3, "pts": 150 }
+   ],
+   "warlord": 1,
+   "gent": "This unit gains Aura (Wild Charge (2) - Oceanspawn Trait only)",
+   "opts": []
+  },
+  {
+   "id": "pond-warden",
+   "name": "Pond Warden",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (2)", "Duellist (2)", "Fly", "Inspiring", "Strider", "Thunderous Charge (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "16+", "ht": 4, "pts": 195 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Aura (Stealthy - Amphibian Trait only). Regiments of Riverguard Dambusters in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "naiad-wyrmrider-centurion",
+   "name": "Naiad Wyrmrider Centurion",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (1)", "Ensnare", "Inspiring", "Pathfinder", "Regeneration (5+)", "Strider", "Thunderous Charge (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "16+", "ht": 4, "pts": 220 }
+   ],
+   "warlord": 1,
+   "gent": "Regiments of Naiad Wyrmriders in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "trident-king",
+   "name": "Trident King",
+   "type": "Hero/Cht",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Ensnare", "Thunderous Charge (1)", "Very Inspiring", "Tidespray: 12\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "4+", "de": "5+", "us": 2, "att": "10", "ne": "17+", "ht": 4, "pts": 270 }
+   ],
+   "warlord": 1,
+   "gent": "This unit must add one of the following: Regal Depths: Gain Aura (Wild Charge (2) - Sea Monster Trait only). Croaking Court: Gain Rallying (Amphibian Trait only). Ocean's Bounty: Gain Lifeleech (+2 - Oceanspawn Trait only).",
+   "opts": [ { "t": "Regal Depths: Gain Aura (Wild Charge (2) - Sea Monster Trait only) [army General only]", "n": "", "p": 0, "fx": {} }, { "t": "Croaking Court: Gain Rallying (Amphibian Trait only) [army General only]", "n": "", "p": 0, "fx": {} }, { "t": "Ocean's Bounty: Gain Lifeleech (+2 - Oceanspawn Trait only) [army General only]", "n": "", "p": 0, "fx": {} }
+   ]
+  },
+  {
+   "id": "naiad-envoy",
+   "name": "Naiad Envoy",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Pathfinder", "Regeneration (5+)", "Very Inspiring", "Yielding"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "11+", "ht": 2, "pts": 85 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "thuul-aquamage",
+   "name": "Thuul Aquamage",
+   "type": "Hero/Inf",
+   "rules": [ "Ensnare", "Individual", "Inspiring", "Stealthy", "Yielding"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 105 }
+   ],
+   "opts": [ { "t": "Heal (3)", "n": "Heal (3)", "p": 15, "g": "sp", "fx": { "add": [ "Heal (3)" ] } }, { "t": "Lightning Bolt (3)", "n": "Lightning Bolt (3)", "p": 20, "g": "sp", "fx": { "add": [ "Lightning Bolt (3)" ] } }, { "t": "Surge (8)", "n": "Surge (8)", "p": 30, "g": "sp", "fx": { "add": [ "Surge (8)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "placoderm-tidewarden",
+   "name": "Placoderm Tidewarden",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Elite", "Headstrong", "Individual", "Inspiring"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "7", "ne": "14+", "ht": 2, "pts": 135 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "siren",
+   "name": "Siren",
+   "type": "Hero/Inf",
+   "rules": [ "Arcane Scourge", "Ensnare", "Individual", "Inspiring", "Stealthy", "Siren's Call", "Enthral (7)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "4+", "sh": "-", "de": "3+", "us": 1, "att": "1", "ne": "13+", "ht": 2, "pts": 160 }
+   ],
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "axel-tricklebrook",
+   "name": "Axel Tricklebrook",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Aura (Elite (Combat) - Sea Monster Trait only)", "Crushing Strength (1)", "Inspiring", "Pathfinder", "Regeneration (4+)", "Icy Waters: 18\", Frostbite, Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "5", "ne": "14+", "ht": 3, "pts": 175 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "riverguard-dambuster-sentinel",
+   "name": "Riverguard Dambuster Sentinel",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (2)", "Fly", "Inspiring", "Strider", "Thunderous Charge (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "14+", "ht": 4, "pts": 155 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "naiad-ensnarers",
+   "name": "Naiad Ensnarers",
+   "type": "Infantry",
+   "rules": [ "Ensnare", "Pathfinder", "Regeneration (5+)"
+   ],
+   "traits": [ "Oceanspawn"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "4+", "sh": "-", "de": "3+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 90 }, { "s": "R", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "3+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 115 }, { "s": "H", "cat": "core", "sp": 6, "me": "4+", "sh": "-", "de": "3+", "us": 4, "att": "25", "ne": "23+", "ht": 2, "pts": 190 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "riverguard",
+   "name": "Riverguard",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Feint", "Fly", "Leaper", "Pathfinder", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Amphibian"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 7, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "12+", "ht": 2, "pts": 125 }, { "s": "R", "cat": "core", "sp": 7, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "15", "ne": "16+", "ht": 2, "pts": 160 }
+   ],
+   "opts": [ { "t": "Exchange 2-handed weapons, losing Crushing Strength (1) and Thunderous Charge (1), for Javelins: 12\", Sh 4+, Piercing (1)", "n": "", "p": { "T": 25, "R": 30 }, "fx": { "drop": [ "Crushing", "Crushing Strength (1)", "Thunderous Charge (1)" ], "add": [ "Crushing Strength (1)", "Thunderous Charge (1)", "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "placoderm-defenders",
+   "name": "Placoderm Defenders",
+   "type": "Heavy Infantry",
+   "rules": [ "Headstrong", "Phalanx", "Retaliate!"
+   ],
+   "traits": [ "Oceanspawn"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "6+", "us": 1, "att": "12", "ne": "12+", "ht": 2, "pts": 120 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "6+", "us": 2, "att": "15", "ne": "16+", "ht": 2, "pts": 155 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "placoderm-razorswords",
+   "name": "Placoderm Razorswords",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (1)", "Elite (Combat)", "Headstrong"
+   ],
+   "traits": [ "Oceanspawn"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "12", "ne": "13+", "ht": 2, "pts": 130 }, { "s": "R", "cat": "core", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "15", "ne": "16+", "ht": 2, "pts": 160 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "tidal-swarm",
+   "name": "Tidal Swarm",
+   "type": "Large Infantry",
+   "rules": [ "Height (1)", "Scout"
+   ],
+   "traits": [ "Swarm"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "5+", "sh": "-", "de": "2+", "us": 1, "att": "12", "ne": "12+", "ht": 1, "pts": 60 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "depth-horrors",
+   "name": "Depth Horrors",
+   "type": "Monstrous Infantry",
+   "rules": [ "Crushing Strength (2)", "Rampage (3)"
+   ],
+   "traits": [ "Oceanspawn"
+   ],
+   "rows": [ { "s": "T", "cat": "core", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "9", "ne": "15+", "ht": 3, "pts": 125 }, { "s": "R", "cat": "core", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "18", "ne": "18+", "ht": 3, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "naiad-heartpiercers",
+   "name": "Naiad Heartpiercers",
+   "type": "Infantry",
+   "rules": [ "Regeneration (5+)", "Harpoon Gun: 18\", Piercing (1)"
+   ],
+   "traits": [ "Oceanspawn"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "5+", "sh": "5+", "de": "3+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 110 }, { "s": "R", "cat": "spec", "sp": 6, "me": "5+", "sh": "5+", "de": "3+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 140 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "thuul",
+   "name": "Thuul",
+   "type": "Infantry",
+   "rules": [ "Ensnare", "Stealthy", "Wild Charge (D3)"
+   ],
+   "traits": [ "Oceanspawn"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "3+", "us": 1, "att": "15", "ne": "12+", "ht": 2, "pts": 115 }, { "s": "R", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "3+", "us": 2, "att": "20", "ne": "16+", "ht": 2, "pts": 155 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "placoderm-razorsword-defenders",
+   "name": "Placoderm Razorsword Defenders",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (1)", "Elite (Combat)", "Headstrong", "Retaliate!"
+   ],
+   "traits": [ "Oceanspawn"
+   ],
+   "lim": "0",
+   "rows": [ { "s": "R", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "15", "ne": "16+", "ht": 2, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "water-elementals",
+   "name": "Water Elementals",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Regeneration (5+)", "Shambling", "Thunderous Charge (2)"
+   ],
+   "traits": [ "Sea Monster"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 3, "pts": 145 }, { "s": "R", "cat": "spec", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "gigas",
+   "name": "Gigas",
+   "type": "Monstrous Infantry",
+   "rules": [ "Big Shield (1)", "Crushing Strength (3)", "Height (2)", "Vicious (Combat)"
+   ],
+   "traits": [ "Oceanspawn"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "6", "ne": "14+", "ht": 2, "pts": 125 }, { "s": "R", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "17+", "ht": 2, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "naiad-wyrmriders",
+   "name": "Naiad Wyrmriders",
+   "type": "Large Cavalry",
+   "rules": [ "Pathfinder", "Regeneration (5+)", "Strider", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Oceanspawn"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "15+", "ht": 4, "pts": 150 }, { "s": "R", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "18+", "ht": 4, "pts": 220 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "riverguard-dambusters",
+   "name": "Riverguard Dambusters",
+   "type": "Large Cavalry",
+   "rules": [ "Crushing Strength (2)", "Fly", "Strider", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Amphibian"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 4, "pts": 150 }, { "s": "R", "cat": "spec", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 4, "pts": 225 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "treeleaper-dambusters",
+   "name": "Treeleaper Dambusters",
+   "type": "Large Cavalry",
+   "rules": [ "Fly", "Pathfinder", "Thunderous Charge (1)", "Deadly Spitters: 14\", Att: 6, Blast (D3), Piercing (2)"
+   ],
+   "traits": [ "Amphibian"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "T", "cat": "sup", "sp": 7, "me": "4+", "sh": "4+", "de": "4+", "us": 2, "att": "6", "ne": "14+", "ht": 4, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "riverguard-sentinel",
+   "name": "Riverguard Sentinel",
+   "type": "Hero/Inf",
+   "rules": [ "Assassinate", "Crushing Strength (1)", "Duellist (4)", "Fly", "Individual", "Inspiring (Self)", "Leaper", "Nimble", "Pathfinder", "Javelin: 12\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "4+", "de": "4+", "us": 1, "att": "4", "ne": "13+", "ht": 2, "pts": 145 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "riverguard-arbalest",
+   "name": "Riverguard Arbalest",
+   "type": "Monster",
+   "rules": [ "Fly", "Height (4)", "Amphibian Arbalest: 24\", Blast (D3), Piercing (2), Shattering (1)"
+   ],
+   "traits": [ "Amphibian"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "4+", "sh": "5+", "de": "4+", "us": 2, "att": "2", "ne": "13+", "ht": 4, "pts": 95 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "knucker",
+   "name": "Knucker",
+   "type": "Monster",
+   "rules": [ "Ensnare", "Nimble", "Pathfinder", "Stealthy", "Strider", "Thunderous Charge (3)"
+   ],
+   "traits": [ "Sea Monster"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 9, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "6", "ne": "15+", "ht": 5, "pts": 170 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "greater-water-elemental",
+   "name": "Greater Water Elemental",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Regeneration (5+)", "Shambling", "Strider", "Thunderous Charge (3)"
+   ],
+   "traits": [ "Sea Monster"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 225 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "coral-giant",
+   "name": "Coral Giant",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (3)", "Fearless", "Iron Resolve (3)", "Shambling", "Slayer (D6 - Combat)", "Strider"
+   ],
+   "traits": [ "Sea Monster"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "D6+8", "ne": "19+", "ht": 5, "pts": 195 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "kraken",
+   "name": "Kraken",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (1)", "Ensnare", "Fearless", "Rampage (8)", "Regeneration (4+)", "Strider"
+   ],
+   "traits": [ "Sea Monster"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "18+", "ht": 5, "pts": 225 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "leviathans-bane",
+   "name": "Leviathan's Bane",
+   "type": "War Engine",
+   "rules": [ "Harpoon", "Leviathan Bolts: 48\", Blast (D3+1), Piercing (3), Reload"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "5+", "de": "4+", "us": 1, "att": "2", "ne": "12+", "ht": 2, "pts": 90 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [
+  {
+   "id": "axels-company",
+   "name": "Axel's Company",
+   "p": 395,
+   "cat": "core",
+   "who": "axel-tricklebrook",
+   "units": [ { "id": "crokker-and-springer", "name": "Crokker and Springer", "type": "?", "rules": [ "Crushing Strength (1)", "Fly", "Height (4)", "Lifeleech (1)", "Strider", "Thunderous Charge (1)" ], "traits": [ "Amphibian", "Axel's Company" ], "rows": [ { "s": "1", "cat": "form", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "14+", "ht": 4, "pts": 140 } ], "opts": [], "form": "axels-company" }, { "id": "crokkers-guard", "name": "Crokker's Guard", "type": "?", "rules": [ "Crushing Strength (1)", "Fly", "Leaper", "Strider", "Thunderous Charge (1)" ], "traits": [ "Amphibian", "Axel's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 7, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "13+", "ht": 2, "pts": 135 } ], "opts": [], "form": "axels-company" }, { "id": "medusas-spear", "name": "Medusa's Spear", "type": "?", "rules": [ "Phalanx", "Ensnare", "Regeneration (5+)", "Pathfinder" ], "traits": [ "Oceanspawn", "Axel's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 6, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "13+", "ht": 2, "pts": 120 } ], "opts": [], "form": "axels-company" }
+   ]
+  }
+ ],
+ "lib": [
+  [
+   "Slime them!",
+   [ [ 4, 25 ]
+   ]
+  ],
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}

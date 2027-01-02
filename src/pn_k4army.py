@@ -87,7 +87,7 @@ def main():
             if not any(x in by[s]['src'] for x in w['stats']):
                 by[s]['src'] = by[s]['src'] + w['stats']
                 by[s]['k4src'] = by[s].get('k4src', []) + w['stats']
-            if u.get('img'):
+            if u.get('img') and u['id'] not in w.get('nopic', []):
                 im.setdefault(s, []).append([f'images/kow4/{u["img"]}.webp', w.get('captions', {}).get(u['id'], u['name']), PIC + (', ' + w['credits'][u['id']] if u['id'] in w.get('credits', {}) else '')])
         extra = set(w['units']) - {u['id'] for u in units}
         if extra:

@@ -1,0 +1,224 @@
+{
+ "faction": "trident-realm",
+ "section": [
+  "In the 4th edition the Trident Realm of Neritica is an army of three peoples of the water. The Oceanspawn are the naiads, placoderms, thuul, depth horrors and gigas. The Amphibian units are the riverguard and their dambusters. The Sea Monsters are krakens, knuckers, coral giants and the water itself. Most Generals favour one of the three, and the Trident King can lead any of them.\n\nThe army hides in cover, tangles its enemies in nets and heals its wounds with the tide. Its orders fit that way of war. Trawling hooks an enemy and drags it nearer. Aqua-venom lets weak blows hurt the thickest armour. Blood in the Water drives units against prey that is already bleeding. Sea monsters can harden their shells, and The Healing Tide washes wounds away.\n\nIts mages also know a spell of their own, Slime them!, which slows an enemy and keeps it on the ground.",
+  [
+   "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)",
+   "Honest 4s, Trident Realm of Neritica army review"
+  ]
+ ],
+ "units": {
+  "naiad-centurion": "naiad-centurions-and-envoys",
+  "naiad-wyrmrider-centurion": "naiad-centurions-and-envoys",
+  "naiad-envoy": "naiad-centurions-and-envoys",
+  "eckter": "eckter",
+  "depth-horror-eternal": "depth-horrors-and-eternals",
+  "depth-horrors": "depth-horrors-and-eternals",
+  "trident-king": "trident-king",
+  "thuul-aquamage": "thuul-mythicans",
+  "thuul": "thuul",
+  "placoderm-tidewarden": "placoderm-defenders",
+  "placoderm-defenders": "placoderm-defenders",
+  "placoderm-razorswords": "placoderm-defenders",
+  "placoderm-razorsword-defenders": "placoderm-defenders",
+  "siren": "the-siren",
+  "axel-tricklebrook": "axel-tricklebrook",
+  "riverguard-dambuster-sentinel": "riverguard-clutches",
+  "riverguard-sentinel": "riverguard-clutches",
+  "riverguard-dambusters": "riverguard-clutches",
+  "treeleaper-dambusters": "riverguard-clutches",
+  "riverguard-arbalest": "riverguard-clutches",
+  "riverguard": "riverguard",
+  "naiad-ensnarers": "naiad-ensnarers-and-heartpiercers",
+  "naiad-heartpiercers": "naiad-ensnarers-and-heartpiercers",
+  "naiad-wyrmriders": "naiad-wyrmriders",
+  "tidal-swarm": "tidal-swarms",
+  "water-elementals": "fire-air-and-water-elementals",
+  "greater-water-elemental": "fire-air-and-water-elementals",
+  "gigas": "gigas",
+  "knucker": "knuckers",
+  "coral-giant": "coral-giant",
+  "leviathans-bane": "leviathan-s-bane"
+ },
+ "add": {
+  "naiad-centurions-and-envoys": [
+   "A Centurion can lead a 4th edition army. On foot she may give any order to any kind of unit, and Heartpiercers become her main troops. On a sea wyrm she does the same for the Wyrmriders. The Envoy hardly fights, but inspires troops further away than most heroes do.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "naiad-ensnarers-and-heartpiercers": [
+   "Ensnarers are Core troops in the 4th edition, in blocks of up to forty. Their nets make them hard to hit from the front and their wounds close again. Heartpiercers shoot harpoon guns that pierce armour.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "naiad-wyrmriders": [
+   "In the 4th edition they are fast Large Cavalry who ride through water and woods without slowing down, and who heal between fights.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "riverguard": [
+   "The Riverguard are Core troops of the 4th edition army. They leap over whatever stands in their way, fight for a moment and slip away again. They carry two-handed weapons, or javelins to throw.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "riverguard-clutches": [
+   "The 4th edition has a dambuster for every task. The Dambusters charge with great strength. Treeleaper Dambusters spit at short range, and the spit gets through armour. The Arbalest is a heavy crossbow on the back of a toad. Sentinels are heroes. One on foot hunts enemy champions, one on a dambuster leaps at the head of the clutch.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "placoderm-defenders": [
+   "The 4th edition splits the placoderms by weapon. Defenders carry long spears and hit back at whoever attacks them. Razorswords have toothed blades and cut better than they block. Razorsword Defenders do both, but march only when Eckter is the General. A Tidewarden is a placoderm hero who cannot be shaken for long.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "eckter": [
+   "In the 4th edition Eckter can be the General. His armour is the thickest in the army, and the blast of his horn throws enemies back. Under his command the Placoderm Razorsword Defenders join the army.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "thuul-mythicans": [
+   "In the 4th edition their place in the army is taken by the Thuul Aquamage, who buys healing, lightning or the power to move the water elementals.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "thuul": [
+   "Thuul are quick infantry with many attacks in the 4th edition. Nobody can be sure how far they will rush in a charge.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "tidal-swarms": [
+   "The Tidal Swarm is the cheapest unit of the 4th edition army. It scouts ahead and is so low that the rest of the army can see and shoot over it.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "depth-horrors-and-eternals": [
+   "In the 4th edition Depth Horrors are Core troops that do great harm to infantry. A Depth Horror Eternal can lead the whole army, and the Oceanspawn near it charge further.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "knuckers": [
+   "The Knucker is the fastest unit of the 4th edition army. It turns easily, hides well and hits hardest when it charges.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "leviathan-s-bane": [
+   "In the 4th edition its harpoons stay on a line. When a bolt does harm, the crew may reel the target in.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "coral-giant": [
+   "In the 4th edition the Coral Giant is a Titan that feels no fear. Mages can push it along with the same magic that moves water elementals.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "trident-king": [
+   "The Trident King on his chariot is one of the strongest Generals of the 4th edition. He chooses the court that follows him. Regal Depths sends the sea monsters further in a charge. Croaking Court steadies the riverguard. Ocean's Bounty lets the Oceanspawn heal from the harm they do.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "the-siren": [
+   "In the 4th edition a Siren can sing twice in one Turn and draw two enemy units out of their line. The song itself does harm.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)",
+    "Honest 4s, Trident Realm of Neritica army review"
+   ]
+  ],
+  "axel-tricklebrook": [
+   "In the 4th edition Axel joins the Trident Realm army as a hero who shoots icy water that freezes its target. Sea monsters near him strike better. He can bring his own Company with him.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "gigas": [
+   "In the 4th edition their shells turn blows from the front, and they are so low that others can see over them.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ],
+  "fire-air-and-water-elementals": [
+   "The Trident Realm calls Water Elementals and the Greater Water Elemental too. In its 4th edition army they count as Sea Monsters and not as Elementals.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Kraken",
+   "kind": "unit",
+   "units": [
+    "kraken"
+   ],
+   "text": "The Kraken is the largest beast that the Trident Realm brings onto land, a mass of arms around a mouth full of teeth. In the 4th edition it is a Titan. It crushes whole ranks of infantry at once, its arms make it hard to strike from the front, and its wounds close almost as fast as they are made.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ],
+   "aliases": [
+    "Krakens"
+   ]
+  },
+  {
+   "title": "Pond Warden",
+   "kind": "unit",
+   "units": [
+    "pond-warden"
+   ],
+   "text": "A Pond Warden is a veteran of the riverguard who rides a dambuster and carries a spiked flail. One can be the General of a 4th edition army and is at its best in a duel with enemy heroes. Dambusters then become the main troops of the army, and the riverguard near their Warden are harder to shoot.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ],
+   "aliases": [
+    "Pond Wardens",
+    "Pondwarden"
+   ]
+  },
+  {
+   "title": "Axel's Company",
+   "kind": "group",
+   "units": [
+    "crokker-and-springer",
+    "crokkers-guard",
+    "medusas-spear"
+   ],
+   "text": "The Company that fights around the Champion Axel Tricklebrook. In the 4th edition it is a formation of three units that only he can bring, and they stand firmer near him.\n\nCrokker rides the dambuster Springer, and the two draw strength from the harm they do. Crokker's Guard are riverguard who leap in beside them. Medusa's Spear are naiads with nets and long spears who hold the line.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+   ],
+   "aliases": [
+    "Crokker and Springer",
+    "Crokker's Guard",
+    "Medusa's Spear"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)"
+ ],
+ "links": {
+  "Mantic Companion, Kings of War 4th edition list builder (Trident Realm of Neritica)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/",
+  "Honest 4s, Trident Realm of Neritica army review": "https://honest4s.com/army-reviews/trident-realms-review"
+ },
+ "captions": {
+  "placoderm-tidewarden": "An unpainted Placoderm, standing in for the Placoderm Tidewarden"
+ },
+ "credits": {},
+ "nopic": [
+  "water-elementals",
+  "greater-water-elemental"
+ ]
+}

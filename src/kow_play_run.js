@@ -201,9 +201,11 @@ function k4pFire(u, S) {
   P4.fx = {id: u.id, x: u.x, y: u.y, to: [v.x, v.y], sh: 1};
   k4pShotHurt(v, d, S);
   if (d && S.fb) k4pFrost(v);
-  k4pLog(`${nm} shoots ${k4pNm(v)} (${q.n}, ${S.d.toFixed(1)}"${S.cov ? ", cover" : ""}): ${k4pPl(n, "dice")} on ${S.need}+, ${k4pPl(h.hits, "hit")}, ${d} damage.`, u.side);
+  const say = () => k4pLog(`${nm} shoots ${k4pNm(v)} (${q.n}, ${S.d.toFixed(1)}"${S.cov ? ", cover" : ""}): ${k4pPl(n, "dice")} on ${S.need}+, ${k4pPl(h.hits, "hit")}, ${d} damage.`, u.side);
+  say();
+  if (S.pull && d && v.sp && !k4pBusy(v)) { const r = k4pSlide(v, k4pPushDir(u, v, 1), d); k4pLog(`Harpoon: ${k4pNm(v)} is pulled ${r.m.toFixed(1)}".`, u.side); }
 }
-const k4pFrost = v => { if (v.sp > 4) { k4pSetSt(v, "frz", 1, 1); k4pLog(`${k4pNm(v)} is Frozen: −1 Speed.`, v.side); } };
+const k4pFrost = v => { if (v.sp > 4 && !k4pSt(v, "slim")) { k4pSetSt(v, "frz", 1, 1); k4pLog(`${k4pNm(v)} is Frozen: −1 Speed.`, v.side); } };
 function k4pHs(u) {
   const roll = () => { const x = kpRoll(6); k4pQ(`${k4pNm(u)}, Headstrong: 4+`, [pcDie("d6", x, k4pCol(u), x > 3)], null, [u.id]); return x; };
   let r = roll();
@@ -237,16 +239,21 @@ function k4pCast(u, S) {
     if (D.n === "Drain Life" && d) { const w = [u].concat(k4pPals(u).filter(x => kpDist(u, x) <= 6)).sort((a, b) => b.dmg - a.dmg)[0], k = k4pHeal(w, d); if (k) L(`${k4pNm(w)} regains ${k} damage.`); }
     if (D.n === "Wither and Perish" && h.raw) k4pSetSt(v, "weak", 1, 1);
   } else {
-    L(`${head}.`);
+    const sd = S.scg && n ? k4pHurt(v, k4pRollDmg(nm, S, n, k4pCol(u), pr)) : 0, near = D.n === "Enthral" && u.R.includes("Siren's Call") && !u.sirD && !u.sir ? k4pFoes(u).filter(w => w !== v && kpDist(v, w) <= 6).map(w => w.id) : null;
+    L(`${head}${S.scg ? `, ${sd} damage (Arcane Scourge)` : ""}.`);
+    if (sd) k4pShotHurt(v, sd, S);
+    if (near) u.sir = near;
+    else if (u.sir) { u.sir = null; u.sirD = true; }
     if (n) ({
       "Bane Chant": () => { k4pSetSt(v, "bane", 1, 0); if (u.R.includes("Refined Magic") && v.tr.includes("Elemental")) k4pSetSt(v, "ref", 1, 0); }, "Barkskin": () => k4pSetSt(v, "bark", k4pSt(v, "bark") + n, 1), "Bastion": () => k4pSetSt(v, "bast", 1, 1),
       "Celestial Restoration": () => k4pHeal(v, n), "Heal": () => k4pHeal(v, n), "Martyr's Prayer": () => { u.dmg += k4pHeal(v, n); },
       "Hex": () => k4pSetSt(v, "hex", 1, 1), "Host Shadowbeast": () => k4pSetSt(v, "host", Math.max(n, k4pSt(v, "host")), 1), "Mind Fog": () => k4pShotHurt(v, 0, S, 1),
-      "Scorched Earth": () => k4pSetSt(v, "scor", 1, 1), "Veil of Shadows": () => { k4pSetSt(u, "veil", 1, 1); P4.g.aura = true; }, "Weakness": () => k4pSetSt(v, "weak", 1, 1),
+      "Scorched Earth": () => k4pSetSt(v, "scor", 1, 1), "Veil of Shadows": () => { k4pSetSt(u, "veil", 1, 1); P4.g.aura = true; }, "Weakness": () => k4pSetSt(v, "weak", 1, 1), "Slime them!": () => { if (v.st) delete v.st.frz; k4pSetSt(v, "slim", k4pSt(v, "slim") + n, 1); L(`${k4pNm(v)} is slimed: −${k4pSt(v, "slim")} Speed and no Fly.`); },
       "Wind Blast": () => { const r = k4pSlide(v, k4pPushDir(u, v, 0), n); L(`${k4pNm(v)} is pushed ${r.m.toFixed(1)}".`); }, "Enthral": () => { const r = k4pSlide(v, k4pPushDir(u, v, 1), n); L(`${k4pNm(v)} is pulled ${r.m.toFixed(1)}".`); },
       "Surge": () => { const r = k4pSlide(v, apFwd(v.a), n); if (u.R.includes("Quake") && v.tr.includes("Elemental")) k4pSetSt(v, "quak", 1, 0); L(`${k4pNm(v)} surges ${r.m.toFixed(1)}".`); if (r.hit && k4pRunInto(v, r) && self && v.R.includes("Primal Scream")) { k4pSetSt(v, "scream", 1, 0); L(`Primal Scream: ${k4pNm(v)} has 3 more Attacks in this Combat Phase.`); } }
     })[D.n]();
   }
+  if (u.sir) { if (k4pSpells(u).length) { L(`Siren's Call: ${k4pNm(u)} may cast Enthral on a second target.`); return; } u.sir = null; u.sirD = true; }
   if (u.R.includes("Amulet of the Fireheart") && !u.used.amu && u.mag.length > 1) { u.used.amu = 1; u.amu = D.n; L(`The Amulet of the Fireheart lets ${k4pNm(u)} cast a second, different spell.`); }
   else if (u.two && !u.amu && u.mag.length > 1) { u.amu = D.n; u.twL = !!u.mag[S.q].lib; L(`${k4pNm(u)} is the General and may cast a second, different spell.`); }
   else u.shot = true;
@@ -268,7 +275,7 @@ function k4pTurn(s) {
   k4pLog(`Round ${g.turn}, ${k4pHer(s)} Turn.`, s);
   g.units.forEach(u => {
     if (u.side !== s || !kpIn(u)) return;
-    Object.assign(u, {ord: null, shot: false, ch: false, hin: false, noCh: false, fought: false, amu: null, twL: false, cmdN: 0, guns: u.guns.filter(q => !q.tmp), feint: false, from: null, wavS: !!u.wav, ret: k4pHas(u, "Retaliate!") && k4pLinks(u).length > 1});
+    Object.assign(u, {ord: null, shot: false, ch: false, hin: false, noCh: false, fought: false, amu: null, twL: false, cmdN: 0, guns: u.guns.filter(q => !q.tmp), mag: u.mag.filter(q => !q.tmp), sir: null, sirD: false, feint: false, from: null, wavS: !!u.wav, ret: k4pHas(u, "Retaliate!") && k4pLinks(u).length > 1});
     if (u.dmg && u.R.includes("Darklord's Onyx Ring") && !u.used.onyx) { u.used.onyx = 1; const D = Array.from({length: u.dmg}, () => kpRoll(6)), n = D.filter(v => v > 3).length; k4pQ(`${k4pNm(u)}, Darklord's Onyx Ring: 4+`, D.map(v => pcDie("d6", v, k4pCol(u), v > 3)), null, [u.id]); u.dmg -= n; k4pLog(`The Onyx Ring heals ${n} damage on ${k4pNm(u)}.`, s); }
     if (u.wav && (k4pHas(u, "Headstrong") || (u.will && u.will === g.tc - 2))) k4pHs(u);
   });

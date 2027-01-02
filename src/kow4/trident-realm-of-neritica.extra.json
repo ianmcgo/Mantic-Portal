@@ -1,0 +1,210 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 2 January 2027. The saved page did not show the Command Orders or the texts of the army's own special rules. They come from tournament lists printed from the Companion in 2026 and from fan reviews, before the Arrogance book, in our own words. Arcane Scourge, a part of Siren's Call and Ocean's Bounty are guesses, so check them against your book.",
+ "missing": [],
+ "own": [
+  "Slime them!"
+ ],
+ "forms": {
+  "axels-company": {
+   "fx": {
+    "add": [
+     "Rallying (Axel's Company Trait only)"
+    ]
+   },
+   "note": "While the Company is in the army, Axel gives its units within 6\" Rallying."
+  }
+ },
+ "rules": [
+  [
+   "Arcane Scourge",
+   "A guess, as no source gives the text: when it casts a spell that does no damage on an enemy, each hit also rolls for damage against the target's Defence. A number in brackets is taken as Piercing. Player reviews only mention damaging castings of Wind Blast and Weakness."
+  ],
+  [
+   "Free Command",
+   "Our name for the General's bonus of the Naiad Centurion: it may give any Command Order of the army to any unit, whatever its Traits."
+  ],
+  [
+   "Harpoon",
+   "When its Leviathan Bolts cause damage, it may pull the target towards itself, as the Enthral spell does, 1\" for each damage caused."
+  ],
+  [
+   "Siren's Call",
+   "It may cast Enthral twice each Turn, on two different targets within 6\" of each other. Its Enthral also does damage, see Arcane Scourge. We measure the 6\" before the first target is pulled, which is a guess."
+  ]
+ ],
+ "orders": {
+  "Tenacity!": {
+   "tn": "3+"
+  },
+  "Tactical Retreat!": {
+   "tn": "4+"
+  },
+  "Trawling": {
+   "tn": "5+",
+   "k": "trawl",
+   "t": "The unit has the Enthral (5) spell this Turn. It casts it instead of shooting."
+  },
+  "Hardened Shell": {
+   "tn": "4+",
+   "k": "shell",
+   "who": [
+    "Sea Monster"
+   ],
+   "t": "The unit gets one Barkskin token for each die that succeeds. Tokens left at the start of its next Turn are removed."
+  },
+  "Aqua-venom": {
+   "tn": "5+",
+   "k": "venom",
+   "who": [
+    "Oceanspawn",
+    "Amphibian"
+   ],
+   "t": "This Turn the unit damages on 4+ in Combat and with its ranged attacks, whatever the target's Defence and any modifiers."
+  },
+  "Blood in the Water": {
+   "tn": "5+",
+   "k": "blood",
+   "t": "In Combat this Turn the unit has Vicious (Combat) against enemies that already have damage."
+  },
+  "The Healing Tide": {
+   "tn": "4+",
+   "k": "tide",
+   "t": "Remove 1 damage from the unit for each die that succeeds. One later printed list says 5+ instead of 4+."
+  }
+ },
+ "units": {
+  "naiad-centurion": {
+   "gen": {
+    "t": "May ignore all Trait restrictions when it gives a Command Order. Naiad Heartpiercers Regiments are Core.",
+    "add": [
+     "Free Command"
+    ],
+    "cat": [
+     {
+      "u": "naiad-heartpiercers",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "eckter": {
+   "gen": {
+    "t": "Placoderm Razorsword Defenders are [U] instead of [0].",
+    "lim": {
+     "placoderm-razorsword-defenders": "U"
+    }
+   }
+  },
+  "depth-horror-eternal": {
+   "gen": {
+    "t": "Aura (Wild Charge (2) - Oceanspawn Trait only).",
+    "add": [
+     "Aura (Wild Charge (2) - Oceanspawn Trait only)"
+    ]
+   }
+  },
+  "pond-warden": {
+   "gen": {
+    "t": "Aura (Stealthy - Amphibian Trait only). Riverguard Dambusters Regiments are Core.",
+    "add": [
+     "Aura (Stealthy - Amphibian Trait only)"
+    ],
+    "cat": [
+     {
+      "u": "riverguard-dambusters",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "naiad-wyrmrider-centurion": {
+   "gen": {
+    "t": "Naiad Wyrmriders Regiments are Core.",
+    "cat": [
+     {
+      "u": "naiad-wyrmriders",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "trident-king": {
+   "gen": {
+    "t": "Must take Regal Depths, Croaking Court or Ocean's Bounty.",
+    "pick": "court"
+   },
+   "note": "Ocean's Bounty is printed as a rule of the King himself, Lifeleech (+2 - Oceanspawn Trait only). We take it as an Aura for friendly Oceanspawn units, which is a guess.",
+   "opts": {
+    "0": {
+     "n": "Regal Depths",
+     "t": "Regal Depths: Aura (Wild Charge (2) - Sea Monster Trait only). General only.",
+     "need": "trident-king",
+     "ex": "court",
+     "fx": {
+      "add": [
+       "Aura (Wild Charge (2) - Sea Monster Trait only)"
+      ]
+     }
+    },
+    "1": {
+     "n": "Croaking Court",
+     "t": "Croaking Court: Rallying (Amphibian Trait only). General only.",
+     "need": "trident-king",
+     "ex": "court",
+     "fx": {
+      "add": [
+       "Rallying (Amphibian Trait only)"
+      ]
+     }
+    },
+    "2": {
+     "n": "Ocean's Bounty",
+     "t": "Ocean's Bounty: Lifeleech (+2 - Oceanspawn Trait only), taken as an Aura. General only.",
+     "need": "trident-king",
+     "ex": "court",
+     "fx": {
+      "add": [
+       "Aura (Lifeleech (+2) - Oceanspawn Trait only)"
+      ]
+     }
+    }
+   }
+  },
+  "placoderm-tidewarden": {
+   "stand": "Picture: an unpainted Placoderm sculpt, as Mantic has no photo of a Tidewarden"
+  },
+  "placoderm-razorsword-defenders": {
+   "stand": "Picture: a Placoderm Razorsword, the same kit"
+  },
+  "riverguard": {
+   "opts": {
+    "0": {
+     "n": "Javelins",
+     "t": "Javelins: 12\", Sh 4+, Piercing (1), instead of Crushing Strength (1) and Thunderous Charge (1)",
+     "fx": {
+      "sh": "4+",
+      "drop": [
+       "Crushing Strength (1)",
+       "Thunderous Charge (1)"
+      ],
+      "add": [
+       "Javelins: 12\", Sh: 4+, Piercing (1)"
+      ]
+     }
+    }
+   }
+  },
+  "crokker-and-springer": {
+   "type": "Large Cavalry"
+  },
+  "crokkers-guard": {
+   "type": "Infantry"
+  },
+  "medusas-spear": {
+   "type": "Infantry"
+  }
+ }
+}
