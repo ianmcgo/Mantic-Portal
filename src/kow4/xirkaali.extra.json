@@ -1,0 +1,310 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 2 January 2027. The saved page did not show the army's Command Orders. Those here follow Mantic's articles on the Arrogance book and list printouts of this army from autumn 2026. The 4+ of Lightning Reflexes is a guess, because no text gives its number. Check them against your book.",
+ "rules": [
+  [
+   "Alchemical Arrows",
+   "His Long Bow has Blast (2)."
+  ],
+  [
+   "Alchemical Powders",
+   "All attacks of Xorxoi have Blast (2), in Combat as well as with his Long Bow."
+  ],
+  [
+   "Arcane Silence",
+   "In its Movement Phase this unit picks one enemy unit within 12\". Until the end of that unit's next Turn its magical artefact does nothing."
+  ],
+  [
+   "Bane of Magic",
+   "In Combat against a unit with the Spellcaster Trait or a magical artefact, Baidar has Crushing Strength (4)."
+  ],
+  [
+   "Spellsteal",
+   "This unit may cast any spell that an enemy unit within 18\" has, with at most 5 dice."
+  ],
+  [
+   "The bigger they are…",
+   "X is the Defence of the enemy it fights: against De 5+ it has 5 more Attacks."
+  ],
+  [
+   "The Harder They Fall…",
+   "X depends on the Defence of the enemy. A Troop has as many more Attacks as that Defence, a Regiment twice as many: against De 4+ the Regiment has 18 Attacks, against De 6+ it has 22."
+  ]
+ ],
+ "orders": {
+  "Tenacity!": {
+   "tn": "3+"
+  },
+  "Tactical Retreat!": {
+   "tn": "4+"
+  },
+  "Fight on with Honour!": {
+   "tn": "4+",
+   "k": "tide",
+   "who": [
+    "Hemicyon"
+   ],
+   "t": "The unit regains 1 damage for each success."
+  },
+  "Pack Attack": {
+   "tn": "4+",
+   "k": "pack",
+   "t": "For a unit in a Combat in which another friendly unit is Engaged too. It has Brutal (2) until the end of the Turn."
+  },
+  "Bloodhound": {
+   "tn": "4+",
+   "k": "hound",
+   "who": [
+    "Hunter"
+   ],
+   "t": "The unit has Slayer (+D3) in Combat until the end of the Turn for each success: two successes give +2D3."
+  },
+  "Sic 'em!": {
+   "tn": "4+",
+   "k": "sicem",
+   "who": [
+    "Hemicyon"
+   ],
+   "t": "The unit has Thunderous Charge (+1) until the end of the Turn."
+  },
+  "For the Greater Good": {
+   "tn": "4+",
+   "k": "greater",
+   "who": [
+    "Yan"
+   ],
+   "t": "For each success the unit has +1 Speed this Turn and takes 1 damage, without a Nerve test."
+  },
+  "Lightning Reflexes": {
+   "tn": "4+",
+   "k": "reflex",
+   "t": "Infantry and Large Infantry only. Until the start of your next Turn, the enemy must re-roll every natural 6 when rolling to damage this unit with ranged attacks."
+  }
+ },
+ "forms": {
+  "xorxois-company": {
+   "fx": {
+    "drop": [
+     "Alchemical Arrows"
+    ],
+    "add": [
+     "Alchemical Powders",
+     "Blast (2 - Combat)"
+    ]
+   },
+   "note": "While the company is in the army, Xorxoi has Alchemical Powders instead of Alchemical Arrows: all his attacks have Blast (2)."
+  }
+ },
+ "units": {
+  "matriarch": {
+   "gen": {
+    "t": "Gains Aura (Vicious (Combat) - Hemicyon Trait only) and Command Projection (18\").",
+    "add": [
+     "Aura (Vicious (Combat) - Hemicyon Trait only)",
+     "Command Projection (18\")"
+    ],
+    "drop": [
+     "Command Projection (15\")"
+    ]
+   }
+  },
+  "witch-hunter-shuugch": {
+   "base": "50x100",
+   "note": "Older lists call it a chariot, but the Companion now lists it as Hero/Inf on a 50x100mm base.",
+   "gen": {
+    "t": "Gains Command Projection (18\").",
+    "add": [
+     "Command Projection (18\")"
+    ],
+    "drop": [
+     "Command Projection (15\")"
+    ]
+   },
+   "opts": {
+    "0": {
+     "n": "Xirang Iron",
+     "t": "Xirang Iron: Hex (3) and Arcane Scourge (Hex)",
+     "fx": {
+      "add": [
+       "Hex (3)",
+       "Arcane Scourge (Hex)"
+      ]
+     }
+    }
+   }
+  },
+  "khulan-kaiju-slayer": {
+   "gen": {
+    "t": "Gains Aura (Slayer (3) - Hemicyon Trait only) and Command Projection (18\").",
+    "add": [
+     "Aura (Slayer (3) - Hemicyon Trait only)",
+     "Command Projection (18\")"
+    ],
+    "drop": [
+     "Command Projection (15\")"
+    ]
+   }
+  },
+  "baidar-witch-eater": {
+   "gen": {
+    "t": "Gains Command Projection (18\").",
+    "add": [
+     "Command Projection (18\")"
+    ],
+    "drop": [
+     "Command Projection (15\")"
+    ]
+   }
+  },
+  "beastmaster": {
+   "cat": [
+    {
+     "u": "shaoquan-janissaries",
+     "s": "R",
+     "to": "core",
+     "n": 1
+    }
+   ]
+  },
+  "lieh-lung": {
+   "cat": [
+    {
+     "u": "yan-warrior-monks",
+     "s": "R",
+     "to": "core",
+     "n": 1
+    }
+   ]
+  },
+  "witch-hunter": {
+   "cat": [
+    {
+     "u": "witch-cage",
+     "to": "spec",
+     "n": 1
+    }
+   ],
+   "opts": {
+    "0": {
+     "n": "Lion",
+     "t": "Lion: Hero/Lrg Cav on a 50x100mm base, Sp 9, Att 7, Thunderous Charge (1) and Vicious (Combat), but no Individual",
+     "fx": {
+      "att": "7",
+      "spd": 9,
+      "type": "Hero/Lrg Cav",
+      "ht": 4,
+      "base": "50x100",
+      "drop": [
+       "Individual"
+      ],
+      "add": [
+       "Thunderous Charge (1)",
+       "Vicious (Combat)"
+      ]
+     }
+    },
+    "1": {
+     "n": "Xirang Iron",
+     "t": "Xirang Iron: Hex (2) and Arcane Scourge (Hex)",
+     "fx": {
+      "add": [
+       "Hex (2)",
+       "Arcane Scourge (Hex)"
+      ]
+     }
+    }
+   }
+  },
+  "xorxoi-prowlmaster": {
+   "base": "50x50",
+   "rules": [
+    "Base (50mm)",
+    "Elite",
+    "Individual",
+    "Inspiring",
+    "Pathfinder",
+    "Scout",
+    "Stealthy",
+    "Alchemical Arrows",
+    "Long Bow: 24\", Blast (2), Piercing (1)"
+   ]
+  },
+  "lionsnarl-prideleader": {
+   "stand": "Picture: a rider of the Lionsnarl Cavalry, as Mantic has no photo of a Prideleader",
+   "base": "50x100",
+   "cat": [
+    {
+     "u": "lionsnarl-cavalry",
+     "s": "R",
+     "to": "core",
+     "n": 1
+    }
+   ]
+  },
+  "yan-vayu-cavalry": {
+   "opts": {
+    "0": {
+     "n": "Chakrams",
+     "t": "Chakrams (12\", Sh 5+, Piercing (1)) instead of Thunderous Charge (1)",
+     "fx": {
+      "sh": "5+",
+      "drop": [
+       "Thunderous Charge (1)"
+      ],
+      "add": [
+       "Chakrams: 12\", Piercing (1)"
+      ]
+     }
+    }
+   }
+  },
+  "lionsnarl-cavalry": {
+   "opts": {
+    "0": {
+     "n": "Short Bows",
+     "t": "Short Bows (18\", Att 10, Sh 4+, Piercing (1)) instead of Crushing Strength (1)",
+     "fx": {
+      "sh": "4+",
+      "drop": [
+       "Crushing Strength (1)"
+      ],
+      "add": [
+       "Short Bows: 18\", Att: 10, Sh: 4+, Piercing (1)"
+      ]
+     }
+    }
+   }
+  },
+  "shaoquan": {
+   "rows": [
+    {
+     "s": "1",
+     "cat": "sup",
+     "sp": 6,
+     "me": "3+",
+     "sh": "-",
+     "de": "4+",
+     "us": 2,
+     "att": "5+X",
+     "ne": "16+",
+     "ht": 4,
+     "pts": 140
+    }
+   ]
+  },
+  "the-striking-shadow-fists": {
+   "type": "Infantry"
+  },
+  "banner-of-the-broken-spear": {
+   "type": "Heavy Infantry"
+  },
+  "bloodhunters": {
+   "type": "Large Infantry"
+  },
+  "witch-hunter-hounds": {
+   "stand": "Picture: the two hounds of Witch Hunter Shuugch, as Mantic has no photo of a pack"
+  },
+  "yan-warrior-monks": {
+   "stand": "Picture: the Brotherhood of Yan, as Mantic has no photo of the monks"
+  }
+ }
+}

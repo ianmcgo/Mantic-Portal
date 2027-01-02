@@ -1252,6 +1252,16 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Pictures: `cd src && python3 k4_img_twilight_kin.py <folder>`. Stand-ins are named under the picture (`cap`): Crone Hag, Soulbane on Nightmare, Navigator on Void-Skiff, Skiff Reel, Nightmare's Creepers, Impaler Berserkers. Soulflayers come from a 124 px Companion picture.
 - Checked: 240 simulated games, every unit used, no overlaps, units off the table or dead links; builder, wiki and Play on desktop and phone sizes; no pictures in the printout.
 
+### Xirkaali (v1.247)
+- Source: Ian's saved Companion page (.mht), empty list, so `orders` is []. Orders and rules in own words after Mantic's "Arrogance Army Focus: Xirkaali", kowmasters.com printouts (events 477, 481, 491, 504) and the honest4s review. No rule is without a text.
+- Army id is `xirkaali` (the page's id), the wiki page is `xirkaali-empire`. render() in wiki.tpl.html now also finds a page by its `k4army`, which fixed the builder's wiki button for the Trident Realm too.
+- kow_parse.py: "Mon Inf" was read as Monster, now Monstrous Infantry.
+- Guesses: Lightning Reflexes on 4+ and only against shooting, not spells; For the Greater Good lasts the Turn and the unit may still Charge; a Troop of Janissaries adds the enemy's Defence once (the printouts only show Regiments, twice); types of the three company units; Devastated halves X.
+- Play: `k4pBigX` is X, added to the extra attacks. `k4pBane` is Bane of Magic. Units with an artefact carry `u.na`, their values without it; `k4pNoArt` swaps both ways and state `sil` swaps back when it ends. `k4pSilence` picks the dearest artefact in range after the order and again before shooting. `k4pSteal` adds the spells of enemies within 18" as `stl` before the Ranged Phase. States: pack, hound, sicem, great, rflx, sil. `S.r6` re-rolls 6s to damage.
+- k4pPr: `vs X Trait only` after a phase, and auras with the range after a dash, are now read.
+- Pictures: `cd src && python3 k4_img_xirkaali.py <folder>` (needs scipy). Khulan, Baidar and Lieh Lung are Mantic's 3D renders; the first two keep the painted background because the cut-out lost parts. Stand-ins: Lionsnarl Prideleader, Witch Hunter Hounds, Yan Warrior Monks.
+- Checked: 150 simulated games, every unit used, no overlaps, units off the table or dead links.
+
 ### Siege (Beta) and dice roller (v1.166)
 - src/kow_siege.py: the Siege (Beta) chapter from Mantic's Siege Rules (Beta) PDF, plus FORTS (name, Ht, De, Ne, note), which build.py also puts in K4.forts for the dice roller. src/kow_siege_img.py <pdf> takes the 4 paintings out of the PDF without the watermark.
 - The Beta contradicts itself on Siege Artillery (75 or 80 points) and gives no points for Wall Trap; the chapter says so. Siege units are not in the army builder.
