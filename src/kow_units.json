@@ -72,8 +72,8 @@
    "name": "Salamanders"
   },
   {
-   "id": "trident-realm",
-   "name": "Trident Realm"
+   "id": "trident-realm-of-neritica",
+   "name": "Trident Realm of Neritica"
   },
   {
    "id": "twilight-kin",
@@ -92,40 +92,5 @@
    "name": "Xirkaali Empire"
   }
  ],
- "units": {
-  "trident-realm": [
-   {
-    "id": "naiad-ensnarers",
-    "name": "Naiad Ensnarers",
-    "type": "Infantry",
-    "img": "naiad-ensnarers",
-    "page": 8,
-    "soon": 1
-   },
-   {
-    "id": "riverguard",
-    "name": "Riverguard",
-    "type": "Infantry",
-    "img": "type-infantry",
-    "page": 8,
-    "soon": 1
-   },
-   {
-    "id": "thuul",
-    "name": "Thuul",
-    "type": "Infantry",
-    "img": "thuul",
-    "page": 8,
-    "soon": 1
-   },
-   {
-    "id": "dambusters",
-    "name": "Dambusters",
-    "type": "Large Cavalry",
-    "img": "type-large-cavalry",
-    "page": 15,
-    "soon": 1
-   }
-  ]
- }
+ "units": {}
 }

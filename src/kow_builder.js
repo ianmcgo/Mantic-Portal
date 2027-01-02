@@ -158,6 +158,7 @@ function k4Issues(l) {
     else out.push(`${n[id]} units of ${b.name} [${x}], but only ${q} allowed`);
   });
   Object.keys(many).forEach(k => { const [q, x] = many[k], m = k4LimMax(l, x); if (q > m) out.push(`${q} units with ${k} [${x}], but only ${m} allowed`); });
+  if (gb && gb.gen && gb.gen.pick && !k4Profile(l, k4General(l)).on.some(o => o.ex === gb.gen.pick)) out.push(`${gb.name} as the General must take one of ${gb.opts.filter(o => o.ex === gb.gen.pick).map(o => o.n).join(", ")}`);
   Object.keys(one).forEach(k => { if (one[k] > 1) out.push(`${k} [U] may be taken once`); });
   Object.keys(lb).forEach(k => { if (lb[k] > 1) out.push(`${k} from the Arcane Library may be taken once in the army`); });
   if (c.core < 2) out.push(`An army needs 2 Core units, this one has ${c.core}`);

@@ -2328,6 +2328,11 @@
    "images/pannithor/axel-tricklebrook.webp",
    "Axel Tricklebrook and Splish",
    "Mantic Games website (manticgames.com), picture champions-tridentrealmchampionaxeltricklebrookisolatedtransparentweb.webp"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-axel-tricklebrook.webp",
+   "Axel Tricklebrook",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "z-akke": [
@@ -4112,6 +4117,26 @@
    "images/vanguard/trident-placoderm-defender.webp",
    "Placoderm Defender, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-placoderm-tidewarden.webp",
+   "An unpainted Placoderm, standing in for the Placoderm Tidewarden",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-placoderm-defenders.webp",
+   "Placoderm Defenders",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-placoderm-razorswords.webp",
+   "Placoderm Razorswords",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-placoderm-razorsword-defenders.webp",
+   "Placoderm Razorsword Defenders",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "eckter": [
@@ -4119,6 +4144,11 @@
    "images/pannithor/kb-placoderm.webp",
    "A placoderm warrior",
    "Kings of War: The World of Pannithor (Mantic Games), p. 193"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-eckter.webp",
+   "Eckter",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "naiad-centurions-and-envoys": [
@@ -4136,6 +4166,21 @@
    "images/vanguard/trident-naiad-envoy.webp",
    "Naiad Envoy, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-naiad-centurion.webp",
+   "Naiad Centurion",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-naiad-wyrmrider-centurion.webp",
+   "Naiad Wyrmrider Centurion",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-naiad-envoy.webp",
+   "Naiad Envoy",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "the-siren": [
@@ -4143,6 +4188,11 @@
    "images/pannithor/kb-naiad-sketch.webp",
    "Concept drawings of naiads",
    "Kings of War: The World of Pannithor (Mantic Games), p. 194"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-siren.webp",
+   "Siren",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "thuul": [
@@ -4155,6 +4205,11 @@
    "images/vanguard/trident-thuul.webp",
    "Thuul, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-thuul.webp",
+   "Thuul",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "thuul-mythicans": [
@@ -4167,6 +4222,11 @@
    "images/vanguard/trident-thuul-mythican.webp",
    "Thuul Mythican, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-thuul-aquamage.webp",
+   "Thuul Aquamage",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "riverguard": [
@@ -4179,6 +4239,11 @@
    "images/vanguard/trident-riverguard.webp",
    "Riverguard, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-riverguard.webp",
+   "Riverguard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "riverguard-clutches": [
@@ -4191,6 +4256,31 @@
    "images/vanguard/trident-riverguard-sentinel.webp",
    "Riverguard Sentinel, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-riverguard-dambuster-sentinel.webp",
+   "Riverguard Dambuster Sentinel",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-riverguard-dambusters.webp",
+   "Riverguard Dambusters",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-treeleaper-dambusters.webp",
+   "Treeleaper Dambusters",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-riverguard-sentinel.webp",
+   "Riverguard Sentinel",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-riverguard-arbalest.webp",
+   "Riverguard Arbalest",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "trident-king": [
@@ -4198,6 +4288,11 @@
    "images/pannithor/kb-sea-battle.webp",
    "The armies of the Trident Realm at war",
    "Kings of War: The World of Pannithor (Mantic Games), p. 197"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-trident-king.webp",
+   "Trident King",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "naiad-wyrmriders": [
@@ -4205,6 +4300,11 @@
    "images/pannithor/kb-sea-battle.webp",
    "The armies of the Trident Realm at war",
    "Kings of War: The World of Pannithor (Mantic Games), p. 197"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-naiad-wyrmriders.webp",
+   "Naiad Wyrmriders",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "medu-syth": [
@@ -8249,6 +8349,96 @@
   [
    "images/kow4/undead-ghouls.webp",
    "Ghouls",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "depth-horrors-and-eternals": [
+  [
+   "images/kow4/trident-realm-of-neritica-depth-horror-eternal.webp",
+   "Depth Horror Eternal",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-depth-horrors.webp",
+   "Depth Horrors",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "pond-warden": [
+  [
+   "images/kow4/trident-realm-of-neritica-pond-warden.webp",
+   "Pond Warden",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "naiad-ensnarers-and-heartpiercers": [
+  [
+   "images/kow4/trident-realm-of-neritica-naiad-ensnarers.webp",
+   "Naiad Ensnarers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-naiad-heartpiercers.webp",
+   "Naiad Heartpiercers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "tidal-swarms": [
+  [
+   "images/kow4/trident-realm-of-neritica-tidal-swarm.webp",
+   "Tidal Swarm",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "gigas": [
+  [
+   "images/kow4/trident-realm-of-neritica-gigas.webp",
+   "Gigas",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "knuckers": [
+  [
+   "images/kow4/trident-realm-of-neritica-knucker.webp",
+   "Knucker",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "coral-giant": [
+  [
+   "images/kow4/trident-realm-of-neritica-coral-giant.webp",
+   "Coral Giant",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "kraken": [
+  [
+   "images/kow4/trident-realm-of-neritica-kraken.webp",
+   "Kraken",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "leviathan-s-bane": [
+  [
+   "images/kow4/trident-realm-of-neritica-leviathans-bane.webp",
+   "Leviathan's Bane",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "axels-company": [
+  [
+   "images/kow4/trident-realm-of-neritica-crokker-and-springer.webp",
+   "Crokker and Springer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-crokkers-guard.webp",
+   "Crokker's Guard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/trident-realm-of-neritica-medusas-spear.webp",
+   "Medusa's Spear",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ]
