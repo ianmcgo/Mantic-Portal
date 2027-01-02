@@ -3,8 +3,7 @@
  "missing": ["Coldiron Shot", "Smoke flares"],
  "rules": [
   ["Refined Magic", "Its Fireball always hits on 4+, whatever the modifiers. A unit with the Elemental Trait that is hit by its Bane Chant also has Elite (Combat) until the end of the Turn. (After an earlier version of the army list.)"],
-  ["Quake", "A unit with the Elemental Trait that this model moves with Surge has Thunderous Charge (1) for the rest of the Turn. (After an earlier version of the army list.)"],
-  ["Battle Presence", "Other friendly units that fight in the same Combat as this unit have the rule in brackets. If a Trait is named, only units with that Trait have it."]
+  ["Quake", "A unit with the Elemental Trait that this model moves with Surge has Thunderous Charge (1) for the rest of the Turn. (After an earlier version of the army list.)"]
  ],
  "orders": {
   "Throwing Mastiff": {"inf": 1, "k": "dmastiff", "t": "The unit may make this ranged attack: 12\", Att 6, Piercing (1). It always hits on 4+, whatever the modifiers."},

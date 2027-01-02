@@ -1,0 +1,270 @@
+{
+ "faction": "northern-alliance",
+ "section": [
+  "In the 4th edition of Kings of War the Northern Alliance mixes tough clan infantry with the beasts and spirits of the ice. Many of its units have Wild Charge, so an enemy can never be quite sure how far they will come. Its bolts, breath and ice bombs leave their targets Frozen, which slows them down just before that charge.\n\nSeven leaders can be the General: a Lord on foot, on a Frostfang or on a Chimera, Magnilde of the Fallen, Serakina, Clarion and Hrimm. Magnilde opens the army to two Varangur units, Hearthguard Thunderers and the Fallen. Two Command Orders belong to this army alone. For Talannar! makes infantry fight viciously, and Chilling Presence surrounds a Frostbeast unit with a killing cold.\n\nJorden Talensen may bring his own company as a formation.",
+  [
+   "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+  ]
+ ],
+ "units": {
+  "magnilde-of-the-fallen": "magnilde-of-the-fallen",
+  "clarion": "clarion",
+  "lord-on-frostfang": "frostfangs",
+  "hrimm-legendary-ice-giant": "hrimm",
+  "skald": "skalds",
+  "ice-queen": "ice-queens-and-magi",
+  "thegn": "clansmen-and-huscarls",
+  "jorden-talensen": "jorden-talensen",
+  "ice-kin-master-hunter": "ice-kin-hunters",
+  "ice-blade": "half-elf-berserkers-and-ice-blades",
+  "snow-troll-prime": "snow-trolls",
+  "ice-naiads": "ice-naiads",
+  "human-tribesmen": "clansmen-and-huscarls",
+  "hearthguard": "clansmen-and-huscarls",
+  "pack-hunters": "clansmen-and-huscarls",
+  "half-elf-berserkers": "half-elf-berserkers-and-ice-blades",
+  "snow-foxes": "tundra-wolves-and-snow-foxes",
+  "ice-kin-hunters": "ice-kin-hunters",
+  "snow-trolls": "snow-trolls",
+  "tundra-wolves": "tundra-wolves-and-snow-foxes",
+  "frostfang-cavalry": "frostfangs",
+  "cavern-dweller": "cavern-dweller",
+  "frost-giant": "frost-giants",
+  "mammoth": "mammoth",
+  "ice-kin-bolt-thrower": "ice-kin-hunters",
+  "brock-brockersen": "jorden-talensen",
+  "wolfpack-hunters": "jorden-talensen",
+  "wolfpack-warriors": "jorden-talensen"
+ },
+ "add": {
+  "magnilde-of-the-fallen": [
+   "In the 4th edition army Magnilde is a unique Warlord of the Northern Alliance list. Only with her as the General may the army take Varangur units, and she makes them either more brutal or harder to kill.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "clarion": [
+   "In the 4th edition army Clarion is a unique Warlord who rides to wherever the line needs him. His nearness hardens the troops, and as the General his orders shake them out of any wavering.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "hrimm": [
+   "In the 4th edition army Hrimm is a unique Warlord and one of the tallest models on the table. He tears down other giants, may breathe ice, and as the General the beasts of the frost obey him more readily.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "frostfangs": [
+   "The boldest lords and Thegns hunt alone to prove that they are fit to lead. A captured Frostfang is the finest prize, and becomes their mount.\n\nIn the 4th edition army both a Lord and a Thegn can ride one. Under a Lord on Frostfang the cavalry is easier to take in numbers.",
+   [
+    "Mantic Games web store, \"Thegn on Frostfang\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "skalds": [
+   "In the 4th edition army a Skald inspires the troops over a long distance and throws an axe when he has to.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "ice-queens-and-magi": [
+   "In the 4th edition army an Ice Queen picks her magic from a list that runs from healing to gales of wind. Her spells are surest against enemies who are already Frozen.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "clansmen-and-huscarls": [
+   "In the 4th edition army the clansmen are called Human Tribesmen and the Huscarls Hearthguard. Tribesmen carry shields or two-handed weapons. Pack Hunters creep through rough ground with bows or javelins. Hearthguard are heavy infantry who strike back hard when surrounded.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "jorden-talensen": [
+   "In the 4th edition army Jorden is a unique hero who scouts ahead and sends Swoop against targets near and far. Talensen's Company is a formation with Brock Brockersen on his frostclaw, the Wolfpack Hunters and the Wolfpack Warriors. While they stay close to Jorden they recover from wounds as they fight.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "ice-kin-hunters": [
+   "Heavy artillery is useless in deep snow and on icy rock. The Ice Kin rebuilt the bolt thrower of their southern cousins into something light enough to move with the army.\n\nIn the 4th edition army the hunters are excellent shots whose arrows freeze what they hit. A Master Hunter brings one Regiment of them as Core.",
+   [
+    "Mantic Games news, \"Kings of War Third Edition: The Northern Alliance\"",
+    "Mantic Games web store, \"Ice Kin Bolt Thrower\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "half-elf-berserkers-and-ice-blades": [
+   "In the 4th edition army the berserkers trade armour for speed and a storm of attacks. An Ice Blade is at her best in a duel with an enemy hero, and friends fighting beside her cut through crowds.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "snow-trolls": [
+   "In the 4th edition army Snow Trolls regenerate and fight viciously. One unit of them is Core for each Snow Troll Prime.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "ice-naiads": [
+   "In the 4th edition army Ice Naiads are Core infantry that hold an enemy in place. They are hard to hit and regenerate.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "tundra-wolves-and-snow-foxes": [
+   "In the 4th edition army both are quick and Nimble. The wolves hit a flank as light cavalry, and the foxes get in the way.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "cavern-dweller": [
+   "In the 4th edition army the Cavern Dweller heals itself by feeding on whatever it fights.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "frost-giants": [
+   "In the 4th edition army a Frost Giant carries a cleaver against big targets or a club against crowds, and may breathe ice.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ]
+  ],
+  "mammoth": [
+   "The Northern Alliance has its own Mammoths. They come from the frozen wastes of the Winterlands, where hunters catch and tame them, and carry tribesmen into battle in a wooden howdah. Mantic released the model together with the book Arrogance.",
+   [
+    "Mantic Games news, \"A first look at Kings of War: Arrogance\"",
+    "Mantic Games web store, \"Northern Alliance Mammoth\""
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Serakina",
+   "kind": "person",
+   "units": [
+    "serakina"
+   ],
+   "text": "Serakina is a sorceress of the Northern Alliance and a mistress of ice magic. She commands stronger winds than any Ice Queen, and throws whole units of the enemy back in a freezing gale.\n\nIn the 4th edition army she is a unique Warlord with Blizzard, Wind Blast and Surge. As the General she makes Regiments of Ice Elementals a Core choice and slowly mends the Frostbeasts around her. Mantic's free pages say little else about her.",
+   "src": [
+    "Mantic Games news, \"Northern Alliance Tactics\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ],
+   "aliases": [
+    "Serakina"
+   ]
+  },
+  {
+   "title": "Frostclaw Riders",
+   "kind": "unit",
+   "units": [
+    "frostclaw-riders",
+    "frostclaw-champion"
+   ],
+   "text": "Free Dwarf refugees brought their giant ravens with them when they fled north to Chill. They would not join the Imperial Dwarfs, and found a new home in the Alliance instead. Their raven-masters catch the cleverest birds of Abkhazla and Halpi or raise them from the egg, and the rangers among them still go out to take wild ones. In battle they drop bombs of ice from above.\n\nIn the 4th edition army the riders fly, freeze whatever they wound and can slip out of a fight. Ice Bombs are an option. A Frostclaw Champion is a hero on such a bird. The dwarfs call the same troops Stoneclaw Riders.",
+   "src": [
+    "Mantic Games news, \"In there stepped a stately Raven: Northern Alliance pre-orders\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ],
+   "aliases": [
+    "Frostclaw Riders",
+    "Frostclaw Rider",
+    "Frostclaw Champion",
+    "Frostclaw",
+    "Frostclaws"
+   ]
+  },
+  {
+   "title": "Ice Elementals",
+   "kind": "unit",
+   "units": [
+    "ice-elementals"
+   ],
+   "text": "Ice Elementals are water elementals changed by magic. They can only be called up in the cold of the far north, but the spells of the Ice Kin and the clan magi keep them whole, so they can then be led to war anywhere.\n\nIn the 4th edition army they are slow, tireless and hard to hurt. They throw shards of ice that freeze the enemy, and a caster with Surge can push them into a fight.",
+   "src": [
+    "Mantic Games web store, \"Ice Elementals\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ],
+   "aliases": [
+    "Ice Elementals",
+    "Ice Elemental"
+   ]
+  },
+  {
+   "title": "Northern Alliance Clan Lords",
+   "kind": "unit",
+   "units": [
+    "lord",
+    "lord-on-chimera"
+   ],
+   "text": "Tribe chiefs and clan lords sit in Talannar's Witan, the council that decides on policy and war, and they are the generals of his armies. Their lands are so wide and the roads so hard that they may see Chill only once or twice a year. Each has a personal champion, a Skjoldcarl.\n\nSome lords hunt alone to prove that they deserve to lead. The most fearless, or the most foolish, go after a Chimera and come home riding it.\n\nIn the 4th edition army a Lord as the General spurs on every Barbarian unit near him, and a Horn of Winter lets him do so under another General too. A Lord on Chimera flies across the table and strikes with great precision, and the beast may breathe ice.",
+   "src": [
+    "Mantic Games news, \"Kings of War Third Edition: The Northern Alliance\"",
+    "Mantic Games web store, \"Lord on Chimera\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ],
+   "aliases": [
+    "Lord on Chimera",
+    "Northern Alliance Lord"
+   ]
+  },
+  {
+   "title": "Dwarf Clan Warriors",
+   "kind": "unit",
+   "units": [
+    "dwarf-clan-warriors"
+   ],
+   "text": "The Alliance is a home for dwarfs who have lost theirs. Many come from the Free Dwarf clans, threatened with invasion and unwilling to bow to the Imperial Dwarfs. They cross the frozen wastes to Chill and fight for the people who took them in.\n\nIn the 4th edition army they are Core infantry. They walk slowly, but are stubborn and fast in the last steps of a charge. They carry shields or two-handed weapons.",
+   "src": [
+    "Mantic Games news, \"In there stepped a stately Raven: Northern Alliance pre-orders\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ],
+   "aliases": [
+    "Dwarf Clan Warriors",
+    "Dwarf Clansmen"
+   ]
+  },
+  {
+   "title": "Hearthguard Thunderers and the Fallen",
+   "kind": "unit",
+   "units": [
+    "hearthguard-thunderers",
+    "fallen"
+   ],
+   "text": "These are the two Varangur units of the Northern Alliance army list. An army may only take them when Magnilde of the Fallen is its General. She is a champion of Korgaan, and they follow her, not Talannar.\n\nHearthguard Thunderers are armoured cavalry with one of the hardest charges in the list. The Fallen are large, fast infantry who cross any ground and shrug off damage. Mantic's free pages give no story for either unit and show no models of them.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+   ],
+   "aliases": [
+    "Hearthguard Thunderers",
+    "The Fallen"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)"
+ ],
+ "captions": {
+  "serakina": "An Ice Queen, standing in for Serakina",
+  "lord-on-frostfang": "Thegn on Frostfang, standing in for a Lord",
+  "hearthguard-thunderers": "Varangur on the march, standing in for Hearthguard Thunderers",
+  "fallen": "A Varangur warrior, standing in for the Fallen",
+  "hrimm-legendary-ice-giant": "The Frost Giant model, also used for Hrimm",
+  "lord": "The Varangur Chieftain of Vanguard, used for a Lord",
+  "brock-brockersen": "A Frostclaw Rider, the model used for Brock Brockersen",
+  "wolfpack-hunters": "Clansmen with spears, used for the Wolfpack Hunters",
+  "wolfpack-warriors": "Clansmen with two-handed weapons, used for the Wolfpack Warriors"
+ },
+ "links": {
+  "Mantic Companion, Kings of War 4th edition list builder (Northern Alliance)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/",
+  "Mantic Games news, \"In there stepped a stately Raven: Northern Alliance pre-orders\"": "https://www.manticgames.com/news/in-there-stepped-a-stately-raven-northern-alliance-pre-orders/",
+  "Mantic Games news, \"Kings of War Third Edition: The Northern Alliance\"": "https://www.manticgames.com/news/kings-of-war-third-edition-the-northern-alliance/",
+  "Mantic Games news, \"A first look at Kings of War: Arrogance\"": "https://www.manticgames.com/news/a-first-look-at-kings-of-war-arrogance/",
+  "Mantic Games web store, \"Lord on Chimera\"": "https://www.manticgames.com/kings-of-war/northern-alliance/lord-on-chimera/",
+  "Mantic Games web store, \"Ice Elementals\"": "https://www.manticgames.com/kings-of-war/northern-alliance/ice-elementals/",
+  "Mantic Games web store, \"Northern Alliance Mammoth\"": "https://www.manticgames.com/kings-of-war/northern-alliance/mammoth/",
+  "Mantic Games web store, \"Thegn on Frostfang\"": "https://www.manticgames.com/kings-of-war/northern-alliance/thegn-on-frostfang/",
+  "Mantic Games web store, \"Ice Kin Bolt Thrower\"": "https://www.manticgames.com/kings-of-war/northern-alliance/ice-kin-bolt-thrower/",
+  "Mantic Games news, \"Northern Alliance Tactics\"": "https://www.manticgames.com/news/northern-alliance-tactics-2023/"
+ }
+}

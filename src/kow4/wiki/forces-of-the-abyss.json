@@ -1,0 +1,235 @@
+{
+ "faction": "forces-of-the-abyss",
+ "section": [
+  "In the 4th edition the Forces of the Abyss win by lasting longer and hitting harder. Nearly every demon closes its own wounds, so a fight that looks lost can still turn. Behind the cheap infantry stand heavy units that each do one job. Horsemen charge, Berserkers bury the enemy in blows, Tortured Souls cross any ground and Molochs strike hard every time.\n\nLower Abyssals, Flame Bearers, Succubi and Hellhounds form the Core, with Gargoyles and Imps to help. Abyssal Guard, Berserkers, Horsemen, Nagarri and Tortured Souls are the Specialists. Molochs, the Chroneas, the Abyssal Fiend and the one Well of Souls give Support.\n\nThe General changes what marches in the ranks. An Abyssal Warlord makes the Abyssal Guard Core. Mau'ti-bu-su brings Tortured Souls, Ba'su'su his brood of Gargoyles, and Teynne whole Hordes of Flame Bearers. The Lord of Lies silences the commanders of the enemy.\n\nTricks are part of the army. Its orders can turn an enemy's strength against it, and the spell Whispers of Wickedness makes commands go unheard. The Arrogance book of December 2026 gave The Bloody Cardinal a company that can join a larger army as a Formation.",
+  [
+   "Mantic Games website, \"Fracture Army Focus: Forces of the Abyss\"",
+   "Mantic Games website, \"Kings of War: Arrogance – Pre-Orders Now Live!\"",
+   "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+  ]
+ ],
+ "units": {
+  "abyssal-warlord": "abyssal-champion",
+  "mauti-bu-su": "mau-ti-bu-su",
+  "basusu-the-vile": "ba-su-su-the-vile",
+  "teynne": "teynne-the-usurper",
+  "archfiend": "archfiend-of-the-abyss",
+  "harbinger": "abyssal-harbinger",
+  "efreet": "efreet",
+  "seductress": "succubi",
+  "succubi": "succubi",
+  "the-bloody-cardinal": "the-bloody-cardinal",
+  "cackling-choir": "the-bloody-cardinal",
+  "macabre-missionaries": "the-bloody-cardinal",
+  "the-slithering-bishop": "the-bloody-cardinal",
+  "warlock": "flamebearers-and-warlocks",
+  "flame-bearers": "flamebearers-and-warlocks",
+  "despoiler": "molochs-and-despoilers",
+  "molochs": "molochs-and-despoilers",
+  "hellequin-blood-masque": "hellequins",
+  "abyssal-horsemen": "hellequins",
+  "lower-abyssals": "lower-abyssals-and-abyssal-guard",
+  "abyssal-guard": "lower-abyssals-and-abyssal-guard",
+  "gargoyles": "gargoyles",
+  "imps": "imps",
+  "hellhounds": "hellhounds",
+  "tortured-souls": "tortured-souls",
+  "berserkers": "abyssal-berserkers",
+  "chroneas": "chroneas",
+  "the-well-of-souls": "well-of-souls",
+  "abyssal-fiend": "abyssal-fiend"
+ },
+ "add": {
+  "abyssal-champion": [
+   "The 4th edition calls the greatest of them Abyssal Warlords. A Warlord's voice carries further than that of other commanders, and when one leads the army the Abyssal Guard marches as Core.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "mau-ti-bu-su": [
+   "She slips into the world of mortals with ease, and is said to be looking for a powerful artefact for her masters. Anyone she bends to her will dies once there is no more use for them.\n\nIn the 4th edition army she is a unique Warlord on wings. She can whisper to an enemy so that it no longer hears its orders. When she leads, the demons of the Upper Circle near her strike more fear, and Regiments of Tortured Souls are Core.",
+   [
+    "Mantic Games web store, \"Mau'ti-bu-su\"",
+    "Mantic Games website, \"Fracture Army Focus: Forces of the Abyss\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "ba-su-su-the-vile": [
+   "In the army of the Forces of the Abyss he is a unique Warlord too. One unit of Gargoyles can become his Vile Brood, tougher and stronger than the rest.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "teynne-the-usurper": [
+   "In the 4th edition army he is a unique Warlord with wings and his own Fireball. The wounds he deals burn on and cannot be healed for a while. When he leads, Regiments of Flame Bearers can grow into Hordes.",
+   [
+    "Mantic Games website, \"Fracture Army Focus: Forces of the Abyss\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "archfiend-of-the-abyss": [
+   "In the 4th edition army an Archfiend is a flying Titan and one of the strongest Warlords. As the General it makes the demons around it more vicious. Any Archfiend may bring a Gruesome Host, which moves Molochs up to the Specialists.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "abyssal-harbinger": [
+   "In the 4th edition army a Harbinger is a champion on foot who steadies friends over a wide area, throws a little fire and always knows Whispers of Wickedness.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "efreet": [
+   "In the 4th edition army an Efreet throws the largest Fireball of all, and can learn spells from the Arcane Library.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "succubi": [
+   "In the 4th edition army Succubi are Core infantry, hard to hit and quick to strike but thinly protected. A Seductress flies beside them as a champion and can learn to pull an enemy closer or push it away.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "the-bloody-cardinal": [
+   "In the 4th edition of Kings of War the Cardinal is a unique champion who spreads Dread and feeds on those he strikes. His company can join the army as a Formation called The Cardinal's Company, and fights more viciously near him.",
+   [
+    "Mantic Games website, \"Kings of War: Arrogance – Pre-Orders Now Live!\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "flamebearers-and-warlocks": [
+   "In the 4th edition army Flame Bearers are Core troops who shoot fire as they advance. Teynne can lead them in Hordes. A Warlock may buy spells from the Arcane Library, and can open a Dark Pit that wounds and frightens everyone near it.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "molochs-and-despoilers": [
+   "In the 4th edition army Molochs are Support, and do steady, heavy damage in every fight. A Despoiler leads as a champion and lets one unit of Molochs be a Specialist.",
+   [
+    "Mantic Games website, \"Fracture Army Focus: Forces of the Abyss\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "hellequins": [
+   "In the 4th edition they are called Abyssal Horsemen and are the heavy cavalry of the army. A Hellequin Blood-Masque lets one Regiment of them be Core, and gives orders more easily to those who fight in the same Combat.",
+   [
+    "Mantic Games website, \"Fracture Army Focus: Forces of the Abyss\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "lower-abyssals-and-abyssal-guard": [
+   "In the 4th edition army Lower Abyssals are cheap Core infantry that will not stay dead. The Abyssal Guard came back with the Fracture book as elite Specialists in heavy armour. Both can swap their shields for two-handed weapons.",
+   [
+    "Mantic Games website, \"Fracture Army Focus: Forces of the Abyss\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "gargoyles": [
+   "In the 4th edition army of the Forces of the Abyss they are fast flying Auxiliaries that heal even better than the other demons. Ba'su'su makes one unit of them Core.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "imps": [
+   "In the 4th edition army a swarm of Imps is the cheapest unit there is, low enough to the ground that others see over it.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "hellhounds": [
+   "In the 4th edition army Hellhounds are the fastest Core unit, and turn easily as they run.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "tortured-souls": [
+   "In the 4th edition army Tortured Souls are fast Specialists. No ground slows them, and they heal by draining those they hit. Mau'ti-bu-su makes Regiments of them Core.",
+   [
+    "Mantic Games website, \"Fracture Army Focus: Forces of the Abyss\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "abyssal-berserkers": [
+   "They also fight for the Forces of the Abyss. In the 4th edition army they are Fearless Specialists with more attacks than any other unit, and they often cover more ground in a charge than the enemy expects.",
+   [
+    "Mantic Games website, \"Fracture Army Focus: Forces of the Abyss\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "chroneas": [
+   "In the 4th edition army the Chroneas is a Monster that wounds every enemy close to it. When it strikes, time runs backwards for the demons near it and their wounds close.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "well-of-souls": [
+   "In the 4th edition army there is only one Well of Souls. It flies, drains life from what it hits, and can take the wounds of friends upon itself.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ],
+  "abyssal-fiend": [
+   "In the 4th edition army an Abyssal Fiend is a Titan that throws fire and rallies the demons of the Upper Circle. It comes from the same kit as the Archfiend.",
+   [
+    "Mantic Games web store, \"Forces of the Abyss Archfiend / Abyssal Fiend\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "The Lord of Lies",
+   "kind": "person",
+   "units": [
+    "lord-of-lies"
+   ],
+   "text": "The Lord of Lies is the greatest of all Archfiends, a vast winged demon of fire in soul-forged armour. Through him Oskan, the Father of Lies, can walk the mortal world for a time.\n\nIn the 4th edition of Kings of War he is a unique Warlord. He tears large monsters apart, but his gift is distrust. When he is the General, enemies close to him hear no orders, and those who come near forget the ones they were given.",
+   "src": [
+    "Mantic Games website, \"Forces of the Abyss: First Teaser and Lore\"",
+    "Mantic Games website, \"Fracture Army Focus: Forces of the Abyss\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ],
+   "aliases": [
+    "Lord of Lies",
+    "The Lord of Lies"
+   ]
+  },
+  {
+   "title": "Nagarri",
+   "kind": "unit",
+   "units": [
+    "nagarri"
+   ],
+   "text": "The Nagarri are part demon and part snake. They are thought to be fallen Archfiends, and they scheme to win back the power they lost.\n\nIn the 4th edition of Kings of War a Regiment of Nagarri moves like chariots on coiled bodies. They are Specialists that heal, steady the demons around them and hit harder when they are surrounded. They belong to the Lower Circle. The Slithering Bishop, a lone Nagarri, follows The Bloody Cardinal.",
+   "src": [
+    "Mantic Games web store, \"Forces of the Abyss Nagarri Regiment\"",
+    "Mantic Games website, \"The Bloody Cardinal: Larger-Than-Life Villainy\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+   ],
+   "aliases": [
+    "Nagarri"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)"
+ ],
+ "links": {
+  "Mantic Companion, Kings of War 4th edition list builder (Forces of the Abyss)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/",
+  "Mantic Games website, \"Fracture Army Focus: Forces of the Abyss\"": "https://www.manticgames.com/news/fracture-army-focus-forces-of-the-abyss/",
+  "Mantic Games web store, \"Mau'ti-bu-su\"": "https://www.manticgames.com/kings-of-war/forces-of-the-abyss/mauti-bu-su-abyssal-temptress/",
+  "Mantic Games web store, \"Forces of the Abyss Archfiend / Abyssal Fiend\"": "https://www.manticgames.com/kings-of-war/forces-of-the-abyss/archfiend-of-the-abyss/"
+ },
+ "captions": {
+  "harbinger": "A Flamebearer of Kings of War: Vanguard, standing in for a Harbinger",
+  "abyssal-horsemen": "A Hellequin of Kings of War: Vanguard",
+  "gargoyles": "Gargoyle of the Forces of the Abyss",
+  "imps": "Imps of Kings of War: Vanguard",
+  "abyssal-guard": "Abyssal Guard of Kings of War: Vanguard",
+  "the-bloody-cardinal": "The Bloody Cardinal",
+  "tortured-souls": "Tortured Souls, the unit of Kings of War",
+  "the-well-of-souls": "The Well of Souls, the unit of Kings of War",
+  "abyssal-fiend": "Abyssal Fiend, from the kit it shares with the Archfiend"
+ }
+}

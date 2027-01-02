@@ -3,7 +3,6 @@
  "hide": ["Smoulder"],
  "missing": ["Smoulder"],
  "rules": [
-  ["Battle Presence", "Other friendly units that fight in the same Combat as this unit have the rule in brackets. If a Trait is named, only units with that Trait have it."],
   ["Conflagration of Pain", "When this unit casts Fireball, the spell has Piercing (1)."],
   ["Elemental Spark", "When it casts a spell that is not from the Arcane Library, it rolls 1 more die for each friendly unit with the Elemental Trait within 6\", up to 2 more."],
   ["Favoured Hatchlings", "One Regiment of Ghekkotah Hunters in the army may buy the upgrade Favoured Hatchlings."],
@@ -17,7 +16,7 @@
   "Tenacity!": {"tn": "3+"},
   "Tactical Retreat!": {"tn": "4+"},
   "Cleansing Flame": {"tn": "4+", "k": "cflame", "who": ["Flamebound"], "t": "Until the end of the Turn the unit has the spell Fireball (n+2), where n is the number of command dice that succeeded."},
-  "Shield of Kthorlaq": {"tn": "4+", "k": "kshield", "t": "Needs two successes. Until the start of its next Turn the unit has +1 Defence, to a best of 6+."},
+  "Shield of Kthorlaq": {"tn": "4+", "k": "kshield", "min": 2, "t": "Needs two successes. Until the start of its next Turn the unit has +1 Defence, to a best of 6+."},
   "Rekindle": {"tn": "3+", "k": "tonic", "who": ["Flamebound"], "t": "Until the end of the Turn the unit has Lifeleech (+n), where n is the number of command dice that succeeded."},
   "Path of Fire": {"tn": "4+", "k": "pathfire", "t": "The unit cannot Charge! this Turn. It has +1 Speed or Pathfinder until the end of the Turn, your choice, or both with two successes."}
  },

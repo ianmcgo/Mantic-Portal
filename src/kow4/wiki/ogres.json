@@ -1,0 +1,260 @@
+{
+ "faction": "ogres",
+ "section": [
+  "In the 4th edition of Kings of War the Ogres are a small army of very strong units. Warriors, Boomers, Hunters and Berserker Braves are Large Infantry that hit hard and ignore much of the enemy's courage, and two kinds of chariot and the Mammoth add speed and weight. Red Goblins fill the gaps, scout ahead and push a cart of gunpowder into the enemy.\n\nOne of five leaders can be the General: a Matriarch, a Warlord on foot, a Warlord on a chariot, Grokagamok, or The Big Deal on his mammoth. Each of them changes which units form the heart of the army. Their Command Orders protect the Red Goblins, hide the tribe in smoke, hold on to loot, pack shots with goblin explosives and make marching columns turn more easily.\n\nArokamorra may bring her own company as a formation: the Bruisers, Korroka and Kurruka, and the charioteer Garomakak.\n\nMammoths joined the army with the Arrogance book in December 2026.",
+  [
+   "Mantic Companion, Kings of War 4th edition list builder (Ogres)",
+   "Mantic Games news, \"Kings of War: Arrogance pre-orders now live\"",
+   "honest4s, Ogre army review"
+  ]
+ ],
+ "units": {
+  "matriarch": "the-matriarch",
+  "warlord": "ogre-warlord-and-sergeants",
+  "warlord-on-chariot": "ogre-warlord-and-sergeants",
+  "sergeant": "ogre-warlord-and-sergeants",
+  "boomer-sergeant": "ogre-warlord-and-sergeants",
+  "grokagamok": "grokagamok",
+  "arokamorra": "arokamorra",
+  "bruisers": "arokamorra",
+  "korroka-and-kurruka": "arokamorra",
+  "garomakak": "arokamorra",
+  "red-goblins": "red-goblins",
+  "red-goblin-scouts": "red-goblins",
+  "red-goblin-scout-sniffs": "red-goblins",
+  "red-goblin-biggit": "red-goblins",
+  "red-goblin-blaster": "red-goblins",
+  "red-goblin-slasher": "red-goblins",
+  "warriors": "ogre-warriors",
+  "boomers": "shooters-and-boomers",
+  "shooters": "shooters-and-boomers",
+  "hunters": "ogre-hunters",
+  "boomer-chariots": "ogre-chariots",
+  "warrior-chariots": "ogre-chariots",
+  "siege-breakers": "siege-breakers",
+  "giant": "giants",
+  "mammoth": "mammoth"
+ },
+ "add": {
+  "the-matriarch": [
+   "Matriarchs are deeply respected among the ogres. They often command units, know tactics as well as any general and are fine fighters, which many enemies have learned too late.\n\nIn the 4th edition army a Matriarch is a Warlord choice who inspires and steadies the units around her. She may ride a chariot, and with her as the General Regiments of Berserker Braves are Core.",
+   [
+    "Mantic Games web store, \"Ogre Matriarch\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  ],
+  "ogre-warlord-and-sergeants": [
+   "Warlords travel all over Pannithor and come back to the Thing every few years to win a new generation of braves for a life of war in far lands. A brave recruited there gets weapons training and battlefield drill, and the best of them become Sergeants.\n\nIn the 4th edition army a Warlord on foot as the General lets Regiments of Warriors grow into Hordes, and a Warlord on a chariot makes Warrior Chariots Core. Sergeants carry their orders further than others, and a Boomer Sergeant fires a brace of boomsticks or a heavy crossbow.",
+   [
+    "Mantic Games web store, \"Ogre Warlord\"",
+    "Mantic Games web store, \"Ogre Sergeant\"",
+    "Mantic Games web store, \"Ogre Boomer Sergeant\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  ],
+  "grokagamok": [
+   "In the 4th edition army he is a unique Warlord choice. He strikes harder than any other ogre leader and knows no fear, and as the General he can bring more Siege Breakers than others.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  ],
+  "arokamorra": [
+   "In the 4th edition army she is a unique hero with a snapping beast at her side. She makes the Large Infantry and chariots near her more brutal. Her company can follow her as a formation: the Bruisers with sword and shield, Korroka and Kurruka with their boomsticks, and Garomakak on his chariot. All of them cross rough ground as if it were a road.",
+   [
+    "Mantic Games web store, \"Arokamorra\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  ],
+  "red-goblins": [
+   "The crew of a Red Goblin Blaster is chosen by lot, and nobody wants to win. The plan is to roll the cart up to the enemy, light the fuse and run. The fuse does not always wait.\n\nIn the 4th edition army Red Goblins are the cheap Core units of the Ogres. Scouts on mawbeasts strike from the flank, Sniffs shoot from the saddle and slip away, and a Biggit keeps them all in line. The Slasher carries a sharpstick thrower, and the Blaster is gone at the end of the Turn in which it hits.",
+   [
+    "Mantic Games web store, \"Ogres Red Goblin Blaster\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  ],
+  "ogre-warriors": [
+   "In the 4th edition army Warriors are the Core of the tribe, with shields or with two-handed weapons. A Horde of them is rare and needs a Warlord as the General.",
+   [
+    "Mantic Games web store, \"Ogre Warriors / Boomers Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  ],
+  "shooters-and-boomers": [
+   "In the 4th edition army Boomers fire a storm of shot at 12\" and are not helpless in a fight. Shooters reach 30\" with heavy crossbows that go through any armour, but they must stand still to reload.",
+   [
+    "Mantic Games web store, \"Ogre Shooters Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  ],
+  "ogre-hunters": [
+   "The steppe gives a tribe two choices: hunt its giant beasts, or be eaten by them. In the 4th edition army Hunters are the fastest ogres on foot. They move freely through woods and swamps, entangle whoever attacks them and are at their best against monsters and large enemies.",
+   [
+    "Mantic Games web store, \"Ogre Hunters Troop\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  ],
+  "ogre-chariots": [
+   "In the 4th edition army Warrior Chariots ride down infantry and cavalry, and Boomer Chariots fire 15 boomsticks before they charge.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  ],
+  "siege-breakers": [
+   "In the 4th edition army their shields protect them from the front, and they are slower than other ogres but much harder to stop. Grokagamok as the General can bring more of them.",
+   [
+    "Mantic Games web store, \"Ogre Siege Breakers Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  ],
+  "giants": [
+   "In the 4th edition Ogre army a Giant carries a club, which is best against crowds, or a cleaver, which is best against large enemies. Nobody knows how many attacks he will make, himself included.",
+   [
+    "Mantic Games web store, \"Kings of War Giant Three Pack\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  ],
+  "mammoth": [
+   "Ogres herd mammoths down from the northern Mammoth Steppe, and a crew urges each of them into battle. Their hide shrugs off blows that would kill smaller beasts.\n\nIn the 4th edition Ogre army a Mammoth is a Titan that tramples infantry and cavalry. The Big Deal rides one himself.",
+   [
+    "Mantic Games web store, \"Ogre Mammoth\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Nomagarok",
+   "kind": "person",
+   "units": [
+    "nomagarok"
+   ],
+   "aliases": [
+    "Nomagarok"
+   ],
+   "text": "Nomagarok is a shaman of the ogres and one of the named heroes of their 4th edition army. The more ogres of the tribe stand around Nomagarok, the stronger the magic becomes. Ogres healed by it fly into a rage and fight more savagely.\n\nIn the 4th edition army Nomagarok is a unique hero who casts Bane Chant, Heal and Lightning Bolt. Mantic has not published a story or a picture that we could find.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  },
+  {
+   "title": "The Big Deal",
+   "kind": "person",
+   "units": [
+    "the-big-deal"
+   ],
+   "aliases": [
+    "The Big Deal"
+   ],
+   "text": "The Big Deal is an ogre Warlord who goes to war on the back of a mammoth. Mantic announced him with the words that the Big Deal is now a Mammoth Warlord.\n\nIn the 4th edition army he is a unique Titan and the largest General the Ogres can have. Hunters and Mammoths near him charge further, and he can bring more Mammoths than any other leader. Mantic has not published more of his story that we could find.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)",
+    "Mantic Games news, \"Kings of War: Fracture preview, armies and rules\""
+   ]
+  },
+  {
+   "title": "Ogre Paymaster",
+   "kind": "unit",
+   "units": [
+    "paymaster"
+   ],
+   "aliases": [
+    "Paymaster",
+    "Ogre Paymaster",
+    "Docamorragrok"
+   ],
+   "text": "An ogre company fights for money, so the one who carries the money is one of its most important members. Mantic's Vanguard range has the same model as the Quartermaster.\n\nIn the 4th edition army a Paymaster is a weak fighter for an ogre but inspires everyone around, on foot or on a chariot. One Paymaster may be Docamorragrok, called Doc, who patches up a unit at the start of each Turn and makes it harder to break.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  },
+  {
+   "title": "Ogre Warlock",
+   "kind": "unit",
+   "units": [
+    "ogre-warlock"
+   ],
+   "aliases": [
+    "Ogre Warlock",
+    "Ogre Warlocks"
+   ],
+   "text": "Warlocks are shamans and warriors at once. They wear jangling charms and carry huge staffs that show their rank in the tribe. Their magic comes from a deep bond with the wild steppe, and they roar it out with chants, war songs and sheer effort.\n\nIn the 4th edition army a Warlock draws power from the ogres standing nearby. Only the Ogres know the spell Steppe Storm, which spoils the enemy's best blows and shots.",
+   "src": [
+    "Mantic Games web store, \"Ogre Warlock\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  },
+  {
+   "title": "Ogre Berserkers",
+   "kind": "unit",
+   "units": [
+    "berserker-braves",
+    "berserker-bully"
+   ],
+   "aliases": [
+    "Berserker Braves",
+    "Berserker Brave",
+    "Berserker Bully",
+    "Berserker Bullies",
+    "Ogre Berserkers"
+   ],
+   "text": "Berserker Braves are the zealots of the ogre tribes. They march to war with the ogre gods and shamans behind them, under banners painted with marks of devotion and to the beat of tribal drums. Those given a position of honour are even more fanatical than the rest.\n\nBerserker Bullies lead them from the front. They are not subtle, and neither are the hungry crocodogs they keep as pets.\n\nIn the 4th edition army Berserker Braves make more attacks than any other ogres on foot, know no fear and charge further than expected. With a Bully or a Matriarch in charge their Regiments are Core.",
+   "src": [
+    "Mantic Games web store, \"Metal Ogre Berserker Command\"",
+    "Mantic Games web store, \"Ogre Berserker Bully\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  },
+  {
+   "title": "Crocodogs",
+   "kind": "unit",
+   "units": [
+    "crocodog-pack"
+   ],
+   "aliases": [
+    "Crocodog",
+    "Crocodogs",
+    "Crocodog Pack"
+   ],
+   "text": "A crocodog is a strange and angry beast. An ogre mercenary company is said to have found the first ones while fighting in the swamps of Khopacati. Ogre warriors have kept them as pets and fighting companions ever since, because nobody else is mad enough to try to tame them.\n\nIn the 4th edition army a Crocodog Pack is a small, fast unit that hunts enemy heroes and bites savagely.",
+   "src": [
+    "Mantic Games web store, \"Ogre Crocodogs\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Ogres)"
+ ],
+ "links": {
+  "Mantic Companion, Kings of War 4th edition list builder (Ogres)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/",
+  "Mantic Games news, \"Kings of War: Arrogance pre-orders now live\"": "https://www.manticgames.com/news/kings-of-war-arrogance-pre-orders-now-live/",
+  "Mantic Games news, \"Kings of War: Fracture preview, armies and rules\"": "https://www.manticgames.com/news/kings-of-war-fracture-preview-armies-and-rules/",
+  "honest4s, Ogre army review": "https://honest4s.com/army-reviews/ogres",
+  "Mantic Games web store, \"Ogre Matriarch\"": "https://www.manticgames.com/vanguard/ogres/ogre-support-pack-matriarch/",
+  "Mantic Games web store, \"Ogre Warlord\"": "https://www.manticgames.com/kings-of-war/ogres/warlord/",
+  "Mantic Games web store, \"Ogre Sergeant\"": "https://www.manticgames.com/kings-of-war/ogres/sergeant/",
+  "Mantic Games web store, \"Ogre Boomer Sergeant\"": "https://www.manticgames.com/kings-of-war/ogres/ogre-boomer-sergeant/",
+  "Mantic Games web store, \"Arokamorra\"": "https://www.manticgames.com/kings-of-war/ogres/arokamorra/",
+  "Mantic Games web store, \"Ogres Red Goblin Blaster\"": "https://www.manticgames.com/kings-of-war/ogres/red-goblin-blaster/",
+  "Mantic Games web store, \"Ogre Warriors / Boomers Regiment\"": "https://www.manticgames.com/kings-of-war/ogres/warriors-boomers/",
+  "Mantic Games web store, \"Ogre Shooters Regiment\"": "https://www.manticgames.com/kings-of-war/ogres/ogre-shooters-horde/",
+  "Mantic Games web store, \"Ogre Hunters Troop\"": "https://www.manticgames.com/kings-of-war/ogres/ogre-hunters-regiment/",
+  "Mantic Games web store, \"Ogre Siege Breakers Regiment\"": "https://www.manticgames.com/kings-of-war/ogres/ogre-siege-breakers-regiment/",
+  "Mantic Games web store, \"Kings of War Giant Three Pack\"": "https://www.manticgames.com/kings-of-war/goblins/kings-of-war-giant-three-pack/",
+  "Mantic Games web store, \"Ogre Mammoth\"": "https://www.manticgames.com/kings-of-war/ogres/mammoth/",
+  "Mantic Games web store, \"Ogre Warlock\"": "https://www.manticgames.com/kings-of-war/ogres/ogre-warlock-2021/",
+  "Mantic Games web store, \"Metal Ogre Berserker Command\"": "https://www.manticgames.com/kings-of-war/ogres/metal-ogre-berserker-command/",
+  "Mantic Games web store, \"Ogre Berserker Bully\"": "https://www.manticgames.com/kings-of-war/ogres/ogre-berserker-bully/",
+  "Mantic Games web store, \"Ogre Crocodogs\"": "https://www.manticgames.com/kings-of-war/ogres/ogre-crocodogs/"
+ },
+ "captions": {
+  "nomagarok": "An older Ogre Warlord model, standing in for Nomagarok",
+  "the-big-deal": "The Ogre Mammoth, standing in for The Big Deal",
+  "warlord-on-chariot": "An older Ogre standard bearer on a chariot, standing in for a Warlord",
+  "red-goblins": "A Goblin Spitter, standing in for a Red Goblin",
+  "red-goblin-scouts": "Goblin Fleabag Riders, standing in for Red Goblin Scouts",
+  "red-goblin-scout-sniffs": "Goblin Fleabag Rider Sniffs, standing in for Red Goblin Scout Sniffs",
+  "red-goblin-slasher": "The Goblin Slasher, standing in for a Red Goblin Slasher"
+ },
+ "credits": {}
+}
