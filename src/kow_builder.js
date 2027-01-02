@@ -16,7 +16,7 @@ const k4OpenAdd = new Set();
 const k4OpenUnits = new WeakSet();
 const k4OpenForms = new Set();
 let k4Lists = [];
-try { k4Lists = JSON.parse(store(true, K4_LS) || "[]").filter(l => l.faction !== "samples"); } catch (e) { k4Lists = []; }
+try { k4Lists = JSON.parse(store(true, K4_LS) || "[]").filter(l => l.faction !== "samples" && l.faction !== "varangur"); } catch (e) { k4Lists = []; }
 const k4SaveLists = () => store(false, K4_LS, JSON.stringify(k4Lists));
 const k4LimitOf = l => (l && l.limit) || K4_LIMIT;
 const k4Find = id => k4Lists.find(l => l.id === id) || null;
