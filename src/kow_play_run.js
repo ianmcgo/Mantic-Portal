@@ -17,6 +17,7 @@ function k4pNowUp() {
   Object.assign(P4, {menu: null, ord: null, undo: null, tg: null, cmd: null, brk: null});
   if (p === "roll") k4pEdgeRoll();
   else if (p === "zone") k4pDeploy(g.win1);
+  else if (p === "tunnel") k4pTunEnd(g.side, k4pTunBest(g.side));
   else if (p === "deploy") { const s = g.depSide; P4.place = null; k4pAIPlace(s); k4pDepSwap(s); k4pDepNext(); }
   else if (p === "scout") k4pScoutEnd(k4pScouts(g.side)[0]);
   else if (p === "ready") k4pFirst();
@@ -42,6 +43,14 @@ function k4pEmbig(u) {
   u.emb = P4.g.tc;
   k4pSetSt(v, "embg", 1, 1);
   k4pLog(`${k4pNm(v)} has +2 Nerve until the start of its next Turn (Embiggen).`, u.side);
+}
+function k4pDoc() {
+  P4.g.units.filter(u => u.side === P4.g.side && kpIn(u) && u.R.includes("Docamorragrok")).forEach(u => {
+    const v = k4pPals(u).filter(w => kpDist(u, w) <= 6 && k4pNeB(w) < 99).sort((a, b) => k4pBusy(b) - k4pBusy(a) || b.dmg / k4pNeB(b) - a.dmg / k4pNeB(a) || b.pts - a.pts)[0];
+    if (!v) return;
+    k4pSetSt(v, "doc", 1, 1);
+    k4pLog(`${k4pNm(v)} has +2 Nerve until the start of its next Turn (Docamorragrok).`, u.side);
+  });
 }
 function k4pEye() {
   P4.g.units.filter(u => u.side === P4.g.side && kpIn(u) && u.R.includes("Eye in the Sky")).forEach(u => {
@@ -235,21 +244,22 @@ function k4pCast(u, S) {
     if (n) S.pal.map(k4pUnit).forEach(w => { if (k4pSt(w, "nobk")) return; k4pSetSt(w, "bark", k4pSt(w, "bark") + 1, 1); L(`${k4pNm(w)} gets a Barkskin token.`); });
     if (n) S.foe.map(k4pUnit).forEach(w => { const d = k4pHurt(w, k4pRollDmg(`${nm}, ${k4pNm(w)}`, {dn: k4pNeed(parseInt(w.de) - 2 + (k4pSt(u, "weak") ? 1 : 0)).need}, n, k4pCol(u), [u.id, w.id])); L(`${D.n}: ${k4pNm(w)} takes ${d} damage.`); k4pShotHurt(w, d, S); });
   } else if (S.dm) {
-    const busy = k4pBusy(v), d = k4pHurt(v, k4pRollDmg(nm, S, n, k4pCol(u), pr));
-    L(`${head}, ${d} damage.`);
-    k4pShotHurt(v, d, S);
+    const d = k4pHurt(v, k4pRollDmg(nm, S, n, k4pCol(u), pr));
+    L(`${head}, ${d} damage${S.eat ? " (Eat the Weak)" : ""}.`);
+    if (!S.eat) k4pShotHurt(v, d, S);
     if (d && D.fb) k4pFrost(v);
     if (D.n === "Fireball") k4pSear(u, v, d);
-    if (D.n === "Drain Life" && d) { const w = [u].concat(k4pPals(u).filter(x => kpDist(u, x) <= 6)).sort((a, b) => !!k4pSt(a, "sear") - !!k4pSt(b, "sear") || b.dmg - a.dmg)[0], k = k4pHeal(w, d); if (k) L(`${k4pNm(w)} regains ${k} damage.`); }
+    if (D.n === "Drain Life" && d) { const w = [u].concat(k4pPals(u).filter(x => kpDist(u, x) <= 6 && !(S.eat && x === v))).sort((a, b) => !!k4pSt(a, "sear") - !!k4pSt(b, "sear") || b.dmg - a.dmg)[0], k = k4pHeal(w, d); if (k) L(`${k4pNm(w)} regains ${k} damage.`); }
+    if (S.eat && k4pDev(v)) { L(`${k4pNm(v)} is Devastated by its own side.`); k4pRout(v); }
     if (D.n === "Wither and Perish" && h.raw) k4pSetSt(v, "weak", 1, 1);
   } else {
     L(`${head}.`);
     if (S.scg && n) k4pSing(u, v, S, n, nm, pr);
     if (n) ({
-      "Bane Chant": () => { k4pSetSt(v, "bane", 1, 0); if (u.R.includes("Refined Magic") && v.tr.includes("Elemental")) k4pSetSt(v, "ref", 1, 0); }, "Barkskin": () => k4pSetSt(v, "bark", k4pSt(v, "bark") + n, 1), "Bastion": () => k4pSetSt(v, "bast", 1, 1),
-      "Celestial Restoration": () => k4pHeal(v, n), "Heal": () => k4pHeal(v, n), "Martyr's Prayer": () => { u.dmg += k4pHeal(v, n); },
+      "Bane Chant": () => { k4pSetSt(v, "bane", 1, 0); if (u.R.includes("Eye of the Abyss")) k4pSetSt(v, "abys", 1, 0); if (u.R.includes("Refined Magic") && v.tr.includes("Elemental")) k4pSetSt(v, "ref", 1, 0); }, "Barkskin": () => k4pSetSt(v, "bark", k4pSt(v, "bark") + n, 1), "Bastion": () => k4pSetSt(v, "bast", 1, 1),
+      "Celestial Restoration": () => k4pHeal(v, n), "Heal": () => { if (k4pHeal(v, n) && u.R.includes("Bloodrage") && v !== u && parseInt(v.me)) { k4pSetSt(v, "rage", 1, 0); L(`Bloodrage: ${k4pNm(v)} has Vicious (Combat) this Turn.`); } }, "Martyr's Prayer": () => { u.dmg += k4pHeal(v, n); },
       "Hex": () => k4pSetSt(v, "hex", 1, 1), "Host Shadowbeast": () => k4pSetSt(v, "host", Math.max(n, k4pSt(v, "host")), 1), "Mind Fog": () => k4pShotHurt(v, 0, S, 1),
-      "Scorched Earth": () => k4pSetSt(v, "scor", 1, 1), "Veil of Shadows": () => { k4pSetSt(u, "veil", 1, 1); P4.g.aura = true; }, "Weakness": () => k4pSetSt(v, "weak", 1, 1), "Slime them!": () => { if (v.st) delete v.st.frz; k4pSetSt(v, "slim", k4pSt(v, "slim") + n, 1); L(`${k4pNm(v)} is slimed: −${k4pSt(v, "slim")} Speed and no Fly.`); },
+      "Scorched Earth": () => k4pSetSt(v, "scor", 1, 1), "Veil of Shadows": () => { k4pSetSt(u, "veil", 1, 1); P4.g.aura = true; }, "Weakness": () => k4pSetSt(v, "weak", 1, 1), "Slime them!": () => { if (v.st) delete v.st.frz; k4pSetSt(v, "slim", k4pSt(v, "slim") + n, 1); L(`${k4pNm(v)} is slimed: −${k4pSt(v, "slim")} Speed and no Fly.`); }, "Steppe Storm": () => k4pSetSt(v, "strm", 1, 1),
       "The Dark Pit": () => k4pPitPut(u, v), "Whispers of Wickedness": () => k4pSetSt(v, "whis", 1, 1),
       "Wind Blast": () => { if (S.sy) k4pSing(u, v, S, n, nm, pr); const r = k4pSlide(v, k4pPushDir(u, v, 0), n); L(`${k4pNm(v)} is pushed ${r.m.toFixed(1)}".`); }, "Enthral": () => { if (S.sy) k4pSing(u, v, S, n, nm, pr); const r = k4pSlide(v, k4pPushDir(u, v, 1), n); L(`${k4pNm(v)} is pulled ${r.m.toFixed(1)}".`); if (r.hit === u && u.R.includes("Beguilement")) k4pBeguile(u, v); },
       "Surge": () => { const r = k4pSlide(v, apFwd(v.a), n); if (u.R.includes("Quake") && v.tr.includes("Elemental")) k4pSetSt(v, "quak", 1, 0); L(`${k4pNm(v)} surges ${r.m.toFixed(1)}".`); if (r.hit && k4pRunInto(v, r) && self && v.R.includes("Primal Scream")) { k4pSetSt(v, "scream", 1, 0); L(`Primal Scream: ${k4pNm(v)} has 3 more Attacks in this Combat Phase.`); } }
@@ -300,6 +310,7 @@ function k4pTurn(s) {
     if (u.dmg && !k4pSt(u, "sear") && u.R.includes("Darklord's Onyx Ring") && !u.used.onyx) { u.used.onyx = 1; const D = Array.from({length: u.dmg}, () => kpRoll(6)), n = D.filter(v => v > 3).length; k4pQ(`${k4pNm(u)}, Darklord's Onyx Ring: 4+`, D.map(v => pcDie("d6", v, k4pCol(u), v > 3)), null, [u.id]); u.dmg -= n; k4pLog(`The Onyx Ring heals ${n} damage on ${k4pNm(u)}.`, s); }
     if (u.wav && (k4pHas(u, "Headstrong") || (u.will && u.will === g.tc - 2))) k4pHs(u);
   });
+  k4pDoc();
   k4pShow(() => { if (k4pAI(s)) k4pLater(k4pAIMove, 500); else { P4.rolled = false; k4pAsk(s, "It is your Turn.", k4pToShoot); } }, "Start of the Turn");
 }
 const k4pShooters = () => P4.g.units.filter(u => u.side === P4.g.side && k4pCan(u) && (k4pShots(u).length || k4pSpells(u).length));
@@ -382,7 +393,8 @@ function k4pFightRun() {
       if (most[0] === l) { const ht = k4pSt(u, "hate"), tn = k4pSt(u, "ten") && !S.bl ? 1 : 0; if (ht || tn) { S.xr = ht + tn; S.xn = ht ? "Channel Hatred!" : "Tenacity!"; } }
       let d = 0, n = m * S.mul;
       if (S.half) n = Math.floor(n / 2);
-      if (n) { const h = k4pRollHits(who, S, n, k4pCol(u), pr); d = k4pRollDmg(who, S, h.hits, k4pCol(u), pr); if (h.raw) { if (u.R.includes("Boom")) u.boom = g.tc; if (u.R.includes("Drain Power")) { k4pSetSt(t, "weak", 1, 1); k4pLog(`${k4pNm(t)} is Weakened (Drain Power).`, u.side); } } k4pLog(`${who} strikes ${k4pNm(t)} in the ${K4P_FACE[l.vf]}: ${k4pPl(n, "dice")} on ${S.need}+${S.hin ? " (Hindered)" : ""}, ${k4pPl(h.hits, "hit")}, ${d} damage on ${S.dn}+.`, u.side); }
+      if (n) { const h = k4pRollHits(who, S, n, k4pCol(u), pr); d = k4pRollDmg(who, S, h.hits, k4pCol(u), pr); if (h.raw) { if (u.R.includes("Boom")) u.boom = g.tc; if (u.R.includes("Drain Power")) { k4pSetSt(t, "weak", 1, 1); k4pLog(`${k4pNm(t)} is Weakened (Drain Power).`, u.side); } } k4pLog(`${who} strikes ${k4pNm(t)} in the ${K4P_FACE[l.vf]}: ${k4pPl(n, "dice")} on ${S.need}+${S.hin ? " (Hindered)" : ""}, ${k4pPl(h.hits, "hit")}, ${d} damage on ${S.dn}+.`, u.side);
+        if (k4pSt(u, "abys") && most[0] === l && d < k4pNeB(t) - t.dmg && d < k4pExp(S)) { const h2 = k4pRollHits(`${who}, Eye of the Abyss`, S, n, k4pCol(u), pr), d2 = k4pRollDmg(`${who}, Eye of the Abyss`, S, h2.hits, k4pCol(u), pr); k4pLog(`Eye of the Abyss: ${who} discards ${d} damage, rolls again and does ${d2}.`, u.side); d = d2; } }
       if (S.host && most[0] === l) { const H = {need: 3, dn: k4pNeed(S.de - 3).need}, h = k4pRollHits(`${who}, Shadowbeast`, H, S.host, k4pCol(u), pr), e = k4pRollDmg(`${who}, Shadowbeast`, H, h.hits, k4pCol(u), pr); d += e; k4pLog(`The Shadowbeast of ${who} does ${e} damage.`, u.side); }
       if (S.maw && most[0] === l) { const H = {need: 4, dn: k4pNeed(S.de - 1).need}, h = k4pRollHits(`${who}, mawpups`, H, 6, k4pCol(u), pr), e = k4pRollDmg(`${who}, mawpups`, H, h.hits, k4pCol(u), pr); d += e; k4pLog(`The mawpups of ${who} do ${e} damage.`, u.side); }
       d = k4pHurt(t, d);
