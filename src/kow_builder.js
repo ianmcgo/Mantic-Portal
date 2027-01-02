@@ -57,7 +57,7 @@ function k4CatMap(l) {
   });
   return M;
 }
-const k4Num = (l, id) => l.units.filter(u => u.u === id).length;
+const k4Num = (l, id) => { const f = ((k4GenB(l) || {}).gen || {}).free || {}; return l.units.filter(u => u.u === id && !(f[id] && f[id].includes(u.s))).length; };
 function k4LimOf(l, b) {
   const q = (k4GenB(l) || {}).gen || {}, x = b.lim || "";
   if (q.lim1 && q.lim1.includes(b.id) && !q.lim1.some(id => id !== b.id && k4Num(l, id) > k4LimMax(l, x))) return x + "+1";
@@ -140,7 +140,7 @@ function k4Issues(l) {
   l.units.forEach(u => {
     const p = k4Profile(l, u);
     if (!p) return;
-    n[p.b.id] = (n[p.b.id] || 0) + 1;
+    n[p.b.id] = k4Num(l, p.b.id);
     p.on.forEach(o => {
       if (o.one || o.form) one[o.n] = (one[o.n] || 0) + 1;
       if (o.one1) lb[o.one1] = (lb[o.one1] || 0) + 1;

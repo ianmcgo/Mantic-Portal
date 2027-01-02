@@ -1,0 +1,319 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 2 January 2027. The saved page did not show the Command Orders or the texts of the army's own special rules. They follow a review of the Arrogance book and tournament lists from autumn 2026, in our own words, so check them against your book.",
+ "missing": [],
+ "rules": [
+  [
+   "Power of the Horde",
+   "When it casts Bane Chant, Drain Life, Fireball, Heal or Hex it rolls one more die for each friendly unit with the Orc Trait within 6\", at most three more."
+  ],
+  [
+   "War Drum",
+   "Although it is not a Commander, it may try to give the Command Order Invigorating Carnage in the Movement Phase, with two dice. It cannot give any other order."
+  ],
+  [
+   "Bloodfreeze",
+   "Its Lightning Bolt has Frostbite."
+  ],
+  [
+   "Chain Lightning",
+   "When its Lightning Bolt damages a unit, the lightning jumps to a second enemy unit within 6\" of the first. Roll as many dice against that unit as the damage the first one took. (The number of dice is our reading of a review, not the text of the book.)"
+  ],
+  [
+   "Thunderstruck",
+   "An enemy unit that this Hero damages in Combat has -1 to hit in its next Turn."
+  ],
+  [
+   "The Mansplitters",
+   "With this Hero in the army one Regiment of Morax may become The Mansplitters, a Horde. There is only one such unit in an army."
+  ]
+ ],
+ "orders": {
+  "Tenacity!": {
+   "tn": "3+"
+  },
+  "Tactical Retreat!": {
+   "tn": "4+"
+  },
+  "Green Rage": {
+   "tn": "4+",
+   "min": 2,
+   "eng": {
+    "tn": 5,
+    "min": 1
+   },
+   "k": "greenr",
+   "who": [
+    "Orc",
+    "Forged"
+   ],
+   "t": "The unit has Sustained Attack (Combat) this Turn. Two dice must succeed. If the unit started its Turn Engaged, one 5+ is enough instead."
+  },
+  "Invigorating Carnage": {
+   "tn": "3+",
+   "k": "carn",
+   "t": "This Turn the unit's Lifeleech is higher by the number of successful dice plus 1. A unit without Lifeleech gains it."
+  },
+  "Harness the Storm": {
+   "tn": "4+",
+   "k": "harn",
+   "who": [
+    "Forged"
+   ],
+   "t": "The unit may cast Lightning Bolt this Turn. The number of dice is the number of successful dice plus 2."
+  },
+  "Skull Pole": {
+   "tn": "4+",
+   "k": "skull",
+   "t": "The unit has Brutal this Turn, as high as the number of successful dice, at most Brutal (3)."
+  },
+  "Up and at 'em": {
+   "tn": "4+",
+   "k": "upat",
+   "who": [
+    "Orc"
+   ],
+   "t": "The unit has Wild Charge this Turn, as high as the number of successful dice. It does not add to a Wild Charge the unit already has: use the better one."
+  }
+ },
+ "units": {
+  "krudger": {
+   "opts": {
+    "0": {
+     "n": "Gore",
+     "t": "Mounted on a Gore: Hero/Cav, Sp 8",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   },
+   "gen": {
+    "t": "Gains Command Affinity (Skull Pole). Hordes of Ax may become Legions, with the option on the unit.",
+    "add": [
+     "Command Affinity (Skull Pole)"
+    ]
+   }
+  },
+  "stormbringer": {
+   "stand": "Picture: a Stormbringer on a Manticore, the mounted option",
+   "opts": {
+    "0": {
+     "n": "Manticore",
+     "t": "Mounted on a Manticore: Hero/Cav, Sp 8",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   },
+   "gen": {
+    "t": "Gains Command Affinity (Green Rage). Regiments of Reborn Legionaries are Core.",
+    "add": [
+     "Command Affinity (Green Rage)"
+    ],
+    "cat": [
+     {
+      "u": "reborn-legionaries",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "vohdler": {
+   "stand": "Picture: one of Mantic's Thunderseers, because no picture of Vohdler was found",
+   "gen": {
+    "t": "Redeploy (3) instead of Redeploy (1). Regiments of Thunderseers are Core.",
+    "drop": [
+     "Redeploy (1)"
+    ],
+    "add": [
+     "Redeploy (3)"
+    ],
+    "cat": [
+     {
+      "u": "thunderseers",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "thonaar": {
+   "stand": "Picture: a Riftforged rider from the background book, because no picture of Thonaar was found",
+   "gen": {
+    "t": "Regiments of Reborn Legionaries are Core and do not count for the [R] limit.",
+    "free": {
+     "reborn-legionaries": "R"
+    },
+    "cat": [
+     {
+      "u": "reborn-legionaries",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "stormbringer-on-helstrike-manticore": {
+   "stand": "Picture: a Helstriker, the same kind of rider and beast",
+   "gen": {
+    "t": "Gains Battle Presence (Lifeleech (+2)). One unit of Helstrikers is Core.",
+    "add": [
+     "Battle Presence (Lifeleech (+2))"
+    ],
+    "cat": [
+     {
+      "u": "helstrikers",
+      "to": "core",
+      "n": 1
+     }
+    ]
+   }
+  },
+  "krudger-on-winged-slasher": {
+   "gen": {
+    "t": "Gains Command Affinity (Up and at 'em).",
+    "add": [
+     "Command Affinity (Up and at 'em)"
+    ]
+   }
+  },
+  "stormbringer-on-winged-slasher": {
+   "opts": {
+    "0": {
+     "n": "Helstrikers as Specialist",
+     "t": "As the General: all units of Helstrikers are Specialist instead of Support",
+     "p": 0,
+     "need": "stormbringer-on-winged-slasher",
+     "cat": [
+      {
+       "u": "helstrikers",
+       "to": "spec"
+      }
+     ],
+     "fx": {}
+    }
+   },
+   "gen": {
+    "t": "Gains Strategist (Harness the Storm only): a second Command Order each Turn if at least one of the two is Harness the Storm. May make all units of Helstrikers Specialist, with the option below.",
+    "add": [
+     "Strategist (Harness the Storm only)"
+    ]
+   }
+  },
+  "flagger": {
+   "opts": {
+    "0": {
+     "n": "Gore",
+     "t": "Mounted on a Gore: Hero/Cav, Sp 8",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "riftforger": {
+   "opts": {
+    "0": {
+     "n": "Manticore",
+     "t": "Mounted on a Manticore: Hero/Cav, Sp 8",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "storm-caller": {
+   "opts": {
+    "0": {
+     "n": "Manticore",
+     "t": "Mounted on a Manticore: Hero/Cav, Sp 8",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "krusher": {
+   "stand": "Picture: Mantic's older Krudger model"
+  },
+  "ax": {
+   "stand": "Picture: an Orc Ax from Kings of War: Vanguard",
+   "opts": {
+    "0": {
+     "n": "Legion",
+     "t": "Legion: Att 30, Ne 28+, 250x150 mm base. Any Horde, with a Krudger on foot or on a Gore as the General.",
+     "p": 35,
+     "sz": [
+      "H"
+     ],
+     "need": "krudger",
+     "fx": {
+      "base": "250x150",
+      "size": "Legion"
+     }
+    }
+   }
+  },
+  "morax": {
+   "opts": {
+    "0": {
+     "n": "The Mansplitters",
+     "t": "The Mansplitters [U]: one Regiment becomes a Horde with Att 30, Ne 23+, Unit Strength 4 and a 250x100 mm base. Needs a Krusher in the army.",
+     "p": 85,
+     "sz": [
+      "R"
+     ],
+     "with": "krusher",
+     "fx": {
+      "us": 2,
+      "base": "250x100",
+      "size": "Horde"
+     }
+    }
+   }
+  },
+  "orclings": {
+   "stand": "Picture: the only Orcling on Mantic's own photos, under the hoof of a Krudger's gore"
+  },
+  "reborn-legionaries": {
+   "stand": "Picture: a Riftforged Legionary with a two-handed hammer"
+  },
+  "tundra-wolves": {
+   "stand": "Picture: the Northern Alliance's Tundra Wolves, the same kit"
+  },
+  "storm-giant": {
+   "opts": {
+    "0": {
+     "n": "Giant Cleaver",
+     "t": "Giant Cleaver: Slayer (D6 - Combat)",
+     "ex": "gi",
+     "fx": {
+      "add": [
+       "Slayer (D6 - Combat)"
+      ]
+     }
+    },
+    "1": {
+     "n": "Giant Club",
+     "t": "Giant Club: Rampage (D6 - Combat)",
+     "ex": "gi",
+     "fx": {
+      "add": [
+       "Rampage (D6 - Combat)"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

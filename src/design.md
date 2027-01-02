@@ -1262,6 +1262,15 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Pictures: `cd src && python3 k4_img_xirkaali.py <folder>` (needs scipy). Khulan, Baidar and Lieh Lung are Mantic's 3D renders; the first two keep the painted background because the cut-out lost parts. Stand-ins: Lionsnarl Prideleader, Witch Hunter Hounds, Yan Warrior Monks.
 - Checked: 150 simulated games, every unit used, no overlaps, units off the table or dead links.
 
+### Orcs (v1.248)
+- Source: Ian's saved Companion page (.html), empty list, so `orders` is []. Orders and rules in own words after tabletopbattles.com ("Arrogance: Favourite Faction Updates" and the 4th edition Orcs preview), kowmasters.com printouts (events 476, 481) and the kronikikampanii.pl tier list.
+- Guesses: Chain Lightning rolls as many dice as the damage on the first target (and the app picks the second); Invigorating Carnage has no Trait limit; Thunderstruck also counts for shooting; Redeploy (below); Height 3 for mounted heroes; Cleaver and Club of the Storm Giant are `ex`, neither is forced.
+- Redeploy was missing in five other armies and now works for all of them. Meaning taken from "Vohdler can redeploy one unit after deployment": after deployment, before Scouts, take up to n units off and place them again in the own zone; (Self) is the unit itself; several sources add up. Play: phase `redep`, `g.red` {n, self, L}, `g.redQ` the sides still to come, then the normal deploy phase with only those units. The AI picks units with no enemy in front of them.
+- New keys. Order `eng` {tn, min}: other numbers for a unit that started its Turn Engaged (`u.eng0`), read by `k4pCmdO`. General `free` {unit id: sizes}: these sizes do not count for the limit (Thonaar).
+- Play: orders greenr, carn, harn, skull, upat; states grn, carn, skul, upat, thun. `k4pCmdOnly` is the one order a unit that is no Commander may give (Valour of Man, War Drum). `k4pStr1` and `k4pCmdPair` handle "Strategist (X only)": the second order is allowed if one of the two is X; `c.cmdL` is the last order. `k4pChain` is Chain Lightning.
+- Pictures: `cd src && python3 k4_img_orcs.py <folder of store pictures> [unit ids]` (needs scipy). Stand-ins are named under the picture (`stand`): Stormbringer, Vohdler, Thonaar, Stormbringer on Helstrike Manticore, Krusher, Ax, Orclings, Reborn Legionaries, Tundra Wolves.
+- Checked: 163 simulated games against all armies, every Orc unit used, no overlaps, units off the table or dead links; limits, orders and dice by script; builder, wiki and the Redeploy step on desktop and phone sizes; no pictures in the printout.
+
 ### Siege (Beta) and dice roller (v1.166)
 - src/kow_siege.py: the Siege (Beta) chapter from Mantic's Siege Rules (Beta) PDF, plus FORTS (name, Ht, De, Ne, note), which build.py also puts in K4.forts for the dice roller. src/kow_siege_img.py <pdf> takes the 4 paintings out of the PDF without the watermark.
 - The Beta contradicts itself on Siege Artillery (75 or 80 points) and gives no points for Wall Trap; the chapter says so. Siege units are not in the army builder.

@@ -1,6 +1,6 @@
 {
  "note": "Army list with the stats and points of the Mantic Companion on 1 January 2027. The saved page did not show the army's Command Orders, so they and Faith in Humanity follow list printouts of this army from autumn 2026, before the Arrogance book. Check them against your book.",
- "missing": ["Bob or Amanda", "Redeploy", "The Captain"],
+ "missing": ["Bob or Amanda", "The Captain"],
  "rules": [
   ["Faith in Humanity", "Its Lightning Bolt rolls 1 more die for each friendly unit with the Stoic Trait within 6\", up to 3 more."],
   ["Valour of Man", "In the Movement Phase this unit may try to give the Command Order Indomitable Will, with 3 dice and +1 on each of them. It cannot give any other order."]

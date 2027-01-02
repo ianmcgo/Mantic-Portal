@@ -33,6 +33,7 @@ SR_ADV = [
     ("Command Projection (n)", "It may give Command Orders to units up to n\" away instead of 12\". Your General has Command Projection (15\")."),
     ("Command Specialist", "It rolls one more die when it gives a Command Order. Your General has it."),
     ("Deadly Blow", "Each natural 6 when rolling to damage causes 2 damage instead of 1. It may be limited to one phase."),
+    ("Redeploy (n)", "After both armies are deployed and before Scouts move, it may take up to n friendly units, itself included, off the table and place them again in your deployment zone. Redeploy (Self) only works on the unit itself. (Our reading of reviews of this edition; check it against your book.)"),
     ("Strategist", "It may give two Command Orders in each of your Turns instead of one."),
     ("Sustained Attack", "Each natural 6 to hit counts as two hits. It may be limited to one phase, such as Sustained Attack (Ranged)."),
 ]

@@ -1,0 +1,204 @@
+{
+ "faction": "orcs",
+ "section": [
+  "The 4th edition puts two kinds of orc in one army. The old hordes still fight with ax, tusk and wheel: Ax and Greatax on foot, Morax in a frenzy, Gore Riders and chariots on the flanks. Beside them march the Riftforged, remade by the storm: Legionaries in heavy armour, Thunderseers, Helstrikers on winged beasts and the towering Storm Giants.\n\nThe General decides which side grows. A Krudger lets Hordes of Ax swell into Legions. A Stormbringer brings more Reborn Legionaries, or more Helstrikers if he flies himself, and Vohdler opens the army to the Thunderseers.\n\nFive Command Orders belong to this army. Green Rage and Up and at 'em drive a unit forward, Skull Pole frightens the enemy, Invigorating Carnage heals a unit as it kills, and Harness the Storm lets Riftforged units throw lightning.",
+  [
+   "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+  ]
+ ],
+ "units": {
+  "krudger": "krudger-and-krushers",
+  "krusher": "krudger-and-krushers",
+  "flagger": "krudger-and-krushers",
+  "krudger-on-winged-slasher": "winged-slasher",
+  "stormbringer-on-winged-slasher": "winged-slasher",
+  "stormbringer": "stormbringers",
+  "stormbringer-on-helstrike-manticore": "stormbringers",
+  "godspeaker": "orc-godspeakers",
+  "riftforger": "riftforgers-and-the-stormforged-shrine",
+  "stormforged-shrine": "riftforgers-and-the-stormforged-shrine",
+  "storm-caller": "stormcallers",
+  "ax": "ax-greatax-and-longax",
+  "greatax": "ax-greatax-and-longax",
+  "skulks": "skulks-and-outriders",
+  "riftforged-legionaries": "riftforged-legionaries",
+  "reborn-legionaries": "riftforged-legionaries",
+  "morax": "morax",
+  "orclings": "orclings",
+  "gore-riders": "gore-riders-and-chariots",
+  "orc-chariots": "gore-riders-and-chariots",
+  "fight-wagons": "gore-riders-and-chariots",
+  "trolls": "trolls-and-troll-bruisers",
+  "thunderseers": "thunderseers",
+  "tundra-wolves": "tundra-wolf-pack",
+  "helstrikers": "helstrikers",
+  "ambarox": "ambarox",
+  "war-drum": "war-drum",
+  "stormslayer": "stormslayers",
+  "storm-giant": "storm-giants"
+ },
+ "add": {
+  "krudger-and-krushers": [
+   "In the 4th edition a Krudger leads on foot, on a gore or on a Winged Slasher. As the General on foot or on a gore he turns Hordes of Ax into Legions. A Krusher is the best duellist of the army and never loses heart. With him comes the most feared band of Morax, The Mansplitters. A Flagger hardly fights at all, but orcs far and wide hold their ground when they see his banner.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "winged-slasher": [
+   "A Winged Slasher carries a Krudger or a Stormbringer in the 4th edition and is among the strongest units of the army. The Krudger hits harder. The Stormbringer's beast breathes a storm, and as the General he makes room for more Helstrikers.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "stormbringers": [
+   "Stormbringers are the Warlords of the Riftforged in the 4th edition. On foot or on a Manticore they spur their followers into a Green Rage and bring more Reborn Legionaries into the army. On a Helstrike Manticore they fly, and units that fight beside such a General heal as they kill.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "orc-godspeakers": [
+   "The magic of a Godspeaker grows with the crowd in the 4th edition. Each orc unit close by makes the spells stronger, up to a limit.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "riftforgers-and-the-stormforged-shrine": [
+   "Riftforgers are sturdy minor heroes in the 4th edition, on foot or on a Manticore. An army has only one Stormforged Shrine. It gives courage to the units around it and throws the strongest lightning the orcs have, which can leap from one enemy to the next.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "stormcallers": [
+   "In the 4th edition a Storm Caller is the wizard of the Riftforged. The lightning of a Storm Caller freezes as well as burns, and nobody is better at making the Riftforged Harness the Storm.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "ax-greatax-and-longax": [
+   "Ax are the Core of the 4th edition army: solid, well protected and cheap for their strength. Under a Krudger their Hordes can become Legions. Greatax give up their shields to hit harder. Longax are not in the 4th edition list.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "skulks-and-outriders": [
+   "Skulks scout ahead of the army with bows in the 4th edition. Outriders are not in the 4th edition list.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "riftforged-legionaries": [
+   "Riftforged Legionaries are the Core infantry of the storm in the 4th edition, better fighters than Ax and just as well armoured. Reborn Legionaries are rarer and hit harder, and they keep up their own courage. Under a Stormbringer or Thonaar they become a Core choice.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "morax": [
+   "Morax carry an ax in each hand and attack more often than any other orc infantry in the 4th edition. They feel no fear, and nobody knows how far their charge will go. With a Krusher in the army one Regiment grows into a Horde, The Mansplitters.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "orclings": [
+   "Orclings fight in swarms in the 4th edition. They are the cheapest unit of the army, good for slowing an enemy down and hard to hit from afar.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "gore-riders-and-chariots": [
+   "Gore Riders are the Core cavalry of the 4th edition army. Orc Chariots crash into infantry with a heavy charge. Fight Wagons are slower to build up speed, but carry more orcs, who strike many times and are never afraid.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "trolls-and-troll-bruisers": [
+   "Orcs use Trolls as Specialists in the 4th edition. Trolls heal their own wounds and do not need a hero to keep them in line. Troll Bruisers are not in the orc list.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "thunderseers": [
+   "Thunderseers see a little of what is to come. In the 4th edition they may take a new place after both armies have set up. Magic has trouble touching them and rough ground does not slow them. With Vohdler as the General their Regiments are a Core choice.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "tundra-wolf-pack": [
+   "Tundra Wolves also run with the orcs in the 4th edition. They are the fastest unit on the ground in the army, quick to turn and at home in rough country.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "helstrikers": [
+   "Helstrikers are the flying cavalry of the Riftforged in the 4th edition. They hit hard, frighten the enemy and heal themselves as they fight. Two kinds of Stormbringer make more room for them in the army.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "ambarox": [
+   "In the 4th edition an Ambarox is a monster that fights from a distance, with blasts of energy that reach half the table.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "war-drum": [
+   "The War Drum is the heartbeat of the 4th edition army. Orcs nearby hold out longer and enemies nearby lose heart. It is no Commander, yet its beat can call up Invigorating Carnage by itself.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "stormslayers": [
+   "Stormslayers hunt the largest enemies in the 4th edition. They are never afraid and heal their own wounds.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ],
+  "storm-giants": [
+   "A Storm Giant carries a cleaver against large enemies or a club against infantry in the 4th edition. Just standing near one hurts, and it can push enemies back with a blast of wind.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Thonaar",
+   "kind": "person",
+   "units": [
+    "thonaar"
+   ],
+   "text": "Thonaar is a named Warlord of the Riftforged Orcs. Our sources give the rules but no story.\n\nIn the 4th edition Thonaar rides into battle, and an army can only have one. An enemy wounded by Thonaar is left Thunderstruck and fights worse in its next Turn. As the General, Thonaar brings as many Regiments of Reborn Legionaries as the army can pay for.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ],
+   "aliases": []
+  },
+  {
+   "title": "Vohdler",
+   "kind": "person",
+   "units": [
+    "vohdler"
+   ],
+   "text": "Vohdler is a named Warlord who leads the Thunderseers of the Riftforged Orcs. Our sources give the rules but no story.\n\nIn the 4th edition Vohdler can move a unit to a new place after both armies have set up, and up to three units as the General. Regiments of Thunderseers are then a Core choice.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+   ],
+   "aliases": []
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Orcs)"
+ ],
+ "links": {
+  "Mantic Companion, Kings of War 4th edition list builder (Orcs)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/"
+ },
+ "captions": {
+  "stormbringer": "A Stormbringer on a Manticore, the mounted option",
+  "vohdler": "A Thunderseer, standing in for Vohdler",
+  "thonaar": "A Riftforged rider, standing in for Thonaar",
+  "stormbringer-on-helstrike-manticore": "A Helstriker, standing in for the Stormbringer",
+  "krusher": "An older model of a Krudger, standing in for the Krusher",
+  "reborn-legionaries": "A Riftforged Legionary with a two-handed hammer, standing in for the Reborn",
+  "orclings": "An Orcling under the hoof of a gore"
+ },
+ "credits": {}
+}

@@ -1,0 +1,463 @@
+{
+ "id": "orcs",
+ "name": "Orcs",
+ "units": [
+  {
+   "id": "krudger",
+   "name": "Krudger",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Individual", "Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "14+", "ht": 2, "pts": 135 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Command Affinity (Skull Pole). Any Ax Hordes in this army may upgrade to a Legion (gaining Att:30, Ne 28+ and with Base: 250x150mm) for +35pts.",
+   "opts": [ { "t": "Mount on a Gore, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 25, "fx": {} }
+   ]
+  },
+  {
+   "id": "stormbringer",
+   "name": "Stormbringer",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Individual", "Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "15+", "ht": 2, "pts": 135 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Command Affinity (Green Rage). Regiments of Reborn Legionaries in this army are Core choices.",
+   "opts": [ { "t": "Mount on a Manticore, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 25, "fx": {} }
+   ]
+  },
+  {
+   "id": "vohdler",
+   "name": "Vohdler",
+   "type": "Hero/Mon Inf",
+   "rules": [ "Crushing Strength (2)", "Inspiring", "Pathfinder", "Spellward", "Redeploy (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "9", "ne": "16+", "ht": 3, "pts": 180 }
+   ],
+   "warlord": 1,
+   "gent": "Increase Redeploy from (1) to (3). Regiments of Thunderseers in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "thonaar",
+   "name": "Thonaar",
+   "type": "Hero/Cav",
+   "rules": [ "Crushing Strength (2)", "Individual", "Inspiring", "Deadly Blow", "Thunderstruck"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "16+", "ht": 3, "pts": 195 }
+   ],
+   "warlord": 1,
+   "gent": "Regiments of Reborn Legionaries in this army are Core choices and lose the [R] limitation.",
+   "opts": []
+  },
+  {
+   "id": "stormbringer-on-helstrike-manticore",
+   "name": "Stormbringer on Helstrike Manticore",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Brutal (1)", "Crushing Strength (2)", "Fly", "Inspiring", "Lifeleech (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "15+", "ht": 4, "pts": 190 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Battle Presence (Lifeleech +2). One unit of Helstrikers in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "krudger-on-winged-slasher",
+   "name": "Krudger on Winged Slasher",
+   "type": "Hero/Titan",
+   "rules": [ "Crushing Strength (3)", "Fly", "Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "18+", "ht": 5, "pts": 260 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Command Affinity (Up and at 'em).",
+   "opts": []
+  },
+  {
+   "id": "stormbringer-on-winged-slasher",
+   "name": "Stormbringer on Winged Slasher",
+   "type": "Hero/Titan",
+   "rules": [ "Crushing Strength (3)", "Fly", "Inspiring", "Storm Breath: 12\", Piercing (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "4+", "de": "5+", "us": 2, "att": "10", "ne": "19+", "ht": 5, "pts": 275 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Strategist (Harness the Storm only). May choose to make all units of Helstrikers in this army Specialist choices.",
+   "opts": []
+  },
+  {
+   "id": "flagger",
+   "name": "Flagger",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Individual", "Very Inspiring", "Yielding"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "11+", "ht": 2, "pts": 70 }
+   ],
+   "opts": [ { "t": "Mount on a Gore, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }
+   ]
+  },
+  {
+   "id": "godspeaker",
+   "name": "Godspeaker",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Individual", "Yielding", "Power of the Horde"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 90 }
+   ],
+   "opts": [ { "t": "Fireball (4)", "n": "Fireball (4)", "p": 25, "g": "sp", "fx": { "add": [ "Fireball (4)" ] } }, { "t": "Bane Chant (2)", "n": "Bane Chant (2)", "p": 20, "g": "sp", "fx": { "add": [ "Bane Chant (2)" ] } }, { "t": "Drain Life (4)", "n": "Drain Life (4)", "p": 20, "g": "sp", "fx": { "add": [ "Drain Life (4)" ] } }, { "t": "Heal (2)", "n": "Heal (2)", "p": 15, "g": "sp", "fx": { "add": [ "Heal (2)" ] } }, { "t": "Hex (2)", "n": "Hex (2)", "p": 20, "g": "sp", "fx": { "add": [ "Hex (2)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "riftforger",
+   "name": "Riftforger",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Individual", "Inspiring"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "4", "ne": "12+", "ht": 2, "pts": 110 }
+   ],
+   "opts": [ { "t": "Mount on a Manticore, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 20, "fx": {} }
+   ]
+  },
+  {
+   "id": "krusher",
+   "name": "Krusher",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Duellist (2)", "Fearless", "Individual", "Inspiring", "Wild Charge (D3)", "The Mansplitters"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "6", "ne": "12+", "ht": 2, "pts": 120 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "storm-caller",
+   "name": "Storm Caller",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Individual", "Inspiring", "Command Specialist (Harness the Storm)", "Bloodfreeze"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "3", "ne": "13+", "ht": 2, "pts": 125 }
+   ],
+   "opts": [ { "t": "Mount on a Manticore, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }, { "t": "Lightning Bolt (6)", "n": "Lightning Bolt (6)", "p": 40, "g": "sp", "fx": { "add": [ "Lightning Bolt (6)" ] } }, { "t": "Icy Breath (12)", "n": "Icy Breath (12)", "p": 35, "g": "sp", "fx": { "add": [ "Icy Breath (12)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "ax",
+   "name": "Ax",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (1)"
+   ],
+   "traits": [ "Orc"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 90 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 120 }, { "s": "H", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "5+", "us": 4, "att": "25", "ne": "24+", "ht": 2, "pts": 205 }
+   ],
+   "opts": [ { "t": "Any Ax Hordes in this army may upgrade to a Legion (gaining Att:30, Ne 28+ and with Base: 250x150mm)", "n": "", "p": { "T": 0, "R": 0, "H": 35 }, "fx": { "att": "30", "ne": "28+" } }
+   ]
+  },
+  {
+   "id": "greatax",
+   "name": "Greatax",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (2)"
+   ],
+   "traits": [ "Orc"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 100 }, { "s": "R", "cat": "core", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 130 }, { "s": "H", "cat": "core", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "25+", "ht": 2, "pts": 230 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "skulks",
+   "name": "Skulks",
+   "type": "Heavy Infantry",
+   "rules": [ "Scout", "Crushing Strength (1)", "Bows: 18\", Piercing (1)"
+   ],
+   "traits": [ "Orc"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "5+", "de": "4+", "us": 1, "att": "8", "ne": "11+", "ht": 2, "pts": 100 }, { "s": "R", "cat": "aux", "sp": 5, "me": "4+", "sh": "5+", "de": "4+", "us": 2, "att": "10", "ne": "15+", "ht": 2, "pts": 130 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "riftforged-legionaries",
+   "name": "Riftforged Legionaries",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (1)"
+   ],
+   "traits": [ "Forged"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 105 }, { "s": "R", "cat": "core", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 135 }, { "s": "H", "cat": "core", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 4, "att": "25", "ne": "25+", "ht": 2, "pts": 230 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "morax",
+   "name": "Morax",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Wild Charge (D3)"
+   ],
+   "traits": [ "Orc"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "15", "ne": "11+", "ht": 2, "pts": 120 }, { "s": "R", "cat": "core", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "15+", "ht": 2, "pts": 165 }
+   ],
+   "opts": [ { "t": "One Morax Regiment in this army may be upgraded to The Mansplitters [U] a Horde gaining Att:30, Ne 23+, Unit Strength (4) and with Base 250x100mm", "n": "", "p": { "T": 0, "R": 85 }, "one": 1, "fx": { "att": "30", "ne": "23+" } }
+   ]
+  },
+  {
+   "id": "orclings",
+   "name": "Orclings",
+   "type": "Large Infantry",
+   "rules": [ "Height (1)", "Stealthy"
+   ],
+   "traits": [ "Swarm"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "5+", "sh": "-", "de": "3+", "us": 1, "att": "12", "ne": "11+", "ht": 1, "pts": 60 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "gore-riders",
+   "name": "Gore Riders",
+   "type": "Cavalry",
+   "rules": [ "Crushing Strength (1)", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Orc"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "12+", "ht": 3, "pts": 125 }, { "s": "R", "cat": "core", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "15+", "ht": 3, "pts": 190 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "reborn-legionaries",
+   "name": "Reborn Legionaries",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (2)", "Inspiring (Self)"
+   ],
+   "traits": [ "Forged"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "12", "ne": "13+", "ht": 2, "pts": 135 }, { "s": "R", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "15", "ne": "17+", "ht": 2, "pts": 170 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "trolls",
+   "name": "Trolls",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (2)", "Inspiring (Self)", "Regeneration (5+)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "13+", "ht": 3, "pts": 130 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "16+", "ht": 3, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "thunderseers",
+   "name": "Thunderseers",
+   "type": "Monstrous Infantry",
+   "rules": [ "Crushing Strength (1)", "Pathfinder", "Spellward", "Redeploy (Self)"
+   ],
+   "traits": [ "Forged"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "15", "ne": "14+", "ht": 3, "pts": 145 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "30", "ne": "17+", "ht": 3, "pts": 210 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "tundra-wolves",
+   "name": "Tundra Wolves",
+   "type": "Cavalry",
+   "rules": [ "Nimble", "Pathfinder", "Thunderous Charge (1)", "Height (2)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 9, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "8", "ne": "12+", "ht": 2, "pts": 115 }, { "s": "R", "cat": "spec", "sp": 9, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "16", "ne": "15+", "ht": 2, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "orc-chariots",
+   "name": "Orc Chariots",
+   "type": "Chariot",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Thunderous Charge (2)", "Rampage (D6 - Combat)"
+   ],
+   "traits": [ "Orc"
+   ],
+   "rows": [ { "s": "R", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "15", "ne": "16+", "ht": 4, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "fight-wagons",
+   "name": "Fight Wagons",
+   "type": "Chariot",
+   "rules": [ "Brutal (2)", "Crushing Strength (1)", "Fearless"
+   ],
+   "traits": [ "Orc"
+   ],
+   "rows": [ { "s": "R", "cat": "spec", "sp": 7, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "24", "ne": "16+", "ht": 4, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "helstrikers",
+   "name": "Helstrikers",
+   "type": "Large Cavalry",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Fly", "Lifeleech (1)", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Forged"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "14+", "ht": 4, "pts": 170 }, { "s": "R", "cat": "sup", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 4, "pts": 250 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ambarox",
+   "name": "Ambarox",
+   "type": "Monster",
+   "rules": [ "Height (4)", "Energy Blast: 36\", Blast (D3), Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "4+", "sh": "5+", "de": "4+", "us": 2, "att": "3", "ne": "12+", "ht": 4, "pts": 95 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "war-drum",
+   "name": "War Drum",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (1)", "Dread", "Fearless", "Height (2)", "Rallying", "Command Affinity (Invigorating Carnage)", "War Drum"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "3", "ne": "11+", "ht": 2, "pts": 105 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "stormslayer",
+   "name": "Stormslayer",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Inspiring (Self)", "Regeneration (5+)", "Slayer (D6)"
+   ],
+   "traits": [ "Forged"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "9", "ne": "16+", "ht": 5, "pts": 170 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "stormforged-shrine",
+   "name": "Stormforged Shrine",
+   "type": "Titan",
+   "rules": [ "Aura (Headstrong)", "Crushing Strength (1)", "Inspiring", "Chain Lightning", "Lightning Bolt (12)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "17+", "ht": 5, "pts": 240 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "storm-giant",
+   "name": "Storm Giant",
+   "type": "Titan",
+   "rules": [ "Brutal (1)", "Cloak of Death", "Crushing Strength (4)", "Height (6)", "Strider", "Wind Blast (6)"
+   ],
+   "traits": [ "Forged"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "D6+8", "ne": "20+", "ht": 6, "pts": 245 }
+   ],
+   "opts": [ { "t": "Giant Cleaver: Gain Slayer (D6 - Combat)", "n": "", "p": 0, "fx": {} }, { "t": "Giant Club: Gain Rampage (D6 - Combat)", "n": "", "p": 0, "fx": {} }
+   ]
+  }
+ ],
+ "forms": [],
+ "lib": [
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}

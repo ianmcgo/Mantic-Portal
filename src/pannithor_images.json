@@ -4958,6 +4958,21 @@
    "images/vanguard/orcs-krudger.webp",
    "Krudger, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-krudger.webp",
+   "Krudger",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-flagger.webp",
+   "Flagger",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-krusher.webp",
+   "An older model of a Krudger, standing in for the Krusher",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ax-greatax-and-longax": [
@@ -4975,6 +4990,16 @@
    "images/vanguard/orcs-greatax.webp",
    "Greatax, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-ax.webp",
+   "Ax",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-greatax.webp",
+   "Greatax",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "gakamak-the-smasher": [
@@ -4994,6 +5019,11 @@
    "images/vanguard/orcs-morax.webp",
    "Morax, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-morax.webp",
+   "Morax",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "fight-wagon": [
@@ -5015,6 +5045,16 @@
    "images/pannithor/kb-rift-hammer.webp",
    "Sketch of a Riftforged hammer",
    "Kings of War: The World of Pannithor (Mantic Games), p. 265"
+  ],
+  [
+   "images/kow4/orcs-riftforger.webp",
+   "Riftforger",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-stormforged-shrine.webp",
+   "Stormforged Shrine",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "riftforged-legionaries": [
@@ -5037,6 +5077,16 @@
    "images/pannithor/kb-legionary.webp",
    "A Riftforged orc with a hammer",
    "Kings of War: The World of Pannithor (Mantic Games), p. 279"
+  ],
+  [
+   "images/kow4/orcs-riftforged-legionaries.webp",
+   "Riftforged Legionaries",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-reborn-legionaries.webp",
+   "A Riftforged Legionary with a two-handed hammer, standing in for the Reborn",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "helstrikers": [
@@ -5044,6 +5094,11 @@
    "images/pannithor/kb-manticore.webp",
    "Sketch of a Riftforged orc on a manticore",
    "Kings of War: The World of Pannithor (Mantic Games), p. 267"
+  ],
+  [
+   "images/kow4/orcs-helstrikers.webp",
+   "Helstrikers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "manticores": [
@@ -5072,6 +5127,11 @@
    "images/pannithor/kb-stormcaller.webp",
    "Sketch of a Riftforged orc wreathed in lightning",
    "Kings of War: The World of Pannithor (Mantic Games), p. 271"
+  ],
+  [
+   "images/kow4/orcs-storm-caller.webp",
+   "Storm Caller",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "defence-of-hodenburg": [
@@ -5105,6 +5165,11 @@
    "images/pannithor/kb-stormslayer.webp",
    "Sketch of a storm creature with a blade",
    "Kings of War: The World of Pannithor (Mantic Games), p. 274"
+  ],
+  [
+   "images/kow4/orcs-stormslayer.webp",
+   "Stormslayer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "stormbringers": [
@@ -5122,6 +5187,16 @@
    "images/pannithor/kb-rift-rider.webp",
    "A Riftforged orc on a horned beast",
    "Kings of War: The World of Pannithor (Mantic Games), p. 281"
+  ],
+  [
+   "images/kow4/orcs-stormbringer.webp",
+   "A Stormbringer on a Manticore, the mounted option",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-stormbringer-on-helstrike-manticore.webp",
+   "A Helstriker, standing in for the Stormbringer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "grullik-headpuller": [
@@ -5136,6 +5211,11 @@
    "images/pannithor/kb-rift-rider.webp",
    "A Riftforged orc on a horned beast",
    "Kings of War: The World of Pannithor (Mantic Games), p. 281"
+  ],
+  [
+   "images/kow4/orcs-tundra-wolves.webp",
+   "Tundra Wolves",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ratkin-brutes-and-enforcers": [
@@ -6376,6 +6456,11 @@
    "images/vanguard/orcs-godspeaker.webp",
    "Godspeaker, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-godspeaker.webp",
+   "Godspeaker",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "skulks-and-outriders": [
@@ -6383,6 +6468,11 @@
    "images/vanguard/orcs-skulk.webp",
    "Skulk, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-skulks.webp",
+   "Skulks",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "blaggit": [
@@ -8805,6 +8895,84 @@
   [
    "images/kow4/xirkaali-khon-bukhan-mortar.webp",
    "Khon-Bukhan Mortar",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "vohdler": [
+  [
+   "images/kow4/orcs-vohdler.webp",
+   "A Thunderseer, standing in for Vohdler",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "thonaar": [
+  [
+   "images/kow4/orcs-thonaar.webp",
+   "A Riftforged rider, standing in for Thonaar",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "winged-slasher": [
+  [
+   "images/kow4/orcs-krudger-on-winged-slasher.webp",
+   "Krudger on Winged Slasher",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-stormbringer-on-winged-slasher.webp",
+   "Stormbringer on Winged Slasher",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "orclings": [
+  [
+   "images/kow4/orcs-orclings.webp",
+   "An Orcling under the hoof of a gore",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "gore-riders-and-chariots": [
+  [
+   "images/kow4/orcs-gore-riders.webp",
+   "Gore Riders",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-orc-chariots.webp",
+   "Orc Chariots",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/orcs-fight-wagons.webp",
+   "Fight Wagons",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "thunderseers": [
+  [
+   "images/kow4/orcs-thunderseers.webp",
+   "Thunderseers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "ambarox": [
+  [
+   "images/kow4/orcs-ambarox.webp",
+   "Ambarox",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "war-drum": [
+  [
+   "images/kow4/orcs-war-drum.webp",
+   "War Drum",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "storm-giants": [
+  [
+   "images/kow4/orcs-storm-giant.webp",
+   "Storm Giant",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ]
