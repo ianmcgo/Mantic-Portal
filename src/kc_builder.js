@@ -69,13 +69,17 @@ function kcTile(c) {
   return `<button class="dz-card dz-fac kc-tile${kcReady(c) ? "" : " kc-off"}" style="--c:${c.color}" data-kcco="${esc(c.id)}">${pic ? `<img class="kh-fimg" src="${esc(pic)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="kh-fimg none">No picture yet</span>`}<b>${esc(c.name)}</b><span>${esc(c.faction)}</span><span>${kcReady(c) ? `${c.units.length} units` : "Unit cards coming"}</span></button>`;
 }
 function kcHome() {
-  return `<h2>${verName("kc")}</h2>
-    <p>One Champion, one small Company, about an hour a game. A Company has fixed units, so there are no points to spend.</p>
-    <p class="k4-soon"><b>More is coming.</b> The full rules and the other Companies go in when their rules and cards are uploaded.</p>
-    <div class="dz-actions"><button class="dz-btn primary" data-kcnewdlg>New Company</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button> <a class="dz-btn" href="pannithor.html#kings-of-war-champions">📚 Pannithor wiki</a></div>
-    <h3 class="dz-h3">My Companies</h3>${kcListCards(null)}
-    <h3 class="dz-h3">Companies</h3>
-    <div class="dz-grid">${KC_ALL.filter(kcReady).concat(KC_ALL.filter(c => !kcReady(c))).map(kcTile).join("")}</div>`;
+  return gameHome({
+    img: "images/pannithor/kow4-nature-host.webp",
+    alt: "A druid leads a small company out of the forest",
+    pos: "50% 42%",
+    intro: "One Champion, one small Company, about an hour a game. A Company has fixed units, so there are no points to spend.",
+    note: "<b>More is coming.</b> The full rules and the other Companies go in when their rules and cards are uploaded.",
+    start: `<button class="dz-btn primary" data-kcnewdlg>New Company</button>`,
+    wiki: "pannithor.html#kings-of-war-champions",
+    mine: ["My Companies", kcListCards(null)],
+    main: [["Companies", `<div class="dz-grid">${KC_ALL.filter(kcReady).concat(KC_ALL.filter(c => !kcReady(c))).map(kcTile).join("")}</div>`]]
+  });
 }
 const KC_ONE = "Each unit is in a Company once";
 function kcRow(cid, u, attr, open, right) {

@@ -88,12 +88,18 @@ function ssListCards(side) {
   return `<div class="dz-grid">${ls.map(l => `<button class="dz-card dz-fac" style="--c:${ssSide(l.faction).color}" data-sslist="${esc(l.id)}"><b>${esc(l.name)}</b><span>${esc(ssSide(l.faction).n)}</span><span>${ssPts(l)}${l.faction === "crew" ? ` / ${ssLimitOf(l)}` : ""} ${ssWord(l)} · ${l.units.length} models</span></button>`).join("")}</div>`;
 }
 function ssHome() {
-  return `<img class="vg-banner ss-banner" src="images/starsaga/rules/crew.webp" alt="The mercenaries of Star Saga" onerror="this.remove()"><h2>${verName("ss")}</h2>
-    <p>A science fiction dungeon crawl. A team of mercenaries breaks into a secret base, and the Nexus that runs it sends everything it has to stop them.</p>
-    <p class="k4-soon"><b>From the core rulebook.</b> The Mission Book and the full card decks are not in the app yet. Everything here was read from the rulebook and the cards shown in its pictures.</p>
-    <div class="dz-actions"><button class="dz-btn primary" data-ssnewdlg>New crew</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button> <button class="dz-btn" data-openrules="missions">🗺 Missions</button> <button class="dz-btn" data-openrules="cards">🃏 Cards</button> <a class="dz-btn" href="wiki.html#star-saga">📚 Warpath wiki</a></div>
-    <h3 class="dz-h3">My crews and forces</h3>${ssListCards(null)}
-    <h3 class="dz-h3">Rosters</h3><div class="dz-grid">${SS_SIDES.map(s => `<button class="dz-card dz-fac kc-tile" style="--c:${s.color}" data-ssside="${s.id}"><img class="kh-fimg ss-fimg" src="images/starsaga/${s.img}.webp" alt="" loading="lazy" onerror="this.remove()"><b>${esc(s.n)}</b><span>${ssUnitsOf(s.id).length} entries</span></button>`).join("")}</div>`;
+  return gameHome({
+    img: "images/starsaga/rules/crew.webp",
+    alt: "The mercenaries of Star Saga",
+    pos: "50% 60%",
+    intro: "A science fiction dungeon crawl. A team of mercenaries breaks into a secret base, and the Nexus that runs it sends everything it has to stop them.",
+    note: "<b>From the core rulebook.</b> The Mission Book and the full card decks are not in the app yet. Everything here was read from the rulebook and the cards shown in its pictures.",
+    start: `<button class="dz-btn primary" data-ssnewdlg>New crew</button>`,
+    tools: [["🗺", "Missions", "What to play", "rules:missions"], ["🃏", "Cards", "Card rules and texts", "rules:cards"]],
+    wiki: "wiki.html#star-saga",
+    mine: ["My crews and forces", ssListCards(null)],
+    main: [["Rosters", `<div class="dz-grid">${SS_SIDES.map(s => `<button class="dz-card dz-fac kc-tile" style="--c:${s.color}" data-ssside="${s.id}"><img class="kh-fimg ss-fimg" src="images/starsaga/${s.img}.webp" alt="" loading="lazy" onerror="this.remove()"><b>${esc(s.n)}</b><span>${ssUnitsOf(s.id).length} entries</span></button>`).join("")}</div>`]]
+  });
 }
 const ssSub = u => (u.a || []).concat((u.w || []).map(([n, r]) => `${n}, ${r}`), (u.r || []).map(r => r[0]).filter(n => !(u.w || []).some(w => w[0] === n)), u.f ? [u.f[0]] : []).join(" · ") || "Close assault only";
 function ssRow(u, attr, id, open, right, m) {

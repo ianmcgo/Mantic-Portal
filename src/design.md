@@ -1262,7 +1262,7 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Pictures: `cd src && python3 k4_img_xirkaali.py <folder>` (needs scipy). Khulan, Baidar and Lieh Lung are Mantic's 3D renders; the first two keep the painted background because the cut-out lost parts. Stand-ins: Lionsnarl Prideleader, Witch Hunter Hounds, Yan Warrior Monks.
 - Checked: 150 simulated games, every unit used, no overlaps, units off the table or dead links.
 
-### Orcs (v1.248)
+### Orcs (v1.249)
 - Source: Ian's saved Companion page (.html), empty list, so `orders` is []. Orders and rules in own words after tabletopbattles.com ("Arrogance: Favourite Faction Updates" and the 4th edition Orcs preview), kowmasters.com printouts (events 476, 481) and the kronikikampanii.pl tier list.
 - Guesses: Chain Lightning rolls as many dice as the damage on the first target (and the app picks the second); Invigorating Carnage has no Trait limit; Thunderstruck also counts for shooting; Redeploy (below); Height 3 for mounted heroes; Cleaver and Club of the Storm Giant are `ex`, neither is forced.
 - Redeploy was missing in five other armies and now works for all of them. Meaning taken from "Vohdler can redeploy one unit after deployment": after deployment, before Scouts, take up to n units off and place them again in the own zone; (Self) is the unit itself; several sources add up. Play: phase `redep`, `g.red` {n, self, L}, `g.redQ` the sides still to come, then the normal deploy phase with only those units. The AI picks units with no enemy in front of them.
@@ -2022,3 +2022,17 @@ Ian asked why formations were not an option. They were in since v1.223, but only
 - Army check: one Core choice, [U]. The units use no slots. Source: each Companion page says "which counts as a single Core choice".
 - If a formation changes its Commander, put `"forms": {formation id: {fx, note}}` in the army's extra.json. `fx` applies to the Commander while the formation is taken, `note` is shown with the formation.
 - The Companion pages have no Formations section for Dwarfs and Elves.
+
+## Game start pages (v1.248)
+
+Ian asked for the start page of each game to use the full screen width on desktop and be better organized. All 13 games now share one layout.
+
+- Files: `src/home.js`, `src/home.css`. `gameHome({img, alt, pos, logo, intro, note, start, tools, wiki, mine, main})` returns the page. Each builder's `xxHome()` only passes its content. A new game must use it too, and needs an entry in `GH_GO` (how to reach its start page).
+- Order, same on desktop and phone: hero (name, version, intro, New list button, picture), Play and look up (tool tiles), My lists, the "what is missing" note, then `main` sections (factions, MVPs, cards). On screens over 900px the tool tiles are one full-width row, My lists and the note sit in a left column of 24%, and `main` fills the rest. Tile descriptions are hidden on phones.
+- Tools: Play (games in `PLAY_GAMES`, which also decides the header Play button), Rules, Dice (not when `dice: false`) and the wiki are added by themselves. Extra tools are `[icon, name, text, target]`; target is `rules:<chapter title in lower case>`, `href:<url>` or a `data-` attribute the builder already handles.
+- `gh-rows` puts fold-out unit rows in several columns on desktop.
+- Width: `main:has(.gh)` drops the builder's columns. Faction pages and lists keep their old layout.
+- Header button `#btnHome` (🏠 Start, icon only under 1800px so the header stays on one row) is hidden while the start page shows. Before this, a saved list opened by itself and there was no way back to the start page without deleting it.
+- Epic Warpath had no start page, only a faction popup on first visit. It now has one: `ewHome` is the switch, `renderEWHome()` draws it. First visit shows it; with a saved list the app still opens that list.
+- The Vanguard Tokens button pointed at a chapter that does not exist (tokens are a section of Getting Started), so it became Building a Warband.
+- Pictures picked for games that had none: Epic Warpath and Firefight book art, Deadzone 2nd edition photo, Halo rulebook art, Therennia Adar art for Armada, Viking photo for Historical, the nature host art for Champions.

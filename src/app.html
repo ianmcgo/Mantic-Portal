@@ -606,6 +606,7 @@ footer a{color:var(--muted)}
   header.top .tbtn{padding:6px 7px;font-size:12px}
   .listname{font-size:16px}
 }
+__HOME_CSS__
 __KH_CSS__
 __K4_CSS__
 __KC_CSS__
@@ -725,6 +726,7 @@ __HF_DICE_CSS__
       <option value="aw">The Walking Dead: All Out War</option>
     </select>
     <a class="tbtn" id="wikiLink" href="wiki.html">📚 Warpath Wiki</a>
+    <button class="tbtn" id="btnHome" title="Back to the start page" aria-label="Start page">🏠<span class="t"> Start</span></button>
     <input class="listname" id="listName" aria-label="List name">
     <button class="tbtn" id="btnRules">📖 Rules</button>
     <button class="tbtn" id="btnDice">🎲 Dice</button>
@@ -834,7 +836,7 @@ function renderGame() {
   $("#wikiLink").style.display = g.wiki === false ? "none" : "";
   $("#gameSel").value = game;
   $("#footCredit").textContent = `Unofficial fan tool. ${g.name} and all related content © ${g.owner || "Mantic Games"}.${g.source ? " " + g.source : ""}`;
-  $("#btnSkirm").style.display = ["ew", "ar", "kh", "k4", "hf", "vg", "dz", "aw", "ss", "ds", "db", "ff"].includes(game) ? "" : "none";
+  $("#btnSkirm").style.display = PLAY_GAMES.includes(game) ? "" : "none";
   $("#app").classList.toggle("nogame", !g.ready && !g.teams && !g.ff && !g.ar && !g.hf && !g.kh && !g.k4 && !g.kc && !g.vg && !g.db && !g.ss && !g.ds && !g.aw);
   $("#tabs [data-t=\"add\"]").textContent = g.ar ? "Add Ships" : "Add Units";
   $("#app").classList.toggle("nodice", g.dice === false);
@@ -931,13 +933,14 @@ function dzListCards(fid) {
 }
 
 function dzHome() {
-  return `<h2>${verName("dz")} army builder</h2>
-    <div class="dz-actions"><button class="dz-btn primary" data-newlist>New list</button></div>
-    <p class="dz-note">Choose a faction to build a list, or open a pre-constructed team.</p>
-    <h3 class="dz-h3">Factions</h3>
-    <div class="dz-grid">${DZ_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${dzFacColor(f.id)}" data-fac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${dzCount(dzTeamsOf(f.id).length, "team")}, ${dzCount(dzListsOf(f.id).length, "list")}</span></button>`).join("")}</div>
-    <h3 class="dz-h3">My lists</h3>${dzListCards(null)}
-    ${dzPreconFold(false)}`;
+  return gameHome({
+    img: "images/wiki/dz2-strike-teams.webp",
+    alt: "Two strike teams meet in a ruined street",
+    intro: "Small strike teams fight floor by floor through a sealed city. Choose a faction to build a list, or open a pre-constructed team.",
+    start: `<button class="dz-btn primary" data-newlist>New list</button>`,
+    mine: ["My lists", dzListCards(null)],
+    main: [["Factions", `<div class="dz-grid">${DZ_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${dzFacColor(f.id)}" data-fac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${dzCount(dzTeamsOf(f.id).length, "team")}, ${dzCount(dzListsOf(f.id).length, "list")}</span></button>`).join("")}</div>`], ["Ready to play", dzPreconFold(false)]]
+  });
 }
 
 function dzFactionPage(fid) {
@@ -1468,12 +1471,14 @@ function ffListCards(fid) {
 }
 
 function ffHome() {
-  return `<h2>${verName("ff")} army builder</h2>
-    <div class="dz-actions"><button class="dz-btn primary" data-ffnew>New list</button><button class="dz-btn" data-ffimport>Import a list</button></div>
-    <p class="dz-note">Choose a faction to build a Strike Force.</p>
-    <h3 class="dz-h3">Factions</h3>
-    <div class="dz-grid">${FF_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${ffFacColor(f.id)}" data-fffac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${ffListsOf(f.id).length} lists</span></button>`).join("")}</div>
-    <h3 class="dz-h3">My lists</h3>${ffListCards(null)}`;
+  return gameHome({
+    img: "images/firefight/ff-art-marauders.webp",
+    alt: "Marauders charge across a burning battlefield",
+    intro: "Mass battles in the Warpath galaxy. Choose a faction to build a Strike Force.",
+    start: `<button class="dz-btn primary" data-ffnew>New list</button><button class="dz-btn" data-ffimport>Import a list</button>`,
+    mine: ["My lists", ffListCards(null)],
+    main: [["Factions", `<div class="dz-grid">${FF_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${ffFacColor(f.id)}" data-fffac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${ffListsOf(f.id).length} lists</span></button>`).join("")}</div>`]]
+  });
 }
 
 function ffFactionPage(fid) {
@@ -1836,12 +1841,17 @@ function hfListCards(fid) {
 }
 const hfFacSub = f => `${f.det ? "Detachment · " : ""}${hfCat(f.id).length} units`;
 function hfHome() {
-  return `<h2>${verName("hf")} Fireteam builder</h2>
-    <div class="dz-actions"><button class="dz-btn primary" data-hfnew>New Fireteam</button> <button class="dz-btn" data-openrules="advanced rules">📖 Fireteam rules</button> <button class="dz-btn" data-openrules="tournament play">🏆 Tournament Play</button> <button class="dz-btn" data-hfmap>🗺 Map Generator</button></div>
-    <p class="dz-note">Built with the 2024 rulebook's Fireteam rules: 4 models from one faction, and a Legend takes the place of 2 models (one of each Legend per Fireteam). The unit list and pictures come from Mantic's Halo Index, so it includes units released after the 2024 rulebook.</p>
-    <h3 class="dz-h3">Factions</h3>
-    <div class="dz-grid">${HF_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${hfFacColor(f.id)}" data-hffac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${hfFacSub(f)}</span><span>${hfListsOf(f.id).length} Fireteams</span></button>`).join("")}</div>
-    <h3 class="dz-h3">My Fireteams</h3>${hfListCards(null)}`;
+  return gameHome({
+    img: "images/halo/wiki/art-p44.webp",
+    alt: "Spartans fight through a training arena",
+    pos: "50% 30%",
+    intro: "Fast arena fights between small Fireteams. Pick 4 models from one faction. A Legend takes the place of 2 models, and each Legend may be taken once.",
+    note: "<b>Built with the 2024 rulebook's Fireteam rules.</b> The unit list and pictures come from Mantic's Halo Index, so it includes units released after that book.",
+    start: `<button class="dz-btn primary" data-hfnew>New Fireteam</button>`,
+    tools: [["🗺", "Map Generator", "Build a random arena", "data-hfmap"], ["👥", "Fireteam rules", "How to pick a Fireteam", "rules:advanced rules"], ["🏆", "Tournament Play", "Organised Play season rules", "rules:tournament play"]],
+    mine: ["My Fireteams", hfListCards(null)],
+    main: [["Factions", `<div class="dz-grid">${HF_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${hfFacColor(f.id)}" data-hffac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${hfFacSub(f)}</span><span>${hfListsOf(f.id).length} Fireteams</span></button>`).join("")}</div>`]]
+  });
 }
 function hfFactionPage(fid) {
   const f = HF_FACTIONS.find(x => x.id === fid) || {det: false};
@@ -2035,6 +2045,7 @@ document.querySelector("main").addEventListener("toggle", e => {
   if (d.open) hfOpenAdd.add(d.dataset.hfbase); else hfOpenAdd.delete(d.dataset.hfbase);
 }, true);
 
+__HOME_JS__
 __KH_JS__
 __K4_JS__
 __KC_JS__
@@ -2158,12 +2169,15 @@ function arListCards(fid) {
 }
 
 function arHome() {
-  return `<h2>${verName("ar")} fleet builder</h2>
-    <div class="dz-actions"><button class="dz-btn primary" data-arnew>New fleet</button> <button class="dz-btn" data-openrules="building a fleet">📖 Fleet rules</button> <button class="dz-btn" data-openrules="tournament play">🏆 Tournament Play</button> <a class="dz-btn" href="pannithor.html">📚 Pannithor wiki</a></div>
-    <p class="dz-note">Choose a faction to build a fleet. Factions marked "No ships yet" are waiting on ship data.</p>
-    <h3 class="dz-h3">Factions</h3>
-    <div class="dz-grid">${AR_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${arFacColor(f.id)}" data-arfac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${arCat(f.id).length ? `${arCat(f.id).filter(b => !/Fortification|Generic/.test(b.type)).length} ${f.id === "sea-monsters" ? "monsters" : "ships and fliers"}` : "No ships yet"} · ${arListsOf(f.id).length} fleets</span></button>`).join("")}</div>
-    <h3 class="dz-h3">My fleets</h3>${arListCards(null)}`;
+  return gameHome({
+    img: "images/pannithor/assault-on-therennia-adar.webp",
+    alt: "A fleet attacks a harbor city",
+    intro: "Fleet battles on the seas of Pannithor. Choose a faction to build a fleet.",
+    start: `<button class="dz-btn primary" data-arnew>New fleet</button>`,
+    tools: [["⛵", "Fleet rules", "How to build a fleet", "rules:building a fleet"], ["🏆", "Tournament Play", "Event rules and scoring", "rules:tournament play"], ["🗺", "Map Pack", "Ready-made sea layouts", "rules:map pack"]],
+    mine: ["My fleets", arListCards(null)],
+    main: [["Factions", `<div class="dz-grid">${AR_FACTIONS.map(f => `<button class="dz-card dz-fac" style="--c:${arFacColor(f.id)}" data-arfac="${esc(f.id)}"><b>${esc(f.name)}</b><span>${arCat(f.id).length ? `${arCat(f.id).filter(b => !/Fortification|Generic/.test(b.type)).length} ${f.id === "sea-monsters" ? "monsters" : "ships and fliers"}` : "No ships yet"} · ${arListsOf(f.id).length} fleets</span></button>`).join("")}</div>`]]
+  });
 }
 
 function arFactionPage(fid) {
@@ -2713,7 +2727,9 @@ function render() {
   if (GAMES[game].aw) { renderAW(); return; }
   if (GAMES[game].teams) { renderTeams(); return; }
   if (!GAMES[game].ready) { renderSoon(); return; }
+  if (ewHome) { renderEWHome(); return; }
   setFacColor();
+  $("#listName").disabled = false;
   $("#listName").value = cur.name;
   renderBar();
   renderList();
@@ -3140,8 +3156,8 @@ function openLists() {
     <button class="tbtn" data-import>Import list file (.json)</button>`;
   const o = modal("My Lists", body());
   const wire = () => {
-    o.querySelector("[data-new]").onclick = () => factionPicker(fid => { cur = newList(fid); lists.unshift(cur); activeCompany = 0; save(); render(); o.remove(); });
-    o.querySelectorAll("[data-open]").forEach(b => b.onclick = () => { cur = lists.find(l => l.id === b.dataset.open); activeCompany = 0; openCards.clear(); save(); render(); o.remove(); });
+    o.querySelector("[data-new]").onclick = () => factionPicker(fid => { cur = newList(fid); ewHome = false; lists.unshift(cur); activeCompany = 0; save(); render(); o.remove(); });
+    o.querySelectorAll("[data-open]").forEach(b => b.onclick = () => { cur = lists.find(l => l.id === b.dataset.open); ewHome = false; activeCompany = 0; openCards.clear(); save(); render(); o.remove(); });
     o.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => { const src = lists.find(l => l.id === b.dataset.copy); const c = JSON.parse(JSON.stringify(src)); c.id = uidGen(); c.name += " (copy)"; lists.unshift(c); save(); refresh(); });
     o.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => {
       const l = lists.find(x => x.id === b.dataset.rm);
@@ -3159,7 +3175,7 @@ function openLists() {
           try {
             const l = sanitize(JSON.parse(fr.result));
             if (!l) throw 0;
-            lists.unshift(l); cur = l; activeCompany = 0; save(); render(); o.remove(); toast("List imported");
+            lists.unshift(l); cur = l; ewHome = false; activeCompany = 0; save(); render(); o.remove(); toast("List imported");
           } catch (err) { alert("That file isn't a valid army list."); }
         };
         fr.readAsText(inp.files[0]);
@@ -3554,7 +3570,9 @@ function rosterHtml(opts) {
 
 function start() {
   if (!GAMES[game].ready) return;
-  factionPicker(fid => { cur = newList(fid); lists = lists.filter(l => l.companies.some(c => c.units.length)); lists.unshift(cur); save(); render(); }, "Choose your faction to start");
+  if (!cur) cur = newList("asterians");
+  ewHome = true;
+  render();
 }
 
 $("#listName").addEventListener("input", e => {
@@ -5024,7 +5042,7 @@ __DS_PLAY_JS__
 $("#btnSkirm").onclick = () => game === "ar" ? apOpen() : game === "kh" ? kpOpen() : game === "k4" ? k4pOpen() : game === "hf" ? fpOpen() : game === "ff" ? fqOpen() : game === "vg" ? vpOpen() : game === "db" ? bpOpen() : game === "aw" ? awpOpen() : game === "ss" ? sspOpen() : game === "ds" ? dgpOpen() : game === "dz" ? zpOpen() : skOpen();
 
 load();
-if (cur) render(); else { cur = newList("asterians"); render(); start(); }
+if (cur) render(); else { cur = newList("asterians"); ewHome = true; render(); }
 </script>
 </body>
 </html>
