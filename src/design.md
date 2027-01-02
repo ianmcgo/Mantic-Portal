@@ -1200,7 +1200,7 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - New keys. Orders: `inf` 1 = Infantry and Heavy Infantry only, `no` = not for that Trait. General: `gen.lim1` [unit ids] = one of them, not all, is allowed one more than its limit. An option's `cat` now works on every unit, and only for the General if the option has `need`.
 - Captain: the page has two options. The third, "Stoneclaw Captain with Riders", is the "may choose" half of the second at the same price, because moving Riders to Specialist can also break a list. Same reason for the Berserker Lord's own option.
 - Play: orders dmastiff, ancients, sprint, stubborn, triang in kow_play_cmd.js. "Sp+1" auras become the rule Speed in k4pPr. Radiance of Life checks the Trait of each unit it heals. Stubborn as Old Boots keeps the Turn in `u.stub`, so the re-roll counts at the start of the next own Turn.
-- From an earlier version of the list (fan article at kronikikampanii.pl, state of September 2026), own words: Refined Magic and Quake. Their texts in the current version may differ. Battle Presence is a guess, shown as one in the builder and not used in Play. Coldiron Shot and Smoke flares have no source and are in `missing`.
+- From an earlier version of the list (fan article at kronikikampanii.pl, state of September 2026), own words: Refined Magic and Quake. Their texts in the current version may differ. Battle Presence has been explained since v1.236 (see Ratkin). Coldiron Shot and Smoke flares have no source and are in `missing`.
 - Guess: Height 4 for the Stoneclaw Captain. The Packmaster's attack has no name on the page, the app calls it Packmaster.
 - Stand-in pictures (also named under the picture): Banick (priest J'zik Gearlund), Faber and Veteran Juggernauts (Steel Juggernaut), Lord on Large Beast (Brock Rider officer), Captain (Dwarf King with Axe), Sappers (Ironwatch rifleman), Stoneclaw Riders (Northern Alliance paint), Mastiff Packs (Packmaster).
 
@@ -1831,6 +1831,20 @@ Ian, 1 Jan 2027: any unit in a list can be duplicated, in every builder. A new b
 - Epic Warpath already had ⧉. A unit loaded in a transport is its own unit, so it is not copied with the transport.
 - Saved lists keep their format, so Play reads copies like any other unit.
 
+## Halflings (v1.235)
+
+Source: Ian's saved Mantic Companion page (2 Jan 2027, 30 units, Hetronburg Dogs). Saved with an empty list, so Command Orders were missing.
+
+- Orders come from 2026 tournament printouts (kowmasters.com/files/lists/<event>/<id>.pdf, for example 491/961, 746, 625, 362), from before the Arrogance book, in own words. Rolling Thunder comes from there too.
+- No text found, in `missing`: Chef's Orders, Master Thief, On the Scent, Redeploy. Butcher's Block is left out because its Trait (Pride of the Shires) is no longer in the list.
+- Guesses: Camouflage lasts until the start of the next own Turn. Command Affinity (TinkerTech Trait) is +1 when the order goes to a unit with that Trait. Height 3 on an Aralez. Spicy Miasma is for one Sauceror.
+- Parser: "2 x Name" in a Formation gives `n`, and kow4_data.py puts the unit id twice in `form`. The unit itself exists once.
+- New order key `by`: only a Commander with that Trait may give the order (`k4pCmdFor`).
+- Play states: spr holds the Speed bonus, juice, fuel, tonic, camo (added in `k4pAll`), trap (`k4pTrap`, charge and running into), chef and chefn (`k4pNe`), rt (Rolling Thunder attacks, set by `k4pThunder` on a charge, halved when Devastated). `k4pDogs` is Iron Resolve (n).
+- `k4pDv` and the dice roller read "n+5" as 5. The dice roller also rolls D3+n attacks (`k4dAtt`, dx 3).
+- Pictures: `k4_img_halflings.py <folder>`, needs scipy. `v:` and `b:` take pictures from images/vanguard and images/pannithor. Stand-ins are named under the picture: Mama Beata, Aeron Cadwallader, Muster Captain on foot, Stalwarts and Juggers (book art).
+- Test: 60 AI games against the other armies and itself, every Halfling unit used.
+
 ## Forces of Nature (v1.233)
 
 Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncreeper's Company). It was saved with an empty list, so Command Orders and some rules were missing.
@@ -1848,6 +1862,29 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Primal Chorus: Surge with `self` in `mag`.
 - Pictures: `k4_img_forces_of_nature.py <folder>`. Stand-ins are named under each picture: Flaxhoof, Wiltfather, Forest Warden, Knight Champion, Order of the Thorn, Nature's Knights, Critters, Spirit Walkers, Grymbrocks, Primal Chorus (collage), Great Totem and the three company units.
 - Test: 60 AI games with five lists that cover every unit against the other five armies.
+
+### Goblins (v1.234)
+- Source: Ian's saved Companion page (2 January 2027), 31 units and Grunk's Goons. It was saved with an empty list, so orders and rules texts come from the Tabletop Battles article on the Arrogance changes and older tournament printouts on kowmasters.com, in own words. "You're standing on me 'ead!" of older lists is left out, because the article names five orders without it.
+- Guesses: Overcharge! succeeds on 4+ (no source has the number); Sneaky Git lasts until the unit's next Turn; Incendiary is D6 damage on each Engaged enemy without a Nerve test; the one-per-army Legion option is not locked (older lists ask for a Biggit or King).
+- New data: `gen.drop` takes rules away from the General (Caelbog's Headstrong). The rule "No minimum range" replaces the sentence inside the Banggit's weapon.
+- Play states: mawp (Unleash the Mawpups, 6 dice beside the normal attacks, like host), cute (Vicious (Combat) from the Mawpup Launcher), gwav, runa (3D6 Withdraw, then Wavering), snky, ovch, embg, eye. "Command Specialist (order)" gives its die for that order only (`k4pCmdN(c, o)`). `K4P_CMD[k].ok` now also gets the Commander.
+- The Mawpup Launcher's friendly target is a shot with `k: "cute"`. It counts as the target's Command Order for the Turn. Embiggen and Eye in the Sky pick the best unit by themselves. Boom is resolved in `k4pEndTurn`.
+- Wiki army files: write plain names, the wiki links them itself; `[[slug|name]]` is not supported.
+- Pictures: `k4_img_goblins.py`. Stand-ins: King on Chariot (Fleabag Chariots), Caelbog (Mantic Giant). Groany Snark is a photo of an unpainted model. Groany Snark and the Slasher are not cut out.
+- Checked: 28 automatic games against all six other armies and Goblins, every unit fielded, no overlaps, units off the table or dead links; orders and the friendly mawpup shot by hand; builder and wiki at 1300 and 390 px, Play at 1300 and 844x390; no pictures in the printout.
+
+### Ratkin (v1.236)
+- Source: Ian's saved Companion page (2 January 2027), 25 units, no formation, saved with an empty list. Orders and rules texts come from Companion printouts of 2026 tournament lists on kowmasters.com (files/lists/498/204, 504/401, 491/285, 491/598, 473/204, 491/884), all from before Arrogance, in own words. Where a printout and the page differ, the page wins.
+- No text found: The Will of the Nest (Tangle), Ratsassin's Blades (Scurriers). Both are in `missing`.
+- Guesses: The Brute Squad rule (link between the Brute Enforcer and the Nightmares option); Height 3 on a fleabag; the two rules below where marked.
+- Battle Presence (X) is like Aura, but reaches every friendly unit in the same Combat, however the links run (`k4pSame`). Older lists call the Ratkin one The Chittering Throng. `g.bp` turns the check on. "Me 4+" as a rule is read by `k4pMe`, the better value counts. It also covers the Dwarf rule.
+- New option key `fx.attp`: Attacks added on top of the size's own value. `k4Profile` now drops or keeps "(Only when X Unit Size is chosen)" by the chosen size.
+- Eat the Weak: `S.eat` on a Drain Life shot at a friendly Ratpack or Vermin unit, twice the dice, no Nerve test, heals another unit, Routs a friend it leaves Devastated.
+- Eye of the Abyss: state `abys` (not `eye`, which is the Goblins' Eye in the Sky). The re-roll is automatic when the main target took less than average damage, which is a simplification.
+- Tunnel Warfare: phase `tunnel` between the table edges and deployment (`k4pTunNext`, `k4pTunEnd`). It writes "Scout" into `u.R`. The AI takes its most expensive units that fit.
+- Orders: pots (Ensnare), and Scurrying Claws reuses `trails`.
+- Pictures: `k4_img_ratkin.py <folder>`. Stand-ins, named under the picture: Mother Cryza (Brood Mother in Veer-myn colours), Tunnel Runners and Tangle (Veer-myn), Wretches (Ratkin Slave). Warriors, Shock Troops, Scurriers and Hackpaws are small Vanguard pictures. Clawshots stay a group photo, no single model found.
+- Checked: 90 automatic games against all nine armies, every unit fielded, no overlaps, units off the table or dead links; Tunnel Warfare by hand at 1300 and 844x390; builder and wiki at 1300 and 390 px; no pictures in the printout.
 
 ## Kings of War 4th formations in force building (v1.232)
 

@@ -1,0 +1,371 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 2 January 2027. The saved page did not show the Command Orders or the texts of the army's own special rules. They come from a Tabletop Battles article about the Arrogance changes and from tournament lists printed from the Companion, in our own words, so check them against your book. The number to roll for Overcharge! is a guess.",
+ "missing": [
+  "The number to roll for the Goblin order Overcharge!"
+ ],
+ "forms": {
+  "grunks-goons": {
+   "fx": {
+    "add": [
+     "Aura (Vicious (Combat) - Grunk's Goons Trait only)"
+    ]
+   },
+   "note": "While the Goons are in the army, Grunk gives their units within 6\" Vicious (Combat)."
+  }
+ },
+ "rules": [
+  [
+   "Base",
+   "The size of its base, when that is not the usual one for its type."
+  ],
+  [
+   "Boom",
+   "If it scored a hit in Combat this Turn, it is Routed and removed at the end of the Turn."
+  ],
+  [
+   "Drain Power",
+   "If it scores a hit in Combat, the enemy is affected as by the Weakness spell."
+  ],
+  [
+   "Dubious Tech",
+   "Before it carries out an order other than Halt!, Change Facing! or Reform!, roll a D6. On a 1 it and every unit within 6\", friend and enemy, take 1 damage, with no Nerve tests."
+  ],
+  [
+   "Embiggen",
+   "When it gets a movement order, one friendly unit with the Big Trait within 6\" has +2 Nerve until the start of its next Turn."
+  ],
+  [
+   "Eye in the Sky",
+   "In its Ranged Phase choose one friendly unit with the Lobber Trait. That unit has Elite (Ranged) this Turn."
+  ],
+  [
+   "Incendiary",
+   "If it is Routed in Combat, each enemy unit that was Engaged with it takes D6 damage. We take it that there is no Nerve test for this."
+  ],
+  [
+   "No minimum range",
+   "It may shoot at targets within 12\", even though the attack is Indirect."
+  ],
+  [
+   "They look so cute",
+   "Instead of shooting at an enemy it may pick a friendly Green Horde unit within 36\", even one that is Engaged, and give it the Command Order Unleash the Mawpups with three dice. If that works, the unit also has Vicious (Combat) this Turn."
+  ]
+ ],
+ "orders": {
+  "Tenacity!": {
+   "tn": "3+"
+  },
+  "Tactical Retreat!": {
+   "tn": "4+"
+  },
+  "Unleash the Mawpups": {
+   "tn": "4+",
+   "k": "mawpups",
+   "who": [
+    "Green Horde"
+   ],
+   "t": "In Combat this Turn the unit has 6 extra attacks against one enemy. They hit on 4+ with Crushing Strength (1) and use no other rules, and there are no more of them for a flank or rear attack."
+  },
+  "The Green Wave": {
+   "tn": "5+",
+   "k": "gwave",
+   "t": "Infantry and Large Infantry only. With its movement order this Turn the unit has Nimble or Pathfinder, your choice. In the app it has both until it has moved, but uses only what it needs."
+  },
+  "Run Away!": {
+   "tn": "4+",
+   "k": "runaway",
+   "t": "The unit may Withdraw as if it had Feint this Turn. It moves 3D6\" instead of 2D6\" and is then Wavering."
+  },
+  "Sneaky Git": {
+   "tn": "5+",
+   "k": "sneaky",
+   "t": "The unit is Stealthy. It works on 4+ if the unit is within 6\" of a friendly unit with the Big Trait. We take it that this lasts until the start of its next Turn."
+  },
+  "Overcharge!": {
+   "tn": "4+",
+   "k": "overch",
+   "who": [
+    "GobTech"
+   ],
+   "t": "The unit has Cloak of Death this Turn and takes 1 damage for each die that succeeds. The 4+ is a guess: no source gives the number."
+  }
+ },
+ "units": {
+  "king": {
+   "gen": {
+    "t": "Any Rabble and Sharpsticks Hordes may become Legions."
+   },
+   "opts": {
+    "0": {
+     "n": "Fleabag",
+     "t": "Fleabag: Hero/Cav, Sp 10",
+     "fx": {
+      "spd": 10,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "groany-snark": {
+   "stand": "Picture: an unpainted model of Groany Snark"
+  },
+  "grupp-longnail": {
+   "gen": {
+    "t": "Command Affinity (Sneaky Git).",
+    "add": [
+     "Command Affinity (Sneaky Git)"
+    ]
+   }
+  },
+  "kuzlo-and-madfall": {
+   "gen": {
+    "t": "Mawbeast Pack Regiments are Core.",
+    "cat": [
+     {
+      "u": "mawbeast-pack",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "king-on-chariot": {
+   "stand": "Picture: a Fleabag Chariot, as Mantic has no photo of a King on one",
+   "gen": {
+    "t": "Nimble. May give The Green Wave to Fleabag Chariots. Fleabag Chariot Regiments are Core.",
+    "add": [
+     "Nimble"
+    ],
+    "cat": [
+     {
+      "u": "fleabag-chariots",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   },
+   "opts": {
+    "0": {
+     "n": "Shortbow",
+     "t": "Shortbow: 18\", Att 5, Sh 4+",
+     "fx": {
+      "sh": "4+",
+      "add": [
+       "Shortbow: 18\", Att: 5, Sh: 4+"
+      ]
+     }
+    }
+   }
+  },
+  "caelbog": {
+   "stand": "Picture: a Mantic Giant, as there is no photo of Caelbog",
+   "gen": {
+    "t": "Aura (Headstrong) instead of Headstrong, and Embiggen.",
+    "drop": [
+     "Headstrong"
+    ],
+    "add": [
+     "Aura (Headstrong)",
+     "Embiggen"
+    ]
+   }
+  },
+  "wiz": {
+   "opts": {
+    "0": {
+     "n": "Fleabag",
+     "t": "Fleabag: Hero/Cav, Sp 10",
+     "fx": {
+      "spd": 10,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "flaggit": {
+   "opts": {
+    "0": {
+     "n": "Fleabag",
+     "t": "Fleabag: Hero/Cav, Sp 10",
+     "fx": {
+      "spd": 10,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "biggit": {
+   "opts": {
+    "0": {
+     "n": "Fleabag",
+     "t": "Fleabag: Hero/Cav, Sp 10",
+     "fx": {
+      "spd": 10,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "troll-bruiser": {
+   "cat": [
+    {
+     "u": "trolls",
+     "s": "R",
+     "to": "core",
+     "n": 1
+    }
+   ]
+  },
+  "grunk-blackclaw": {
+   "base": "50x50"
+  },
+  "rabble": {
+   "opts": {
+    "0": {
+     "n": "Legion",
+     "t": "Legion: Att 30, Ne 27+, +1 US, 200x120 mm base. Any Horde, with a King as the General.",
+     "sz": [
+      "H"
+     ],
+     "need": "king",
+     "ex": "legion",
+     "fx": {
+      "att": "30",
+      "ne": "27+",
+      "us": 1,
+      "base": "200x120",
+      "size": "Legion"
+     }
+    },
+    "1": {
+     "n": "Legion, one per army",
+     "t": "Legion: Att 30, Ne 27+, +1 US, 200x120 mm base. One Rabble or Sharpsticks Horde in the army. Older lists ask for a Biggit or a King in the army.",
+     "sz": [
+      "H"
+     ],
+     "one": 1,
+     "ex": "legion",
+     "fx": {
+      "att": "30",
+      "ne": "27+",
+      "us": 1,
+      "base": "200x120",
+      "size": "Legion"
+     }
+    }
+   }
+  },
+  "sharpsticks": {
+   "opts": {
+    "0": {
+     "n": "Legion",
+     "t": "Legion: Att 35, Ne 27+, +1 US, 200x120 mm base. Any Horde, with a King as the General.",
+     "sz": [
+      "H"
+     ],
+     "need": "king",
+     "ex": "legion",
+     "fx": {
+      "att": "35",
+      "ne": "27+",
+      "us": 1,
+      "base": "200x120",
+      "size": "Legion"
+     }
+    },
+    "1": {
+     "n": "Legion, one per army",
+     "t": "Legion: Att 35, Ne 27+, +1 US, 200x120 mm base. One Rabble or Sharpsticks Horde in the army. Older lists ask for a Biggit or a King in the army.",
+     "sz": [
+      "H"
+     ],
+     "one": 1,
+     "ex": "legion",
+     "fx": {
+      "att": "35",
+      "ne": "27+",
+      "us": 1,
+      "base": "200x120",
+      "size": "Legion"
+     }
+    }
+   }
+  },
+  "fleabag-riders": {
+   "opts": {
+    "0": {
+     "n": "Maniacs",
+     "t": "Maniacs [R]: Thunderous Charge (+1)",
+     "fx": {
+      "drop": [
+       "Thunderous Charge (1)"
+      ],
+      "add": [
+       "Thunderous Charge (2)"
+      ]
+     }
+    }
+   }
+  },
+  "fleabag-chariots": {
+   "opts": {
+    "0": {
+     "n": "Shortbows",
+     "t": "Shortbows: 18\", Att 8, Sh 5+",
+     "fx": {
+      "sh": "5+",
+      "add": [
+       "Shortbows: 18\", Att: 8, Sh: 5+"
+      ]
+     }
+    }
+   }
+  },
+  "banggit": {
+   "rules": [
+    "Individual",
+    "Yielding",
+    "Incendiary",
+    "Grenades: 12\", Blast (D3), Indirect, Piercing (1), No minimum range"
+   ]
+  },
+  "giant": {
+   "opts": {
+    "0": {
+     "n": "Giant Cleaver",
+     "t": "Giant Cleaver: Slayer (D6 - Combat)",
+     "ex": "arm",
+     "fx": {
+      "add": [
+       "Slayer (D6 - Combat)"
+      ]
+     }
+    },
+    "1": {
+     "n": "Giant Club",
+     "t": "Giant Club: Rampage (D6 - Combat)",
+     "ex": "arm",
+     "fx": {
+      "add": [
+       "Rampage (D6 - Combat)"
+      ]
+     }
+    }
+   }
+  },
+  "grunks-grinder": {
+   "type": "Chariot",
+   "base": "50x100"
+  },
+  "grunks-jabbers": {
+   "type": "Infantry"
+  },
+  "grunks-stabbers": {
+   "type": "Infantry"
+  }
+ }
+}
