@@ -1,0 +1,40 @@
+{
+ "note": "Army list of the Arrogance book (December 2026), with the points of the Mantic Companion on 1 January 2027. The texts of the Command Orders and the army's own rules follow 2026 tournament lists.",
+ "rules":[
+  ["Temporal Ruptures", "For each damage this unit does in Combat, remove 1 damage from one other friendly unit within 6\" with the Upper or Middle Circle Trait, up to 3 in each Turn."],
+  ["Demonic Life-force", "When this unit gets an order it may put damage on itself, up to 20 in total. For each, remove 1 damage from any friendly unit within 9\". It takes no Nerve test for this."],
+  ["Searing Pain", "An enemy damaged by this unit's Fireball or by its attacks in Combat cannot regain damage from any source until the end of its next Turn."],
+  ["Seeds of Distrust", "Enemy units within 6\" cannot be given Command Orders. An enemy that already has one loses it at once when it moves within 6\"."]
+ ],
+ "orders":{
+  "Fleshknit": {"tn": "4+", "k": "fleshknit", "t": "Only for a unit with Regeneration. Its Regeneration is one better (+1)."},
+  "Hellfire": {"tn": "4+", "k": "hellball", "t": "The unit gains Fireball for this Turn, with 2 dice plus 1 for each command die that succeeded."},
+  "Blessing of the Dark Gods": {"tn": "5+", "k": "bless", "t": "Only for a unit that charges. It gains Elite (Combat) and Vicious (Combat). Before it rolls its dice in Combat it takes 2 damage, plus D3 for each command die that succeeded, without a Nerve test."},
+  "Ultimate Betrayal": {"tn": "5+", "k": "betray", "who": ["Upper Circle"], "t": "Until the start of its next Turn, one enemy unit that attacks it in Combat uses this unit's Melee and Crushing Strength instead of its own. The enemy's artefacts still count."},
+  "Tenacity!": {"tn": "3+", "k": "tenacity", "t": "The unit may re-roll one failed die to hit in Combat this Turn, but not of an attack with Blast."},
+  "Tactical Retreat!": {"tn": "4+", "k": "retreat", "t": "If the unit gets a Back! order it may move up to its full Speed, without pivoting. Not for a unit that carries a Loot counter."}
+ },
+ "units":{
+  "abyssal-warlord": {"gen": {"t": "Command Projection (18\"). Regiments and Hordes of Abyssal Guard are Core instead of Specialist.", "add": ["Command Projection (18\")"], "cat": [{"u": "abyssal-guard", "s": "R", "to": "core"}, {"u": "abyssal-guard", "s": "H", "to": "core"}]}},
+  "mauti-bu-su": {"gen": {"t": "Aura (Brutal (+1) - Upper Circle Trait only). Regiments of Tortured Souls are Core instead of Specialist.", "add": ["Aura (Brutal (+1) - Upper Circle Trait only)"], "cat": [{"u": "tortured-souls", "s": "R", "to": "core"}]}, "opts": {"0": {"n": "Whispers of Wickedness (3)", "t": "Whispers of Wickedness (3), once in the army", "one1": "Whispers of Wickedness", "fx": {"add": ["Whispers of Wickedness (3)"]}}}},
+  "basusu-the-vile": {"gen": {"t": "Aura (Headstrong - Gargoyles only). One unit of Gargoyles is Core instead of Auxiliary, and may become Ba'su'su's Vile Brood.", "add": ["Aura (Headstrong - Gargoyles only)"], "cat": [{"u": "gargoyles", "to": "core", "n": 1}]}},
+  "teynne": {"gen": {"t": "Command Affinity (Hellfire Command only). Regiments of Flame Bearers may become Hordes.", "add": ["Command Affinity (Hellfire Command only)"]}},
+  "archfiend": {"gen": {"t": "Aura (Vicious (Combat)).", "add": ["Aura (Vicious (Combat))"]}, "opts": {"0": {"n": "Gruesome Host", "t": "Gruesome Host: all units of Molochs are Specialist instead of Support", "cat": [{"u": "molochs", "to": "spec"}]}}},
+  "lord-of-lies": {"gen": {"t": "Seeds of Distrust: enemies within 6\" cannot be given Command Orders, and lose the one they have when they move within 6\".", "add": ["Seeds of Distrust"]}},
+  "harbinger": {"stand": "Picture: a Vanguard Flamebearer, no studio photo of a Harbinger found", "rules": ["Individual", "Regeneration (5+)", "Very Inspiring", "Yielding", "Firebolt: 18\", Piercing (1)", "Whispers of Wickedness (3)"]},
+  "the-bloody-cardinal": {"base": "50x50", "rules": ["Crushing Strength (2)", "Dread", "Inspiring", "Lifeleech (3)"], "note": "May bring The Cardinal's Company."},
+  "despoiler": {"note": "One unit of Molochs is Specialist instead of Support.", "cat": [{"u": "molochs", "to": "spec", "n": 1}]},
+  "hellequin-blood-masque": {"note": "One Regiment of Abyssal Horsemen is Core instead of Specialist.", "cat": [{"u": "abyssal-horsemen", "s": "R", "to": "core", "n": 1}]},
+  "abyssal-horsemen": {"stand": "Picture: a Vanguard Hellequin"},
+  "lower-abyssals": {"opts": {"0": {"n": "Two-handed weapons", "t": "Two-handed weapons instead of shields: De 3+ and Crushing Strength (1)"}}},
+  "flame-bearers": {"opts": {"0": {"n": "Horde", "t": "Horde (Regiments only, Teynne as General): Att 20, Ne 21+, Unit Strength +2, 200x80mm base", "p": 40, "sz": ["R"], "need": "teynne", "fx": {"us": 2, "base": "200x80", "size": "Horde"}}}},
+  "gargoyles": {"opts": {"0": {"n": "Ba'su'su's Vile Brood", "t": "Ba'su'su's Vile Brood [U] (Ba'su'su as General): Ne 13+ and Crushing Strength (1)", "need": "basusu-the-vile"}}},
+  "abyssal-guard": {"opts": {"0": {"n": "Two-handed weapons", "t": "Two-handed weapons instead of shields: De 4+ and Crushing Strength (2)"}}},
+  "cackling-choir": {"type": "Infantry"},
+  "macabre-missionaries": {"type": "Large Infantry"},
+  "the-slithering-bishop": {"type": "Chariot", "base": "50x100", "rules": ["Crushing Strength (1)", "Height (4)", "Pathfinder", "Rallying", "Regeneration (5+)", "Thunderous Charge (1)"]}
+ },
+ "forms":{
+  "the-cardinals-company": {"fx": {"add": ["Aura (Vicious - The Cardinal's Company Trait only)"]}, "note": "The Bloody Cardinal gains Aura (Vicious - The Cardinal's Company Trait only)."}
+ }
+}

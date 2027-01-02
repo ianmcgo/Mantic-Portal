@@ -51,6 +51,7 @@ def army(path):
 def k4_units():
     d = json.load(open(os.path.join(BASE, "kow_units.json"), encoding="utf-8"))
     d["orders"], d["lib"], d["xr"] = {}, [], []
+    own = {}
     for p in sorted(glob.glob(os.path.join(BASE, "kow4", "*.json"))):
         if p.endswith(".extra.json"):
             continue
@@ -59,11 +60,13 @@ def k4_units():
         d["orders"][a["id"]] = a["orders"]
         d["xr"] += [r for r in a["rules"] if r[0] not in [q[0] for q in d["xr"]]]
         for n, c in a["lib"]:
+            own.setdefault(n, []).append(a["id"])
             if n not in [q[0] for q in d["lib"]]:
                 d["lib"].append([n, c])
         row = next(r for r in d["armies"] if r["id"] == a["id"])
         if a["note"]:
             row["note"] = a["note"]
+    d["libOf"] = {n: v for n, v in own.items() if len(v) < len(d["orders"])}
     return d
 
 

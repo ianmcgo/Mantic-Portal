@@ -37,6 +37,11 @@ def put(a, text, src):
     a['src'] = a['src'] + a['k4src']
 
 
+def same(path, img):
+    a, b = os.path.join(BASE, '..', path), os.path.join(BASE, '..', 'images', 'kow4', img + '.webp')
+    return os.path.exists(a) and open(a, 'rb').read() == open(b, 'rb').read()
+
+
 def main():
     merged = k4_units()['units']
     d, im, links = read('pannithor_wiki.json'), read('pannithor_images.json'), read('ref_links.json')
@@ -80,7 +85,7 @@ def main():
             if not any(x in by[s]['src'] for x in w['stats']):
                 by[s]['src'] = by[s]['src'] + w['stats']
                 by[s]['k4src'] = by[s].get('k4src', []) + w['stats']
-            if u.get('img'):
+            if u.get('img') and not any(same(e[0], u['img']) for e in im.get(s, [])):
                 im.setdefault(s, []).append([f'images/kow4/{u["img"]}.webp', w.get('captions', {}).get(u['id'], u['name']), PIC + (', ' + w['credits'][u['id']] if u['id'] in w.get('credits', {}) else '')])
         extra = set(w['units']) - {u['id'] for u in units}
         if extra:
