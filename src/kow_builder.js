@@ -89,7 +89,7 @@ function k4ArtWhy(l, u, a) {
 function k4Profile(l, u) {
   const b = k4Base(l.faction, u.u);
   if (!b) return null;
-  const r = Object.assign({}, k4Row(b, u.s)), ri = b.rows.findIndex(x => x.s === r.s), sp = b.rules.map(x => x.replace(/Att: (\d+(?:\/\d+)+)/, (m, v) => `Att: ${v.split("/")[ri] || v}`)), tr = b.traits.slice(), on = (u.o || []).map(i => b.opts[i]).filter(o => o && (!o.sz || o.sz.includes(u.s)));
+  const r = Object.assign({}, k4Row(b, u.s)), ri = b.rows.findIndex(x => x.s === r.s), sp = b.rules.map(x => x.replace(/Att: (\d+(?:\/\d+)+)/, (m, v) => `Att: ${v.split("/")[ri] || v}`)), gt = ((k4GenB(l) || {}).gen || {}).trait, tr = (gt && gt[b.id] || b.traits).slice(), on = (u.o || []).map(i => b.opts[i]).filter(o => o && (!o.sz || o.sz.includes(u.s)));
   const art = K4.artefacts.find(a => a.n === u.art) || null;
   let type = b.type, pts = r.pts, base = b.base || "";
   if (b.warlord && k4General(l) === u) { const ga = b.gen && b.gen.add || []; sp.push("Command Specialist"); if (!ga.some(x => x.startsWith("Command Projection"))) sp.push('Command Projection (15")'); ga.forEach(x => k4AddRule(sp, x)); }
@@ -131,7 +131,7 @@ function k4Counts(l) {
 }
 const k4Caps = (l, c) => ({core: 99, aux: c.core, spec: c.core, sup: Math.floor((c.core + c.spec) / 2), cmd: Math.floor((c.core + c.spec) / 2), war: Math.floor(k4LimitOf(l) / 1000)});
 function k4Issues(l) {
-  const out = [], c = k4Counts(l), m = k4Caps(l, c), pts = k4Pts(l), lim = k4LimitOf(l), n = {}, one = {}, lb = {}, gb = k4GenB(l);
+  const out = [], c = k4Counts(l), m = k4Caps(l, c), pts = k4Pts(l), lim = k4LimitOf(l), n = {}, one = {}, many = {}, lb = {}, gb = k4GenB(l);
   if (pts > lim) out.push(`${pts - lim} points over the limit`);
   l.units.forEach((u, i) => { const a = K4.artefacts.find(x => x.n === u.art), w = a && (l.units.findIndex(q => q.art === u.art) < i ? "only one per army" : k4ArtWhy({faction: l.faction, units: [u]}, u, a)); if (w) out.push(`${k4Base(l.faction, u.u).name} with ${a.n}: ${w}`); });
   if (!l.units.length) return out;
@@ -141,6 +141,7 @@ function k4Issues(l) {
     n[p.b.id] = (n[p.b.id] || 0) + 1;
     p.on.forEach(o => {
       if (o.one || o.form) one[o.n] = (one[o.n] || 0) + 1;
+      if (o.lim) many[o.n] = [((many[o.n] || [0])[0]) + 1, o.lim];
       if (o.need && (!gb || gb.id !== o.need)) out.push(`${o.n} needs ${k4Base(l.faction, o.need).name} as the General`);
       if (o.with && !l.units.some(q => q.u === o.with)) out.push(`${o.n} needs ${k4Base(l.faction, o.with).name} in the army`);
     });
@@ -152,6 +153,7 @@ function k4Issues(l) {
     if (x === "0") { const U = k4Units(l.faction), g = U.filter(w => w.gen && w.gen.lim && w.gen.lim[id]).map(w => `${w.name} is the General`).concat(U.filter(w => w.unl && w.unl[id]).map(w => `${w.name} is in the army`)); out.push(`${b.name} [0] may not be taken${g.length ? `, unless ${g.join(" or ")}` : ""}`); }
     else out.push(`${n[id]} units of ${b.name} [${x}], but only ${q} allowed`);
   });
+  Object.keys(many).forEach(k => { const [q, x] = many[k], m = k4LimMax(l, x); if (q > m) out.push(`${q} units with ${k} [${x}], but only ${m} allowed`); });
   Object.keys(one).forEach(k => { if (one[k] > 1) out.push(`${k} [U] may be taken once`); });
   Object.keys(lb).forEach(k => { if (lb[k] > 1) out.push(`${k} from the Arcane Library may be taken once in the army`); });
   if (c.core < 2) out.push(`An army needs 2 Core units, this one has ${c.core}`);
