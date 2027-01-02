@@ -1873,6 +1873,16 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Pictures: `k4_img_goblins.py`. Stand-ins: King on Chariot (Fleabag Chariots), Caelbog (Mantic Giant). Groany Snark is a photo of an unpainted model. Groany Snark and the Slasher are not cut out.
 - Checked: 28 automatic games against all six other armies and Goblins, every unit fielded, no overlaps, units off the table or dead links; orders and the friendly mawpup shot by hand; builder and wiki at 1300 and 390 px, Play at 1300 and 844x390; no pictures in the printout.
 
+### Ogres (v1.236)
+- Source: Ian's saved Companion page (2 January 2027), 29 units and Arokamorra's Company. Saved with an empty list, so orders and rules texts come from the honest4s.com Ogre review and older tournament printouts on kowmasters.com, in own words.
+- No text found, in `missing`: Snap!, Through the legs, Redeploy. That's Our Stash (+1 Unit Strength) is listed but has no `k`, because Play has no Unit Strength.
+- Guesses: Power of the Plains also helps Drain Life (printout names Fireball and Lightning Bolt, the newer review counts Drain Life in); Tenacity! 3+ and Tactical Retreat! 4+ as in other armies; Garomakak is a Chariot and the other company units Large Infantry (the page gives no type); chariot Heroes are Height 4, fleabag Height 3.
+- New option key `r`: an option limited like an [R] unit (`k4Issues`, Warriors Horde).
+- Play states: tribe and rage (Vicious (Combat)), smok (Stealthy), expl (Goblin Explosives, same as Deadly Blow on guns), marc (At the Double! as pivot, move, pivot in `k4pTo`), doc (+2 Nerve, `k4pDoc` at the start of the Turn, picks by itself), strm (Steppe Storm). `strm` on a shot or strike re-rolls natural 6s once in `k4pRollHits`, before Elite; not for spells. `k4pPlain` gives the extra dice of both Plains rules. Protect the Tribe is 1 easier through `k4pGobBy`.
+- `pn_k4army.py` `put` now appends, so two armies can add to one page. Before, the Elves text on 4 pages was lost to the Forces of Nature text.
+- Pictures: `k4_img_ogres.py <folder>`. Stand-ins, named under each picture: Nomagarok, The Big Deal, Warlord on Chariot, Red Goblins, Scouts, Sniffs, Slasher, Boomer Chariots.
+- Checked: 48 automatic games with four lists that field every Ogre unit against the eight other armies and Ogres, no overlaps, units off the table or dead links; Steppe Storm, Bloodrage, Plains dice, Goblin Explosives and Marching Orders by hand; builder and wiki at 1300 and 390 px, Play at 1300 and 844x390; no pictures in the printout.
+
 ## Kings of War 4th formations in force building (v1.232)
 
 Ian asked why formations were not an option. They were in since v1.223, but only as a tick box inside their Commander's options. Now:

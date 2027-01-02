@@ -71,7 +71,7 @@ function k4pAIUnit(u, only) {
     for (let i = -6; i <= 6; i++) for (const k of i % 2 ? [1] : [0.5, 1]) {
       const V = apFwd(u.a + w * i / 6), px = u.x + V[0] * k4pMax(u, o) * k, py = u.y + V[1] * k4pMax(u, o) * k;
       add(o, k4pTo(u, o, px, py, null));
-      if (near[0] && o === "adv" && !sham) add(o, k4pTo(u, o, px, py, kpDir(near[0].x - px, near[0].y - py)));
+      if (near[0] && (o === "adv" && !sham || o === "dbl" && k4pSt(u, "marc"))) add(o, k4pTo(u, o, px, py, kpDir(near[0].x - px, near[0].y - py)));
     }
   });
   if (!best || !k4pDo(u, best.o, best.legs)) u.ord = "halt";
@@ -115,7 +115,7 @@ function k4pShotVal(u, s) {
     "Life Awakening": () => s.foe.map(k4pUnit).reduce((q, w) => q + h * (7 - Math.max(2, parseInt(w.de) - 2)) / 6 / k4pNeB(w) * w.pts * 0.7, 0) + any * s.pal.map(k4pUnit).reduce((q, w) => q + w.pts / (k4pBusy(w) ? 25 : 45), 0),
     "Heal": () => Math.min(h, v.dmg) * w / 22, "Celestial Restoration": () => Math.min(h, v.dmg) * w / 22, "Martyr's Prayer": () => Math.min(h, v.dmg) * (w / 22 - u.pts / 30),
     "Bane Chant": () => busy ? any * w * 0.16 : 0, "Host Shadowbeast": () => busy ? h * 9 : h * 1.5, "Barkskin": () => h * (busy ? w / 25 : w / 45), "Bastion": () => any * w * (busy || v.dmg ? 0.09 : 0.03),
-    "Weakness": () => any * w * (busy ? 0.14 : 0.04), "Hex": () => v.mag.length ? any * w * 0.15 : 0, "Mind Fog": () => v.wav ? 0 : any * kpCDF(Math.max(3, Math.round(k4pNe(v) - v.dmg - 2))) * w * 0.35,
+    "Weakness": () => any * w * (busy ? 0.14 : 0.04), "Steppe Storm": () => (busy || v.guns.length) && !k4pSt(v, "strm") ? any * w * (busy ? 0.09 : 0.06) : 0, "Hex": () => v.mag.length ? any * w * 0.15 : 0, "Mind Fog": () => v.wav ? 0 : any * kpCDF(Math.max(3, Math.round(k4pNe(v) - v.dmg - 2))) * w * 0.35,
     "Scorched Earth": () => v.sp && !v.wav ? any * w * 0.06 : 0, "Veil of Shadows": () => any * 6,
     "Wind Blast": () => k4pFoes(v).some(f => k4pInArc(v, [f.x, f.y]) && kpDist(f, v) < v.sp * 2 && kpDist(f, v) + h > v.sp * 2) ? any * w * 0.15 : 0, "Enthral": () => 0.5,
     "Surge": () => k4pFoes(v).some(f => k4pInArc(v, [f.x, f.y]) && Math.abs(kpLocal(v, [f.x, f.y])[0]) < (v.w + f.w) / 2 - 0.5 && kpDist(v, f) <= h) ? w * 0.4 : Math.min(h, 6) * 0.3

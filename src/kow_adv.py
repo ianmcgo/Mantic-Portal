@@ -69,6 +69,7 @@ SPELLS = [
     sp("Martyr's Prayer", 12, "friend cc", "Each hit moves 1 damage from the target to the caster. The caster takes no Nerve test for it."),
     sp("Mind Fog", 36, "", "Shattering (D3). If any hit is scored, the target takes a Nerve test at the end of the Ranged Phase, damaged or not.", sh="D3"),
     sp("Scorched Earth", 18, "", "If any hit is scored, the target's charges in its next Turn are Hindered, and it cannot use Strider or Pathfinder in that Turn."),
+    sp("Steppe Storm", 18, "cc", "Ogres only. If any hit is scored, the enemy re-rolls every natural 6 it rolls to hit with ranged attacks and in Combat, until the end of its next Turn. The second result stands."),
     sp("Surge", 12, "friend", "Only on units with Shambling. Each hit moves the unit 1\" straight forward, without Fly. It stops at friends and Blocking Terrain. Reaching an enemy counts as a successful charge on the facing it touches, Hindered if it crossed Difficult Terrain or an Obstacle. The charged unit then takes no Nerve test for damage from this Ranged Phase. If there is no room to line up, it stops without being Engaged. No effect on Speed 0, or on a unit that Withdrew this Turn."),
     sp("Veil of Shadows", 0, "self only", "If any hit is scored, the caster has Aura (Stealthy) until the start of its next Turn."),
     sp("Weakness", 24, "cc", "If any hit is scored, the enemy is at -1 to damage until the end of its next Turn. A natural 6 still damages. Several castings do not add up."),

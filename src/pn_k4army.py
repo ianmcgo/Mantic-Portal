@@ -32,9 +32,10 @@ def cut(text):
 
 
 def put(a, text, src):
-    a['text'] = (cut(a['text']) + '\n\n' + HEAD + '\n\n' + text).strip()
-    a['k4src'] = [s for s in src if s not in a['src']]
-    a['src'] = a['src'] + a['k4src']
+    a['text'] = (a['text'] + '\n\n' + ('' if HEAD in a['text'] else HEAD + '\n\n') + text).strip()
+    new = [s for s in src if s not in a['src']]
+    a['k4src'] = a.get('k4src', []) + new
+    a['src'] = a['src'] + new
 
 
 def main():

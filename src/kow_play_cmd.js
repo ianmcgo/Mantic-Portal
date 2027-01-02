@@ -3,7 +3,8 @@ const k4pCmdR = c => Math.max(12, ...k4pOwn(c).filter(r => r.n === "Command Proj
 const k4pCmdMax = c => c.R.includes("Strategist") ? 2 : 1;
 const k4pCmdN = (c, o) => (c.war ? 3 : 2) + (c.R.includes("Command Specialist") || (o && c.R.includes(`Command Specialist (${o.n})`)) ? 1 : 0);
 const k4pBigBy = (u, r) => k4pPals(u).some(v => v.tr.includes("Big") && kpDist(u, v) <= r);
-const k4pCmdTn = (c, o, u) => Math.max(2, o.tn - (k4pOwn(c).some(r => r.n === "Command Affinity" && (r.raw.includes(o.n.replace(/!$/, "")) || (u && (r.vs === u.nm || u.tr.includes(r.vs))))) ? 1 : 0) - (o.k === "sneaky" && u && k4pBigBy(u, 6) ? 1 : 0));
+const k4pGobBy = u => k4pLinks(u).some(l => k4pLinks(l.v).some(q => q.v !== u && q.v.tr.includes("Goblin")));
+const k4pCmdTn = (c, o, u) => Math.max(2, o.tn - (k4pOwn(c).some(r => r.n === "Command Affinity" && (r.raw.includes(o.n.replace(/!$/, "")) || (u && (r.vs === u.nm || u.tr.includes(r.vs))))) ? 1 : 0) - (o.k === "sneaky" && u && k4pBigBy(u, 6) ? 1 : 0) - (o.k === "tribe" && u && k4pGobBy(u) ? 1 : 0));
 const k4pCmdOdds = (c, o, u) => 1 - Math.pow((k4pCmdTn(c, o, u) - 1) / 6, k4pCmdN(c, o));
 const k4pShooty = u => kpIn(u) && !u.wav && u.ord !== "dbl" && u.ord !== "ch" && !k4pBusy(u);
 const k4pGunSh = u => u.guns.some(q => q.R.some(r => r.n === "Shattering")) || k4pOwn(u).some(r => r.n === "Shattering");
@@ -53,6 +54,10 @@ const K4P_CMD = {
   overch: {ok: u => !u.ord, on: (u, n) => { k4pSetSt(u, "ovch", 1, 0); k4pLog(`${k4pNm(u)} takes ${k4pHurt(u, n)} damage (Overcharge!).`, u.side); }, ai: u => u.ord || u.dmg > k4pNeB(u) * 0.5 ? 0 : 2.2 * k4pFoes(u).filter(f => kpDist(u, f) <= 6).length - 2.2},
   thorns: {on: u => k4pSetSt(u, "ent", 1, 1), ai: u => u.ord && k4pBusy(u) ? 9 * k4pPRout(u, k4pBack(u), "combat", k4pLinks(u).map(l => l.v)) : 0},
   nimble: {ok: u => !u.ord && !k4pBusy(u) && u.sp, on: (u, n) => k4pSetSt(u, "spr", n, 0), ai: u => K4P_CMD.sprint.ai(u) * 1.4},
+  tribe: {ok: u => parseInt(u.me) && (!k4pBusy(u) || u.ord === "ch") && !k4pHas(u, "Vicious", "c"), on: u => k4pSetSt(u, "tribe", 1, 0), ai: u => u.ord === "ch" && k4pBusy(u) ? 7 + u.pts * 0.01 : 0},
+  smoke: {ok: u => !k4pHas(u, "Stealthy", "r"), on: u => k4pSetSt(u, "smok", 1, 1), ai: u => u.ord && !k4pBusy(u) && k4pFoes(u).some(v => (v.guns.length || v.mag.length) && !k4pBusy(v) && kpDist(u, v) <= 30) ? 2 + u.pts * 0.01 : 0},
+  explos: {ok: u => k4pShooty(u) && u.guns.length, on: u => k4pSetSt(u, "expl", 1, 0), ai: u => u.ord ? Math.min(8, 2 * Math.max(0, ...k4pShots(u).map(s => s.e))) : 0},
+  march: {ok: u => !u.ord && !k4pBusy(u) && u.sp && !u.wav && /^Large Infantry/.test(u.cls), on: u => k4pSetSt(u, "marc", 1, 0), ai: u => u.ord || k4pBusy(u) || u.wav || !u.sp || k4pFoes(u).some(v => kpDist(u, v) <= k4pChR(u).max + 1) ? 0 : 1.4},
   camo: {ok: u => !k4pHas(u, "Stealthy", "r"), on: u => k4pSetSt(u, "camo", 1, 1), ai: u => u.ord && !k4pBusy(u) && k4pFoes(u).some(v => (v.guns.length || v.mag.length) && !k4pBusy(v) && kpDist(u, v) <= 30) ? 2 + u.pts * 0.01 : 0},
   traps: {ok: u => !k4pBusy(u) && (!u.ord || u.ord === "halt") && !u.feint, on: u => { k4pSetSt(u, "trap", 1, 1); if (!u.ord) { u.ord = "halt"; k4pPrep(u); k4pAfter(u); } }, ai: u => u.ord === "halt" && k4pFoes(u).some(v => v.sp && !v.wav && !k4pBusy(v) && parseInt(v.me) && kpDist(u, v) <= k4pChR(v).max) ? 10 : 0},
   repair: {ok: u => u.dmg, on: (u, n) => { const k = k4pHeal(u, n); k4pLog(`${k4pNm(u)} regains ${k} damage.`, u.side); }, ai: u => 3 + 6 * u.dmg / k4pNeB(u)},

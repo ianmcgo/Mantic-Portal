@@ -43,6 +43,14 @@ function k4pEmbig(u) {
   k4pSetSt(v, "embg", 1, 1);
   k4pLog(`${k4pNm(v)} has +2 Nerve until the start of its next Turn (Embiggen).`, u.side);
 }
+function k4pDoc() {
+  P4.g.units.filter(u => u.side === P4.g.side && kpIn(u) && u.R.includes("Docamorragrok")).forEach(u => {
+    const v = k4pPals(u).filter(w => kpDist(u, w) <= 6 && k4pNeB(w) < 99).sort((a, b) => k4pBusy(b) - k4pBusy(a) || b.dmg / k4pNeB(b) - a.dmg / k4pNeB(a) || b.pts - a.pts)[0];
+    if (!v) return;
+    k4pSetSt(v, "doc", 1, 1);
+    k4pLog(`${k4pNm(v)} has +2 Nerve until the start of its next Turn (Docamorragrok).`, u.side);
+  });
+}
 function k4pEye() {
   P4.g.units.filter(u => u.side === P4.g.side && kpIn(u) && u.R.includes("Eye in the Sky")).forEach(u => {
     const b = k4pPals(u).filter(v => v.tr.includes("Lobber") && !k4pSt(v, "eye") && k4pCan(v)).map(v => ({v, e: Math.max(0, ...k4pShots(v).map(s => s.e))})).sort((p, q) => q.e - p.e)[0];
@@ -233,9 +241,9 @@ function k4pCast(u, S) {
     L(`${head}.`);
     if (n) ({
       "Bane Chant": () => { k4pSetSt(v, "bane", 1, 0); if (u.R.includes("Refined Magic") && v.tr.includes("Elemental")) k4pSetSt(v, "ref", 1, 0); }, "Barkskin": () => k4pSetSt(v, "bark", k4pSt(v, "bark") + n, 1), "Bastion": () => k4pSetSt(v, "bast", 1, 1),
-      "Celestial Restoration": () => k4pHeal(v, n), "Heal": () => k4pHeal(v, n), "Martyr's Prayer": () => { u.dmg += k4pHeal(v, n); },
+      "Celestial Restoration": () => k4pHeal(v, n), "Heal": () => { if (k4pHeal(v, n) && u.R.includes("Bloodrage") && v !== u && parseInt(v.me)) { k4pSetSt(v, "rage", 1, 0); L(`Bloodrage: ${k4pNm(v)} has Vicious (Combat) this Turn.`); } }, "Martyr's Prayer": () => { u.dmg += k4pHeal(v, n); },
       "Hex": () => k4pSetSt(v, "hex", 1, 1), "Host Shadowbeast": () => k4pSetSt(v, "host", Math.max(n, k4pSt(v, "host")), 1), "Mind Fog": () => k4pShotHurt(v, 0, S, 1),
-      "Scorched Earth": () => k4pSetSt(v, "scor", 1, 1), "Veil of Shadows": () => { k4pSetSt(u, "veil", 1, 1); P4.g.aura = true; }, "Weakness": () => k4pSetSt(v, "weak", 1, 1),
+      "Scorched Earth": () => k4pSetSt(v, "scor", 1, 1), "Veil of Shadows": () => { k4pSetSt(u, "veil", 1, 1); P4.g.aura = true; }, "Weakness": () => k4pSetSt(v, "weak", 1, 1), "Steppe Storm": () => k4pSetSt(v, "strm", 1, 1),
       "Wind Blast": () => { const r = k4pSlide(v, k4pPushDir(u, v, 0), n); L(`${k4pNm(v)} is pushed ${r.m.toFixed(1)}".`); }, "Enthral": () => { const r = k4pSlide(v, k4pPushDir(u, v, 1), n); L(`${k4pNm(v)} is pulled ${r.m.toFixed(1)}".`); },
       "Surge": () => { const r = k4pSlide(v, apFwd(v.a), n); if (u.R.includes("Quake") && v.tr.includes("Elemental")) k4pSetSt(v, "quak", 1, 0); L(`${k4pNm(v)} surges ${r.m.toFixed(1)}".`); if (r.hit && k4pRunInto(v, r) && self && v.R.includes("Primal Scream")) { k4pSetSt(v, "scream", 1, 0); L(`Primal Scream: ${k4pNm(v)} has 3 more Attacks in this Combat Phase.`); } }
     })[D.n]();
@@ -265,6 +273,7 @@ function k4pTurn(s) {
     if (u.dmg && u.R.includes("Darklord's Onyx Ring") && !u.used.onyx) { u.used.onyx = 1; const D = Array.from({length: u.dmg}, () => kpRoll(6)), n = D.filter(v => v > 3).length; k4pQ(`${k4pNm(u)}, Darklord's Onyx Ring: 4+`, D.map(v => pcDie("d6", v, k4pCol(u), v > 3)), null, [u.id]); u.dmg -= n; k4pLog(`The Onyx Ring heals ${n} damage on ${k4pNm(u)}.`, s); }
     if (u.wav && k4pHas(u, "Headstrong")) { const hs = () => { const x = kpRoll(6); k4pQ(`${k4pNm(u)}, Headstrong: 4+`, [pcDie("d6", x, k4pCol(u), x > 3)], null, [u.id]); return x; }; let r = hs(); if (r < 4 && u.stub && u.stub === g.tc - 2) { k4pLog(`${k4pNm(u)} re-rolls its Headstrong test (Stubborn as Old Boots).`, s); r = hs(); } if (r > 3) { u.wav = u.wavS = false; } k4pLog(`${k4pNm(u)} ${r > 3 ? "shakes off Wavering" : "stays Wavering"} (Headstrong, ${r}).`, s); }
   });
+  k4pDoc();
   k4pShow(() => { if (k4pAI(s)) k4pLater(k4pAIMove, 500); else { P4.rolled = false; k4pAsk(s, "It is your Turn.", k4pToShoot); } }, "Start of the Turn");
 }
 const k4pShooters = () => P4.g.units.filter(u => u.side === P4.g.side && k4pCan(u) && (k4pShots(u).length || k4pSpells(u).length));

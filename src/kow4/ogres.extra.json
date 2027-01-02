@@ -1,0 +1,365 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 2 January 2027. The saved page did not show the Command Orders or the texts of the army's own special rules. They come from a fan review and from tournament lists printed from the Companion in 2026, in our own words, so check them against your book.",
+ "missing": [
+  "Redeploy",
+  "Snap!",
+  "Through the legs"
+ ],
+ "own": [
+  "Steppe Storm"
+ ],
+ "forms": {
+  "arokamorras-company": {
+   "note": "Three units follow Arokamorra: a Troop of Bruisers, Korroka and Kurruka with boomsticks, and Garomakak on a chariot."
+  }
+ },
+ "rules": [
+  [
+   "Bloodrage",
+   "A friendly unit that regains damage from this unit's Heal spell has Vicious (Combat) for the rest of the Turn."
+  ],
+  [
+   "Master of the Plains",
+   "Roll one more die for Bane Chant, Heal and Lightning Bolt for each friendly unit with the Tribal Strength Trait within 6\", up to three more dice."
+  ],
+  [
+   "Power of the Plains",
+   "Roll one more die for Drain Life, Fireball and Lightning Bolt for each friendly unit with the Tribal Strength Trait within 6\", up to three more dice. Older lists name only Fireball and Lightning Bolt. We added Drain Life because a newer review counts it in."
+  ],
+  [
+   "Docamorragrok",
+   "At the start of his Turn one friendly unit within 6\" has +2 Nerve until the start of its next Turn."
+  ]
+ ],
+ "orders": {
+  "Tenacity!": {
+   "tn": "3+"
+  },
+  "Tactical Retreat!": {
+   "tn": "4+"
+  },
+  "Protect the Tribe": {
+   "tn": "5+",
+   "k": "tribe",
+   "t": "Only for a unit that is not Engaged, or that got a Charge! order this Turn. It has Vicious (Combat) this Turn. It works on 4+ if the unit is in a Combat together with another friendly unit with the Goblin Trait."
+  },
+  "Smoke Bombs": {
+   "tn": "4+",
+   "k": "smoke",
+   "who": [
+    "Tribal Strength",
+    "Goblin"
+   ],
+   "t": "The unit has Stealthy until the start of its next Turn."
+  },
+  "That's Our Stash": {
+   "tn": "4+",
+   "t": "The unit has +1 Unit Strength until the start of its next Turn. This does nothing in Play, because Play has no scenarios yet."
+  },
+  "Goblin Explosives": {
+   "tn": "5+",
+   "k": "explos",
+   "t": "When the unit shoots this Turn, not with spells, each natural 6 to damage does 2 damage instead of 1."
+  },
+  "Marching Orders": {
+   "tn": "4+",
+   "k": "march",
+   "t": "Large Infantry only. If the unit moves At the Double! this Turn, it may pivot one more time."
+  }
+ },
+ "units": {
+  "matriarch": {
+   "gen": {
+    "t": "Redeploy (D3). Berserker Brave Regiments are Core.",
+    "add": [
+     "Redeploy (D3)"
+    ],
+    "cat": [
+     {
+      "u": "berserker-braves",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   },
+   "opts": {
+    "0": {
+     "n": "Chariot",
+     "t": "Chariot: Hero/Cht, Sp 8, Thunderous Charge (1), Rampage (D3 - Combat), no Nimble",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cht",
+      "ht": 4,
+      "drop": [
+       "Nimble"
+      ],
+      "add": [
+       "Thunderous Charge (1)",
+       "Rampage (D3 - Combat)"
+      ]
+     }
+    }
+   }
+  },
+  "warlord": {
+   "gen": {
+    "t": "Warriors Regiments may become Hordes, an [R] choice."
+   },
+   "opts": {
+    "0": {
+     "n": "Two-handed weapon",
+     "t": "Two-handed weapon instead of shield: De 4+, Crushing Strength (3)"
+    }
+   }
+  },
+  "nomagarok": {
+   "stand": "Picture: an older Mantic Ogre Warlord, as there is no photo of Nomagarok"
+  },
+  "grokagamok": {
+   "gen": {
+    "t": "All Siege Breakers may be Specialist choices."
+   },
+   "opts": {
+    "0": {
+     "n": "Siege Breakers are Specialists",
+     "t": "As the General: all Siege Breakers in the army are Specialist choices",
+     "p": 0,
+     "need": "grokagamok",
+     "cat": [
+      {
+       "u": "siege-breakers",
+       "to": "spec"
+      }
+     ]
+    }
+   }
+  },
+  "warlord-on-chariot": {
+   "stand": "Picture: an older Ogre standard bearer on a chariot",
+   "gen": {
+    "t": "Warrior Chariot Regiments are Core.",
+    "cat": [
+     {
+      "u": "warrior-chariots",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   },
+   "opts": {
+    "0": {
+     "n": "Two-handed weapon",
+     "t": "Two-handed weapon instead of shield: De 4+, Crushing Strength (3)"
+    }
+   }
+  },
+  "the-big-deal": {
+   "base": "80x100",
+   "stand": "Picture: the Ogre Mammoth, as there is no photo of The Big Deal on his own",
+   "gen": {
+    "t": "Aura (Wild Charge (+1)) for Hunters and Mammoths. All Mammoths may be Specialist choices.",
+    "add": [
+     "Aura (Wild Charge (+1) - Hunters and Mammoths only)"
+    ]
+   },
+   "opts": {
+    "0": {
+     "n": "Mammoths are Specialists",
+     "t": "As the General: all Mammoths in the army are Specialist choices",
+     "p": 0,
+     "need": "the-big-deal",
+     "cat": [
+      {
+       "u": "mammoth",
+       "to": "spec"
+      }
+     ]
+    }
+   }
+  },
+  "paymaster": {
+   "opts": {
+    "0": {
+     "n": "Docamorragrok",
+     "t": "Docamorragrok [U]: at the start of his Turn one friendly unit within 6\" has +2 Nerve until the start of its next Turn",
+     "fx": {
+      "add": [
+       "Docamorragrok"
+      ]
+     }
+    },
+    "1": {
+     "n": "Chariot",
+     "t": "Chariot: Hero/Cht, Sp 8, Thunderous Charge (1), Rampage (D3 - Combat), no Nimble",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cht",
+      "ht": 4,
+      "drop": [
+       "Nimble"
+      ],
+      "add": [
+       "Thunderous Charge (1)",
+       "Rampage (D3 - Combat)"
+      ]
+     }
+    }
+   }
+  },
+  "boomer-sergeant": {
+   "opts": {
+    "0": {
+     "n": "Heavy Crossbow",
+     "t": "Heavy Crossbow instead of the Boomstick Brace: 30\", Piercing (2), Reload",
+     "fx": {
+      "drop": [
+       "Boomstick Brace: 12\", Att: 8, Piercing (1)"
+      ],
+      "add": [
+       "Heavy Crossbow: 30\", Piercing (2), Reload"
+      ]
+     }
+    }
+   }
+  },
+  "sergeant": {
+   "opts": {
+    "0": {
+     "n": "Two-handed weapon",
+     "t": "Two-handed weapon instead of shield: De 4+, Crushing Strength (3)"
+    },
+    "1": {
+     "n": "Chariot",
+     "t": "Chariot: Hero/Cht, Sp 8, Thunderous Charge (1), Rampage (D3 - Combat), no Nimble",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cht",
+      "ht": 4,
+      "drop": [
+       "Nimble"
+      ],
+      "add": [
+       "Thunderous Charge (1)",
+       "Rampage (D3 - Combat)"
+      ]
+     }
+    }
+   }
+  },
+  "berserker-bully": {
+   "note": "Berserker Brave Regiments in this army are Core choices.",
+   "cat": [
+    {
+     "u": "berserker-braves",
+     "s": "R",
+     "to": "core"
+    }
+   ]
+  },
+  "arokamorra": {
+   "base": "50x50",
+   "rules": [
+    "Aura (Brutal (+1) - Large Infantry and Chariots only)",
+    "Base (50mm)",
+    "Crushing Strength (1)",
+    "Ensnare",
+    "Pathfinder",
+    "Slayer (D6 - Combat)",
+    "Nimble",
+    "Inspiring",
+    "Snap!",
+    "Snapper: 12\", Att: 5, Piercing (1)"
+   ]
+  },
+  "red-goblins": {
+   "stand": "Picture: a Goblin Spitter, the picture the Companion uses too"
+  },
+  "red-goblin-scouts": {
+   "stand": "Picture: Goblin Fleabag Riders"
+  },
+  "red-goblin-scout-sniffs": {
+   "stand": "Picture: Goblin Fleabag Rider Sniffs"
+  },
+  "red-goblin-slasher": {
+   "stand": "Picture: the Goblin Slasher"
+  },
+  "boomer-chariots": {
+   "stand": "Picture: the Ogre Chariots kit, which builds both kinds"
+  },
+  "warriors": {
+   "opts": {
+    "0": {
+     "n": "Two-handed weapon",
+     "t": "Two-handed weapons instead of shields: De 4+, Crushing Strength (2)"
+    },
+    "1": {
+     "n": "Horde",
+     "t": "Horde [R]: Att 30, Ne 25+, US 4, 240x80 mm base. Needs a Warlord as the General.",
+     "p": 85,
+     "sz": [
+      "R"
+     ],
+     "need": "warlord",
+     "r": 1,
+     "fx": {
+      "att": "30",
+      "ne": "25+",
+      "us": 2,
+      "base": "240x80",
+      "size": "Horde"
+     }
+    }
+   }
+  },
+  "red-goblin-biggit": {
+   "opts": {
+    "0": {
+     "n": "Fleabag",
+     "t": "Fleabag: Hero/Cav, Sp 10",
+     "fx": {
+      "spd": 10,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "giant": {
+   "opts": {
+    "0": {
+     "n": "Giant Club",
+     "t": "Giant Club: Rampage (D6 - Combat)",
+     "ex": "arm",
+     "fx": {
+      "add": [
+       "Rampage (D6 - Combat)"
+      ]
+     }
+    },
+    "1": {
+     "n": "Giant Cleaver",
+     "t": "Giant Cleaver: Slayer (D6 - Combat)",
+     "ex": "arm",
+     "fx": {
+      "add": [
+       "Slayer (D6 - Combat)"
+      ]
+     }
+    }
+   }
+  },
+  "mammoth": {
+   "base": "80x100"
+  },
+  "bruisers": {
+   "type": "Large Infantry"
+  },
+  "korroka-and-kurruka": {
+   "type": "Large Infantry"
+  },
+  "garomakak": {
+   "type": "Chariot",
+   "base": "50x100"
+  }
+ }
+}

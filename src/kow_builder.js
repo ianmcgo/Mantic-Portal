@@ -131,7 +131,7 @@ function k4Counts(l) {
 }
 const k4Caps = (l, c) => ({core: 99, aux: c.core, spec: c.core, sup: Math.floor((c.core + c.spec) / 2), cmd: Math.floor((c.core + c.spec) / 2), war: Math.floor(k4LimitOf(l) / 1000)});
 function k4Issues(l) {
-  const out = [], c = k4Counts(l), m = k4Caps(l, c), pts = k4Pts(l), lim = k4LimitOf(l), n = {}, one = {}, lb = {}, gb = k4GenB(l);
+  const out = [], c = k4Counts(l), m = k4Caps(l, c), pts = k4Pts(l), lim = k4LimitOf(l), n = {}, one = {}, res = {}, lb = {}, gb = k4GenB(l);
   if (pts > lim) out.push(`${pts - lim} points over the limit`);
   l.units.forEach((u, i) => { const a = K4.artefacts.find(x => x.n === u.art), w = a && (l.units.findIndex(q => q.art === u.art) < i ? "only one per army" : k4ArtWhy({faction: l.faction, units: [u]}, u, a)); if (w) out.push(`${k4Base(l.faction, u.u).name} with ${a.n}: ${w}`); });
   if (!l.units.length) return out;
@@ -141,6 +141,7 @@ function k4Issues(l) {
     n[p.b.id] = (n[p.b.id] || 0) + 1;
     p.on.forEach(o => {
       if (o.one || o.form) one[o.n] = (one[o.n] || 0) + 1;
+      if (o.r) res[o.n] = (res[o.n] || 0) + 1;
       if (o.need && (!gb || gb.id !== o.need)) out.push(`${o.n} needs ${k4Base(l.faction, o.need).name} as the General`);
       if (o.with && !l.units.some(q => q.u === o.with)) out.push(`${o.n} needs ${k4Base(l.faction, o.with).name} in the army`);
     });
@@ -153,6 +154,7 @@ function k4Issues(l) {
     else out.push(`${n[id]} units of ${b.name} [${x}], but only ${q} allowed`);
   });
   Object.keys(one).forEach(k => { if (one[k] > 1) out.push(`${k} [U] may be taken once`); });
+  Object.keys(res).forEach(k => { const q = k4LimMax(l, "R"); if (res[k] > q) out.push(`${res[k]} times ${k} [R], but only ${q} allowed`); });
   Object.keys(lb).forEach(k => { if (lb[k] > 1) out.push(`${k} from the Arcane Library may be taken once in the army`); });
   if (c.core < 2) out.push(`An army needs 2 Core units, this one has ${c.core}`);
   if (!c.cmd) out.push("An army needs a Commander");
