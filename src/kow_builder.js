@@ -192,16 +192,18 @@ function k4ListCards(fid) {
   return `<div class="dz-grid">${ls.map(l => `<button class="dz-card dz-fac" style="--c:${k4Color(l.faction)}" data-k4list="${esc(l.id)}"><b>${esc(l.name)}</b><span>${esc(k4Army(l.faction).name)}</span><span>${k4Pts(l)} / ${k4LimitOf(l)} pts</span></button>`).join("")}</div>`;
 }
 const k4Soon = `<p class="k4-soon"><b>Units are coming.</b> This army list is not in the app yet. Its units go in when their stats are available.</p>`;
-const k4HomeNote = () => { const r = K4_ARMIES.filter(a => k4Ready(a.id)).map(a => a.name); return `<p class="k4-soon"><b>Army lists so far:</b> ${esc(r.join(", "))}. The others go in when their stats are available.</p>`; };
 function k4Home() {
-  return `<h2>${verName("k4")} army builder</h2>
-    <img class="kh-banner k4-banner" src="images/kow4/cover-battle.webp" alt="Two armies fighting on a beach" onerror="this.remove()">
-    <p class="dz-note">4th edition, with FAQ v1.2, all special rules, spells and artefacts.</p>
-    ${k4HomeNote()}
-    <div class="dz-actions"><button class="dz-btn" data-openrules="getting started">📖 Rules</button> <button class="dz-btn" data-openrules="army building">📖 Army Building</button> <a class="dz-btn" href="pannithor.html#kings-of-war">📚 Lore in the Pannithor wiki</a></div>
-    <h3 class="dz-h3">My armies</h3>${k4ListCards(null)}
-    <h3 class="dz-h3">Armies</h3>
-    <div class="dz-grid">${K4_ARMIES.map(a => `<button class="dz-card dz-fac" style="--c:${k4Color(a.id)}" data-k4fac="${esc(a.id)}"><b>${esc(a.name)}</b><span>${k4Ready(a.id) ? `${k4Units(a.id).length} units` : "Units coming"}</span></button>`).join("")}</div>`;
+  return gameHome({
+    img: "images/kow4/cover-battle.webp",
+    alt: "Two armies fighting on a beach",
+    pos: "50% 48%",
+    intro: "Mass fantasy battles in Pannithor. 4th edition, with FAQ v1.2, all special rules, spells and artefacts. Choose an army to start a list.",
+    start: `<button class="dz-btn primary" data-k4newdlg>New army</button>`,
+    tools: [["🛡", "Army Building", "How to build an army", "rules:army building"]],
+    wiki: "pannithor.html#kings-of-war",
+    mine: ["My armies", k4ListCards(null)],
+    main: [["Armies", `<div class="dz-grid">${K4_ARMIES.map(a => `<button class="dz-card dz-fac" style="--c:${k4Color(a.id)}" data-k4fac="${esc(a.id)}"><b>${esc(a.name)}</b><span>${k4Ready(a.id) ? `${k4Units(a.id).length} units` : "Units coming"}</span></button>`).join("")}</div>`]]
+  });
 }
 const k4Img = b => k4Pic(b) ? `<div class="uimg"><img src="${esc(k4Pic(b))}" alt="${esc(b.name)} miniatures" loading="lazy" onerror="this.parentNode.remove()"></div>` : "";
 const k4Thumb = b => k4Pic(b) ? `<img class="thumb" src="${esc(k4Pic(b))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;thumb none&quot;></span>'">` : `<span class="thumb none"></span>`;
@@ -405,6 +407,7 @@ function k4Click(e) {
   let x;
   if (hit("data-openrules")) return;
   if ((x = hit("data-k4fac"))) return k4Go(k4FacNav(x.dataset.k4fac));
+  if (hit("data-k4newdlg")) return k4NewDialog();
   if (hit("data-k4back")) return k4Go(k4HomeNav());
   if ((x = hit("data-k4new"))) return k4Go(k4ListNav(k4Create(x.dataset.k4new)));
   if ((x = hit("data-k4list"))) { const f = k4Find(x.dataset.k4list); if (f) return k4Go(k4ListNav(f)); }
