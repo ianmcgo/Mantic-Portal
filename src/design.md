@@ -1831,7 +1831,7 @@ Ian, 1 Jan 2027: any unit in a list can be duplicated, in every builder. A new b
 - Epic Warpath already had ⧉. A unit loaded in a transport is its own unit, so it is not copied with the transport.
 - Saved lists keep their format, so Play reads copies like any other unit.
 
-## Kingdoms of Men (v1.235)
+## Kingdoms of Men (v1.236)
 
 Source: Ian's saved Mantic Companion page (30 units, no Formations), saved with an empty list, so Command Orders and some rules were missing.
 
@@ -1845,7 +1845,21 @@ Source: Ian's saved Mantic Companion page (30 units, no Formations), saved with 
 - `pn_k4army.py`: `put` now appends when two armies write on the same wiki page (giants, halflings, mammoth).
 - Wiki: The Captain is Alvaro Raposa of the background book, so the 4th edition text went on that page.
 - Pictures: `k4_img_kingdoms_of_men.py <folder>` (needs scipy). Mantic sells no Kingdoms of Men range. Only Halfling Braves, Poachers, Volley Gun, Giant and Wizard come from the Companion page; the other 25 are stand-ins or art, named under each picture.
-- Test: 62 AI games covering every unit against the other six armies.
+- Test: 150 AI games covering every unit against the other eight armies.
+
+## Halflings (v1.235)
+
+Source: Ian's saved Mantic Companion page (2 Jan 2027, 30 units, Hetronburg Dogs). Saved with an empty list, so Command Orders were missing.
+
+- Orders come from 2026 tournament printouts (kowmasters.com/files/lists/<event>/<id>.pdf, for example 491/961, 746, 625, 362), from before the Arrogance book, in own words. Rolling Thunder comes from there too.
+- No text found, in `missing`: Chef's Orders, Master Thief, On the Scent, Redeploy. Butcher's Block is left out because its Trait (Pride of the Shires) is no longer in the list.
+- Guesses: Camouflage lasts until the start of the next own Turn. Command Affinity (TinkerTech Trait) is +1 when the order goes to a unit with that Trait. Height 3 on an Aralez. Spicy Miasma is for one Sauceror.
+- Parser: "2 x Name" in a Formation gives `n`, and kow4_data.py puts the unit id twice in `form`. The unit itself exists once.
+- New order key `by`: only a Commander with that Trait may give the order (`k4pCmdFor`).
+- Play states: spr holds the Speed bonus, juice, fuel, tonic, camo (added in `k4pAll`), trap (`k4pTrap`, charge and running into), chef and chefn (`k4pNe`), rt (Rolling Thunder attacks, set by `k4pThunder` on a charge, halved when Devastated). `k4pDogs` is Iron Resolve (n).
+- `k4pDv` and the dice roller read "n+5" as 5. The dice roller also rolls D3+n attacks (`k4dAtt`, dx 3).
+- Pictures: `k4_img_halflings.py <folder>`, needs scipy. `v:` and `b:` take pictures from images/vanguard and images/pannithor. Stand-ins are named under the picture: Mama Beata, Aeron Cadwallader, Muster Captain on foot, Stalwarts and Juggers (book art).
+- Test: 60 AI games against the other armies and itself, every Halfling unit used.
 
 ## Forces of Nature (v1.233)
 

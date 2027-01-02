@@ -227,7 +227,10 @@ def formation(tok):
     f["who"] = slug(us[0][0])
     f["units"] = []
     for n, t in us[1:]:
-        u = unit(t, "form")
+        k = re.match(r"^(\d+) [×x] (.+)$", t[0])
+        u = unit([k.group(2)] + t[1:] if k else t, "form")
+        if k:
+            u["n"] = int(k.group(1))
         u["form"] = f["id"]
         f["units"].append(u)
     return f
