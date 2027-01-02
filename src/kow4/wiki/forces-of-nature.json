@@ -1,0 +1,322 @@
+{
+ "faction": "forces-of-nature",
+ "section": [
+  "In the 4th edition the Herd and the old Nature army are one list. Designers felt the two had always been halves of the same army.\n\nThere are three sorts of warrior in it. The elementals shamble, never tire and never panic, and druids push them forward with Surge. The Herd runs: ferauns, centaurs and minotaurs pass through woods as if they were open ground and hit hardest when they charge. The last sort are knights of the Brotherhood, who come only when one of their Champions leads them.\n\nThe General decides which side is stronger. The Avatar of the Green Lady makes all four kinds of elementals Core, and a Gladewalker Druid does so for water and earth. A Chieftain, Flaxhoof or the Avatar of the Father makes the Herd near them fight better. The Wiltfather turns Forest Shamblers into quicker, more brittle hunters.\n\nThe army also has its own orders and a spell, Life Awakening, that makes a wood or a bog turn on the enemies inside it while it shelters friends.\n\n### The story of Fracture\n\nThe Abyss is stirring, and the Green Lady has set out to join the Shining and the Wicked halves of the Celestians again. Few like the plan. The Salamanders have left her service and the Ogres have not forgotten old wounds. She has sent help to the Basilean city of Samarik all the same.",
+  [
+   "Mantic Games website, \"Fracture Army Focus: Forces of Nature\"",
+   "Mantic Games website, \"Kings of War Fracture: Forces of Nature Design Notes\"",
+   "Mantic Games website, \"The Call of the Wild: Pre-Order Fracture and the New Nature Army\"",
+   "Mantic Games website, \"The Siege of Samarik: Play Games, Write History\"",
+   "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+  ]
+ ],
+ "units": {
+  "avatar-of-the-green-lady": "avatar-of-the-green-lady",
+  "gladewalker-druid": "gladewalker-druids",
+  "druid": "druids",
+  "forest-warden": "forest-wardens",
+  "tree-herder": "tree-herders-and-forest-shamblers",
+  "forest-shamblers": "tree-herders-and-forest-shamblers",
+  "the-wiltfather": "the-wiltfather",
+  "earth-elementals": "earth-elementals",
+  "greater-earth-elemental": "earth-elementals",
+  "fire-elementals": "fire-air-and-water-elementals",
+  "air-elementals": "fire-air-and-water-elementals",
+  "water-elementals": "fire-air-and-water-elementals",
+  "greater-fire-elemental": "fire-air-and-water-elementals",
+  "greater-air-elemental": "fire-air-and-water-elementals",
+  "greater-water-elemental": "fire-air-and-water-elementals",
+  "beast-of-nature": "beast-of-nature",
+  "ydrin-thorncreeper": "ydrin-thorncreeper",
+  "the-swift-shots": "ydrin-thorncreeper",
+  "warriors-of-the-oak-and-ash": "ydrin-thorncreeper",
+  "flaxhoofs-finest": "ydrin-thorncreeper",
+  "centaur-chief": "centaurs",
+  "centaur-bray-striders": "centaurs",
+  "centaur-bray-hunters": "centaurs",
+  "tribal-warriors": "tribal-warriors-and-spears",
+  "tribal-hunters": "tribal-trappers",
+  "chieftain": "tribal-chieftain-and-shaman",
+  "spirit-walkers": "spirit-walkers",
+  "guardian-brutes": "guardian-brutes",
+  "scorchwings": "scorchwings",
+  "critters": "woodland-critters"
+ },
+ "add": {
+  "avatar-of-the-green-lady": [
+   "After the ruin of the Battle of Madness in the God Wars the Green Lady swore never to use her full power again, so she sends an avatar with a fragment of it. The new model stands on a pillar of the elements, with thick vines growing from her hands. For the Elves she is an ally. In the Forces of Nature she can be the General, and then every kind of elemental is a Core choice.",
+   [
+    "Mantic Games website, \"The Call of the Wild: Pre-Order Fracture and the New Nature Army\"",
+    "Mantic Games website, \"Kings of War Fracture: Forces of Nature Design Notes\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "gladewalker-druids": [
+   "Gladewalkers are druids who have begun to leave their old selves behind for the life of the groves and streams. Their magic is strong, and it worries those who still hold to towns and laws. In the 4th edition army a Gladewalker is a Warlord. Elementals nearby make their spells surer, and as the General they bring Water and Earth Elementals as Core.",
+   [
+    "Mantic Games website, \"The Call of the Wild: Pre-Order Fracture and the New Nature Army\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "druids": [
+   "On the table a Druid is a cheap Champion who stays out of fights and casts. Healing, lightning and wind are all open to one, and the Surge spell drives the elementals into the enemy. They can ride. The newest spell of the druids, Life Awakening, wakes a whole piece of woodland.",
+   [
+    "Mantic Games website, \"Fracture Army Focus: Forces of Nature\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "forest-wardens": [
+   "With the Forces of Nature a Warden is a Champion who moves ahead of the army. Elementals close by take heart and hold longer, and the Warden can push them on with Surge.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "tree-herders-and-forest-shamblers": [
+   "Since Fracture the shamblers count as Elementals. They are Core in the Forces of Nature and may move before the battle begins. A Tree Herder is a Support choice as strong as many Generals, and heals every friend that stands close.",
+   [
+    "Mantic Games website, \"Fracture Army Focus: Forces of Nature\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "the-wiltfather": [
+   "In the 4th edition army the Wiltfather is a unique Warlord. The air around him wears enemies down. Forest Shamblers follow his orders more readily than anyone else's, and may trade their thick bark for speed and skill when he is the General.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "earth-elementals": [
+   "Earth Elementals are the anvil of the Forces of Nature: slow, hard to hurt and hard to shift. A Greater Earth Elemental is a Titan with the same rocky hide.",
+   [
+    "Mantic Games website, \"Fracture Army Focus: Forces of Nature\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "fire-air-and-water-elementals": [
+   "Each element fights in its own way for the Forces of Nature. Fire hits hardest. Water heals itself and crashes in with a charge. Air flies and can carry lightning or a blast of wind. The greater elementals are single monsters that cross rough ground without slowing.",
+   [
+    "Mantic Games website, \"Fracture Army Focus: Forces of Nature\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "beast-of-nature": [
+   "Mantic's 2026 model tells another story of its birth: a fusion of an ancient Tree Shambler and a young Air Elemental that sleeps deep in the forest until war wakes it. It may have wings or not. In the 4th edition it grows more dangerous with every wound, and it can breathe raw elements at the enemy.",
+   [
+    "Mantic Games website, \"The Call of the Wild: Pre-Order Fracture and the New Nature Army\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "ydrin-thorncreeper": [
+   "Ydrin is brash and cocky and has still risen fast among the Green Lady's trusted fighters. He is one of the Longhorns, the largest ferauns.\n\n### His company\n\nIn a whole army he can bring Ydrin Thorncreeper's Company as a Formation. The Swift Shots sling from cover, the Warriors of the Oak and Ash fight hand to hand and Flaxhoof's Finest are his centaurs. All of them charge harder while he is near.",
+   [
+    "Mantic Games website, \"Ydrin Thorncreeper Enters the Fray\"",
+    "Mantic Games website, \"The Call of the Wild: Pre-Order Fracture and the New Nature Army\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "centaurs": [
+   "Centaur Chiefs are clever and calmer than their charges suggest. In peace they are envoys, messengers and scouts. In war they lead the stampede. The plastic models of 2026 share the faces of the ferauns, with tribal markings painted on their flanks. Bray-Striders carry two-handed weapons and charge. Bray-Hunters shoot bows and slip away again.",
+   [
+    "Mantic Games website, \"Kings of War Fracture: Forces of Nature Design Notes\"",
+    "Mantic Games website, \"The Call of the Wild: Pre-Order Fracture and the New Nature Army\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "tribal-warriors-and-spears": [
+   "The warriors of the 2026 models are ferauns. They are about as tall as a goblin, and gentler than they look until their land is in danger. They hunt for meat and leather. Armour and shields are fire-hardened wood, and the rest is found on battlefields. On the table they are the Core of the Herd, with hand weapons or spears.",
+   [
+    "Mantic Games website, \"Kings of War Fracture: Forces of Nature Design Notes\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "tribal-trappers": [
+   "The 4th edition army has Tribal Hunters in this part: ferauns with slings who move ahead of the army and are hard to hit from afar.",
+   [
+    "Mantic Games website, \"Kings of War Fracture: Forces of Nature Design Notes\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "tribal-chieftain-and-shaman": [
+   "The biggest and strongest ferauns are called Longhorns, and most leaders of the Herd are among them. A good Chieftain knows the wild side of the tribe should be steered and not held back. As the General, a Chieftain makes the Herd nearby charge further.",
+   [
+    "Mantic Games website, \"The Call of the Wild: Pre-Order Fracture and the New Nature Army\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "spirit-walkers": [
+   "In the 4th edition army they are Specialists: fast, hard to shoot and terrifying to stand against, with almost no armour.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "guardian-brutes": [
+   "Mantic's models of 2026 are minotaurs. They were people once, twisted into beasts, until Brave Kyron ended their suffering. They live deep in the forest beside the small ferauns and go to war with them, so a unit is a mix of giants and little warriors. Their charge can reach further than it looks.",
+   [
+    "Mantic Games website, \"Kings of War Fracture: Forces of Nature Design Notes\"",
+    "Mantic Games website, \"The Call of the Wild: Pre-Order Fracture and the New Nature Army\"",
+    "Mantic Games website, \"Fracture Army Focus: Forces of Nature\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "scorchwings": [
+   "In the 4th edition Scorchwings fight for the Forces of Nature as flying cavalry. They rain sparks on a unit, charge it in the flank and get away again.",
+   [
+    "Mantic Games website, \"Fracture Army Focus: Forces of Nature\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "woodland-critters": [
+   "The Forces of Nature have the same swarms, and there they belong to the Herd.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ],
+  "the-herd": [
+   "In the 4th edition of Kings of War the Herd has no army list of its own any more. It marches in the Forces of Nature. The Herd still honours Brave Kyron as the Father, and as the world grows more dangerous more of its tribes join the armies of the Green Lady, the Mother.",
+   [
+    "Mantic Games website, \"Kings of War Fracture: Forces of Nature Design Notes\"",
+    "Mantic Games website, \"The Call of the Wild: Pre-Order Fracture and the New Nature Army\""
+   ]
+  ],
+  "the-brotherhood": [
+   "Two orders of knights still ride out with the Forces of Nature in the 4th edition: Nature's Knights and the Order of the Thorn. They have their own page.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Flaxhoof",
+   "kind": "person",
+   "units": [
+    "flaxhoof"
+   ],
+   "text": "Flaxhoof is a centaur hero of the Forces of Nature. Flaxhoof was the army's hero in the Edge of the Abyss summer campaign.\n\nIn the 4th edition of Kings of War Flaxhoof is a unique Warlord: fast, fearless and at home in the woods. When Flaxhoof is the General, enemies lose heart more quickly in a fight with the Herd nearby. The centaurs in Ydrin Thorncreeper's Company are called Flaxhoof's Finest.",
+   "src": [
+    "Mantic Games website, \"Edge of the Abyss Kings of War Summer Campaign – New Rules\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ],
+   "aliases": [
+    "Flaxhoof"
+   ]
+  },
+  {
+   "title": "Avatar of the Father",
+   "kind": "unit",
+   "units": [
+    "avatar-of-the-father"
+   ],
+   "text": "The Herd calls Brave Kyron the Father. To get ready for the war that is coming, Kyron has begun to make beast shapes of himself and send them into the world to be tested. This one is a huge lion-man, noble and wild at once.\n\nIt has been in the Herd's army list since 2016 but only got a model in 2026. In the 4th edition it is a unique Warlord that flies across the field. With the Avatar as the General, the Herd around it strikes more savagely.",
+   "src": [
+    "Mantic Games website, \"The Call of the Wild: Pre-Order Fracture and the New Nature Army\"",
+    "Mantic Games website, \"Kings of War Fracture: Forces of Nature Design Notes\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ],
+   "aliases": [
+    "Avatar of the Father"
+   ]
+  },
+  {
+   "title": "Tribal Songweavers",
+   "kind": "unit",
+   "units": [
+    "tribal-songweaver"
+   ],
+   "text": "Songweavers are the spiritual heart of the Herd. In songs and stories they keep the deeds of Brave Kyron and the history of his children alive, and their people fight with more courage for it.\n\nOn the table a Songweaver is a Champion who barely fights. Friends a long way off still hear the song and hold on.",
+   "src": [
+    "Mantic Games website, \"The Call of the Wild: Pre-Order Fracture and the New Nature Army\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ],
+   "aliases": [
+    "Tribal Songweaver",
+    "Songweaver",
+    "Songweavers"
+   ]
+  },
+  {
+   "title": "Grymbrocks",
+   "kind": "unit",
+   "units": [
+    "grymbrocks"
+   ],
+   "text": "Grymbrocks are the heavy infantry of the Herd, feared for how badly their enemies take a beating from them. They are slower than the other tribes and wear better armour. Whoever surrounds them finds them hitting back.\n\nMantic has no model for them yet.",
+   "src": [
+    "Mantic Games website, \"Fracture Army Focus: Forces of Nature\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ],
+   "aliases": [
+    "Grymbrock"
+   ]
+  },
+  {
+   "title": "Primal Chorus",
+   "kind": "unit",
+   "units": [
+    "primal-chorus"
+   ],
+   "text": "The Primal Chorus is all four elements fighting as one. It is brutal like earth, leaps like air, heals like water and burns like fire.\n\nIts scream can hurl it forward with no druid near. If that carries it into an enemy it strikes even harder. An army can have only one. Mantic has no model and invites players to build their own from the four kinds of elementals.",
+   "src": [
+    "Mantic Games website, \"Fracture Army Focus: Forces of Nature\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ],
+   "aliases": []
+  },
+  {
+   "title": "Great Totem",
+   "kind": "unit",
+   "units": [
+    "great-totem"
+   ],
+   "text": "The Great Totem of the Herd was in the 2nd edition of Kings of War and came back in Fracture. It is the one unit that can be set up outside its own deployment zone, and after that it never moves.\n\nFriends near the Totem are harder to break and fight more savagely, and it can even give Command Orders. Wherever it stands is where the Herd wants the battle to be.",
+   "src": [
+    "Mantic Games website, \"Fracture Army Focus: Forces of Nature\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ],
+   "aliases": [
+    "Great Totems"
+   ]
+  },
+  {
+   "title": "Nature's Knights and the Order of the Thorn",
+   "kind": "unit",
+   "units": [
+    "natures-knights",
+    "order-of-the-thorn",
+    "knight-champion"
+   ],
+   "text": "Some knights of the Brotherhood serve the Green Lady. Nature's Knights ride heavy horses and live for the charge. The Order of the Thorn fights on foot behind a hedge of points that stops cavalry.\n\nBoth shake off fear quickly. In the 4th edition they join the Forces of Nature only when a Knight Champion is in the army.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+   ],
+   "aliases": [
+    "Nature's Knights",
+    "Order of the Thorn"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)"
+ ],
+ "links": {
+  "Mantic Games website, \"Kings of War Fracture: Forces of Nature Design Notes\"": "https://www.manticgames.com/news/kings-of-war-fracture-forces-of-nature-design-notes/",
+  "Mantic Games website, \"The Call of the Wild: Pre-Order Fracture and the New Nature Army\"": "https://www.manticgames.com/news/the-call-of-the-wild-pre-order-fracture-and-the-new-nature-army/",
+  "Mantic Games website, \"The Siege of Samarik: Play Games, Write History\"": "https://www.manticgames.com/news/the-siege-of-samarik-play-games-write-history/",
+  "Mantic Games website, \"Edge of the Abyss Kings of War Summer Campaign – New Rules\"": "https://www.manticgames.com/news/edge-abyss-kings-war-summer-campaign-new-rules/",
+  "Mantic Companion, Kings of War 4th edition list builder (Forces of Nature)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/"
+ },
+ "captions": {
+  "flaxhoof": "An older Centaur Chief, standing in for Flaxhoof",
+  "the-wiltfather": "The Tree Herder, standing in for the Wiltfather",
+  "knight-champion": "Art of the Brotherhood and the Green Lady",
+  "order-of-the-thorn": "A Brotherhood foot knight of Vanguard",
+  "natures-knights": "A mounted Brotherhood knight of Vanguard",
+  "critters": "Animals of Dungeon Adventures, standing in for Critters",
+  "spirit-walkers": "Art of a tribal warrior, standing in for Spirit Walkers",
+  "grymbrocks": "A Chieftain, standing in for Grymbrocks",
+  "primal-chorus": "The four elements, standing in for the Primal Chorus",
+  "great-totem": "A totem of the Herd, from an older background book",
+  "the-swift-shots": "The Swift Shots (Tribal Hunters)",
+  "warriors-of-the-oak-and-ash": "Warriors of the Oak and Ash (Tribal Warriors)",
+  "flaxhoofs-finest": "Flaxhoof's Finest (Centaur Bray-Striders)"
+ }
+}

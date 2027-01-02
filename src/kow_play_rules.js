@@ -43,8 +43,17 @@ function k4pIsT(t, vs) {
   });
 }
 const k4pReachA = (v, r) => r === 6 && v.R.includes("Sacred Horn") ? 9 : r;
+const k4pFlyC = u => k4pFly(u) || u.R.includes("Heroic Leap");
+const k4pFix = u => u.R.includes("Advanced Deployment");
+const k4pAff = u => u.R.includes("Elemental Affinity") && kpIn(u) && !!P4.g && P4.g.units.some(v => v !== u && v.side === u.side && kpIn(v) && (v.tr || []).includes("Elemental") && kpDist(u, v) <= 6);
+const k4pPlus = u => (u.R.includes("Enraged") ? u.dmg : 0) + (k4pSt(u, "scream") ? 3 : 0);
 function k4pAll(u) {
-  const own = k4pSt(u, "fast") ? k4pOwn(u).concat(k4pPr("Wild Charge (1)"), k4pPr("Thunderous Charge (1)")) : k4pOwn(u), g = P4.g;
+  const g = P4.g, st = [];
+  if (k4pSt(u, "fast")) st.push("Wild Charge (1)", "Thunderous Charge (1)");
+  if (k4pSt(u, "trail")) st.push("Strider");
+  if (k4pSt(u, "forc")) st.push(`Rampage (${k4pSt(u, "forc")} - Combat)`);
+  if (k4pAff(u)) st.push("Elite");
+  const own = st.length ? k4pOwn(u).concat(st.map(k4pPr)) : k4pOwn(u);
   if (!g || !g.aura || !kpIn(u)) return own;
   const B = {};
   g.units.forEach(v => {
@@ -162,7 +171,7 @@ function k4pFit(u, t, face) {
   return null;
 }
 function k4pChPath(u, F, t) {
-  const g = P4.g, max = k4pChR(u).max, hw = u.w / 2, hd = u.d / 2, fly = k4pFly(u), ind = k4pInd(u), Q = kpCorners(t);
+  const g = P4.g, max = k4pChR(u).max, hw = u.w / 2, hd = u.d / 2, fly = k4pFlyC(u), ind = k4pInd(u), Q = kpCorners(t);
   const near = v => Math.hypot(v.x - u.x, v.y - u.y) < max + 6 + kpRad(v) + kpRad(u);
   const B = fly ? [] : g.units.filter(v => v !== u && v !== t && kpIn(v) && !k4pYield(v) && near(v) && !(v.ord === "ch" && v.side === u.side && k4pLinks(v).some(l => l.v === t))).map(v => kpCorners(v)).concat(g.ter.filter(q => k4pTk(q) === "blocking").map(q => q.p));
   const swp = (x, y, a, d) => kpRectC(x, y, a, hw - 0.02, hd + d, hd - 0.02), clear = S => !k4pOff(S) && !B.some(b => apOverlap(S, b, -0.02));
@@ -189,9 +198,9 @@ function k4pChPath(u, F, t) {
 const k4pRough = t => ["difficult", "obstacle"].includes(k4pTk(t));
 function k4pHind(u, t, face, P0, F, S) {
   if (k4pSt(u, "scor")) return "scorched";
-  if (face === "front" && k4pHas(t, "Phalanx", "c") && (/^(Large )?Cavalry/.test(u.cls) || k4pFly(u))) return "Phalanx";
+  if (face === "front" && k4pHas(t, "Phalanx", "c") && (/^(Large )?Cavalry/.test(u.cls) || k4pFlyC(u))) return "Phalanx";
   if (k4pHas(u, "Strider")) return "";
-  const end = [P0, kpCorners(u, F.x, F.y, F.a)], all = k4pFly(u) ? end : S.concat(end), pad = k4pFly(u) ? 0.01 : -0.02;
+  const end = [P0, kpCorners(u, F.x, F.y, F.a)], all = k4pFlyC(u) ? end : S.concat(end), pad = k4pFlyC(u) ? 0.01 : -0.02;
   return P4.g.ter.some(q => k4pRough(q) && all.some(p => apOverlap(p, q.p, pad))) ? "terrain" : "";
 }
 const k4pChR = u => { const w = k4pVar(u, "Wild Charge", "c"), b = k4pSp(u) * 2; return {min: b + w.f, max: b + k4pTop(w), w}; };
@@ -222,7 +231,7 @@ const k4pCharges = u => k4pFoes(u).map(t => k4pCharge(u, t)).filter(Boolean);
 
 function k4pReform(u, flat) {
   const L = k4pLinks(u);
-  if (!L.length || L.some(l => l.f !== L[0].f) || L.length > 2) return null;
+  if (k4pFix(u) || !L.length || L.some(l => l.f !== L[0].f) || L.length > 2) return null;
   const own = kpFacing(u, L[0].f), foes = L.map(l => l.v), ok = (x, y, a) => k4pClear(u, x, y, a, foes, 1);
   if (L.length === 1) {
     const t = L[0].v, lead = kpLead(u), mid = apPolyD([lead, lead, lead], kpCorners(t)) < 0.06;
@@ -246,7 +255,7 @@ function k4pReform(u, flat) {
 }
 function k4pWdPos(u) {
   const L = k4pLinks(u);
-  if (!L.length || L.some(l => l.f !== L[0].f) || u.R.includes("Retaliate!") || k4pSt(u, "anc")) return null;
+  if (k4pFix(u) || !L.length || L.some(l => l.f !== L[0].f) || u.R.includes("Retaliate!") || k4pSt(u, "anc")) return null;
   const f = kpFacing(u, L[0].f), x = f.E[0] - f.n[0] * u.d / 2, y = f.E[1] - f.n[1] * u.d / 2, a = kpDir(f.n[0], f.n[1]), P = kpCorners(u, x, y, a);
   if (L[0].f !== "front" && (k4pOff(P) || P4.g.ter.some(t => k4pTk(t) === "blocking" && apOverlap(P, t.p, -0.02)) || k4pFoes(u).some(v => !k4pYield(v) && apOverlap(P, kpCorners(v), -0.04)))) return null;
   return {x, y, a, foes: L.map(l => l.v), free: k4pHas(u, "Feint") || (!k4pInd(u) && L.every(l => k4pInd(l.v)))};
@@ -269,7 +278,7 @@ function k4pStrike(u, t, face, o) {
   const ch = o.ch, hin = ch && o.hin, fr = face === "front", de = fr ? k4pShield(t, "c", parseInt(t.de)) : parseInt(t.de), as = t.hero && k4pHas(u, "Assassinate");
   const h = k4pNeed(parseInt(u.me) + (hin ? 1 : 0) + (fr && k4pHas(t, "Ensnare", "c") ? 1 : 0) - (u.R.includes("Brew of Sharpness") ? 1 : 0));
   const cs = Math.max(as ? 2 : 0, k4pNum(u, "Crushing Strength", "c", t)) + (ch && !hin ? Math.max(k4pNum(u, "Thunderous Charge", "c", t), k4pSt(u, "quak") ? 1 : 0) : 0) + (k4pSt(u, "bane") ? 1 : 0) + (o.ret ? 1 : 0) - (k4pSt(u, "weak") ? 1 : 0);
-  const x = k4pExtra(u, t), base = o.n != null ? o.n : k4pAvg(k4pDv(u.att)) * (k4pDev(u) ? 0.5 : 1), mul = k4pMul(u, t, face), bl = k4pVar(u, "Blast", "c", t);
+  const x = k4pExtra(u, t), base = o.n != null ? o.n : k4pAvg(k4pDv(u.att)) * (k4pDev(u) ? 0.5 : 1) + k4pPlus(u), mul = k4pMul(u, t, face), bl = k4pVar(u, "Blast", "c", t);
   const avg = (base + (o.noX ? 0 : x.reduce((s, e) => s + k4pAvg(e[1]), 0))) * mul * (h.half ? 0.5 : 1);
   return {t: t.id, face, mul, need: h.need, half: h.half, dn: u.R.includes("Hammer of Measured Force") ? 4 : k4pNeed(de - cs).need, de, avg, x, el: k4pHas(u, "Elite", "c", t) || !!k4pSt(u, "ref"), vi: k4pHas(u, "Vicious", "c", t), r1: u.R.includes("Blade of Slashing"), d1: u.R.includes("Mace of Crushing"), bl: k4pTop(bl) ? k4pDs(bl) : as ? "2" : "", su: k4pHas(u, "Sustained Attack", "c", t), db: k4pHas(u, "Deadly Blow", "c", t), host: k4pSt(u, "host"), hin};
 }
@@ -298,11 +307,26 @@ function k4pShots(u, ord) {
   if (u.guns.length) k4pFoes(u).forEach(v => u.guns.forEach((q, i) => { const s = k4pShot(u, i, v, ord); if (s) out.push(s); }));
   return out;
 }
+const k4pInTer = t => P4.g.units.filter(w => kpIn(w) && (apOverlap(kpCorners(w), t.p, 0) || apPolyD(kpCorners(w), t.p) < 0.05));
+function k4pLifeAt(u, i, ti) {
+  const m = u.mag[i], D = m && k4pSpDef(m.n), t = P4.g.ter[ti], C = kpCorners(u);
+  if (!D || D.k !== "terrain" || !t || k4pTk(t) !== "difficult" || (!apOverlap(C, t.p, 0) && apPolyD(C, t.p) > D.r + 0.001)) return null;
+  const on = k4pInTer(t), foe = on.filter(w => w.side !== u.side), pal = on.filter(w => w.side === u.side);
+  if (!on.length) return null;
+  const q = {x: t.x, y: t.y, ht: 0, R: []}, a0 = u.a;
+  if (k4pInd(u)) u.a = kpDir(t.x - u.x, t.y - u.y);
+  const B = k4pBlockers(u, q), L = kpLead(u), see = apInPoly(L, t.p) || kpPerim(t.p, 2).map(p => [kpMix(p[0], t.x, 0.1), kpMix(p[1], t.y, 0.1)]).concat([[t.x, t.y]]).some(p => k4pInArc(u, p) && k4pFree(L, p, B));
+  u.a = a0;
+  if (!see) return null;
+  return {k: "spell", q: i, ter: ti, v: (foe[0] || pal[0]).id, n0: D.n, d: 0, cov: false, n: m.d, avg: m.d, need: 4, dn: 0, el: !m.art && (k4pAff(u) || k4pOwn(u).some(r => k4pOn(r, "Elite", "s"))), hits: m.d / 2, e: 0, foe: foe.map(w => w.id), pal: pal.map(w => w.id)};
+}
+const k4pTerNm = S => `the ${KP_TER[P4.g.ter[S.ter].k][0].toLowerCase()} (${k4pPl(S.foe.length, "enemy unit")}, ${k4pPl(S.pal.length, "friend")})`;
 const k4pSpDef = n => K4.spells.find(s => s.n === n);
 const k4pSpellOn = (u, i, v, ord) => k4pSpellAt(u, i, v, ord) || (u.bond && u !== v ? k4pVia(u, w => w === v ? null : k4pSpellAt(u, i, v, ord)) : null);
 function k4pSpellAt(u, i, v, ord) {
   const m = u.mag[i], D = k4pSpDef(m.n), K = D.k.split(" "), fr = K.includes("friend"), self = v === u, o = ord === undefined ? u.ord : ord, still = !o || o === "halt", mm = K.includes("mm");
-  if (D.k === "self only") { if (!self) return null; } else if (self ? !K.includes("self") : fr !== (v.side === u.side)) return null;
+  if (D.k === "terrain" || (D.n === "Barkskin" && k4pSt(v, "nobk"))) return null;
+  if (D.k === "self only" || m.self) { if (!self) return null; } else if (self ? !K.includes("self") : fr !== (v.side === u.side)) return null;
   if (!self && k4pBusy(v) && !K.includes("cc")) return null;
   const d = self ? 0 : kpDist(u, v), r = D.r + (fr && u.R.includes("Crown of the Wizard King") ? 6 : 0);
   if (!self && (d > r + 0.001 || (K.includes("indirect") && d <= 12))) return null;
@@ -321,13 +345,13 @@ function k4pSpellAt(u, i, v, ord) {
   let n = D.blood ? v.dmg : m.d + (D.acid ? parseInt(v.de) : 0) + (D.n === "Surge" && k4pSt(v, "cask") ? 6 : 0);
   if (mm && k4pDev(u)) n = Math.floor(n / 2);
   if (mm && h.half && !ref) n = Math.floor(n / 2);
-  const S = {k: "spell", q: i, v: v.id, n0: D.n, d, cov, n, avg: n, need, half: mm && h.half && !ref, dn: k4pNeed(de - pi + (k4pSt(u, "weak") ? 1 : 0)).need, el: has("Elite") && !D.noel, vi: has("Vicious"), bl: D.bl || "", sh: D.sh || "", fb: D.fb, dm: !!D.d, hits: n * (7 - need) / 6 * (D.bl ? 2 : 1)};
+  const S = {k: "spell", q: i, v: v.id, n0: D.n, d, cov, n, avg: n, need, half: mm && h.half && !ref, dn: k4pNeed(de - pi + (k4pSt(u, "weak") ? 1 : 0)).need, el: (has("Elite") || (!m.art && k4pAff(u))) && !D.noel, vi: has("Vicious"), bl: D.bl || "", sh: D.sh || "", fb: D.fb, dm: !!D.d, hits: n * (7 - need) / 6 * (D.bl ? 2 : 1)};
   S.e = D.d ? k4pExp(S) : 0;
   return S;
 }
 function k4pSpells(u, ord) {
   const out = [];
-  u.mag.forEach((m, i) => { if ((u.amu && u.amu === m.n) || (u.twL && m.lib)) return; P4.g.units.filter(kpIn).forEach(v => { const s = k4pSpellOn(u, i, v, ord); if (s) out.push(s); }); });
+  u.mag.forEach((m, i) => { if ((u.amu && u.amu === m.n) || (u.twL && m.lib)) return; if (k4pSpDef(m.n).k === "terrain") { P4.g.ter.forEach((t, j) => { const s = k4pLifeAt(u, i, j); if (s) out.push(s); }); return; } P4.g.units.filter(kpIn).forEach(v => { const s = k4pSpellOn(u, i, v, ord); if (s) out.push(s); }); });
   return out;
 }
 
@@ -402,6 +426,7 @@ function k4pNerve(v, af, by, sh, low) {
 function k4pRout(v) {
   const eng = k4pLinks(v).map(l => l.v), br = k4pSt(v, "breath"), near = eng.concat(k4pPals(v).filter(w => kpDist(v, w) < 0.05));
   v.dead = true; v.wav = false;
+  if (k4pSt(v, "ent")) eng.forEach(w => { if (w.side !== v.side) { w.hld = P4.g.tc; k4pLog(`${k4pNm(w)} is held by thorns and may only Hold! (Entanglement of Thorns).`, v.side); } });
   k4pUnlink(v);
   k4pLog(`${k4pNm(v)} is Routed.`, v.side);
   if (br) k4pBreath(v, eng);
