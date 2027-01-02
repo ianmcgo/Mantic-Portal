@@ -30,6 +30,7 @@ const k4pCmdTn = (c, o, u) => Math.max(2, o.tn - (k4pVoM(c) ? 1 : 0) - (k4pOwn(c
 const k4pCmdOdds = (c, o, u) => { const q = Math.min(1, (k4pCmdTn(c, o, u) - 1) / 6), n = k4pCmdN(c, o); return 1 - Math.pow(q, n) - (o.min === 2 ? n * (1 - q) * Math.pow(q, n - 1) : 0); };
 const k4pShooty = u => kpIn(u) && !u.wav && u.ord !== "dbl" && u.ord !== "ch" && !k4pBusy(u);
 const k4pGunSh = u => u.guns.some(q => q.R.some(r => r.n === "Shattering")) || k4pOwn(u).some(r => r.n === "Shattering");
+const k4pTow = (v, n) => v.sp && k4pFoes(v).some(f => !f.hero && parseInt(f.me) && f.pts >= v.pts * 0.8 && !k4pBusy(f) && kpDist(f, v) > k4pChR(f).max && kpDist(f, v) - n <= k4pChR(f).max) ? 1 : 0;
 const k4pSurgeGain = u => k4pFoes(u).some(f => k4pInArc(u, [f.x, f.y]) && Math.abs(kpLocal(u, [f.x, f.y])[0]) < (u.w + f.w) / 2 - 0.5 && kpDist(u, f) > 1.5 && kpDist(u, f) <= 7) ? 1 : 0;
 const K4P_CMD = {
   raise: {ok: u => parseInt(u.me), on: (u, n) => k4pSetSt(u, "rais", n + 1, 0), ai: u => K4P_CMD.tonic.ai(u) * 1.3},
@@ -143,11 +144,21 @@ const K4P_CMD = {
     return !near.some(d => d <= m) && near.some(d => d <= m + 1) ? 10 : 0;
   }},
   fuel: {ok: u => parseInt(u.me), on: (u, n) => k4pSetSt(u, "fuel", n, 0), ai: u => u.ord && k4pBusy(u) && u.ord !== "with" ? 6 : 0},
+  trawl: {ok: k4pShooty, on: u => { u.mag.push({n: "Enthral", d: 5, art: false, lib: false, tmp: P4.g.tc}); }, ai: u => u.ord && k4pShooty(u) && !u.guns.length && !u.mag.length && k4pFoes(u).some(v => kpDist(u, v) <= 18 && !k4pBusy(v) && k4pInArc(u, [v.x, v.y]) && k4pTow(v, 2)) ? 3 : 0},
+  shell: {on: (u, n) => { k4pSetSt(u, "bark", k4pSt(u, "bark") + n, 1); k4pLog(`${k4pNm(u)} gets ${k4pPl(n, "Barkskin token")}.`, u.side); }, ai: u => u.ord && (k4pBusy(u) || k4pFoes(u).some(v => kpDist(u, v) <= 16)) ? 3 + u.pts * 0.01 : 0},
+  venom: {ok: u => parseInt(u.me) || u.guns.length, on: u => k4pSetSt(u, "ven", 1, 0), ai: u => {
+    if (!u.ord) return 0;
+    const L = k4pBusy(u) ? k4pLinks(u).map(l => k4pStrike(u, l.v, l.vf, {ch: u.ch, hin: u.hin})) : k4pShots(u).filter(s => s.k === "gun");
+    const b = L.sort((p, q) => q.avg - p.avg)[0];
+    return b && b.dn > 4 ? (b.dn - 4) * Math.min(5, b.avg * 0.15) : 0;
+  }},
+  blood: {ok: u => parseInt(u.me) && !k4pHas(u, "Vicious", "c"), on: u => k4pSetSt(u, "blud", 1, 0), ai: u => u.ord && u.ord !== "with" && k4pLinks(u).some(l => l.v.dmg) ? 5 : 0},
+  tide: {ok: u => u.dmg, on: (u, n) => K4P_CMD.repair.on(u, n), ai: u => K4P_CMD.repair.ai(u)},
   tonic: {ok: u => parseInt(u.me), on: (u, n) => k4pSetSt(u, "tonic", n, 0), ai: u => u.ord && k4pBusy(u) && u.ord !== "with" && u.dmg ? 3 + 8 * u.dmg / k4pNeB(u) : 0}
 };
 function k4pCmdFor(c, o) {
   const K = K4P_CMD[o.k];
-  return !K || (o.by && !c.tr.includes(o.by)) ? [] : k4pPals(c).filter(u => !u.cmd && !k4pSeeds(u) && u.cmdT !== P4.g.tc && kpDist(c, u) <= k4pCmdR(c) + 0.001 && (!o.who.length || o.who.some(t => u.tr.includes(t))) && (!o.inf || /^Infantry/.test(u.cls)) && !(o.no && u.tr.includes(o.no)) && (!K.ok || K.ok(u, c)));
+  return !K || (o.by && !c.tr.includes(o.by)) ? [] : k4pPals(c).filter(u => !u.cmd && !k4pSeeds(u) && u.cmdT !== P4.g.tc && kpDist(c, u) <= k4pCmdR(c) + 0.001 && (!o.who.length || c.R.includes("Free Command") || o.who.some(t => u.tr.includes(t))) && (!o.inf || /^Infantry/.test(u.cls)) && !(o.no && u.tr.includes(o.no)) && (!K.ok || K.ok(u, c)));
 }
 const K4P_VIS = {n: "Visions from the Void", t: "This unit has Inspiring until the start of your next Turn.", vis: 1};
 const k4pVisCan = c => !!c && kpIn(c) && P4.g.phase === "shoot" && c.side === P4.g.side && c.R.includes("Visions from the Void") && c.visT !== P4.g.tc;

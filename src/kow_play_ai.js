@@ -113,12 +113,12 @@ function k4pLure(u, s, v) {
 function k4pShotVal(u, s) {
   const v = k4pUnit(s.v), w = v.pts;
   if (s.leech) return k4pShotVal(u, {...s, leech: null}) - s.leech.reduce((a, [id, k]) => { const q = k4pUnit(id); return a + k * q.pts / k4pNeB(q) * (k4pBusy(q) ? 0.9 : 0.45); }, 0);
-  if (s.scg) return k4pShotVal(u, {...s, scg: false}) + k4pShotVal(u, {...s, scg: false, dm: true});
   if (s.eat) { const t = [u].concat(k4pPals(u).filter(x => x !== v && kpDist(u, x) <= 6)).sort((a, b) => b.dmg - a.dmg)[0], tot = k4pNeB(v), e = s.e; return v.dmg + e * 1.5 > tot * 0.6 ? 0 : Math.min(e, t.dmg) * t.pts / k4pNeB(t) * 0.9 - e * w / tot * (k4pBusy(v) ? 1.3 : 0.7); }
   if (s.k === "cute") return k4pBusy(v) ? 0.87 * K4P_CMD.mawpups.ai(v) * 1.6 : 0;
+  const tow = n => k4pTow(v, n) ? w * 0.12 : 0;
   if (s.k === "gun" || s.dm) {
     const m = k4pNe(v) - v.dmg - Math.max(k4pNvMod(v, "ranged", [], s.sh ? 1 : 0), 0), p = k4pBusy(v) ? 0 : kpCDF(Math.round(m - s.e));
-    return Math.min(1, s.e / Math.max(4, k4pNe(v) - v.dmg)) * w * 0.6 + p * w * (v.dmg + s.e > k4pNeB(v) ? 1 : 0.3) * (v.wav ? 0.4 : 1) + (s.fb ? s.e * 2 : 0);
+    return Math.min(1, s.e / Math.max(4, k4pNe(v) - v.dmg)) * w * 0.6 + p * w * (v.dmg + s.e > k4pNeB(v) ? 1 : 0.3) * (v.wav ? 0.4 : 1) + (s.fb ? s.e * 2 : 0) + (s.pull ? tow(s.e) || -0.5 : 0);
   }
   const any = 1 - Math.pow(1 - (7 - s.need) / 6, s.n), busy = k4pBusy(v), h = s.hits, hit = busy ? k4pLinks(v) : [];
   return ({
@@ -128,9 +128,9 @@ function k4pShotVal(u, s) {
     "Weakness": () => any * w * (busy ? 0.14 : 0.04), "Steppe Storm": () => (busy || v.guns.length) && !k4pSt(v, "strm") ? any * w * (busy ? 0.09 : 0.06) : 0, "Hex": () => v.mag.length ? any * w * 0.15 : 0, "Mind Fog": () => v.wav ? 0 : any * kpCDF(Math.max(3, Math.round(k4pNe(v) - v.dmg - 2))) * w * 0.35,
     "The Dark Pit": () => any * s.L.map(k4pUnit).reduce((a, x) => a + x.pts * (k4pBusy(x) || x.dmg ? 0.08 : 0.045), 0), "Whispers of Wickedness": () => v.cmd || k4pSt(v, "whis") || !k4pOrds(v.side).length || !k4pPals(v).some(c => c.cmd && kpDist(c, v) <= 20) ? 0 : any * w * 0.05,
     "Scorched Earth": () => v.sp && !v.wav ? any * w * 0.06 : 0, "Veil of Shadows": () => any * 6,
-    "Wind Blast": () => k4pFoes(v).some(f => k4pInArc(v, [f.x, f.y]) && kpDist(f, v) < v.sp * 2 && kpDist(f, v) + h > v.sp * 2) ? any * w * 0.15 : 0, "Enthral": () => 0.5 + k4pLure(u, s, v),
+    "Wind Blast": () => k4pFoes(v).some(f => k4pInArc(v, [f.x, f.y]) && kpDist(f, v) < v.sp * 2 && kpDist(f, v) + h > v.sp * 2) ? any * w * 0.15 : 0, "Enthral": () => 0.5 + tow(h) + k4pLure(u, s, v), "Slime them!": () => v.wav || k4pSt(v, "slim") ? 0 : Math.min(h, v.sp - 3, 3) * w * 0.05 + (k4pFly(v) ? any * w * 0.03 : 0),
     "Surge": () => k4pFoes(v).some(f => k4pInArc(v, [f.x, f.y]) && Math.abs(kpLocal(v, [f.x, f.y])[0]) < (v.w + f.w) / 2 - 0.5 && kpDist(v, f) <= h) ? w * 0.4 : Math.min(h, 6) * 0.3
-  })[s.n0]() + (s.sy ? k4pShotVal(u, {...s, dm: 1}) : 0) || 0;
+  })[s.n0]() + (s.sy || s.scg ? k4pShotVal(u, {...s, dm: 1}) : 0) || 0;
 }
 function k4pAIShoot() {
   const g = P4.g;

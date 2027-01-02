@@ -219,9 +219,11 @@ function k4pFire(u, S) {
   P4.fx = {id: u.id, x: u.x, y: u.y, to: [v.x, v.y], sh: 1};
   k4pShotHurt(v, d, S);
   if (d && S.fb) k4pFrost(v);
-  k4pLog(`${nm} shoots ${k4pNm(v)} (${q.n}, ${S.d.toFixed(1)}"${S.cov ? ", cover" : ""}): ${k4pPl(n, "dice")} on ${S.need}+, ${k4pPl(h.hits, "hit")}, ${d} damage.`, u.side);
+  const say = () => k4pLog(`${nm} shoots ${k4pNm(v)} (${q.n}, ${S.d.toFixed(1)}"${S.cov ? ", cover" : ""}): ${k4pPl(n, "dice")} on ${S.need}+, ${k4pPl(h.hits, "hit")}, ${d} damage.`, u.side);
+  say();
+  if (S.pull && d && v.sp && !k4pBusy(v)) { const r = k4pSlide(v, k4pPushDir(u, v, 1), d); k4pLog(`Harpoon: ${k4pNm(v)} is pulled ${r.m.toFixed(1)}".`, u.side); }
 }
-const k4pFrost = v => { if (v.sp > 4) { k4pSetSt(v, "frz", 1, 1); k4pLog(`${k4pNm(v)} is Frozen: −1 Speed.`, v.side); } };
+const k4pFrost = v => { if (v.sp > 4 && !k4pSt(v, "slim")) { k4pSetSt(v, "frz", 1, 1); k4pLog(`${k4pNm(v)} is Frozen: −1 Speed.`, v.side); } };
 function k4pHs(u) {
   const roll = () => { const x = kpRoll(6); k4pQ(`${k4pNm(u)}, Headstrong: 4+`, [pcDie("d6", x, k4pCol(u), x > 3)], null, [u.id]); return x; };
   let r = roll();
@@ -270,12 +272,12 @@ function k4pCast(u, S) {
     if (D.n === "Wither and Perish" && h.raw) k4pSetSt(v, "weak", 1, 1);
   } else {
     L(`${head}.`);
-    if (S.scg && n) { const d = k4pHurt(v, k4pRollDmg(`${nm}, Arcane Scourge`, S, n, k4pCol(u), pr)); L(`Arcane Scourge: ${k4pNm(v)} takes ${d} damage.`); k4pShotHurt(v, d, S); }
+    if (S.scg && n) k4pSing(u, v, S, n, nm, pr);
     if (n) ({
       "Bane Chant": () => { k4pSetSt(v, "bane", 1, 0); if (u.R.includes("Eye of the Abyss")) k4pSetSt(v, "abys", 1, 0); if (u.R.includes("Refined Magic") && v.tr.includes("Elemental")) k4pSetSt(v, "ref", 1, 0); }, "Barkskin": () => k4pSetSt(v, "bark", k4pSt(v, "bark") + n, 1), "Bastion": () => k4pSetSt(v, "bast", 1, 1),
       "Celestial Restoration": () => k4pHeal(v, n), "Heal": () => { if (k4pHeal(v, n) && u.R.includes("Bloodrage") && v !== u && parseInt(v.me)) { k4pSetSt(v, "rage", 1, 0); L(`Bloodrage: ${k4pNm(v)} has Vicious (Combat) this Turn.`); } }, "Martyr's Prayer": () => { u.dmg += k4pHeal(v, n); },
       "Hex": () => k4pSetSt(v, "hex", 1, 1), "Host Shadowbeast": () => k4pSetSt(v, "host", Math.max(n, k4pSt(v, "host")), 1), "Mind Fog": () => k4pShotHurt(v, 0, S, 1),
-      "Scorched Earth": () => k4pSetSt(v, "scor", 1, 1), "Veil of Shadows": () => { k4pSetSt(u, "veil", 1, 1); P4.g.aura = true; }, "Weakness": () => k4pSetSt(v, "weak", 1, 1), "Steppe Storm": () => k4pSetSt(v, "strm", 1, 1),
+      "Scorched Earth": () => k4pSetSt(v, "scor", 1, 1), "Veil of Shadows": () => { k4pSetSt(u, "veil", 1, 1); P4.g.aura = true; }, "Weakness": () => k4pSetSt(v, "weak", 1, 1), "Slime them!": () => { if (v.st) delete v.st.frz; k4pSetSt(v, "slim", k4pSt(v, "slim") + n, 1); L(`${k4pNm(v)} is slimed: −${k4pSt(v, "slim")} Speed and no Fly.`); }, "Steppe Storm": () => k4pSetSt(v, "strm", 1, 1),
       "The Dark Pit": () => k4pPitPut(u, v), "Whispers of Wickedness": () => k4pSetSt(v, "whis", 1, 1),
       "Wind Blast": () => { if (S.sy) k4pSing(u, v, S, n, nm, pr); const r = k4pSlide(v, k4pPushDir(u, v, 0), n); L(`${k4pNm(v)} is pushed ${r.m.toFixed(1)}".`); }, "Enthral": () => { if (S.sy) k4pSing(u, v, S, n, nm, pr); const r = k4pSlide(v, k4pPushDir(u, v, 1), n); L(`${k4pNm(v)} is pulled ${r.m.toFixed(1)}".`); if (r.hit === u && u.R.includes("Beguilement")) k4pBeguile(u, v); },
       "Surge": () => { const r = k4pSlide(v, apFwd(v.a), n); if (u.R.includes("Quake") && v.tr.includes("Elemental")) k4pSetSt(v, "quak", 1, 0); L(`${k4pNm(v)} surges ${r.m.toFixed(1)}".`); if (r.hit && k4pRunInto(v, r) && self && v.R.includes("Primal Scream")) { k4pSetSt(v, "scream", 1, 0); L(`Primal Scream: ${k4pNm(v)} has 3 more Attacks in this Combat Phase.`); } }
@@ -283,7 +285,7 @@ function k4pCast(u, S) {
   }
   if (S.sy && !u.sym) {
     u.sym = [D.n, mates];
-    if (k4pSpells(u).length) { L(`Screaming Symphony: ${k4pNm(u)} may cast ${D.n} at a second enemy within 6" of the first.`); return; }
+    if (k4pSpells(u).length) { L(`${S.sy}: ${k4pNm(u)} may cast ${D.n} at a second enemy within 6" of the first.`); return; }
   }
   u.sym = null;
   if (u.R.includes("Amulet of the Fireheart") && !u.used.amu && u.mag.length > 1) { u.used.amu = 1; u.amu = D.n; L(`The Amulet of the Fireheart lets ${k4pNm(u)} cast a second, different spell.`); }
@@ -293,7 +295,7 @@ function k4pCast(u, S) {
 }
 function k4pSing(u, v, S, n, nm, pr) {
   const d = k4pHurt(v, k4pRollDmg(nm, S, n, k4pCol(u), pr));
-  k4pLog(`Screaming Symphony: ${k4pNm(v)} takes ${d} damage.`, u.side);
+  k4pLog(`${S.sy || "Arcane Scourge"}: ${k4pNm(v)} takes ${d} damage.`, u.side);
   k4pShotHurt(v, d, S);
 }
 function k4pBeguile(u, v) {
