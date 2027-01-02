@@ -44,6 +44,27 @@ function k4pEmbig(u) {
   k4pSetSt(v, "embg", 1, 1);
   k4pLog(`${k4pNm(v)} has +2 Nerve until the start of its next Turn (Embiggen).`, u.side);
 }
+function k4pNoArt(v) { const o = {}; Object.keys(v.na).forEach(k => { o[k] = v[k]; v[k] = v.na[k]; }); ["guns", "mag"].forEach(k => { v[k] = v[k].filter(q => !q.tmp); }); v.na = o; }
+function k4pSilence(u) {
+  const g = P4.g;
+  if (!u.R.includes("Arcane Silence") || u.side !== g.side || u.sil === g.tc) return;
+  const cost = v => (K4.artefacts.find(a => a.n === v.art) || {p: 0}).p || 0, v = k4pFoes(u).filter(w => w.na && w.art && !k4pSt(w, "sil") && kpDist(u, w) <= 12).sort((a, b) => cost(b) - cost(a) || b.pts - a.pts)[0];
+  if (!v) return;
+  const n = v.art;
+  u.sil = g.tc;
+  k4pNoArt(v);
+  k4pSetSt(v, "sil", 1, 1);
+  k4pLog(`Arcane Silence: ${n} of ${k4pNm(v)} does nothing until the end of its next Turn.`, u.side);
+}
+function k4pSteal() {
+  const g = P4.g;
+  g.units.filter(u => u.side === g.side && kpIn(u) && u.R.includes("Spellsteal") && u.ord !== "dbl" && u.ord !== "ch").forEach(u => k4pFoes(u).filter(v => kpDist(u, v) <= 18).forEach(v => v.mag.forEach(m => {
+    if (m.self) return;
+    const d = Math.min(5, m.d), i = u.mag.findIndex(q => q.stl && q.n === m.n);
+    if (i < 0) u.mag.push({n: m.n, d, art: false, lib: false, stl: 1, tmp: g.tc});
+    else if (d > u.mag[i].d) u.mag[i].d = d;
+  })));
+}
 function k4pMad() {
   P4.g.units.filter(u => u.side === P4.g.side && kpIn(u) && u.R.includes("Method in Madness")).forEach(u => k4pPals(u).filter(v => v.tr.includes("Voidheart's Company") && kpDist(u, v) <= 12 && v.dmg + 1 <= k4pNeB(v) * 0.7 && v.ord !== "with" && k4pLinks(v).some(l => /^(Infantry|Cavalry|War Engine)/.test(l.v.cls))).forEach(v => {
     k4pHurt(v, 1);
@@ -89,6 +110,7 @@ function k4pAfter(u) {
   const g = P4.g;
   if (!kpIn(u)) return;
   k4pCmdLose(u);
+  k4pSilence(u);
   if (k4pHas(u, "Cloak of Death")) k4pFoes(u).forEach(v => { if (v.clk === g.tc || kpDist(u, v) > 6) return; v.clk = g.tc; k4pHurt(v, 1); k4pLog(`Cloak of Death: ${k4pNm(v)} takes 1 damage.`, u.side); if (k4pSt(u, "chil")) k4pFrost(v); });
   if (k4pOwn(u).some(r => r.n === "Radiance of Life")) [u].concat(k4pPals(u)).forEach(v => { if (v.rad === g.tc || !v.dmg || k4pSt(v, "sear") || kpDist(u, v) > 6 || !k4pHas(u, "Radiance of Life", "", v)) return; v.rad = g.tc; v.dmg--; k4pLog(`Radiance of Life: ${k4pNm(v)} regains 1 damage.`, u.side); });
 }
@@ -339,6 +361,8 @@ function k4pToShoot() {
   Object.assign(P4, {ord: null, undo: null, sel: null, fx: null, cmd: null, brk: null});
   k4pEye();
   k4pMad();
+  g.units.filter(u => u.side === g.side && kpIn(u)).forEach(k4pSilence);
+  k4pSteal();
   k4pShow(() => {
     g.phase = "shoot";
     const V = g.units.filter(k4pVisCan);
@@ -407,7 +431,7 @@ function k4pFightRun() {
   own.forEach(u => {
     const L = k4pLinks(u), A = c.al[u.id], most = L.slice().sort((a, b) => (A[b.v.id] || 0) - (A[a.v.id] || 0)), X = {}, who = k4pNm(u);
     u.fought = true;
-    ["Rampage", "Slayer", "Duellist"].forEach(k => { const t = most.find(l => k4pExtra(u, l.v).some(e => e[0] === k)); if (t && c.n[u.id]) { const V = k4pExtra(u, t.v).find(e => e[0] === k)[1]; X[t.v.id] = (X[t.v.id] || 0) + k4pRollV(V, `${who}: ${k} extra attacks`, [u.id, t.v.id]); } });
+    ["Rampage", "Slayer", "Duellist", "The Defence of the enemy"].forEach(k => { const t = most.find(l => k4pExtra(u, l.v).some(e => e[0] === k)); if (t && c.n[u.id]) { const V = k4pExtra(u, t.v).find(e => e[0] === k)[1]; X[t.v.id] = (X[t.v.id] || 0) + k4pRollV(V, `${who}: ${k} extra attacks`, [u.id, t.v.id]); } });
     L.forEach(l => {
       const t = l.v, m = (A[t.id] || 0) + (X[t.id] || 0), pr = [u.id, t.id];
       const S = k4pStrike(u, t, l.vf, {n: m, noX: 1, ch: u.ch, hin: u.hin, ret: u.ret && most[0] === l});
@@ -468,7 +492,7 @@ function k4pEndTurn() {
   const g = P4.g, s = g.side;
   g.units.filter(u => kpIn(u) && u.boom === g.tc).forEach(u => { k4pLog(`Boom! ${k4pNm(u)} blows itself up.`, u.side); k4pRout(u); });
   g.units.forEach(u => {
-    if (u.st) Object.keys(u.st).forEach(k => { if (u.st[k][0] <= g.tc) delete u.st[k]; });
+    if (u.st) Object.keys(u.st).forEach(k => { if (u.st[k][0] <= g.tc) { if (k === "sil") k4pNoArt(u); delete u.st[k]; } });
     if (u.side === s && u.wav && u.wavS) { u.wav = false; if (kpIn(u)) k4pLog(`${k4pNm(u)} is no longer Wavering.`, s); }
     Object.assign(u, {ch: false, hin: false, ret: false, yf: false, mf: false, dop: null});
   });

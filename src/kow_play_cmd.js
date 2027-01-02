@@ -32,6 +32,7 @@ const k4pShooty = u => kpIn(u) && !u.wav && u.ord !== "dbl" && u.ord !== "ch" &&
 const k4pGunSh = u => u.guns.some(q => q.R.some(r => r.n === "Shattering")) || k4pOwn(u).some(r => r.n === "Shattering");
 const k4pTow = (v, n) => v.sp && k4pFoes(v).some(f => !f.hero && parseInt(f.me) && f.pts >= v.pts * 0.8 && !k4pBusy(f) && kpDist(f, v) > k4pChR(f).max && kpDist(f, v) - n <= k4pChR(f).max) ? 1 : 0;
 const k4pSurgeGain = u => k4pFoes(u).some(f => k4pInArc(u, [f.x, f.y]) && Math.abs(kpLocal(u, [f.x, f.y])[0]) < (u.w + f.w) / 2 - 0.5 && kpDist(u, f) > 1.5 && kpDist(u, f) <= 7) ? 1 : 0;
+const k4pPackOn = u => [...k4pMelee(u)].some(v => v !== u && v.side === u.side);
 const K4P_CMD = {
   raise: {ok: u => parseInt(u.me), on: (u, n) => k4pSetSt(u, "rais", n + 1, 0), ai: u => K4P_CMD.tonic.ai(u) * 1.3},
   dance: {ok: u => k4pSham(u) && !u.ord && !k4pBusy(u) && u.sp, on: u => k4pSetSt(u, "danc", /^Infantry/.test(u.cls) ? 2 : 1, 0), ai: u => {
@@ -153,6 +154,15 @@ const K4P_CMD = {
     return b && b.dn > 4 ? (b.dn - 4) * Math.min(5, b.avg * 0.15) : 0;
   }},
   blood: {ok: u => parseInt(u.me) && !k4pHas(u, "Vicious", "c"), on: u => k4pSetSt(u, "blud", 1, 0), ai: u => u.ord && u.ord !== "with" && k4pLinks(u).some(l => l.v.dmg) ? 5 : 0},
+  pack: {ok: u => parseInt(u.me) && k4pBusy(u) && k4pPackOn(u), on: u => k4pSetSt(u, "pack", 1, 0), ai: u => u.ord && u.ord !== "with" && k4pBusy(u) ? 6 : 0},
+  hound: {ok: u => parseInt(u.me), on: (u, n) => k4pSetSt(u, "hound", n, 0), ai: u => u.ord && u.ord !== "with" && k4pLinks(u).some(l => /^(Large|Monster)/.test(l.v.cls)) ? 9 : 0},
+  sicem: {ok: u => parseInt(u.me) && (!k4pBusy(u) || u.ord === "ch"), on: u => k4pSetSt(u, "sicem", 1, 0), ai: u => u.ord === "ch" && k4pBusy(u) && !u.hin ? 7 + u.pts * 0.01 : 0},
+  greater: {ok: u => !u.ord && !k4pBusy(u) && u.sp && !u.wav, on: (u, n) => { k4pSetSt(u, "great", n, 0); k4pLog(`${k4pNm(u)} has +${n} Speed and takes ${k4pHurt(u, n)} damage.`, u.side); }, ai: u => {
+    if (u.ord || k4pBusy(u) || u.wav || !parseInt(u.me) || !u.sp || k4pEng(u) || u.dmg > k4pNeB(u) * 0.4) return 0;
+    const m = k4pChR(u).max, near = k4pFoes(u).filter(v => k4pInArc(u, [v.x, v.y])).map(v => kpDist(u, v));
+    return !near.some(d => d <= m) && near.some(d => d <= m + 2) ? 9 : 0;
+  }},
+  reflex: {ok: u => /^(Large )?Infantry/.test(u.cls), on: u => k4pSetSt(u, "rflx", 1, 1), ai: u => u.ord && !k4pBusy(u) ? Math.min(3, k4pFoes(u).filter(v => v.guns.length && !k4pBusy(v) && v.guns.some(q => q.r + v.sp >= kpDist(u, v))).length) * (0.5 + u.pts / 400) : 0},
   tide: {ok: u => u.dmg, on: (u, n) => K4P_CMD.repair.on(u, n), ai: u => K4P_CMD.repair.ai(u)},
   tonic: {ok: u => parseInt(u.me), on: (u, n) => k4pSetSt(u, "tonic", n, 0), ai: u => u.ord && k4pBusy(u) && u.ord !== "with" && u.dmg ? 3 + 8 * u.dmg / k4pNeB(u) : 0}
 };
