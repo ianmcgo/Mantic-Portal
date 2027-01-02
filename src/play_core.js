@@ -421,7 +421,7 @@ async function pcRollSteps(spec, arg) {
     H.classList.add("end");
     showPics(null);
     q(".r3h-n").textContent = "All rolls";
-    q(".r3h-rec").innerHTML = W.map((w, i) => { const who = pcWho(w); return `<div class="r3h-row${who >= 0 ? " s" + who : ""}"><div class="r3h-rt"><small>${i + 1}</small><span>${pcLab(w.label || "")}</span></div><div class="r3h-rd">${w.dice.map(pcMini).join("")}</div><div class="r3h-rr">${pcWaveRes(w)}</div></div>`; }).join("");
+    q(".r3h-rec").innerHTML = W.map((w, i) => { const who = pcWho(w); return `<div class="r3h-row${who >= 0 ? " s" + who : ""}"><div class="r3h-rt"><small>${i + 1}</small>${w.pics && w.pics.some(Boolean) ? `<div class="r3h-rp">${w.pics.map(x => x || "").join("")}</div>` : ""}<span>${pcLab(w.label || "")}</span></div><div class="r3h-rd">${w.dice.map(pcMini).join("")}</div><div class="r3h-rr">${pcWaveRes(w)}</div></div>`; }).join("");
   }
   finishRoll("sk", arg, spec);
   if (many) { const b = R3.el.querySelector(".r3-bar"), r = q(".r3h-rec"); r.style.bottom = `${b.offsetHeight + 34}px`; r.scrollTop = 0; }
@@ -440,7 +440,7 @@ function pcArmy(side, label, sel, info, imgs, top) {
 }
 
 function pcPic(src, side, cls) {
-  return `<span class="sk-pic pc-f s${side}${cls ? " " + cls : ""}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
+  return `<span class="sk-pic pc-f s${side}${cls ? " " + cls : ""}">${src ? `<img src="${esc(src)}" alt="" ${/\broll\b/.test(cls || "") ? "" : ` loading="lazy"`} onerror="this.remove()">` : ""}</span>`;
 }
 function pcBig(src, side, cls) { return src ? pcPic(src, side, `big${cls ? " " + cls : ""}`) : ""; }
 function pcSides(rq, find) {
@@ -452,10 +452,15 @@ function pcSides(rq, find) {
     if (one && last && last.includes(one)) p = last;
     last = p;
     return p.map((id, i) => {
-      const u = id && find(id);
-      return u ? `<div class="sk-rpic ${i ? "def" : "att"}">${u.img ? pcPic(u.img, u.side, `roll ${u.cls || ""}`) : ""}<b class="s${u.side}">${esc(u.lbl)}</b>${u.nm && u.nm !== u.lbl ? `<small>${esc(u.nm)}</small>` : ""}</div>` : "";
+      const u = id && find(id, r);
+      return u ? `<div class="sk-rpic ${i ? "def" : "att"}">${u.img ? pcPic(u.img, u.side, `roll ${u.cls || ""}`) : ""}<b class="s${u.side}">${esc(u.lbl)}</b>${u.nm && u.nm !== u.lbl ? `<small>${esc(u.nm)}</small>` : ""}${u.hp ? pcHp(u.hp[0], u.hp[1]) : ""}</div>` : "";
     });
   });
+}
+const pcHpC = (d, m) => !m ? "" : m - d > 12 ? "h0" : m - d > 7 ? "h1" : "h2";
+const pcHpT = (d, m) => m ? `${d}/${m}` : String(d);
+function pcHp(d, m, t) {
+  return `<span class="pc-hp ${pcHpC(d, m)}" data-d="${+d}" data-m="${+m || 0}"><i style="width:${m ? Math.min(100, d / m * 100).toFixed(0) : 0}%"></i><b>${t ? `${esc(t)} ` : ""}${pcHpT(d, m)}</b></span>`;
 }
 
 function pcVs(a, b) { return `<div class="pc-vs">${a}<div class="pc-vsx" aria-hidden="true">VS</div>${b}</div>`; }
