@@ -1,0 +1,397 @@
+{
+ "id": "halflings",
+ "name": "Halflings",
+ "units": [
+  {
+   "id": "mama-beata",
+   "name": "Mama Beata",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Inspiring", "Spellward", "Strategist"
+   ],
+   "traits": [ "Gastromancy"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "1", "ne": "15+", "ht": 2, "pts": 145 }
+   ],
+   "warlord": 1,
+   "gent": "Chef Supreme: If this unit successfully issues a Gastromancy Command Order, it gains the Rallying Special Rule until the start of its next Turn. In addition, a unit that is successfully issued a Gastromancy Command Order by this unit receives +1 to its Ne value until the beginning of its next Turn.",
+   "opts": []
+  },
+  {
+   "id": "muster-captain",
+   "name": "Muster Captain",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Individual", "Inspiring", "Spellward"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "15+", "ht": 2, "pts": 145 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Aura (Headstrong). Any Braves Horde in this army may upgrade to a Legion (gaining Att:30, Ne 27+, Unit Strength (+1) and Base: 200x120mm) for +35pts.",
+   "opts": [ { "t": "Mount on an Aralez, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 25, "fx": {} }
+   ]
+  },
+  {
+   "id": "feast-master",
+   "name": "Feast Master",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Duellist (2)", "Elite", "Individual", "Inspiring", "Rallying", "Scout", "Spellward", "Throwing Cleavers: 12\", Piercing (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "4+", "de": "4+", "us": 2, "att": "5", "ne": "14+", "ht": 2, "pts": 165 }
+   ],
+   "warlord": 1,
+   "gent": "Command Affinity (On the Scent). Regiments of Poachers in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "aeron-cadwallader",
+   "name": "Aeron Cadwallader",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Individual", "Rallying", "Spellward", "Very Inspiring", "Redeploy (2)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "5", "ne": "16+", "ht": 2, "pts": 180 }
+   ],
+   "warlord": 1,
+   "gent": "Regiments of Juggers in this army are Core choices.",
+   "opts": [ { "t": "Mount on an Aralez, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 20, "fx": {} }
+   ]
+  },
+  {
+   "id": "muster-captain-on-winged-aralez",
+   "name": "Muster Captain on Winged Aralez",
+   "type": "Hero/Mon",
+   "rules": [ "Crushing Strength (2)", "Fly", "Inspiring", "Iron Resolve (1)", "Spellward", "Thunderous Charge (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "16+", "ht": 5, "pts": 220 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Aura (Headstrong).",
+   "opts": []
+  },
+  {
+   "id": "sauceror",
+   "name": "Sauceror",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Spellward", "Yielding", "Chef's Orders"
+   ],
+   "traits": [ "Gastromancy"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "11+", "ht": 2, "pts": 60 }
+   ],
+   "opts": [ { "t": "Mount on an Aralez, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }, { "t": "One unit may be upgraded with Spicy Miasma gaining Dread", "n": "", "p": 15, "one": 1, "fx": {} }
+   ]
+  },
+  {
+   "id": "engineer",
+   "name": "Engineer",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Radiance of Life (TinkerTech Trait only)", "Yielding", "Command Affinity (TinkerTech Trait)", "Long Rifle: 24\", Att: 3, Piercing (2)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "4+", "de": "4+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 90 }
+   ],
+   "note": "One unit of Aeronauts in this army may be a Specialist choice.",
+   "opts": [ { "t": "Anas Macadrian, gaining Inspiring", "n": "", "p": 10, "one": 1, "fx": { "add": [ "Inspiring" ] } }
+   ]
+  },
+  {
+   "id": "sergeant",
+   "name": "Sergeant",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Individual", "Inspiring", "Spellward"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "3", "ne": "12+", "ht": 2, "pts": 105 }
+   ],
+   "opts": [ { "t": "Mount on an Aralez, increasing Sp to 8 and changing to Hero/Cav", "n": "", "p": 15, "fx": {} }
+   ]
+  },
+  {
+   "id": "greedy-guts",
+   "name": "Greedy Guts",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Individual", "Lifeleech (3)", "Retaliate!", "Wild Charge (D3)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "D6+5", "ne": "16+", "ht": 2, "pts": 150 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ally-mcsween",
+   "name": "Ally McSween",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Duellist (D3)", "Feint", "Individual", "Inspiring (Self)", "Scout", "Spellward", "Stealthy", "Master Thief", "Throwing Daggers: 12\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "4+", "de": "4+", "us": 1, "att": "5", "ne": "13+", "ht": 2, "pts": 155 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "gunnery-sergeant-on-troll",
+   "name": "Gunnery Sergeant on Troll",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Crushing Strength (1)", "Inspiring", "Pathfinder", "Regeneration (5+)", "Pintle Gun: 18\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "4+", "de": "5+", "us": 1, "att": "5", "ne": "15+", "ht": 3, "pts": 180 }
+   ],
+   "note": "Regiments of Forest Troll Gunners in this army are Core choices, Regiments of Forest Trolls in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "taran-bligh",
+   "name": "Taran Bligh",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (2)", "Height (3)", "Inspiring", "Strider", "Thunderous Charge (1)", "Wild Charge (D3+2)", "Rolling Thunder"
+   ],
+   "traits": [ "TinkerTech"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "n+5", "ne": "14+", "ht": 3, "pts": 160 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "braves",
+   "name": "Braves",
+   "type": "Infantry",
+   "rules": [ "Spellward"
+   ],
+   "traits": [ "Muster"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "10+", "ht": 2, "pts": 60 }, { "s": "R", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "14+", "ht": 2, "pts": 85 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 3, "att": "25", "ne": "21+", "ht": 2, "pts": 135 }
+   ],
+   "opts": [ { "t": "Any Braves Horde in this army may upgrade to a Legion (gaining Att:30, Ne 27+, Unit Strength (+1) and Base: 200x120mm) - Requires Muster Captain as the army General", "n": "", "p": { "T": 0, "R": 0, "H": 35 }, "fx": { "att": "30", "ne": "27+" } }
+   ]
+  },
+  {
+   "id": "halfling-rifles",
+   "name": "Halfling Rifles",
+   "type": "Infantry",
+   "rules": [ "Spellward", "Halfling Rifles: 18\", Piercing (1)"
+   ],
+   "traits": [ "Muster"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "5+", "sh": "5+", "de": "3+", "us": 1, "att": "8", "ne": "10+", "ht": 2, "pts": 80 }, { "s": "R", "cat": "core", "sp": 5, "me": "5+", "sh": "5+", "de": "3+", "us": 2, "att": "10", "ne": "14+", "ht": 2, "pts": 105 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "5+", "de": "3+", "us": 4, "att": "20", "ne": "21+", "ht": 2, "pts": 180 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "stalwarts",
+   "name": "Stalwarts",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Headstrong", "Spellward"
+   ],
+   "traits": [ "Muster"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 85 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 110 }, { "s": "H", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "23+", "ht": 2, "pts": 190 }
+   ],
+   "opts": [ { "t": "May exchange two handed weapons for shields, increasing De to 5+ and losing the Crushing Strength (1) special rule for free", "n": "", "p": 0, "fx": { "de": "5+", "drop": [ "Crushing Strength (1)" ], "add": [ "Crushing Strength (1)" ] } }, { "t": "One Stalwart Regiment may be upgraded to Seasoned Stalwarts, gaining Me 3+ and Ne 17+ - Requires Sergeant", "n": "", "p": { "T": 0, "R": 15, "H": 0 }, "one": 1, "fx": { "ne": "17+" } }
+   ]
+  },
+  {
+   "id": "spearspikes",
+   "name": "Spearspikes",
+   "type": "Infantry",
+   "rules": [ "Phalanx", "Spellward"
+   ],
+   "traits": [ "Muster"
+   ],
+   "rows": [ { "s": "R", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "15", "ne": "14+", "ht": 2, "pts": 95 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 4, "att": "30", "ne": "21+", "ht": 2, "pts": 150 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "wild-lancers",
+   "name": "Wild Lancers",
+   "type": "Cavalry",
+   "rules": [ "Iron Resolve (1)", "Nimble", "Spellward", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Muster"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 9, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "8", "ne": "11+", "ht": 3, "pts": 100 }, { "s": "R", "cat": "core", "sp": 9, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "16", "ne": "14+", "ht": 3, "pts": 145 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "poachers",
+   "name": "Poachers",
+   "type": "Infantry",
+   "rules": [ "Pathfinder", "Scout", "Spellward", "Stealthy", "Bows: 24\""
+   ],
+   "traits": [ "Muster"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "4+", "sh": "5+", "de": "3+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 105 }, { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "5+", "de": "3+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 140 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ej-grenadiers",
+   "name": "Ej Grenadiers",
+   "type": "Large Infantry",
+   "rules": [ "Brutal (D3)", "Fly"
+   ],
+   "traits": [ "TinkerTech"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 8, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "9", "ne": "13+", "ht": 3, "pts": 115 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "forest-trolls",
+   "name": "Forest Trolls",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (2)", "Pathfinder", "Regeneration (5+)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 135 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 190 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "forest-troll-gunners",
+   "name": "Forest Troll Gunners",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Pathfinder", "Regeneration (5+)", "Pintle Gun: 18\", Piercing (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "5+", "de": "4+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 140 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "5+", "de": "4+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "wild-runners",
+   "name": "Wild Runners",
+   "type": "Cavalry",
+   "rules": [ "Feint", "Iron Resolve (1)", "Spellward", "Shortbows: 18\""
+   ],
+   "traits": [ "Muster"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 9, "me": "5+", "sh": "5+", "de": "3+", "us": 1, "att": "7", "ne": "11+", "ht": 3, "pts": 100 }, { "s": "R", "cat": "spec", "sp": 9, "me": "5+", "sh": "5+", "de": "3+", "us": 2, "att": "14", "ne": "14+", "ht": 3, "pts": 145 }
+   ],
+   "opts": [ { "t": "Exchange Shortbows for Rifles: 18\", Piercing (1)", "n": "", "p": { "T": 5, "R": 10 }, "fx": { "add": [ "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "juggers",
+   "name": "Juggers",
+   "type": "Cavalry",
+   "rules": [ "Iron Resolve (1)", "Spellward", "Thunderous Charge (2)", "Nimble"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "12+", "ht": 3, "pts": 135 }, { "s": "R", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "15+", "ht": 3, "pts": 200 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "aeronauts",
+   "name": "Aeronauts",
+   "type": "Large Cavalry",
+   "rules": [ "Blast (D3)", "Fly", "Pathfinder", "Strider", "Crushing Strength (2)"
+   ],
+   "traits": [ "TinkerTech"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "9", "ne": "15+", "ht": 4, "pts": 200 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ej-drakon-rider",
+   "name": "Ej Drakon Rider",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (1)", "Fly", "Thunderous Charge (1)"
+   ],
+   "traits": [ "TinkerTech"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 9, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "D3+4", "ne": "15+", "ht": 5, "pts": 125 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "harvester",
+   "name": "Harvester",
+   "type": "Mon/Cht",
+   "rules": [ "Big Shield (2)", "Brutal (1)", "Crushing Strength (1)", "Height (3)", "Thunderous Charge (1)"
+   ],
+   "traits": [ "TinkerTech"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "D6+8", "ne": "15+", "ht": 3, "pts": 145 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "iron-beast",
+   "name": "Iron Beast",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (3)", "Headstrong", "Inspiring", "Strider", "Wild Charge (D3)", "Steamcannon: 12\", Piercing (1), Sustained Attack (Ranged)"
+   ],
+   "traits": [ "TinkerTech"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "4+", "sh": "5+", "de": "6+", "us": 2, "att": "D6+10", "ne": "18+", "ht": 5, "pts": 265 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "howitzer",
+   "name": "Howitzer",
+   "type": "War Engine",
+   "rules": [ "Artillery Strike: 48\", Blast (D3+1), Indirect, Piercing (3), Reload"
+   ],
+   "traits": [ "TinkerTech"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "6+", "de": "4+", "us": 1, "att": "2", "ne": "11+", "ht": 2, "pts": 75 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "volley-gun",
+   "name": "Volley Gun",
+   "type": "War Engine",
+   "rules": [ "Volley Gun: 24\", Piercing (2), Reload"
+   ],
+   "traits": [ "TinkerTech"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "6+", "de": "4+", "us": 1, "att": "12", "ne": "11+", "ht": 2, "pts": 75 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "swamp-belcher",
+   "name": "Swamp Belcher",
+   "type": "War Engine",
+   "rules": [ "Flame Belch: 14\", Shattering (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 4, "me": "-", "sh": "4+", "de": "4+", "us": 1, "att": "15", "ne": "12+", "ht": 2, "pts": 100 }
+   ],
+   "opts": [ { "t": "Gracie Halleran, gaining the Elite (Ranged)", "n": "", "p": 5, "one": 1, "fx": { "add": [ "Elite (Ranged)" ] } }
+   ]
+  }
+ ],
+ "forms": [
+  {
+   "id": "hetronburg-dogs",
+   "name": "Hetronburg Dogs",
+   "p": 385,
+   "cat": "core",
+   "who": "taran-bligh",
+   "units": [ { "id": "hetronburg-braves", "name": "Hetronburg Braves", "type": "?", "rules": [ "Spellward", "Ensnare" ], "traits": [ "Muster", "Hetronburg Dogs" ], "rows": [ { "s": "T", "cat": "form", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "10+", "ht": 2, "pts": 70 } ], "opts": [], "form": "hetronburg-dogs" }, { "id": "hetronburg-lancers", "name": "Hetronburg Lancers", "type": "?", "rules": [ "Iron Resolve (1)", "Nimble", "Spellward", "Thunderous Charge (1)" ], "traits": [ "Muster", "Hetronburg Dogs" ], "rows": [ { "s": "T", "cat": "form", "sp": 9, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "8", "ne": "11+", "ht": 3, "pts": 110 } ], "opts": [], "n": 2, "form": "hetronburg-dogs" }, { "id": "hetronburg-rifles", "name": "Hetronburg Rifles", "type": "?", "rules": [ "Spellward", "Ensnare", "Halfling Rifles: 24\", Piercing (1)" ], "traits": [ "Muster", "Hetronburg Dogs" ], "rows": [ { "s": "T", "cat": "form", "sp": 5, "me": "5+", "sh": "5+", "de": "3+", "us": 1, "att": "8", "ne": "10+", "ht": 2, "pts": 95 } ], "opts": [], "form": "hetronburg-dogs" }
+   ]
+  }
+ ],
+ "orders": []
+}

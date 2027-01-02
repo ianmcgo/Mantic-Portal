@@ -49,19 +49,32 @@ function k4pAfter(u) {
   if (k4pOwn(u).some(r => r.n === "Radiance of Life")) [u].concat(k4pPals(u)).forEach(v => { if (v.rad === g.tc || !v.dmg || kpDist(u, v) > 6 || !k4pHas(u, "Radiance of Life", "", v)) return; v.rad = g.tc; v.dmg--; k4pLog(`Radiance of Life: ${k4pNm(v)} regains 1 damage.`, u.side); });
 }
 const k4pLink = (u, t, face) => { P4.g.links.push({a: u.id, b: t.id, fa: "front", fb: face}); };
+function k4pThunder(u, t, n) {
+  const k = n + k4pVar(u, "Wild Charge", "c").f;
+  k4pSetSt(u, "rt", k, 0);
+  k4pLog(`Rolling Thunder: ${k4pNm(u)} has ${k4pPl(k, "more Attack")} against ${k4pNm(t)}.`, u.side);
+}
+function k4pTrap(u, t) {
+  if (!k4pSt(t, "trap")) return;
+  const n = k4pRollV({f: 0, k: 1, d: 6}, `Bear Traps: damage on ${k4pNm(u)}`, [t.id, u.id]);
+  k4pLog(`Bear Traps: ${k4pNm(u)} takes ${k4pHurt(u, n)} damage.`, t.side);
+}
 function k4pDoCharge(u, c) {
   const t = k4pUnit(c.t);
   k4pPrep(u);
   if (c.rnd) {
     const n = k4pRollV(Object.assign(k4pChR(u).w, {f: 0}), `${k4pNm(u)}, Wild Charge: needs ${Math.ceil(c.rnd)}`, [u.id, t.id]);
     if (n < c.rnd - 0.001) { u.noCh = true; k4pLog(`${k4pNm(u)} rolls ${n} for Wild Charge and is out of range. It gets another order.`, u.side); return false; }
+    if (u.R.includes("Rolling Thunder")) k4pThunder(u, t, n);
   }
+  else if (u.R.includes("Rolling Thunder")) k4pThunder(u, t, k4pRollV(Object.assign(k4pChR(u).w, {f: 0}), `${k4pNm(u)}, Rolling Thunder`, [u.id, t.id]));
   if (c.bt) { u.used.boots = 1; k4pLog(`${k4pNm(u)} uses Sir Jesse's Boots of Striding.`, u.side); }
   P4.fx = {id: u.id, x: u.x, y: u.y, to: [c.x, c.y]};
   c.mv.forEach(([id, x, y]) => Object.assign(k4pUnit(id), {x, y}));
   Object.assign(u, {from: [u.x, u.y], x: c.x, y: c.y, a: c.a, ord: "ch", ch: true, hin: !!c.hin});
   k4pLink(u, t, c.face);
   k4pLog(`${k4pNm(u)} charges ${k4pNm(t)} in the ${K4P_FACE[c.face]}${c.hin ? ` (Hindered: ${c.hin})` : ""}.`, u.side);
+  k4pTrap(u, t);
   k4pAfter(u);
   return true;
 }
@@ -134,6 +147,7 @@ function k4pRunInto(u, r) {
   k4pLink(u, t, face);
   if (g.shotAt) delete g.shotAt[t.id];
   k4pLog(`${k4pNm(u)} runs into ${k4pNm(t)}: a charge in the ${K4P_FACE[face]}${hin ? " (Hindered)" : ""}.`, u.side);
+  k4pTrap(u, t);
   return true;
 }
 
@@ -267,7 +281,7 @@ function k4pFightGo(f) {
   const g = P4.g, n = {}, al = {};
   f.own.forEach(u => {
     const pr = [u.id, k4pLinks(u)[0].v.id];
-    let k = parseInt(u.me) ? k4pRollV(k4pDv(u.att), `${k4pNm(u)}: number of attacks`, pr) : 0;
+    let k = parseInt(u.me) ? k4pRollV(k4pDv(u.att), `${k4pNm(u)}: number of attacks`, pr) + k4pSt(u, "rt") : 0;
     if (k4pDev(u)) k = Math.floor(k / 2);
     if (parseInt(u.me)) k += k4pPlus(u);
     n[u.id] = k; al[u.id] = k4pSplit(u, k);

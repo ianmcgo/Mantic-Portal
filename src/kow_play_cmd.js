@@ -2,7 +2,7 @@ const k4pOrds = s => K4.orders[(P4.g.ords || [])[s]] || [];
 const k4pCmdR = c => Math.max(12, ...k4pOwn(c).filter(r => r.n === "Command Projection").map(r => parseInt(r.v || r.vs) || 15));
 const k4pCmdMax = c => c.R.includes("Strategist") ? 2 : 1;
 const k4pCmdN = c => (c.war ? 3 : 2) + (c.R.includes("Command Specialist") ? 1 : 0);
-const k4pCmdTn = (c, o, u) => Math.max(2, o.tn - (k4pOwn(c).some(r => r.n === "Command Affinity" && (r.raw.includes(o.n.replace(/!$/, "")) || (u && r.vs === u.nm))) ? 1 : 0));
+const k4pCmdTn = (c, o, u) => Math.max(2, o.tn - (k4pOwn(c).some(r => r.n === "Command Affinity" && (r.raw.includes(o.n.replace(/!$/, "")) || (u && (r.vs === u.nm || u.tr.includes(r.vs))))) ? 1 : 0));
 const k4pCmdOdds = (c, o, u) => 1 - Math.pow((k4pCmdTn(c, o, u) - 1) / 6, k4pCmdN(c));
 const k4pShooty = u => kpIn(u) && !u.wav && u.ord !== "dbl" && u.ord !== "ch" && !k4pBusy(u);
 const k4pGunSh = u => u.guns.some(q => q.R.some(r => r.n === "Shattering")) || k4pOwn(u).some(r => r.n === "Shattering");
@@ -33,11 +33,22 @@ const K4P_CMD = {
     return l && k4pLinks(u).length === 1 && k4pFoes(u).some(f => f !== l.v && (f.x - u.x) * V[0] + (f.y - u.y) * V[1] > 0 && Math.abs(kpLocal(u, [f.x, f.y])[0]) < (u.w + f.w) / 2 && kpDist(l.v, f) < 3) ? 12 * k4pPRout(l.v, k4pHits(u, l.v, l.vf, {ch: true, hin: !!u.hin}), "combat", [u]) : 0;
   }},
   force: {on: (u, n) => k4pSetSt(u, "forc", n + 2, 0), ai: u => u.ord && k4pLinks(u).some(l => /^(Infantry|Cavalry|War Engine)/.test(l.v.cls)) ? 7 : 0},
-  thorns: {on: u => k4pSetSt(u, "ent", 1, 1), ai: u => u.ord && k4pBusy(u) ? 9 * k4pPRout(u, k4pBack(u), "combat", k4pLinks(u).map(l => l.v)) : 0}
+  thorns: {on: u => k4pSetSt(u, "ent", 1, 1), ai: u => u.ord && k4pBusy(u) ? 9 * k4pPRout(u, k4pBack(u), "combat", k4pLinks(u).map(l => l.v)) : 0},
+  nimble: {ok: u => !u.ord && !k4pBusy(u) && u.sp, on: (u, n) => k4pSetSt(u, "spr", n, 0), ai: u => K4P_CMD.sprint.ai(u) * 1.4},
+  camo: {ok: u => !k4pHas(u, "Stealthy", "r"), on: u => k4pSetSt(u, "camo", 1, 1), ai: u => u.ord && !k4pBusy(u) && k4pFoes(u).some(v => (v.guns.length || v.mag.length) && !k4pBusy(v) && kpDist(u, v) <= 30) ? 2 + u.pts * 0.01 : 0},
+  traps: {ok: u => !k4pBusy(u) && (!u.ord || u.ord === "halt") && !u.feint, on: u => { k4pSetSt(u, "trap", 1, 1); if (!u.ord) { u.ord = "halt"; k4pPrep(u); k4pAfter(u); } }, ai: u => u.ord === "halt" && k4pFoes(u).some(v => v.sp && !v.wav && !k4pBusy(v) && parseInt(v.me) && kpDist(u, v) <= k4pChR(v).max) ? 10 : 0},
+  repair: {ok: u => u.dmg, on: (u, n) => { const k = k4pHeal(u, n); k4pLog(`${k4pNm(u)} regains ${k} damage.`, u.side); }, ai: u => 3 + 6 * u.dmg / k4pNeB(u)},
+  juice: {ok: u => !u.ord && !k4pBusy(u) && u.sp && parseInt(u.me), on: (u, n) => k4pSetSt(u, "juice", n, 0), ai: u => {
+    if (u.ord || k4pBusy(u) || u.wav || !parseInt(u.me) || !u.sp || k4pEng(u)) return 0;
+    const m = k4pChR(u).max, near = k4pFoes(u).filter(v => k4pInArc(u, [v.x, v.y])).map(v => kpDist(u, v));
+    return !near.some(d => d <= m) && near.some(d => d <= m + 1) ? 10 : 0;
+  }},
+  fuel: {ok: u => parseInt(u.me), on: (u, n) => k4pSetSt(u, "fuel", n, 0), ai: u => u.ord && k4pBusy(u) && u.ord !== "with" ? 6 : 0},
+  tonic: {ok: u => parseInt(u.me), on: (u, n) => k4pSetSt(u, "tonic", n, 0), ai: u => u.ord && k4pBusy(u) && u.ord !== "with" && u.dmg ? 3 + 8 * u.dmg / k4pNeB(u) : 0}
 };
 function k4pCmdFor(c, o) {
   const K = K4P_CMD[o.k];
-  return !K ? [] : k4pPals(c).filter(u => !u.cmd && u.cmdT !== P4.g.tc && kpDist(c, u) <= k4pCmdR(c) + 0.001 && (!o.who.length || o.who.some(t => u.tr.includes(t))) && (!o.inf || /^Infantry/.test(u.cls)) && !(o.no && u.tr.includes(o.no)) && (!K.ok || K.ok(u)));
+  return !K || (o.by && !c.tr.includes(o.by)) ? [] : k4pPals(c).filter(u => !u.cmd && u.cmdT !== P4.g.tc && kpDist(c, u) <= k4pCmdR(c) + 0.001 && (!o.who.length || o.who.some(t => u.tr.includes(t))) && (!o.inf || /^Infantry/.test(u.cls)) && !(o.no && u.tr.includes(o.no)) && (!K.ok || K.ok(u)));
 }
 const k4pCmdCan = c => !!c && c.cmd && kpIn(c) && P4.g.phase === "move" && (c.cmdN || 0) < k4pCmdMax(c);
 const k4pCmds = c => k4pCmdCan(c) ? k4pOrds(c.side).map(o => ({o, L: k4pCmdFor(c, o)})).filter(x => x.L.length) : [];
@@ -46,7 +57,7 @@ function k4pCmdGo(c, o, u) {
   c.cmdN = (c.cmdN || 0) + 1;
   k4pQ(`${k4pNm(c)}: ${o.n} ${tn}+`, D.map(v => pcDie("d6", v, k4pCol(c), v >= tn)), n ? "It works" : "It fails", [c.id, u.id]);
   k4pLog(`${k4pNm(c)} gives ${k4pNm(u)} the Command Order ${o.n}: ${D.join(", ")} against ${tn}+, ${n ? "it works" : "it fails"}.`, c.side);
-  if (n) { u.cmdT = P4.g.tc; K4P_CMD[o.k].on(u, n); }
+  if (n) { u.cmdT = P4.g.tc; K4P_CMD[o.k].on(u, n); if (o.by === "Gastromancy" && c.R.includes("Chef Supreme")) { k4pSetSt(c, "chef", 1, 1); k4pSetSt(u, "chefn", 1, 1); k4pLog(`Chef Supreme: ${k4pNm(u)} has +1 Nerve and ${k4pNm(c)} has Rallying.`, c.side); } }
   return n;
 }
 function k4pAICmd() {
