@@ -1,0 +1,319 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 2 January 2027. The saved page did not show the army's own Command Orders and some rules texts. They are here as army lists printed from the Companion gave them in 2026, before the Arrogance book, so check them against your book.",
+ "missing": [
+  "Chef's Orders",
+  "Master Thief",
+  "On the Scent",
+  "Redeploy"
+ ],
+ "forms": {
+  "hetronburg-dogs": {
+   "fx": {
+    "add": [
+     "Iron Resolve (n)"
+    ]
+   },
+   "note": "While the Dogs are in the army, Taran has Iron Resolve (n): n is the number of Hetronburg Dogs units within 6\" of him. The two Troops of Lancers are the 5th and the 10th Detachment."
+  }
+ },
+ "rules": [
+  [
+   "Rolling Thunder",
+   "When it Charges, it rolls for its Wild Charge even if the target is near. The n in its Attacks is the full amount of that Wild Charge, D3+2. In other Turns n is 0."
+  ],
+  [
+   "Chef Supreme",
+   "When it gives a Gastromancy Command Order that works, it has Rallying and the unit that got the order has +1 Nerve. Both last until the start of its next Turn."
+  ],
+  [
+   "Iron Resolve (n)",
+   "Iron Resolve, where n is the number of units with the Hetronburg Dogs Trait within 6\"."
+  ]
+ ],
+ "orders": {
+  "Tenacity!": {
+   "tn": "3+"
+  },
+  "Tactical Retreat!": {
+   "tn": "4+"
+  },
+  "Nimble Feet": {
+   "tn": "5+",
+   "k": "nimble",
+   "who": [
+    "Muster"
+   ],
+   "t": "The unit has +n Speed this Turn, but it cannot get a Charge! order. n is the number of dice that succeed."
+  },
+  "Camouflage": {
+   "tn": "4+",
+   "k": "camo",
+   "inf": 1,
+   "t": "The unit has Stealthy. The app lets it last until the start of your next Turn, which is a guess."
+  },
+  "Bear Traps": {
+   "tn": "5+",
+   "k": "traps",
+   "who": [
+    "Muster"
+   ],
+   "t": "Only for a unit that Halts! and is not Engaged. Until its next Turn every enemy that charges it takes D6 damage on contact, without a Nerve test."
+  },
+  "Running Repair": {
+   "tn": "5+",
+   "k": "repair",
+   "who": [
+    "TinkerTech"
+   ],
+   "t": "Remove n damage from the unit. n is the number of dice that succeed."
+  },
+  "Ej Stomping Juice": {
+   "tn": "4+",
+   "k": "juice",
+   "by": "Gastromancy",
+   "who": [
+    "Muster"
+   ],
+   "t": "Only from a Commander with the Gastromancy Trait. The unit has Wild Charge (+n) this Turn. n is the number of dice that succeed."
+  },
+  "Ferocious Fuel": {
+   "tn": "4+",
+   "k": "fuel",
+   "by": "Gastromancy",
+   "t": "Only from a Commander with the Gastromancy Trait. The unit has Brutal (n) this Turn. n is the number of dice that succeed."
+  },
+  "Shireberry Tonic": {
+   "tn": "3+",
+   "k": "tonic",
+   "by": "Gastromancy",
+   "t": "Only from a Commander with the Gastromancy Trait. The unit has Lifeleech (+n) this Turn. n is the number of dice that succeed."
+  }
+ },
+ "units": {
+  "mama-beata": {
+   "stand": "Picture: the Halfling chef of the Dungeon Adventures set, as Mantic has no photo of Mama Beata",
+   "gen": {
+    "t": "Chef Supreme: each Gastromancy Command Order that works gives the unit +1 Nerve and Mama Beata Rallying, until the start of her next Turn.",
+    "add": [
+     "Chef Supreme"
+    ]
+   }
+  },
+  "muster-captain": {
+   "stand": "Picture: the mounted Captain",
+   "opts": {
+    "0": {
+     "n": "Aralez",
+     "t": "Aralez: Hero/Cav, Sp 8",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   },
+   "gen": {
+    "t": "Gains Aura (Headstrong). Hordes of Braves may become Legions, with the option on the unit.",
+    "add": [
+     "Aura (Headstrong)"
+    ]
+   }
+  },
+  "feast-master": {
+   "gen": {
+    "t": "Command Affinity (On the Scent). Regiments of Poachers are Core.",
+    "add": [
+     "Command Affinity (On the Scent)"
+    ],
+    "cat": [
+     {
+      "u": "poachers",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "aeron-cadwallader": {
+   "stand": "Picture: a mounted Sauceror, as Mantic has no photo of Aeron",
+   "opts": {
+    "0": {
+     "n": "Aralez",
+     "t": "Aralez: Hero/Cav, Sp 8",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   },
+   "gen": {
+    "t": "Regiments of Juggers are Core.",
+    "cat": [
+     {
+      "u": "juggers",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "muster-captain-on-winged-aralez": {
+   "gen": {
+    "t": "Gains Aura (Headstrong).",
+    "add": [
+     "Aura (Headstrong)"
+    ]
+   }
+  },
+  "sauceror": {
+   "opts": {
+    "0": {
+     "n": "Aralez",
+     "t": "Aralez: Hero/Cav, Sp 8",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    },
+    "1": {
+     "n": "Spicy Miasma",
+     "one": 1,
+     "t": "Spicy Miasma: Dread (one Sauceror in the army)",
+     "fx": {
+      "add": [
+       "Dread"
+      ]
+     }
+    }
+   }
+  },
+  "engineer": {
+   "note": "One unit of Aeronauts is Specialist instead of Support.",
+   "cat": [
+    {
+     "u": "aeronauts",
+     "to": "spec",
+     "n": 1
+    }
+   ],
+   "opts": {
+    "0": {
+     "n": "Anas Macadrian",
+     "t": "Anas Macadrian: Inspiring"
+    }
+   }
+  },
+  "sergeant": {
+   "opts": {
+    "0": {
+     "n": "Aralez",
+     "t": "Aralez: Hero/Cav, Sp 8",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cav",
+      "ht": 3
+     }
+    }
+   }
+  },
+  "gunnery-sergeant-on-troll": {
+   "note": "Regiments of Forest Trolls and Forest Troll Gunners are Core.",
+   "cat": [
+    {
+     "u": "forest-troll-gunners",
+     "s": "R",
+     "to": "core"
+    },
+    {
+     "u": "forest-trolls",
+     "s": "R",
+     "to": "core"
+    }
+   ]
+  },
+  "taran-bligh": {
+   "note": "May bring the Hetronburg Dogs."
+  },
+  "braves": {
+   "opts": {
+    "0": {
+     "n": "Legion",
+     "sz": [
+      "H"
+     ],
+     "p": 35,
+     "need": "muster-captain",
+     "t": "Legion (Hordes only, Muster Captain as General): Att 30, Ne 27+, Unit Strength +1, 200x120mm base",
+     "fx": {
+      "us": 1,
+      "base": "200x120",
+      "size": "Legion"
+     }
+    }
+   }
+  },
+  "stalwarts": {
+   "stand": "Picture: art from the background book",
+   "opts": {
+    "0": {
+     "n": "Shields",
+     "t": "Shields instead of two-handed weapons: De 5+, but no Crushing Strength (1)",
+     "fx": {
+      "add": []
+     }
+    },
+    "1": {
+     "n": "Seasoned Stalwarts",
+     "sz": [
+      "R"
+     ],
+     "p": 15,
+     "one": 1,
+     "with": "sergeant",
+     "t": "Seasoned Stalwarts (one Regiment, needs a Sergeant): Me 3+, Ne 17+",
+     "fx": {
+      "me": "3+"
+     }
+    }
+   }
+  },
+  "juggers": {
+   "stand": "Picture: art from the background book"
+  },
+  "wild-runners": {
+   "opts": {
+    "0": {
+     "n": "Rifles",
+     "t": "Rifles instead of Shortbows: 18\", Piercing (1)",
+     "fx": {
+      "drop": [
+       "Shortbows: 18\""
+      ],
+      "add": [
+       "Rifles: 18\", Piercing (1)"
+      ]
+     }
+    }
+   }
+  },
+  "swamp-belcher": {
+   "opts": {
+    "0": {
+     "n": "Gracie Halleran",
+     "t": "Gracie Halleran: Elite (Ranged)"
+    }
+   }
+  },
+  "hetronburg-braves": {
+   "type": "Infantry"
+  },
+  "hetronburg-lancers": {
+   "type": "Cavalry"
+  },
+  "hetronburg-rifles": {
+   "type": "Infantry"
+  }
+ }
+}
