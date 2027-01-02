@@ -69,7 +69,7 @@ def k4_units():
 
 
 def missing():
-    out = ["Mindthirst"]
+    out = []
     for p in sorted(glob.glob(os.path.join(BASE, "kow4", "*.extra.json"))):
         out += [m for m in json.load(open(p, encoding="utf-8")).get("missing", []) if m not in out]
     return out

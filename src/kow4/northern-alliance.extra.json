@@ -16,10 +16,6 @@
  },
  "rules": [
   [
-   "Battle Presence",
-   "Other friendly units that fight in the same Combat as this unit have the rule in brackets. If a Trait is named, only units with that Trait."
-  ],
-  [
    "Bird's Eye View",
    "Its Swooping Steelclaw has no minimum range, even though the attack is Indirect."
   ],
