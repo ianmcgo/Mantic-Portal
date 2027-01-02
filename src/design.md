@@ -2013,3 +2013,17 @@ Ian asked why formations were not an option. They were in since v1.223, but only
 - Army check: one Core choice, [U]. The units use no slots. Source: each Companion page says "which counts as a single Core choice".
 - If a formation changes its Commander, put `"forms": {formation id: {fx, note}}` in the army's extra.json. `fx` applies to the Commander while the formation is taken, `note` is shown with the formation.
 - The Companion pages have no Formations section for Dwarfs and Elves.
+
+## Game start pages (v1.248)
+
+Ian asked for the start page of each game to use the full screen width on desktop and be better organized. All 13 games now share one layout.
+
+- Files: `src/home.js`, `src/home.css`. `gameHome({img, alt, pos, logo, intro, note, start, tools, wiki, mine, main})` returns the page. Each builder's `xxHome()` only passes its content. A new game must use it too, and needs an entry in `GH_GO` (how to reach its start page).
+- Order, same on desktop and phone: hero (name, version, intro, New list button, picture), Play and look up (tool tiles), My lists, the "what is missing" note, then `main` sections (factions, MVPs, cards). On screens over 900px the tool tiles are one full-width row, My lists and the note sit in a left column of 24%, and `main` fills the rest. Tile descriptions are hidden on phones.
+- Tools: Play (games in `PLAY_GAMES`, which also decides the header Play button), Rules, Dice (not when `dice: false`) and the wiki are added by themselves. Extra tools are `[icon, name, text, target]`; target is `rules:<chapter title in lower case>`, `href:<url>` or a `data-` attribute the builder already handles.
+- `gh-rows` puts fold-out unit rows in several columns on desktop.
+- Width: `main:has(.gh)` drops the builder's columns. Faction pages and lists keep their old layout.
+- Header button `#btnHome` (🏠 Start, icon only under 1800px so the header stays on one row) is hidden while the start page shows. Before this, a saved list opened by itself and there was no way back to the start page without deleting it.
+- Epic Warpath had no start page, only a faction popup on first visit. It now has one: `ewHome` is the switch, `renderEWHome()` draws it. First visit shows it; with a saved list the app still opens that list.
+- The Vanguard Tokens button pointed at a chapter that does not exist (tokens are a section of Getting Started), so it became Building a Warband.
+- Pictures picked for games that had none: Epic Warpath and Firefight book art, Deadzone 2nd edition photo, Halo rulebook art, Therennia Adar art for Armada, Viking photo for Historical, the nature host art for Champions.

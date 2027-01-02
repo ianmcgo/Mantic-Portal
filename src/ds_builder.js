@@ -79,11 +79,17 @@ function dsListCards(k) {
 const dsTile = (k, n, s, pic) => `<button class="dz-card dz-fac ds-tile" style="--c:${DS_COL[k]}" data-dscat="${k}"><img class="ds-timg" src="${dsImg(pic)}" alt="" loading="lazy" onerror="this.remove()"><b>${n}</b><span>${s}</span></button>`;
 function dsHome() {
   const n = k => DS.units.filter(u => u.k === k).length;
-  return `<div class="ds-hero"><img src="${dsImg("logo")}" alt="Dungeon Saga"><div><h2>${verName("ds")}</h2><p>Up to four Heroes go down into the dark. One player is the Overlord who waits for them. Adventures decide the forces, so there are no points to spend.</p></div></div>
-    <div class="dz-actions"><button class="dz-btn primary" data-dsnewdlg>New party or force</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button> <a class="dz-btn" href="pannithor.html#dungeon-saga">📚 Pannithor wiki</a></div>
-    <h3 class="dz-h3">My parties and forces</h3>${dsListCards()}
-    <h3 class="dz-h3">Browse</h3>
-    <div class="dz-grid">${dsTile("hero", "Heroes", `${n("hero")} Heroes`, "orlaf")}${dsTile("boss", "Bosses", `${n("boss")} Bosses`, "mortibris")}${dsTile("minion", "Minions", `${n("minion")} kinds of undead`, "skeleton-warrior")}${dsTile("cards", "Cards", `${DS.cards.length} spells, items and Overlord cards`, "i-book")}</div>`;
+  return gameHome({
+    img: dsImg("logo"),
+    alt: "Dungeon Saga",
+    logo: true,
+    intro: "Up to four Heroes go down into the dark. One player is the Overlord who waits for them. Adventures decide the forces, so there are no points to spend.",
+    start: `<button class="dz-btn primary" data-dsnewdlg>New party or force</button>`,
+    tools: [["📋", "Quick reference", "The rules on one page", "rules:quick reference"]],
+    wiki: "pannithor.html#dungeon-saga",
+    mine: ["My parties and forces", dsListCards()],
+    main: [["Browse", `<div class="dz-grid">${dsTile("hero", "Heroes", `${n("hero")} Heroes`, "orlaf")}${dsTile("boss", "Bosses", `${n("boss")} Bosses`, "mortibris")}${dsTile("minion", "Minions", `${n("minion")} kinds of undead`, "skeleton-warrior")}${dsTile("cards", "Cards", `${DS.cards.length} spells, items and Overlord cards`, "i-book")}</div>`]]
+  });
 }
 function dsCat(k) {
   const back = `<button class="dz-back" data-dsback>‹ Dungeon Saga</button>`;

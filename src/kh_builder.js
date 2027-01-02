@@ -222,12 +222,15 @@ function khListCards(fid) {
 const khFacPic = id => { const n = id === "master" ? "legion" : (KH.pics[id] || {})["*"]; return n ? `images/kowh/${n}.webp` : ""; };
 const khFacImg = f => khFacPic(f.id) ? `<img class="kh-fimg" src="${khFacPic(f.id)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="kh-fimg none">No picture in the book</span>`;
 function khHome() {
-  return `<h2>${verName("kh")} army builder</h2>
-    <div class="dz-actions"><button class="dz-btn primary" data-khnew>New army</button> <button class="dz-btn" data-openrules="picking a force">📖 Picking a Force</button></div>
-    <p class="dz-note">Choose one of the 30 Themes, or build from the Master list.</p>
-    <h3 class="dz-h3">Armies</h3>
-    <div class="dz-grid">${KH_THEMES.map(f => `<button class="dz-card dz-fac" style="--c:${khFacColor(f.id)}" data-khfac="${esc(f.id)}">${khFacImg(f)}<b>${esc(f.name)}</b><span>${esc(f.era)}</span><span>${khListsOf(f.id).length} armies</span></button>`).join("")}</div>
-    <h3 class="dz-h3">My armies</h3>${khListCards(null)}`;
+  return gameHome({
+    img: "images/kowh/viking-line.webp",
+    alt: "A line of Viking warriors",
+    intro: "Armies of the ancient and medieval world. Choose one of the 30 Themes, or build from the Master list.",
+    start: `<button class="dz-btn primary" data-khnew>New army</button>`,
+    tools: [["🛡", "Picking a Force", "How to build an army", "rules:picking a force"], ["🗺", "Scenarios", "Ways to play a battle", "rules:game scenarios"]],
+    mine: ["My armies", khListCards(null)],
+    main: [["Armies", `<div class="dz-grid">${KH_THEMES.map(f => `<button class="dz-card dz-fac" style="--c:${khFacColor(f.id)}" data-khfac="${esc(f.id)}">${khFacImg(f)}<b>${esc(f.name)}</b><span>${esc(f.era)}</span><span>${khListsOf(f.id).length} armies</span></button>`).join("")}</div>`]]
+  });
 }
 function khFactionPage(fid) {
   const t = khTheme(fid), notes = t.notes.filter(n => !/^ally:/.test(n));

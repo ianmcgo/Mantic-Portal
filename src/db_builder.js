@@ -146,13 +146,17 @@ function dbListCards(tid) {
 const dbFace = t => t.b ? DB.parts[t.b].ex[0].g : t.p[0].g[0];
 const dbTile = t => `<button class="dz-card dz-fac kc-tile" style="--c:${t.c}" data-dbteam="${esc(t.id)}"><img class="kh-fimg" src="${esc(dbPic(dbFace(t)))}" alt="" loading="lazy" onerror="this.remove()"><b>${esc(t.n)}</b><span>${esc(t.r)}</span></button>`;
 function dbHome() {
-  return `<img class="vg-banner" src="${dbPic("team-allstars")}" alt="Neo-bots on the pitch" onerror="this.remove()"><h2>${verName("db")}</h2>
-    <p>The hardest-hitting sport in the galaxy. Pick a team of Guards, Jacks and Strikers, and get the ball into the Strike Zone.</p>
-    <p class="k4-soon"><b>Not in the free documents:</b> the league rules, most event cards and the abilities of Coaching Assistants. They can be added when the full books are uploaded.</p>
-    <div class="dz-actions"><button class="dz-btn primary" data-dbnewdlg>New team</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button> <button class="dz-btn" data-openrules="player abilities">📖 Abilities</button> <a class="dz-btn" href="wiki.html#dreadball">📚 Warpath Wiki</a></div>
-    <h3 class="dz-h3">My teams</h3>${dbListCards(null)}
-    <h3 class="dz-h3">Teams</h3><div class="dz-grid">${DB_T.map(dbTile).join("")}</div>
-    <h3 class="dz-h3">MVPs for hire</h3><p class="hint">Stars that any team may hire. Giants are too big for one hex.</p>${dbGroups(DB.people.filter(p => p.t === "M").map(p => p.id), u => dbRow(dbPlayer(null, {u}), u, "data-dbview", u, false, ""))}`;
+  return gameHome({
+    img: dbPic("team-allstars"),
+    alt: "Neo-bots on the pitch",
+    intro: "The hardest-hitting sport in the galaxy. Pick a team of Guards, Jacks and Strikers, and get the ball into the Strike Zone.",
+    note: "<b>Not in the free documents:</b> the league rules, most event cards and the abilities of Coaching Assistants. They can be added when the full books are uploaded.",
+    start: `<button class="dz-btn primary" data-dbnewdlg>New team</button>`,
+    tools: [["💪", "Abilities", "What every Player ability does", "rules:player abilities"]],
+    wiki: "wiki.html#dreadball",
+    mine: ["My teams", dbListCards(null)],
+    main: [["Teams", `<div class="dz-grid">${DB_T.map(dbTile).join("")}</div>`], ["MVPs for hire", `<p class="hint">Stars that any team may hire. Giants are too big for one hex.</p><div class="gh-rows">${dbGroups(DB.people.filter(p => p.t === "M").map(p => p.id), u => dbRow(dbPlayer(null, {u}), u, "data-dbview", u, false, ""))}</div>`]]
+  });
 }
 const dbAdvHtml = t => `<div class="db-advs">${t.v.map(([n, v]) => `<div class="vg-tw"><table class="vg-t"><thead><tr><th>Die</th><th>${esc(n)}</th></tr></thead><tbody>${v.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x === "Choose" ? "Choose from this list" : /^(Strength|Agility|Speed|Skill|Move)/.test(x) ? x + " bonus" : x)}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div>`;
 function dbRecText(t) {

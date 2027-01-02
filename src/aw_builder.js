@@ -97,18 +97,19 @@ function awRow(c, attr, id, open, right, m) {
   return `<details class="dz-addunit" ${attr}="${esc(id)}"${open ? " open" : ""}><summary class="prow">${awThumb(c)}<div class="nm"><b>${esc(c.n)}${lead ? ` <span class="aw-lead">Leader</span>` : ""}</b><span class="sub">${sub}${esc(c.ty)} · Melee ${awPool(c.m)} Shoot ${awPool(c.s)} Defense ${awPool(c.d)} · ${esc(c.nv)} · ${c.h} health</span></div><span class="cost">${m ? awModelPts(m) : c.p} pts</span>${right}</summary>${open ? `<div class="dz-addbody">${awUnitHtml(c, m)}</div>` : `<div class="dz-addbody" data-awlazy></div>`}</details>`;
 }
 function awHome() {
-  return `<img class="vg-banner aw-banner" src="images/aow/scene.webp" alt="Rick and Carl face Derek's scavengers in the street" onerror="this.remove()"><h2>${verName("aw")}</h2>
-    <p>Small groups of Survivors fight over supplies while the dead close in. Every gunshot brings more Walkers.</p>
-    <p class="k4-soon"><b>From the Quick Start Guide.</b> It holds six Survivors and part of the cards. More characters, equipment and the full rules go in when their cards and the rulebook are uploaded.</p>
-    <div class="dz-actions"><button class="dz-btn primary" data-awnew>New group</button> <button class="dz-btn" data-awgang>Ready-made groups</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button></div>
-    <h3 class="dz-h3">My groups</h3>${awListCards()}
-    <h3 class="dz-h3">Survivors</h3>${AW.chars.map(c => awRow(c, "data-awview", c.id, false, "")).join("")}
-    <h3 class="dz-h3">My own Survivors</h3>${awOwn.map(c => awRow(c, "data-awview", c.id, false, "")).join("")}<p class="hint">Fill in the blank Survivor card with your own character.</p><div class="dz-actions"><button class="dz-btn" data-awedit="">+ Blank Survivor card</button></div>
-    <h3 class="dz-h3">Cards</h3>
-    <details class="kh-rules"><summary>Walker</summary><div class="aw-cards">${AW_WALK()}</div></details>
+  return gameHome({
+    img: "images/aow/scene.webp",
+    alt: "Rick and Carl face Derek's scavengers in the street",
+    pos: "50% 60%",
+    intro: "Small groups of Survivors fight over supplies while the dead close in. Every gunshot brings more Walkers.",
+    note: "<b>From the Quick Start Guide.</b> It holds six Survivors and part of the cards. More characters, equipment and the full rules go in when their cards and the rulebook are uploaded.",
+    start: `<button class="dz-btn primary" data-awnew>New group</button><button class="dz-btn" data-awgang>Ready-made groups</button>`,
+    mine: ["My groups", awListCards()],
+    main: [["Survivors", `<div class="gh-rows">${AW.chars.map(c => awRow(c, "data-awview", c.id, false, "")).join("")}</div>`], ["My own Survivors", `<div class="gh-rows">${awOwn.map(c => awRow(c, "data-awview", c.id, false, "")).join("")}</div><p class="hint">Fill in the blank Survivor card with your own character.</p><div class="dz-actions"><button class="dz-btn" data-awedit="">+ Blank Survivor card</button></div>`], ["Cards", `<details class="kh-rules"><summary>Walker</summary><div class="aw-cards">${AW_WALK()}</div></details>
     <details class="kh-rules"><summary>Equipment (${AW.eq.length})</summary><div class="aw-cards">${AW.eq.map(awItemCard).join("")}</div></details>
     <details class="kh-rules"><summary>Supplies (${AW.sup.length})</summary><div class="aw-cards">${AW.sup.map(awItemCard).join("")}</div></details>
-    <details class="kh-rules"><summary>Events (${AW.ev.length})</summary><div class="aw-cards">${AW.ev.map(awEvCard).join("")}</div></details>`;
+    <details class="kh-rules"><summary>Events (${AW.ev.length})</summary><div class="aw-cards">${AW.ev.map(awEvCard).join("")}</div></details>`]]
+  });
 }
 const AW_ONE = "There is only one of each Survivor";
 function awListPage(l) {

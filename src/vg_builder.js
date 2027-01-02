@@ -147,12 +147,18 @@ function vgTile(f) {
   return `<button class="dz-card dz-fac kc-tile" style="--c:${f.color}" data-vgfac="${esc(f.id)}">${p ? `<img class="kh-fimg" src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="kh-fimg none">No picture yet</span>`}<b>${esc(f.n)}</b><span>${vgUnitsOf(f.id).length} models</span></button>`;
 }
 function vgHome() {
-  return `<img class="vg-banner" src="images/vanguard/rules/battle.webp" alt="Warbands meet in a village street" onerror="this.remove()"><h2>${verName("vg")}</h2>
-    <p>Skirmish battles in Pannithor. Each player leads a Warband of about ten models, usually 200 points, on a 3 x 3 foot table.</p>
-    <p class="k4-soon"><b>More is coming.</b> The equipment list, campaigns, ten more scenarios and the advanced spells are only in the full rulebook. They go in when it is uploaded.</p>
-    <div class="dz-actions"><button class="dz-btn primary" data-vgnewdlg>New Warband</button> <button class="dz-btn" data-openrules="getting started">📖 Rules</button> <button class="dz-btn" data-openrules="tokens">🪙 Tokens</button> <a class="dz-btn" href="pannithor.html#kings-of-war-vanguard">📚 Pannithor wiki</a></div>
-    <h3 class="dz-h3">My Warbands</h3>${vgListCards(null)}
-    <h3 class="dz-h3">Factions</h3><div class="dz-grid">${VG_FACS.map(vgTile).join("")}</div>`;
+  return gameHome({
+    img: "images/vanguard/rules/battle.webp",
+    alt: "Warbands meet in a village street",
+    pos: "50% 42%",
+    intro: "Skirmish battles in Pannithor. Each player leads a Warband of about ten models, usually 200 points, on a 3 x 3 foot table.",
+    note: "<b>More is coming.</b> The equipment list, campaigns, ten more scenarios and the advanced spells are only in the full rulebook. They go in when it is uploaded.",
+    start: `<button class="dz-btn primary" data-vgnewdlg>New Warband</button>`,
+    tools: [["🛡", "Building a Warband", "How to pick your models", "rules:building a warband"]],
+    wiki: "pannithor.html#kings-of-war-vanguard",
+    mine: ["My Warbands", vgListCards(null)],
+    main: [["Factions", `<div class="dz-grid">${VG_FACS.map(vgTile).join("")}</div>`]]
+  });
 }
 const vgSub = u => [u.c.join(", ")].concat((u.w || []).map(w => `${w.n} ${w.r}"`), (u.sp || []).map(s => s[0]), u.k).join(" · ");
 function vgRow(u, attr, id, open, right, m) {
