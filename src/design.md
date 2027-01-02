@@ -1166,13 +1166,18 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - src/kow_images.py <pdf> (pdfplumber): crops the book's diagrams, unit photos (cut onto black) and wiki art. Coordinates are PDF points per page. Run by hand, not by build.py.
 - src/kow_units.json = {sizes, armies, artefacts, units{armyId: []}}. Unit = {id, name, type, img, page, rules, traits, rows, opts, warlord, soon}. Row = {s size, cat core/aux/spec/sup/cmd, sp, me, sh, de, att, ne, pts}. Option = {t, n, p number or per size, fx {de, drop, add, sp, type}}. `soon: 1` shows a unit with a picture but no stats. Armies are in src/kow4/; this file only keeps the army names. Saved lists store option indexes, so add new options at the end.
 - src/kow_builder.js/.css: k4Profile(list, unit) = effective stats, k4Counts/k4Caps/k4Issues = the Arrogance army structure check. Printing uses khPrintShell from kh_builder.js, shared with Historical.
-- Guesses: the 21 army names; Riverguard and Dambuster photos matched by eye; Thuul and Naiad Ensnarers typed as Infantry; artefacts are not limited to one per army.
+- Guesses: the army names (20 since v1.246); Riverguard and Dambuster photos matched by eye; Thuul and Naiad Ensnarers typed as Infantry; artefacts are not limited to one per army.
 
 ### Rulebook sample army removed (v1.228)
 - The army "samples" (Human Tribesmen, Butcher Fleshripper) is gone from the builder and Play, because real armies exist. The two units stay as examples in the rules chapter "Example units" (own table in kow_rules.py), so their pictures stay too.
 - `k4Lists` drops saved lists with faction "samples" on loading, so an old one cannot show up as another army. A saved match holds its own unit data and still opens.
 - Play lists only saved armies. With none, `k4pSetup` shows `pcEmpty` like Historical, with Resume if a match is in progress.
 - Play AI tests need real lists in `ewp_k4_lists_v1`.
+
+### Varangur removed (v1.246)
+- Ian (2 January 2027): Varangur has no army in Kings of War 4th edition. Its row is gone from kow_units.json, so it no longer shows as "Units coming". It never had units, so Play never listed it.
+- `k4Lists` drops saved lists with faction "varangur" on loading, as for "samples"; they could only be empty.
+- Kept: the Varangur Trait and the two Varangur units of the Northern Alliance, the Armada fleet, Vanguard, and the wiki faction.
 
 ### Army lists (v1.223 on)
 - Source per army: the Mantic Companion list builder page, saved by Ian as .mht with that army picked. `python3 -I src/kow_parse.py <file.mht>` writes `src/kow4/<army-id>.json` (units, forms, lib, orders) and prints the Command Order texts. Never edit that file by hand, parse a newer page instead. A page saved without an open list has no Command Orders table.
