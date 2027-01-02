@@ -1831,6 +1831,36 @@ Ian, 1 Jan 2027: any unit in a list can be duplicated, in every builder. A new b
 - Epic Warpath already had ⧉. A unit loaded in a transport is its own unit, so it is not copied with the transport.
 - Saved lists keep their format, so Play reads copies like any other unit.
 
+## Kingdoms of Men (v1.236)
+
+Source: Ian's saved Mantic Companion page (30 units, no Formations), saved with an empty list, so Command Orders and some rules were missing.
+
+- Command Orders and Faith in Humanity come from autumn 2026 tournament printouts (kowmasters.com/files/lists/506/5, 506/925, 491/798, 497/925), older than the Arrogance book. Written in own words.
+- No text found: Bob or Amanda, The Captain, Redeploy, Battle Presence. Listed in `missing` and in K4P_PLANNED.
+- New extra.json keys: `gen.trait` {unit: [traits]} changes Traits while this unit is the General (The Captain, Militia Mob). Option `lim: "R"` limits how many units may take the option (Duke's Retainers), checked in `k4Issues`.
+- Orders in K4P_CMD: `will` (Headstrong and Inspiring (Self), virtual rules in `k4pAll`) and `brace` (+1 De on the front in `k4pShield`, lost on At the Double! or Charge!).
+- Guess: Indomitable Will on a Wavering unit that has no order yet rolls Headstrong at once (`k4pHs`), and it counts again at the start of the unit's next Turn (`u.will === g.tc - 2`, like Stubborn).
+- Guess: weapon and company options of one unit exclude each other (`ex`). Duke's Retainers need the Duke on foot.
+- `k4pVoM(c)`: the Shrine with Valour of Man is no Commander but gives `will` with 3 dice, 1 easier. Lightning Bolt dice for Faith in Humanity are in `k4pSpellAt`.
+- `pn_k4army.py`: `put` now appends when two armies write on the same wiki page (giants, halflings, mammoth).
+- Wiki: The Captain is Alvaro Raposa of the background book, so the 4th edition text went on that page.
+- Pictures: `k4_img_kingdoms_of_men.py <folder>` (needs scipy). Mantic sells no Kingdoms of Men range. Only Halfling Braves, Poachers, Volley Gun, Giant and Wizard come from the Companion page; the other 25 are stand-ins or art, named under each picture.
+- Test: 150 AI games covering every unit against the other eight armies.
+
+## Halflings (v1.235)
+
+Source: Ian's saved Mantic Companion page (2 Jan 2027, 30 units, Hetronburg Dogs). Saved with an empty list, so Command Orders were missing.
+
+- Orders come from 2026 tournament printouts (kowmasters.com/files/lists/<event>/<id>.pdf, for example 491/961, 746, 625, 362), from before the Arrogance book, in own words. Rolling Thunder comes from there too.
+- No text found, in `missing`: Chef's Orders, Master Thief, On the Scent, Redeploy. Butcher's Block is left out because its Trait (Pride of the Shires) is no longer in the list.
+- Guesses: Camouflage lasts until the start of the next own Turn. Command Affinity (TinkerTech Trait) is +1 when the order goes to a unit with that Trait. Height 3 on an Aralez. Spicy Miasma is for one Sauceror.
+- Parser: "2 x Name" in a Formation gives `n`, and kow4_data.py puts the unit id twice in `form`. The unit itself exists once.
+- New order key `by`: only a Commander with that Trait may give the order (`k4pCmdFor`).
+- Play states: spr holds the Speed bonus, juice, fuel, tonic, camo (added in `k4pAll`), trap (`k4pTrap`, charge and running into), chef and chefn (`k4pNe`), rt (Rolling Thunder attacks, set by `k4pThunder` on a charge, halved when Devastated). `k4pDogs` is Iron Resolve (n).
+- `k4pDv` and the dice roller read "n+5" as 5. The dice roller also rolls D3+n attacks (`k4dAtt`, dx 3).
+- Pictures: `k4_img_halflings.py <folder>`, needs scipy. `v:` and `b:` take pictures from images/vanguard and images/pannithor. Stand-ins are named under the picture: Mama Beata, Aeron Cadwallader, Muster Captain on foot, Stalwarts and Juggers (book art).
+- Test: 60 AI games against the other armies and itself, every Halfling unit used.
+
 ## Forces of Nature (v1.233)
 
 Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncreeper's Company). It was saved with an empty list, so Command Orders and some rules were missing.
@@ -1859,7 +1889,7 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Pictures: `k4_img_goblins.py`. Stand-ins: King on Chariot (Fleabag Chariots), Caelbog (Mantic Giant). Groany Snark is a photo of an unpainted model. Groany Snark and the Slasher are not cut out.
 - Checked: 28 automatic games against all six other armies and Goblins, every unit fielded, no overlaps, units off the table or dead links; orders and the friendly mawpup shot by hand; builder and wiki at 1300 and 390 px, Play at 1300 and 844x390; no pictures in the printout.
 
-### Forces of the Abyss (v1.235)
+### Forces of the Abyss (v1.237)
 - Source: Ian's saved Companion page (2 January 2027), 28 units and The Cardinal's Company. Order and rule texts come from Companion printouts on kowmasters.com and honest4s.com, in own words.
 - Guesses: Searing Pain follows two fan descriptions; the Harbinger's own Whispers of Wickedness does not count against the one-per-army limit; the Dark Pit does at most 1 Cloak of Death damage to a unit per Turn; under Ultimate Betrayal the enemy's own Crushing Strength and artefacts replace the attacker's, the attacker's Bane Chant still counts.
 - The app decides: where the Dark Pit opens (`k4pPitSpot`, within 12" of the caster, most enemy points within 6") and which attacker suffers Ultimate Betrayal (`k4pBetrPick`, the one that loses the fewest hits). The AI limits the Well of Souls' own damage to 10, or 6 if Engaged (`k4pLifeAI`).
@@ -1867,7 +1897,7 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Play: orders fleshknit, hellball, bless, betray. States flesh, bless, betr, whis, sear. `g.pits` are drawn on the map. Seeds of Distrust: `k4pSeeds`, `k4pCmdLose`. Temporal Ruptures: `k4pRupture`. Demonic Life-force: `k4pLife*`, a panel for people and automatic for the AI.
 - Pictures: `k4_img_forces_of_the_abyss.py <folder>`. Stand-ins named under the picture: Harbinger (Vanguard Flamebearer), Abyssal Horsemen (Vanguard Hellequin). The Abyssal Fiend uses the shared Archfiend kit. Imps is a small card picture. Ba'su'su now has the real model in the Abyssal Dwarfs too.
 - Wiki: pn_k4army.py skips a unit picture that is already on the page byte for byte.
-- Checked: automatic games against all eight other armies, orders and rules one by one, builder and wiki at 1300 and 390 px, Play at 1300 and 844x390, no pictures in the printout.
+- Checked: automatic games against all ten other armies, orders and rules one by one, builder and wiki at 1300 and 390 px, Play at 1300 and 844x390, no pictures in the printout.
 
 ## Kings of War 4th formations in force building (v1.232)
 

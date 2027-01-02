@@ -77,6 +77,16 @@ function k4pAfter(u) {
   if (k4pOwn(u).some(r => r.n === "Radiance of Life")) [u].concat(k4pPals(u)).forEach(v => { if (v.rad === g.tc || !v.dmg || k4pSt(v, "sear") || kpDist(u, v) > 6 || !k4pHas(u, "Radiance of Life", "", v)) return; v.rad = g.tc; v.dmg--; k4pLog(`Radiance of Life: ${k4pNm(v)} regains 1 damage.`, u.side); });
 }
 const k4pLink = (u, t, face) => { P4.g.links.push({a: u.id, b: t.id, fa: "front", fb: face}); };
+function k4pThunder(u, t, n) {
+  const k = n + k4pVar(u, "Wild Charge", "c").f;
+  k4pSetSt(u, "rt", k, 0);
+  k4pLog(`Rolling Thunder: ${k4pNm(u)} has ${k4pPl(k, "more Attack")} against ${k4pNm(t)}.`, u.side);
+}
+function k4pTrap(u, t) {
+  if (!k4pSt(t, "trap")) return;
+  const n = k4pRollV({f: 0, k: 1, d: 6}, `Bear Traps: damage on ${k4pNm(u)}`, [t.id, u.id]);
+  k4pLog(`Bear Traps: ${k4pNm(u)} takes ${k4pHurt(u, n)} damage.`, t.side);
+}
 function k4pDoCharge(u, c) {
   const t = k4pUnit(c.t);
   k4pTech(u);
@@ -84,13 +94,16 @@ function k4pDoCharge(u, c) {
   if (c.rnd) {
     const n = k4pRollV(Object.assign(k4pChR(u).w, {f: 0}), `${k4pNm(u)}, Wild Charge: needs ${Math.ceil(c.rnd)}`, [u.id, t.id]);
     if (n < c.rnd - 0.001) { u.noCh = true; k4pLog(`${k4pNm(u)} rolls ${n} for Wild Charge and is out of range. It gets another order.`, u.side); return false; }
+    if (u.R.includes("Rolling Thunder")) k4pThunder(u, t, n);
   }
+  else if (u.R.includes("Rolling Thunder")) k4pThunder(u, t, k4pRollV(Object.assign(k4pChR(u).w, {f: 0}), `${k4pNm(u)}, Rolling Thunder`, [u.id, t.id]));
   if (c.bt) { u.used.boots = 1; k4pLog(`${k4pNm(u)} uses Sir Jesse's Boots of Striding.`, u.side); }
   P4.fx = {id: u.id, x: u.x, y: u.y, to: [c.x, c.y]};
   c.mv.forEach(([id, x, y]) => Object.assign(k4pUnit(id), {x, y}));
   Object.assign(u, {from: [u.x, u.y], x: c.x, y: c.y, a: c.a, ord: "ch", ch: true, hin: !!c.hin});
   k4pLink(u, t, c.face);
   k4pLog(`${k4pNm(u)} charges ${k4pNm(t)} in the ${K4P_FACE[c.face]}${c.hin ? ` (Hindered: ${c.hin})` : ""}.`, u.side);
+  k4pTrap(u, t);
   k4pAfter(u);
   return true;
 }
@@ -165,6 +178,7 @@ function k4pRunInto(u, r) {
   k4pLink(u, t, face);
   if (g.shotAt) delete g.shotAt[t.id];
   k4pLog(`${k4pNm(u)} runs into ${k4pNm(t)}: a charge in the ${K4P_FACE[face]}${hin ? " (Hindered)" : ""}.`, u.side);
+  k4pTrap(u, t);
   return true;
 }
 
@@ -192,6 +206,13 @@ function k4pFire(u, S) {
   k4pLog(`${nm} shoots ${k4pNm(v)} (${q.n}, ${S.d.toFixed(1)}"${S.cov ? ", cover" : ""}): ${k4pPl(n, "dice")} on ${S.need}+, ${k4pPl(h.hits, "hit")}, ${d} damage.`, u.side);
 }
 const k4pFrost = v => { if (v.sp > 4) { k4pSetSt(v, "frz", 1, 1); k4pLog(`${k4pNm(v)} is Frozen: −1 Speed.`, v.side); } };
+function k4pHs(u) {
+  const roll = () => { const x = kpRoll(6); k4pQ(`${k4pNm(u)}, Headstrong: 4+`, [pcDie("d6", x, k4pCol(u), x > 3)], null, [u.id]); return x; };
+  let r = roll();
+  if (r < 4 && u.stub && u.stub === P4.g.tc - 2) { k4pLog(`${k4pNm(u)} re-rolls its Headstrong test (Stubborn as Old Boots).`, u.side); r = roll(); }
+  if (r > 3) u.wav = u.wavS = false;
+  k4pLog(`${k4pNm(u)} ${r > 3 ? "shakes off Wavering" : "stays Wavering"} (Headstrong, ${r}).`, u.side);
+}
 function k4pTurnTo(u, v) { const a = kpDir(v.x - u.x, v.y - u.y); if (!k4pStand(u, u.x, u.y, a, 0)) u.a = a; }
 function k4pPushDir(u, v, pull) {
   const f = k4pFaceOf(v, kpLead(u)), F = apFwd(v.a), R = apRt(v.a), to = f === "front" ? F : f === "rear" ? [-F[0], -F[1]] : f === "right" ? R : [-R[0], -R[1]];
@@ -254,7 +275,7 @@ function k4pTurn(s) {
     if (u.side !== s || !kpIn(u)) return;
     Object.assign(u, {ord: null, shot: false, ch: false, hin: false, noCh: false, fought: false, amu: null, twL: false, cmdN: 0, guns: u.guns.filter(q => !q.tmp), mag: u.mag.filter(q => !q.tmp), cmdX: null, feint: false, from: null, wavS: !!u.wav, ret: k4pHas(u, "Retaliate!") && k4pLinks(u).length > 1});
     if (u.dmg && !k4pSt(u, "sear") && u.R.includes("Darklord's Onyx Ring") && !u.used.onyx) { u.used.onyx = 1; const D = Array.from({length: u.dmg}, () => kpRoll(6)), n = D.filter(v => v > 3).length; k4pQ(`${k4pNm(u)}, Darklord's Onyx Ring: 4+`, D.map(v => pcDie("d6", v, k4pCol(u), v > 3)), null, [u.id]); u.dmg -= n; k4pLog(`The Onyx Ring heals ${n} damage on ${k4pNm(u)}.`, s); }
-    if (u.wav && k4pHas(u, "Headstrong")) { const hs = () => { const x = kpRoll(6); k4pQ(`${k4pNm(u)}, Headstrong: 4+`, [pcDie("d6", x, k4pCol(u), x > 3)], null, [u.id]); return x; }; let r = hs(); if (r < 4 && u.stub && u.stub === g.tc - 2) { k4pLog(`${k4pNm(u)} re-rolls its Headstrong test (Stubborn as Old Boots).`, s); r = hs(); } if (r > 3) { u.wav = u.wavS = false; } k4pLog(`${k4pNm(u)} ${r > 3 ? "shakes off Wavering" : "stays Wavering"} (Headstrong, ${r}).`, s); }
+    if (u.wav && (k4pHas(u, "Headstrong") || (u.will && u.will === g.tc - 2))) k4pHs(u);
   });
   k4pShow(() => { if (k4pAI(s)) k4pLater(k4pAIMove, 500); else { P4.rolled = false; k4pAsk(s, "It is your Turn.", k4pToShoot); } }, "Start of the Turn");
 }
@@ -311,7 +332,7 @@ function k4pFightGo(f) {
   f.own.forEach(k4pBlessPay);
   f.own.forEach(u => {
     const pr = [u.id, k4pLinks(u)[0].v.id];
-    let k = parseInt(u.me) ? k4pRollV(k4pDv(u.att), `${k4pNm(u)}: number of attacks`, pr) : 0;
+    let k = parseInt(u.me) ? k4pRollV(k4pDv(u.att), `${k4pNm(u)}: number of attacks`, pr) + k4pSt(u, "rt") : 0;
     if (k4pDev(u)) k = Math.floor(k / 2);
     if (parseInt(u.me)) k += k4pPlus(u);
     n[u.id] = k; al[u.id] = k4pSplit(u, k);

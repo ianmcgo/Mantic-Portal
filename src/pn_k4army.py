@@ -32,9 +32,16 @@ def cut(text):
 
 
 def put(a, text, src):
-    a['text'] = (cut(a['text']) + '\n\n' + HEAD + '\n\n' + text).strip()
-    a['k4src'] = [s for s in src if s not in a['src']]
-    a['src'] = a['src'] + a['k4src']
+    i = a['text'].find(HEAD)
+    if i < 0:
+        a['text'] = (a['text'] + '\n\n' + HEAD + '\n\n' + text).strip()
+    else:
+        j = a['text'].find('\n## ', i + len(HEAD))
+        j = len(a['text']) if j < 0 else j
+        a['text'] = (a['text'][:j].rstrip() + '\n\n' + text + '\n' + a['text'][j:]).strip()
+    fresh = [s for s in src if s not in a['src']]
+    a['k4src'] = a.get('k4src', []) + fresh
+    a['src'] = a['src'] + fresh
 
 
 def same(path, img):

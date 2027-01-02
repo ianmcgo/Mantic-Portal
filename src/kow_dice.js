@@ -62,7 +62,7 @@ function k4dLoad(k, i) {
   const has = n => sp.some(s => s === n), num = rx => { const m = all.match(rx); return m ? +m[1] : 0; };
   if (k === "nv") { const N = k4d.nv; N.ne = parseInt(r.ne) || 14; N.iron = num(/Iron Resolve \((\d)\)/); N.ins = /Inspiring/.test(all); N.fl = has("Fearless"); N.om = N.br = N.sh = 0; N.dr = false; return; }
   const S = k4d[k];
-  [S.att, S.dx] = khdAtt(r.att);
+  [S.att, S.dx] = k4dAtt(r.att);
   S.need = parseInt(k === "sh" ? r.sh : r.me);
   S.el = has("Elite") || has(k === "sh" ? "Elite (Ranged)" : "Elite (Combat)");
   S.vi = has("Vicious") || has(k === "sh" ? "Vicious (Ranged)" : "Vicious (Combat)");
@@ -108,23 +108,23 @@ function k4dMgSet() {
 function k4dPanel(v) {
   if (v === "shoot") {
     const S = k4d.sh, N = k4dShNeed(S), n = k4dCount(S.att, S, 1, N.half);
-    return `${k4dUnitSel("sh", "Shooter")}${k4dStep("sh.att", 0, 150, "Attacks", x => x + (S.dx ? " + D6" : ""))}
+    return `${k4dUnitSel("sh", "Shooter")}${k4dStep("sh.att", 0, 150, "Attacks", x => x + k4dDx(S))}
     ${k4dPick("sh.need", "Shooting value", [2, 3, 4, 5, 6])}
     <div class="ar-cks">${k4dChk("sh.halt", "Aiming: it Halted this Turn <b>+1</b>")}${k4dChk("sh.cov", "Target in cover <b>−1</b>")}${k4dChk("sh.ind", "Target is an Individual <b>−1</b>")}${k4dChk("sh.ste", "Target has Stealthy (or is a Garrison) <b>−1</b>")}${k4dChk("sh.dev", "Shooter is Devastated: half its Attacks")}${k4dChk("sh.el", "Elite (re-roll 1s to hit)")}${k4dChk("sh.vi", "Vicious (re-roll 1s to damage)")}${k4dChk("sh.bs", "Target has Big Shield, hit in its front: De 6+")}${k4dChk("sh.wk", "Shooter is Weakened: <b>−1</b> to damage")}</div>
     ${k4dStep("sh.om", -4, 4, "Other to-hit modifier", arSg)}${k4dBlastSel("sh.bl")}${k4dStep("sh.pi", 0, 6, "Piercing", x => x ? "+" + x : 0)}${k4dDe()}
     ${k4dHitTxt(N, k4dPi(), k4dDeOf(S))}
-    <button class="rollbtn wide" data-k4droll="shoot" ${n || S.dx ? "" : "disabled"}>Shoot with ${S.dx ? S.att + " + D6" : n} dice</button>
+    <button class="rollbtn wide" data-k4droll="shoot" ${n || S.dx ? "" : "disabled"}>Shoot with ${S.dx ? S.att + k4dDx(S) : n} dice</button>
     ${k4dLink("ranged phase", "the Ranged Phase")}`;
   }
   if (v === "melee") {
     const M = k4d.ml, N = k4dMlNeed(M), mul = k4dMul(M), n = k4dCount(M.att, M, mul, N.half);
-    return `${k4dUnitSel("ml", "Attacker")}${k4dStep("ml.att", 0, 80, "Attacks", x => x + (M.dx ? " + D6" : ""))}${k4dStep("ml.ra", 0, 20, "Extra attacks (Rampage, Slayer, Duellist)", x => x ? "+" + x : 0)}
+    return `${k4dUnitSel("ml", "Attacker")}${k4dStep("ml.att", 0, 80, "Attacks", x => x + k4dDx(M))}${k4dStep("ml.ra", 0, 20, "Extra attacks (Rampage, Slayer, Duellist)", x => x ? "+" + x : 0)}
     ${k4dPick("ml.need", "Melee value", [2, 3, 4, 5, 6])}
     ${k4dPick("ml.face", "Attacking the", [1, 2, 3], x => ["Front", "Flank ×2", "Rear ×3"][x - 1])}
     <div class="ar-cks">${k4dChk("ml.we", "Target is a War Engine: always <b>×3</b>")}${k4dChk("ml.me", "Attacker is an Individual: no ×2 or ×3, except against War Engines")}${k4dChk("ml.hin", "Hindered charge <b>−1</b>")}${k4dChk("ml.ens", "Target has Ensnare (or is a Garrison) <b>−1</b>")}${k4dChk("ml.bane", "Bane Chant: Crushing Strength <b>(+1)</b>")}${k4dChk("ml.dev", "Attacker is Devastated: half its Attacks")}${k4dChk("ml.bos", "Blade of Slashing: re-roll one miss")}${k4dChk("ml.el", "Elite (re-roll 1s to hit)")}${k4dChk("ml.vi", "Vicious (re-roll 1s to damage)")}${k4dChk("ml.bs", "Target has Big Shield, hit in its front: De 6+")}${k4dChk("ml.wk", "Attacker is Weakened: <b>−1</b> to damage")}</div>
     ${k4dStep("ml.om", -4, 4, "Other to-hit modifier", arSg)}${k4dStep("ml.cs", 0, 6, "Crushing Strength")}${k4dStep("ml.tc", 0, 4, "Thunderous Charge (charged, not Hindered)", x => x ? "+" + x : 0)}${k4dBlastSel("ml.bl")}${k4dDe()}
     ${k4dHitTxt(N, k4dCs(), k4dDeOf(M))}
-    <button class="rollbtn wide" data-k4droll="melee" ${n || M.dx ? "" : "disabled"}>Strike with ${M.dx ? `${M.att} + D6${mul > 1 ? " ×" + mul : ""}` : n} dice</button>
+    <button class="rollbtn wide" data-k4droll="melee" ${n || M.dx ? "" : "disabled"}>Strike with ${M.dx ? `${M.att}${k4dDx(M)}${mul > 1 ? " ×" + mul : ""}` : n} dice</button>
     <p class="hint" style="margin:8px 0 0">Several enemies? Share out all attacks first, then roll once per target.</p>
     ${k4dLink("combat phase", "the Combat Phase")}`;
   }
@@ -230,11 +230,13 @@ function k4dDamage(n, de, plus, vi, waves, notes) {
   notes.push(`Damage on ${need}+${r.ones ? `, ${arPl(r.ones, "natural 1")} re-rolled (Vicious)` : ""}`);
   return r.hits;
 }
+const k4dDx = S => S.dx ? ` + D${S.dx === 3 ? 3 : 6}` : "";
+const k4dAtt = a => { const m = /^D3\+(\d+)$/.exec(a); return m ? [+m[1], 3] : khdAtt(String(a).replace(/^n\+/, "")); };
 function k4dD6Att(S, waves, notes) {
   if (!S.dx) return S.att;
-  const r = d(6);
-  waves.push({label: `Attacks: ${S.att} + D6 = ${S.att + r}`, dice: [arDie("d6", r, "W")]});
-  notes.push(`Attacks: ${S.att} + D6 = ${S.att + r}`);
+  const q = d(6), r = S.dx === 3 ? Math.ceil(q / 2) : q, t = `Attacks: ${S.att}${k4dDx(S)} = ${S.att + r}`;
+  waves.push({label: t, dice: [arDie("d6", q, "W")]});
+  notes.push(t);
   return S.att + r;
 }
 function k4dShow(v, title, dmg, hits, att, waves, notes, k) {
