@@ -1162,7 +1162,7 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 ## Kings of War, 4th edition (v1.163 on)
 - Game id "k4", function prefix k4 (kw is taken by kwChip). Separate from Historical ("kh"). Lists: ewp_k4_lists_v1 / ewp_k4_current_v1.
 - Sources: Ian's KoW 4E Mini Rulebook (A5, 48 pages) and FAQ and Errata v1.2, which wins over the book, and since v1.208 the Esoteric Order of Gamers 4th edition summary (fan PDF, personal use: own words only, never post its text or art). Neither has unit stats: those come from saved Mantic Companion pages, one per army (see "Army lists" below).
-- src/kow_rules.py: `kow_rules()` makes the reader (own words, all numbers kept). SR = special rules (name, page, text), also used as the builder's tap descriptions. src/kow_adv.py (v1.208) holds what the summary added: 27 special rules, 23 spells, artefacts, and the magic, command and scenario chapters; kow_rules.py merges it. MISSING = rules still without a text. K4.spells feeds the dice roller and Play AI. Artefact `fx` is read by both the builder and Play AI. BASES, HEIGHTS = base sizes and unit heights. `tbl()` tables carry class kow-t, which wraps on phones.
+- src/kow_rules.py: `kow_rules()` makes the reader (own words, all numbers kept). SR = special rules (name, page, text), also used as the builder's tap descriptions. src/kow_adv.py (v1.208) holds what the summary added: 27 special rules, 25 spells, artefacts, and the magic, command and scenario chapters; kow_rules.py merges it. MISSING = rules still without a text. K4.spells feeds the dice roller and Play AI. Artefact `fx` is read by both the builder and Play AI. BASES, HEIGHTS = base sizes and unit heights. `tbl()` tables carry class kow-t, which wraps on phones.
 - src/kow_images.py <pdf> (pdfplumber): crops the book's diagrams, unit photos (cut onto black) and wiki art. Coordinates are PDF points per page. Run by hand, not by build.py.
 - src/kow_units.json = {sizes, armies, artefacts, units{armyId: []}}. Unit = {id, name, type, img, page, rules, traits, rows, opts, warlord, soon}. Row = {s size, cat core/aux/spec/sup/cmd, sp, me, sh, de, att, ne, pts}. Option = {t, n, p number or per size, fx {de, drop, add, sp, type}}. `soon: 1` shows a unit with a picture but no stats. Armies are in src/kow4/; this file only keeps the army names and the pictured Trident Realm units without stats. Saved lists store option indexes, so add new options at the end.
 - src/kow_builder.js/.css: k4Profile(list, unit) = effective stats, k4Counts/k4Caps/k4Issues = the Arrogance army structure check. Printing uses khPrintShell from kh_builder.js, shared with Historical.
@@ -1234,7 +1234,7 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Order of maths: Devastated halves the unit's Attacks, Rampage is added, flank or rear multiplies, then half the dice if more than 6 is needed. Whether Rampage is halved too is a guess (it is not).
 - k4dNerveRes(a, b, {dmg, ne, af}, add) is the Nerve table; Play AI should reuse it.
 - K4D_SIEGE lists the siege rolls; add a row to add one.
-- Since v1.208 every special rule and all 23 spells follow kow_adv.py (`k4dSpell`, `k4dMgSet`). If a unit meets several Shattering, Dread or Brutal sources, only the best counts.
+- Since v1.208 every special rule and all 25 spells follow kow_adv.py (`k4dSpell`, `k4dMgSet`). If a unit meets several Shattering, Dread or Brutal sources, only the best counts.
 - Checked by simulation: 10 attack set-ups and 6 Nerve cases match the worked-out odds.
 
 ### Play AI (full rules since v1.208)
@@ -1831,6 +1831,22 @@ Ian, 1 Jan 2027: any unit in a list can be duplicated, in every builder. A new b
 - Epic Warpath already had ⧉. A unit loaded in a transport is its own unit, so it is not copied with the transport.
 - Saved lists keep their format, so Play reads copies like any other unit.
 
+## Kingdoms of Men (v1.236)
+
+Source: Ian's saved Mantic Companion page (30 units, no Formations), saved with an empty list, so Command Orders and some rules were missing.
+
+- Command Orders and Faith in Humanity come from autumn 2026 tournament printouts (kowmasters.com/files/lists/506/5, 506/925, 491/798, 497/925), older than the Arrogance book. Written in own words.
+- No text found: Bob or Amanda, The Captain, Redeploy, Battle Presence. Listed in `missing` and in K4P_PLANNED.
+- New extra.json keys: `gen.trait` {unit: [traits]} changes Traits while this unit is the General (The Captain, Militia Mob). Option `lim: "R"` limits how many units may take the option (Duke's Retainers), checked in `k4Issues`.
+- Orders in K4P_CMD: `will` (Headstrong and Inspiring (Self), virtual rules in `k4pAll`) and `brace` (+1 De on the front in `k4pShield`, lost on At the Double! or Charge!).
+- Guess: Indomitable Will on a Wavering unit that has no order yet rolls Headstrong at once (`k4pHs`), and it counts again at the start of the unit's next Turn (`u.will === g.tc - 2`, like Stubborn).
+- Guess: weapon and company options of one unit exclude each other (`ex`). Duke's Retainers need the Duke on foot.
+- `k4pVoM(c)`: the Shrine with Valour of Man is no Commander but gives `will` with 3 dice, 1 easier. Lightning Bolt dice for Faith in Humanity are in `k4pSpellAt`.
+- `pn_k4army.py`: `put` now appends when two armies write on the same wiki page (giants, halflings, mammoth).
+- Wiki: The Captain is Alvaro Raposa of the background book, so the 4th edition text went on that page.
+- Pictures: `k4_img_kingdoms_of_men.py <folder>` (needs scipy). Mantic sells no Kingdoms of Men range. Only Halfling Braves, Poachers, Volley Gun, Giant and Wizard come from the Companion page; the other 25 are stand-ins or art, named under each picture.
+- Test: 150 AI games covering every unit against the other eight armies.
+
 ## Halflings (v1.235)
 
 Source: Ian's saved Mantic Companion page (2 Jan 2027, 30 units, Hetronburg Dogs). Saved with an empty list, so Command Orders were missing.
@@ -1873,15 +1889,24 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Pictures: `k4_img_goblins.py`. Stand-ins: King on Chariot (Fleabag Chariots), Caelbog (Mantic Giant). Groany Snark is a photo of an unpainted model. Groany Snark and the Slasher are not cut out.
 - Checked: 28 automatic games against all six other armies and Goblins, every unit fielded, no overlaps, units off the table or dead links; orders and the friendly mawpup shot by hand; builder and wiki at 1300 and 390 px, Play at 1300 and 844x390; no pictures in the printout.
 
-### Ogres (v1.236)
+### Forces of the Abyss (v1.237)
+- Source: Ian's saved Companion page (2 January 2027), 28 units and The Cardinal's Company. Order and rule texts come from Companion printouts on kowmasters.com and honest4s.com, in own words.
+- Guesses: Searing Pain follows two fan descriptions; the Harbinger's own Whispers of Wickedness does not count against the one-per-army limit; the Dark Pit does at most 1 Cloak of Death damage to a unit per Turn; under Ultimate Betrayal the enemy's own Crushing Strength and artefacts replace the attacker's, the attacker's Bane Chant still counts.
+- The app decides: where the Dark Pit opens (`k4pPitSpot`, within 12" of the caster, most enemy points within 6") and which attacker suffers Ultimate Betrayal (`k4pBetrPick`, the one that loses the fewest hits). The AI limits the Well of Souls' own damage to 10, or 6 if Engaged (`k4pLifeAI`).
+- Data: `own` holds the two army spells (The Dark Pit, Whispers of Wickedness). Option key `one1` counts an option's spell against the once-per-army library limit (`k4LibBy`) and is dropped when a unit is duplicated. 25 spells in all.
+- Play: orders fleshknit, hellball, bless, betray. States flesh, bless, betr, whis, sear. `g.pits` are drawn on the map. Seeds of Distrust: `k4pSeeds`, `k4pCmdLose`. Temporal Ruptures: `k4pRupture`. Demonic Life-force: `k4pLife*`, a panel for people and automatic for the AI.
+- Pictures: `k4_img_forces_of_the_abyss.py <folder>`. Stand-ins named under the picture: Harbinger (Vanguard Flamebearer), Abyssal Horsemen (Vanguard Hellequin). The Abyssal Fiend uses the shared Archfiend kit. Imps is a small card picture. Ba'su'su now has the real model in the Abyssal Dwarfs too.
+- Wiki: pn_k4army.py skips a unit picture that is already on the page byte for byte.
+- Checked: automatic games against all ten other armies, orders and rules one by one, builder and wiki at 1300 and 390 px, Play at 1300 and 844x390, no pictures in the printout.
+
+### Ogres (v1.238)
 - Source: Ian's saved Companion page (2 January 2027), 29 units and Arokamorra's Company. Saved with an empty list, so orders and rules texts come from the honest4s.com Ogre review and older tournament printouts on kowmasters.com, in own words.
 - No text found, in `missing`: Snap!, Through the legs, Redeploy. That's Our Stash (+1 Unit Strength) is listed but has no `k`, because Play has no Unit Strength.
 - Guesses: Power of the Plains also helps Drain Life (printout names Fireball and Lightning Bolt, the newer review counts Drain Life in); Tenacity! 3+ and Tactical Retreat! 4+ as in other armies; Garomakak is a Chariot and the other company units Large Infantry (the page gives no type); chariot Heroes are Height 4, fleabag Height 3.
-- New option key `r`: an option limited like an [R] unit (`k4Issues`, Warriors Horde).
+- The Warriors Horde uses the option key `lim`: "R".
 - Play states: tribe and rage (Vicious (Combat)), smok (Stealthy), expl (Goblin Explosives, same as Deadly Blow on guns), marc (At the Double! as pivot, move, pivot in `k4pTo`), doc (+2 Nerve, `k4pDoc` at the start of the Turn, picks by itself), strm (Steppe Storm). `strm` on a shot or strike re-rolls natural 6s once in `k4pRollHits`, before Elite; not for spells. `k4pPlain` gives the extra dice of both Plains rules. Protect the Tribe is 1 easier through `k4pGobBy`.
-- `pn_k4army.py` `put` now appends, so two armies can add to one page. Before, the Elves text on 4 pages was lost to the Forces of Nature text.
 - Pictures: `k4_img_ogres.py <folder>`. Stand-ins, named under each picture: Nomagarok, The Big Deal, Warlord on Chariot, Red Goblins, Scouts, Sniffs, Slasher, Boomer Chariots.
-- Checked: 48 automatic games with four lists that field every Ogre unit against the eight other armies and Ogres, no overlaps, units off the table or dead links; Steppe Storm, Bloodrage, Plains dice, Goblin Explosives and Marching Orders by hand; builder and wiki at 1300 and 390 px, Play at 1300 and 844x390; no pictures in the printout.
+- Checked: 48 automatic games with four lists that field every Ogre unit against the other armies and Ogres, no overlaps, units off the table or dead links; Steppe Storm, Bloodrage, Plains dice, Goblin Explosives and Marching Orders by hand; builder and wiki at 1300 and 390 px, Play at 1300 and 844x390; no pictures in the printout.
 
 ## Kings of War 4th formations in force building (v1.232)
 

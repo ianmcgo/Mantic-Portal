@@ -1622,6 +1622,11 @@
    "images/pannithor/kb-abyss-prisoners.webp",
    "Prisoners driven through the Abyss",
    "Kings of War: The World of Pannithor (Mantic Games), p. 242"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-tortured-souls.webp",
+   "Tortured Souls, the unit of Kings of War",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "abyssal-flamebearer": [
@@ -1643,6 +1648,11 @@
    "images/armada/forces-of-the-abyss-well-of-souls.webp",
    "Well of Souls (Forces of the Abyss)",
    "Mantic Companion (companion.manticgames.com), picture Abyss-wellofsouls-TOPDOWN.webp"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-the-well-of-souls.webp",
+   "The Well of Souls, the unit of Kings of War",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ghost-wraith": [
@@ -2149,6 +2159,26 @@
    "images/pannithor/the-bloody-cardinal.webp",
    "The Bloody Cardinal miniature",
    "Mantic Games website (manticgames.com), picture kings-of-war-champions-bloody-cardinal-iso-nobg.webp"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-the-bloody-cardinal.webp",
+   "The Bloody Cardinal",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-cackling-choir.webp",
+   "Cackling Choir",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-macabre-missionaries.webp",
+   "Macabre Missionaries",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-the-slithering-bishop.webp",
+   "The Slithering Bishop",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "jorden-talensen": [
@@ -2296,6 +2326,11 @@
    "images/pannithor/teynne-the-usurper.webp",
    "Teynne the Usurper miniature",
    "Mantic Games website (manticgames.com), picture teynne-4.webp"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-teynne.webp",
+   "Teynne",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "kings-of-war-champions": [
@@ -3174,11 +3209,6 @@
    "Kings of War 4th edition unit picture (Mantic Games)"
   ],
   [
-   "images/kow4/forces-of-nature-air-elementals.webp",
-   "Air Elementals",
-   "Kings of War 4th edition unit picture (Mantic Games)"
-  ],
-  [
    "images/kow4/forces-of-nature-fire-elementals.webp",
    "Fire Elementals",
    "Kings of War 4th edition unit picture (Mantic Games)"
@@ -3296,6 +3326,11 @@
    "images/vanguard/rhordia-house-guard.webp",
    "House Guard, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-foot-guard.webp",
+   "Art of a Foot Guard soldier of Geneza",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "geneza": [
@@ -3347,6 +3382,16 @@
    "images/pannithor/kb-sergeant.webp",
    "A mounted sergeant",
    "Kings of War: The World of Pannithor (Mantic Games), p. 135"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-knights.webp",
+   "A knight of Kings of War: Historical, standing in for Knights",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-light-cavalry.webp",
+   "Art of a mounted sergeant",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "primovantor": [
@@ -3361,6 +3406,16 @@
    "images/pannithor/kb-swordsman.webp",
    "Sketch of a human warrior",
    "Kings of War: The World of Pannithor (Mantic Games), p. 142"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-shield-wall.webp",
+   "A soldier of Kings of War: Historical, standing in for Shield Wall",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-polearms.webp",
+   "A crewman with a spear from the Basilean Heavy Arbalest, standing in for Polearms",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "the-captain": [
@@ -3368,6 +3423,11 @@
    "images/pannithor/kb-gunners.webp",
    "Sketch of men with muskets behind a barricade",
    "Kings of War: The World of Pannithor (Mantic Games), p. 143"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-the-captain.webp",
+   "A mounted general of Kings of War: Historical, standing in for The Captain",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "valentica": [
@@ -3447,6 +3507,11 @@
   [
    "images/kow4/halflings-poachers.webp",
    "Poachers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-halfling-poachers.webp",
+   "Halfling Poachers",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
@@ -4057,6 +4122,11 @@
    "images/kow4/abyssal-dwarfs-gargoyles.webp",
    "Gargoyles of the Abyssal Dwarf army",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-gargoyles.webp",
+   "Gargoyle of the Forces of the Abyss",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ba-su-su-the-vile": [
@@ -4067,7 +4137,7 @@
   ],
   [
    "images/kow4/abyssal-dwarfs-basusu-the-vile.webp",
-   "Gargoyle, standing in for Ba'su'su",
+   "Ba'su'su the Vile",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
@@ -4271,6 +4341,11 @@
    "images/pannithor/kb-archfiend-model.webp",
    "Miniature of an archfiend",
    "Kings of War: The World of Pannithor (Mantic Games), p. 239"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-archfiend.webp",
+   "Archfiend",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "lower-abyssals-and-abyssal-guard": [
@@ -4288,6 +4363,16 @@
    "images/vanguard/abyss-lower-abyssal.webp",
    "Lower Abyssal, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-lower-abyssals.webp",
+   "Lower Abyssals",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-abyssal-guard.webp",
+   "Abyssal Guard of Kings of War: Vanguard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "abyssals": [
@@ -4326,6 +4411,16 @@
    "images/vanguard/abyss-despoiler.webp",
    "Despoiler, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-despoiler.webp",
+   "Despoiler",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-molochs.webp",
+   "Molochs",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "wicked-ones": [
@@ -5135,6 +5230,16 @@
    "images/vanguard/abyss-abyssal-warlock.webp",
    "Abyssal Warlock, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-warlock.webp",
+   "Warlock",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-flame-bearers.webp",
+   "Flame Bearers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "succubi": [
@@ -5147,6 +5252,16 @@
    "images/vanguard/abyss-seductress.webp",
    "Seductress, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-seductress.webp",
+   "Seductress",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-succubi.webp",
+   "Succubi",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "imps": [
@@ -5154,6 +5269,11 @@
    "images/vanguard/abyss-imps.webp",
    "Imps, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-imps.webp",
+   "Imps of Kings of War: Vanguard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "hellhounds": [
@@ -5161,6 +5281,11 @@
    "images/vanguard/abyss-hellhound.webp",
    "Hellhound, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-hellhounds.webp",
+   "Hellhounds",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "hellequins": [
@@ -5173,6 +5298,16 @@
    "images/vanguard/abyss-hellequin-blood-masque.webp",
    "Hellequin Blood-masque, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-hellequin-blood-masque.webp",
+   "Hellequin Blood-Masque",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-the-abyss-abyssal-horsemen.webp",
+   "A Hellequin of Kings of War: Vanguard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "ogre-palace-guard": [
@@ -5229,11 +5364,6 @@
    "images/kow4/forces-of-nature-earth-elementals.webp",
    "Earth Elementals",
    "Kings of War 4th edition unit picture (Mantic Games)"
-  ],
-  [
-   "images/kow4/forces-of-nature-greater-earth-elemental.webp",
-   "Greater Earth Elemental",
-   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "order-of-stone": [
@@ -5257,11 +5387,6 @@
   [
    "images/kow4/dwarfs-veteran-juggernauts.webp",
    "Steel Juggernaut, standing in for the Veterans",
-   "Kings of War 4th edition unit picture (Mantic Games)"
-  ],
-  [
-   "images/kow4/dwarfs-steel-juggernaut.webp",
-   "Steel Juggernaut",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
@@ -6519,11 +6644,6 @@
    "images/kow4/elves-avatar-of-the-green-lady.webp",
    "Avatar of the Green Lady",
    "Kings of War 4th edition unit picture (Mantic Games)"
-  ],
-  [
-   "images/kow4/forces-of-nature-avatar-of-the-green-lady.webp",
-   "Avatar of the Green Lady",
-   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "elven-army-standard-bearer": [
@@ -6586,16 +6706,6 @@
   ],
   [
    "images/kow4/elves-tree-herder.webp",
-   "Tree Herder",
-   "Kings of War 4th edition unit picture (Mantic Games)"
-  ],
-  [
-   "images/kow4/forces-of-nature-forest-shamblers.webp",
-   "Forest Shamblers",
-   "Kings of War 4th edition unit picture (Mantic Games)"
-  ],
-  [
-   "images/kow4/forces-of-nature-tree-herder.webp",
    "Tree Herder",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
@@ -6975,6 +7085,11 @@
    "images/kow4/halflings-spearspikes.webp",
    "Spearspikes",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-halfling-braves.webp",
+   "Halfling Braves",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "wild-lancers": [
@@ -7015,12 +7130,216 @@
    "images/kow4/halflings-volley-gun.webp",
    "Volley Gun",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-halfling-volley-gun.webp",
+   "Halfling Volley Gun",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "swamp-belcher": [
   [
    "images/kow4/halflings-swamp-belcher.webp",
    "Swamp Belcher",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "human-lords-and-heroes": [
+  [
+   "images/kow4/kingdoms-of-men-baron.webp",
+   "Mantic's art of the Leader of Men from Vanguard, standing in for Baron",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-duke.webp",
+   "A Basilean Sergeant, standing in for Duke",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-duke-on-great-winged-beast.webp",
+   "The Basilean High Paladin on Dragon, standing in for Duke (on Great Winged Beast)",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-army-standard-bearer.webp",
+   "A Xirkaali Lieutenant with a banner, standing in for Army Standard Bearer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-hero.webp",
+   "A hero of Kings of War: Historical, standing in for Hero",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-hero-on-winged-beast.webp",
+   "The Halfling Muster Captain on Winged Aralez, standing in for Hero on Winged Beast",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "agitators-and-fanatics": [
+  [
+   "images/kow4/kingdoms-of-men-agitator.webp",
+   "A Celt of Kings of War: Historical, standing in for Agitator",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-fanatics.webp",
+   "Celts of Kings of War: Historical, standing in for Fanatics",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "human-wizard": [
+  [
+   "images/kow4/kingdoms-of-men-wizard.webp",
+   "Wizard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "human-bowmen-crossbowmen-and-fusiliers": [
+  [
+   "images/kow4/kingdoms-of-men-bowmen.webp",
+   "An archer of Kings of War: Historical, standing in for Bowmen",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "militia-mob": [
+  [
+   "images/kow4/kingdoms-of-men-militia-mob.webp",
+   "Warriors of Kings of War: Historical, standing in for Militia Mob",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "dogs-of-war": [
+  [
+   "images/kow4/kingdoms-of-men-dogs-of-war.webp",
+   "Landsknechts of Kings of War: Historical, standing in for Dogs of War",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "human-war-chariots": [
+  [
+   "images/kow4/kingdoms-of-men-chariots.webp",
+   "A British chariot of Kings of War: Historical, standing in for Chariots",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "beast-knights": [
+  [
+   "images/kow4/kingdoms-of-men-beast-knights.webp",
+   "Art of a knight on an aralez",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "human-assassin": [
+  [
+   "images/kow4/kingdoms-of-men-assassin.webp",
+   "Magnilde of the Fallen, standing in for Assassin",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "battle-shrine": [
+  [
+   "images/kow4/kingdoms-of-men-shrine.webp",
+   "The Basilean Sky Altar of Kings of War: Armada, standing in for Shrine",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "giants": [
+  [
+   "images/kow4/kingdoms-of-men-giant.webp",
+   "Giant",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "mammoth": [
+  [
+   "images/kow4/kingdoms-of-men-mammoth.webp",
+   "The Northern Alliance Mammoth, standing in for Mammoth",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/ogres-mammoth.webp",
+   "Mammoth",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "human-war-engines": [
+  [
+   "images/kow4/kingdoms-of-men-ballista.webp",
+   "A bolt thrower of Kings of War: Historical, standing in for Ballista",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-siege-artillery.webp",
+   "A stone thrower of Kings of War: Historical, standing in for Siege Artillery",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-cannon.webp",
+   "A cannon of Kings of War: Historical, standing in for Cannon",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "abyssal-champion": [
+  [
+   "images/kow4/forces-of-the-abyss-abyssal-warlord.webp",
+   "Abyssal Warlord",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "mau-ti-bu-su": [
+  [
+   "images/kow4/forces-of-the-abyss-mauti-bu-su.webp",
+   "Mau'ti-bu-su",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "the-lord-of-lies": [
+  [
+   "images/kow4/forces-of-the-abyss-lord-of-lies.webp",
+   "Lord of Lies",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "abyssal-harbinger": [
+  [
+   "images/kow4/forces-of-the-abyss-harbinger.webp",
+   "A Flamebearer of Kings of War: Vanguard, standing in for a Harbinger",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "efreet": [
+  [
+   "images/kow4/forces-of-the-abyss-efreet.webp",
+   "Efreet",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "abyssal-berserkers": [
+  [
+   "images/kow4/forces-of-the-abyss-berserkers.webp",
+   "Berserkers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "nagarri": [
+  [
+   "images/kow4/forces-of-the-abyss-nagarri.webp",
+   "Nagarri",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "chroneas": [
+  [
+   "images/kow4/forces-of-the-abyss-chroneas.webp",
+   "Chroneas",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "abyssal-fiend": [
+  [
+   "images/kow4/forces-of-the-abyss-abyssal-fiend.webp",
+   "Abyssal Fiend, from the kit it shares with the Archfiend",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
@@ -7076,31 +7395,12 @@
    "images/kow4/ogres-boomer-chariots.webp",
    "Boomer Chariots",
    "Kings of War 4th edition unit picture (Mantic Games)"
-  ],
-  [
-   "images/kow4/ogres-warrior-chariots.webp",
-   "Warrior Chariots",
-   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "crocodogs": [
   [
    "images/kow4/ogres-crocodog-pack.webp",
    "Crocodog Pack",
-   "Kings of War 4th edition unit picture (Mantic Games)"
-  ]
- ],
- "giants": [
-  [
-   "images/kow4/ogres-giant.webp",
-   "Giant",
-   "Kings of War 4th edition unit picture (Mantic Games)"
-  ]
- ],
- "mammoth": [
-  [
-   "images/kow4/ogres-mammoth.webp",
-   "Mammoth",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ]
