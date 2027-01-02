@@ -158,7 +158,7 @@ def unit(tok, cat):
     m = re.match(r"^(.*?)(?: \[(\w+)\])?$", tok[0])
     ty = tok[1]
     tr = [x for t in tok if t.startswith("Traits:") for x in re.split(r", ?", t[7:].strip())]
-    sc = re.match(r"^(.*\)|Ti|Mon) (.+)$", ty)
+    sc = re.match(r"^(.*\)|Ti|Mon) (?!Inf$)(.+)$", ty)
     if sc:
         ty = sc.group(1)
     u = {"id": slug(m.group(1)), "name": m.group(1), "type": utype(ty), "rules": [], "traits": [x for x in tr if x]}

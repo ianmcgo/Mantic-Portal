@@ -1,0 +1,371 @@
+{
+ "id": "xirkaali",
+ "name": "Xirkaali",
+ "units": [
+  {
+   "id": "matriarch",
+   "name": "Matriarch",
+   "type": "Hero/Inf",
+   "rules": [ "Command Projection (15\")", "Crushing Strength (2)", "Individual", "Strider", "Very Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "16+", "ht": 2, "pts": 185 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Aura (Vicious (Combat - Hemicyon Trait Only)) and Command Projection (18\").",
+   "opts": []
+  },
+  {
+   "id": "witch-hunter-shuugch",
+   "name": "Witch Hunter Shuugch",
+   "type": "Hero/Inf",
+   "rules": [ "Base (50x100mm)", "Command Projection (15\")", "Crushing Strength (1)", "Elite (Combat - vs Spellcaster Trait only)", "Fearless", "Rallying", "Spellward", "Strider", "Very Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "8", "ne": "16+", "ht": 2, "pts": 190 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Command Projection (18\").",
+   "opts": [ { "t": "May take Xirang Iron - gaining Hex (3) and Arcane Scourge (Hex)", "n": "", "p": 35, "fx": {} }
+   ]
+  },
+  {
+   "id": "khulan-kaiju-slayer",
+   "name": "Khulan Kaiju-slayer",
+   "type": "Hero/Inf",
+   "rules": [ "Command Affinity (Bloodhound)", "Command Projection (15\")", "Crushing Strength (2)", "Individual", "Spellward", "Strider", "Very Inspiring"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "6+", "us": 2, "att": "8", "ne": "16+", "ht": 2, "pts": 225 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Aura (Slayer (3) - Hemicyon Trait only) and Command Projection (18\").",
+   "opts": []
+  },
+  {
+   "id": "baidar-witch-eater",
+   "name": "Baidar Witch-eater",
+   "type": "Hero/Inf",
+   "rules": [ "Aura (Spellward - 9\")", "Command Projection (15\")", "Crushing Strength (2)", "Fearless", "Individual", "Inspiring", "Strider", "Vicious (Combat)", "Bane of Magic", "Flying Guillotine: 12\", Piercing (2)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "4+", "de": "5+", "us": 2, "att": "6", "ne": "18+", "ht": 2, "pts": 245 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Command Projection (18\").",
+   "opts": []
+  },
+  {
+   "id": "beastmaster",
+   "name": "Beastmaster",
+   "type": "Hero/Inf",
+   "rules": [ "Aura (Strider - Beast Trait only)", "Individual", "Yielding"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "2", "ne": "13+", "ht": 2, "pts": 75 }
+   ],
+   "note": "One Regiment of Shaoquan Janissaries in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "lieh-lung",
+   "name": "Lieh Lung",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Duellist (D3+1)", "Elite (Combat)", "Ensnare", "Individual", "Inspiring", "Iron Resolve (1)", "Vicious (Combat)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "4", "ne": "14+", "ht": 2, "pts": 125 }
+   ],
+   "note": "One Regiment of Yan Warrior Monks in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "siegemaster",
+   "name": "Siegemaster",
+   "type": "Hero/Inf",
+   "rules": [ "Aura (Elite (Ranged))", "Crushing Strength (2)", "Individual", "Inspiring"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "6+", "us": 1, "att": "4", "ne": "13+", "ht": 2, "pts": 140 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "witch-hunter",
+   "name": "Witch Hunter",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Elite (Combat - vs Spellcaster Trait only)", "Fearless", "Individual", "Inspiring", "Spellward", "Strider"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "5", "ne": "15+", "ht": 2, "pts": 145 }
+   ],
+   "note": "One unit of Witch Cage in this army may be a Specialist choice.",
+   "opts": [ { "t": "Mount on Lion: gaining Sp9, Att 7, Thunderous Charge (1) and Vicious (Combat), losing Individual and changing to Hero/Lrg Cav (Base: 50x100mm)", "n": "", "p": 40, "fx": { "att": "7", "drop": [ "Individual" ], "add": [ "Thunderous Charge (1)", "Vicious (Combat)" ] } }, { "t": "May take Xirang Iron - gaining Hex (2) and Arcane Scourge (Hex)", "n": "", "p": 25, "fx": {} }
+   ]
+  },
+  {
+   "id": "xorxoi-prowlmaster",
+   "name": "Xorxoi Prowlmaster",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Base (50mm)", "Elite", "Individual", "Inspiring", "Pathfinder", "Scout", "Stealthy", "Alchemical Arrows", "Long Bow: 24\", Blast (2), Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "4", "ne": "15+", "ht": 3, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "yan-lieutenant",
+   "name": "Yan Lieutenant",
+   "type": "Hero/Cav",
+   "rules": [ "Crushing Strength (1)", "Individual", "Iron Resolve (1)", "Very Inspiring"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "3", "ne": "14+", "ht": 3, "pts": 125 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "lionsnarl-prideleader",
+   "name": "Lionsnarl Prideleader",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Base (50x100mm)", "Crushing Strength (1)", "Inspiring", "Thunderous Charge (2)", "Vicious", "Shortbow: 18\", Piercing (1)"
+   ],
+   "traits": [ "Beast"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 9, "me": "3+", "sh": "4+", "de": "5+", "us": 1, "att": "7", "ne": "15+", "ht": 4, "pts": 195 }
+   ],
+   "note": "One Regiment of Lionsnarl Cavalry in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "brotherhood-of-yan",
+   "name": "Brotherhood of Yan",
+   "type": "Infantry",
+   "rules": [ "Iron Resolve (1)"
+   ],
+   "traits": [ "Yan"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "3+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 65 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "3+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 85 }, { "s": "H", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "3+", "us": 4, "att": "25", "ne": "24+", "ht": 2, "pts": 145 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "chakrams",
+   "name": "Chakrams",
+   "type": "Infantry",
+   "rules": [ "Iron Resolve (1)", "Chakrams: 12\", Piercing (1)"
+   ],
+   "traits": [ "Yan"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "5+", "sh": "4+", "de": "3+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 95 }, { "s": "R", "cat": "core", "sp": 5, "me": "5+", "sh": "4+", "de": "3+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 125 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "4+", "de": "3+", "us": 4, "att": "25", "ne": "22+", "ht": 2, "pts": 220 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "warrior-pack",
+   "name": "Warrior Pack",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (1)", "Strider"
+   ],
+   "traits": [ "Hemicyon"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 7, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "15", "ne": "12+", "ht": 2, "pts": 120 }, { "s": "R", "cat": "core", "sp": 7, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "16+", "ht": 2, "pts": 155 }, { "s": "H", "cat": "core", "sp": 7, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "30", "ne": "24+", "ht": 2, "pts": 230 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "spearwardens",
+   "name": "Spearwardens",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (1)", "Strider", "Phalanx"
+   ],
+   "traits": [ "Hemicyon"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "12", "ne": "13+", "ht": 2, "pts": 150 }, { "s": "R", "cat": "core", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "15", "ne": "17+", "ht": 2, "pts": 195 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "plainstalkers",
+   "name": "Plainstalkers",
+   "type": "Large Infantry",
+   "rules": [ "Feint", "Pathfinder", "Scout", "Bows: 24\", Piercing (1)"
+   ],
+   "traits": [ "Hemicyon", "Hunter"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 7, "me": "4+", "sh": "5+", "de": "4+", "us": 1, "att": "10", "ne": "12+", "ht": 3, "pts": 135 }, { "s": "R", "cat": "core", "sp": 7, "me": "4+", "sh": "5+", "de": "4+", "us": 2, "att": "12", "ne": "16+", "ht": 3, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "witch-hunter-hounds",
+   "name": "Witch Hunter Hounds",
+   "type": "Cavalry",
+   "rules": [ "Height (2)", "Nimble", "Strider", "Vicious (Combat)", "Wild Charge (2)"
+   ],
+   "traits": [ "Beast"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 7, "me": "4+", "sh": "-", "de": "3+", "us": 1, "att": "9", "ne": "11+", "ht": 2, "pts": 80 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "yan-vayu-cavalry",
+   "name": "Yan Vayu Cavalry",
+   "type": "Cavalry",
+   "rules": [ "Iron Resolve (1)", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Yan"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 9, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "7", "ne": "12+", "ht": 3, "pts": 90 }, { "s": "R", "cat": "aux", "sp": 9, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "14", "ne": "15+", "ht": 3, "pts": 130 }
+   ],
+   "opts": [ { "t": "May lose Thunderous Charge (1) and gain Chakrams: 12\", Sh 5+, Piercing (1)", "n": "", "p": { "T": 10, "R": 20 }, "fx": { "drop": [ "Thunderous Charge (1)" ], "add": [ "Thunderous Charge (1)", "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "yan-warrior-monks",
+   "name": "Yan Warrior Monks",
+   "type": "Infantry",
+   "rules": [ "Ensnare", "Fearless", "Iron Resolve (1)", "Thunderous Charge (1)"
+   ],
+   "traits": [ "Yan"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "3+", "us": 1, "att": "15", "ne": "13+", "ht": 2, "pts": 120 }, { "s": "R", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "3+", "us": 2, "att": "20", "ne": "17+", "ht": 2, "pts": 160 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "wildfangs",
+   "name": "Wildfangs",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Nimble", "Strider", "Wild Charge (D3)"
+   ],
+   "traits": [ "Hemicyon", "Hunter"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 8, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "15+", "ht": 3, "pts": 145 }, { "s": "R", "cat": "spec", "sp": 8, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "24", "ne": "18+", "ht": 3, "pts": 225 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "shaoquan-janissaries",
+   "name": "Shaoquan Janissaries",
+   "type": "Monstrous Infantry",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Height (4)", "Iron Resolve (1)", "Retaliate!", "The Harder They Fall…"
+   ],
+   "traits": [ "Beast"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "5+X", "ne": "16+", "ht": 4, "pts": 170 }, { "s": "R", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "10+X", "ne": "19+", "ht": 4, "pts": 220 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "lionsnarl-cavalry",
+   "name": "Lionsnarl Cavalry",
+   "type": "Large Cavalry",
+   "rules": [ "Crushing Strength (1)", "Thunderous Charge (2)", "Vicious"
+   ],
+   "traits": [ "Hemicyon", "Beast"
+   ],
+   "rows": [ { "s": "R", "cat": "spec", "sp": 9, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "20", "ne": "18+", "ht": 4, "pts": 265 }
+   ],
+   "opts": [ { "t": "May take Short Bows, losing Crushing Strength (1) and gaining the ranged attack Short Bows: 18\", Att: 10, Sh 4+, Piercing (1), for free", "n": "", "p": 0, "fx": { "drop": [ "Crushing", "Crushing Strength (1)" ], "add": [ "Crushing Strength (1)", "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "yan-kite-rider",
+   "name": "Yan Kite Rider",
+   "type": "Monster",
+   "rules": [ "Fly", "Iron Resolve (1)", "Alchemical Bombs: 12\", Att: 5, Deadly Blow (Ranged), Frostbite, Piercing (1)"
+   ],
+   "traits": [ "Beast"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 9, "me": "5+", "sh": "4+", "de": "3+", "us": 2, "att": "1", "ne": "13+", "ht": 5, "pts": 105 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "witch-cage",
+   "name": "Witch Cage",
+   "type": "Monster",
+   "rules": [ "Aura (Spellward)", "Crushing Strength (1)", "Height (3)", "Strider", "Arcane Silence", "Spellsteal"
+   ],
+   "traits": [ "Hemicyon", "Hunter"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "5", "ne": "14+", "ht": 3, "pts": 120 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "shaoquan",
+   "name": "Shaoquan",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (2)", "Fearless", "Height (4)", "Iron Resolve (1)", "Retaliate!", "The bigger they are…"
+   ],
+   "traits": [ "Beast"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "X+5", "ne": "16+", "ht": 4, "pts": 140 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "gokluu",
+   "name": "Gokluu",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (3)", "Inspiring (Self)", "Pathfinder", "Rallying"
+   ],
+   "traits": [ "Beast"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 245 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "hwathca",
+   "name": "Hwathca",
+   "type": "War Engine",
+   "rules": [ "Rocket Volley: 48\", Blast (D3), Indirect, Piercing (1), Reload, Shattering (D3)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "6+", "de": "4+", "us": 1, "att": "4", "ne": "12+", "ht": 2, "pts": 95 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "khon-bukhan-mortar",
+   "name": "Khon-Bukhan Mortar",
+   "type": "War Engine",
+   "rules": [ "Corrosive Blast: 48\", Blast (D3+2), Indirect, Piercing (2), Reload, Vicious"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "6+", "de": "4+", "us": 1, "att": "2", "ne": "12+", "ht": 2, "pts": 95 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [
+  {
+   "id": "xorxois-company",
+   "name": "Xorxoi's Company",
+   "p": 435,
+   "cat": "core",
+   "who": "xorxoi-prowlmaster",
+   "units": [ { "id": "the-striking-shadow-fists", "name": "The Striking-Shadow Fists", "type": "?", "rules": [ "Iron Resolve (1)", "Stealthy", "Alchemical Bolas: 12\", Att: 4, Blast (2), Piercing (1)" ], "traits": [ "Yan", "Xorxoi's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 5, "me": "4+", "sh": "4+", "de": "3+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 105 } ], "opts": [], "form": "xorxois-company" }, { "id": "banner-of-the-broken-spear", "name": "Banner of the Broken Spear", "type": "?", "rules": [ "Crushing Strength (1)", "Phalanx", "Strider", "Alchemical Bolas: 12\", Att: 4, Blast (2), Piercing (1)" ], "traits": [ "Hemicyon", "Xorxoi's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 7, "me": "3+", "sh": "4+", "de": "5+", "us": 1, "att": "12", "ne": "14+", "ht": 2, "pts": 175 } ], "opts": [], "form": "xorxois-company" }, { "id": "bloodhunters", "name": "Bloodhunters", "type": "?", "rules": [ "Crushing Strength (1)", "Nimble", "Strider", "Wild Charge (D3)", "Alchemical Bolas: 12\", Att: 4, Blast (2), Piercing (1)" ], "traits": [ "Hemicyon", "Hunter", "Xorxoi's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 8, "me": "4+", "sh": "4+", "de": "4+", "us": 1, "att": "12", "ne": "15+", "ht": 3, "pts": 155 } ], "opts": [], "form": "xorxois-company" }
+   ]
+  }
+ ],
+ "orders": []
+}

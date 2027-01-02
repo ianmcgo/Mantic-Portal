@@ -3647,14 +3647,23 @@
     "Xirkaali Empire",
     "Xirkaali"
    ],
-   "text": "The Xirkaali Empire lies in the far east of Pannithor, ruled by the dog-headed hemicyons. It formed when the hemicyons, organised into tribes, clans and hordes under a Khatun, conquered the five Yan kingdoms of Xiryan after the oni of Blight weakened them. Its people revere stone, bone, wood and above all steel, and their gods, Sidurgu and Sokhatai, the Four-Who-Are-Two, forbid magic. Sorcerers are hunted and turned into arcane dampeners and controlled weapons.\n\nThe empire grew through alliances with dwarfs, vanaras, ogres and even some orc tribes, and survived Winter's War untouched. When Halpi's Rift sent magical shockwaves east, Khatun Temulun asked the gods, who ruled that only the Xirkaali had the discipline to contain such power. Four great armies, each named after a divine beast, marched west, not to conquer but, as they see it, to protect the world.\n\n## Kings of War lore\n\nThe Xirkaali are Kings of War's newest army, launched with 4th edition in 2025. The hemicyons were bred as slave soldiers by the uraeus, broke free, founded Kaali, were betrayed to the Abyss and freed by Kyron, then wandered east to Xiryan. Their armies are steel-clad hemicyons, Yan auxiliaries such as Vayu cavalry and Shaoquan Janissaries, and the beasts of Chinlun. Their Champion is Xorxoi Prowlmaster. See Xirkaali Invasion and Claws of War.",
+   "text": "The Xirkaali Empire lies in the far east of Pannithor, ruled by the dog-headed hemicyons. It formed when the hemicyons, organised into tribes, clans and hordes under a Khatun, conquered the five Yan kingdoms of Xiryan after the oni of Blight weakened them. Its people revere stone, bone, wood and above all steel, and their gods, Sidurgu and Sokhatai, the Four-Who-Are-Two, forbid magic. Sorcerers are hunted and turned into arcane dampeners and controlled weapons.\n\nThe empire grew through alliances with dwarfs, vanaras, ogres and even some orc tribes, and survived Winter's War untouched. When Halpi's Rift sent magical shockwaves east, Khatun Temulun asked the gods, who ruled that only the Xirkaali had the discipline to contain such power. Four great armies, each named after a divine beast, marched west, not to conquer but, as they see it, to protect the world.\n\n## Kings of War lore\n\nThe Xirkaali are Kings of War's newest army, launched with 4th edition in 2025. The hemicyons were bred as slave soldiers by the uraeus, broke free, founded Kaali, were betrayed to the Abyss and freed by Kyron, then wandered east to Xiryan. Their armies are steel-clad hemicyons, Yan auxiliaries such as Vayu cavalry and Shaoquan Janissaries, and the beasts of Chinlun. Their Champion is Xorxoi Prowlmaster. See Xirkaali Invasion and Claws of War.\n\n## Kings of War 4th edition lore\n\nA Claw of the Xirkaali marches in three parts. The **hemicyons** are the core: armoured Warrior Packs and Spearwardens, Plainstalkers with bows, Wildfangs with nothing but claws, and the Lionsnarl riders. The **Yan** stand on the flanks in great numbers and bring monks, chakram throwers, horsemen, Kite Riders and war engines. The **beasts** are the Shaoquan apes, the hounds of the witch hunters and the dragon Gokluu.\n\nThe hemicyons forgive no sorcery. Their Witch Cages and Witch Hunters turn an enemy's magic against its owner.\n\nIn the Arrogance book General Turakina Giant-flayer leads the hunt in the west, while Khulan brings the Empire's fleet against Walldeep.",
    "src": [
     "Mantic Games website, \"Xirkaali Empire: Introduction and Pre-Orders\"",
     "Mantic Games website, \"Kings of War 4th Edition: Writing the Xirkaali Lore\"",
-    "Mantic Games website, \"Arrogance Army Focus: Xirkaali\""
+    "Mantic Games website, \"Arrogance Army Focus: Xirkaali\"",
+    "Mantic Games website, store page \"Xirkaali Witch Cage\"",
+    "Mantic Games website, store page \"Khulan Kaiju-Slayer\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
    ],
    "ew": null,
-   "dz": null
+   "dz": null,
+   "k4army": "xirkaali",
+   "k4src": [
+    "Mantic Games website, store page \"Xirkaali Witch Cage\"",
+    "Mantic Games website, store page \"Khulan Kaiju-Slayer\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ]
   },
   {
    "title": "Stormbringers",
@@ -10638,11 +10647,14 @@
    "kind": "person",
    "ew": null,
    "dz": null,
-   "text": "A hemicyon plainstalker of the Xirkaali Empire: a veteran tracker and scout who has ranged through the undead lands of the Tetsumo Shogunate, the infernal wastes of Blight and the Gnorr warrens of Festerfur. He prefers speed to heavy armour, fights with a longbow and special arrows and then paired dao blades, and is seldom without his tiangou dragon-dog Chakha.\n\nHe scouts eastern Mantica for the invasion, and General Turakina Giant-flayer has sent him and his company to hunt down Dravak Dalken. He is the Xirkaali Champion of Kings of War: Champions (2026).",
+   "text": "A hemicyon plainstalker of the Xirkaali Empire: a veteran tracker and scout who has ranged through the undead lands of the Tetsumo Shogunate, the infernal wastes of Blight and the Gnorr warrens of Festerfur. He prefers speed to heavy armour, fights with a longbow and special arrows and then paired dao blades, and is seldom without his tiangou dragon-dog Chakha.\n\nHe scouts eastern Mantica for the invasion, and General Turakina Giant-flayer has sent him and his company to hunt down Dravak Dalken. He is the Xirkaali Champion of Kings of War: Champions (2026).\n\n## Kings of War 4th edition lore\n\nIn a whole army Xorxoi is a Commander who shoots alchemical arrows that burst among the enemy. He is never so happy as when he explores a new land.\n\n### His company\n\nXorxoi's Company is a Formation with the Striking-Shadow Fists, who are Yan, the Spearwardens of the Banner of the Broken Spear and the Wildfangs called the Bloodhunters. All three throw alchemical bolas, and with them in the army every attack of Xorxoi bursts like his arrows.",
    "src": [
     "Mantic Games website, \"Kings of War Champions – New Pre-Orders and Single Releases\"",
     "Mantic Games website, \"Kings of War Champions Update: New Releases and More\"",
-    "Mantic Games website, \"Arrogance Army Focus: Xirkaali\""
+    "Mantic Games website, \"Arrogance Army Focus: Xirkaali\"",
+    "Mantic Games website, store page \"Xorxoi Prowlmaster\"",
+    "Mantic Games website, store page \"Xorxoi Prowlmaster's Company\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
    ],
    "tag": "Xirkaali Empire",
    "aliases": [
@@ -10650,6 +10662,29 @@
     "Xorxoi",
     "Chakha",
     "Chakkha"
+   ],
+   "k4src": [
+    "Mantic Games website, store page \"Xorxoi Prowlmaster\"",
+    "Mantic Games website, store page \"Xorxoi Prowlmaster's Company\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "xorxoi-prowlmaster"
+    ],
+    [
+     "xirkaali",
+     "the-striking-shadow-fists"
+    ],
+    [
+     "xirkaali",
+     "banner-of-the-broken-spear"
+    ],
+    [
+     "xirkaali",
+     "bloodhunters"
+    ]
    ]
   },
   {
@@ -26716,6 +26751,497 @@
     [
      "undead",
      "army-standard-bearer"
+    ]
+   ]
+  },
+  {
+   "title": "Khulan Kaiju-slayer",
+   "slug": "khulan-kaiju-slayer",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Khulan is the supreme commander of the Tiger Claw, one of the four Claws of War. Few hemicyons feel at home on the sea, but she does, and she understands war between ships. Under her command the Xirkaali fleet sailed half-way around the world and still kept to the timetable that ties the Claws together.\n\nIn the 4th edition Khulan is a Warlord in the heaviest armour the army has. As the General she teaches the hemicyons near her to bring down the largest foes, and the hunters follow her Bloodhound order more readily than anyone's.",
+   "src": [
+    "Mantic Games website, store page \"Khulan Kaiju-Slayer\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Khulan",
+    "Khulan Kaiju-Slayer"
+   ],
+   "k4new": 1,
+   "k4": [
+    [
+     "xirkaali",
+     "khulan-kaiju-slayer"
+    ]
+   ]
+  },
+  {
+   "title": "Baidar Witch-eater",
+   "slug": "baidar-witch-eater",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Baidar is the most ruthless of the Xirkaali's witch hunters. Others try to take a sorcerer alive, so that the captive can serve in a witch cage. Baidar holds that only a dead sorcerer is safe and looks for any excuse to kill. His superiors find this troubling, and still admit that nobody in the Empire hunts better.\n\nHe fights with a bladed disc on a chain, the Flying Guillotine, which he can also throw. Spellcasters and the bearers of magical artefacts feel his blows the hardest, and troops around him are shielded from spells.",
+   "src": [
+    "Mantic Games website, store page \"Baidar Witch-Eater\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Baidar",
+    "Baidar Witch-Eater"
+   ],
+   "k4new": 1,
+   "k4": [
+    [
+     "xirkaali",
+     "baidar-witch-eater"
+    ]
+   ]
+  },
+  {
+   "title": "Lieh Lung",
+   "slug": "lieh-lung",
+   "kind": "person",
+   "ew": null,
+   "dz": null,
+   "text": "Lieh Lung was born to a humble Yan family on the Empire's eastern frontier. An imperial examiner was visiting his village when ninja of the nearby Shogunate struck. Others ran from the eerie attackers, but Lieh Lung threw himself at them, and the examiner sent him straight to a monastery that teaches the arts of war.\n\nHe reached the tenth rank of his fighting style and won fame in many battles. When General Turakina's Phoenix Claw marched west he was sent along as an example to the other Yan. In the army a Regiment of Yan Warrior Monks becomes a Core choice beside him.",
+   "src": [
+    "Mantic Games website, store page \"Lieh Lung, the Lethal Fist\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Lieh Lung, the Lethal Fist"
+   ],
+   "k4new": 1,
+   "k4": [
+    [
+     "xirkaali",
+     "lieh-lung"
+    ]
+   ]
+  },
+  {
+   "title": "Xirkaali Matriarchs and Siegemasters",
+   "slug": "xirkaali-matriarchs-and-siegemasters",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "Only a hemicyon may hold high command in the armies of the Empire, however able its other peoples are. Birth counts for little. Strength, discipline and loyalty decide who rises.\n\n### Matriarchs\n\nA Matriarch leads the horde from the front. As the General she drives the hemicyons near her to greater savagery.\n\n### Siegemasters\n\nA heavily armoured Siegemaster walks behind the first line and directs the Yan gun crews, whose shots land more surely under that eye.",
+   "src": [
+    "Mantic Games website, store page \"Xirkaali Matriarch\"",
+    "Mantic Games website, store page \"Xirkaali Siegemaster\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Xirkaali Matriarch",
+    "Matriarch",
+    "Matriarchs",
+    "Xirkaali Siegemaster",
+    "Siegemaster",
+    "Siegemasters"
+   ],
+   "k4new": 1,
+   "fac": [
+    "xirkaali-empire"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "matriarch"
+    ],
+    [
+     "xirkaali",
+     "siegemaster"
+    ]
+   ]
+  },
+  {
+   "title": "Xirkaali Witch Hunters",
+   "slug": "xirkaali-witch-hunters",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "The hemicyons loathe magic, and witch hunters are how the Empire acts on it. They track down every mage who will not give up sorcery and bring the captives in.\n\nA Witch Hunter is hard to frighten and hard to bewitch, and fights best against spellcasters. Some ride a lion to war. Some carry Xirang Iron, a metal from the tainted soil of Chinlun, with which they turn a wizard's own craft against its owner.\n\n### Shuugch\n\nA Shuugch is a Warlord among the witch hunters, led to the prey by a pair of great hounds on chains.\n\n### Hounds\n\nPacks of Witch Hunter Hounds also run with the army. They are quick and vicious, and only ever fight as small Troops.",
+   "src": [
+    "Mantic Games website, store page \"Xirkaali Witch Hunter\"",
+    "Mantic Games website, store page \"Xirkaali Witch Hunter Shuugch\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)",
+    "Mantic Games website, \"Kings of War 4th Edition: Writing the Xirkaali Lore\""
+   ],
+   "tag": "",
+   "aliases": [
+    "Xirkaali Witch Hunter",
+    "Witch Hunter Shuugch",
+    "Witch Hunter Hounds",
+    "Shuugch",
+    "Xirang Iron"
+   ],
+   "k4new": 1,
+   "fac": [
+    "xirkaali-empire"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "witch-hunter-shuugch"
+    ],
+    [
+     "xirkaali",
+     "witch-hunter"
+    ],
+    [
+     "xirkaali",
+     "witch-hunter-hounds"
+    ]
+   ]
+  },
+  {
+   "title": "Witch Cage",
+   "slug": "witch-cage",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "A Witch Cage is a captured mage locked behind bars of xirang-infused iron and carried into battle on the back of a Wildfang. Hostile spells aimed at the troops nearby are pulled to the cage. There they fade, or are thrown back at the one who cast them. Every surge hurts the captive, who has come to accept it as the price of serving the Empire.\n\nOn the field a Witch Cage shields its neighbours from magic, silences an enemy's artefact and borrows the spells of any enemy wizard close by.",
+   "src": [
+    "Mantic Games website, store page \"Xirkaali Witch Cage\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Xirkaali Witch Cage",
+    "Witch Cages"
+   ],
+   "k4new": 1,
+   "fac": [
+    "xirkaali-empire"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "witch-cage"
+    ]
+   ]
+  },
+  {
+   "title": "Xirkaali Warrior Packs",
+   "slug": "xirkaali-warrior-packs",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "Steel arms and armour go to the hemicyon fighters, and steel means more to them than metal: they give it a place in their faith. An average warrior towers over the humans of the army and swings a heavy, razor-sharp sword with terrible force.\n\n### Spearwardens\n\nThe bravest and most disciplined are chosen as Spearwardens. They wear heavier armour and form the point around which the army turns. Their long spears are steel from tip to butt, and a human would struggle to lift one.",
+   "src": [
+    "Mantic Games website, store page \"Xirkaali Warrior / Spearwarden Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Warrior Pack",
+    "Warrior Packs",
+    "Spearwarden",
+    "Spearwardens"
+   ],
+   "k4new": 1,
+   "fac": [
+    "xirkaali-empire"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "warrior-pack"
+    ],
+    [
+     "xirkaali",
+     "spearwardens"
+    ]
+   ]
+  },
+  {
+   "title": "Plainstalkers and Wildfangs",
+   "slug": "plainstalkers-and-wildfangs",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "### Plainstalkers\n\nPlainstalkers are the scouts of the horde, large hemicyons with a gift for tracking. They wear hides and boiled leather instead of metal. Most hemicyons look down on the bow in battle, but to a Plainstalker war is just another hunt. Xorxoi Prowlmaster is one of them.\n\n### Wildfangs\n\nThe most savage hemicyons run in Wildfang packs. They are huge, half wild and go into battle without armour, hung with charms of tooth and bone. Their own claws are all the weapons they want. They cover ground fast, and many enemies see nothing after their charge.",
+   "src": [
+    "Mantic Games website, store page \"Xirkaali Plainstalker / Wildfangs Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Plainstalker",
+    "Plainstalkers",
+    "Wildfang",
+    "Wildfangs"
+   ],
+   "k4new": 1,
+   "fac": [
+    "xirkaali-empire"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "plainstalkers"
+    ],
+    [
+     "xirkaali",
+     "wildfangs"
+    ]
+   ]
+  },
+  {
+   "title": "Lionsnarl Cavalry",
+   "slug": "lionsnarl-cavalry",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "Hemicyons are too big for ordinary horses. Their cavalry rides the hunting cats of Chinlun instead, which the magic in that land has made large and strong enough for a rider in full armour. The barding that covers the cats gives the Lionsnarls their name.\n\nThe riders prefer swords and axes to lances. In tight, fast squadrons they break into an enemy line and leave the survivors to the rest of the horde. Some carry short bows. A Prideleader leads them, and can make one Regiment of them a Core choice.",
+   "src": [
+    "Mantic Games website, store page \"Xirkaali Lionsnarl Cavalry Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Lionsnarl",
+    "Lionsnarls",
+    "Lionsnarl Prideleader",
+    "Prideleader"
+   ],
+   "k4new": 1,
+   "fac": [
+    "xirkaali-empire"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "lionsnarl-prideleader"
+    ],
+    [
+     "xirkaali",
+     "lionsnarl-cavalry"
+    ]
+   ]
+  },
+  {
+   "title": "Yan auxiliaries",
+   "slug": "yan-auxiliaries",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "The Yan are the humans of the Empire's central provinces, and they outnumber the hemicyons five to one or more. They carry, build and supply everything a horde needs, and every Yan called to it can also fight.\n\n### Brotherhood of Yan\n\nIts regiments stand in large blocks that guard the flanks of the army. Bands of warrior monks sometimes fight beside them.\n\n### Chakrams\n\nA more skilled corps throws chakrams, sharpened discs of fire-hardened bamboo, far and with worrying accuracy. Close up the discs serve as blade and shield at once.\n\n### Yan Lieutenants\n\nMounted Lieutenants carry the orders of the hemicyon Warlords along the line, and never forget whom they serve.",
+   "src": [
+    "Mantic Games website, store page \"Yan Regiment\"",
+    "Mantic Games website, store page \"Xirkaali Yan Lieutenant\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Yan",
+    "Brotherhood of Yan",
+    "Chakrams",
+    "Yan Warrior Monks",
+    "Yan Lieutenant",
+    "Yan Lieutenants"
+   ],
+   "k4new": 1,
+   "fac": [
+    "xirkaali-empire"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "yan-lieutenant"
+    ],
+    [
+     "xirkaali",
+     "brotherhood-of-yan"
+    ],
+    [
+     "xirkaali",
+     "chakrams"
+    ],
+    [
+     "xirkaali",
+     "yan-warrior-monks"
+    ]
+   ]
+  },
+  {
+   "title": "Yan Vayu Cavalry",
+   "slug": "yan-vayu-cavalry",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "The Vayu horsemen are among the most respected of the Yan. In peace they patrol the far frontiers and chase off trespassers and scouts. In battle they are quick to find the weak spot in an enemy line, and hardly any Xirkaali army marches without them. Some ride with weapons for the charge, others throw chakrams from the saddle.",
+   "src": [
+    "Mantic Games website, store page \"Xirkaali Yan Vayu Cavalry Regiment\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Vayu cavalry",
+    "Yan Vayu cavalry"
+   ],
+   "k4new": 1,
+   "fac": [
+    "xirkaali-empire"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "yan-vayu-cavalry"
+    ]
+   ]
+  },
+  {
+   "title": "Yan Kite Riders",
+   "slug": "yan-kite-riders",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "The Yan have practised alchemy for generations and give the army its explosives and its smoke. Hemicyons dislike the noise and the fumes. Kite Riders are the most daring of these alchemists: they fly over the battle with bags of alchemical bombs, and few enemies look up before the first one bursts among them.",
+   "src": [
+    "Mantic Games website, store page \"Xirkaali Yan Kite Rider\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Yan Kite Rider",
+    "Kite Rider",
+    "Kite Riders"
+   ],
+   "k4new": 1,
+   "fac": [
+    "xirkaali-empire"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "yan-kite-rider"
+    ]
+   ]
+  },
+  {
+   "title": "Xirkaali war engines",
+   "slug": "xirkaali-war-engines",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "Yan crews serve the heavy weapons of the Empire under the eye of a Siegemaster.\n\n### Hwathca\n\nThe Hwathca is a battery that sends a whole rack of rockets at one enemy position.\n\n### Khon-Bukhan Mortar\n\nThe Khon-Bukhan Mortar can turn a city wall to rubble, or burn a regiment with one shot.",
+   "src": [
+    "Mantic Games website, store page \"Xirkaali War Engines\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Hwathca",
+    "Hwatcha",
+    "Khon-Bukhan Mortar"
+   ],
+   "k4new": 1,
+   "fac": [
+    "xirkaali-empire"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "hwathca"
+    ],
+    [
+     "xirkaali",
+     "khon-bukhan-mortar"
+    ]
+   ]
+  },
+  {
+   "title": "Yan Beastmasters",
+   "slug": "yan-beastmasters",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "Beastmasters have an uncanny understanding with the dragon-like creatures of Chinlun. With practised gestures and a calm voice they lead them over ground that would stop any other handler, and the beasts go to war out of trust instead of fear. Every beast near a Beastmaster crosses rough ground with ease.",
+   "src": [
+    "Mantic Games website, store page \"Xirkaali Yan Beastmaster\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Yan Beastmaster",
+    "Beastmaster",
+    "Beastmasters"
+   ],
+   "k4new": 1,
+   "fac": [
+    "xirkaali-empire"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "beastmaster"
+    ]
+   ]
+  },
+  {
+   "title": "Shaoquan",
+   "slug": "shaoquan",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "The Shaoquan are giant apes and among the finest hand-to-hand fighters of the Empire. They fear nothing and throw themselves at the mightiest opponent, and the better armoured the enemy is, the more blows they land.\n\n### Janissaries\n\nShaoquan Janissaries fight together in ranks, often next to Yan troops. Many tales of the Empire are about their deeds.",
+   "src": [
+    "Mantic Games website, store page \"Xirkaali Shaoquan\"",
+    "Mantic Games website, store page \"Xirkaali Shaoquan Janissaries Troop\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)"
+   ],
+   "tag": "",
+   "aliases": [
+    "Shaoquan Janissaries"
+   ],
+   "k4new": 1,
+   "fac": [
+    "xirkaali-empire"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "shaoquan-janissaries"
+    ],
+    [
+     "xirkaali",
+     "shaoquan"
+    ]
+   ]
+  },
+  {
+   "title": "Gokluu",
+   "slug": "gokluu",
+   "kind": "unit",
+   "ew": null,
+   "dz": null,
+   "text": "The Gokluu is a dragon without wings, long as a snake, from the strange beasts of Chinlun. The sight of it gives the warriors of the Empire courage. It is faster than any other creature in the army, and no forest or rock slows it down.",
+   "src": [
+    "Mantic Games website, store page \"Xirkaali Gokluu Dragon\"",
+    "Mantic Companion, Kings of War 4th edition list builder (Xirkaali)",
+    "Mantic Games website, \"Kings of War 4th Edition: Writing the Xirkaali Lore\""
+   ],
+   "tag": "",
+   "aliases": [
+    "Gokluu dragon",
+    "Gokluu Dragon"
+   ],
+   "k4new": 1,
+   "fac": [
+    "xirkaali-empire"
+   ],
+   "k4": [
+    [
+     "xirkaali",
+     "gokluu"
     ]
    ]
   }

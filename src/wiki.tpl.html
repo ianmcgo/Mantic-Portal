@@ -599,7 +599,7 @@ window.addEventListener("beforeprint", () => document.querySelectorAll("details.
 function render() {
   const raw = decodeURIComponent(location.hash.replace(/^#/, ""));
   if (raw === "list-lore") { location.replace("#list-event"); return; }
-  let a = BY_SLUG[raw];
+  let a = BY_SLUG[raw] || ARTICLES.find(x => raw && x.k4army === raw);
   const gameMap = Object.fromEntries(CFG.games.map(t => [slugOf(t), t]));
   if (!a && gameMap[raw]) a = BY_SLUG[raw] || gameOnlyArticle(gameMap[raw]);
   if (!raw) { $("#article").innerHTML = homeHtml(); $("#index").innerHTML = navHtml(""); document.title = CFG.name; window.scrollTo(0, 0); return; }
