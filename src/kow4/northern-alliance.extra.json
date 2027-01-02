@@ -1,0 +1,348 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 2 January 2027. The saved page did not show the Command Orders or the texts of the army's own special rules. They follow army lists printed from the Companion in autumn 2026, before the Arrogance book, in our own words, so check them against your book.",
+ "missing": [
+  "Chilling Tempest",
+  "Magnilde of the Fallen (the special rule)"
+ ],
+ "forms": {
+  "talensens-company": {
+   "fx": {
+    "add": [
+     "Aura (Lifeleech (+1) - Talensen's Company Trait only)"
+    ]
+   },
+   "note": "While the company is in the army, Jorden gives its units within 6\" +1 Lifeleech."
+  }
+ },
+ "rules": [
+  [
+   "Battle Presence",
+   "Other friendly units that fight in the same Combat as this unit have the rule in brackets. If a Trait is named, only units with that Trait."
+  ],
+  [
+   "Bird's Eye View",
+   "Its Swooping Steelclaw has no minimum range, even though the attack is Indirect."
+  ],
+  [
+   "Chilling Accuracy",
+   "Its spells have Elite (Ranged) when they are cast on a Frozen enemy or on a friendly unit."
+  ],
+  [
+   "Clarion's Command",
+   "A unit that gets a Command Order from Clarion also has Headstrong until the end of the Turn."
+  ]
+ ],
+ "orders": {
+  "Tenacity!": {
+   "tn": "3+"
+  },
+  "Tactical Retreat!": {
+   "tn": "4+"
+  },
+  "For Talannar!": {
+   "tn": "5+",
+   "k": "talannar",
+   "inf": 1,
+   "t": "The unit has Vicious (Combat) this Turn."
+  },
+  "Chilling Presence": {
+   "tn": "4+",
+   "k": "chilling",
+   "min": 2,
+   "who": [
+    "Frostbeast"
+   ],
+   "t": "The unit has Cloak of Death this Turn, and every enemy that takes damage from it is also Frozen. Give it before the unit carries out its own order."
+  }
+ },
+ "units": {
+  "lord": {
+   "gen": {
+    "t": "Gains Aura (Wild Charge (+1) - Barbarian Trait only).",
+    "add": [
+     "Aura (Wild Charge (+1) - Barbarian Trait only)"
+    ]
+   },
+   "opts": {
+    "0": {
+     "n": "Horn of Winter",
+     "t": "Horn of Winter: Aura (Wild Charge (+1) - Barbarian Trait only), for a Lord who is not the General",
+     "fx": {
+      "add": [
+       "Aura (Wild Charge (+1) - Barbarian Trait only)"
+      ]
+     }
+    },
+    "1": {
+     "n": "Mount",
+     "t": "Mount: Hero/Cav and Sp 8, but no Wild Charge (1)",
+     "fx": {
+      "spd": 8,
+      "type": "Hero/Cav",
+      "ht": 3,
+      "drop": [
+       "Wild Charge (1)"
+      ]
+     }
+    }
+   },
+   "stand": "Picture: the Varangur Chieftain from Vanguard, the model the Companion also uses"
+  },
+  "magnilde-of-the-fallen": {
+   "gen": {
+    "t": "Gains one of two Auras for the Varangur Trait, chosen with the options below. Units with the Varangur Trait are limited to [R] instead of [0].",
+    "lim": {
+     "hearthguard-thunderers": "R",
+     "fallen": "R"
+    }
+   },
+   "opts": {
+    "0": {
+     "n": "Aura of Brutal",
+     "need": "magnilde-of-the-fallen",
+     "ex": "mag",
+     "t": "As the General: Aura (Brutal (+1) - Varangur Trait only)",
+     "fx": {
+      "add": [
+       "Aura (Brutal (+1) - Varangur Trait only)"
+      ]
+     }
+    },
+    "1": {
+     "n": "Aura of Lifeleech",
+     "need": "magnilde-of-the-fallen",
+     "ex": "mag",
+     "t": "As the General: Aura (Lifeleech (+1) - Varangur Trait only)",
+     "fx": {
+      "add": [
+       "Aura (Lifeleech (+1) - Varangur Trait only)"
+      ]
+     }
+    }
+   }
+  },
+  "serakina": {
+   "stand": "Picture: Mantic's art of an Ice Queen, as there is no picture of Serakina",
+   "gen": {
+    "t": "Gains Radiance of Life (Frostbeast Trait only). Regiments of Ice Elementals are Core.",
+    "add": [
+     "Radiance of Life (Frostbeast Trait only)"
+    ],
+    "cat": [
+     {
+      "u": "ice-elementals",
+      "s": "R",
+      "to": "core"
+     }
+    ]
+   }
+  },
+  "clarion": {
+   "gen": {
+    "t": "A unit that gets a Command Order from Clarion also has Headstrong until the end of the Turn.",
+    "add": [
+     "Clarion's Command"
+    ]
+   }
+  },
+  "lord-on-frostfang": {
+   "stand": "Picture: Mantic's Thegn on Frostfang",
+   "gen": {
+    "t": "Gains Rallying. May make all units of Frostfang Cavalry Specialist, with the option below.",
+    "add": [
+     "Rallying"
+    ]
+   },
+   "opts": {
+    "0": {
+     "n": "Frostfang Cavalry as Specialist",
+     "t": "As the General: all units of Frostfang Cavalry are Specialist instead of Support",
+     "p": 0,
+     "need": "lord-on-frostfang",
+     "cat": [
+      {
+       "u": "frostfang-cavalry",
+       "to": "spec"
+      }
+     ],
+     "fx": {}
+    }
+   }
+  },
+  "hrimm-legendary-ice-giant": {
+   "stand": "Picture: the Frost Giant model, which the Companion also shows for Hrimm",
+   "gen": {
+    "t": "Command Affinity (Frostbeast Trait): +1 on the dice when he gives a Command Order to a Frostbeast unit.",
+    "add": [
+     "Command Affinity (Frostbeast Trait)"
+    ]
+   }
+  },
+  "thegn": {
+   "opts": {
+    "0": {
+     "n": "Frostfang",
+     "t": "Frostfang: Hero/Lrg Cav, Sp 7, Att 6, Ne 15+ and Strider, but no Individual",
+     "fx": {
+      "type": "Hero/Lrg Cav",
+      "ht": 4
+     }
+    }
+   }
+  },
+  "ice-kin-master-hunter": {
+   "stand": "Picture: Mantic's art of an Ice Kin Hunter",
+   "cat": [
+    {
+     "u": "ice-kin-hunters",
+     "s": "R",
+     "to": "core",
+     "n": 1
+    }
+   ]
+  },
+  "snow-troll-prime": {
+   "cat": [
+    {
+     "u": "snow-trolls",
+     "to": "core",
+     "n": 1
+    }
+   ]
+  },
+  "frostclaw-champion": {
+   "stand": "Picture: a Frostclaw Rider",
+   "opts": {
+    "0": {
+     "n": "Ice Bombs",
+     "t": "Ice Bombs: 18\", Sh 4+, Piercing (1)",
+     "fx": {
+      "sh": "4+",
+      "add": [
+       "Ice Bombs: 18\", Sh: 4+, Piercing (1)"
+      ]
+     }
+    }
+   }
+  },
+  "dwarf-clan-warriors": {
+   "opts": {
+    "0": {
+     "n": "Two-handed weapons",
+     "t": "Two-handed weapons instead of shields: De 4+ and Crushing Strength (1)"
+    }
+   }
+  },
+  "human-tribesmen": {
+   "opts": {
+    "0": {
+     "n": "Two-handed weapons",
+     "t": "Two-handed weapons instead of shields: De 4+ and Crushing Strength (2)"
+    }
+   }
+  },
+  "pack-hunters": {
+   "opts": {
+    "0": {
+     "n": "Javelins",
+     "t": "Javelins instead of bows: 12\", Sh 4+, Piercing (1)",
+     "fx": {
+      "sh": "4+",
+      "drop": [
+       "Bows: 24\""
+      ],
+      "add": [
+       "Javelins: 12\", Sh: 4+, Piercing (1)"
+      ]
+     }
+    }
+   }
+  },
+  "hearthguard-thunderers": {
+   "stand": "Picture: part of Mantic's painting of a Varangur army, as there is no photo of this unit"
+  },
+  "fallen": {
+   "stand": "Picture: Mantic's art of a Varangur warrior, as there is no photo of this unit"
+  },
+  "frostclaw-riders": {
+   "opts": {
+    "0": {
+     "n": "Ice Bombs",
+     "t": "Ice Bombs: 18\", Sh 5+, Att 6 (Troop) or 12 (Regiment), Piercing (1)",
+     "fx": {
+      "sh": "5+",
+      "add": [],
+      "addz": {
+       "T": [
+        "Ice Bombs: 18\", Sh: 5+, Att: 6, Piercing (1)"
+       ],
+       "R": [
+        "Ice Bombs: 18\", Sh: 5+, Att: 12, Piercing (1)"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "frost-giant": {
+   "opts": {
+    "0": {
+     "n": "Giant Cleaver",
+     "ex": "gi",
+     "t": "Giant Cleaver: Slayer (D6 - Combat)",
+     "fx": {
+      "add": [
+       "Slayer (D6 - Combat)"
+      ]
+     }
+    },
+    "1": {
+     "n": "Giant Club",
+     "ex": "gi",
+     "t": "Giant Club: Rampage (D6 - Combat)",
+     "fx": {
+      "add": [
+       "Rampage (D6 - Combat)"
+      ]
+     }
+    }
+   }
+  },
+  "mammoth": {
+   "base": "80x100",
+   "rules": [
+    "Brutal (2)",
+    "Crushing Strength (2)",
+    "Fearless",
+    "Rampage (6 - Combat)",
+    "Strider",
+    "Thunderous Charge (2)",
+    "Wild Charge (1)"
+   ],
+   "opts": {
+    "0": {
+     "n": "Javelins",
+     "t": "Javelins: 12\", Att 6, Sh 4+, Piercing (1)",
+     "fx": {
+      "sh": "4+",
+      "add": [
+       "Javelins: 12\", Att: 6, Sh: 4+, Piercing (1)"
+      ]
+     }
+    }
+   }
+  },
+  "brock-brockersen": {
+   "type": "Hero/Lrg Cav",
+   "stand": "Picture: a Frostclaw Rider, the model in Jorden Talensen's box"
+  },
+  "wolfpack-hunters": {
+   "type": "Infantry",
+   "stand": "Picture: Northern Alliance Clansmen with spears, the models in Jorden Talensen's box"
+  },
+  "wolfpack-warriors": {
+   "type": "Infantry",
+   "stand": "Picture: Northern Alliance Clansmen with two-handed weapons, the models in Jorden Talensen's box"
+  }
+ }
+}

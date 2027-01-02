@@ -1836,7 +1836,7 @@ Ian, 1 Jan 2027: any unit in a list can be duplicated, in every builder. A new b
 Source: Ian's saved Mantic Companion page (30 units, no Formations), saved with an empty list, so Command Orders and some rules were missing.
 
 - Command Orders and Faith in Humanity come from autumn 2026 tournament printouts (kowmasters.com/files/lists/506/5, 506/925, 491/798, 497/925), older than the Arrogance book. Written in own words.
-- No text found: Bob or Amanda, The Captain, Redeploy, Battle Presence. Listed in `missing` and in K4P_PLANNED.
+- No text found: Bob or Amanda, The Captain, Redeploy. Battle Presence works since v1.237. Listed in `missing` and in K4P_PLANNED.
 - New extra.json keys: `gen.trait` {unit: [traits]} changes Traits while this unit is the General (The Captain, Militia Mob). Option `lim: "R"` limits how many units may take the option (Duke's Retainers), checked in `k4Issues`.
 - Orders in K4P_CMD: `will` (Headstrong and Inspiring (Self), virtual rules in `k4pAll`) and `brace` (+1 De on the front in `k4pShield`, lost on At the Double! or Charge!).
 - Guess: Indomitable Will on a Wavering unit that has no order yet rolls Headstrong at once (`k4pHs`), and it counts again at the start of the unit's next Turn (`u.will === g.tc - 2`, like Stubborn).
@@ -1888,6 +1888,16 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Wiki army files: write plain names, the wiki links them itself; `[[slug|name]]` is not supported.
 - Pictures: `k4_img_goblins.py`. Stand-ins: King on Chariot (Fleabag Chariots), Caelbog (Mantic Giant). Groany Snark is a photo of an unpainted model. Groany Snark and the Slasher are not cut out.
 - Checked: 28 automatic games against all six other armies and Goblins, every unit fielded, no overlaps, units off the table or dead links; orders and the friendly mawpup shot by hand; builder and wiki at 1300 and 390 px, Play at 1300 and 844x390; no pictures in the printout.
+
+### Northern Alliance (v1.237)
+- Source: Ian's saved Companion page (2 January 2027), 34 units and Talensen's Company. Saved with an empty list, so orders and rules texts come from tournament printouts on kowmasters.com (autumn 2026, before Arrogance), in own words. The printouts spell "For Talanaar!"; the errata table gives For Talannar!.
+- Bird's Eye View comes from Mantic's 4th edition profile picture of Jorden Talensen: no minimum range for the Swooping Steelclaw.
+- No text found: Chilling Tempest (Serakina) and the special rule Magnilde of the Fallen. Listed in `missing` and K4P_PLANNED. honest4s.com has no page for this army.
+- Battle Presence now has a source (Tabletop Battles' Arrogance article: other units in the same Combat get the rule), so it works in Play for the Dwarfs and the Kingdoms of Men too. `k4pPr` gives `bp` and `only`, `k4pAll` adds it for friends Engaged with the same enemy (`k4pWith`). The AI does not count it when it picks charges.
+- Guesses: Brock Brockersen is Hero/Lrg Cav and the Wolfpack units Infantry (the page gives no types for them); height 4 for the Thegn on Frostfang, 3 for the mounted Lord. Clarion's General's Influence has no name on the page, so we call it Clarion's Command.
+- New data: an order's `min` is the number of dice that must succeed (Chilling Presence, 2). Play states: tala, chil (Cloak of Death that also Freezes, `k4pAfter`), clar (Headstrong, tested at once if the unit is Wavering). Chilling Presence is only offered before the unit's own order, since Cloak of Death works after it.
+- Pictures: `k4_img_northern_alliance.py`. Stand-ins: Serakina, Lord on Frostfang, Hearthguard Thunderers and Fallen (Varangur art). Pack Hunters is a colour shot that is not cut out. The Lord uses the Vanguard Varangur Chieftain, as the Companion does.
+- Checked: 42 automatic games against all ten armies, every unit and formation unit fielded, no overlaps, units off the table or dead links; orders, Battle Presence, Chilling Accuracy and the steelclaw by script; builder and wiki at 1300 and 390 px; no pictures in the printout.
 
 ## Kings of War 4th formations in force building (v1.232)
 

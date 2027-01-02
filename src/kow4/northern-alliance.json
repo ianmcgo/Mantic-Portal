@@ -1,0 +1,518 @@
+{
+ "id": "northern-alliance",
+ "name": "Northern Alliance",
+ "units": [
+  {
+   "id": "lord",
+   "name": "Lord",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Individual", "Wild Charge (1)", "Very Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "6", "ne": "15+", "ht": 2, "pts": 140 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Aura (Wild Charge (+1) - Barbarian Trait only).",
+   "opts": [ { "t": "Horn of Winter: Gain Aura (Wild Charge (+1) - Barbarian Trait only)", "n": "", "p": 10, "fx": {} }, { "t": "May take a Mount increasing Sp to 8, losing Wild Charge (1), and changing to Hero/Cav", "n": "", "p": 25, "fx": { "drop": [ "Wild" ] } }
+   ]
+  },
+  {
+   "id": "magnilde-of-the-fallen",
+   "name": "Magnilde of the Fallen",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Elite (Combat)", "Fearless", "Individual", "Inspiring", "Iron Resolve (1)", "Magnilde of the Fallen"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "7", "ne": "15+", "ht": 2, "pts": 190 }
+   ],
+   "warlord": 1,
+   "gent": "Gain your choice of Aura (Brutal (+1) - Varangur Trait only) or (Lifeleech (+1) - Varangur Trait only). Units with the Varangur Trait in this army have the [R] limitation.",
+   "opts": [ { "t": "Aura (Brutal (+1) - Varangur Trait only) [army General only]", "n": "", "p": 0, "fx": {} }, { "t": "Aura (Lifeleech (+1) - Varangur Trait only) [army General only]", "n": "", "p": 0, "fx": {} }
+   ]
+  },
+  {
+   "id": "serakina",
+   "name": "Serakina",
+   "type": "Hero/Inf",
+   "rules": [ "Ensnare", "Individual", "Very Inspiring", "Chilling Accuracy", "Chilling Tempest", "Surge (8)", "Wind Blast (6)", "Blizzard (4)"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "1", "ne": "13+", "ht": 2, "pts": 230 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Radiance of Life (Frostbeast Trait only). Regiments of Ice Elementals in the army are Core Choices.",
+   "opts": [],
+   "lib": 1
+  },
+  {
+   "id": "clarion",
+   "name": "Clarion",
+   "type": "Hero/Cav",
+   "rules": [ "Aura (Iron Resolve (+1))", "Fearless", "Individual", "Rallying", "Very Inspiring", "Throwing Axes: 12\", Frostbite, Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "4+", "sh": "4+", "de": "4+", "us": 2, "att": "4", "ne": "14+", "ht": 3, "pts": 165 }
+   ],
+   "warlord": 1,
+   "gent": "A unit that successfully receives a Command Order from Clarion gains the Headstrong special rule until the end of the Turn.",
+   "opts": []
+  },
+  {
+   "id": "lord-on-frostfang",
+   "name": "Lord on Frostfang",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (2)", "Strider", "Wild Charge (1)", "Very Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "9", "ne": "17+", "ht": 4, "pts": 200 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Rallying. May choose to make all units of Frostfang Cavalry in this army Specialist choices.",
+   "opts": []
+  },
+  {
+   "id": "hrimm-legendary-ice-giant",
+   "name": "Hrimm, Legendary Ice Giant",
+   "type": "Hero/Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (4)", "Fearless", "Height (6)", "Slayer (6 - Combat)", "Strider", "Very Inspiring"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "D6+10", "ne": "20+", "ht": 6, "pts": 280 }
+   ],
+   "warlord": 1,
+   "gent": "Gains Command Affinity (Frostbeast Trait).",
+   "opts": [ { "t": "Icy Breath (12)", "n": "Icy Breath (12)", "p": 35, "g": "sp", "fx": { "add": [ "Icy Breath (12)" ] } }
+   ]
+  },
+  {
+   "id": "lord-on-chimera",
+   "name": "Lord on Chimera",
+   "type": "Hero/Titan",
+   "rules": [ "Crushing Strength (3)", "Elite (Combat)", "Fly", "Very Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "19+", "ht": 5, "pts": 285 }
+   ],
+   "opts": [ { "t": "Icy Breath (10)", "n": "Icy Breath (10)", "p": 30, "g": "sp", "fx": { "add": [ "Icy Breath (10)" ] } }
+   ]
+  },
+  {
+   "id": "skald",
+   "name": "Skald",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Very Inspiring", "Yielding", "Throwing Axe: 12\", Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "4+", "de": "4+", "us": 1, "att": "2", "ne": "12+", "ht": 2, "pts": 80 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ice-queen",
+   "name": "Ice Queen",
+   "type": "Hero/Inf",
+   "rules": [ "Ensnare", "Individual", "Inspiring", "Yielding", "Chilling Accuracy"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "12+", "ht": 2, "pts": 100 }
+   ],
+   "opts": [ { "t": "Icy Breath (10)", "n": "Icy Breath (10)", "p": 30, "g": "sp", "fx": { "add": [ "Icy Breath (10)" ] } }, { "t": "Bane Chant (2)", "n": "Bane Chant (2)", "p": 20, "g": "sp", "fx": { "add": [ "Bane Chant (2)" ] } }, { "t": "Heal (5)", "n": "Heal (5)", "p": 25, "g": "sp", "fx": { "add": [ "Heal (5)" ] } }, { "t": "Surge (8)", "n": "Surge (8)", "p": 25, "g": "sp", "fx": { "add": [ "Surge (8)" ] } }, { "t": "Wind Blast (6)", "n": "Wind Blast (6)", "p": 20, "g": "sp", "fx": { "add": [ "Wind Blast (6)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "thegn",
+   "name": "Thegn",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (2)", "Rallying", "Individual", "Inspiring", "Wild Charge (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "4", "ne": "13+", "ht": 2, "pts": 130 }
+   ],
+   "opts": [ { "t": "Mount on Frostfang changing to Hero/Lrg Cav, losing Individual, changing to Sp 7, Att 6, Ne 15+ and gaining Strider", "n": "", "p": 40, "fx": { "spd": 7, "att": "6", "ne": "15+", "drop": [ "Individual" ], "add": [ "Strider" ] } }
+   ]
+  },
+  {
+   "id": "jorden-talensen",
+   "name": "Jorden Talensen",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Inspiring", "Pathfinder", "Scout", "Bird's Eye View", "Swooping Steelclaw: 15\", Att: 6, Indirect, Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "5+", "de": "5+", "us": 1, "att": "3", "ne": "14+", "ht": 2, "pts": 140 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ice-kin-master-hunter",
+   "name": "Ice Kin Master Hunter",
+   "type": "Hero/Inf",
+   "rules": [ "Elite", "Feint", "Individual", "Pathfinder", "Scout", "Stealthy", "Icebow: 24\", Frostbite, Piercing (1)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "3+", "sh": "4+", "de": "4+", "us": 1, "att": "4", "ne": "13+", "ht": 2, "pts": 145 }
+   ],
+   "note": "One Regiment of Ice Kin Hunters in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "ice-blade",
+   "name": "Ice Blade",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Duellist (4)", "Fearless", "Individual", "Inspiring", "Wild Charge (D3)", "Battle Presence (Rampage (3 - Combat))"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "6", "ne": "15+", "ht": 2, "pts": 150 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "snow-troll-prime",
+   "name": "Snow Troll Prime",
+   "type": "Hero/Mon Inf",
+   "rules": [ "Crushing Strength (2)", "Inspiring", "Regeneration (5+)", "Vicious (Combat)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "15+", "ht": 3, "pts": 160 }
+   ],
+   "note": "One unit of Snow Trolls in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "frostclaw-champion",
+   "name": "Frostclaw Champion",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Fly", "Frostbite", "Headstrong", "Inspiring", "Thunderous Charge (2)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "5", "ne": "13+", "ht": 4, "pts": 135 }
+   ],
+   "opts": [ { "t": "Ice Bombs: 18\", Sh: 4+, Piercing (1)", "n": "", "p": 25, "fx": { "add": [ "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "dwarf-clan-warriors",
+   "name": "Dwarf Clan Warriors",
+   "type": "Infantry",
+   "rules": [ "Headstrong", "Wild Charge (1)"
+   ],
+   "traits": [ "Dwarf"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 90 }, { "s": "R", "cat": "core", "sp": 4, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 115 }
+   ],
+   "opts": [ { "t": "Exchange shields for two-handed weapons, lowering De to 4+ and gain Crushing Strength (1)", "n": "", "p": 0, "fx": { "de": "4+", "add": [ "Crushing Strength (1)" ] } }
+   ]
+  },
+  {
+   "id": "ice-naiads",
+   "name": "Ice Naiads",
+   "type": "Infantry",
+   "rules": [ "Ensnare", "Regeneration (5+)", "Wild Charge (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 90 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 120 }, { "s": "H", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "25", "ne": "23+", "ht": 2, "pts": 200 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "human-tribesmen",
+   "name": "Human Tribesmen",
+   "type": "Infantry",
+   "rules": [ "Crushing Strength (1)", "Wild Charge (1)"
+   ],
+   "traits": [ "Barbarian"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 105 }, { "s": "R", "cat": "core", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 135 }, { "s": "H", "cat": "core", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 4, "att": "25", "ne": "24+", "ht": 2, "pts": 230 }
+   ],
+   "opts": [ { "t": "Exchange shields for two-handed weapons, lowering De to 4+ and gain Crushing Strength (2)", "n": "", "p": 0, "fx": { "de": "4+", "drop": [ "Crushing Strength (1)" ], "add": [ "Crushing Strength (2)" ] } }
+   ]
+  },
+  {
+   "id": "pack-hunters",
+   "name": "Pack Hunters",
+   "type": "Infantry",
+   "rules": [ "Pathfinder", "Stealthy", "Thunderous Charge (1)", "Wild Charge (1)", "Bows: 24\""
+   ],
+   "traits": [ "Barbarian"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "5+", "de": "3+", "us": 1, "att": "10", "ne": "11+", "ht": 2, "pts": 105 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "5+", "de": "3+", "us": 2, "att": "12", "ne": "15+", "ht": 2, "pts": 130 }
+   ],
+   "opts": [ { "t": "Exchange Bows for Javelins: 12\", Sh 4+, Piercing (1)", "n": "", "p": { "T": 5, "R": 10 }, "fx": { "add": [ "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "half-elf-berserkers",
+   "name": "Half-elf Berserkers",
+   "type": "Infantry",
+   "rules": [ "Fearless", "Iron Resolve (1)", "Thunderous Charge (1)", "Wild Charge (1)"
+   ],
+   "traits": [ "Elf"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 6, "me": "3+", "sh": "-", "de": "3+", "us": 1, "att": "15", "ne": "13+", "ht": 2, "pts": 115 }, { "s": "R", "cat": "core", "sp": 6, "me": "3+", "sh": "-", "de": "3+", "us": 2, "att": "20", "ne": "17+", "ht": 2, "pts": 150 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "snow-foxes",
+   "name": "Snow Foxes",
+   "type": "Large Infantry",
+   "rules": [ "Height (1)", "Nimble", "Pathfinder", "Stealthy", "Vicious (Combat)"
+   ],
+   "traits": [ "Swarm"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 8, "me": "5+", "sh": "-", "de": "2+", "us": 1, "att": "10", "ne": "11+", "ht": 1, "pts": 75 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ice-kin-hunters",
+   "name": "Ice Kin Hunters",
+   "type": "Infantry",
+   "rules": [ "Elite", "Pathfinder", "Scout", "Icebows: 24\", Frostbite"
+   ],
+   "traits": [ "Elf"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "5+", "de": "3+", "us": 1, "att": "10", "ne": "12+", "ht": 2, "pts": 125 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "5+", "de": "3+", "us": 2, "att": "12", "ne": "16+", "ht": 2, "pts": 155 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "hearthguard",
+   "name": "Hearthguard",
+   "type": "Heavy Infantry",
+   "rules": [ "Crushing Strength (2)", "Retaliate!", "Wild Charge (1)"
+   ],
+   "traits": [ "Barbarian"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "R", "cat": "spec", "sp": 5, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "20", "ne": "17+", "ht": 2, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "ice-elementals",
+   "name": "Ice Elementals",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Fearless", "Shambling", "Ice Shards: 12\", Frostbite, Piercing (1)"
+   ],
+   "traits": [ "Frostbeast"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 5, "me": "4+", "sh": "5+", "de": "5+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 135 }, { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "5+", "de": "5+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 200 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "snow-trolls",
+   "name": "Snow Trolls",
+   "type": "Monstrous Infantry",
+   "rules": [ "Crushing Strength (2)", "Regeneration (5+)", "Vicious (Combat)", "Wild Charge (1)"
+   ],
+   "traits": [ "Frostbeast"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "14+", "ht": 3, "pts": 140 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 200 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "tundra-wolves",
+   "name": "Tundra Wolves",
+   "type": "Cavalry",
+   "rules": [ "Nimble", "Pathfinder", "Thunderous Charge (1)", "Height (2)"
+   ],
+   "traits": [ "Frostbeast"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 9, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "8", "ne": "12+", "ht": 2, "pts": 115 }, { "s": "R", "cat": "spec", "sp": 9, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "16", "ne": "15+", "ht": 2, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "hearthguard-thunderers",
+   "name": "Hearthguard Thunderers",
+   "type": "Cavalry",
+   "rules": [ "Thunderous Charge (3)"
+   ],
+   "traits": [ "Varangur"
+   ],
+   "lim": "0",
+   "rows": [ { "s": "R", "cat": "spec", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "18", "ne": "17+", "ht": 3, "pts": 195 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "fallen",
+   "name": "Fallen",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (1)", "Iron Resolve (1)", "Strider"
+   ],
+   "traits": [ "Varangur"
+   ],
+   "lim": "0",
+   "rows": [ { "s": "R", "cat": "sup", "sp": 8, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "17+", "ht": 3, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "frostclaw-riders",
+   "name": "Frostclaw Riders",
+   "type": "Large Cavalry",
+   "rules": [ "Feint", "Fly", "Frostbite", "Headstrong", "Thunderous Charge (2)"
+   ],
+   "traits": [ "Frostbeast"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 10, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "8", "ne": "13+", "ht": 4, "pts": 135 }, { "s": "R", "cat": "sup", "sp": 10, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "16", "ne": "16+", "ht": 4, "pts": 195 }
+   ],
+   "opts": [ { "t": "Ice Bombs: 18\", Sh: 5+, Att:[6/12], Piercing (1)", "n": "", "p": { "T": 10, "R": 20 }, "fx": { "add": [ "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "frostfang-cavalry",
+   "name": "Frostfang Cavalry",
+   "type": "Large Cavalry",
+   "rules": [ "Crushing Strength (2)", "Strider", "Wild Charge (1)"
+   ],
+   "traits": [ "Barbarian", "Frostbeast"
+   ],
+   "rows": [ { "s": "T", "cat": "sup", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "15", "ne": "14+", "ht": 4, "pts": 165 }, { "s": "R", "cat": "sup", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "30", "ne": "17+", "ht": 4, "pts": 265 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "cavern-dweller",
+   "name": "Cavern Dweller",
+   "type": "Monster",
+   "rules": [ "Crushing Strength (3)", "Fearless", "Lifeleech (3)", "Strider"
+   ],
+   "traits": [ "Frostbeast"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 2, "att": "D6+7", "ne": "18+", "ht": 5, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "frost-giant",
+   "name": "Frost Giant",
+   "type": "Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (4)", "Height (6)", "Strider"
+   ],
+   "traits": [ "Frostbeast"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "D6+8", "ne": "20+", "ht": 6, "pts": 210 }
+   ],
+   "opts": [ { "t": "Giant Cleaver: Gain Slayer (D6 - Combat)", "n": "", "p": 0, "fx": {} }, { "t": "Giant Club: Gain Rampage (D6 - Combat)", "n": "", "p": 0, "fx": {} }, { "t": "Icy Breath (8)", "n": "Icy Breath (8)", "p": 25, "g": "sp", "fx": { "add": [ "Icy Breath (8)" ] } }
+   ]
+  },
+  {
+   "id": "mammoth",
+   "name": "Mammoth",
+   "type": "Titan",
+   "rules": [ "Brutal (2)", "Crushing Strength (2)", "Fearless", "Rampage (6 - Combat)", "Strider", "Thunderous Charge (2)", "Wild Charge (1)", "Base (80x100mm)"
+   ],
+   "traits": [ "Frostbeast"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 8, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "12", "ne": "18+", "ht": 5, "pts": 260 }
+   ],
+   "opts": [ { "t": "Javelins: 12\", Sh 4+, Att:6, Piercing (1)", "n": "", "p": 30, "fx": { "add": [ "Piercing (1)" ] } }
+   ]
+  },
+  {
+   "id": "ice-kin-bolt-thrower",
+   "name": "Ice Kin Bolt Thrower",
+   "type": "War Engine",
+   "rules": [ "Bolt Thrower: 48\", Blast (D3), Elite (Ranged), Frostbite, Piercing (2), Reload"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 6, "me": "-", "sh": "5+", "de": "4+", "us": 1, "att": "2", "ne": "12+", "ht": 2, "pts": 80 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [
+  {
+   "id": "talensens-company",
+   "name": "Talensen's Company",
+   "p": 370,
+   "cat": "core",
+   "who": "jorden-talensen",
+   "units": [ { "id": "brock-brockersen", "name": "Brock Brockersen", "type": "?", "rules": [ "Fly", "Height (4)", "Thunderous Charge (2)", "Ice Bombs: 18\", Frostbite, Piercing (1)" ], "traits": [ "Dwarf", "Talensen's Company" ], "rows": [ { "s": "1", "cat": "form", "sp": 10, "me": "3+", "sh": "4+", "de": "4+", "us": 2, "att": "5", "ne": "14+", "ht": 4, "pts": 130 } ], "opts": [], "form": "talensens-company" }, { "id": "wolfpack-hunters", "name": "Wolfpack Hunters", "type": "?", "rules": [ "Ensnare", "Scout", "Strider", "Thunderous Charge (1)", "Wild Charge (1)" ], "traits": [ "Barbarian", "Talensen's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "13+", "ht": 2, "pts": 110 } ], "opts": [], "form": "talensens-company" }, { "id": "wolfpack-warriors", "name": "Wolfpack Warriors", "type": "?", "rules": [ "Crushing Strength (2)", "Scout", "Strider", "Wild Charge (1)" ], "traits": [ "Barbarian", "Talensen's Company" ], "rows": [ { "s": "T", "cat": "form", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "14+", "ht": 2, "pts": 130 } ], "opts": [], "form": "talensens-company" }
+   ]
+  }
+ ],
+ "lib": [
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}

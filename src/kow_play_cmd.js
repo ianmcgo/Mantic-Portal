@@ -5,7 +5,7 @@ const k4pVoM = c => !c.cmd && c.R.includes("Valour of Man");
 const k4pCmdN = (c, o) => k4pVoM(c) ? 3 : (c.war ? 3 : 2) + (c.R.includes("Command Specialist") || (o && c.R.includes(`Command Specialist (${o.n})`)) ? 1 : 0);
 const k4pBigBy = (u, r) => k4pPals(u).some(v => v.tr.includes("Big") && kpDist(u, v) <= r);
 const k4pCmdTn = (c, o, u) => Math.max(2, o.tn - (k4pVoM(c) ? 1 : 0) - (k4pOwn(c).some(r => r.n === "Command Affinity" && (r.raw.includes(o.n.replace(/!$/, "")) || (u && (r.vs === u.nm || u.tr.includes(r.vs))))) ? 1 : 0) - (o.k === "sneaky" && u && k4pBigBy(u, 6) ? 1 : 0));
-const k4pCmdOdds = (c, o, u) => 1 - Math.pow((k4pCmdTn(c, o, u) - 1) / 6, k4pCmdN(c, o));
+const k4pCmdOdds = (c, o, u) => { const q = (k4pCmdTn(c, o, u) - 1) / 6, n = k4pCmdN(c, o); return 1 - Math.pow(q, n) - (o.min === 2 ? n * (1 - q) * Math.pow(q, n - 1) : 0); };
 const k4pShooty = u => kpIn(u) && !u.wav && u.ord !== "dbl" && u.ord !== "ch" && !k4pBusy(u);
 const k4pGunSh = u => u.guns.some(q => q.R.some(r => r.n === "Shattering")) || k4pOwn(u).some(r => r.n === "Shattering");
 const k4pSurgeGain = u => k4pFoes(u).some(f => k4pInArc(u, [f.x, f.y]) && Math.abs(kpLocal(u, [f.x, f.y])[0]) < (u.w + f.w) / 2 - 0.5 && kpDist(u, f) > 1.5 && kpDist(u, f) <= 7) ? 1 : 0;
@@ -64,6 +64,12 @@ const K4P_CMD = {
     return k4pPRout(u, k4pBack(u), "combat", L.map(l => l.v)) > 0.55 && !L.some(l => k4pPRout(l.v, k4pHits(u, l.v, l.vf), "combat", [u]) >= 0.2) && !k4pFoes(u).some(f => !k4pBusy(f) && !f.wav && f.sp && kpDist(f, u) <= k4pChR(f).max + 8) ? 6 : 0;
   }},
   sneaky: {ok: u => !k4pHas(u, "Stealthy"), on: u => k4pSetSt(u, "snky", 1, 1), ai: u => u.ord && !k4pBusy(u) ? Math.min(5, k4pFoes(u).filter(f => !k4pBusy(f) && f.guns.some(q => q.r + f.sp >= kpDist(u, f))).length * 1.5) * (0.5 + u.pts / 300) : 0},
+  talannar: {ok: u => parseInt(u.me) && !k4pHas(u, "Vicious", "c"), on: u => k4pSetSt(u, "tala", 1, 0), ai: u => u.ord && k4pBusy(u) && u.ord !== "with" ? 4 + Math.min(6, (parseInt(u.att) || 0) * 0.2) : 0},
+  chilling: {ok: u => !u.ord, on: u => k4pSetSt(u, "chil", 1, 0), ai: u => {
+    if (u.ord || k4pHas(u, "Cloak of Death")) return 0;
+    const m = k4pBusy(u) || u.wav ? 0 : k4pSp(u) * 0.8, n = k4pFoes(u).filter(f => kpDist(u, f) <= 6 + m);
+    return 2.4 * n.length + n.filter(f => f.sp > 4 && !k4pBusy(f)).length;
+  }},
   overch: {ok: u => !u.ord, on: (u, n) => { k4pSetSt(u, "ovch", 1, 0); k4pLog(`${k4pNm(u)} takes ${k4pHurt(u, n)} damage (Overcharge!).`, u.side); }, ai: u => u.ord || u.dmg > k4pNeB(u) * 0.5 ? 0 : 2.2 * k4pFoes(u).filter(f => kpDist(u, f) <= 6).length - 2.2},
   thorns: {on: u => k4pSetSt(u, "ent", 1, 1), ai: u => u.ord && k4pBusy(u) ? 9 * k4pPRout(u, k4pBack(u), "combat", k4pLinks(u).map(l => l.v)) : 0},
   nimble: {ok: u => !u.ord && !k4pBusy(u) && u.sp, on: (u, n) => k4pSetSt(u, "spr", n, 0), ai: u => K4P_CMD.sprint.ai(u) * 1.4},
@@ -85,11 +91,11 @@ function k4pCmdFor(c, o) {
 const k4pCmdCan = c => !!c && (c.cmd || k4pVoM(c)) && kpIn(c) && P4.g.phase === "move" && (c.cmdN || 0) < k4pCmdMax(c);
 const k4pCmds = c => k4pCmdCan(c) ? k4pOrds(c.side).filter(o => !k4pVoM(c) || o.k === "will").map(o => ({o, L: k4pCmdFor(c, o)})).filter(x => x.L.length) : [];
 function k4pCmdGo(c, o, u) {
-  const tn = k4pCmdTn(c, o, u), D = Array.from({length: k4pCmdN(c, o)}, () => kpRoll(6)), n = D.filter(v => v >= tn).length;
+  const tn = k4pCmdTn(c, o, u), D = Array.from({length: k4pCmdN(c, o)}, () => kpRoll(6)), hit = D.filter(v => v >= tn).length, n = hit >= (o.min || 1) ? hit : 0;
   c.cmdN = (c.cmdN || 0) + 1;
-  k4pQ(`${k4pNm(c)}: ${o.n} ${tn}+`, D.map(v => pcDie("d6", v, k4pCol(c), v >= tn)), n ? "It works" : "It fails", [c.id, u.id]);
-  k4pLog(`${k4pNm(c)} gives ${k4pNm(u)} the Command Order ${o.n}: ${D.join(", ")} against ${tn}+, ${n ? "it works" : "it fails"}.`, c.side);
-  if (n) { u.cmdT = P4.g.tc; K4P_CMD[o.k].on(u, n); if (o.by === "Gastromancy" && c.R.includes("Chef Supreme")) { k4pSetSt(c, "chef", 1, 1); k4pSetSt(u, "chefn", 1, 1); k4pLog(`Chef Supreme: ${k4pNm(u)} has +1 Nerve and ${k4pNm(c)} has Rallying.`, c.side); } }
+  k4pQ(`${k4pNm(c)}: ${o.n} ${tn}+${o.min ? `, ${o.min} needed` : ""}`, D.map(v => pcDie("d6", v, k4pCol(c), v >= tn)), n ? "It works" : "It fails", [c.id, u.id]);
+  k4pLog(`${k4pNm(c)} gives ${k4pNm(u)} the Command Order ${o.n}: ${D.join(", ")} against ${tn}+${o.min ? ` with ${o.min} needed` : ""}, ${n ? "it works" : "it fails"}.`, c.side);
+  if (n) { u.cmdT = P4.g.tc; K4P_CMD[o.k].on(u, n); if (c.R.includes("Clarion's Command") && !k4pHas(u, "Headstrong")) { k4pSetSt(u, "clar", 1, 0); k4pLog(`${k4pNm(u)} has Headstrong until the end of the Turn (Clarion's Command).`, c.side); if (u.wav && !u.ord) k4pHs(u); } if (o.by === "Gastromancy" && c.R.includes("Chef Supreme")) { k4pSetSt(c, "chef", 1, 1); k4pSetSt(u, "chefn", 1, 1); k4pLog(`Chef Supreme: ${k4pNm(u)} has +1 Nerve and ${k4pNm(c)} has Rallying.`, c.side); } }
   return n;
 }
 function k4pAICmd() {
@@ -103,7 +109,7 @@ function k4pAICmd() {
 }
 function k4pCmdSpec(c) {
   const C = P4.cmd, L = k4pCmds(c), at = {x: c.x, y: c.y, r: kpRad(c)}, x = k4pBtn("cmdx", "✕");
-  if (C.o == null) return {...at, h: kpWhy(`${esc(k4pNm(c))} gives a Command Order (${k4pCmdN(c)} dice, within ${k4pCmdR(c)}"):`) + L.map(q => k4pBtn("cmdo", `📣 ${esc(q.o.n)} <small>${k4pCmdTn(c, q.o)}+${k4pCmdN(c, q.o) > k4pCmdN(c) ? `, ${k4pCmdN(c, q.o)} dice` : ""}</small>`, ` data-n="${esc(q.o.n)}"`)).join("") + x};
+  if (C.o == null) return {...at, h: kpWhy(`${esc(k4pNm(c))} gives a Command Order (${k4pCmdN(c)} dice, within ${k4pCmdR(c)}"):`) + L.map(q => k4pBtn("cmdo", `📣 ${esc(q.o.n)} <small>${k4pCmdTn(c, q.o)}+${q.o.min ? ` ×${q.o.min}` : ""}${k4pCmdN(c, q.o) > k4pCmdN(c) ? `, ${k4pCmdN(c, q.o)} dice` : ""}</small>`, ` data-n="${esc(q.o.n)}"`)).join("") + x};
   const q = L.find(z => z.o.n === C.o);
   if (!q) return {...at, h: kpWhy("No unit can get this order.") + x};
   return {...at, h: kpWhy(`<b>${esc(q.o.n)}</b><br>${esc(q.o.t)}`) + q.L.map(u => k4pBtn("cmdt", `${esc(k4pNm(u))}${k4pCmdTn(c, q.o, u) < k4pCmdTn(c, q.o) ? ` <small>${k4pCmdTn(c, q.o, u)}+</small>` : ""}`, ` data-v="${u.id}"`)).join("") + x};

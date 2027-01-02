@@ -202,7 +202,7 @@ const k4Img = b => k4Pic(b) ? `<div class="uimg"><img src="${esc(k4Pic(b))}" alt
 const k4Thumb = b => k4Pic(b) ? `<img class="thumb" src="${esc(k4Pic(b))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;thumb none&quot;></span>'">` : `<span class="thumb none"></span>`;
 const k4WikiBtn = a => `<a class="dz-btn" href="pannithor.html#${esc(a.id)}">📚 ${esc(a.name)} in the Pannithor wiki</a>`;
 const k4FormName = (fid, b) => (k4All(fid).flatMap(u => u.opts || []).find(o => o.form && o.form.includes(b.id)) || {}).n || "";
-const k4OrdWho = o => [o.who.length ? `${o.who.join(" or ")} only.` : "", o.inf ? "Infantry only." : "", o.no ? `Not for units with the ${o.no} Trait.` : ""].filter(Boolean).join(" ");
+const k4OrdWho = o => [o.who.length ? `${o.who.join(" or ")} only.` : "", o.inf ? "Infantry only." : "", o.no ? `Not for units with the ${o.no} Trait.` : "", o.min ? `Needs ${o.min} successful dice.` : ""].filter(Boolean).join(" ");
 function k4OrdersHtml(fid) {
   const L = K4.orders[fid];
   return L && L.length ? `<h3 class="dz-h3">Command Orders</h3><div class="ff-wpwrap"><table class="dz-wp k4-ord"><thead><tr><th>Order</th><th>Needs</th><th>Effect</th></tr></thead><tbody>${L.map(o => `<tr><td><b>${esc(o.n)}</b></td><td>${o.tn}+</td><td>${k4OrdWho(o) ? `<i>${esc(k4OrdWho(o))}</i> ` : ""}${esc(o.t)}</td></tr>`).join("")}</tbody></table></div>` : "";

@@ -21,6 +21,9 @@ function k4pPr(s) {
   if (o.n === "Aura" && b) {
     const q = b.match(/^(.+?)(?: - (.+?)(?: only)?)?(?:,? (\d+)")?$/);
     o.in = k4pPr(q[1]); o.only = (q[2] || "").replace(/ Traits?$/, ""); o.r = +q[3] || 6;
+  } else if (o.n === "Battle Presence" && b) {
+    const q = b.match(/^(.+?)(?: - ([^()]+?) only)?$/);
+    o.bp = k4pPr(q[1]); o.only = (q[2] || "").replace(/ Traits?$/, "");
   } else if (b) {
     const q = b.match(/^(.*?) ?vs\.? (.+)$/);
     if (q) { b = q[1]; o.vs = q[2]; }
@@ -49,6 +52,7 @@ const k4pAff = u => u.R.includes("Elemental Affinity") && kpIn(u) && !!P4.g && P
 const k4pPlus = u => (u.R.includes("Enraged") ? u.dmg : 0) + (k4pSt(u, "scream") ? 3 : 0);
 const k4pThund = (u, ch) => u.R.includes("Rolling Thunder") && ch ? k4pSt(u, "rt") || (u.ch ? 0 : Math.round(k4pAvg(k4pVar(u, "Wild Charge", "c")))) : 0;
 const k4pDogs = u => u.R.includes("Iron Resolve (n)") ? k4pPals(u).filter(v => v.tr.includes("Hetronburg Dogs") && kpDist(u, v) <= 6).length : 0;
+const k4pWith = (u, v) => { const F = w => P4.g.links.filter(l => l.a === w.id || l.b === w.id).map(l => l.a === w.id ? l.b : l.a), A = F(u); return A.length > 0 && F(v).some(x => A.includes(x)); };
 function k4pAll(u) {
   const g = P4.g, st = [];
   if (k4pSt(u, "fast")) st.push("Wild Charge (1)", "Thunderous Charge (1)");
@@ -62,20 +66,22 @@ function k4pAll(u) {
   if (k4pSt(u, "snky")) st.push("Stealthy");
   if (k4pSt(u, "runa")) st.push("Feint");
   if (k4pSt(u, "ovch")) st.push("Cloak of Death");
-  if (k4pSt(u, "cute")) st.push("Vicious (Combat)");
+  if (k4pSt(u, "chil")) st.push("Cloak of Death");
+  if (k4pSt(u, "clar")) st.push("Headstrong");
+  if (k4pSt(u, "cute") || k4pSt(u, "tala")) st.push("Vicious (Combat)");
   if (k4pAff(u)) st.push("Elite");
   const own = st.length ? k4pOwn(u).concat(st.map(k4pPr)) : k4pOwn(u);
   if (!g || !g.aura || !kpIn(u)) return own;
-  const B = {};
+  const B = {}, put = r => { const k = r.n + r.plus + r.ph + r.vs; if (!B[k] || parseInt(r.v) > parseInt(B[k].v)) B[k] = r; };
   g.units.forEach(v => {
     if (v.side !== u.side || !kpIn(v)) return;
+    if (v !== u) k4pOwn(v).forEach(r => { if (r.bp && (!r.only || k4pIsT(u, r.only)) && k4pWith(u, v)) put(r.bp); });
     const L = k4pOwn(v).filter(r => r.in);
     if (k4pSt(v, "veil")) L.push(k4pPr("Aura (Stealthy)"));
     L.forEach(r => {
       if (r.only && !k4pIsT(u, r.only) && u.nm !== r.only) return;
       if (v !== u && kpDist(u, v) > k4pReachA(v, r.r)) return;
-      const k = r.in.n + r.in.plus + r.in.ph + r.in.vs;
-      if (!B[k] || parseInt(r.in.v) > parseInt(B[k].v)) B[k] = r.in;
+      put(r.in);
     });
   });
   const add = Object.values(B);
@@ -298,7 +304,7 @@ const k4pDs = v => !v.k ? String(v.f) : `${v.k > 1 ? v.k : ""}D${v.d}${v.f ? "+"
 const k4pCan = u => kpIn(u) && !u.shot && !u.wav && u.ord !== "dbl" && u.ord !== "ch" && !k4pBusy(u) && (u.guns.length || u.mag.length);
 function k4pShot(u, i, v, ord) {
   const q = u.guns[i], o = ord === undefined ? u.ord : ord, still = !o || o === "halt", rules = (q.art ? [] : k4pOwn(u)).concat(q.R, k4pSt(u, "eye") && !q.art ? [k4pPr("Elite (Ranged)")] : []), has = n => rules.some(r => k4pOn(r, n, "r", v)), d = kpDist(u, v);
-  if ((q.once && (u.used || {})[q.n]) || (q.att === "dmg" && !u.dmg) || d > q.r + 0.001 || k4pBusy(v) || (!still && has("Reload")) || (has("Indirect") && d <= 12 && !has("No minimum range"))) return null;
+  if ((q.once && (u.used || {})[q.n]) || (q.att === "dmg" && !u.dmg) || d > q.r + 0.001 || k4pBusy(v) || (!still && has("Reload")) || (has("Indirect") && d <= 12 && !has("No minimum range") && !has("Bird's Eye View"))) return null;
   const a0 = u.a;
   if (k4pInd(u)) u.a = kpDir(v.x - u.x, v.y - u.y);
   let r = null;
@@ -358,7 +364,7 @@ function k4pSpellAt(u, i, v, ord) {
   let n = D.blood ? v.dmg : m.d + (D.acid ? parseInt(v.de) : 0) + (D.n === "Surge" && k4pSt(v, "cask") ? 6 : 0) + (D.n === "Lightning Bolt" && !m.art && u.R.includes("Faith in Humanity") ? Math.min(3, k4pPals(u).filter(w => (w.tr || []).includes("Stoic") && kpDist(u, w) <= 6).length) : 0);
   if (mm && k4pDev(u)) n = Math.floor(n / 2);
   if (mm && h.half && !ref) n = Math.floor(n / 2);
-  const S = {k: "spell", q: i, v: v.id, n0: D.n, d, cov, n, avg: n, need, half: mm && h.half && !ref, dn: k4pNeed(de - pi + (k4pSt(u, "weak") ? 1 : 0)).need, el: (has("Elite") || (!m.art && k4pAff(u))) && !D.noel, vi: has("Vicious"), bl: D.bl || "", sh: D.sh || "", fb: D.fb, dm: !!D.d, hits: n * (7 - need) / 6 * (D.bl ? 2 : 1)};
+  const S = {k: "spell", q: i, v: v.id, n0: D.n, d, cov, n, avg: n, need, half: mm && h.half && !ref, dn: k4pNeed(de - pi + (k4pSt(u, "weak") ? 1 : 0)).need, el: (has("Elite") || (!m.art && (k4pAff(u) || (u.R.includes("Chilling Accuracy") && (v.side === u.side || k4pSt(v, "frz")))))) && !D.noel, vi: has("Vicious"), bl: D.bl || "", sh: D.sh || "", fb: D.fb, dm: !!D.d, hits: n * (7 - need) / 6 * (D.bl ? 2 : 1)};
   S.e = D.d ? k4pExp(S) : 0;
   return S;
 }
