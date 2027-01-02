@@ -268,7 +268,7 @@ function k4pTurn(s) {
   k4pLog(`Round ${g.turn}, ${k4pHer(s)} Turn.`, s);
   g.units.forEach(u => {
     if (u.side !== s || !kpIn(u)) return;
-    Object.assign(u, {ord: null, shot: false, ch: false, hin: false, noCh: false, fought: false, amu: null, twL: false, cmdN: 0, guns: u.guns.filter(q => !q.tmp), feint: false, from: null, wavS: !!u.wav, ret: k4pHas(u, "Retaliate!") && k4pLinks(u).length > 1});
+    Object.assign(u, {ord: null, shot: false, ch: false, hin: false, noCh: false, fought: false, amu: null, twL: false, cmdN: 0, guns: u.guns.filter(q => !q.tmp), mag: u.mag.filter(q => !q.tmp), feint: false, from: null, wavS: !!u.wav, ret: k4pHas(u, "Retaliate!") && k4pLinks(u).length > 1});
     if (u.dmg && u.R.includes("Darklord's Onyx Ring") && !u.used.onyx) { u.used.onyx = 1; const D = Array.from({length: u.dmg}, () => kpRoll(6)), n = D.filter(v => v > 3).length; k4pQ(`${k4pNm(u)}, Darklord's Onyx Ring: 4+`, D.map(v => pcDie("d6", v, k4pCol(u), v > 3)), null, [u.id]); u.dmg -= n; k4pLog(`The Onyx Ring heals ${n} damage on ${k4pNm(u)}.`, s); }
     if (u.wav && (k4pHas(u, "Headstrong") || (u.will && u.will === g.tc - 2))) k4pHs(u);
   });

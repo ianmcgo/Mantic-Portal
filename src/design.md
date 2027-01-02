@@ -1831,12 +1831,28 @@ Ian, 1 Jan 2027: any unit in a list can be duplicated, in every builder. A new b
 - Epic Warpath already had ⧉. A unit loaded in a transport is its own unit, so it is not copied with the transport.
 - Saved lists keep their format, so Play reads copies like any other unit.
 
+## Salamanders (v1.237)
+
+Source: Ian's saved Mantic Companion page (2 Jan 2027, 32 units, Defenders of Haelthorn), saved with an empty list, so Command Orders and rule texts were missing.
+
+- Orders and rules come from autumn 2026 printouts (kowmasters.com/files/lists/491/595, a tournament list on puggimer.net) and the Tabletop Battles article on the Arrogance changes, in own words.
+- No text found: the spell Smoulder (`hide` and `missing`).
+- Guesses: Path of Fire succeeds on 4+ (the older Will of the Ancients does). Height 3 on a raptor, 4 on a rhinosaur. Poisoned Edges and Favoured Hatchlings need a Ghekkotah Clutch Warden in the army (`with`), because both are rules of that unit.
+- New option key `gopt`: the General must have the option of that name (Killer Instinct needs Lord of the Hunt). Checked in `k4Issues`.
+- Orders in K4P_CMD: `cflame` (a Fireball in `u.mag` with `tmp`, removed in `k4pTurn`), `kshield` (`min: 2` successes, used by `k4pCmdOdds` and `k4pCmdGo`, +1 in `k4pDe`), Rekindle uses `tonic`. `pathfire` is split by `k4pOrds` into Path of Fire: Speed (`pfsp`) and Path of Fire: Pathfinder (`pfpa`); two successes give both. States spr and pf both stop a Charge!.
+- Battle Presence works for all armies: `k4pPr` reads it like an Aura, `k4pAll` gives it to other friends with a shared enemy (`k4pWith`). The Tabletop Battles article confirmed the earlier guess, so it left `missing` of the Dwarfs and the Kingdoms of Men.
+- Unbreakable Spirit: `k4pSpirit`, no Nerve test while not Devastated, no Withdraw!. Glory of Old: `k4pGlory`, three dice, the two lowest count; the AI reckons it as +1.5 Nerve.
+- Fuel for the Fire and Elemental Spark skip spells with `lib` or `art`.
+- Pictures: `k4_img_salamanders.py <folder>`, needs scipy. `@` is a picture of this repository, `=` a photo with its scene. Stand-ins are named under the picture: Ylatar, Hraath, Herald, Ghekkotah Hunters, Ancients, Fire Drake.
+- Wiki: the Herald is on the Clan Lord page, because `salamander-herald` is an Armada ship. The Slasher and the Hunters are on the Ghekkotah Warriors page.
+- Test: 92 AI games covering every unit against the other armies; builder, wiki and printout at 1300 and 390 px, Play at 1300 px.
+
 ## Kingdoms of Men (v1.236)
 
 Source: Ian's saved Mantic Companion page (30 units, no Formations), saved with an empty list, so Command Orders and some rules were missing.
 
 - Command Orders and Faith in Humanity come from autumn 2026 tournament printouts (kowmasters.com/files/lists/506/5, 506/925, 491/798, 497/925), older than the Arrogance book. Written in own words.
-- No text found: Bob or Amanda, The Captain, Redeploy, Battle Presence. Listed in `missing` and in K4P_PLANNED.
+- No text found: Bob or Amanda, The Captain, Redeploy. Listed in `missing` and in K4P_PLANNED. (Battle Presence works since v1.237.)
 - New extra.json keys: `gen.trait` {unit: [traits]} changes Traits while this unit is the General (The Captain, Militia Mob). Option `lim: "R"` limits how many units may take the option (Duke's Retainers), checked in `k4Issues`.
 - Orders in K4P_CMD: `will` (Headstrong and Inspiring (Self), virtual rules in `k4pAll`) and `brace` (+1 De on the front in `k4pShield`, lost on At the Double! or Charge!).
 - Guess: Indomitable Will on a Wavering unit that has no order yet rolls Headstrong at once (`k4pHs`), and it counts again at the start of the unit's next Turn (`u.will === g.tc - 2`, like Stubborn).

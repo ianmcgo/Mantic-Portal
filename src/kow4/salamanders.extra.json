@@ -1,0 +1,79 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 2 January 2027. The saved page did not show the army's Command Orders, so they follow list printouts of this army from autumn 2026 and Tabletop Battles' article on the Arrogance changes. The 4+ of Path of Fire is a guess. Smoulder, this army's own spell, is left out because no source so far says what it does.",
+ "hide": ["Smoulder"],
+ "missing": ["Smoulder"],
+ "rules": [
+  ["Battle Presence", "Other friendly units that fight in the same Combat as this unit have the rule in brackets. If a Trait is named, only units with that Trait have it."],
+  ["Conflagration of Pain", "When this unit casts Fireball, the spell has Piercing (1)."],
+  ["Elemental Spark", "When it casts a spell that is not from the Arcane Library, it rolls 1 more die for each friendly unit with the Elemental Trait within 6\", up to 2 more."],
+  ["Favoured Hatchlings", "One Regiment of Ghekkotah Hunters in the army may buy the upgrade Favoured Hatchlings."],
+  ["Fuel for the Fire", "While it is within 6\" of a friendly unit with the Flamebound Trait, its spells that are not from the Arcane Library have Elite."],
+  ["Glory of Old", "When another friendly unit with the Defenders of Haelthorn Trait within 6\" takes a Nerve test, it rolls three dice and keeps the two lowest."],
+  ["Poisoned Edges", "Ghekkotah units in the army may buy the upgrade Poisoned Edges, where their entry lists it."],
+  ["Unbreakable Spirit", "This unit can never Withdraw! It takes no Nerve tests until it is Devastated."],
+  ["Wildfire Phoenix", "One Phoenix in the army may become a Wildfire Phoenix."]
+ ],
+ "orders": {
+  "Tenacity!": {"tn": "3+"},
+  "Tactical Retreat!": {"tn": "4+"},
+  "Cleansing Flame": {"tn": "4+", "k": "cflame", "who": ["Flamebound"], "t": "Until the end of the Turn the unit has the spell Fireball (n+2), where n is the number of command dice that succeeded."},
+  "Shield of Kthorlaq": {"tn": "4+", "k": "kshield", "t": "Needs two successes. Until the start of its next Turn the unit has +1 Defence, to a best of 6+."},
+  "Rekindle": {"tn": "3+", "k": "tonic", "who": ["Flamebound"], "t": "Until the end of the Turn the unit has Lifeleech (+n), where n is the number of command dice that succeeded."},
+  "Path of Fire": {"tn": "4+", "k": "pathfire", "t": "The unit cannot Charge! this Turn. It has +1 Speed or Pathfinder until the end of the Turn, your choice, or both with two successes."}
+ },
+ "forms": {"defenders-of-haelthorn": {"fx": {"trait": ["Defenders of Haelthorn"]}, "note": "Z'akke gains the Defenders of Haelthorn Trait."}},
+ "units": {
+  "clan-lord": {
+   "opts": {"0": {"n": "Kaisenor Raptor", "t": "Kaisenor Raptor: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}},
+   "gen": {"t": "Gains Command Affinity (Path of Fire). Regiments and Hordes of Ceremonial Guard are Core.", "add": ["Command Affinity (Path of Fire)"], "cat": [{"u": "ceremonial-guard", "s": "R", "to": "core"}, {"u": "ceremonial-guard", "s": "H", "to": "core"}]}},
+  "firebrand": {
+   "gen": {"t": "Gains Aura (Elite - Corsair Trait only). Regiments of Corsairs are Core.", "add": ["Aura (Elite - Corsair Trait only)"], "cat": [{"u": "corsairs", "s": "R", "to": "core"}]}},
+  "ylatar": {"stand": "Picture: a veteran Salamander from Vanguard, no photo of Ylatar found",
+   "gen": {"t": "Gains Aura (Iron Resolve (+1)).", "add": ["Aura (Iron Resolve (+1))"]}},
+  "hraath-flamespitter": {"stand": "Picture: a Salamander Prime from Vanguard, no photo of Hraath found",
+   "gen": {"t": "Regiments of Fire Elementals are Core.", "cat": [{"u": "fire-elementals", "s": "R", "to": "core"}]}},
+  "clan-lord-on-fire-drake": {
+   "opts": {
+    "0": {"n": "Wings", "t": "Wings: Fly and Sp 10"},
+    "1": {"n": "Lord of the Hunt", "ex": "lord", "need": "clan-lord-on-fire-drake", "t": "Lord of the Hunt (General only): Aura (Thunderous Charge (+1) - Monster only). Lekelidons are Specialist and have the Killer Instinct upgrade for free", "cat": [{"u": "lekelidon", "to": "spec"}], "fx": {"spd": 0, "att": "", "drop": [], "add": ["Aura (Thunderous Charge (+1) - Monster only)"]}},
+    "2": {"n": "Lord of Thunder", "ex": "lord", "need": "clan-lord-on-fire-drake", "t": "Lord of Thunder (General only): Aura (Brutal (+1) - Rhinosaur Cavalry only). Rhinosaur Cavalry are Specialist", "cat": [{"u": "rhinosaur-cavalry", "to": "spec"}], "fx": {"add": ["Aura (Brutal (+1) - Rhinosaur Cavalry only)"]}}},
+   "gen": {"t": "Choose Lord of the Hunt or Lord of Thunder in the options below."}},
+  "rakwas": {
+   "gen": {"t": "Gains Aura (Vicious (Combat)).", "add": ["Aura (Vicious (Combat))"]}},
+  "herald": {"stand": "Picture: a Ceremonial Guard with a spear, no photo of a Herald found",
+   "opts": {"0": {"n": "Kaisenor Raptor", "t": "Kaisenor Raptor: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}}},
+  "mage-priest": {
+   "opts": {"0": {"n": "Kaisenor Raptor", "t": "Kaisenor Raptor: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}}},
+  "battle-captain": {
+   "opts": {
+    "0": {"n": "Kaisenor Raptor", "ex": "mt", "t": "Kaisenor Raptor: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}},
+    "1": {"n": "Rhinosaur", "ex": "mt", "t": "Rhinosaur: Hero/Lrg Cav, Sp 7, Att 6, Ne 15+, Brutal (1), Fearless and Thunderous Charge (1), but no Individual", "fx": {"spd": 7, "att": "6", "ne": "15+", "type": "Hero/Lrg Cav", "ht": 4, "drop": ["Individual"], "add": ["Brutal (1)", "Fearless", "Thunderous Charge (1)"]}}}},
+  "artakl": {"note": "One Regiment of Ghekkotah Hunters is Core instead of Specialist.", "cat": [{"u": "ghekkotah-hunters", "s": "R", "to": "core", "n": 1}]},
+  "zakke": {"note": "May bring the Defenders of Haelthorn."},
+  "ghekkotah-warriors": {
+   "opts": {
+    "0": {"n": "Legion", "t": "Legion (Hordes only, needs a Ghekkotah Clutch Warden): Att 30, Ne 27+, Unit Strength +1, 200x120mm base", "p": 35, "sz": ["H"], "with": "ghekkotah-clutch-warden", "fx": {"att": "30", "ne": "27+", "us": 1, "base": "200x120", "size": "Legion"}},
+    "1": {"n": "Poisoned Edges", "with": "ghekkotah-clutch-warden", "t": "Poisoned Edges: Deadly Blow (Combat)", "fx": {"add": ["Deadly Blow (Combat)"]}}}},
+  "ghekkotah-hunters": {"stand": "Picture: Mantic's art of a Ghekkotah, no photo of Hunters found",
+   "opts": {
+    "0": {"n": "Bows", "t": "Bows (24\", Vicious (Ranged)) instead of blowpipes", "fx": {"drop": ["Blowpipes: 18\", Vicious (Ranged)"], "add": ["Bows: 24\", Vicious (Ranged)"]}},
+    "1": {"n": "Favoured Hatchlings", "p": 5, "sz": ["R"], "with": "ghekkotah-clutch-warden", "t": "Favoured Hatchlings [U] (one Regiment): Me 4+", "fx": {"me": "4+"}},
+    "2": {"n": "Poisoned Edges", "with": "ghekkotah-clutch-warden", "t": "Poisoned Edges: Deadly Blow", "fx": {"add": ["Deadly Blow"]}}}},
+  "ancients": {"stand": "Picture: Ancients riding Rhinosaurs, no photo of them on foot found"},
+  "lekelidon": {
+   "opts": {"0": {"n": "Killer Instinct", "need": "clan-lord-on-fire-drake", "gopt": "Lord of the Hunt", "t": "Killer Instinct (free with Lord of the Hunt): Sp 7, Att 7 and Wild Charge (D3), but no Caustic Spit", "fx": {"sh": "-", "drop": ["Caustic Spit: 18\", Piercing (1)"], "add": ["Wild Charge (D3)"]}}}},
+  "phoenix": {
+   "opts": {
+    "0": {"n": "Heal (4)", "ex": "ph", "t": "Heal (4)", "fx": {"add": ["Heal (4)"]}},
+    "1": {"n": "Firesparks", "ex": "ph", "t": "Firesparks: 18\", Sh 5+, Att 10", "fx": {"sh": "5+", "add": ["Firesparks: 18\", Att: 10"]}},
+    "2": {"n": "Heal and Firesparks", "ex": "ph", "t": "Both Heal (4) and Firesparks (18\", Sh 5+, Att 10)", "fx": {"sh": "5+", "add": ["Heal (4)", "Firesparks: 18\", Att: 10"]}},
+    "3": {"n": "Wildfire Phoenix", "ex": "ph", "with": "hraath-flamespitter", "t": "Wildfire Phoenix [U] (Hraath in the army): Att 8, Vicious (Combat) and Battle Presence (Vicious - Flamebound Trait only). No other options", "fx": {"att": "8", "add": ["Vicious (Combat)", "Battle Presence (Vicious - Flamebound Trait only)"]}}}},
+  "fire-drake": {"stand": "Picture: the Clan Lord on Fire Drake, whose kit has the drake",
+   "opts": {"0": {"n": "Wings", "t": "Wings: Fly and Sp 10"}}},
+  "ghekkotah-slasher": {
+   "opts": {"0": {"n": "Poisoned Edges", "with": "ghekkotah-clutch-warden", "t": "Poisoned Edges: Deadly Blow (Ranged)", "fx": {"add": ["Deadly Blow (Ranged)"]}}}},
+  "haelthorn-salamanders": {"type": "Heavy Infantry"},
+  "jandrixs-scouts": {"type": "Infantry"},
+  "valths-lancers": {"type": "Cavalry"}
+ }
+}
