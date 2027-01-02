@@ -89,7 +89,7 @@ function k4ArtWhy(l, u, a) {
 function k4Profile(l, u) {
   const b = k4Base(l.faction, u.u);
   if (!b) return null;
-  const r = Object.assign({}, k4Row(b, u.s)), ri = b.rows.findIndex(x => x.s === r.s), sp = b.rules.map(x => x.replace(/Att: (\d+(?:\/\d+)+)/, (m, v) => `Att: ${v.split("/")[ri] || v}`)), tr = b.traits.slice(), on = (u.o || []).map(i => b.opts[i]).filter(o => o && (!o.sz || o.sz.includes(u.s)));
+  const r = Object.assign({}, k4Row(b, u.s)), ri = b.rows.findIndex(x => x.s === r.s), sp = b.rules.flatMap(x => { const q = /^(.+?) \(Only when (\w+) Unit Size is chosen\)$/.exec(x); return !q ? [x] : K4.sizes[r.s] === q[2] ? [q[1]] : []; }).map(x => x.replace(/Att: (\d+(?:\/\d+)+)/, (m, v) => `Att: ${v.split("/")[ri] || v}`)), tr = b.traits.slice(), on = (u.o || []).map(i => b.opts[i]).filter(o => o && (!o.sz || o.sz.includes(u.s)));
   const art = K4.artefacts.find(a => a.n === u.art) || null;
   let type = b.type, pts = r.pts, base = b.base || "";
   if (b.warlord && k4General(l) === u) { const ga = b.gen && b.gen.add || []; sp.push("Command Specialist"); if (!ga.some(x => x.startsWith("Command Projection"))) sp.push('Command Projection (15")'); ga.forEach(x => k4AddRule(sp, x)); }
@@ -103,6 +103,7 @@ function k4Profile(l, u) {
     if (fx.spd) r.sp = fx.spd;
     if (fx.sp) r.sp += fx.sp;
     if (fx.us) r.us += fx.us;
+    if (fx.attp) r.att = String(parseInt(r.att) + fx.attp);
     if (fx.base) base = fx.base;
     if (fx.nep) r.ne = k4Plus(r.ne, fx.nep);
     if (fx.dep) r.de = `${Math.max(2, parseInt(r.de) + fx.dep)}+`;
