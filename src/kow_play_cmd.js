@@ -32,6 +32,12 @@ const k4pShooty = u => kpIn(u) && !u.wav && u.ord !== "dbl" && u.ord !== "ch" &&
 const k4pGunSh = u => u.guns.some(q => q.R.some(r => r.n === "Shattering")) || k4pOwn(u).some(r => r.n === "Shattering");
 const k4pSurgeGain = u => k4pFoes(u).some(f => k4pInArc(u, [f.x, f.y]) && Math.abs(kpLocal(u, [f.x, f.y])[0]) < (u.w + f.w) / 2 - 0.5 && kpDist(u, f) > 1.5 && kpDist(u, f) <= 7) ? 1 : 0;
 const K4P_CMD = {
+  raise: {ok: u => parseInt(u.me), on: (u, n) => k4pSetSt(u, "rais", n + 1, 0), ai: u => K4P_CMD.tonic.ai(u) * 1.3},
+  dance: {ok: u => k4pSham(u) && !u.ord && !k4pBusy(u) && u.sp, on: u => k4pSetSt(u, "danc", /^Infantry/.test(u.cls) ? 2 : 1, 0), ai: u => {
+    if (u.ord || k4pBusy(u) || u.wav || k4pEng(u)) return 0;
+    if (/^Infantry/.test(u.cls) && k4pCharges(u).some(c => c.hin === "terrain" && !c.rnd)) return 8;
+    return k4pRole(u) !== "foot" || k4pFoes(u).some(v => kpDist(u, v) <= k4pChR(u).max + 7) ? 0 : 2.5;
+  }},
   tenacity: {on: u => k4pSetSt(u, "ten", 1, 0), ai: u => u.ord && k4pBusy(u) ? 2 + u.pts * 0.01 : 0},
   retreat: {ok: u => !u.ord && !k4pBusy(u) && u.sp, on: u => k4pSetSt(u, "retr", 1, 0), ai: () => 0},
   mastiff: {ok: k4pShooty, on: u => { u.guns.push({n: "Mutated Throwing Mastiff", r: 15, att: "8", sh: "4+", R: [], art: true, fix: 1, tmp: P4.g.tc}); }, ai: u => u.ord && k4pShooty(u) && k4pFoes(u).some(v => kpDist(u, v) <= 15 && !k4pBusy(v) && k4pInArc(u, [v.x, v.y])) ? u.guns.length || u.mag.length ? 1 : 12 : 0},
@@ -60,7 +66,7 @@ const K4P_CMD = {
     return n ? 2 + n + u.pts * 0.01 : 0;
   }},
   stubborn: {on: u => { k4pSetSt(u, "stub", 1, 1); u.stub = P4.g.tc; }, ai: u => u.ord && (k4pBusy(u) || k4pFoes(u).some(v => kpDist(u, v) <= 14)) ? 2 + 8 * u.dmg / k4pNeB(u) : 0},
-  casket: {ok: u => u.R.includes("Shambling") && u.sp && u.ord !== "with" && !k4pBusy(u), on: u => k4pSetSt(u, "cask", 1, 0), ai: u => u.ord && !k4pBusy(u) && k4pPals(u).some(c => c.mag.some((m, i) => m.n === "Surge" && k4pSpellAt(c, i, u))) ? 7 * k4pSurgeGain(u) : 0},
+  casket: {ok: u => k4pSham(u) && u.sp && u.ord !== "with" && !k4pBusy(u), on: u => k4pSetSt(u, "cask", 1, 0), ai: u => u.ord && !k4pBusy(u) && k4pPals(u).some(c => c.mag.some((m, i) => m.n === "Surge" && k4pSpellAt(c, i, u))) ? 7 * k4pSurgeGain(u) : 0},
   fleshknit: {ok: u => !u.ord && u.rgn !== P4.g.tc && k4pHas(u, "Regeneration"), on: u => k4pSetSt(u, "flesh", 1, 0), ai: u => u.dmg && !k4pSt(u, "sear") ? u.dmg * u.pts / 110 : 0},
   hellball: {ok: k4pShooty, on: (u, n) => { u.mag.push({n: "Fireball", d: n + 2, art: false, tmp: P4.g.tc}); }, ai: u => u.ord && k4pShooty(u) && !u.shot && k4pFoes(u).some(v => kpDist(u, v) <= 12 && !k4pBusy(v) && k4pInArc(u, [v.x, v.y]) && k4pSees(u, v)) ? k4pShots(u).length ? 2 : u.mag.length ? 0 : 9 : 0},
   bless: {ok: u => u.ord === "ch" && k4pBusy(u), on: (u, n) => { k4pSetSt(u, "bless", n, 0); u.blPay = P4.g.tc; }, ai: u => {

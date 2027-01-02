@@ -1,0 +1,169 @@
+{
+ "faction": "undead",
+ "section": [
+  "In the 4th edition the Undead are several armies under one banner. The Decaying Horde is the mass of skeletons, zombies and revenants. It never panics and heals as it fights, but it shambles and needs magic to hurry it along. The Fleshfeast is everything that hungers: ghouls, werewolves, Soul Reavers and the Zombies too. The Phantasm are the spirits, Wraiths and Wights, who fly.\n\nThe General decides which of them stands in front. Vampire Lords and Lady Ilona favour the Fleshfeast and the Soul Reavers, and a Barrow Wight opens the army to more Wights. Ziunok Iceblood heals the Decaying Horde with fire.\n\nTwo Command Orders belong to this army. Raise the Dead lets a unit of the Decaying Horde heal far more than usual from the harm it does. Dance of Death makes a shambling unit run for a Turn.",
+  [
+   "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+  ]
+ ],
+ "units": {
+  "vampire-lord": "vampire-lord",
+  "vampire-lord-on-undead-pegasus": "vampire-lord",
+  "vampire-lord-on-undead-dragon": "vampire-lord",
+  "barrow-wight": "wights",
+  "wights": "wights",
+  "lady-ilona": "lady-ilona",
+  "revenant-king-on-undead-winged-giant-wyrm": "revenant-king",
+  "revenant-king-on-undead-giant-wyrm": "revenant-king",
+  "revenant-king": "revenant-king",
+  "necromancer": "necromancer",
+  "crypt-gouger": "ghoul-packs",
+  "ghouls": "ghoul-packs",
+  "lykanis": "werewolves",
+  "werewolves": "werewolves",
+  "skeleton-archers": "skeleton-warriors-and-archers",
+  "skeleton-warriors": "skeleton-warriors-and-archers",
+  "zombies": "zombies",
+  "revenants": "revenants",
+  "revenant-cavalry": "revenants",
+  "wraiths": "wraiths",
+  "soul-reaver-infantry": "soul-reavers",
+  "soul-reaver-cavalry": "soul-reavers",
+  "zombie-trolls": "zombie-trolls",
+  "goreblight": "goreblight",
+  "balefire-catapult": "balefire-catapult"
+ },
+ "add": {
+  "skeleton-warriors-and-archers": [
+   "Skeleton Warriors are Core troops in the 4th edition, cheap, fearless and slow. With spears they become a wall that is hard to charge. Skeleton Archers shoot from behind them. Both belong to the Decaying Horde, the part of the army that Raise the Dead works on.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "revenants": [
+   "In the 4th edition Revenants choose between good armour and two-handed weapons that hit harder. Revenant Cavalry charge with lances, but they shamble like the rest of the Decaying Horde and depend on magic to reach the enemy first.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "zombies": [
+   "Zombies are the cheapest troops of the 4th edition army. They belong to the Decaying Horde and to the Fleshfeast, so the orders and heroes of both can help them. With a Goreblight in the army, Hordes of Zombies can grow into Legions.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "zombie-trolls": [
+   "Zombie Trolls are the heavy muscle of the Decaying Horde in the 4th edition. A Necromancer in the army makes one unit of them a Core choice.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "goreblight": [
+   "In the 4th edition a Goreblight wounds enemies just by being close to them. Having one in the army also lets Hordes of Zombies march as Legions.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "ghoul-packs": [
+   "Ghouls do not shamble. In the 4th edition they rush forward with Wild Charge, so the enemy never knows quite how far they will come. A Crypt Gouger, a hero of their own kind, sends the whole Fleshfeast further still and makes larger units of Ghouls Core.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "soul-reavers": [
+   "Soul Reavers fight on foot or on horseback in the 4th edition and are the finest warriors of the army. They heal themselves as they kill. Those given over to Bloodlust shake off fear more easily. A Vampire Lord who leads the army makes Regiments on foot a Core choice, and Lady Ilona makes more room for the riders.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "wraiths": [
+   "Wraiths fly and pass through rough ground without slowing in the 4th edition, but without magic to push them they still only shamble into a fight.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "wights": [
+   "Wights are large flying infantry in the 4th edition, among the hardest hitters the army has. A Barrow Wight is a hero of their kind who can also cast spells. As the General it makes more room for Wights in the army.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "vampire-lord": [
+   "In the 4th edition a Vampire Lord can be the General on foot or on an undead horse, and makes the Fleshfeast around him fight more viciously. Others ride an undead pegasus or an Undead Dragon as champions. All of them spread dread and heal from the blood they spill.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "necromancer": [
+   "A Necromancer is a fragile wizard in the 4th edition with a long list of spells, such as Surge to push the dead forward and Drain Life to feed on the living. Most armies may take only a few.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "revenant-king": [
+   "In the 4th edition a Revenant King steadies the Decaying Horde around him. He fights on foot, on an undead horse or on a Giant Wyrm, with or without wings. The wyrm can breathe plague.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "balefire-catapult": [
+   "The Undead share this catapult with the Empire of Dust. Most armies may take only a few.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "lady-ilona": [
+   "In the 4th edition Ilona is a unique Warlord. She can Enthral an enemy unit and drag it out of place. As the General she makes the Fleshfeast around her more vicious, and can make Soul Reaver Cavalry easier to take.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ],
+  "werewolves": [
+   "Werewolves are fast and nimble in the 4th edition and cross broken ground without slowing. A Lykanis makes one small unit of them Core and steadies the Fleshfeast around it.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Ziunok Iceblood",
+   "kind": "person",
+   "units": [
+    "ziunok-iceblood"
+   ],
+   "text": "Ziunok Iceblood is a unique hero of the Undead in the 4th edition of Kings of War, a spellcaster who throws fire and drives the dead forward with powerful Surges.\n\nThe rule Whispers in the Utterdark ties the two together. When Ziunok's Fireball burns the living, the Decaying Horde near by is mended by the harm it does.\n\nThe Companion shows Ziunok with Mantic's Arkosaur Necromancer model, a hulking reptile with a tall staff of skulls. Mantic's free pages tell nothing yet about who Ziunok is or was.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ],
+   "aliases": [
+    "Ziunok Iceblood",
+    "Ziunok"
+   ]
+  },
+  {
+   "title": "Undead Army Standard Bearer",
+   "kind": "unit",
+   "units": [
+    "army-standard-bearer"
+   ],
+   "text": "Even the dead follow a banner. The Army Standard Bearer of the Undead keeps the units around it standing when they should fall apart. It is a poor fighter and does not try to be a good one.\n\nIn the 4th edition it goes on foot or on an undead horse, and most armies may take only a few.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+   ],
+   "aliases": [
+    "Undead Army Standard Bearer"
+   ]
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Undead)"
+ ],
+ "captions": {
+  "ziunok-iceblood": "Ziunok Iceblood, the Arkosaur Necromancer model",
+  "revenant-king-on-undead-winged-giant-wyrm": "Revenant King on Undead Giant Wyrm, shown without its wings"
+ },
+ "links": {
+  "Mantic Companion, Kings of War 4th edition list builder (Undead)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/"
+ }
+}

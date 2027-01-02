@@ -1,0 +1,45 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 2 January 2027. The saved page did not show the Command Orders or the texts of the army's own special rules. They follow army lists printed from the Companion in autumn 2026, before the Arrogance book, in our own words, so check them against your book.",
+ "missing": ["Crashing Path", "Grave Guardian", "Master of Death"],
+ "rules": [
+  ["Whispers in the Utterdark", "For each damage its Fireball does, one friendly Decaying Horde unit within 12\" removes 1 damage, at most 3 each Turn. It does not need to see that unit."]
+ ],
+ "orders": {
+  "Tenacity!": {"tn": "3+"},
+  "Tactical Retreat!": {"tn": "4+"},
+  "Raise the Dead": {"tn": "3+", "k": "raise", "who": ["Decaying Horde"], "t": "This Turn the unit's Lifeleech is higher by the number of successful dice plus 1."},
+  "Dance of Death": {"tn": "4+", "k": "dance", "t": "The unit loses Shambling this Turn, so it can move At the Double! but not be Surged. Infantry also gains Pathfinder."}
+ },
+ "units": {
+  "ziunok-iceblood": {"stand": "Picture: Mantic's Arkosaur Necromancer, the model the Companion shows for Ziunok"},
+  "vampire-lord": {
+   "opts": {"0": {"n": "Horse", "t": "Undead horse: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}},
+   "gen": {"t": "Gains Aura (Vicious - Fleshfeast Trait only). Regiments of Soul Reaver Infantry are Core.", "add": ["Aura (Vicious - Fleshfeast Trait only)"], "cat": [{"u": "soul-reaver-infantry", "s": "R", "to": "core"}]}},
+  "barrow-wight": {
+   "opts": {"2": {"n": "Wights as Specialist", "t": "As the General: all units of Wights are Specialist instead of Support", "p": 0, "need": "barrow-wight", "cat": [{"u": "wights", "to": "spec"}], "fx": {}}},
+   "gen": {"t": "May make all units of Wights Specialist, with the option below."}},
+  "lady-ilona": {
+   "opts": {"0": {"n": "Soul Reaver Cavalry as Specialist", "t": "As the General: all units of Soul Reaver Cavalry are Specialist instead of Support", "p": 0, "need": "lady-ilona", "cat": [{"u": "soul-reaver-cavalry", "to": "spec"}], "fx": {}}},
+   "gen": {"t": "Gains Aura (Vicious - Fleshfeast Trait only). May make all units of Soul Reaver Cavalry Specialist, with the option below.", "add": ["Aura (Vicious - Fleshfeast Trait only)"]}},
+  "revenant-king-on-undead-winged-giant-wyrm": {"stand": "Picture: the Giant Wyrm without its wings, which Mantic sells as a separate pack",
+   "opts": {"0": {"n": "Plague Breath", "t": "Plague Breath: 12\", Sh 4+", "fx": {"add": ["Plague Breath: 12\", Sh: 4+"]}}}},
+  "revenant-king-on-undead-giant-wyrm": {
+   "opts": {"0": {"n": "Plague Breath", "t": "Plague Breath: 12\", Sh 4+", "fx": {"add": ["Plague Breath: 12\", Sh: 4+"]}}}},
+  "necromancer": {"cat": [{"u": "zombie-trolls", "to": "core", "n": 1}],
+   "opts": {"0": {"n": "Horse", "t": "Undead horse: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}}},
+  "army-standard-bearer": {
+   "opts": {"0": {"n": "Horse", "t": "Undead horse: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}}},
+  "crypt-gouger": {"cat": [{"u": "ghouls", "s": "R", "to": "core"}, {"u": "ghouls", "s": "H", "to": "core"}]},
+  "revenant-king": {
+   "opts": {"0": {"n": "Horse", "t": "Undead horse: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}}},
+  "lykanis": {"cat": [{"u": "werewolves", "s": "TR", "to": "core", "n": 1}]},
+  "skeleton-warriors": {
+   "opts": {"0": {"n": "Spears", "t": "Spears: Phalanx and +2 (Troop), +3 (Regiment) or +5 (Horde) Attacks", "fx": {"add": ["Phalanx"], "rz": {"T": {"att": "12"}, "R": {"att": "15"}, "H": {"att": "30"}}}}}},
+  "zombies": {
+   "opts": {"0": {"n": "Legion", "t": "Legion: Att 30, Ne 28+, +1 US, 200x120 mm base. Any Horde, with a Goreblight in the army.", "p": 30, "sz": ["H"], "with": "goreblight", "fx": {"att": "30", "ne": "28+", "us": 1, "base": "200x120", "size": "Legion"}}}},
+  "revenants": {
+   "opts": {"0": {"n": "Two-handed weapons", "t": "Crushing Strength (1), and De 4+ instead of 5+, for free"}}},
+  "soul-reaver-infantry": {"opts": {"0": {"n": "Bloodlust", "t": "Bloodlust: Headstrong", "fx": {"add": ["Headstrong"]}}}},
+  "soul-reaver-cavalry": {"opts": {"0": {"n": "Bloodlust", "t": "Bloodlust: Headstrong", "fx": {"add": ["Headstrong"]}}}}
+ }
+}

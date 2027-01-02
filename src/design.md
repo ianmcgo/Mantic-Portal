@@ -1238,14 +1238,14 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Stand-ins named under the picture: Esenyshra (Banshee art), Blood Worms (Scarecrows), Reaper Souldrinker (Vanguard model), the three Talon's Shroud units.
 - Checked: 207 simulated games (52 of them on the final merged build), every unit used, no overlaps, units off the table or dead links; builder, wiki and Play on desktop and phone sizes, no pictures in the printout.
 
-### Twilight Kin (v1.243)
+### Twilight Kin (v1.244)
 - Source: Ian's saved Companion page (.mht), empty list, so `orders` is []. Own rules in own words after Mantic's Arrogance preview (Crone Leech, Method in Madness), kowmasters.com printouts (events 493, 536: Flesh Hooks 5+) and the FAQ (Fear the Darkness).
 - No text found, in `missing`: Cruel Reach, Drenarchi Blades, Harpoon Reel, Redeploy, Shadowstride, Siphon Lifeforce, Sowing Chaos, Void Slip. The Void Beam's number of dice is given as "n", so `k4pArms` skips it and the Void Shard cannot fire.
 - Guesses: Unit Strength 1 for the Fleshripper (blank on the page; `rows()` in kow_parse.py fills it in); Arcane Scourge means hits also roll to damage (from the older Essence of the Bloodshrine); Avranthian's second spell must be another one; Flesh Hooks may now be Cruel Reach; Fear the Darkness has no Trait limit; Heights of the mounted heroes and the skiff.
 - Play: `S.leech` [[unit id, damage]] marks a spell variant that draws power, `u.xd` adds the dice while it is worked out. `k4pLeech` picks who pays: units that lose the least and stay below Devastated. One unit for Crone Leech, up to four for the Crone Hag (`K4P_HAG` lists her spells). `S.scg` is Arcane Scourge. `u.twN` limits Avranthian's second spell to friends (`k4pVmOk`). States: hook, fear, mad. `k4pMad` uses Method in Madness by itself before shooting.
 - Bloodpriests are two options, one per size, that need Avranthian as the General.
 - Pictures: `cd src && python3 k4_img_twilight_kin.py <folder>`. Stand-ins are named under the picture (`cap`): Crone Hag, Soulbane on Nightmare, Navigator on Void-Skiff, Skiff Reel, Nightmare's Creepers, Impaler Berserkers. Soulflayers come from a 124 px Companion picture.
-- Checked: 99 simulated games, every unit used, no overlaps, units off the table or dead links; builder, wiki and Play on desktop and phone sizes; no pictures in the printout.
+- Checked: 165 simulated games, every unit used, no overlaps, units off the table or dead links; builder, wiki and Play on desktop and phone sizes; no pictures in the printout.
 
 ### Siege (Beta) and dice roller (v1.166)
 - src/kow_siege.py: the Siege (Beta) chapter from Mantic's Siege Rules (Beta) PDF, plus FORTS (name, Ht, De, Ne, note), which build.py also puts in K4.forts for the dice roller. src/kow_siege_img.py <pdf> takes the 4 paintings out of the PDF without the watermark.
@@ -1965,6 +1965,17 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Orders: pots (Ensnare), and Scurrying Claws reuses `trails`.
 - Pictures: `k4_img_ratkin.py <folder>`. Stand-ins, named under the picture: Mother Cryza (Brood Mother in Veer-myn colours), Tunnel Runners and Tangle (Veer-myn), Wretches (Ratkin Slave). Warriors, Shock Troops, Scurriers and Hackpaws are small Vanguard pictures. Clawshots stay a group photo, no single model found.
 - Checked: 90 automatic games, and 44 more after the merges with the other new armies, every unit fielded, no overlaps, units off the table or dead links; Tunnel Warfare by hand at 1300 and 844x390; builder and wiki at 1300 and 390 px; no pictures in the printout.
+
+### Undead (v1.243)
+- Source: Ian's saved Companion page (2 January 2027), 27 units, no Formations. Saved with an empty list, so order and rule texts come from tournament printouts on kowmasters.com (491/883, 506/701, autumn 2026, before Arrogance) and an article on kronikikampanii.pl, in own words.
+- Raise the Dead: one printout says +n Lifeleech, a later one +n+1. The app uses n+1.
+- No text found: Grave Guardian (Barrow Wight), Master of Death (Necromancer), Crashing Path (Revenant King on Undead Giant Wyrm). Listed in `missing` and K4P_PLANNED.
+- Guesses: Dance of Death gives Pathfinder to Infantry only, not Large Infantry; the app picks the most damaged units for Whispers in the Utterdark (`k4pUtter`); a mounted hero has Height 3.
+- The page's "may choose" influences of the Barrow Wight and Lady Ilona are free options, because moving units to Specialist can also break a list.
+- New data: `s` in a `cat` rule may hold several sizes ("TR" = Troop or Regiment).
+- Play: orders raise and dance, states rais, danc (2 = also Pathfinder) and utter. Always test Shambling with `k4pSham(u)`, never `u.R.includes`, because Dance of Death takes it away.
+- Pictures: `k4_img_undead.py <folder>` (needs scipy). Ziunok uses Mantic's Arkosaur Necromancer, as the Companion does. Stand-in: the winged Giant Wyrm King is shown without wings. Revenants is a group photo.
+- Checked: about 100 automatic games against every other army in the app and itself, all 27 units fielded, no overlaps, units off the table or dead links; options, General's unlocks, both orders and Whispers by script; builder, wiki and Play at desktop and phone size; no pictures in the printout.
 
 ## Kings of War 4th formations in force building (v1.232)
 
