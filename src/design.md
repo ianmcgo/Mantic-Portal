@@ -1910,6 +1910,16 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Wiki: pn_k4army.py skips a unit picture that is already on the page byte for byte.
 - Checked: automatic games against all ten other armies, orders and rules one by one, builder and wiki at 1300 and 390 px, Play at 1300 and 844x390, no pictures in the printout.
 
+### Northern Alliance (v1.239)
+- Source: Ian's saved Companion page (2 January 2027), 34 units and Talensen's Company. Saved with an empty list, so orders and rules texts come from tournament printouts on kowmasters.com (autumn 2026, before Arrogance), in own words. The printouts spell "For Talanaar!"; the errata table gives For Talannar!.
+- Bird's Eye View comes from Mantic's 4th edition profile picture of Jorden Talensen: no minimum range for the Swooping Steelclaw.
+- No text found: Chilling Tempest (Serakina) and the special rule Magnilde of the Fallen. Listed in `missing` and K4P_PLANNED. honest4s.com has no page for this army.
+- Tabletop Battles' Arrogance article confirms Battle Presence: other units in the same Combat get the rule. A limit after " - " in Aura and Battle Presence may not hold brackets, so that "Rampage (3 - Combat)" (Ice Blade) is read as one rule.
+- Guesses: Brock Brockersen is Hero/Lrg Cav and the Wolfpack units Infantry (the page gives no types for them); height 4 for the Thegn on Frostfang, 3 for the mounted Lord. Clarion's General's Influence has no name on the page, so we call it Clarion's Command.
+- New data: an order's `min` is the number of dice that must succeed (Chilling Presence, 2). Play states: tala, chil (Cloak of Death that also Freezes, `k4pAfter`), clar (Headstrong, tested at once if the unit is Wavering). Chilling Presence is only offered before the unit's own order, since Cloak of Death works after it.
+- Pictures: `k4_img_northern_alliance.py`. Stand-ins: Serakina, Lord on Frostfang, Hearthguard Thunderers and Fallen (Varangur art). Pack Hunters is a colour shot that is not cut out. The Lord uses the Vanguard Varangur Chieftain, as the Companion does.
+- Checked: 42 automatic games against every army in the app, every unit and formation unit fielded, no overlaps, units off the table or dead links; orders, Battle Presence, Chilling Accuracy and the steelclaw by script; builder and wiki at 1300 and 390 px; no pictures in the printout.
+
 ## Kings of War 4th formations in force building (v1.232)
 
 Ian asked why formations were not an option. They were in since v1.223, but only as a tick box inside their Commander's options. Now:

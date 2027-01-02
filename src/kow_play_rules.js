@@ -19,7 +19,7 @@ function k4pPr(s) {
   const m = s.match(/^([^(]+?)(?: \((.*)\))?$/), o = {raw: s, n: m ? m[1].trim() : s, v: "", plus: false, ph: "", vs: "", self: false};
   let b = m && m[2] || "";
   if (["Aura", "Battle Presence"].includes(o.n) && b) {
-    const q = b.match(/^(.+?)(?: - (.+?)(?: only)?)?(?:,? (\d+)")?$/);
+    const q = b.match(/^(.+?)(?: - ([^()]+?)(?: only)?)?(?:,? (\d+)")?$/);
     o.in = k4pPr(q[1]); o.only = (q[2] || "").replace(/ Traits?$/, ""); o.r = +q[3] || 6; o.cb = o.n !== "Aura";
   } else if (b) {
     const q = b.match(/^(.*?) ?vs\.? (.+)$/);
@@ -67,7 +67,9 @@ function k4pAll(u) {
   if (k4pSt(u, "snky")) st.push("Stealthy");
   if (k4pSt(u, "runa")) st.push("Feint");
   if (k4pSt(u, "ovch")) st.push("Cloak of Death");
-  if (k4pSt(u, "cute")) st.push("Vicious (Combat)");
+  if (k4pSt(u, "chil")) st.push("Cloak of Death");
+  if (k4pSt(u, "clar")) st.push("Headstrong");
+  if (k4pSt(u, "cute") || k4pSt(u, "tala")) st.push("Vicious (Combat)");
   if (k4pAff(u)) st.push("Elite");
   if (k4pSt(u, "shard")) st.push(`Lifeleech (+${k4pSt(u, "shard")})`);
   if (k4pSt(u, "vis")) st.push("Inspiring");
@@ -333,7 +335,7 @@ const k4pDs = v => !v.k ? String(v.f) : `${v.k > 1 ? v.k : ""}D${v.d}${v.f ? "+"
 const k4pCan = u => kpIn(u) && !u.shot && !u.wav && u.ord !== "dbl" && u.ord !== "ch" && !k4pBusy(u) && (u.guns.length || u.mag.length);
 function k4pShot(u, i, v, ord) {
   const q = u.guns[i], o = ord === undefined ? u.ord : ord, still = !o || o === "halt", rules = (q.art ? [] : k4pOwn(u)).concat(q.R, k4pSt(u, "eye") && !q.art ? [k4pPr("Elite (Ranged)")] : []), has = n => rules.some(r => k4pOn(r, n, "r", v)), d = kpDist(u, v);
-  if ((q.once && (u.used || {})[q.n]) || (q.att === "dmg" && !u.dmg) || d > q.r + 0.001 || k4pBusy(v) || (!still && has("Reload")) || (has("Indirect") && d <= 12 && !has("No minimum range"))) return null;
+  if ((q.once && (u.used || {})[q.n]) || (q.att === "dmg" && !u.dmg) || d > q.r + 0.001 || k4pBusy(v) || (!still && has("Reload")) || (has("Indirect") && d <= 12 && !has("No minimum range") && !has("Bird's Eye View"))) return null;
   const a0 = u.a;
   if (k4pInd(u)) u.a = kpDir(v.x - u.x, v.y - u.y);
   let r = null;
@@ -399,7 +401,7 @@ function k4pSpellAt(u, i, v, ord) {
   let n = D.blood ? v.dmg : m.d + (D.acid ? parseInt(v.de) : 0) + (D.n === "Surge" && k4pSt(v, "cask") ? 6 : 0) + (D.n === "Lightning Bolt" && !m.art && u.R.includes("Faith in Humanity") ? Math.min(3, k4pPals(u).filter(w => (w.tr || []).includes("Stoic") && kpDist(u, w) <= 6).length) : 0);
   if (mm && k4pDev(u)) n = Math.floor(n / 2);
   if (mm && h.half && !ref) n = Math.floor(n / 2);
-  const S = {k: "spell", q: i, v: v.id, n0: D.n, d, cov, n, avg: n, need, half: mm && h.half && !ref, dn: k4pNeed(de - pi + (k4pSt(u, "weak") ? 1 : 0)).need, el: (has("Elite") || (!m.art && k4pAff(u))) && !D.noel, vi: has("Vicious"), bl: D.bl || "", sh: D.sh || "", fb: D.fb, dm: !!D.d, sy: !m.art && k4pSings(u, D.n), hits: n * (7 - need) / 6 * (D.bl ? 2 : 1)};
+  const S = {k: "spell", q: i, v: v.id, n0: D.n, d, cov, n, avg: n, need, half: mm && h.half && !ref, dn: k4pNeed(de - pi + (k4pSt(u, "weak") ? 1 : 0)).need, el: (has("Elite") || (!m.art && (k4pAff(u) || (u.R.includes("Chilling Accuracy") && (v.side === u.side || k4pSt(v, "frz")))))) && !D.noel, vi: has("Vicious"), bl: D.bl || "", sh: D.sh || "", fb: D.fb, dm: !!D.d, sy: !m.art && k4pSings(u, D.n), hits: n * (7 - need) / 6 * (D.bl ? 2 : 1)};
   S.e = D.d || S.sy ? k4pExp(S) : 0;
   return S;
 }
