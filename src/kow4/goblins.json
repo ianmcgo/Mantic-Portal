@@ -1,0 +1,478 @@
+{
+ "id": "goblins",
+ "name": "Goblins",
+ "units": [
+  {
+   "id": "king",
+   "name": "King",
+   "type": "Hero/Inf",
+   "rules": [ "Elite", "Crushing Strength (1)", "Individual", "Very Inspiring"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "5", "ne": "15+", "ht": 2, "pts": 110 }
+   ],
+   "warlord": 1,
+   "gent": "Any Rabble / Sharpsticks Hordes in this army may upgrade to a Legion (gaining Att:30/35, Unit Strength (+1), Ne 27+ and with Base: 200x120mm) for +35pts / +40pts.",
+   "opts": [ { "t": "Mount on a fleabag, increasing Sp to 10 and changing to Hero/Cav", "n": "", "p": 35, "fx": {} }
+   ]
+  },
+  {
+   "id": "groany-snark",
+   "name": "Groany Snark",
+   "type": "Hero/Inf",
+   "rules": [ "Blast (D3)", "Crushing Strength (1)", "Fly", "Individual", "Inspiring", "Thunderous Charge (2)", "Dubious Tech"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 10, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "5", "ne": "14+", "ht": 2, "pts": 165 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "grupp-longnail",
+   "name": "Grupp Longnail",
+   "type": "Hero/Inf",
+   "rules": [ "Blast (D3 - Combat)", "Crushing Strength (1)", "Ensnare", "Fearless", "Individual", "Inspiring", "Drain Power", "Hex (2)", "Lightning Bolt (5)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "4", "ne": "13+", "ht": 2, "pts": 180 }
+   ],
+   "warlord": 1,
+   "gent": "Gain the Command Affinity (Sneaky Git) special rule.",
+   "opts": []
+  },
+  {
+   "id": "kuzlo-and-madfall",
+   "name": "Kuzlo and Madfall",
+   "type": "Hero/Lrg Cav",
+   "rules": [ "Crushing Strength (2)", "Dread", "Inspiring (Self)", "Pathfinder", "Regeneration (4+)", "Vicious (Combat)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 8, "me": "3+", "sh": "-", "de": "4+", "us": 2, "att": "5", "ne": "14+", "ht": 4, "pts": 160 }
+   ],
+   "warlord": 1,
+   "gent": "Regiments of Mawbeasts in this army are Core choices.",
+   "opts": []
+  },
+  {
+   "id": "king-on-chariot",
+   "name": "King on Chariot",
+   "type": "Hero/Cht",
+   "rules": [ "Elite", "Crushing Strength (1)", "Inspiring", "Rampage (D3 - Combat)", "Thunderous Charge (1)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 9, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "7", "ne": "15+", "ht": 4, "pts": 140 }
+   ],
+   "warlord": 1,
+   "gent": "Gain Nimble. This unit may attempt to give the Green Wave Command Order to Fleabag Chariot Regiments. Regiments of Fleabag Chariots in this army are Core choices.",
+   "opts": [ { "t": "This unit may take the ranged attack Shortbow: 18\", Sh 4+, Att:5 for +10pts", "n": "", "p": 10, "fx": {} }
+   ]
+  },
+  {
+   "id": "caelbog",
+   "name": "Caelbog",
+   "type": "Hero/Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (4)", "Height (6)", "Headstrong", "Rallying (Green Horde Trait only)", "Rampage (D6 - Combat)", "Strider"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "D6+9", "ne": "20+", "ht": 6, "pts": 260 }
+   ],
+   "warlord": 1,
+   "gent": "Replace Headstrong with Aura (Headstrong) and gain Embiggen special rule. Embiggen: When Caelbog is given a movement order, one friendly unit with the Big Trait within 6\" of Caelbog gains +2 to its Ne value until the beginning of its next Turn.",
+   "opts": []
+  },
+  {
+   "id": "wiz",
+   "name": "Wiz",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Yielding"
+   ],
+   "traits": [ "Spellcaster"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "11+", "ht": 2, "pts": 65 }
+   ],
+   "opts": [ { "t": "Mount on a fleabag, increasing Sp to 10 and changing to Hero/Cav", "n": "", "p": 30, "fx": {} }, { "t": "Lightning Bolt (3)", "n": "Lightning Bolt (3)", "p": 20, "g": "sp", "fx": { "add": [ "Lightning Bolt (3)" ] } }, { "t": "Bane Chant (2)", "n": "Bane Chant (2)", "p": 20, "g": "sp", "fx": { "add": [ "Bane Chant (2)" ] } }, { "t": "Hex (2)", "n": "Hex (2)", "p": 20, "g": "sp", "fx": { "add": [ "Hex (2)" ] } }, { "t": "Weakness (2)", "n": "Weakness (2)", "p": 15, "g": "sp", "fx": { "add": [ "Weakness (2)" ] } }
+   ],
+   "lib": 1
+  },
+  {
+   "id": "flaggit",
+   "name": "Flaggit",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Very Inspiring", "Yielding", "Command Specialist (Run Away!)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "1", "ne": "10+", "ht": 2, "pts": 70 }
+   ],
+   "opts": [ { "t": "Mount on a fleabag, increasing Sp to 10 and changing to Hero/Cav", "n": "", "p": 25, "fx": {} }
+   ]
+  },
+  {
+   "id": "biggit",
+   "name": "Biggit",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Individual", "Inspiring", "Rallying (Green Horde Trait only)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "3", "ne": "13+", "ht": 2, "pts": 100 }
+   ],
+   "opts": [ { "t": "Mount on a fleabag, increasing Sp to 10 and changing to Hero/Cav", "n": "", "p": 30, "fx": {} }
+   ]
+  },
+  {
+   "id": "stinggit",
+   "name": "Stinggit",
+   "type": "Hero/Inf",
+   "rules": [ "Crushing Strength (1)", "Duellist (D3)", "Individual", "Feint", "Scout", "Stealthy", "Vicious (Combat)", "Yielding", "Assassinate", "Throwing Knives: 12\""
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "4+", "de": "4+", "us": 1, "att": "4", "ne": "11+", "ht": 2, "pts": 105 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "troll-bruiser",
+   "name": "Troll Bruiser",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Crushing Strength (2)", "Inspiring", "Regeneration (5+)"
+   ],
+   "traits": [],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 6, "me": "3+", "sh": "-", "de": "5+", "us": 1, "att": "5", "ne": "15+", "ht": 3, "pts": 155 }
+   ],
+   "note": "One Regiment of Trolls in this army is a Core choice.",
+   "opts": []
+  },
+  {
+   "id": "grunk-blackclaw",
+   "name": "Grunk Blackclaw",
+   "type": "Hero/Lrg Inf",
+   "rules": [ "Base (50mm)", "Crushing Strength (2)", "Headstrong", "Inspiring", "Command Specialist (Overcharge!)", "Mawpup Cannon: 18\", Blast (2), Piercing (1), Vicious (Ranged)"
+   ],
+   "traits": [],
+   "lim": "U",
+   "rows": [ { "s": "1", "cat": "cmd", "sp": 5, "me": "4+", "sh": "5+", "de": "5+", "us": 1, "att": "5", "ne": "14+", "ht": 3, "pts": 170 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "rabble",
+   "name": "Rabble",
+   "type": "Infantry",
+   "rules": [],
+   "traits": [ "Green Horde"
+   ],
+   "rows": [ { "s": "R", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "14+", "ht": 2, "pts": 80 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 3, "att": "25", "ne": "21+", "ht": 2, "pts": 125 }
+   ],
+   "opts": [ { "t": "Any Rabble / Sharpsticks Hordes in this army may upgrade to a Legion (gaining Att:30/35, Unit Strength (+1), Ne 27+ and with Base: 200x120mm) for +35pts / +40pts", "n": "", "p": { "R": 0, "H": 35 }, "fx": { "ne": "27+" } }, { "t": "One Rabble / Sharpsticks Horde in this army may upgrade to a Legion (gaining Att:30/35, Unit Strength (+1), Ne 27+ and with Base 200x120mm) for +35pts / +40pts", "n": "", "p": { "R": 0, "H": 35 }, "one": 1, "fx": { "ne": "27+" } }
+   ]
+  },
+  {
+   "id": "spitters",
+   "name": "Spitters",
+   "type": "Infantry",
+   "rules": [ "Bows: 24\""
+   ],
+   "traits": [ "Green Horde"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "R", "cat": "core", "sp": 5, "me": "6+", "sh": "6+", "de": "3+", "us": 2, "att": "10", "ne": "13+", "ht": 2, "pts": 80 }, { "s": "H", "cat": "core", "sp": 5, "me": "6+", "sh": "6+", "de": "3+", "us": 3, "att": "20", "ne": "20+", "ht": 2, "pts": 135 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "sharpsticks",
+   "name": "Sharpsticks",
+   "type": "Infantry",
+   "rules": [ "Phalanx"
+   ],
+   "traits": [ "Green Horde"
+   ],
+   "rows": [ { "s": "R", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 2, "att": "15", "ne": "14+", "ht": 2, "pts": 90 }, { "s": "H", "cat": "core", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 4, "att": "30", "ne": "21+", "ht": 2, "pts": 140 }
+   ],
+   "opts": [ { "t": "Any Rabble / Sharpsticks Hordes in this army may upgrade to a Legion (gaining Att:30/35, Unit Strength (+1), Ne 27+ and with Base: 200x120mm) for +35pts / +40pts", "n": "", "p": { "R": 0, "H": 40 }, "fx": { "ne": "27+" } }, { "t": "One Rabble / Sharpsticks Horde in this army may upgrade to a Legion (gaining Att:30/35, Unit Strength (+1), Ne 27+ and with Base 200x120mm) for +35pts / +40pts", "n": "", "p": { "R": 0, "H": 40 }, "one": 1, "fx": { "ne": "27+" } }
+   ]
+  },
+  {
+   "id": "luggit-gang",
+   "name": "Luggit Gang",
+   "type": "Infantry",
+   "rules": [ "Brutal (1)", "Crushing Strength (1)", "Headstrong", "Wild Charge (D3)"
+   ],
+   "traits": [ "Green Horde"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "15", "ne": "11+", "ht": 2, "pts": 110 }, { "s": "R", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "20", "ne": "15+", "ht": 2, "pts": 145 }, { "s": "H", "cat": "core", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 4, "att": "30", "ne": "22+", "ht": 2, "pts": 215 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "fleabag-riders",
+   "name": "Fleabag Riders",
+   "type": "Cavalry",
+   "rules": [ "Nimble", "Thunderous Charge (1)", "Vicious (Combat)"
+   ],
+   "traits": [ "Green Horde"
+   ],
+   "rows": [ { "s": "T", "cat": "aux", "sp": 10, "me": "4+", "sh": "-", "de": "4+", "us": 1, "att": "8", "ne": "12+", "ht": 3, "pts": 105 }, { "s": "R", "cat": "core", "sp": 10, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "16", "ne": "15+", "ht": 3, "pts": 155 }
+   ],
+   "opts": [ { "t": "Maniacs: the unit gains Thunderous Charge (+1) [R]", "n": "", "p": { "T": 5, "R": 10 }, "fx": {} }
+   ]
+  },
+  {
+   "id": "trolls",
+   "name": "Trolls",
+   "type": "Large Infantry",
+   "rules": [ "Crushing Strength (2)", "Inspiring (Self)", "Regeneration (5+)"
+   ],
+   "traits": [ "Big"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 1, "att": "8", "ne": "13+", "ht": 3, "pts": 130 }, { "s": "R", "cat": "spec", "sp": 6, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "16", "ne": "16+", "ht": 3, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "mawbeast-pack",
+   "name": "Mawbeast Pack",
+   "type": "Cavalry",
+   "rules": [ "Crushing Strength (1)", "Vicious (Combat)", "Wild Charge (D3)", "Height (2)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "3+", "us": 1, "att": "6", "ne": "11+", "ht": 2, "pts": 80 }, { "s": "R", "cat": "spec", "sp": 6, "me": "3+", "sh": "-", "de": "3+", "us": 2, "att": "12", "ne": "14+", "ht": 2, "pts": 125 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "fleabag-rider-sniffs",
+   "name": "Fleabag Rider Sniffs",
+   "type": "Cavalry",
+   "rules": [ "Feint", "Vicious (Combat)", "Shortbows: 18\""
+   ],
+   "traits": [ "Green Horde"
+   ],
+   "rows": [ { "s": "T", "cat": "spec", "sp": 10, "me": "5+", "sh": "5+", "de": "3+", "us": 1, "att": "7", "ne": "11+", "ht": 3, "pts": 100 }, { "s": "R", "cat": "spec", "sp": 10, "me": "5+", "sh": "5+", "de": "3+", "us": 2, "att": "14", "ne": "14+", "ht": 3, "pts": 145 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "fleabag-chariots",
+   "name": "Fleabag Chariots",
+   "type": "Chariot",
+   "rules": [ "Brutal (1)", "Thunderous Charge (2)", "Vicious (Combat)"
+   ],
+   "traits": [],
+   "rows": [ { "s": "R", "cat": "spec", "sp": 9, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "12", "ne": "14+", "ht": 4, "pts": 135 }
+   ],
+   "opts": [ { "t": "Shortbows: 18\", Sh 5+, Att: 8", "n": "", "p": 15, "fx": {} }
+   ]
+  },
+  {
+   "id": "mincer-mob",
+   "name": "Mincer Mob",
+   "type": "Chariot",
+   "rules": [ "Big Shield (2)", "Brutal (1)", "Crushing Strength (1)", "Headstrong", "Thunderous Charge (1)"
+   ],
+   "traits": [ "GobTech"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "R", "cat": "spec", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "D6+21", "ne": "16+", "ht": 4, "pts": 185 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "banggit",
+   "name": "Banggit",
+   "type": "Hero/Inf",
+   "rules": [ "Individual", "Yielding", "Incendiary", "Grenades: 12\", Blast (D3), Indirect, Piercing (1), The Banggit's Grenades have no minimum range, even though the attack has the Indirect special rule.)"
+   ],
+   "traits": [ "Lobber", "GobTech"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "6+", "sh": "4+", "de": "4+", "us": 1, "att": "3", "ne": "11+", "ht": 2, "pts": 80 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "winggit",
+   "name": "Winggit",
+   "type": "Monster",
+   "rules": [ "Fly", "Eye in the Sky", "Firebombs: 12\", Att: 3, Blast (D3), Piercing (1), Vicious (Ranged)"
+   ],
+   "traits": [ "GobTech"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 10, "me": "5+", "sh": "4+", "de": "4+", "us": 2, "att": "1", "ne": "13+", "ht": 5, "pts": 115 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "goblin-blaster",
+   "name": "Goblin Blaster",
+   "type": "Mon/Cht",
+   "rules": [ "Blast (D6 - Combat)", "Brutal (1)", "Crushing Strength (3)", "Fearless", "Height (3)", "Boom", "Makeshift Grenades: 12\", Blast (D3)"
+   ],
+   "traits": [ "GobTech"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "3+", "sh": "6+", "de": "5+", "us": 1, "att": "3", "ne": "10+", "ht": 3, "pts": 70 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "goblin-slasher",
+   "name": "Goblin Slasher",
+   "type": "Titan",
+   "rules": [ "Crushing Strength (2)", "Strider", "Sharpstick Thrower: 36\", Att: 2, Blast (D3), Piercing (2)"
+   ],
+   "traits": [ "Lobber", "Big"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "3+", "sh": "5+", "de": "5+", "us": 2, "att": "10", "ne": "18+", "ht": 5, "pts": 205 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "giant",
+   "name": "Giant",
+   "type": "Titan",
+   "rules": [ "Brutal (1)", "Crushing Strength (4)", "Height (6)", "Rallying (Green Horde Trait only)", "Strider"
+   ],
+   "traits": [ "Big"
+   ],
+   "rows": [ { "s": "1", "cat": "sup", "sp": 7, "me": "4+", "sh": "-", "de": "5+", "us": 2, "att": "D6+8", "ne": "20+", "ht": 6, "pts": 220 }
+   ],
+   "opts": [ { "t": "Giant Cleaver: Gain Slayer (D6 - Combat)", "n": "", "p": 0, "fx": {} }, { "t": "Giant Club: Gain Rampage (D6 - Combat)", "n": "", "p": 0, "fx": {} }
+   ]
+  },
+  {
+   "id": "sharpstick-thrower",
+   "name": "Sharpstick Thrower",
+   "type": "War Engine",
+   "rules": [ "Sharpstick Thrower: 48\", Blast (D3), Piercing (2), Reload"
+   ],
+   "traits": [ "Lobber"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "5+", "de": "4+", "us": 1, "att": "2", "ne": "11+", "ht": 2, "pts": 65 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "big-rocks-thrower",
+   "name": "Big Rocks Thrower",
+   "type": "War Engine",
+   "rules": [ "Big Rocks Thrower: 48\", Blast (D3+1), Indirect, Piercing (3), Reload"
+   ],
+   "traits": [ "Lobber"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "6+", "de": "4+", "us": 1, "att": "2", "ne": "11+", "ht": 2, "pts": 75 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "mawpup-launcher",
+   "name": "Mawpup Launcher",
+   "type": "War Engine",
+   "rules": [ "They look so cute", "Mawpup Launcher: 36\", Blast (D3), Indirect, Reload, Shattering (D3)"
+   ],
+   "traits": [ "Lobber"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "5+", "de": "4+", "us": 1, "att": "3", "ne": "11+", "ht": 2, "pts": 85 }
+   ],
+   "opts": []
+  },
+  {
+   "id": "war-trombone",
+   "name": "War-Trombone",
+   "type": "War Engine",
+   "rules": [ "War-Trombone: 12\", Piercing (1)"
+   ],
+   "traits": [ "GobTech"
+   ],
+   "lim": "R",
+   "rows": [ { "s": "1", "cat": "sup", "sp": 5, "me": "-", "sh": "4+", "de": "4+", "us": 1, "att": "12", "ne": "10+", "ht": 2, "pts": 85 }
+   ],
+   "opts": []
+  }
+ ],
+ "forms": [
+  {
+   "id": "grunks-goons",
+   "name": "Grunk's Goons",
+   "p": 260,
+   "cat": "core",
+   "who": "grunk-blackclaw",
+   "units": [ { "id": "grunks-grinder", "name": "Grunk's Grinder", "type": "?", "rules": [ "Base (50x100mm)", "Big Shield (2)", "Brutal (1)", "Crushing Strength (2)", "Headstrong", "Height (4)" ], "traits": [ "GobTech", "Grunk's Goons" ], "rows": [ { "s": "1", "cat": "form", "sp": 5, "me": "4+", "sh": "-", "de": "4+", "us": 2, "att": "D3+6", "ne": "11+", "ht": 4, "pts": 110 } ], "opts": [], "form": "grunks-goons" }, { "id": "grunks-jabbers", "name": "Grunk's Jabbers", "type": "?", "rules": [ "Ensnare", "Phalanx" ], "traits": [ "Green Horde", "Grunk's Goons" ], "rows": [ { "s": "T", "cat": "form", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "12", "ne": "10+", "ht": 2, "pts": 75 } ], "opts": [], "form": "grunks-goons" }, { "id": "grunks-stabbers", "name": "Grunk's Stabbers", "type": "?", "rules": [ "Rallying" ], "traits": [ "Green Horde", "Grunk's Goons" ], "rows": [ { "s": "T", "cat": "form", "sp": 5, "me": "5+", "sh": "-", "de": "4+", "us": 1, "att": "10", "ne": "10+", "ht": 2, "pts": 75 } ], "opts": [], "form": "grunks-goons" }
+   ]
+  }
+ ],
+ "lib": [
+  [
+   "Alchemist's Curse",
+   [ [ 2, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Barkskin",
+   [ [ 5, 25 ]
+   ]
+  ],
+  [
+   "Bastion",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Blizzard",
+   [ [ 3, 40 ], [ 4, 50 ]
+   ]
+  ],
+  [
+   "Bloodboil",
+   [ [ 0, 30 ]
+   ]
+  ],
+  [
+   "Celestial Restoration",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ],
+  [
+   "Host Shadowbeast",
+   [ [ 5, 20 ], [ 8, 30 ]
+   ]
+  ],
+  [
+   "Martyr's Prayer",
+   [ [ 3, 15 ], [ 5, 25 ]
+   ]
+  ],
+  [
+   "Mind Fog",
+   [ [ 3, 15 ], [ 4, 20 ]
+   ]
+  ],
+  [
+   "Scorched Earth",
+   [ [ 2, 20 ], [ 3, 30 ]
+   ]
+  ],
+  [
+   "Veil of Shadows",
+   [ [ 3, 30 ], [ 4, 35 ]
+   ]
+  ],
+  [
+   "Wither and Perish",
+   [ [ 2, 25 ], [ 3, 35 ]
+   ]
+  ]
+ ],
+ "orders": []
+}
