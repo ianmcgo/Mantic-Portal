@@ -1,0 +1,246 @@
+{
+ "faction": "kingdoms-of-men",
+ "section": [
+  "In the 4th edition the Kingdoms of Men are an army of many small parts, and the General decides which of them shines. Soldiers belong to one of four sorts. The Stoic are the steady ranks of shields, polearms and bows. The Noble are knights, chariots and Foot Guard. The Mob are militia and Fanatics. The Mercenary fight for pay.\n\nBarons and Dukes lead the Noble, an Agitator leads the Mob, and The Captain turns militia into drilled soldiers. Halflings still fight beside them, and so do Giants and Mammoths.\n\nThe army has orders of its own. They keep a unit in the fight when it should run, pull it back in good order, or make a shield line brace before the blow lands.",
+  [
+   "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+  ]
+ ],
+ "units": {
+  "wizard": "human-wizard",
+  "shield-wall": "shield-wall-and-pole-arms-block",
+  "polearms": "shield-wall-and-pole-arms-block",
+  "militia-mob": "militia-mob",
+  "knights": "human-knights-and-mounted-sergeants",
+  "light-cavalry": "human-knights-and-mounted-sergeants",
+  "foot-guard": "foot-guard",
+  "chariots": "human-war-chariots",
+  "halfling-braves": "braves-and-spearspikes",
+  "halfling-poachers": "poachers-and-feastmaster",
+  "halfling-volley-gun": "halfling-volley-gun-and-howitzer",
+  "shrine": "battle-shrine",
+  "giant": "giants",
+  "mammoth": "mammoth",
+  "the-captain": "the-captain"
+ },
+ "add": {
+  "human-wizard": [
+   "A Wizard of the Kingdoms of Men starts with no spells and buys them one by one. Most armies may take only a few Wizards.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ]
+  ],
+  "shield-wall-and-pole-arms-block": [
+   "Both are Core troops in the 4th edition and share the Stoic Trait, which orders and prayers work on. The Shield Wall is made to stand and can be given chain mail. Polearms can be halberdiers who hit harder, spearmen who stop a charge or pikemen who are hard to reach.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ]
+  ],
+  "militia-mob": [
+   "In the 4th edition the Militia are the cheapest troops of the army. They belong to the Mob, so an Agitator can drive them to hit back. Under The Captain they are drilled like mercenaries and can march in Legions, the largest blocks the army has.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ]
+  ],
+  "human-knights-and-mounted-sergeants": [
+   "Knights are Core cavalry with a hard charge in the 4th edition. Light Cavalry are quicker and can swap their lances for shortbows or carbines. Both are Noble, so a Baron or a Duke leading the army makes them better.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ]
+  ],
+  "foot-guard": [
+   "In the 4th edition Foot Guard are Noble troops who shake off fear by themselves. They can carry two-handed weapons. When a Duke is the General, their Regiments and Hordes are Core. An army with a Duke can name one Regiment as the Duke's Retainers, the best of them.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ]
+  ],
+  "human-war-chariots": [
+   "The Chariots of the 4th edition army come in Regiments. Their crews can add shortbows or black powder weapons.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ]
+  ],
+  "braves-and-spearspikes": [
+   "Halfling Braves also fight in the army of the Kingdoms of Men, with swords or with spears. Magic has less hold on them than on their human neighbours.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ]
+  ],
+  "poachers-and-feastmaster": [
+   "The Kingdoms of Men can hire Halfling Poachers as well. They scout ahead and are hard to see and hard to shoot.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ]
+  ],
+  "halfling-volley-gun-and-howitzer": [
+   "The army of the Kingdoms of Men can bring one Halfling Volley Gun, which counts as a mercenary.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ]
+  ],
+  "battle-shrine": [
+   "The Kingdoms of Men may bring one Shrine in the 4th edition. Its Faith in Humanity makes its lightning stronger for each Stoic unit nearby. The priests can preach the Judgement of Man, or the Valour of Man, which lets the Shrine command the troops around it.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ]
+  ],
+  "giants": [
+   "A Giant in the service of the Kingdoms of Men chooses a club, to sweep through crowds, or a cleaver, to bring down other monsters.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ]
+  ],
+  "mammoth": [
+   "The Kingdoms of Men can field Mammoths too in the 4th edition, with a light artillery piece on the back if they want one.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ]
+  ],
+  "the-captain": [
+   "In the 4th edition the Captain is a unique Warlord of the Kingdoms of Men, a strategist who commands hired soldiers and plain infantry rather than nobles. When the Captain is the General, the militia are drilled until they count as mercenaries, and can form Legions.",
+   [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ]
+  ]
+ },
+ "new": [
+  {
+   "title": "Human Lords and Heroes",
+   "kind": "unit",
+   "units": [
+    "baron",
+    "duke",
+    "duke-on-great-winged-beast",
+    "hero",
+    "hero-on-winged-beast",
+    "army-standard-bearer"
+   ],
+   "text": "The leaders of a Kingdoms of Men army in the 4th edition. A Baron is a fighter who makes Noble troops near by strike better. A Duke steadies the Noble troops and brings Foot Guard as Core. The richest Dukes ride a great winged beast.\n\nHeroes serve under them, on foot, on a horse or on a winged beast of their own. One may be The Hood, an archer who leads common soldiers and the Mob through rough country. Another may be a veteran of many battles. An Army Standard Bearer keeps the line from breaking.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ],
+   "aliases": [
+    "Army Standard Bearer"
+   ]
+  },
+  {
+   "title": "Agitators and Fanatics",
+   "kind": "unit",
+   "units": [
+    "agitator",
+    "fanatics"
+   ],
+   "text": "Not every human army is led by a lord. An Agitator stirs up the common people and can be the General of a 4th edition army. The Mob around an Agitator hits back at whoever attacks it.\n\nFanatics are the most dangerous of the Mob. They wear little armour, rush at the enemy without waiting for orders and do not stay frightened for long. With an Agitator in command they are Core troops.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ],
+   "aliases": [
+    "Agitator"
+   ]
+  },
+  {
+   "title": "Dogs of War",
+   "kind": "unit",
+   "units": [
+    "dogs-of-war"
+   ],
+   "text": "Dogs of War are hired soldiers who march with the Kingdoms of Men in one large Horde. Three famous companies can take the field in the 4th edition.\n\n- The Icebound Frostblades are skilled and vicious fighters in close ranks.\n- Flaxhoof's Golden Horns are faster than the rest and cross woods and hills with ease.\n- The Trident Company is heavily armoured and hard to attack.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ],
+   "aliases": [
+    "Dogs of War",
+    "Icebound Frostblades",
+    "Golden Horns",
+    "Trident Company"
+   ]
+  },
+  {
+   "title": "Human Bowmen, Crossbowmen and Fusiliers",
+   "kind": "unit",
+   "units": [
+    "bowmen"
+   ],
+   "text": "The missile troops of the Kingdoms of Men are Core infantry. Bowmen shoot steadily, crossbowmen pierce armour, and fusiliers carry black powder guns that hit hardest but have to be reloaded. Any of them can carry hatchets for close fighting.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ],
+   "aliases": [
+    "Fusiliers"
+   ]
+  },
+  {
+   "title": "Beast Knights",
+   "kind": "unit",
+   "units": [
+    "beast-knights"
+   ],
+   "text": "Beast Knights are nobles who ride something larger than a horse. Some of the beasts have wings. They are rarer than ordinary Knights, and a Duke on a great winged beast can bring a Regiment of them more easily.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ],
+   "aliases": [
+    "Beast Knights"
+   ]
+  },
+  {
+   "title": "Human Assassin",
+   "kind": "unit",
+   "units": [
+    "assassin"
+   ],
+   "text": "A lone killer in the pay of the Kingdoms of Men. The Assassin is quick, hard to spot and made for hunting enemy heroes, with a throwing dagger for those out of reach. An army can have only one.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ],
+   "aliases": []
+  },
+  {
+   "title": "Human War Engines",
+   "kind": "unit",
+   "units": [
+    "ballista",
+    "siege-artillery",
+    "cannon"
+   ],
+   "text": "Human armies copy their war engines from everywhere. The Ballista throws heavy bolts. Siege Artillery lobs stones over the heads of friends and enemies. The Cannon hits hardest, can shatter armour, and fires grapeshot at anyone who comes close.",
+   "src": [
+    "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+   ],
+   "aliases": []
+  }
+ ],
+ "stats": [
+  "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)"
+ ],
+ "links": {
+  "Mantic Companion, Kings of War 4th edition list builder (Kingdoms of Men)": "https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/"
+ },
+ "captions": {
+  "baron": "Mantic's art of the Leader of Men from Vanguard, standing in for Baron",
+  "duke": "A Basilean Sergeant, standing in for Duke",
+  "agitator": "A Celt of Kings of War: Historical, standing in for Agitator",
+  "the-captain": "A mounted general of Kings of War: Historical, standing in for The Captain",
+  "duke-on-great-winged-beast": "The Basilean High Paladin on Dragon, standing in for Duke (on Great Winged Beast)",
+  "army-standard-bearer": "A Xirkaali Lieutenant with a banner, standing in for Army Standard Bearer",
+  "hero": "A hero of Kings of War: Historical, standing in for Hero",
+  "hero-on-winged-beast": "The Halfling Muster Captain on Winged Aralez, standing in for Hero on Winged Beast",
+  "shield-wall": "A soldier of Kings of War: Historical, standing in for Shield Wall",
+  "bowmen": "An archer of Kings of War: Historical, standing in for Bowmen",
+  "militia-mob": "Warriors of Kings of War: Historical, standing in for Militia Mob",
+  "polearms": "A crewman with a spear from the Basilean Heavy Arbalest, standing in for Polearms",
+  "knights": "A knight of Kings of War: Historical, standing in for Knights",
+  "fanatics": "Celts of Kings of War: Historical, standing in for Fanatics",
+  "foot-guard": "Art of a Foot Guard soldier of Geneza",
+  "dogs-of-war": "Landsknechts of Kings of War: Historical, standing in for Dogs of War",
+  "light-cavalry": "Art of a mounted sergeant",
+  "chariots": "A British chariot of Kings of War: Historical, standing in for Chariots",
+  "beast-knights": "Art of a knight on an aralez",
+  "assassin": "Magnilde of the Fallen, standing in for Assassin",
+  "shrine": "The Basilean Sky Altar of Kings of War: Armada, standing in for Shrine",
+  "mammoth": "The Northern Alliance Mammoth, standing in for Mammoth",
+  "ballista": "A bolt thrower of Kings of War: Historical, standing in for Ballista",
+  "siege-artillery": "A stone thrower of Kings of War: Historical, standing in for Siege Artillery",
+  "cannon": "A cannon of Kings of War: Historical, standing in for Cannon"
+ }
+}

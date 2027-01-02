@@ -3276,6 +3276,11 @@
    "images/vanguard/rhordia-house-guard.webp",
    "House Guard, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-foot-guard.webp",
+   "Art of a Foot Guard soldier of Geneza",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "geneza": [
@@ -3327,6 +3332,16 @@
    "images/pannithor/kb-sergeant.webp",
    "A mounted sergeant",
    "Kings of War: The World of Pannithor (Mantic Games), p. 135"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-knights.webp",
+   "A knight of Kings of War: Historical, standing in for Knights",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-light-cavalry.webp",
+   "Art of a mounted sergeant",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "primovantor": [
@@ -3341,6 +3356,16 @@
    "images/pannithor/kb-swordsman.webp",
    "Sketch of a human warrior",
    "Kings of War: The World of Pannithor (Mantic Games), p. 142"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-shield-wall.webp",
+   "A soldier of Kings of War: Historical, standing in for Shield Wall",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-polearms.webp",
+   "A crewman with a spear from the Basilean Heavy Arbalest, standing in for Polearms",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "the-captain": [
@@ -3348,6 +3373,11 @@
    "images/pannithor/kb-gunners.webp",
    "Sketch of men with muskets behind a barricade",
    "Kings of War: The World of Pannithor (Mantic Games), p. 143"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-the-captain.webp",
+   "A mounted general of Kings of War: Historical, standing in for The Captain",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "valentica": [
@@ -3427,6 +3457,11 @@
   [
    "images/kow4/halflings-poachers.webp",
    "Poachers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-halfling-poachers.webp",
+   "Halfling Poachers",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
@@ -6875,6 +6910,11 @@
    "images/kow4/halflings-spearspikes.webp",
    "Spearspikes",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-halfling-braves.webp",
+   "Halfling Braves",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "wild-lancers": [
@@ -6915,12 +6955,148 @@
    "images/kow4/halflings-volley-gun.webp",
    "Volley Gun",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-halfling-volley-gun.webp",
+   "Halfling Volley Gun",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "swamp-belcher": [
   [
    "images/kow4/halflings-swamp-belcher.webp",
    "Swamp Belcher",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "human-lords-and-heroes": [
+  [
+   "images/kow4/kingdoms-of-men-baron.webp",
+   "Mantic's art of the Leader of Men from Vanguard, standing in for Baron",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-duke.webp",
+   "A Basilean Sergeant, standing in for Duke",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-duke-on-great-winged-beast.webp",
+   "The Basilean High Paladin on Dragon, standing in for Duke (on Great Winged Beast)",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-army-standard-bearer.webp",
+   "A Xirkaali Lieutenant with a banner, standing in for Army Standard Bearer",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-hero.webp",
+   "A hero of Kings of War: Historical, standing in for Hero",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-hero-on-winged-beast.webp",
+   "The Halfling Muster Captain on Winged Aralez, standing in for Hero on Winged Beast",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "agitators-and-fanatics": [
+  [
+   "images/kow4/kingdoms-of-men-agitator.webp",
+   "A Celt of Kings of War: Historical, standing in for Agitator",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-fanatics.webp",
+   "Celts of Kings of War: Historical, standing in for Fanatics",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "human-wizard": [
+  [
+   "images/kow4/kingdoms-of-men-wizard.webp",
+   "Wizard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "human-bowmen-crossbowmen-and-fusiliers": [
+  [
+   "images/kow4/kingdoms-of-men-bowmen.webp",
+   "An archer of Kings of War: Historical, standing in for Bowmen",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "militia-mob": [
+  [
+   "images/kow4/kingdoms-of-men-militia-mob.webp",
+   "Warriors of Kings of War: Historical, standing in for Militia Mob",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "dogs-of-war": [
+  [
+   "images/kow4/kingdoms-of-men-dogs-of-war.webp",
+   "Landsknechts of Kings of War: Historical, standing in for Dogs of War",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "human-war-chariots": [
+  [
+   "images/kow4/kingdoms-of-men-chariots.webp",
+   "A British chariot of Kings of War: Historical, standing in for Chariots",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "beast-knights": [
+  [
+   "images/kow4/kingdoms-of-men-beast-knights.webp",
+   "Art of a knight on an aralez",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "human-assassin": [
+  [
+   "images/kow4/kingdoms-of-men-assassin.webp",
+   "Magnilde of the Fallen, standing in for Assassin",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "battle-shrine": [
+  [
+   "images/kow4/kingdoms-of-men-shrine.webp",
+   "The Basilean Sky Altar of Kings of War: Armada, standing in for Shrine",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "giants": [
+  [
+   "images/kow4/kingdoms-of-men-giant.webp",
+   "Giant",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "mammoth": [
+  [
+   "images/kow4/kingdoms-of-men-mammoth.webp",
+   "The Northern Alliance Mammoth, standing in for Mammoth",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "human-war-engines": [
+  [
+   "images/kow4/kingdoms-of-men-ballista.webp",
+   "A bolt thrower of Kings of War: Historical, standing in for Ballista",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-siege-artillery.webp",
+   "A stone thrower of Kings of War: Historical, standing in for Siege Artillery",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/kingdoms-of-men-cannon.webp",
+   "A cannon of Kings of War: Historical, standing in for Cannon",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ]

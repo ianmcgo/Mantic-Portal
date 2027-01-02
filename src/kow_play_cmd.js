@@ -1,9 +1,10 @@
 const k4pOrds = s => K4.orders[(P4.g.ords || [])[s]] || [];
 const k4pCmdR = c => Math.max(12, ...k4pOwn(c).filter(r => r.n === "Command Projection").map(r => parseInt(r.v || r.vs) || 15));
 const k4pCmdMax = c => c.R.includes("Strategist") ? 2 : 1;
-const k4pCmdN = (c, o) => (c.war ? 3 : 2) + (c.R.includes("Command Specialist") || (o && c.R.includes(`Command Specialist (${o.n})`)) ? 1 : 0);
+const k4pVoM = c => !c.cmd && c.R.includes("Valour of Man");
+const k4pCmdN = (c, o) => k4pVoM(c) ? 3 : (c.war ? 3 : 2) + (c.R.includes("Command Specialist") || (o && c.R.includes(`Command Specialist (${o.n})`)) ? 1 : 0);
 const k4pBigBy = (u, r) => k4pPals(u).some(v => v.tr.includes("Big") && kpDist(u, v) <= r);
-const k4pCmdTn = (c, o, u) => Math.max(2, o.tn - (k4pOwn(c).some(r => r.n === "Command Affinity" && (r.raw.includes(o.n.replace(/!$/, "")) || (u && (r.vs === u.nm || u.tr.includes(r.vs))))) ? 1 : 0) - (o.k === "sneaky" && u && k4pBigBy(u, 6) ? 1 : 0));
+const k4pCmdTn = (c, o, u) => Math.max(2, o.tn - (k4pVoM(c) ? 1 : 0) - (k4pOwn(c).some(r => r.n === "Command Affinity" && (r.raw.includes(o.n.replace(/!$/, "")) || (u && (r.vs === u.nm || u.tr.includes(r.vs))))) ? 1 : 0) - (o.k === "sneaky" && u && k4pBigBy(u, 6) ? 1 : 0));
 const k4pCmdOdds = (c, o, u) => 1 - Math.pow((k4pCmdTn(c, o, u) - 1) / 6, k4pCmdN(c, o));
 const k4pShooty = u => kpIn(u) && !u.wav && u.ord !== "dbl" && u.ord !== "ch" && !k4pBusy(u);
 const k4pGunSh = u => u.guns.some(q => q.R.some(r => r.n === "Shattering")) || k4pOwn(u).some(r => r.n === "Shattering");
@@ -23,6 +24,19 @@ const K4P_CMD = {
   dmastiff: {ok: k4pShooty, on: u => { u.guns.push({n: "Throwing Mastiff", r: 12, att: "6", sh: "4+", R: [k4pPr("Piercing (1)")], art: true, fix: 1, tmp: P4.g.tc}); }, ai: u => u.ord && k4pShooty(u) && k4pFoes(u).some(v => kpDist(u, v) <= 12 && !k4pBusy(v) && k4pInArc(u, [v.x, v.y])) ? u.guns.length || u.mag.length ? 1 : 11 : 0},
   ancients: {ok: u => u.ord !== "ch" && k4pLinks(u).length > 1 && !k4pHas(u, "Retaliate!"), on: u => { k4pSetSt(u, "anc", 1, 0); u.ret = true; }, ai: u => u.ord && k4pLinks(u).length > 1 ? 6 : 0},
   sprint: {ok: u => !u.ord && !k4pBusy(u) && u.sp, on: u => k4pSetSt(u, "spr", 1, 0), ai: u => u.ord || k4pBusy(u) || u.wav || k4pRole(u) !== "foot" || k4pFoes(u).some(v => kpDist(u, v) <= k4pChR(u).max + 1) ? 0 : 1.5},
+  will: {ok: u => !k4pSt(u, "will"), on: u => {
+    const now = u.wav && !u.ord && !k4pHas(u, "Headstrong");
+    k4pSetSt(u, "will", 1, 1);
+    u.will = P4.g.tc;
+    if (now) k4pHs(u);
+  }, ai: u => {
+    const hs = k4pHas(u, "Headstrong"), foe = k4pBusy(u) || k4pFoes(u).some(v => kpDist(u, v) <= 16);
+    return u.wav && !u.ord && !hs ? 8 + u.pts * 0.02 : u.ord && foe ? (k4pInspired(u) ? 0 : 3 + 6 * u.dmg / k4pNeB(u)) + (hs ? 0 : 1) : 0;
+  }},
+  brace: {ok: u => !k4pBusy(u) && u.ord !== "dbl" && u.ord !== "ch" && !k4pSt(u, "brace"), on: u => k4pSetSt(u, "brace", 1, 1), ai: u => {
+    const n = u.ord ? k4pFoes(u).filter(v => kpDist(u, v) <= 20 && k4pFaceOf(u, [v.x, v.y]) === "front").length : 0;
+    return n ? 2 + n + u.pts * 0.01 : 0;
+  }},
   stubborn: {on: u => { k4pSetSt(u, "stub", 1, 1); u.stub = P4.g.tc; }, ai: u => u.ord && (k4pBusy(u) || k4pFoes(u).some(v => kpDist(u, v) <= 14)) ? 2 + 8 * u.dmg / k4pNeB(u) : 0},
   casket: {ok: u => u.R.includes("Shambling") && u.sp && u.ord !== "with" && !k4pBusy(u), on: u => k4pSetSt(u, "cask", 1, 0), ai: u => u.ord && !k4pBusy(u) && k4pPals(u).some(c => c.mag.some((m, i) => m.n === "Surge" && k4pSpellAt(c, i, u))) ? 7 * k4pSurgeGain(u) : 0},
   triang: {ok: u => k4pShooty(u) && u.guns.length, on: u => k4pSetSt(u, "tri", 1, 0), ai: u => u.ord && k4pShots(u).length && k4pPals(u).some(v => k4pShooty(v) && v.guns.length && k4pShots(v).length) ? 4 : 0},
@@ -68,8 +82,8 @@ function k4pCmdFor(c, o) {
   const K = K4P_CMD[o.k];
   return !K || (o.by && !c.tr.includes(o.by)) ? [] : k4pPals(c).filter(u => !u.cmd && u.cmdT !== P4.g.tc && kpDist(c, u) <= k4pCmdR(c) + 0.001 && (!o.who.length || o.who.some(t => u.tr.includes(t))) && (!o.inf || /^Infantry/.test(u.cls)) && !(o.no && u.tr.includes(o.no)) && (!K.ok || K.ok(u, c)));
 }
-const k4pCmdCan = c => !!c && c.cmd && kpIn(c) && P4.g.phase === "move" && (c.cmdN || 0) < k4pCmdMax(c);
-const k4pCmds = c => k4pCmdCan(c) ? k4pOrds(c.side).map(o => ({o, L: k4pCmdFor(c, o)})).filter(x => x.L.length) : [];
+const k4pCmdCan = c => !!c && (c.cmd || k4pVoM(c)) && kpIn(c) && P4.g.phase === "move" && (c.cmdN || 0) < k4pCmdMax(c);
+const k4pCmds = c => k4pCmdCan(c) ? k4pOrds(c.side).filter(o => !k4pVoM(c) || o.k === "will").map(o => ({o, L: k4pCmdFor(c, o)})).filter(x => x.L.length) : [];
 function k4pCmdGo(c, o, u) {
   const tn = k4pCmdTn(c, o, u), D = Array.from({length: k4pCmdN(c, o)}, () => kpRoll(6)), n = D.filter(v => v >= tn).length;
   c.cmdN = (c.cmdN || 0) + 1;

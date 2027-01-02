@@ -204,6 +204,13 @@ function k4pFire(u, S) {
   k4pLog(`${nm} shoots ${k4pNm(v)} (${q.n}, ${S.d.toFixed(1)}"${S.cov ? ", cover" : ""}): ${k4pPl(n, "dice")} on ${S.need}+, ${k4pPl(h.hits, "hit")}, ${d} damage.`, u.side);
 }
 const k4pFrost = v => { if (v.sp > 4) { k4pSetSt(v, "frz", 1, 1); k4pLog(`${k4pNm(v)} is Frozen: −1 Speed.`, v.side); } };
+function k4pHs(u) {
+  const roll = () => { const x = kpRoll(6); k4pQ(`${k4pNm(u)}, Headstrong: 4+`, [pcDie("d6", x, k4pCol(u), x > 3)], null, [u.id]); return x; };
+  let r = roll();
+  if (r < 4 && u.stub && u.stub === P4.g.tc - 2) { k4pLog(`${k4pNm(u)} re-rolls its Headstrong test (Stubborn as Old Boots).`, u.side); r = roll(); }
+  if (r > 3) u.wav = u.wavS = false;
+  k4pLog(`${k4pNm(u)} ${r > 3 ? "shakes off Wavering" : "stays Wavering"} (Headstrong, ${r}).`, u.side);
+}
 function k4pTurnTo(u, v) { const a = kpDir(v.x - u.x, v.y - u.y); if (!k4pStand(u, u.x, u.y, a, 0)) u.a = a; }
 function k4pPushDir(u, v, pull) {
   const f = k4pFaceOf(v, kpLead(u)), F = apFwd(v.a), R = apRt(v.a), to = f === "front" ? F : f === "rear" ? [-F[0], -F[1]] : f === "right" ? R : [-R[0], -R[1]];
@@ -263,7 +270,7 @@ function k4pTurn(s) {
     if (u.side !== s || !kpIn(u)) return;
     Object.assign(u, {ord: null, shot: false, ch: false, hin: false, noCh: false, fought: false, amu: null, twL: false, cmdN: 0, guns: u.guns.filter(q => !q.tmp), feint: false, from: null, wavS: !!u.wav, ret: k4pHas(u, "Retaliate!") && k4pLinks(u).length > 1});
     if (u.dmg && u.R.includes("Darklord's Onyx Ring") && !u.used.onyx) { u.used.onyx = 1; const D = Array.from({length: u.dmg}, () => kpRoll(6)), n = D.filter(v => v > 3).length; k4pQ(`${k4pNm(u)}, Darklord's Onyx Ring: 4+`, D.map(v => pcDie("d6", v, k4pCol(u), v > 3)), null, [u.id]); u.dmg -= n; k4pLog(`The Onyx Ring heals ${n} damage on ${k4pNm(u)}.`, s); }
-    if (u.wav && k4pHas(u, "Headstrong")) { const hs = () => { const x = kpRoll(6); k4pQ(`${k4pNm(u)}, Headstrong: 4+`, [pcDie("d6", x, k4pCol(u), x > 3)], null, [u.id]); return x; }; let r = hs(); if (r < 4 && u.stub && u.stub === g.tc - 2) { k4pLog(`${k4pNm(u)} re-rolls its Headstrong test (Stubborn as Old Boots).`, s); r = hs(); } if (r > 3) { u.wav = u.wavS = false; } k4pLog(`${k4pNm(u)} ${r > 3 ? "shakes off Wavering" : "stays Wavering"} (Headstrong, ${r}).`, s); }
+    if (u.wav && (k4pHas(u, "Headstrong") || (u.will && u.will === g.tc - 2))) k4pHs(u);
   });
   k4pShow(() => { if (k4pAI(s)) k4pLater(k4pAIMove, 500); else { P4.rolled = false; k4pAsk(s, "It is your Turn.", k4pToShoot); } }, "Start of the Turn");
 }
