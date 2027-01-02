@@ -36,15 +36,16 @@ def army(path):
         if u.get("lim") == "U":
             u["uniq"] = 1
     for f in d["forms"]:
-        f["units"] = [u["id"] for u in f["units"]]
+        names = [f"{u['n']} x {u['name']}" if u.get("n") else u["name"] for u in f["units"]]
+        f["units"] = [u["id"] for u in f["units"] for _ in range(u.pop("n", 1))]
         who = ids[f.pop("who")]
         fx = x.get("forms", {}).get(f["id"], {})
-        who["opts"].append({"t": f"{f['name']} [U]: {', '.join(ids[i]['name'] for i in f['units'])}. Counts as one Core choice.", "n": f["name"], "p": f["p"], "form": f["units"], "fx": fx.get("fx", {}), **({"note": fx["note"]} if fx.get("note") else {})})
+        who["opts"].append({"t": f"{f['name']} [U]: {', '.join(names)}. Counts as one Core choice.", "n": f["name"], "p": f["p"], "form": f["units"], "fx": fx.get("fx", {}), **({"note": fx["note"]} if fx.get("note") else {})})
     hide = x.get("hide", [])
     od = []
     for n, tn in d.get("orders", []) + [[n, o["tn"]] for n, o in x.get("orders", {}).items() if "tn" in o and n not in dict(d.get("orders", []))]:
         o = {**ORDERS.get(n, {}), **x.get("orders", {}).get(n, {})}
-        od.append({"n": n, "tn": int(tn[0]), "t": o["t"] if o else "", "k": o.get("k", "") if o else "", "who": o.get("who", []) if o else [], **({k: o[k] for k in ("inf", "no") if k in o} if o else {})})
+        od.append({"n": n, "tn": int(tn[0]), "t": o["t"] if o else "", "k": o.get("k", "") if o else "", "who": o.get("who", []) if o else [], **({k: o[k] for k in ("inf", "no", "by") if k in o} if o else {})})
     return {"id": d["id"], "name": d["name"], "units": units, "note": x.get("note", ""), "rules": x.get("rules", []), "missing": x.get("missing", []), "orders": od, "own": x.get("own", []), "lib": [[n, c] for n, c in d.get("lib", []) if n not in hide]}
 
 

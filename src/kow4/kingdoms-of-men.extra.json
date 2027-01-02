@@ -1,0 +1,89 @@
+{
+ "note": "Army list with the stats and points of the Mantic Companion on 1 January 2027. The saved page did not show the army's Command Orders, so they and Faith in Humanity follow list printouts of this army from autumn 2026, before the Arrogance book. Check them against your book.",
+ "missing": ["Bob or Amanda", "Redeploy", "The Captain"],
+ "rules": [
+  ["Faith in Humanity", "Its Lightning Bolt rolls 1 more die for each friendly unit with the Stoic Trait within 6\", up to 3 more."],
+  ["Valour of Man", "In the Movement Phase this unit may try to give the Command Order Indomitable Will, with 3 dice and +1 on each of them. It cannot give any other order."]
+ ],
+ "orders": {
+  "Tenacity!": {"tn": "3+"},
+  "Tactical Retreat!": {"tn": "4+"},
+  "Indomitable Will": {"tn": "4+", "k": "will", "t": "Until the start of its next Turn the unit has Headstrong and Inspiring (Self)."},
+  "Brace for Impact": {"tn": "5+", "k": "brace", "who": ["Stoic"], "t": "Only for a unit that is not Engaged. Until the start of its next Turn it has +1 Defence against attacks on its front. This is lost if it moves At the Double! or Charges this Turn."}
+ },
+ "units": {
+  "baron": {"stand": "Picture: Mantic's art of the Leader of Men from Vanguard, as there is no model of a Baron",
+   "opts": {"0": {"n": "Horse", "t": "Horse: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}},
+   "gen": {"t": "Gains Aura (Elite (Combat) - Noble Trait only).", "add": ["Aura (Elite (Combat) - Noble Trait only)"]}},
+  "duke": {"stand": "Picture: a Basilean Sergeant, as Mantic has no model of a Duke",
+   "gen": {"t": "Gains Aura (Iron Resolve (+1) - Noble Trait only). Regiments and Hordes of Foot Guard are Core.", "add": ["Aura (Iron Resolve (+1) - Noble Trait only)"], "cat": [{"u": "foot-guard", "s": "R", "to": "core"}, {"u": "foot-guard", "s": "H", "to": "core"}]}},
+  "agitator": {"stand": "Picture: a Celt of Kings of War: Historical, as Mantic has no model of an Agitator",
+   "gen": {"t": "Gains Aura (Retaliate! - Mob Trait only). Regiments and Hordes of Fanatics are Core.", "add": ["Aura (Retaliate! - Mob Trait only)"], "cat": [{"u": "fanatics", "s": "R", "to": "core"}, {"u": "fanatics", "s": "H", "to": "core"}]}},
+  "the-captain": {"stand": "Picture: a mounted general of Kings of War: Historical, as Mantic has no photo of The Captain",
+   "opts": {"0": {"n": "Horse", "t": "Horse: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}},
+   "gen": {"t": "Drilled militia: every Militia Mob has the Mercenary Trait instead of Mob, and Militia Mob Hordes may become Legions, with the option on the unit.", "trait": {"militia-mob": ["Mercenary"]}}},
+  "duke-on-great-winged-beast": {"stand": "Picture: the Basilean High Paladin on Dragon, as Mantic has no model of this Duke",
+   "opts": {"0": {"n": "Beast Knights as Specialist", "t": "As the General: one Regiment of Beast Knights is Specialist instead of Support", "p": 0, "need": "duke-on-great-winged-beast", "cat": [{"u": "beast-knights", "s": "R", "to": "spec", "n": 1}], "fx": {}}},
+   "gen": {"t": "Gains Aura (Iron Resolve (+1) - Noble Trait only). May make one Regiment of Beast Knights Specialist, with the option below.", "add": ["Aura (Iron Resolve (+1) - Noble Trait only)"]}},
+  "army-standard-bearer": {"stand": "Picture: a Xirkaali Lieutenant with a banner, as Mantic has no model of this bearer",
+   "opts": {"0": {"n": "Horse", "t": "Horse: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}}},
+  "wizard": {"opts": {"0": {"n": "Horse", "t": "Horse: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}}}},
+  "hero": {"stand": "Picture: a hero of Kings of War: Historical, as Mantic has no model of this Hero",
+   "opts": {
+    "0": {"n": "Horse", "ex": "hm", "t": "Horse: Hero/Cav, Sp 8", "fx": {"spd": 8, "type": "Hero/Cav", "ht": 3}},
+    "1": {"n": "The Hood", "ex": "hm", "t": "The Hood [U]: a Longbow (24\", Sh 4+), Rallying (Stoic and Mob Traits only) and Aura (Pathfinder - Stoic or Mob Traits only). Not with a horse", "fx": {"sh": "4+", "add": ["Rallying (Stoic and Mob Traits only)", "Aura (Pathfinder - Stoic or Mob Traits only)", "Longbow: 24\""]}},
+    "2": {"n": "Veteran of Many Battles", "t": "Veteran of Many Battles: Rallying (Stoic and Noble Traits only) and +2 Attacks", "fx": {"att": "5", "add": ["Rallying (Stoic and Noble Traits only)"]}}}},
+  "hero-on-winged-beast": {"stand": "Picture: the Halfling Muster Captain on Winged Aralez, as Mantic has no human on a winged beast"},
+  "shield-wall": {"stand": "Picture: a soldier of Kings of War: Historical, as Mantic has no Shield Wall models",
+   "opts": {"0": {"n": "Chainmail", "t": "Chainmail: De 4+"}}},
+  "bowmen": {"stand": "Picture: an archer of Kings of War: Historical, as Mantic has no Bowmen models",
+   "opts": {
+    "0": {"n": "Crossbowmen", "ex": "bow", "t": "Crossbowmen: crossbows (24\", Piercing (1)) instead of bows", "fx": {"drop": ["Bows: 24\""], "add": ["Crossbows: 24\", Piercing (1)"]}},
+    "1": {"n": "Fusiliers", "ex": "bow", "t": "Fusiliers: fusils (24\", Piercing (2), Reload) instead of bows", "fx": {"drop": ["Bows: 24\""], "add": ["Fusils: 24\", Piercing (2), Reload"]}},
+    "2": {"n": "Hatchets", "t": "Hatchets: Me 4+", "fx": {"me": "4+"}}}},
+  "militia-mob": {"stand": "Picture: warriors of Kings of War: Historical, as Mantic has no Militia models",
+   "opts": {"0": {"n": "Legion", "t": "Legion (Hordes only, The Captain as General): Att 30, Ne 27+, Unit Strength +1, 200x120mm base", "p": 30, "sz": ["H"], "need": "the-captain", "fx": {"us": 1, "base": "200x120", "size": "Legion"}}}},
+  "polearms": {"stand": "Picture: a crewman with a spear from the Basilean Heavy Arbalest, as Mantic has no Polearms models",
+   "opts": {
+    "0": {"n": "Halberdiers", "ex": "pole", "t": "Halberdiers: Crushing Strength (1)"},
+    "1": {"n": "Spearmen", "ex": "pole", "t": "Spearmen: De 4+ and Phalanx", "fx": {"add": ["Phalanx"]}},
+    "2": {"n": "Pikemen", "ex": "pole", "t": "Pikemen: Ensnare and Phalanx", "fx": {"add": ["Ensnare", "Phalanx"]}}}},
+  "knights": {"stand": "Picture: a knight of Kings of War: Historical, as Mantic has no Knights models for this army"},
+  "halfling-braves": {"opts": {"0": {"n": "Spears", "t": "Spears: Phalanx and +3 Attacks", "fx": {"att": "15", "add": ["Phalanx"]}}}},
+  "fanatics": {"stand": "Picture: Celts of Kings of War: Historical, as Mantic has no Fanatics models"},
+  "foot-guard": {"stand": "Picture: art of a Foot Guard soldier of Geneza from the background book",
+   "opts": {
+    "0": {"n": "Two-handed weapons", "t": "Two-handed weapons instead of shields: De 4+ and Crushing Strength (1)"},
+    "1": {"n": "Duke's Retainers", "t": "Duke's Retainers [R]: Regiments only, with a Duke in the army. Elite (Combat) and Ne 17+", "p": 10, "sz": ["R"], "with": "duke", "lim": "R"}}},
+  "dogs-of-war": {"stand": "Picture: Landsknechts of Kings of War: Historical, as Mantic has no Dogs of War models",
+   "opts": {
+    "0": {"n": "The Icebound Frostblades", "ex": "dog", "t": "The Icebound Frostblades [U]: Me 3+, Phalanx and Vicious (Combat)", "fx": {"me": "3+", "add": ["Phalanx", "Vicious (Combat)"]}},
+    "1": {"n": "Flaxhoof's Golden Horns", "ex": "dog", "t": "Flaxhoof's Golden Horns [U]: Sp +1, Crushing Strength (1), Strider and Pathfinder", "fx": {"sp": 1}},
+    "2": {"n": "The Trident Company", "ex": "dog", "t": "The Trident Company [U]: De 5+, Ensnare and Phalanx", "fx": {"add": ["Ensnare", "Phalanx"]}}}},
+  "light-cavalry": {"stand": "Picture: art of a mounted sergeant from the background book",
+   "opts": {
+    "0": {"n": "Shortbows", "ex": "gun", "t": "Shortbows: 18\", Sh 5+, but no Thunderous Charge", "fx": {"sh": "5+", "drop": ["Thunderous Charge (1)"], "add": ["Shortbows: 18\""]}},
+    "1": {"n": "Carbines", "ex": "gun", "t": "Carbines: 18\", Sh 5+, Piercing (1), but no Thunderous Charge", "fx": {"sh": "5+", "drop": ["Thunderous Charge (1)"], "add": ["Carbines: 18\", Piercing (1)"]}}}},
+  "chariots": {"stand": "Picture: a British chariot of Kings of War: Historical, as Mantic has no Chariots for this army",
+   "opts": {
+    "0": {"n": "Shortbows", "ex": "gun", "t": "Shortbows: 18\", Att 8, Sh 5+", "fx": {"add": ["Shortbows: 18\", Att: 8, Sh: 5+"]}},
+    "1": {"n": "Black Powder weapons", "ex": "gun", "t": "Black Powder weapons: 18\", Att 8, Sh 5+, Piercing (1)", "fx": {"add": ["Black Powder weapons: 18\", Att: 8, Sh: 5+, Piercing (1)"]}}}},
+  "beast-knights": {"stand": "Picture: art of a knight on an aralez from the background book",
+   "opts": {"0": {"n": "Winged beasts", "t": "Winged beasts: Sp 9 and Fly", "fx": {"spd": 9}}}},
+  "assassin": {"stand": "Picture: Magnilde of the Fallen, as Mantic has no model of an Assassin"},
+  "shrine": {"stand": "Picture: the Basilean Sky Altar of Kings of War: Armada, as Mantic has no model of the Shrine",
+   "opts": {
+    "0": {"n": "Judgement of Man", "ex": "shr", "t": "Judgement of Man: Battle Presence (Vicious (Combat) - Mob, Stoic and Noble Traits only)", "fx": {"add": ["Battle Presence (Vicious (Combat) - Mob, Stoic and Noble Traits only)"]}},
+    "1": {"n": "Valour of Man", "ex": "shr", "t": "Valour of Man: may give the Command Order Indomitable Will with 3 dice, +1 on each", "fx": {"add": ["Valour of Man"]}}}},
+  "giant": {"opts": {
+    "0": {"n": "Giant Club", "ex": "gi", "t": "Giant Club: Rampage (D6 - Combat)", "fx": {"add": ["Rampage (D6 - Combat)"]}},
+    "1": {"n": "Giant Cleaver", "ex": "gi", "t": "Giant Cleaver: Slayer (D6 - Combat)", "fx": {"add": ["Slayer (D6 - Combat)"]}}}},
+  "mammoth": {"stand": "Picture: the Northern Alliance Mammoth, as this army has no Mammoth model of its own", "base": "80x100",
+   "rules": ["Brutal (2)", "Crushing Strength (2)", "Fearless", "Rampage (6 - Combat)", "Strider", "Thunderous Charge (2)", "Wild Charge (1)"],
+   "opts": {"0": {"n": "Light Artillery", "t": "Light Artillery: 36\", Att 2, Sh 5+, Blast (D3), Piercing (2)", "fx": {"add": ["Light Artillery: 36\", Att: 2, Sh: 5+, Blast (D3), Piercing (2)"]}}}},
+  "ballista": {"stand": "Picture: a bolt thrower of Kings of War: Historical, as Mantic has no Ballista for this army"},
+  "siege-artillery": {"stand": "Picture: a stone thrower of Kings of War: Historical, as Mantic has no Siege Artillery for this army"},
+  "cannon": {"stand": "Picture: a cannon of Kings of War: Historical, as Mantic has no Cannon for this army",
+   "rules": ["Cannon: 48\", Blast (D3+1), Piercing (3), Reload, Shattering (D3)", "Grapeshot: 6\", Att: 12, Piercing (1)"]}
+ }
+}

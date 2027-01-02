@@ -1200,7 +1200,7 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - New keys. Orders: `inf` 1 = Infantry and Heavy Infantry only, `no` = not for that Trait. General: `gen.lim1` [unit ids] = one of them, not all, is allowed one more than its limit. An option's `cat` now works on every unit, and only for the General if the option has `need`.
 - Captain: the page has two options. The third, "Stoneclaw Captain with Riders", is the "may choose" half of the second at the same price, because moving Riders to Specialist can also break a list. Same reason for the Berserker Lord's own option.
 - Play: orders dmastiff, ancients, sprint, stubborn, triang in kow_play_cmd.js. "Sp+1" auras become the rule Speed in k4pPr. Radiance of Life checks the Trait of each unit it heals. Stubborn as Old Boots keeps the Turn in `u.stub`, so the re-roll counts at the start of the next own Turn.
-- From an earlier version of the list (fan article at kronikikampanii.pl, state of September 2026), own words: Refined Magic and Quake. Their texts in the current version may differ. Battle Presence works since v1.234. Coldiron Shot and Smoke flares have no source and are in `missing`.
+- From an earlier version of the list (fan article at kronikikampanii.pl, state of September 2026), own words: Refined Magic and Quake. Their texts in the current version may differ. Battle Presence works since v1.237. Coldiron Shot and Smoke flares have no source and are in `missing`.
 - Guess: Height 4 for the Stoneclaw Captain. The Packmaster's attack has no name on the page, the app calls it Packmaster.
 - Stand-in pictures (also named under the picture): Banick (priest J'zik Gearlund), Faber and Veteran Juggernauts (Steel Juggernaut), Lord on Large Beast (Brock Rider officer), Captain (Dwarf King with Axe), Sappers (Ironwatch rifleman), Stoneclaw Riders (Northern Alliance paint), Mastiff Packs (Packmaster).
 
@@ -1227,7 +1227,7 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Play: order `casket` in kow_play_cmd.js, state `cask`, read in k4pSpellAt.
 - Checked: 412 simulated games against all five armies, every unit used.
 
-### Nightstalkers (v1.234)
+### Nightstalkers (v1.237)
 - Source: Ian's saved Companion page (.mht), saved with an empty list, so the parsed `orders` is [].
 - Own rules (Doppelganger, Beguilement, Screaming Symphony, Visions from the Void, Mindthirst) and orders Screamshard 3+ and Planeshifter 4+: own words after Companion printouts on kowmasters.com (events 477 and 481, autumn 2026), from before Arrogance. Battle Presence follows an article on tabletopbattles.com; it confirmed the earlier Dwarf guess. Mindthirst and Battle Presence are common rules in kow_adv.py now.
 - No text found, in `missing`: Command Orders Hunt for Flesh and Cacophonous Screams, named only in the General's Influence.
@@ -1842,6 +1842,36 @@ Ian, 1 Jan 2027: any unit in a list can be duplicated, in every builder. A new b
 - Epic Warpath already had ⧉. A unit loaded in a transport is its own unit, so it is not copied with the transport.
 - Saved lists keep their format, so Play reads copies like any other unit.
 
+## Kingdoms of Men (v1.236)
+
+Source: Ian's saved Mantic Companion page (30 units, no Formations), saved with an empty list, so Command Orders and some rules were missing.
+
+- Command Orders and Faith in Humanity come from autumn 2026 tournament printouts (kowmasters.com/files/lists/506/5, 506/925, 491/798, 497/925), older than the Arrogance book. Written in own words.
+- No text found: Bob or Amanda, The Captain, Redeploy. Listed in `missing` and in K4P_PLANNED. Battle Presence (Judgement of Man) works since v1.237.
+- New extra.json keys: `gen.trait` {unit: [traits]} changes Traits while this unit is the General (The Captain, Militia Mob). Option `lim: "R"` limits how many units may take the option (Duke's Retainers), checked in `k4Issues`.
+- Orders in K4P_CMD: `will` (Headstrong and Inspiring (Self), virtual rules in `k4pAll`) and `brace` (+1 De on the front in `k4pShield`, lost on At the Double! or Charge!).
+- Guess: Indomitable Will on a Wavering unit that has no order yet rolls Headstrong at once (`k4pHs`), and it counts again at the start of the unit's next Turn (`u.will === g.tc - 2`, like Stubborn).
+- Guess: weapon and company options of one unit exclude each other (`ex`). Duke's Retainers need the Duke on foot.
+- `k4pVoM(c)`: the Shrine with Valour of Man is no Commander but gives `will` with 3 dice, 1 easier. Lightning Bolt dice for Faith in Humanity are in `k4pSpellAt`.
+- `pn_k4army.py`: `put` now appends when two armies write on the same wiki page (giants, halflings, mammoth).
+- Wiki: The Captain is Alvaro Raposa of the background book, so the 4th edition text went on that page.
+- Pictures: `k4_img_kingdoms_of_men.py <folder>` (needs scipy). Mantic sells no Kingdoms of Men range. Only Halfling Braves, Poachers, Volley Gun, Giant and Wizard come from the Companion page; the other 25 are stand-ins or art, named under each picture.
+- Test: 150 AI games covering every unit against the other eight armies.
+
+## Halflings (v1.235)
+
+Source: Ian's saved Mantic Companion page (2 Jan 2027, 30 units, Hetronburg Dogs). Saved with an empty list, so Command Orders were missing.
+
+- Orders come from 2026 tournament printouts (kowmasters.com/files/lists/<event>/<id>.pdf, for example 491/961, 746, 625, 362), from before the Arrogance book, in own words. Rolling Thunder comes from there too.
+- No text found, in `missing`: Chef's Orders, Master Thief, On the Scent, Redeploy. Butcher's Block is left out because its Trait (Pride of the Shires) is no longer in the list.
+- Guesses: Camouflage lasts until the start of the next own Turn. Command Affinity (TinkerTech Trait) is +1 when the order goes to a unit with that Trait. Height 3 on an Aralez. Spicy Miasma is for one Sauceror.
+- Parser: "2 x Name" in a Formation gives `n`, and kow4_data.py puts the unit id twice in `form`. The unit itself exists once.
+- New order key `by`: only a Commander with that Trait may give the order (`k4pCmdFor`).
+- Play states: spr holds the Speed bonus, juice, fuel, tonic, camo (added in `k4pAll`), trap (`k4pTrap`, charge and running into), chef and chefn (`k4pNe`), rt (Rolling Thunder attacks, set by `k4pThunder` on a charge, halved when Devastated). `k4pDogs` is Iron Resolve (n).
+- `k4pDv` and the dice roller read "n+5" as 5. The dice roller also rolls D3+n attacks (`k4dAtt`, dx 3).
+- Pictures: `k4_img_halflings.py <folder>`, needs scipy. `v:` and `b:` take pictures from images/vanguard and images/pannithor. Stand-ins are named under the picture: Mama Beata, Aeron Cadwallader, Muster Captain on foot, Stalwarts and Juggers (book art).
+- Test: 60 AI games against the other armies and itself, every Halfling unit used.
+
 ## Forces of Nature (v1.233)
 
 Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncreeper's Company). It was saved with an empty list, so Command Orders and some rules were missing.
@@ -1859,6 +1889,16 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Primal Chorus: Surge with `self` in `mag`.
 - Pictures: `k4_img_forces_of_nature.py <folder>`. Stand-ins are named under each picture: Flaxhoof, Wiltfather, Forest Warden, Knight Champion, Order of the Thorn, Nature's Knights, Critters, Spirit Walkers, Grymbrocks, Primal Chorus (collage), Great Totem and the three company units.
 - Test: 60 AI games with five lists that cover every unit against the other five armies.
+
+### Goblins (v1.234)
+- Source: Ian's saved Companion page (2 January 2027), 31 units and Grunk's Goons. It was saved with an empty list, so orders and rules texts come from the Tabletop Battles article on the Arrogance changes and older tournament printouts on kowmasters.com, in own words. "You're standing on me 'ead!" of older lists is left out, because the article names five orders without it.
+- Guesses: Overcharge! succeeds on 4+ (no source has the number); Sneaky Git lasts until the unit's next Turn; Incendiary is D6 damage on each Engaged enemy without a Nerve test; the one-per-army Legion option is not locked (older lists ask for a Biggit or King).
+- New data: `gen.drop` takes rules away from the General (Caelbog's Headstrong). The rule "No minimum range" replaces the sentence inside the Banggit's weapon.
+- Play states: mawp (Unleash the Mawpups, 6 dice beside the normal attacks, like host), cute (Vicious (Combat) from the Mawpup Launcher), gwav, runa (3D6 Withdraw, then Wavering), snky, ovch, embg, eye. "Command Specialist (order)" gives its die for that order only (`k4pCmdN(c, o)`). `K4P_CMD[k].ok` now also gets the Commander.
+- The Mawpup Launcher's friendly target is a shot with `k: "cute"`. It counts as the target's Command Order for the Turn. Embiggen and Eye in the Sky pick the best unit by themselves. Boom is resolved in `k4pEndTurn`.
+- Wiki army files: write plain names, the wiki links them itself; `[[slug|name]]` is not supported.
+- Pictures: `k4_img_goblins.py`. Stand-ins: King on Chariot (Fleabag Chariots), Caelbog (Mantic Giant). Groany Snark is a photo of an unpainted model. Groany Snark and the Slasher are not cut out.
+- Checked: 28 automatic games against all six other armies and Goblins, every unit fielded, no overlaps, units off the table or dead links; orders and the friendly mawpup shot by hand; builder and wiki at 1300 and 390 px, Play at 1300 and 844x390; no pictures in the printout.
 
 ## Kings of War 4th formations in force building (v1.232)
 

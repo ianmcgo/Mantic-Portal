@@ -112,6 +112,7 @@ function k4pLure(u, s, v) {
 }
 function k4pShotVal(u, s) {
   const v = k4pUnit(s.v), w = v.pts;
+  if (s.k === "cute") return k4pBusy(v) ? 0.87 * K4P_CMD.mawpups.ai(v) * 1.6 : 0;
   if (s.k === "gun" || s.dm) {
     const m = k4pNe(v) - v.dmg - Math.max(k4pNvMod(v, "ranged", [], s.sh ? 1 : 0), 0), p = k4pBusy(v) ? 0 : kpCDF(Math.round(m - s.e));
     return Math.min(1, s.e / Math.max(4, k4pNe(v) - v.dmg)) * w * 0.6 + p * w * (v.dmg + s.e > k4pNeB(v) ? 1 : 0.3) * (v.wav ? 0.4 : 1) + (s.fb ? s.e * 2 : 0);
