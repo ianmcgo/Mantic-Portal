@@ -1,10 +1,9 @@
 {
- "note": "Army list with the stats and points of the Mantic Companion on 1 January 2027. Refined Magic and Quake are worded after an earlier version of this list, and Battle Presence after the Ratkin rule it replaced. No source so far explains Coldiron Shot and Smoke flares.",
+ "note": "Army list with the stats and points of the Mantic Companion on 1 January 2027. Refined Magic and Quake are worded after an earlier version of this list. No source so far explains Coldiron Shot and Smoke flares.",
  "missing": ["Coldiron Shot", "Smoke flares"],
  "rules": [
   ["Refined Magic", "Its Fireball always hits on 4+, whatever the modifiers. A unit with the Elemental Trait that is hit by its Bane Chant also has Elite (Combat) until the end of the Turn. (After an earlier version of the army list.)"],
-  ["Quake", "A unit with the Elemental Trait that this model moves with Surge has Thunderous Charge (1) for the rest of the Turn. (After an earlier version of the army list.)"],
-  ["Battle Presence", "While this model fights in a Combat, other friendly units of the named Trait in the same Combat have what stands in brackets. (Worded after The Chittering Throng, the earlier Ratkin rule it replaced.)"]
+  ["Quake", "A unit with the Elemental Trait that this model moves with Surge has Thunderous Charge (1) for the rest of the Turn. (After an earlier version of the army list.)"]
  ],
  "orders": {
   "Throwing Mastiff": {"inf": 1, "k": "dmastiff", "t": "The unit may make this ranged attack: 12\", Att 6, Piercing (1). It always hits on 4+, whatever the modifiers."},

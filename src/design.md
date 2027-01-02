@@ -1200,7 +1200,7 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - New keys. Orders: `inf` 1 = Infantry and Heavy Infantry only, `no` = not for that Trait. General: `gen.lim1` [unit ids] = one of them, not all, is allowed one more than its limit. An option's `cat` now works on every unit, and only for the General if the option has `need`.
 - Captain: the page has two options. The third, "Stoneclaw Captain with Riders", is the "may choose" half of the second at the same price, because moving Riders to Specialist can also break a list. Same reason for the Berserker Lord's own option.
 - Play: orders dmastiff, ancients, sprint, stubborn, triang in kow_play_cmd.js. "Sp+1" auras become the rule Speed in k4pPr. Radiance of Life checks the Trait of each unit it heals. Stubborn as Old Boots keeps the Turn in `u.stub`, so the re-roll counts at the start of the next own Turn.
-- From an earlier version of the list (fan article at kronikikampanii.pl, state of September 2026), own words: Refined Magic and Quake. Their texts in the current version may differ. Battle Presence has been explained since v1.238 (see Ratkin). Coldiron Shot and Smoke flares have no source and are in `missing`.
+- From an earlier version of the list (fan article at kronikikampanii.pl, state of September 2026), own words: Refined Magic and Quake. Their texts in the current version may differ. Battle Presence works since v1.238. Coldiron Shot and Smoke flares have no source and are in `missing`.
 - Guess: Height 4 for the Stoneclaw Captain. The Packmaster's attack has no name on the page, the app calls it Packmaster.
 - Stand-in pictures (also named under the picture): Banick (priest J'zik Gearlund), Faber and Veteran Juggernauts (Steel Juggernaut), Lord on Large Beast (Brock Rider officer), Captain (Dwarf King with Axe), Sappers (Ironwatch rifleman), Stoneclaw Riders (Northern Alliance paint), Mastiff Packs (Packmaster).
 
@@ -1227,6 +1227,17 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Play: order `casket` in kow_play_cmd.js, state `cask`, read in k4pSpellAt.
 - Checked: 412 simulated games against all five armies, every unit used.
 
+### Nightstalkers (v1.238)
+- Source: Ian's saved Companion page (.mht), saved with an empty list, so the parsed `orders` is [].
+- Own rules (Doppelganger, Beguilement, Screaming Symphony, Visions from the Void, Mindthirst) and orders Screamshard 3+ and Planeshifter 4+: own words after Companion printouts on kowmasters.com (events 477 and 481, autumn 2026), from before Arrogance. Battle Presence follows an article on tabletopbattles.com; it confirmed the earlier Dwarf guess. Mindthirst and Battle Presence are common rules in kow_adv.py now.
+- No text found, in `missing`: Command Orders Hunt for Flesh and Cacophonous Screams, named only in the General's Influence.
+- Guesses: the Voidfeasters keep Unit Strength 2, because the page gives no new one; each hit of a Screaming Symphony spell is rolled for damage without Piercing; the second target must be within 6" of where the first stood before it moved.
+- New key `gen.drop` [rules the General loses], used for the Void Lurker's Regeneration. Void Lurker's "may make Soulflayers Specialist" is an option with `need`.
+- Play: `k4pPr` reads Battle Presence like an Aura with `cb` (same Combat, `k4pMelee`). `k4pMind` is the Mindthirst check in `k4pNerve`, one re-roll in all with Inspiring. Doppelganger: `u.dop` = id of the copied enemy, chosen by best expected damage in `k4pFightGo`, read in `k4pStrike`; `u.dp` holds Me, Att and Crushing Strength without artefact. Screaming Symphony: `S.sy` on the spell and `u.sym` [spell, allowed targets] between the two casts. Beguilement: `k4pBeguile` after an Enthral that reaches the caster. Visions: a button in the Ranged Phase, a fake order `K4P_VIS` through the Command Order pop-up; picked for the player when the phase ends unused.
+- Pictures: `cd src && python3 k4_img_nightstalkers.py <folder of store pictures> [unit ids]`. Tuples are crops of one model out of a regiment photo (Doppelgangers, Tormentors, Ravagers), edges faded.
+- Stand-ins named under the picture: Esenyshra (Banshee art), Blood Worms (Scarecrows), Reaper Souldrinker (Vanguard model), the three Talon's Shroud units.
+- Checked: 207 simulated games (52 of them on the final merged build), every unit used, no overlaps, units off the table or dead links; builder, wiki and Play on desktop and phone sizes, no pictures in the printout.
+
 ### Siege (Beta) and dice roller (v1.166)
 - src/kow_siege.py: the Siege (Beta) chapter from Mantic's Siege Rules (Beta) PDF, plus FORTS (name, Ht, De, Ne, note), which build.py also puts in K4.forts for the dice roller. src/kow_siege_img.py <pdf> takes the 4 paintings out of the PDF without the watermark.
 - The Beta contradicts itself on Siege Artillery (75 or 80 points) and gives no points for Wall Trap; the chapter says so. Siege units are not in the army builder.
@@ -1243,7 +1254,7 @@ Halo no longer shows the Epic Warpath roller. `renderDice` sends game "hf" to `r
 - Bases and heights come from `BASES` and `HEIGHTS` in kow_rules.py. A unit in kow_units.json can override them with `"base": "50x100"` and the rule `Height (n)`. New units need nothing else: guns, spells, artefacts and rules are read from the unit's strings (`k4pPr`, `k4pArms`).
 - Turn: `k4pTurn` > move > `k4pToShoot` > `k4pEndShoot` (Ranged Nerve) > `k4pFights`/`k4pFightGo`/`k4pFightRun` > `k4pRgNext` (post-combat orders) > `k4pEndTurn`. Engaged pairs live in `g.links` ({a, b, face}); always go through `k4pLink`/`k4pUnlink`. Timed states go through `k4pSetSt` and expire by `g.tc` (player turn counter).
 - `k4pAsk(side, why, up)` is the only place a seat changes: it hands over in pass and play, saves and renders. Use `k4pMine`, `k4pWho`, never "You" or "AI" directly. Pass and play and the turn timer come from play_pnp.js.
-- Not built, listed on screen from `K4P_PLANNED`: scenarios and Unit Strength scoring, Siege, Mindthirst. Rules an army has that are not in `K4P_USED` are named on the set-up screen. Update both when adding one.
+- Not built, listed on screen from `K4P_PLANNED`: scenarios and Unit Strength scoring, Siege. Rules an army has that are not in `K4P_USED` are named on the set-up screen. Update both when adding one.
 - `K4P_VER` and `K4P_UPDATES` are the what's new note; keep `K4P_VER` the same as version.json when Play AI changes.
 - Ranged pop-up: with more than 4 choices over several targets it asks for the target first (`P4.tg`), then the weapon or spell.
 - AI: charges scored by `k4pChVal` (expected damage, chance to Rout by `k4pPRout`, risk), moves by `k4pVal`/`k4pThreat`, shots and spells by `k4pShotVal`, attack splits by `k4pSplit`. Skill uses `SK_DIF`.
@@ -1836,7 +1847,7 @@ Ian, 1 Jan 2027: any unit in a list can be duplicated, in every builder. A new b
 Source: Ian's saved Mantic Companion page (30 units, no Formations), saved with an empty list, so Command Orders and some rules were missing.
 
 - Command Orders and Faith in Humanity come from autumn 2026 tournament printouts (kowmasters.com/files/lists/506/5, 506/925, 491/798, 497/925), older than the Arrogance book. Written in own words.
-- No text found: Bob or Amanda, The Captain, Redeploy, Battle Presence. Listed in `missing` and in K4P_PLANNED.
+- No text found: Bob or Amanda, The Captain, Redeploy. Listed in `missing` and in K4P_PLANNED. Battle Presence (Judgement of Man) works since v1.238.
 - New extra.json keys: `gen.trait` {unit: [traits]} changes Traits while this unit is the General (The Captain, Militia Mob). Option `lim: "R"` limits how many units may take the option (Duke's Retainers), checked in `k4Issues`.
 - Orders in K4P_CMD: `will` (Headstrong and Inspiring (Self), virtual rules in `k4pAll`) and `brace` (+1 De on the front in `k4pShield`, lost on At the Double! or Charge!).
 - Guess: Indomitable Will on a Wavering unit that has no order yet rolls Headstrong at once (`k4pHs`), and it counts again at the start of the unit's next Turn (`u.will === g.tc - 2`, like Stubborn).
@@ -1899,18 +1910,18 @@ Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncree
 - Wiki: pn_k4army.py skips a unit picture that is already on the page byte for byte.
 - Checked: automatic games against all ten other armies, orders and rules one by one, builder and wiki at 1300 and 390 px, Play at 1300 and 844x390, no pictures in the printout.
 
-### Ratkin (v1.238)
+### Ratkin (v1.239)
 - Source: Ian's saved Companion page (2 January 2027), 25 units, no formation, saved with an empty list. Orders and rules texts come from Companion printouts of 2026 tournament lists on kowmasters.com (files/lists/498/204, 504/401, 491/285, 491/598, 473/204, 491/884), all from before Arrogance, in own words. Where a printout and the page differ, the page wins.
 - No text found: The Will of the Nest (Tangle), Ratsassin's Blades (Scurriers). Both are in `missing`.
 - Guesses: The Brute Squad rule (link between the Brute Enforcer and the Nightmares option); Height 3 on a fleabag; the two rules below where marked.
-- Battle Presence (X) is like Aura, but reaches every friendly unit in the same Combat, however the links run (`k4pSame`). Older lists call the Ratkin one The Chittering Throng. `g.bp` turns the check on. "Me 4+" as a rule is read by `k4pMe`, the better value counts. It also covers the Dwarf rule.
+- Battle Presence uses the code of v1.238 (Nightstalkers). Older lists call the Ratkin one The Chittering Throng. "Me 4+" as a rule is read by `k4pMe`, the better value counts.
 - New option key `fx.attp`: Attacks added on top of the size's own value. `k4Profile` now drops or keeps "(Only when X Unit Size is chosen)" by the chosen size.
 - Eat the Weak: `S.eat` on a Drain Life shot at a friendly Ratpack or Vermin unit, twice the dice, no Nerve test, heals another unit, Routs a friend it leaves Devastated.
 - Eye of the Abyss: state `abys` (not `eye`, which is the Goblins' Eye in the Sky). The re-roll is automatic when the main target took less than average damage, which is a simplification.
 - Tunnel Warfare: phase `tunnel` between the table edges and deployment (`k4pTunNext`, `k4pTunEnd`). It writes "Scout" into `u.R`. The AI takes its most expensive units that fit.
 - Orders: pots (Ensnare), and Scurrying Claws reuses `trails`.
 - Pictures: `k4_img_ratkin.py <folder>`. Stand-ins, named under the picture: Mother Cryza (Brood Mother in Veer-myn colours), Tunnel Runners and Tangle (Veer-myn), Wretches (Ratkin Slave). Warriors, Shock Troops, Scurriers and Hackpaws are small Vanguard pictures. Clawshots stay a group photo, no single model found.
-- Checked: 90 automatic games, and 44 more after merging v1.237 against all eleven armies, every unit fielded, no overlaps, units off the table or dead links; Tunnel Warfare by hand at 1300 and 844x390; builder and wiki at 1300 and 390 px; no pictures in the printout.
+- Checked: 90 automatic games, and 44 more after merging v1.238 against all twelve armies, every unit fielded, no overlaps, units off the table or dead links; Tunnel Warfare by hand at 1300 and 844x390; builder and wiki at 1300 and 390 px; no pictures in the printout.
 
 ## Kings of War 4th formations in force building (v1.232)
 
