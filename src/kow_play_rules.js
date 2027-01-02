@@ -52,6 +52,10 @@ function k4pAll(u) {
   if (k4pSt(u, "fast")) st.push("Wild Charge (1)", "Thunderous Charge (1)");
   if (k4pSt(u, "trail")) st.push("Strider");
   if (k4pSt(u, "forc")) st.push(`Rampage (${k4pSt(u, "forc")} - Combat)`);
+  if (k4pSt(u, "snky")) st.push("Stealthy");
+  if (k4pSt(u, "runa")) st.push("Feint");
+  if (k4pSt(u, "ovch")) st.push("Cloak of Death");
+  if (k4pSt(u, "cute")) st.push("Vicious (Combat)");
   if (k4pAff(u)) st.push("Elite");
   const own = st.length ? k4pOwn(u).concat(st.map(k4pPr)) : k4pOwn(u);
   if (!g || !g.aura || !kpIn(u)) return own;
@@ -95,7 +99,7 @@ const k4pSp = u => Math.max(0, u.sp - (k4pSt(u, "frz") && u.sp > 4 ? 1 : 0) + (k
 const k4pNeB = u => { const n = parseInt(u.ne); return isNaN(n) ? 99 : n; };
 const k4pDev = u => u.dmg > k4pNeB(u);
 const k4pPals = u => P4.g.units.filter(v => v !== u && v.side === u.side && kpIn(v));
-const k4pNe = u => k4pNeB(u) + (k4pSt(u, "bast") ? 1 : 0) + (k4pSt(u, "stub") ? 1 : 0) + (k4pPals(u).some(v => (k4pHas(v, "Rallying", "", u) || k4pSt(v, "bast")) && kpDist(u, v) <= 6) ? 1 : 0);
+const k4pNe = u => k4pNeB(u) + (k4pSt(u, "bast") ? 1 : 0) + (k4pSt(u, "stub") ? 1 : 0) + (k4pSt(u, "embg") ? 2 : 0) + (k4pPals(u).some(v => (k4pHas(v, "Rallying", "", u) || k4pSt(v, "bast")) && kpDist(u, v) <= 6) ? 1 : 0);
 const k4pHillOf = u => P4.g.ter.find(t => t.k === "hill" && apInPoly([u.x, u.y], t.p));
 const k4pHt = u => u.ht + (k4pHillOf(u) ? 3 : 0);
 const k4pShield = (v, ph, de) => { const L = k4pAll(v).filter(r => k4pOn(r, "Big Shield", ph)); return L.length ? Math.max(...L.map(r => r.v ? de + parseInt(r.v) : 6)) : de; };
@@ -178,7 +182,7 @@ function k4pChPath(u, F, t) {
   const st = [{x: u.x, y: u.y, a: u.a, l: 0, S: []}];
   const ext = (a, stp) => { for (let d = stp; d <= max; d += stp) { const S = swp(u.x, u.y, a, d); if (!clear(S)) break; const V = apFwd(a); st.push({x: u.x + V[0] * d, y: u.y + V[1] * d, a, l: d, S: [S]}); } };
   ext(u.a, 1.5);
-  if (ind || u.R.includes("Nimble")) [30, -30, 60, -60, 90, -90].concat(ind ? [120, -120, 150, -150, 180] : []).forEach(r => ext(u.a + r, 3));
+  if (ind || u.R.includes("Nimble") || k4pSt(u, "gwav")) [30, -30, 60, -60, 90, -90].concat(ind ? [120, -120, 150, -150, 180] : []).forEach(r => ext(u.a + r, 3));
   let best = null;
   st.forEach(s => {
     const D = Math.hypot(F.x - s.x, F.y - s.y);
@@ -264,7 +268,7 @@ function k4pWdPos(u) {
 const k4pNeed = n => ({need: Math.min(6, Math.max(2, n)), half: n > 6});
 const k4pExp = S => {
   const ph = (7 - S.need) / 6, pd = (7 - S.dn) / 6, h = (S.avg * (ph + (S.el ? ph / 6 : 0)) + (S.su ? 1 / 6 : 0) * S.avg + (S.r1 ? ph * 0.9 : 0)) * (S.bl ? k4pAvg(k4pDv(S.bl)) : 1);
-  return h * (pd + (S.vi ? pd / 6 : 0) + (S.db ? 1 / 6 : 0)) + (S.host ? S.host * 2 / 3 * (7 - Math.max(2, S.de - 3)) / 6 : 0);
+  return h * (pd + (S.vi ? pd / 6 : 0) + (S.db ? 1 / 6 : 0)) + (S.host ? S.host * 2 / 3 * (7 - Math.max(2, S.de - 3)) / 6 : 0) + (S.maw ? 3 * (7 - k4pNeed(S.de - 1).need) / 6 : 0);
 };
 const k4pMul = (u, t, face) => k4pEng(t) ? 3 : k4pInd(u) ? 1 : face === "front" ? 1 : face === "rear" ? 3 : 2;
 function k4pExtra(u, t) {
@@ -280,14 +284,14 @@ function k4pStrike(u, t, face, o) {
   const cs = Math.max(as ? 2 : 0, k4pNum(u, "Crushing Strength", "c", t)) + (ch && !hin ? Math.max(k4pNum(u, "Thunderous Charge", "c", t), k4pSt(u, "quak") ? 1 : 0) : 0) + (k4pSt(u, "bane") ? 1 : 0) + (o.ret ? 1 : 0) - (k4pSt(u, "weak") ? 1 : 0);
   const x = k4pExtra(u, t), base = o.n != null ? o.n : k4pAvg(k4pDv(u.att)) * (k4pDev(u) ? 0.5 : 1) + k4pPlus(u), mul = k4pMul(u, t, face), bl = k4pVar(u, "Blast", "c", t);
   const avg = (base + (o.noX ? 0 : x.reduce((s, e) => s + k4pAvg(e[1]), 0))) * mul * (h.half ? 0.5 : 1);
-  return {t: t.id, face, mul, need: h.need, half: h.half, dn: u.R.includes("Hammer of Measured Force") ? 4 : k4pNeed(de - cs).need, de, avg, x, el: k4pHas(u, "Elite", "c", t) || !!k4pSt(u, "ref"), vi: k4pHas(u, "Vicious", "c", t), r1: u.R.includes("Blade of Slashing"), d1: u.R.includes("Mace of Crushing"), bl: k4pTop(bl) ? k4pDs(bl) : as ? "2" : "", su: k4pHas(u, "Sustained Attack", "c", t), db: k4pHas(u, "Deadly Blow", "c", t), host: k4pSt(u, "host"), hin};
+  return {t: t.id, face, mul, need: h.need, half: h.half, dn: u.R.includes("Hammer of Measured Force") ? 4 : k4pNeed(de - cs).need, de, avg, x, el: k4pHas(u, "Elite", "c", t) || !!k4pSt(u, "ref"), vi: k4pHas(u, "Vicious", "c", t), r1: u.R.includes("Blade of Slashing"), d1: u.R.includes("Mace of Crushing"), bl: k4pTop(bl) ? k4pDs(bl) : as ? "2" : "", su: k4pHas(u, "Sustained Attack", "c", t), db: k4pHas(u, "Deadly Blow", "c", t), host: k4pSt(u, "host"), maw: k4pSt(u, "mawp"), hin};
 }
 const k4pDs = v => !v.k ? String(v.f) : `${v.k > 1 ? v.k : ""}D${v.d}${v.f ? "+" + v.f : ""}`;
 
 const k4pCan = u => kpIn(u) && !u.shot && !u.wav && u.ord !== "dbl" && u.ord !== "ch" && !k4pBusy(u) && (u.guns.length || u.mag.length);
 function k4pShot(u, i, v, ord) {
-  const q = u.guns[i], o = ord === undefined ? u.ord : ord, still = !o || o === "halt", rules = (q.art ? [] : k4pOwn(u)).concat(q.R), has = n => rules.some(r => k4pOn(r, n, "r", v)), d = kpDist(u, v);
-  if ((q.once && (u.used || {})[q.n]) || (q.att === "dmg" && !u.dmg) || d > q.r + 0.001 || k4pBusy(v) || (!still && has("Reload")) || (has("Indirect") && d <= 12)) return null;
+  const q = u.guns[i], o = ord === undefined ? u.ord : ord, still = !o || o === "halt", rules = (q.art ? [] : k4pOwn(u)).concat(q.R, k4pSt(u, "eye") && !q.art ? [k4pPr("Elite (Ranged)")] : []), has = n => rules.some(r => k4pOn(r, n, "r", v)), d = kpDist(u, v);
+  if ((q.once && (u.used || {})[q.n]) || (q.att === "dmg" && !u.dmg) || d > q.r + 0.001 || k4pBusy(v) || (!still && has("Reload")) || (has("Indirect") && d <= 12 && !has("No minimum range"))) return null;
   const a0 = u.a;
   if (k4pInd(u)) u.a = kpDir(v.x - u.x, v.y - u.y);
   let r = null;
@@ -302,9 +306,11 @@ function k4pShot(u, i, v, ord) {
   u.a = a0;
   return r;
 }
+const k4pCuteO = u => (K4.orders[(P4.g.ords || [])[u.side]] || []).find(o => o.k === "mawpups");
 function k4pShots(u, ord) {
   const out = [];
   if (u.guns.length) k4pFoes(u).forEach(v => u.guns.forEach((q, i) => { const s = k4pShot(u, i, v, ord); if (s) out.push(s); }));
+  if (u.R.includes("They look so cute") && ord !== "dbl") { const o = k4pCuteO(u); if (o) k4pPals(u).filter(v => v.tr.includes("Green Horde") && v.cmdT !== P4.g.tc && !k4pSt(v, "mawp") && kpDist(u, v) <= 36).forEach(v => out.push({k: "cute", q: 0, v: v.id, n0: o.n, d: kpDist(u, v), cov: false, need: o.tn, half: false, dn: 0, n: 3, avg: 3, e: 0})); }
   return out;
 }
 const k4pInTer = t => P4.g.units.filter(w => kpIn(w) && (apOverlap(kpCorners(w), t.p, 0) || apPolyD(kpCorners(w), t.p) < 0.05));
@@ -430,6 +436,7 @@ function k4pRout(v) {
   k4pUnlink(v);
   k4pLog(`${k4pNm(v)} is Routed.`, v.side);
   if (br) k4pBreath(v, eng);
+  if (v.R.includes("Incendiary") && P4.g.phase === "fight") eng.filter(w => w.side !== v.side && kpIn(w)).forEach(w => { const n = k4pRollV({f: 0, k: 1, d: 6}, `Incendiary: D6 damage on ${k4pNm(w)}`, [v.id, w.id]); k4pLog(`${k4pNm(v)} explodes: ${k4pNm(w)} takes ${k4pHurt(w, n)} damage (Incendiary).`, v.side); });
   if (!v.R.includes("Crystal Pendant of Retribution")) return;
   [...new Set(near)].filter(kpIn).forEach(w => {
     const n = k4pRollV({f: 0, k: 2, d: 6}, `Crystal Pendant: 2D6 hits on ${k4pNm(w)}`, [v.id, w.id]), d = k4pRollDmg("Crystal Pendant", {dn: k4pNeed(parseInt(w.de) - 3).need}, n, k4pCol(v), [v.id, w.id]);
