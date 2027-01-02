@@ -83,6 +83,8 @@ def rows(tok, cat):
     out, i = [], 0
     while i + 9 < len(tok) + 0 and re.match(r"^(Troop|Regiment|Horde|Legion|1)( \(Aux\))?$", tok[i]):
         m = re.match(r"^(\w+)( \(Aux\))?$", tok[i])
+        if re.match(r"^\d+\+$", tok[i + 6]) and not re.match(r"^\d+\+$", tok[i + 7]):
+            tok = tok[:i + 5] + ["1"] + tok[i + 5:]
         v = tok[i + 1:i + 10]
         r = {"s": SIZES[m.group(1)], "cat": "aux" if m.group(2) else cat}
         for k, x in zip(STAT, v):
@@ -156,7 +158,7 @@ def unit(tok, cat):
     m = re.match(r"^(.*?)(?: \[(\w+)\])?$", tok[0])
     ty = tok[1]
     tr = [x for t in tok if t.startswith("Traits:") for x in re.split(r", ?", t[7:].strip())]
-    sc = re.match(r"^(.*\)) (.+)$", ty)
+    sc = re.match(r"^(.*\)|Ti|Mon) (.+)$", ty)
     if sc:
         ty = sc.group(1)
     u = {"id": slug(m.group(1)), "name": m.group(1), "type": utype(ty), "rules": [], "traits": [x for x in tr if x]}
@@ -181,7 +183,7 @@ def unit(tok, cat):
             o["p"] = {r["s"]: v for r, v in zip(u["rows"], pr)}
         if one:
             o["one"] = 1
-        q = re.search(r"\(Requires (.+?) as the army General\)", t)
+        q = re.search(r"(?:\(|- ?)Requires (.+?) as the army General\)?", t)
         if q:
             o["need"] = slug(q.group(1))
             o["t"] = o["t"].replace(" " + q.group(0), "")

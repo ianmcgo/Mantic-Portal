@@ -105,6 +105,8 @@ function k4pAIMove() {
 }
 function k4pShotVal(u, s) {
   const v = k4pUnit(s.v), w = v.pts;
+  if (s.leech) return k4pShotVal(u, {...s, leech: null}) - s.leech.reduce((a, [id, k]) => { const q = k4pUnit(id); return a + k * q.pts / k4pNeB(q) * (k4pBusy(q) ? 0.9 : 0.45); }, 0);
+  if (s.scg) return k4pShotVal(u, {...s, scg: false}) + k4pShotVal(u, {...s, scg: false, dm: true});
   if (s.k === "cute") return k4pBusy(v) ? 0.87 * K4P_CMD.mawpups.ai(v) * 1.6 : 0;
   if (s.k === "gun" || s.dm) {
     const m = k4pNe(v) - v.dmg - Math.max(k4pNvMod(v, "ranged", [], s.sh ? 1 : 0), 0), p = k4pBusy(v) ? 0 : kpCDF(Math.round(m - s.e));
