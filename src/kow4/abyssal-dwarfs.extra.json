@@ -19,7 +19,7 @@
    "gen": {"t": "Aura (Elite (Combat) - Ironborn only). Hordes of Blacksouls may become Legions.", "add": ["Aura (Elite (Combat) - Ironborn only)"]}},
   "supreme-iron-caster": {"stand": "Picture: the mounted model", "opts": {"0": {"n": "Winged Halfbreed", "t": "Winged Halfbreed: Hero/Titan, Sp 10, Att 5, Ne 18+, Fly and Crushing Strength (2), but no Individual", "fx": {"ht": 5}}},
    "gen": {"t": "May cast two different spells in each Ranged Phase, at the same target or at two. Only one of them may come from the Arcane Library.", "two": 1}},
-  "basusu-the-vile": {"stand": "Picture: a Gargoyle, no photo of this model found",
+  "basusu-the-vile": {
    "gen": {"t": "Aura (Headstrong - Gargoyles only). One unit of Gargoyles is Core instead of Auxiliary, and may become Ba'su'su's Vile Brood.", "add": ["Aura (Headstrong - Gargoyles only)"], "cat": [{"u": "gargoyles", "to": "core", "n": 1}]}},
   "brakki-barka": {"stand": "Picture: the Halfbreed Lord model, which Mantic suggests for Brakki",
    "gen": {"t": "Aura (Brutal (+1)). Regiments of Abyssal Halfbreeds are Core. One unit of Bhardoom Legionnaires may be taken [U].", "add": ["Aura (Brutal (+1))"], "cat": [{"u": "abyssal-halfbreeds", "s": "R", "to": "core"}], "lim": {"bhardoom-legionnaires": "U"}}},
