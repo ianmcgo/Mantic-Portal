@@ -43,9 +43,9 @@ def army(path):
     hide = x.get("hide", [])
     od = []
     for n, tn in d.get("orders", []) + [[n, o["tn"]] for n, o in x.get("orders", {}).items() if "tn" in o and n not in dict(d.get("orders", []))]:
-        o = x.get("orders", {}).get(n) or ORDERS.get(n)
+        o = {**ORDERS.get(n, {}), **x.get("orders", {}).get(n, {})}
         od.append({"n": n, "tn": int(tn[0]), "t": o["t"] if o else "", "k": o.get("k", "") if o else "", "who": o.get("who", []) if o else [], **({k: o[k] for k in ("inf", "no") if k in o} if o else {})})
-    return {"id": d["id"], "name": d["name"], "units": units, "note": x.get("note", ""), "rules": x.get("rules", []), "missing": x.get("missing", []), "orders": od, "lib": [[n, c] for n, c in d.get("lib", []) if n not in hide]}
+    return {"id": d["id"], "name": d["name"], "units": units, "note": x.get("note", ""), "rules": x.get("rules", []), "missing": x.get("missing", []), "orders": od, "own": x.get("own", []), "lib": [[n, c] for n, c in d.get("lib", []) if n not in hide]}
 
 
 def k4_units():
@@ -60,7 +60,7 @@ def k4_units():
         d["xr"] += [r for r in a["rules"] if r[0] not in [q[0] for q in d["xr"]]]
         for n, c in a["lib"]:
             if n not in [q[0] for q in d["lib"]]:
-                d["lib"].append([n, c])
+                d["lib"].append([n, c, a["id"]] if n in a["own"] else [n, c])
         row = next(r for r in d["armies"] if r["id"] == a["id"])
         if a["note"]:
             row["note"] = a["note"]

@@ -64,6 +64,7 @@ SPELLS = [
     sp("Hex", 30, "", "If any hit is scored, the enemy is Hexed until the end of its next Turn: it takes 2 damage for each hit it scores with a spell, with no Nerve test."),
     sp("Host Shadowbeast", 12, "friend self cc", "Only on Hero/Inf and Hero/Cav, the caster included, even when Engaged. Until the start of the caster's next Turn the target has 1 extra attack in Combat for each hit. Roll these apart: they hit on 3+ with Crushing Strength (3), are never doubled or trebled, and nothing else changes them. Several castings do not add up."),
     sp("Icy Breath", 12, "mm", "Frostbite.", d=1, fb=1),
+    sp("Life Awakening", 18, "terrain", "Forces of Nature only. The target is a piece of Difficult Terrain, not a unit. If any hit is scored, each friendly unit in or touching it gets one Barkskin token. For each hit, each enemy unit in or touching it takes one Piercing (2) hit, even if Engaged. These hits are never against its front. Engaged units take no Nerve test for this damage at the end of the Ranged Phase."),
     sp("Lightning Bolt", 24, "mm", "Piercing (1).", d=1, pi=1),
     sp("Martyr's Prayer", 12, "friend cc", "Each hit moves 1 damage from the target to the caster. The caster takes no Nerve test for it."),
     sp("Mind Fog", 36, "", "Shattering (D3). If any hit is scored, the target takes a Nerve test at the end of the Ranged Phase, damaged or not.", sh="D3"),
@@ -142,7 +143,7 @@ def spell_rows():
     out = []
     for x in SPELLS:
         k = x["k"]
-        tags = ["Self"] if k == "self only" else [str(x["r"]) + '"'] + [v for t, v in (("mm", "Magical Missile"), ("friend", "Friendly"), ("self", "Self"), ("cc", "CC"), ("indirect", "Indirect")) if t in k.split()]
+        tags = ["Self"] if k == "self only" else [str(x["r"]) + '"'] + [v for t, v in (("mm", "Magical Missile"), ("friend", "Friendly"), ("self", "Self"), ("cc", "CC"), ("indirect", "Indirect"), ("terrain", "Difficult Terrain")) if t in k.split()]
         out.append([x["n"], ", ".join(tags), x["t"]])
     return out
 

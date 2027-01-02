@@ -1449,6 +1449,11 @@
    "images/pannithor/kb-druid.webp",
    "Sketch of a druid",
    "Kings of War: The World of Pannithor (Mantic Games), p. 112"
+  ],
+  [
+   "images/kow4/forces-of-nature-druid.webp",
+   "Druid",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "immortal-guard": [
@@ -2214,6 +2219,26 @@
    "images/pannithor/ydrin-thorncreeper.webp",
    "Ydrin Thorncreeper miniature",
    "Mantic Games website (manticgames.com), picture nature-champion-ydrin-thorncreeper-isolated-blog-1.webp"
+  ],
+  [
+   "images/kow4/forces-of-nature-ydrin-thorncreeper.webp",
+   "Ydrin Thorncreeper",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-the-swift-shots.webp",
+   "The Swift Shots (Tribal Hunters)",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-warriors-of-the-oak-and-ash.webp",
+   "Warriors of the Oak and Ash (Tribal Warriors)",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-flaxhoofs-finest.webp",
+   "Flaxhoof's Finest (Centaur Bray-Striders)",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "teynne-the-usurper": [
@@ -2998,6 +3023,11 @@
    "images/kow4/elves-forest-warden.webp",
    "Deeproot, a Forest Warden",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-forest-warden.webp",
+   "Forest Warden",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "gladewalker-druids": [
@@ -3010,6 +3040,11 @@
    "images/vanguard/nature-gladewalker-druid.webp",
    "Gladewalker Druid, Vanguard model",
    "Kings of War: Vanguard Warbands (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-gladewalker-druid.webp",
+   "Gladewalker Druid",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "centaurs": [
@@ -3017,6 +3052,21 @@
    "images/pannithor/kb-nature-battle.webp",
    "Forces of Nature in battle at the water's edge",
    "Kings of War: The World of Pannithor (Mantic Games), p. 110"
+  ],
+  [
+   "images/kow4/forces-of-nature-centaur-chief.webp",
+   "Centaur Chief",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-centaur-bray-striders.webp",
+   "Centaur Bray Striders",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-centaur-bray-hunters.webp",
+   "Centaur Bray Hunters",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "salamander-primes-and-ceremonial-guard": [
@@ -3072,6 +3122,36 @@
    "images/kow4/elves-air-elementals.webp",
    "Air Elementals",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-air-elementals.webp",
+   "Air Elementals",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-fire-elementals.webp",
+   "Fire Elementals",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-water-elementals.webp",
+   "Water Elementals",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-greater-air-elemental.webp",
+   "Greater Air Elemental",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-greater-fire-elemental.webp",
+   "Greater Fire Elemental",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-greater-water-elemental.webp",
+   "Greater Water Elemental",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "the-herd": [
@@ -3106,6 +3186,11 @@
    "images/pannithor/kb-leafblade.webp",
    "Leafblade, Tribal Warrior",
    "Kings of War: The World of Pannithor (Mantic Games), p. 130"
+  ],
+  [
+   "images/kow4/forces-of-nature-tribal-warriors.webp",
+   "Tribal Warriors",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "tribal-chieftain-and-shaman": [
@@ -3113,6 +3198,11 @@
    "images/pannithor/kb-herd-totem.webp",
    "Sketch of a Herd totem",
    "Kings of War: The World of Pannithor (Mantic Games), p. 131"
+  ],
+  [
+   "images/kow4/forces-of-nature-chieftain.webp",
+   "Chieftain",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "longhorns": [
@@ -3132,6 +3222,11 @@
    "images/pannithor/kb-herd-charge.webp",
    "The Herd charging",
    "Kings of War: The World of Pannithor (Mantic Games), p. 132"
+  ],
+  [
+   "images/kow4/forces-of-nature-guardian-brutes.webp",
+   "Guardian Brutes",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "beastmen": [
@@ -4904,6 +4999,16 @@
    "images/kow4/dwarfs-greater-earth-elemental.webp",
    "Greater Earth Elemental",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-earth-elementals.webp",
+   "Earth Elementals",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-greater-earth-elemental.webp",
+   "Greater Earth Elemental",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "order-of-stone": [
@@ -6124,6 +6229,11 @@
    "images/kow4/elves-avatar-of-the-green-lady.webp",
    "Avatar of the Green Lady",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-avatar-of-the-green-lady.webp",
+   "Avatar of the Green Lady",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "elven-army-standard-bearer": [
@@ -6159,6 +6269,11 @@
    "images/kow4/elves-critters.webp",
    "An owl from Mantic's Critters set",
    "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-critters.webp",
+   "Animals of Dungeon Adventures, standing in for Critters",
+   "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ],
  "stormwind-and-silverbreeze-cavalry": [
@@ -6181,6 +6296,16 @@
   ],
   [
    "images/kow4/elves-tree-herder.webp",
+   "Tree Herder",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-forest-shamblers.webp",
+   "Forest Shamblers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-tree-herder.webp",
    "Tree Herder",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
@@ -6323,6 +6448,100 @@
   [
    "images/kow4/empire-of-dust-soul-snare.webp",
    "The Well of Souls, the model sold for the Soul Snare",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "flaxhoof": [
+  [
+   "images/kow4/forces-of-nature-flaxhoof.webp",
+   "An older Centaur Chief, standing in for Flaxhoof",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "the-wiltfather": [
+  [
+   "images/kow4/forces-of-nature-the-wiltfather.webp",
+   "The Tree Herder, standing in for the Wiltfather",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "avatar-of-the-father": [
+  [
+   "images/kow4/forces-of-nature-avatar-of-the-father.webp",
+   "Avatar of the Father",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "tribal-songweavers": [
+  [
+   "images/kow4/forces-of-nature-tribal-songweaver.webp",
+   "Tribal Songweaver",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "natures-knights-and-the-order-of-the-thorn": [
+  [
+   "images/kow4/forces-of-nature-knight-champion.webp",
+   "Art of the Brotherhood and the Green Lady",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-order-of-the-thorn.webp",
+   "A Brotherhood foot knight of Vanguard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ],
+  [
+   "images/kow4/forces-of-nature-natures-knights.webp",
+   "A mounted Brotherhood knight of Vanguard",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "tribal-trappers": [
+  [
+   "images/kow4/forces-of-nature-tribal-hunters.webp",
+   "Tribal Hunters",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "spirit-walkers": [
+  [
+   "images/kow4/forces-of-nature-spirit-walkers.webp",
+   "Art of a tribal warrior, standing in for Spirit Walkers",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "grymbrocks": [
+  [
+   "images/kow4/forces-of-nature-grymbrocks.webp",
+   "A Chieftain, standing in for Grymbrocks",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "beast-of-nature": [
+  [
+   "images/kow4/forces-of-nature-beast-of-nature.webp",
+   "Beast of Nature",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "primal-chorus": [
+  [
+   "images/kow4/forces-of-nature-primal-chorus.webp",
+   "The four elements, standing in for the Primal Chorus",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "scorchwings": [
+  [
+   "images/kow4/forces-of-nature-scorchwings.webp",
+   "Scorchwings",
+   "Kings of War 4th edition unit picture (Mantic Games)"
+  ]
+ ],
+ "great-totem": [
+  [
+   "images/kow4/forces-of-nature-great-totem.webp",
+   "A totem of the Herd, from an older background book",
    "Kings of War 4th edition unit picture (Mantic Games)"
   ]
  ]

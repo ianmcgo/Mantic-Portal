@@ -129,7 +129,7 @@ function k4pRunInto(u, r) {
   if (!fit) return false;
   const hull = kpRectC((r.S[0][0][0] + r.S[1][2][0]) / 2, (r.S[0][0][1] + r.S[1][2][1]) / 2, u.a, u.w / 2, r.m / 2 + u.d / 2, r.m / 2 + u.d / 2);
   fit.forEach(q => Object.assign(q.u, {x: q.x, y: q.y, a: q.a}));
-  const hin = !k4pHas(u, "Strider") && g.ter.some(q => k4pRough(q) && (apOverlap(hull, q.p, -0.02) || apOverlap(kpCorners(u), q.p, -0.02)));
+  const hin = (!k4pHas(u, "Strider") && g.ter.some(q => k4pRough(q) && (apOverlap(hull, q.p, -0.02) || apOverlap(kpCorners(u), q.p, -0.02)))) || !!u.mf;
   Object.assign(u, {ch: true, hin});
   k4pLink(u, t, face);
   if (g.shotAt) delete g.shotAt[t.id];
@@ -168,12 +168,18 @@ function k4pPushDir(u, v, pull) {
 }
 function k4pCast(u, S) {
   const v = k4pUnit(S.v), D = k4pSpDef(S.n0), pr = [u.id, v.id], nm = `${k4pNm(u)}, ${D.n}`, self = u === v, L = t => k4pLog(t, u.side);
-  if (k4pInd(u) && !self) k4pTurnTo(u, v);
+  if (k4pInd(u) && !self) k4pTurnTo(u, S.ter != null ? P4.g.ter[S.ter] : v);
   const h = k4pRollHits(nm, S, S.n, k4pCol(u), pr), n = h.hits;
   P4.fx = self ? null : {id: u.id, x: u.x, y: u.y, to: [v.x, v.y], sh: 1};
   if (k4pSt(u, "hex") && h.raw) { k4pHurt(u, h.raw * 2); L(`Hexed: ${k4pNm(u)} takes ${h.raw * 2} damage.`); }
-  const on = self ? "itself" : k4pNm(v), head = `${k4pNm(u)} casts ${D.n} (${S.n}) on ${on}${S.via ? ` through ${k4pNm(k4pUnit(S.via))}` : ""}: ${k4pPl(n, "hit")}`;
-  if (S.dm) {
+  const on = S.ter != null ? k4pTerNm(S) : self ? "itself" : k4pNm(v), head = `${k4pNm(u)} casts ${D.n} (${S.n}) on ${on}${S.via ? ` through ${k4pNm(k4pUnit(S.via))}` : ""}: ${k4pPl(n, "hit")}`;
+  if (S.ter != null) {
+    const t = P4.g.ter[S.ter];
+    P4.fx = {id: u.id, x: u.x, y: u.y, to: [t.x, t.y], sh: 1};
+    L(`${head}.`);
+    if (n) S.pal.map(k4pUnit).forEach(w => { if (k4pSt(w, "nobk")) return; k4pSetSt(w, "bark", k4pSt(w, "bark") + 1, 1); L(`${k4pNm(w)} gets a Barkskin token.`); });
+    if (n) S.foe.map(k4pUnit).forEach(w => { const d = k4pHurt(w, k4pRollDmg(`${nm}, ${k4pNm(w)}`, {dn: k4pNeed(parseInt(w.de) - 2 + (k4pSt(u, "weak") ? 1 : 0)).need}, n, k4pCol(u), [u.id, w.id])); L(`${D.n}: ${k4pNm(w)} takes ${d} damage.`); k4pShotHurt(w, d, S); });
+  } else if (S.dm) {
     const busy = k4pBusy(v), d = k4pHurt(v, k4pRollDmg(nm, S, n, k4pCol(u), pr));
     L(`${head}, ${d} damage.`);
     k4pShotHurt(v, d, S);
@@ -188,7 +194,7 @@ function k4pCast(u, S) {
       "Hex": () => k4pSetSt(v, "hex", 1, 1), "Host Shadowbeast": () => k4pSetSt(v, "host", Math.max(n, k4pSt(v, "host")), 1), "Mind Fog": () => k4pShotHurt(v, 0, S, 1),
       "Scorched Earth": () => k4pSetSt(v, "scor", 1, 1), "Veil of Shadows": () => { k4pSetSt(u, "veil", 1, 1); P4.g.aura = true; }, "Weakness": () => k4pSetSt(v, "weak", 1, 1),
       "Wind Blast": () => { const r = k4pSlide(v, k4pPushDir(u, v, 0), n); L(`${k4pNm(v)} is pushed ${r.m.toFixed(1)}".`); }, "Enthral": () => { const r = k4pSlide(v, k4pPushDir(u, v, 1), n); L(`${k4pNm(v)} is pulled ${r.m.toFixed(1)}".`); },
-      "Surge": () => { const r = k4pSlide(v, apFwd(v.a), n); if (u.R.includes("Quake") && v.tr.includes("Elemental")) k4pSetSt(v, "quak", 1, 0); L(`${k4pNm(v)} surges ${r.m.toFixed(1)}".`); if (r.hit) k4pRunInto(v, r); }
+      "Surge": () => { const r = k4pSlide(v, apFwd(v.a), n); if (u.R.includes("Quake") && v.tr.includes("Elemental")) k4pSetSt(v, "quak", 1, 0); L(`${k4pNm(v)} surges ${r.m.toFixed(1)}".`); if (r.hit && k4pRunInto(v, r) && self && v.R.includes("Primal Scream")) { k4pSetSt(v, "scream", 1, 0); L(`Primal Scream: ${k4pNm(v)} has 3 more Attacks in this Combat Phase.`); } }
     })[D.n]();
   }
   if (u.R.includes("Amulet of the Fireheart") && !u.used.amu && u.mag.length > 1) { u.used.amu = 1; u.amu = D.n; L(`The Amulet of the Fireheart lets ${k4pNm(u)} cast a second, different spell.`); }
@@ -263,6 +269,7 @@ function k4pFightGo(f) {
     const pr = [u.id, k4pLinks(u)[0].v.id];
     let k = parseInt(u.me) ? k4pRollV(k4pDv(u.att), `${k4pNm(u)}: number of attacks`, pr) : 0;
     if (k4pDev(u)) k = Math.floor(k / 2);
+    if (parseInt(u.me)) k += k4pPlus(u);
     n[u.id] = k; al[u.id] = k4pSplit(u, k);
   });
   g.cur = {own: f.own.map(u => u.id), foes: f.foes.map(u => u.id), n, al};
@@ -292,12 +299,12 @@ function k4pFightRun() {
   const res = [];
   foes.forEach(t => {
     if (!hurt[t.id]) return;
-    const by = k4pLinks(t).map(l => l.v), fr = by.filter(u => k4pYield(t) && k4pLinks(u).some(l => l.v === t && l.f === "front")), r = k4pNerve(t, "combat", by);
+    const by = k4pLinks(t).map(l => l.v), stm = u => k4pSt(u, "stamp") && u.ord === "ch", fr = by.filter(u => (k4pYield(t) || stm(u)) && k4pLinks(u).some(l => l.v === t && l.f === "front")), r = k4pNerve(t, "combat", by);
     res.push(`${k4pNm(t)}: ${K4P_RES[r]}`);
-    if (r === 2) { lost++; fr.forEach(u => { u.yf = true; }); }
+    if (r === 2) { lost++; fr.forEach(u => { u.yf = true; if (stm(u)) u.mf = true; }); }
   });
   g.cur = null;
-  g.rg = own.filter(u => kpIn(u) && !k4pBusy(u)).map(u => u.id);
+  g.rg = own.filter(u => kpIn(u) && !k4pBusy(u) && !k4pFix(u)).map(u => u.id);
   if (!res.length) k4pLog("The Combat does no damage.", g.side);
   k4pShow(k4pRgNext, res.length ? res.join(", ") : "No damage", lost ? "" : "The units stay Engaged");
 }
@@ -309,9 +316,11 @@ function k4pRgNext() {
   P4.sel = g.rg[0]; P4.rgA = k4pUnit(g.rg[0]).a;
   k4pAsk(g.side, "Move your units after the Combat.", () => k4pRegroup(k4pUnit(g.rg[0]), "hold"));
 }
+const k4pRgDo = u => u.hld === P4.g.tc ? "hold" : u.mf ? "fwd" : "";
 function k4pRegroup(u, how, a) {
   const g = P4.g, F = apFwd(u.a), R = apRt(u.a);
   g.rg = g.rg.filter(id => id !== u.id);
+  how = k4pRgDo(u) || how;
   if (how === "hold") { if (a != null && !k4pStand(u, u.x, u.y, a, 0)) u.a = a; k4pLog(`${k4pNm(u)} holds its ground.`, u.side); P4.fx = null; }
   else {
     const fwd = how === "fwd", r = kpRoll(6), n = fwd ? r : Math.ceil(r / 2), V = fwd ? F : how === "back" ? [-F[0], -F[1]] : how === "right" ? R : [-R[0], -R[1]];
@@ -320,7 +329,7 @@ function k4pRegroup(u, how, a) {
     k4pLog(`${k4pNm(u)} moves ${fwd ? "forward" : how === "back" ? "back" : "sideways"} ${m.m.toFixed(1)}".`, u.side);
     if (fwd && m.hit && u.yf && k4pRunInto(u, m)) u.fought = true;
   }
-  u.yf = false;
+  u.yf = u.mf = false;
   k4pShow(k4pRgNext, "After the Combat");
 }
 
@@ -330,7 +339,7 @@ function k4pEndTurn() {
   g.units.forEach(u => {
     if (u.st) Object.keys(u.st).forEach(k => { if (u.st[k][0] <= g.tc) delete u.st[k]; });
     if (u.side === s && u.wav && u.wavS) { u.wav = false; if (kpIn(u)) k4pLog(`${k4pNm(u)} is no longer Wavering.`, s); }
-    Object.assign(u, {ch: false, hin: false, ret: false, yf: false});
+    Object.assign(u, {ch: false, hin: false, ret: false, yf: false, mf: false});
   });
   if (k4pWiped()) { k4pOver("One army has no units left."); return; }
   if (s === g.first) { k4pTurn(1 - s); return; }

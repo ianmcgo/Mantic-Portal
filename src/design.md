@@ -1831,6 +1831,24 @@ Ian, 1 Jan 2027: any unit in a list can be duplicated, in every builder. A new b
 - Epic Warpath already had ⧉. A unit loaded in a transport is its own unit, so it is not copied with the transport.
 - Saved lists keep their format, so Play reads copies like any other unit.
 
+## Forces of Nature (v1.233)
+
+Source: Ian's saved Mantic Companion page (2 Jan 2027, 36 units, Ydrin Thorncreeper's Company). It was saved with an empty list, so Command Orders and some rules were missing.
+
+- Orders and rules come from autumn 2026 tournament printouts of the Companion (kowmasters.com/files/lists/<event>/<id>.pdf, for example 491/13, 491/690, 497/13, 498/795) and agree with honest4s.com/army-reviews/forces-of-nature. Both are older than the Arrogance book. Written in own words.
+- Heroic Leap is a guess: Fly while charging (`k4pFlyC`). Only the honest4s review describes it.
+- Steeds are Height 3, a guess as for other armies.
+- New extra.json keys: `own` lists library spells only this army may take (`K4.lib` rows get the army id as a third item, `k4Lib(fid)` filters); `unl` on a unit changes the limit of other units while it is in the army (Knight Champion makes Nature's Knights and Order of the Thorn [R]).
+- Army orders without own text now take `ORDERS` from kow_adv.py.
+- Spell kind `terrain` (Life Awakening): `k4pLifeAt(u, spell, terrain index)` makes a shot with `ter`, `foe`, `pal`. 4+ to hit without modifiers. One Barkskin token per friend in or touching, however many hits. Range is to the terrain piece.
+- New states: nobk (Blessing of the Lady, no other Barkskin), trail (Strider), stamp, forc (Rampage n+2), ent (thorns), scream (+3 Attacks). `u.mf` forces Forward! (Stampede, contact always Hindered), `u.hld` forces Hold! (thorns; turning on the spot stays allowed). Hold! wins if both apply. `k4pRgDo` decides.
+- `k4pAll` adds state rules as virtual special rules. `k4pPlus` is Enraged and Primal Scream, added after halving for Devastated, which is a guess.
+- Advanced Deployment: `g.advd` turns on when everything else stands, before Scouts. Own half, no terrain except a road (hills excluded, a guess). `k4pFix` units only get Halt! and never Reform!, Withdraw! or move after Combat.
+- Command Affinity can name the unit that gets the order (`k4pCmdTn(c, o, u)`).
+- Primal Chorus: Surge with `self` in `mag`.
+- Pictures: `k4_img_forces_of_nature.py <folder>`. Stand-ins are named under each picture: Flaxhoof, Wiltfather, Forest Warden, Knight Champion, Order of the Thorn, Nature's Knights, Critters, Spirit Walkers, Grymbrocks, Primal Chorus (collage), Great Totem and the three company units.
+- Test: 60 AI games with five lists that cover every unit against the other five armies.
+
 ## Kings of War 4th formations in force building (v1.232)
 
 Ian asked why formations were not an option. They were in since v1.223, but only as a tick box inside their Commander's options. Now:
